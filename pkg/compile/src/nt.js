@@ -109,9 +109,8 @@ const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
   compileCompLang = (fb_li, lang_dict, lang, comp_key, target, diag_li) => {
     const out_li = []
     let has_esc = false
-    for (let i = 0; i < fb_li.length; ++i) {
-      const fb_meta = fb_li[i],
-        has_key = lang_dict && Object.hasOwn(lang_dict, fb_meta.key),
+    for (const fb_meta of fb_li) {
+      const has_key = lang_dict && Object.hasOwn(lang_dict, fb_meta.key),
         raw_val = has_key ? lang_dict[fb_meta.key] : fb_meta.raw_val
       if (!has_key) {
         diag_li.push(
@@ -168,9 +167,8 @@ export const compileNt = async ({
     lang_set = new Set([from_lang]),
     comp_meta_li = []
 
-  for (let i = 0; i < comp_dir_li.length; ++i) {
-    const comp_dir = comp_dir_li[i],
-      i18n_dir = join(comp_dir, 'i18n'),
+  for (const comp_dir of comp_dir_li) {
+    const i18n_dir = join(comp_dir, 'i18n'),
       from_dir = join(i18n_dir, from_lang)
     if (!isDir(from_dir)) continue
     const fb_dict = await langRead(from_dir)
@@ -179,7 +177,7 @@ export const compileNt = async ({
     const comp_key = posNorm(relative(base_dir, comp_dir)),
       fb_li = fbBuild(fb_dict),
       keys = {}
-    for (let k = 0; k < fb_li.length; ++k) keys[fb_li[k].key] = k
+    fb_li.forEach(({ key }, k) => (keys[key] = k))
 
     const lang_map = new Map()
     for (const entry of readdirSync(i18n_dir, { withFileTypes: true })) {
@@ -263,11 +261,11 @@ export const checkNt = async ({
   const base = resolve(cwd),
     seen = new Set()
 
-  for (let i = 0; i < dir_li.length; ++i) {
-    const root = resolve(base, dir_li[i]),
+  for (const dir of dir_li) {
+    const root = resolve(base, dir),
       cand_li = compScan(root, include_demo)
-    for (let j = 0; j < cand_li.length; ++j) {
-      const comp_dir = realDir(cand_li[j])
+    for (const cand of cand_li) {
+      const comp_dir = realDir(cand)
       if (seen.has(comp_dir)) continue
       seen.add(comp_dir)
 

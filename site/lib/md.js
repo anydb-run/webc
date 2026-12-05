@@ -77,9 +77,8 @@ export const mdSplit = (md_text = '') => {
       ul_el = null
     }
 
-    for (let i = 0; i < line_li.length; ++i) {
-      const raw = line_li[i],
-        trimmed = raw.trim()
+    for (const raw of line_li) {
+      const trimmed = raw.trim()
 
       if (code_li !== null) {
         if (trimmed.startsWith('```')) {

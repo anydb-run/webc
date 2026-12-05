@@ -40,7 +40,7 @@ export const $new = createEl,
   $img = (cls) => createEl('image', cls),
   $scroll = (cls) => createEl('scroll-view', cls),
   $txt = (el, text) => {
-    const str = text == null ? '' : String(text)
+    const str = String(text ?? '')
     let entry = TXT_MAP.get(el)
     if (!entry) {
       const txt_el = globalThis.__CreateText(PAGE_ID),
@@ -67,9 +67,7 @@ export const $new = createEl,
     flushSchedule()
   },
   $add = (parent, ...child_li) => {
-    for (let i = 0; i < child_li.length; ++i) {
-      globalThis.__AppendElement(parent, child_li[i])
-    }
+    child_li.forEach((child) => globalThis.__AppendElement(parent, child))
     flushSchedule()
   },
   $ins = (parent, child, ref) => {

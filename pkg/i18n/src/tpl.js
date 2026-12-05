@@ -9,7 +9,7 @@ const ESC_RE = /[&<>"']/g,
   esc = (val) =>
     typeof val === 'string'
       ? val.replace(ESC_RE, (ch) => ESC_MAP[ch])
-      : '' + val
+      : String(val)
 
 // Bind Lynx JSON fragment arrays (number=raw idx, [idx]=HTML-escaped idx) into callable functions
 export const tplBind = (entry_li) =>
@@ -17,8 +17,7 @@ export const tplBind = (entry_li) =>
     if (!Array.isArray(item)) return item
     return (...arg_li) => {
       let out = ''
-      for (let i = 0; i < item.length; ++i) {
-        const seg = item[i]
+      for (const seg of item) {
         if (typeof seg === 'number') {
           out += arg_li[seg] ?? ''
         } else if (Array.isArray(seg)) {

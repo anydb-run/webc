@@ -65,20 +65,15 @@ export const DEFAULT_SITE = 'site',
   // Extract first H1 heading line from markdown as component brief
   briefFromMd = (md, fallback = '') => {
     if (!md) return fallback
-    const line_li = md.split('\n')
-    for (let i = 0; i < line_li.length; ++i) {
-      const line = line_li[i].trim()
-      if (line.startsWith('# ')) return line.slice(2).trim() || fallback
-    }
-    return fallback
+    const line = md.split('\n').find((l) => l.trim().startsWith('# '))
+    return line?.trim().slice(2).trim() || fallback
   },
   // Build catalog index [[name, brief, has_demo], ...] for a language
   lsBuild = async (ui_root, lang, from_lang = DEFAULT_FROM) => {
     const comp_li = siteCompScan(ui_root),
       out_li = []
-    for (let i = 0; i < comp_li.length; ++i) {
-      const comp = comp_li[i],
-        md = await docRead(comp.dir, lang, from_lang)
+    for (const comp of comp_li) {
+      const md = await docRead(comp.dir, lang, from_lang)
       out_li.push([comp.name, briefFromMd(md, ''), comp.has_demo ? 1 : 0])
     }
     return out_li

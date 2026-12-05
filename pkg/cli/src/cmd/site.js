@@ -33,12 +33,8 @@ const DEFAULT_SITE_OUT = 'dist/site',
     '.svg': 'image/svg+xml'
   },
   STATIC_PREFIX_LI = ['/doc/', '/ls/', '/i18n/', '/static/'],
-  isStaticReq = (pathname) => {
-    for (let i = 0; i < STATIC_PREFIX_LI.length; ++i) {
-      if (pathname.startsWith(STATIC_PREFIX_LI[i])) return true
-    }
-    return false
-  },
+  isStaticReq = (pathname) =>
+    STATIC_PREFIX_LI.some((prefix) => pathname.startsWith(prefix)),
   htmlTpl = (title) =>
     '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
     title +
@@ -245,13 +241,11 @@ export default async ({
   }
 
   const comp_li = siteCompScan(ui_root)
-  for (let i = 0; i < lang_li.length; ++i) {
-    const lang = lang_li[i],
-      list = await lsBuild(ui_root, lang, from_lang)
+  for (const lang of lang_li) {
+    const list = await lsBuild(ui_root, lang, from_lang)
     write(join(out_dir, 'ls', lang + '.json'), JSON.stringify(list))
-    for (let j = 0; j < comp_li.length; ++j) {
-      const comp = comp_li[j],
-        md = await docRead(comp.dir, lang, from_lang)
+    for (const comp of comp_li) {
+      const md = await docRead(comp.dir, lang, from_lang)
       if (md) write(join(out_dir, 'doc', comp.name, lang + '.md'), md)
     }
   }

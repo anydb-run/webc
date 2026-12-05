@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { setTimeout as sleep } from 'node:timers/promises'
 import read from '@1-/read'
 import { compileNt } from '../pkg/compile/src/nt.js'
 import { i18nTransform } from '../pkg/compile/src/transform.js'
@@ -114,7 +115,7 @@ describe('web runtime + rx + live i18n', () => {
         $txt(tip, t_done + ' · ' + t_copied_n(count))
       })
 
-    const tick = () => new Promise((r) => setTimeout(r, 0))
+    const tick = () => sleep()
     await tick()
     expect(btn.textContent).toBe('复制')
 
@@ -145,12 +146,12 @@ describe('web runtime + rx + live i18n', () => {
     const un = i18nDev('ui/Copy', (l) => {
       rendered = l[0]
     })
-    await new Promise((r) => setTimeout(r, 0))
+    await sleep()
     expect(rendered).toBe('复制v1')
 
     ver = 2
     i18nDevDrop('ui/Copy')
-    await new Promise((r) => setTimeout(r, 0))
+    await sleep()
     expect(rendered).toBe('复制v2')
     un()
   })
@@ -166,13 +167,13 @@ describe('web runtime + rx + live i18n', () => {
     const un = i18nDev('ui/Box', (l) => {
       out = l[0]
     })
-    await new Promise((r) => setTimeout(r, 0))
+    await sleep()
     expect(out).toBe('V1')
     expect(devUrl('ui/Box', 'zh')).toBe('/_i18n/ui/Box/zh.js')
 
     ver = 2
     i18nDevDrop('ui/Box')
-    await new Promise((r) => setTimeout(r, 0))
+    await sleep()
     expect(out).toBe('V2')
     expect(devUrl('ui/Box', 'zh')).toBe('/_i18n/ui/Box/zh.js?v=1')
     un()

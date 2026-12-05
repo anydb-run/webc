@@ -39,11 +39,8 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
   },
   main = async () => {
     const dry_run = process.argv.includes('--dry-run')
-    for (let i = 0; i < TIER_LI.length; ++i) {
-      const group_li = TIER_LI[i]
-      for (let j = 0; j < group_li.length; ++j) {
-        await publishDir(group_li[j], dry_run)
-      }
+    for (const group_li of TIER_LI) {
+      for (const dir of group_li) await publishDir(dir, dry_run)
     }
   }
 

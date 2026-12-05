@@ -8,11 +8,11 @@ const C_TAB = 'Tab',
   C_PANEL = 'Panel',
   C_ACTIVE = 'A',
   storeRead = (key) => {
-    if (!key || typeof globalThis.localStorage === 'undefined') return ''
+    if (!key || !globalThis.localStorage) return ''
     return globalThis.localStorage.getItem(key) || ''
   },
   storeWrite = (key, val) => {
-    if (!key || typeof globalThis.localStorage === 'undefined') return
+    if (!key || !globalThis.localStorage) return
     globalThis.localStorage.setItem(key, val)
   }
 

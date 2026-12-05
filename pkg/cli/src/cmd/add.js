@@ -50,7 +50,7 @@ const REPO_UI_DIR = resolve(
         : { name: 'app', private: true, type: 'module' },
       deps = pkg.dependencies ?? (pkg.dependencies = {})
 
-    let added_li = []
+    const added_li = []
     for (const name of pkg_li) {
       if (!deps[name]) {
         deps[name] = '*'

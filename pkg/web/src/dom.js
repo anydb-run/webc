@@ -15,13 +15,13 @@ export const $new = create,
   $img = (cls) => create('img', cls),
   $scroll = (cls) => create('div', cls),
   $txt = (el, text) => {
-    el.textContent = text == null ? '' : String(text)
+    el.textContent = String(text ?? '')
   },
   $cls = (el, cls) => {
     el.className = cls || ''
   },
   $attr = (el, key, val) => {
-    if (val === undefined || val === null || val === false) {
+    if (val == null || val === false) {
       el.removeAttribute(key)
       return
     }
@@ -52,7 +52,7 @@ export const $new = create,
   $esc = (fn) => {
     const bd = doc().body,
       onKey = (e) => {
-        if (e.key === 'Escape' || e.keyCode === 27) {
+        if (e.key === 'Escape') {
           const tag = e.target?.tagName
           if (tag === 'INPUT' || tag === 'TEXTAREA') {
             e.target.blur()

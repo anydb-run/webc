@@ -5,17 +5,16 @@ import { checkNt } from '@webc.site/compile/nt.js'
 import { DEFAULT_FROM } from '../const.js'
 
 const NT_CONF = 'i18n.nt',
-  normTo = (to_li = []) => {
-    const out_li = []
-    for (let i = 0; i < to_li.length; ++i) {
-      const part_li = String(to_li[i]).split(',')
-      for (let j = 0; j < part_li.length; ++j) {
-        const code = part_li[j].trim()
-        if (code && !out_li.includes(code)) out_li.push(code)
-      }
-    }
-    return out_li
-  },
+  normTo = (to_li = []) => [
+    ...new Set(
+      to_li.flatMap((to) =>
+        String(to)
+          .split(',')
+          .map((code) => code.trim())
+          .filter(Boolean)
+      )
+    )
+  ],
   ruleMake = (base_dir, dir_li, from_lang, to) => {
     if (dir_li.length === 0) {
       return [{ dir: './**/i18n', from: from_lang, ...(to ? { to } : {}) }]

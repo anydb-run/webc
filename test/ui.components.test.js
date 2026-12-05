@@ -8,6 +8,7 @@ import {
 } from 'bun:test'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 import read from '@1-/read'
 import write from '@3-/write'
 import { CODE } from '@i18n.site/lang/CODE.js'
@@ -22,7 +23,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
   PKG_WEB = join(ROOT_DIR, 'pkg', 'web', 'src', 'dom.js'),
   PKG_WEB_SCROLL = join(ROOT_DIR, 'pkg', 'web', 'src', 'scroll.js'),
   PKG_I18N = join(ROOT_DIR, 'pkg', 'i18n', 'src', 'state.js'),
-  tick = () => new Promise((r) => setTimeout(r, 0)),
+  tick = () => sleep(),
   makeDomShim = () => {
     const makeClassList = (el) => {
         const words = () => (el.className || '').split(/\s+/).filter(Boolean)
@@ -515,7 +516,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       0.01
     )
     c2()
-    await new Promise((r) => setTimeout(r, 30))
+    await sleep(30)
     expect(timed_clean).toBe(1)
     expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
     c1()

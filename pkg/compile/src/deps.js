@@ -11,7 +11,7 @@ const pkgNameOf = (spec) => {
   visit = (node, onSpec) => {
     if (!node || typeof node !== 'object') return
     if (Array.isArray(node)) {
-      for (let i = 0; i < node.length; ++i) visit(node[i], onSpec)
+      node.forEach((child) => visit(child, onSpec))
       return
     }
     if (typeof node.type !== 'string') return

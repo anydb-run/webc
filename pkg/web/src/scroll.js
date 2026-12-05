@@ -104,15 +104,14 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
   si.addEventListener('pointerdown', onThumb)
   view.addEventListener('scroll', onScroll)
 
-  let ob = null
-  if (typeof globalThis.ResizeObserver === 'function') {
-    ob = new globalThis.ResizeObserver(() => {
-      clearTimeout(timer_resize)
-      timer_resize = setTimeout(sync, RESIZE_MS)
-    })
-    ob.observe(view)
-    ob.observe(inner)
-  }
+  const ob = globalThis.ResizeObserver
+    ? new globalThis.ResizeObserver(() => {
+        clearTimeout(timer_resize)
+        timer_resize = setTimeout(sync, RESIZE_MS)
+      })
+    : null
+  ob?.observe(view)
+  ob?.observe(inner)
 
   bar.style.opacity = '0'
   queueMicrotask(sync)

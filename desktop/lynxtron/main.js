@@ -1,11 +1,11 @@
 import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { LynxWindow, app, clipboard } from '@lynx-js/lynxtron'
 
 const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
   BUNDLE_FILE = join(import.meta.dirname, 'main.lynx.bundle'),
   RELOAD_PATH = '/_webc_reload',
   RETRY_MS = 1000,
-  waitMs = (ms) => new Promise((r) => setTimeout(r, ms)),
   // Watch dev server SSE reload channel and refresh LynxWindow on rebuild
   reloadWatch = async (win, bundle_url, signal) => {
     const sse_url = new URL(RELOAD_PATH, bundle_url).toString()
@@ -13,7 +13,7 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
       try {
         const res = await fetch(sse_url, { signal })
         if (!res.body) {
-          await waitMs(RETRY_MS)
+          await sleep(RETRY_MS)
           continue
         }
         const reader = res.body.getReader(),
@@ -27,7 +27,7 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
         }
       } catch {
         if (signal.aborted) break
-        await waitMs(RETRY_MS)
+        await sleep(RETRY_MS)
       }
     }
   },

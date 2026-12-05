@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { compileNt } from '../pkg/compile/src/nt.js'
 import {
   i18nApply,
@@ -157,7 +158,7 @@ describe('lynx Element PAPI & MTS/BTS bridge', () => {
       })
 
     renderFlagSet(false)
-    const tick = () => new Promise((r) => setTimeout(r, 0))
+    const tick = () => sleep()
     await tick()
 
     expect(btn.children[0].tag).toBe('text')

@@ -35,28 +35,23 @@ const I18N_PKG = '@webc.site/i18n',
       return
     }
     if (pat.type === 'ArrayPattern') {
-      for (let i = 0; i < pat.elements.length; ++i)
-        collectPat(pat.elements[i], out_set)
+      pat.elements.forEach((el) => collectPat(el, out_set))
       return
     }
     if (pat.type === 'ObjectPattern') {
-      for (let i = 0; i < pat.properties.length; ++i) {
-        const prop = pat.properties[i]
+      pat.properties.forEach((prop) => {
         collectPat(
           prop.type === 'RestElement' ? prop.argument : prop.value,
           out_set
         )
-      }
+      })
     }
   },
   collectBlockDecls = (stmt_li, out_set) => {
-    for (let i = 0; i < stmt_li.length; ++i) {
-      const stmt = stmt_li[i]
+    for (const stmt of stmt_li) {
       if (!stmt) continue
       if (stmt.type === 'VariableDeclaration') {
-        for (let j = 0; j < stmt.declarations.length; ++j) {
-          collectPat(stmt.declarations[j].id, out_set)
-        }
+        stmt.declarations.forEach((decl) => collectPat(decl.id, out_set))
       } else if (stmt.type === 'FunctionDeclaration' && stmt.id) {
         out_set.add(stmt.id.name)
       }
@@ -94,8 +89,7 @@ const I18N_PKG = '@webc.site/i18n',
   visitAst = (node, parent, prop_key, fn) => {
     if (!node || typeof node !== 'object') return
     if (Array.isArray(node)) {
-      for (let i = 0; i < node.length; ++i)
-        visitAst(node[i], parent, prop_key, fn)
+      node.forEach((child) => visitAst(child, parent, prop_key, fn))
       return
     }
     if (typeof node.type !== 'string') return
@@ -125,8 +119,7 @@ const I18N_PKG = '@webc.site/i18n',
       walkBody = (node, parent, prop_key) => {
         if (!node || typeof node !== 'object') return
         if (Array.isArray(node)) {
-          for (let i = 0; i < node.length; ++i)
-            walkBody(node[i], parent, prop_key)
+          node.forEach((child) => walkBody(child, parent, prop_key))
           return
         }
         if (typeof node.type !== 'string') return
@@ -144,8 +137,7 @@ const I18N_PKG = '@webc.site/i18n',
         ) {
           const set = new Set()
           if (node.id) set.add(node.id.name)
-          for (let i = 0; i < node.params.length; ++i)
-            collectPat(node.params[i], set)
+          node.params.forEach((param) => collectPat(param, set))
           scope_li.push(set)
           pushed = true
         } else if (node.type === 'CatchClause' && node.param) {
@@ -201,12 +193,10 @@ export const i18nTransform = (
 
   let changed = false
 
-  for (let i = 0; i < program.body.length; ++i) {
-    const stmt = program.body[i]
+  for (const stmt of program.body) {
     if (stmt.type !== 'ImportDeclaration' || stmt.source.value !== I18N_PKG)
       continue
-    for (let j = 0; j < stmt.specifiers.length; ++j) {
-      const spec = stmt.specifiers[j]
+    stmt.specifiers.forEach((spec) => {
       if (
         spec.type === 'ImportSpecifier' &&
         spec.imported.name === MACRO_NAME
@@ -215,7 +205,7 @@ export const i18nTransform = (
         s.overwrite(spec.start, spec.end, runtime_fn)
         changed = true
       }
-    }
+    })
   }
 
   if (local_set.size === 0) return { code, map: null, changed: false }
@@ -238,19 +228,17 @@ export const i18nTransform = (
     }
 
     const param_map = new Map()
-    for (let i = 0; i < cb.params.length; ++i) {
-      const param = cb.params[i]
+    cb.params.forEach((param) => {
       if (param.type !== 'Identifier') {
         throw [ERR_MACRO_ARG, file_path, 'only plain identifier params allowed']
       }
       const key_idx = key_map[param.name]
       if (key_idx === undefined) throw [ERR_KEY_MISSING, file_path, param.name]
       param_map.set(param.name, key_idx)
-    }
+    })
 
     s.overwrite(node.callee.start, node.callee.end, runtime_fn)
-    const search_from =
-        cb.params.length > 0 ? cb.params[cb.params.length - 1].end : cb.start,
+    const search_from = cb.params.at(-1)?.end ?? cb.start,
       arrow_pos = code.indexOf('=>', search_from),
       prefix = cb.async ? 'async (' : '('
     s.overwrite(
