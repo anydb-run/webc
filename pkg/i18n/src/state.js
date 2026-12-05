@@ -9,6 +9,7 @@ const HOOK_SET = new Set(),
   DEV_CACHE = new Map(),
   DEV_VER_MAP = new Map(),
   DEV_HOOK_MAP = new Map(),
+  STORE = globalThis.localStorage,
   CFG = {
     lang_map: {},
     from_lang: '',
@@ -21,19 +22,11 @@ const HOOK_SET = new Set(),
 let channel = null
 
 const channelInit = () => {
-    if (channel || typeof globalThis.BroadcastChannel === 'undefined') return
+    if (channel || !globalThis.BroadcastChannel) return
     channel = new globalThis.BroadcastChannel(BC_NAME)
     channel.onmessage = ({ data }) => {
       if (data && data !== LANG) langApply(data, false)
     }
-  },
-  storeRead = () => {
-    if (typeof globalThis.localStorage === 'undefined') return ''
-    return globalThis.localStorage.getItem(STORAGE_KEY) || ''
-  },
-  storeWrite = (code) => {
-    if (typeof globalThis.localStorage === 'undefined') return
-    globalThis.localStorage.setItem(STORAGE_KEY, code)
   },
   prodUrl = (code) => {
     const target =
@@ -56,12 +49,13 @@ const channelInit = () => {
     const task = (async () => {
       if (CFG.prod_load) {
         const res = await CFG.prod_load(code, CFG.lang_map[code])
-        return Array.isArray(res) ? res.map(tplBind) : []
+        return res.map(tplBind)
       }
       const url = prodUrl(code)
       if (!url) return []
-      const mod = await import(/* @vite-ignore */ /* webpackIgnore: true */ url)
-      return (mod.default ?? mod).map(tplBind)
+      // Web ESM language packs already compile templates into strings & arrow functions
+      return (await import(/* @vite-ignore */ /* webpackIgnore: true */ url))
+        .default
     })()
     PROD_CACHE.set(code, task)
     return task
@@ -82,20 +76,19 @@ const channelInit = () => {
       cached = DEV_CACHE.get(cache_key)
     if (cached) return cached
     const task = (async () => {
-      if (CFG.dev_load) {
-        const res = await CFG.dev_load(comp_key, code)
-        return tplBind(res)
-      }
-      const url = devUrlOf(comp_key, code),
-        mod = await import(/* @vite-ignore */ /* webpackIgnore: true */ url)
-      return tplBind(mod.default ?? mod)
+      if (CFG.dev_load) return tplBind(await CFG.dev_load(comp_key, code))
+      return (
+        await import(
+          /* @vite-ignore */ /* webpackIgnore: true */ devUrlOf(comp_key, code)
+        )
+      ).default
     })()
     DEV_CACHE.set(cache_key, task)
     return task
   },
   langApply = (code, broadcast) => {
     LANG = code
-    storeWrite(code)
+    STORE?.setItem(STORAGE_KEY, code)
     if (broadcast && channel) channel.postMessage(code)
     HOOK_SET.forEach((fn) => fn(code))
   }
@@ -119,7 +112,7 @@ export const langConf = ({
     if (prod_load !== undefined) CFG.prod_load = prod_load
     if (dev_load !== undefined) CFG.dev_load = dev_load
     channelInit()
-    const initial = (lang ?? storeRead()) || LANG_LI[0] || 'zh'
+    const initial = (lang ?? STORE?.getItem(STORAGE_KEY)) || LANG_LI[0] || 'zh'
     if (initial && initial !== LANG) langApply(initial, false)
   },
   langSet = (code) => {
@@ -171,8 +164,8 @@ export const langConf = ({
       set.delete(rerun)
     }
   },
-  // Invalidate dev cache for a component and refresh active mounts on HMR
   devUrl = devUrlOf,
+  // Invalidate dev cache for a component and refresh active mounts on HMR
   i18nDevDrop = (comp_key) => {
     const prefix = comp_key + ':'
     DEV_VER_MAP.set(comp_key, (DEV_VER_MAP.get(comp_key) ?? 0) + 1)
@@ -181,10 +174,9 @@ export const langConf = ({
     }
     DEV_HOOK_MAP.get(comp_key)?.forEach((rerun) => rerun())
   },
-  // Push preloaded language data (used by Lynx MTS after BTS fetch)
+  // Push preloaded Lynx JSON language data from BTS to MTS
   i18nApply = (code, bundle_li) => {
-    const bound = bundle_li.map(tplBind)
-    PROD_CACHE.set(code, Promise.resolve(bound))
+    PROD_CACHE.set(code, Promise.resolve(bundle_li.map(tplBind)))
     langApply(code, false)
   },
   // Reset runtime state for isolated unit tests

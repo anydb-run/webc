@@ -1,0 +1,147 @@
+import { describe, expect, test } from 'bun:test'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import read from '@1-/read'
+import write from '@3-/write'
+import { ERR_NT_NESTED } from '../pkg/compile/src/const.js'
+import i18nCmd from '../pkg/cli/src/cmd/i18n.js'
+import tranCmd from '../pkg/cli/src/cmd/tran.js'
+
+const sseBody = (text) =>
+    'data: ' +
+    JSON.stringify({ choices: [{ delta: { content: text } }] }) +
+    '\n\ndata: [DONE]\n\n',
+  mockServerStart = () => {
+    let req_cnt = 0
+    const server = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      async fetch(req) {
+        ++req_cnt
+        const body = await req.text(),
+          sse = body.includes('1:确定')
+            ? sseBody('1:确定\nen:OK\n-\n')
+            : sseBody('1:# 按钮\nen:# Button\n-\n')
+        return new Response(sse, {
+          headers: { 'Content-Type': 'text/event-stream' }
+        })
+      }
+    })
+    return {
+      server,
+      api: [
+        {
+          base: 'http://127.0.0.1:' + server.port + '/v1',
+          model: 'm',
+          token: 'sk-test',
+          think: 'off'
+        }
+      ],
+      count: () => req_cnt
+    }
+  }
+
+describe('webc tran powered by @i18n.site/sdk', () => {
+  test('tranCmd translates .nt + README.md, reuses cache on rerun, and purges cache', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-tran-sdk-')),
+      mock = mockServerStart()
+    try {
+      write(join(tmp, 'ui/Btn/i18n/zh/_.nt'), 'ok: 确定\n')
+      write(join(tmp, 'ui/Btn/i18n/zh/README.md'), '# 按钮\n')
+
+      const first = await tranCmd({
+        cwd: tmp,
+        dir_li: ['ui'],
+        from_lang: 'zh',
+        to_li: ['en'],
+        api: mock.api
+      })
+      expect(mock.count()).toBe(2)
+      expect(first.tran).toBe(2)
+      expect(readFileSync(join(tmp, 'ui/Btn/i18n/en/_.nt'), 'utf8')).toBe(
+        'ok: OK\n'
+      )
+      expect(readFileSync(join(tmp, 'ui/Btn/i18n/en/README.md'), 'utf8')).toBe(
+        '# Button\n'
+      )
+
+      const db_path = join(tmp, 'ui/Btn/i18n/.i18n/zh.db')
+      expect(existsSync(db_path)).toBe(true)
+
+      const before_second = mock.count(),
+        second = await tranCmd({
+          cwd: tmp,
+          dir_li: ['ui'],
+          from_lang: 'zh',
+          to_li: ['en'],
+          api: mock.api
+        })
+      expect(mock.count()).toBe(before_second)
+      expect(second.tran).toBe(0)
+      expect(second.hit).toBeGreaterThanOrEqual(2)
+
+      const purged = await tranCmd({
+        cwd: tmp,
+        dir_li: ['ui'],
+        from_lang: 'zh',
+        clear: true
+      })
+      expect(purged.cleared).toBeGreaterThanOrEqual(1)
+      expect(readFileSync(db_path, 'utf8')).toBe('')
+    } finally {
+      mock.server.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('tranCmd rejects nested _.nt before calling API', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-tran-bad-')),
+      mock = mockServerStart()
+    let thrown = null
+    try {
+      write(join(tmp, 'ui/Bad/i18n/zh/_.nt'), 'nested:\n  a: 测试\n')
+      await tranCmd({
+        cwd: tmp,
+        dir_li: ['ui'],
+        from_lang: 'zh',
+        to_li: ['en'],
+        api: mock.api
+      })
+    } catch (err) {
+      thrown = err
+    } finally {
+      mock.server.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
+    expect(Array.isArray(thrown)).toBe(true)
+    expect(thrown[0]).toBe(ERR_NT_NESTED)
+    expect(mock.count()).toBe(0)
+  })
+
+  test('i18nCmd with tran: true translates and builds both zh and en packs', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-i18n-tran-')),
+      mock = mockServerStart()
+    try {
+      write(join(tmp, 'ui/Btn/i18n/zh/_.nt'), 'ok: 确定\n')
+      const res = await i18nCmd({
+        cwd: tmp,
+        dir_li: ['ui'],
+        from_lang: 'zh',
+        to_li: ['en'],
+        target: 'web',
+        mode: 'prod',
+        suffix: '.js',
+        out: join(tmp, 'out'),
+        tran: true,
+        api: mock.api
+      })
+      expect(Object.keys(res.web.lang_map).sort()).toEqual(['en', 'zh'])
+      const en_code = await read(join(tmp, 'out/web', res.web.lang_map.en))
+      expect(en_code).toContain('OK')
+    } finally {
+      mock.server.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+})

@@ -5,6 +5,7 @@ import write from '@3-/write'
 import { createRsbuild } from '@rsbuild/core'
 import { compileNt } from '@webc.site/compile/nt.js'
 import s3Upload from '../s3.js'
+import tranCmd from './tran.js'
 import { rsbuildConf } from '@webc.site/rsbuild'
 import {
   DEFAULT_SITE,
@@ -158,13 +159,17 @@ export default async ({
   out = DEFAULT_SITE_OUT,
   suffix = DEFAULT_SUFFIX,
   s3 = false,
+  tran = false,
   preview = false,
   port = 4173,
   host = '127.0.0.1'
 } = {}) => {
   const base_dir = resolve(cwd),
-    out_dir = resolve(base_dir, out),
-    { ui_root, site_entry, cache_dir, catalog_file, html_file, lang_li } =
+    out_dir = resolve(base_dir, out)
+  if (tran) {
+    await tranCmd({ cwd: base_dir, dir_li: [ui_dir, site_dir], from_lang })
+  }
+  const { ui_root, site_entry, cache_dir, catalog_file, html_file, lang_li } =
       sitePrep(base_dir, ui_dir, site_dir, from_lang),
     i18n_res = await compileNt({
       dir_li: [ui_dir, site_dir],

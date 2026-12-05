@@ -22,7 +22,7 @@ const langListOf = (comp_dir, from_lang) => {
     '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
     title +
     '</title></head><body></body></html>\n',
-  lynxDevCode = (entry_src, lang_li, from_lang, port) =>
+  lynxDevCode = (entry_src, lang_li, from_lang) =>
     "import { langConf, i18nApply } from '@webc.site/i18n'\n" +
     "import { pageInit, renderFlagSet } from '@webc.site/lynx/page.js'\n" +
     "import { btsI18nBind, mtsI18nBind } from '@webc.site/lynx/bridge.js'\n" +
@@ -119,7 +119,7 @@ export default async ({
   if (!use_lynx) return { web: web_srv, url: web_url }
 
   const lynx_wrap = join(cache_dir, 'entry-lynx.js')
-  write(lynx_wrap, lynxDevCode(entry_file, lang_li, from_lang, port + 1))
+  write(lynx_wrap, lynxDevCode(entry_file, lang_li, from_lang))
 
   const lynx_conf = await rsbuildConf({
     cwd: base_dir,

@@ -74,6 +74,7 @@ export default async ({
   suffix = DEFAULT_SUFFIX,
   out = DEFAULT_OUT,
   s3 = false,
+  tran = false,
   lang_base = '/',
   desktop = false
 }) => {
@@ -88,7 +89,8 @@ export default async ({
       mode: 'prod',
       suffix,
       out: i18n_out,
-      s3
+      s3,
+      tran
     }),
     target_li = eff_target === 'all' ? ['web', 'lynx'] : [eff_target],
     primary = i18n_summary.web ?? i18n_summary.lynx,

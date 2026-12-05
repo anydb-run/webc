@@ -1,4 +1,4 @@
-import { existsSync, statSync, watch } from 'node:fs'
+import { existsSync, realpathSync, statSync, watch } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { compileNt } from '@webc.site/compile/nt.js'
 import { i18nTransform } from '@webc.site/compile/transform.js'
@@ -10,12 +10,21 @@ const DEV_I18N_PREFIX = '/_i18n/',
   DEFAULT_FROM = 'zh',
   WS_PKG_ROOT = resolve(import.meta.dirname, '..', '..'),
   posNorm = (path_str) => path_str.replaceAll('\\', '/') || '.',
+  // Canonicalize symlinked paths so resourcePath and cwd align (e.g. /var -> /private/var)
+  realDir = (path_str) => {
+    const abs = resolve(path_str)
+    try {
+      return realpathSync(abs)
+    } catch {
+      return abs
+    }
+  },
   isDir = (path_str) =>
     existsSync(path_str) && statSync(path_str).isDirectory(),
   // Walk upward from a JS file to locate the nearest component root containing i18n/<from_lang>/_.nt
   compDirFind = (file_path, cwd, from_lang) => {
-    let cur = dirname(file_path)
-    const root = resolve(cwd)
+    let cur = realDir(dirname(file_path))
+    const root = realDir(cwd)
     for (;;) {
       if (existsSync(join(cur, 'i18n', from_lang, '_.nt'))) return cur
       if (cur === root || cur === dirname(cur)) return ''
@@ -74,7 +83,8 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
     is_prod = false,
     manifest = {}
   } = {}) => {
-    const sse_set = new Set(),
+    const root_dir = realDir(cwd),
+      sse_set = new Set(),
       watch_map = new Map(),
       timer_map = new Map(),
       broadcastDrop = (comp_key) => {
@@ -119,10 +129,10 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
             if (resourcePath.includes('/node_modules/')) return code
             if (!code.includes('$i18n')) return code
 
-            const comp_dir = compDirFind(resourcePath, cwd, from_lang)
+            const comp_dir = compDirFind(resourcePath, root_dir, from_lang)
             if (!comp_dir) return code
 
-            const comp_key = posNorm(relative(cwd, comp_dir))
+            const comp_key = posNorm(relative(root_dir, comp_dir))
             if (is_prod && manifest[comp_key]) {
               const { id, keys } = manifest[comp_key],
                 res = i18nTransform(
@@ -140,7 +150,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
               { keys } = await devLangLoad(
                 comp_dir,
                 comp_key,
-                cwd,
+                root_dir,
                 from_lang,
                 target
               ),
@@ -183,7 +193,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
             }
             const comp_key = body.slice(0, slash),
               lang = body.slice(slash + 1),
-              comp_dir = resolve(cwd, comp_key),
+              comp_dir = resolve(root_dir, comp_key),
               i18n_dir = join(comp_dir, 'i18n'),
               target = query.includes('target=lynx') ? 'lynx' : 'web'
 
@@ -196,7 +206,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
             const { asset_li } = await devLangLoad(
                 comp_dir,
                 comp_key,
-                cwd,
+                root_dir,
                 from_lang,
                 target
               ),

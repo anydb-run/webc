@@ -2,6 +2,7 @@ import { join, resolve } from 'node:path'
 import write from '@3-/write'
 import { compileNt } from '@webc.site/compile/nt.js'
 import s3Upload from '../s3.js'
+import tranCmd from './tran.js'
 import {
   DEFAULT_FROM,
   DEFAULT_OUT,
@@ -24,8 +25,14 @@ export default async ({
   suffix = DEFAULT_SUFFIX,
   out = join(DEFAULT_OUT, 'i18n'),
   s3 = false,
+  tran = false,
+  api,
+  to_li = [],
   include_demo = false
 }) => {
+  if (tran) {
+    await tranCmd({ cwd, dir_li, from_lang, to_li, api })
+  }
   const target_li = targetListOf(target),
     out_root = resolve(cwd, out),
     summary = {}

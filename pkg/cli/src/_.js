@@ -68,6 +68,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('out', { type: 'string', default: 'dist/site' })
           .option('suffix', { type: 'string', default: DEFAULT_SUFFIX })
           .option('s3', { type: 'boolean', default: false })
+          .option('tran', { type: 'boolean', default: false })
           .option('preview', { type: 'boolean', default: false })
           .option('port', { type: 'number', default: 4173 })
           .option('host', { type: 'string', default: '127.0.0.1' }),
@@ -79,6 +80,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           out: args.out,
           suffix: args.suffix,
           s3: args.s3,
+          tran: args.tran,
           preview: args.preview,
           port: args.port,
           host: args.host
@@ -117,6 +119,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('suffix', { type: 'string', default: DEFAULT_SUFFIX })
           .option('out', { type: 'string', default: DEFAULT_OUT + '/i18n' })
           .option('s3', { type: 'boolean', default: false })
+          .option('tran', { type: 'boolean', default: false })
           .option('include-demo', { type: 'boolean', default: false }),
       async (args) => {
         const res = await i18nCmd({
@@ -127,6 +130,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           suffix: args.suffix,
           out: args.out,
           s3: args.s3,
+          tran: args.tran,
           include_demo: args.includeDemo
         })
         console.log(JSON.stringify(res, null, 2))
@@ -134,10 +138,31 @@ const cli = async (argv = hideBin(process.argv)) =>
     )
     .command(
       'tran',
-      'Translate .nt and markdown docs via i18n-site',
-      () => {},
-      () => {
-        tranCmd(process.cwd(), argv.slice(1))
+      'Translate .nt and markdown docs via @i18n.site/sdk',
+      (y) =>
+        y
+          .option('dir', { type: 'array', default: [] })
+          .option('conf', { alias: 'c', type: 'string', default: '' })
+          .option('from', { type: 'string', default: DEFAULT_FROM })
+          .option('to', { alias: 't', type: 'array', default: [] })
+          .option('api-conf', { type: 'string', default: '' })
+          .option('jobs', { alias: 'j', type: 'number' })
+          .option('theirs', { type: 'boolean', default: false })
+          .option('purge', { type: 'boolean', default: false })
+          .option('check', { type: 'boolean', default: true }),
+      async (args) => {
+        const res = await tranCmd({
+          dir_li: args.dir.map(String),
+          conf: args.conf,
+          from_lang: args.from,
+          to_li: args.to,
+          api_conf: args.apiConf,
+          jobs: args.jobs,
+          theirs: args.theirs,
+          clear: args.purge,
+          check: args.check
+        })
+        console.log(JSON.stringify(res))
       }
     )
     .command(
@@ -152,6 +177,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('suffix', { type: 'string', default: DEFAULT_SUFFIX })
           .option('out', { type: 'string', default: DEFAULT_OUT })
           .option('s3', { type: 'boolean', default: false })
+          .option('tran', { type: 'boolean', default: false })
           .option('desktop', { type: 'boolean', default: false }),
       async (args) => {
         const res = await buildCmd({
@@ -162,6 +188,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           suffix: args.suffix,
           out: args.out,
           s3: args.s3,
+          tran: args.tran,
           desktop: args.desktop
         })
         console.log(res.out_dir)
