@@ -8,26 +8,13 @@ const URL_RE = /url\(\s*['"]?([^'")]+?)['"]?\s*\)/g,
   SVG_RE = /url\(\s*['"]?([^'")]+?\.svg)(#[^'")]*)?['"]?\s*\)/g,
   ESC_CHAR_LI = [...`%#<>,'`],
   HASH_LEN = 12,
-  buildOne = async (code, loader, entry_path, plugins = []) => {
+  buildOne = async (code, entry_path, plugins = []) => {
     const res = await Bun.build({
       entrypoints: [entry_path],
+      files: { [entry_path]: code },
       format: 'esm',
       minify: true,
-      plugins: [
-        ...plugins,
-        {
-          name: 'webc:mem',
-          setup(build) {
-            build.onResolve({ filter: /.*/ }, ({ path }) =>
-              path === entry_path ? { path, namespace: 'webc-mem' } : null
-            )
-            build.onLoad({ filter: /.*/, namespace: 'webc-mem' }, () => ({
-              contents: code,
-              loader
-            }))
-          }
-        }
-      ]
+      plugins
     })
     if (!res.success || res.outputs.length === 0) {
       throw [ERR_CLI, res.logs?.[0]?.message || 'minify failed: ' + entry_path]
@@ -82,12 +69,10 @@ export const sha12 = (input) =>
   },
   // Minify standalone CSS while keeping whitespace before cursor hotspot numbers
   cssMinify = async (css) =>
-    (await buildOne(css, 'css', '/virtual/_.css'))
-      .replace(/\)(?=\d)/g, ') ')
-      .trim(),
+    (await buildOne(css, '/virtual/_.css')).replace(/\)(?=\d)/g, ') ').trim(),
   // Minify ESM JS while keeping relative imports external
   jsMinify = (code, entry_path = '/virtual/_.js') =>
-    buildOne(code, 'js', entry_path, [
+    buildOne(code, entry_path, [
       {
         name: 'webc:ext-rel',
         setup(build) {

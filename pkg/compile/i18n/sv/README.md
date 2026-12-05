@@ -1,0 +1,136 @@
+# @webc.site/compile
+
+Ett verktygsbibliotek för kompilering i frontend-utveckling baserat på [oxc-parser](https://www.npmjs.com/package/oxc-parser) och [magic-string](https://www.npmjs.com/package/magic-string).
+
+Utför tre centrala kompileringstjänster: skriv om `$i18n`-anrop i komponenter, validera och paketera `.nt`-översättningstermer till kompakta språkpaket samt skanna källkoden efter relativa beroenden och beroenden från tredjepartspaket.
+
+## Användning
+
+Exemplet kommer från [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/compile/examples/basic.js):
+
+```js
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { i18nTransform } from '@webc.site/compile'
+import { importScan } from '@webc.site/compile/deps.js'
+import { checkNt, compileNt } from '@webc.site/compile/nt.js'
+
+const SRC =
+  "import { $i18n } from '@webc.site/i18n'\n" +
+  "import { $txt } from '@webc.site/web'\n" +
+  "import helper from './helper.js'\n\n" +
+  'export default (el, name) =>\n' +
+  '  $i18n((hello) => {\n' +
+  '    $txt(el, hello(name) + helper())\n' +
+  '  })\n'
+
+// Konverterar `$i18n`-callbackfunktioner till indexbaserad åtkomst i produktionsläge och genererar en source map
+const transformed = i18nTransform(
+  SRC,
+  'ui/Demo/_.js',
+  'ui/Demo',
+  { hello: 0 },
+  true,
+  0
+)
+console.log('transformed:', transformed.changed)
+
+// Extraherar relativa modulsökvägar och tredjeparts npm-paketnamn ur källkoden
+const scanned = importScan(SRC, 'ui/Demo/_.js')
+console.log('deps:', scanned)
+
+// Validerar och bygger språkpaket för Web ESM respektive Lynx JSON
+const work_dir = mkdtempSync(join(tmpdir(), 'webc-compile-ex-'))
+try {
+  mkdirSync(join(work_dir, 'ui/Demo/i18n/zh'), { recursive: true })
+  mkdirSync(join(work_dir, 'ui/Demo/i18n/en'), { recursive: true })
+  writeFileSync(
+    join(work_dir, 'ui/Demo/i18n/zh/_.nt'),
+    'hello: Hej, $[name]\n'
+  )
+  writeFileSync(
+    join(work_dir, 'ui/Demo/i18n/en/_.nt'),
+    'hello: Hello, $[name]\n'
+  )
+
+  await checkNt({ dir_li: ['ui'], cwd: work_dir, from_lang: 'zh' })
+  const web_res = await compileNt({
+      dir_li: ['ui'],
+      cwd: work_dir,
+      from_lang: 'zh',
+      target: 'web'
+    }),
+    lynx_res = await compileNt({
+      dir_li: ['ui'],
+      cwd: work_dir,
+      from_lang: 'zh',
+      target: 'lynx'
+    })
+
+  console.log(
+    'web assets:',
+    web_res.asset_li.map((a) => a.filename)
+  )
+  console.log(
+    'lynx assets:',
+    lynx_res.asset_li.map((a) => a.filename)
+  )
+} finally {
+  rmSync(work_dir, { recursive: true, force: true })
+}
+```
+
+## Gränssnitt
+
+### i18nTransform
+
+Exporteras från standardingången `@webc.site/compile` med signaturen `i18nTransform(code, file_path, comp_key, key_map, is_prod = false, comp_id = 0)`:
+
+- Erstätter `$i18n`-importer och -anrop från `@webc.site/i18n` med `i18nReg` (produktionsläge) eller `i18nDev` (utvecklingsläge)
+- Validerar att callbacken måste vara en pilfunktion och att alla formella parametrar är rena identifierare. Skriver om parametrreferenser säkert inom scope-kedjan utan att skugga dem (stödjer förkortad objekt-syntax som `{ hello }` -> `{ hello: _l[0] }`)
+- Returnerar `{ code, map, changed }`; om inga `$i18n`-anrop förekommer returneras `changed: false` oförändrat
+
+### Omvandling och paketering av fristående komponenter
+
+Exporteras också från standardingången `@webc.site/compile`:
+
+- `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`: Skriver om `$i18n(...)` till ett fristående ESM-runtime-anrop `i18nComp(import.meta.url, ...)`
+- `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`: Ändrar `cssLoad`- och `../`-relativa importer i resultatet från första steget till en struktur baserad på publiceringsroten. Injicerar komprimerad CSS och omdirigerar dubbletter av `./svg/<hash>.js`-referenser samt `./i18n/<comp>/`
+
+### Verktyg för filstigar
+
+Importeras från `@webc.site/compile/fs.js`:
+
+- `posNorm(path_str)`: Konverterar enhetligt till en POSIX-sökväg med snedstreck
+- `realDir(path_str)`: Normaliserar och löser upp den faktiska katalogstigen för symboliska länkar
+- `isDir(path_str)`: Avgör om en sökväg existerar och är en katalog
+
+### compileNt
+
+Importeras från `@webc.site/compile/nt.js` för att skanna efter `i18n/<språk>/_.nt`-termer i en angiven katalog och kompilera dem till språkpaket med [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) och [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt):
+
+- Accepterar konfigurationen `{ dir_li, cwd, from_lang = 'zh', target = 'web', mode = 'prod', suffix = '.js', include_demo = false }`
+- Stödjer `target: 'web'` (genererar en ESM-array med standardexport och pilfunktionsmoduler, med minimal inbyggd HTML-escapning vid behov) och `target: 'lynx'` (genererar en array med kompakta JSON-fragment)
+- I utvecklingsläge genereras ett paket per komponent enligt `<comp_key>/<lang>.js`; i produktionsläge samlas alla komponenter per språk och filnamn baseras på de första 12 tecknen i en SHA-256-hash kodad med base64url. Saknade termer fylls automatiskt med källspråket och loggas i `diag_li`
+- Returnerar `{ manifest, asset_li, diag_li }`
+
+### checkNt
+
+Importeras från `@webc.site/compile/nt.js` för att utföra en förhandskontroll av statisk struktur och syntax:
+
+- Accepterar konfigurationen `{ dir_li = ['ui'], cwd, from_lang = '', include_demo = true }`
+- Tvingar fram att högst en `_.nt`-fil får finnas i varje språkkatalog, att nyckelnamn följer identifierarkonventioner och att värden endast får vara strängar eller strängarrayer. Validerar även giltigheten hos [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)-variabelplatser
+
+### importScan
+
+Importeras från `@webc.site/compile/deps.js`. `importScan(code, file_path = 'input.js')` analyserar statiska `import`-satser och dynamiska `import()`-anrop skrivna som literaler:
+
+- Returnerar `{ rel_li, pkg_li }` med automatisk deduplicering och filtrering av de inbyggda protokollen `node:` och `bun:`. Används av `webc add` för att rekursivt analysera komponentberoenden och samla in paketnamn
+
+### Felkoder och konstanter
+
+Importeras från `@webc.site/compile/const.js`:
+
+- Numeriska felkoder: `ERR_NT_NESTED` (1), `ERR_NT_KEY` (2), `ERR_NT_VAR` (3), `ERR_MACRO_ARG` (4), `ERR_KEY_MISSING` (5), `ERR_NT_MULTI` (6), `ERR_NT_EMPTY` (7)
+- Konstanter för läge och mål: `MODE_DEV`, `MODE_PROD`, `TARGET_WEB`, `TARGET_LYNX`, `IDENT_RE`

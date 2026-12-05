@@ -1,6 +1,6 @@
-# Lightweight cross-platform virtual overlay scrollbar
+# Lightweight dual-end virtual overlay scrollbar container
 
-Hides native scrollbars and renders hover/drag overlay thumbs on Web and Lynx `scroll-view`.
+Hide native scrollbars and draw floating draggable sliders on both vertical and horizontal axes, compatible with Web and Lynx `scroll-view`.
 
 ## Usage Example
 
@@ -13,9 +13,9 @@ $add(inner, $div('Content'))
 sync()
 ```
 
-## Parameters & Return
+## Parameters and Return Values
 
-- `dom`: Bounded scroll host container
-- `axis`: Scroll axis `'v'` (vertical) or `'h'` (horizontal)
-- `cls`: Optional extra root class name
-- Returns `[inner, unmount, sync]`: Content container, cleanup closure, and layout sync helper
+- `dom`: Outer host node with fixed height or width
+- `axis`: Scroll direction, `'v'` (vertical) or `'h'` (horizontal)
+- `cls`: Additional style class name
+- Returns `[inner, unmount, sync]`: content container, teardown function, and size recalculation function

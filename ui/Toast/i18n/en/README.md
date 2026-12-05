@@ -1,18 +1,18 @@
-# Stacked toast notification bar with info and error variants
+# Stacked Lightweight Toast Notifications (Normal & Error States)
 
-Displays stacked auto-dismissing or manually closable notifications on Web and Lynx.
+Displays dismissible or auto-expiring toast messages stacked in the top-right corner of the screen. Compatible with Web and Lynx.
 
 ## Usage Example
 
 ```js
 import { toast, toastErr } from './Toast/_.js'
 
-toast('Saved changes', 3)
-toastErr('Request failed')
+toast('Changes saved', 3)
+toastErr('Network request failed')
 ```
 
-## Exports
+## Parameters & Exports
 
-- `toast(msg_or_render, timeout_s = 5, dom, cls)`: Shows toast and returns `close()`, pass `0` to disable auto-dismiss
-- `toastErr(msg_or_render, timeout_s = 5, dom)`: Shows error variant toast
-- Default export aliases `toast`
+- `toast(msg_or_render, timeout_s = 5, dom, cls)`: shows a toast and returns a `close()` function; when `timeout_s = 0`, it does not auto-dismiss
+- `toastErr(msg_or_render, timeout_s = 5, dom)`: shows a toast with red error styling
+- Default export is the same as `toast`

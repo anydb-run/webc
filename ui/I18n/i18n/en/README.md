@@ -1,6 +1,6 @@
-# Language switcher button and virtual-scrolled selector modal
+# Multilingual Switch Button and Virtual Scroll Selection Pop-up
 
-Combines `@i18n.site/lang` with `Box` and `Scroll` for live no-reload language switching.
+Integrate the `@i18n.site/lang` language list with `Box` and `Scroll` to provide a language-switching experience without page refresh.
 
 ## Usage Example
 
@@ -13,7 +13,7 @@ const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
 })
 ```
 
-## API
+## API Description
 
-- Default export `I18n(dom, code_li, pop_dom, onPick)`: Mounts trigger button and returns `unmount()`
-- Named export `i18nOpen(pop_dom, code_li, onPick, onClose)`: Opens selector modal programmatically
+- Default export `I18n(dom, code_li, pop_dom, onPick)`: Mounts the language icon button and returns `unmount()`.
+- Named export `i18nOpen(pop_dom, code_li, onPick, onClose)`: Directly opens the language selection window.

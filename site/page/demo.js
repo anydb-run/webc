@@ -1,4 +1,10 @@
-import { COMP_LI, DEMO_MAP, FROM_LANG } from '@webc.site/catalog'
+import {
+  COMP_LI,
+  DEMO_MAP,
+  FROM_LANG,
+  PKG_NAME,
+  PKG_VER
+} from '@webc.site/catalog'
 import {
   $a,
   $add,
@@ -17,11 +23,21 @@ import { mdRender, mdSplit } from '../lib/md.js'
 import { sandboxMount } from '../lib/sandbox.js'
 
 const PM_MAP = {
-    bun: 'bun x @webc.site/cli add ',
-    npx: 'npx @webc.site/cli add ',
-    deno: 'deno run -A npm:@webc.site/cli add '
+    url: (name) =>
+      'import ' +
+      name +
+      " from 'https://cdn.jsdmirror.com/npm/" +
+      PKG_NAME +
+      '@' +
+      PKG_VER +
+      '/' +
+      name +
+      ".js'",
+    bun: (name) => 'bun x @webc.site/cli add ' + name,
+    npx: (name) => 'npx @webc.site/cli add ' + name,
+    deno: (name) => 'deno run -A npm:@webc.site/cli add ' + name
   },
-  PM_LI = ['bun', 'npx', 'deno'],
+  PM_LI = ['url', 'bun', 'npx', 'deno'],
   docFetch = async (name, lang) => {
     const base = '/doc/' + encodeURIComponent(name) + '/'
     let res = await fetch(base + encodeURIComponent(lang) + '.md')
@@ -86,7 +102,7 @@ export default (host, name, _go, onReady) => {
       : ''
   let cur_pm = saved_pm && PM_MAP[saved_pm] ? saved_pm : PM_LI[0]
 
-  const curCmd = () => PM_MAP[cur_pm] + name,
+  const curCmd = () => PM_MAP[cur_pm](name),
     un_li = []
 
   const [, un_tab] = Tab(

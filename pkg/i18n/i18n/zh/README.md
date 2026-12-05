@@ -2,7 +2,7 @@
 
 跨 Web 与 [Lynx](https://lynxjs.org/) 的轻量多语言运行时状态管理与按需加载器。
 
-采用组件级词条切片与实时订阅模式，支持页面内无缝切换语言及多标签页通过 `BroadcastChannel` 同步。
+通过 `globalThis[Symbol.for('webc:i18n')]` 共享实时状态总线，确保多个在线导入组件或混合加载实例在当前标签页实时同步语言切换，并可通过 `BroadcastChannel` 同步至同源其他标签页。
 
 ## 使用
 
@@ -79,14 +79,15 @@ i18nReset()
 
 ### 编译产物运行时接口
 
-下列函数由编译插件或热更新桥接脚本自动生成调用：
+下列函数由编译插件或独立组件打包器自动生成调用：
 
-- `i18nReg(comp_id, apply)`：生产模式绑定组件 ID，拉取整包后以 `bundle_li[comp_id]` 调用 `apply`，带请求序号防并发乱序覆盖
+- `i18nComp(meta_url, from_lang, lang_li, base_rel, apply)`：面向独立导出与在线 URL 组件的自包含按需加载绑定；未显式调用 `langConf` 时依次从 `localStorage.L`、`navigator.language` 与 `from_lang` 匹配初始语言，按 `new URL(base_rel + lang + '.js', meta_url)` 加载并缓存语言包
+- `i18nReg(comp_id, apply)`：生产整包模式绑定组件 ID，拉取整包后以 `bundle_li[comp_id]` 调用 `apply`，带请求序号防并发乱序覆盖
 - `i18nDev(comp_key, apply)`：开发模式按 `comp_key` 拉取单组件词条，并注册版本号刷新钩子
 - `i18nDevDrop(comp_key)`：开发模式下自增组件版本号、清除该组件缓存并立即重拉当前词条
-- `devUrl(comp_key, code)`：计算带 `?v=` 缓存破除参数の開発包请求 URL
+- `devUrl(comp_key, code)`：计算带 `?v=` 缓存破除参数的开发包请求 URL
 - `i18nApply(code, bundle_li)`：由 Lynx 主线程接收后台传来的数据后注入生产缓存并应用语言
-- `i18nReset()`：重置全部运行时缓存、订阅集合与配置状态，供单元测试隔离使用
+- `i18nReset()`：重置运行时缓存、关闭 `BroadcastChannel` 并清空订阅与配置状态，供单元测试隔离使用
 
 ### tplBind
 

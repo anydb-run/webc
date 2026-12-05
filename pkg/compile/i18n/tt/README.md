@@ -1,0 +1,136 @@
+# @webc.site/compile
+
+[oxc-parser](https://www.npmjs.com/package/oxc-parser) һәм [magic-string](https://www.npmjs.com/package/magic-string) нигезендә фронт-энд compile вакыты кораллар китапханәсе.
+
+Өч төп compile буынны башкара: компонент эчендәге `$i18n` чакыруларын яңадан язу, `.nt` тәрҗемә сүчләрен тикшереп тыгыз тел пакетына җыю, чыганок кодтагы чагыштырмча һәм өченче тараф пакет бәйләнешләрен сканерлау.
+
+## Куллану
+
+Демо [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/compile/examples/basic.js) файлыннан:
+
+```js
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { i18nTransform } from '@webc.site/compile'
+import { importScan } from '@webc.site/compile/deps.js'
+import { checkNt, compileNt } from '@webc.site/compile/nt.js'
+
+const SRC =
+  "import { $i18n } from '@webc.site/i18n'\n" +
+  "import { $txt } from '@webc.site/web'\n" +
+  "import helper from './helper.js'\n\n" +
+  'export default (el, name) =>\n' +
+  '  $i18n((hello) => {\n' +
+  '    $txt(el, hello(name) + helper())\n' +
+  '  })\n'
+
+// $i18n callback функциясен production режимында массив индексы буенча мөрәҗәгатькә әйләндерә һәм source map түзеп чыгара
+const transformed = i18nTransform(
+  SRC,
+  'ui/Demo/_.js',
+  'ui/Demo',
+  { hello: 0 },
+  true,
+  0
+)
+console.log('transformed:', transformed.changed)
+
+// Чыганок кодтагы чагыштырмча модуль юлларын һәм өченче тараф npm пакет исемнәрен ала
+const scanned = importScan(SRC, 'ui/Demo/_.js')
+console.log('deps:', scanned)
+
+// Тикшереп Web ESM һәм Lynx JSON тел пакетларын аерым төзи
+const work_dir = mkdtempSync(join(tmpdir(), 'webc-compile-ex-'))
+try {
+  mkdirSync(join(work_dir, 'ui/Demo/i18n/zh'), { recursive: true })
+  mkdirSync(join(work_dir, 'ui/Demo/i18n/en'), { recursive: true })
+  writeFileSync(
+    join(work_dir, 'ui/Demo/i18n/zh/_.nt'),
+    'hello: Сәлам, $[name]\n'
+  )
+  writeFileSync(
+    join(work_dir, 'ui/Demo/i18n/en/_.nt'),
+    'hello: Hello, $[name]\n'
+  )
+
+  await checkNt({ dir_li: ['ui'], cwd: work_dir, from_lang: 'zh' })
+  const web_res = await compileNt({
+      dir_li: ['ui'],
+      cwd: work_dir,
+      from_lang: 'zh',
+      target: 'web'
+    }),
+    lynx_res = await compileNt({
+      dir_li: ['ui'],
+      cwd: work_dir,
+      from_lang: 'zh',
+      target: 'lynx'
+    })
+
+  console.log(
+    'web assets:',
+    web_res.asset_li.map((a) => a.filename)
+  )
+  console.log(
+    'lynx assets:',
+    lynx_res.asset_li.map((a) => a.filename)
+  )
+} finally {
+  rmSync(work_dir, { recursive: true, force: true })
+}
+```
+
+## Интерфейс
+
+### i18nTransform
+
+`@webc.site/compile` төп керү ноктасыннан экспортлана, сигнатура `i18nTransform(code, file_path, comp_key, key_map, is_prod = false, comp_id = 0)`:
+
+- `@webc.site/i18n` дан `$i18n` импорт һәм чакыруларын `i18nReg` (production режим) яки `i18nDev` (эзләү режим) белән алмаштыра
+- callback функциясы стрелка функциясы булырга тиеш һәм барлык параметрлар чиста идентификаторлар булырга тиеш, scope чылбырында яшерелмәгән параметр мөрәҗәгатьләрен имин яңадан яза (объект кыскартылган үзенчәлек киңәйтүләренә дәсти, мәсәлән `{ hello }` -> `{ hello: _l[0] }`)
+- `{ code, map, changed }` кайтара; `$i18n` катнашмаганда `changed: false` кайтара
+
+### Мәстәүлек компонент пакетлау әйләндерү
+
+Шулай ук `@webc.site/compile` төп керү ноктасыннан экспортлана:
+
+- `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`: `$i18n(...)` ны мәстәүлек ESM runtime чакыру `i18nComp(import.meta.url, ...)` итеп яңадан яза
+- `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`: беренче адым җитештермәсендәге `cssLoad` һәм `../` чагыштырмча импортларны чыгара root директория структурасына яңадан яза, кысылган CSS һәм дупликатсыз `./svg/<hash>.js` референсларын кертеп `./i18n/<comp>/` redirect ясый
+
+### Файл юл кораллары
+
+`@webc.site/compile/fs.js` дан импортлана:
+
+- `posNorm(path_str)`: бөтен POSIX өрмәк юлларына берләштереп әйләндерә
+- `realDir(path_str)`: символлы линкләрне аңлаштырганнан соң чын директория юлын нормальләштерә
+- `isDir(path_str)`: юл барлыктамы һәм ул директорияме икәнен ачыклый
+
+### compileNt
+
+`@webc.site/compile/nt.js` дан импортлана, билгеләнгән директория астындагы `i18n/<төл>/_.nt` сүчләрен сканерлап, [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) һәм [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) аша тел пакетына compile итә:
+
+- Конфиг `{ dir_li, cwd, from_lang = 'zh', target = 'web', mode = 'prod', suffix = '.js', include_demo = false }` кабул итә
+- `target: 'web'` (default export ESM массивы һәм стрелка функция модульләре чыгара, кирәк булганда минималь HTML escape эченә кертә) һәм `target: 'lynx'` (тыгыз JSON фрагмент массивы чыгара) дәсти
+- Эзләү режимында `<comp_key>/<lang>.js` буенча бер компонент пакеты чыгара; production режимында төл буенча барлык компонентларны җыя һәм SHA-256 ның беренче 12 урынын base64url итеп файл исеме буларак куллана, юк сүчләр автоматик рәвештә чыганок тел белән тулыландырыла һәм `diag_li` га языла
+- `{ manifest, asset_li, diag_li }` кайтара
+
+### checkNt
+
+`@webc.site/compile/nt.js` дан импортлана, статик структура һәм синтаксис алдан тикшерүен башкара:
+
+- Конфиг `{ dir_li = ['ui'], cwd, from_lang = '', include_demo = true }` кабул итә
+- Әлләр тел директориясендә иң күбе бер `_.nt` файлы булырга тиеш, ачкыч исемнәре идентификатор стандартына туры килергә тиеш һәм кыйммәтләр бары тик символ яки символ массивы булырга тиеш, шулай ук [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) җәдвал урыннарының дөреслеген тикшерә
+
+### importScan
+
+`@webc.site/compile/deps.js` дан импортлана, `importScan(code, file_path = 'input.js')` статик `import` һәм литерал динамик `import()` ны анализна:
+
+- `{ rel_li, pkg_li }` кайтара, автоматик дупликатларны бетерә һәм `node:` һәм `bun:` киерелгән протоколларны фильтрацияли, `webc add` өчен компонент бәйләнешләрен рекурсив аңлау һәм пакет исемнәрен җыю өчен кулланыла
+
+### Хата кодлары һәм константалар
+
+`@webc.site/compile/const.js` дан импортлана:
+
+- Сан хата кодлары: `ERR_NT_NESTED` (1), `ERR_NT_KEY` (2), `ERR_NT_VAR` (3), `ERR_MACRO_ARG` (4), `ERR_KEY_MISSING` (5), `ERR_NT_MULTI` (6), `ERR_NT_EMPTY` (7)
+- Режим һәм максат константалары: `MODE_DEV`, `MODE_PROD`, `TARGET_WEB`, `TARGET_LYNX`, `IDENT_RE`

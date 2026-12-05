@@ -1,8 +1,8 @@
-# One-click copy button with status feedback and auto-reset
+# One-click copy button component (with success status prompt and auto-reset)
 
-Cross-platform copy trigger sharing the same functional primitives on Web and Lynx.
+A cross-platform copy control that runs on both Web and Lynx using the same set of functional primitives.
 
-## Usage Example
+## Usage example
 
 ```js
 import Copy from './Copy/_.js'
@@ -10,8 +10,8 @@ import Copy from './Copy/_.js'
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
-## Parameters
+## Parameter description
 
-- `dom`: Target container node
-- `textGet`: Getter invoked on tap `() => string`
-- Return value: `unmount()` cleanup closure removing listeners and subscriptions
+- `dom`: The target node to mount to
+- `textGet`: A function `() => string` to read the text to be copied when clicked
+- Return value: `unmount()` cleanup function, which destroys event listeners and language subscriptions

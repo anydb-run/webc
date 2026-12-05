@@ -1,6 +1,6 @@
-# Cross-platform tab switcher with optional panels and persistence
+# Tab Switching Component (with Optional Panels and Local Persistence)
 
-Functional tab bar supporting both nav-only tabs and paired panel views on Web and Lynx.
+Cross-platform tab bar component supporting pure navigation tab switching and tab views with content panels.
 
 ## Usage Example
 
@@ -20,11 +20,11 @@ const [setVal, unmount] = Tab(
 )
 ```
 
-## Parameters & Return
+## Parameters and Return Values
 
-- `dom`: Host container node
-- `item_li`: Tab definitions `[[val, label, renderPanel?], ...]` where `label` may be string or `(btn) => unmount`
-- `active_val`: Initial active value fallback
-- `onChange(val)`: Callback fired when active tab changes
-- `store_key`: Optional `localStorage` persistence key
-- Returns `[setVal, unmount]`: Imperative setter and cleanup closure
+- `dom`: Mount host node
+- `item_li`: Tab configuration array `[[val, label, renderPanel?], ...]`, where `label` supports string or function
+- `active_val`: Default selected item value
+- `onChange(val)`: Callback on selected item change
+- `store_key`: Optional `localStorage` persistence key name
+- Returns `[setVal, unmount]`: Active switch function and cleanup function

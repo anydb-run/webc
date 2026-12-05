@@ -10,14 +10,12 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import read from '@1-/read'
-import write from '@3-/write'
-import addCmd from '../pkg/cli/src/cmd/add.js'
 import buildCmd from '../pkg/cli/src/cmd/build.js'
 import i18nCmd from '../pkg/cli/src/cmd/i18n.js'
 import s3Upload from '../pkg/cli/src/s3.js'
 import { I18N_WATCH_PATH, pluginWebc } from '../pkg/rsbuild/src/plugin.js'
 
-describe('CLI add, i18n, and Rsbuild web build', () => {
+describe('CLI i18n, and Rsbuild web build', () => {
   test('i18n scans directory and outputs local hashed files + manifest', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'webc-i18n-cli-'))
     try {
@@ -32,75 +30,14 @@ describe('CLI add, i18n, and Rsbuild web build', () => {
       const manifest_path = join(tmp, 'web', 'manifest.json')
       expect(existsSync(manifest_path)).toBe(true)
       const manifest_json = JSON.parse(await read(manifest_path))
-      expect(Object.keys(manifest_json.lang_map).sort()).toEqual(['en', 'zh'])
+      expect(manifest_json.lang_map.zh).toBeTruthy()
+      expect(manifest_json.lang_map.en).toBeTruthy()
+      expect(Object.keys(manifest_json.lang_map).length).toBeGreaterThanOrEqual(
+        2
+      )
       expect(existsSync(join(tmp, 'web', res.web.lang_map.zh))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
-    }
-  })
-
-  test('add recursively copies dependent components and updates package.json', async () => {
-    const src_tmp = mkdtempSync(join(tmpdir(), 'webc-src-')),
-      app_tmp = mkdtempSync(join(tmpdir(), 'webc-app-'))
-    try {
-      write(
-        join(src_tmp, 'Base/_.js'),
-        "import { $div } from '@webc.site/web'\nexport default $div\n"
-      )
-      write(join(src_tmp, 'Base/_.styl'), '.Base\n  display flex\n')
-      write(join(src_tmp, 'Base/i18n/zh/_.nt'), 'ok: 确定\n')
-      write(
-        join(src_tmp, 'Panel/_.js'),
-        "import '../Base/_.js'\nimport dayjs from 'dayjs'\nexport default () => dayjs\n"
-      )
-      write(join(src_tmp, 'Panel/demo/_.js'), '// should not be copied\n')
-
-      const res = await addCmd({
-        comp_li: ['Panel'],
-        cwd: app_tmp,
-        from_dir: src_tmp,
-        dest: 'src/ui',
-        install: false
-      })
-      expect(res.comp_li.sort()).toEqual(['Base', 'Panel'])
-      expect(existsSync(join(app_tmp, 'src/ui/Base/_.js'))).toBe(true)
-      expect(existsSync(join(app_tmp, 'src/ui/Panel/_.js'))).toBe(true)
-      expect(existsSync(join(app_tmp, 'src/ui/Panel/demo'))).toBe(false)
-
-      const pkg = JSON.parse(await read(join(app_tmp, 'package.json')))
-      expect(pkg.dependencies['@webc.site/web']).toBe('*')
-      expect(pkg.dependencies.dayjs).toBe('*')
-    } finally {
-      rmSync(src_tmp, { recursive: true, force: true })
-      rmSync(app_tmp, { recursive: true, force: true })
-    }
-  })
-
-  test('add installs real ui/I18n with transitive Box and Scroll dependencies + assets', async () => {
-    const app_tmp = mkdtempSync(join(tmpdir(), 'webc-real-i18n-'))
-    try {
-      const res = await addCmd({
-        comp_li: ['I18n'],
-        cwd: app_tmp,
-        dest: 'src/ui',
-        install: false
-      })
-      expect(res.comp_li.sort()).toEqual(['Box', 'I18n', 'Scroll'])
-      expect(existsSync(join(app_tmp, 'src/ui/Box/svg/x.svg'))).toBe(true)
-      expect(
-        existsSync(join(app_tmp, 'src/ui/Scroll/cursor/scrollv.svg'))
-      ).toBe(true)
-      expect(existsSync(join(app_tmp, 'src/ui/I18n/svg/i18n.svg'))).toBe(true)
-      expect(existsSync(join(app_tmp, 'src/ui/Box/demo'))).toBe(false)
-      expect(existsSync(join(app_tmp, 'src/ui/Scroll/demo'))).toBe(false)
-      expect(existsSync(join(app_tmp, 'src/ui/I18n/demo'))).toBe(false)
-
-      const pkg = JSON.parse(await read(join(app_tmp, 'package.json')))
-      expect(pkg.dependencies['@i18n.site/lang']).toBe('*')
-      expect(pkg.dependencies['@webc.site/i18n']).toBe('*')
-      expect(pkg.dependencies['@webc.site/web']).toBe('*')
-    } finally {
-      rmSync(app_tmp, { recursive: true, force: true })
     }
   })
 

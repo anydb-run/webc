@@ -55,9 +55,12 @@ console.log('lan ip:', lanIpFind() || 'none')
 - 转换含 `$i18n` 的 `.js` 模块时，向上定位组件 `i18n/<from_lang>/_.nt` 并调用 `i18nTransform`
 - 开发服务器内置 `/_i18n/<comp_key>/<lang>.js` 按需编译接口与 `.nt` 文件监听 SSE 推送
 
-### stylCheck
+### stylCheck 与 stylCompile
 
-从 `@webc.site/rsbuild/stylCheck.js` 导入，检查所有以 `/_.styl` 结尾的文件是否出现 `@import` 规则，发现跨组件引用时抛出结构化错误并提示在 `_.js` 中导入。
+从 `@webc.site/rsbuild/stylCheck.js` 导入：
+
+- `stylCheck(code, file_path)`：检查所有以 `/_.styl` 结尾的文件是否出现 `@import` 规则，发现跨组件引用时抛出结构化错误并提示在 `_.js` 中导入
+- `stylCompile(code, file_path, compress = false)`：先执行 `stylCheck`，再使用 [Stylus](https://stylus-lang.com/) 编译为纯 CSS 字符串
 
 ### pluginLynxReload 与 lanIpFind
 

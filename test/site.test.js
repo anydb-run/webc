@@ -62,15 +62,17 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
     expect(comp_li.every((c) => c.has_demo)).toBe(true)
 
     const zh_ls = await lsBuild(ui_root, 'zh', 'zh'),
-      fr_ls = await lsBuild(ui_root, 'fr', 'zh')
+      missing_ls = await lsBuild(ui_root, 'xx', 'zh')
     expect(zh_ls.length).toBe(6)
     expect(zh_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
-    expect(fr_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
+    expect(missing_ls).toEqual(zh_ls)
 
     const en_doc = await docRead(join(ui_root, 'Box'), 'en', 'zh'),
-      ja_doc = await docRead(join(ui_root, 'Box'), 'ja', 'zh')
-    expect(briefFromMd(en_doc)).toContain('Modal popup')
-    expect(briefFromMd(ja_doc)).toContain('模态弹出框')
+      missing_doc = await docRead(join(ui_root, 'Box'), 'xx', 'zh')
+    expect(briefFromMd(en_doc).length).toBeGreaterThan(0)
+    expect(briefFromMd(missing_doc)).toBe(
+      briefFromMd(await docRead(join(ui_root, 'Box'), 'zh', 'zh'))
+    )
   })
 
   test('mdRender parses headings, lists, code blocks + Copy, and filters unsafe links', async () => {

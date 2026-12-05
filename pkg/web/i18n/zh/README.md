@@ -49,7 +49,7 @@ export default mount
 以下函数创建对应标签元素，并在传入非空 `cls` 时设置 `className`：
 
 - `$new(tag, cls)`：按任意标签名创建元素
-- `$div(cls)`、`\$b(cls)`、`\$span(cls)`、`\$a(cls)`、`\$img(cls)`：创建常用语义节点
+- `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`：创建常用语义节点
 - `$scroll(cls)`：创建滚动容器元素
 - `$root()`：返回 `document.body`
 
@@ -67,6 +67,13 @@ export default mount
 
 - `$on(el, evt, fn)`：绑定事件监听并返回解绑函数；为实现跨端统一，事件名 `tap` 自动映射为浏览器 `click`
 - `$esc(fn)`：在 `document.body` 监听 `keyup` 的 `Escape` 按键；若当前焦点在 `INPUT` 或 `TEXTAREA` 内先执行失焦，否则触发 `fn()`，并返回解绑函数
+
+### css 与 cssLoad
+
+从 `@webc.site/web/css.js` 导入，供独立打包与在线 URL 导入组件自动挂载去重样式：
+
+- `css(txt, root = document)`：按文本内容对 `root` 去重，优先通过 `CSSStyleSheet` 与 `adoptedStyleSheets` 注入，不支持时降级写入 `<style>` 节点
+- `cssLoad(url, doc = document)`：按规范化 URL 去重，向 `document.head` 追加 `<link rel="stylesheet">`
 
 ### clipWrite
 

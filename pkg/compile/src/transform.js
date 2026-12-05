@@ -285,4 +285,81 @@ export const i18nTransform = (
         JSON.stringify(lang_li),
         JSON.stringify(base_rel)
       ].join(', ')
-    )
+    ),
+  // Rewrite Step 1 downloadable ESM component into Step 2 CDN-ready module
+  pubCompTransform = (code, comp, min_css = '', svg_hash_li = []) => {
+    const file_path = comp + '/_.js',
+      { program, errors } = parseSync(file_path, code, {
+        sourceType: 'module'
+      })
+    if (errors.length > 0) throw [ERR_MACRO_ARG, file_path, errors[0].message]
+
+    const s = new MagicString(code)
+    let css_load_name = ''
+
+    for (const stmt of program.body) {
+      if (stmt.type !== 'ImportDeclaration') continue
+      const src = stmt.source.value
+      if (src === '../_/css.js' && min_css) {
+        s.overwrite(
+          stmt.source.start,
+          stmt.source.end,
+          JSON.stringify('./_/css.js')
+        )
+        for (const spec of stmt.specifiers) {
+          if (
+            spec.type === 'ImportSpecifier' &&
+            spec.imported.name === 'cssLoad'
+          ) {
+            css_load_name = spec.local.name
+            s.overwrite(spec.start, spec.end, 'css')
+          }
+        }
+        continue
+      }
+      if (src.startsWith('../_/')) {
+        s.overwrite(
+          stmt.source.start,
+          stmt.source.end,
+          JSON.stringify('./_/' + src.slice(5))
+        )
+        continue
+      }
+      const dep_match = src.match(/^\.\.\/([^/]+)\/_\.js$/)
+      if (dep_match) {
+        s.overwrite(
+          stmt.source.start,
+          stmt.source.end,
+          JSON.stringify('./' + dep_match[1] + '.js')
+        )
+      }
+    }
+
+    visitAst(program, null, '', (node) => {
+      if (node.type !== 'CallExpression' || node.callee.type !== 'Identifier') {
+        return
+      }
+      if (min_css && css_load_name && node.callee.name === css_load_name) {
+        s.overwrite(
+          node.start,
+          node.end,
+          'css(' + JSON.stringify(min_css) + ')'
+        )
+      } else if (
+        node.callee.name === COMP_FN &&
+        node.arguments[3]?.type === 'Literal' &&
+        node.arguments[3].value === './i18n/'
+      ) {
+        s.overwrite(
+          node.arguments[3].start,
+          node.arguments[3].end,
+          JSON.stringify('./i18n/' + comp + '/')
+        )
+      }
+    })
+
+    const prefix = svg_hash_li
+      .map((h) => 'import "./svg/' + h + '.js";\n')
+      .join('')
+    return prefix + s.toString()
+  }

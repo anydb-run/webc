@@ -1,11 +1,10 @@
 import { copyFileSync, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import GREEN from '@3-/log/GREEN.js'
+import read from '@1-/read'
 import write from '@3-/write'
 import { createRsbuild } from '@rsbuild/core'
 import { compileNt } from '@webc.site/compile/nt.js'
-import s3Upload from '../s3.js'
-import tranCmd from './tran.js'
 import { rsbuildConf } from '@webc.site/rsbuild'
 import {
   DEFAULT_SITE,
@@ -18,10 +17,16 @@ import {
 } from '@webc.site/rsbuild/site.js'
 import {
   DEFAULT_FROM,
+  DEFAULT_PKG,
   DEFAULT_SUFFIX,
   DEFAULT_UI_DIR,
   ERR_COMP_NOT_FOUND
 } from '../const.js'
+import { htmlTpl } from '../lib/tpl.js'
+import s3Upload from '../s3.js'
+import dlCmd from './dl.js'
+import pubCmd from './pub.js'
+import tranCmd from './tran.js'
 
 const DEFAULT_SITE_OUT = 'dist/site',
   MIME_MAP = {
@@ -32,14 +37,15 @@ const DEFAULT_SITE_OUT = 'dist/site',
     '.md': 'text/markdown; charset=utf-8',
     '.svg': 'image/svg+xml'
   },
-  STATIC_PREFIX_LI = ['/doc/', '/ls/', '/i18n/', '/static/'],
+  STATIC_PREFIX_LI = ['/doc/', '/ls/', '/i18n/', '/static/', '/c/'],
   isStaticReq = (pathname) =>
     STATIC_PREFIX_LI.some((prefix) => pathname.startsWith(prefix)),
-  htmlTpl = (title) =>
-    '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    title +
-    '</title></head><body></body></html>\n',
-  sitePrep = (base_dir, ui_dir, site_dir, from_lang) => {
+  pkgVerRead = async (base_dir) => {
+    const pkg_path = join(base_dir, 'package.json')
+    if (!existsSync(pkg_path)) return '0.1.0'
+    return JSON.parse(await read(pkg_path)).version || '0.1.0'
+  },
+  sitePrep = async (base_dir, ui_dir, site_dir, from_lang) => {
     const ui_root = resolve(base_dir, ui_dir),
       site_root = resolve(base_dir, site_dir),
       site_entry = join(site_root, '_.js')
@@ -48,9 +54,13 @@ const DEFAULT_SITE_OUT = 'dist/site',
     const cache_dir = resolve(base_dir, '.cache', 'webc-site'),
       catalog_file = join(cache_dir, 'catalog.js'),
       html_file = join(cache_dir, 'index.html'),
-      lang_li = siteLangScan(ui_root, site_root, from_lang)
+      lang_li = siteLangScan(ui_root, site_root, from_lang),
+      pkg_ver = await pkgVerRead(base_dir)
 
-    write(catalog_file, catalogCodeGen(ui_root, site_root, from_lang))
+    write(
+      catalog_file,
+      catalogCodeGen(ui_root, site_root, from_lang, DEFAULT_PKG, pkg_ver)
+    )
     write(html_file, htmlTpl('WebC'))
     return {
       ui_root,
@@ -59,7 +69,8 @@ const DEFAULT_SITE_OUT = 'dist/site',
       cache_dir,
       catalog_file,
       html_file,
-      lang_li
+      lang_li,
+      pkg_ver
     }
   },
   previewServe = (out_dir, host, port) =>
@@ -100,12 +111,8 @@ export const siteDev = async ({
   host = '127.0.0.1'
 } = {}) => {
   const base_dir = resolve(cwd),
-    { site_entry, cache_dir, catalog_file, html_file, lang_li } = sitePrep(
-      base_dir,
-      ui_dir,
-      site_dir,
-      from_lang
-    ),
+    { site_entry, cache_dir, catalog_file, html_file, lang_li } =
+      await sitePrep(base_dir, ui_dir, site_dir, from_lang),
     entry_wrap = join(cache_dir, 'entry-dev.js'),
     entry_code =
       "import { i18nDevDrop, langConf } from '@webc.site/i18n'\n" +
@@ -165,8 +172,15 @@ export default async ({
   if (tran) {
     await tranCmd({ cwd: base_dir, dir_li: [ui_dir, site_dir], from_lang })
   }
-  const { ui_root, site_entry, cache_dir, catalog_file, html_file, lang_li } =
-      sitePrep(base_dir, ui_dir, site_dir, from_lang),
+  const {
+      ui_root,
+      site_entry,
+      cache_dir,
+      catalog_file,
+      html_file,
+      lang_li,
+      pkg_ver
+    } = await sitePrep(base_dir, ui_dir, site_dir, from_lang),
     i18n_res = await compileNt({
       dir_li: [ui_dir, site_dir],
       cwd: base_dir,
@@ -249,6 +263,19 @@ export default async ({
       if (md) write(join(out_dir, 'doc', comp.name, lang + '.md'), md)
     }
   }
+
+  const dl_res = await dlCmd({
+    ui_dir,
+    cwd: base_dir,
+    from_lang,
+    out: join(cache_dir, 'dl')
+  })
+  await pubCmd({
+    dl_dir: dl_res.out_dir,
+    cwd: base_dir,
+    out: join(out_dir, 'c'),
+    version: pkg_ver
+  })
 
   const out_res = {
     out_dir,

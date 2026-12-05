@@ -91,6 +91,21 @@ try {
 - 校验回调必须为箭头函数且形参均为纯标识符，在作用域链内安全改写未被遮蔽的参数引用（支持对象简写属性扩展如 `{ hello }` -> `{ hello: _l[0] }`）
 - 返回 `{ code, map, changed }`；未涉及 `$i18n` 时原样返回 `changed: false`
 
+### 独立组件打包转换
+
+同从 `@webc.site/compile` 默认入口导出：
+
+- `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`：将 `$i18n(...)` 重写为独立 ESM 运行时调用 `i18nComp(import.meta.url, ...)`
+- `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`：将第一步产物中的 `cssLoad` 与 `../` 相对导入改写为发布根目录结构，注入压缩 CSS 与去重 `./svg/<hash>.js` 引用并重定向 `./i18n/<comp>/`
+
+### 文件路径工具
+
+从 `@webc.site/compile/fs.js` 导入：
+
+- `posNorm(path_str)`：统一转换为 POSIX 正斜杠路径
+- `realDir(path_str)`：规范化解析符号链接后的真实目录路径
+- `isDir(path_str)`：判断路径是否存在且为目录
+
 ### compileNt
 
 从 `@webc.site/compile/nt.js` 导入，扫描指定目录下的 `i18n/<语言>/_.nt` 词条并通过 [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) 与 [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) 编译为语言包：

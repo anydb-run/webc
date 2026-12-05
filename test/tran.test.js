@@ -6,7 +6,7 @@ import read from '@1-/read'
 import write from '@3-/write'
 import { ERR_NT_NESTED } from '../pkg/compile/src/const.js'
 import i18nCmd from '../pkg/cli/src/cmd/i18n.js'
-import tranCmd from '../pkg/cli/src/cmd/tran.js'
+import tranCmd, { progressRender } from '../pkg/cli/src/cmd/tran.js'
 
 const sseBody = (text) =>
     'data: ' +
@@ -117,6 +117,45 @@ describe('webc tran powered by @i18n.site/sdk', () => {
     expect(Array.isArray(thrown)).toBe(true)
     expect(thrown[0]).toBe(ERR_NT_NESTED)
     expect(mock.count()).toBe(0)
+  })
+
+  test('progressRender formats plan, done, fail, and warn events cleanly', () => {
+    const out_li = [],
+      onEv = progressRender(true, (s) => out_li.push(s))
+
+    onEv({ kind: 'plan', done: 0, total: 2, hit: 1, fail: 0 })
+    onEv({
+      kind: 'done',
+      done: 1,
+      total: 2,
+      hit: 1,
+      fail: 0,
+      out: 'ui/Btn/i18n/en/_.nt'
+    })
+    onEv({
+      kind: 'fail',
+      done: 2,
+      total: 2,
+      hit: 1,
+      fail: 1,
+      out: 'ui/Btn/i18n/ja/_.nt',
+      msg: 'timeout'
+    })
+    onEv({
+      kind: 'warn',
+      done: 2,
+      total: 2,
+      hit: 1,
+      fail: 1,
+      msg: 'api fallback'
+    })
+
+    expect(out_li).toEqual([
+      'plan: 2 jobs, 1 cached\n',
+      '[1/2 50%] ui/Btn/i18n/en/_.nt\n',
+      'FAIL [2/2 100%] ui/Btn/i18n/ja/_.nt: timeout\n',
+      'WARN api fallback\n'
+    ])
   })
 
   test('i18nCmd with tran: true translates and builds both zh and en packs', async () => {

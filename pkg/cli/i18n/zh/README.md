@@ -1,6 +1,6 @@
 # @webc.site/cli
 
-`webc` 命令行工具，负责组件脚手架生成、热更新调试、组件分发安装、多语言翻译编译及 Web 与 Lynx 生产打包。
+`webc` 命令行工具，负责组件脚手架生成、热更新调试、两步式独立 Web 组件构建、零 npm 组件下载安装、多语言翻译编译及 Web 与 Lynx 生产打包。
 
 各子命令同时作为模块按路径导出，可在 Node 或 Bun 脚本中以编程方式调用。
 
@@ -27,12 +27,25 @@ webc dev
 webc dev Copy --lynx --desktop
 ```
 
-安装组件并翻译构建多语言产物：
+两步构建零 npm 依赖独立组件，并下载到目标目录：
 
 ```sh
-# 复制 Copy 及其相对依赖组件到 src/ui，并补充 package.json 依赖
+# 第一步：将 ui/ 编译为可读、相对路径、零 npm 依赖的可下载组件 (dist/dl)
+webc dl
+
+# 第二步：从 dist/dl 生成面向 CDN/npm 发布的压缩与可在线 URL import 产物 (dist/pub)
+webc pub
+
+# 从默认 npm CDN 下载 Copy 及其依赖组件到 src/ui（不改 package.json）
 webc add Copy
 
+# 按需仅下载指定语言并自定义来源或输出目录
+webc add I18n --lang zh,en -o public/ui --from https://example.com/c/Copy.js
+```
+
+翻译并构建整站或双端应用：
+
+```sh
 # 校验 .nt 语法并通过 @i18n.site/sdk 执行增量翻译
 webc tran
 
@@ -42,7 +55,7 @@ webc i18n --target all
 # 编译语言包并构建 Web 与 Lynx 生产产物
 webc build --target all
 
-# 构建独立展示站静态文件，可同时启动本地预览服务
+# 构建独立展示站（同步导出 /c/ 在线组件包），可同时启动本地预览服务
 webc site --preview
 ```
 
@@ -68,9 +81,37 @@ webc site --preview
 - `--lynx`：同时启动 Lynx 编译开发服务器与 `/_webc_reload` 自动刷新通道，默认 `false`
 - `--desktop`：开启 Lynx 调试并启动 `desktop/lynxtron` 桌面调试宿主，默认 `false`
 
+### `dl`
+
+第一步构建：将组件目录编译为可读、零 npm 依赖的独立 ESM 目录（`<Comp>/_.js`、`<Comp>/_.css`、`<Comp>/i18n/<lang>.js`、共享运行时 `_/` 与 `manifest.json`）。
+
+- `--ui-dir`：组件库根目录，默认 `ui`
+- `--from`：源语言代码，默认 `zh`
+- `--out`：输出目录，默认 `dist/dl`
+- `--tran`：构建前先执行 `tran` 增量翻译，默认 `false`
+
+### `pub`
+
+第二步构建：仅读取 `dl` 输出目录，生成根目录含压缩 `<Comp>.js`（内联 CSS、去重拆分 `svg/<hash>.js`、单组件目录 `i18n/<Comp>/<lang>.js`）及 `dl/` 子目录的双层发布包。
+
+- `--dl`：第一步构建结果目录，默认 `dist/dl`
+- `--out`：发布包输出目录，默认 `dist/pub`
+- `--name`：生成的 `package.json` 包名，默认 `@webc.site/ui`
+- `--ver`：指定包版本号，省略时读取当前工作目录 `package.json` 或回退 `0.1.0`
+
+### `add <comp..>`
+
+从第一步 `dl` 产物下载零 npm 组件与传递依赖至目标目录，不修改宿主 `package.json`，并在输出目录维护 `cache.csv` 保护本地手改文件（发现本地修改时默认跳过，不覆盖）。
+
+- `<comp..>`：必填位置参数，支持组件名（`Copy`）、包限定名（`@scope/pkg@ver/Comp`）或在线 URL
+- `--from`：组件来源，支持 npm 包名、本地目录或远程 HTTP 地址，默认 `@webc.site/ui`
+- `-o, --out`：目标写入目录，默认 `src/ui`
+- `--lang`：指定下载的语言代码列表（回退源语言始终保留；省略时下载全部可用语言）
+- `--force`：存在本地手改文件时强制覆盖，默认 `false`
+
 ### `site`
 
-构建可发布的静态组件展示站，并在各语言下输出组件列表 JSON 与 Markdown 文档。
+构建可发布的静态组件展示站，在各语言下输出组件列表 JSON 与 Markdown 文档，并在 `/c/` 挂载独立发布包（含 `/c/dl/`）。
 
 - `--ui-dir`：组件库根目录，默认 `ui`
 - `--site-dir`：展示站源码目录，默认 `site`
@@ -82,15 +123,6 @@ webc site --preview
 - `--preview`：构建后启动本地 HTTP 预览服务（含 SPA 回退），默认 `false`
 - `--port`：本地预览端口，默认 `4173`
 - `--host`：本地预览主机地址，默认 `127.0.0.1`
-
-### `add <comp..>`
-
-将指定组件及其依赖的同库相对组件递归复制到目标目录，并自动写入第三方包依赖。
-
-- `<comp..>`：必填位置参数，支持一次传入多个组件名
-- `--from-dir`：组件源目录，默认读取 `@webc.site/cli` 内置组件目录（工作区内指向仓库 `ui`）
-- `--dest`：目标写入目录，默认 `src/ui`
-- `--install`：写入缺失第三方包后是否执行包安装（支持 `bun` / `pnpm` / `npm`），可用 `--no-install` 关闭，默认 `true`
 
 ### `i18n`
 
@@ -119,6 +151,8 @@ webc site --preview
 - `--theirs`：存在 Git 冲突标记时优先采用合入侧，默认 `false`
 - `--purge`：清空目标目录译文缓存并退出，不请求翻译接口，默认 `false`
 - `--check`：翻译前执行 `.nt` 结构校验，可用 `--no-check` 跳过，默认 `true`
+- `--plain`：强制按行输出翻译进度，默认在终端自动刷新进度栏，默认 `false`
+- `--quiet`：关闭实时翻译进度输出，默认 `false`
 
 ### `build`
 

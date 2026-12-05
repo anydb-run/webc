@@ -5,14 +5,19 @@ import { hideBin } from 'yargs/helpers'
 import addCmd from './cmd/add.js'
 import buildCmd from './cmd/build.js'
 import devCmd from './cmd/dev.js'
+import dlCmd from './cmd/dl.js'
 import i18nCmd from './cmd/i18n.js'
 import newCmd from './cmd/new.js'
+import pubCmd from './cmd/pub.js'
 import siteCmd from './cmd/site.js'
 import tranCmd from './cmd/tran.js'
 import {
   DEFAULT_DEST,
+  DEFAULT_DL_OUT,
   DEFAULT_FROM,
   DEFAULT_OUT,
+  DEFAULT_PKG,
+  DEFAULT_PUB_OUT,
   DEFAULT_SUFFIX,
   DEFAULT_UI_DIR
 } from './const.js'
@@ -89,20 +94,60 @@ const cli = async (argv = hideBin(process.argv)) =>
       }
     )
     .command(
+      'dl',
+      'Build downloadable zero-npm Web ESM components to dist/dl',
+      (y) =>
+        y
+          .option('ui-dir', { type: 'string', default: DEFAULT_UI_DIR })
+          .option('from', { type: 'string', default: DEFAULT_FROM })
+          .option('out', { type: 'string', default: DEFAULT_DL_OUT })
+          .option('tran', { type: 'boolean', default: false }),
+      async (args) => {
+        const res = await dlCmd({
+          ui_dir: args.uiDir,
+          from_lang: args.from,
+          out: args.out,
+          tran: args.tran
+        })
+        console.log(res.out_dir)
+      }
+    )
+    .command(
+      'pub',
+      'Build publishable URL-importable component package from dist/dl',
+      (y) =>
+        y
+          .option('dl', { type: 'string', default: DEFAULT_DL_OUT })
+          .option('out', { type: 'string', default: DEFAULT_PUB_OUT })
+          .option('name', { type: 'string', default: DEFAULT_PKG })
+          .option('ver', { type: 'string', default: '' }),
+      async (args) => {
+        const res = await pubCmd({
+          dl_dir: args.dl,
+          out: args.out,
+          name: args.name,
+          version: args.ver
+        })
+        console.log(res.out_dir)
+      }
+    )
+    .command(
       'add <comp..>',
-      'Install component source folders and dependencies',
+      'Download standalone zero-npm Web components into target directory',
       (y) =>
         y
           .positional('comp', { type: 'string', array: true })
-          .option('from-dir', { type: 'string' })
-          .option('dest', { type: 'string', default: DEFAULT_DEST })
-          .option('install', { type: 'boolean', default: true }),
+          .option('from', { type: 'string', default: DEFAULT_PKG })
+          .option('out', { alias: 'o', type: 'string', default: DEFAULT_DEST })
+          .option('lang', { type: 'array', default: [] })
+          .option('force', { type: 'boolean', default: false }),
       async (args) => {
         const res = await addCmd({
           comp_li: args.comp,
-          from_dir: args.fromDir,
-          dest: args.dest,
-          install: args.install
+          from: args.from,
+          out: args.out,
+          lang_li: args.lang,
+          force: args.force
         })
         console.log(JSON.stringify(res))
       }
@@ -149,7 +194,9 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('jobs', { alias: 'j', type: 'number' })
           .option('theirs', { type: 'boolean', default: false })
           .option('purge', { type: 'boolean', default: false })
-          .option('check', { type: 'boolean', default: true }),
+          .option('check', { type: 'boolean', default: true })
+          .option('plain', { type: 'boolean', default: false })
+          .option('quiet', { type: 'boolean', default: false }),
       async (args) => {
         const res = await tranCmd({
           dir_li: args.dir.map(String),
@@ -160,7 +207,9 @@ const cli = async (argv = hideBin(process.argv)) =>
           jobs: args.jobs,
           theirs: args.theirs,
           clear: args.purge,
-          check: args.check
+          check: args.check,
+          plain: args.plain,
+          quiet: args.quiet
         })
         console.log(JSON.stringify(res))
       }

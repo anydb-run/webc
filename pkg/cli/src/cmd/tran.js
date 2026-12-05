@@ -28,6 +28,72 @@ const NT_CONF = 'i18n.nt',
             : join(raw, '**/i18n')
       return { dir: resolved, from: from_lang, ...(to ? { to } : {}) }
     })
+  },
+  writeErr = (s) => process.stderr.write(s)
+
+// Render structured SDK progress events to stderr (TTY bar or plain line output)
+export const progressRender =
+  (plain = !process.stderr.isTTY, out = writeErr) =>
+  (ev) => {
+    const { kind, done = 0, total = 0, hit = 0, fail = 0, out: rel, msg } = ev
+    if (kind === 'scan') {
+      if (!plain && total > 0) {
+        out('\rscan ' + done + '/' + total + ' (hit ' + hit + ')\x1b[K')
+      }
+      return
+    }
+    if (kind === 'plan') {
+      if (total > 0 || hit > 0) {
+        out(
+          (plain ? '' : '\r\x1b[K') +
+            'plan: ' +
+            total +
+            ' jobs, ' +
+            hit +
+            ' cached\n'
+        )
+      }
+      return
+    }
+    if (kind === 'done' || kind === 'fail') {
+      const pct =
+          total > 0 ? Math.min(100, Math.round((done * 100) / total)) : 100,
+        head = '[' + done + '/' + total + ' ' + pct + '%] ' + (rel || '')
+      if (kind === 'fail') {
+        out(
+          (plain ? '' : '\r\x1b[K') +
+            'FAIL ' +
+            head +
+            (msg ? ': ' + msg : '') +
+            '\n'
+        )
+        return
+      }
+      if (plain) {
+        out(head + '\n')
+      } else {
+        out(
+          '\r' +
+            head +
+            ' (hit ' +
+            hit +
+            ', fail ' +
+            fail +
+            ')\x1b[K' +
+            (done >= total ? '\n' : '')
+        )
+      }
+      return
+    }
+    if (kind === 'warn' && msg) {
+      out(
+        (plain ? '' : '\r\x1b[K') +
+          'WARN ' +
+          (rel ? rel + ' ' : '') +
+          msg +
+          '\n'
+      )
+    }
   }
 
 // Translate .nt and markdown docs via in-process @i18n.site/sdk
@@ -42,7 +108,10 @@ export default async ({
   jobs,
   theirs = false,
   clear = false,
-  check = true
+  check = true,
+  plain = false,
+  quiet = false,
+  on_progress
 } = {}) => {
   const base_dir = resolve(cwd),
     norm_to_li = normTo(to_li),
@@ -65,12 +134,16 @@ export default async ({
       include_demo: true
     })
   }
+  const cb =
+    on_progress ??
+    (quiet ? undefined : progressRender(plain || !process.stderr.isTTY))
   return tranDir({
     ...scope,
     ...(api ? { api } : {}),
     ...(api_conf ? { apiConf: api_conf } : {}),
     ...(jobs ? { concurrency: jobs } : {}),
     ...(to ? { to } : {}),
-    ...(theirs ? { theirs: true } : {})
+    ...(theirs ? { theirs: true } : {}),
+    ...(cb ? { onProgress: cb } : {})
   })
 }

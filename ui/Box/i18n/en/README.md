@@ -1,6 +1,6 @@
-# Modal popup supporting backdrop, close button, and Esc dismissal
+# Modal Dialog (supports overlay, close button, and closing via Esc)
 
-Centered frosted-glass modal overlay with customizable content and cleanup hook.
+A centered frosted-glass modal overlay that supports custom card content and a close callback.
 
 ## Usage Example
 
@@ -10,7 +10,7 @@ import { $add, $div, $txt } from '@webc.site/web'
 
 const close = Box((card, boxClose) => {
   const title = $div('Title')
-  $txt(title, 'Hello Box')
+  $txt(title, 'Tip content')
   $add(card, title)
   return () => {}
 })
@@ -18,8 +18,8 @@ const close = Box((card, boxClose) => {
 
 ## Parameters
 
-- `render(card, boxClose)`: Mounts modal body into card and returns optional cleanup
-- `dom`: Mount container, defaults to `$root()`
-- `cls`: Extra class appended to `.Box` (such as `Wide`)
-- `onClose`: Callback invoked after modal closes
-- `closable`: Enables backdrop tap, close button, and `Esc` key, defaults to `true`
+- `render(card, boxClose)`: Mounts the dialog content and may return a cleanup function
+- `dom`: Target container to mount into, defaults to `$root()`
+- `cls`: Additional class name appended to the root `.Box` node (e.g., `Wide` for a wide dialog)
+- `onClose`: Callback notified after the dialog is closed
+- `closable`: Whether to allow closing via the overlay, the top-right button, or `Esc`; defaults to `true`
