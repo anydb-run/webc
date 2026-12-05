@@ -45,9 +45,8 @@ export default (host, _go, onReady) => {
           : full_li
       $txt(count_badge, countTpl(shown_li.length))
       grid.textContent = ''
-      for (let i = 0; i < shown_li.length; ++i) {
-        const [name, desc] = shown_li[i],
-          card = $a('CompCard'),
+      shown_li.forEach(([name, desc]) => {
+        const card = $a('CompCard'),
           c_name = $span('CompName'),
           c_desc = $span('CompDesc')
         $attr(card, 'href', '/' + name)
@@ -55,7 +54,7 @@ export default (host, _go, onReady) => {
         $txt(c_desc, desc || name)
         $add(card, c_name, c_desc)
         $add(grid, card)
-      }
+      })
       onReady?.()
     },
     un_input = $on(search_ipt, 'input', () => {

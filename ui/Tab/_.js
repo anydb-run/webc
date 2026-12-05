@@ -38,12 +38,11 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       : (item_li[0]?.[0] ?? '')
 
   const applyClasses = () => {
-      for (let i = 0; i < row_li.length; ++i) {
-        const [val, btn, panel] = row_li[i],
-          on = val === current
+      row_li.forEach(([val, btn, panel]) => {
+        const on = val === current
         $cls(btn, on ? C_BTN + ' ' + C_ACTIVE : C_BTN)
         if (panel) $cls(panel, on ? C_PANEL + ' ' + C_ACTIVE : C_PANEL)
-      }
+      })
     },
     setVal = (next_val, notify = true) => {
       if (!val_set.has(next_val)) return
@@ -54,9 +53,8 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       if (notify && changed) onChange?.(next_val)
     }
 
-  for (let i = 0; i < item_li.length; ++i) {
-    const [val, label, renderPanel] = item_li[i],
-      btn = $b(C_BTN)
+  item_li.forEach(([val, label, renderPanel]) => {
+    const btn = $b(C_BTN)
     if (typeof label === 'function') {
       const un_lbl = label(btn)
       if (typeof un_lbl === 'function') un_li.push(un_lbl)
@@ -77,7 +75,7 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
 
     row_li.push([val, btn, panel])
     un_li.push($on(btn, 'tap', () => setVal(val, true)))
-  }
+  })
 
   applyClasses()
   if (store_key && current) storeWrite(store_key, current)
@@ -86,7 +84,7 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
   const unmount = () => {
     if (!mounted) return
     mounted = false
-    for (let i = 0; i < un_li.length; ++i) un_li[i]()
+    un_li.forEach((un) => un())
     $rm(dom, root)
   }
 

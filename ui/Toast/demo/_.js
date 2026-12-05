@@ -35,7 +35,7 @@ export default (dom) => {
     un_en = $on(btn_en, 'tap', () => langSet('en'))
 
   return () => {
-    for (let i = 0; i < close_li.length; ++i) close_li[i]()
+    close_li.forEach((close) => close())
     un_i18n()
     un_info()
     un_err()

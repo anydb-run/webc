@@ -39,7 +39,7 @@ export default (render, dom, cls = '', onClose, closable = true) => {
     if (closed) return
     closed = true
     child_un?.()
-    for (let i = 0; i < un_li.length; ++i) un_li[i]()
+    un_li.forEach((un) => un())
     $rm(parent, root)
     onClose?.()
   }

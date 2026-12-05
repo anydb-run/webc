@@ -163,6 +163,6 @@ export default (host, name, _go, onReady) => {
   return () => {
     active = false
     un_md?.()
-    for (let i = 0; i < un_li.length; ++i) un_li[i]()
+    un_li.forEach((un) => un())
   }
 }

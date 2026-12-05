@@ -151,6 +151,6 @@ export const mdSplit = (md_text = '') => {
     }
 
     return () => {
-      for (let i = 0; i < un_li.length; ++i) un_li[i]()
+      un_li.forEach((un) => un())
     }
   }

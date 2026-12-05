@@ -1,10 +1,6 @@
 const STATIC_PREFIX_LI = ['/doc/', '/ls/', '/_i18n/', '/i18n/', '/static/'],
-  isStaticPath = (pathname) => {
-    for (let i = 0; i < STATIC_PREFIX_LI.length; ++i) {
-      if (pathname.startsWith(STATIC_PREFIX_LI[i])) return true
-    }
-    return false
-  }
+  isStaticPath = (pathname) =>
+    STATIC_PREFIX_LI.some((prefix) => pathname.startsWith(prefix))
 
 export const pathNorm = (pathname = '/') => pathname.replace(/^\/+|\/+$/g, ''),
   // Bind History API SPA router and intercept local navigation links

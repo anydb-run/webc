@@ -54,9 +54,8 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
       const [inner, un_scroll, sync] = Scroll(root, 'v', C_LIST)
       $add(inner, grid)
 
-      for (let i = 0; i < pair_li.length; ++i) {
-        const [label, code] = pair_li[i],
-          btn = $b(C_BTN)
+      pair_li.forEach(([label, code]) => {
+        const btn = $b(C_BTN)
         $txt(btn, label)
         $add(grid, btn)
         btn_li.push([btn, code])
@@ -67,17 +66,16 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
             boxClose()
           })
         )
-      }
+      })
 
       const syncActive = (cur) => {
           const norm = byCode(cur) ?? cur
-          for (let i = 0; i < btn_li.length; ++i) {
-            const [btn, code] = btn_li[i]
+          btn_li.forEach(([btn, code]) => {
             $cls(
               btn,
               code === cur || code === norm ? C_BTN + ' ' + C_MAIN : C_BTN
             )
-          }
+          })
         },
         un_sub = onLang(syncActive),
         un_i18n = $i18n((choose) => $txt(title, choose))
@@ -88,7 +86,7 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
         un_i18n()
         un_sub()
         un_scroll()
-        for (let i = 0; i < un_click_li.length; ++i) un_click_li[i]()
+        un_click_li.forEach((un) => un())
       }
     },
     pop_dom,
