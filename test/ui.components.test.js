@@ -1,0 +1,572 @@
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test
+} from 'bun:test'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import read from '@1-/read'
+import write from '@3-/write'
+import { CODE } from '@i18n.site/lang/CODE.js'
+import { compileNt } from '../pkg/compile/src/nt.js'
+import { i18nTransform } from '../pkg/compile/src/transform.js'
+import { i18nReset, langConf, langSet } from '../pkg/i18n/src/state.js'
+import { pageInit, renderFlagSet } from '../pkg/lynx/src/page.js'
+import { $scroll } from '../pkg/lynx/src/papi.js'
+import { scrollBind as lynxScrollBind } from '../pkg/lynx/src/scroll.js'
+
+const ROOT_DIR = resolve(import.meta.dirname, '..'),
+  PKG_WEB = join(ROOT_DIR, 'pkg', 'web', 'src', 'dom.js'),
+  PKG_WEB_SCROLL = join(ROOT_DIR, 'pkg', 'web', 'src', 'scroll.js'),
+  PKG_I18N = join(ROOT_DIR, 'pkg', 'i18n', 'src', 'state.js'),
+  tick = () => new Promise((r) => setTimeout(r, 0)),
+  makeDomShim = () => {
+    const makeClassList = (el) => {
+        const words = () => (el.className || '').split(/\s+/).filter(Boolean)
+        return {
+          add: (...cls_li) => {
+            const set = new Set(words())
+            for (const c of cls_li) set.add(c)
+            el.className = [...set].join(' ')
+          },
+          remove: (...cls_li) => {
+            const set = new Set(words())
+            for (const c of cls_li) set.delete(c)
+            el.className = [...set].join(' ')
+          },
+          contains: (cls) => words().includes(cls)
+        }
+      },
+      makeNode = (tag) => {
+        const listeners = new Map(),
+          el = {
+            tagName: tag.toUpperCase(),
+            className: '',
+            textContent: '',
+            style: {},
+            attrs: new Map(),
+            children: [],
+            parentNode: null,
+            clientHeight: 0,
+            scrollHeight: 0,
+            scrollTop: 0,
+            clientWidth: 0,
+            scrollWidth: 0,
+            scrollLeft: 0,
+            blurred: false,
+            rect: { top: 0, left: 0, width: 0, height: 0 },
+            append: (...child_li) => {
+              for (const child of child_li) el.appendChild(child)
+            },
+            appendChild: (child) => {
+              if (child.parentNode) child.parentNode.removeChild(child)
+              child.parentNode = el
+              el.children.push(child)
+              return child
+            },
+            insertBefore: (child, ref) => {
+              if (child.parentNode) child.parentNode.removeChild(child)
+              const idx = ref ? el.children.indexOf(ref) : -1
+              child.parentNode = el
+              if (idx === -1) el.children.push(child)
+              else el.children.splice(idx, 0, child)
+            },
+            removeChild: (child) => {
+              const idx = el.children.indexOf(child)
+              if (idx !== -1) {
+                el.children.splice(idx, 1)
+                child.parentNode = null
+              }
+            },
+            setAttribute: (k, v) => el.attrs.set(k, v),
+            removeAttribute: (k) => el.attrs.delete(k),
+            getAttribute: (k) => el.attrs.get(k),
+            addEventListener: (evt, fn) => {
+              if (!listeners.has(evt)) listeners.set(evt, new Set())
+              listeners.get(evt).add(fn)
+            },
+            removeEventListener: (evt, fn) => listeners.get(evt)?.delete(fn),
+            emit: (evt, payload = {}) => {
+              listeners.get(evt)?.forEach((fn) => fn(payload))
+            },
+            getBoundingClientRect: () => el.rect,
+            setPointerCapture: () => {},
+            blur: () => {
+              el.blurred = true
+            }
+          }
+        el.classList = makeClassList(el)
+        return el
+      },
+      body = makeNode('body')
+
+    return {
+      body,
+      createElement: (tag) => makeNode(tag),
+      makeNode
+    }
+  },
+  findByClass = (root, cls) => {
+    const out_li = [],
+      walk = (node) => {
+        if ((node.className || '').split(/\s+/).includes(cls)) out_li.push(node)
+        for (const child of node.children || []) walk(child)
+      }
+    walk(root)
+    return out_li
+  },
+  stageCompiled = (code) =>
+    code
+      .replace(/^import '\.\/_\.styl'\n?/m, '')
+      .replaceAll("'@webc.site/web/scroll.js'", JSON.stringify(PKG_WEB_SCROLL))
+      .replaceAll("'@webc.site/web'", JSON.stringify(PKG_WEB))
+      .replaceAll("'@webc.site/i18n'", JSON.stringify(PKG_I18N))
+
+let tmp_dir = '',
+  dict_by_lang = {},
+  lang_li = [],
+  Box,
+  Scroll,
+  I18n,
+  i18nOpen,
+  toast,
+  toastErr,
+  Tab
+
+beforeAll(async () => {
+  tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-ui-test-'))
+  const prod = await compileNt({
+    dir_li: ['ui'],
+    cwd: ROOT_DIR,
+    target: 'lynx',
+    mode: 'prod'
+  })
+  dict_by_lang = Object.fromEntries(
+    prod.asset_li.map((a) => [a.lang, JSON.parse(a.code)])
+  )
+  lang_li = prod.asset_li.map((a) => a.lang).sort()
+
+  for (const name of ['Box', 'Scroll', 'I18n', 'Toast', 'Tab']) {
+    const rel = join('ui', name, '_.js'),
+      meta = prod.manifest['ui/' + name]
+    let src = await read(join(ROOT_DIR, rel))
+    if (meta && src.includes('$i18n')) {
+      src = i18nTransform(src, rel, 'ui/' + name, meta.keys, true, meta.id).code
+    }
+    write(join(tmp_dir, name, '_.js'), stageCompiled(src))
+  }
+
+  Box = (await import(join(tmp_dir, 'Box', '_.js'))).default
+  Scroll = (await import(join(tmp_dir, 'Scroll', '_.js'))).default
+  const i18n_mod = await import(join(tmp_dir, 'I18n', '_.js'))
+  I18n = i18n_mod.default
+  i18nOpen = i18n_mod.i18nOpen
+  const toast_mod = await import(join(tmp_dir, 'Toast', '_.js'))
+  toast = toast_mod.toast
+  toastErr = toast_mod.toastErr
+  Tab = (await import(join(tmp_dir, 'Tab', '_.js'))).default
+})
+
+afterAll(() => {
+  if (tmp_dir) rmSync(tmp_dir, { recursive: true, force: true })
+})
+
+afterEach(() => {
+  i18nReset()
+  delete globalThis.document
+  delete globalThis.CSS
+  for (const key of [
+    '__GetElementUniqueID',
+    '__CreatePage',
+    '__CreateView',
+    '__CreateText',
+    '__CreateRawText',
+    '__CreateScrollView',
+    '__CreateElement',
+    '__SetClasses',
+    '__SetAttribute',
+    '__SetInlineStyles',
+    '__AppendElement',
+    '__RemoveElement',
+    '__AddEvent',
+    '__FlushElementTree'
+  ]) {
+    delete globalThis[key]
+  }
+})
+
+describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
+  test('ui/Box renders modal card, updates localized close label, and handles mask/X/Esc close', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    let child_cleaned = 0,
+      closed_count = 0
+    const close = Box(
+      (card) => {
+        const msg = dom.makeNode('div')
+        card.appendChild(msg)
+        return () => {
+          ++child_cleaned
+        }
+      },
+      null,
+      'Wide',
+      () => {
+        ++closed_count
+      }
+    )
+
+    await tick()
+    const box_li = findByClass(dom.body, 'Box')
+    expect(box_li.length).toBe(1)
+    expect(box_li[0].classList.contains('Wide')).toBe(true)
+
+    const x_btn = findByClass(box_li[0], 'X')[0]
+    expect(x_btn.getAttribute('title')).toBe('关闭')
+    expect(x_btn.getAttribute('aria-label')).toBe('关闭')
+
+    langSet('en')
+    await tick()
+    expect(x_btn.getAttribute('title')).toBe('Close')
+
+    const inp = dom.makeNode('input')
+    dom.body.emit('keyup', { key: 'Escape', keyCode: 27, target: inp })
+    expect(inp.blurred).toBe(true)
+    expect(closed_count).toBe(0)
+
+    dom.body.emit('keyup', { key: 'Escape', keyCode: 27, target: dom.body })
+    expect(closed_count).toBe(1)
+    expect(child_cleaned).toBe(1)
+    expect(findByClass(dom.body, 'Box').length).toBe(0)
+
+    // Idempotent second close
+    close()
+    expect(closed_count).toBe(1)
+
+    // Non-closable modal ignores mask/Esc and omits .X
+    const close_locked = Box(() => {}, dom.body, '', null, false)
+    const locked_box = findByClass(dom.body, 'Box')[0]
+    expect(findByClass(locked_box, 'X').length).toBe(0)
+    findByClass(locked_box, 'Mask')[0].emit('click')
+    expect(findByClass(dom.body, 'Box').length).toBe(1)
+    close_locked()
+    expect(findByClass(dom.body, 'Box').length).toBe(0)
+  })
+
+  test('ui/Scroll drives vertical and horizontal virtual scrollbars on Web', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+    globalThis.CSS = { supports: () => true }
+
+    const host = dom.makeNode('div'),
+      [inner, unmount, sync] = Scroll(host, 'v')
+
+    const root = findByClass(host, 'Scroll')[0],
+      view = findByClass(root, 'View')[0]
+
+    // When content fits viewport, bar stays detached
+    view.clientHeight = 200
+    inner.scrollHeight = 150
+    sync()
+    expect(findByClass(root, 'Bar').length).toBe(0)
+
+    // Overflow activates bar and sizes thumb proportionally: max(16, round(200*200/800)) = 50
+    inner.scrollHeight = 800
+    sync()
+    const bar = findByClass(root, 'Bar')[0],
+      si = findByClass(bar, 'Si')[0]
+    expect(bar.parentNode).toBe(root)
+    expect(si.style.height).toBe('50px')
+    expect(si.style.top).toBe('3px')
+
+    // Scrolling updates thumb position and reveals bar
+    view.scrollTop = 300
+    view.emit('scroll')
+    expect(bar.style.opacity).toBe('1')
+    expect(si.style.top).toBe('75px')
+
+    // Dragging thumb adjusts scrollTop and cleans drag classes on pointerup
+    si.clientHeight = 50
+    let stop_called = false
+    si.emit('pointerdown', {
+      clientY: 75,
+      pointerId: 1,
+      stopPropagation: () => {
+        stop_called = true
+      }
+    })
+    expect(stop_called).toBe(true)
+    expect(bar.classList.contains('Drag')).toBe(true)
+    expect(dom.body.classList.contains('ScrollDrag')).toBe(true)
+
+    dom.body.emit('pointermove', { clientY: 147 })
+    expect(view.scrollTop).toBe(600)
+
+    dom.body.emit('pointerup', {})
+    expect(bar.classList.contains('Drag')).toBe(false)
+    expect(dom.body.classList.contains('ScrollDrag')).toBe(false)
+
+    // Track click jumps scrollTop
+    bar.rect = { top: 0, left: 0, width: 13, height: 200 }
+    bar.emit('pointerdown', { clientY: 28, pointerId: 2 })
+    dom.body.emit('pointerup', {})
+    expect(view.scrollTop).toBe(0)
+
+    unmount()
+    expect(host.children.length).toBe(0)
+
+    // Horizontal scrollbar sanity check
+    const h_host = dom.makeNode('div'),
+      [h_inner, h_unmount, h_sync] = Scroll(h_host, 'h'),
+      h_root = findByClass(h_host, 'Scroll')[0],
+      h_view = findByClass(h_root, 'View')[0]
+
+    h_view.clientWidth = 200
+    h_inner.scrollWidth = 1000
+    h_sync()
+    const h_si = findByClass(h_root, 'Si')[0]
+    expect(h_si.style.width).toBe('40px')
+    h_view.scrollLeft = 400
+    h_view.emit('scroll')
+    expect(h_si.style.left).toBe('80px')
+    h_unmount()
+  })
+
+  test('lynx scrollBind configures scroll-view and syncs thumb on scroll events', () => {
+    let next_id = 1
+    const nodeMake = (tag) => ({
+        id: next_id++,
+        tag,
+        classes: '',
+        attrs: {},
+        style: {},
+        events: new Map(),
+        children: []
+      }),
+      page = nodeMake('page')
+
+    globalThis.__GetElementUniqueID = (el) => el.id
+    globalThis.__CreateScrollView = () => nodeMake('scroll-view')
+    globalThis.__SetClasses = (el, cls) => {
+      el.classes = cls
+    }
+    globalThis.__SetAttribute = (el, k, v) => {
+      el.attrs[k] = v
+    }
+    globalThis.__SetInlineStyles = (el, s) => {
+      Object.assign(el.style, s)
+    }
+    globalThis.__AppendElement = (p, c) => p.children.push(c)
+    globalThis.__RemoveElement = (p, c) => {
+      const idx = p.children.indexOf(c)
+      if (idx !== -1) p.children.splice(idx, 1)
+    }
+    globalThis.__AddEvent = (el, type, name, token) => {
+      const k = type + ':' + name
+      if (token === undefined) el.events.delete(k)
+      else el.events.set(k, token)
+    }
+    globalThis.__FlushElementTree = () => {}
+
+    renderFlagSet(true)
+    pageInit(page)
+
+    const root = nodeMake('view'),
+      view = $scroll('View'),
+      inner = nodeMake('view'),
+      bar = nodeMake('view'),
+      si = nodeMake('view'),
+      [sync, unmount] = lynxScrollBind(root, view, inner, bar, si, false)
+
+    expect(view.attrs['scroll-orientation']).toBe('vertical')
+    expect(view.attrs['scroll-bar-enable']).toBe(false)
+
+    sync({ view_size: 200, scroll_size: 800, offset: 0 })
+    expect(root.children.includes(bar)).toBe(true)
+    expect(si.style.height).toBe('50px')
+    expect(si.style.top).toBe('3px')
+
+    unmount()
+    expect(root.children.includes(bar)).toBe(false)
+    expect(view.events.size).toBe(0)
+  })
+
+  test('ui/I18n opens @i18n.site/lang list inside Box + Scroll and switches active language live', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+    globalThis.CSS = { supports: () => true }
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    const host = dom.makeNode('div'),
+      picked_li = [],
+      unmount = I18n(host, CODE, dom.body, (code) => picked_li.push(code))
+
+    await tick()
+    const trigger = findByClass(host, 'I18nBtn')[0]
+    expect(trigger.getAttribute('aria-label')).toBe('语言')
+
+    // Click trigger button to open Box modal with Scroll virtual scrollbar + all @i18n.site/lang entries
+    trigger.emit('click')
+    await tick()
+
+    const box = findByClass(dom.body, 'Box')[0]
+    expect(box.classList.contains('Wide')).toBe(true)
+    expect(findByClass(box, 'Title')[0].textContent).toBe('请选择您的语言')
+
+    const scroll_root = findByClass(box, 'Scroll')[0],
+      scroll_view = findByClass(scroll_root, 'View')[0],
+      scroll_inner = findByClass(scroll_root, 'Inner')[0]
+
+    expect(scroll_root.classList.contains('List')).toBe(true)
+    // Simulate bounded modal height overflow and scroll to attach & reveal virtual scrollbar
+    scroll_view.clientHeight = 260
+    scroll_inner.scrollHeight = 960
+    scroll_view.emit('scroll')
+    scroll_view.scrollTop = 120
+    scroll_view.emit('scroll')
+    const scroll_bar = findByClass(scroll_root, 'Bar')[0]
+    expect(scroll_bar.parentNode).toBe(scroll_root)
+    expect(scroll_bar.style.opacity).toBe('1')
+
+    const lang_btn_li = findByClass(box, 'LangBtn')
+    expect(lang_btn_li.length).toBe(CODE.length)
+    expect(CODE.length > 80).toBe(true)
+
+    const zh_btn = lang_btn_li.find((b) => b.textContent === '简体中文'),
+      en_btn = lang_btn_li.find((b) => b.textContent === 'English')
+    expect(zh_btn.classList.contains('Main')).toBe(true)
+    expect(en_btn.classList.contains('Main')).toBe(false)
+
+    // Pick English -> updates active language, fires callback, closes Box, updates trigger aria-label
+    en_btn.emit('click')
+    await tick()
+    expect(picked_li).toEqual(['en'])
+    expect(findByClass(dom.body, 'Box').length).toBe(0)
+    expect(trigger.getAttribute('aria-label')).toBe('Language')
+
+    // Direct i18nOpen call highlights newly active 'en' button
+    const close_direct = i18nOpen(dom.body, CODE)
+    await tick()
+    const box2 = findByClass(dom.body, 'Box')[0],
+      en_btn2 = findByClass(box2, 'LangBtn').find(
+        (b) => b.textContent === 'English'
+      )
+    expect(en_btn2.classList.contains('Main')).toBe(true)
+
+    close_direct()
+    unmount()
+    expect(host.children.length).toBe(0)
+  })
+
+  test('ui/Toast stacks notifications, localizes close label, and cleans up empty stack', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    const c1 = toast('Hello Toast', 0),
+      c2 = toastErr('Error Toast', 0)
+
+    await tick()
+    const stack_li = findByClass(dom.body, 'ToastStack'),
+      item_li = findByClass(dom.body, 'Toast')
+    expect(stack_li.length).toBe(1)
+    expect(item_li.length).toBe(2)
+    expect(item_li[1].classList.contains('Err')).toBe(true)
+
+    const x_li = findByClass(dom.body, 'X')
+    expect(x_li[0].getAttribute('title')).toBe('关闭')
+
+    langSet('en')
+    await tick()
+    expect(x_li[0].getAttribute('title')).toBe('Close')
+
+    x_li[0].emit('click')
+    expect(findByClass(dom.body, 'Toast').length).toBe(1)
+
+    // Auto-dismiss timeout cleans remaining toast + stack
+    let timed_clean = 0
+    toast(
+      () => () => {
+        ++timed_clean
+      },
+      0.01
+    )
+    c2()
+    await new Promise((r) => setTimeout(r, 30))
+    expect(timed_clean).toBe(1)
+    expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
+    c1()
+  })
+
+  test('ui/Tab switches panels, persists in localStorage, and cleans up on unmount', () => {
+    const dom = makeDomShim(),
+      store = new Map()
+    globalThis.document = dom
+    globalThis.localStorage = {
+      getItem: (k) => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, v)
+    }
+
+    try {
+      store.set('test_tab_key', 'two')
+      const host = dom.makeNode('div'),
+        changed_li = []
+      let unmounted_panel = 0
+
+      const [setVal, unmount] = Tab(
+        host,
+        [
+          ['one', 'One', () => () => ++unmounted_panel],
+          ['two', 'Two', () => {}]
+        ],
+        'one',
+        (v) => changed_li.push(v),
+        'test_tab_key'
+      )
+
+      const btn_li = findByClass(host, 'TabBtn'),
+        panel_li = findByClass(host, 'Panel')
+      expect(btn_li[1].classList.contains('A')).toBe(true)
+      expect(panel_li[1].classList.contains('A')).toBe(true)
+
+      btn_li[0].emit('click')
+      expect(btn_li[0].classList.contains('A')).toBe(true)
+      expect(panel_li[0].classList.contains('A')).toBe(true)
+      expect(store.get('test_tab_key')).toBe('one')
+      expect(changed_li).toEqual(['one'])
+
+      setVal('two')
+      expect(store.get('test_tab_key')).toBe('two')
+      expect(changed_li).toEqual(['one', 'two'])
+
+      unmount()
+      expect(unmounted_panel).toBe(1)
+      expect(host.children.length).toBe(0)
+    } finally {
+      delete globalThis.localStorage
+    }
+  })
+})

@@ -1,0 +1,99 @@
+.Scroll
+  display flex
+  flex-direction column
+  position relative
+  width 100%
+  min-height 0
+  overflow hidden
+
+  &>.View
+    position relative
+    width 100%
+    min-height 0
+    flex 0 1 auto
+    height 100%
+    max-height 100%
+    scrollbar-width none
+
+    &>.Inner
+      display flex
+      box-sizing border-box
+
+  &>.Bar
+    position absolute
+    z-index 13000
+    transition width 0.2s, height 0.2s, opacity 0.4s, background 0.2s, box-shadow 0.2s
+
+    &:hover, &.Drag
+      background #0001
+      box-shadow inset 0 1px 6px #fffc, inset 0 0 3px #0003
+      opacity 1 !important
+
+      &>.Si
+        background #7d7d7dcc
+
+    &>.Si
+      position absolute
+      background #7d7d7d99
+      border-radius 3px
+      transition background 0.2s
+
+  &.V
+    height 100%
+
+    &>.View
+      overflow-y auto
+      overflow-x hidden
+
+      &>.Inner
+        flex-direction column
+        min-height 100%
+        width 100%
+
+    &>.Bar
+      top 0
+      right 0
+      bottom 0
+      width 13px
+      cursor url('./cursor/scrollv.svg') 10 10, ns-resize
+
+      &:hover, &.Drag
+        width 21px
+
+      &>.Si
+        left 0
+        right 0
+        margin 0 auto
+        width 7px
+        cursor url('./cursor/scrollv.svg') 10 10, ns-resize
+
+  &.H
+    &>.View
+      overflow-x auto
+      overflow-y hidden
+
+      &>.Inner
+        flex-direction row
+        height 100%
+        min-width 100%
+        width max-content
+
+    &>.Bar
+      left 0
+      right 0
+      bottom 0
+      height 13px
+      cursor url('./cursor/scrollh.svg') 10 10, ew-resize
+
+      &:hover, &.Drag
+        height 21px
+
+      &>.Si
+        top 0
+        bottom 0
+        margin auto 0
+        height 7px
+        cursor url('./cursor/scrollh.svg') 10 10, ew-resize
+
+body.ScrollDrag
+  cursor url('./cursor/grab.svg') 8 7, grabbing

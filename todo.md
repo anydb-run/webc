@@ -19,7 +19,12 @@
 上传 s3 可以用这个包/Users/z/i18n/rs/s3up
 
 我们的组件，所有的元素，都是用 js 创建的，会有一些工具函数，比如 newEl 创建元素，newB 创建B元素
+样式用 stylus 写，写到 js 外面，方便修改
 
+
+你在 /tmp clone https://lynxjs.org/
+我希望我们构建出来的组件，可以同时支持网页和 lynx 运行（我们不用 react，对接底层运行时）
+bun i安装依赖
 
 我们直接开发基于语法解析类似 svelte 的编译器
 你需要先跟我讨论设计方案

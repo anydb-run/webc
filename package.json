@@ -1,5 +1,22 @@
 {
+  "name": "webc",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "pkg/*"
+  ],
   "scripts": {
-    "prepare": "bun misc/git-hooks-install.js"
+    "prepare": "bun misc/git-hooks-install.js",
+    "test": "bun test",
+    "dev": "bun pkg/cli/src/_.js dev",
+    "site": "bun pkg/cli/src/_.js site",
+    "preview": "bun pkg/cli/src/_.js site --preview",
+    "build": "bun pkg/cli/src/_.js build",
+    "i18n": "bun pkg/cli/src/_.js i18n",
+    "new": "bun pkg/cli/src/_.js new",
+    "add": "bun pkg/cli/src/_.js add"
+  },
+  "dependencies": {
+    "@i18n.site/lang": "^0.3.0"
   }
 }

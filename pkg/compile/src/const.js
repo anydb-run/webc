@@ -1,0 +1,12 @@
+export const ERR_NT_NESTED = 1,
+  ERR_NT_KEY = 2,
+  ERR_NT_VAR = 3,
+  ERR_MACRO_ARG = 4,
+  ERR_KEY_MISSING = 5,
+  ERR_NT_MULTI = 6,
+  ERR_NT_EMPTY = 7,
+  MODE_DEV = 'dev',
+  MODE_PROD = 'prod',
+  TARGET_WEB = 'web',
+  TARGET_LYNX = 'lynx',
+  IDENT_RE = /^[A-Za-z_$][A-Za-z0-9_$]*$/

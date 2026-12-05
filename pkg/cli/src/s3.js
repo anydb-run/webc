@@ -1,0 +1,10 @@
+import upload from '@i18n.site/s3up/upload.js'
+import uploadExt from '@i18n.site/s3up/uploadExt.js'
+
+// Route S3 upload to suffixed or bare content-hash key based on configured suffix
+export default (code, default_ext, suffix, up = upload, up_ext = uploadExt) => {
+  const buf = Buffer.from(code)
+  if (!suffix) return up(buf, default_ext)
+  const ext = suffix.startsWith('.') ? suffix.slice(1) : suffix
+  return up_ext(buf, ext || default_ext)
+}
