@@ -16469,3 +16469,140 @@ tkWIfRDEYjCnP7RbgncYiw `to`: Список од кодови на целните 
 yLWrDFOUZ1RaAMyIdh2HHw Конфигурацијата на интерфејсот на моделот `api.nt`, речникот на термини `i18n.term.nt` и механизмот за кеширање на преводот се управуваат централизирано преку [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
 p3ePkje1BetklHapbFs9Eg # Променливи на околината за пренос во објектно складирање
 WvawQfAnQUyjxfd99LMOdg Кога е вклучен `--s3`, јазичните пакети се пренесуваат во објектно складирање преку [@i18n.site/s3up](https://www.npmjs.com/package/@i18n.site/s3up) според хешот на содржината; `--suffix` одредува дали ќе се запише објект со екстензија или без екстензија.
+@README.md/az/DnA7rFqddwMxbYvJogTtCQ
+AvhCvDb7LuPLtw1oRvnYjw # @webc.site/cli
+-LO-psoi0pfI044rB4xZlQ `webc` komanda sətiri aləti komponent skeletlərinin yaradılması, isti yeniləmə ilə sınaq, iki mərhələli müstəqil Web komponentlərinin qurulması, npm asılılığı olmadan komponentlərin endirilib quraşdırılması, çoxdilli tərcümə və kompilyasiya, həmçinin Web və Lynx üçün istehsal paketlərinin hazırlanması ilə məşğul olur.
+TmSu43PnzeBh0bDboDzEAw Hər bir alt əmr eyni zamanda modul kimi yol üzrə ixrac olunur və Node və ya Bun skriptlərində proqramlı şəkildə çağırıla bilər.
+4hZR5xh1i1rh15f-AfF42A # Quraşdırma
+B4BtmAfikKFclp-vjuQh4Q Qlobal komanda sətiri alətini quraşdırın (əvvəlcə [Bun](https://bun.sh/) quraşdırılmalıdır):
+IvYB-8GN3Em4pXgppeN0-w ```sh
+LMgVzimR4awkw3C5rLeoxA bun i -g @webc.site/cli
+j9puHgaNvpb1sY_XsgqlVw ```
+BToVobQvOJ2eIicmbQg8UA # İstifadə
+NMTOOc9yp8XbMVHjowNfLQ Bir komponent yaradın və onu əvvəlcədən nəzərdən keçirin və ya bütün nümayiş saytını göstərin:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+mTV2P6jpY2xIRtz83omgYQ # ui/Alert altında komponent, üslub, termin və əvvəlcədən baxış şablonu yaradın
+eagoMx8OvQf9U8cOV9kY2g webc new Alert
+Vfo7mnCxvhryqQ54A8IZlA # Bütün kitabxananın nümayiş saytının inkişaf serverini işə salın
+R98gWnCE_uwBAT8dbUuUlA webc dev
+XRZT73uUwWy-VE3JjznDaw # Tək komponentin sınaq serverini işə salın və Lynx bundle xidməti ilə masaüstü konteynerini əlavə edin
+cSO0aBe-axycnlKiiE-sQQ webc dev Copy --lynx --desktop
+j9puHgaNvpb1sY_XsgqlVw ```
+3T3fE3rNGFi7RF7PLw0_ug İki mərhələdə npm asılılığı olmayan müstəqil komponent qurun və onu hədəf qovluğa endirin:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+_N7mHffQ3DTmxFbEhV4UtA # Birinci mərhələ: ui/ qovluğunu oxunaqlı, nisbi yollu və npm asılılığı olmayan endirilə bilən komponentə (dist/dl) kompilyasiya edin
+S4nDrrQF7sSvC71dAdnB2w webc dl
+y8X6kCJPu6L7YaLip3oyUA # İkinci mərhələ: dist/dl qovluğundan CDN/npm üçün yayımlanacaq sıxılmış və onlayn URL importu mümkün olan məhsullar (dist/pub) yaradın
+fIAvc1bE_dudLz7XPcMqGg webc pub
+ziZtVjemZD3fPQ4-IIonYA # Standart npm CDN-dən Copy və onun asılı komponentlərini src/ui qovluğuna endirin (package.json dəyişdirilmir)
+cKNQDjBr6nVjkO6iMSjn2Q webc add Copy
+WR4dvCEpuQ0aPnmxQlbVxA # İhtiyaca görə yalnız müəyyən edilmiş dili endirin və mənbəni və ya çıxış qovluğunu fərdiləşdirin
+0PZWRNg6FuJsSyyO4H4RRw webc add I18n --lang zh,en -o public/ui --from https://example.com/c/Copy.js
+j9puHgaNvpb1sY_XsgqlVw ```
+lmq7bB7sdqo1SHBCdWbGpQ Bütün saytı və ya iki platformalı tətbiqi tərcümə edib qurun:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+Rt7aSscXgTlXDbLwHlYwMw # .nt sintaksisini yoxlayın və @i18n.site/sdk vasitəsilə artımlı tərcüməni icra edin
+eZjR4CKq57YXyne0F_vdsQ webc tran
+1n1HWJoES__QTEAUjDRh2w # Yalnız iki platformalı dil paketlərini dist/i18n qovluğuna kompilyasiya edin
+44WZ709iO0LsC9IUw0DHtg webc i18n --target all
+J5wPAv2bHfcSIklvoIfBqw # Dil paketlərini kompilyasiya edin və Web ilə Lynx üçün istehsal məhsullarını qurun
+bBR_ZSKaubvtUeQZwYx8sA webc build --target all
+ublMdFYhxSHUta7SVzBkuw # Müstəqil nümayiş saytı qurun (/c/ onlayn komponent paketləri də eyni vaxtda ixrac olunur) və yerli əvvəlcədən baxış xidmətini işə salın
+FIWCtX0GLl5iU4XKnI-GCw webc site --preview
+j9puHgaNvpb1sY_XsgqlVw ```
+85w3nHWVsuIW9sanIqthRg # Komanda sətiri parametrləri
+FrhBhuDIH3dFDBPGr8PzqA # `new <name>`
+CC_qFWhv6YnOdk4C-AUYPw Müəyyən edilmiş komponent qovluğunda sırf funksional komponent skeletini yaradın.
+KgxmrWmL1GVgKjp4GXalYg `<name>`: Zorunlu mövqe parametri, komponentin adı
+VCnRn1NO0lho2UWxTFXQuQ `--ui-dir`: Komponent kitabxanasının kök qovluğu, standart `ui`
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+02K9ojoTjNLvPfLzZBznNA # `dev [comp]`
+GqDAEkf4ZnKiLUmEK-q8yw Tək komponentin və ya bütün nümayiş saytının inkişaf serverini işə salın.
+QY3axy4xucjimkIjlkzEPw `[comp]`: İxtiyari komponent adı; göstərilmədikdə bütün saytın nümayiş xidməti işə salınır
+VCnRn1NO0lho2UWxTFXQuQ `--ui-dir`: Komponent kitabxanasının kök qovluğu, standart `ui`
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+V58ptEB3erHcytmERWe39g `--port`: Web sınaq portu, standart `3000` (Lynx xidməti `port + 1` istifadə edir)
+sfjDLulIE-2Q8_JCx__YuA `--host`: Dinləmə hostu, standart `127.0.0.1`
+RFFarMlbGeOQvE6NNjLQMw `--lynx`: Eyni vaxtda Lynx kompilyasiya inkişaf serverini və `/_webc_reload` avtomatik yeniləmə kanalını işə salın, standart `false`
+DtsMi4DbtoyfYL-Cg0HBjg `--desktop`: Lynx sınağını aktivləşdirin və `desktop/lynxtron` masaüstü sınaq hostunu işə salın, standart `false`
+pRZaSeJrgIFPFrCHv0Rw3w # `dl`
+o3gM4aF7KmDRm6BTvoSBGg Birinci mərhələli quraşdırma: Komponent qovluğunu oxunaqlı, npm asılılığı olmayan müstəqil ESM qovluğuna kompilyasiya edin (`<Comp>/_.js`, `<Comp>/_.css`, `<Comp>/i18n/<lang>.js`, ortaq çalışma zamanı `_/` və `manifest.json`).
+VCnRn1NO0lho2UWxTFXQuQ `--ui-dir`: Komponent kitabxanasının kök qovluğu, standart `ui`
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+fWmlunTbzHH5q7Ooqcohxw `--out`: Çıxış qovluğu, standart `dist/dl`
+wVFXhCpmC4a-fcco_nr4EQ `--tran`: Quraşdırmadan əvvəl `tran` artımlı tərcüməsini icra edin, standart `false`
+R2L4aZKIA-7Xsoh170RMCw # `pub`
+0kLL-nhIMpY-VmQmP1lRMw İkinci mərhələli quraşdırma: Yalnız `dl` çıxış qovluğunu oxuyun və kök qovluğunda sıxılmış `<Comp>.js` (daxili CSS, `svg/<hash>.js`-in təkrarlanmadan bölünməsi, tək komponent qovluğu `i18n/<Comp>/<lang>.js`) və `dl/` alt qovluğundan ibarət iki səviyyəli yayım paketi yaradın.
+vOhzfN_m1zU3cpuKBYrC8Q `--dl`: Birinci mərhələli quraşdırmanın nəticə qovluğu, standart `dist/dl`
+39hsMxzpQ841j6P7Y2vImA `--out`: Yayım pakətinin çıxış qovluğu, standart `dist/pub`
+M2_6RY1_krjAYkFbi8HuKw `--name`: Yaradılan `package.json` paketinin adı, standart `@webc.site/ui`
+HnlPmMbPedCJiy2C-yhoNQ `--ver`: Paketin versiya nömrəsini müəyyən edin; göstərilmədikdə cari iş qovluğunun `package.json` faylı oxunur və ya `0.1.0`-a qayıdılır
+fTK5CLONqAEWR_qcVswjWA # `add <comp..>`
+IEKSN6awPyx60wK_1MQCNA Birinci mərhələli `dl` məhsulundan npm asılılığı olmayan komponentləri və ötürülən asılılıqları hədəf qovluğa endirin; hostun `package.json` faylını dəyişdirməyin və çıxış qovluğunda yerli əl ilə dəyişdirilmiş faylları qoruyan `cache.csv` faylını saxlayın (yerli dəyişiklik aşkar edildikdə standart olaraq keçirilir və üstünə yazılmır).
+aqnRDjuRHhw_ik7XkUWsBQ `<comp..>`: Zorunlu mövqe parametrləri; komponent adı (`Copy`), paketin tam adı (`@scope/pkg@ver/Comp`) və ya onlayn URL dəstəklənir
+vhcXZYTPupowXmv4cYF6Qw `--from`: Komponentin mənbəyi; npm paket adı, yerli qovluq və ya uzaq HTTP ünvanı dəstəklənir, standart `@webc.site/ui`
+fJa_A7D21aeGExZSYhgoiQ `-o, --out`: Hədəf yazma qovluğu, standart `src/ui`
+gH9rBZD9DAKpvnKryVlImg `--lang`: Endiriləcək dil kodlarının siyahısını müəyyən edin (geri qayıdış mənbə dili həmişə saxlanılır; göstərilmədikdə bütün mövcud dillər endirilir)
+RkpMz0PvLIMy3rIlytHtKQ `--force`: Yerli əl ilə dəyişdirilmiş fayllar mövcud olduqda zorla üstünə yazın, standart `false`
+ow8OA-ED7ApDiNosY-dTaw # `site`
+EUjJjo20ASx2DCgWcSL9xA Yayımlana bilən statik komponent nümayiş saytı qurun; hər dil üçün komponent siyahısı JSON-u və Markdown sənədini çıxışda yaradın, həmçinin `/c/` altında müstəqil yayım paketlərini (o cümlədən `/c/dl/`) yerləşdirin.
+VCnRn1NO0lho2UWxTFXQuQ `--ui-dir`: Komponent kitabxanasının kök qovluğu, standart `ui`
+hqg8LFFPEhSrydsTNsHmmA `--site-dir`: Nümayiş saytının mənbə kodu qovluğu, standart `site`
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+tZtniqfvfLdTXEVqfK-qow `--out`: Çıxış qovluğu, standart `dist/site`
+yABZ8WZnZBSCAuh-aYwEVA `--suffix`: Məzmunun haslı dil paketi faylının sonluğu, standart `.js`
+dwX73SBM0YRCPuPo60imww `--s3`: İstehsal dil paketlərini [@i18n.site/s3up](https://www.npmjs.com/package/@i18n.site/s3up) vasitəsilə obyekt yaddaşına yükləyin, standart `false`
+wVFXhCpmC4a-fcco_nr4EQ `--tran`: Quraşdırmadan əvvəl `tran` artımlı tərcüməsini icra edin, standart `false`
+9NPIM3Dkn78vyovOcvQlZw `--preview`: Quraşdırmadan sonra yerli HTTP əvvəlcədən baxış xidmətini işə salın (SPA geri dönüşünü də daxil olmaqla), standart `false`
+7DyeC6fs3qTWvM19Ymaclw `--port`: Yerli əvvəlcədən baxış portu, standart `4173`
+pC6enTwAKT6gthCCqHsIFw `--host`: Yerli əvvəlcədən baxış hostu, standart `127.0.0.1`
+1Xmy68AV4sTmh2M8MYCxHw # `i18n`
+TeG6r-E4fZZWLaGx3d4BIQ Qovluqdakı bütün komponent terminlərini skan edin və inkişaf rejimində komponent modulları üzrə və ya istehsal rejimində məzmun hasları üzrə yığılmış dil paketlərini kompilyasiya edib yaradın.
+LCQ7sWH_hysupXVhHLiEpg `--dir`: Skan ediləcək qovluqların siyahısı, standart `['ui']`
+3n4WbWvr4ZO1NIUZ1tA-mg `--from`: Geri qayıdış mənbə dilinin kodu, standart `zh`
+UdHuCZEdpMgvJKQxdGSUFg `--target`: Kompilyasiya hədəfi; `web`, `lynx` və ya `all` dəstəklənir, standart `web`
+DYeuntngHwOAfr8Q83gxvA `--mode`: Kompilyasiya rejimi; `prod` və `dev` dəstəklənir, standart `prod`
+FOFh92Rl8boUiV2lfJMxIw `--suffix`: İstehsal paketi faylının sonluğu; boş sətr olaraq təyin edildikdə sadə has adı çıxışda yaradılır, standart `.js`
+nBxz1voiSCrifM_an4iTuQ `--out`: Yerli çıxış qovluğu, standart `dist/i18n`
+Z6Pm7EGmqQhSOLCiS4rgVQ `--s3`: İstehsal dil paketlərini obyekt yaddaşına yükləyin və qaytarılan keçidləri `lang_map` faylına yazın, standart `false`
+XRfLgroO_FjlcP9IFudnUQ `--tran`: Kompilyasiyadan əvvəl `tran` ilə terminləri tərcümə edin, standart `false`
+KDiPWxWRYZQuy6HrdyyXPA `--include-demo`: `demo` qovluğundakı terminlərin daxil edilib-edilməyəcəyi, standart `false`
+fGZQBp6lsmy2JceIQ2RNaA # `tran`
+L5nIHAnXzBHnTGKxI3Z7GA Əvvəlcə [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) vasitəsilə bir səviyyəli `.nt` sintaksisini və interpolyasiya dəyişənlərini yoxlayın, sonra [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) vasitəsilə terminləri və sənədləri tərcümə edin.
+ztyRHAhOKBI0IO6Dth2lGQ `--dir`: Tərcümə ediləcək qovluqların siyahısı; boş olduqda və `i18n.nt` mövcud olduqda konfiqurasiya faylının qaydalarına uyğun icra olunur
+gNNiKInUp7AeJ83xRdbyzA `-c, --conf`: Tapşırıq konfiqurasiya faylının yolunu müəyyən edin
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+Xz3zg78GiTbBgKmeRjJCQw `-t, --to`: Hədəf dil kodlarının siyahısını müəyyən edin; vergüllə ayrılma və ya parametrin təkrarlanması dəstəklənir
+PYqUKV-pd-0ymASM-cJt9Q `--api-conf`: Model interfeysinin konfiqurasiya faylının yolu (standart olaraq `I18N_API_CONF` və ya sistem konfiqurasiya qovluğu `i18n.site/api.nt` oxunur)
+TSb-lr2ZoEDu92p79qbisg `-j, --jobs`: Ümumi tərcümənin paralellik həddi
+mW2jAFxrNAlWeePwjJ2m0Q `--theirs`: Git ziddiyyət işarələri mövcud olduqda birləşdirmə tərəfini üstün tutun, standart `false`
+uCQStjWWbGiJt2mwbnluXQ `--purge`: Hədəf qovluqdakı tərcümə keşini təmizləyin və çıxın, tərcümə interfeysinə sorğu göndərilmir, standart `false`
+BFgRsbFfEIKYyiFd3UCfvw `--check`: Tərcümədən əvvəl `.nt` struktur yoxlamasını icra edin; keçmək üçün `--no-check` istifadə edilə bilər, standart `true`
+yEbUyEBF1C9h75o48giR6w `--plain`: Tərcümə irəliləyişini məcburi olaraq sətir-sətir çıxış edin; standart olaraq terminalda irəliləyiş zolağı avtomatik yenilənir, standart `false`
+QO1Y4Zk_ZGb0nmmBOH7KTg `--quiet`: Real vaxt tərcümə irəliləyişinin çıxışını bağlayın, standart `false`
+dDWCXtKKiRcF7zqs36B4KA # `build`
+xffwWgUe-J9BzaBFFIk94w İstehsal dil paketlərinin kompilyasiyasını, `$i18n` abstrakt sintaksis ağacının əvəz edilməsini və Rsbuild ilə iki platformalı quraşdırmanı icra edin.
+jSHbrJEbR3aIqF_wjeCZEg `--entry`: Giriş faylının yolu; göstərilmədikdə ilk komponentin altındakı `demo/_.js` və ya `_.js` avtomatik tapılır
+zWpDVRgh8gwEGBxA_eJGlw `--dir`: Terminlərin skan ediləcəyi qovluqların siyahısı, standart `['ui']`
+ytC94fkNpedGXS-uUxIBLQ `--from`: Mənbə dilinin kodu, standart `zh`
+a-gKzNjJgUcT-FIqvzgP_w `--target`: Quraşdırma hədəfi; `web`, `lynx` və ya `all` dəstəklənir, standart `web`
+f2MTKOcmNE4ZZbr4nHJiqw `--suffix`: İstehsal dil paketinin sonluğu, standart `.js`
+s6ZmLi9d0bARGasdmld5gQ `--out`: Çıxış kök qovluğu, standart `dist`
+FC2_NTibtPVjDq5piLF7EQ `--s3`: Dil paketlərini obyekt yaddaşına yükləyin və onlayn URL-ləri giriş konfiqurasiyasına daxil edin, standart `false`
+zMLArAQ4mUN0uaU3d7g3fw `--tran`: Quraşdırmadan əvvəl `tran`-ı avtomatik icra edin, standart `false`
+BPML9SCfPj0mAI_1F8y_wA `--desktop`: Eyni vaxtda Lynx məhsullarını qurun və `main.lynx.bundle` faylını `desktop/lynxtron` qovluğuna kopyalayın, standart `false`
+pBhL04gOvw3Xu_tw27ur7Q # Konfiqurasiya faylları
+AIXYDhP0I6w75jZZ5K9Eeg # Tərcümə tapşırığı konfiqurasiyası `i18n.nt`
+TJOttzdLIRUkDiNgipmC_Q `webc tran` işə salındıqda və `--dir` göstərilmədikdə, iş qovluğunda `i18n.nt` axtarılır:
+T2Jn8-IYCeAVTkPQ7bEYww ```nt
+NIHOzjYtCZxIaAsIWWUvAg dir: ./**/i18n
+GuBbTVSX0Ii4oiErGMqazA from: zh
+mTfTeeNjPme0D1llWZr1Qw to:
+OtE6vyDNXALq1CelSKOZUg - en
+j9puHgaNvpb1sY_XsgqlVw ```
+e3TFcSnN0ZVlJ0WlVlpabA `dir`: Skan ediləcək `i18n` qovluğunun yolu və ya wild-card modeli
+KvO0tqjpSPELyUODoO2Pcg `from`: Mənbə dilinin kodu
+tkWIfRDEYjCnP7RbgncYiw `to`: Hədəf dil kodlarının siyahısı; göstərilmədikdə bütün dəstəklənən dillərə tərcümə edilir
+yLWrDFOUZ1RaAMyIdh2HHw Model interfeysinin konfiqurasiyası `api.nt`, terminlər lüğəti `i18n.term.nt` və tərcümə keş mexanizmi [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) tərəfindən vahid şəkildə idarə olunur.
+p3ePkje1BetklHapbFs9Eg # Obyekt yaddaşına yükləmə üçün mühit dəyişənləri
+WvawQfAnQUyjxfd99LMOdg `--s3` aktivləşdirildikdə, [@i18n.site/s3up](https://www.npmjs.com/package/@i18n.site/s3up) vasitəsilə məzmunun hashtına əsasən dil paketləri yüklənir; `--suffix` faylın uzantılı və ya uzantısız obyekt kimi yazılmasını müəyyən edir.

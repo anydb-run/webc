@@ -3170,3 +3170,107 @@ as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：адреси якуми IPv4-и шаба�
 y7pqo3To6eP76PtshVfGLA Аз `@webc.site/rsbuild/site.js` ворид кардан:
 ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：Дар реҷаи таҳияи сомонаи намоишӣ дархостҳои `/ls/<lang>.json` ва `/doc/<Comp>/<lang>.md`-ро идора карда, рӯйхати ҷузъҳо ва ҳуҷҷатҳоро ба таври динамикӣ бармегардонад
 kqL6jPjrHdQAi_wTRBk4ow Экспортҳои ёрирасон: `DEFAULT_SITE`、`siteCompScan`、`siteLangScan`、`docRead`、`briefFromMd`、`lsBuild`、`catalogCodeGen`
+@README.md/my/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web နှင့် [Lynx](https://lynxjs.org/) နှစ်ဖက်စလုံးအတွက် တစ်သမတ်တည်း တည်ဆောက်ပေးသော [Rsbuild](https://rsbuild.dev/) ပလပ်အင်းစုနှင့် ဖွံ့ဖြိုးရေးဆာဗာ မီဒီယဝဲ။
+FfaDSKVS80kmSiCtbRIEaw Stylus ဖြင့် ဘာသာပြန်ခြင်းနှင့် ကော်ပိုနင့််များအကြား စတိုင်ကန့်သတ်ချက်များ စစ်ဆေးခြင်းတို့ကို တာဝန်ယူဆောင်ရွက်ပြီး `$i18n` မက်ခရိုများကို အချိန်နှင့်တစ်ပြေးညီ ပြန်လည်ရေးသားခြင်း၊ ဖွံ့ဖြိုးတိုးတက်ရေးကာလအတွက် ဘာသာစကားပါကက် မေတ္တာရာဆွဲခေါ်မှု အင်တာဖေ့စ်နှင့် ဖိုင်ပြောင်းလဲမှုများကို အပူပြင်းစွာ ပြန်လည်တင်ဆက်ခြင်း၊ ထို့အပြင် ကော်ပိုနင့််ပြသရာစင်တာ၏ အရင်းအမြစ်အညွှန်းအင်တာဖေ့စ်တို့ကိုလည်း ပံ့ပိုးပေးသည်။
+BToVobQvOJ2eIicmbQg8UA # အသုံးပြုခြင်း
+GhsmKLOHdjRsFDGVDMkubA ဤပြသချက်သည် [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) မှ ရယူထားသည်：
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // ပြသဆိုက်ဖွံ့ဖြိုးရေး မီဒီယေးဝဲပါဝင်သော Web Rsbuild ကိန်းညွှန်းကို ဖန်တီးခြင်း
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE ပြန်လည်တင်ဆက်မှု ချန်နယ်ပါသော Lynx Rsbuild ကိန်းရှင်းကို ဖန်တီးခြင်း
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // ကော်ပိုနင့်စတိုင်စည်းမျဉ်းများကို စစ်ဆေးခြင်း (._styl တွင် ကော်ပိုနင့်များကြား @import ပြုလုပ်ခြင်း မဖြစ်ခွင့်ပြု)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # အင်တာဖေ့စ်
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` က Rsbuild ကိန်းရှင်ပြင်ဆင်မှုအပြည့်အစုံကို ဖန်တီးပေးသည်:
+WEYO2DTw3BmbWKEY_5nYag ယေဘုယျရွေးချယ်စရာများ: `cwd`၊ `target`（`'web'` သို့မဟုတ် `'lynx'`），`entry`၊ `out_dir`（မူလတန်ဖိုး `'dist'`），`from_lang`၊ `is_prod`၊ `manifest`၊ `define`၊ `extra_plugins`၊ `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web အထူးသတ်မှတ်ထားသော ရွေးချယ်စရာများ：`html_template`、`dist_root`、`asset_prefix`、`clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` ကို ရွေးချယ်ထားချိန်တွင် [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) ကို လိုဒ်လုပ်ပြီး `@webc.site/web`၊ `clip.js` နှင့် `scroll.js` တို့ကို [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ၏ သက်ဆိုင်ရာ အကောင်အထည်ဖော်မှုများဆီသို့ အလိုအလျောက် ပြန်လည်လမ်းညွှန်ပေးကာ `all-in-one` ပါကက်ခွဲခြမ်းမှု မူဝါဒကို ချမှတ်ပေးသည်
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` နှင့် အမြဲတမ်းဖြစ်ပေါ်သော event stream လမ်းကြောင်း `I18N_WATCH_PATH`（`'/_i18n_watch'`）တို့ကို ယေဘုယျဝင်ပေါက်မှ တင်ပြထားသည်：
+XbDZ7vcexxM_Sl8jomnftA `.styl` ကို ပြောင်းလဲမယ်မတိုင်ခင် `stylCheck` ကို အရင်လုပ်ဆောင်ပါ
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` ပါဝင်သည့် `.js` မော်ဂျူးများကို ပြောင်းလဲရာတွင်၊ အပေါ်ဘက်မှ ကော်ပိုနင့် `i18n/<from_lang>/_.nt` ကို ရှာဖွေပြီး `i18nTransform` ကို ခေါ်ယူပါ
+vB8xyXhmwndGP9j3kUD7Yw ဖွံ့ဖြိုးရေးဆာဗာတွင် `/_i18n/<comp_key>/<lang>.js` လိုအပ်ချက်အလိုက် ဘာသာပြန်ညှိနှိုင်းမှုအင်တာဖေ့စ်နှင့် `.nt` ဖိုင်များကို စောင့်ကြည့်၍ SSE တွက်ချက်မှုပို့ဆောင်မှု ပါဝင်သည်
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck နှင့် stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` မှ တင်သွင်းပါ：
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`：`/_.styl` ဖြင့် ပြီးဆုံးသော ဖိုင်အားလုံးတွင် `@import` စည်းမျဉ်း ပါဝင်မပါဝင် စစ်ဆေးပြီး ကော်ပိုနင့်အချင်းချင်း ကိုးကားမှုတွေ့ရှိပါက ဖွဲ့စည်းပုံအရ အမှားကို ထုတ်ပြန်ကာ `_.js` တွင် တင်သွင်းရန် အကြံပြုပါ
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`：ပထမဦးစွာ `stylCheck` ကို လည်ပတ်ပြီးနောက် [Stylus](https://stylus-lang.com/) ဖြင့် သန့်ရှင်းသော CSS စာတန်းအဖြစ် ဘာသာပြန်ညှိနှိုင်းပါ
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload နှင့် lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` မှ တင်သွင်းပါ：
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`：`RELOAD_PATH`（`'/_webc_reload'`）SSE အဆက်အသွယ်ကို မှတ်ပုံတင်ပြီး Lynx က အပိုင်းအစီအဆုံးမရှိ ဘာသာပြန်ညှိနှိုင်းပြီးတိုင်း အိမ်ရှင်ကလိုင်န့်ဆီသို့ `data: reload` ကို ပို့ဆောင်ပါ
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：ကိုယ်ပိုင်စက်၏ ပထမဆုံး loopback မဟုတ်သော IPv4 LAN လိပ်စာကို ပြန်ဆုံးဖြတ်ပြီး မိုဘိုင်းစက်များက QR ကုဒ်ဖတ်ခြင်း သို့မဟုတ် ဒီဘက်ဂျ်လိပ်စာ ထည့်သွင်းရန် အသုံးပြုနိုင်ပါ
+01-BWEGFelIPRFCP7NkXlw # ဖော်ပြစတော့ ကိရိယာများနှင့် ပလပ်အင်များ
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` မှ တင်သွင်းပါ：
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：ပေါင်းစပ်ဆိုက် ဖွံ့ဖြိုးတိုးတက်ရေးမုဒ်တွင် `/ls/<lang>.json` နှင့် `/doc/<Comp>/<lang>.md` ကို ဖမ်းဆီး၍ ကွန်ပူနင့်စာရင်းနှင့် ဒေါကူမင့်များကို ဒိုင်းနမစ်အားဖြင့် ပြန်ပို့သည်
+kqL6jPjrHdQAi_wTRBk4ow အထောက်အကူ ပါကမ္မတင်ပို့မှုများ：`DEFAULT_SITE`、`siteCompScan`、`siteLangScan`、`docRead`、`briefFromMd`、`lsBuild`、`catalogCodeGen`
+@README.md/ckb/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg یەکخستنی کۆمەڵە پڵەگینەکان و میدڵوێری سێرڤەری پەرەپێدانی [Rsbuild](https://rsbuild.dev/) بۆ دروستکردنی هەردوو لایەنی Web و [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw بەرپرسیارە لە بەستنەوەی پێکهێنانی Stylus و پشکنینی سنووردارکردنی شێوازی نێوان پێکهاتەکان، نووسینەوەی ڕاستەوخۆی ماکرۆی `$i18n`، دابینکردنی ڕووکاری داواکاریی پاکێتی زمان لە قۆناغی پەرەپێدان و نوێکردنەوەی گەرمی گۆڕانکارییەکانی فایل، هەروەها ڕووکاری نیشاندەری سەرچاوەکانی ماڵپەڕی پیشاندانی پێکهاتەکان.
+BToVobQvOJ2eIicmbQg8UA # بەکارهێنان
+GhsmKLOHdjRsFDGVDMkubA نموونە لە [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) وەرگیراوە:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // ڕێکخستنی Web Rsbuild بۆ دروستکردنی میدڵوێری پەرەپێدانی وێبسایتی پیشاندەر
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // ڕێکخستنی Lynx Rsbuild بۆ دروستکردنی کەناڵی SSE-ی بارکردنەوە
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // ڕاسپاردنی یاساکانی شێوازی پێکهاتەکان (قەدەغەیە @import لە نێوان پێکهاتەکاندا لە _.styl بەکاربهێنرێت)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ڕووکار
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` ئۆبجێکتی تەواوی ڕێکخستنی Rsbuild دروست دەکات:
+WEYO2DTw3BmbWKEY_5nYag هەڵبژاردە گشتییەکان: `cwd`، `target`（`'web'` یان `'lynx'`），`entry`، `out_dir`（پێشوەختە `'dist'`），`from_lang`، `is_prod`، `manifest`، `define`، `extra_plugins`، `extra_alias`
+Rc0jbZen80ebEjcuX56S8A هەڵبژاردە تایبەتەکانی Web: `html_template`، `dist_root`، `asset_prefix`، `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg کاتێک `target: 'lynx'` هەڵدەبژێردرێت، [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) بار دەکرێت و `@webc.site/web`، `clip.js` و `scroll.js` بە شێوەی خۆکار دەنێردرێنەوە بۆ جێبەجێکردنی پەیوەندیداری [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) و ستراتیژی دابەشکردنی `all-in-one` ڕێک دەخرێت
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` و ڕێڕەوی ڕووداوی هەمیشەیی `I18N_WATCH_PATH`（`'/_i18n_watch'`）لە خاڵی دەستپێکی بنەڕەتی هەناردە دەکرێن:
+XbDZ7vcexxM_Sl8jomnftA پێش گۆڕینی `.styl`، `stylCheck` جێبەجێ دەکرێت
+Q-fu-kq4YUjk3tSSC4GJVQ لە کاتی گۆڕینی مۆدیولی `.js` کە `$i18n` لەخۆدەگرێت، بەرەو سەرەوە بگەڕێ بۆ پێکهاتەی `i18n/<from_lang>/_.nt` و `i18nTransform` بانگ بکە
+vB8xyXhmwndGP9j3kUD7Yw سێرڤەری پەرەپێدان `/_i18n/<comp_key>/<lang>.js`ـی ناوخۆیی هەیە بۆ ئینتەرفەیزی وەرگێڕانی پێویست و گوێگرتن لە فایلەکانی `.nt` بۆ ناردنی SSE
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck و stylCompile
+v6hIVj2G9gJB3E49rXDq2w لە `@webc.site/rsbuild/stylCheck.js` هێنراوە:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`：پشکنینی ئەوە دەکات کە هەموو فایلەکانی کۆتاییان بە `/_.styl` ـە، یاسای `@import` ـیان تێدا هەیە یان نا؛ کاتێک سەنگاندنێکی نێوان پێکهاتەکان بدۆزێتەوە، هەڵەیەکی پێکهاتەدار دەداتەوە و ئاماژە بەوە دەکات کە لە `_.js` ـدا هێنراوەتە ژوورەوە.
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`：سەرەتا `stylCheck` جێبەجێ دەکات، پاشان بە [Stylus](https://stylus-lang.com/) وەک زنجیرەیەکی CSSی خاو کۆد دەکاتەوە
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload و lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q لە `@webc.site/rsbuild/lynxReload.js` هێنراوە:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`：`RELOAD_PATH`（`'/_webc_reload'`）ی SSE ئەندپۆینت تۆمار دەکات، هەر جارێک Lynx بە شێوەی زیادە و بێ هەڵە کۆمپایل بکرێت، `data: reload` بۆ کلیێنتی میوان ناردنەوە دەکات
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：یەکەم ناونیشانی IPv4ی تۆڕی ناوخۆیی (LAN) کە loopback نییە دەگەڕێنێتەوە، بۆ ئەوەی ئامێرەکانی مۆبایل سکانی بکەن یان ناونیشانی دیباگ بنووسن
+01-BWEGFelIPRFCP7NkXlw # ئامراز و پڵەگینی نمایشگە
+y7pqo3To6eP76PtshVfGLA لە `@webc.site/rsbuild/site.js` هێنراوە:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：لە دۆخی گەشەپێدانی وێبسایتی پیشانداندا، `/ls/<lang>.json` و `/doc/<Comp>/<lang>.md` ڕادەگرێت و بە شێوەی دینامیکی لیستی پێکهاتەکان و بەڵگەنامەکان دەگەڕێنێتەوە
+kqL6jPjrHdQAi_wTRBk4ow هەناردەکردنی یارمەتیدەر: `DEFAULT_SITE`、`siteCompScan`、`siteLangScan`、`docRead`、`briefFromMd`、`lsBuild`、`catalogCodeGen`

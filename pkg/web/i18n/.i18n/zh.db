@@ -4159,3 +4159,288 @@ inl4vVo_HvATOO3a7CCUug # clipWrite
 cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
 L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js` မှ တင်သွင်းထားသည်။
 vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`：`view` နှင့် `inner` တို့ပေါ်တွင် ကြည့်ရှုမှုနှင့် ဆွဲရွှေ့မှုဖြင့် လှုပ်ရှားသော ဗာကျူးရော်လ်လင်းဘား `bar` / စလိုက်ကာ `si` တို့ကို ချိတ်ဆက်သည်။ `ResizeObserver` နှင့် မိုက်ခရိုတာစ်များဖြင့် အရွယ်အစားများကို အလိုအလျောက်ညှိပေးပြီး `[sync, unmount]` ထိန်းချုပ်မှုတူရီကို ပြန်ပေးသည်။
+@README.md/km/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA បណ្តាញឌីស្ត្រីប៊ូតដ៏សាមញ្ញបំផុតសម្រាប់ប្រតិបត្តិការ DOM ដោយផ្ទាល់នៅក្នុងកម្មវិធីរុករក ដោយគ្មានការប្រើ virtual DOM និងការវិភាគតែមប្លង់នៅពេលដំណើរការ។
+v_dKYvCcuIgeBSP422ds_w អ៊ីនធឺហ្វេសទាំងអស់អាចត្រូវបានផ្គូផ្គងដោយស្វ័យប្រវត្តិទៅនឹងប្រូមីទីវនៃថ្នាក់ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ដែលស្របគ្នា តាមរយៈ [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) ក្នុងរបៀបសង់ស្ថាបនា [Lynx](https://lynxjs.org/)។
+BToVobQvOJ2eIicmbQg8UA # ប្រើ
+V3Zi29TrE3Qck30LORG0iQ ការបង្ហាញមកពី [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js)៖
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // ភ្ជាប់របារស្ថានភាពដែលមានសកម្មភាពចុចដើម្បីចម្លង ហើយបង្ហាញមុខងារដោះចេញ
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ចំណុចប្រទាក់
+IopxmaBMuv7uF32k9yG21g # ការបង្កើតថ្នាំង
+HS6KgRTD3YX88eDKAHvK1w អនុគមន៍ខាងក្រោមបង្កើតធាតុស្លាកដែលត្រូវគ្នា ហើយកំណត់ `className` នៅពេលបញ្ជូន `cls` ដែលមិនមែនជាទិន្នន័យទទេ៖
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`៖ បង្កើតធាតុតាមឈ្មោះស្លាកណាមួយ
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`៖ បង្កើតថ្នាំងសេម៉ង់ទិកដែលគេប្រើញឹកញាប់
+Aik1HrZA5jhSj3__hdhBEw `$scroll(cls)`៖ បង្កើតធាតុធុងរំកិល
+3WsE7PUfykh6ormt0oHQEQ `$root()`៖ ប្រគល់ត្រឡប់ `document.body`
+wM5OA6Lq2Om9VGP0VMLVTw # ប្រតិបត្តិការលើថ្នាំង
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`៖ កំណត់ `textContent` ហើយប្រសិនបើបញ្ជូន `null` ឬ `undefined` នឹងកំណត់ជាខ្សែអក្សរទទេ
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`៖ ជំនួស `className` របស់ធាតុ
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：សរសេរតម្លៃលក្ខណៈសម្បត្តិ；បើ `val` ជា `true` នឹងសរសេរលក្ខណៈសម្បត្តិទទេ បើជា `false`、`null` ឬ `undefined` នឹងលុបលក្ខណៈសម្បត្តិនោះចេញ
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`៖ គាំទ្រខ្សែស្ទ្រីងរចនាប័ទ្មបញ្ចូលផ្ទាល់ ឬរួមបញ្ចូលវត្ថុរចនាប័ទ្មដោយផ្ទាល់
+W8n5-VkQbZei4Ll3QjltIQ `$add(parent, ...child_li)`៖ បន្ថែមកូននូតជាច្រើនទៅចុងបញ្ជី
+Yl88qFULDXUSELpwb5_iRw $ins(parent, child, ref)៖ បញ្ចូលថ្នាំងកូននៅមុនថ្នាំង `ref` (បើលុប `ref` ចោល នឹងបន្ថែមទៅចុងបញ្ចប់)
+IQXpZBHc55VusZQW_I4RMQ $rm(parent, child)៖ ដកចេញនូវកំពូលកូនដែលបានកំណត់ចេញពីកំពូលឪពុក
+svTfxQfHgQUEAzRS0aDLSg # ការស្តាប់ព្រឹត្តិការណ៍
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`៖ ភ្ជាប់ការស្តាប់ព្រឹត្តិការណ៍ និងទិញអនុគមន៍ដោះភ្ជាប់; ដើម្បីធានាការធ្វើឱ្យស្របគ្នាគ្រប់វេទិកា ឈ្មោះព្រឹត្តិការណ៍ `tap` ត្រូវបានផ្គូផ្គងដោយស្វ័យប្រវត្តិទៅ `click` នៅក្នុងកម្មវិធីរុករក
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`: ចាប់រកគ្រាប់ចុច `Escape` នៅព្រឹត្តិការណ៍ `keyup` របស់ `document.body`។ បើចំណុចផ្តោតបច្ចុប្បន្នស្ថិតនៅក្នុង `INPUT` ឬ `TEXTAREA` ធ្វើ blur មុន បើមិនមែន បញ្ចេញ `fn()` និងត្រឡប់អនុគមន៍ដកភ្ជាប់
+3eXH_VA72nTQsVOhy_KMwA # css និង cssLoad
+G888w78UgG6M7hD3Mzl75g នាំចូលពី `@webc.site/web/css.js` សម្រាប់សមាសភាពដេរ ការវាយកដាច់ដោយឡែក និងការនាំចូលតាម URL អនឡាញ ដើម្បីភ្ជាប់រចនាបថមិនឆ្លងគ្នាដោយស្វ័យប្រវែង៖
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)`: ជៀសវាងការឆ្លងគ្នាតាមខ្លឹមសារអក្សរសម្រាប់ `root` អាទិភាពបញ្ចូលតាមរយៈ `CSSStyleSheet` និង `adoptedStyleSheets` បើមិនគាំទ្រ ធ្លាក់ចុះសរសេរចូល node `<style>`
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`: ជៀសវាងការឆ្លងគ្នាតាម URL ស្តង់ដារ បន្ថែម `<link rel="stylesheet">` ចូល `document.head`
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA នាំចូលពី `@webc.site/web/clip.js` ហៅ `navigator.clipboard.writeText(text)` របស់ web browser ដើម្បីសរសេរអក្សរ។
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ នាំចូលពី `@webc.site/web/scroll.js`៖
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`: ភ្ជាប់ virtual scrollbar `bar` / slider `si` ដែលអាច hover រួចអូស នៅលើ `view` និង `inner` សមកាលទំហំដោយស្វ័យប្រវែងតាមរយៈ `ResizeObserver` និង microtask ត្រឡប់ tuple គ្រប់គ្រង `[sync, unmount]`។
+@README.md/kn/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA ಬ್ರೌಸರ್‌ನ ನೆಟಿವ್ DOM ಅನ್ನು ಅತ್ಯಂತ ಸರಳವಾಗಿ ನಿರ್ವಹಿಸುವ ಪ್ರಿಮಿಟಿವ್ ಲೈಬ್ರರಿ; ವರ್ಚುವಲ್ DOM ಅಥವಾ ರನ್‌ಟೈಮ್ ಟೆಂಪ್ಲೇಟ್ ವಿಶ್ಲೇಷಣೆಯ ಖರ್ಚು ಇಲ್ಲ.
+v_dKYvCcuIgeBSP422ds_w [Lynx](https://lynxjs.org/) ನಿರ್ಮಾಣ ಮೋಡ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ಇಂಟರ್‌ಫೇಸ್‌ಗಳನ್ನು [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) ಸಮಾನ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ನೋಡ್ ಪ್ರಿಮಿಟಿವ್‌ಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡಬಲ್ಲದು.
+BToVobQvOJ2eIicmbQg8UA # ಬಳಕೆ
+V3Zi29TrE3Qck30LORG0iQ ಪ್ರದರ್ಶನವು [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js) ನಿಂದ ಪಡೆಯಲಾಗಿದೆ:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ನಕಲಿಸುವ ಕ್ರಿಯೆಯನ್ನು ಹೊಂದಿರುವ ಸ್ಟೇಟಸ್ ಬಾರ್ ಅನ್ನು ಅಟಾಚ್ ಮಾಡಿ, ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಿ
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+IopxmaBMuv7uF32k9yG21g # ನೋಡ್ ಸೃಷ್ಟಿ
+HS6KgRTD3YX88eDKAHvK1w ಕೆಳಗಿನ ಫಂಕ್ಷನ್‌ಗಳು ಸಂಬಂಧಿತ ಟ್ಯಾಗ್ ಎಲಿಮೆಂಟ್‌ಗಳನ್ನು ಸೃಷ್ಟಿಸುತ್ತವೆ; ಖಾಲಿಯಲ್ಲದ `cls` ನೀಡಿದಾಗ `className` ಅನ್ನು ಸೆಟ್ ಮಾಡುತ್ತವೆ:
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`: ಯಾವುದೇ ಟ್ಯಾಗ್ ಹೆಸರಿನ ಆಧಾರದಲ್ಲಿ ಎಲಿಮೆಂಟ್ ಅನ್ನು ಸೃಷ್ಟಿಸುತ್ತದೆ
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`: ಸಾಮಾನ್ಯವಾಗಿ ಬಳಸುವ ಸೆಮಾಂಟಿಕ್ ನೋಡ್‌ಗಳನ್ನು ಸೃಷ್ಟಿಸುತ್ತವೆ
+Aik1HrZA5jhSj3__hdhBEw `$scroll(cls)`: ಸ್ಕ್ರೋಲ್ ಕಂಟೇನರ್ ಎಲಿಮೆಂಟ್ ಅನ್ನು ಸೃಷ್ಟಿಸುತ್ತದೆ
+3WsE7PUfykh6ormt0oHQEQ `$root()`: `document.body` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+wM5OA6Lq2Om9VGP0VMLVTw # ನೋಡ್ ಕಾರ್ಯಾಚರಣೆಗಳು
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`: `textContent` ಅನ್ನು ಸೆಟ್ ಮಾಡುತ್ತದೆ; `null` ಅಥವಾ `undefined` ನೀಡಿದಾಗ ಖಾಲಿ ಸ್ಟ್ರಿಂಗ್ ಆಗಿಸುತ್ತದೆ
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`: ಎಲಿಮೆಂಟ್‌ನ `className` ಅನ್ನು ಮರುಬರೆಯುತ್ತದೆ
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：ಗುಣಲಕ್ಷಣದ ಮೌಲ್ಯವನ್ನು ಬರೆಯುತ್ತದೆ; `val` ಮೌಲ್ಯವು `true` ಆಗಿದ್ದರೆ ಖಾಲಿ ಗುಣಲಕ್ಷಣವನ್ನು ಬರೆಯುತ್ತದೆ, `false`, `null` ಅಥವಾ `undefined` ಆಗಿದ್ದರೆ ಗುಣಲಕ್ಷಣವನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ
+c1ju0zGo7jlrEHOAUC8S8w $style(el, style_obj)：ಇನ್‌ಲೈನ್ ಸ್ಟೈಲ್ ಸ್ಟ್ರಿಂಗ್‌ಗಳು ಅಥವಾ ನೇರವಾಗಿ ಸ್ಟೈಲ್ ಆಬ್ಜೆಕ್ಟ್‌ಗಳನ್ನು ವಿಲೀನಗೊಳಿಸುವುದನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ
+W8n5-VkQbZei4Ll3QjltIQ $add(parent, ...child_li)：ಕೊನೆಯಲ್ಲಿ ಉಪನೋಡ್‌ಗಳನ್ನು ಸಮೂಹವಾಗಿ ಸೇರಿಸುತ್ತದೆ
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`：`ref` ನೋಡ್‌ನ ಮುಂದೆ ಉಪನೋಡ್ ಅನ್ನು ಸೇರಿಸುತ್ತದೆ (`ref` ಅನ್ನು ತಪ್ಪಿಸಿದರೆ ಕೊನೆಯಲ್ಲಿ ಸೇರಿಸುತ್ತದೆ)
+IQXpZBHc55VusZQW_I4RMQ $rm(parent, child)：ಮಾತೃ ನೋಡ್‌ನಿಂದ ನಿರ್ದಿಷ್ಟ ಉಪನೋಡ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ
+svTfxQfHgQUEAzRS0aDLSg # ಘಟನಾ ನಿಗಾ
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`：ಇವೆಂಟ್ ಲಿಸನರ್ ಅನ್ನು ಬೈಂಡ್ ಮಾಡಿ ಅನ್‌ಬೈಂಡ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಕ್ರಾಸ್-ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಏಕೀಕರಣಕ್ಕಾಗಿ, ಇವೆಂಟ್ ಹೆಸರು `tap` ಅನ್ನು ಬ್ರೌಸರ್‌ನ `click` ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡಲಾಗುತ್ತದೆ
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)` : `document.body` ನಲ್ಲಿ `keyup` ಇವೆಂಟ್‌ನಲ್ಲಿ `Escape` ಕೀಲಿಗೆ ಲಿಸನರ್ ಸೇರಿಸುತ್ತದೆ; ಪ್ರಸ್ತುತ ಫೋಕಸ್ `INPUT` ಅಥವಾ `TEXTAREA` ಒಳಗಿದ್ದರೆ ಮೊದಲು ಫೋಕಸ್ ತೆಗೆದುಹಾಕುತ್ತದೆ, ಇಲ್ಲದಿದ್ದರೆ `fn()` ಅನ್ನು ಟ್ರಿಗರ್ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಅನ್‌ಬೈಂಡ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+3eXH_VA72nTQsVOhy_KMwA # css ಮತ್ತು cssLoad
+G888w78UgG6M7hD3Mzl75g `@webc.site/web/css.js` ನಿಂದ ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ; ಸ್ವತಂತ್ರ ಪ್ಯಾಕೇಜಿಂಗ್ ಮತ್ತು ಆನ್‌ಲೈನ್ URL ಆಮದು ಮಾಡಿಕೊಳ್ಳುವ ಕಂಪೋನೆಂಟ್‌ಗಳಿಗೆ ಶೈಲಿಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಳವಡಿಸಿ ಪುನರಾವರ್ತನೆಯನ್ನು ತಪ್ಪಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ:
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)` : `txt` ನ ವಿಷಯದ ಆಧಾರದ ಮೇಲೆ `root` ನಲ್ಲಿ ಪುನರಾವರ್ತಿತ ಶೈಲಿಗಳನ್ನು ತಪ್ಪಿಸುತ್ತದೆ; ಮೊದಲು `CSSStyleSheet` ಮತ್ತು `adoptedStyleSheets` ಮೂಲಕ ಇಂಜೆಕ್ಟ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತದೆ, ಬೆಂಬಲವಿಲ್ಲದಿದ್ದರೆ `<style>` ನೋಡ್‌ಗೆ ಬರೆಯುವ ಡೌನ್‌ಗ್ರೇಡ್ ವಿಧಾನಕ್ಕೆ ಹೋಗುತ್ತದೆ
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)` : ಮಾನಕೀಕೃತ URL ಆಧಾರದ ಮೇಲೆ ಪುನರಾವರ್ತನೆಯನ್ನು ತಪ್ಪಿಸಿ, `document.head` ಗೆ `<link rel="stylesheet">` ಅನ್ನು ಸೇರಿಸುತ್ತದೆ
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA `@webc.site/web/clip.js` ನಿಂದ ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ನ `navigator.clipboard.writeText(text)` ಅನ್ನು ಕರೆದು ಪಠ್ಯವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಬರೆಯುತ್ತದೆ.
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js` ನಿಂದ ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ:
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)` : `view` ಮತ್ತು `inner` ಗಳ ಮೇಲೆ ಹೋವರ್/ಡ್ರ್ಯಾಗ್ ಮಾಡಬಹುದಾದ ವರ್ಚುವಲ್ ಸ್ಕ್ರೋಲ್‌ಬಾರ್ `bar` / ಸ್ಲೈಡರ್ `si` ಅನ್ನು ಬೈಂಡ್ ಮಾಡುತ್ತದೆ; `ResizeObserver` ಮತ್ತು ಮೈಕ್ರೋಟಾಸ್ಕ್‌ಗಳ ಮೂಲಕ ಗಾತ್ರಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಮಕಾಲೀಕರಿಸುತ್ತದೆ, ನಿಯಂತ್ರಣ ಟಪಲ್ ಆಗಿ `[sync, unmount]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+@README.md/hi/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA ब्राउज़र के नेटिव DOM के लिए एक अत्यंत सरल ऑपरेशन प्रिमिटिव लाइब्रेरी, जिसमें वर्चुअल DOM और रनटाइम टेम्प्लेट पार्सिंग का कोई ओवरहेड नहीं है।
+v_dKYvCcuIgeBSP422ds_w [Lynx](https://lynxjs.org/) बिल्ड मोड में सभी इंटरफ़ेस को [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) द्वारा स्वचालित रूप से समतुल्य [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) नोड प्रिमिटिव्स में मैप किया जा सकता है।
+BToVobQvOJ2eIicmbQg8UA # उपयोग
+V3Zi29TrE3Qck30LORG0iQ डेमो [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js) से लिया गया है:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // क्लिक करने पर कॉपी होने वाले स्टेटस बार को माउंट करें और अनमाउंट फ़ंक्शन लौटाएँ
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # इंटरफ़ेस
+IopxmaBMuv7uF32k9yG21g # नोड निर्माण
+HS6KgRTD3YX88eDKAHvK1w निम्नलिखित फ़ंक्शन संबंधित टैग एलिमेंट बनाते हैं, और यदि `cls` गैर-रिक्त है तो `className` सेट करते हैं:
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`: किसी भी टैग नाम के अनुसार एलिमेंट बनाता है
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`: सामान्यतः उपयोग किए जाने वाले सिमेंटिक नोड बनाते हैं
+Aik1HrZA5jhSj3__hdhBEw `$scroll(cls)`: स्क्रॉल करने योग्य कंटेनर एलिमेंट बनाता है
+3WsE7PUfykh6ormt0oHQEQ `$root()`: `document.body` लौटाता है
+wM5OA6Lq2Om9VGP0VMLVTw # नोड ऑपरेशन
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`: `textContent` सेट करता है; यदि `null` या `undefined` पास किया जाता है, तो इसे एक खाली स्ट्रिंग में बदल देता है
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`: एलिमेंट के `className` को ओवरराइट करता है
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：एट्रिब्यूट का मान लिखें; जब `val` `true` हो, तो खाली एट्रिब्यूट लिखें, और जब `val` `false`, `null` या `undefined` हो, तो एट्रिब्यूट हटा दें।
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`：इनलाइन स्टाइल स्ट्रिंग्स या सीधे स्टाइल ऑब्जेक्ट्स को मर्ज करने का समर्थन करता है
+W8n5-VkQbZei4Ll3QjltIQ $add(parent, ...child_li)：अंत में बैच में सब-नोड्स जोड़ें
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`：`ref` नोड से पहले सब-नोड डालें (यदि `ref` छोड़ दिया जाए तो अंत में जोड़ें)
+IQXpZBHc55VusZQW_I4RMQ `$rm(parent, child)`：पैरेंट नोड से निर्दिष्ट सब-नोड हटाएँ
+svTfxQfHgQUEAzRS0aDLSg # इवेंट लिसनिंग
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`：इवेंट लिसनर को बाइंड करता है और अनबाइंड करने वाला फ़ंक्शन लौटाता है; क्रॉस-प्लेटफ़ॉर्म एकीकरण के लिए, इवेंट नाम `tap` को स्वचालित रूप से ब्राउज़र के `click` में मैप किया जाता है
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`: `document.body` पर `keyup` इवेंट के लिए `Escape` की को लिसन करता है; यदि फ़ोकस वर्तमान में `INPUT` या `TEXTAREA` के अंदर है, तो पहले ब्लर इवेंट निष्पादित करता है, अन्यथा `fn()` को ट्रिगर करता है और अनबाइंडिंग फ़ंक्शन लौटाता है।
+3eXH_VA72nTQsVOhy_KMwA # css और cssLoad
+G888w78UgG6M7hD3Mzl75g `@webc.site/web/css.js` से इम्पोर्ट करें, ताकि स्वतंत्र पैकेजिंग और ऑनलाइन URL इम्पोर्ट किए गए कंपोनेंट्स द्वारा स्टाइल का स्वचालित माउंटिंग और डुप्लीकेशन रोका जा सके:
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)` टेक्स्ट की सामग्री के अनुसार `root` से डुप्लिकेट हटाता है, पहले `CSSStyleSheet` और `adoptedStyleSheets` के माध्यम से इंजेक्ट करने का प्रयास करता है, और यदि समर्थित नहीं है तो `<style>` नोड में लिखने के लिए डाउनग्रेड हो जाता है
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`：मानकीकृत URL के आधार पर डुप्लिकेट हटाएँ और `document.head` में `<link rel="stylesheet">` जोड़ें
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA `@webc.site/web/clip.js` से इम्पोर्ट करें, ब्राउज़र के `navigator.clipboard.writeText(text)` को कॉल करके टेक्स्ट लिखें।
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js` से आयात करें:
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`：`view` और `inner` पर होवर-ड्रैग वर्चुअल स्क्रॉलबार `bar` / स्लाइडर `si` को बाइंड करता है, `ResizeObserver` और माइक्रो-टास्क के माध्यम से आकार को स्वचालित रूप से सिंक करता है, और कंट्रोल टपल `[sync, unmount]` लौटाता है।
+@README.md/ug/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA تور كۆرگۈچنىڭ ئەسلى DOM مەشغۇلاتىغا ئائىت ئىنتايىن ئاددىي ئاماللار كىتابخانىسى، ۋيرتۇئال DOM ۋە يۈرۈش ۋاقتىدىكى قېلىپ تەھلىلى سەرپىياتى يوق.
+v_dKYvCcuIgeBSP422ds_w بارلىق ئىنتېرفېيسلار [Lynx](https://lynxjs.org/) قۇرۇلۇش ھالىتىدە [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) تەرىپىدىن تەڭ كۈچكە ئىگە [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) تۈگۈن ئەسلىي ئامالىلىرىغا ئاپتوماتىك ماسلاشتۇرۇلىدۇ.
+BToVobQvOJ2eIicmbQg8UA # ئىشلىتىش
+V3Zi29TrE3Qck30LORG0iQ مىسال [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js) دىن ئېلىندى:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // كلىك قىلىپ كۆچۈرۈش ھەرىكىتى بار ھالەت سېپىنى ئورنىتىپ، ئۇنى ئېلىۋېتىش فۇنكسىيەسىنى قايتۇرىدۇ
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ئارايۈز
+IopxmaBMuv7uF32k9yG21g # تۈگۈن ياراتىش
+HS6KgRTD3YX88eDKAHvK1w تۆۋەندىكى فۇنكسىيە ماس كېلىدىغان تاق يېزىق ئېلېمېنتىنى يارىتىدۇ ھەمدە كىرگۈزۈلگەن `cls` بوش ئەمەس بولغاندا `className` نى تەڭشەيدۇ:
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`：خالىغان بەلگە نامى بويىچە ئېلېمېنت يارىتىدۇ
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`：كۆپ ئىشلىتىلىدىغان مەنىۋى تۈگۈنلەرنى يارىتىش
+Aik1HrZA5jhSj3__hdhBEw $scroll(cls)：ئورالما ئېلېمېنتى يارىتىدۇ
+3WsE7PUfykh6ormt0oHQEQ `$root()`：`document.body` نى قايتۇرىدۇ
+wM5OA6Lq2Om9VGP0VMLVTw # تۈگۈنلەرنى ئىشلىتىش
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`：`textContent` نى تەڭشەيدۇ، `null` ياكى `undefined` كىرگۈزۈلگەندە بوش سۆز قىلىدۇ
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`：ئېلېمېنتنىڭ `className` سىنى ئالماشتۇرىدۇ
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：سِڭاق قىممىتىنى يېزىش؛ `val` `true` بولغاندا بوش سِڭاق يېزىلىدۇ، `false`، `null` ياكى `undefined` بولغاندا سِڭاق ئۆچۈرۈلىدۇ
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`：ئىچكى ستىل سىزىق ھەرپ-بەلگىسى ياكى بىۋاسىتە ستىل ئوبيېكتىنى بىرلەشتۈرۈشنى قوللايدۇ
+W8n5-VkQbZei4Ll3QjltIQ `$add(parent, ...child_li)`：ئاتا قوغۇلنىڭ ئاخىرىغا ياچىلىم قوغۇللارنى توپلاپ قوشىدۇ
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`: `ref` تۈگۈنىدىن بۇرۇن بالى تۈگۈننى قىستۇرىدۇ (`ref` يازىلمىغان بولسا ئاخىرقى ئۇچقا قوشۇلىدۇ)
+IQXpZBHc55VusZQW_I4RMQ `$rm(parent, child)`: ئاتا تۈگۈندىن بېكىتىلگەن بالى تۈگۈننى چىقىرىۋالىدۇ
+svTfxQfHgQUEAzRS0aDLSg # ھادىسى مۇئاۋىنى
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`: ھادىسى مۇئاۋىنىنى باغلايدۇ ۋە بىكار قىلىش فۇنكسىيەسىنى قايتۇرىدۇ؛ پلاتفورمىلار ئارىلىقىدا بىردەكلىكنى قولغا كەلتۈرۈش ئۈچۈن `tap` ھادىسى نامى ئاپتوماتىك ھالدا رازېر `click` قىلىپ ئەكسەشتۈرۈلىدۇ
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`：`document.body` دا `keyup` نىڭ `Escape` كۇنۇپكىسىنى تىڭشايدۇ؛ ئەگەر نۆۋەتتىكى فوكۇس `INPUT` ياكى `TEXTAREA` ئىچىدە بولسا ئالدى بىلەن فوكۇستىن چىقىرىش ئىجرا قىلىنىدۇ، بولمىسا `fn()` قوزغىتىلىدۇ، ۋە باغلىنىشنى يېشىش فۇنكسىيەسى قايتۇرۇلىدۇ
+3eXH_VA72nTQsVOhy_KMwA # css ۋە cssLoad
+G888w78UgG6M7hD3Mzl75g `@webc.site/web/css.js` دىن ئىمپورت قىلىنىدۇ، مۇستەقىل بولاقلاش ۋە توردىكى URL ئىمپورت قىلىدىغان كومپونېنتلار ئۈچۈن ئاپتوماتىك ئورنىتىلىدىغان تەكرارسىز ئۇسلۇبلارنى تەمىنلەيدۇ：
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)`：`root` نى تېكىست مەزمۇنى بويىچە تەكرارسىز قىلىدۇ، ئالدى بىلەن `CSSStyleSheet` ۋە `adoptedStyleSheets` ئارقىلىق كىرگۈزىدۇ، قوللىمىسا `<style>` تۈگۈنىگە تۆۋەنلىتىپ يازىدۇ
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`：نورماللاشتۇرۇلغان URL بويىچە تەكرارسىز قىلىدۇ، `document.head` غا `<link rel="stylesheet">` نى قوشىدۇ
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA `@webc.site/web/clip.js` دىن ئىمپورت قىلىنىدۇ، تېكىست يېزىش ئۈچۈن توركۆرگۈنىڭ `navigator.clipboard.writeText(text)` نى چاقىرىدۇ。
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js` دىن ئىمپورت قىلىنىدۇ：
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`：`view` ۋە `inner` ئۈستىدە ئۈستىگە كەلگەندە سۆرەيدىغان مەۋھۇم دومىلىما تاياقچە `bar` / سىيرىغۇچ `si` نى باغلايدۇ، `ResizeObserver` ۋە مىكرو ۋەزىپە ئارقىلىق ئۆلچەمنى ئاپتوماتىك ماسلاشتۇرىدۇ، `[sync, unmount]` كونترول كورتېجىنى قايتۇرىدۇ。
+@README.md/th/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA ไลบรารีพริมิทิฟสำหรับจัดการ DOM ของเบราว์เซอร์โดยตรงแบบเรียบง่ายสุดๆ ไม่มีค่าใช้จ่ายจาก Virtual DOM และการวิเคราะห์เทมเพลตขณะทำงาน
+v_dKYvCcuIgeBSP422ds_w อินเทอร์เฟซทั้งหมดในโหมดการสร้างของ [Lynx](https://lynxjs.org/) สามารถถูกแมปโดยอัตโนมัติไปยังโหนดพื้นฐานที่เทียบเท่ากันของ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ผ่าน [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) ได้
+BToVobQvOJ2eIicmbQg8UA # ใช้
+V3Zi29TrE3Qck30LORG0iQ ตัวอย่างมาจาก [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // ติดตั้งแถบสถานะที่มีฟังก์ชันคัดลอกเมื่อคลิก และคืนค่าฟังก์ชันถอนการติดตั้ง
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # อินเทอร์เฟซ
+IopxmaBMuv7uF32k9yG21g # การสร้างโหนด
+HS6KgRTD3YX88eDKAHvK1w ฟังก์ชันต่อไปนี้จะสร้างองค์ประกอบแท็กที่สอดคล้องกัน และตั้งค่า `className` เมื่อมีการส่ง `cls` ที่ไม่ใช่ค่าว่างเข้ามา:
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`：สร้างองค์ประกอบตามชื่อแท็กใด ๆ
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`：สร้างโหนดตามความหมายที่ใช้บ่อย
+Aik1HrZA5jhSj3__hdhBEw `$scroll(cls)`：สร้างองค์ประกอบคอนเทนเนอร์แบบเลื่อน
+3WsE7PUfykh6ormt0oHQEQ `$root()`：คืนค่า `document.body`
+wM5OA6Lq2Om9VGP0VMLVTw # การดำเนินการกับโหนด
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`：ตั้งค่า `textContent` หากส่ง `null` หรือ `undefined` เข้ามา จะเปลี่ยนเป็นสตริงว่าง
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`：เขียนทับ `className` ขององค์ประกอบ
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：เขียนค่าแอตทริบิวต์; เมื่อ `val` เป็น `true` จะเขียนแอตทริบิวต์แบบไม่มีค่า เมื่อเป็น `false`, `null` หรือ `undefined` จะลบแอตทริบิวต์ออก
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`：รองรับทั้งสตริงสไตล์แบบอินไลน์หรือการรวมอ็อบเจกต์สไตล์โดยตรง
+W8n5-VkQbZei4Ll3QjltIQ `$add(parent, ...child_li)`：เพิ่มโหนดลูกแบบกลุ่มที่ท้ายสุด
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`: แทรกโหนดลูกไว้ก่อนโหนด `ref` (หากไม่ระบุ `ref` จะถูกเพิ่มท้ายสุด)
+IQXpZBHc55VusZQW_I4RMQ `$rm(parent, child)`：ลบโหนดลูกที่ระบุออกจากโหนดแม่
+svTfxQfHgQUEAzRS0aDLSg # การติดตามเหตุการณ์
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`：ผูกตัวฟังเหตุการณ์และคืนค่าฟังก์ชันสำหรับยกเลิกการผูก; เพื่อให้ทำงานได้แบบเดียวกันในทุกแพลตฟอร์ม ชื่อเหตุการณ์ `tap` จะถูกแมปเป็น `click` ของเบราว์เซอร์โดยอัตโนมัติ
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`：ติดตามการกดปุ่ม `Escape` ในเหตุการณ์ `keyup` บน `document.body` หากโฟกัสปัจจุบันอยู่ภายใน `INPUT` หรือ `TEXTAREA` จะทำการปล่อยโฟกัสก่อน มิฉะนั้นจะเรียกใช้ `fn()` และคืนค่าฟังก์ชันสำหรับยกเลิกการติดตาม
+3eXH_VA72nTQsVOhy_KMwA # css และ cssLoad
+G888w78UgG6M7hD3Mzl75g นำเข้าจาก `@webc.site/web/css.js` เพื่อให้แพ็กเกจอิสระและส่วนประกอบที่นำเข้าผ่าน URL ออนไลน์สามารถติดตั้งและกำจัดสไตล์ที่ซ้ำซ้อนโดยอัตโนมัติ:
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)`：กำจัดข้อมูลซ้ำซ้อนใน `root` ตามเนื้อหาข้อความ โดยจะพยายามแทรกผ่าน `CSSStyleSheet` และ `adoptedStyleSheets` ก่อน หากไม่รองรับจะเปลี่ยนไปเขียนลงในโหนด `<style>` แทน
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`: กำจัดค่าซ้ำตาม URL ที่ถูก normalize และเพิ่ม `<link rel="stylesheet">` เข้าใน `document.head`
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA นำเข้าจาก `@webc.site/web/clip.js` โดยเรียกใช้ `navigator.clipboard.writeText(text)` ของเบราว์เซอร์เพื่อบันทึกข้อความ。
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ จาก `@webc.site/web/scroll.js` นำเข้า:
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`：ผูกแถบเลื่อนเสมือนแบบลาก (hover-drag) `bar` / สไลเดอร์ `si` เข้ากับ `view` และ `inner` ซิงก์ขนาดอัตโนมัติผ่าน `ResizeObserver` และไมโครทาสก์ คืนค่า control tuple `[sync, unmount]`
