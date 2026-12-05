@@ -4102,3 +4102,60 @@ inl4vVo_HvATOO3a7CCUug # clipWrite
 cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
 L4uEVVrx-qlJbYrayvrhtQ Import mula sa `@webc.site/web/scroll.js`:
 vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`: I-bind ang virtual scroll bar `bar` / slider `si` sa `view` at `inner` para sa hover-dragging, awtomatikong i-sync ang mga sukat gamit ang `ResizeObserver` at mga microtask, at magbalik ng `[sync, unmount]` control tuple.
+@README.md/my/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA ဘရောက်ဇာ၏ မူလ DOM ကို အလွယ်တကူ စီမံနိုင်သည့် အခြေခံပရိုဂရမ်မင်းလ်စ်တွဲဖြစ်ပြီး Virtual DOM နှင့် runtime template ဖတ်ရှုမှုဆိုင်ရာ အကုန်အကျမရှိပါ။
+v_dKYvCcuIgeBSP422ds_w အားလုံး interface များကို [Lynx](https://lynxjs.org/) build mode တွင် [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild) ဖြင့် သက်ဆိုင်ရာ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) node primitive များအဖြစ် အလိုအလျောက် mapping လုပ်နိုင်သည်။
+BToVobQvOJ2eIicmbQg8UA # အသုံးပြုခြင်း
+V3Zi29TrE3Qck30LORG0iQ ပြသချက်သည် [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js) မှ ရယူထားသည်：
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // ကလစ်နှိပ်ပြီး ကူးယူနိုင်သော လုပ်ဆောင်ချက်ပါသည့် အခြေအနေဘားကို မောင့်တင်ပြီး ဖယ်ရှားရန်ဖန်ရှင်ကို ပြန်လည်ပေးပါ
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # အင်တာဖေ့စ်
+IopxmaBMuv7uF32k9yG21g # နိုဒ်ဖန်တီးခြင်း
+HS6KgRTD3YX88eDKAHvK1w အောက်ပါဖန်ရှင်သည် သက်ဆိုင်ရာ tag element ကို ဖန်တီးပြီး `cls` သည် non-empty ဖြစ်ပါက `className` ကို သတ်မှတ်ပေးသည်။
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`：မည်သည့် tag အမည်ဖြင့်မဆို element တစ်ခုကို ဖန်တီးသည်
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`：သုံးနှုန်းများသော အဓိပ္ပာယ်ပိုင်းဆိုင်ရာ နိုဒ်များကို ဖန်တီးခြင်း
+Aik1HrZA5jhSj3__hdhBEw $scroll(cls)：Scroll ကွန်တိန်နာအစိတ်အပိုင်းကို ဖန်တီးခြင်း
+3WsE7PUfykh6ormt0oHQEQ `$root()`：`document.body` ကို ပြန်ပေးသည်
+wM5OA6Lq2Om9VGP0VMLVTw # နိုဒ်လုပ်ဆောင်မှုများ
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`：`textContent` ကို သတ်မှတ်သည်၊ `null` သို့မဟုတ် `undefined` ပို့သည့်အခါ ချိတ်စာသားကို ဟာသွင်းသည်
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`：အစိတ်အပိုင်း၏ `className` ကို အစားထိုးသည်
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`：ဂုဏ်သတ္တိတန်ဖိုးကို ရေးသားသည်။ `val` သည် `true` ဖြစ်လျှင် ဂုဏ်သတ္တိကို အလွတ်အဖြစ် ရေးသားပြီး `false`၊ `null` သို့မဟုတ် `undefined` ဖြစ်လျှင် ဂုဏ်သတ္တိကို ဖယ်ရှားသည်
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`：အတွင်းစတိုင်း စာတန်းကို ထောက်ပံ့သကဲ့သို့ စတိုင်းအရာဝတ္ထုကို တိုက်ရိုက်ပေါင်းစပ်နိုင်သည်
+W8n5-VkQbZei4Ll3QjltIQ `$add(parent, ...child_li)`：အောက်ဆုံးတွင် ယာဉ်ကလေးနိုဒ်များကို အစုလိုက်ထည့်သွင်းသည်
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`：`ref` နိုဒ်၏ ရှေ့တွင် ယာဉ်ကလေးနိုဒ်ကို ထည့်သွင်းသည် (`ref` ကို မဖော်ပြလျှင် အောက်ဆုံးတွင် ထည့်သွင်းသည်)
+IQXpZBHc55VusZQW_I4RMQ `$rm(parent, child)`：မိဘနိုဒ်မှ သတ်မှတ်ထားသော ယာဉ်ကလေးနိုဒ်ကို ဖယ်ရှားသည်
+svTfxQfHgQUEAzRS0aDLSg # ဖြစ်ရပ်စောင့်ကြည့်မှု
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`：ဖြစ်ရပ်စောင့်ကြည့်မှုကို ချိတ်ဆက်ပြီး ချေဖျက်ရန်ဖန်ရှင်ကို ပြန်ပေးသည်။ ပလက်ဖောင်းအမျိုးမျိုးတွင် တစ်သမတ်တည်းဖြစ်စေရန် ဖြစ်ရပ်အမည် `tap` ကို ဘရောက်ဇာ၏ `click` အဖြစ် အလိုအလျောက်ပြောင်းလဲသည်
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`：`document.body` တွင် `keyup` ဖြစ်ရပ်၏ `Escape` ခလုတ်ကို စောင့်ကြည့်သည်။ လက်ရှိ focus သည် `INPUT` သို့မဟုတ် `TEXTAREA` အတွင်းရှိပါက ဦးစွာ focus ပျောက်မှုကို လုပ်ဆောင်ပြီး မဟုတ်ပါက `fn()` ကို လုပ်ဆောင်ကာ ချေဖျက်ရန်ဖန်ရှင်ကို ပြန်ပေးသည်
+3eXH_VA72nTQsVOhy_KMwA # css နှင့် cssLoad
+G888w78UgG6M7hD3Mzl75g `@webc.site/web/css.js` မှ တင်သွင်းထားပြီး သီးခြားပက်ကေ့ချ်နှင့် အွန်လိုင်း URL မှ တင်သွင်းသော ကော့ပိုနင့်များတွင် စတိုင်းလ်များကို အလိုအလျောက်တပ်ဆင်ကာ ထပ်တလဲလဲမှုကို ဖယ်ရှားရန် အသုံးပြုသည်။
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)`：စာသားအကြောင်းအရာအရ `root` တွင် ထပ်တလဲလဲမှုကို ဖယ်ရှားသည်။ `CSSStyleSheet` နှင့် `adoptedStyleSheets` များဖြင့် အရင်ဆုံး ထည့်သွင်းရန်ကြိုးစားပြီး မထောက်ပံ့ပါက `<style>` နိုဒ်ထဲသို့ အဆင့်ဆင့်ပြောင်း၍ ရေးသားသည်
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`：စံဖွဲ့စည်းထားသော URL အရ ထပ်တလဲလဲမှုကို ဖယ်ရှားပြီး `document.head` တွင် `<link rel="stylesheet">` ကို ထည့်သွင်းသည်
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA `@webc.site/web/clip.js` မှ တင်သွင်းထားပြီး ဘရောက်ဇာ၏ `navigator.clipboard.writeText(text)` ကို ခေါ်ဆိုကာ စာသားကို ရေးသားသည်။
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js` မှ တင်သွင်းထားသည်။
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`：`view` နှင့် `inner` တို့ပေါ်တွင် ကြည့်ရှုမှုနှင့် ဆွဲရွှေ့မှုဖြင့် လှုပ်ရှားသော ဗာကျူးရော်လ်လင်းဘား `bar` / စလိုက်ကာ `si` တို့ကို ချိတ်ဆက်သည်။ `ResizeObserver` နှင့် မိုက်ခရိုတာစ်များဖြင့် အရွယ်အစားများကို အလိုအလျောက်ညှိပေးပြီး `[sync, unmount]` ထိန်းချုပ်မှုတူရီကို ပြန်ပေးသည်။
