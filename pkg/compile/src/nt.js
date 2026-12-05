@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import read from '@1-/read'
 import { ESC_INLINE } from '@i18n.site/bfmt/esc.js'
@@ -17,24 +17,13 @@ import {
   TARGET_LYNX,
   TARGET_WEB
 } from './const.js'
+import { isDir, posNorm, realDir } from './fs.js'
 
 const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
   COMP_FILE = '_.nt',
   DEFAULT_FROM = 'zh',
   DEFAULT_SUFFIX = '.js',
   HASH_LEN = 12,
-  posNorm = (path_str) => path_str.replaceAll('\\', '/') || '.',
-  // Canonicalize symlinked directories (e.g. /var -> /private/var on macOS)
-  realDir = (path_str) => {
-    const abs = resolve(path_str)
-    try {
-      return realpathSync(abs)
-    } catch {
-      return abs
-    }
-  },
-  isDir = (path_str) =>
-    existsSync(path_str) && statSync(path_str).isDirectory(),
   compScan = (root_dir, include_demo = false) => {
     const out_li = [],
       walk = (dir) => {

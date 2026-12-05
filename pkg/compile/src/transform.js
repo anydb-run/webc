@@ -6,6 +6,7 @@ const I18N_PKG = '@webc.site/i18n',
   MACRO_NAME = '$i18n',
   PROD_FN = 'i18nReg',
   DEV_FN = 'i18nDev',
+  COMP_FN = 'i18nComp',
   NON_REF_PARENT = new Set([
     'FunctionDeclaration',
     'FunctionExpression',
@@ -171,14 +172,7 @@ const I18N_PKG = '@webc.site/i18n',
     walkBody(body_node, null, '')
   }
 
-export const i18nTransform = (
-  code,
-  file_path,
-  comp_key,
-  key_map,
-  is_prod = false,
-  comp_id = 0
-) => {
+const transformCore = (code, file_path, key_map, runtime_fn, head_args) => {
   if (!code.includes(MACRO_NAME)) return { code, map: null, changed: false }
 
   const { program, errors } = parseSync(file_path, code, {
@@ -187,7 +181,6 @@ export const i18nTransform = (
   if (errors.length > 0) throw [ERR_MACRO_ARG, file_path, errors[0].message]
 
   const s = new MagicString(code),
-    runtime_fn = is_prod ? PROD_FN : DEV_FN,
     local_set = new Set(),
     all_ident_set = new Set()
 
@@ -214,8 +207,7 @@ export const i18nTransform = (
     if (node.type === 'Identifier') all_ident_set.add(node.name)
   })
 
-  const l_name = pickSafeName(code, all_ident_set),
-    comp_arg = is_prod ? String(comp_id) : JSON.stringify(comp_key)
+  const l_name = pickSafeName(code, all_ident_set)
 
   visitAst(program, null, '', (node) => {
     if (node.type !== 'CallExpression') return
@@ -244,7 +236,7 @@ export const i18nTransform = (
     s.overwrite(
       cb.start,
       arrow_pos + 2,
-      comp_arg + ', ' + prefix + l_name + ') =>'
+      head_args + ', ' + prefix + l_name + ') =>'
     )
     rewriteBody(cb.body, param_map, l_name, s)
     changed = true
@@ -258,3 +250,39 @@ export const i18nTransform = (
     changed: true
   }
 }
+
+export const i18nTransform = (
+    code,
+    file_path,
+    comp_key,
+    key_map,
+    is_prod = false,
+    comp_id = 0
+  ) =>
+    transformCore(
+      code,
+      file_path,
+      key_map,
+      is_prod ? PROD_FN : DEV_FN,
+      is_prod ? String(comp_id) : JSON.stringify(comp_key)
+    ),
+  i18nTransformComp = (
+    code,
+    file_path,
+    key_map,
+    from_lang,
+    lang_li,
+    base_rel = './i18n/'
+  ) =>
+    transformCore(
+      code,
+      file_path,
+      key_map,
+      COMP_FN,
+      [
+        'import.meta.url',
+        JSON.stringify(from_lang),
+        JSON.stringify(lang_li),
+        JSON.stringify(base_rel)
+      ].join(', ')
+    )

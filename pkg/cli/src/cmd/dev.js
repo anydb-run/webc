@@ -7,54 +7,18 @@ import { createRsbuild } from '@rsbuild/core'
 import { rsbuildConf } from '@webc.site/rsbuild'
 import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
 import { DEFAULT_FROM, DEFAULT_UI_DIR, ERR_COMP_NOT_FOUND } from '../const.js'
+import { htmlTpl, lynxWrapCode } from '../lib/tpl.js'
 import { siteDev } from './site.js'
 
 const langListOf = (comp_dir, from_lang) => {
-    const i18n_dir = join(comp_dir, 'i18n')
-    if (!existsSync(i18n_dir)) return [from_lang]
-    const li = readdirSync(i18n_dir, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
-      .map((d) => d.name)
-      .sort()
-    return li.length > 0 ? li : [from_lang]
-  },
-  htmlTpl = (title) =>
-    '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    title +
-    '</title></head><body></body></html>\n',
-  lynxDevCode = (entry_src, lang_li, from_lang) =>
-    "import { langConf, i18nApply } from '@webc.site/i18n'\n" +
-    "import { pageInit, renderFlagSet } from '@webc.site/lynx/page.js'\n" +
-    "import { btsI18nBind, mtsI18nBind } from '@webc.site/lynx/bridge.js'\n" +
-    "import { eventDispatch } from '@webc.site/lynx'\n" +
-    "import { onDestroy, onMessage, onRenderPage } from '@lynx-js/lynx-runtime/mts'\n" +
-    "import { bindPage } from '@lynx-js/lynx-runtime/bts'\n" +
-    'import mount from ' +
-    JSON.stringify(entry_src) +
-    '\n\n' +
-    'const LANG_LI = ' +
-    JSON.stringify(lang_li) +
-    ',\n' +
-    '  FROM_LANG = ' +
-    JSON.stringify(from_lang) +
-    '\n\n' +
-    'if (__MAIN_THREAD__) {\n' +
-    '  let unmount = null\n' +
-    '  mtsI18nBind(onMessage, i18nApply)\n' +
-    '  onRenderPage(() => {\n' +
-    '    renderFlagSet(true)\n' +
-    "    const page = globalThis.__CreatePage('0', 0, {})\n" +
-    '    pageInit(page)\n' +
-    '    langConf({ lang_li: LANG_LI, lang: FROM_LANG })\n' +
-    '    unmount = mount(page)\n' +
-    '    renderFlagSet(false)\n' +
-    '  })\n' +
-    '  onDestroy(() => unmount?.())\n' +
-    '  globalThis.__webcEvent = eventDispatch\n' +
-    '} else if (__BACKGROUND__) {\n' +
-    '  const page = bindPage()\n' +
-    '  btsI18nBind(page, {})\n' +
-    '}\n'
+  const i18n_dir = join(comp_dir, 'i18n')
+  if (!existsSync(i18n_dir)) return [from_lang]
+  const li = readdirSync(i18n_dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .sort()
+  return li.length > 0 ? li : [from_lang]
+}
 
 export default async ({
   comp = '',
@@ -119,7 +83,7 @@ export default async ({
   if (!use_lynx) return { web: web_srv, url: web_url }
 
   const lynx_wrap = join(cache_dir, 'entry-lynx.js')
-  write(lynx_wrap, lynxDevCode(entry_file, lang_li, from_lang))
+  write(lynx_wrap, lynxWrapCode(entry_file, lang_li, from_lang))
 
   const lynx_conf = await rsbuildConf({
     cwd: base_dir,

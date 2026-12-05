@@ -4,7 +4,17 @@ import { tplBind } from './tpl.js'
 export let LANG = ''
 export let LANG_LI = []
 
-const HOOK_SET = new Set(),
+const BUS_KEY = Symbol.for('webc:i18n'),
+  BUS =
+    globalThis[BUS_KEY] ??
+    (globalThis[BUS_KEY] = {
+      lang: '',
+      lang_li: [],
+      hook_set: new Set(),
+      sync_set: new Set(),
+      comp_cache: new Map(),
+      channel: null
+    }),
   PROD_CACHE = new Map(),
   DEV_CACHE = new Map(),
   DEV_VER_MAP = new Map(),
@@ -19,13 +29,34 @@ const HOOK_SET = new Set(),
     dev_load: null
   }
 
-let channel = null
+BUS.sync_set.add(() => {
+  LANG = BUS.lang
+  LANG_LI = BUS.lang_li
+})
+if (BUS.lang) LANG = BUS.lang
+if (BUS.lang_li.length > 0) LANG_LI = BUS.lang_li
 
-const channelInit = () => {
-    if (channel || !globalThis.BroadcastChannel) return
-    channel = new globalThis.BroadcastChannel(BC_NAME)
-    channel.onmessage = ({ data }) => {
-      if (data && data !== LANG) langApply(data, false)
+const syncExport = () => BUS.sync_set.forEach((fn) => fn()),
+  langMatch = (code, lang_li, from_lang) => {
+    if (!lang_li || lang_li.length === 0) return from_lang
+    if (code) {
+      if (lang_li.includes(code)) return code
+      const low = code.toLowerCase(),
+        ci = lang_li.find((l) => l.toLowerCase() === low)
+      if (ci) return ci
+      const base_tag = low.split('-')[0],
+        base_hit = lang_li.find(
+          (l) => l.toLowerCase().split('-')[0] === base_tag
+        )
+      if (base_hit) return base_hit
+    }
+    return lang_li.includes(from_lang) ? from_lang : lang_li[0]
+  },
+  channelInit = () => {
+    if (BUS.channel || !globalThis.BroadcastChannel) return
+    BUS.channel = new globalThis.BroadcastChannel(BC_NAME)
+    BUS.channel.onmessage = ({ data }) => {
+      if (data && data !== BUS.lang) langApply(data, false)
     }
   },
   prodUrl = (code) => {
@@ -86,11 +117,21 @@ const channelInit = () => {
     DEV_CACHE.set(cache_key, task)
     return task
   },
+  compFetch = (url) => {
+    const cached = BUS.comp_cache.get(url)
+    if (cached) return cached
+    const task = (async () =>
+      (await import(/* @vite-ignore */ /* webpackIgnore: true */ url))
+        .default)()
+    BUS.comp_cache.set(url, task)
+    return task
+  },
   langApply = (code, broadcast) => {
-    LANG = code
+    BUS.lang = code
+    syncExport()
     STORE?.setItem(STORAGE_KEY, code)
-    if (broadcast && channel) channel.postMessage(code)
-    HOOK_SET.forEach((fn) => fn(code))
+    if (broadcast && BUS.channel) BUS.channel.postMessage(code)
+    BUS.hook_set.forEach((fn) => fn(code))
   }
 
 export const langConf = ({
@@ -103,7 +144,10 @@ export const langConf = ({
     prod_load,
     dev_load
   }) => {
-    if (lang_li) LANG_LI = lang_li
+    if (lang_li) {
+      BUS.lang_li = lang_li
+      syncExport()
+    }
     if (from_lang) CFG.from_lang = from_lang
     else if (lang && !CFG.from_lang) CFG.from_lang = lang
     if (lang_map) CFG.lang_map = lang_map
@@ -112,17 +156,18 @@ export const langConf = ({
     if (prod_load !== undefined) CFG.prod_load = prod_load
     if (dev_load !== undefined) CFG.dev_load = dev_load
     channelInit()
-    const initial = (lang ?? STORE?.getItem(STORAGE_KEY)) || LANG_LI[0] || 'zh'
-    if (initial && initial !== LANG) langApply(initial, false)
+    const initial =
+      (lang ?? STORE?.getItem(STORAGE_KEY)) || BUS.lang_li[0] || 'zh'
+    if (initial && initial !== BUS.lang) langApply(initial, false)
   },
   langSet = (code) => {
-    if (!code || code === LANG) return
+    if (!code || code === BUS.lang) return
     langApply(code, true)
   },
   onLang = (fn) => {
-    HOOK_SET.add(fn)
-    if (LANG) fn(LANG)
-    return () => HOOK_SET.delete(fn)
+    BUS.hook_set.add(fn)
+    if (BUS.lang) fn(BUS.lang)
+    return () => BUS.hook_set.delete(fn)
   },
   // Production runtime binding emitted by @webc.site/compile
   i18nReg = (comp_id, apply) => {
@@ -133,6 +178,33 @@ export const langConf = ({
         bundle_li = await prodFetch(code)
       if (!active || my_seq !== seq) return
       apply(bundle_li[comp_id] ?? [])
+    }
+    const un = onLang(refresh)
+    return () => {
+      active = false
+      un()
+    }
+  },
+  // Standalone ESM component runtime binding emitted by @webc.site/compile
+  i18nComp = (meta_url, from_lang, lang_li, base_rel, apply) => {
+    channelInit()
+    if (!BUS.lang) {
+      const initial = langMatch(
+        STORE?.getItem(STORAGE_KEY) || globalThis.navigator?.language || '',
+        lang_li,
+        from_lang
+      )
+      langApply(initial, false)
+    }
+    let active = true,
+      seq = 0
+    const refresh = async (code) => {
+      const my_seq = ++seq,
+        target = langMatch(code, lang_li, from_lang),
+        url = new URL(base_rel + target + '.js', meta_url).href,
+        dict = await compFetch(url)
+      if (!active || my_seq !== seq) return
+      apply(dict ?? [])
     }
     const un = onLang(refresh)
     return () => {
@@ -155,7 +227,7 @@ export const langConf = ({
       set = new Set()
       DEV_HOOK_MAP.set(comp_key, set)
     }
-    const rerun = () => refresh(LANG || 'zh')
+    const rerun = () => refresh(BUS.lang || 'zh')
     set.add(rerun)
     const un = onLang(refresh)
     return () => {
@@ -181,9 +253,13 @@ export const langConf = ({
   },
   // Reset runtime state for isolated unit tests
   i18nReset = () => {
-    LANG = ''
-    LANG_LI = []
-    HOOK_SET.clear()
+    BUS.channel?.close?.()
+    BUS.channel = null
+    BUS.lang = ''
+    BUS.lang_li = []
+    syncExport()
+    BUS.hook_set.clear()
+    BUS.comp_cache.clear()
     PROD_CACHE.clear()
     DEV_CACHE.clear()
     DEV_VER_MAP.clear()

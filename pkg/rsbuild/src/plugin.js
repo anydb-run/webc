@@ -1,5 +1,6 @@
-import { existsSync, realpathSync, statSync, watch } from 'node:fs'
+import { existsSync, watch } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
+import { isDir, posNorm, realDir } from '@webc.site/compile/fs.js'
 import { compileNt } from '@webc.site/compile/nt.js'
 import { i18nTransform } from '@webc.site/compile/transform.js'
 import { pluginStylus } from '@rsbuild/plugin-stylus'
@@ -9,18 +10,6 @@ const DEV_I18N_PREFIX = '/_i18n/',
   WATCH_DEBOUNCE_MS = 50,
   DEFAULT_FROM = 'zh',
   WS_PKG_ROOT = resolve(import.meta.dirname, '..', '..'),
-  posNorm = (path_str) => path_str.replaceAll('\\', '/') || '.',
-  // Canonicalize symlinked paths so resourcePath and cwd align (e.g. /var -> /private/var)
-  realDir = (path_str) => {
-    const abs = resolve(path_str)
-    try {
-      return realpathSync(abs)
-    } catch {
-      return abs
-    }
-  },
-  isDir = (path_str) =>
-    existsSync(path_str) && statSync(path_str).isDirectory(),
   // Walk upward from a JS file to locate the nearest component root containing i18n/<from_lang>/_.nt
   compDirFind = (file_path, cwd, from_lang) => {
     let cur = realDir(dirname(file_path))
@@ -48,6 +37,7 @@ const DEV_I18N_PREFIX = '/_i18n/',
   baseAlias = () => ({
     '@webc.site/web': join(WS_PKG_ROOT, 'web', 'src', 'dom.js'),
     '@webc.site/web/clip.js': join(WS_PKG_ROOT, 'web', 'src', 'clip.js'),
+    '@webc.site/web/css.js': join(WS_PKG_ROOT, 'web', 'src', 'css.js'),
     '@webc.site/web/scroll.js': join(WS_PKG_ROOT, 'web', 'src', 'scroll.js'),
     '@webc.site/i18n': join(WS_PKG_ROOT, 'i18n', 'src', 'state.js'),
     '@webc.site/rx': join(WS_PKG_ROOT, 'rx', 'src', 'rx.js'),

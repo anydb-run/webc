@@ -1,13 +1,12 @@
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import read from '@1-/read'
+import { isDir } from '@webc.site/compile/fs.js'
 
 const LS_PREFIX = '/ls/',
   DOC_PREFIX = '/doc/',
   DEFAULT_FROM = 'zh',
   DEFAULT_UI = 'ui',
-  isDir = (path_str) =>
-    existsSync(path_str) && statSync(path_str).isDirectory(),
   safeSeg = (seg) =>
     Boolean(seg) &&
     !seg.includes('..') &&
@@ -78,8 +77,14 @@ export const DEFAULT_SITE = 'site',
     }
     return out_li
   },
-  // Generate @webc.site/catalog module exposing COMP_LI, DEMO_MAP, LANG_LI, FROM_LANG
-  catalogCodeGen = (ui_root, site_root, from_lang = DEFAULT_FROM) => {
+  // Generate @webc.site/catalog module exposing COMP_LI, DEMO_MAP, LANG_LI, FROM_LANG, PKG_NAME, PKG_VER
+  catalogCodeGen = (
+    ui_root,
+    site_root,
+    from_lang = DEFAULT_FROM,
+    pkg_name = '@webc.site/ui',
+    pkg_ver = '0.1.0'
+  ) => {
     const comp_li = siteCompScan(ui_root),
       lang_li = siteLangScan(ui_root, site_root, from_lang),
       meta_li = comp_li.map(({ name, has_demo, has_i18n }) => ({
@@ -107,6 +112,12 @@ export const DEFAULT_SITE = 'site',
       ',\n' +
       '  FROM_LANG = ' +
       JSON.stringify(from_lang) +
+      ',\n' +
+      '  PKG_NAME = ' +
+      JSON.stringify(pkg_name) +
+      ',\n' +
+      '  PKG_VER = ' +
+      JSON.stringify(pkg_ver) +
       ',\n' +
       '  DEMO_MAP = {\n' +
       demo_entries +
