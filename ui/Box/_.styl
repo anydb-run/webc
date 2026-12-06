@@ -1,3 +1,19 @@
+@keyframes boxMaskIn
+  from
+    opacity 0
+
+  to
+    opacity 1
+
+@keyframes boxPopIn
+  from
+    opacity 0
+    transform scale(0.95) translateY(8px)
+
+  to
+    opacity 1
+    transform scale(1) translateY(0)
+
 .Box
   position fixed
   top 0
@@ -19,6 +35,7 @@
     left 0
     background #00000024
     backdrop-filter blur(4px)
+    animation boxMaskIn 0.2s ease both
 
   &>.Wrap
     position relative
@@ -28,10 +45,12 @@
     display flex
     flex-direction column
     align-items stretch
+    animation boxPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both
 
     &>.BoxCard
       background #ffffffeb
       backdrop-filter blur(16px)
+      border 1px solid #ffffffcc
       border-radius 24px
       box-shadow 0 20px 40px #0000001a, 0 1px 3px #00000008
       box-sizing border-box
@@ -40,7 +59,7 @@
       max-height 80vh
       min-width 280px
       width 100%
-      padding 24px 20px
+      padding 26px 24px
       overflow hidden
 
     &>.X
