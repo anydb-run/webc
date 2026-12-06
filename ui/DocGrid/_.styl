@@ -1,0 +1,53 @@
+.DocGrid
+  display grid
+  grid-template-columns 240px minmax(0, 900px) 220px
+  justify-content center
+  gap 32px
+  align-items start
+
+  &.NoSide
+    grid-template-columns minmax(0, 860px) 220px
+
+  &.WideSide
+    grid-template-columns 252px minmax(0, 820px) 210px
+
+  @media (max-width 1200px)
+    &.WideSide
+      grid-template-columns 240px minmax(0, 1fr)
+
+      .Toc
+        display none
+
+  @media (max-width 1150px)
+    grid-template-columns 210px minmax(0, 1fr)
+
+    &.NoSide
+      grid-template-columns minmax(0, 1fr)
+
+    .Toc
+      display none
+
+  @media (max-width 860px)
+    &.WideSide
+      grid-template-columns minmax(0, 1fr)
+      gap 20px
+
+  @media (max-width 760px)
+    grid-template-columns minmax(0, 1fr)
+    gap 24px
+
+.Col2
+  display grid
+  grid-template-columns minmax(0, 1fr) minmax(0, 1fr)
+  gap 32px
+  align-items start
+
+  &>.Col
+    display flex
+    flex-direction column
+    gap 28px
+    min-width 0
+
+  @media (max-width 900px)
+    grid-template-columns minmax(0, 1fr)
+    gap 28px

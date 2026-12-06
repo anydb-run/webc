@@ -128,14 +128,18 @@ const MOD_LI = [
     'Lg',
     'Bg',
     'Btn',
+    'Badge',
+    'DocGrid',
     'Back',
     'Box',
     'Card',
+    'CmdTab',
     'Code',
     'Copy',
     'H1',
     'I18n',
     'Md',
+    'Menu',
     'Nav',
     'NavMenu',
     'O',
@@ -145,13 +149,18 @@ const MOD_LI = [
     'Select',
     'Side',
     'Tab',
+    'Timeline',
     'Toast',
+    'Toc',
     'key',
+    'lazyMount',
+    'link',
     'markdown',
     'math',
     'outTap',
     'rx',
     'scrollHide',
+    'scrollSpy',
     'store'
   ],
   mod = {}
@@ -524,6 +533,76 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
       setMenuActive('/zh/ui/')
       un_menu()
       side.unmount()
+
+      // 8. Badge, DocGrid, Menu, Toc, Timeline, CmdTab, scrollSpy, and lazyMount on Lynx
+      const un_badge = mod.Badge.default(),
+        un_doc_grid = mod.DocGrid.default(),
+        side_picked = [],
+        [, setSideActive, un_side_menu] = mod.Menu.default(
+          env.page,
+          '文档',
+          [
+            ['开发', '#dev', true],
+            ['样式', '#styl', false, 3]
+          ],
+          (href) => side_picked.push(href)
+        ),
+        spy_seen = [],
+        spy_target = $div('Sec'),
+        un_spy = mod.scrollSpy.default(
+          [spy_target],
+          (idx) => spy_seen.push(idx),
+          env.page
+        ),
+        [, un_toc] = mod.Toc.default(
+          env.page,
+          'TOC',
+          [['Intro', spy_target, 2]],
+          env.page
+        ),
+        tl_picked = [],
+        [, setTlActive, un_tl] = mod.Timeline.default(
+          env.page,
+          'Blog',
+          [['2026', [['Release', '12-06', '/release', true, '2026-12-06']]]],
+          env.page,
+          (href) => tl_picked.push(href)
+        ),
+        [setCmdLabels, refreshCmd, un_cmd] = mod.CmdTab.default(
+          env.page,
+          [
+            ['a', 'Online', ['cdn1', 'cdn2'], (h) => 'import ' + h, 'js'],
+            ['b', 'Local', ['bun', 'npx'], (p) => p + ' add', 'sh']
+          ],
+          'a'
+        ),
+        lazy_host = $div('Lazy'),
+        un_lazy = mod.lazyMount.default(lazy_host, async () => ({
+          default: (h) => {
+            const inner = $div('LazyOk')
+            h.children.push(inner)
+            return () => {}
+          }
+        }))
+      await tick()
+      expect(emitEvt(findCls(env.page, 'MenuItem')[1], 'tap')).toBe(true)
+      expect(side_picked).toEqual(['#styl'])
+      expect(spy_seen).toEqual([0])
+      expect(emitEvt(findCls(env.page, 'TlCard')[0], 'tap')).toBe(true)
+      expect(tl_picked).toEqual(['/release'])
+      setSideActive('#dev')
+      setTlActive('/release')
+      setCmdLabels(['CDN', 'CLI'])
+      refreshCmd()
+
+      un_lazy()
+      un_cmd()
+      un_tl()
+      un_toc()
+      un_spy()
+      un_side_menu()
+      un_doc_grid()
+      un_badge()
 
       // Clean unmount everything and assert empty Lynx page tree
       un_search()

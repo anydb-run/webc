@@ -168,9 +168,22 @@ let tmp_dir = '',
   Nav,
   NavMenu,
   navMenuHydrate,
+  Menu,
+  menuHydrate,
+  Toc,
+  tocHydrate,
+  Timeline,
+  timelineHydrate,
+  CmdTab,
+  Badge,
+  DocGrid,
   Search,
   Side,
   scrollHide,
+  scrollSpy,
+  spyScan,
+  lazyMount,
+  mdHydrate,
   rxMod,
   routeMod,
   linkMod,
@@ -193,6 +206,8 @@ beforeAll(async () => {
     'Lg',
     'Bg',
     'Btn',
+    'Badge',
+    'DocGrid',
     'Box',
     'Scroll',
     'I18n',
@@ -206,12 +221,17 @@ beforeAll(async () => {
     'Card',
     'Select',
     'Code',
+    'CmdTab',
     'Md',
+    'Menu',
     'Nav',
     'NavMenu',
     'Search',
     'Side',
+    'Timeline',
+    'Toc',
     'key',
+    'lazyMount',
     'link',
     'markdown',
     'math',
@@ -220,6 +240,7 @@ beforeAll(async () => {
     'route',
     'rx',
     'scrollHide',
+    'scrollSpy',
     'store'
   ]) {
     const src_dir = join(ROOT_DIR, 'ui', name),
@@ -253,7 +274,21 @@ beforeAll(async () => {
   Card = (await import(join(tmp_dir, 'Card', '_.js'))).default
   Select = (await import(join(tmp_dir, 'Select', '_.js'))).default
   Code = (await import(join(tmp_dir, 'Code', '_.js'))).default
-  Md = (await import(join(tmp_dir, 'Md', '_.js'))).default
+  const md_mod = await import(join(tmp_dir, 'Md', '_.js'))
+  Md = md_mod.default
+  mdHydrate = md_mod.mdHydrate
+  Badge = (await import(join(tmp_dir, 'Badge', '_.js'))).default
+  DocGrid = (await import(join(tmp_dir, 'DocGrid', '_.js'))).default
+  const menu_mod = await import(join(tmp_dir, 'Menu', '_.js'))
+  Menu = menu_mod.default
+  menuHydrate = menu_mod.menuHydrate
+  const toc_mod = await import(join(tmp_dir, 'Toc', '_.js'))
+  Toc = toc_mod.default
+  tocHydrate = toc_mod.tocHydrate
+  const tl_mod = await import(join(tmp_dir, 'Timeline', '_.js'))
+  Timeline = tl_mod.default
+  timelineHydrate = tl_mod.timelineHydrate
+  CmdTab = (await import(join(tmp_dir, 'CmdTab', '_.js'))).default
   Nav = (await import(join(tmp_dir, 'Nav', '_.js'))).default
   const nav_menu_mod = await import(join(tmp_dir, 'NavMenu', '_.js'))
   NavMenu = nav_menu_mod.default
@@ -261,6 +296,10 @@ beforeAll(async () => {
   Search = (await import(join(tmp_dir, 'Search', '_.js'))).default
   Side = (await import(join(tmp_dir, 'Side', '_.js'))).default
   scrollHide = (await import(join(tmp_dir, 'scrollHide', '_.js'))).default
+  const spy_mod = await import(join(tmp_dir, 'scrollSpy', '_.js'))
+  scrollSpy = spy_mod.default
+  spyScan = spy_mod.spyScan
+  lazyMount = (await import(join(tmp_dir, 'lazyMount', '_.js'))).default
   rxMod = await import(join(tmp_dir, 'rx', '_.js'))
   linkMod = await import(join(tmp_dir, 'link', '_.js'))
   pjaxMod = await import(join(tmp_dir, 'pjax', '_.js'))
@@ -779,15 +818,24 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     const scroll_view = dom.makeNode('div')
     scroll_view.scrollTop = 0
-    const [nav_l, nav_r, un_nav] = Nav(host, scroll_view)
+    const [nav_l, nav_r, un_nav] = Nav(host, scroll_view),
+      nav_el = findByClass(host, 'Nav')[0]
     expect(nav_l.className).toBe('NavL')
     expect(nav_r.className).toBe('NavR')
+    expect(nav_el.classList.contains('Hide')).toBe(false)
+    expect(nav_el.classList.contains('Float')).toBe(false)
     scroll_view.scrollTop = 100
     scroll_view.emit('scroll')
-    expect(findByClass(host, 'Nav')[0].classList.contains('Hide')).toBe(true)
+    expect(nav_el.classList.contains('Hide')).toBe(true)
+    expect(nav_el.classList.contains('Float')).toBe(true)
+    scroll_view.scrollTop = 70
+    scroll_view.emit('scroll')
+    expect(nav_el.classList.contains('Hide')).toBe(false)
+    expect(nav_el.classList.contains('Float')).toBe(true)
     scroll_view.scrollTop = 20
     scroll_view.emit('scroll')
-    expect(findByClass(host, 'Nav')[0].classList.contains('Hide')).toBe(false)
+    expect(nav_el.classList.contains('Hide')).toBe(false)
+    expect(nav_el.classList.contains('Float')).toBe(false)
 
     un_nav()
     un_md()
@@ -800,29 +848,74 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     un_pop()
     expect(host.children.length).toBe(0)
 
-    // Verify ui/scrollHide anti-jitter delta, offset threshold, and cleanup
+    // Verify ui/scrollHide anti-jitter delta, offset threshold, float state, and cleanup
     const sh_states = [],
       sh_view = dom.makeNode('div')
     sh_view.scrollTop = 0
-    const un_sh = scrollHide(sh_view, (hide) => sh_states.push(hide), 48, 6)
+    const un_sh = scrollHide(
+      sh_view,
+      (hide, floated) => sh_states.push([hide, floated]),
+      48,
+      6
+    )
     sh_view.scrollTop = 50
     sh_view.emit('scroll')
-    expect(sh_states).toEqual([true])
+    expect(sh_states).toEqual([[true, true]])
     sh_view.scrollTop = 47
     sh_view.emit('scroll')
-    expect(sh_states).toEqual([true, false])
+    expect(sh_states).toEqual([
+      [true, true],
+      [false, false]
+    ])
     sh_view.scrollTop = 70
     sh_view.emit('scroll')
     sh_view.scrollTop = 67
     sh_view.emit('scroll')
-    expect(sh_states).toEqual([true, false, true])
+    expect(sh_states).toEqual([
+      [true, true],
+      [false, false],
+      [true, true]
+    ])
     sh_view.scrollTop = 60
     sh_view.emit('scroll')
-    expect(sh_states).toEqual([true, false, true, false])
+    expect(sh_states).toEqual([
+      [true, true],
+      [false, false],
+      [true, true],
+      [false, true]
+    ])
+    sh_view.scrollTop = 20
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([
+      [true, true],
+      [false, false],
+      [true, true],
+      [false, true],
+      [false, false]
+    ])
     un_sh()
     sh_view.scrollTop = 120
     sh_view.emit('scroll')
-    expect(sh_states).toEqual([true, false, true, false])
+    expect(sh_states).toEqual([
+      [true, true],
+      [false, false],
+      [true, true],
+      [false, true],
+      [false, false]
+    ])
+
+    // Mounting scrollHide when already scrolled past offset syncs float state immediately
+    const mid_states = [],
+      mid_view = dom.makeNode('div')
+    mid_view.scrollTop = 100
+    const un_mid_sh = scrollHide(
+      mid_view,
+      (hide, floated) => mid_states.push([hide, floated]),
+      48,
+      6
+    )
+    expect(mid_states).toEqual([[false, true]])
+    un_mid_sh()
 
     // Verify ui/rx reactive container and ui/route path normalization
     const count = rxMod.val(1),
@@ -1236,5 +1329,297 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       if (prev.pjax === undefined) delete globalThis[Symbol.for('webc.pjax')]
       else globalThis[Symbol.for('webc.pjax')] = prev.pjax
     }
+  })
+
+  test('ui/Menu, ui/Toc, ui/Timeline, ui/CmdTab, ui/scrollSpy, ui/lazyMount, mdHydrate, Badge, and DocGrid work and hydrate cleanly', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    const un_badge = Badge(),
+      un_grid = DocGrid()
+    expect(typeof un_badge).toBe('function')
+    expect(typeof un_grid).toBe('function')
+
+    // 1. scrollSpy + spyScan
+    const h2_a = dom.makeNode('h2'),
+      h3_b = dom.makeNode('h3'),
+      article = dom.makeNode('article'),
+      sv = dom.makeNode('div')
+    h2_a.setAttribute('id', 'a')
+    h2_a.textContent = 'Section A'
+    h2_a.rect = { top: 20 }
+    h3_b.setAttribute('id', 'b')
+    h3_b.textContent = 'Sub B'
+    h3_b.rect = { top: 240 }
+    article.append(h2_a, h3_b)
+    article.querySelectorAll = () => [h2_a, h3_b]
+    expect(spyScan(article).map((x) => x.slice(0, 3))).toEqual([
+      ['a', 'Section A', 2],
+      ['b', 'Sub B', 3]
+    ])
+
+    const spy_active = [],
+      un_spy = scrollSpy([h2_a, h3_b], (idx) => spy_active.push(idx), sv, 100)
+    expect(spy_active).toEqual([0])
+    h2_a.rect = { top: -180 }
+    h3_b.rect = { top: 40 }
+    sv.emit('scroll')
+    expect(spy_active).toEqual([0, 1])
+    un_spy()
+
+    // 2. Menu CSR & menuHydrate
+    const menu_host = dom.makeNode('div'),
+      menu_picked = [],
+      [setMenuItems, setMenuActive, un_menu] = Menu(
+        menu_host,
+        'Docs',
+        [
+          ['Dev', '/doc/dev', true],
+          ['Style', '/doc/styl', false, 3]
+        ],
+        (href) => menu_picked.push(href)
+      ),
+      m_items = findByClass(menu_host, 'MenuItem')
+    expect(m_items.length).toBe(2)
+    expect(m_items[0].classList.contains('A')).toBe(true)
+    expect(m_items[1].classList.contains('L3')).toBe(true)
+    m_items[1].emit('click', { preventDefault: () => {} })
+    expect(menu_picked).toEqual(['/doc/styl'])
+    expect(m_items[1].classList.contains('A')).toBe(true)
+    setMenuItems([['Intro', '#intro', true]])
+    setMenuActive(0)
+    expect(findByClass(menu_host, 'MenuItem').length).toBe(1)
+    un_menu()
+    expect(menu_host.children.length).toBe(0)
+
+    const hyd_menu = dom.makeNode('aside'),
+      hyd_list = dom.makeNode('nav'),
+      hyd_a1 = dom.makeNode('a'),
+      hyd_a2 = dom.makeNode('a'),
+      hyd_picks = []
+    hyd_menu.className = 'Menu'
+    hyd_list.className = 'MenuList'
+    hyd_a1.className = 'MenuItem A'
+    hyd_a1.setAttribute('href', '#one')
+    hyd_a2.className = 'MenuItem'
+    hyd_a2.setAttribute('href', '#two')
+    hyd_list.append(hyd_a1, hyd_a2)
+    hyd_menu.append(hyd_list)
+    const [setHydActive, un_hyd_menu] = menuHydrate(hyd_menu, (href) =>
+      hyd_picks.push(href)
+    )
+    hyd_a2.emit('click', { preventDefault: () => {} })
+    expect(hyd_picks).toEqual(['#two'])
+    expect(hyd_a2.classList.contains('A')).toBe(true)
+    setHydActive('#one')
+    expect(hyd_a1.classList.contains('A')).toBe(true)
+    un_hyd_menu()
+
+    // 3. Toc CSR & tocHydrate
+    h2_a.rect = { top: 20 }
+    h3_b.rect = { top: 240 }
+    const toc_host = dom.makeNode('div'),
+      [setTocSrc, un_toc] = Toc(toc_host, 'TOC', article, sv, 100),
+      toc_links = findByClass(toc_host, 'MenuItem')
+    expect(toc_links.length).toBe(2)
+    expect(toc_links[0].classList.contains('A')).toBe(true)
+    h2_a.rect = { top: -150 }
+    h3_b.rect = { top: 50 }
+    sv.emit('scroll')
+    expect(toc_links[0].classList.contains('A')).toBe(false)
+    expect(toc_links[1].classList.contains('A')).toBe(true)
+    setTocSrc([['Custom', h2_a, 2]])
+    expect(findByClass(toc_host, 'MenuItem').length).toBe(1)
+    un_toc()
+    expect(toc_host.children.length).toBe(0)
+
+    const prev_get = dom.getElementById
+    dom.getElementById = (id) => (id === 'a' ? h2_a : id === 'b' ? h3_b : null)
+    const static_toc = dom.makeNode('aside'),
+      st_list = dom.makeNode('nav'),
+      st_a1 = dom.makeNode('a'),
+      st_a2 = dom.makeNode('a')
+    static_toc.className = 'Menu Toc'
+    st_list.className = 'MenuList'
+    st_a1.className = 'MenuItem L2'
+    st_a1.setAttribute('href', '#a')
+    st_a2.className = 'MenuItem L3'
+    st_a2.setAttribute('href', '#b')
+    st_list.append(st_a1, st_a2)
+    static_toc.append(st_list)
+    const un_hyd_toc = tocHydrate(static_toc, sv, 100)
+    expect(st_a2.classList.contains('A')).toBe(true)
+    un_hyd_toc()
+    dom.getElementById = prev_get
+
+    // 4. Timeline CSR & timelineHydrate drawer
+    const tl_host = dom.makeNode('div'),
+      tl_picks = [],
+      [setTlGroups, setTlActive, un_tl] = Timeline(
+        tl_host,
+        'Blog',
+        [
+          [
+            '2026',
+            [
+              ['Release', '12-06', '/blog/release', true, '2026-12-06'],
+              ['Design', '12-02', '/blog/design', false, '2026-12-02']
+            ]
+          ]
+        ],
+        dom.body,
+        (href) => tl_picks.push(href)
+      )
+    await tick()
+    expect(findByClass(tl_host, 'Badge')[0].textContent).toBe('2')
+    expect(findByClass(tl_host, 'TlCard').length).toBe(2)
+    findByClass(tl_host, 'TlMobBtn')[0].emit('click')
+    const tl_side = findByClass(dom.body, 'Side').at(-1)
+    expect(tl_side.classList.contains('Open')).toBe(true)
+    expect(findByClass(tl_side, 'Badge')[0].textContent).toBe('2')
+    findByClass(tl_side, 'TlCard')[1].emit('click', {
+      preventDefault: () => {}
+    })
+    expect(tl_picks).toEqual(['/blog/design'])
+    expect(tl_side.classList.contains('Open')).toBe(false)
+    setTlGroups([['2025', [['Init', '11-01', '/blog/init', false]]]])
+    setTlActive('/blog/init')
+    expect(findByClass(tl_host, 'TlCard')[0].classList.contains('A')).toBe(true)
+    un_tl()
+    expect(tl_host.children.length).toBe(0)
+
+    const ssg_tl = dom.makeNode('aside'),
+      ssg_head = dom.makeNode('div'),
+      ssg_act = dom.makeNode('div'),
+      ssg_btn = dom.makeNode('button'),
+      ssg_track = dom.makeNode('nav'),
+      ssg_yr = dom.makeNode('section'),
+      ssg_card = dom.makeNode('a'),
+      ssg_name = dom.makeNode('span')
+    ssg_tl.className = 'Timeline'
+    ssg_head.className = 'TlHead'
+    ssg_act.className = 'TlAct'
+    ssg_btn.className = 'Btn Pill TlMobBtn'
+    ssg_track.className = 'TlTrack'
+    ssg_yr.className = 'TlYear'
+    ssg_card.className = 'TlCard A'
+    ssg_card.setAttribute('href', '/blog/a')
+    ssg_name.className = 'TlName'
+    ssg_name.textContent = 'Post A'
+    ssg_card.append(ssg_name)
+    ssg_yr.append(ssg_card)
+    ssg_track.append(ssg_yr)
+    ssg_act.append(ssg_btn)
+    ssg_head.append(ssg_act)
+    ssg_tl.append(ssg_head, ssg_track)
+    const ssg_tl_picks = [],
+      un_hyd_tl = timelineHydrate(ssg_tl, dom.body, (href) =>
+        ssg_tl_picks.push(href)
+      )
+    await tick()
+    ssg_btn.emit('click')
+    findByClass(findByClass(dom.body, 'Side').at(-1), 'TlCard')[0].emit(
+      'click',
+      { preventDefault: () => {} }
+    )
+    expect(ssg_tl_picks).toEqual(['/blog/a'])
+    un_hyd_tl()
+
+    // 5. CmdTab tab switch, Select option change, store persistence, setLabels, refresh
+    let cmd_suffix = '1'
+    const cmd_host = dom.makeNode('div'),
+      [setCmdLabels, refreshCmd, un_cmd] = CmdTab(
+        cmd_host,
+        [
+          [
+            'online',
+            'Online',
+            ['cdn1', 'cdn2'],
+            (h) => 'import ' + h + '@' + cmd_suffix,
+            'js',
+            'test_cmd_cdn'
+          ],
+          ['local', 'Local', ['bun', 'npx'], (p) => p + ' add', 'sh']
+        ],
+        'online',
+        'test_cmd_tab'
+      )
+    await tick()
+    expect(findByClass(cmd_host, 'SelMenu').length).toBe(2)
+    expect(findByClass(cmd_host, 'Code')[0].children[0].textContent).toBe(
+      'import cdn1@1'
+    )
+    findByClass(cmd_host, 'Opt')[1].emit('click', { stopPropagation: () => {} })
+    expect(findByClass(cmd_host, 'Code')[0].children[0].textContent).toBe(
+      'import cdn2@1'
+    )
+    cmd_suffix = '2'
+    refreshCmd()
+    expect(findByClass(cmd_host, 'Code')[0].children[0].textContent).toBe(
+      'import cdn2@2'
+    )
+    setCmdLabels(['在线', '本地'])
+    expect(findByClass(cmd_host, 'CmdLbl')[0].textContent).toBe('在线')
+    un_cmd()
+    expect(cmd_host.children.length).toBe(0)
+
+    // 6. lazyMount failure retry -> success + unmount
+    let attempts = 0,
+      lazy_cleaned = 0
+    const lazy_host = dom.makeNode('div'),
+      un_lazy = lazyMount(
+        lazy_host,
+        async () => {
+          ++attempts
+          if (attempts === 1) throw new Error('net')
+          return {
+            default: (h) => {
+              const box = dom.makeNode('div')
+              box.textContent = 'Mounted!'
+              h.append(box)
+              return () => {
+                ++lazy_cleaned
+              }
+            }
+          }
+        },
+        null,
+        () => 'Retry me'
+      )
+    await tick()
+    const retry_btn = findByClass(lazy_host, 'LoadErr')[0]
+    expect(retry_btn.textContent).toBe('Retry me')
+    retry_btn.emit('click')
+    await tick()
+    expect(lazy_host.children[0].textContent).toBe('Mounted!')
+    un_lazy()
+    expect(lazy_cleaned).toBe(1)
+    expect(lazy_host.children.length).toBe(0)
+
+    // 7. mdHydrate attaches Copy button onto pre.MdCode and cleans up
+    const md_art = dom.makeNode('article'),
+      md_pre = dom.makeNode('pre'),
+      md_code = dom.makeNode('code')
+    md_art.className = 'Md'
+    md_pre.className = 'MdCode'
+    md_code.textContent = 'bun test'
+    md_pre.append(md_code)
+    md_art.append(md_pre)
+    md_art.querySelectorAll = () => [md_pre]
+    md_pre.querySelector = () => md_code
+    const un_hyd_md = mdHydrate(md_art)
+    await tick()
+    expect(findByClass(md_art, 'MdCodeWrap').length).toBe(1)
+    expect(findByClass(md_art, 'Copy').length).toBe(1)
+    un_hyd_md()
+    un_grid()
+    un_badge()
   })
 })

@@ -121,16 +121,20 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
 
       expect(dl_res.comp_li).toEqual([
         'Back',
+        'Badge',
         'Bg',
         'Box',
         'Btn',
         'Card',
+        'CmdTab',
         'Code',
         'Copy',
+        'DocGrid',
         'H1',
         'I18n',
         'Lg',
         'Md',
+        'Menu',
         'Nav',
         'NavMenu',
         'O',
@@ -140,8 +144,11 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         'Select',
         'Side',
         'Tab',
+        'Timeline',
         'Toast',
+        'Toc',
         'key',
+        'lazyMount',
         'link',
         'markdown',
         'math',
@@ -150,12 +157,25 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         'route',
         'rx',
         'scrollHide',
+        'scrollSpy',
         'store'
       ])
       expect(existsSync(join(dl_dir, 'Copy/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Copy/_.css'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Menu/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Menu/_.css'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Toc/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Timeline/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Timeline/svg/archive.svg'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'CmdTab/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'Badge/_.css'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'DocGrid/_.css'))).toBe(true)
       expect(existsSync(join(dl_dir, 'scrollHide/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'scrollHide/_.css'))).toBe(false)
+      expect(existsSync(join(dl_dir, 'scrollSpy/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'scrollSpy/_.css'))).toBe(false)
+      expect(existsSync(join(dl_dir, 'lazyMount/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'lazyMount/_.css'))).toBe(false)
       expect(existsSync(join(dl_dir, 'rx/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'rx/_.css'))).toBe(false)
       expect(existsSync(join(dl_dir, 'route/_.js'))).toBe(true)
@@ -184,7 +204,15 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       expect(pub_res.comp_li).toEqual(dl_res.comp_li)
       expect(existsSync(join(pub_dir, 'dl/manifest.json'))).toBe(true)
       expect(existsSync(join(pub_dir, 'Copy.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'Menu.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'Toc.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'Timeline.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'CmdTab.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'Badge.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'DocGrid.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'scrollHide.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'scrollSpy.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'lazyMount.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'rx.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'route.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'math.js'))).toBe(true)

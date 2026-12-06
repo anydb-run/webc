@@ -1,6 +1,7 @@
 import './_.styl'
-import { $a, $add, $attr, $div, $new, $rm, $span, $txt } from '@webc.site/web'
+import { $add, $a, $attr, $div, $new, $rm, $span, $txt } from '@webc.site/web'
 import Code from '../Code/_.js'
+import Copy from '../Copy/_.js'
 import { mdBrief, parse } from '../markdown/_.js'
 import { isExtUrl, mdConf, resolveHref } from '../markdown/url.js'
 import {
@@ -195,6 +196,26 @@ const C_ROOT = 'Md',
 export const mdSplit = (md_text = '') => {
     const [brief, body] = mdBrief(md_text)
     return [brief, body]
+  },
+  // Attach floating Copy buttons onto pre-rendered SSG <pre class="MdCode"> blocks
+  mdHydrate = (root) => {
+    if (!root?.querySelectorAll) return () => {}
+    const un_li = []
+    for (const pre of root.querySelectorAll('pre.MdCode')) {
+      if (pre.parentNode?.className?.includes('MdCodeWrap')) continue
+      const wrap = $div('MdCodeWrap'),
+        code_el = pre.querySelector('code'),
+        code_txt = (code_el || pre).textContent || ''
+      pre.parentNode?.insertBefore?.(wrap, pre)
+      $add(wrap, pre)
+      const copy_box = $div('MdCodeCopy')
+      $add(wrap, copy_box)
+      const un_copy = Copy(copy_box, () => code_txt)
+      if (typeof un_copy === 'function') un_li.push(un_copy)
+    }
+    return () => {
+      for (let i = un_li.length - 1; i >= 0; --i) un_li[i]()
+    }
   },
   // Render safe DOM markdown nodes inside host with embedded Code blocks, [[MD_XXX, val]] config, and lazy MathML
   mdRender = (host, md_text = '', codeMount = Code, conf_li = []) => {

@@ -240,23 +240,21 @@ describe('pkg/site SSG modules', () => {
       }),
       { html } = rendered
 
-    expect(html).toContain('class="DocGrid BlogGrid"')
-    expect(html).toContain('class="BlogSide" id="BlogSide"')
-    expect(html).toContain('class="BlogYear"')
-    expect(html).toContain('<span class="BlogYearTxt">2026</span>')
-    expect(html).toContain(
-      'class="BlogCard A" href="/zh/blog/2026/release.html"'
-    )
+    expect(html).toContain('class="DocGrid WideSide"')
+    expect(html).toContain('class="Timeline" id="BlogSide"')
+    expect(html).toContain('class="TlYear"')
+    expect(html).toContain('<span class="TlYearTxt">2026</span>')
+    expect(html).toContain('class="TlCard A" href="/zh/blog/2026/release.html"')
     expect(html).not.toContain('BlogDot')
     expect(html).not.toContain('BlogCardDesc')
     expect(html).toContain(
-      '<time class="BlogCardDate" datetime="2026-12-06">12-06</time>'
+      '<time class="TlDate" datetime="2026-12-06">12-06</time>'
     )
     expect(html).toContain(
-      '<time class="BlogCardDate" datetime="2026-12-02">12-02</time>'
+      '<time class="TlDate" datetime="2026-12-02">12-02</time>'
     )
     expect(html).toContain(
-      '<time class="BlogCardDate" datetime="2026-11-25">11-25</time>'
+      '<time class="TlDate" datetime="2026-11-25">11-25</time>'
     )
     expect(html.indexOf('2026-12-06')).toBeLessThan(html.indexOf('2026-12-02'))
     expect(html.indexOf('2026-12-02')).toBeLessThan(html.indexOf('2026-11-25'))

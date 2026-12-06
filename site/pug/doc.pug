@@ -3,45 +3,45 @@ extends ./_.pug
 block body
   - var has_blog_side = Boolean(is_blog && blog_group_li && blog_group_li.length)
   - var has_doc_side = Boolean(!is_blog && doc_nav_li && doc_nav_li.length)
-  - var grid_cls = has_blog_side ? 'DocGrid BlogGrid' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide'
+  - var grid_cls = has_blog_side ? 'DocGrid WideSide' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide'
   - var post_total = blog_post_li ? blog_post_li.length : 0
   - var pub_date = (meta && meta.date ? String(meta.date) : (history && history.created ? String(history.created) : '')).slice(0, 10)
   - var upd_date = history && history.updated ? String(history.updated).slice(0, 10) : ''
   section.DocPage
     div(class=grid_cls)
       if has_blog_side
-        aside.BlogSide#BlogSide
-          .BlogSideHead
-            .BlogSideTitle
-              span.BlogSideTxt #{t.blog || 'Blog'}
-              span.BlogCount #{post_total}
-            .BlogSideAct
-              button.BlogMobBtn#BlogMobBtn(type="button" aria-label=(t.blog || 'Blog'))
+        aside.Timeline#BlogSide
+          .TlHead
+            .TlTitle
+              span.TlTxt #{t.blog || 'Blog'}
+              span.Badge #{post_total}
+            .TlAct
+              button.Btn.Pill.TlMobBtn#BlogMobBtn(type="button" aria-label=(t.blog || 'Blog'))
                 span.Ico
-                span.BlogMobTxt #{t.blog || 'Blog'}
-                span.BlogCount #{post_total}
+                span.TlMobTxt #{t.blog || 'Blog'}
+                span.Badge #{post_total}
               if blog_rss_href
-                a.BlogRss(href=blog_rss_href title=(t.rss || 'RSS') aria-label=(t.rss || 'RSS'))
+                a.BtnC.Sm.BlogRss(href=blog_rss_href title=(t.rss || 'RSS') aria-label=(t.rss || 'RSS'))
                   span.Ico
-          nav.BlogTimeline#BlogTimeline(aria-label=(t.blog || 'Blog'))
+          nav.TlTrack#BlogTimeline(aria-label=(t.blog || 'Blog'))
             each grp in blog_group_li
-              section.BlogYear
+              section.TlYear
                 if grp.year
-                  .BlogYearHead
-                    span.BlogYearTxt #{grp.year}
-                    span.BlogYearLine
-                .BlogCardList
+                  .TlYearHead
+                    span.TlYearTxt #{grp.year}
+                    span.TlYearLine
+                .TlList
                   each post in grp.items
-                    a(class=(post.active ? 'BlogCard A' : 'BlogCard') href=post.href)
+                    a(class=(post.active ? 'TlCard A' : 'TlCard') href=post.href)
                       if post.date
-                        time.BlogCardDate(datetime=post.date) #{post.month_day || post.date}
-                      span.BlogCardTitle #{post.title}
+                        time.TlDate(datetime=post.date) #{post.month_day || post.date}
+                      span.TlName #{post.title}
       else if has_doc_side
-        aside.DocSide
-          .SideHead #{t.nav_doc || 'Docs'}
-          nav.DocNav
+        aside.Menu.DocSide
+          .MenuHead #{t.nav_doc || 'Docs'}
+          nav.MenuList
             each d in doc_nav_li
-              a(class=(d.active ? 'DocNavLink A' : 'DocNavLink') href=d.href) #{d.label}
+              a(class=(d.active ? 'MenuItem A' : 'MenuItem') href=d.href) #{d.label}
       .DocMain
         .H1
           h1 #{md_title || title}
@@ -52,8 +52,8 @@ block body
                 span  · #{t.updated || 'Updated'}: #{upd_date}
         article.Md!= body
       if toc_li && toc_li.length
-        aside.DocToc
-          .SideHead #{t.toc || 'TOC'}
-          nav.TocNav
+        aside.Menu.Toc
+          .MenuHead #{t.toc || 'TOC'}
+          nav.MenuList
             each item in toc_li
-              a(class=('TocLink L' + item.level) href=('#' + item.id)) #{item.text}
+              a(class=('MenuItem L' + item.level) href=('#' + item.id)) #{item.text}
