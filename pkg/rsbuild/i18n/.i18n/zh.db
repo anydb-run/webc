@@ -3274,3 +3274,55 @@ as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：یەکەم ناونیشانی IPv4ی تۆ
 y7pqo3To6eP76PtshVfGLA لە `@webc.site/rsbuild/site.js` هێنراوە:
 ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：لە دۆخی گەشەپێدانی وێبسایتی پیشانداندا، `/ls/<lang>.json` و `/doc/<Comp>/<lang>.md` ڕادەگرێت و بە شێوەی دینامیکی لیستی پێکهاتەکان و بەڵگەنامەکان دەگەڕێنێتەوە
 kqL6jPjrHdQAi_wTRBk4ow هەناردەکردنی یارمەتیدەر: `DEFAULT_SITE`、`siteCompScan`、`siteLangScan`、`docRead`、`briefFromMd`、`lsBuild`、`catalogCodeGen`
+@README.md/am/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg የዌብ እና [Lynx](https://lynxjs.org/) ሁለቱንም ጫፎች የሚያገናኝ የ[Rsbuild](https://rsbuild.dev/) ፕላጊን ስብስብንና የልማት ሰርቨር ሚድልዌርን አንድ ያድርግ።
+FfaDSKVS80kmSiCtbRIEaw የStylusን ኮምፓይል እና በኮምፖነንቶች መካከል ያለውን የስታይል ገደብ ምርመራ ለማስገጠም፣ `$i18n` ማክሮን በቀጥታ ለመለወጥ፣ በልማት ጊዜ የቋንቋ ፓኬጅ ጥያቄ ኢንተርፌስንና የፋይል ለውጥ ሙቅ ማሻሻያን ለማቅረብ፣ እንዲሁም የኮምፖነንት ማሳያ ጣቢያ የሀብት ኢንዴክስ ኢንተርፌስን ለማቅረብ ይሰራል።
+BToVobQvOJ2eIicmbQg8UA # አጠቃቀም
+GhsmKLOHdjRsFDGVDMkubA ምሳሌው ከ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) የተወሰደ ነው፦
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // የማሳያ ጣቢያ የልማት መካከለኛ ሎጂክን የሚያካትት የዌብ Rsbuild አወቃቀር ይፍጠር
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // የ SSE ኦቨርሎድ ቻነሎችን ለያዘ Lynx Rsbuild ኮንፊገሬሽን ይፍጠር
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // የክፍል ስታይል ደንቦችን ማረጋገጥ (በ _.styl ውስጥ በክፍሎች መካከል @import ማድረግ የተከለከለ ነው)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ኢንተርፌስ
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` የRsbuild ሙሉ የጥቕል ግብዓት ይፈጥራል፦
+WEYO2DTw3BmbWKEY_5nYag የጋራ አማራጮች፦ `cwd`፣ `target`（`'web'` ወይም `'lynx'`）፣ `entry`፣ `out_dir`（የመነሻ እሴት `'dist'`）፣ `from_lang`፣ `is_prod`፣ `manifest`፣ `define`፣ `extra_plugins`፣ `extra_alias`
+Rc0jbZen80ebEjcuX56S8A የዌብ ልዩ አማራጮች፦ `html_template`፣ `dist_root`፣ `asset_prefix`፣ `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'`ን ሲመርጡ [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) ይጫናል፤ `@webc.site/web`፣ `clip.js` እና `scroll.js` ወደ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ተዛማጅ አተገባበር በራሳቸው ይመለሳሉ፣ እንዲሁም የ`all-in-one` የፓኬጅ ማከፋፈያ ስትራቴጂ ይዘጋጃል።
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` እና ቋሚ የኢቨንት ፍሰት መንገዱ `I18N_WATCH_PATH`（`'/_i18n_watch'`）ከነባሪ የገቢያ መንገዱ ይውጣሉ፦
+XbDZ7vcexxM_Sl8jomnftA `.styl` ለመለወጥ ከመጀመሩ በፊት `stylCheck`ን ያስፈጽሙ
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` የያዘ `.js` ሞዱልን ሲቀይሩ፣ ወደላይ በመውጣት ኮምፖነንቱን `i18n/<from_lang>/_.nt` ይፈልጉ እና `i18nTransform`ን ይጥሩ
+vB8xyXhmwndGP9j3kUD7Yw የልማት ሰርቨር በውስጡ `/_i18n/<comp_key>/<lang>.js` በፍላጎት ላይ የሚያመነጭ ኢንተርፌስ እና `.nt` ፋይሎችን የሚከታተል SSE ማስተላለፊያ አለው
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck እና stylCompile
+v6hIVj2G9gJB3E49rXDq2w ከ `@webc.site/rsbuild/stylCheck.js` ያስገቡ፦
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`፦ በ `/_.styl` የሚያበቁ ሁሉም ፋይሎች `@import` ሕግ ካላቸው ያረጋግጣል፤ ከኮምፖነንት የሚደረግ ማጣቀሻ ሲያገኝ የተዋቀረ ስህተት ይጥላል እና በ `_.js` ውስጥ እንዲያስገቡ ይጠቁማል
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`፦ መጀመሪያ `stylCheck`ን ያከናውናል፣ ከዚያ [Stylus](https://stylus-lang.com/)ን ተጠቅሞ ወደ ንጹሕ CSS ስትሪንግ ይቀይራል
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload እና lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q ከ `@webc.site/rsbuild/lynxReload.js` ይውሰዱ፦
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`：`RELOAD_PATH`（`'/_webc_reload'`）SSE ኤንድፖይንትን ይመዝግባል፤ Lynx በጨማሪ ማንኛውንም ስህተት ሳይኖር በተሳካ ሁኔታ ከተሟረ በኩል ለአስተናጋጁ ክላይንት `data: reload`ን ይልካል።
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：የራስን ማሽን የመጀመሪያውን ያልሽገገረ IPv4 የአካባቢያዊ አውታረ መረብ አድራሻ ይመልሳል፤ የሞባይል መሣሪያዎች ለስካን ወይም ለመተኮስ አድራሻ ለማስገባት ይጠቅማል
+01-BWEGFelIPRFCP7NkXlw # የማሳያ ጣቢያ መሳሪያዎች እና ፕሊጌኖች
+y7pqo3To6eP76PtshVfGLA ከ `@webc.site/rsbuild/site.js` ይውሰዱ፦
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：በማሳያ ጣቢያ የልማት ሁነታ ውስጥ `/ls/<lang>.json` እና `/doc/<Comp>/<lang>.md`ን በመከለል የክፍል ዝርዝርንና ሰነዶችን በዳይናሚክ ሁኔታ ይመልሳል
+kqL6jPjrHdQAi_wTRBk4ow ረዳት ማውጣት፦ `DEFAULT_SITE`፣ `siteCompScan`፣ `siteLangScan`፣ `docRead`፣ `briefFromMd`፣ `lsBuild`፣ `catalogCodeGen`

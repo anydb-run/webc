@@ -7693,3 +7693,193 @@ tNGEL1uIcrAGuxTa6X_qMg # የስህተት ኮዶች እና ቋሚዎች
 1p9Gct66PfC09M43M7E45Q ከ `@webc.site/compile/const.js` ውስጥ ይግቡ፦
 Fhhip6oRVdnLBC8At7z1CA የቁጥር ስህተት ኮዶች፦ `ERR_NT_NESTED`（1）、`ERR_NT_KEY`（2）、`ERR_NT_VAR`（3）、`ERR_MACRO_ARG`（4）、`ERR_KEY_MISSING`（5）、`ERR_NT_MULTI`（6）、`ERR_NT_EMPTY`（7）
 p0imluPQRydIJ_AnY_V5DA የሁነታ እና የዒላማ ቋሚዎች፦ `MODE_DEV`、`MODE_PROD`、`TARGET_WEB`、`TARGET_LYNX`、`IDENT_RE`
+@README.md/pa/p1KZuTCZZl1Qd79ix3wV7Q
+4xW6V7TvCu7-Oht-03Gm0Q # @webc.site/compile
+pT-_5JVylU4je_TAU9TYVg [oxc-parser](https://www.npmjs.com/package/oxc-parser) ਅਤੇ [magic-string](https://www.npmjs.com/package/magic-string) ’ਤੇ ਆਧਾਰਿਤ ਫਰੰਟਐਂਡ ਕੰਪਾਈਲੇਸ਼ਨ-ਟਾਈਮ ਟੂਲ ਲਾਇਬ੍ਰੇਰੀ।
+LOKYipBhWXy3pnYTD2cDdw ਤਿੰਨ ਮੁੱਖ ਕੰਪਾਈਲੇਸ਼ਨ ਕਾਰਜ ਪੂਰੇ ਕਰਦੀ ਹੈ: ਕੰਪੋਨੈਂਟਾਂ ਅੰਦਰਲੇ `$i18n` ਕਾਲਾਂ ਨੂੰ ਮੁੜ ਲਿਖਣਾ, `.nt` ਅਨੁਵਾਦ ਐਂਟਰੀਆਂ ਦੀ ਜਾਂਚ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਕੰਪੈਕਟ ਭਾਸ਼ਾ ਪੈਕੇਜਾਂ ਵਿੱਚ ਪੈਕ ਕਰਨਾ, ਅਤੇ ਸੋਰਸ ਕੋਡ ਦੀਆਂ ਰਿਲੇਟਿਵ ਤੇ ਥਰਡ-ਪਾਰਟੀ ਪੈਕੇਜ ਨਿਰਭਰਤਾਵਾਂ ਨੂੰ ਸਕੈਨ ਕਰਨਾ।
+BToVobQvOJ2eIicmbQg8UA # ਵਰਤੋਂ
+QsOZ9I4BclWZ1TAj4iNYgQ ਡੈਮੋ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/compile/examples/basic.js) ਤੋਂ ਲਿਆ ਗਿਆ ਹੈ:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+x27KGkl_3Xwt-bnZQxbJaw import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+qqpVDYk0ldKsHcaKCXFKxQ import { tmpdir } from 'node:os'
+Ymm2WULQONe4TSQo8tLUVg import { join } from 'node:path'
+Wl6UFO9Z6Lq242fZeJGCIQ import { i18nTransform } from '@webc.site/compile'
+-pA_ThafSPpTPP8jMWufwg import { importScan } from '@webc.site/compile/deps.js'
+_P9l8FMlR8nR4EwiVdlZ8w import { checkNt, compileNt } from '@webc.site/compile/nt.js'
+eBbvaBrKLteIQ5vlqkhTnQ const SRC =
+Voibux_XfFg8Xf-SfSZJ9g "import { $i18n } from '@webc.site/i18n'\n" +
+ebmntmbjmhJDPCIH8DP9tQ "import { $txt } from '@webc.site/web'\n" +
+7Xsw6m1ZWYClPownN1A6RQ "import helper from './helper.js'\n\n" +
+zoAgQwP3VibJatrCpxS4sQ 'export default (el, name) =>\n' +
+NuIUwLd9qJAA4b-VdGEZ9Q '  $i18n((hello) => {\n' +
+0PrMkn0kKWnNEp-YN3i8ew '    $txt(el, hello(name) + helper())\n' +
+vVZLrY3rTc4d9HqvNhcWLA '  })\n'
+695NISpXXYTZMP1ig1S8IA // $i18n ਕਾਲਬੈਕ ਫੰਕਸ਼ਨ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ ਐਰੇ ਇੰਡੈਕਸ ਐਕਸੈਸ ਵਿੱਚ ਬਦਲੋ ਅਤੇ ਸੋਰਸ ਮੈਪ ਜਨਰੇਟ ਕਰੋ
+vp64j8KNFSfZ_dEeoAw3HA const transformed = i18nTransform(
+Nz7YjmV6VXxHtepKEvnZDg SRC,
+n34f4CuT1nSEnwFA6aSK6Q 'ui/Demo/_.js',
+vK_XgUPKOUkzDk5HwpgDAQ 'ui/Demo',
+m-OwQpCmH_3SJL2fiK1JcA { hello: 0 },
+tX3Do-zQbKiB0HrFsUTzqw true,
+RUi9kdyaDp86YqE-G2frvw console.log('transformed:', transformed.changed)
+7I1_GmPilHl0f3dgYLG4Mw // ਸੋਰਸ ਕੋਡ ਦੇ ਰਿਲੇਟਿਵ ਮੋਡਿਊਲ ਪਾਥਾਂ ਅਤੇ ਥਰਡ-ਪਾਰਟੀ npm ਪੈਕੇਜਾਂ ਦੇ ਨਾਮ ਕੱਢੋ
+u2IToz52E1t3MicK6FTnrw const scanned = importScan(SRC, 'ui/Demo/_.js')
+NB83sDs9mPne-OlKSlCW_g console.log('deps:', scanned)
+NAMmomr0BtzD11BipvU7jA // ਜਾਂਚ ਕਰੋ ਅਤੇ Web ESM ਤੇ Lynx JSON ਭਾਸ਼ਾ ਪੈਕੇਜ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਬਣਾਓ
+wFkEBxqaWJo1QEAtoEY9ig const work_dir = mkdtempSync(join(tmpdir(), 'webc-compile-ex-'))
+4o0QiHoloUtC_B_SAO0f5g try {
+XMjKvaenqK0O-HDG_kEd5w mkdirSync(join(work_dir, 'ui/Demo/i18n/zh'), { recursive: true })
+HJgXXxai-qNM9Zgod2Qj_w mkdirSync(join(work_dir, 'ui/Demo/i18n/en'), { recursive: true })
+tcclKbdoPM4mzYyI05wYWA writeFileSync(
+sIq_KTnwTLwuVPT33QZDKg join(work_dir, 'ui/Demo/i18n/zh/_.nt'),
+ZLhpMYsVhCjJGsjf37g4Xg 'hello: ਨਮਸਤੇ, $[name]\n'
+tcclKbdoPM4mzYyI05wYWA writeFileSync(
+bEHRb36Q6ihZgDMI5hBK9w join(work_dir, 'ui/Demo/i18n/en/_.nt'),
+888EJ0eR0EwToGPuPMfeaQ 'hello: Hello, $[name]\n'
+JfaiwkzCG6TlRa0zH0f4Zw await checkNt({ dir_li: ['ui'], cwd: work_dir, from_lang: 'zh' })
+mKjowegmL1BaK7XAfNawQg const web_res = await compileNt({
+qDOxErzh05l7gu2kDL63vw dir_li: ['ui'],
+MWny9MtYe9yPkH272Z_5fg cwd: work_dir,
+md192D-Zoas1ULRQshio9w from_lang: 'zh',
+yVk5JC8AXFKW4qUktUEgxQ target: 'web'
+xVjWETlv1HYJ2YKV3Z9Yow lynx_res = await compileNt({
+qDOxErzh05l7gu2kDL63vw dir_li: ['ui'],
+MWny9MtYe9yPkH272Z_5fg cwd: work_dir,
+md192D-Zoas1ULRQshio9w from_lang: 'zh',
+il5cKDYYh3FlXo8ImegkdQ target: 'lynx'
+dAOBinbYEHYzFmPsIUjwiQ console.log(
+VITUEom965Lvnl9-TzVLhA 'web assets:',
+VqJxF8MB31SnIzflyuvSxA web_res.asset_li.map((a) => a.filename)
+dAOBinbYEHYzFmPsIUjwiQ console.log(
+5W6Uc8R8cyHyDRCTB_0rgQ 'lynx assets:',
+B-lQjd8IZP8fHeMESLqOxw lynx_res.asset_li.map((a) => a.filename)
+1rYuDMxglhLzOH4xpykp1w } finally {
+PQLE3HVIUHv-l_U0SqXxVw rmSync(work_dir, { recursive: true, force: true })
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ਇੰਟਰਫੇਸ
+X2zHc_P6w98Vr310HETToQ # i18nTransform
+jDwEMi-GDTHLGnzvkiwFNw `@webc.site/compile` ਦੇ ਡਿਫਾਲਟ ਐਂਟਰੀ ਪੁਆਇੰਟ ਤੋਂ ਐਕਸਪੋਰਟ ਕੀਤਾ ਗਿਆ, ਸਿਗਨੇਚਰ `i18nTransform(code, file_path, comp_key, key_map, is_prod = false, comp_id = 0)`：
+EKqsKrEkBYANvam5LrrUpg `@webc.site/i18n` ਤੋਂ ਆਉਣ ਵਾਲੇ `$i18n` ਦੇ ਇੰਪੋਰਟ ਅਤੇ ਕਾਲ ਨੂੰ `i18nReg` (ਪ੍ਰੋਡਕਸ਼ਨ ਮੋਡ) ਜਾਂ `i18nDev` (ਡਿਵੈਲਪਮੈਂਟ ਮੋਡ) ਨਾਲ ਬਦਲੋ
+Eg5WFpUoq7dkBN-bTRlZZA ਕੈਲਬੈਕ ਨੂੰ ਆਰੋਅ ਫੰਕਸ਼ਨ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ ਅਤੇ ਸਾਰੇ ਫਾਰਮਲ ਪੈਰਾਮੀਟਰ ਸਿਰਫ਼ ਪਛਾਣਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ; ਸਕੋਪ ਚੇਨ ਦੇ ਅੰਦਰ ਬਿਨਾਂ ਢੱਕੇ ਗਏ ਪੈਰਾਮੀਟਰ ਰੈਫਰੈਂਸਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਦੁਬਾਰਾ ਲਿਖੋ (ਆਬਜੈਕਟ ਸ਼ੌਰਟਹੈਂਡ ਪ੍ਰਾਪਰਟੀ ਐਕਸਪੈਨਸ਼ਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ `{ hello }` -> `{ hello: _l[0] }`)
+FXChTcCrxG8TTFzwKKnfEw ਵਾਪਸ `{ code, map, changed }` ਕਰੋ; ਜਦੋਂ `$i18n` ਸ਼ਾਮਲ ਨਾ ਹੋਵੇ, ਤਾਂ ਮੂਲ ਰੂਪ ਵਿੱਚ `changed: false` ਵਾਪਸ ਕਰੋ
+G5qDbWBylqof7NjpKV0qGQ # ਸੁਤੰਤਰ ਕੰਪੋਨੈਂਟ ਪੈਕੇਜਿੰਗ ਰੂਪਾਂਤਰਣ
+-2hmXVRdc40_V1CuoF9ItQ ਇਸੇ ਤਰ੍ਹਾਂ `@webc.site/compile` ਦੇ ਡਿਫਾਲਟ ਐਂਟਰੀ ਤੋਂ ਐਕਸਪੋਰਟ ਕਰੋ:
+1iQLJpmHokAMDG4MlhCz3A `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`：`$i18n(...)` ਨੂੰ ਇੱਕ ਸੁਤੰਤਰ ESM ਰਨਟਾਈਮ ਕਾਲ `i18nComp(import.meta.url, ...)` ਵਜੋਂ ਮੁੜ ਲਿਖੋ
+Lco8evcfbqg1gJX9KyricA `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`：ਪਹਿਲੇ ਪੜਾਅ ਦੇ ਆਉਟਪੁੱਟ ਵਿੱਚੋਂ `cssLoad` ਅਤੇ `../` ਰਿਲੇਟਿਵ ਇੰਪੋਰਟਾਂ ਨੂੰ ਪਬਲਿਸ਼ਿੰਗ ਰੂਟ ਡਾਇਰੈਕਟਰੀ ਸਟਰਕਚਰ ਅਨੁਸਾਰ ਮੁੜ ਲਿਖੋ, ਕੰਪ੍ਰੈੱਸ ਕੀਤਾ CSS ਅਤੇ ਡਿਊਪਲੀਕੇਟ-ਹਟਾਏ `./svg/<hash>.js` ਰਿਫਰੈਂਸ ਸ਼ਾਮਲ ਕਰੋ, ਨਾਲ ਹੀ `./i18n/<comp>/` ਨੂੰ ਰੀਡਾਇਰੈਕਟ ਕਰੋ।
+Xpl6lL3opsOSFihIFJ8RTw # ਫ਼ਾਈਲ ਪਾਥ ਟੂਲ
+2QSgQEIsCVBFF7iUwZ6e8A `@webc.site/compile/fs.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ:
+mrwSHVZLwsUh7mQSNWpWxg `posNorm(path_str)`: POSIX ਪੌਜ਼ਿਟਿਵ ਸਲੈਸ਼ ਪਾਥ ਵਿੱਚ ਇਕਸਾਰ ਬਦਲੋ
+H4H3uiY_yFvuTqsHFkqAyw `realDir(path_str)`: ਸਿੰਬੋਲਿਕ ਲਿੰਕ ਨਾਰਮਲਾਈਜ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵਾਸਤਵਿਕ ਡਾਇਰੈਕਟਰੀ ਪਾਥ ਪ੍ਰਾਪਤ ਕਰੋ
+iKUKTUbhJ7s9qnXqKmuJpQ `isDir(path_str)`: ਜਾਂਚੋ ਕਿ ਪਾਥ ਮੌਜੂਦ ਹੈ ਅਤੇ ਡਾਇਰੈਕਟਰੀ ਹੈ ਜਾਂ ਨਹੀਂ
+CpvUHFmf_R2UE--V6gap7w # compileNt
+EOzCf-jUDRMLBZuOBIbGfA `@webc.site/compile/nt.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ, ਨਿਰਧਾਰਤ ਡਾਇਰੈਕਟਰੀ ਤਹਿਤ `i18n/<ਭਾਸ਼ਾ>/_.nt` ਐਂਟਰੀਆਂ ਨੂੰ ਸਕੈਨ ਕਰੋ ਅਤੇ [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) ਤੇ [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) ਰਾਹੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਭਾਸ਼ਾ-ਪੈਕ ਵਿੱਚ ਕੰਪਾਈਲ ਕਰੋ:
+mpikjczFA_Y7tB8OrzYtKg ਕਾਨਫ਼ਿਗਰੇਸ਼ਨ `{ dir_li, cwd, from_lang = 'zh', target = 'web', mode = 'prod', suffix = '.js', include_demo = false }` ਸਵੀਕਾਰ ਕਰੋ
+l4bkv7LMEFHcUgaEHgfIPQ `target: 'web'` (ਡਿਫ਼ੌਲਟ ਐਕਸਪੋਰਟ ESM ਐਰੇ ਅਤੇ ਆਰੋ ਫੰਕਸ਼ਨ ਮੋਡਿਊਲ ਆਉਟਪੁੱਟ ਕਰੋ, ਲੋੜ ਅਨੁਸਾਰ ਨਿਊਨਤਮ HTML ਐਸਕੇਪਿੰਗ ਅੰਦਰੂਨੀ ਤੌਰ 'ਤੇ ਸ਼ਾਮਲ ਕਰੋ) ਅਤੇ `target: 'lynx'` (ਸੰਕੁਚਿਤ JSON ਟੁਕੜਿਆਂ ਦੀ ਐਰੇ ਆਉਟਪੁੱਟ ਕਰੋ) ਦਾ ਸਮਰਥਨ ਕਰੋ
+5EggEkOqb5cYXX9kIodpVw ਡਿਵੈਲਪਮੈਂਟ ਮੋਡ ਵਿੱਚ `<comp_key>/<lang>.js` ਅਨੁਸਾਰ ਇੱਕੇ ਕੰਪੋਨੈਂਟ ਪੈਕ ਆਉਟਪੁੱਟ ਕਰੋ; ਪ੍ਰੋਡਕਸ਼ਨ ਮੋਡ ਵਿੱਚ ਸਾਰੇ ਕੰਪੋਨੈਂਟਾਂ ਨੂੰ ਭਾਸ਼ਾ ਅਨੁਸਾਰ ਇਕੱਠਾ ਕਰੋ ਅਤੇ SHA-256 ਦੇ ਪਹਿਲੇ 12 ਬਿੱਟਾਂ ਦੇ base64url ਨੂੰ ਫ਼ਾਈਲ ਨਾਂ ਵਜੋਂ ਵਰਤੋ, ਗੁੰਮ ਐਂਟਰੀਆਂ ਲਈ ਸਵੈਚਾਲਿਤ ਤੌਰ 'ਤੇ ਮੂਲ ਭਾਸ਼ਾ ਦੀ ਸਮੱਗਰੀ ਰਿਜ਼ਰਵ ਵਜੋਂ ਭਰੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ `diag_li` ਵਿੱਚ ਦਰਜ ਕਰੋ
+nx9VatpLqRZCD3AWQLHSag `{ manifest, asset_li, diag_li }` ਵਾਪਸ ਕਰੋ
+DGxyWqQQbqhiupIoC0JUsg # checkNt
+7vRmPfighYuBtajiroOTLQ `@webc.site/compile/nt.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ, ਸਥਿਰ ਸੰਰਚਨਾ ਅਤੇ ਸਿੰਟੈਕਸ ਦੀ ਪੂਰਵ-ਜਾਂਚ ਚਲਾਓ:
+1frhm4EchRr56fJp_tpVLw ਕੌਨਫ਼ਿਗਰੇਸ਼ਨ `{ dir_li = ['ui'], cwd, from_lang = '', include_demo = true }` ਸਵੀਕਾਰ ਕਰੋ
+gPfe9OxY3MXEMCE4W6LyZw ਹਰ ਭਾਸ਼ਾ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕੋ `_.nt` ਫ਼ਾਈਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਕੀ-ਨਾਮ ਆਈਡੈਂਟੀਫ਼ਾਇਰ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ ਅਤੇ ਮੁੱਲ ਕੇਵਲ ਸਟਰਿੰਗ ਜਾਂ ਸਟਰਿੰਗ ਐਰੇ ਹੋ ਸਕਦੇ ਹਨ, ਨਾਲ ਹੀ [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) ਵੇਰੀਏਬਲ ਸਲਾਟਾਂ ਦੀ ਵੈਧਤਾ ਜਾਂਚੋ
+TmLVW4VjoZwp2MKDXz7stg # importScan
+2jUw7Se8EPQGzP5Y9bs2NQ `@webc.site/compile/deps.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ, `importScan(code, file_path = 'input.js')` ਰਾਹੀਂ ਸਥਿਰ `import` ਅਤੇ ਲਿਟਰਲ ਡਾਇਨਾਮਿਕ `import()` ਨੂੰ ਪਾਰਸ ਕਰੋ:
+RfAl7_OJorlHE3QafJIelA `{ rel_li, pkg_li }` ਵਾਪਸ ਕਰਦਾ ਹੈ, ਆਪਣੇ ਆਪ ਡੁਪਲੀਕੇਟ ਹਟਾਉਂਦਾ ਹੈ ਅਤੇ `node:` ਤੇ `bun:` ਅੰਦਰੂਨੀ ਪ੍ਰੋਟੋਕੋਲਾਂ ਨੂੰ ਫਿਲਟਰ ਕਰਦਾ ਹੈ; ਇਸਦਾ ਉਪਯੋਗ `webc add` ਵੱਲੋਂ ਕੰਪੋਨੈਂਟ ਨਿਰਭਰਤਾਵਾਂ ਦੇ ਰਿਕਰਸਿਵ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਪੈਕੇਜ ਨਾਂ ਇਕੱਠੇ ਕਰਨ ਲਈ ਹੁੰਦਾ ਹੈ
+tNGEL1uIcrAGuxTa6X_qMg # ਤਰੁੱਟੀ ਕੋਡ ਅਤੇ ਸਥਿਰਾਂਕ
+1p9Gct66PfC09M43M7E45Q `@webc.site/compile/const.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ:
+Fhhip6oRVdnLBC8At7z1CA ਸੰਖਿਆਤਮਕ ਤਰੁੱਟੀ ਕੋਡ: `ERR_NT_NESTED`（1）、`ERR_NT_KEY`（2）、`ERR_NT_VAR`（3）、`ERR_MACRO_ARG`（4）、`ERR_KEY_MISSING`（5）、`ERR_NT_MULTI`（6）、`ERR_NT_EMPTY`（7）
+p0imluPQRydIJ_AnY_V5DA ਮੋਡ ਅਤੇ ਟਾਰਗੇਟ ਸਥਿਰਾਂਕ: `MODE_DEV`、`MODE_PROD`、`TARGET_WEB`、`TARGET_LYNX`、`IDENT_RE`
+@README.md/lo/p1KZuTCZZl1Qd79ix3wV7Q
+4xW6V7TvCu7-Oht-03Gm0Q # @webc.site/compile
+pT-_5JVylU4je_TAU9TYVg ຊຸດເຄື່ອງມືສຳລັບການແກ້ໄຂໄຟລ໌ຝັ່ງໜ້າໃນຊ່ວງເວລາແກ້ໄຂ ໂດຍອີງໃສ່ [oxc-parser](https://www.npmjs.com/package/oxc-parser) ແລະ [magic-string](https://www.npmjs.com/package/magic-string).
+LOKYipBhWXy3pnYTD2cDdw ດຳເນີນງານການແກ້ໄຂສາມຫຼັກໃຫ້ສຳເລັດ: ຂຽນ `$i18n` ທີ່ຢູ່ໃນສ່ວນປະກອບຄືນໃໝ່, ກວດສອບ ແລະ ປະກອບຂໍ້ມູນການແປ `.nt` ໃຫ້ເປັນຊຸດພາສາແບບກະທັດຮັດ, ສະແກນການອາໄສຂອງໂພກແບບສຳພັດ ແລະ ໂພກຂອງບຸກຄົນທີສາມໃນຊຸດຊອບແວແຫຼ່ງທີ່.
+BToVobQvOJ2eIicmbQg8UA # ໃຊ້ງານ
+QsOZ9I4BclWZ1TAj4iNYgQ ການສະແດງຕົວຢ່າງມາຈາກ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/compile/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+x27KGkl_3Xwt-bnZQxbJaw import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+qqpVDYk0ldKsHcaKCXFKxQ import { tmpdir } from 'node:os'
+Ymm2WULQONe4TSQo8tLUVg import { join } from 'node:path'
+Wl6UFO9Z6Lq242fZeJGCIQ import { i18nTransform } from '@webc.site/compile'
+-pA_ThafSPpTPP8jMWufwg import { importScan } from '@webc.site/compile/deps.js'
+_P9l8FMlR8nR4EwiVdlZ8w import { checkNt, compileNt } from '@webc.site/compile/nt.js'
+eBbvaBrKLteIQ5vlqkhTnQ const SRC =
+Voibux_XfFg8Xf-SfSZJ9g "import { $i18n } from '@webc.site/i18n'\n" +
+ebmntmbjmhJDPCIH8DP9tQ "import { $txt } from '@webc.site/web'\n" +
+7Xsw6m1ZWYClPownN1A6RQ "import helper from './helper.js'\n\n" +
+zoAgQwP3VibJatrCpxS4sQ 'export default (el, name) =>\n' +
+NuIUwLd9qJAA4b-VdGEZ9Q '  $i18n((hello) => {\n' +
+0PrMkn0kKWnNEp-YN3i8ew '    $txt(el, hello(name) + helper())\n' +
+vVZLrY3rTc4d9HqvNhcWLA '  })\n'
+695NISpXXYTZMP1ig1S8IA // ປ່ຽນຟັງຊັນ callback $i18n ໃຫ້ເປັນການເຂົ້າເຖິງດັດຊະນີຂອງອາເຣ ໃນຮອບການຜະລິດ ແລະ ສ້າງ source map ອອກມາ
+vp64j8KNFSfZ_dEeoAw3HA const transformed = i18nTransform(
+Nz7YjmV6VXxHtepKEvnZDg SRC,
+n34f4CuT1nSEnwFA6aSK6Q 'ui/Demo/_.js',
+vK_XgUPKOUkzDk5HwpgDAQ 'ui/Demo',
+m-OwQpCmH_3SJL2fiK1JcA { hello: 0 },
+tX3Do-zQbKiB0HrFsUTzqw true,
+RUi9kdyaDp86YqE-G2frvw console.log('transformed:', transformed.changed)
+7I1_GmPilHl0f3dgYLG4Mw // ດຶງເອົາເສັ້ນທາງໂມດູນສຳພັດຂອງຊອບແວແຫຼ່ງທີ່ ແລະ ຊື່ໂປຣແຈມ npm ຂອງບຸກຄົນທີສາມ
+u2IToz52E1t3MicK6FTnrw const scanned = importScan(SRC, 'ui/Demo/_.js')
+NB83sDs9mPne-OlKSlCW_g console.log('deps:', scanned)
+NAMmomr0BtzD11BipvU7jA // ກວດສອບ ແລະ ສ້າງຊຸດພາສາ Web ESM ແລະ Lynx JSON ແຍກກັນ
+wFkEBxqaWJo1QEAtoEY9ig const work_dir = mkdtempSync(join(tmpdir(), 'webc-compile-ex-'))
+4o0QiHoloUtC_B_SAO0f5g try {
+XMjKvaenqK0O-HDG_kEd5w mkdirSync(join(work_dir, 'ui/Demo/i18n/zh'), { recursive: true })
+HJgXXxai-qNM9Zgod2Qj_w mkdirSync(join(work_dir, 'ui/Demo/i18n/en'), { recursive: true })
+tcclKbdoPM4mzYyI05wYWA writeFileSync(
+sIq_KTnwTLwuVPT33QZDKg join(work_dir, 'ui/Demo/i18n/zh/_.nt'),
+ZLhpMYsVhCjJGsjf37g4Xg ສະບາຍດີ, $[name]\n
+tcclKbdoPM4mzYyI05wYWA writeFileSync(
+bEHRb36Q6ihZgDMI5hBK9w join(work_dir, 'ui/Demo/i18n/en/_.nt'),
+888EJ0eR0EwToGPuPMfeaQ 'hello: Hello, $[name]\n'
+JfaiwkzCG6TlRa0zH0f4Zw await checkNt({ dir_li: ['ui'], cwd: work_dir, from_lang: 'zh' })
+mKjowegmL1BaK7XAfNawQg const web_res = await compileNt({
+qDOxErzh05l7gu2kDL63vw dir_li: ['ui'],
+MWny9MtYe9yPkH272Z_5fg cwd: work_dir,
+md192D-Zoas1ULRQshio9w from_lang: 'zh',
+yVk5JC8AXFKW4qUktUEgxQ target: 'web'
+xVjWETlv1HYJ2YKV3Z9Yow lynx_res = await compileNt({
+qDOxErzh05l7gu2kDL63vw dir_li: ['ui'],
+MWny9MtYe9yPkH272Z_5fg cwd: work_dir,
+md192D-Zoas1ULRQshio9w from_lang: 'zh',
+il5cKDYYh3FlXo8ImegkdQ target: 'lynx'
+dAOBinbYEHYzFmPsIUjwiQ console.log(
+VITUEom965Lvnl9-TzVLhA 'web assets:',
+VqJxF8MB31SnIzflyuvSxA web_res.asset_li.map((a) => a.filename)
+dAOBinbYEHYzFmPsIUjwiQ console.log(
+5W6Uc8R8cyHyDRCTB_0rgQ 'lynx assets:',
+B-lQjd8IZP8fHeMESLqOxw lynx_res.asset_li.map((a) => a.filename)
+1rYuDMxglhLzOH4xpykp1w } finally {
+PQLE3HVIUHv-l_U0SqXxVw rmSync(work_dir, { recursive: true, force: true })
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ສ່ວນຕໍ່ໂຕ
+X2zHc_P6w98Vr310HETToQ # i18nTransform
+jDwEMi-GDTHLGnzvkiwFNw ສົ່ງອອກຈາກຈຸດເຂົ້າໂດຍປົກກະຕິຂອງ `@webc.site/compile`, ລາຍລະອຽດຊັບສັນ `i18nTransform(code, file_path, comp_key, key_map, is_prod = false, comp_id = 0)`：
+EKqsKrEkBYANvam5LrrUpg ປ່ຽນການນຳເຂົ້າ ແລະ ການເອີ້ນໃຊ້ `$i18n` ຈາກ `@webc.site/i18n` ໃຫ້ເປັນ `i18nReg` (ໂໝດຜະລິດ) ຫຼື `i18nDev` (ໂໝດພັດທະນາ)
+Eg5WFpUoq7dkBN-bTRlZZA ກວດສອບວ່າ callback ຕ້ອງເປັນ arrow function ແລະ ຕົວຕົງພາຣາມິເຕີທັງໝົດຕ້ອງເປັນ identifier ງັດ, ປ່ຽນຂໍ້ມູນອ້າງອີງພາຣາມິເຕີທີ່ບໍ່ຖືກບັງໃນ scope chain ໃຫ້ປອດໄພ (ສະໜັບສະໜູນການຂະຫຍາຍ property ໃນຮູບແບບຫຍໍ້ຂອງ object ເຊັ່ນ `{ hello }` -> `{ hello: _l[0] }`)
+FXChTcCrxG8TTFzwKKnfEw ສົ່ງຄືນ `{ code, map, changed }`; ຖ້າບໍ່ມີການອ້າງອີງ `$i18n` ໃຫ້ສົ່ງຄືນ `changed: false` ຕາມດັ່ງເດີມ
+G5qDbWBylqof7NjpKV0qGQ # ການປ່ຽນຮູບແລະຫໍ່ປະກອບສ່ວນແບບເອກະລາດ
+-2hmXVRdc40_V1CuoF9ItQ ສົ່ງອອກຈາກຈຸດເຂົ້າໂດຍປົກກະຕິຂອງ `@webc.site/compile`:
+1iQLJpmHokAMDG4MlhCz3A `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`：ຂຽນ `$i18n(...)` ໃໝ່ໃຫ້ເປັນການເອີ້ນໃນ ESM runtime ທີ່ເປັນເອກະລາດ `i18nComp(import.meta.url, ...)`
+Lco8evcfbqg1gJX9KyricA `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`：ປ່ຽນແປງ `cssLoad` ແລະການນຳເຂົ້າແບບສຳພັດ `../` ໃນຜົນຜະລິດຂັ້ນຕອນທີໜຶ່ງໃຫ້ເປັນໂຄງສ້າງໄດເຣັກທໍຣີຫຼັກຂອງການເຜີຍແຜ່, ເພີ່ມ CSS ທີ່ບີບອັດ ແລະການອ້າງອີງ `./svg/<hash>.js` ທີ່ໄດ້ຜ່ານການລຶບຂໍ້ມູນຊ້ຳ, ພ້ອມທັງປ່ຽນທາງໄປຫາ `./i18n/<comp>/`
+Xpl6lL3opsOSFihIFJ8RTw # ເຄື່ອງມືຈັດການເສັ້ນທາງໄຟລ໌
+2QSgQEIsCVBFF7iUwZ6e8A ນຳເຂົ້າຈາກ `@webc.site/compile/fs.js`:
+mrwSHVZLwsUh7mQSNWpWxg `posNorm(path_str)`：ປ່ຽນເປັນເສັ້ນທາງ POSIX ໃຊ້ສັນຍາລັກ / ຢ່າງເປັນເອກະພາບ
+H4H3uiY_yFvuTqsHFkqAyw `realDir(path_str)`：ເສັ້ນທາງໂຟລເດີແທ້ຈິງຫຼັງຈາກແກ້ໄຂ symbolic link ແລະປັບປຸງ
+iKUKTUbhJ7s9qnXqKmuJpQ `isDir(path_str)`：ກວດສອບວ່າເສັ້ນທາງມີຢູ່ແລະເປັນໂຟລເດີຫຼືບໍ່
+CpvUHFmf_R2UE--V6gap7w # compileNt
+EOzCf-jUDRMLBZuOBIbGfA ນຳເຂົ້າຈາກ `@webc.site/compile/nt.js`, ສະແກນຂໍ້ຄວາມ `i18n/<ພາສາ>/_.nt` ໃນໂຟລເດີທີ່ກຳນົດ ແລະ ເຊົ່າໂຄມປາຍເລີ່ມເປັນຊຸດພາສາດ້ວຍ [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) ແລະ [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt):
+mpikjczFA_Y7tB8OrzYtKg ຮັບການຕັ້ງຄ່າ `{ dir_li, cwd, from_lang = 'zh', target = 'web', mode = 'prod', suffix = '.js', include_demo = false }`
+l4bkv7LMEFHcUgaEHgfIPQ ສະໜັບສະໜູນ `target: 'web'` (ສົ່ງອອກ ESM array ແລະ arrow function module ໂດຍ default, ມີ HTML escaping ແບບງ່າຍດາຍຕາມຄວາມຈຳເປັນ) ແລະ `target: 'lynx'` (ສົ່ງອອກ JSON fragment array ແບບກະທັດຮັດ)
+5EggEkOqb5cYXX9kIodpVw ໃນໂໝດພັດທະນາ ສົ່ງອອກຊຸດສ່ວນປະກອບດຽວຕາມ `<comp_key>/<lang>.js`; ໃນໂໝດຜະລິດ ລວບລວມສ່ວນປະກອບທັງໝົດຕາມພາສາ ແລະ ໃຊ້ 12 ຕົວອັກສອນທຳອິດຂອງ SHA-256 ໃນຮູບແບບ base64url ເປັນຊື່ໄຟລ໌, ຂໍ້ຄວາມທີ່ຂາດຈະຖືກເຕີມດ້ວຍພາສາແຫຼ່ງໂດຍອັດຕະໂນມັດ ແລະ ບັນທຶກໄວ້ໃນ `diag_li`
+nx9VatpLqRZCD3AWQLHSag ສົ່ງຄືນ `{ manifest, asset_li, diag_li }`
+DGxyWqQQbqhiupIoC0JUsg # checkNt
+7vRmPfighYuBtajiroOTLQ ນຳເຂົ້າຈາກ `@webc.site/compile/nt.js`, ດຳເນີນການກວດສອບໂຄງສ້າງຄົງທີ່ ແລະ ການກວດສອບໄວຍາກອນລ່ວງໜ້າ:
+1frhm4EchRr56fJp_tpVLw ຍອມຮັບການຕັ້ງຄ່າ `{ dir_li = ['ui'], cwd, from_lang = '', include_demo = true }`
+gPfe9OxY3MXEMCE4W6LyZw ບັງຄັບໃຫ້ໃນແຕ່ລະໄດເຣັກທໍີຂອງແຕ່ລະພາສາມີໄຟລ໌ `_.nt` ໄດ້ພຽງໜຶ່ງໄຟລ໌ເທົ່ານັ້ນ, ຊື່ຄีย์ຕ້ອງເປັນໄປຕາມກົດເກນຂອງໄອເດັນຕິໄຟເອີ ແລະ ຄ່າທີ່ອະນຸຍາດມີພຽງສະຕຣິງ ຫຼື ອາເຣຂອງສະຕຣິງເທົ່ານັ້ນ, ພ້ອມທັງກວດສອບຄວາມຖືກຕ້ອງຂອງຊ່ອງຕົວແປ [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)
+TmLVW4VjoZwp2MKDXz7stg # importScan
+2jUw7Se8EPQGzP5Y9bs2NQ ນຳເຂົ້າຈາກ `@webc.site/compile/deps.js`, `importScan(code, file_path = 'input.js')` ວິເຄາະ `import` ແບບສະຖານທີ່ ແລະ `import()` ແບບໄດນາມິກທີ່ເປັນລິດເຣລ:
+RfAl7_OJorlHE3QafJIelA ສົ່ງຄືນ `{ rel_li, pkg_li }`, ລຶກຂໍ້ມູນຊ້ຳ ແລະ ຕັກຕາໂປຣໂຕຄອນໃນຕົວ `node:` ກັບ `bun:` ດ້ວຍອັດຕະໂນມັດ, ໃຊ້ສຳລັບການແກ້ໄຂຊື້ມການຂຶ້ນກັບຂອງສ່ວນປະກອບ ແລະ ການເກັບກຳຊື່ພາກສ່ວນໃນ `webc add`
+tNGEL1uIcrAGuxTa6X_qMg # ລະຫັດຂໍ້ຜິດພາດ ແລະ ຄ່າຄົງທີ່
+1p9Gct66PfC09M43M7E45Q ນຳເຂົ້າຈາກ `@webc.site/compile/const.js`:
+Fhhip6oRVdnLBC8At7z1CA ລະຫັດຂໍ້ຜິດພາດແບບຕົວເລກ: `ERR_NT_NESTED`（1）、`ERR_NT_KEY`（2）、`ERR_NT_VAR`（3）、`ERR_MACRO_ARG`（4）、`ERR_KEY_MISSING`（5）、`ERR_NT_MULTI`（6）、`ERR_NT_EMPTY`（7）
+p0imluPQRydIJ_AnY_V5DA ຄ່າຄົງທີ່ຂອງໂໝດ ແລະ ເປົ້າໝາຍ: `MODE_DEV`、`MODE_PROD`、`TARGET_WEB`、`TARGET_LYNX`、`IDENT_RE`

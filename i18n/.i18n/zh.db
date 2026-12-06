@@ -5438,3 +5438,207 @@ ZarOvuW6iqNiqbZpKU3IWA `dir`：рамзи умумии пахтаҳои тарҷ
 KvO0tqjpSPELyUODoO2Pcg `from`：коди забони манбаъ
 LtwNvyhW0W6SQA8nUwHVww `to`：рӯйхати кодҳои забонҳои ҳадаф; агар номавҷуд бошад, ба ҳамаи забонҳои ҳадафи дохилии абзор тарҷума мешавад
 R8Ac9YPhGgApMlKc9kFWvA Барои шарҳи интерфейси ҳар як бастаи зерӣ ва рӯйхати пурраи параметрҳои хатти фармон, ба ҳуҷҷати [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli) муроҷиат кунед.
+@README.md/eu/6XxpEOzq5_AZGyuCoXx74A
+4IkelFd8qohk3Rmha6TFxw # webc
+dws9OyT5VbPJJGKG-wVj2A Web eta Lynx arteko markorik gabeko osagai funtzionalen sistema eta eraikuntza-tresnen katea.
+D7Sscr3jedAqo066bYkaFg Osagai bakoitzak bere direktorio batean gordetzen ditu kode iturria, estiloak, hizkuntza anitzeko sarrerak eta aurrebistarako sarbidea; eraikuntza-fasean, npm-eko mendekorik gabeko ESM jatorrizko produktuak sor daitezke, zuzenean deskargatu eta aldatu edo lineako URL baten bidez `import` egin daitezkeenak.
+xW49_IhXpTVr9aYhhyBx5Q [oxc-parser](https://www.npmjs.com/package/oxc-parser) oinarrituta, konpilazioan `$i18n` deien kodea berridatzi behar da posizio-indizearen arabera hizkuntza-paketeetara sarbidea egiteko; hizkuntza aldatzean, interfazearen testua berehala freskatzen da, orria birkargatu beharrik gabe.
+_u0V48arrfdKcraf7tducA Garapen-aldian, sarrera behar adina kargatzen dira osagai bakoitzaren arabera, eta eguneratze beroa onartzen da; pakete independenteak argitaratzean, hizkuntza dagokionaren sarrerak osagai bakoitzaren arabera kargatzen dira; webgune osoa eraikitzean, berriz, hizkuntzaren arabera bateratzen dira edukia duten hash-fitxategiak, eta aukeran objektu-biltegira igo edo tokiko direktorio batean idatzi daitezke.
+4hZR5xh1i1rh15f-AfF42A # Instalazioa
+M79n3JECxL0TjAfyByxHCg Instalazio globala komando-lerroko tresnarentzat ([Bun](https://bun.sh/) lehenik instalatu behar da):
+IvYB-8GN3Em4pXgppeN0-w ```sh
+LMgVzimR4awkw3C5rLeoxA bun i -g @webc.site/cli
+j9puHgaNvpb1sY_XsgqlVw ```
+BToVobQvOJ2eIicmbQg8UA # Erabilera
+P8gcBxBm7rx6u54Jd1ZLKQ Sortu osagai bat, abiarazi erakusketa-estazioaren aurrebista, eta bi urratsetan eraiki osagai-pakete autonomoa deskargatzeko kontsumo-proiektu batean:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+8MX1cSCN3455QwuzW5DR9g # Sortu osagai berri baten hasierako egitura
+eagoMx8OvQf9U8cOV9kY2g webc new Alert
+m1qeiNfk23pzkN6qTwZStQ # Abiarazi osagai guztien erakusketa-estazioaren aurrebista
+R98gWnCE_uwBAT8dbUuUlA webc dev
+Rc4cUW6J7WIr6pFzyBn_MA # Abiarazi osagai bakarreko isolamenduko depurazioa (aukerakoa: aktibatu Lynx-eko depurazio-fluxua)
+nl6gYVg3vPmoKkqPfYqWTw webc dev Copy --lynx
+1iYPcNkknP6im7w_jkXRsQ # Lehen urratsa: osagai deskargagarri eta irakurgarri bat eraiki, npm-eko mendekorik gabe, dist/dl direktoriora
+S4nDrrQF7sSvC71dAdnB2w webc dl
+PVzJwx1VkOQwOovr0N_KOg # Bigarren urratsa: dist/dl direktoriotik eraiki lineako URL erreferentziak eta npm bidez argitaratutako geruza bikoitzeko paketea dist/pub direktiora
+fIAvc1bE_dudLz7XPcMqGg webc pub
+gtBPvB6g1jzfBPc4zkFssQ # 0-netik CDN batetik edo lokalaren direktorio batetik npm bidez osagaiak eta haien mendekotasunak deskargatu src/ui direktiora (package.json aldatu gabe)
+JMGVPb5t7JZ0dChihU3CVw webc add Copy Toast -o src/ui
+6PGc5d5z0nSsYLhP9X-Cdw # Webgune osoaren ekoizpen-baliabideak eta edukiaren hash-ak dituen hizkuntza-paketa eraiki
+bBR_ZSKaubvtUeQZwYx8sA webc build --target all
+j9puHgaNvpb1sY_XsgqlVw ```
+8rCuSMkZpZBODrkcBWY5tg Zuzenean ere inporta daiteke nabigatzailean edo front-end kodean, bigarren urratsean sortutako emaitza URL baten bidez:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+acp2ZmrjcjzmX5E_-Qd-7A import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+j9puHgaNvpb1sY_XsgqlVw ```
+zH0Clpy_-UEPLdUgx3_j1A # Paketearen egitura
+atkkjvU0rS8Z4Z2CiTQXdw [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli)：Komando-lerroko tresna; maketa-sortzea, arazketa, itzulpena, bi urratseko eraikuntza, npm-etik deskargarik gabea eta webgune osoaren paketatze-prozesua integratzen ditu.
+23feY4O-H5V-OTG7qOuOvw [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile)：`$i18n`-ren sintaxi-arbolaren konpilatzailea, eskuarkiaren esportazioak eskaneatzeko tresna eta `.nt` hizkuntza-paketeak konpilatu eta egiaztatzeko tresna
+1pPCm7IvhTqXEABvlve-2Q [@webc.site/i18n](https://www.npmjs.com/package/@webc.site/i18n): hizkuntza anitzeko egoera-kudeaketa, adibideen arteko bus globala, orrien arteko irrati-saioa eta bi noranzkoko exekuzio-denborako kargatzailea
+Rmea_egf7irYb2QTpJk1Ug [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild)：Web eta [Lynx](https://lynxjs.org/) eraikuntza-konfigurazioak bateratzeko [Rsbuild](https://rsbuild.dev/) plugin eta erakusketa-webguneetako middlewarea
+5AGDiRl00Bhv8uYf8n2qXw [@webc.site/web](https://www.npmjs.com/package/@webc.site/web): nabigatzaileko nodoen jatorrizko manipulazioa, estiloen inyekzioa, gertaeren lotura, arbel-kliparen eta biribildu-biraketa-barraren primitiboak
+wBLc9ShFBXZwqmH_-NulvA [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx): Lynx Element PAPI-n oinarritutako bi muturreko lerrokatze-nodoaren primitiba eta atzealdeko bi harietako pasabidea
+tTy8gXkO2RYYm1Osq_CGUA [@webc.site/rx](https://www.npmjs.com/package/@webc.site/rx): funktio puruen bidezko balio erreaktiboentzako edukiontzi minimalista eta deribatutako harpidetza-primitiboak
+c2UvpzLM4ZaymGFwKXnFJA # Osagaien direktorioa
+IYRjoljr9NNak_Q-TXBXEA Komponente bakoitza `ui/<konponente-izena>/` azpian dago, eta erabilerako eta dokumentaziorako baliabide guztiak berau barne ditu:
+2HxKJCdehI74z0uptaUJfA `_.js`：Osagaiaren sarrera nagusia, muntatzeko funtzioa esportatzen du `(dom, ...args) => unmount`
+Ap57B6AwZebaD3TXMiUgdw `_.styl`: [Stylus](https://stylus-lang.com/) estiloa, osagaiaren erro-klasearen esparruan idatzita, osagaien artean `@import` egin gabe
+S4wWGCpA6DmCIcer8m7EgA `i18n/<hizkuntza>/_.nt`: maila bakarreko gako-balio sarrera lauak, [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) txantiloi-interpolazioa onartzen du
+2GGxtNmlEPYUItoK0jUlqQ Osagaiaren dokumentazioa; lehen lerroko izenburua webgunearen indize-laburpena erakusteko erabiltzen da
+7GFoEcsgUkJP_Gy9ShbnAg Aurrebistarako sarbide independentea; deskarga-pakete independente bat eraikitzean automatikoki baztertzen da
+PFLngRcVQEp3zjjxOs_VUQ # Barneko osagaiak
+D7A_E6UocMbf9lY7j0eP2Q [Box](https://atomgit.com/anydb/webc/tree/main/ui/Box): etiketa eta lerro anitzeko deskribapena dituen edukiontzi-txartela
+22e8z7Lx3nK4omy-5wM-KA [Kopiatu](https://atomgit.com/anydb/webc/tree/main/ui/Copy): botoi bat-bateko kopiatua, egoeraren iradokizunarekin eta berrezarpen automatikoarekin
+FH_DVmIu4ZCc12RSTEs0wg [I18n](https://atomgit.com/anydb/webc/tree/main/ui/I18n)：Hizkuntza-zerrenda murgildua
+dHiVDlThoTzxblH0xAYWnQ [Scroll](https://atomgit.com/anydb/webc/tree/main/ui/Scroll)：Plataforma anitzeko kusten barrena irristatzen den barra pertsonalizagarriaren edukiontzia
+8CwStOIwJgQixXiepmi56A [Tab](https://atomgit.com/anydb/webc/tree/main/ui/Tab): egoera aldatzeko fitxa-panela
+TcV11-UNnSw5zLQ-SwQKBQ [Toast](https://atomgit.com/anydb/webc/tree/main/ui/Toast)：goiko ohartarazpen arina; itxi automatikoa, ilarako ordezkapena eta Esc sakatuz irtetea onartzen ditu
+e408Pq3EhtSSw174_v1Ezg # Itzulpen-konfigurazioa
+ip7X0J1UgVlF9tc5-XC4qg `webc tran` exekutatzean edo eraikuntza-komandoan `--tran` emanez gero, [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) erabiliz itzultzen dira `.nt` sarrerak eta dokumentuak.
+zgGxmtC8wjhpb0BD_ubBVA Biltegiaren erroko `i18n.nt` adibidea:
+T2Jn8-IYCeAVTkPQ7bEYww ```nt
+NIHOzjYtCZxIaAsIWWUvAg dir: ./**/i18n
+GuBbTVSX0Ii4oiErGMqazA from: zh
+mTfTeeNjPme0D1llWZr1Qw to:
+OtE6vyDNXALq1CelSKOZUg - en
+j9puHgaNvpb1sY_XsgqlVw ```
+ZarOvuW6iqNiqbZpKU3IWA `dir`: itzulpen-direktorioak eskaneatzeko komodinak
+KvO0tqjpSPELyUODoO2Pcg `from`: jatorrizko hizkuntzaren kodea
+LtwNvyhW0W6SQA8nUwHVww `to`: helburu-hizkuntzen kodeen zerrenda; zehazten ez bada, tresnaren barneko helburu-hizkuntza guztietara itzultzen du
+R8Ac9YPhGgApMlKc9kFWvA Azpipakete bakoitzaren interfazearen azalpenak eta komando-lerroaren parametroen zerrenda osoa [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli) dokumentazioan ikus daitezke.
+@README.md/sw/6XxpEOzq5_AZGyuCoXx74A
+4IkelFd8qohk3Rmha6TFxw # webc
+dws9OyT5VbPJJGKG-wVj2A mfumo wa vipengele vya kitendaji visivyo na fremu pamoja na mnyororo wa zana za ujenzi unaofanya kazi kati ya Web na Lynx.
+D7Sscr3jedAqo066bYkaFg Kila kijenzi hihifadhi msimbo chanzo, mitindo, neno la lugha nyingi na mlango wa kuangalia mapema katika direktori yake ya kujitegemea; katika hatua ya ujenzi, inaweza kutoa bidhaa halisi za ESM zisizohitaji utegemezi wowote wa npm, ambazo zinaweza kupakuliwa na kurekebishwa moja kwa moja au kuingizwa mtandaoni kwa kutumia `import`.
+xW49_IhXpTVr9aYhhyBx5Q Kwa kutumia [oxc-parser](https://www.npmjs.com/package/oxc-parser), maitamko ya `$i18n` huandikwa upya wakati wa uundaji kuwa ufikiaji wa kifurushi cha lugha kwa kutumia fahirisi ya nafasi; wakati wa kubadilisha lugha, maandishi ya kiolesura hajasasishwa mahali pake bila kuhitaji kupakia upya ukurasa.
+_u0V48arrfdKcraf7tducA Katika kipindi cha maendeleo, vipande vya maandishi vinapakuliwa kulingana na hitaji kwa kila kipengele na vinatumia sasisho joto; kifurushi cha kujitegemea kinapakuliwa kulingana na hitaji kwa lugha husika kwa kila kipengele; ujenzi wa tovuti nzima unachanganya vipande kwa lugha na kuvihifadhi kama faili za hashi za maudhui, ambazo zinaweza kupakizwa kwenye hifadhi ya vitu au kuandikwa kwenye saraka ya ndani.
+4hZR5xh1i1rh15f-AfF42A # Kusakinisha
+M79n3JECxL0TjAfyByxHCg Kusakinisha zana ya mstari wa amri kimataifa (inahitaji kwanza kusakinisha [Bun](https://bun.sh/)):
+IvYB-8GN3Em4pXgppeN0-w ```sh
+LMgVzimR4awkw3C5rLeoxA bun i -g @webc.site/cli
+j9puHgaNvpb1sY_XsgqlVw ```
+BToVobQvOJ2eIicmbQg8UA # Matumizi
+P8gcBxBm7rx6u54Jd1ZLKQ Unda kipengele, anzisha maoni ya awali ya kituo cha maonyesho, jenga kifurushi cha kujitegemea cha kipengele kwa hatua mbili na ukicheze kwenye mradi unachotumia:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+8MX1cSCN3455QwuzW5DR9g # Unda muundo wa msingi wa kijenzi kipya
+eagoMx8OvQf9U8cOV9kY2g webc new Alert
+m1qeiNfk23pzkN6qTwZStQ # Zindua onyesho la mapema la tovuti ya maonyesho ya vijenzi vyote
+R98gWnCE_uwBAT8dbUuUlA webc dev
+Rc4cUW6J7WIr6pFzyBn_MA # Zindua uchunguzi wa kipodo cha kijenzi kimoja kilichotengwa (uwezekano wa kuwasha mtiririko wa uchunguzi wa Lynx)
+nl6gYVg3vPmoKkqPfYqWTw webc dev Copy --lynx
+1iYPcNkknP6im7w_jkXRsQ # Hatua ya kwanza: Jenga kipengele kinachopakuliwa, chenye uwezo wa kusoma na kisichotegemea npm hata kidogo, kisha kiweke katika dist/dl
+S4nDrrQF7sSvC71dAdnB2w webc dl
+PVzJwx1VkOQwOovr0N_KOg # Hatua ya pili: Kutengeneza marejeo ya URL ya mtandaoni na kifurushi cha tabaka mbili cha ushashe wa npm kutoka dist/dl hadi dist/pub
+fIAvc1bE_dudLz7XPcMqGg webc pub
+gtBPvB6g1jzfBPc4zkFssQ # Kupakua vipengele na utegemezi wake kutoka CDN au saraka ya ndani kwa npm hadi kwenye src/ui (bila kubadilisha package.json)
+JMGVPb5t7JZ0dChihU3CVw webc add Copy Toast -o src/ui
+6PGc5d5z0nSsYLhP9X-Cdw # Jenga kifurushi cha lugha cha hashi ya rasilimali za uzalishaji na maudhui ya tovuti nzima
+bBR_ZSKaubvtUeQZwYx8sA webc build --target all
+j9puHgaNvpb1sY_XsgqlVw ```
+8rCuSMkZpZBODrkcBWY5tg Pia unaweza kuingiza moja kwa moja bidhaa iliyotengenezwa katika hatua ya pili kupitia URL ya mtandaoni kwenye kivinjari au msimbo wa upande wa mbele:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+acp2ZmrjcjzmX5E_-Qd-7A import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+j9puHgaNvpb1sY_XsgqlVw ```
+zH0Clpy_-UEPLdUgx3_j1A # Muundo wa kifurushi
+atkkjvU0rS8Z4Z2CiTQXdw [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli): Zana ya mstari wa amri, inayounganisha ujenzi wa miundo, uchunguzi, utafsiri, ujenzi wa hatua mbili, upakuwa sifuri wa npm na mchakato mzima wa upakiaji wa tovuti
+23feY4O-H5V-OTG7qOuOvw [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile)：`$i18n` kizabishaji cha mti wa muundo wa kinadharia, chakagua utegemezi wa kuingiza na chithibitishaji cha kuzabisha vifurushi vya lugha vya `.nt`
+1pPCm7IvhTqXEABvlve-2Q [@webc.site/i18n](https://www.npmjs.com/package/@webc.site/i18n): Usimamizi wa hali wa lugha nyingi, bati ya jumla inayotumika kati ya mifano, utangazaji kati ya tab na kizindua cha kupakia kwa pande zote mbili wakati wa uendeshaji
+Rmea_egf7irYb2QTpJk1Ug [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild): Kiambatisho cha [Rsbuild](https://rsbuild.dev/) na middleware ya tovuti ya maonyesho inayounganisha mipangilio ya ujenzi ya Web na [Lynx](https://lynxjs.org/)
+5AGDiRl00Bhv8uYf8n2qXw [@webc.site/web](https://www.npmjs.com/package/@webc.site/web): operesheni za asili za nodi za kivinjari, uboreshaji wa mitindo, uunganishaji wa matukio, na vitendaji vya msingi vya ubao wa kukopisha na ukurasa unaoendeshwa kwa njia ya kibunifu
+wBLc9ShFBXZwqmH_-NulvA [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx): primitivu ya nodi ya ulinganishaji wa pande mbili na kiungio cha nyuzi mbili cha mbele na nyuma kilichotegemea Lynx Element PAPI
+tTy8gXkO2RYYm1Osq_CGUA [@webc.site/rx](https://www.npmjs.com/package/@webc.site/rx): Kikoa cha thamani kinachobadilika cha vitendaji safi na kidogo, pamoja na kanuni za msingi za kutumia na kutoa thamani zinazotokana nazo
+c2UvpzLM4ZaymGFwKXnFJA # Faida za vipengele
+IYRjoljr9NNak_Q-TXBXEA Kila kipengele kiko chini ya `ui/<jina_la_kipengele>/`, kikijumuisha rasilimali zote za utekelezaji na nyaraka:
+2HxKJCdehI74z0uptaUJfA `_.js`：Kiingilio kikuu cha kipengele, hutoa kitendakazi cha kupachika `(dom, ...args) => unmount`
+Ap57B6AwZebaD3TXMiUgdw `_.styl`：[Stylus](https://stylus-lang.com/) staili, yaliyoandikwa ndani ya upeo wa jina la kundi la kizazi, bila `@import` kuvuka kizazi
+S4wWGCpA6DmCIcer8m7EgA Vigezo vya thamani vilivyotandazwa tabaka moja, vinavyounga mkono uingizaji wa kiolezo cha [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)
+2GGxtNmlEPYUItoK0jUlqQ Hati ya maelezo ya kijenzi, kichwa cha mstari wa kwanza hutumika kuonyesha muhtasari wa kumbukumbu ya tovuti
+7GFoEcsgUkJP_Gy9ShbnAg `demo/`: Kiingilio huru cha kuangalia mapema, kinapuuza kiotomatiki wakati wa kujenga kifurushi huru cha kupakua
+PFLngRcVQEp3zjjxOs_VUQ # Vipande vilivyojengewa ndani
+D7A_E6UocMbf9lY7j0eP2Q [Box](https://atomgit.com/anydb/webc/tree/main/ui/Box): Kadi ya chombo yenye lebo na maelezo ya mistari mingi
+22e8z7Lx3nK4omy-5wM-KA [Copy](https://atomgit.com/anydb/webc/tree/main/ui/Copy)：Kitufe cha kunakili kwa mbofyo mmoja, chenye ujumbe wa hali na urejeshaji wa kiotomatiki
+FH_DVmIu4ZCc12RSTEs0wg [I18n](https://atomgit.com/anydb/webc/tree/main/ui/I18n): chaguzi ya lugha ya kurusha chini
+dHiVDlThoTzxblH0xAYWnQ [Scroll](https://atomgit.com/anydb/webc/tree/main/ui/Scroll)：Kikoa cha mpini cha kutembea kilichobinafsishwa, kinachoelea juu ya maudhui
+8CwStOIwJgQixXiepmi56A [Tab](https://atomgit.com/anydb/webc/tree/main/ui/Tab)：Paneli ya kadi za kubadilisha hali
+TcV11-UNnSw5zLQ-SwQKBQ [Toast](https://atomgit.com/anydb/webc/tree/main/ui/Toast)：Arifa fupi ya juu, inashikilia kufungwa kiotomatiki, kubadilisha katika mstari, na kubonyeza Esc kumaliza
+e408Pq3EhtSSw174_v1Ezg # Mipangilio ya tafsiri
+ip7X0J1UgVlF9tc5-XC4qg Unapotekeleza `webc tran` au unapopitisha `--tran` katika amri ya ujenzi, wielelezo vya `.nt` na nyaraka hutafsiriwa kupitia [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
+zgGxmtC8wjhpb0BD_ubBVA Mfano wa `i18n.nt` katika fika mkuu ya hifadhi:
+T2Jn8-IYCeAVTkPQ7bEYww ```nt
+NIHOzjYtCZxIaAsIWWUvAg dir: ./**/i18n
+GuBbTVSX0Ii4oiErGMqazA from: zh
+mTfTeeNjPme0D1llWZr1Qw to:
+OtE6vyDNXALq1CelSKOZUg - en
+j9puHgaNvpb1sY_XsgqlVw ```
+ZarOvuW6iqNiqbZpKU3IWA `dir`: kijalizo cha fika zitakazochunguzwa na kutafsiriwa
+KvO0tqjpSPELyUODoO2Pcg `from`: msimbo wa lugha ya asili
+LtwNvyhW0W6SQA8nUwHVww `to`: orodha ya misimbo ya lugha malengo; ikiwa haikutajwi, hutafsiriwa kwa lugha zote malengo zilizojengwa ndani ya zana
+R8Ac9YPhGgApMlKc9kFWvA Maelezo ya vifaa vya kila kifurushi cha ndani na orodha kamili ya vigezo vya mstari wa amri yanaonekana katika hati za [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli).
+@README.md/pa/6XxpEOzq5_AZGyuCoXx74A
+4IkelFd8qohk3Rmha6TFxw # webc
+dws9OyT5VbPJJGKG-wVj2A Web ਅਤੇ Lynx ਦੋਵਾਂ ਲਈ ਬਿਨਾਂ ਫਰੇਮਵਰਕ ਫੰਕਸ਼ਨਲ ਕੰਪੋਨੈਂਟ ਢਾਂਚਾ ਅਤੇ ਬਿਲਡ ਟੂਲਚੇਨ।
+D7Sscr3jedAqo066bYkaFg ਹਰ ਕੰਪੋਨੈਂਟ ਇੱਕ ਵੱਖ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸੋਰਸ ਕੋਡ, ਸਟਾਈਲਾਂ, ਬਹੁਭਾਸ਼ੀ ਟਰਮਾਂ ਅਤੇ ਪ੍ਰੀਵਿਊ ਐਂਟਰੀ ਰੱਖਦਾ ਹੈ; ਬਿਲਡ ਪੜਾਅ ਵਿੱਚ ਬਿਨਾਂ ਕਿਸੇ npm ਨਿਰਭਰਤਾ ਵਾਲੇ ਨੇਟਿਵ ESM ਆਉਟਪੁੱਟ ਦਾ ਸਮਰਥਨ ਹੈ, ਜਿਸਨੂੰ ਸਿੱਧਾ ਡਾਊਨਲੋਡ ਕਰਕੇ ਸੋਧਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਾਂ ਆਨਲਾਈਨ URL ਰਾਹੀਂ `import` ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+xW49_IhXpTVr9aYhhyBx5Q [oxc-parser](https://www.npmjs.com/package/oxc-parser) ਦੇ ਆਧਾਰ ’ਤੇ ਕੰਪਾਈਲ ਸਮੇਂ `$i18n` ਕਾਲਾਂ ਨੂੰ ਸਥਾਨ-ਇੰਡੈਕਸ ਅਨੁਸਾਰ ਭਾਸ਼ਾ-ਪੈਕੇਜ ਤੱਕ ਪਹੁੰਚ ਵਿੱਚ ਮੁੜ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਭਾਸ਼ਾ ਬਦਲਣ ਵੇਲੇ ਪੰਨਾ ਰੀਲੋਡ ਕੀਤੇ ਬਿਨਾਂ ਇੰਟਰਫੇਸ ਦੇ ਟੈਕਸਟ ਨੂੰ ਤੁਰੰਤ ਅਪਡੇਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+_u0V48arrfdKcraf7tducA ਡਿਵੈਲਪਮੈਂਟ ਦੌਰਾਨ ਟਰਮਾਂ ਨੂੰ ਕੰਪੋਨੈਂਟ ਅਨੁਸਾਰ ਲੋੜ ਮੁਤਾਬਕ ਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਹੌਟ ਅਪਡੇਟ ਦਾ ਸਮਰਥਨ ਮਿਲਦਾ ਹੈ; ਸੁਤੰਤਰ ਤੌਰ ’ਤੇ ਜਾਰੀ ਕੀਤੇ ਪੈਕੇਜਾਂ ਵਿੱਚ ਸੰਬੰਧਿਤ ਭਾਸ਼ਾ ਦੇ ਟਰਮਾਂ ਕੰਪੋਨੈਂਟ ਅਨੁਸਾਰ ਲੋੜ ਮੁਤਾਬਕ ਲੋਡ ਹੁੰਦੇ ਹਨ; ਪੂਰੀ ਸਾਈਟ ਦੇ ਬਿਲਡ ਵਿੱਚ ਟਰਮਾਂ ਨੂੰ ਭਾਸ਼ਾ ਅਨੁਸਾਰ ਮਿਲਾ ਕੇ ਕੰਟੈਂਟ-ਹੈਸ਼ ਫ਼ਾਈਲਾਂ ਬਣਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਵਿਕਲਪਕ ਤੌਰ ’ਤੇ ਆਬਜੈਕਟ ਸਟੋਰੇਜ ’ਤੇ ਅੱਪਲੋਡ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਜਾਂ ਸਥਾਨਕ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਲਿਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+4hZR5xh1i1rh15f-AfF42A # ਇੰਸਟਾਲੇਸ਼ਨ
+M79n3JECxL0TjAfyByxHCg ਕਮਾਂਡ ਲਾਈਨ ਟੂਲ ਨੂੰ ਗਲੋਬਲ ਤੌਰ ’ਤੇ ਇੰਸਟਾਲ ਕਰੋ（ਪਹਿਲਾਂ [Bun](https://bun.sh/) ਇੰਸਟਾਲ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ）：
+IvYB-8GN3Em4pXgppeN0-w ```sh
+LMgVzimR4awkw3C5rLeoxA bun i -g @webc.site/cli
+j9puHgaNvpb1sY_XsgqlVw ```
+BToVobQvOJ2eIicmbQg8UA # ਵਰਤੋਂ
+P8gcBxBm7rx6u54Jd1ZLKQ ਕੰਪੋਨੈਂਟ ਬਣਾਓ, ਡਿਸਪਲੇ ਸਟੇਸ਼ਨ ਪ੍ਰੀਵਿਊ ਸ਼ੁਰੂ ਕਰੋ, ਦੋ-ਚਰਨਾਂ ਵਿੱਚ ਇੱਕ ਸੁਤੰਤਰ ਕੰਪੋਨੈਂਟ ਪੈਕੇਜ ਬਣਾਓ ਅਤੇ ਉਸਨੂੰ ਖਪਤਕਾਰ ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਡਾਊਨਲੋਡ ਕਰੋ:
+IvYB-8GN3Em4pXgppeN0-w ```sh
+8MX1cSCN3455QwuzW5DR9g # ਨਵਾਂ ਕੰਪੋਨੈਂਟ ਸਟੈਂਪਡ ਫ੍ਰੇਮਵਰਕ ਬਣਾਓ
+eagoMx8OvQf9U8cOV9kY2g webc new Alert
+m1qeiNfk23pzkN6qTwZStQ # ਸਾਰੇ ਕੰਪੋਨੈਂਟਾਂ ਵਾਲੇ ਡਿਸਪਲੇ ਸਟੇਸ਼ਨ ਦਾ ਪੂਰਵਾਵਲੋਕਨ ਸ਼ੁਰੂ ਕਰੋ
+R98gWnCE_uwBAT8dbUuUlA webc dev
+Rc4cUW6J7WIr6pFzyBn_MA # ਸਿੰਗਲ-ਕੰਪੋਨੈਂਟ ਆਈਸੋਲੇਸ਼ਨ ਡੀਬੱਗਿੰਗ ਸ਼ੁਰੂ ਕਰੋ (Lynx ਡੀਬੱਗਿੰਗ ਸਟ੍ਰੀਮ ਨੂੰ ਚਾਲੂ ਕਰਨਾ ਵਿਕਲਪਿਕ ਹੈ)
+nl6gYVg3vPmoKkqPfYqWTw webc dev Copy --lynx
+1iYPcNkknP6im7w_jkXRsQ # ਪਹਿਲਾ ਪੜਾਅ: dist/dl ਵਿੱਚ ਪੜ੍ਹਨਯੋਗ, ਬਿਨਾਂ npm ਨਿਰਭਰਤਾਵਾਂ ਵਾਲਾ ਡਾਊਨਲੋਡ ਕਰਨਯੋਗ ਕੰਪੋਨੈਂਟ ਤਿਆਰ ਕਰੋ
+S4nDrrQF7sSvC71dAdnB2w webc dl
+PVzJwx1VkOQwOovr0N_KOg # ਦੂਜਾ ਪੜਾਅ: dist/dl ਤੋਂ ਆਨਲਾਈਨ URL ਰੈਫ਼ਰੈਂਸ ਅਤੇ npm ਰਿਲੀਜ਼ ਵਾਲੇ ਡਬਲ-ਲੇਅਰ ਪੈਕੇਜ ਨੂੰ dist/pub ਵਿੱਚ ਬਣਾਓ
+fIAvc1bE_dudLz7XPcMqGg webc pub
+gtBPvB6g1jzfBPc4zkFssQ # CDN ਜਾਂ ਸਥਾਨਕ ਡਾਇਰੈਕਟਰੀ ਤੋਂ ਸਿਫ਼ਰ npm ਰਾਹੀਂ ਕੰਪੋਨੈਂਟਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਨੂੰ src/ui ਵਿੱਚ ਡਾਊਨਲੋਡ ਕਰੋ (package.json ਨੂੰ ਨਾ ਬਦਲੋ)
+JMGVPb5t7JZ0dChihU3CVw webc add Copy Toast -o src/ui
+6PGc5d5z0nSsYLhP9X-Cdw # ਪੂਰੀ ਸਾਈਟ ਲਈ ਪ੍ਰੋਡਕਸ਼ਨ ਸਰੋਤਾਂ ਅਤੇ ਸਮੱਗਰੀ ਦੇ ਹੈਸ਼ ਭਾਸ਼ਾ ਪੈਕੇਜ ਬਣਾਓ
+bBR_ZSKaubvtUeQZwYx8sA webc build --target all
+j9puHgaNvpb1sY_XsgqlVw ```
+8rCuSMkZpZBODrkcBWY5tg ਦੂਜੇ ਪੜਾਅ ਦੇ ਬਿਲਡ ਆਉਟਪੁੱਟ ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਜਾਂ ਫਰੰਟਐਂਡ ਕੋਡ ਵਿੱਚ ਸਿੱਧਾ ਆਨਲਾਈਨ URL ਰਾਹੀਂ ਵੀ ਇੰਪੋਰਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+acp2ZmrjcjzmX5E_-Qd-7A import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+j9puHgaNvpb1sY_XsgqlVw ```
+zH0Clpy_-UEPLdUgx3_j1A # ਪੈਕੇਜ ਸੰਰਚਨਾ
+atkkjvU0rS8Z4Z2CiTQXdw [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli)：ਕਮਾਂਡ ਲਾਈਨ ਟੂਲ, ਜੋ ਸਕੈਫੋਲਡਿੰਗ, ਡੀਬੱਗਿੰਗ, ਅਨੁਵਾਦ, ਦੋ-ਪੜਾਵੀਂ ਬਿਲਡ, ਜ਼ੀਰੋ npm ਡਾਊਨਲੋਡ ਅਤੇ ਪੂਰੀ ਸਾਈਟ ਪੈਕੇਜਿੰਗ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਇੱਕਠਾ ਕਰਦਾ ਹੈ
+23feY4O-H5V-OTG7qOuOvw [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile)：`$i18n` ਅਮੂਰਤ ਸਿੰਟੈਕਸ ਟ੍ਰੀ ਕੰਪਾਈਲਰ, ਇੰਪੋਰਟ ਡਿਪੈਂਡੈਂਸੀ ਸਕੈਨਰ ਅਤੇ `.nt` ਭਾਸ਼ਾ ਪੈਕੇਜ ਕੰਪਾਈਲੇਸ਼ਨ ਵੈਰੀਫਾਇਰ
+1pPCm7IvhTqXEABvlve-2Q [@webc.site/i18n](https://www.npmjs.com/package/@webc.site/i18n)：ਬਹੁ-ਭਾਸ਼ਾਈ ਸਥਿਤੀ ਪ੍ਰਬੰਧਨ, ਗਲੋਬਲ ਕ੍ਰਾਸ-ਇੰਸਟੈਂਸ ਬੱਸ, ਕ੍ਰਾਸ-ਟੈਬ ਬ੍ਰਾਡਕਾਸਟ ਅਤੇ ਦੋਹਾਂ ਸਿਰਿਆਂ ਦਾ ਰਨਟਾਈਮ ਲੋਡਰ
+Rmea_egf7irYb2QTpJk1Ug [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild)：Web ਅਤੇ [Lynx](https://lynxjs.org/) ਬਿਲਡ ਕੌਨਫਿਗਰੇਸ਼ਨਾਂ ਨੂੰ ਇਕਸਾਰ ਕਰਨ ਵਾਲਾ [Rsbuild](https://rsbuild.dev/) ਪਲੱਗਇਨ ਅਤੇ ਡੈਮੋ ਸਾਈਟ ਮਿਡਲਵੇਅਰ
+5AGDiRl00Bhv8uYf8n2qXw [@webc.site/web](https://www.npmjs.com/package/@webc.site/web)：ਬ੍ਰਾਊਜ਼ਰ ਨੇਟਿਵ ਨੋਡ ਓਪਰੇਸ਼ਨ, ਸਟਾਈਲ ਇੰਜੈਕਸ਼ਨ, ਇਵੈਂਟ ਬਾਈਂਡਿੰਗ, ਕਲਿੱਪਬੋਰਡ ਅਤੇ ਵਰਚੁਅਲ ਸਕ੍ਰੋਲਬਾਰ ਪ੍ਰਿਮਿਟਿਵ
+wBLc9ShFBXZwqmH_-NulvA [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx): Lynx Element PAPI ’ਤੇ ਆਧਾਰਿਤ ਡੂਅਲ-ਐਂਡ ਅਲਾਈਨਮੈਂਟ ਨੋਡ ਪ੍ਰਿਮਿਟਿਵ ਅਤੇ ਮੁੱਖ ਬੈਕਐਂਡ ਡੂਅਲ-ਥ੍ਰੈੱਡ ਬ੍ਰਿਜ
+tTy8gXkO2RYYm1Osq_CGUA [@webc.site/rx](https://www.npmjs.com/package/@webc.site/rx)：ਬੇਹੱਦ ਸਰਲ, ਸ਼ੁੱਧ-ਫੰਕਸ਼ਨ ਵਾਲਾ ਰਿਐਕਟਿਵ ਵੈਲਿਊ ਕੰਟੇਨਰ ਅਤੇ ਡੈਰਿਵੇਟਿਵ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਪ੍ਰਿਮਿਟਿਵ
+c2UvpzLM4ZaymGFwKXnFJA # ਕੰਪੋਨੈਂਟ ਡਾਇਰੈਕਟਰੀ
+IYRjoljr9NNak_Q-TXBXEA ਹਰ ਕੰਪੋਨੈਂਟ `ui/<ਕੰਪੋਨੈਂਟ ਨਾਮ>/` ਅਧੀਨ ਸਥਿਤ ਹੁੰਦਾ ਹੈ ਅਤੇ ਆਪਣੇ ਸਾਰੇ ਰਨਟਾਈਮ ਤੇ ਦਸਤਾਵੇਜ਼ੀਕਰਨ ਸਰੋਤਾਂ ਨੂੰ ਆਪਣੇ ਅੰਦਰ ਸਮੇਟੇ ਰੱਖਦਾ ਹੈ:
+2HxKJCdehI74z0uptaUJfA `_.js`：ਕੰਪੋਨੈਂਟ ਦਾ ਮੁੱਖ ਐਂਟਰੀ ਪੁਆਇੰਟ, ਮਾਊਂਟ ਫੰਕਸ਼ਨ `(dom, ...args) => unmount` ਐਕਸਪੋਰਟ ਕਰਦਾ ਹੈ
+Ap57B6AwZebaD3TXMiUgdw `_.styl`：[Stylus](https://stylus-lang.com/) ਸਟਾਈਲ, ਕੰਪੋਨੈਂਟ ਦੇ ਰੂਟ ਕਲਾਸ-ਨਾਮ ਸਕੋਪ ਅਧੀਨ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਕੰਪੋਨੈਂਟਾਂ ਭਰ ਵਿੱਚ `@import` ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ
+S4wWGCpA6DmCIcer8m7EgA `i18n/<ਭਾਸ਼ਾ>/_.nt`：ਇੱਕ-ਪਰਤੀ ਸਮਤਲ ਕੁੰਜੀ-ਮੁੱਲ ਐਂਟਰੀਆਂ, [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) ਟੈਂਪਲੇਟ ਇੰਟਰਪੋਲੇਸ਼ਨ ਦਾ ਸਮਰਥਨ ਕਰਦੀਆਂ ਹਨ
+2GGxtNmlEPYUItoK0jUlqQ `i18n/<ਭਾਸ਼ਾ>/README.md`：ਕੰਪੋਨੈਂਟ ਦਾ ਵੇਰਵਾ ਦਸਤਾਵੇਜ਼, ਪਹਿਲੀ ਲਾਈਨ ਦਾ ਸਿਰਲੇਖ ਸਾਈਟ ਦੇ ਸੂਚੀ-ਪੱਤਰ ਦਾ ਸੰਖੇਪ ਦਰਸਾਉਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ
+7GFoEcsgUkJP_Gy9ShbnAg `demo/`：ਸੁਤੰਤਰ ਪੂਰਵ-ਦ੍ਰਿਸ਼ ਪ੍ਰਵੇਸ਼-ਬਿੰਦੂ, ਸੁਤੰਤਰ ਡਾਊਨਲੋਡ ਪੈਕੇਜ ਬਣਾਉਂਦੇ ਸਮੇਂ ਆਪਣੇ ਆਪ ਅਣਡਿੱਠਾ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ
+PFLngRcVQEp3zjjxOs_VUQ # ਅੰਦਰੂਨੀ ਕੰਪੋਨੈਂਟ
+D7A_E6UocMbf9lY7j0eP2Q [Box](https://atomgit.com/anydb/webc/tree/main/ui/Box)：ਲੇਬਲ ਅਤੇ ਬਹੁ-ਪੰਕਤੀ ਵੇਰਵੇ ਵਾਲਾ ਕੰਟੇਨਰ ਕਾਰਡ
+22e8z7Lx3nK4omy-5wM-KA [Copy](https://atomgit.com/anydb/webc/tree/main/ui/Copy)：ਇੱਕ-ਕਲਿੱਕ ਕਾਪੀ ਬਟਨ, ਜਿਸ ਵਿੱਚ ਸਥਿਤੀ ਸੰਕੇਤ ਅਤੇ ਆਟੋ-ਰੀਸੈੱਟ ਸ਼ਾਮਲ ਹਨ
+FH_DVmIu4ZCc12RSTEs0wg [I18n](https://atomgit.com/anydb/webc/tree/main/ui/I18n)：ਡਰਾਪ-ਡਾਊਨ ਭਾਸ਼ਾ ਚੋਣਕਾਰ
+dHiVDlThoTzxblH0xAYWnQ [Scroll](https://atomgit.com/anydb/webc/tree/main/ui/Scroll): ਕਰਾਸ-ਪਲੇਟਫਾਰਮ ਕਸਟਮ ਫਲੋਟਿੰਗ ਸਕ੍ਰੋਲਬਾਰ ਕੰਟੇਨਰ
+8CwStOIwJgQixXiepmi56A [Tab](https://atomgit.com/anydb/webc/tree/main/ui/Tab): ਸਥਿਤੀ ਬਦਲਣ ਵਾਲਾ ਟੈਬ ਪੈਨਲ
+TcV11-UNnSw5zLQ-SwQKBQ [Toast](https://atomgit.com/anydb/webc/tree/main/ui/Toast)：ਉੱਪਰਲੀ ਹਲਕੀ ਸੂਚਨਾ, ਆਪਣੇ ਆਪ ਬੰਦ ਹੋਣ, ਕਤਾਰ ਵਿੱਚ ਬਦਲਾਅ ਅਤੇ Esc ਦਬਾ ਕੇ ਬਾਹਰ ਨਿਕਲਣ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ
+e408Pq3EhtSSw174_v1Ezg # ਅਨੁਵਾਦ ਕੌਂਫਿਗਰੇਸ਼ਨ
+ip7X0J1UgVlF9tc5-XC4qg `webc tran` ਚਲਾਉਣ ਜਾਂ ਬਿਲਡ ਕਮਾਂਡ ਵਿੱਚ `--tran` ਪਾਸ ਕਰਨ ’ਤੇ, [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) ਰਾਹੀਂ `.nt` ਐਂਟਰੀਆਂ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦਾ ਅਨੁਵਾਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+zgGxmtC8wjhpb0BD_ubBVA ਵੇਅਰਹਾਊਸ ਦੀ ਰੂਟ ਡਾਇਰੈਕਟਰੀ `i18n.nt` ਦੀ ਉਦਾਹਰਨ:
+T2Jn8-IYCeAVTkPQ7bEYww ```nt
+NIHOzjYtCZxIaAsIWWUvAg dir: ./**/i18n
+GuBbTVSX0Ii4oiErGMqazA from: zh
+mTfTeeNjPme0D1llWZr1Qw to:
+OtE6vyDNXALq1CelSKOZUg - en
+j9puHgaNvpb1sY_XsgqlVw ```
+ZarOvuW6iqNiqbZpKU3IWA `dir`：ਸਕੈਨ ਕਰਨ ਲਈ ਅਨੁਵਾਦ ਡਾਇਰੈਕਟਰੀ ਵਾਈਲਡਕਾਰਡ
+KvO0tqjpSPELyUODoO2Pcg `from`：ਮੂਲ ਭਾਸ਼ਾ ਦਾ ਕੋਡ
+LtwNvyhW0W6SQA8nUwHVww `to`：ਲਕਸ਼ ਭਾਸ਼ਾ ਕੋਡਾਂ ਦੀ ਸੂਚੀ, ਜੇ ਛੱਡ ਦਿੱਤੀ ਜਾਵੇ ਤਾਂ ਟੂਲ ਵਿੱਚ ਅੰਦਰੂਨੀ ਤੌਰ ’ਤੇ ਮੌਜੂਦ ਸਾਰੀਆਂ ਲਕਸ਼ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅਨੁਵਾਦ ਕੀਤਾ ਜਾਵੇਗਾ
+R8Ac9YPhGgApMlKc9kFWvA ਹਰੇਕ ਸਬ-ਪੈਕੇਜ ਦੇ ਇੰਟਰਫੇਸ ਦੇ ਵੇਰਵੇ ਅਤੇ ਕਮਾਂਡ-ਲਾਈਨ ਪੈਰਾਮੀਟਰਾਂ ਦੀ ਪੂਰੀ ਸੂਚੀ ਲਈ [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli) ਦਸਤਾਵੇਜ਼ ਵੇਖੋ।

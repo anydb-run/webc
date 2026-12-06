@@ -5410,3 +5410,69 @@ _e4qDSakF8MjNYavd2Eb3A `i18nReset()`：Endurskilur drifskil, loka `BroadcastChan
 9y3jhmAb3-7H2-_tWXjBdA # tplBind
 RbE8Mp5EpOMMZkyQPQ6rbA Úr `@webc.site/i18n/tpl.js` er innflutt:
 pqezKrk7Uj_Q-pKjgunnRw `tplBind(entry_li)`：Bindar Lynx-tættum brotafylki (venjuleg heiltölur tákna vísanir á upprunalegum stöðum fyrir innflettingu stika, en einn stakur fylkistakkur `[idx]` táknar innflettingu með HTML-tilvísun) í kallaanlegan streng eða lokafall.
+@README.md/mn/ZtqHb0Vb_a4-e50TfY8NWQ
+3FD5bk-d9xQW4zZfFGT5vQ # @webc.site/i18n
+6pSPqTy5UUbwgIQhpFNyXg Web болон [Lynx](https://lynxjs.org/)-ийн хооронд ажилладаг хөнгөн олон хэлтэй ажиллах орчны төлөв удирдлага, шаардлагатай үед ачаалагч.
+By94Pi_3F-6CxW7bmKC1ZQ `globalThis[Symbol.for('webc:i18n')]`-ийн тусламжтайгаар бодит цагийн төлөвийн шинууг хуваалцаж, олон онлайн импортлогч компонент эсвэл холимог ачаалалтын инстанс нь тухайн вкладкин хэл солих үйлдлийг бодит цагт синхрончлохыг хангана. Мөн `BroadcastChannel`-аар ижил гаралтай бусад вкладкин хамт синхрончлох боломжтой.
+BToVobQvOJ2eIicmbQg8UA # Хэрэглэх
+LohwOXERbQvlwxnpj0VCWQ Демог нь [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/i18n/examples/basic.js) файлаас авсан:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9Keb930daVZpIVlmF_thzQ import {
+m2yqC39f2DoRck4Wj1PXWw LANG,
+RsUK5v85gDsA1xSrVyOVew i18nReg,
+z2hXemK6QlqS03_Oe4BKJQ i18nReset,
+tW9b1lA9uREzgp9tOgY8xA langConf,
+iYjzIDm0_4k8RfIDmxqZ9g langSet,
+GMSZ68u6tUS1VOEafGWyUw onLang
+le5NIcBGheYH4CTPYyejsg } from '@webc.site/i18n'
+yK7ly8MIuph_AG6_FQ02iw const PACKS = {
+22pPIAF2p20KZeFpX8Wo-w ['Тавтай морилно уу', ['Сайн байна уу,', 0]]],
+t1yY05ROjHxXot6X797r8w en: [['Welcome', ['Hello, ', 0]]]
+vjZKm3BWeXBew4eLUFv1Yg tick = () => new Promise((done) => setTimeout(done, 0))
+bTlHBEsfJ1U3ETGhV48Dsg // Дэмждэг хэлүүд, анхдагч хэл болон асинхрон хэлний багцын ачаалагчийг тохируулах
+rjYAuIIkLCU630Psx3P4Pw langConf({
+z5z501FcVWoOsHxcXXSYeA lang_li: ['zh', 'en'],
+tpNJUx-zMLRwllmQNmbGMw lang: 'zh',
+fUqhC649yVjSZxPe1rtoNQ prod_load: async (code) => PACKS[code]
+qvfpagnGkgzRpGjzd2rUGw const unWatch = onLang((code) => console.log('lang:', code)),
+obsk8XW2Ky-9lxt2RhMf3w unComp = i18nReg(0, ([title, greet]) => {
+AfbaT7JQMCzsdtDdF80FKg console.log(LANG, '->', title, '|', greet('WebC'))
+6AyON5jNwFH_2M7df_81gA await tick()
+qxQC2qX9IB5YlBCVP68sbw // Хэл солихын дараа зорилгоын хэлний багцыг автоматаар татан авч, идэвхжсэн компонентуудын callback-уудыг дахин гүйцэтгэнэ
+wEl95lkx0F1o49niOunxwg langSet('en')
+6AyON5jNwFH_2M7df_81gA await tick()
+LhS-jdoJCHOg9toknkKJ9g unComp()
+M9IndtrBuu6QqFC4Gy2r9w unWatch()
+H_C8WscHby-Hi3ouHM7_gg i18nReset()
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Интерфейс
+5wrVO1PGCsrLudCykWlPXQ # Төлөвийн хувьсагч
+eoYCFDgRgBXwkurI_dm8Dw `LANG`：Зөвхөн унших боломжтой, одоо хүчинтэй хэлний кодыг экспортолно
+M_AQ6NU_bDnrlZJYAh5d6Q `LANG_LI`：Зөвхөн уншиж болохуйц экспортын тохиргооноос бүх ашиглах боломжтой хэлний жагсаалтыг гаргах
+wU06--jjlZXkjyThXeutTA # langConf
+wINNJGdZOvDLQIFA3bUYEA `langConf(opts)` нь ажиллах үеийн тохиргоог анхдагч утгаар тохируулах эсвэл шинэчлэх бөгөөд нэртэй тохиргооны объектыг хүлээн авна:
+RrTfaAMEMhDYnMTjWoyrIw `lang_li`：Массив кодов доступных языков
+Wrfa7Ok2DgbGQtdELwwznw `lang`：албадан тогтоосон анхны хэл; заагаагүй бол дараах дарааллаар уншина: `localStorage.L`, `lang_li[0]`, эсвэл `'zh'` руу буцна
+uimBeTQCQOFzwYE-SPcwMQ `from_lang`：Эх хэлний кодоо буцаах
+ieyv3M6MR0Sf7e2VqD0bEg `lang_map`：Хэлний кодоос үйлдвэрлэсэн хэлний багцын хаяг руу чиглүүлэх объект
+rBOUikrDrbi58e0sPv8WeQ `base`：Үйлдвэрлэлийн багцын харьцаатай замын өмнөх нөхөөц, анхдагч нь `'/'`
+PfeVARYKRoiKvT9A5EPn3A `dev_base`：Хөгжүүлэлтийн горимд компонент бүрийн суулгах замын урд нэрийг татна, анхдагч нь `'/_i18n/'`
+Ow7wfQVZ4woIup34Jginww `prod_load` / `dev_load`：Хэрэглэгчийн тохируулгатай асинхрон ачаалагч, сүлжээ хоорондын холбоос эсвэл ой санамжийн тестдээ тохиромжтой
+1kbzIMZILFr38umyaMXz9w # langSet
+1OdJDhaNYrfDEf6SkUPmBw `langSet(code)`  нь одоогийн хэлийг солих бөгөөд орон нутгийн хадгалалтыг шинэчилж, `BroadcastChannel('webc:lang')`-аар ижил гаралтай бусад вэб хуудаснуудтай синхрончлоно. Дараа нь бүх захиалагчдад мэдэгдэл илгээнэ.
+bvibyBGDoFDOTi2BwDxUVQ # onLang
+7JSTb7rKWBdmnD7STY4rrw `onLang(fn)` нь дэлхийн хэмжээнд хэл өөрчлөгдөхөд дуудагдах callback-ыг бүртгэнэ; хэрэв `LANG` аль хэдийн анхдагч утгаар тохируулагдсан бол нэг удаа даруй гүйцэтгэж, холбоог таслах функцийг буцаана.
+yF5wC1tR-uRrFezJHjSBqA # $i18n
+mMrKcBzMPPTHO0Weber34g Компиляцийн үеийн орон тооны тэмдэглэгээний функц. [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) ашиглан өөрчлөлт хийгээгүйгээр ажиллах үед шууд дуудвал алдаа гаргана.
+GPSrheplPZVNUTkNiFzoNg # Компиляцийн гарцын ажиллагааны интерфейс
+xBpXfg5hKqSTBUAhIrpH9A Дараах функцуудыг компиляцийн плагин эсвэл тусдаа компонент багцалагчаас автоматаар үүсгэн дуудна:
+F3fjUEbD9XsVJjQQ6BDkvw `i18nComp(meta_url, from_lang, lang_li, base_rel, apply)`: Боломжтой байдлаар өөр хуудасд экспортлох болон онлайн URL бүрэлдэхүүний хэрэгцээний дагуу ачаалалт холболт; `langConf`-ийг тодорхой дуудсангүй үед эхний хэлний хослолыг `localStorage.L`, `navigator.language`, `from_lang`-аас дараалан тодорхойлож, `new URL(base_rel + lang + '.js', meta_url)` хэлбэрээр хэлний цогцыг ачаалж кэшлэн хадгална
+KpCh2RlxiPQncykLYKnsCQ `i18nReg(comp_id, apply)`: Бүтээгдэхүүний бүрэн цэгцэр горимд бүрэлдэхүүний ID-г холбосны дараа бүрэн цэгцэрийг татж, `bundle_li[comp_id]`-ээр `apply`-г дуудна; хамт ажиллах хүчинд дараалал хэвийн биш хайрхагдахыг сэргийлэх зорилгоор хүсэлтийн дарааллын дугарыг хэрэглэнэ
+oV_wKN--k3TpxOlp0gm0cg `i18nDev(comp_key, apply)`：Хөгжүүлэлтийн горимд `comp_key`-ийн дагуу нэг бүрэлдэхүүн хэсгийн орчуулгыг татаж, хувилбарын шинэчлэлтийн хукыг бүртгэнэ
+HHTBCm5-q5LAq2GQXSSl5g `i18nDevDrop(comp_key)`：Хөгжүүлэлтийн горимд компонентын хувийн дугаарыг нэгээр нэмж, тухайн компонентын кэшээс арилгаад, одоогийн нэр томьёог даруй дахин татна
+Mgw-EuYBPObwPPJPxwZacQ `devUrl(comp_key, code)`：`?v=` кэш арилгах параметр бүхий хөгжүүлэлтийн багцын хүсэлтийн URL-ийг тооцоолно
+rW5xZ_V--NVsF_jXQOJiSA `i18nApply(code, bundle_li)`：Lynx-ийн үндсэн поток арын системээс ирсэн өгөгдлийг хүлээн авсны дараа үйлдвэрлэлийн кэш рүү оруулж, хэлийг хэрэглэнэ
+_e4qDSakF8MjNYavd2Eb3A `i18nReset()`：Гүйцэтгэлийн үеийн кэшээс дахин анхлан тохируулж, `BroadcastChannel`-ыг хааж, захиалга болон тохиргооны төлөвийг цэвэрлэнэ. Энэ нь нэгж тестийг тусгаарлан гүйцэтгэхэд зориулагдана.
+9y3jhmAb3-7H2-_tWXjBdA # tplBind
+RbE8Mp5EpOMMZkyQPQ6rbA `@webc.site/i18n/tpl.js` файлаас импортлоно:
+pqezKrk7Uj_Q-pKjgunnRw `tplBind(entry_li)`：Lynx-ийн шахсан хэсгүүдийн массивыг (энгийн тоон утга нь анхны параметрийн интерполяцийн индексийг илэрхийлнэ, харин нэг элементтэй `[idx]` массив нь HTML-д эскейп хийсэн интерполяцийг илэрхийлнэ) дуудах боломжтой строик эсвэл блок функц болгож холбоно.
