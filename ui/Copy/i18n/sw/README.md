@@ -1,17 +1,15 @@
-# Kipengele cha kitufe cha kunakili kwa mbofyo mmoja (kwa pamoja na ujumbe wa hali ya mafanikio na urejeshaji wa kiotomatiki)
+# Kigawo cha kitufe cha ikoni cha kunakili kwa kubonyeza mara moja (chenye elezi na kurekebisha yenyewe)
 
-Kadiri ya kutengeneza kipengele cha kutengeneza kwenye majukwaa mbalimbali, inayofanya kazi kwa kutumia seti moja ya vitendaji vya msingi kwenye Web na Lynx.
+Kifaa kidogo cha kunakili ikoni; baada ya kuwekwa juu au kubonyezwa, huonyesha hali kupitia elezi inayoibuka na kurekebisha yenyewe baada ya sekunde mbili.
 
 ## Mfano wa matumizi
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Maelezo ya vigezo
 
 - `dom`：nodi lengwa ya kuunganisha
-- `textGet`: funksi inayosoma maandishi yanayopaswa kunakili wakati wa kubofya kunakili `() => string`
-- Thamani ya kurudisha: Kazi ya usafishaji ya `unmount()`, inayoharibu matukio na usajili wa lugha
+- `textGet`: mfululizo wa herufi wa kunakili au utendaji wa kusoma maandishi `() => string`
+- Thamani ya kurudi: utendaji wa kusafisha `unmount()`, unaoharibu matukio, kizidishi na usajili wa lugha

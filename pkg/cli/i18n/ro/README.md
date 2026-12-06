@@ -153,7 +153,7 @@ Validare anterioară a sintaxei `.nt` pe un singur nivel și a variabilelor de i
 - `--check`: validare a structurii `.nt` înainte de traducere, poate fi omisă cu `--no-check`, implicit `true`
 - `--plain`: forțează afișarea progresului de traducere linie cu linie; implicit, bara de progres este reîmprospătată automat în terminal; valoarea implicită: `false`
 - `--quiet`: dezactivează afișarea în timp real a progresului de traducere; valoarea implicită: `false`
-- `--retry`：Numărul de runde de reîncercare automată pentru retraducere în caz de eșec parțial al fișierelor, implicit `1`
+- `--retry`: numărul de runde de reîncercare automată a traducerii parțiale atunci când anumite fișiere eșuează, implicit `3`
 
 ### `build`
 

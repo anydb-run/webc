@@ -1,5 +1,5 @@
 import './_.styl'
-import { $add, $cls, $div, $rm } from '@webc.site/web'
+import { $add, $div, $rm, $toggle } from '@webc.site/web'
 
 const C_ROOT = 'Pop',
   C_TRIG = 'PopTrig',
@@ -27,20 +27,21 @@ export default (dom, triggerRender, popRender, pos = 'top', cls = '') => {
   if (typeof un_trig === 'function') un_li.push(un_trig)
   if (typeof un_tip === 'function') un_li.push(un_tip)
 
+  let mounted = true,
+    prev_extra = ''
   const setOpen = (open, extra_cls = '') => {
-    const next_cls = [base_cls, open ? 'A' : '', extra_cls]
-      .filter(Boolean)
-      .join(' ')
-    $cls(root, next_cls)
-  }
-
-  let mounted = true
-  const unmount = () => {
-    if (!mounted) return
-    mounted = false
-    un_li.forEach((un) => un())
-    $rm(dom, root)
-  }
+      $toggle(root, 'A', open)
+      if (prev_extra && prev_extra !== extra_cls)
+        $toggle(root, prev_extra, false)
+      if (extra_cls) $toggle(root, extra_cls, Boolean(open))
+      prev_extra = open ? extra_cls : ''
+    },
+    unmount = () => {
+      if (!mounted) return
+      mounted = false
+      un_li.forEach((un) => un())
+      $rm(dom, root)
+    }
 
   return [setOpen, unmount]
 }

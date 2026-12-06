@@ -1,17 +1,15 @@
-# Component voor een-klik-kopieerknop (met succesmelding en automatische reset)
+# Eén-klik-kopieerknopcomponent (met speech-bubble-hint en automatische reset)
 
-Cross-platform kopieercomponent die op Web en Lynx met dezelfde functionele primitieven draait.
+Compacte icon-knop voor kopiëren; na het zweven of klikken toont een zwevende speech-bubble de status en reset deze automatisch na twee seconden.
 
 ## Gebruiksvoorbeeld
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameterbeschrijving
 
 - `dom`: het doelknooppunt waaraan wordt gekoppeld
-- `textGet`: de functie `() => string` die het te kopiëren tekst leest bij een klik om te kopiëren
-- Teruggegeven waarde: `unmount()`-opruimfunctie, vernietigt gebeurtenissen en taalabonnementsmeldingen
+- `textGet`: de te kopiëren string of een functie die tekst leest `() => string`
+- Terugkeerwaarde: `unmount()`-functie voor opruiming, die gebeurtenissen, timers en taalabonnementen verwijdert

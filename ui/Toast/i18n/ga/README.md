@@ -5,8 +5,6 @@ Taispeánann sé barraí fógraí atá carntha ar an gcearnóg thuas ar dheis de
 ## Sampla úsáide
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Athruithe sábháilte', 3)
 toastErr('The network request failed')
 ```

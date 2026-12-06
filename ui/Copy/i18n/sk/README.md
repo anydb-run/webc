@@ -1,17 +1,15 @@
-# Komponenta tlačidla na kopírovanie jedným kliknutím (s upozornením na úspech a automatickým obnovením)
+# Komponenta tlačidla ikony na kopírovanie jedným kliknutím (s bublinovou nápovedou a automatickým resetovaním)
 
-Multiplatformový ovládací prvok na kopírovanie, ktorý funguje na Webe aj v Lynxe pomocou rovnakého súboru funkcionálnych primitív.
+Kompaktný ovládací prvok na kopírovanie ikony, ktorý po prejdení myšou alebo kliknutí zobrazí stav prostredníctvom plávajúcej bublinovej nápovedy a po dvoch sekundách sa automaticky resetuje.
 
 ## Príklad použitia
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Vysvetlenie parametrov
 
 - `dom`: Cieľový uzol, na ktorý sa komponent pripojí
-- `textGet`: funkcia `() => string`, ktorá pri kliknutí na kopírovanie načíta text určený na kopírovanie
-- `unmount()` - funkcia na čistenie, ktorá zničí udalosti a odhlási sa od jazykových odberov
+- `textGet`: reťazec na kopírovanie alebo funkcia na načítanie textu `() => string`
+- Návratová hodnota: čistiaca funkcia `unmount()`, ktorá zničí udalosti, časovač a odber jazykových aktualizácií

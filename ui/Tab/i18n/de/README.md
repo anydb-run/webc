@@ -1,13 +1,10 @@
-# Komponent zum Umschalten von Registerkarten (unterstützt optionale Panels und lokale Persistenz)
+# Tab-Umschaltkomponente (unterstützt nahtlose konkave Ecken und Persistenz)
 
-Plattformübergreifende Komponentenleiste für Registerkarten, die sowohl reines Umschalten von Navigationskarten als auch eine Registerkartenansicht mit Inhaltspanels unterstützt.
+Plattformübergreifende Tab-Leistenkomponente mit Unterstützung für reines Navigations-Umschalten, funktionsbasierte dynamische Tabs und nahtlose Tab-Ansicht mit konkaven Ecken und Inhaltspanels.
 
 ## Anwendungsbeispiel
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

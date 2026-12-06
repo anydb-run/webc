@@ -5,8 +5,6 @@ Tha bàraichean fiosrachaidh a faodar a chur dheth le làimh no a bhriseadh gu f
 ## Eisimpleir cleachdaidh
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Chaidh modhan a shàbhaladh', 3)
 toastErr('Dh'fhàillig an iarrtas lìonra')
 ```

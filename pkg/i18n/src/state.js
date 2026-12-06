@@ -19,7 +19,18 @@ const BUS_KEY = Symbol.for('webc:i18n'),
   DEV_CACHE = new Map(),
   DEV_VER_MAP = new Map(),
   DEV_HOOK_MAP = new Map(),
-  STORE = globalThis.localStorage,
+  storeGet = (key) => {
+    try {
+      return globalThis.localStorage?.getItem(key) || ''
+    } catch {
+      return ''
+    }
+  },
+  storeSet = (key, val) => {
+    try {
+      globalThis.localStorage?.setItem(key, val)
+    } catch {}
+  },
   CFG = {
     lang_map: {},
     from_lang: '',
@@ -129,7 +140,7 @@ const syncExport = () => BUS.sync_set.forEach((fn) => fn()),
   langApply = (code, broadcast) => {
     BUS.lang = code
     syncExport()
-    STORE?.setItem(STORAGE_KEY, code)
+    storeSet(STORAGE_KEY, code)
     if (broadcast && BUS.channel) BUS.channel.postMessage(code)
     BUS.hook_set.forEach((fn) => fn(code))
   }
@@ -156,8 +167,7 @@ export const langConf = ({
     if (prod_load !== undefined) CFG.prod_load = prod_load
     if (dev_load !== undefined) CFG.dev_load = dev_load
     channelInit()
-    const initial =
-      (lang ?? STORE?.getItem(STORAGE_KEY)) || BUS.lang_li[0] || 'zh'
+    const initial = (lang ?? storeGet(STORAGE_KEY)) || BUS.lang_li[0] || 'zh'
     if (initial && initial !== BUS.lang) langApply(initial, false)
   },
   langSet = (code) => {
@@ -190,7 +200,7 @@ export const langConf = ({
     channelInit()
     if (!BUS.lang) {
       const initial = langMatch(
-        STORE?.getItem(STORAGE_KEY) || globalThis.navigator?.language || '',
+        storeGet(STORAGE_KEY) || globalThis.navigator?.language || '',
         lang_li,
         from_lang
       )

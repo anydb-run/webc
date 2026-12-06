@@ -1,13 +1,10 @@
 # Ffenestr fflwch fodi (yn cefnogi masg, botwm cau a chau â Esc)
 
-Haen fflwrio modd gwydr ffrwstlwyd ar gyfer canololi, sy'n cefnogi cynnwys cerdyn addasiedig ac adranfon cau.
+Haen modal gwydr wnanog wedi'i chanolbwyntio, sy'n cefnogi cynnwys cerdyn addasadwy, glicio'r gorchudd a chau â'r allwedd fuan `Esc`。
 
 ## Enghraifft o ddefnydd
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Cynnwys cyfleuad')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：Cylchgron y targed i'w hongian, yn defnyddio `$root()` yn ddiofyn
 - Ychwanegir at y nodyn gwreiddiol `.Box` fel enw dosbarth ychwanegol (e.e. `Wide` i ffenestr bopio llydan)
 - `onClose`: ymchwil adnabod ar ôl cau'r ffenestr bop-up
-- `closable`：A yw'n caniatáu i'r gorchudd, y botwm yn y gornel dde uchaf a `Esc` gau, yn ddiofyn `true`
+- `closable`：a yw'n caniatáu cau drwy glicio'r gorchudd, y botwm neu'r allwedd `Esc`；yn `true` yn ddiofyn

@@ -1,13 +1,10 @@
-# Sekmələri dəyişdirmə komponenti (seçməli panellər və lokal saxlamağı dəstəkləyir)
+# Tab dəyişmə komponenti (rəvan girinti və davamlılıq dəstəyi ilə)
 
-Platformalararası sekmə paneli komponenti, sırf naviqasiya sekmələrinin dəyişdirilməsini və məzmunlu panellərə malik sekmə görünüşünü dəstəkləyir.
+Çoxplatformalı tab çubuğu komponenti; saf naviqasiya keçidlərini, funksional dinamik tabları və məzmun panelləri ilə rəvan girintili tab görünüşünü dəstəkləyir.
 
 ## İstifadə nümunəsi
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

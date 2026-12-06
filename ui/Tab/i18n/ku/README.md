@@ -1,13 +1,10 @@
-# Pêkhata guhertina taban (piştgiriya panelên ne-pêwîst û domandina herêmî)
+# Pêkhateya guherandina pelan (piştgirî ji goşeyên hundirîn ên nerm û domandinê re)
 
-Pêkhata dîsa-platformî ya navbera taban, piştgirî dide guhertina tabên navigasyonê yên saf û nêrîna taban bi panelên naverokê.
+Pêkhateya şerîta taban a çend-platformî, ku guherandina tenê-navigasyonê, tabên dînamîk ên fonksiyonel û dîtinên taban ên bi goşeyên hundirîn ên nerm û panelên naverokê piştgirî dike.
 
 ## Nimûneya bikaranînê
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

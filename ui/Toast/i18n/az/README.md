@@ -5,8 +5,6 @@ Ekranın yuxarı sağ küncündə əl ilə bağlanabilən və ya avtomatik yoxa 
 ## İstifadə nümunəsi
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Dəyişikliklər saxlanıldı', 3)
 toastErr('Şəbəkə sorğusu uğursuz oldu')
 ```

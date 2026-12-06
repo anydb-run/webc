@@ -1,17 +1,15 @@
-# Komponent för enknapps-kopiering (med framgångsmeddelande och automatisk återställning)
+# Enkelkopieringsknapplikomponent med ikon (med bubbeltext och automatisk återställning)
 
-Plattformöverskridande kopieringskontroll som körs med samma uppsättning funktionella primitiver både i Web och Lynx.
+En kompakt ikonkopieringskontroll som via en flytande bubbeltext visar status vid hovring eller klick och automatiskt återställs efter två sekunder.
 
 ## Användningsexempel
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameterbeskrivning
 
 - dom: Målnoden som ska monteras
-- `textGet`：funktion som läser texten som ska kopieras när man klickar för att kopiera `() => string`
-- Returvärde: `unmount()`-städningsfunktion, som avbryter händelse- och språkprenumerationer
+- `textGet`: strängen som ska kopieras eller en funktion för att läsa text `() => string`
+- Returvärde: `unmount()` städningsfunktion som tar bort händelser, timers och språkprenumerationer

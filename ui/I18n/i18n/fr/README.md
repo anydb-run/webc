@@ -5,9 +5,6 @@ Intègre la liste des langues de `@i18n.site/lang` et combine `Box` et `Scroll` 
 ## Exemple d'utilisation
 
 ```js
-import { CODE } from '@i18n.site/lang/CODE.js'
-import I18n, { i18nOpen } from './I18n/_.js'
-
 const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
   console.log('selected:', lang)
 })

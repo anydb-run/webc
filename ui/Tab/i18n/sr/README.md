@@ -1,13 +1,10 @@
-# Komponenta za prebacivanje kartica (podržava opcionalne panele i lokalno trajno čuvanje)
+# Komponenta za prebacivanje kartica (sa podrškom za besprekorne udubljene uglove i perzistenciju)
 
-Višeplatformska komponenta trake sa karticama, podržava prebacivanje kartica koje služe isključivo za navigaciju, kao i prikaz kartica sa panelima sadržaja.
+Višepatformska komponenta trake kartica, sa podrškom za čisto prebacivanje navigacije, funkcionalne dinamičke kartice i prikaz kartica sa besprekornim udubljenim uglovima i panelima sadržaja.
 
 ## Primer upotrebe
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

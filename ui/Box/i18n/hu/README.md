@@ -1,13 +1,10 @@
 # Modális pop-up ablak (támogatja a fedőréteget, a bezáró gombot és az Esc billentyűvel történő bezárást)
 
-Középre igazított, áttetsző, elmosódott hátterű modális ablak, amely testreszabható kártyatartalmat és bezárási vissza hívást támogat.
+Középre igazított, matt üveg hatású modális felugró, amely testreszabható kártyatartalmat, fedőréteg-kattintást és `Esc` gyorsbillentyűvel való bezárást támogat.
 
 ## Példa a használatra
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Súgóüzenet')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - A célkonténerhez való csatolás, alapértelmezés szerint a `$root()` használata
 - `cls`: A `.Box` gyökércsomóhoz hozzáadott további osztálynév (például a `Wide` széles pop-up ablakhoz)
 - Az ablak bezárása után futtató értesítési callback-függvény
-- `closable`：Meghatározza, hogy a fedőréteg, a jobb felső sarokban található gomb és az `Esc` billentyű segítségével bezárható-e; alapértelmezés szerint `true`
+- `closable`: Megadja, hogy engedélyezett-e a fedőréteg-kattintás, a bezárógomb és az `Esc` billentyűvel történő bezárás; alapértelmezetten `true`

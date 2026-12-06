@@ -5,8 +5,6 @@
 ## ئىشلىتىش مىسالى
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('ئۆزگەرتمىلەر ساقلىندى', 3)
 toastErr('تور ئىزدىمى مەغلۇپ بولدى')
 ```

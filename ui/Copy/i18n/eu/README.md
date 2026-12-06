@@ -1,17 +1,15 @@
-# Kopiatzeko botoiaren osagaia (arrakasta-egoeraren abisua eta berrezarpen automatikoa ditu)
+# Ikono-botoiaren osagaia: bat-bateko kopiatzea (burbuila-ohar eta berreskuratze automatikoarekin)
 
-Plataforma anitzeko kopiatze-kontrola, Web-n eta Lynx-en funtzio-primitibo multzo bera erabiliz exekutatzen dena.
+Trinko den ikono-kopiatzeko kontrola; gainean pasatzean edo klik egitean, burbuila flotante bidez egoera adierazten du eta bi segundoren buruan automatikoki berreskuratzen da.
 
 ## Erabilera-adibidea
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parametroen azalpena
 
 - `dom`: muntatzeko helmuga-nodoa
-- `textGet`：klikatzean kopiatu beharreko testua irakurtzen duen funtzioa `() => string`
-- Balio itzulia: `unmount()` garbitze-funtzioa, gertaerak eta hizkuntza-harpidetza suntsitzeko
+- `textGet`: kopiatu beharreko katea edo testua irakurtzeko funtzioa `() => string`
+- Itzulitako balioa: `unmount()` garbitze-funtzioa, gertaerak, timer-ak eta hizkuntza-harpidetza suntsitzeko

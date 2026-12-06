@@ -153,7 +153,7 @@ Muna i-validate ang single-layer `.nt` syntax at interpolation variables gamit a
 - `--check`: Isagawa ang `.nt` structure validation bago ang pagsasalin, maaaring i-skip gamit ang `--no-check`, default ay `true`
 - `--plain`: Pilitin ang linya-sa-linyang output ng progreso ng pagsasalin; awtomatikong nire-refresh ang progress bar sa terminal bilang default; default `false`
 - `--quiet`: I-disable ang real-time na output ng progreso ng pagsasalin, default `false`
-- `--retry`：Bilang ng awtomatikong muling pagsubok sa pagkumpleto ng mga nabigong file, default na `1`
+- `--retry`: Bilang ng mga awtomatikong pagsusubok sa muling pagsasalin kapag nabigo ang ilang file, default ay `3`
 
 ### `build`
 

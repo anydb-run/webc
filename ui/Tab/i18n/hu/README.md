@@ -1,13 +1,10 @@
-# Lapfülváltó komponens (opcionális panelek és helyi perzisztencia támogatásával)
+# Fülváltó komponens (zökkenőmentes süllyesztett sarkok és tartós megőrzés)
 
-Platformfüggetlen lapsávkomponens, amely támogatja a tisztán navigációs célú lapfülváltást és a tartalompanelekkel rendelkező lapfülnézetet.
+Platformfüggetlen fülpanel komponens, amely támogatja a tisztán navigációs váltást, a függvényalapú dinamikus füleket és a tartalmi paneleket tartalmazó, zökkenőmentes süllyesztett sarkú fülnézetet.
 
 ## Használati példa
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 默认入口导出与 Web 端签名一致的原语集合：
 
-- 节点创建：`$new`、`$div`、`$b`、`$span`、`$a`（映射至 `__CreateView` / `__CreateText` / `__CreateElement`）、`$img`（`__CreateImage`）、`$scroll`（`__CreateScrollView`）与 `$root()`
-- 节点更新：`$txt(el, text)`（内部按 `WeakMap` 维护 `__CreateText` 与 `__CreateRawText` 并合入微任务刷新）、`$cls`、`$attr`、`$style`、`$add`、`$ins`、`$rm`
+- 节点创建：`$new`、`$div`、`$b`、`$btn`、`$span`、`$a`（映射至 `__CreateView` / `__CreateText` / `__CreateElement`）、`$img`（`__CreateImage`）、`$scroll`（`__CreateScrollView`）与 `$root()`
+- 节点更新：`$txt(el, text)`（内部按 `WeakMap` 维护 `__CreateText` 与 `__CreateRawText` 并合入微任务刷新）、`$cls`、`$toggle(el, cls, on)`（基于 `WeakMap<Set>` 增量增删类名并同步 `__SetClasses`，返回布尔结果）、`$attr`、`$style`、`$add`、`$ins`、`$rm`
 - 事件机制：`$on(el, evt, fn)` 基于令牌与回调集合多路复用 `__AddEvent`（将 `click` 映射为 `tap`）；`eventDispatch(token, evt_data)` 由全局入口转发触发已注册回调
 - 占位兼容：`$esc()` 返回空操作解绑函数，便于业务无条件调用
 

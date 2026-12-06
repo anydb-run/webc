@@ -5,8 +5,6 @@
 ## ବ୍ୟବହାର ଉଦାହରଣ
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 ସଂଶୋଧନ ସଂରକ୍ଷିତ ହୋଇଗଲା
 toastErr('ନେଟୱର୍କ ଅନୁରୋଧ ବିଫଳ ହେଲା')
 ```

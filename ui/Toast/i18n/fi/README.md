@@ -5,8 +5,6 @@ Näytön oikeaan yläkulmaan pinotaan manuaalisesti suljettavia tai automaattise
 ## Käyttöesimerkki
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Muutokset tallennettu', 3)
 toastErr('Verkkopyyntö epäonnistui')
 ```

@@ -5,9 +5,6 @@ Skriva izvorne trake za pomicanje i crta plutajuće klizače za povlačenje po h
 ## Primjeri uporabe
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

@@ -1,17 +1,15 @@
-# Komponent przycisku kopiowania jednym kliknięciem (z komunikatem o sukcesie i automatycznym resetowaniem)
+# Komponent przycisku kopiowania ikony jednym kliknięciem (z podpowiedzią dymkową i automatycznym resetowaniem)
 
-Wieloplatformowy kontroler kopiowania, działający w środowiskach Web i Lynx za pomocą tego samego zestawu prymitywów funkcyjnych.
+Kompaktowy element sterujący kopiowaniem ikony; po najechaniu lub kliknięciu wyświetla stan w postaci unoszącego się dymka i automatycznie resetuje się po dwóch sekundach.
 
 ## Użyj poniższego przykładu, aby zapoznać się z podstawową składnią.
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Opis parametrów
 
 - `dom`: węzeł docelowy do zamontowania
-- `textGet`: funkcja `() => string` odczytująca tekst do skopiowania po kliknięciu
-- Wartość zwracana: funkcja czyszcząca `unmount()`, która usuwa zdarzenia i subskrypcje językowe
+- `textGet`: ciąg znaków do skopiowania lub funkcja odczytująca tekst `() => string`
+- Wartość zwracana: funkcja czyszcząca `unmount()`, która niszczy zdarzenia, timer oraz subskrypcję językową

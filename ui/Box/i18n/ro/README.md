@@ -1,13 +1,10 @@
 # Fereastră modală pop-up (acceptă overlay, buton de închidere și închidere prin tasta Esc)
 
-Un strat modal translucid centrat, care acceptă conținut personalizat pentru card și o funcție de apelare la închidere.
+Strat modal cu efect de sticlă mată, centrat, care permite personalizarea conținutului cardului, închiderea prin clic pe fundal și prin scurtătura de tastatură `Esc`.
 
 ## Exemplu de utilizare
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Conținut de notificare')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：Containerul țintă pentru atașare, implicit se folosește `$root()`
 - `cls`：Clasă suplimentară adăugată nodului rădăcină `.Box` (de exemplu, `Wide` pentru o fereastră pop-up lată)
 - `onClose`：Funcția de apelare pentru notificare după închiderea ferestrei pop-up
-- `closable`：Dacă se permite închiderea prin overlay, butonul din colțul din dreapta sus și tasta `Esc`, implicit `true`
+- `closable`: indică dacă se permite închiderea prin fundal, buton de închidere și tasta `Esc`; implicit `true`

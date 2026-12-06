@@ -1,13 +1,10 @@
-# Flikbyttekomponent (stödjer valjbara paneler och lokal persistens)
+# Komponent för flikväxling (stöd för sömlösa inåtbuktade hörn och persistens)
 
-Plattformsoberoende flikkomponent som stödjer både ren navigeringsflikbytte och flikvyer med innehållspaneler.
+Plattformsoberoende flikkomponent som stöder ren navigeringsväxling, funktionella dynamiska flikar samt sömlösa flikvyer med inåtbuktade hörn och innehållspaneler.
 
 ## Användningsexempel
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

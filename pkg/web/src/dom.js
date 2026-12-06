@@ -1,6 +1,7 @@
 import { EVT_MAP } from './const.js'
 
-const doc = () => globalThis.document,
+const PASSIVE_SET = new Set(['scroll', 'wheel', 'touchstart', 'touchmove']),
+  doc = () => globalThis.document,
   create = (tag, cls) => {
     const el = doc().createElement(tag)
     if (cls) el.className = cls
@@ -10,6 +11,11 @@ const doc = () => globalThis.document,
 export const $new = create,
   $div = (cls) => create('div', cls),
   $b = (cls) => create('b', cls),
+  $btn = (cls) => {
+    const el = create('button', cls)
+    el.type = 'button'
+    return el
+  },
   $span = (cls) => create('span', cls),
   $a = (cls) => create('a', cls),
   $img = (cls) => create('img', cls),
@@ -19,6 +25,12 @@ export const $new = create,
   },
   $cls = (el, cls) => {
     el.className = cls || ''
+  },
+  $toggle = (el, cls, on) => {
+    if (!cls) return false
+    return on === undefined
+      ? el.classList.toggle(cls)
+      : el.classList.toggle(cls, Boolean(on))
   },
   $attr = (el, key, val) => {
     if (val == null || val === false) {
@@ -41,16 +53,21 @@ export const $new = create,
     parent.insertBefore(child, ref ?? null)
   },
   $rm = (parent, child) => {
-    parent.removeChild(child)
+    const target = child ?? parent
+    if (!target) return
+    if (typeof target.remove === 'function') target.remove()
+    else parent?.removeChild?.(target)
   },
-  $on = (el, evt, fn) => {
-    const name = EVT_MAP[evt] ?? evt
-    el.addEventListener(name, fn)
-    return () => el.removeEventListener(name, fn)
+  $on = (el, evt, fn, opt) => {
+    const name = EVT_MAP[evt] ?? evt,
+      opts = opt ?? (PASSIVE_SET.has(name) ? { passive: true } : undefined)
+    el.addEventListener(name, fn, opts)
+    return () => el.removeEventListener(name, fn, opts)
   },
   $root = () => doc().body,
   $esc = (fn) => {
     const bd = doc().body,
+      ac = new AbortController(),
       onKey = (e) => {
         if (e.key === 'Escape') {
           const tag = e.target?.tagName
@@ -61,6 +78,6 @@ export const $new = create,
           fn()
         }
       }
-    bd.addEventListener('keyup', onKey)
-    return () => bd.removeEventListener('keyup', onKey)
+    bd.addEventListener('keyup', onKey, { signal: ac.signal })
+    return () => ac.abort()
   }

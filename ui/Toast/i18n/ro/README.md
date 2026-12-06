@@ -5,8 +5,6 @@ Afișează bare de mesaje toast suprapuse în colțul din dreapta sus al ecranul
 ## Exemplu de utilizare
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Modificări salvate', 3)
 toastErr('Cererea de rețea a eșuat')
 ```

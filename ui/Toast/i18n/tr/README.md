@@ -5,8 +5,6 @@ Ekranın sağ üst köşesinde yığılan şekilde, manuel kapatılabilir veya o
 ## Kullanım Örneği
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Değişiklikler kaydedildi', 3)
 toastErr('Ağ isteği başarısız oldu')
 ```

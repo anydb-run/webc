@@ -1,13 +1,10 @@
 # Modaalne hüpikaken (toetab varjutust, sulgemisnuppu ja Esc-klahviga sulgemist)
 
-Keskendamiseks mõeldud hägustatud klaasist modaalne kihv, mis toetab kohandatavat kaardisisu ja sulgemiskutset.
+Keskendatud hägustatud klaasist modaalne kihistus, mis toetab kohandatavat kaardisisu, maski klõpsamist ja `Esc`-kiirklahviga sulgemist.
 
 ## Kasutusnäide
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Viite sisu')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：sihtkonteiner, kuhu paigaldada; vaikimisi kasutatakse `$root()`
 - `cls`：lisaklass, mis lisatakse juur sõlmele `.Box` (nt `Wide` lai pop-up)
 - `onClose`：teavituskutseline funktsioon pärast pop-up’i sulgemist
-- `closable`：kas varjund, parema ülanurga nupp ja `Esc`-klahviga sulgemine on lubatud; vaikimisi `true`
+- `closable`: kas lubada sulgemine maski, sulgemisnupu ja `Esc`-klahviga; vaikimisi `true`

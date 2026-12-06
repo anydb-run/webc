@@ -42,15 +42,18 @@ describe('CLI i18n, and Rsbuild web build', () => {
   })
 
   test('build compiles ui/I18n/demo (with Box + Scroll + @i18n.site/lang) to Web & Lynx', async () => {
-    const rel_out = join('.cache', 'test-i18n-build')
+    const rel_out = join('.cache', 'test-i18n-build'),
+      rel_cache = join('.cache', 'test-i18n-cache')
     rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
+    rmSync(join(process.cwd(), rel_cache), { recursive: true, force: true })
     try {
       const res = await buildCmd({
         entry: 'ui/I18n/demo/_.js',
         dir_li: ['ui'],
         cwd: process.cwd(),
         target: 'all',
-        out: rel_out
+        out: rel_out,
+        cache_dir: rel_cache
       })
       const web_js_dir = join(res.out_dir, 'web', 'static', 'js'),
         js_files = readdirSync(web_js_dir).filter((f) => f.endsWith('.js')),
@@ -66,7 +69,7 @@ describe('CLI i18n, and Rsbuild web build', () => {
       expect(statSync(lynx_bundle).size > 0).toBe(true)
     } finally {
       rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
-      rmSync(join(process.cwd(), '.cache', 'webc-build'), {
+      rmSync(join(process.cwd(), rel_cache), {
         recursive: true,
         force: true
       })
@@ -75,15 +78,18 @@ describe('CLI i18n, and Rsbuild web build', () => {
 
   test('build compiles ui/Toast/demo and ui/Tab/demo to Web & Lynx bundles', async () => {
     for (const comp of ['Toast', 'Tab']) {
-      const rel_out = join('.cache', 'test-' + comp.toLowerCase() + '-build')
+      const rel_out = join('.cache', 'test-' + comp.toLowerCase() + '-build'),
+        rel_cache = join('.cache', 'test-' + comp.toLowerCase() + '-cache')
       rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
+      rmSync(join(process.cwd(), rel_cache), { recursive: true, force: true })
       try {
         const res = await buildCmd({
             entry: 'ui/' + comp + '/demo/_.js',
             dir_li: ['ui'],
             cwd: process.cwd(),
             target: 'all',
-            out: rel_out
+            out: rel_out,
+            cache_dir: rel_cache
           }),
           lynx_bundle = join(res.out_dir, 'lynx', 'main.lynx.bundle')
 
@@ -92,7 +98,7 @@ describe('CLI i18n, and Rsbuild web build', () => {
         expect(statSync(lynx_bundle).size > 0).toBe(true)
       } finally {
         rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
-        rmSync(join(process.cwd(), '.cache', 'webc-build'), {
+        rmSync(join(process.cwd(), rel_cache), {
           recursive: true,
           force: true
         })
@@ -101,15 +107,18 @@ describe('CLI i18n, and Rsbuild web build', () => {
   })
 
   test('build compiles ui/Copy/demo with Rsbuild web & lynx environments and rewrites $i18n', async () => {
-    const rel_out = join('.cache', 'test-build-out')
+    const rel_out = join('.cache', 'test-build-out'),
+      rel_cache = join('.cache', 'test-build-cache')
     rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
+    rmSync(join(process.cwd(), rel_cache), { recursive: true, force: true })
     try {
       const res = await buildCmd({
         entry: 'ui/Copy/demo/_.js',
         dir_li: ['ui'],
         cwd: process.cwd(),
         target: 'all',
-        out: rel_out
+        out: rel_out,
+        cache_dir: rel_cache
       })
       const web_js_dir = join(res.out_dir, 'web', 'static', 'js'),
         js_files = readdirSync(web_js_dir).filter((f) => f.endsWith('.js')),
@@ -135,7 +144,7 @@ describe('CLI i18n, and Rsbuild web build', () => {
       expect(statSync(lynx_bundle).size > 0).toBe(true)
     } finally {
       rmSync(join(process.cwd(), rel_out), { recursive: true, force: true })
-      rmSync(join(process.cwd(), '.cache', 'webc-build'), {
+      rmSync(join(process.cwd(), rel_cache), {
         recursive: true,
         force: true
       })
@@ -145,12 +154,9 @@ describe('CLI i18n, and Rsbuild web build', () => {
   test('build with desktop=true stages desktop/lynxtron/main.lynx.bundle and pluginWebc serves /_i18n_watch', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'webc-desktop-build-'))
     try {
-      cpSync(join(process.cwd(), 'ui/Copy'), join(tmp, 'ui/Copy'), {
-        recursive: true
-      })
-      cpSync(join(process.cwd(), 'ui/Pop'), join(tmp, 'ui/Pop'), {
-        recursive: true
-      })
+      for (const d of ['ui/Lg', 'ui/Btn', 'ui/Pop', 'ui/Copy']) {
+        cpSync(join(process.cwd(), d), join(tmp, d), { recursive: true })
+      }
       const res = await buildCmd({
         entry: 'ui/Copy/demo/_.js',
         dir_li: ['ui'],

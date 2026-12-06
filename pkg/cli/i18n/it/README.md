@@ -153,7 +153,7 @@ Prima validare la sintassi `.nt` di singolo livello e le variabili di interpolaz
 - `--check`: eseguire la validazione strutturale `.nt` prima della traduzione, saltabile con `--no-check`, predefinito `true`
 - `--plain`: output forzato del progresso della traduzione riga per riga; di default la barra di progresso si aggiorna automaticamente nel terminale, predefinito `false`
 - `--quiet`: disattivare l'output del progresso di traduzione in tempo reale, predefinito `false`
-- `--retry`: numero di tentativi di ritraduzione automatica in caso di fallimento di alcuni file, predefinito `1`
+- `--retry`: Numero di cicli di re-traduzione automatica in caso di fallimento di alcuni file, predefinito `3`
 
 ### `build`
 

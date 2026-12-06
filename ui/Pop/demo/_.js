@@ -1,5 +1,6 @@
 import './_.styl'
-import { $add, $b, $div, $txt } from '@webc.site/web'
+import '../../Btn/_.js'
+import { $add, $btn, $div, $txt } from '@webc.site/web'
 import Pop from '../_.js'
 
 // Standalone demo for directional glassmorphic tooltip popovers
@@ -14,7 +15,7 @@ export default (dom) => {
     const [, un] = Pop(
       wrap,
       (trig) => {
-        const btn = $b('Btn')
+        const btn = $btn('Btn')
         $txt(btn, pos)
         $add(trig, btn)
       },

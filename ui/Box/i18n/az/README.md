@@ -1,13 +1,10 @@
 # Modallı pop-up pəncərəsi (fon örtüyü, bağlama düyməsi və Esc ilə bağlanma dəstəyi)
 
-Mərkəzləşdirilən dumanlı şüşə effektlili modallı qat; kartın məzmununu və bağlanma geri çağırmasını fərdiləşdirməyə imkan verir.
+Mərkəzləşdirilmiş buzlu şüşə effektli modal üst qat; fərdi kart məzmununu, örtüyə klikləməyi və `Esc` qısayolu ilə bağlanmağı dəstəkləyir.
 
 ## İstifadə nümunəsi
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Bildiriş məzmunu')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：yerləşdirmə üçün hədəf konteyner; standart olaraq `$root()` istifadə olunur
 - `cls`：kök `.Box` düyünündə əlavə olunan sinif adı (məsələn, geniş pəncərə üçün `Wide`)
 - `onClose`：pop-up pəncərəsi bağlandıqdan sonra işə salınan bildiriş geri çağırması
-- `closable`：fon örtüyü, yuxarı sağ küncdəki düymə və `Esc` ilə bağlanmanı icazə edir; standart olaraq `true`
+- `closable`: örtük, bağlama düyməsi və `Esc` vasitəsilə bağlanmağa icazə verilib-verilmədiyini göstərir, standart dəyər `true`-dir.

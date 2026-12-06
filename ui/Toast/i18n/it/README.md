@@ -5,8 +5,6 @@ Mostra nella parte superiore destra dello schermo una barra di notifica impilabi
 ## Esempio di utilizzo
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Modifiche salvate', 3)
 toastErr('Richiesta di rete non riuscita')
 ```

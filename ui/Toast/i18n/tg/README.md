@@ -5,8 +5,6 @@
 ## Мисоли истифода
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Тағйирот захира шуданд', 3)
 toastErr('Дархости шабака бемуваффақ шуд')
 ```

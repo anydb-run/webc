@@ -1,17 +1,15 @@
-# Komponente für die Ein-Klick-Kopierfunktion (mit Erfolgsanzeige und automatischer Rücksetzung)
+# Ein-Klick-Icon-Schaltflächenkomponente (mit Tooltip und automatischer Rückstellung)
 
-Plattformübergreifende Kopiersteuerung, die im Web und in Lynx mit demselben Satz funktionaler Primitiven läuft.
+Kompakte Icon-Kopiersteuerung, die nach Hover oder Klick den Status über einen schwebenden Tooltip anzeigt und sich nach zwei Sekunden automatisch zurücksetzt.
 
 ## Anwendungsbeispiel
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameterbeschreibung
 
 - `dom`: Zielknoten zum Anhängen
-- `textGet`: Funktion `() => string`, die beim Klick auf „Kopieren“ den zu kopierenden Text liest
-- Rückgabewert: `unmount()`-Aufräumfunktion, die Ereignisse und Sprach-Abonnements zerstört
+- `textGet`: Zu kopierender String oder Funktion zum Lesen des Textes `() => string`
+- Rückgabewert: `unmount()` – Bereinigungsfunktion, die Ereignisse, Timer und Sprach-Abonnements auflöst

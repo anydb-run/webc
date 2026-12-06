@@ -5,8 +5,6 @@ En la esquina superior derecha de la pantalla, muestra una barra flotante de men
 ## Ejemplo de uso
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Modificaciones guardadas', 3)
 toastErr('Fallo en la solicitud de red')
 ```

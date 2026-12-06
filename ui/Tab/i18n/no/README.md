@@ -1,13 +1,10 @@
-# Komponent for å bytte mellom faner (støtter valgfrie paneler og lokal persistens)
+# Komponent for faneveksling (støtter sømløse innbøyde hjørner og varig lagring)
 
-Plattformuavhengig komponent for fanefelt som støtter både rene navigasjonsfaner og fanevisninger med innholdspaneler.
+Plattformuavhengig fanefeltkomponent som støtter ren navigasjonsveksling, funksjonelle dynamiske faner og sømløs fanevisning med innbøyde hjørner og innholdspaneler.
 
 ## Brukseksempel
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

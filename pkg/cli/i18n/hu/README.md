@@ -153,7 +153,7 @@ Először a [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compil
 - `--check`: az `.nt` struktúra ellenőrzése a fordítás előtt; az `--no-check` paraméterrel kihagyható, alapértelmezés szerint `true`
 - `--plain`: a fordítási előrehaladás kényszerített soronkénti kimenete (alapértelmezésben a terminálban automatikusan frissülő előrehaladási sáv); alapértelmezés szerint `false`
 - `--quiet`: a fordítási előrehaladás valós idejű kimenetének letiltása, alapértelmezés szerint `false`
-- `--retry`：Az automatikusan újrapróbálkozások száma, ha egyes fájlok sikertelenül lettek lefordítva; alapértelmezés szerint `1`
+- `--retry`: Egyes fájlok sikertelensége esetén az automatikus pótfordítási újrapróbálkozások köre, alapérték `3`
 
 ### `build`
 

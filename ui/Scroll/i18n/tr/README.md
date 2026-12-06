@@ -5,9 +5,6 @@ Yerel kaydırma çubuklarını gizler; dikey ve yatay eksenlerde yüzen sürükl
 ## Kullanım Örneği
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

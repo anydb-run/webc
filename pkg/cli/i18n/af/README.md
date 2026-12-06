@@ -153,7 +153,7 @@ Gebruik eers [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compi
 - `--check`: voer `.nt`-struktuurverifikasie uit voor vertaling, kan met `--no-check` oorgeslaan word, verstek `true`
 - `--plain`: geforceerde per-lyn vertalingsvordering-uitvoer, verstek verfris outomaties die vorderingsbalk in die terminal, verstek `false`
 - `--quiet`: deaktiveer reëltijd-vertalingsvordering-uitvoer, verstek `false`
-- `--retry`：Aantal outomatiese herprobeer-rondes vir aanvullende vertalings wanneer sommige lêers misluk, standaard `1`
+- `--retry`：Aantal outomatiese hervattingrondes vir omtaling wanneer sommige lêers misluk, standaard `3`
 
 ### `build`
 

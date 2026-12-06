@@ -5,8 +5,6 @@ Ekrano viršutiniame dešiniajame kampe kaupiamai rodomos pranešimų juostos, k
 ## Naudojimo pavyzdys
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Pakeitimai išsaugoti', 3)
 toastErr('Nepavyko atlikti tinklo užklausos')
 ```

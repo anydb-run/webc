@@ -1,13 +1,10 @@
-# Componente per il cambio di schede (con supporto a pannelli opzionali e persistenza locale)
+# Componente per il passaggio tra schede (con supporto per angoli concavi senza cuciture e persistenza)
 
-Componente multipiattaforma per barra schede, supporta sia la commutazione di schede per sola navigazione sia una vista a schede con pannelli di contenuto.
+Componente di barra di schede multipiattaforma che supporta il cambio di navigazione puro, le schede dinamiche funzionali e una vista a schede con angoli concavi senza cuciture e pannelli di contenuto.
 
 ## Esempio di utilizzo
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

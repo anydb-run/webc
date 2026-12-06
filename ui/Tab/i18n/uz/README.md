@@ -1,13 +1,10 @@
-# Вкладкани алмаштириш компоненти (ихтиёрий панеллар ва локал сақлашни қўллаб-қувватлайди)
+# Tab almashtirish komponenti (uzluksiz ichkari chambarlar va doimiy saqlashni qoʻllab-quvvatlaydi)
 
-Кўп платформали вкладкалар панели компоненти соф навигация вкладкаларини алмаштиришни ҳамда контентли панелларга эга вкладкалар кўринишини қўллаб-қувватлайди.
+Koʻp platformali tab paneli komponenti, sof navigatsiya almashtirishni, funksional dinamik tablarni va kontent paneli bilan uzluksiz ichkari chambarli tab koʻrinishini qoʻllab-quvvatlaydi.
 
 ## Ишлатиш мисоли
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

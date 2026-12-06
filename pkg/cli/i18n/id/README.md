@@ -153,7 +153,7 @@ Pertama, gunakan [@webc.site/compile](https://www.npmjs.com/package/@webc.site/c
 - `--check`: Menjalankan validasi struktur `.nt` sebelum penerjemahan, dapat dilewati dengan `--no-check`, default `true`
 - `--plain`: Memaksa output kemajuan terjemahan per baris, secara default bilah kemajuan akan diperbarui secara otomatis di terminal, default `false`
 - `--quiet`: Menonaktifkan output progres terjemahan waktu nyata, default `false`
-- `--retry`：Jumlah ronde pengulangan otomatis saat beberapa file gagal, default `1`
+- `--retry`: jumlah ronde retry penerjemahan ulang otomatis ketika sebagian file gagal, default `3`
 
 ### `build`
 

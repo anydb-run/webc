@@ -1,17 +1,15 @@
-# Üheklõpsuline kopeerimisnupu komponent (edustaatuse näitamisega ja automaatse lähtestamisega)
+# Ühe klõpsuga kopeeritava ikooninupu komponent (mullivihje ja automaatse lähtestamisega)
 
-Ristplatvormiline kopeerimiskontroll, mis töötab nii veebis kui ka Lynx'is samade funktsionaalsete primitiivide abil.
+Kompaktne ikooni kopeerimise juhtelement, mis näitab hõljutamisel või klõpsamisel olekut hõljuva mulli kaudu ja lähtestub kahe sekundi pärast automaatselt.
 
 ## Kasutusnäide
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameetrite kirjeldus
 
 - `dom`: kinnituse sihtmärgi sõlm
-- `textGet`: funktsioon `() => string`, mis klõpsamisel kopeerimiseks mõeldud teksti loeb
-- Tagastusväärtus: `unmount()` puhastusfunktsioon, mis hävitab sündmused ja keele tellimused
+- `textGet`: kopeeritav string või teksti lugemise funktsioon `() => string`
+- Tagastusväärtus: `unmount()` puhastusfunktsioon, mis hävitab sündmused, taimerid ja keele tellimused.

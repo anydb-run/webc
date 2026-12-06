@@ -5,8 +5,6 @@ U gornjem desnom kutu zaslona stapljeno prikazuje plutajuće trake s obavijestim
 ## Primjer upotrebe
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Izmjene su spremljene', 3)
 toastErr('Zahtjev preko mreže nije uspio')
 ```

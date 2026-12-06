@@ -5,8 +5,6 @@ Kuvab ekraani paremas ülanurgas teatiste hõljukribasid, mida saab käsitsi sul
 ## Kasutusnäide
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Muudatused salvestatud', 3)
 toastErr('Võrgupäring ebaõnnestus')
 ```

@@ -5,8 +5,6 @@ Exibe barras flutuantes de mensagem empilhadas no canto superior direito da tela
 ## Exemplo de uso
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Alterações salvas', 3)
 toastErr('Falha na requisição de rede')
 ```

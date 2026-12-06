@@ -1,13 +1,10 @@
-# Kipengele cha kubadilisha tabu (kinachounga mkono paneli za chaguo na uhifadhi mahali paano)
+# Kipengele cha kubadilisha tab (kinalounga mkono pembe zilizopindika zisizo na mboyo na uhifadhi wa kudumu)
 
-Kipengele cha upau wa tabu kinachofanya kazi kwenye majukwaa mbalimbali, kinachounga mkono kubadilisha tabu za usafirishaji pekee na mawindo ya tabu yenye paneli za maudhui.
+Kipengele cha upau wa tab kinajibuwa kwenye majukwaa yote, kinachounga mkono ubadilishaji wa kuelekeza tu, tab zinazobadilika kwa njia ya vitendaji, na mtazamo wa tab wenye pembe zilizopindika zisizo na mboyo pamoja na paneli za maudhui.
 
 ## Mfano wa matumizi
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -1,17 +1,15 @@
-# Yhden napsautuksen kopiointipainikekomponentti (onnistumistilailmoituksella ja automaattisella nollaamisella)
+# Yhden napsautuksen kopiointikuvakepainikekomponentti (kuplavihjeellä ja automaattisella nollauksella)
 
-Ristialustallinen kopioinnin ohjain, joka toimii Webissä ja Lynxissä samojen funktionaalisten primitiivien avulla.
+Kompakti kuvakekopiointiohjain, joka näyttää tilan kelluvassa kuplavihjeessä hiiren osoituksen tai napsautuksen jälkeen ja nollautuu automaattisesti kahden sekunnin kuluttua.
 
 ## Käyttöesimerkki
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parametrien kuvaus
 
 - `dom`: kiinnityskohteen solmu
-- `textGet`: kopioinnin yhteydessä kopioitava teksti lukeva funktio `() => string`
-- Palautusarvo: `unmount()`-siivousfunktio, joka tuhoaa tapahtuma- ja kielitilaukset
+- `textGet`: kopioitava merkkijono tai tekstin lukemiseen käytettävä funktio `() => string`
+- Palautusarvo: `unmount()`-puhdistusfunktio, joka purkaa tapahtumat, ajastimen ja kielitilauksen

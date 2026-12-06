@@ -2,11 +2,11 @@ import './_.styl'
 import { $add, $div, $txt } from '@webc.site/web'
 import Select from '../_.js'
 
-// Standalone demo for native-backed Select dropdown
+// Standalone demo for liquid-glass Select dropdown
 export default (dom) => {
   const wrap = $div('SelectDemo'),
     msg = $div('Msg'),
-    [, , unmount] = Select(wrap, ['bun', 'npx', 'deno'], 'bun', (val) =>
+    { unmount } = Select(wrap, ['bun', 'npx', 'deno'], 'bun', (val) =>
       $txt(msg, 'Selected: ' + val)
     )
 

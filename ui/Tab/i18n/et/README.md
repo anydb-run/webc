@@ -1,13 +1,10 @@
-# Sakkide lülituskomponent (valikuliste paneelide ja lokaalse püsimälu toetus)
+# Vahekaartide vahetamise komponent (toetab sujuvaid sissepoole painutatud nurki ja oleku püsivust)
 
-Platformaülene sakiriba komponent, mis toetab puhtalt navigeerimisotstarbelist sakkide vahetamist ning sisupaneelidega sakkvaateid.
+Ristplatvormiline vahekaardiriba komponent, mis toetab puhtat navigeerimiseks vahetamist, funktsionaalseid dünaamilisi vahekaarte ning sujuvate sissepoole painutatud nurkadega vahekaartide vaadet sisupaneelidega.
 
 ## Kasutusnäide
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

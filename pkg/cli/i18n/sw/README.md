@@ -153,7 +153,7 @@ Kwanza tumia [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compi
 - `--check`: Kabla ya tafsiri, tekeleza ukaguzi wa muundo wa `.nt`; unaweza kutumia `--no-check` kupita, chaguo-msingi `true`
 - `--plain`: Kulazimisha kuonyesha maendeleo ya tafsiri kwa kila mstari; chaguo-msingi ni kufifisha bari ya maendeleo kiotomatiki kwenye terminal, chaguo-msingi `false`
 - `--quiet`: Zima uonyeshaji wa maendeleo ya tafsiri kwa wakati halisi, chaguo-msingi `false`
-- `--retry`: Idadi ya mizunguko ya kujaribu upya kutafsiri kwa kiasi kinachowezekana ikiwa faili chache hazifaulu, chaguo msingi `1`
+- `--retry`：Idadi ya mizunguko ya kujaribu tena kwa uandishi upya inapotokea faili baadhi kulipotea, kwa chaguo-msingi `3`
 
 ### `build`
 

@@ -1,13 +1,10 @@
 # Tetingkap timbul mod (menyokong topeng, butang tutup dan penutupan Esc)
 
-Lapisan modal kaca kabur yang berpusat, menyokong kandungan kad tersuai dan panggilan balik penutupan.
+Lapisan modal kaca buram yang dipusatkan, menyokong kandungan kad tersuai, klik pada topeng, dan penutupan melalui kekunci pintas `Esc`.
 
 ## Contoh penggunaan
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Kandungan petunjuk')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - Kontena sasaran untuk dipasang, secara lalai menggunakan `$root()`
 - `cls`: Nama kelas tambahan yang dilampirkan pada nod akar `.Box` (contohnya `Wide` untuk tetingkap timbul yang lebar)
 - `onClose`: Panggilan balik pemberitahuan selepas tetingkap timbul ditutup
-- `closable`: Sama ada membenarkan penutup, butang penjuru kanan atas dan `Esc` untuk menutup, lalai `true`
+- `closable`: Sama ada membenarkan penutupan melalui topeng, butang tutup, dan `Esc`; lalai `true`

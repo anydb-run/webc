@@ -5,8 +5,6 @@ Stapel boodskappe wat regs boaan die skerm vertoon word, handmatig gesluit of ou
 ## Gebruiksvoorbeeld
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Wysigings is opgeslaan', 3)
 toastErr('Netwerkversoek het misluk')
 ```

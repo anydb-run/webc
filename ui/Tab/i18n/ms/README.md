@@ -1,13 +1,10 @@
-# Komponen tukar tab (menyokong panel pilihan dan pemeliharaan tempatan)
+# Komponen penukaran tab (menyokong sudut konkaf lancar dan kekekalan data)
 
-Komponen bar tab rentas platform, menyokong penukaran tab navigasi tulen serta paparan tab dengan panel kandungan.
+Komponen bar tab rentas platform yang menyokong penukaran navigasi tulen, tab dinamik berasaskan fungsi, dan paparan tab sudut konkaf lancar dengan panel kandungan.
 
 ## Contoh penggunaan
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

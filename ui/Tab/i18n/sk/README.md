@@ -1,13 +1,10 @@
-# Komponenta na prepínanie záložiek (so podporou voliteľných panelov a lokálneho trvalého uloženia)
+# Komponenta na prepínanie záložiek (podpora plynulých zárezov a perzistentného stavu)
 
-Multiplatformová komponenta panela so záložkami, ktorá podporuje prepínanie záložiek určenej iba na navigáciu aj zobrazenie záložiek s obsahovými panelmi.
+Nadplatformová zložka záložkového panela, ktorá podporuje čisté prepínanie navigácie, funkčné dynamické záložky a zobrazenie záložiek s plynulými zárezmi a obsahovými panelmi.
 
 ## Príklad použitia
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

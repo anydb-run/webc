@@ -1,13 +1,10 @@
 # Modalt popupvindauge (støttar overlegg, lukkeknapp og lukking med Esc)
 
-Brukt til eit sentrert modalt overlegg med frosta glas, og støttar tilpassa kortinnhald og tilbakekalling ved lukking.
+Sentrert modalt overlegg med matt glas-effekt, støttar tilpassa kortinnhald, lukking ved klikk på overleget og med `Esc`-snartast.
 
 ## Døme på bruk
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'tipsinnhald')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - monteringsmål for behaldaren, standard er `$root()`
 - `cls`: ekstra klassenamn som blir lagde til rotelementet `.Box` (til dømes `Wide` for eit breitt popup-vindauge)
 - `onClose`：varseleksjon som blir utløyst etter at popup-vindauget er lukka
-- `closable`: Om maskeringa, knappen øvst til høgre og `Esc` kan lukke henne, standard `true`
+- `closable`: Om lukking via overlegg, lukkeknapp og `Esc` er tillaten, standard `true`

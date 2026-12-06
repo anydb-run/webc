@@ -5,9 +5,6 @@ Döljer de inbyggda rullningslisterna och ritar flytande dra-och-släpp-hanter p
 ## Exempel på användning
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

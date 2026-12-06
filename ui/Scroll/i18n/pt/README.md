@@ -5,9 +5,6 @@ Oculte a barra de rolagem nativa e desenhe controles deslizantes flutuantes e ar
 ## Exemplo de uso
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

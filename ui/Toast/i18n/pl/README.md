@@ -5,8 +5,6 @@ Wyświetla w prawym górnym rogu ekranu nakładane pływające paski komunikató
 ## Przykład użycia
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Zapisano zmiany', 3)
 toastErr('Błąd żądania sieciowego')
 ```

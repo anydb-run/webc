@@ -1,13 +1,10 @@
-# Comhpháirt athrú táb (le painéil roghnacha agus paimpseachas áitiúil)
+# Comhpháirt malartaithe clibeanna (tacaíonn le cúinne coinnéireach gan bhearna agus le muintin)
 
-Comhpháirt idirphléana den bhair táb, a thacaíonn le hathrú táb do threorú éadomhain agus le radharc tábíonacha ina bhfuil painéil ábhair ann.
+Comhpháirt bharra chlibeanna ilardáin, a thacaíonn le malartú nascleanúna amháin, le clibeanna dinimiciúla feidhmeacha agus le radharc clibeanna gan bhearna le painéil ábhair.
 
 ## Sampla úsáide
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

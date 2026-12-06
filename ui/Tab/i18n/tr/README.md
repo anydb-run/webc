@@ -1,13 +1,10 @@
-# Sekme geçiş bileşeni (isteğe bağlı paneller ve yerel kalıcılık desteği)
+# Sekme değiştirme bileşeni (kesintisiz içbükey köşeler ve kalıcılık desteği)
 
-Çapraz platformlu sekme çubuğu bileşeni; yalnızca navigasyon sekmeleriyle geçiş yapmayı ve içerikli panellere sahip sekme görünümünü destekler.
+Platformlar arası sekme çubuğu bileşeni; salt gezinme geçişini, işlevsel dinamik sekmeleri ve içerik panelli kesintisiz içbükey köşeli sekme görünümünü destekler.
 
 ## Kullanım örneği
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

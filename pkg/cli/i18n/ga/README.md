@@ -153,7 +153,7 @@ Ar dtús, bain úsáid as [@webc.site/compile](https://www.npmjs.com/package/@we
 - `--check`: Déan seiceáil struchtúir `.nt` roimh an aistriú; is féidir é a scipeáil le `--no-check`, `true` mar réamhshocrú
 - `--plain`：Fórsaigh aschadh prógais an aistrithe líne ar líne; ar réamhshoc, athnuaíonn an teirmíneal an colún prógais go huathoibríoch, réamhshoc `false`
 - `--quiet`：Díchuidigh aschadh prógais an aistrithe in am fíor, réamhshoc `false`
-- `--retry`：Líon na dturnaí athionchaire uathoibrithe nuair a theipeann ar chuid de na comhaid, réamhshocraithe `1`
+- `--retry`: líon na dtimthriallacha athdhéanaimh uathoibríoch nuair a theipeann ar chuid de na comhaid, `3` mar réamhshocrú
 
 ### `build`
 

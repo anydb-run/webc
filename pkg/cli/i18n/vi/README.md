@@ -153,7 +153,7 @@ Trước tiên dùng [@webc.site/compile](https://www.npmjs.com/package/@webc.si
 - `--check`：Thực hiện kiểm tra cấu trúc `.nt` trước khi dịch, có thể dùng `--no-check` để bỏ qua, mặc định là `true`
 - `--plain`：Buộc xuất tiến độ dịch theo từng dòng, mặc định tự động làm mới thanh tiến độ trong terminal, mặc định là `false`
 - `--quiet`：Tắt xuất tiến độ dịch theo thời gian thực, mặc định là `false`
-- `--retry`：Số vòng thử lại tự động dịch bổ sung khi một số tệp thất bại, mặc định là `1`
+- `--retry`: Số vòng tự động thử lại dịch bổ sung khi một số tệp bị lỗi, mặc định `3`
 
 ### `build`
 

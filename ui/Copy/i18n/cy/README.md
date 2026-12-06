@@ -1,17 +1,15 @@
-# Uned botwm copïo un clic (gyda hysbysiad cyflwr llwyddiant ac ailosod awtomatig)
+# Cydran botwm copïo eicon un-clic (gyda chymhorthell ffwgl a hailosod awtomatig)
 
-Gyfeiriadur aml-llwyfan, sy'n rhedeg ar y Web ac ar Lynx drwy'r un set o ragfynegiadau ffwythiannol.
+Rheolydd copïo eicon cydlynus sy'n dangos cyflwr trwy gymhorthell ffwgl ar gorffwys neu glicio ac yn hailosod ei hun yn awtomatig ar ôl dau eiliad.
 
 ## Enghraifft o ddefnydd
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Disgrifiad o'r paramedrau
 
 - `dom`：nod y targed i'w hongian
-- `textGet`: ffwythiant `() => string` sy'n darllen y testun i'w gopïo wrth glicio i gopïo
-- Gwerth dychwelyd: ffwythiant glanhau `unmount()`, sy’n dinistrio digwyddiadau a thioleiddiadau iaith
+- `textGet`: lenni destun i'w chopïo neu ffwythiant i ddarllen testun `() => string`
+- Gwerth dychwelyd: ffwythiant glanhau `unmount()`, sy'n dinistrio digwyddiadau, timer a chymwysiad iaith

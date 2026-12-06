@@ -5,8 +5,6 @@
 ## Қолдану мысалы
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Өзгерістер сақталды', 3)
 toastErr('Желілік сұраныс сәтсіз аяқталды')
 ```

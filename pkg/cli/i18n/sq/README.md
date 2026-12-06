@@ -153,7 +153,7 @@ Së pari përdor [@webc.site/compile](https://www.npmjs.com/package/@webc.site/c
 - `--check`: Para përkthimit kryen vërtetim strukturor `.nt`, mund të anashkalohet me `--no-check`, default `true`
 - `--plain`：Detyron daljen e përparimit të përkthimit rresht pas rreshti; në mënyrë të parazgjedhur, shiriti i përparimit përditësohet automatikisht në terminal; vlera parazgjedhuse është `false`
 - `--quiet`：Çaktivizon daljen e përparimit të përkthimit në kohë reale; vlera parazgjedhuse është `false`
-- `--retry`: Numri i raundeve të ripërpjekjes automatike për përkthimin shtesë kur disa skedarë dështojnë, me vlerën e paracaktuar `1`
+- `--retry`: Numri i raundeve të ripërpjekjes automatike për ripërkthimin shtesë kur disa skedarë dështojnë, me vlerën e paracaktuar `3`
 
 ### `build`
 

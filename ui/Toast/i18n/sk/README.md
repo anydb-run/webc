@@ -5,8 +5,6 @@ V pravom hornom rohu obrazovky sa stohovane zobrazujú plávajúce oznamovacie l
 ## Príklad použitia
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Zmeny boli uložené', 3)
 toastErr('Sieťová požiadavka zlyhala')
 ```

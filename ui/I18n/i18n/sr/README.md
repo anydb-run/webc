@@ -5,9 +5,6 @@ Integriše spisak jezika iz `@i18n.site/lang` i, u kombinaciji sa `Box` i `Scrol
 ## Primer upotrebe
 
 ```js
-import { CODE } from '@i18n.site/lang/CODE.js'
-import I18n, { i18nOpen } from './I18n/_.js'
-
 const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
   console.log('selected:', lang)
 })

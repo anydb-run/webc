@@ -1,17 +1,15 @@
-# Komponenta gumba za kopiranje z enim klikom (s potrditvijo uspeha in samodejnim ponastavitvijo)
+# Komponenta gumba za kopiranje ikone z enim klikom (z zračnim namigom in samodejno ponastavitvijo)
 
-Večplatformni nadzorni element za kopiranje, ki v okoljih Web in Lynx deluje z istim naborom funkcijskih primitivov.
+Kompaktni kontrolnik za kopiranje ikone, ki ob lebdenju kazalca ali kliku prek lebdečega oblačka prikaže stanje in se po dveh sekundah samodejno ponastavi.
 
 ## Primer uporabe
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Opis parametrov
 
 - `dom`: ciljno vozlišče za priklop
-- `textGet`: funkcija `() => string`, ki ob kliku za kopiranje prebere besedilo za kopiranje
-- Vračilo: funkcija za čiščenje `unmount()`, ki uniči dogodke in naročnine na jezik
+- `textGet`: niz za kopiranje ali funkcija za branje besedila `() => string`
+- Vrnjena vrednost: čistilna funkcija `unmount()`, ki uniči dogodke, časovnik in naročnino na jezik

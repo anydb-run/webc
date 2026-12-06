@@ -5,8 +5,6 @@ Skilaboðastikur sýnast stakaðar í efra hægra horni skjásins, er hægt að 
 ## Dæmi um notkun
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Breytingar vistuðar', 3)
 toastErr('Netfyrirspurn mistókst')
 ```

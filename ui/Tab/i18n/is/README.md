@@ -1,13 +1,10 @@
-# Tagfliksamansafn (styður valfrjálsar spjaldur og staðbundna varanlega geymslu)
+# Flipastiku-skiptikerfi (stuðning við samfelld innturnuð horn og varpöntun)
 
-Fjölplattformsíhlutur fyrir eiginleikakerfi sem styður bæði einfalda skiptingu milli leiðsögueiginleika og flipaskoðun með efni í flipum.
+Þverkerfis flipastikustikukomponentur, sem styður hreina flipaskiptingu, föllbundna breytilega flipa og samfelld innturnuð flipasýn með innihaldspanelum.
 
 ## Notkunardæmi
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

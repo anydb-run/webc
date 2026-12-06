@@ -1,13 +1,10 @@
-# Komponent do przełączania kart (obsługuje opcjonalne panele i lokalną trwałość)
+# Komponent do przełączania kart (obsługuje płynne wklęsłe rogi i trwałość)
 
-Wieloplatformowy komponent paska z kartami, obsługujący zarówno przełączanie między kartami nawigacyjnymi, jak i widok kart z panelami zawierającymi treść.
+Wieloplatformowy komponent paska kart, obsługujący czyste przełączanie nawigacyjne, dynamiczne karty oparte na funkcjach oraz widok kart z płynnymi wklęsłymi rogami i panelami z zawartością.
 
 ## Przykład użycia
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

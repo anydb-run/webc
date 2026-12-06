@@ -5,8 +5,6 @@ Zeigt oben rechts auf dem Bildschirm stapelbare Nachrichtenleisten an, die manue
 ## Nutzungsbeispiel
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Änderungen gespeichert', 3)
 toastErr('Netzwerkanfrage fehlgeschlagen')
 ```

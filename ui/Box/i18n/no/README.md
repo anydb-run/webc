@@ -1,13 +1,10 @@
 # Modalt popupvindu (støtter overlay, lukkeknapp og lukking med Esc)
 
-Et gjennomsiktig modalt lag for sentrering, med støtte for tilpasset kortinnhold og lukkecallback.
+Sentrert modalt overlay i matglass, som støtter tilpasset kortinnhold, lukking ved klikk på overlay og Esc-nøkkel.
 
 ## Brukseksempel
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Meldingsinnhold')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`: Målcontaineren for montering, standard er `$root()`
 - `cls`: Ekstra klasser som legges til rotknuten `.Box` (f.eks. `Wide` for et bredt popupvindu)
 - `onClose`: Callback som utløses etter at popupvinduet lukkes
-- `closable`: Angir om overlay, knappen øverst til høyre og lukking med `Esc` er tillatt, standard `true`
+- `closable`: Om klikk på overlay, lukkeknapp og Esc-tast er tillatt for å lukke. Standardverdi: `true`

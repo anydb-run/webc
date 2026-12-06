@@ -1,13 +1,10 @@
-# Cilņu pārslēgšanas komponents (atbalsta izvēles paneļus un lokālu noturīgu glabāšanu)
+# Cilņu pārslēgšanas komponents (atbalsta bezšuvju ieliektos stūrus un stāvokļa saglabāšanu)
 
-Platformu neatkarīgs cilņu panelis, kas atbalsta gan vienkāršu navigācijas cilņu pārslēgšanu, gan cilņu skatu ar saturīgu paneli.
+Platformām neatkarīgs cilņu panela komponents, kas atbalsta tīru navigācijas pārslēgšanu, funkcionālas dinamiskas cilnes un bezšuvju ieliekto stūru cilņu skatu ar satura paneļiem.
 
 ## Lietošanas piemērs
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

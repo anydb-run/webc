@@ -5,8 +5,6 @@
 ## የመጠቀም ምሳሌ
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('ለውጦቹ ተቀምጠዋል', 3)
 toastErr('የኔትወርክ ጥያቄ አልተሳካም')
 ```

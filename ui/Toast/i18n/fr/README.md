@@ -5,8 +5,6 @@ Affiche en superposition dans le coin supérieur droit de l'écran des barres de
 ## Exemples d'utilisation
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Modifications enregistrées', 3)
 toastErr('Échec de la requête réseau')
 ```

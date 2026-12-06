@@ -19,6 +19,7 @@ import { i18nReset } from '../pkg/i18n/src/state.js'
 const makeDom = () => {
     const nodeMake = (tag) => {
         const listener_map = new Map(),
+          words = () => (el.className || '').split(/\s+/).filter(Boolean),
           el = {
             tagName: tag.toUpperCase(),
             className: '',
@@ -30,6 +31,16 @@ const makeDom = () => {
             ownerDocument: null,
             rel: '',
             href: '',
+            classList: {
+              toggle: (cls, force) => {
+                const set = new Set(words()),
+                  on = force === undefined ? !set.has(cls) : Boolean(force)
+                if (on) set.add(cls)
+                else set.delete(cls)
+                el.className = [...set].join(' ')
+                return on
+              }
+            },
             append: (...child_li) => {
               for (let i = 0; i < child_li.length; ++i) {
                 child_li[i].parentNode = el
@@ -51,11 +62,21 @@ const makeDom = () => {
                 child.parentNode = null
               }
             },
+            remove: () => el.parentNode?.removeChild(el),
+            replaceChildren: (...child_li) => {
+              for (const child of [...el.children]) el.removeChild(child)
+              el.append(...child_li)
+            },
             setAttribute: (k, v) => el.attrs.set(k, v),
             removeAttribute: (k) => el.attrs.delete(k),
-            addEventListener: (evt, fn) => {
+            addEventListener: (evt, fn, opt) => {
               if (!listener_map.has(evt)) listener_map.set(evt, new Set())
               listener_map.get(evt).add(fn)
+              opt?.signal?.addEventListener?.(
+                'abort',
+                () => listener_map.get(evt)?.delete(fn),
+                { once: true }
+              )
             },
             removeEventListener: (evt, fn) => listener_map.get(evt)?.delete(fn),
             emit: (evt, evt_obj = {}) => {
@@ -100,12 +121,15 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
 
       expect(dl_res.comp_li).toEqual([
         'Back',
+        'Bg',
         'Box',
+        'Btn',
         'Card',
         'Code',
         'Copy',
         'H1',
         'I18n',
+        'Lg',
         'Md',
         'Nav',
         'O',
@@ -114,10 +138,22 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         'Search',
         'Select',
         'Tab',
-        'Toast'
+        'Toast',
+        'key',
+        'outTap',
+        'route',
+        'rx',
+        'scrollHide',
+        'store'
       ])
       expect(existsSync(join(dl_dir, 'Copy/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Copy/_.css'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'scrollHide/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'scrollHide/_.css'))).toBe(false)
+      expect(existsSync(join(dl_dir, 'rx/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'rx/_.css'))).toBe(false)
+      expect(existsSync(join(dl_dir, 'route/_.js'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'route/_.css'))).toBe(false)
       expect(existsSync(join(dl_dir, 'Copy/i18n/zh.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Copy/i18n/en.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Scroll/cursor/grab.svg'))).toBe(true)
@@ -140,6 +176,9 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       expect(pub_res.comp_li).toEqual(dl_res.comp_li)
       expect(existsSync(join(pub_dir, 'dl/manifest.json'))).toBe(true)
       expect(existsSync(join(pub_dir, 'Copy.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'scrollHide.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'rx.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'route.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'i18n/Copy/zh.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'i18n/Copy/en.js'))).toBe(true)
       expect(readdirSync(join(pub_dir, 'svg')).length).toBeGreaterThan(0)
@@ -209,7 +248,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
           out: 'src/ui',
           lang_li: ['zh']
         })
-      expect(res_local.comp_li).toEqual(['Box', 'I18n', 'Scroll'])
+      expect(res_local.comp_li).toEqual(['Box', 'Btn', 'I18n', 'Lg', 'Scroll'])
       expect(existsSync(join(local_app, 'package.json'))).toBe(false)
       expect(existsSync(join(local_app, 'src/ui/I18n/i18n/zh.js'))).toBe(true)
       expect(existsSync(join(local_app, 'src/ui/I18n/i18n/en.js'))).toBe(false)
@@ -266,7 +305,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
           fetchFn: cdnFetch,
           cdn_li: ['mock.cdn']
         })
-      expect(res_cdn.comp_li).toEqual(['Copy', 'Pop'])
+      expect(res_cdn.comp_li).toEqual(['Btn', 'Copy', 'Lg', 'Pop'])
       expect(existsSync(join(http_app, 'ui/cache.csv'))).toBe(true)
       expect(existsSync(join(http_app, 'ui/Copy/i18n/en.js'))).toBe(true)
 
@@ -313,7 +352,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
           cwd: direct_app,
           out: 'ui'
         })
-      expect(res_url.comp_li).toEqual(['Copy', 'Pop'])
+      expect(res_url.comp_li).toEqual(['Btn', 'Copy', 'Lg', 'Pop'])
       expect(existsSync(join(direct_app, 'ui/Copy/_.js'))).toBe(true)
     } finally {
       server?.stop(true)

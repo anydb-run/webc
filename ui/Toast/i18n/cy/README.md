@@ -5,8 +5,6 @@ Arddangos bariau neges arnofio yn sticio ar ben dde'r sgrin, y gellir eu cau â 
 ## Enghraifft ddefnydd
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Newidiadau wedi eu cadw', 3)
 toastErr('Methiant cais rhwydwaith')
 ```

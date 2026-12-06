@@ -153,7 +153,7 @@ Gunakan [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) t
 - `--check`: Laksanakan pengesahan struktur `.nt` sebelum terjemahan; boleh langkau dengan `--no-check`, lalai `true`
 - `--plain`: Memaksa output kemajuan terjemahan secara baris demi baris; secara lalai, bar kemajuan akan disegarkan secara automatik dalam terminal, nilai lalai `false`
 - `--quiet`: Menutup output kemajuan terjemahan masa nyata, lalai `false`
-- `--retry`: Bilangan pusingan percubaan semula automatik apabila sesetengah fail gagal, laju `1`
+- `--retry`：Bilangan pusingan percubaan semula pelengkap automatik apabila sebahagian fail gagal, lalai `3`
 
 ### `build`
 

@@ -5,8 +5,6 @@ Toont bovenaan de rechterkant van het scherm gestapelde meldingsbalken die handm
 ## Gebruiksvoorbeeld
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Wijzigingen opgeslagen', 3)
 toastErr('Netwerkverzoek mislukt')
 ```

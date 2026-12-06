@@ -153,7 +153,7 @@ Kontrollige esmalt [@webc.site/compile](https://www.npmjs.com/package/@webc.site
 - `--check`: täitke enne tõlkimist `.nt` struktuurikontrolli; seda saab vahele jätta `--no-check` abil, vaikimisi `true`
 - `--plain`: sundib tõlkimise edenemise väljastamise realiti, vaikimisi värskendatakse terminalis edenemisriba automaatselt, vaikimisi `false`
 - `--quiet`: keelab reaalajas tõlkimise edenemise väljundist, vaikimisi `false`
-- `--retry`：mõne faili tõrke korral automaatselt täiendatava tõlke taaskatsete arv, vaikimisi `1`
+- `--retry`：osaliste failide tõrgete korral automaatse täiendava tõrgete korral automaatse taaskatse katsete arv, vaikimisi `3`
 
 ### `build`
 

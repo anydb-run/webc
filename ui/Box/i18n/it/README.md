@@ -1,13 +1,10 @@
 # Finestra modale (supporta overlay, pulsante di chiusura e chiusura con Esc)
 
-Layer modale sfocato per il centramento, con supporto per contenuti personalizzati e callback di chiusura.
+Overlay modale in vetro smerigliato centrato, con supporto per contenuti di card personalizzati, chiusura al clic della maschera e tramite la scorciatoia `Esc`.
 
 ## Esempio di utilizzo
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Contenuto del messaggio')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：contenitore di destinazione per il montaggio, di default utilizza `$root()`
 - `cls`：classe aggiuntiva da applicare al nodo radice `.Box` (ad esempio `Wide` per una finestra più ampia)
 - `onClose`：callback di notifica dopo la chiusura della finestra
-- `closable`：indica se consentire la chiusura tramite overlay, pulsante in alto a destra e tasto `Esc`; di default `true`
+- `closable`: se consentire la chiusura tramite maschera, pulsante di chiusura e tasto `Esc`; il valore predefinito è `true`

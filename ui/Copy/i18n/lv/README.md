@@ -1,17 +1,15 @@
-# Vienas klikšķa kopēšanas pogas komponents (ar veiksmes paziņojumu un automātisku atiestatīšanu)
+# Vienas klikšķa ikonu pogas kopēšanas komponents (ar uzpeldošu informācijas paneli un automātisku atiestatīšanu)
 
-Platformām neatkarīgs kopēšanas komponents, kas tīmeklī un Lynx darbojas, izmantojot vienu un to pašu funkcionālo pamatprimitīvu kopumu.
+Kompakts ikonu kopēšanas kontroles elements, kurš pēc kursora novietošanas vai klikšķa rāda statusu ar uzpeldošu informācijas paneli un pēc divām sekundēm automātiski atgriežas sākotnējā stāvoklī.
 
 ## Lietošanas piemērs
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parametru apraksts
 
 - `dom`: pieslēgšanas mērķa mezgls
-- `textGet`: funkcija `() => string`, kas tiek izsaukta, noklikšķinot uz kopēšanas, lai nolasītu kopējamo tekstu
-- Atgriežamā vērtība: `unmount()` tīrīšanas funkcija, kas iznīcina notikumus un valodas abonementus
+- `textGet`: kopējamā virkne vai funkcija teksta nolasīšanai `() => string`
+- Atgrieztā vērtība: `unmount()` — tīrīšanas funkcija, kas noņem notikumu reģistrus, taimerus un valodas abonementus

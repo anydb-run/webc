@@ -153,7 +153,7 @@ D'abord valider la syntaxe `.nt` monocouche et les variables d'interpolation via
 - `--check` : exécuter la validation de structure `.nt` avant la traduction, désactivable avec `--no-check`, valeur par défaut `true`
 - `--plain`：force l'affichage de la progression de la traduction ligne par ligne, par défaut le terminal rafraîchit automatiquement la barre de progression, valeur par défaut `false`
 - `--quiet`：désactive l'affichage de la progression de traduction en temps réel, valeur par défaut `false`
-- `--retry` : nombre de tentatives de re-traduction automatique en cas d'échec de certains fichiers, par défaut `1`
+- `--retry` : Nombre de cycles de réessai automatique de traduction en cas d'échec de certains fichiers, valeur par défaut `3`
 
 ### `build`
 

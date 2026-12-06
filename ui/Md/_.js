@@ -12,10 +12,7 @@ const C_ROOT = 'Md',
   ],
   inlineAppend = (parent, text) => {
     let cursor = 0
-    INLINE_RE.lastIndex = 0
-    for (;;) {
-      const m = INLINE_RE.exec(text)
-      if (!m) break
+    for (const m of text.matchAll(INLINE_RE)) {
       if (m.index > cursor) {
         const plain = $span()
         $txt(plain, text.slice(cursor, m.index))

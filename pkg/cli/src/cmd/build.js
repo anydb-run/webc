@@ -37,6 +37,7 @@ export default async ({
   s3 = false,
   tran = false,
   lang_base = '/',
+  cache_dir: cache_opt = '',
   desktop = false
 }) => {
   const base_dir = resolve(cwd),
@@ -63,7 +64,9 @@ export default async ({
     throw [ERR_COMP_NOT_FOUND, entry || dir_li[0]]
   }
 
-  const cache_dir = resolve(base_dir, '.cache', 'webc-build'),
+  const cache_dir = cache_opt
+      ? resolve(base_dir, cache_opt)
+      : resolve(base_dir, '.cache', 'webc-build'),
     html_file = join(cache_dir, 'index.html'),
     entry_wrap = join(cache_dir, 'entry.js'),
     lynx_wrap = join(cache_dir, 'entry-lynx.js'),

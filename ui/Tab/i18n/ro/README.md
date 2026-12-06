@@ -1,13 +1,10 @@
-# Componentă de comutare file (cu panouri opționale și persistență locală)
+# Componentă de comutare taburi (cu suport pentru colțuri concave fluide și persistență)
 
-Componentă de bară de file multiplatformă, care suportă comutarea filelor de navigare pură și vizualizări de file cu panouri de conținut.
+Componentă de bară de taburi cross-platform, care suportă comutarea pură a navigării, taburi dinamice funcționale și o vizualizare a taburilor cu colțuri concave fluide și panouri de conținut.
 
 ## Exemplu de utilizare
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

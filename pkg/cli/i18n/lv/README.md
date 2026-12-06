@@ -153,7 +153,7 @@ Vispirms ar [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compil
 - `--check`: pirms tulkošanas izpilda `.nt` struktūras validāciju, var izlaist ar `--no-check`, noklusēti `true`
 - `--plain`: Piespiedu kārtā izvada tulkošanas progresu rindiņa pa rindiņai, pēc noklusējuma terminālī automātiski atjauno progresjoslu, noklusējuma vērtība: `false`
 - `--quiet`: Atslēdz reāllaika tulkošanas progresa izvadi, noklusējuma vērtība: `false`
-- `--retry`: automātisko atkārtoto mēģinājumu skaits nepabeigtā tulkojuma pabeigšanai, ja dažu failu tulkojums neizdodas; noklusējumā `1`
+- `--retry`: automātisko papildpārtulkošanas atkārtoto mēģinājumu skaits, ja daži faili nēkas, par noklusējumu `3`
 
 ### `build`
 

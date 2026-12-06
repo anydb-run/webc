@@ -1,17 +1,15 @@
-# Componente de botão de cópia com um clique (com indicação de sucesso e redefinição automática)
+# Componente de botão de ícone para copiar com um clique (com dica de balão e redefinição automática)
 
-Controle de cópia multiplataforma, executado sob a mesma suíte de primitivas funcionais tanto na Web quanto no Lynx.
+Controle compacto de cópia por ícone que, ao passar o mouse ou clicar, mostra o status em um balão flutuante e é redefinido automaticamente após dois segundos.
 
 ## Exemplo de uso
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Descrição dos parâmetros
 
 - `dom`: nó de destino para montagem
-- `textGet`: função `() => string` para ler o texto a ser copiado ao clicar
-- Retorno: função de limpeza `unmount()`, que destrói os eventos e a assinatura de idioma
+- `textGet`: string a ser copiada ou função para ler o texto `() => string`
+- Valor de retorno: função de limpeza `unmount()`, que destrói eventos, temporizadores e assinaturas de idioma

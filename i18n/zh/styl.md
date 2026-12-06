@@ -1,0 +1,40 @@
+# 样式与无缝设计规范
+
+基于 [Lg](../../ui/Lg/) 设计令牌、[Bg](../../ui/Bg/) 无缝画布与 [Btn](../../ui/Btn/) 按钮体系，保持样式简洁复用、不重复手写梯度与尺寸。
+
+## 1. 复用基础样式组件与变量令牌
+
+- 色彩、渐变、圆角阴影优先使用 `Lg` 在 `:root` 定义的 CSS 变量（带兜底默认值以兼顾单组件独立预览）：
+  - 文字与细线：`var(--c-ink, #111)`、`var(--c-title, #222)`、`var(--c-txt, #333)`、`var(--c-sub, #666)`、`var(--c-muted, #777)`、`var(--c-line, #00000014)`
+  - 强调与反馈：`var(--c-main, #0071e3)`、`var(--c-ok, #0a7c50)`、`var(--c-err, #dc2626)`
+  - 玻璃表面：`var(--bg-glass)`、`var(--bg-card)`、`var(--bg-pop)`、`var(--bg-code)`、`var(--sh-in)`、`var(--sh-card)`、`var(--sh-pop)`
+- 按钮样式统一在 JS 中 `import '../Btn/_.js'` 并复用类名，禁止在业务组件或 `demo/_.styl` 中重写按钮尺寸和背景：
+  - `.Btn` / `.Btn.Main` / `.Btn.Err`：常规、主色与警示按钮
+  - `.BtnC`：`44x44px` 圆形悬浮工具按钮（`Back`、`I18nBtn`、`SearchBtn` 共用）
+  - `.BtnIco`：`32x32px` 行内图标按钮（自动 `flex-shrink: 0` 防挤压换行）
+- 页面或单组件调试背景统一通过 JS `import '../Bg/_.js'` 复用无缝丝绸柔光画布，不复制粘贴渐变背景。
+
+## 2. 作用域与类名防冲突
+
+- 样式全部写在组件自身根类名之下（如 `.Card`、`.Tab`、`.Box`）。
+- 组件内部子元素类名严禁与其他组件根类名同名，防止组合挂载时样式串扰：
+  - `Box` 弹窗内容壳使用 `.BoxCard`，不与 `Card` 组件的 `.Card` 重名
+  - `Tab` 标签栏使用 `.TabNav`，不与 `Nav` 组件的 `.Nav` 重名（避免继承 `pointer-events: none`）
+  - `Scroll` 演示条目使用 `.Item`，不与 `.Card` 重名
+- 禁止在 `_.styl` 或 `demo/_.styl` 中跨组件 `@import`；依赖样式统一通过 JS `import '../Other/_.js'` 自动带入。
+
+## 3. 无缝液态玻璃设计细节
+
+- 去大白盒嵌套：内容直接排版在 `Bg` 流体画布上，避免厚重白底大面板与通栏白条顶栏。
+- 下拉菜单使用 [Select](../../ui/Select/) 的定制毛玻璃浮层 `.Menu`，避免直接弹出浏览器原生黑框 `<select>` 菜单破坏质感。
+- 移动端与对齐细节：
+  - 搜索弹窗内列表容器 `.CardLi` 与顶部输入框 `.SearchHead` 保持左右边线零偏差对齐
+  - 移动端搜索弹窗靠上对齐以避开软键盘，输入框字号不小于 `16px` 防止 iOS 自动放大
+  - 窄屏网格自动收拢为单列，保证页面 `scrollWidth <= innerWidth`
+
+## 4. Stylus 与资源编写要求
+
+- 编写标准 CSS 属性，不手写 `-webkit-` 前缀；像素尺寸尽量取整数 `px`。
+- Stylus 仅使用基础缩进与变量，禁用自定义函数或复杂混入。
+- 组件图标放在 `ui/<Comp>/svg/`，在 `_.styl` 中用 `./svg/xxx.svg` 相对路径引用；`webc dl` 与 `webc pub` 会自动扫描、内联或提取去重。
+- 面向 Lynx 的核心结构与激活状态不依赖 `:has()`、`::backdrop`、`::-webkit-scrollbar` 等 Web 专属选择器。

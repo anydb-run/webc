@@ -5,8 +5,6 @@ Menampilkan bilah pesan melayang yang dapat ditutup secara manual atau hilang se
 ## Contoh penggunaan
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Perubahan telah disimpan', 3)
 toastErr('Permintaan jaringan gagal')
 ```

@@ -153,7 +153,7 @@ Først validerer éin-ags `.nt` syntaks og interpolasjonsvariablar med [@webc.si
 - `--check`: Køyrer `.nt` strukturoversyn før omsetjing, kan hoppe over med `--no-check`, standard `true`
 - `--plain`: Tvingar fram at omsetningsframdrifta blir skriven ut linje for linje. Som standard blir framdriftslinja oppdatert automatisk i terminalen. Standardverdi: `false`
 - `--quiet`: Slå av utskrift av oversettingsframdrift i sanntid, standardverdi `false`
-- `--retry`: Talet på automatiske gjenforsøksrundar for supplerande omsetjing når enkelte filer mislykkast, standard `1`
+- `--retry`：Talet på automatiske gjenforsøksrundar for gjenomsetjing når nokre filar mislykkast, standard `3`
 
 ### `build`
 

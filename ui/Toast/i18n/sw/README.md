@@ -5,8 +5,6 @@ Huongeza ukanda wa ujumbe uliopangwa katika kona ya juu ya kulia ya skrini; unaw
 ## Mfano wa matumizi
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Mabadiliko yamehifadhiwa', 3)
 toastErr('Ombi la mtandao limekushindwa')
 ```

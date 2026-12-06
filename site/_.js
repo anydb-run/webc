@@ -1,19 +1,22 @@
 import './_.styl'
+import '../ui/Bg/_.js'
+import '../ui/Lg/_.js'
+import '../ui/Btn/_.js'
 import { CODE } from '@i18n.site/lang/CODE.js'
 import { COMP_LI, FROM_LANG } from '@webc.site/catalog'
 import { $add, $div } from '@webc.site/web'
-import { $i18n, onLang } from '@webc.site/i18n'
+import { $i18n } from '@webc.site/i18n'
 import Back from '../ui/Back/_.js'
 import I18n from '../ui/I18n/_.js'
 import Nav from '../ui/Nav/_.js'
 import Scroll from '../ui/Scroll/_.js'
 import Search from '../ui/Search/_.js'
-import { routeInit } from './lib/route.js'
+import { routeInit } from '../ui/route/_.js'
 import demoMount from './page/demo.js'
 import indexMount from './page/index.js'
 
 const ls_cache = new Map(),
-  lsFetch = async (lang) => {
+  lsFetch = async (lang = FROM_LANG) => {
     if (ls_cache.has(lang)) return ls_cache.get(lang)
     let res = await fetch('/ls/' + encodeURIComponent(lang) + '.json')
     if (!res.ok || !res.headers.get('content-type')?.includes('json')) {
@@ -39,7 +42,6 @@ export default (dom) => {
   $add(dom, root)
 
   let cur_route = '',
-    cur_lang = FROM_LANG,
     site_title = 'WebC',
     page_un = null,
     back_un = null,
@@ -51,20 +53,16 @@ export default (dom) => {
         ? cur_route + ' · ' + site_title
         : site_title
     },
-    lsGet = (lang = cur_lang) => lsFetch(lang),
-    searchItemsGet = async () => {
-      const list = await lsFetch(cur_lang)
-      return list.map(([name, desc]) => [name, desc, '/' + name])
-    },
     un_title = $i18n((title) => {
       site_title = title || 'WebC'
       docTitleSync()
     }),
-    un_lang = onLang((code) => {
-      cur_lang = code
-    }),
-    un_search = Search(nav_r, searchItemsGet, root, ([name, , href]) =>
-      go_fn?.(href || '/' + name)
+    [, un_search] = Search(
+      nav_r,
+      async (lang) =>
+        (await lsFetch(lang)).map(([name, desc]) => [name, desc, '/' + name]),
+      root,
+      ([name, , href]) => go_fn?.(href || '/' + name)
     ),
     un_i18n = I18n(nav_r, CODE, root)
 
@@ -82,7 +80,7 @@ export default (dom) => {
       page_un = null
       back_un?.()
       back_un = null
-      main.textContent = ''
+      main.replaceChildren()
       cur_route = next_route
       docTitleSync()
       if (next_route) {
@@ -90,7 +88,7 @@ export default (dom) => {
       }
       page_un = next_route
         ? demoMount(main, next_route, go, () => restoreScroll(next_route))
-        : indexMount(main, go, lsGet, () => restoreScroll(''))
+        : indexMount(main, go, lsFetch, () => restoreScroll(''))
       restoreScroll(next_route)
     })
 
@@ -100,7 +98,6 @@ export default (dom) => {
     page_un?.()
     un_search()
     un_i18n()
-    un_lang()
     un_title()
     un_nav()
     un_scroll()

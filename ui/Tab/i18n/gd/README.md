@@ -1,13 +1,10 @@
-# Eileamaid eadar-ghluasaid tabaichean (a’ toirt taic do phannalan roghnach agus stòradh maireannach ionadail)
+# Co-phàirt sùbhadh tabaichean (a' toirt taic do chòrnan adamh rèidh agus seasmhachd)
 
-Eileamaid bàr-tabachdan ioma-àrd-ùrlair, a’ toirt taic do thionndaidhean eadar tabaichean seòlaidh a-mhàin agus sealladh tabaichean le pannalan susbaint.
+Co-phàirt bàr tabaichean ioma-àrd-ùrlair, a' toirt taic do shùbadh seòlaidh glan, tabaichean dinimigeach stèidhichte air gnìomhan, agus sealladh tabaichean còrnan adamh rèidh le pannalan susbaint.
 
 ## Eisimpleir cleachdaidh
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

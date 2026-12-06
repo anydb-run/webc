@@ -1,13 +1,10 @@
 # Modalais uznirstošais logs (atbalsta aizsegumu, aizvēršanas pogu un aizvēršanu ar taustiņu Esc)
 
-Centrēta miglotā stikla modālā uzpeldošā kārtiņa, kas atbalsta pielāgotu kartes saturu un aizvēršanas atgriezenisko saiti.
+Centrēta miglotā stikla modālā uzpeldošā kārtne, kas atbalsta pielāgotu karšu saturu, aizkara noklikšķināšanu un aizvēršanu ar taustiņu `Esc`.
 
 ## Lietošanas piemērs
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Norāžu saturs')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - dom: pievieno mērķa konteinerim, pēc noklusējuma izmanto `$root()`
 - `cls`: papildu klases nosaukums, kas tiek pievienots saknes mezglam `.Box` (piemēram, `Wide` — plata uznirstošā loga klase)
 - atgriezeniskā saite, kas tiek izsaukta pēc uznirstošā loga aizvēršanas
-- Vai ir atļauts aizsegu slēgt ar aizsegu, augšējā labajā stūrī esošo pogu un taustiņu `Esc`; noklusējuma vērtība ir `true`
+- `closable`: vai atļaut aizvēršanu no aizkara, aizvēršanas pogas un taustiņa `Esc`; noklusējuma vērtība ir `true`

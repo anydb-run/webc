@@ -153,7 +153,7 @@ Fyrst er [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) 
 - `--check`: Staðfesta `.nt`-byggingu fyrir þýðingu; sleppa má henni með `--no-check`, sjálfgefið `true`
 - `--plain`: Krafast þess að þýðingarframvinda sé sýnd línulega; sjálfgefið er að framvindauppfæra sig sjálfkrafa í miðlunarskjánum, sjálfgefið gildi er `false`
 - `--quiet`：Slökkva á rauntímaúttaki frá þýðingarframvindu, sjálfgefið gildi er `false`
-- `--retry`：Fjöldi sjálfvirkra endurþýðingarendurtekninga þegar sumar skrár mistakast, sjálfgefið `1`
+- `--retry`：Fjöldi sjálfvirkra endurþýðingarhliðra ef sumum skrám tekst ekki að þýða, sjálfgefið gildi er `3`
 
 ### `build`
 

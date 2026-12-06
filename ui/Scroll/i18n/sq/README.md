@@ -5,9 +5,6 @@ Fsheh rrjedhësinat natyrale dhe vizaton sllajderët e tërheqjes me çal në t�
 ## Shembull përdorimi
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

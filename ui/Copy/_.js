@@ -1,5 +1,15 @@
 import './_.styl'
-import { $add, $attr, $b, $cls, $div, $on, $rm, $txt } from '@webc.site/web'
+import '../Btn/_.js'
+import {
+  $add,
+  $attr,
+  $btn,
+  $div,
+  $on,
+  $rm,
+  $toggle,
+  $txt
+} from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 import { $i18n } from '@webc.site/i18n'
 import Pop from '../Pop/_.js'
@@ -24,9 +34,7 @@ export default (dom, textGet) => {
   const [setOpen, un_pop] = Pop(
       root,
       (trig) => {
-        btn = $b(C_BTN)
-        $attr(btn, 'role', 'button')
-        $attr(btn, 'tabindex', '0')
+        btn = $btn(C_BTN)
         $add(trig, btn)
       },
       (tip) => {
@@ -45,7 +53,7 @@ export default (dom, textGet) => {
       if (!is_done) return
       is_done = false
       clearTimeout(timer)
-      $cls(root, C_ROOT)
+      $toggle(root, C_DONE, false)
       setOpen(false, '')
       syncText()
     },
@@ -55,7 +63,7 @@ export default (dom, textGet) => {
       if (!val) return
       clipWrite(val)
       is_done = true
-      $cls(root, C_ROOT + ' ' + C_DONE)
+      $toggle(root, C_DONE, true)
       setOpen(true, C_DONE)
       syncText()
       clearTimeout(timer)
@@ -67,12 +75,6 @@ export default (dom, textGet) => {
       syncText()
     }),
     un_tap = $on(btn, 'tap', onTap),
-    un_key = $on(btn, 'keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault?.()
-        onTap()
-      }
-    }),
     un_enter = $on(btn, 'mouseenter', reset)
 
   let mounted = true
@@ -82,7 +84,6 @@ export default (dom, textGet) => {
     clearTimeout(timer)
     un_lang()
     un_tap()
-    un_key()
     un_enter()
     un_pop()
     $rm(dom, root)

@@ -5,8 +5,6 @@ Vis meldingsfane som blir stablet øvst til høgre på skjermen, kan stengast ma
 ## Bruksempel
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Endringane er lagra', 3)
 toastErr('Nettforespurnaden mislykka')
 ```

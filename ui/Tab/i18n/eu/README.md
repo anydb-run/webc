@@ -1,13 +1,10 @@
-# Sakaba-trukaketa osagaia (panel aukeragarriak eta lokal iraunkortasuna)
+# Fitxa-truke osagaia (ukitu gabeko erpin malkarrak eta iraunkortasuna onartzen dituena)
 
-Plataforma-arte sakaba-barral osagaia; nabigazio puruko sakaba-trukaketa eta eduki-panelak dituen sakaba-bista onartzen ditu.
+Plataforma anitzetako fitxa-barraren osagaia; nabigazio puruko trukeak, funtzional dinamikoko fitxak eta edukitako panelak dituen ukitu gabeko erpin malkarrak dituen fitxa-ikuspegia onartzen du.
 
 ## Erabilera adibidea
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

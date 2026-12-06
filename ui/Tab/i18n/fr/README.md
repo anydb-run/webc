@@ -1,13 +1,10 @@
-# Composant de commutation d'onglets (prise en charge de panneaux optionnels et de persistance locale)
+# Composant de bascule d'onglets (avec coins rentrants sans couture et persistance)
 
-Composant de barre d'onglets multiplateforme, prenant en charge la commutation d'onglets de navigation pure ainsi que les vues à onglets avec panneaux de contenu.
+Composant de barre d'onglets multiplateforme, prenant en charge la bascule de navigation simple, les onglets dynamiques fonctionnels et une vue d'onglets à coins rentrants sans couture avec panneaux de contenu.
 
 ## Exemple d'utilisation
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

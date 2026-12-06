@@ -1,17 +1,15 @@
-# Co-phàirt putan lethbhreac le aon bhriogadh (le fiosrachadh staid soirbheachais agus ath-shuidheachadh fèin-obrachail)
+# Co-phàirt putan-ìomhaigh airson copachadh le aon bhriogadh (le boilgeag-mholaidh agus ath-shuidheachadh fèin-obrachail)
 
-Smachd-copachaidh ioma-àrd, a’ ruith fo Web agus Lynx leis an aon sheata de phrìomh-fhianaisean gnìomhach.
+Smachd copachaidh ìomhaigh theann; às dèidh a chursor a chur os a cionn no a bhriogadh, seallaidh boilgeag-mholaidh fleòdraich an staid agus ath-shuidhichidh i i fhèin an dèidh dà diog.
 
 ## Eisimpleir cleachdaidh
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Mìneachadh nam paramadairean
 
 - `dom`: an nód targaid airson a cheangal
-- an gnìomh a leughas an teacsa a thèid a chopaigeadh nuair a chlàicheadhar air a chopaigeadh `() => string`
-- `unmount()` - gnìomh glanaidh, a’ sgrios thachartasan is fo-sgrìobhaidhean cànanach
+- `textGet`: an sreang ri a chopachadh no gnìomh airson an teacsa a leughadh `() => string`
+- Luach tilleadh: `unmount()` gnìomh glanaidh, a sgriosas tachartasan, tìmearan agus fo-sgrìobhaidhean cànain

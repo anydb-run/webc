@@ -5,8 +5,6 @@
 ## භාවිත නිදර්ශනය
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('වෙනස්කම් සුරකින ලදී', 3)
 toastErr('නෙට්වර්ක් ඉල්ලීම අසාර්ථක විය')
 ```

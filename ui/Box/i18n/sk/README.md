@@ -1,13 +1,10 @@
 # Modálne vyskakovacie okno (podpora prekrytia, tlačidla na zatvorenie a zatvorenia klávesom Esc)
 
-Modálne zamatové vrstvené okno určené na centrálne zarovnanie, ktoré podporuje vlastný obsah karty a spätné volanie pri zatvorení.
+Centrovaná modálna vrstva s efektom matného skla, ktorá podporuje vlastný obsah karty, zatvorenie kliknutím na maskovanie aj klávesovou skratkou `Esc`.
 
 ## Príklad použitia
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Upozornenie')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - dom: Cieľový kontajner, do ktorého sa obsah pripojí; predvolene sa používa `$root()`
 - `cls`: doplnkové triedové meno pridané k koreňovému uzlu `.Box` (napr. `Wide` pre široké vyskakovacie okno)
 - `onClose`：Návratová výzva na oznámenie po zatvorení vyskakovacieho okna
-- `closable`：Určuje, či je možné prekryv zavrieť pomocou tlačidla v pravom hornom rohu alebo klávesu `Esc`. Predvolená hodnota: `true`
+- `closable`: Určuje, či je povolené zatvorenie kliknutím na maskovanie, tlačidlom zatvorenia aj klávesom `Esc`. Predvolená hodnota je `true`

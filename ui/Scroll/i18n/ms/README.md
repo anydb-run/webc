@@ -5,9 +5,6 @@ Sembunyikan bar skrol asli dan lukis slaid seret terapung pada kedua-dua paksi m
 ## Contoh penggunaan
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

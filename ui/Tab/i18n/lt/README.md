@@ -1,13 +1,10 @@
-# Skirtukų perjungimo komponentas (su pasirinktinėmis panelėmis ir vietiniu išsaugojimu)
+# Skirtukų perjungimo komponentas (su bešviūliais išgaubtais kampais ir išsaugojimu)
 
-Kelių platformų skirtukų juostos komponentas, palaikantis naršymo skirtukų perjungimą ir skirtukų rodinį su turinio skydeliais.
+Tarpplatforminis skirtukų juostos komponentas, palaikantis gryną navigacijos perjungimą, funkcinius dinamiškus skirtukus ir bešviūlius išgaubtus kampus turintį skirtukų vaizdą su turinio skydeliais.
 
 ## Naudojimo pavyzdys
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -5,8 +5,6 @@ Hiển thị các thanh thông báo nổi chồng lên nhau ở góc trên bên 
 ## Ví dụ sử dụng
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Đã lưu thay đổi', 3)
 Lỗi yêu cầu mạng
 ```

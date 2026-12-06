@@ -12,13 +12,14 @@ import {
   langConf,
   langSet
 } from '../pkg/i18n/src/state.js'
-import { bind, calc, val } from '../pkg/rx/src/rx.js'
+import { bind, calc, val } from '../ui/rx/_.js'
 import { $add, $b, $cls, $div, $on, $txt } from '../pkg/web/src/dom.js'
 
 // Lightweight DOM shim for testing @webc.site/web without browser globals
 const makeDomShim = () => {
   const makeNode = (tag) => {
     const listeners = new Map(),
+      words = () => (el.className || '').split(/\s+/).filter(Boolean),
       el = {
         tagName: tag.toUpperCase(),
         className: '',
@@ -26,21 +27,51 @@ const makeDomShim = () => {
         style: {},
         attrs: new Map(),
         children: [],
-        append: (...child_li) => el.children.push(...child_li),
+        parentNode: null,
+        classList: {
+          toggle: (cls, force) => {
+            const set = new Set(words()),
+              on = force === undefined ? !set.has(cls) : Boolean(force)
+            if (on) set.add(cls)
+            else set.delete(cls)
+            el.className = [...set].join(' ')
+            return on
+          }
+        },
+        append: (...child_li) => {
+          for (const c of child_li) {
+            c.parentNode = el
+            el.children.push(c)
+          }
+        },
         insertBefore: (child, ref) => {
           const idx = ref ? el.children.indexOf(ref) : -1
+          child.parentNode = el
           if (idx === -1) el.children.push(child)
           else el.children.splice(idx, 0, child)
         },
         removeChild: (child) => {
           const idx = el.children.indexOf(child)
-          if (idx !== -1) el.children.splice(idx, 1)
+          if (idx !== -1) {
+            el.children.splice(idx, 1)
+            child.parentNode = null
+          }
+        },
+        remove: () => el.parentNode?.removeChild(el),
+        replaceChildren: (...child_li) => {
+          for (const c of [...el.children]) el.removeChild(c)
+          el.append(...child_li)
         },
         setAttribute: (k, v) => el.attrs.set(k, v),
         removeAttribute: (k) => el.attrs.delete(k),
-        addEventListener: (evt, fn) => {
+        addEventListener: (evt, fn, opt) => {
           if (!listeners.has(evt)) listeners.set(evt, new Set())
           listeners.get(evt).add(fn)
+          opt?.signal?.addEventListener?.(
+            'abort',
+            () => listeners.get(evt)?.delete(fn),
+            { once: true }
+          )
         },
         removeEventListener: (evt, fn) => listeners.get(evt)?.delete(fn),
         emit: (evt) => listeners.get(evt)?.forEach((fn) => fn())
@@ -125,7 +156,7 @@ describe('web runtime + rx + live i18n', () => {
     langSet('en')
     await tick()
     expect(btn.textContent).toBe('Copy')
-    expect(tip.textContent).toBe('Copied · Copied 1 times')
+    expect(tip.textContent).toBe('Copy successful · Copied 1 times')
 
     un_lang()
     un_tap()

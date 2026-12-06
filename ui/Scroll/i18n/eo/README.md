@@ -5,9 +5,6 @@ Kaŝu la originan rulilon kaj desegnu flotajn tirajn glitilojn laŭ ambaŭ aksoj
 ## Ekzemplo de uzado
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

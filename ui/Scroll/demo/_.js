@@ -19,8 +19,8 @@ export default (dom) => {
     h_row = $div('Row')
 
   for (let i = 0; i < ITEM_COUNT; ++i) {
-    const v_card = $b('Card'),
-      h_card = $b('Card')
+    const v_card = $b('Item'),
+      h_card = $b('Item')
     $txt(v_card, String(i + 1))
     $txt(h_card, String(i + 1))
     $add(v_list, v_card)

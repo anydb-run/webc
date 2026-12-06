@@ -1,17 +1,15 @@
-# Composant de bouton de copie en un clic (avec indication d'état de succès et réinitialisation automatique)
+# Composant de bouton de copie d'icône en un clic (avec infobulle et réinitialisation automatique)
 
-Contrôles de copie multiplateforme, fonctionnant sous Web et Lynx via le même ensemble de primitives fonctionnelles.
+Contrôle compact de copie d'icône qui affiche une infobulle flottante après survol ou clic, puis se réinitialise automatiquement après deux secondes.
 
 ## Exemple d'utilisation
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Description des paramètres
 
 - `dom` : nœud cible de montage
-- `textGet` : fonction `() => string` permettant de lire le texte à copier lors d'un clic
-- Valeur de retour : fonction de nettoyage `unmount()`, qui supprime les événements et l'abonnement à la langue
+- `textGet` : chaîne à copier ou fonction de lecture de texte `() => string`
+- Valeur de retour : fonction de nettoyage `unmount()`, qui détruit les événements, le minuteur et l'abonnement à la langue

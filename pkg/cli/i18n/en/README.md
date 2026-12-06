@@ -153,7 +153,7 @@ First validates single-layer `.nt` syntax and interpolation variables using [@we
 - `--check`: Run `.nt` structure validation before translation; can be skipped with `--no-check`, default `true`
 - `--plain`: Force per-line translation progress output; by default the terminal auto-refreshes the progress bar, default `false`
 - `--quiet`: Disable real-time translation progress output, default `false`
-- `--retry`: The number of automatic retry attempts when some files fail during translation, defaulting to `1`
+- `--retry`: Number of automatic retry rounds to fill in missing translations when some files fail; defaults to `3`
 
 ### `build`
 

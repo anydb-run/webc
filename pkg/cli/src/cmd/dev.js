@@ -25,13 +25,21 @@ export default async ({
   cwd = process.cwd(),
   ui_dir = DEFAULT_UI_DIR,
   from_lang = DEFAULT_FROM,
+  cache_dir: cache_opt = '',
   port = 3000,
   host = '127.0.0.1',
   lynx = false,
   desktop = false
 } = {}) => {
   if (!comp) {
-    return siteDev({ cwd, ui_dir, from_lang, port, host })
+    return siteDev({
+      cwd,
+      ui_dir,
+      from_lang,
+      cache_dir: cache_opt,
+      port,
+      host
+    })
   }
   const use_lynx = lynx || desktop,
     base_dir = resolve(cwd),
@@ -42,13 +50,18 @@ export default async ({
   if (!existsSync(entry_file)) throw [ERR_COMP_NOT_FOUND, comp_dir]
 
   const lang_li = langListOf(comp_dir, from_lang),
-    cache_dir = resolve(base_dir, '.cache', 'webc-dev', comp),
+    cache_dir = cache_opt
+      ? resolve(base_dir, cache_opt)
+      : resolve(base_dir, '.cache', 'webc-dev', comp),
     html_file = join(cache_dir, 'index.html'),
     entry_wrap = join(cache_dir, 'entry.js'),
     i18n_file = resolve(base_dir, ui_dir, 'I18n', '_.js'),
+    bg_file = resolve(base_dir, ui_dir, 'Bg', '_.js'),
     mount_i18n = !use_lynx && comp !== 'I18n' && existsSync(i18n_file),
+    mount_bg = !use_lynx && existsSync(bg_file),
     entry_code =
       "import { i18nDevDrop, langConf } from '@webc.site/i18n'\n" +
+      (mount_bg ? 'import ' + JSON.stringify(bg_file) + '\n' : '') +
       (mount_i18n
         ? 'import I18n from ' + JSON.stringify(i18n_file) + '\n'
         : '') +
@@ -65,7 +78,7 @@ export default async ({
       '    if (data) i18nDevDrop(data)\n' +
       '  }\n' +
       '}\n' +
-      "Object.assign(document.body.style, { margin: '0', padding: '24px', minHeight: '100vh', boxSizing: 'border-box', background: 'linear-gradient(160deg, #eceef3, #f6f7fb)', fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif\" })\n" +
+      "Object.assign(document.body.style, { padding: '24px', minHeight: '100vh', boxSizing: 'border-box' })\n" +
       (mount_i18n
         ? "const i18n_bar = document.createElement('div')\n" +
           "Object.assign(i18n_bar.style, { position: 'fixed', top: '16px', right: '16px', zIndex: '1000' })\n" +

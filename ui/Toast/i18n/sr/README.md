@@ -5,8 +5,6 @@
 ## Пример употребе
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Измене су сачуване', 3)
 toastErr('Захтев преко мреже није успео')
 ```

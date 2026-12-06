@@ -5,8 +5,6 @@ Viser stablede meldingsfelt øverst til høyre på skjermen som kan lukkes manue
 ## Brukseksempel
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Endringene er lagret', 3)
 toastErr('Nettverksforespørselen mislyktes')
 ```

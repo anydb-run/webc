@@ -153,7 +153,7 @@ Primero valida la sintaxis de `.nt` de una sola capa y las variables de interpol
 - `--check`: ejecuta la validación estructural de `.nt` antes de traducir; puede omitirse con `--no-check`, predeterminado `true`
 - `--plain`: Fuerza la salida del progreso de traducción línea por línea. Por defecto, la barra de progreso se actualiza automáticamente en la terminal. Valor por defecto: `false`
 - `--quiet`：desactiva la salida de progreso de traducción en tiempo real, valor predeterminado `false`
-- `--retry`: número de rondas de reintento de retraducción automática cuando fallan algunos archivos; por defecto, `1`
+- `--retry`: Número de rondas de reintento automático de traducción complementaria cuando algunos archivos fallan, por defecto `3`
 
 ### `build`
 

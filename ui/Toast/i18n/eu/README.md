@@ -5,8 +5,6 @@ Pantailaren goiko eskuineko izkinan eskuz itxi edo berez desagertu daitezkeen me
 ## Erabilera-adibidea
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Aldaketak gorde egin dira', 3)
 toastErr('Sareko eskaerak huts egin du')
 ```

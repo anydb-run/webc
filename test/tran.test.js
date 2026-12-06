@@ -166,6 +166,12 @@ describe('webc tran powered by @i18n.site/sdk', () => {
       'FAIL [2/2 100%] ui/Btn/i18n/ja/_.nt: timeout\n',
       'WARN api fallback\n'
     ])
+
+    const pct_li = [],
+      onPct = progressRender(true, (s) => pct_li.push(s))
+    onPct({ kind: 'done', done: 1307, total: 1313, hit: 0, fail: 0, out: 'a' })
+    onPct({ kind: 'done', done: 1313, total: 1313, hit: 0, fail: 0, out: 'b' })
+    expect(pct_li).toEqual(['[1307/1313 99%] a\n', '[1313/1313 100%] b\n'])
   })
 
   test('tranCmd retries partial failures cleanly on pass 2', async () => {

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import read from '@1-/read'
 import { isDir } from '@webc.site/compile/fs.js'
@@ -19,19 +19,36 @@ export const DEFAULT_SITE = 'site',
     const abs_root = resolve(ui_root)
     if (!isDir(abs_root)) return []
     const name_li = readdirSync(abs_root, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+      .filter(
+        (d) =>
+          d.isDirectory() &&
+          !d.name.startsWith('.') &&
+          !d.name.startsWith('_') &&
+          existsSync(join(abs_root, d.name, '_.js'))
+      )
       .map((d) => d.name)
       .sort()
     return name_li.map((name) => {
       const dir = join(abs_root, name),
         demo_file = join(dir, 'demo', '_.js'),
         entry_file = join(dir, '_.js'),
-        has_demo = existsSync(demo_file)
+        has_demo = existsSync(demo_file),
+        has_styl = existsSync(join(dir, '_.styl')),
+        entry_src = readFileSync(entry_file, 'utf8'),
+        has_default = /\bexport\s+default\b/.test(entry_src),
+        kind = !has_styl
+          ? 'js'
+          : !entry_src.includes('@webc.site/web')
+            ? 'style'
+            : 'ui'
       return {
         name,
         dir,
-        demo_file: has_demo ? demo_file : entry_file,
+        demo_file: has_demo ? demo_file : '',
+        kind,
         has_demo,
+        has_styl,
+        has_default,
         has_i18n: isDir(join(dir, 'i18n'))
       }
     })
@@ -87,12 +104,18 @@ export const DEFAULT_SITE = 'site',
   ) => {
     const comp_li = siteCompScan(ui_root),
       lang_li = siteLangScan(ui_root, site_root, from_lang),
-      meta_li = comp_li.map(({ name, has_demo, has_i18n }) => ({
-        name,
-        has_demo,
-        has_i18n
-      })),
+      meta_li = comp_li.map(
+        ({ name, kind, has_demo, has_styl, has_default, has_i18n }) => ({
+          name,
+          kind,
+          has_demo,
+          has_styl,
+          has_default,
+          has_i18n
+        })
+      ),
       demo_entries = comp_li
+        .filter((c) => c.has_demo)
         .map(
           ({ name, demo_file }) =>
             '  ' +

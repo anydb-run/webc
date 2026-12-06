@@ -1,13 +1,10 @@
-# Tab Switching Component (with Optional Panels and Local Persistence)
+# Tab Switching Component (Supports Seamless Concave Corners and Persistence)
 
-Cross-platform tab bar component supporting pure navigation tab switching and tab views with content panels.
+A cross-platform tab bar component that supports pure navigation switching, functional dynamic tabs, and seamless concave-corner tab views with content panels.
 
 ## Usage Example
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

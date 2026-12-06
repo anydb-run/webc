@@ -60,12 +60,15 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
 
     expect(comp_li.map((c) => c.name)).toEqual([
       'Back',
+      'Bg',
       'Box',
+      'Btn',
       'Card',
       'Code',
       'Copy',
       'H1',
       'I18n',
+      'Lg',
       'Md',
       'Nav',
       'O',
@@ -74,13 +77,23 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       'Search',
       'Select',
       'Tab',
-      'Toast'
+      'Toast',
+      'key',
+      'outTap',
+      'route',
+      'rx',
+      'scrollHide',
+      'store'
     ])
-    expect(comp_li.every((c) => c.has_demo)).toBe(true)
+    expect(
+      comp_li.every((c) =>
+        c.kind === 'js' ? !c.has_demo && !c.has_styl : c.has_demo && c.has_styl
+      )
+    ).toBe(true)
 
     const zh_ls = await lsBuild(ui_root, 'zh', 'zh'),
       missing_ls = await lsBuild(ui_root, 'xx', 'zh')
-    expect(zh_ls.length).toBe(16)
+    expect(zh_ls.length).toBe(25)
     expect(zh_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
     expect(missing_ls).toEqual(zh_ls)
 
@@ -162,25 +175,31 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
   })
 
   test('siteBuild builds standalone static site with split chunks, SPA 404, ls, doc, and preview HTTP', async () => {
-    const rel_out = join('.cache', 'test-site-out')
+    const rel_out = join('.cache', 'test-site-out'),
+      rel_cache = join('.cache', 'test-site-cache')
     rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
+    rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     let res = null
     try {
       res = await siteCmd({
         cwd: ROOT_DIR,
         out: rel_out,
+        cache_dir: rel_cache,
         preview: true,
         port: 0
       })
 
       expect(res.comp_li).toEqual([
         'Back',
+        'Bg',
         'Box',
+        'Btn',
         'Card',
         'Code',
         'Copy',
         'H1',
         'I18n',
+        'Lg',
         'Md',
         'Nav',
         'O',
@@ -189,7 +208,13 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         'Search',
         'Select',
         'Tab',
-        'Toast'
+        'Toast',
+        'key',
+        'outTap',
+        'route',
+        'rx',
+        'scrollHide',
+        'store'
       ])
       expect(existsSync(join(res.out_dir, 'index.html'))).toBe(true)
       expect(existsSync(join(res.out_dir, '404.html'))).toBe(true)
@@ -228,6 +253,8 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         r_deep = await fetch(base_url + '/I18n'),
         r_ls = await fetch(base_url + '/ls/zh.json'),
         r_doc = await fetch(base_url + '/doc/I18n/en.md'),
+        r_js_doc = await fetch(base_url + '/doc/scrollHide/zh.md'),
+        r_rx_doc = await fetch(base_url + '/doc/rx/zh.md'),
         r_i18n = await fetch(base_url + '/i18n/' + manifest_json.lang_map.zh)
 
       expect(r_home.status).toBe(200)
@@ -235,15 +262,19 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       expect(r_deep.status).toBe(200)
       expect(await r_deep.text()).toContain('<script')
       expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(16)
+      expect((await r_ls.json()).length).toBe(25)
       expect(r_doc.status).toBe(200)
       expect(await r_doc.text()).toContain('I18n(')
+      expect(r_js_doc.status).toBe(200)
+      expect(await r_js_doc.text()).toContain('scrollHide')
+      expect(r_rx_doc.status).toBe(200)
+      expect(await r_rx_doc.text()).toContain('val(')
       expect(r_i18n.status).toBe(200)
       expect(await r_i18n.text()).toContain('export default')
     } finally {
       res?.server?.stop(true)
       rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
-      rmSync(join(ROOT_DIR, '.cache', 'webc-site'), {
+      rmSync(join(ROOT_DIR, rel_cache), {
         recursive: true,
         force: true
       })
@@ -251,9 +282,16 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
   })
 
   test('devCmd without component starts showcase dev server serving /ls, /doc, /_i18n, and SPA fallback', async () => {
+    const rel_cache = join('.cache', 'test-dev-cache')
+    rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     let srv = null
     try {
-      srv = await devCmd({ cwd: ROOT_DIR, port: 0, host: '127.0.0.1' })
+      srv = await devCmd({
+        cwd: ROOT_DIR,
+        cache_dir: rel_cache,
+        port: 0,
+        host: '127.0.0.1'
+      })
       const base_url = srv.web.urls[0].replace(/\/$/, ''),
         r_home = await fetch(base_url + '/', {
           headers: { Accept: 'text/html' }
@@ -273,12 +311,15 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       const ls_json = await r_ls.json()
       expect(ls_json.map(([n]) => n)).toEqual([
         'Back',
+        'Bg',
         'Box',
+        'Btn',
         'Card',
         'Code',
         'Copy',
         'H1',
         'I18n',
+        'Lg',
         'Md',
         'Nav',
         'O',
@@ -287,15 +328,21 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         'Search',
         'Select',
         'Tab',
-        'Toast'
+        'Toast',
+        'key',
+        'outTap',
+        'route',
+        'rx',
+        'scrollHide',
+        'store'
       ])
       expect(r_doc.status).toBe(200)
-      expect(await r_doc.text()).toContain('One-click copy button')
+      expect(await r_doc.text()).toContain('Copy(')
       expect(r_nt.status).toBe(200)
       expect(await r_nt.text()).toContain('WebC')
     } finally {
       await srv?.web?.server?.close()
-      rmSync(join(ROOT_DIR, '.cache', 'webc-site'), {
+      rmSync(join(ROOT_DIR, rel_cache), {
         recursive: true,
         force: true
       })
@@ -303,7 +350,7 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
   })
 
   test('routeInit passes go into synchronous initial onRoute without TDZ ReferenceError', async () => {
-    const { routeInit } = await import('../site/lib/route.js'),
+    const { routeInit } = await import('../ui/route/_.js'),
       prev_loc = globalThis.location,
       prev_hist = globalThis.history,
       prev_add = globalThis.addEventListener,
@@ -311,20 +358,28 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       win_map = new Map(),
       doc_map = new Map()
 
-    globalThis.location = { pathname: '/' }
+    globalThis.location = { pathname: '/', origin: 'http://127.0.0.1' }
     globalThis.history = {
       pushState: (_s, _t, url) => {
         globalThis.location.pathname = url
       }
     }
-    globalThis.addEventListener = (type, fn) => {
+    globalThis.addEventListener = (type, fn, opt) => {
       win_map.set(type, fn)
+      opt?.signal?.addEventListener?.('abort', () => win_map.delete(type), {
+        once: true
+      })
     }
     globalThis.removeEventListener = (type, fn) => {
       if (win_map.get(type) === fn) win_map.delete(type)
     }
     globalThis.document = {
-      addEventListener: (type, fn) => doc_map.set(type, fn),
+      addEventListener: (type, fn, opt) => {
+        doc_map.set(type, fn)
+        opt?.signal?.addEventListener?.('abort', () => doc_map.delete(type), {
+          once: true
+        })
+      },
       removeEventListener: (type, fn) => {
         if (doc_map.get(type) === fn) doc_map.delete(type)
       }

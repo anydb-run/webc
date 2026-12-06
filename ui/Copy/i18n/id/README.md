@@ -1,17 +1,15 @@
-# Komponen tombol salin sekali klik (dengan notifikasi status berhasil dan pengaturan ulang otomatis)
+# Komponen tombol salin ikon sekali klik (dengan tooltip gelembung dan reset otomatis)
 
-Kontrol penyalinan lintas platform, berjalan di bawah Web dan Lynx melalui satu set primitif fungsional yang sama.
+Kontrol salin ikon yang ringkas; saat di-hover atau diklik, statusnya ditampilkan melalui tooltip gelembung dan otomatis direset setelah dua detik.
 
 ## Contoh penggunaan
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Penjelasan parameter
 
 - `dom`: Node tujuan pemasangan
-- textGet: fungsi `() => string` yang membaca teks yang akan disalin saat diklik
-- Nilai kembalian: fungsi pembersih `unmount()`, menghancurkan langganan peristiwa dan bahasa
+- `textGet`: string yang akan disalin atau fungsi pembaca teks `() => string`
+- Nilai kembalian: fungsi pembersih `unmount()` yang menghancurkan event, timer, dan langganan bahasa

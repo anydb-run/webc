@@ -1,13 +1,10 @@
 # Modal pop-up (suporta sa mask, close button, at pagsara gamit ang Esc)
 
-Para sa centered na frosted glass modal overlay, sinusuportahan ang custom na nilalaman ng card at close callback.
+Isang nakasentro na frosted glass modal overlay na sumusuporta sa custom na nilalaman ng card, pag-click sa mask, at pagsara gamit ang shortcut key na `Esc`.
 
 ## Halimbawa ng paggamit
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Nilalaman ng pahiwatig')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：Target container para sa mounting, default na ginagamit ang `$root()`
 - Karagdagang class name na idinaragdag sa root node na `.Box` (hal. `Wide` para sa malapad na pop-up)
 - `onClose`：Callback para sa notification pagkatapos magsara ang popup
-- `closable`: Kung pinapayagan ang pagpapasara gamit ang mask, ang button sa kanang itaas, at ang `Esc`, default ay `true`
+- `closable`: Kung pinapayagan ang pagsara sa pamamagitan ng mask, close button, at `Esc`, default ay `true`

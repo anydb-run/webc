@@ -153,7 +153,7 @@ An toiseach, cleachd [@webc.site/compile](https://www.npmjs.com/package/@webc.si
 - `--check`: Dèan dearbhadh structair `.nt` mus tèid eadar-theangachadh; faodar a leum le `--no-check`, `true` mar àbhaist
 - `--plain`: Cuir air adhartas eadar-theangaileadh a' toirt a-mach air gach loidhne; gu àbhaist, nì an teirminal ùrachadh fèin-ghluaiseach air a' bhar adhartais, àbhaist `false`
 - `--quiet`: Dùin toirt a-mach adhartais eadar-theangaileadh ùine-fhìor, àbhaist `false`
-- `--retry`：Àireamh chuart ath-iarrt aonaidh fèin-ghnàthaichte nuair a dh'fhaillig cuid de fhaidhlichean, àbhaist `1`
+- `--retry`: Àireamh nan cuairtean ath-dheuchainn fèin-obrachail nuair a dh’fhàilligeas cuid de fhaidhlichean, `3` mar àbhaist
 
 ### `build`
 

@@ -1,13 +1,10 @@
 # Modaali-ponnahdusikkuna (tukee peitettä, sulkemispainiketta ja Esc-sulkemista)
 
-Keskennetty modaalikerros mattalasi-ilmeellä, joka tukee mukautettua korttisisältöä ja sulkemiskutsua.
+Keskitetty summa modaaliponnahdusikkuna, joka tukee mukautettua korttisisältöä, peitteen napsautusta ja `Esc`-pikanäppäimellä sulkemista.
 
 ## Käyttöesimerkki
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Vihjeen sisältö')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`: liitännän kohdekonteneri, oletuksena käytetään `$root()`
 - `cls`: perussolmukkeen `.Box`-luokkaan lisättävä lisäluokka (esim. `Wide` leveä ponnahdusikkuna)
 - `onClose`: ponnahdusikkunan sulkemisen jälkeen kutsuttava ilmoituskutsu
-- `closable`: sallitetaanko sulkeminen peitteellä, oikean yläkulman painikkeella ja `Esc`-näppäimellä; oletusarvo on `true`
+- `closable`: Määrittää, sallitaanko sulkeminen peitteen napsautuksella, sulkemispainikkeella tai `Esc`-pikanäppäimellä. Oletusarvo on `true`

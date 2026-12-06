@@ -1,13 +1,10 @@
-# Komponent for fanebyting (støttar valfrie panel og lokal perstering)
+# Komponent for fanebyting (støttar sømlause innskotne hjørne og varleg lagring)
 
-Plattformuavhengig fanelinjekomponent som støttar rein navigering med fanebyting og fanesjuar med innhaldspanel.
+Plattformuavhengig fanelinjekomponent som støttar rein navigasjonsbyting, funksjonelle dynamiske faner og sømlause fanevisingar med innskotne hjørne og innhaldspaneler.
 
 ## Brukseksempel
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

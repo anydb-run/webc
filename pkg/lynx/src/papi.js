@@ -2,8 +2,18 @@ import { EVT_BIND, EVT_MAP } from './const.js'
 import { PAGE, PAGE_ID, flushSchedule } from './page.js'
 
 const TXT_MAP = new WeakMap(),
+  CLS_MAP = new WeakMap(),
   EVT_REG_MAP = new WeakMap(),
-  TOKEN_MAP = new Map()
+  TOKEN_MAP = new Map(),
+  clsSetInit = (el, cls) => {
+    const set = new Set(
+      String(cls || '')
+        .split(/\s+/)
+        .filter(Boolean)
+    )
+    CLS_MAP.set(el, set)
+    return set
+  }
 
 let evt_seq = 0
 
@@ -14,6 +24,7 @@ const createEl = (tag, cls) => {
       tag === 'view' ||
       tag === 'div' ||
       tag === 'b' ||
+      tag === 'button' ||
       tag === 'span' ||
       tag === 'a'
     ) {
@@ -27,7 +38,10 @@ const createEl = (tag, cls) => {
     } else {
       el = globalThis.__CreateElement(tag, pid, {})
     }
-    if (cls) globalThis.__SetClasses(el, cls)
+    if (cls) {
+      clsSetInit(el, cls)
+      globalThis.__SetClasses(el, cls)
+    }
     return el
   },
   evtName = (evt) => EVT_MAP[evt] ?? evt
@@ -35,6 +49,7 @@ const createEl = (tag, cls) => {
 export const $new = createEl,
   $div = (cls) => createEl('view', cls),
   $b = (cls) => createEl('view', cls),
+  $btn = (cls) => createEl('view', cls),
   $span = (cls) => createEl('view', cls),
   $a = (cls) => createEl('view', cls),
   $img = (cls) => createEl('image', cls),
@@ -55,8 +70,24 @@ export const $new = createEl,
     flushSchedule()
   },
   $cls = (el, cls) => {
+    clsSetInit(el, cls)
     globalThis.__SetClasses(el, cls || '')
     flushSchedule()
+  },
+  $toggle = (el, cls, on) => {
+    if (!cls) return false
+    let set = CLS_MAP.get(el)
+    if (!set) {
+      set = new Set()
+      CLS_MAP.set(el, set)
+    }
+    const next = on === undefined ? !set.has(cls) : Boolean(on)
+    if (next === set.has(cls)) return next
+    if (next) set.add(cls)
+    else set.delete(cls)
+    globalThis.__SetClasses(el, [...set].join(' '))
+    flushSchedule()
+    return next
   },
   $attr = (el, key, val) => {
     globalThis.__SetAttribute(el, key, val)
@@ -75,6 +106,7 @@ export const $new = createEl,
     flushSchedule()
   },
   $rm = (parent, child) => {
+    if (!child) return
     globalThis.__RemoveElement(parent, child)
     flushSchedule()
   },

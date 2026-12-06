@@ -5,8 +5,6 @@ Li goşa jorîn a rast a ekranê, barên erdiza peyamê li ser hev tên nîşand
 ## Mînaka bikaranînê
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Guertîn hat tohanîn', 3)
 toastErr('Daxwaza torê bi ser neket')
 ```

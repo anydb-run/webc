@@ -45,15 +45,17 @@ const DEFAULT_SITE_OUT = 'dist/site',
     if (!existsSync(pkg_path)) return '0.1.0'
     return JSON.parse(await read(pkg_path)).version || '0.1.0'
   },
-  sitePrep = async (base_dir, ui_dir, site_dir, from_lang) => {
+  sitePrep = async (base_dir, ui_dir, site_dir, from_lang, cache_dir = '') => {
     const ui_root = resolve(base_dir, ui_dir),
       site_root = resolve(base_dir, site_dir),
       site_entry = join(site_root, '_.js')
     if (!existsSync(site_entry)) throw [ERR_COMP_NOT_FOUND, site_entry]
 
-    const cache_dir = resolve(base_dir, '.cache', 'webc-site'),
-      catalog_file = join(cache_dir, 'catalog.js'),
-      html_file = join(cache_dir, 'index.html'),
+    const abs_cache = cache_dir
+        ? resolve(base_dir, cache_dir)
+        : resolve(base_dir, '.cache', 'webc-site'),
+      catalog_file = join(abs_cache, 'catalog.js'),
+      html_file = join(abs_cache, 'index.html'),
       lang_li = siteLangScan(ui_root, site_root, from_lang),
       pkg_ver = await pkgVerRead(base_dir)
 
@@ -66,7 +68,7 @@ const DEFAULT_SITE_OUT = 'dist/site',
       ui_root,
       site_root,
       site_entry,
-      cache_dir,
+      cache_dir: abs_cache,
       catalog_file,
       html_file,
       lang_li,
@@ -107,12 +109,13 @@ export const siteDev = async ({
   ui_dir = DEFAULT_UI_DIR,
   site_dir = DEFAULT_SITE,
   from_lang = DEFAULT_FROM,
+  cache_dir: cache_opt = '',
   port = 3000,
   host = '127.0.0.1'
 } = {}) => {
   const base_dir = resolve(cwd),
     { site_entry, cache_dir, catalog_file, html_file, lang_li } =
-      await sitePrep(base_dir, ui_dir, site_dir, from_lang),
+      await sitePrep(base_dir, ui_dir, site_dir, from_lang, cache_opt),
     entry_wrap = join(cache_dir, 'entry-dev.js'),
     entry_code =
       "import { i18nDevDrop, langConf } from '@webc.site/i18n'\n" +
@@ -160,6 +163,7 @@ export default async ({
   site_dir = DEFAULT_SITE,
   from_lang = DEFAULT_FROM,
   out = DEFAULT_SITE_OUT,
+  cache_dir: cache_opt = '',
   suffix = DEFAULT_SUFFIX,
   s3 = false,
   tran = false,
@@ -180,7 +184,7 @@ export default async ({
       html_file,
       lang_li,
       pkg_ver
-    } = await sitePrep(base_dir, ui_dir, site_dir, from_lang),
+    } = await sitePrep(base_dir, ui_dir, site_dir, from_lang, cache_opt),
     i18n_res = await compileNt({
       dir_li: [ui_dir, site_dir],
       cwd: base_dir,

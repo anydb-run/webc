@@ -5,8 +5,6 @@ Zobrazuje stohovatelné oznamovací lišty v pravém horním rohu obrazovky, kte
 ## Příklad použití
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Změny uloženy', 3)
 toastErr('Síťový požadavek selhal')
 ```

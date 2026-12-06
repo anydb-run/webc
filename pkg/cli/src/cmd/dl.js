@@ -38,7 +38,6 @@ const STYL_IMPORT_RE = /^\s*import\s+['"]\.\/_\.styl['"]\s*;?\r?\n?/m,
       rtResolve('@webc.site/web/scroll.js')
     ],
     '@webc.site/web/css.js': ['css.js', rtResolve('@webc.site/web/css.js')],
-    '@webc.site/rx': ['rx.js', rtResolve('@webc.site/rx')],
     '@webc.site/i18n': ['i18n.js', rtResolve('@webc.site/i18n')]
   },
   RT_SRC_BY_FILE = Object.fromEntries(Object.values(RUNTIME_MAP)),

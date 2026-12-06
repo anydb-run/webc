@@ -18,6 +18,7 @@ import { i18nReset, langConf, langSet } from '../pkg/i18n/src/state.js'
 import { pageInit, renderFlagSet } from '../pkg/lynx/src/page.js'
 import { $scroll } from '../pkg/lynx/src/papi.js'
 import { scrollBind as lynxScrollBind } from '../pkg/lynx/src/scroll.js'
+import { $btn, $div, $rm, $toggle } from '../pkg/web/src/dom.js'
 
 const ROOT_DIR = resolve(import.meta.dirname, '..'),
   PKG_WEB = join(ROOT_DIR, 'pkg', 'web', 'src', 'dom.js'),
@@ -38,6 +39,14 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
             const set = new Set(words())
             for (const c of cls_li) set.delete(c)
             el.className = [...set].join(' ')
+          },
+          toggle: (cls, force) => {
+            const set = new Set(words()),
+              on = force === undefined ? !set.has(cls) : Boolean(force)
+            if (on) set.add(cls)
+            else set.delete(cls)
+            el.className = [...set].join(' ')
+            return on
           },
           contains: (cls) => words().includes(cls)
         }
@@ -83,12 +92,22 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
                 child.parentNode = null
               }
             },
+            remove: () => el.parentNode?.removeChild(el),
+            replaceChildren: (...child_li) => {
+              for (const child of [...el.children]) el.removeChild(child)
+              el.append(...child_li)
+            },
             setAttribute: (k, v) => el.attrs.set(k, v),
             removeAttribute: (k) => el.attrs.delete(k),
             getAttribute: (k) => el.attrs.get(k),
-            addEventListener: (evt, fn) => {
+            addEventListener: (evt, fn, opt) => {
               if (!listeners.has(evt)) listeners.set(evt, new Set())
               listeners.get(evt).add(fn)
+              opt?.signal?.addEventListener?.(
+                'abort',
+                () => listeners.get(evt)?.delete(fn),
+                { once: true }
+              )
             },
             removeEventListener: (evt, fn) => listeners.get(evt)?.delete(fn),
             emit: (evt, payload = {}) => {
@@ -147,7 +166,10 @@ let tmp_dir = '',
   Code,
   Md,
   Nav,
-  Search
+  Search,
+  scrollHide,
+  rxMod,
+  routeMod
 
 beforeAll(async () => {
   tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-ui-test-'))
@@ -163,6 +185,9 @@ beforeAll(async () => {
   lang_li = prod.asset_li.map((a) => a.lang).sort()
 
   for (const name of [
+    'Lg',
+    'Bg',
+    'Btn',
     'Box',
     'Scroll',
     'I18n',
@@ -178,7 +203,13 @@ beforeAll(async () => {
     'Code',
     'Md',
     'Nav',
-    'Search'
+    'Search',
+    'key',
+    'outTap',
+    'route',
+    'rx',
+    'scrollHide',
+    'store'
   ]) {
     const rel = join('ui', name, '_.js'),
       meta = prod.manifest['ui/' + name]
@@ -208,6 +239,9 @@ beforeAll(async () => {
   Md = (await import(join(tmp_dir, 'Md', '_.js'))).default
   Nav = (await import(join(tmp_dir, 'Nav', '_.js'))).default
   Search = (await import(join(tmp_dir, 'Search', '_.js'))).default
+  scrollHide = (await import(join(tmp_dir, 'scrollHide', '_.js'))).default
+  rxMod = await import(join(tmp_dir, 'rx', '_.js'))
+  routeMod = await import(join(tmp_dir, 'route', '_.js'))
 })
 
 afterAll(() => {
@@ -544,9 +578,11 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(x_li[0].getAttribute('title')).toBe('Close')
 
     x_li[0].emit('click')
+    expect(item_li[0].classList.contains('Out')).toBe(true)
+    await sleep(280)
     expect(findByClass(dom.body, 'Toast').length).toBe(1)
 
-    // Auto-dismiss timeout cleans remaining toast + stack
+    // Auto-dismiss timeout applies exit animation then cleans remaining toast + stack
     let timed_clean = 0
     toast(
       () => () => {
@@ -556,7 +592,15 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     )
     c2()
     await sleep(30)
+    for (const rem of findByClass(dom.body, 'Toast')) {
+      expect(rem.classList.contains('Out')).toBe(true)
+    }
+    await sleep(260)
     expect(timed_clean).toBe(1)
+    expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
+
+    const c3 = toast('Immediate', 0)
+    c3(true)
     expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
     c1()
   })
@@ -675,14 +719,30 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     card_li[0].emit('click', { preventDefault: () => {} })
     expect(picked_li).toEqual(['Copy'])
 
-    const sel_changes = [],
-      [setSel, getSel, un_sel] = Select(host, ['bun', 'npx'], 'bun', (v) =>
-        sel_changes.push(v)
-      )
-    expect(getSel()).toBe('bun')
-    setSel('npx', true)
-    expect(getSel()).toBe('npx')
-    expect(sel_changes).toEqual(['npx'])
+    const sel_changes = []
+    const {
+      setVal,
+      getVal,
+      setOpts,
+      unmount: un_sel
+    } = Select(host, ['bun', 'npx', 'deno'], 'bun', (v) => sel_changes.push(v))
+    expect(getVal()).toBe('bun')
+    const sel_el = findByClass(host, 'Select')[0],
+      sel_trig = findByClass(sel_el, 'Val')[0],
+      sel_opt_li = findByClass(sel_el, 'Opt')
+    sel_trig.emit('click', { stopPropagation: () => {} })
+    expect(sel_el.classList.contains('Open')).toBe(true)
+    sel_opt_li[1].emit('click', { stopPropagation: () => {} })
+    expect(sel_el.classList.contains('Open')).toBe(false)
+    expect(getVal()).toBe('npx')
+    setVal('deno', true)
+    expect(getVal()).toBe('deno')
+    expect(sel_changes).toEqual(['npx', 'deno'])
+    setOpts([
+      ['bun', 'Bun CLI'],
+      ['deno', 'Deno CLI']
+    ])
+    expect(sel_trig.children[0].textContent).toBe('Deno CLI')
 
     const [setCode, un_code] = Code(host, 'echo 1', 'sh', true)
     expect(findByClass(host, 'Code')[0].classList.contains('Inline')).toBe(true)
@@ -716,9 +776,44 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     un_back()
     un_pop()
     expect(host.children.length).toBe(0)
+
+    // Verify ui/scrollHide anti-jitter delta, offset threshold, and cleanup
+    const sh_states = [],
+      sh_view = dom.makeNode('div')
+    sh_view.scrollTop = 0
+    const un_sh = scrollHide(sh_view, (hide) => sh_states.push(hide), 48, 6)
+    sh_view.scrollTop = 50
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([true])
+    sh_view.scrollTop = 47
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([true, false])
+    sh_view.scrollTop = 70
+    sh_view.emit('scroll')
+    sh_view.scrollTop = 67
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([true, false, true])
+    sh_view.scrollTop = 60
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([true, false, true, false])
+    un_sh()
+    sh_view.scrollTop = 120
+    sh_view.emit('scroll')
+    expect(sh_states).toEqual([true, false, true, false])
+
+    // Verify ui/rx reactive container and ui/route path normalization
+    const count = rxMod.val(1),
+      doubled = rxMod.calc([count], (n) => n * 2),
+      seen_rx = [],
+      un_rx = rxMod.bind(doubled, (v) => seen_rx.push(v))
+    count[1](3)
+    un_rx()
+    doubled[1]()
+    expect(seen_rx).toEqual([2, 6])
+    expect(routeMod.pathNorm('/Copy/')).toBe('Copy')
   })
 
-  test('ui/Search opens modal, filters items, navigates with keyboard, and picks result', async () => {
+  test('ui/Search opens modal, filters items, refreshes live on langSet and setList, and picks result', async () => {
     const dom = makeDomShim()
     globalThis.document = dom
 
@@ -731,13 +826,20 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     const host = dom.makeNode('div'),
       picked_li = [],
-      un_search = Search(
+      [setList, un_search] = Search(
         host,
-        () => [
-          ['Box', 'Modal popup', '/Box'],
-          ['Copy', 'Copy icon button', '/Copy'],
-          ['Tab', 'Seamless tab switcher', '/Tab']
-        ],
+        (lang) =>
+          lang === 'en'
+            ? [
+                ['Box', 'Modal popup', '/Box'],
+                ['Copy', 'Copy icon button', '/Copy'],
+                ['Tab', 'Seamless tab switcher', '/Tab']
+              ]
+            : [
+                ['Box', '模态弹出框', '/Box'],
+                ['Copy', '一键复制按钮', '/Copy'],
+                ['Tab', '页签切换组件', '/Tab']
+              ],
         dom.body,
         (item) => picked_li.push(item[0])
       )
@@ -753,6 +855,27 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       list = findByClass(box, 'CardLi')[0],
       ipt = findByClass(box, 'SearchIpt')[0]
     expect(findByClass(list, 'Card').length).toBe(3)
+    expect(findByClass(list, 'Card')[1].children[1].textContent).toBe(
+      '一键复制按钮'
+    )
+
+    // Switching language while modal is open reloads list reactively
+    langSet('en')
+    await tick()
+    expect(findByClass(list, 'Card')[1].children[1].textContent).toBe(
+      'Copy icon button'
+    )
+
+    // Pushing new source via setList updates open modal immediately
+    setList([
+      ['Box', 'Pushed Modal', '/Box'],
+      ['Copy', 'Pushed Copy', '/Copy']
+    ])
+    await tick()
+    expect(findByClass(list, 'Card').length).toBe(2)
+    expect(findByClass(list, 'Card')[1].children[1].textContent).toBe(
+      'Pushed Copy'
+    )
 
     ipt.value = 'copy'
     ipt.emit('input')
@@ -764,5 +887,36 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     un_search()
     expect(host.children.length).toBe(0)
+
+    // Verify modern primitives: $btn, $toggle class preservation + boolean return, idempotent $rm, and safe store
+    const btn_el = $btn('Btn Main')
+    expect(btn_el.tagName).toBe('BUTTON')
+    expect(btn_el.type).toBe('button')
+    const tog_el = $div('Nav Custom')
+    expect($toggle(tog_el, 'Hide', true)).toBe(true)
+    expect(tog_el.className).toBe('Nav Custom Hide')
+    expect($toggle(tog_el, 'Hide', false)).toBe(false)
+    expect(tog_el.className).toBe('Nav Custom')
+    expect($toggle(tog_el, 'Active')).toBe(true)
+    expect($toggle(tog_el, 'Active')).toBe(false)
+    $rm(host, tog_el)
+    $rm(host, tog_el)
+
+    const storeMod = await import(join(tmp_dir, 'store', '_.js')),
+      prev_ls_desc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get: () => {
+        throw new Error('SecurityError')
+      }
+    })
+    try {
+      expect(storeMod.storeRead('blocked_key')).toBe('')
+      expect(() => storeMod.storeWrite('blocked_key', 'val')).not.toThrow()
+    } finally {
+      if (prev_ls_desc)
+        Object.defineProperty(globalThis, 'localStorage', prev_ls_desc)
+      else delete globalThis.localStorage
+    }
   })
 })

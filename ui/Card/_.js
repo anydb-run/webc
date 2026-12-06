@@ -1,5 +1,15 @@
 import './_.styl'
-import { $a, $add, $attr, $b, $cls, $div, $on, $rm, $txt } from '@webc.site/web'
+import {
+  $a,
+  $add,
+  $attr,
+  $b,
+  $div,
+  $on,
+  $rm,
+  $toggle,
+  $txt
+} from '@webc.site/web'
 
 const C_LIST = 'CardLi',
   C_CARD = 'Card',
@@ -49,7 +59,7 @@ export default (dom, item_li = [], onPick) => {
     setActive = (idx = -1) => {
       active_idx = idx
       card_el_li.forEach((el, i) => {
-        $cls(el, i === active_idx ? C_CARD + ' ' + C_ACTIVE : C_CARD)
+        $toggle(el, C_ACTIVE, i === active_idx)
       })
     },
     setList = (next_li = []) => {

@@ -1,21 +1,22 @@
 import './_.styl'
+import '../Btn/_.js'
 import {
   $add,
   $attr,
-  $b,
-  $cls,
+  $btn,
   $div,
   $new,
   $on,
-  $rm,
   $span,
+  $toggle,
   $txt
 } from '@webc.site/web'
-import { $i18n } from '@webc.site/i18n'
+import { $i18n, onLang } from '@webc.site/i18n'
 import Box from '../Box/_.js'
 import Card from '../Card/_.js'
 import Pop from '../Pop/_.js'
 import Scroll from '../Scroll/_.js'
+import { isEditable } from '../key/_.js'
 
 const C_ROOT = 'Search',
   C_BOX = 'Wide SearchBox',
@@ -26,17 +27,8 @@ const C_ROOT = 'Search',
   C_HIDE = 'Hide',
   C_LIST = 'SearchList',
   C_EMPTY = 'SearchEmpty',
-  C_TRIG = 'SearchBtn',
+  C_TRIG = 'SearchBtn BtnC',
   C_TRIG_ICO = 'Ico',
-  isEditable = (el) => {
-    const tag = el?.tagName
-    return (
-      tag === 'INPUT' ||
-      tag === 'TEXTAREA' ||
-      tag === 'SELECT' ||
-      Boolean(el?.isContentEditable)
-    )
-  },
   filterItems = (item_li, query) => {
     const tok_li = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (tok_li.length === 0) return item_li
@@ -46,22 +38,20 @@ const C_ROOT = 'Search',
     })
   }
 
-// Open command-palette search modal using Box + Scroll + Card
-export const searchOpen = (pop_dom, listGet, onPick, onClose) =>
+// Open command-palette search modal reactive to language switches and dynamic list updates
+export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
   Box(
     (card, boxClose) => {
       const root = $div(C_ROOT),
         head = $div(C_HEAD),
         ico = $span(C_ICO),
         ipt = $new('input', C_IPT),
-        clr = $b(C_CLR + ' ' + C_HIDE),
+        clr = $btn(C_CLR + ' ' + C_HIDE),
         clr_ico = $span(C_TRIG_ICO),
         empty_el = $div(C_EMPTY)
 
       $attr(ipt, 'type', 'search')
       $attr(ipt, 'autocomplete', 'off')
-      $attr(clr, 'role', 'button')
-      $attr(clr, 'tabindex', '0')
       $add(clr, clr_ico)
       $add(head, ico, ipt, clr)
       $add(root, head)
@@ -76,6 +66,9 @@ export const searchOpen = (pop_dom, listGet, onPick, onClose) =>
       $add(inner, empty_el)
 
       let active = true,
+        cur_source = source,
+        cur_lang = '',
+        seq = 0,
         all_li = [],
         shown_li = [],
         active_idx = -1,
@@ -86,23 +79,32 @@ export const searchOpen = (pop_dom, listGet, onPick, onClose) =>
           active_idx = shown_li.length > 0 ? 0 : -1
           setList(shown_li)
           if (active_idx >= 0) setActive(active_idx)
-          $cls(clr, query ? C_CLR : C_CLR + ' ' + C_HIDE)
-          $cls(empty_el, shown_li.length > 0 ? C_EMPTY + ' ' + C_HIDE : C_EMPTY)
+          $toggle(clr, C_HIDE, !query)
+          $toggle(empty_el, C_HIDE, shown_li.length > 0)
           sync()
         },
-        load = async () => {
-          const raw =
-            typeof listGet === 'function' ? await listGet() : listGet || []
-          if (!active) return
+        load = async (lang = cur_lang) => {
+          cur_lang = lang
+          const my_seq = ++seq,
+            raw =
+              typeof cur_source === 'function'
+                ? await cur_source(lang)
+                : cur_source || []
+          if (!active || my_seq !== seq) return
           all_li = Array.isArray(raw) ? raw : []
           render()
         },
+        un_push = onPushSub?.((next_source) => {
+          cur_source = next_source
+          load(cur_lang)
+        }),
+        un_lang = onLang((lang) => load(lang)),
         un_i18n = $i18n((placeholder, empty) => {
           $attr(ipt, 'placeholder', placeholder)
           $txt(empty_el, empty)
         }),
-        un_input = $on(ipt, 'input', () => {
-          query = ipt.value || ''
+        un_input = $on(ipt, 'input', (e) => {
+          query = e?.detail?.value ?? ipt.value ?? ''
           render()
         }),
         un_clr = $on(clr, 'tap', () => {
@@ -134,11 +136,12 @@ export const searchOpen = (pop_dom, listGet, onPick, onClose) =>
           }
         })
 
-      load()
       queueMicrotask(() => ipt.focus?.())
 
       return () => {
         active = false
+        un_push?.()
+        un_lang()
         un_i18n()
         un_input()
         un_clr()
@@ -152,27 +155,44 @@ export const searchOpen = (pop_dom, listGet, onPick, onClose) =>
     onClose
   )
 
-// Mount circular frosted-glass Search button with Pop tooltip and global / or Cmd+K shortcut
-export default (dom, listGet, pop_dom, onPick) => {
+// Mount circular Search button with Pop tooltip, / or Cmd+K shortcut, and return [setList, unmount]
+export default (dom, source, pop_dom, onPick) => {
   const doc = globalThis.document
-  let active_close = null,
+  let cur_source = source,
+    active_close = null,
+    push_fn = null,
     mounted = true,
     btn = null,
     tip_el = null
 
   const openPop = () => {
       if (active_close) return
-      active_close = searchOpen(pop_dom, listGet, onPick, () => {
-        active_close = null
-      })
+      active_close = searchOpen(
+        pop_dom,
+        (lang) =>
+          typeof cur_source === 'function' ? cur_source(lang) : cur_source,
+        onPick,
+        () => {
+          active_close = null
+          push_fn = null
+        },
+        (fn) => {
+          push_fn = fn
+          return () => {
+            if (push_fn === fn) push_fn = null
+          }
+        }
+      )
+    },
+    setList = (next_source) => {
+      cur_source = next_source
+      push_fn?.(next_source)
     },
     [, un_pop] = Pop(
       dom,
       (trig) => {
-        btn = $b(C_TRIG)
+        btn = $btn(C_TRIG)
         const ico = $span(C_TRIG_ICO)
-        $attr(btn, 'role', 'button')
-        $attr(btn, 'tabindex', '0')
         $add(btn, ico)
         $add(trig, btn)
       },
@@ -189,12 +209,7 @@ export default (dom, listGet, pop_dom, onPick) => {
       if (tip_el) $txt(tip_el, search + '  /')
     }),
     un_tap = $on(btn, 'tap', openPop),
-    un_key = $on(btn, 'keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault?.()
-        openPop()
-      }
-    }),
+    ac = new AbortController(),
     onGlobalKey = (e) => {
       if (active_close) return
       const key = e.key || '',
@@ -206,16 +221,17 @@ export default (dom, listGet, pop_dom, onPick) => {
       }
     }
 
-  doc?.addEventListener?.('keydown', onGlobalKey)
+  doc?.addEventListener?.('keydown', onGlobalKey, { signal: ac.signal })
 
-  return () => {
+  const unmount = () => {
     if (!mounted) return
     mounted = false
     active_close?.()
-    doc?.removeEventListener?.('keydown', onGlobalKey)
+    ac.abort()
     un_i18n()
     un_tap()
-    un_key()
     un_pop()
   }
+
+  return [setList, unmount]
 }

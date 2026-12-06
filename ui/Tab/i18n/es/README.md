@@ -1,13 +1,10 @@
-# Componente para cambiar entre pestañas (compatible con paneles opcionales y persistencia local)
+# Componente de cambio de pestañas (con esquinas cóncavas sin costuras y persistencia)
 
-Componente de barra de pestañas multiplataforma, compatible tanto con el cambio entre pestañas de navegación puras como con la vista de pestañas que incluye paneles con contenido.
+Componente de barra de pestañas multiplataforma que admite el cambio de navegación puro, pestañas dinámicas funcionales y vistas de pestañas con esquinas cóncavas sin costuras y paneles de contenido.
 
 ## Ejemplo de uso
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

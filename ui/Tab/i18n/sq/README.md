@@ -1,13 +1,10 @@
-# Komponenti i kalimit mes tabove (mbështet panele opsionale dhe ruajtje vendore)
+# Komponenti i kalimit të skedave (mbështet kënde konkevse të lëmuara dhe ruajtje)
 
-Komponent tabeleje ndërplatforme, që mbështet si kalimin mes tabeleve vetëm për navigim, ashtu edhe pamjen me tabele që përmbajnë panele me përmbajtje.
+Komponent i shiritit të skedave për platforma të ndryshme, që mbështet kalimin e thjeshtë të navigimit, skeda dinamike funksionale dhe pamje me skeda me kënde konkevse të lëmuara, të shoqëruara me panele përmbajtjeje.
 
 ## Shembull përdorimi
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

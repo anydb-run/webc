@@ -1,13 +1,10 @@
 # Modal açılır pencere (arka plan maskesi, kapatma düğmesi ve Esc ile kapatma desteği)
 
-Ortalamak için kullanılan, kart içeriğini özelleştirmeyi ve kapatma geri çağırma işlevini destekleyen buzlu cam modal katmanı.
+Ortalanmış buzlu cam modal katmanı; özel kart içeriğini, perde tıklamasını ve `Esc` kısayol tuşuyla kapatmayı destekler.
 
 ## Kullanım örneği
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Uyarı içeriği')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`: Bağlanacak hedef kapsayıcı, varsayılan olarak `$root()` kullanılır
 - Kök düğüm `.Box`'a eklenen ek sınıf adı (örneğin `Wide` geniş açılır pencere)
 - `onClose`: Açılır pencere kapatıldıktan sonraki bildirim geri çağırma işlevi
-- `closable`：Maskenin, sağ üst köşedeki düğmenin ve `Esc` tuşuyla kapatılmasına izin verilip verilmeyeceğini belirtir, varsayılan `true`
+- `closable`: Perde, kapatma düğmesi ve `Esc` ile kapatmanın izin verilip verilmeyeceğini belirtir; varsayılan `true`

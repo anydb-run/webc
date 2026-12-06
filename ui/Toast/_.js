@@ -1,12 +1,24 @@
 import './_.styl'
-import { $add, $attr, $div, $on, $rm, $root, $span, $txt } from '@webc.site/web'
+import {
+  $add,
+  $attr,
+  $div,
+  $on,
+  $rm,
+  $root,
+  $span,
+  $toggle,
+  $txt
+} from '@webc.site/web'
 import { $i18n } from '@webc.site/i18n'
 
 const C_STACK = 'ToastStack',
   C_TOAST = 'Toast',
   C_ERR = 'Err',
+  C_OUT = 'Out',
   C_BODY = 'Body',
   C_X = 'X',
+  OUT_MS = 240,
   STACK_MAP = new WeakMap(),
   stackGet = (parent) => {
     let rec = STACK_MAP.get(parent)
@@ -31,18 +43,21 @@ export const toast = (msg_or_render, timeout_s = 5, dom, cls = '') => {
     $add(item, body, x_btn)
     $add(stack.el, item)
 
-    let closed = false,
+    let closing = false,
+      removed = false,
       timer = null,
+      out_timer = null,
       child_un = null
 
     const un_i18n = $i18n((close) => {
         $attr(x_btn, 'title', close)
         $attr(x_btn, 'aria-label', close)
       }),
-      toastClose = () => {
-        if (closed) return
-        closed = true
-        if (timer) clearTimeout(timer)
+      // Remove node and clean up empty stack after exit animation
+      finish = () => {
+        if (removed) return
+        removed = true
+        if (out_timer) clearTimeout(out_timer)
         if (typeof child_un === 'function') child_un()
         un_i18n()
         un_tap()
@@ -53,7 +68,24 @@ export const toast = (msg_or_render, timeout_s = 5, dom, cls = '') => {
           $rm(parent, stack.el)
         }
       },
-      un_tap = $on(x_btn, 'tap', toastClose)
+      // Play slide-out transition before removal, or remove immediately when now is true
+      toastClose = (now = false) => {
+        if (removed) return
+        if (timer) {
+          clearTimeout(timer)
+          timer = null
+        }
+        if (now === true) {
+          finish()
+          return
+        }
+        if (closing) return
+        closing = true
+        un_tap()
+        $toggle(item, C_OUT, true)
+        out_timer = setTimeout(finish, OUT_MS)
+      },
+      un_tap = $on(x_btn, 'tap', () => toastClose())
 
     if (typeof msg_or_render === 'function') {
       child_un = msg_or_render(body, () => toastClose())
@@ -62,7 +94,7 @@ export const toast = (msg_or_render, timeout_s = 5, dom, cls = '') => {
     }
 
     if (timeout_s > 0) {
-      timer = setTimeout(toastClose, timeout_s * 1000)
+      timer = setTimeout(() => toastClose(), timeout_s * 1000)
     }
 
     return toastClose

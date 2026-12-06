@@ -1,9 +1,12 @@
-import { join } from 'node:path'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { LynxWindow, app, clipboard } from '@lynx-js/lynxtron'
 
 const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
   BUNDLE_FILE = join(import.meta.dirname, 'main.lynx.bundle'),
+  SHOT_PATH = process.env.WEBC_SHOT || '',
+  SHOT_MS = Math.max(0, Number(process.env.WEBC_SHOT_MS) || 1200),
   RELOAD_PATH = '/_webc_reload',
   RETRY_MS = 1000,
   // Watch dev server SSE reload channel and refresh LynxWindow on rebuild
@@ -42,9 +45,26 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
     win.on('closed', () => ctrl.abort())
     if (BUNDLE_URL) {
       win.loadURL(BUNDLE_URL)
-      reloadWatch(win, BUNDLE_URL, ctrl.signal)
+      if (!SHOT_PATH) reloadWatch(win, BUNDLE_URL, ctrl.signal)
     } else {
       win.loadFile(BUNDLE_FILE)
+    }
+    if (SHOT_PATH) {
+      shotCapture(win)
+    }
+  },
+  // Capture rendered frame to WEBC_SHOT and exit cleanly for desktop visual checks
+  shotCapture = async (win) => {
+    try {
+      await sleep(SHOT_MS)
+      const img =
+        (await win.capturePage?.()) ?? (await win.webContents?.capturePage?.())
+      if (img?.toPNG) {
+        mkdirSync(dirname(SHOT_PATH), { recursive: true })
+        writeFileSync(SHOT_PATH, img.toPNG())
+      }
+    } finally {
+      app.quit()
     }
   }
 

@@ -5,9 +5,6 @@ Skryje natívne posuvníky a vykreslí plávajúce ťahacie jazdce na oboch osia
 ## Príklad použitia
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

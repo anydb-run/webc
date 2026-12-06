@@ -5,8 +5,6 @@ Visar staplade meddelanderader i skärmens övre högra hörn som kan stängas m
 ## Användningsexempel
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Ändringar sparade', 3)
 toastErr('Nätverksanrop misslyckades')
 ```

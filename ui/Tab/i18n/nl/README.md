@@ -1,13 +1,10 @@
-# Component voor het wisselen van tabbladen (ondersteunt optionele panelen en lokale persistentie)
+# Component voor het wisselen van tabbladen (ondersteunt naadloze ingedeukte hoeken en persistentie)
 
-Cross-platform tabbladcomponent die zowel pure navigatietabbladen als tabbladweergaven met inhoudspanelen ondersteunt.
+Cross-platform component voor de tabbalk, ondersteunt zuiver navigatiewisselen, dynamische tabbladen op functiebasis en een tabweergave met naadloze ingedeukte hoeken en inhoudspanelen.
 
 ## Gebruiksvoorbeeld
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

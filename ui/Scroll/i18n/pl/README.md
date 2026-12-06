@@ -5,9 +5,6 @@ Ukryj natywne paski przewijania i narysuj unoszące się suwaki do przeciągania
 ## Przykład użycia
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

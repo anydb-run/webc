@@ -5,8 +5,6 @@ Mostra barres flotants de missatge apilades a la cantonada superior dreta de la 
 ## Exemple d'ús
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Canvis desats', 3)
 toastErr('La sol·licitud de xarxa ha fallat')
 ```

@@ -1,17 +1,15 @@
-# Komponen butang salin sekali klik (dengan pemberitahuan status berjaya dan set semula automatik)
+# Komponen butang salin ikon sekali klik (dengan petunjuk gelembung dan set semula automatik)
 
-Kawalan salinan rentas platform, berjalan di bawah Web dan Lynx melalui set primitif fungsian yang sama.
+Kawalan salin ikon yang padat, yang memaparkan petunjuk status melalui gelembung terapung selepas dihalakan atau diklik, dan set semula secara automatik selepas dua saat.
 
 ## Gunakan sebagai contoh
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Penerangan parameter
 
 - `dom`：Nod sasaran untuk dipasang
-- `textGet`: fungsi `() => string` yang membaca teks yang akan disalin apabila diklik
-- Nilai pulangan: fungsi pembersihan `unmount()`, musnahkan langganan peristiwa dan bahasa
+- `textGet`: rentetan yang akan disalin atau fungsi untuk membaca teks `() => string`
+- Nilai pulangan: fungsi pembersihan `unmount()`, yang memusnahkan peristiwa, pemasa dan langganan bahasa

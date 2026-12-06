@@ -1,4 +1,5 @@
 import './_.styl'
+import '../Btn/_.js'
 import { CODE } from '@i18n.site/lang/CODE.js'
 import NAME from '@i18n.site/lang/NAME.js'
 import byCode from '@i18n.site/lang/byCode.js'
@@ -6,12 +7,12 @@ import nameOf from '@i18n.site/lang/nameOf.js'
 import {
   $add,
   $attr,
-  $b,
-  $cls,
+  $btn,
   $div,
   $on,
   $rm,
   $span,
+  $toggle,
   $txt
 } from '@webc.site/web'
 import { $i18n, LANG_LI, langSet, onLang } from '@webc.site/i18n'
@@ -24,7 +25,7 @@ const C_ROOT = 'I18n',
   C_GRID = 'Grid',
   C_BTN = 'LangBtn',
   C_MAIN = 'Main',
-  C_TRIGGER = 'I18nBtn',
+  C_TRIGGER = 'I18nBtn BtnC',
   C_ICO = 'Ico',
   langPairLi = (code_li) => {
     const src_li =
@@ -55,7 +56,7 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
       $add(inner, grid)
 
       pair_li.forEach(([label, code]) => {
-        const btn = $b(C_BTN)
+        const btn = $btn(C_BTN)
         $txt(btn, label)
         $add(grid, btn)
         btn_li.push([btn, code])
@@ -71,10 +72,7 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
       const syncActive = (cur) => {
           const norm = byCode(cur) ?? cur
           btn_li.forEach(([btn, code]) => {
-            $cls(
-              btn,
-              code === cur || code === norm ? C_BTN + ' ' + C_MAIN : C_BTN
-            )
+            $toggle(btn, C_MAIN, code === cur || code === norm)
           })
         },
         un_sub = onLang(syncActive),
@@ -96,11 +94,9 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
 
 // Mount language button trigger that opens i18n picker modal
 export default (dom, code_li, pop_dom, onPick) => {
-  const btn = $b(C_TRIGGER),
+  const btn = $btn(C_TRIGGER),
     ico = $span(C_ICO)
 
-  $attr(btn, 'role', 'button')
-  $attr(btn, 'tabindex', '0')
   $add(btn, ico)
   $add(dom, btn)
 
@@ -117,13 +113,7 @@ export default (dom, code_li, pop_dom, onPick) => {
       $attr(btn, 'aria-label', lang)
       $attr(btn, 'title', lang)
     }),
-    un_tap = $on(btn, 'tap', openPop),
-    un_key = $on(btn, 'keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault?.()
-        openPop()
-      }
-    })
+    un_tap = $on(btn, 'tap', openPop)
 
   return () => {
     if (!mounted) return
@@ -131,7 +121,6 @@ export default (dom, code_li, pop_dom, onPick) => {
     active_close?.()
     un_i18n()
     un_tap()
-    un_key()
     $rm(dom, btn)
   }
 }

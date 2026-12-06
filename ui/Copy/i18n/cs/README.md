@@ -1,17 +1,15 @@
-# Komponenta tlačítka pro kopírování jedním kliknutím (s indikací úspěšného stavu a automatickým resetem)
+# Komponenta tlačítka s ikonou pro kopírování jedním kliknutím (s bublinovým upozorněním a automatickým resetem)
 
-Platformově nezávislý ovládací prvek pro kopírování, fungující na webu i v Lynxu prostřednictvím stejné sady funkcionálních primitiv.
+Kompaktní ovládací prvek pro kopírování ikon; po najetí myší nebo kliknutí zobrazí stav v plovoucí bublině a po dvou sekundách se automaticky resetuje.
 
 ## Příklad použití
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Popis parametrů
 
 - `dom`：Cílový uzel pro připojení
-- `textGet`：Funkce `() => string` pro načtení textu ke kopírování při kliknutí
-- Návratová hodnota：`unmount()` – čistící funkce pro odhlášení událostí a jazykových odběrů
+- `textGet`: řetězec ke zkopírování nebo funkce pro načtení textu `() => string`
+- Návratová hodnota: čisticí funkce `unmount()`, která zruší události, časovače a předplatné jazyka

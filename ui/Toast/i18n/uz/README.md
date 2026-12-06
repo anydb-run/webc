@@ -5,8 +5,6 @@ Ekranining yuqori oʻng burchagida yigʻishtirib koʻrsatiladigan, qoʻlda yopis
 ## Ishlatish namuni
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Oʻzgarishlar saqlandi', 3)
 toastErr('Tarmoq soʻrovi muvaffaqiyatsiz')
 ```

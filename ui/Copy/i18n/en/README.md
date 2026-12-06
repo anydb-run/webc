@@ -1,17 +1,15 @@
-# One-click copy button component (with success status prompt and auto-reset)
+# One-click copy icon button component (with bubble tooltip and auto-reset)
 
-A cross-platform copy control that runs on both Web and Lynx using the same set of functional primitives.
+A compact icon copy control that shows a floating bubble tooltip on hover or click and auto-resets after two seconds.
 
 ## Usage example
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameter description
 
 - `dom`: The target node to mount to
-- `textGet`: A function `() => string` to read the text to be copied when clicked
-- Return value: `unmount()` cleanup function, which destroys event listeners and language subscriptions
+- `textGet`: The string to copy, or a function that reads text `() => string`
+- Return value: `unmount()` cleanup function that destroys events, timers, and language subscriptions

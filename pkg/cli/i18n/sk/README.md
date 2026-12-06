@@ -153,7 +153,7 @@ Najprv pomocou [@webc.site/compile](https://www.npmjs.com/package/@webc.site/com
 - `--check`: pred prekladom vykonať kontrolu štruktúry `.nt`; možno ju preskočiť pomocou `--no-check`, predvolene `true`
 - `--plain`: nútiť výstup priebehu prekladu riadok po riadku; predvolene sa v termináli automaticky obnovuje ukazovateľ priebehu, predvolene `false`
 - `--quiet`: zakázať výstup priebehu prekladu v reálnom čase, predvolene `false`
-- `--retry`：Počet kolí automatického opätovného prekladu pri zlyhaní niektorých súborov, predvolene `1`
+- `--retry`: Počet kôl automatického opakovania prekladu pri zlyhaní niektorých súborov, predvolene `3`
 
 ### `build`
 

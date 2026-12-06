@@ -153,7 +153,7 @@ Primer valida la sintaxi i les variables d'interpolació de `.nt` d'un nivell am
 - `--check`: executa la validació estructural de `.nt` abans de traduir; es pot ometre amb `--no-check`, per defecte `true`
 - `--plain`: forçar la sortida del progrés de traducció per línia; per defecte, la barra de progrés es refresca automàticament al terminal; per defecte, `false`
 - `--quiet`: desactivar la sortida del progrés de traducció en temps real; per defecte, `false`
-- `--retry`：nombre de rondes de reintent automàtic de retraducció quan fallen alguns fitxers; per defecte, `1`
+- `--retry`：Nombre de passes de reintento de retraducció automàtica en cas de fallades parcials de fitxers, per defecte `3`
 
 ### `build`
 

@@ -1,17 +1,15 @@
-# Ein-klikk-kopieringsknapp-komponent (med statusvarsel om suksess og automatisk tilbakestilling)
+# Komponent for ikonknapp for kopiering med eitt klikk (med boblevarsel og automatisk tilbakestilling)
 
-Plattformuavhengig kopieringskontroll som køyrer med same sett av funksjonelle primitive i Web og Lynx.
+Kompakt ikonkopieringskontroll; ved hover eller klikk viser han status via ei svevande boble og blir automatisk tilbakestilt etter to sekund.
 
 ## Brukseksempel
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parameterbeskriving
 
 - `dom`: målnode for montering
-- `textGet`: funksjon som les teksten som skal kopierast ved kopiingklikk `() => string`
-- Returverdi: `unmount()`-ryddefunksjon som fjernar hendingar og språkabonnement
+- `textGet`: strengen som skal kopierast, eller funksjonen som les tekst `() => string`
+- Returverdi: `unmount()`-oppryddingsfunksjon, som øydelegg hendingar, timarar og språkabonnement

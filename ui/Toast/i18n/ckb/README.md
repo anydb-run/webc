@@ -5,8 +5,6 @@
 ## نموونەی بەکارهێنان
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('گۆڕانکاری پاشەکەوت کرا', 3)
 toastErr('داواکاری تۆڕ سەرهەڵدا')
 ```

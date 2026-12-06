@@ -9,6 +9,7 @@ import {
   DEFAULT_OUT,
   DEFAULT_PKG,
   DEFAULT_PUB_OUT,
+  DEFAULT_RETRY,
   DEFAULT_SUFFIX,
   DEFAULT_UI_DIR
 } from './const.js'
@@ -198,7 +199,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('check', { type: 'boolean', default: true })
           .option('plain', { type: 'boolean', default: false })
           .option('quiet', { type: 'boolean', default: false })
-          .option('retry', { type: 'number', default: 1 }),
+          .option('retry', { type: 'number', default: DEFAULT_RETRY }),
       async (args) => {
         const res = await cmd('./cmd/tran.js')({
           dir_li: args.dir.map(String),

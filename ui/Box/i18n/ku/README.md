@@ -1,13 +1,10 @@
 # Pêncereya modî (piştgirî ji bo perdeya tarî, bişkojka girtinê û girtin bi Esc)
 
-Perdeya modala ya şûşeya mat ku ji bo navendkirinê tê bikaranîn, piştgirî dide naveroka kartê ya xwerûkirî û fonksiyona paşveçûna girtinê.
+Qata modala ya şûşeya mat a navendkirî, ku piştgirî dide naveroka kartê ya xwerûkirî, tikandina pardeyê û girtina bi kîlîta `Esc`.
 
 ## Mînakên bikaranînê
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Naveroka agahdarî')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：containera armancê veqetîne, bi awayê bingehîn `$root()` bi kar tîne
 - Klasa zêde ya ku bi girêka kokê `.Box` re tê girêdan (wek `Wide` ji bo pencereya pop-up a fireh)
 - `onClose`：paşgirtina agahdarkirinê piştî girtina pencereya pop-up
-- `closable`：Ma destûr heye ku maska, bişkoka goşeya jorîn a rastê û `Esc` wê bigirin, bi awayê bingehîn `true`
+- `closable`: ka parde, bişkoka girtinê û girtina bi `Esc` destûrdayî ne an na; bi xweber `true`

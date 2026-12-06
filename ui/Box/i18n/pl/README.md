@@ -1,13 +1,10 @@
 # Modalne okno wyskakujące (obsługuje maskę, przycisk zamknięcia i zamykanie klawiszem Esc)
 
-Przezroczysta warstwa modalna do wyśrodkowania, obsługująca niestandardową zawartość karty i funkcję zwrotną zamknięcia.
+Wyśrodkowana modalna warstwa z efektem szkła mlecznego, z możliwością niestandardowej zawartości karty, zamykania po kliknięciu na maskę oraz skrótem klawiaturowym `Esc`.
 
 ## Przykład użycia
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Treść podpowiedzi')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - dom: kontener docelowy do montowania, domyślnie używany jest `$root()`
 - `cls`: Dodatkowa nazwa klasy dołączana do węzła głównego `.Box` (np. `Wide` dla szerokiego okna wyskakującego)
 - `onClose`: Funkcja zwrotna powiadamiająca po zamknięciu wyskakującego okna
-- `closable`: czy pozwala na zamknięcie za pomocą maski, przycisku w prawym górnym rogu oraz klawisza `Esc`, domyślnie `true`
+- `closable`：Określa, czy zezwala na zamykanie po kliknięciu na maskę, przyciskiem zamknięcia oraz klawiszem `Esc`. Domyślnie `true`

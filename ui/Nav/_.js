@@ -1,11 +1,11 @@
 import './_.styl'
-import { $add, $cls, $div, $on, $rm } from '@webc.site/web'
+import { $add, $div, $rm, $toggle } from '@webc.site/web'
+import scrollHide from '../scrollHide/_.js'
 
 const C_ROOT = 'Nav',
   C_HIDE = 'Hide',
   C_LEFT = 'NavL',
-  C_RIGHT = 'NavR',
-  HIDE_OFFSET = 48
+  C_RIGHT = 'NavR'
 
 // Mount transparent sticky floating navbar with scroll auto-hide and return [left, right, unmount]
 export default (dom, scroll_view) => {
@@ -16,27 +16,15 @@ export default (dom, scroll_view) => {
   $add(root, left, right)
   $add(dom, root)
 
-  let last_top = 0,
-    hidden = false,
-    un_scroll = null
-
-  if (scroll_view) {
-    un_scroll = $on(scroll_view, 'scroll', () => {
-      const top = scroll_view.scrollTop || 0,
-        next_hide = top > HIDE_OFFSET && top > last_top
-      if (next_hide !== hidden) {
-        hidden = next_hide
-        $cls(root, hidden ? C_ROOT + ' ' + C_HIDE : C_ROOT)
-      }
-      last_top = top
-    })
-  }
+  const un_scroll = scrollHide(scroll_view, (hide) => {
+    $toggle(root, C_HIDE, hide)
+  })
 
   let mounted = true
   const unmount = () => {
     if (!mounted) return
     mounted = false
-    un_scroll?.()
+    un_scroll()
     $rm(dom, root)
   }
 

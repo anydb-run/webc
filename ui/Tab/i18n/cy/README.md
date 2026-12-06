@@ -1,13 +1,10 @@
-# Cydrann newid tabiau (yn cefnogi paneli dewisol a pharhad lleol)
+# Component newid tabiau (yn cefnogi corneli concawr di-dor a pharhad)
 
-Cydrann bar tabiau amlbwrpas, sy'n cefnogi newid rhwng tabiau llywio pur a golwg tabiau â phaneli cynnwys.
+Component bar tabiau traws-lwyfan, sy'n cefnogi newid llywio pur, tabiau dynamig ffwythiannol a golwg tab cornel concawr di-dor gyda phaneli cynnwys.
 
 ## Enghraifft o ddefnydd
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

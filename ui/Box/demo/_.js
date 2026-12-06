@@ -1,11 +1,12 @@
 import './_.styl'
-import { $add, $b, $div, $on, $txt } from '@webc.site/web'
+import '../../Btn/_.js'
+import { $add, $btn, $div, $on, $txt } from '@webc.site/web'
 import Box from '../_.js'
 
 // Standalone demo for modal popup with Esc, backdrop, and close button
 export default (dom) => {
   const wrap = $div('BoxDemo'),
-    btn_open = $b('Btn')
+    btn_open = $btn('Btn')
 
   $txt(btn_open, 'Open Box')
   $add(wrap, btn_open)
@@ -19,7 +20,7 @@ export default (dom) => {
         (card, boxClose) => {
           const title = $div('Title'),
             desc = $div('Desc'),
-            ok = $b('Btn')
+            ok = $btn('Btn')
           $txt(title, 'Box Modal')
           $txt(desc, 'Press Esc, tap backdrop, or tap X to close.')
           $txt(ok, 'OK')

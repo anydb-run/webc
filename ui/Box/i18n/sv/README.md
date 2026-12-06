@@ -1,13 +1,10 @@
 # Modal popup (stöd för overlay, stängningsknapp och stängning med Esc)
 
-En frostat glas-modal overlay för centrering, med stöd för anpassat kortinnehåll och en stängningscallback.
+Centrerat modallager i frostglass, stöder anpassat kortinnehåll, stängning via klick på overlay samt `Esc`-tangenten.
 
 ## Användningsexempel
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Vägledande innehåll')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - dom：Målcontainern för montering, använder som standard `$root()`
 - cls：Extra klassnamn som läggs till rotnodens `.Box` (t.ex. `Wide` för en bred popup)
 - onClose：Callback som anropas när popupen stängs
-- closable：Bestämmer om popupen kan stängas via overlay, knappen i övre högra hörnet och `Esc`-tangenten, standardvärde `true`
+- `closable`: Bestämmer om klick på overlay, stängningsknapp och `Esc`-tangenten ska stänga. Standard: `true`

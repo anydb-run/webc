@@ -1,13 +1,10 @@
-# Komponanto por ŝanĝi tabojn (subtenas opciajn panelojn kaj lokan daŭran konservadon)
+# Taba ŝanĝa komponanto (subtenante seninterrompajn enkaŝojn kaj konservadon)
 
-Transplatforma tabobara komponanto, kiu subtenas puran navigacian tabŝanĝadon kaj tabvieron kun enhavaj paneloj.
+Multplatforma tabobara komponanto, kiu subtenas puran navigan ŝanĝadon, funkciajn dinamikajn tabojn kaj seninterrompan enkaŝan taban vidon kun enhavaj paneloj.
 
 ## Ekzemploj de uzo
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -5,9 +5,6 @@ Scrollbarên xwezayî veşêre û li her du eksenan, vertîkal û asoyî, slider
 ## Mînaka bikaranînê
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

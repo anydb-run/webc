@@ -26,10 +26,15 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
 
   let timer_bar,
     timer_resize,
-    ptr_unbind = null,
+    drag_ac = null,
     pre_st = -1
 
-  const geo = (sih = si[client_size]) => {
+  const ac = new AbortController(),
+    removeBar = () => {
+      if (typeof bar.remove === 'function') bar.remove()
+      else if (bar.parentNode === root) root.removeChild(bar)
+    },
+    geo = (sih = si[client_size]) => {
       const ch = view[client_size] || 0,
         sh = max(inner[scroll_size] || 0, view[scroll_size] || 0),
         thumb = sih || max(MIN_THUMB, round((ch * ch) / max(1, sh)))
@@ -38,7 +43,7 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
     update = (forced_h) => {
       const [ds, db, , ch, sh] = geo(forced_h)
       if (ds <= 0) {
-        if (bar.parentNode === root) root.removeChild(bar)
+        removeBar()
         pre_st = -1
         return
       }
@@ -57,8 +62,10 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
       si.style[style_pos] = PAD + round((db * st) / ds) + 'px'
     },
     onDown = (e) => {
-      if (ptr_unbind) return
-      const bd = globalThis.document.body
+      if (drag_ac) return
+      const bd = globalThis.document.body,
+        cur_drag = new AbortController()
+      drag_ac = cur_drag
       bd.setPointerCapture?.(e.pointerId)
       bd.classList?.add(BODY_DRAG)
       bar.classList?.add(DRAG_CLS)
@@ -70,17 +77,17 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
           update()
         },
         detach = () => {
+          if (drag_ac !== cur_drag) return
+          drag_ac = null
           bd.classList?.remove(BODY_DRAG)
           bar.classList?.remove(DRAG_CLS)
-          bd.removeEventListener('pointermove', onMove)
-          bd.removeEventListener('pointerup', detach)
-          bd.removeEventListener('lostpointercapture', detach)
-          ptr_unbind = null
+          cur_drag.abort()
         }
-      bd.addEventListener('pointermove', onMove)
-      bd.addEventListener('pointerup', detach)
-      bd.addEventListener('lostpointercapture', detach)
-      ptr_unbind = detach
+      bd.addEventListener('pointermove', onMove, { signal: cur_drag.signal })
+      bd.addEventListener('pointerup', detach, { signal: cur_drag.signal })
+      bd.addEventListener('lostpointercapture', detach, {
+        signal: cur_drag.signal
+      })
     },
     onTrack = (e) => {
       const rect = bar.getBoundingClientRect(),
@@ -100,9 +107,12 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
     onScroll = () => update(),
     sync = () => update()
 
-  bar.addEventListener('pointerdown', onTrack)
-  si.addEventListener('pointerdown', onThumb)
-  view.addEventListener('scroll', onScroll)
+  bar.addEventListener('pointerdown', onTrack, { signal: ac.signal })
+  si.addEventListener('pointerdown', onThumb, { signal: ac.signal })
+  view.addEventListener('scroll', onScroll, {
+    passive: true,
+    signal: ac.signal
+  })
 
   const ob = globalThis.ResizeObserver
     ? new globalThis.ResizeObserver(() => {
@@ -119,12 +129,16 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
   const unmount = () => {
     clearTimeout(timer_bar)
     clearTimeout(timer_resize)
-    bar.removeEventListener('pointerdown', onTrack)
-    si.removeEventListener('pointerdown', onThumb)
-    view.removeEventListener('scroll', onScroll)
-    ptr_unbind?.()
+    ac.abort()
+    if (drag_ac) {
+      const bd = globalThis.document.body
+      bd.classList?.remove(BODY_DRAG)
+      bar.classList?.remove(DRAG_CLS)
+      drag_ac.abort()
+      drag_ac = null
+    }
     ob?.disconnect()
-    if (bar.parentNode === root) root.removeChild(bar)
+    removeBar()
   }
 
   return [sync, unmount]

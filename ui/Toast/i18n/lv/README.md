@@ -5,8 +5,6 @@ Augšējā labajā ekrāna stūrī kaudzē tiek parādītas ziņojumu joslas, ku
 ## 1. izmantošanas piemērs
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 2. toast('Izmaiņas saglabātas', 3)
 Tīkla pieprasījums neizdevās
 ```

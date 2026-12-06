@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { purge, tranDir } from '@i18n.site/sdk'
 import { checkNt } from '@webc.site/compile/nt.js'
-import { DEFAULT_FROM } from '../const.js'
+import { DEFAULT_FROM, DEFAULT_RETRY } from '../const.js'
 
 const NT_CONF = 'i18n.nt',
   normTo = (to_li = []) => [
@@ -74,7 +74,11 @@ export const progressRender =
     }
     if (kind === 'done' || kind === 'fail') {
       const pct =
-          total > 0 ? Math.min(100, Math.round((done * 100) / total)) : 100,
+          total > 0
+            ? done >= total
+              ? 100
+              : Math.min(99, Math.floor((done * 100) / total))
+            : 100,
         head = '[' + done + '/' + total + ' ' + pct + '%] ' + (rel || '')
       if (kind === 'fail') {
         out(
@@ -128,7 +132,7 @@ export default async ({
   check = true,
   plain = false,
   quiet = false,
-  retry = 1,
+  retry = DEFAULT_RETRY,
   on_progress
 } = {}) => {
   const base_dir = resolve(cwd),
@@ -154,7 +158,9 @@ export default async ({
   }
   const is_plain = plain || !process.stderr.isTTY,
     render = quiet ? undefined : progressRender(is_plain),
-    max_retry = Math.max(0, Math.trunc(retry))
+    max_retry = Number.isFinite(retry)
+      ? Math.max(0, Math.trunc(retry))
+      : DEFAULT_RETRY
 
   for (let pass = 0, prev_fail = Infinity; ; ++pass) {
     let ev_fail = 0

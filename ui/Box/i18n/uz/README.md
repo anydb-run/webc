@@ -1,13 +1,10 @@
 # Modal oyna (overlay, yopish tugmasi va Esc orqali yopish qoʻllab-quvvatlanadi)
 
-Markazlashgan frosted-glass modal qatlam, moslashtirilgan kartochka kontenti va yopish callbackʻini qoʻllab-quvvatlaydi.
+Markazlashtirilgan xiralashtirilgan shisha modalli qalqib chiquvchi qatlam; karta mazmunini moslashtirish, fonga bosish va `Esc` tezkor tugmasi orqali yopishni qo‘llab-quvvatlaydi.
 
 ## Foydalanish misoli
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Maʼlumot')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`: joylashtirish uchun konteyner, standart `$root()` ishlatiladi
 - `cls`: `.Box` ildiz tuguniga qoʻshiladigan qoʻshimcha klass nomi (masalan, `Wide` — keng oyna)
 - `onClose`: oyna yopilgandan keyingi xabar callbackʻi
-- `closable`: overlay, oʻng yuqoridagi tugma va `Esc` orqali yopishga ruxsat beryormi, standart `true`
+- `closable`: fonga bosish, yopish tugmasi va `Esc` orqali yopishga ruxsat berilishini belgilaydi, standart qiymati `true`

@@ -1,13 +1,10 @@
 # Ventana modal emergente (compatible con máscara, botón de cierre y cierre con Esc)
 
-Capa modal semitransparente para centrado, con soporte para contenido de tarjeta personalizado y callback de cierre.
+Capa modal con efecto cristal esmerilado centrada, que admite contenido de tarjeta personalizado, cierre por clic en la superposición y tecla `Esc`.
 
 ## Ejemplo de uso
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Contenido del aviso')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - Contenedor de destino al que se adjunta; por defecto, utiliza `$root()`
 - `cls`: Clase adicional que se añade al nodo raíz `.Box` (por ejemplo, `Wide` para una ventana emergente ancha)
 - `onClose`: Callback de notificación tras cerrar la ventana emergente
-- `closable`: Indica si se permite cerrar la superposición mediante el botón de la esquina superior derecha o la tecla `Esc`. El valor predeterminado es `true`.
+- `closable`: Indica si se permite el cierre mediante la superposición, el botón de cierre o la tecla `Esc`. Valor predeterminado: `true`

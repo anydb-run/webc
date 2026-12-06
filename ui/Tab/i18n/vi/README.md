@@ -1,13 +1,10 @@
-# Thành phần chuyển tab (hỗ trợ panel tùy chọn và lưu trữ cục bộ)
+# Thành phần chuyển tab (hỗ trợ góc lõm liền mạch và lưu trạng thái)
 
-Thành phần thanh tab đa nền tảng, hỗ trợ chuyển tab điều hướng thuần túy và chế độ xem tab có panel nội dung.
+Thành phần thanh tab đa nền tảng, hỗ trợ chuyển đổi điều hướng thuần, tab động dạng hàm và chế độ xem tab góc lõm liền mạch với panel nội dung。
 
 ## Ví dụ sử dụng
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

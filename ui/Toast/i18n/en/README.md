@@ -5,8 +5,6 @@ Displays dismissible or auto-expiring toast messages stacked in the top-right co
 ## Usage Example
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Changes saved', 3)
 toastErr('Network request failed')
 ```

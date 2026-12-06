@@ -1,7 +1,8 @@
 import './_.styl'
+import '../../Btn/_.js'
 import { CODE } from '@i18n.site/lang/CODE.js'
 import nameOf from '@i18n.site/lang/nameOf.js'
-import { $add, $b, $div, $on, $span, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $span, $txt } from '@webc.site/web'
 import { onLang } from '@webc.site/i18n'
 import I18n, { i18nOpen } from '../_.js'
 
@@ -9,7 +10,7 @@ import I18n, { i18nOpen } from '../_.js'
 export default (dom) => {
   const wrap = $div('I18nDemo'),
     bar = $div('Bar'),
-    open_btn = $b('OpenBtn'),
+    open_btn = $btn('Btn'),
     status = $span('Status')
 
   $txt(open_btn, 'Choose Language (' + CODE.length + ')')

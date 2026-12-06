@@ -1,17 +1,15 @@
-# Bir bosishda nusxalash tugmasi komponenti (muvaffaqiyat holati bildirishnomasi va avtomatik qayta tiklanish bilan)
+# Bir bosishda ikonka tugmasini nusxalash komponenti (burbulcha koʻrsatma va avtomatik qayta tiklash bilan)
 
-Кўп платформали нусхалаш контроли Web ва Lynx остида бир хил функциявий примитивлар тўплами орқали ишлайди.
+Siyiq ikonka nusxalash nazorat elementi: sichqoncha ustiga olib kelganda yoki bosilganda suzuvchi burbulcha orqali holatni koʻrsatadi va ikki soniyadan keyin avtomatik qayta tiklanadi.
 
 ## Foydalanish misoli
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parametr tavsifi
 
 - `dom`：ulashish uchun maqsad tugun
-- `textGet`: nusxalash uchun bosilganda nusxalanadigan matnni o‘qiydigan funksiya `() => string`
-- Қайтиш қиймати: `unmount()` тозалаш функцияси, йўқ қилиш воқеаси ва тил обунаси
+- `textGet`：nusxalanadigan satr yoki matnni oʻqish funksiyasi `() => string`
+- Qaytariladigan qiymat: `unmount()` tozalash funksiyasi — voqealarni, taymerlarni va til obunalarini yoʻq qiladi

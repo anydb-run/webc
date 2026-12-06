@@ -5,9 +5,6 @@ Skrije izvorne drsne vrstice in na vodoravni ter navpični osi nariše lebdeče 
 ## Primer uporabe
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

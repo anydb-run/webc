@@ -5,8 +5,6 @@ Shfaq në këndin e sipërm të djathtë të ekranit shirita mesazhesh të stivu
 ## Shembull përdorimi
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Ndryshimet u ruajtën', 3)
 toastErr('Kërkesa në rrjet dështoi')
 ```

@@ -5,8 +5,6 @@ En la supra dekstra angulo de la ekrano stakite montriĝas mesaĝaj sciigbendoj,
 ## Ekzemplo de uzo
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Ŝanĝoj konservitaj', 3)
 toastErr('Retpetado malsukcesis')
 ```

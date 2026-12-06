@@ -1,13 +1,10 @@
-# 標籤頁切換元件（支援選選面板與本機持久化）
+# 標籤頁切換組件（支援無縫凹角與持久化）
 
-跨平台標籤欄元件，支援純導航標籤切換以及帶有內容面板的標籤頁檢視。
+跨平台標籤欄組件，支援純導航切換、函數式動態標籤與帶有內容面板的無縫凹角頁籤視圖。
 
 ## 使用範例
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

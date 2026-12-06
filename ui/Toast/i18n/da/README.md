@@ -5,8 +5,6 @@ Vis meddelelsesbjælker stablet øverst til højre på skærmen; de kan lukkes m
 ## Eksempel på brug
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Ændringerne er gemt', 3)
 toastErr('Netværksanmodning mislykkedes')
 ```

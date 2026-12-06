@@ -1,13 +1,10 @@
-# Komponen Pengalih Tab (mendukung panel opsional dan persistensi lokal)
+# Komponen perpindahan tab (mendukung sudut cekung mulus dan persistensi)
 
-Komponen bilah tab lintas platform, mendukung peralihan tab navigasi murni serta tampilan tab dengan panel konten.
+Komponen bilah tab lintas platform, mendukung pengalihan navigasi murni, tab dinamis berbasis fungsi, serta tampilan tab sudut cekung mulus dengan panel konten.
 
 ## Contoh Penggunaan
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

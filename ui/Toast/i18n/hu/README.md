@@ -5,8 +5,6 @@ A képernyő jobb felső sarkában egymásra halmozottan jelenít meg értesít�
 ## A használat példája
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('A módosítások mentése megtörtént', 3)
 toastErr('A hálózati kérés sikertelen')
 ```

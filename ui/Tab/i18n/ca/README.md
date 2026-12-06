@@ -1,13 +1,10 @@
-# Component de canvi de pestanyes (admet panells opcionals i persistència local)
+# Component d'intercanvi de pestanyes (admet cantonades còncaves sense juntes i persistència)
 
-Component de barra de pestanyes multiplataforma, que admet el canvi entre pestanyes de navegació pura i vistes de pestanyes amb panells de contingut.
+Component de barra de pestanyes multiplataforma que admet el commutament de navegació pur, les pestanyes dinàmiques basades en funcions i la vista de pestanyes amb cantonades còncaves sense juntes i panells de contingut.
 
 ## Exemple d'ús
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

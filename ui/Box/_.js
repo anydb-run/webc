@@ -15,7 +15,7 @@ import { $i18n } from '@webc.site/i18n'
 const C_BOX = 'Box',
   C_MASK = 'Mask',
   C_WRAP = 'Wrap',
-  C_CARD = 'Card',
+  C_CARD = 'BoxCard',
   C_X = 'X',
   C_ICO = 'Ico'
 

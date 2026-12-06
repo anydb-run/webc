@@ -5,8 +5,6 @@ Amóstrase de forma apilada na esquina superior dereita da pantalla barras flota
 ## Exemplo de uso
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Modificacións gardadas', 3)
 toastErr('Fallo na solicitude de rede')
 ```

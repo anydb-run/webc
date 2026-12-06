@@ -1,13 +1,10 @@
-# Komponenta přepínání záložek (podporuje volitelné panely a lokální perzistenci)
+# Komponenta pro přepínání záložek (s podporou plynulých konkávních rohů a trvalého stavu)
 
-Křížplatformová komponenta lišty záložek, podporuje přepínání čistě navigačních záložek i pohledy záložek s obsahovými panely.
+Multiplatformní komponenta panelu záložek, která podporuje čisté navigační přepínání, dynamické záložky založené na funkcích a zobrazení záložek s plynulými konkávními rohy a obsahovými panely.
 
 ## Příklad použití
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

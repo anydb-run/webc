@@ -1,17 +1,15 @@
-# Componente de botón para copiar con un solo clic (con indicación de estado de éxito y reinicio automático)
+# Componente de botón para copiar iconos con un solo clic (con indicación emergente y reinicio automático)
 
-Control de copia multiplataforma que se ejecuta en Web y Lynx mediante el mismo conjunto de primitivas funcionales.
+Control compacto de copia de iconos: al pasar el cursor o hacer clic, muestra el estado mediante una burbuja flotante y se reinicia automáticamente a los dos segundos.
 
 ## Ejemplo de uso
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Descripción de parámetros
 
 - `dom`: nodo de destino al que se adjunta el componente
-- `textGet`: función `() => string` que se ejecuta al hacer clic para copiar y obtener el texto a copiar
-- Valor de retorno: función de limpieza `unmount()` que elimina los eventos y la suscripción al idioma
+- `textGet`: cadena a copiar o función que lee texto `() => string`
+- Valor de retorno: función de limpieza `unmount()` que elimina eventos, temporizadores y la suscripción al idioma

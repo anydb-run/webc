@@ -5,9 +5,6 @@ Ezkutatu jatorrizko eskorramendu-barra eta marraztu arrastatzeko deslizagailu fl
 ## Erabilera-adibidea
 
 ```js
-import Scroll from './Scroll/_.js'
-import { $add, $div } from '@webc.site/web'
-
 const [inner, unmount, sync] = Scroll(container, 'v')
 $add(inner, $div('Content'))
 sync()

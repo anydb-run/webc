@@ -5,8 +5,6 @@ Sa itaas na kanang sulok ng screen, ipinapakita ang mga nakatagpo na floating na
 ## Halimbawa ng paggamit
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 Nai-save na ang mga pagbabago
 toastErr('Hindi nabuo ang network request')
 ```

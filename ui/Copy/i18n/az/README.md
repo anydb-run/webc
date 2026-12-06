@@ -1,17 +1,15 @@
-# Bir kliklə kopyalama düyməsi komponenti (uğur vəziyyəti göstəricisi və avtomatik sıfırlama ilə)
+# Bir kliklə ikon köçürmə düyməsi komponenti (baloncuk ipucu və avtomatik sıfırlama ilə)
 
-Platformalar arası kopyalama elementi Web və Lynx altında eyni funksional primitivlər dəsti ilə işləyir.
+İkonla kompakt köçürmə elementi; siçan üstünə gətirildikdə və ya klikləndikdə üzən baloncuk vasitəsilə vəziyyəti göstərir, iki saniyə sonra isə avtomatik olaraq əvvəlki halına qayıdır.
 
 ## İstifadə nümunəsi
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Parametrlərin izahı
 
 - `dom`：yükləmə hədəf düyünü
-- `textGet`：kopyalama zamanı kopyalanacaq mətni oxuyan funksiya `() => string`
-- `unmount()` təmizləmə funksiyası, hadisələri və dil abunəliklərini məhv edir
+- `textGet`: köçürüləcək simvollar sırası və ya mətni oxuyan funksiya `() => string`
+- Qaytarılan dəyər: `unmount()` təmizləmə funksiyası; hadisələri, zamanlayıcını və dil abunəsini ləğv edir

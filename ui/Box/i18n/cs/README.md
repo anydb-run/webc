@@ -1,13 +1,10 @@
 # Modální vyskakovací okno (podporuje překryv, tlačítko pro zavření a zavření klávesou Esc)
 
-Modální floating panel s efektem matného skla pro centrování, podporuje vlastní obsah karty i zpětné volání při zavření.
+Centrována modální vrstva s efektem matného skla, která podporuje vlastní obsah karet, kliknutí přes masku a zavření klávesou `Esc`.
 
 ## Příklad použití
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Upozornění')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：Cíl připojení, výchozím způsobem se používá `$root()`
 - `cls`: dodatečná třída přidaná k kořenovému uzlu `.Box` (např. `Wide` pro široké vyskakovací okno)
 - Návratová funkce pro oznámení po zavření vyskakovacího okna
-- `closable`：Určuje, zda lze modalitní vrstvu zavřít tlačítkem v pravém horním rohu nebo klávesou `Esc`. Výchozí hodnota: `true`
+- `closable`: Určuje, zda je možné zavření kliknutím na masku, tlačítkem pro zavření nebo klávesou `Esc`. Výchozí hodnota: `true`

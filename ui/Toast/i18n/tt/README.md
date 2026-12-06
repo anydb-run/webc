@@ -5,8 +5,6 @@
 ## Кулланыу мисалы
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Түзәтүләр сакланды', 3)
 toastErr('Челтәр сорауы уңышсыз')
 ```

@@ -1,13 +1,10 @@
-# Preklopnik zavihkov (podpira izbirne plošče in lokalno trajno shranjevanje)
+# Komponenta za preklop zavihkov (podpira gladke vdolbine in trajnost)
 
-Multiplatformna komponenta zavihkov; podpira preklapljanje čistih navigacijskih zavihkov ter pogledov zavihkov s ploščami vsebine.
+Večplatformna komponenta vrstice zavihkov, ki podpira zgolj preklop navigacije, funkcionalne dinamične zavihke ter pogled zavihkov s gladkimi vdolbinami in vsebinskimi ploščami.
 
 ## Primer uporabe
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -5,8 +5,6 @@ V zgornjem desnem kotu zaslona skladno prikazuje plavajoče vrstice sporočil, k
 ## Primer uporabe
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Spremembe shranjene', 3)
 toastErr('Omrežna zahteva ni uspela')
 ```

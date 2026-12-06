@@ -5,7 +5,7 @@ import {
   PKG_NAME,
   PKG_VER
 } from '@webc.site/catalog'
-import { $add, $div, $span, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $rm, $span, $txt } from '@webc.site/web'
 import { $i18n, onLang } from '@webc.site/i18n'
 import Back from '../../ui/Back/_.js'
 import Code from '../../ui/Code/_.js'
@@ -14,6 +14,7 @@ import Md, { mdSplit } from '../../ui/Md/_.js'
 import O from '../../ui/O/_.js'
 import Select from '../../ui/Select/_.js'
 import Tab from '../../ui/Tab/_.js'
+import { storeRead, storeWrite } from '../../ui/store/_.js'
 import { sandboxMount } from '../lib/sandbox.js'
 
 const HOST_LI = [
@@ -31,22 +32,20 @@ const HOST_LI = [
   KEY_TAB = 'webc_use_tab',
   KEY_CDN = 'webc_cdn',
   KEY_PM = 'webc_pm',
-  storeRead = (key) => {
-    if (!key || !globalThis.localStorage) return ''
-    return globalThis.localStorage.getItem(key) || ''
-  },
-  storeWrite = (key, val) => {
-    if (!key || !globalThis.localStorage) return
-    globalThis.localStorage.setItem(key, val)
-  },
   docFetch = async (name, lang) => {
     const base = '/doc/' + encodeURIComponent(name) + '/'
-    let res = await fetch(base + encodeURIComponent(lang) + '.md')
-    if (!res.ok || res.headers.get('content-type')?.includes('html')) {
-      res = await fetch(base + encodeURIComponent(FROM_LANG) + '.md')
+    try {
+      let res = await fetch(base + encodeURIComponent(lang) + '.md')
+      if (!res.ok || res.headers.get('content-type')?.includes('html')) {
+        res = await fetch(base + encodeURIComponent(FROM_LANG) + '.md')
+      }
+      if (!res.ok || res.headers.get('content-type')?.includes('html')) {
+        return null
+      }
+      return await res.text()
+    } catch {
+      return null
     }
-    if (!res.ok || res.headers.get('content-type')?.includes('html')) return ''
-    return res.text()
   }
 
 // Mount seamless component detail page with two-column install, sandbox demo, and docs
@@ -68,14 +67,13 @@ export default (host, name, go, onReady) => {
     }
   }
 
-  const page = $div('DemoPage'),
+  const has_demo = Boolean(comp.has_demo && DEMO_MAP[name]),
+    page = $div('DemoPage'),
     [, setBrief, un_h1] = H1(page, name, ''),
     cols = $div('DemoMain'),
     col_l = $div('ColL'),
     col_r = $div('ColR'),
     use_box = $div('UseSec'),
-    demo_sec = $div('DemoSec'),
-    sandbox = $div('Sandbox'),
     doc_sec = $div('DocSec'),
     un_li = [un_h1]
 
@@ -87,14 +85,14 @@ export default (host, name, go, onReady) => {
     saved_pm = storeRead(KEY_PM)
   let cur_host = HOST_LI.includes(saved_host) ? saved_host : HOST_LI[0],
     cur_pm = PM_LI.includes(saved_pm) ? saved_pm : PM_LI[0],
+    err_text = '',
     setOnlineCode = null,
     setLocalCode = null,
     lbl_online = null,
     lbl_local = null
 
   const onlineCmd = () =>
-      'import ' +
-      name +
+      (comp.has_default ? 'import ' + name : 'import * as ' + name) +
       " from 'https://" +
       cur_host +
       '/npm/' +
@@ -113,11 +111,16 @@ export default (host, name, go, onReady) => {
           (btn) => {
             lbl_online = $span()
             $add(btn, lbl_online)
-            const [, , un_sel] = Select(btn, HOST_LI, cur_host, (val) => {
-              cur_host = val
-              storeWrite(KEY_CDN, val)
-              setOnlineCode?.(onlineCmd())
-            })
+            const { unmount: un_sel } = Select(
+              btn,
+              HOST_LI,
+              cur_host,
+              (val) => {
+                cur_host = val
+                storeWrite(KEY_CDN, val)
+                setOnlineCode?.(onlineCmd())
+              }
+            )
             return un_sel
           },
           (panel) => {
@@ -131,7 +134,7 @@ export default (host, name, go, onReady) => {
           (btn) => {
             lbl_local = $span()
             $add(btn, lbl_local)
-            const [, , un_sel] = Select(btn, PM_LI, cur_pm, (val) => {
+            const { unmount: un_sel } = Select(btn, PM_LI, cur_pm, (val) => {
               cur_pm = val
               storeWrite(KEY_PM, val)
               setLocalCode?.(localCmd())
@@ -149,37 +152,74 @@ export default (host, name, go, onReady) => {
       null,
       KEY_TAB
     ),
-    [setDemoTitle, un_demo_o] = O(demo_sec, ''),
     [setDocTitle, un_doc_o] = O(doc_sec, ''),
     [setMd, un_md] = Md(doc_sec, '')
 
-  $add(demo_sec, sandbox)
-  $add(col_l, use_box, demo_sec)
+  $add(col_l, use_box)
   $add(col_r, doc_sec)
-  un_li.push(un_tab, un_demo_o, un_doc_o, un_md)
+  un_li.push(un_tab, un_doc_o, un_md)
 
-  const loader = DEMO_MAP[name]
-  if (loader) un_li.push(sandboxMount(sandbox, loader))
+  let setDemoTitle = null
+  if (has_demo) {
+    const demo_sec = $div('DemoSec'),
+      sandbox = $div('Sandbox'),
+      [setTitle, un_demo_o] = O(demo_sec, '')
+    setDemoTitle = setTitle
+    $add(demo_sec, sandbox)
+    $add(col_l, demo_sec)
+    un_li.push(
+      un_demo_o,
+      sandboxMount(sandbox, DEMO_MAP[name], onReady, () => err_text)
+    )
+  }
 
   let active = true,
-    seq = 0
+    seq = 0,
+    cur_lang = FROM_LANG,
+    doc_err_el = null,
+    un_doc_err = null
 
-  un_li.push(
-    $i18n((demo, doc, online, local) => {
-      if (lbl_online) $txt(lbl_online, online)
-      if (lbl_local) $txt(lbl_local, local)
-      setDemoTitle(demo)
-      setDocTitle(doc)
-    }),
-    onLang(async (code) => {
+  const clearDocErr = () => {
+      un_doc_err?.()
+      un_doc_err = null
+      if (doc_err_el) {
+        $rm(doc_sec, doc_err_el)
+        doc_err_el = null
+      }
+    },
+    loadDoc = async (code) => {
+      cur_lang = code
+      clearDocErr()
       const my_seq = ++seq,
         md = await docFetch(name, code)
       if (!active || my_seq !== seq) return
+      if (md === null) {
+        setBrief('')
+        setMd('')
+        doc_err_el = $btn('Btn LoadErr')
+        $txt(doc_err_el, err_text || 'Failed to load, tap to retry')
+        $add(doc_sec, doc_err_el)
+        un_doc_err = $on(doc_err_el, 'tap', () => loadDoc(cur_lang))
+        onReady?.()
+        return
+      }
       const [brief] = mdSplit(md)
       setBrief(brief)
       setMd(md)
       onReady?.()
-    })
+    }
+
+  un_li.push(
+    clearDocErr,
+    $i18n((demo, doc, online, local, load_err) => {
+      err_text = load_err
+      if (lbl_online) $txt(lbl_online, online)
+      if (lbl_local) $txt(lbl_local, local)
+      if (doc_err_el) $txt(doc_err_el, load_err)
+      setDemoTitle?.(demo)
+      setDocTitle(doc)
+    }),
+    onLang((code) => loadDoc(code))
   )
 
   onReady?.()

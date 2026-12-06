@@ -1,13 +1,10 @@
 # Modalni iskačući prozor (podržava masku, gumb za zatvaranje i zatvaranje tipkom Esc)
 
-Staklasti modalni sloj za centriranje, s podrškom za prilagodivu karticu i povratni poziv pri zatvaranju.
+Centrirani modalni prozor s efektom zamagljenog stakla; podržava prilagođeni sadržaj kartice, zatvaranje klikom na prekrivku i prečacem tipkom `Esc`.
 
 ## Primjer uporabe
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Sadržaj obavijesti')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：ciljni kontejner za montiranje, zadano se koristi `$root()`
 - `cls`：Dodatno ime klase koje se pridodaje korijenskom čvoru `.Box` (npr. `Wide` za široki iskačući prozor)
 - `onClose`：Povratna funkcija obavijesti nakon zatvaranja skočnog prozora
-- `closable`：Određuje dopušta li se zatvaranje preklopa, gumba u gornjem desnom kutu i tipke `Esc`, zadan vrijednost `true`
+- `closable`: Određuje dopušta li se zatvaranje klikom na prekrivku, gumbom za zatvaranje ili tipkom `Esc`, zadano `true`

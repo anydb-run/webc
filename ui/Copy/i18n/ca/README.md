@@ -1,17 +1,15 @@
-# Componente de botó per copiar amb un sol clic (amb avís d’estat d’èxit i reinici automàtic)
+# Componente de botó d'icó per copiar amb un sol clic (amb avís en burbuixa i reinici automàtic)
 
-Control de còpia multiplataforma que s’executa tant a la web com a Lynx mitjançant el mateix conjunt de primitives funcionals.
+Control compacte d'icó per copiar; en passar-hi el cursor o fer-hi clic, mostra l'estat mitjançant una burbuixa emergent i es reinicia automàticament al cap de dos segons.
 
 ## Exemple d’ús
 
 ```js
-import Copy from './Copy/_.js'
-
 const unmount = Copy(container, () => 'https://webc.site')
 ```
 
 ## Descripció dels paràmetres
 
 - `dom`: node de destinació on es muntarà el component
-- `textGet`: funció `() => string` que llegeix el text a copiar quan es fa clic
-- Valor retornat: funció `unmount()` per netejar els esdeveniments i la subscripció a l’idioma
+- `textGet`: cadena a copiar o funció per llegir text `() => string`
+- Valor retornat: funció de neteja `unmount()` que elimina els esdeveniments, el temporitzador i la subscripció a l'idioma

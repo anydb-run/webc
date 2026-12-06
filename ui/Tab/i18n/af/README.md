@@ -1,13 +1,10 @@
-# Komponent vir skakel tussen oortjies (ondersteun opsionele panele en plaaslike persistering)
+# Oortjieskakelkomponent（ondersteun naatlose ingeknypte hoeke en persistering）
 
-Kruisplatform-komponent vir ’n blaaibalk wat sowel suiwer navigasieblaaie as ’n bladertjie-uitleg met inhoudspanele ondersteun.
+Platformoorskrydende oortjiebalkkomponent wat suiwer navigasieskakeling, funksiegebaseerde dinamiese oortjies en 'n naatlose ingeknypte-oortjie-aansig met inhoudpanele ondersteun.
 
 ## Gebruiksvoorbeeld
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

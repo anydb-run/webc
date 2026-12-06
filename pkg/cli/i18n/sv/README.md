@@ -153,7 +153,7 @@ Validera först enstaka `.nt`-satser och interpolationsvariabler med [@webc.site
 - `--check`: Utför strukturvalidering av `.nt` före översättning; använd `--no-check` för att hoppa över, standard `true`
 - `--plain`: Tvingar fram utskrift av översättningsframsteg per rad. Som standard uppdateras en förloppsindikator automatiskt i terminalen. Standardvärde: `false`
 - `--quiet`：Inaktiverar realtidsutmatning av översättningsframsteg, standard `false`
-- `--retry`: Antal automatiska omgångar för återöversättning om vissa filer misslyckas, standardvärde `1`
+- `--retry`: Antal automatiska omtalningsrättor när vissa filer misslyckas, standard `3`
 
 ### `build`
 

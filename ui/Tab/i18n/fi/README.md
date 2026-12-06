@@ -1,13 +1,10 @@
-# Välilehtien vaihtokomponentti (tukee valinnaisia paneeleja ja paikallista pysyvää tallennusta)
+# Välilehtien vaihtokomponentti (tukee saumattomia sisäkulmia ja pysyvyyttä)
 
-Monialustainen välilehtipalkkikomponentti, joka tukee sekä pelkkiä navigointivälilehtien vaihtoja että välilehtinäkymiä, joissa on sisältöpaneeli.
+Monialustainen välilehtipalkkikomponentti, joka tukee pelkkää navigointivaihtoa, funktionaalisia dynaamisia välilehtiä sekä saumattomia sisäkulmanäkymiä sisältöpaneelilla.
 
 ## Käyttöesimerkki
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

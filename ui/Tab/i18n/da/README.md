@@ -1,13 +1,10 @@
-# Komponent til skift mellem faner (understøtter valgfri paneler og lokal persistens)
+# Komponent til skift mellem faner (understøtter sømløse indbøjede hjørner og persistens)
 
-Plattformuafhængig fanebjælkekomponent, der understøtter både rene navigationstabs og faneudsigt med indholdspaneler.
+Tværplatformskomponent til fanebjælker, som understøtter rent navigationsskift, funktionsbaserede dynamiske faner og en visning med sømløse indbøjede faneblade med indholdspaneler.
 
 ## Brugseksempel
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

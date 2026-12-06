@@ -5,8 +5,6 @@
 ## वापराचे उदाहरण
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('बदल जतन केले', 3)
 toastErr('नेटवर्क विनंती अपयशी ठरली')
 ```

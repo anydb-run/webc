@@ -1,13 +1,10 @@
-# Componente de alternância de abas (com suporte a painéis opcionais e persistência local)
+# Componente de alternância de abas (suporta cantos côncavos suaves e persistência)
 
-Componente de barra de abas multiplataforma, com suporte à alternância de abas de navegação pura e a visões de abas com painéis de conteúdo.
+Componente de barra de abas multiplataforma, que suporta alternância de navegação pura, abas dinâmicas baseadas em funções e uma visualização de abas com cantos côncavos suaves e painéis de conteúdo.
 
 ## Exemplo de uso
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

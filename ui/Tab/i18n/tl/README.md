@@ -1,13 +1,10 @@
-# Komponent ng Paglipat ng Tab (Sumusuporta sa Elehyenteng Panel at Lokal na Persistency)
+# Komponente ng pagpapalit ng tab (sumusuporta sa seamless concave corner at persistence)
 
-Komponent ng multiplatform na tab bar, sumusuporta sa paglipat ng tab na pang-nabigasyon lamang at sa tab view na may content panel.
+Cross-platform na komponente ng tab bar, sumusuporta sa purong pagpapalit ng navigation, functional na dynamic tabs, at seamless concave corner na tab view na may content panel.
 
 ## Halimbawa ng Paggamit
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

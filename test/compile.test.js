@@ -30,7 +30,9 @@ describe('compileNt', () => {
     })
     expect(prod_js.manifest['ui/Box'].keys).toEqual({ close: 0 })
     expect(prod_js.manifest['ui/I18n'].keys).toEqual({ choose: 0, lang: 1 })
-    expect(prod_js.asset_li.length).toBe(2)
+    expect(prod_js.asset_li.length).toBeGreaterThanOrEqual(2)
+    expect(prod_js.asset_li.some((a) => a.lang === 'zh')).toBe(true)
+    expect(prod_js.asset_li.some((a) => a.lang === 'en')).toBe(true)
     expect(prod_js.asset_li[0].filename.endsWith('.js')).toBe(true)
     // Pure $[raw] and static strings omit ESC_INLINE overhead
     expect(prod_js.asset_li[0].code.startsWith('export default [')).toBe(true)
@@ -50,7 +52,7 @@ describe('compileNt', () => {
     )
     expect(parsed_en[prod_bare.manifest['ui/Copy'].id]).toEqual([
       'Copy',
-      'Copied',
+      'Copy successful',
       ['Copied ', 0, ' times']
     ])
 

@@ -1,21 +1,14 @@
 import './_.styl'
-import { $add, $b, $cls, $div, $on, $rm, $txt } from '@webc.site/web'
+import { $add, $b, $div, $on, $rm, $toggle, $txt } from '@webc.site/web'
+import { storeRead, storeWrite } from '../store/_.js'
 
 const C_TAB = 'Tab',
-  C_NAV = 'Nav',
+  C_NAV = 'TabNav',
   C_BTN = 'TabBtn',
   C_PANELS = 'Panels',
   C_FIRST = 'First',
   C_PANEL = 'Panel',
-  C_ACTIVE = 'A',
-  storeRead = (key) => {
-    if (!key || !globalThis.localStorage) return ''
-    return globalThis.localStorage.getItem(key) || ''
-  },
-  storeWrite = (key, val) => {
-    if (!key || !globalThis.localStorage) return
-    globalThis.localStorage.setItem(key, val)
-  }
+  C_ACTIVE = 'A'
 
 // Mount cross-platform concave-corner tab switcher and return [setVal, unmount]
 export default (dom, item_li, active_val = '', onChange, store_key = '') => {
@@ -43,11 +36,11 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       row_li.forEach(([val, btn, panel], idx) => {
         const on = val === current
         if (on && idx === 0) is_first = true
-        $cls(btn, on ? C_BTN + ' ' + C_ACTIVE : C_BTN)
-        if (panel) $cls(panel, on ? C_PANEL + ' ' + C_ACTIVE : C_PANEL)
+        $toggle(btn, C_ACTIVE, on)
+        if (panel) $toggle(panel, C_ACTIVE, on)
       })
       if (panels) {
-        $cls(panels, is_first ? C_PANELS + ' ' + C_FIRST : C_PANELS)
+        $toggle(panels, C_FIRST, is_first)
       }
     },
     setVal = (next_val, notify = true) => {

@@ -1,13 +1,10 @@
 # Hộp thoại modal bật lên (hỗ trợ lớp phủ, nút đóng và đóng bằng phím Esc)
 
-Lớp phủ modal dạng kính mờ dùng để căn giữa, hỗ trợ tùy chỉnh nội dung thẻ và hàm gọi lại khi đóng.
+Lớp phủ modal dạng kính mờ căn giữa, hỗ trợ tùy chỉnh nội dung thẻ, nhấp vào lớp phủ che và phím tắt `Esc` để đóng。
 
 ## Ví dụ sử dụng
 
 ```js
-import Box from './Box/_.js'
-import { $add, $div, $txt } from '@webc.site/web'
-
 const close = Box((card, boxClose) => {
   const title = $div('Title')
   $txt(title, 'Nội dung thông báo')
@@ -22,4 +19,4 @@ const close = Box((card, boxClose) => {
 - `dom`：Container mục tiêu để gắn, mặc định sử dụng `$root()`
 - `cls`：Lớp bổ sung được thêm vào nút gốc `.Box` (ví dụ: `Wide` để tạo hộp thoại rộng)
 - `onClose`：Hàm gọi lại thông báo sau khi hộp thoại đóng
-- `closable`：Có cho phép đóng bằng lớp phủ, nút góc trên bên phải và phím `Esc` hay không, mặc định là `true`
+- `closable`：Có cho phép đóng bằng lớp phủ che, nút đóng và phím `Esc` hay không, mặc định là `true`

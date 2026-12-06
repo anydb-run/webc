@@ -5,8 +5,6 @@ Memaparkan bar pemberitahuan terapung yang boleh ditutup secara manual atau hila
 ## Contoh penggunaan
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('Pengubahsuaian telah disimpan', 3)
 toastErr('Permintaan rangkaian gagal')
 ```
