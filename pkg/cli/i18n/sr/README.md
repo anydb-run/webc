@@ -153,6 +153,7 @@ webc site --preview
 - `--check`: пре превода изведите `.nt` структурну валидацију; можете пропустити са `--no-check`, подразумевано `true`
 - `--plain`: форсирајте ред по ред излаз преводног напретка; подразумевано терминал аутоматски освежавајућу траку напретка, подразумевано `false`
 - `--quiet`: искључите реално-временски излаз преводног напретка, подразумевано `false`
+- `--retry`：Broj rundi automatskog dopunskog prevođenja kad neki fajlovi završe neuspešno, podrazumevano `1`
 
 ### `build`
 

@@ -153,6 +153,7 @@ Nejprve ověří syntaxi jednoúrovňového `.nt` a interpolační proměnné po
 - `--check`: Před překladem provede ověření struktury `.nt`, lze přeskočit pomocí `--no-check`, výchozí `true`
 - `--plain`: Donutia na výpis pokroku překladu po jednotlivých řádcích. Ve výchozím nastavení se ukazatel průběhu automaticky obnovuje v terminálu. Výchozí hodnota: `false`
 - `--quiet`: vypne výstup průběhu překladu v reálném čase, výchozí hodnota `false`
+- `--retry`：Počet kol automatického doplňování překladu při selhání některých souborů, výchozí `1`
 
 ### `build`
 

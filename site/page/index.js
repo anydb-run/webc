@@ -1,88 +1,47 @@
-import { COMP_LI, FROM_LANG } from '@webc.site/catalog'
-import { $a, $add, $attr, $div, $new, $on, $span, $txt } from '@webc.site/web'
+import { COMP_LI } from '@webc.site/catalog'
+import { $add, $div } from '@webc.site/web'
 import { $i18n, onLang } from '@webc.site/i18n'
+import Card from '../../ui/Card/_.js'
+import H1 from '../../ui/H1/_.js'
+import O from '../../ui/O/_.js'
 
-const lsFetch = async (lang) => {
-  let res = await fetch('/ls/' + encodeURIComponent(lang) + '.json')
-  if (!res.ok || !res.headers.get('content-type')?.includes('json')) {
-    res = await fetch('/ls/' + encodeURIComponent(FROM_LANG) + '.json')
-  }
-  if (!res.ok) return COMP_LI.map((c) => [c.name, '', c.has_demo ? 1 : 0])
-  return res.json()
-}
-
-// Mount catalog homepage listing and filtering discovered components
-export default (host, _go, onReady) => {
+// Mount seamless catalog homepage with centered H1, blue-ring O heading, and Card grid
+export default (host, go, lsGet, onReady) => {
   const page = $div('IndexPage'),
-    hero = $div('Hero'),
-    h1 = $new('h1', 'HeroTitle'),
-    sub = $div('HeroBrief'),
-    search_bar = $div('SearchBar'),
-    search_ipt = $new('input', 'SearchInput'),
-    count_badge = $span('CountBadge'),
-    grid = $div('CardGrid')
+    [setTitle, setBrief, un_h1] = H1(page, 'WebC', ''),
+    [setCompTitle, un_o] = O(page, ''),
+    [setList, un_card] = Card(
+      page,
+      COMP_LI.map((c) => [c.name, '', '/' + c.name]),
+      ([, , href]) => go?.(href)
+    )
 
-  $attr(search_ipt, 'type', 'search')
-  $add(hero, h1, sub)
-  $add(search_bar, search_ipt, count_badge)
-  $add(page, hero, search_bar, grid)
   $add(host, page)
 
   let active = true,
-    seq = 0,
-    query = '',
-    countTpl = (n) => String(n),
-    full_li = COMP_LI.map((c) => [c.name, '', c.has_demo ? 1 : 0])
+    seq = 0
 
-  const renderCards = () => {
-      const q = query.trim().toLowerCase(),
-        shown_li = q
-          ? full_li.filter(
-              ([name, desc]) =>
-                name.toLowerCase().includes(q) ||
-                (desc || '').toLowerCase().includes(q)
-            )
-          : full_li
-      $txt(count_badge, countTpl(shown_li.length))
-      grid.textContent = ''
-      shown_li.forEach(([name, desc]) => {
-        const card = $a('CompCard'),
-          c_name = $span('CompName'),
-          c_desc = $span('CompDesc')
-        $attr(card, 'href', '/' + name)
-        $txt(c_name, name)
-        $txt(c_desc, desc || name)
-        $add(card, c_name, c_desc)
-        $add(grid, card)
-      })
-      onReady?.()
-    },
-    un_input = $on(search_ipt, 'input', () => {
-      query = search_ipt.value || ''
-      renderCards()
-    }),
-    un_i18n = $i18n((title, brief, search, count_n) => {
-      $txt(h1, title)
-      $txt(sub, brief)
-      $attr(search_ipt, 'placeholder', search)
-      countTpl = count_n
-      $txt(count_badge, countTpl(full_li.length))
-      if (query) renderCards()
+  const un_i18n = $i18n((title, brief, comp) => {
+      setTitle(title)
+      setBrief(brief)
+      setCompTitle(comp)
     }),
     un_lang = onLang(async (code) => {
       const my_seq = ++seq,
-        item_li = await lsFetch(code)
+        item_li = await lsGet(code)
       if (!active || my_seq !== seq) return
-      full_li = item_li
-      renderCards()
+      setList(item_li.map(([name, desc]) => [name, desc, '/' + name]))
+      onReady?.()
     })
 
-  renderCards()
+  onReady?.()
 
   return () => {
     active = false
-    un_input()
-    un_i18n()
     un_lang()
+    un_i18n()
+    un_card()
+    un_o()
+    un_h1()
   }
 }

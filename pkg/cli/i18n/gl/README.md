@@ -153,6 +153,7 @@ Primeiro validar a sintaxe `.nt` dun só nivel e as variables de interpolación 
 - `--check`: executar a validación da estrutura `.nt` antes de traducir; pódese saltar con `--no-check`, predeterminado `true`
 - `--plain`：forza a saída do progreso da tradución liña a liña; por defecto, a barra de progreso actualízase automaticamente no terminal, por defecto `false`
 - `--quiet`：desactiva a saída en tempo real do progreso da tradución, por defecto `false`
+- `--retry`: número de tentativas automáticas de reintentar a tradución cando algúns ficheiros fallan, por defecto `1`
 
 ### `build`
 

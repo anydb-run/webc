@@ -153,6 +153,7 @@ Unue kontrolu per [@webc.site/compile](https://www.npmjs.com/package/@webc.site/
 - `--check`: antaŭ la tradukado kontrolu la strukturon de `.nt`; uzu `--no-check` por preterlasi ĝin, defaŭlte `true`
 - --plain: devige al linia eligo de la tradukprogreso; defaŭlte la progresobendo estas aŭtomate refreŝigata en la terminalo, defaŭlta valoro `false`
 - --quiet: malŝaltas la rektan elgon de la tradukprogreso, defaŭlta valoro `false`
+- `--retry`：Nombro da aŭtomataj provoj por kompletigi tradukon kiam iuj dosieroj malsukcesas, defaŭlte `1`
 
 ### `build`
 

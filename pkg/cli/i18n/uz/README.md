@@ -153,6 +153,7 @@ Avval [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) yor
 - `--check`: tarjimadan oldin `.nt` strukturasi tekshiruvi bajariladi; `--no-check` yordamida o'tkazib yuborish mumkin, standart qiymat — `true`
 - `--plain`: tarjima jarayoni chiqishini majburiy ravishda qatorma-qator ko'rsatadi; standartda terminalda progress paneli avtomatik yangilanadi, standart qiymat — `false`
 - `--quiet`: tarjima jarayonining real vaqtdagi chiqishini o'chiradi, standart qiymat — `false`
+- `--retry`：ayrim fayllar muvaffaqiyatsiz bo‘lganda avtomatik qayta yuborish soni, standart qiymat `1`
 
 ### `build`
 

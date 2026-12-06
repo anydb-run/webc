@@ -21,6 +21,7 @@ import { scrollBind as lynxScrollBind } from '../pkg/lynx/src/scroll.js'
 
 const ROOT_DIR = resolve(import.meta.dirname, '..'),
   PKG_WEB = join(ROOT_DIR, 'pkg', 'web', 'src', 'dom.js'),
+  PKG_WEB_CLIP = join(ROOT_DIR, 'pkg', 'web', 'src', 'clip.js'),
   PKG_WEB_SCROLL = join(ROOT_DIR, 'pkg', 'web', 'src', 'scroll.js'),
   PKG_I18N = join(ROOT_DIR, 'pkg', 'i18n', 'src', 'state.js'),
   tick = () => sleep(),
@@ -122,6 +123,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
   stageCompiled = (code) =>
     code
       .replace(/^import '\.\/_\.styl'\n?/m, '')
+      .replaceAll("'@webc.site/web/clip.js'", JSON.stringify(PKG_WEB_CLIP))
       .replaceAll("'@webc.site/web/scroll.js'", JSON.stringify(PKG_WEB_SCROLL))
       .replaceAll("'@webc.site/web'", JSON.stringify(PKG_WEB))
       .replaceAll("'@webc.site/i18n'", JSON.stringify(PKG_I18N))
@@ -135,7 +137,17 @@ let tmp_dir = '',
   i18nOpen,
   toast,
   toastErr,
-  Tab
+  Tab,
+  Pop,
+  Back,
+  H1,
+  O,
+  Card,
+  Select,
+  Code,
+  Md,
+  Nav,
+  Search
 
 beforeAll(async () => {
   tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-ui-test-'))
@@ -150,7 +162,24 @@ beforeAll(async () => {
   )
   lang_li = prod.asset_li.map((a) => a.lang).sort()
 
-  for (const name of ['Box', 'Scroll', 'I18n', 'Toast', 'Tab']) {
+  for (const name of [
+    'Box',
+    'Scroll',
+    'I18n',
+    'Toast',
+    'Tab',
+    'Pop',
+    'Copy',
+    'Back',
+    'H1',
+    'O',
+    'Card',
+    'Select',
+    'Code',
+    'Md',
+    'Nav',
+    'Search'
+  ]) {
     const rel = join('ui', name, '_.js'),
       meta = prod.manifest['ui/' + name]
     let src = await read(join(ROOT_DIR, rel))
@@ -169,6 +198,16 @@ beforeAll(async () => {
   toast = toast_mod.toast
   toastErr = toast_mod.toastErr
   Tab = (await import(join(tmp_dir, 'Tab', '_.js'))).default
+  Pop = (await import(join(tmp_dir, 'Pop', '_.js'))).default
+  Back = (await import(join(tmp_dir, 'Back', '_.js'))).default
+  H1 = (await import(join(tmp_dir, 'H1', '_.js'))).default
+  O = (await import(join(tmp_dir, 'O', '_.js'))).default
+  Card = (await import(join(tmp_dir, 'Card', '_.js'))).default
+  Select = (await import(join(tmp_dir, 'Select', '_.js'))).default
+  Code = (await import(join(tmp_dir, 'Code', '_.js'))).default
+  Md = (await import(join(tmp_dir, 'Md', '_.js'))).default
+  Nav = (await import(join(tmp_dir, 'Nav', '_.js'))).default
+  Search = (await import(join(tmp_dir, 'Search', '_.js'))).default
 })
 
 afterAll(() => {
@@ -569,5 +608,161 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     } finally {
       delete globalThis.localStorage
     }
+  })
+
+  test('ui/Pop, ui/Back, ui/H1, ui/O, ui/Card, ui/Select, ui/Code, ui/Md, and ui/Nav work and clean up', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    const host = dom.makeNode('div'),
+      [setPop, un_pop] = Pop(
+        host,
+        (t) => {
+          t.textContent = 'Trigger'
+        },
+        (p) => {
+          p.textContent = 'Tip'
+        },
+        'bottom'
+      )
+    const pop_el = findByClass(host, 'Pop')[0]
+    expect(pop_el.classList.contains('Bottom')).toBe(true)
+    setPop(true, 'Done')
+    expect(pop_el.classList.contains('A')).toBe(true)
+    expect(pop_el.classList.contains('Done')).toBe(true)
+
+    let back_taps = 0
+    const un_back = Back(host, '/home', () => ++back_taps)
+    await tick()
+    const back_el = findByClass(host, 'Back')[0]
+    expect(back_el.getAttribute('aria-label')).toBe('返回')
+    back_el.emit('click', { preventDefault: () => {} })
+    expect(back_taps).toBe(1)
+
+    const [setTitle, setBrief, un_h1] = H1(host, 'WebC', 'Intro')
+    expect(host.children.some((c) => c.className === 'H1')).toBe(true)
+    setTitle('Updated')
+    setBrief('Brief')
+    expect(findByClass(host, 'Brief')[0].textContent).toBe('Brief')
+
+    const [setO, un_o] = O(host, 'Sec', (extra) => {
+      extra.textContent = 'R'
+    })
+    setO('Section')
+    expect(findByClass(host, 'O')[0].children[0].textContent).toBe('Section')
+
+    const picked_li = [],
+      [setCards, un_card, setCardActive] = Card(
+        host,
+        [['Box', 'Modal', '/Box']],
+        (item) => picked_li.push(item[0])
+      )
+    setCards([
+      ['Copy', 'Copy btn', '/Copy'],
+      ['Tab', 'Tab view', '/Tab']
+    ])
+    setCardActive(1)
+    const card_li = findByClass(host, 'Card')
+    expect(card_li.length).toBe(2)
+    expect(card_li[1].classList.contains('A')).toBe(true)
+    card_li[0].emit('click', { preventDefault: () => {} })
+    expect(picked_li).toEqual(['Copy'])
+
+    const sel_changes = [],
+      [setSel, getSel, un_sel] = Select(host, ['bun', 'npx'], 'bun', (v) =>
+        sel_changes.push(v)
+      )
+    expect(getSel()).toBe('bun')
+    setSel('npx', true)
+    expect(getSel()).toBe('npx')
+    expect(sel_changes).toEqual(['npx'])
+
+    const [setCode, un_code] = Code(host, 'echo 1', 'sh', true)
+    expect(findByClass(host, 'Code')[0].classList.contains('Inline')).toBe(true)
+    setCode('echo 2')
+    expect(findByClass(host, 'Code')[0].children[0].textContent).toBe('echo 2')
+
+    const [setMd, un_md] = Md(host, '# H1\n\n```js\nconst a = 1\n```')
+    expect(findByClass(host, 'Md')[0].children.length).toBe(1)
+    setMd('# H1\n\n## Sub\n\nParagraph')
+    expect(findByClass(host, 'MdH2')[0].children[0].textContent).toBe('Sub')
+
+    const scroll_view = dom.makeNode('div')
+    scroll_view.scrollTop = 0
+    const [nav_l, nav_r, un_nav] = Nav(host, scroll_view)
+    expect(nav_l.className).toBe('NavL')
+    expect(nav_r.className).toBe('NavR')
+    scroll_view.scrollTop = 100
+    scroll_view.emit('scroll')
+    expect(findByClass(host, 'Nav')[0].classList.contains('Hide')).toBe(true)
+    scroll_view.scrollTop = 20
+    scroll_view.emit('scroll')
+    expect(findByClass(host, 'Nav')[0].classList.contains('Hide')).toBe(false)
+
+    un_nav()
+    un_md()
+    un_code()
+    un_sel()
+    un_card()
+    un_o()
+    un_h1()
+    un_back()
+    un_pop()
+    expect(host.children.length).toBe(0)
+  })
+
+  test('ui/Search opens modal, filters items, navigates with keyboard, and picks result', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    const host = dom.makeNode('div'),
+      picked_li = [],
+      un_search = Search(
+        host,
+        () => [
+          ['Box', 'Modal popup', '/Box'],
+          ['Copy', 'Copy icon button', '/Copy'],
+          ['Tab', 'Seamless tab switcher', '/Tab']
+        ],
+        dom.body,
+        (item) => picked_li.push(item[0])
+      )
+
+    await tick()
+    const trig = findByClass(host, 'SearchBtn')[0]
+    expect(trig.getAttribute('aria-label')).toBe('搜索')
+
+    trig.emit('click')
+    await tick()
+
+    const box = findByClass(dom.body, 'SearchBox')[0],
+      list = findByClass(box, 'CardLi')[0],
+      ipt = findByClass(box, 'SearchIpt')[0]
+    expect(findByClass(list, 'Card').length).toBe(3)
+
+    ipt.value = 'copy'
+    ipt.emit('input')
+    expect(findByClass(list, 'Card').length).toBe(1)
+
+    ipt.emit('keydown', { key: 'Enter', preventDefault: () => {} })
+    expect(picked_li).toEqual(['Copy'])
+    expect(findByClass(dom.body, 'SearchBox').length).toBe(0)
+
+    un_search()
+    expect(host.children.length).toBe(0)
   })
 })

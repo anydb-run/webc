@@ -148,6 +148,9 @@ describe('CLI i18n, and Rsbuild web build', () => {
       cpSync(join(process.cwd(), 'ui/Copy'), join(tmp, 'ui/Copy'), {
         recursive: true
       })
+      cpSync(join(process.cwd(), 'ui/Pop'), join(tmp, 'ui/Pop'), {
+        recursive: true
+      })
       const res = await buildCmd({
         entry: 'ui/Copy/demo/_.js',
         dir_li: ['ui'],

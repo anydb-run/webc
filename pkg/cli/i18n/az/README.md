@@ -153,6 +153,7 @@ Qovluqdakı bütün komponent terminlərini skan edin və inkişaf rejimində ko
 - `--check`: Tərcümədən əvvəl `.nt` struktur yoxlamasını icra edin; keçmək üçün `--no-check` istifadə edilə bilər, standart `true`
 - `--plain`: Tərcümə irəliləyişini məcburi olaraq sətir-sətir çıxış edin; standart olaraq terminalda irəliləyiş zolağı avtomatik yenilənir, standart `false`
 - `--quiet`: Real vaxt tərcümə irəliləyişinin çıxışını bağlayın, standart `false`
+- `--retry`：bəzi fayllar uğursuz olduqda avtomatik təkrar cəhd sayı, standart olaraq `1`
 
 ### `build`
 

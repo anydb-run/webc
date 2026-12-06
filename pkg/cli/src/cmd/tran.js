@@ -29,7 +29,8 @@ const NT_CONF = 'i18n.nt',
       return { dir: resolved, from: from_lang, ...(to ? { to } : {}) }
     })
   },
-  writeErr = (s) => process.stderr.write(s)
+  writeErr = (s) => process.stderr.write(s),
+  FAIL_COUNT_RE = /\b(\d+)\s+file(?:\(s\)|s?)\s+failed\b/i
 
 // Render structured SDK progress events to stderr (TTY bar or plain line output)
 export const progressRender =
@@ -53,6 +54,22 @@ export const progressRender =
             ' cached\n'
         )
       }
+      return
+    }
+    if (kind === 'start') {
+      if (!plain && done === 0 && rel) {
+        out('\r... ' + rel + '\x1b[K')
+      }
+      return
+    }
+    if (kind === 'retry') {
+      out(
+        (plain ? '' : '\r\x1b[K') +
+          'RETRY ' +
+          (rel ? rel + ': ' : '') +
+          (msg || '') +
+          '\n'
+      )
       return
     }
     if (kind === 'done' || kind === 'fail') {
@@ -96,7 +113,7 @@ export const progressRender =
     }
   }
 
-// Translate .nt and markdown docs via in-process @i18n.site/sdk
+// Translate .nt and markdown docs via in-process @i18n.site/sdk with bounded pass retries
 export default async ({
   cwd = process.cwd(),
   conf = '',
@@ -111,6 +128,7 @@ export default async ({
   check = true,
   plain = false,
   quiet = false,
+  retry = 1,
   on_progress
 } = {}) => {
   const base_dir = resolve(cwd),
@@ -134,16 +152,52 @@ export default async ({
       include_demo: true
     })
   }
-  const cb =
-    on_progress ??
-    (quiet ? undefined : progressRender(plain || !process.stderr.isTTY))
-  return tranDir({
-    ...scope,
-    ...(api ? { api } : {}),
-    ...(api_conf ? { apiConf: api_conf } : {}),
-    ...(jobs ? { concurrency: jobs } : {}),
-    ...(to ? { to } : {}),
-    ...(theirs ? { theirs: true } : {}),
-    ...(cb ? { onProgress: cb } : {})
-  })
+  const is_plain = plain || !process.stderr.isTTY,
+    render = quiet ? undefined : progressRender(is_plain),
+    max_retry = Math.max(0, Math.trunc(retry))
+
+  for (let pass = 0, prev_fail = Infinity; ; ++pass) {
+    let ev_fail = 0
+    const onEv = (ev) => {
+      if (ev.kind === 'done' || ev.kind === 'fail') {
+        ev_fail = ev.fail ?? ev_fail
+      }
+      if (on_progress) on_progress(ev)
+      else if (render) render(ev)
+    }
+    try {
+      return await tranDir({
+        ...scope,
+        ...(api ? { api } : {}),
+        ...(api_conf ? { apiConf: api_conf } : {}),
+        ...(jobs ? { concurrency: jobs } : {}),
+        ...(to ? { to } : {}),
+        ...(theirs ? { theirs: true } : {}),
+        onProgress: onEv
+      })
+    } catch (err) {
+      const match = FAIL_COUNT_RE.exec(err?.message || ''),
+        fail_cnt = ev_fail || (match ? Number(match[1]) : 0)
+      if (
+        pass >= max_retry ||
+        fail_cnt <= 0 ||
+        (pass > 0 && fail_cnt >= prev_fail)
+      ) {
+        throw err
+      }
+      prev_fail = fail_cnt
+      if (!quiet) {
+        writeErr(
+          (is_plain ? '' : '\r\x1b[K') +
+            'RETRY pass ' +
+            (pass + 1) +
+            '/' +
+            max_retry +
+            ': retrying ' +
+            fail_cnt +
+            ' file(s)\n'
+        )
+      }
+    }
+  }
 }

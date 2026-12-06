@@ -153,6 +153,7 @@ Defnyddio [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile)
 - `--check`: gwiriado strwythur `.nt` cyn cyfieithu, gellir ei hepgor gyda `--no-check`, rhagosodedig `true`
 - `--plain`: Gorfoddi gweithgynhyrchu cynnydd cyfieithiad yn linell-wrth-linell, yn bennaf mae bar cynnydd yn cael ei diweddaru yn awtomatig yn y terfynell, yn bennaf `false`
 - `--quiet`: Anallu gweithgynhyrchu cynnydd cyfieithiad mewn amser real, yn bennaf `false`
+- `--retry`：Nifer y cylchoedd aildargydawol awtomatig pan mae rhai ffeiliau yn methu, gwerth dioeddol `1`
 
 ### `build`
 

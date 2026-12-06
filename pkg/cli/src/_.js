@@ -2,15 +2,6 @@
 
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
-import addCmd from './cmd/add.js'
-import buildCmd from './cmd/build.js'
-import devCmd from './cmd/dev.js'
-import dlCmd from './cmd/dl.js'
-import i18nCmd from './cmd/i18n.js'
-import newCmd from './cmd/new.js'
-import pubCmd from './cmd/pub.js'
-import siteCmd from './cmd/site.js'
-import tranCmd from './cmd/tran.js'
 import {
   DEFAULT_DEST,
   DEFAULT_DL_OUT,
@@ -21,6 +12,11 @@ import {
   DEFAULT_SUFFIX,
   DEFAULT_UI_DIR
 } from './const.js'
+
+const cmd =
+  (path) =>
+  async (...arg_li) =>
+    (await import(path)).default(...arg_li)
 
 const cli = async (argv = hideBin(process.argv)) =>
   yargs(argv)
@@ -33,8 +29,13 @@ const cli = async (argv = hideBin(process.argv)) =>
           .positional('name', { type: 'string', demandOption: true })
           .option('ui-dir', { type: 'string', default: DEFAULT_UI_DIR })
           .option('from', { type: 'string', default: DEFAULT_FROM }),
-      (args) => {
-        const dir = newCmd(args.name, process.cwd(), args.uiDir, args.from)
+      async (args) => {
+        const dir = await cmd('./cmd/new.js')(
+          args.name,
+          process.cwd(),
+          args.uiDir,
+          args.from
+        )
         console.log(dir)
       }
     )
@@ -51,7 +52,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('lynx', { type: 'boolean', default: false })
           .option('desktop', { type: 'boolean', default: false }),
       async (args) => {
-        await devCmd({
+        await cmd('./cmd/dev.js')({
           comp: args.comp,
           ui_dir: args.uiDir,
           from_lang: args.from,
@@ -78,7 +79,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('port', { type: 'number', default: 4173 })
           .option('host', { type: 'string', default: '127.0.0.1' }),
       async (args) => {
-        const res = await siteCmd({
+        const res = await cmd('./cmd/site.js')({
           ui_dir: args.uiDir,
           site_dir: args.siteDir,
           from_lang: args.from,
@@ -103,7 +104,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('out', { type: 'string', default: DEFAULT_DL_OUT })
           .option('tran', { type: 'boolean', default: false }),
       async (args) => {
-        const res = await dlCmd({
+        const res = await cmd('./cmd/dl.js')({
           ui_dir: args.uiDir,
           from_lang: args.from,
           out: args.out,
@@ -122,7 +123,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('name', { type: 'string', default: DEFAULT_PKG })
           .option('ver', { type: 'string', default: '' }),
       async (args) => {
-        const res = await pubCmd({
+        const res = await cmd('./cmd/pub.js')({
           dl_dir: args.dl,
           out: args.out,
           name: args.name,
@@ -142,7 +143,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('lang', { type: 'array', default: [] })
           .option('force', { type: 'boolean', default: false }),
       async (args) => {
-        const res = await addCmd({
+        const res = await cmd('./cmd/add.js')({
           comp_li: args.comp,
           from: args.from,
           out: args.out,
@@ -167,7 +168,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('tran', { type: 'boolean', default: false })
           .option('include-demo', { type: 'boolean', default: false }),
       async (args) => {
-        const res = await i18nCmd({
+        const res = await cmd('./cmd/i18n.js')({
           dir_li: args.dir.map(String),
           from_lang: args.from,
           target: args.target,
@@ -196,9 +197,10 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('purge', { type: 'boolean', default: false })
           .option('check', { type: 'boolean', default: true })
           .option('plain', { type: 'boolean', default: false })
-          .option('quiet', { type: 'boolean', default: false }),
+          .option('quiet', { type: 'boolean', default: false })
+          .option('retry', { type: 'number', default: 1 }),
       async (args) => {
-        const res = await tranCmd({
+        const res = await cmd('./cmd/tran.js')({
           dir_li: args.dir.map(String),
           conf: args.conf,
           from_lang: args.from,
@@ -209,7 +211,8 @@ const cli = async (argv = hideBin(process.argv)) =>
           clear: args.purge,
           check: args.check,
           plain: args.plain,
-          quiet: args.quiet
+          quiet: args.quiet,
+          retry: args.retry
         })
         console.log(JSON.stringify(res))
       }
@@ -229,7 +232,7 @@ const cli = async (argv = hideBin(process.argv)) =>
           .option('tran', { type: 'boolean', default: false })
           .option('desktop', { type: 'boolean', default: false }),
       async (args) => {
-        const res = await buildCmd({
+        const res = await cmd('./cmd/build.js')({
           entry: args.entry,
           dir_li: args.dir.map(String),
           from_lang: args.from,

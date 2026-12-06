@@ -153,6 +153,7 @@ Gebruik eerst [@webc.site/compile](https://www.npmjs.com/package/@webc.site/comp
 - `--check`: Voert vóór de vertaling een validatie van de `.nt`-structuur uit. Gebruik `--no-check` om dit over te slaan. Standaard `true`
 - `--plain`: Forceert de vertalingsvoortgang om regel voor regel te worden weergegeven. Standaard wordt de voortgangsbalk automatisch bijgewerkt in de terminal. Standaardwaarde: `false`
 - `--quiet`: Schakelt de realtime weergave van de vertaalvoortgang uit, standaard `false`
+- `--retry`: aantal automatische herhaalrondes voor hervertaling bij gedeeltelijke mislukking van bestanden, standaard `1`
 
 ### `build`
 

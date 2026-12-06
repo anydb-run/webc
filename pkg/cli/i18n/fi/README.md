@@ -153,6 +153,7 @@ Validoi ensin [@webc.site/compile](https://www.npmjs.com/package/@webc.site/comp
 - `--check`: Suorita `.nt`-rakenteen validointi ennen käännöstä, ohitetaan `--no-check`:llä, oletus `true`
 - `--plain`: Pakota käännöksen edistyksen tulostus rivittain, oletuksena päätteessä päivitetään edistymispalkki automaattisesti, oletus `false`
 - `--quiet`: Poista reaaliaikainen käännöksen edistyksen tulostus, oletus `false`
+- `--retry`: Automaattisten lisäkäännösuudelleenyritysten kerrosluku, kun osa tiedostoista epäonnistuu; oletus `1`
 
 ### `build`
 

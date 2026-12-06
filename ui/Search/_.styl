@@ -1,0 +1,144 @@
+.SearchBtn
+  width 44px
+  height 44px
+  border-radius 22px
+  display inline-flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+  background linear-gradient(180deg, #ffffffec, #f5f5f7b0)
+  backdrop-filter blur(8px) saturate(150%)
+  border 1px solid #00000018
+  box-shadow inset 0 1px 0 #fff9
+  color #444
+  cursor pointer
+  user-select none
+  transition transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease
+
+  &:hover
+    border-color #9999
+    box-shadow inset 0 0 6px #00000028
+
+  &:active
+    transform scale(0.96)
+
+  &>.Ico
+    width 20px
+    height 20px
+    background currentColor
+    mask url('./svg/search.svg') center / 20px no-repeat
+    opacity 0.8
+
+.Search
+  display flex
+  flex-direction column
+  min-height 0
+  max-height 100%
+  overflow hidden
+
+  &>.SearchHead
+    display flex
+    align-items center
+    gap 10px
+    padding 0 12px
+    margin-bottom 14px
+    height 44px
+    flex-shrink 0
+    border-radius 14px
+    background linear-gradient(180deg, #ffffff 0, #f5f5f7cc 100%)
+    border 1px solid #00000016
+    box-shadow inset 0 1px 2px #00000008
+
+    &:focus-within
+      border-color #0071e380
+
+  .SearchIco
+    width 18px
+    height 18px
+    flex-shrink 0
+    background #777
+    mask url('./svg/search.svg') center / 18px no-repeat
+
+  .SearchIpt
+    flex 1
+    min-width 0
+    height 100%
+    border none
+    outline none
+    background transparent
+    font-family inherit
+    font-size 15px
+    color #222
+
+    &::placeholder
+      color #888
+
+    &::-webkit-search-cancel-button
+      display none
+
+  .ClearBtn
+    width 26px
+    height 26px
+    border-radius 13px
+    display inline-flex
+    align-items center
+    justify-content center
+    flex-shrink 0
+    color #777
+    cursor pointer
+    transition background 0.2s ease, color 0.2s ease
+
+    &:hover
+      background #0000000d
+      color #222
+
+    &.Hide
+      display none
+
+    &>.Ico
+      width 14px
+      height 14px
+      background currentColor
+      mask url('./svg/clear.svg') center / 14px no-repeat
+
+  &>.SearchList
+    max-height 54vh
+
+    &>.View
+      max-height 54vh
+
+    .CardLi
+      padding 2px 14px 4px 2px
+      box-sizing border-box
+
+  .SearchEmpty
+    padding 28px 12px
+    text-align center
+    font-size 14px
+    color #777
+
+    &.Hide
+      display none
+
+@media (max-width 640px)
+  .Box.SearchBox
+    align-items flex-start
+    padding 14px 12px
+
+    &>.Wrap>.Card
+      max-height 68dvh
+      padding 16px
+      border-radius 20px
+
+    .SearchIpt
+      font-size 16px
+
+    .SearchList
+      max-height 48dvh
+
+      &>.View
+        max-height 48dvh
+
+    .CardLi
+      grid-template-columns minmax(0, 1fr)
+      padding 2px 10px 4px 2px

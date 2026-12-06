@@ -4672,3 +4672,60 @@ inl4vVo_HvATOO3a7CCUug # clipWrite
 cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
 L4uEVVrx-qlJbYrayvrhtQ ນຳເຂົ້າຈາກ `@webc.site/web/scroll.js`:
 vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`: ຜູກມັດແຖບເລື່ອນສຳຜັດ `bar` / ຕົວເລື່ອນ `si` ເຂົ້າກັບ `view` ແລະ `inner` ເມື່ອເລື່ອນເມົ້າ, ປັບຂະໜາດໂດຍອັດຕະໂນມັດຜ່ານ `ResizeObserver` ແລະ microtask, ສົ່ງຄືນຄູ່ຄ່າ `[sync, unmount]` ເພື່ອຄວບຄຸມ.
+@README.md/ka/KadriVxu7ToCeo2i3Ro76Q
+OqyD49jouC8bv1MVVuFSXQ # @webc.site/web
+wG2hTHkh8v0KhKRPuEggnA ბრაუზერის ნატური DOM-ის მინიმალისტური ოპერაციის პრიმიტივების ბიბლიოთეკა, ვირტუალური DOM-ისა და რუნტაიმის შაბლონების ინტერპრეტაციის ზედმეტი ხარჯის გარეშე.
+v_dKYvCcuIgeBSP422ds_w ყველა ინტერფეისი [Lynx](https://lynxjs.org/)-ის აგების რეჟიმში [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild)-ს მიერ ავტომატურად ანაწყოება შესაფერის [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) კვანძის პრიმიტივებზე.
+BToVobQvOJ2eIicmbQg8UA # გამოყენება
+V3Zi29TrE3Qck30LORG0iQ დემონსტრაცია [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js)-დან:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+q8jW5TETdpth9LXycn4kGg import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+oO318b7ZCf1jgKvdq40FsQ import { clipWrite } from '@webc.site/web/clip.js'
+EM1lUtt1J4RK49z7pAS9TQ const TEXT = 'https://webc.site'
+pwH0peeRVIi08i4B35SW2w // მონტაჟდება მდგომარეობის ზოლი დაწკაპუნებით დასაკოპირებელი მოქმედებით და დაბრუნებულია განმონტაჟების ფუნქცია
+38eyVG6UtIRq5aqrbBasRA const mount = (dom) => {
+HVixjorcYjWTJQNSLalqQw const root = $div('Copy'),
+fOTJSAT345-NWNmKM2PKSQ btn = $b('Btn'),
+d1wXxMGl_rqOQT3D_WToAQ status = $div('Status')
+C6ZcmIr-kyorms5itCxzRQ $txt(btn, 'Copy URL')
+GacVbHkL0L7rSCo5_qiPhQ $txt(status, 'Idle')
+mLBw2bIFvRBCj3Emmkmx5Q $attr(btn, 'role', 'button')
+2ZD7eX_3EXkWhfvl9o2TBw $style(root, { display: 'flex', gap: '8px' })
+kTiFWbeOxYI1IVOXBZSe8g $add(root, btn, status)
+EHXMVW2v4aDN6FJc2n6U6Q $add(dom, root)
+1nxpPHv4RoPkF3abl80u9w const unTap = $on(btn, 'tap', async () => {
+UuBWVkbfQM8ISwqqfXc5TA await clipWrite(TEXT)
+oi9U42Y8RkMOzrGBqm2ZFQ $cls(root, 'Copy Done')
+XbHmaAqxB-TLadWCp7pyJg $txt(status, 'Copied')
+lVF9pgd6-xQlPDzHELR7vw return () => {
+c456vGvQIDHG3XuuUp9g0w unTap()
+c3vtRwaLrrwr1NxATKcAlA root.parentNode?.removeChild(root)
+3XvsxVuq7WGKe4-STiCRJw export default mount
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ინტერფეისები
+IopxmaBMuv7uF32k9yG21g # კვანძის შექმნა
+HS6KgRTD3YX88eDKAHvK1w შემდეგი ფუნქციები ქმნის შესაბამისი ტეგის ელემენტს და, არაცარიელი `cls`-ის გადაცემისას ადგენს `className`-ს:
+qMED6ZEbkB0BCSYIVy8PFA `$new(tag, cls)`: ნებისმიერი ტეგის სახელით ელემენტის შექმნა
+gnu8AHa7uLpx-bx6_hqU2Q `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`: ხშირად გამოყენებული სემანტიკური კვანძების შექმნა
+Aik1HrZA5jhSj3__hdhBEw `$scroll(cls)`: გადასაწევი კონტეინერის ელემენტის შექმნა
+3WsE7PUfykh6ormt0oHQEQ `$root()`: `document.body`-ს დაბრუნება
+wM5OA6Lq2Om9VGP0VMLVTw # კვანძის ოპერაციები
+-wBLvMvbPRSYfKS4zcDW9Q `$txt(el, text)`: `textContent`-ის დაცევა; `null` ან `undefined`-ის შემთხვევაში ცარიელი სტრიქონის დაყენება
+PJ1vx3uHRGXUM27ri2OIGg `$cls(el, cls)`: ელემენტის `className`-ის ჩასმა
+zrtXHaWZwwJjdREzVkYeSA `$attr(el, key, val)`: ატრიბუტის მნიშვნელობის ჩაწერა; `val` = `true`-ის შემთხვევაში ცარიელი ატრიბუტის ჩაწერა, `false`, `null` ან `undefined`-ის შემთხვევაში ატრიბუტის მოცილება
+c1ju0zGo7jlrEHOAUC8S8w `$style(el, style_obj)`: მხარდაჭერს როგორც ინლაინ სტილის სტრიქონს, ისე სტილის ობიექტის პირდაპირ შერწყმას
+W8n5-VkQbZei4Ll3QjltIQ `$add(parent, ...child_li)`: ბოლოში მასობრივად ქვეკვანზების დამატება
+Yl88qFULDXUSELpwb5_iRw `$ins(parent, child, ref)`: ქვეკვანზის ჩასმა `ref` კვანძის წინ (`ref`-ის გამოტოვებისას ბოლოში დამატება)
+IQXpZBHc55VusZQW_I4RMQ `$rm(parent, child)`: მშობელი კვანზიდან მითითებული ქვეკვანზის მოცილება
+svTfxQfHgQUEAzRS0aDLSg # მოვლენების დაკვირვება
+M_xOtAzL1Forbg1KHM_veA `$on(el, evt, fn)`: მოვლენის დაკვირვების დაბმა და განხსნის ფუნქციის დაბრუნება; მრავალპლატფორმურობის ერთიანობისთვის მოვლენის სახელი `tap` ავტომატურად ანაწყოება ბრაუზერის `click`-ზე
+Eo7mF87NRlsSvboY3xziHg `$esc(fn)`: `document.body`-ზე `keyup`-ის `Escape` ღილაკის დაკვირვება; თუ ფოკუსი ამჟამად `INPUT` ან `TEXTAREA`-შია, ჯერ მიდევნება, სხვა შემთხვევაში `fn()`-ის გაშვება; განხსნის ფუნქციის დაბრუნება
+3eXH_VA72nTQsVOhy_KMwA # css და cssLoad
+G888w78UgG6M7hD3Mzl75g `@webc.site/web/css.js`-დან იმპორტი, დამოუკიდებელი პაკეტირებისა და ონლაინ URL-ით იმპორტირებული კომპონენტებისთვის სტილების ავტომატური მონტაჟისა და დუბლიკატების აღმოფხვრის მიზნით:
+MGPMZrJWbXJbBdq0bLpMbg `css(txt, root = document)`: ტექსტის შინაარსის მიხედვით `root`-ში დუბლიკატების აღმოფხვრა; პრიორიტეტულად `CSSStyleSheet`-ისა და `adoptedStyleSheets`-ის მეშვეობით ინექცია, მხარდაჭერის ნაკლის შემთხვევაში `<style>` კვანძში ჩაწერაზე გადასვლა
+FujKQXn-WO6lAgw0-PYJXw `cssLoad(url, doc = document)`: სტანდარტიზებული URL-ის მიხედვით დუბლიკატების აღმოფხვრა, `document.head`-ში `<link rel="stylesheet">`-ის დამატება
+inl4vVo_HvATOO3a7CCUug # clipWrite
+1P0ml1EmuONIFJlamGkTGA `@webc.site/web/clip.js`-დან იმპორტი, ბრაუზერის `navigator.clipboard.writeText(text)`-ის მისაწოდებლად ტექსტის ჩაწერისთვის.
+cm4EF7AuNXhWZWLf1sgIIQ # scrollBind
+L4uEVVrx-qlJbYrayvrhtQ `@webc.site/web/scroll.js`-დან იმპორტი:
+vBNaUfCjUgYpa6YHGfv-nw `scrollBind(root, view, inner, bar, si, is_h = false)`: `view`-სა და `inner`-ზე hover-drag ვირტუალური სქროლბარის `bar` / სლაიდერის `si` დაბმვა; `ResizeObserver`-ისა და მიკროდავალების მეშვეობით ზომების ავტომატური სინქრონიზაცია; `[sync, unmount]` კონტროლის კორტეჟის დაბრუნება.

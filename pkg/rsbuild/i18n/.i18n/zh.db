@@ -3326,3 +3326,991 @@ as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：የራስን ማሽን የመጀመሪያ
 y7pqo3To6eP76PtshVfGLA ከ `@webc.site/rsbuild/site.js` ይውሰዱ፦
 ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：በማሳያ ጣቢያ የልማት ሁነታ ውስጥ `/ls/<lang>.json` እና `/doc/<Comp>/<lang>.md`ን በመከለል የክፍል ዝርዝርንና ሰነዶችን በዳይናሚክ ሁኔታ ይመልሳል
 kqL6jPjrHdQAi_wTRBk4ow ረዳት ማውጣት፦ `DEFAULT_SITE`፣ `siteCompScan`፣ `siteLangScan`፣ `docRead`፣ `briefFromMd`፣ `lsBuild`፣ `catalogCodeGen`
+@README.md/et/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg [Rsbuild](https://rsbuild.dev/) pluginaarv ja arendusselber middleware Webi ja [Lynx](https://lynxjs.org/) kahepoolse koostamise ühtlustamiseks.
+FfaDSKVS80kmSiCtbRIEaw Vastutab Styluse koostamise ja komponentidevaheliste stiilipiirangute kontrolli ühendamise, `$i18n` makro reaalajas ümberkirjutamise, arendusfaasi keelenpakete taotlusliidese ja failide muutuste soojakäivituse pakkumise ning komponentide demokaasa ressursside indeksi liidese eest.
+BToVobQvOJ2eIicmbQg8UA # Kasutamine
+GhsmKLOHdjRsFDGVDMkubA Näide [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) failist:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Genereerib Webi Rsbuild seadistuse demokaasa arendusmooduliga
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Genereerib Lynxi Rsbuild seadistuse SSE uuestikäivituskanaliga
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Kontrollib komponentide stiilireegleid (komponentidevaheline @import failis _.styl on keelatud)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Liides
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` genereerib täieliku Rsbuild seadistuse objekti:
+WEYO2DTw3BmbWKEY_5nYag Üldised valikud: `cwd`, `target` (`'web'` või `'lynx'`), `entry`, `out_dir` (vaikimisi `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Webi erivalikud: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Kui valitud on `target: 'lynx'`, laaditakse [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), mis suunab `@webc.site/web`, `clip.js` ja `scroll.js` automaatselt vastavatele [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) implementatsioonidele ning seadistab `all-in-one` jagamisstrateegia
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` ja püsiva sündmuste voogu tee `I18N_WATCH_PATH` (`'/_i18n_watch'`) eksportitakse vaikimisi sisendpunkst:
+XbDZ7vcexxM_Sl8jomnftA `stylCheck` käivitatakse enne `.styl` failide teisendamist
+Q-fu-kq4YUjk3tSSC4GJVQ Teisendades `.js` moodulit, mis sisaldab `$i18n`, leitakse ülespoole komponenti `i18n/<from_lang>/_.nt` fail ja kutsutakse `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Arendusselber sisaldab sisse ehitatud `/_i18n/<comp_key>/<lang>.js` vajadusel koostamise liidest ja `.nt` failide jälgimise SSE teavitusi
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck ja stylCompile
+v6hIVj2G9gJB3E49rXDq2w Impordeeritakse `@webc.site/rsbuild/stylCheck.js` failist:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: kontrollib, kas failides, mis lõpevad `/_.styl`, esineb `@import` reegleid; komponentidevahelise viide avastamisel visatakse struktureeritud viga ja soovitatakse importida `_.js` failis
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: käivitab esmalt `stylCheck`, seejärel koostab [Styluse](https://stylus-lang.com/) abil puhtaks CSS stringiks
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload ja lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Impordeeritakse `@webc.site/rsbuild/lynxReload.js` failist:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: registreerib `RELOAD_PATH` (`'/_webc_reload'`) SSE lõpupunkti; pärast iga Lynxi vigadeta inkrementaalset koostamist saadetakse peremehe kliendile `data: reload`
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: tagastab selle masina esimese mitte-loopback IPv4 kohaliku võrgu aadressi mobiilseadmetele QR-koodi skannimiseks või debug aadressi sisestamiseks
+01-BWEGFelIPRFCP7NkXlw # Demokaasa tööriistad ja pluginad
+y7pqo3To6eP76PtshVfGLA Impordeeritakse `@webc.site/rsbuild/site.js` failist:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: demokaasa arendusrežiimis püüab üles `/ls/<lang>.json` ja `/doc/<Comp>/<lang>.md`, tagastades dünaamiliselt komponentide loendi ja dokumendid
+kqL6jPjrHdQAi_wTRBk4ow Abi-eksport: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/tr/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web ve [Lynx](https://lynxjs.org/) çift platformlu derlemeyi birleştiren [Rsbuild](https://rsbuild.dev/) eklenti seti ve geliştirme sunucusu ara katman yazılımı.
+FfaDSKVS80kmSiCtbRIEaw Stylus derlemesi ve bileşenler arası stil kısıtlamalarını denetlemekten, `$i18n` makrolarını gerçek zamanlı olarak yeniden yazmaktan, geliştirme sırasında dil paketi istek arayüzü ve dosya değişiklikleri için sıcak yenileme sağlamaktan, ayrıca bileşen gösterim sitesi kaynak dizini arayüzünü sunmaktan sorumludur.
+BToVobQvOJ2eIicmbQg8UA # Kullanım
+GhsmKLOHdjRsFDGVDMkubA Örnek [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) dosyasından alınmıştır:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Gösterim sitesi geliştirme ara katman yazılımı içeren Web Rsbuild yapılandırmasını oluşturur
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE yeniden yükleme kanalı içeren Lynx Rsbuild yapılandırmasını oluşturur
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Bileşen stil kurallarını doğrular (_.styl dosyalarında bileşenler arası @import yasaktır)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Arayüzler
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` tam bir Rsbuild yapılandırma nesnesi oluşturur:
+WEYO2DTw3BmbWKEY_5nYag Genel seçenekler: `cwd`, `target` (`'web'` veya `'lynx'`), `entry`, `out_dir` (varsayılan `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web'e özgü seçenekler: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` seçildiğinde [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) paketi yüklenir; `@webc.site/web`, `clip.js` ve `scroll.js` otomatik olarak [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) içindeki ilgili uygulamalara yönlendirilir ve `all-in-one` paket ayırma stratejisi yapılandırılır
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` ve kalıcı olay akışı yolu `I18N_WATCH_PATH`（`'/_i18n_watch'`）varsayılan giriş noktasından dışa aktarılır:
+XbDZ7vcexxM_Sl8jomnftA `.styl` dosyaları dönüştürülmeden önce `stylCheck` çalıştırılır
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` içeren `.js` modülleri dönüştürülürken, yukarı yönde bileşenin `i18n/<from_lang>/_.nt` dosyası bulunur ve `i18nTransform` çağrılır
+vB8xyXhmwndGP9j3kUD7Yw Geliştirme sunucusu, isteğe bağlı derleme arayüzü için `/_i18n/<comp_key>/<lang>.js` ve `.nt` dosyalarını izleyen SSE iletimleri dahili olarak barındırır
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck ve stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` dosyasından içe aktarılır:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: `/_.styl` ile biten tüm dosyalarda `@import` kurallarının olup olmadığını denetler; bileşenler arası referanslar bulunduğunda yapılandırılmış bir hata atar ve `_.js` içinden içe aktarma yapılmasını önerir
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Önce `stylCheck` işlemini yürütür, ardından [Stylus](https://stylus-lang.com/) kullanarak saf CSS dizesine derler
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload ve lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` dosyasından içe aktarılır:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: `RELOAD_PATH`（`'/_webc_reload'`）SSE uç noktasını kaydeder; her Lynx artımlı ve hatasız derlemeden sonra ana istemciye `data: reload` mesajı gönderir
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Mobil cihazların QR kodu okutması veya hata ayıklama adresini girmesi için yerel makinenin ilk döngüsel olmayan IPv4 yerel ağ adresini döndürür
+01-BWEGFelIPRFCP7NkXlw # Gösterim sitesi araçları ve eklentileri
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` dosyasından içe aktarılır:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Gösterim sitesi geliştirme modunda `/ls/<lang>.json` ve `/doc/<Comp>/<lang>.md` isteklerini yakalar, bileşen listesini ve dokümantasyonunu dinamik olarak döndürür
+kqL6jPjrHdQAi_wTRBk4ow Yardımcı dışa aktarımlar: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/ms/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Set plugin [Rsbuild](https://rsbuild.dev/) dan perantara pelayan pembangunan untuk pembinaan dwihujung Web dan [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw Bertanggungjawab memasang kompilasi Stylus dan pemeriksaan kekangan gaya rentas komponen, mengubah suai makro `$i18n` secara masa nyata, menyediakan antara muka permintaan pek bahasa semasa pembangunan dan penyegaran panas perubahan fail, serta antara muka indeks sumber tapak paparan komponen.
+BToVobQvOJ2eIicmbQg8UA # Penggunaan
+GhsmKLOHdjRsFDGVDMkubA Demo daripada [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js)：
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Jana konfigurasi Rsbuild Web dengan perantara pembangunan tapak paparan
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Jana konfigurasi Rsbuild Lynx dengan saluran muat semula SSE
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Sahkan peraturan gaya komponen (larang @import rentas komponen dalam _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Antara muka
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` menjana objek konfigurasi Rsbuild yang lengkap：
+WEYO2DTw3BmbWKEY_5nYag Pilihan umum: `cwd`, `target` (`'web'` atau `'lynx'`), `entry`, `out_dir` (lalai `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Pilihan khusus Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Apabila `target: 'lynx'` dipilih, muatkan [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), alihkan `@webc.site/web`, `clip.js` dan `scroll.js` secara automatik kepada pelaksanaan sepadan dalam [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) serta konfigurasikan strategi pemecahan pakej `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` dan laluan aliran peristiwa berterusan `I18N_WATCH_PATH` (`'/_i18n_watch'`) dieksportkan daripada titik masuk lalai：
+XbDZ7vcexxM_Sl8jomnftA Jalankan `stylCheck` sebelum menukar `.styl`
+Q-fu-kq4YUjk3tSSC4GJVQ Apabila menukar modul `.js` yang mengandungi `$i18n`, cari ke atas komponen `i18n/<from_lang>/_.nt` dan panggil `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Pelayan pembangunan membina antara muka kompilasi atas permintaan `/_i18n/<comp_key>/<lang>.js` dan penstriman SSE pengawasan fail `.nt`
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck dan stylCompile
+v6hIVj2G9gJB3E49rXDq2w Import daripada `@webc.site/rsbuild/stylCheck.js`：
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Periksa sama ada semua fail yang berakhir dengan `/_.styl` mengandungi peraturan `@import`; jika rujukan rentas komponen ditemui, lontarkan ralat berstruktur dan tunjukkan untuk import dalam `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Jalankan `stylCheck` terlebih dahulu, kemudian kompil kepada rentetan CSS tulen menggunakan [Stylus](https://stylus-lang.com/)
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload dan lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Import daripada `@webc.site/rsbuild/lynxReload.js`：
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Daftar titik akhir SSE `RELOAD_PATH` (`'/_webc_reload'`); setiap kali kompilasi berperingkat Lynx selesai tanpa ralat, hantar `data: reload` kepada klien hos
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Pulangkan alamat IPv4 LAN bukan gelung pertama pada mesin ini, untuk peranti mudah alih mengimbas kod QR atau memasukkan alamat nyahpepijat
+01-BWEGFelIPRFCP7NkXlw # Alat dan plugin tapak paparan
+y7pqo3To6eP76PtshVfGLA Import daripada `@webc.site/rsbuild/site.js`：
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Dalam mod pembangunan tapak paparan, pintas `/ls/<lang>.json` dan `/doc/<Comp>/<lang>.md` untuk mengembalikan senarai komponen dan dokumentasi secara dinamik
+kqL6jPjrHdQAi_wTRBk4ow Eksport bantuan: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/lv/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg [Rsbuild](https://rsbuild.dev/) spraudņu kopa un izstrādes servera starpprogrammatūras, kas apvieno Web un [Lynx](https://lynxjs.org/) divpusējo būvēšanu。
+FfaDSKVS80kmSiCtbRIEaw Atbild par Stylus kompilācijas un starpkomponentu stilu ierobežojumu pārbaudes pievienošanu, `$i18n` makro reāllaika pārrakstīšanu, izstrādes fāzes valodu pakotņu pieprasījumu saskarnes un failu izmaiņu karstās atjaunināšanas nodrošināšanu, kā arī komponentu demonstrācijas vietnes resursu indeksa saskarni。
+BToVobQvOJ2eIicmbQg8UA # Lietošana
+GhsmKLOHdjRsFDGVDMkubA Demonstrācija no [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js)：
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Ģenerē Web Rsbuild konfigurāciju ar demonstrācijas vietnes izstrādes starpprogrammatūru
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Ģenerē Lynx Rsbuild konfigurāciju ar SSE pārslēgšanas kanālu
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Pārbauda komponentu stilu noteikumus (aizliegts @import starp komponentiem failā _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Saskarnes
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` ģenerē pilnīgu Rsbuild konfigurācijas objektu：
+WEYO2DTw3BmbWKEY_5nYag Vispārējās opcijas: `cwd`, `target` (`'web'` vai `'lynx'`), `entry`, `out_dir` (noklusējuma `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web īpašās opcijas: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Ja ir izvēlēts `target: 'lynx'`, tiek ielādēts [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), kas automātiski pāradresē `@webc.site/web`, `clip.js` un `scroll.js` uz atbilstošajām [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) implementācijām un konfigurē `all-in-one` moduļu sadalīšanas stratēģiju
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` un pastāvīgās notikumu straumes ceļš `I18N_WATCH_PATH` (`'/_i18n_watch'`) tiek eksportēti no noklusējuma ieejas punkta：
+XbDZ7vcexxM_Sl8jomnftA Pirms `.styl` konvertēšanas tiek izpildīta `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ Konvertējot `.js` moduļus, kas satur `$i18n`, tiek meklēts komponenta `i18n/<from_lang>/_.nt` un izsaukta `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Izstrādes serverī ir iebūvēta saskarne `/_i18n/<comp_key>/<lang>.js` kompilācijai pēc pieprasījuma un `.nt` failu izmaiņu SSE paziņojumu nosūtīšana
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck un stylCompile
+v6hIVj2G9gJB3E49rXDq2w Importējiet no `@webc.site/rsbuild/stylCheck.js`：
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: pārbauda, vai visos failos, kuru nosaukums beidzas ar `/_.styl`, nav `@import` noteikumu; konstatējot starpkomponentu saiti, izraisa strukturētu kļūdu ar norādi importēt failā `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: vispirms izpilda `stylCheck`, pēc tam ar [Stylus](https://stylus-lang.com/) kompilē tīru CSS virkni
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload un lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Importējiet no `@webc.site/rsbuild/lynxReload.js`：
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: reģistrē SSE galapunktu `RELOAD_PATH` (`'/_webc_reload'`), kas pēc katra Lynx inkrementālās kompilācijas bez kļūdām nosūta saimniekklientam `data: reload`
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: atgriež pirmo lokālā tīkla IPv4 adresi, kas nav cilpas adrese, lai mobilās ierīces varētu noskenēt QR kodu vai ievadīt testēšanas adresi
+01-BWEGFelIPRFCP7NkXlw # Demonstrācijas vietnes rīki un spraudņi
+y7pqo3To6eP76PtshVfGLA Importējiet no `@webc.site/rsbuild/site.js`：
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: demonstrācijas vietnes izstrādes režīmā pārtver `/ls/<lang>.json` un `/doc/<Comp>/<lang>.md` pieprasījumus, dinamiski atgriežot komponentu sarakstu un dokumentāciju
+kqL6jPjrHdQAi_wTRBk4ow Palīgeksportējamie elementi: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/tl/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Isang pinagsama-samang set ng mga plugin at middleware para sa development server ng [Rsbuild](https://rsbuild.dev/) na sumusuporta sa pag-build sa parehong Web at [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw Responsableng mount ng Stylus compilation at cross-component style constraint checks, real-time na pag-rewrite ng `$i18n` macro, pagbibigay ng development-phase language pack request interface at hot refresh sa pagbabago ng file, pati na rin ng resource index interface para sa component showcase site.
+BToVobQvOJ2eIicmbQg8UA # Paggamit
+GhsmKLOHdjRsFDGVDMkubA Ang demo ay mula sa [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Bumuo ng Web Rsbuild configuration na may development middleware para sa showcase site
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Bumuo ng Lynx Rsbuild configuration na may SSE reload channel
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // I-validate ang mga panuntunan sa style ng component (ipinagbabawal ang cross-component @import sa _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Mga Interface
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw Ang `await rsbuildConf(opts)` ay nagbibigay ng kumpletong Rsbuild configuration object:
+WEYO2DTw3BmbWKEY_5nYag Mga pangkalahatang opsyon: `cwd`, `target` (`'web'` o `'lynx'`), `entry`, `out_dir` (default na `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Mga opsyon na eksklusibo sa Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Kapag napili ang `target: 'lynx'`, i-load ang [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), awtomatikong i-redirect ang `@webc.site/web`, `clip.js`, at `scroll.js` sa kaukulang implementasyon sa [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx), at i-configure ang `all-in-one` na split packaging strategy
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg Ang `pluginWebc({ cwd, from_lang, is_prod, manifest })` at ang permanenteng event stream path na `I18N_WATCH_PATH` (`'/_i18n_watch'`) ay ini-export mula sa default entry:
+XbDZ7vcexxM_Sl8jomnftA Bago i-convert ang `.styl`, isagawa ang `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ Kapag kinokonvert ang `.js` module na may `$i18n`, hanapin pataas ang `i18n/<from_lang>/_.nt` ng component at tawagin ang `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Ang built-in na development server ay may on-demand compilation interface na `/_i18n/<comp_key>/<lang>.js` at SSE push para sa pag-monitor ng mga `.nt` file
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck at stylCompile
+v6hIVj2G9gJB3E49rXDq2w I-import mula sa `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Sinusuri kung may `@import` rule sa lahat ng file na nagtatapos sa `/_.styl`; kapag may natukoy na cross-component reference, maglalabas ito ng structured error at magmumungkahi na i-import ito sa `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Una, isasagawa ang `stylCheck`, pagkatapos ay ginagamit ang [Stylus](https://stylus-lang.com/) para i-compile sa purong CSS string
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload at lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q I-import mula sa `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Nagrerehistro ng `RELOAD_PATH` (`'/_webc_reload'`) SSE endpoint; pagkatapos ng bawat error-free na incremental Lynx compilation, magpu-push ng `data: reload` sa host client
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Nagbabalik ng unang non-loopback na IPv4 LAN address ng lokal na machine, para sa pag-scan ng QR code o pag-input ng debug address sa mga mobile device
+01-BWEGFelIPRFCP7NkXlw # Mga Tool at Plugin para sa Showcase Site
+y7pqo3To6eP76PtshVfGLA I-import mula sa `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Sa development mode ng showcase site, i-intercept ang `/ls/<lang>.json` at `/doc/<Comp>/<lang>.md` upang dinamikong ibalik ang component list at dokumentasyon
+kqL6jPjrHdQAi_wTRBk4ow Mga pantulong na export: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/uz/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web va [Lynx](https://lynxjs.org/) ikki tomonlama qurilishlari uchun yagona [Rsbuild](https://rsbuild.dev/) plaginlar to‘plami hamda ishlab chiqish serveri middleware’i.
+FfaDSKVS80kmSiCtbRIEaw Stylus kompilyatsiyasi va komponentlararo uslub cheklovi tekshiruvini o‘rnatish, `$i18n` makrolarini real vaqt rejimida qayta yozish, ishlab chiqish davrida til paketlari so‘rov interfeysi va fayl o‘zgarishlarini issiq yangilash, hamda komponentlar namoyish sayti resurs indeksi interfeysini ta’minlash.
+BToVobQvOJ2eIicmbQg8UA # Ishlatish
+GhsmKLOHdjRsFDGVDMkubA Namuna [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) dan:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Namoyish sayti ishlab chiqish middleware’i bilan Web Rsbuild konfiguratsiyasini yaratish
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE qayta yuklash kanali bilan Lynx Rsbuild konfiguratsiyasini yaratish
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Komponent uslub qoidalari tekshiruvi (_.styl ichida komponentlararo @import taqiqlanadi)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Interfeyslar
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` to‘liq Rsbuild konfiguratsiya obyektini yaratadi:
+WEYO2DTw3BmbWKEY_5nYag Umumiy parametrlar: `cwd`, `target` (`'web'` yoki `'lynx'`), `entry`, `out_dir` (standart — `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web’ga xos parametrlar: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` tanlanganda [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) yuklanadi; `@webc.site/web`, `clip.js` va `scroll.js` avtomatik ravishda [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) paketidagi tegishli amalga qayta yo‘naltiriladi hamda `all-in-one` paketlarga ajratish strategiyasi sozlanadi
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` va doimiy voqealar oqimi yo‘li `I18N_WATCH_PATH` (`'/_i18n_watch'`) standart kirish nuqtasidan eksport qilinadi:
+XbDZ7vcexxM_Sl8jomnftA `.styl` fayllarini konvertatsiya qilishdan oldin `stylCheck` bajariladi
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` o‘z ichiga olgan `.js` modullarini konvertatsiya qilishda yuqoriga qarab komponentning `i18n/<from_lang>/_.nt` fayli topiladi va `i18nTransform` chaqiriladi
+vB8xyXhmwndGP9j3kUD7Yw Ishlab chiqish serveri tarkibida `/_i18n/<comp_key>/<lang>.js` so‘rov bo‘yicha kompilyatsiya interfeysi va `.nt` fayllarini kuzatuvchi SSE push xizmati mavjud
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck va stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` dan import qilingan:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: `/_.styl` bilan tugaydigan barcha fayllarda `@import` qoidalari mavjudligini tekshiradi; komponentlararo havola topilsa, tuzilgan xato tashlaydi va uni `_.js` ichida import qilishni tavsiya etadi
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: avval `stylCheck` ni bajaradi, so‘ng [Stylus](https://stylus-lang.com/) yordamida sof CSS satriga kompilyatsiya qiladi
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload va lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` dan import qilingan:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: `RELOAD_PATH` (`'/_webc_reload'`) SSE nuqtasini ro‘yxatga oladi; Lynx har safar inkremental va xatosiz kompilyatsiya qilgach, host-klientga `data: reload` yuboradi
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: mahalliy kompyuterdagi birinchi qaytishsiz IPv4 tarmoq manzilini qaytaradi; mobil qurilmalar uchun QR-kodni skanerlash yoki sinov manzilini kiritishda ishlatiladi
+01-BWEGFelIPRFCP7NkXlw # Namoyish sayti vositalari va plaginlari
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` dan import qilingan:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: namoyish saytining ishlab chiqish rejimida `/ls/<lang>.json` va `/doc/<Comp>/<lang>.md` so‘rovlarini ushlab, komponentlar ro‘yxati hamda hujjatlarini dinamik ravishda qaytaradi
+kqL6jPjrHdQAi_wTRBk4ow Yordamchi eksportlar: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/ky/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web жана [Lynx](https://lynxjs.org/) платформаларында эки тараптуу курууга арналган [Rsbuild](https://rsbuild.dev/) плагиндеринин жана иштеп чыгуу серверинин middleware'инин бирдиктүү топтомун.
+FfaDSKVS80kmSiCtbRIEaw Stylus компиляциясын жана компоненттер аралык стиль чектөөлөрүн текшерүүнү орнотууга, `$i18n` макронун реалдуу убакытта кайра жазууга, иштеп чыгуу учурунда тил пакеттерин сурап алуу интерфейсин жана файлдар өзгөргөндө ысык жаңыртууну камсыздоого, ошондой эле компоненттер көрсөтмө сайтынын ресурстар индекси интерфейсин берүүгө жооптуу.
+BToVobQvOJ2eIicmbQg8UA # Колдонуу
+GhsmKLOHdjRsFDGVDMkubA Демону [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) файлынан алынган:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Көрсөтмө сайтынын иштеп чыгуу middleware'и менен Web үчүн Rsbuild конфигурациясын түзүү
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE аркылуу кайра жүктөө каналы менен Lynx үчүн Rsbuild конфигурациясын түзүү
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Компоненттердин стиль эрежелерин текшерүү (_.styl файлдарында компоненттер аралык @import колдонууга тыюу салынат)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Интерфейстер
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` толук Rsbuild конфигурациясынын объектисин түзөт:
+WEYO2DTw3BmbWKEY_5nYag Жалпы параметрлер: `cwd`, `target` (`'web'` же `'lynx'`), `entry`, `out_dir` (дефолту `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web үчүн гана параметрлер: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` тандалганда [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) жүктөлөт; `@webc.site/web`, `clip.js` жана `scroll.js` автоматтык түрдө [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) пакетинин тиешелүү ишке ашырылышына багытталып, `all-in-one` бөлүштүрүү стратегиясы жөндөлөт
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` жана туруктуу окуя агымынын жолу `I18N_WATCH_PATH` (`'/_i18n_watch'`) дефолттуу киргизүү чекитинен экспорттолот:
+XbDZ7vcexxM_Sl8jomnftA `.styl` файлдарын өзгөртүүдөн мурун `stylCheck` аткарылат
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` камтылган `.js` модулдарын өзгөртүүдө, компоненттин `i18n/<from_lang>/_.nt` файлы жогору багытта изделет жана `i18nTransform` чакырылат
+vB8xyXhmwndGP9j3kUD7Yw Иштеп чыгуу серверине `/_i18n/<comp_key>/<lang>.js` керек болгондо компиляциялоо интерфейси жана `.nt` файлдарын көзөмөлдөөчү SSE-жөнөтүү интеграцияланган
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck жана stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` файлынан импорттоо:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: `/_.styl` менен аяктаган бардык файлдарда `@import` эрежелери бар-жогун текшерет; компоненттер аралык шилтеме табылса, түзүмдүү ката чыгарып, аны `_.js` файлынан импорттоону сунуштайт
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: адегенде `stylCheck` аткарылып, андан соң [Stylus](https://stylus-lang.com/) аркылуу таза CSS сабына компиляцияланат
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload жана lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` файлынан импорттоо:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: `RELOAD_PATH` (`'/_webc_reload'`) SSE чекитин каттайт; Lynx ар бир инкременттүү жана катасыз компиляцияланган сайын, аны колдоно турган кардарга `data: reload` жөнөтөт
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: жергиликтүү компьютердин эң биринчи ээлебеген IPv4 локалдык тармак адресин кайтарат; аны мобилдик түзмөктөр QR-кодду сканерлөө же иштетүү адресин кол менен киргизүү үчүн колдонууга болот
+01-BWEGFelIPRFCP7NkXlw # Көрсөтмө сайтынын куралдары жана плагиндери
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` файлынан импорттоо:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: көрсөтмө сайтынын иштеп чыгуу режиминде `/ls/<lang>.json` жана `/doc/<Comp>/<lang>.md` сурамдарын кармап, компоненттердин тизмеси менен документациясын динамикалык түрдө кайтарат
+kqL6jPjrHdQAi_wTRBk4ow Көмөкчү экспорттор: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/sr/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Skup plug-ina i posrednički sloj razvojnog servera za [Rsbuild](https://rsbuild.dev/) koji ujedinjuje izgradnju za Web i [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw Odgovoran je za montiranje kompilacije Stylusa i provere stilskih ograničenja između komponenti, u realnom vremenu prepisivanje makra `$i18n`, obezbeđivanje interfejse za zahteve jezičkih paketa tokom razvoja i tople obnove pri promenama datoteka, kao i interfejse za indeksiranje resursa sajta za prikaz komponenti.
+BToVobQvOJ2eIicmbQg8UA # Korišćenje
+GhsmKLOHdjRsFDGVDMkubA Demonstracija iz [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Generiše Web Rsbuild konfiguraciju sa razvojnim posredničkim slojem sajta za prikaz
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Generiše Lynx Rsbuild konfiguraciju sa SSE kanalom za ponovno učitavanje
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Validira pravila stilova komponenti (zabranjen @import između komponenti u _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Interfejsi
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` generiše potpuni objekat Rsbuild konfiguracije:
+WEYO2DTw3BmbWKEY_5nYag Opšte opcije: `cwd`, `target` (`'web'` ili `'lynx'`), `entry`, `out_dir` (podrazumevano `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Opcije specifične za Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Kada je izabran `target: 'lynx'`, učitava se [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), nakon čega se `@webc.site/web`, `clip.js` i `scroll.js` automatski preusmeravaju na odgovarajuće implementacije u [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) i konfigurise strategija podeljenja paketa `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` i stalna putanja toka događaja `I18N_WATCH_PATH` (`'/_i18n_watch'`) izvoze se iz podrazumevanog ulaza:
+XbDZ7vcexxM_Sl8jomnftA Pre konverzije `.styl` datoteka izvršava se `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ Pri konverziji `.js` modula koji sadrže `$i18n`, locira se komponenta `i18n/<from_lang>/_.nt` ka gore i poziva se `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Razvojni server ugrađuje interfejs za kompilaciju po potrebi `/_i18n/<comp_key>/<lang>.js` i SSE guranje praćenja datoteka `.nt`
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck i stylCompile
+v6hIVj2G9gJB3E49rXDq2w Uvoz iz `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Proverava da li se u svim datotekama koje se završavaju na `/_.styl` pojavljuju pravila `@import`; pri otkrivanju reference između komponenti baca strukturiranu grešku i upućuje na uvoz u `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Prvo izvršava `stylCheck`, zatim koristi [Stylus](https://stylus-lang.com/) za kompilaciju u čist CSS niz
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload i lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Uvoz iz `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Registruje SSE krajnju tačku `RELOAD_PATH` (`'/_webc_reload'`); nakon svake inkrementalne kompilacije Lynx-a bez grešaka, šalje `data: reload` domaćem klijentu
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Vraća prvu lokalnu IPv4 adresu mreže ovog računara koja nije petlja, za skeniranje QR koda ili unos adrese za otklanjanje grešaka sa mobilnog uređaja
+01-BWEGFelIPRFCP7NkXlw # Alati i plug-inoi za sajt za prikaz
+y7pqo3To6eP76PtshVfGLA Uvoz iz `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: U razvojnom režimu sajta za prikaz presreće `/ls/<lang>.json` i `/doc/<Comp>/<lang>.md`, dinamički vraćajući spisak komponenti i dokumentaciju
+kqL6jPjrHdQAi_wTRBk4ow Pomoćni izvozi: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/az/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web və [Lynx](https://lynxjs.org/) iki platforma üçün vahid [Rsbuild](https://rsbuild.dev/) plugin toplusu və inkişat serveri vasitəçiləri.
+FfaDSKVS80kmSiCtbRIEaw Stylus kompilyasiyası və komponentlərarası stil məhdudiyyət yoxlamasının quraşdırılmasından, `$i18n` makrosunun reallıq zamanında yenidən yazılmasından, inkişat dövründə dil paketi sorğu interfeysi və fayl dəyişikliyi isti yeniləməsindən, eləcə də komponent vitrina saytı resurs indeks interfeysindən məsuldur.
+BToVobQvOJ2eIicmbQg8UA # İstifadə
+GhsmKLOHdjRsFDGVDMkubA Demo [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) faylından:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Vitrina saytı inkişat vasitəçiləri ilə Web Rsbuild konfiqurasiyası yaratmaq
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE yenidən yükləmə kanalı ilə Lynx Rsbuild konfiqurasiyası yaratmaq
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Komponent stil qaydalarını yoxlama (_.styl-də komponentlərarası @import qadağandır)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # İnterfeys
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` tam Rsbuild konfiqurasiya obyekti yaradır:
+WEYO2DTw3BmbWKEY_5nYag Ümumi parametrlər: `cwd`, `target` (`'web'` və ya `'lynx'`), `entry`, `out_dir` (standart `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web-ə xas parametrlər: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` seçildikdə [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) yüklənir, `@webc.site/web`, `clip.js` və `scroll.js` avtomatik olaraq [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx)-in müvafiq tətbiqinə yönləndirilir və `all-in-one` paket bölmə strategiyası qurulur
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` və daimi hadisə axını yolu `I18N_WATCH_PATH` (`'/_i18n_watch'`) varsayılan giriştən eksport olunur:
+XbDZ7vcexxM_Sl8jomnftA `.styl` çevrilməzdən əvvəl `stylCheck` icra olunur
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` ehtiva edən `.js` modulu çevrilərkən yuxarıdan komponentin `i18n/<from_lang>/_.nt` faylı müəyyən edilərək `i18nTransform` çağırılır
+vB8xyXhmwndGP9j3kUD7Yw İnkişat serveri daxili `/_i18n/<comp_key>/<lang>.js` tələbə əsasən kompilyasiya interfeysi və `.nt` fayl gözləmə SSE push-dan ibarətdir
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck və stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js`-dən import olunur:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Bütün `/_.styl` ilə bitən fayllarda `@import` qaydalarının olub-olmadığını yoxlayır; komponentlərarası istinad aşkarlandıqda strukturlaşdırılmış xəta atır və `_.js`-də import etməyi təklif edir
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Əvvəl `stylCheck` icra olunur, sonra [Stylus](https://stylus-lang.com/) ilə saf CSS ədədiyyatına kompilyasiya edilir
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload və lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js`-dən import olunur:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: `RELOAD_PATH` (`'/_webc_reload'`) SSE nöqtəsini qeydə alır, hər Lynx inkremental səhvəsiz kompilyasiyadan sonra müstəqli müştəriyə `data: reload` push edir
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Bu maşındakı ilk qeyd-loopback IPv4 lokal şəbəkə ünvanını qaytarır; mobil qurğuların QR kod skanetməsi və ya debaq ünvanının daxil edilməsi üçün
+01-BWEGFelIPRFCP7NkXlw # Vitrina saytı alətləri və pluginləri
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js`-dən import olunur:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Vitrina saytı inkişat rejimində `/ls/<lang>.json` və `/doc/<Comp>/<lang>.md` sorğularını keşidə saxlayaraq komponent siyahısını və sənədləri dinamik qaytarır
+kqL6jPjrHdQAi_wTRBk4ow Köməkçi eksportlar: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/is/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Samegaður [Rsbuild](https://rsbuild.dev/) viðbótahópur og mellimil þjónustunnar í þróun fyrir Web- og [Lynx](https://lynxjs.org/)byggslur.
+FfaDSKVS80kmSiCtbRIEaw Hefur um stjórnun á Stylus-túlkun og stílviðmiðaskýrslu milli eyra, raðtímalegri endurskrift á `$i18n` skamramboð, þróunarátta fyrir tungumálspakka, hlýri endurnýjun við skráabreytingar og auðlindaskrá sýnisvæðis.
+BToVobQvOJ2eIicmbQg8UA # Notkun
+GhsmKLOHdjRsFDGVDMkubA Sýnin kemur úr [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Mynda Web-Rsbuild-stillingu með þróunarmellimil sýnisvæðis
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Mynda Lynx-Rsbuild-stillingu með SSE endurlæsingarátt
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Staðfesta stílrætur eyra (gildur @import milli eyra í _.styl er bannþáttur)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Gagnagripir
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` myndar fullkominn Rsbuild-stillingarhlut:
+WEYO2DTw3BmbWKEY_5nYag Almennt stillingargreini: `cwd`, `target` (`'web'` eða `'lynx'`), `entry`, `out_dir` (sjálfgefið `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web-eiginleikar: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Þegar `target: 'lynx'` er valið, hlaða [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), senda `@webc.site/web`, `clip.js` og `scroll.js` sjálfvirkt á viðeigandi útgáfur í [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) og stilla `all-in-one` pökkunarstefnu
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` og varanlegur atburðaráttur `I18N_WATCH_PATH` (`'/_i18n_watch'`) er útflutt frá sjálfgefnu inngangi:
+XbDZ7vcexxM_Sl8jomnftA Keyra `stylCheck` áður en `.styl` er túlkað
+Q-fu-kq4YUjk3tSSC4GJVQ Þegar `.js` einingar með `$i18n` eru túlkaðar, leita að `i18n/<from_lang>/_.nt` eyra efra og kalla `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Þjónustan í þróun hefur innbyggsan `/_i18n/<comp_key>/<lang>.js` þarfartúlkunarágrip og SSE endurkynningar fyrir `.nt` skrárnar
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck og stylCompile
+v6hIVj2G9gJB3E49rXDq2w Þessa er komið í gegnum `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Sér til hvort skrár sem enda á `/_.styl` hafa `@import` reglur; ef milliefra tilvísun finnst, kasta struktúruðu villu og mæla með innflutningi í `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Keyrri fyrst `stylCheck`, svo túlkast í hrein CSS-streng með [Stylus](https://stylus-lang.com/)
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload og lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Þessa er komið í gegnum `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Skrá `RELOAD_PATH` (`'/_webc_reload'`) SSE-endapunkt; eftir hverja villulausa Lynx-innkoma senda `data: reload` til veðju
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Skila fyrsta eðallingslausa IPv4 LAN-heimilisfangi á vélinni, til QR-kóða eða inntalningar afgreiðsluáttar á farsímum
+01-BWEGFelIPRFCP7NkXlw # Sýnisvæðistól og viðbótar
+y7pqo3To6eP76PtshVfGLA Þessa er komið í gegnum `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Í sýnisvæðisþróunarmynstri skrefa `/ls/<lang>.json` og `/doc/<Comp>/<lang>.md` og skila eyrastöflu og skjalið sjálfvirkt
+kqL6jPjrHdQAi_wTRBk4ow Aukarleg útflutningur: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/mk/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Пакет приклучоци и среден софтвер за развојен сервер за едновремено градење за Web и [Lynx](https://lynxjs.org/) со [Rsbuild](https://rsbuild.dev/).
+FfaDSKVS80kmSiCtbRIEaw Одговара за монтирање на компилирање со Stylus и проверка на ограничувања на стилот меѓу компоненти, реално време преписување на макрото `$i18n`, обезбедување на интерфејс за барање јазични пакети во фаза на развој и топло освежување при промени на датотеки, како и интерфејс за индекс на ресурси на страницата за прикажување компоненти.
+BToVobQvOJ2eIicmbQg8UA # Употреба
+GhsmKLOHdjRsFDGVDMkubA Демото потекнува од [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Генерирајте Web Rsbuild-конфигурација со среден софтвер за развој на страницата за прикажување
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Генерирајте Lynx Rsbuild-конфигурација со SSE-канал за презагружување
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Проверете ги правилата за стил на компонентите (забрането е меѓукомпонентно @import во _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Интерфејси
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` генерира целосен објект на Rsbuild-конфигурација:
+WEYO2DTw3BmbWKEY_5nYag Општи опции: `cwd`, `target` (`'web'` или `'lynx'`), `entry`, `out_dir` (стандардно `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Опции специфични за Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Кога е избрано `target: 'lynx'`, се вчитува [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), а `@webc.site/web`, `clip.js` и `scroll.js` автоматски се пренасочуваат кон соодветните реализации во [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) и се конфигурира стратегија за поделба на пакети `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` и патеката на постојаниот тек на настани `I18N_WATCH_PATH` (`'/_i18n_watch'`) се извезуваат од стандардната влезна точка:
+XbDZ7vcexxM_Sl8jomnftA Пред конвертирање на `.styl` се извршува `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ При конвертирање на `.js`-модули што содржат `$i18n`, се локацира нагоре до `i18n/<from_lang>/_.nt` на компонентата и се повикува `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Развојниот сервер вградува интерфејс `/_i18n/<comp_key>/<lang>.js` за компилирање по барање и SSE-испратки за следење на `.nt` датотеки
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck и stylCompile
+v6hIVj2G9gJB3E49rXDq2w Се импортира од `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Проверува дали во сите датотеки што завршуваат со `/_.styl` постојат `@import` правила; при откривање меѓукомпонентна референца исфрла структурирана грешка и упатува на импортирање во `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Прво го извршува `stylCheck`, а потоа компајлира со [Stylus](https://stylus-lang.com/) во чист CSS-стринг
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload и lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Се импортира од `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Регистрира SSE-крајна точка `RELOAD_PATH` (`'/_webc_reload'`); по секое инкрементално Lynx-компилирање без грешки испраќа `data: reload` до хост-клиентот
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Враќа ја првата локална IPv4-адреса што не е повратна, за скенирање со мобилен уред или внесување на адресата за дебагирање
+01-BWEGFelIPRFCP7NkXlw # Алатки и приклучоци за страницата за прикажување
+y7pqo3To6eP76PtshVfGLA Се импортира од `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Во режим на развој на страницата за прикажување ги пресретнува `/ls/<lang>.json` и `/doc/<Comp>/<lang>.md` и динамички враќа список на компоненти и документација
+kqL6jPjrHdQAi_wTRBk4ow Помошни извози: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/th/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg ชุดปลั๊กอินและมิดเดิลแวร์เซิร์ฟเวอร์พัฒนาของ [Rsbuild](https://rsbuild.dev/) สำหรับรวมการสร้างฝั่งเว็บและ [Lynx](https://lynxjs.org/) ทั้งสองเข้าด้วยกัน。
+FfaDSKVS80kmSiCtbRIEaw รับผิดชอบการติดตั้งคอมไพล์ Stylus และการตรวจสอบข้อจำกัดสไตล์ข้ามคอมโพเนนต์ การเขียนทับมาโคร `$i18n` แบบเรียลไทม์ การให้บริการอินเทอร์เฟซขอแพ็กเกจภาษาในช่วงพัฒนาและการรีเฟรชแบบร้อนเมื่อไฟล์เปลี่ยนแปลง รวมถึงอินเทอร์เฟซดัชนีทรัพยากรของไซต์แสดงคอมโพเนนต์。
+BToVobQvOJ2eIicmbQg8UA # การใช้งาน
+GhsmKLOHdjRsFDGVDMkubA ตัวอย่างสาธิตมาจาก [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // สร้างการตั้งค่า Web Rsbuild ที่มีมิดเดิลแวร์สำหรับพัฒนาไซต์แสดงตัวอย่าง
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // สร้างการตั้งค่า Lynx Rsbuild ที่มีช่องทางรีโหลดผ่าน SSE
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // ตรวจสอบกฎสไตล์ของคอมโพเนนต์ (ห้ามใช้ @import ข้ามคอมโพเนนต์ในไฟล์ _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # อินเทอร์เฟซ
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` สร้างอ็อบเจกต์การตั้งค่า Rsbuild ที่สมบูรณ์:
+WEYO2DTw3BmbWKEY_5nYag ตัวเลือกทั่วไป: `cwd`, `target` (`'web'` หรือ `'lynx'`), `entry`, `out_dir` (ค่าเริ่มต้นคือ `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A ตัวเลือกเฉพาะเว็บ: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg เมื่อเลือก `target: 'lynx'` จะโหลด [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) และเปลี่ยนเส้นทาง `@webc.site/web`, `clip.js` และ `scroll.js` ไปยังการ implement ที่สอดคล้องใน [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) พร้อมกำหนดกลยุทธ์การแยกแพ็กเกจแบบ `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` และพาธสตรีมเหตุการณ์ถาวร `I18N_WATCH_PATH` (`'/_i18n_watch'`) จะถูกส่งออกจากรูทเริ่มต้น:
+XbDZ7vcexxM_Sl8jomnftA เรียกใช้ `stylCheck` ก่อนแปลงไฟล์ `.styl`
+Q-fu-kq4YUjk3tSSC4GJVQ เมื่อแปลงโมดูล `.js` ที่มี `$i18n` จะค้นหาขึ้นไปยังไฟล์ `i18n/<from_lang>/_.nt` ของคอมโพเนนต์ แล้วเรียกใช้ `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw เซิร์ฟเวอร์พัฒนามีอินเทอร์เฟซคอมไพล์ตามความต้องการที่ `/_i18n/<comp_key>/<lang>.js` และการส่ง SSE เมื่อมีการเปลี่ยนแปลงไฟล์ `.nt`
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck และ stylCompile
+v6hIVj2G9gJB3E49rXDq2w นำเข้าจาก `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: ตรวจสอบไฟล์ทั้งหมดที่ลงท้ายด้วย `/_.styl` ว่ามีกฎ `@import` หรือไม่ หากพบการอ้างอิงข้ามคอมโพเนนต์ จะโยนข้อผิดพลาดแบบมีโครงสร้างและแจ้งให้นำเข้าในไฟล์ `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: เรียกใช้ `stylCheck` ก่อน จากนั้นใช้ [Stylus](https://stylus-lang.com/) คอมไพล์เป็นสตริง CSS บริสุทธิ์
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload และ lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q นำเข้าจาก `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: ลงทะเบียนเอนด์พอยต์ SSE ที่ `RELOAD_PATH` (`'/_webc_reload'`) ทุกครั้งที่ Lynx คอมไพล์แบบเพิ่มส่วนและไม่มีข้อผิดพลาด จะส่ง `data: reload` ไปยังไคลเอนต์โฮสต์
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: คืนค่าที่อยู่ IPv4 ในเครือข่ายท้องถิ่นที่ไม่ใช่ loopback แรกของเครื่อง เพื่อให้อุปกรณ์เคลื่อนที่สแกน QR หรือป้อนที่อยู่สำหรับดีบัก
+01-BWEGFelIPRFCP7NkXlw # เครื่องมือและปลั๊กอินสำหรับไซต์แสดงตัวอย่าง
+y7pqo3To6eP76PtshVfGLA นำเข้าจาก `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: ในโหมดพัฒนาไซต์แสดงตัวอย่าง จะดักจับ `/ls/<lang>.json` และ `/doc/<Comp>/<lang>.md` เพื่อคืนค่ารายการคอมโพเนนต์และเอกสารแบบไดนามิก
+kqL6jPjrHdQAi_wTRBk4ow ส่งออกตัวช่วยเสริม: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/ka/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg [Rsbuild](https://rsbuild.dev/) პლაგინთა კრებული და dev-server middleware, რომელიც აერთიანებს Web და [Lynx](https://lynxjs.org/) ორმაგი build-ის პროცესს.
+FfaDSKVS80kmSiCtbRIEaw მოუწესებია Stylus კომპილაციას და კომპონენტებს შორის სტილის შეზღუდვების შემოწმებას, `$i18n` მაკროების real-time რედაქტირებას, dev-პერიოდში ენობრივი პაკეტის მოთხოვნის ინტერფეისს და ფაილის ცვლილებების hot-reload-ს, ასევე კომპონენტების დემონსტრაციის საიტის რესურსების ინდექსის ინტერფეისს.
+BToVobQvOJ2eIicmbQg8UA # გამოყენება
+GhsmKLOHdjRsFDGVDMkubA მაგალითი [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) ფაილიდან:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Web Rsbuild კონფიგურაციის გენერაცია, დემონსტრაციის საიტის dev-middleware-ით
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Lynx Rsbuild კონფიგურაციის გენერაცია SSE reload-არხით
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // კომპონენტის სტილის წესების ვალიდაცია (კომპონენტებს შორის @import დაშვებული არ არის _.styl ფაილებში)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ინტერფეისი
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` ქმნის სრულ Rsbuild კონფიგურაციის ობიექტს:
+WEYO2DTw3BmbWKEY_5nYag ზოგადი ოფციები: `cwd`, `target` (`'web'` ან `'lynx'`), `entry`, `out_dir` (ნაგულისხმევ მნიშვნელობა: `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web-ის ექსკლუზიური ოფციები: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` არჩევას იტვირთება [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin); `@webc.site/web`, `clip.js` და `scroll.js` ავტომატურად გადამისამართდება [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) შესაბამის რეალიზაციებზე და მითითდება `all-in-one` chunking სტრატეგია
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` და მუდმივი event-stream გზა `I18N_WATCH_PATH` (`'/_i18n_watch'`) ექსპორტირებულია default entry-დან:
+XbDZ7vcexxM_Sl8jomnftA `.styl`-ის ტრანსფორმაციის წინ ივრცელებება `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n`-ს შემატებით `.js` მოდულის ტრანსფორმაციისას, ზემოთ იძებნება კომპონენტის `i18n/<from_lang>/_.nt` და იკვითება `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw dev-სერვერში ჩაშენებულია `/_i18n/<comp_key>/<lang>.js` on-demand კომპილაციის ინტერფეისი და `.nt` ფაილების სმენის SSE push-არხი
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck და stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js`-დან იმპორტი:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: შემოწმებს ყველა `/_.styl`-ზე მთავრება მისაბრუნველ ფაილში `@import` წესის არსებობას; კომპონენტებს შორის მითხვემის პოვნისას ამოყრის სტრუქტურულ შეცდომას და იგვირნებს, რომ `_.js`-ში უნდა შესრულდეს import
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: ჯერ ივრცელებს `stylCheck`-ს, შემდეგ [Stylus](https://stylus-lang.com/) მეშვეობით კომპილაციას pure CSS სტრიქუნად
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload და lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js`-დან იმპორტი:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: რეგისტრირებს `RELOAD_PATH` (`'/_webc_reload'`) SSE endpoint-ს; ყოველი Lynx ინკრემენტული, შეცდომა-მუხრის კომპილაციის შემდეგ უგზავნის host-კლიენტს `data: reload`
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: დაუბრუნებს მოდის მანქანის პირველ არა-loopback IPv4 LAN მისამართს, მობილური მოწყობილობის QR კოდის სკანირების ან debug მისამართის შესატანად
+01-BWEGFelIPRFCP7NkXlw # დემონსტრაციის საიტის ინსტრუმენტები და პლაგინები
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js`-დან იმპორტი:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: დემონსტრაციის საიტის dev-რეჟიმში intercept-ავს `/ls/<lang>.json` და `/doc/<Comp>/<lang>.md` მოთხოვნებს და დინამიურად დაუბრუნებდა კომპონენტების სია და დოკუმენტაციას
+kqL6jPjrHdQAi_wTRBk4ow დახმარებითი ექსპორტები: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/vi/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Bộ plugin và middleware máy chủ phát triển của [Rsbuild](https://rsbuild.dev/) thống nhất việc xây dựng cho cả hai nền tảng Web và [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw Chịu trách nhiệm gắn kết việc biên dịch Stylus và kiểm tra ràng buộc kiểu giữa các component, thay thế trực tiếp macro `$i18n` theo thời gian thực, cung cấp giao diện yêu cầu gói ngôn ngữ và làm mới nóng khi tệp thay đổi trong giai đoạn phát triển, cũng như giao diện chỉ mục tài nguyên cho trang trình diễn component.
+BToVobQvOJ2eIicmbQg8UA # Sử dụng
+GhsmKLOHdjRsFDGVDMkubA Ví dụ minh họa đến từ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Tạo cấu hình Web Rsbuild kèm middleware phát triển cho trang trình diễn
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Tạo cấu hình Lynx Rsbuild kèm kênh tải lại SSE
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Kiểm tra quy tắc kiểu của component (cấm @import giữa các component trong tệp _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Giao diện
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` tạo ra đối tượng cấu hình Rsbuild hoàn chỉnh:
+WEYO2DTw3BmbWKEY_5nYag Các tùy chọn chung: `cwd`, `target` (`'web'` hoặc `'lynx'`), `entry`, `out_dir` (mặc định là `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Các tùy chọn dành riêng cho Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Khi chọn `target: 'lynx'`, sẽ tải [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), tự động chuyển hướng `@webc.site/web`, `clip.js` và `scroll.js` đến các triển khai tương ứng trong [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) và cấu hình chiến lược tách gói `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` và đường dẫn luồng sự kiện thường trú `I18N_WATCH_PATH` (`'/_i18n_watch'`) được xuất ra từ điểm vào mặc định:
+XbDZ7vcexxM_Sl8jomnftA Trước khi chuyển đổi tệp `.styl`, thực thi `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ Khi chuyển đổi các module `.js` có chứa `$i18n`, định vị lên tệp `i18n/<from_lang>/_.nt` của component và gọi `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Máy chủ phát triển tích hợp sẵn giao diện biên dịch theo yêu cầu `/_i18n/<comp_key>/<lang>.js` và đẩy SSE khi tệp `.nt` được giám sát thay đổi
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck và stylCompile
+v6hIVj2G9gJB3E49rXDq2w Nhập từ `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: kiểm tra xem tất cả các tệp kết thúc bằng `/_.styl` có xuất hiện quy tắc `@import` hay không; khi phát hiện tham chiếu giữa các component, sẽ ném ra lỗi có cấu trúc và gợi ý nhập vào tệp `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: trước tiên thực thi `stylCheck`, sau đó dùng [Stylus](https://stylus-lang.com/) để biên dịch thành chuỗi CSS thuần túy
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload và lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Nhập từ `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: đăng ký điểm cuối SSE `RELOAD_PATH` (`'/_webc_reload'`), mỗi khi Lynx biên dịch tăng dần thành công không lỗi sẽ đẩy `data: reload` đến máy khách chủ
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: trả về địa chỉ IPv4 mạng cục bộ đầu tiên không phải là loopback của máy, dùng để thiết bị di động quét mã hoặc nhập địa chỉ để gỡ lỗi
+01-BWEGFelIPRFCP7NkXlw # Công cụ và plugin cho trang trình diễn
+y7pqo3To6eP76PtshVfGLA Nhập từ `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: trong chế độ phát triển trang trình diễn, chặn các yêu cầu `/ls/<lang>.json` và `/doc/<Comp>/<lang>.md` để trả về danh sách component và tài liệu một cách linh động
+kqL6jPjrHdQAi_wTRBk4ow Các thành phần hỗ trợ được xuất ra: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/no/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Et pluginsett for Rsbuild og middleware for utviklingsserveren som forener bygging for både Web og [Lynx](https://lynxjs.org/) i [Rsbuild](https://rsbuild.dev/).
+FfaDSKVS80kmSiCtbRIEaw Ansvarlig for å montere Stylus-kompilering og kontroll av stilbegrensninger mellom komponenter, dynamisk omskriving av `$i18n`-makroer, tilgang til språkpakker under utvikling, oppdatering ved filendringer samt et ressursindeksgrensesnitt for komponentvisningsstedet.
+BToVobQvOJ2eIicmbQg8UA # Bruk
+GhsmKLOHdjRsFDGVDMkubA Eksempelet er hentet fra [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Generer en Rsbuild-konfigurasjon for Web med utviklingsmiddleware for visningsstedet
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Generer en Rsbuild-konfigurasjon for Lynx med SSE-kanal for gjeninnlasting
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Valider regler for komponentstiler (forby @import på tvers av komponenter i _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Grensesnitt
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` genererer et komplett Rsbuild-konfigurasjonsobjekt:
+WEYO2DTw3BmbWKEY_5nYag Generelle alternativer: `cwd`, `target` (`'web'` eller `'lynx'`), `entry`, `out_dir` (standard `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web-spesifikke alternativer: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Når `target: 'lynx'` velges, lastes [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin). `@webc.site/web`, `clip.js` og `scroll.js` omdirigeres automatisk til tilsvarende implementasjoner i [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx), og `all-in-one`-pakkestrategien konfigureres
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` og den permanente hendelsesstrømbanen `I18N_WATCH_PATH` (`'/_i18n_watch'`) eksporteres fra standardinngangen:
+XbDZ7vcexxM_Sl8jomnftA `stylCheck` kjøres før `.styl` konverteres
+Q-fu-kq4YUjk3tSSC4GJVQ Når `.js`-moduler som inneholder `$i18n` konverteres, lokaliseres komponentens `i18n/<from_lang>/_.nt` oppover i mappestrukturen, og `i18nTransform` kalles
+vB8xyXhmwndGP9j3kUD7Yw Utviklingsserveren har innebygd et grensesnitt for behovsstyrt kompilering på `/_i18n/<comp_key>/<lang>.js` og SSE-varsler ved overvåking av `.nt`-filer
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck og stylCompile
+v6hIVj2G9gJB3E49rXDq2w Importer fra `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: kontrollerer om alle filer som slutter på `/_.styl`, inneholder `@import`-regler; ved tverrkomponentreferanser kastes en strukturert feil med hint om å importere i `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: kjører først `stylCheck` og kompilerer deretter til en ren CSS-streng med [Stylus](https://stylus-lang.com/)
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload og lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Importer fra `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: registrerer SSE-endepunktet `RELOAD_PATH` (`'/_webc_reload'`); etter hver feilfri inkrementelle Lynx-kompilering sendes `data: reload` til vertsklienten
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: returnerer maskinens første ikke-loopback IPv4-lanadresse, for skanning med mobilenheter eller manuell inntasting av feilsøkingsadresse
+01-BWEGFelIPRFCP7NkXlw # Verktøy og pluginer for visningsstedet
+y7pqo3To6eP76PtshVfGLA Importer fra `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: i utviklingsmodus for visningsstedet fanger den opp `/ls/<lang>.json` og `/doc/<Comp>/<lang>.md` og returnerer dynamisk komponentliste og dokumentasjon
+kqL6jPjrHdQAi_wTRBk4ow Hjelpeeksporter: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/te/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg వెబ్ మరియు [Lynx](https://lynxjs.org/) రెండు ప్లాట్‌ఫారమ్‌ల నిర్మాణాలను ఏకీకృతం చేసే [Rsbuild](https://rsbuild.dev/) ప్లగిన్ సమూహం మరియు డెవలప్‌మెంట్ సర్వర్ మిడిల్‌వేర్.
+FfaDSKVS80kmSiCtbRIEaw Stylus కంపైలేషన్‌ను మౌంట్ చేయడం, క్రాస్-కంపోనెంట్ శైలి నియంత్రణలను తనిఖీ చేయడం, `$i18n` మ్యాక్రోలను రియల్‌టైమ్‌లో మార్చడం, డెవలప్‌మెంట్ సమయంలో భాషా ప్యాకేజీల కోసం రిక్వెస్ట్ ఇంటర్‌ఫేస్‌ను అందించడం, ఫైల్ మార్పుల హాట్ రిఫ్రెష్‌ను అందించడం, అలాగే కంపోనెంట్ డిస్‌ప్లే సైట్ వనరుల ఇండెక్స్ ఇంటర్‌ఫేస్‌ను అందించడం.
+BToVobQvOJ2eIicmbQg8UA # ఉపయోగం
+GhsmKLOHdjRsFDGVDMkubA డెమో [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) నుండి:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // డిస్‌ప్లే సైట్ డెవలప్‌మెంట్ మిడిల్‌వేర్‌తో కూడిన వెబ్ Rsbuild కాన్ఫిగరేషన్‌ను రూపొందించండి
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE రీలోడ్ చానెల్‌తో కూడిన Lynx Rsbuild కాన్ఫిగరేషన్‌ను రూపొందించండి
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // కంపోనెంట్ శైలి నియమాలను ధ్రువీకరించండి (_.styl లో క్రాస్-కంపోనెంట్ @import అనుమతించబడదు)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ఇంటర్‌ఫేస్
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` పూర్తి Rsbuild కాన్ఫిగరేషన్ ఆబ్జెక్ట్‌ను రూపొందిస్తుంది:
+WEYO2DTw3BmbWKEY_5nYag సాధారణ ఎంపికలు: `cwd`, `target` (`'web'` లేదా `'lynx'`), `entry`, `out_dir` (డిఫాల్ట్‌గా `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A వెబ్ ప్రత్యేక ఎంపికలు: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` ఎంచుకున్నప్పుడు [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin)ను లోడ్ చేసి, `@webc.site/web`, `clip.js` మరియు `scroll.js`లను [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx)లోని సంబంధిత అమలులకు స్వయంచాలకంగా రీడైరెక్ట్ చేసి, `all-in-one` ప్యాకేజింగ్ వ్యూహాన్ని కాన్ఫిగర్ చేస్తుంది
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` మరియు స్థిర ఈవెంట్ ఫ్లో పాత్ `I18N_WATCH_PATH` (`'/_i18n_watch'`) డిఫాల్ట్ ఎంట్రీ నుండి ఎగుమతి చేయబడతాయి:
+XbDZ7vcexxM_Sl8jomnftA `.styl` మార్పిడికి ముందు `stylCheck`ను నిర్వహిస్తుంది
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` కలిగిన `.js` మాడ్యూల్‌లను మార్చేటప్పుడు, పైకి వెళ్లి కంపోనెంట్ `i18n/<from_lang>/_.nt`ను గుర్తించి `i18nTransform`ను పిలుస్తుంది
+vB8xyXhmwndGP9j3kUD7Yw డెవలప్‌మెంట్ సర్వర్‌లో `/_i18n/<comp_key>/<lang>.js` అవసరానుసారం కంపైలేషన్ ఇంటర్‌ఫేస్ మరియు `.nt` ఫైల్‌లను గమనించే SSE పుష్ అంతర్నిర్మితంగా ఉంటుంది
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck మరియు stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` నుండి ఇమ్పోర్ట్ చేయండి:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`：`/_.styl`తో ముగిసే అన్ని ఫైల్‌లలో `@import` నియమాలు ఉన్నాయో లేదో తనిఖీ చేస్తుంది; క్రాస్-కంపోనెంట్ రిఫరెన్స్ కనిపిస్తే నిర్మితమైన తప్పును ప్రసారం చేసి, `_.js`లో ఇమ్పోర్ట్ చేయాలని సూచిస్తుంది
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`：ముందుగా `stylCheck`ను నిర్వహించి, ఆపై [Stylus](https://stylus-lang.com/) ఉపయోగించి శుద్ధ CSS స్ట్రింగ్‌గా కంపైల్ చేస్తుంది
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload మరియు lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` నుండి ఇమ్పోర్ట్ చేయండి:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`：`RELOAD_PATH` (`'/_webc_reload'`) SSE ఎండ్‌పాయింట్‌ను నమోదు చేసి, Lynx ఇన్‌క్రిమెంటల్ కంపైలేషన్ ప్రతిసారీ తప్పులు లేకుండా పూర్తయినప్పుడు హోస్ట్ క్లయింట్‌కు `data: reload`ను పుష్ చేస్తుంది
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：స్థానిక యంత్రంలోని మొదటి నాన్-లూప్‌బ్యాక్ IPv4 లోకల్ నెట్‌వర్క్ చిరునామాను తిరిగి ఇస్తుంది; మొబైల్ పరికరాలు QR కోడ్ స్కాన్ చేయడానికి లేదా డీబగ్ చిరునామాను నమోదు చేయడానికి ఉపయోగించవచ్చు
+01-BWEGFelIPRFCP7NkXlw # డిస్‌ప్లే సైట్ సాధనాలు మరియు ప్లగిన్‌లు
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` నుండి ఇమ్పోర్ట్ చేయండి:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：డిస్‌ప్లే సైట్ డెవలప్‌మెంట్ మోడ్‌లో `/ls/<lang>.json` మరియు `/doc/<Comp>/<lang>.md` రిక్వెస్ట్‌లను ఇంటర్‌సెప్ట్ చేసి, కంపోనెంట్ లిస్ట్ మరియు డాక్యుమెంటేషన్‌ను డైనమిక్‌గా తిరిగి ఇస్తుంది
+kqL6jPjrHdQAi_wTRBk4ow సహాయక ఎగుమతులు: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/kn/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web ಮತ್ತು [Lynx](https://lynxjs.org/) ಎರಡೂ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಿಗೆ ಏಕರೂಪದ ನಿರ್ಮಾಣವನ್ನು ಒದಗಿಸುವ [Rsbuild](https://rsbuild.dev/) ಪ್ಲಗಿನ್ ಸಮೂಹ ಮತ್ತು ಡೆವಲಪ್‌ಮೆಂಟ್ ಸರ್ವರ್ ಮಿಡ್‌ವೇರ್.
+FfaDSKVS80kmSiCtbRIEaw Sylus ಕಂಪೈಲೇಷನ್ ಮತ್ತು ಕ್ರಾಸ್-ಕಂಪೋನೆಂಟ್ ಶೈಲಿ ನಿಯಂತ್ರಣ ಪರಿಶೀಲನೆಯನ್ನು ಮೌಂಟ್ ಮಾಡುವುದು, `$i18n` ಮ್ಯಾಕ್ರೋಗಳನ್ನು ರಿಯಲ್-ಟೈಮ್‌ನಲ್ಲಿ ಪರಿವರ್ತಿಸುವುದು, ಡೆವಲಪ್‌ಮೆಂಟ್ ಸಮಯದ ಭಾಷಾ ಪ್ಯಾಕೇಜ್ ಅನುರೋಧ ಇಂಟರ್‌ಫೇಸ್ ಮತ್ತು ಫೈಲ್ ಬದಲಾವಣೆಗಳ ಹಾಟ್ ರಿಫ್ರೆಶ್ ಅನ್ನು ಒದಗಿಸುವುದು, ಹಾಗೆಯೇ ಕಂಪೋನೆಂಟ್ ಡಿಸ್‌ಪ್ಲೇ ಸೈಟ್‌ನ ಸಂಪನ್ಮೂಲ ಸೂಚ್ಯಂಕ ಇಂಟರ್‌ಫೇಸ್ ಅನ್ನು ಒದಗಿಸುವುದು.
+BToVobQvOJ2eIicmbQg8UA # ಬಳಕೆ
+GhsmKLOHdjRsFDGVDMkubA ಪ್ರದರ್ಶನವು [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) ನಿಂದ ಪಡೆಯಲಾಗಿದೆ:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // ಡಿಸ್‌ಪ್ಲೇ ಸೈಟ್ ಡೆವಲಪ್‌ಮೆಂಟ್ ಮಿಡ್‌ವೇರ್‌ನೊಂದಿಗೆ Web Rsbuild ಕಾನ್ಫಿಗರೇಷನ್ ಅನ್ನು ರಚಿಸಿ
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE ರಿಲೋಡ್ ಚಾನೆಲ್‌ನೊಂದಿಗೆ Lynx Rsbuild ಕಾನ್ಫಿಗರೇಷನ್ ಅನ್ನು ರಚಿಸಿ
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // ಕಂಪೋನೆಂಟ್ ಶೈಲಿ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ (_.styl ಒಳಗೆ ಕ್ರಾಸ್-ಕಂಪೋನೆಂಟ್ @import ಅನ್ನು ನಿಷೇಧಿಸಿ)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # ಇಂಟರ್‌ಫೇಸ್
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` ಸಂಪೂರ್ಣ Rsbuild ಕಾನ್ಫಿಗರೇಷನ್ ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು ರಚಿಸುತ್ತದೆ:
+WEYO2DTw3BmbWKEY_5nYag ಸಾಮಾನ್ಯ ಆಯ್ಕೆಗಳು: `cwd`, `target` (`'web'` ಅಥವಾ `'lynx'`), `entry`, `out_dir` (ಡೀಫಾಲ್ಟ್ `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web ವಿಶೇಷ ಆಯ್ಕೆಗಳು: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` ಆಯ್ಕೆಮಾಡಿದಾಗ [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) ಅನ್ನು ಲೋಡ್ ಮಾಡಿ, `@webc.site/web`, `clip.js` ಮತ್ತು `scroll.js` ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) ನ ಅನುಗುಣವಾದ ಅನುಷ್ಠಾನಗಳಿಗೆ ರೀಡೈರೆಕ್ಟ್ ಮಾಡಿ ಮತ್ತು `all-in-one` ಪ್ಯಾಕೇಜ್ ವಿಭಜನಾ ತಂತ್ರವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` ಮತ್ತು ಸ್ಥಾಯಿ ಇವೆಂಟ್ ಸ್ಟ್ರೀಮ್ ಪಾತ್ `I18N_WATCH_PATH` (`'/_i18n_watch'`) ಅನ್ನು ಡೀಫಾಲ್ಟ್ ಎಂಟ್ರಿ ಪಾಯಿಂಟ್‌ನಿಂದ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ:
+XbDZ7vcexxM_Sl8jomnftA `.styl` ಪರಿವರ್ತನೆಗೆ ಮುಂಚೆ `stylCheck` ಅನ್ನು ನಿರ್ವಹಿಸಿ
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` ಒಳಗೊಂಡಿರುವ `.js` ಮಾಡ್ಯೂಲ್‌ಗಳನ್ನು ಪರಿವರ್ತಿಸುವಾಗ, ಮೇಲ್ಮುಖವಾಗಿ ಕಂಪೋನೆಂಟ್ `i18n/<from_lang>/_.nt` ಅನ್ನು ಪತ್ತೆಹಚ್ಚಿ `i18nTransform` ಅನ್ನು ಕರೆಯಿರಿ
+vB8xyXhmwndGP9j3kUD7Yw ಡೆವಲಪ್‌ಮೆಂಟ್ ಸರ್ವರ್‌ನಲ್ಲಿ `/_i18n/<comp_key>/<lang>.js` ಅನ್ನು ಅಗತ್ಯಾನುಸಾರ ಕಂಪೈಲ್ ಮಾಡುವ ಇಂಟರ್‌ಫೇಸ್ ಮತ್ತು `.nt` ಫೈಲ್‌ಗಳನ್ನು ಮೇಲ್ವಿಚಾರಿಸುವ SSE ಪುಷ್ ಅನ್ನು ನಿರ್ಮಿಸಲಾಗಿದೆ
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck ಮತ್ತು stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` ನಿಂದ ಇಂಪೋರ್ಟ್ ಮಾಡಿ:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: `/_.styl` ನಲ್ಲಿ ಮುಗಿಯುವ ಎಲ್ಲ ಫೈಲ್‌ಗಳಲ್ಲಿ `@import` ನಿಯಮಗಳು ಇವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ; ಕ್ರಾಸ್-ಕಂಪೋನೆಂಟ್ ಉಲ್ಲೇಖಗಳು ಪತ್ತೆಯಾದಾಗ ರಚನಾತ್ಮಕ ದೋಷವನ್ನು ಎಸೆಯಿರಿ ಮತ್ತು `_.js` ಒಳಗೆ ಇಂಪೋರ್ಟ್ ಮಾಡುವಂತೆ ಸೂಚಿಸಿ
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: ಮೊದಲು `stylCheck` ಅನ್ನು ನಿರ್ವಹಿಸಿ, ನಂತರ [Stylus](https://stylus-lang.com/) ಬಳಸಿ ಶುದ್ಧ CSS ಸ್ಟ್ರಿಂಗ್ ಆಗಿ ಕಂಪೈಲ್ ಮಾಡಿ
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload ಮತ್ತು lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` ನಿಂದ ಇಂಪೋರ್ಟ್ ಮಾಡಿ:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: `RELOAD_PATH` (`'/_webc_reload'`) SSE ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ನೋಂದಾಯಿಸಿ; Lynx ಇನ್‌ಕ್ರಿಮೆಂಟಲ್ ಕಂಪೈಲೇಷನ್ ಯಶಸ್ವಿಯಾದ ಪ್ರತಿ ಬಾರಿ ಹೋಸ್ಟ್ ಕ್ಲೈಂಟ್‌ಗೆ `data: reload` ಅನ್ನು ಪುಷ್ ಮಾಡಿ
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: ಸ್ಥಳೀಯ ಯಂತ್ರದ ಮೊದಲ ನಾನ್-ಲೂಪ್‌ಬ್ಯಾಕ್ IPv4 ಲ್ಯಾನ್ ವಿಳಾಸವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಮೊಬೈಲ್ ಸಾಧನಗಳಿಂದ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಅಥವಾ ಡೀಬಗ್ ವಿಳಾಸವನ್ನು ನೇರವಾಗಿ ನಮೂದಿಸಲು ಬಳಸಬಹುದು
+01-BWEGFelIPRFCP7NkXlw # ಡಿಸ್‌ಪ್ಲೇ ಸೈಟ್ ಉಪಕರಣಗಳು ಮತ್ತು ಪ್ಲಗಿನ್‌ಗಳು
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` ನಿಂದ ಇಂಪೋರ್ಟ್ ಮಾಡಿ:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: ಡಿಸ್‌ಪ್ಲೇ ಸೈಟ್ ಡೆವಲಪ್‌ಮೆಂಟ್ ಮೋಡ್‌ನಲ್ಲಿ `/ls/<lang>.json` ಮತ್ತು `/doc/<Comp>/<lang>.md` ಅನ್ನು ಇಂಟರ್‌ಸೆಪ್ಟ್ ಮಾಡಿ, ಕಂಪೋನೆಂಟ್ ಪಟ್ಟಿ ಮತ್ತು ದಾಖಲೆಗಳನ್ನು ಡೈನಾಮಿಕ್ ಆಗಿ ಹಿಂತಿರುಗಿಸಿ
+kqL6jPjrHdQAi_wTRBk4ow ಸಹಾಯಕ ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/cy/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Set plwginiau [Rsbuild](https://rsbuild.dev/) a chanolrwydd gweinydd datblygu sy'n uniffau adeiladu ar ddwy blatfform, Web a [Lynx](https://lynxjs.org/).
+FfaDSKVS80kmSiCtbRIEaw Yn gyfrifol am fowntio cyfieithu Stylus a gwirio cyfyngiadau arddull rhwng cydrannau, ailysgrifennu macrâu `$i18n` mewn amser real, darparu rhyngwyneb ceisiadau pecynnau iaith ar gyfer cyfnod datblygu a diweddaru poeth ar newid ffeiliau, yn ogystal â rhyngwyneb mynegai adnoddau safle arddangos cydrannau.
+BToVobQvOJ2eIicmbQg8UA # Defnydd
+GhsmKLOHdjRsFDGVDMkubA Mae'r arddangosiad yn dod o [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // Cynhyrchu cyfluniad Rsbuild Web sy'n cynnwys canolrwydd datblygu safle arddangos
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // Cynhyrchu cyfluniad Rsbuild Lynx sy'n cynnwys sianel ail-lwytho SSE
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // Gwiri rheolau arddull cydrannau (gwahardd @import rhwng cydrannau mewn ffeiliau _.styl)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # Rhyngwynebau
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw Mae `await rsbuildConf(opts)` yn cynhyrchu gwrthrych cyfluniad Rsbuild cyflawn:
+WEYO2DTw3BmbWKEY_5nYag Dewisiadau cyffredinol: `cwd`, `target` (`'web'` neu `'lynx'`), `entry`, `out_dir` (yn ddiofyn `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Dewisiadau penodol i Web: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg Pan ddewisir `target: 'lynx'`, mae'n llwytho [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin), gan ailgyfeirio `@webc.site/web`, `clip.js` a `scroll.js` yn awtomatig at y gweithrediadau cyfatebol yn [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) a chyfluni strategaeth rhannu pecynnau `all-in-one`
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg Mae `pluginWebc({ cwd, from_lang, is_prod, manifest })` a'r llwybr llif digwyddiadau parhaus `I18N_WATCH_PATH` (`'/_i18n_watch'`) yn cael eu hollforio o'r mynediad diofyn:
+XbDZ7vcexxM_Sl8jomnftA Cyn troi ffeiliau `.styl`, gweithredu `stylCheck`
+Q-fu-kq4YUjk3tSSC4GJVQ Pan drosir modiwlau `.js` sy'n cynnwys `$i18n`, canfod ffeil `i18n/<from_lang>/_.nt` y cydran i fyny a galw `i18nTransform`
+vB8xyXhmwndGP9j3kUD7Yw Mae'r gweinydd datblygu yn cynnwys rhyngwyneb cyfieithu ar alw `/_i18n/<comp_key>/<lang>.js` a thrawsnewidiadau SSE ar gyfer gwylio ffeiliau `.nt`
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck a stylCompile
+v6hIVj2G9gJB3E49rXDq2w Mewnforio o `@webc.site/rsbuild/stylCheck.js`:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`: Gwiriwch a oes rheolau `@import` mewn unrhyw ffeiliau sy'n gorffen â `/_.styl`; os canfyddir cyfeiriadau rhwng cydrannau, taflwch gamgymeriad strwythuredig a chyngor i fewnosod yn `_.js`
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`: Gweithredu `stylCheck` yn gyntaf, yna defnyddio [Stylus](https://stylus-lang.com/) i gyfieithu i ddynodiad CSS pur
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload a lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q Mewnforio o `@webc.site/rsbuild/lynxReload.js`:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`: Cofrestru pwynt derfyn SSE `RELOAD_PATH` (`'/_webc_reload'`), a phob tro y bydd Lynx yn cyfieithu'n uwchchwydd heb gamgymeriadau, anfon `data: reload` i'r cleient gwesteiwr
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`: Dychwelyd cyfeiriad IPv4 rhwydwaith lleol cyntaf y peiriant nad yw'n ailgylch, ar gyfer sganio cod neu fewnosod cyfeiriad ar gyfer darganfod ar ddyfeisiau symudol
+01-BWEGFelIPRFCP7NkXlw # Offer a phlwginiau safle arddangos
+y7pqo3To6eP76PtshVfGLA Mewnforio o `@webc.site/rsbuild/site.js`:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`: Yn y modd datblygu safle arddangos, atal ceisiadau `/ls/<lang>.json` a `/doc/<Comp>/<lang>.md` a dychwelyd rhestr cydrannau a dogfennau'n ddeinamig
+kqL6jPjrHdQAi_wTRBk4ow Hollforion cymorth: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`
+@README.md/si/GuRfh6Brpn2pwye5-b191g
+jtDPWTWYISTiMTZ2memWpA # @webc.site/rsbuild
+2oOkqhL984hcpm8lhC-Tpg Web සහ [Lynx](https://lynxjs.org/) ද්වි-අන්ත ඉදිකිරීම් සඳහා ඒකාබද්ධ [Rsbuild](https://rsbuild.dev/) ප්ලගින් කට්ටලය සහ සංවර්ධන සේවාදායක මිඩ්ල්වෙයර්.
+FfaDSKVS80kmSiCtbRIEaw Stylus සම්පාදනය සහ කොටස් හරහා ශෛලීය සීමා පරීක්ෂාව සවි කිරීම, `$i18n` මැක්රෝ තත්ය කාලීනව නැවත ලිවීම, සංවර්ධන කාලයේ භාෂා පැකේජ ඉල්ලීම් අතුරු මුහුණත සහ ගොනු වෙනස්කම් තාප නැවුම්කිරීම, මෙන්ම කොටස් ප්‍රදර්ශන අඩවි සම්පත් දර්ශක අතුරු මුහුණත සඳහා වගකිව යුතුය.
+BToVobQvOJ2eIicmbQg8UA # භාවිතය
+GhsmKLOHdjRsFDGVDMkubA [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/rsbuild/examples/basic.js) වෙතින් නිරූපණය:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+22aG1QXSriYGVxjofY8nRA import { rsbuildConf } from '@webc.site/rsbuild'
+JgywS5dzct16wp9nhmCp4A import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
+w47gBn5CtSkK4b17DB5ECw import { pluginSite } from '@webc.site/rsbuild/site.js'
+uqFsjXBg4VR7Pnp2y9E7Bg import { stylCheck } from '@webc.site/rsbuild/stylCheck.js'
+IfwAdkxjcH2IrNPBIvimQg // ප්‍රදර්ශන අඩවි සංවර්ධන මිඩ්ල්වෙයර් සහිත Web Rsbuild වින්‍යාසය ජනනය කරන්න
+bCKdudkJb2KRZjHxSJ2asg const web_conf = await rsbuildConf({
+pJ8rFilosNAozqAWXnic2w target: 'web',
+JJ9azRhGabP5HQNMzHvmNg entry: { main: './site/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+SJByhaYNe-jAmSHfNKCV3g extra_plugins: [pluginSite({ ui_dir: 'ui' })]
+GqyxWDyGgbsrCwAh0mdjIg // SSE නැවත පූරණ නාලිකාව සහිත Lynx Rsbuild වින්‍යාසය ජනනය කරන්න
+RQS6HiFM5UgYbQfMbF6ENw lynx_conf = await rsbuildConf({
+-j1qubHRPmAZfruwDZ6pYQ target: 'lynx',
+LVmErBMY9w9CnxlMA54RSQ entry: { main: './ui/Copy/demo/_.js' },
+pFVMQUsFM_4HXLeKDvHfmw is_prod: false,
+98kIOmgwG_AQ4h65Vqg0eA extra_plugins: [pluginLynxReload()]
+4SoF_thulKDZpwNyXFLd0g // කොටස් ශෛලීය නීති සත්‍යාපනය කරන්න (_.styl තුළ කොටස් හරහා @import තහනම්)
+e3821YHxrf3g8jrJWmvX9A stylCheck('.Demo\n  display flex\n', 'ui/Demo/_.styl')
+HRLRfjvgPq7CwFGmLqOW-Q console.log('web env:', Object.keys(web_conf.environments))
+OGTnHv9oo5FbWtUSqaOPtw console.log('lynx env:', Object.keys(lynx_conf.environments))
+UGbQa3kty5XMpqIg8VSKtQ console.log('lan ip:', lanIpFind() || 'none')
+j9puHgaNvpb1sY_XsgqlVw ```
+chuYXfB1PfdE_QTkVw4REw # අතුරු මුහුණත්
+ifN2u9-f0LIondn9KWIg_Q # rsbuildConf
+DFCmWkToFFr9PNQ3QSe6Cw `await rsbuildConf(opts)` සම්පූර්ණ Rsbuild වින්‍යාස වස්තුවක් ජනනය කරයි:
+WEYO2DTw3BmbWKEY_5nYag පොදු විකල්ප: `cwd`, `target` (`'web'` හෝ `'lynx'`), `entry`, `out_dir` (පෙරනිමිය `'dist'`), `from_lang`, `is_prod`, `manifest`, `define`, `extra_plugins`, `extra_alias`
+Rc0jbZen80ebEjcuX56S8A Web සුවිශේෂී විකල්ප: `html_template`, `dist_root`, `asset_prefix`, `clean_dist`
+6bJeaJLUK7mr-rvtHXM4mg `target: 'lynx'` තෝරාගත් විට [@lynx-js/rsbuild-plugin](https://www.npmjs.com/package/@lynx-js/rsbuild-plugin) පූරණය කර, `@webc.site/web`, `clip.js` සහ `scroll.js` ස්වයංක්‍රීයව [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx) හි අදාළ ක්‍රියාත්මක කිරීම් වෙත නැවත හරවා `all-in-one` ඇසුරුම් කිරීමේ උපාය මාර්ගය වින්‍යාස කරයි
+Ml55Wea9djGAFNH39p7Org # pluginWebc
+W8YsINxbwvgSQBV-IRDaKg `pluginWebc({ cwd, from_lang, is_prod, manifest })` සහ ස්ථිර සිදුවීම් ධාරා මාර්ගය `I18N_WATCH_PATH` (`'/_i18n_watch'`) පෙරනිමි පිවිසුමෙන් අපනයනය කෙරේ:
+XbDZ7vcexxM_Sl8jomnftA `.styl` පරිවර්තනය කිරීමට පෙර `stylCheck` ක්‍රියාත්මක කරයි
+Q-fu-kq4YUjk3tSSC4GJVQ `$i18n` අඩංගු `.js` මොඩියුල පරිවර්තනය කිරීමේදී, ඉහළට ගොස් `i18n/<from_lang>/_.nt` සංරචකය සොයාගෙන `i18nTransform` අමතන්න
+vB8xyXhmwndGP9j3kUD7Yw සංවර්ධන සේවාදායකයට අන්තර්ගත `/_i18n/<comp_key>/<lang>.js` අවශ්‍ය පරිදි සම්පාදන අතුරුමුහුණත සහ `.nt` ගොනු නිරීක්ෂණ SSE තල්ලු කිරීම්
+pmCrqt6y3Rpl-qV-p6UPzQ # stylCheck සහ stylCompile
+v6hIVj2G9gJB3E49rXDq2w `@webc.site/rsbuild/stylCheck.js` වෙතින් ආයාත කරන්න:
+3b13pQSkTgj8m4KguoBv7g `stylCheck(code, file_path)`：`/_.styl` වලින් අවසන් වන සියලු ගොනුවල `@import` රීති දිස්වේදැයි පරීක්ෂා කරයි; සංරචක හරහා යොමු සොයාගත් විට ව්‍යුහගත දෝෂයක් විසි කර `_.js` තුළ ආයාත කරන්නැයි ඉඟි කරයි
+aF-xMhoaMyrtopgkxDFnew `stylCompile(code, file_path, compress = false)`：පළමුව `stylCheck` ක්‍රියාත්මක කර, පසුව [Stylus](https://stylus-lang.com/) භාවිතයෙන් පිරිසිදු CSS තන්තුවක් ලෙස සම්පාදනය කරයි
+BK-qmj2SQwmiEh9E9Igcdg # pluginLynxReload සහ lanIpFind
+-2ItnT2ykTPkrlYNlfM06Q `@webc.site/rsbuild/lynxReload.js` වෙතින් ආයාත කරන්න:
+mQKWR1ambIgj655m8vqpTw `pluginLynxReload()`：`RELOAD_PATH` (`'/_webc_reload'`) SSE අන්ත ලක්ෂ්‍යය ලියාපදිංචි කරයි; සෑම Lynx වර්ධක දෝෂ රහිත සම්පාදනයකින් පසුවම සත්කාරක සේවාලාභියාට `data: reload` තල්ලු කරයි
+as5o2CrK7Y3aKUl7F5Vp6A `lanIpFind()`：මෙහි පළමු ලූප්-නොවන IPv4 ලෑන් ලිපිනය ලබා දෙයි; ජංගම උපාංග මගින් ස්කෑන් කිරීමට හෝ නිදොස්කරණ ලිපිනය ඇතුළත් කිරීමට යොදාගත හැක
+01-BWEGFelIPRFCP7NkXlw # ප්‍රදර්ශන අඩවි මෙවලම් සහ ප්ලගින
+y7pqo3To6eP76PtshVfGLA `@webc.site/rsbuild/site.js` වෙතින් ආයාත කරන්න:
+ex6IiW1fuR4eujKNbAxbOg `pluginSite({ cwd, ui_dir, from_lang })`：ප්‍රදර්ශන අඩවි සංවර්ධන ප්‍රකාරයේදී `/ls/<lang>.json` සහ `/doc/<Comp>/<lang>.md` අතරමැදි කර සංරචක ලැයිස්තුව සහ ලේඛන ගතිකව ලබා දෙයි
+kqL6jPjrHdQAi_wTRBk4ow සහායක අපනයන: `DEFAULT_SITE`, `siteCompScan`, `siteLangScan`, `docRead`, `briefFromMd`, `lsBuild`, `catalogCodeGen`

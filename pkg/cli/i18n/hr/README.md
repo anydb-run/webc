@@ -153,6 +153,7 @@ Prvo se [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile) k
 - `--check`: Ispituje `.nt` strukturu prije prevođenja, može se preskočiti s `--no-check`, zadano `true`
 - `--plain`：Prisilno ispisuje napredak prijevoda red po red, zadano se u terminalu automatski osvježava traka napredka, zadano `false`
 - `--quiet`: Onemogućuje prikaz napretka prijevoda u stvarnom vremenu, zadano `false`
+- `--retry`：Broj ponavljanja automatskog pokušaja pri neuspjehu dijela datoteka, zadan vrijednost `1`
 
 ### `build`
 

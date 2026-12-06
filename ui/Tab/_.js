@@ -5,6 +5,7 @@ const C_TAB = 'Tab',
   C_NAV = 'Nav',
   C_BTN = 'TabBtn',
   C_PANELS = 'Panels',
+  C_FIRST = 'First',
   C_PANEL = 'Panel',
   C_ACTIVE = 'A',
   storeRead = (key) => {
@@ -16,7 +17,7 @@ const C_TAB = 'Tab',
     globalThis.localStorage.setItem(key, val)
   }
 
-// Mount cross-platform tab switcher and return [setVal, unmount]
+// Mount cross-platform concave-corner tab switcher and return [setVal, unmount]
 export default (dom, item_li, active_val = '', onChange, store_key = '') => {
   const root = $div(C_TAB),
     nav = $div(C_NAV),
@@ -38,11 +39,16 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       : (item_li[0]?.[0] ?? '')
 
   const applyClasses = () => {
-      row_li.forEach(([val, btn, panel]) => {
+      let is_first = false
+      row_li.forEach(([val, btn, panel], idx) => {
         const on = val === current
+        if (on && idx === 0) is_first = true
         $cls(btn, on ? C_BTN + ' ' + C_ACTIVE : C_BTN)
         if (panel) $cls(panel, on ? C_PANEL + ' ' + C_ACTIVE : C_PANEL)
       })
+      if (panels) {
+        $cls(panels, is_first ? C_PANELS + ' ' + C_FIRST : C_PANELS)
+      }
     },
     setVal = (next_val, notify = true) => {
       if (!val_set.has(next_val)) return

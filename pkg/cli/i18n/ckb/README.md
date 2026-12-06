@@ -153,6 +153,7 @@ webc site --preview
 - `--check`：پێش وەرگێڕان، پشکنینی پێکهاتەی `.nt` جێبەجێ بکە؛ بە `--no-check` دەتوانرێت لێپێش بخێت، بنەڕەت `true`
 - `--plain`：پشێن بۆ دەرچوونی پێشکەوتنی وەرگێڕان بەپێی ڕیز؛ بنەڕەت لە تێرمیناڵدا ستوونی پێشکەوتن خۆکارانە نوێ دەکرێتەوە، بنەڕەت `false`
 - `--quiet`：دەرچوونی ڕاستەوخۆی پێشکەوتنی وەرگێڕان داخە، بنەڕەت `false`
+- `--retry`：hejmara dorên dubarekirina bixweber a wergerandina dubare dema hin pelan ne-serkeftinê çêbکن، nûjen `1`
 
 ### `build`
 

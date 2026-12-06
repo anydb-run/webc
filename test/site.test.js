@@ -31,6 +31,13 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
             el.children.push(child)
           }
         },
+        removeChild: (child) => {
+          const idx = el.children.indexOf(child)
+          if (idx !== -1) {
+            el.children.splice(idx, 1)
+            child.parentNode = null
+          }
+        },
         setAttribute: (k, v) => el.attrs.set(k, v),
         removeAttribute: (k) => el.attrs.delete(k)
       }
@@ -52,10 +59,20 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       comp_li = siteCompScan(ui_root)
 
     expect(comp_li.map((c) => c.name)).toEqual([
+      'Back',
       'Box',
+      'Card',
+      'Code',
       'Copy',
+      'H1',
       'I18n',
+      'Md',
+      'Nav',
+      'O',
+      'Pop',
       'Scroll',
+      'Search',
+      'Select',
       'Tab',
       'Toast'
     ])
@@ -63,7 +80,7 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
 
     const zh_ls = await lsBuild(ui_root, 'zh', 'zh'),
       missing_ls = await lsBuild(ui_root, 'xx', 'zh')
-    expect(zh_ls.length).toBe(6)
+    expect(zh_ls.length).toBe(16)
     expect(zh_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
     expect(missing_ls).toEqual(zh_ls)
 
@@ -75,15 +92,23 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
     )
   })
 
-  test('mdRender parses headings, lists, code blocks + Copy, and filters unsafe links', async () => {
+  test('mdRender in ui/Md parses headings, lists, code blocks, and filters unsafe links', async () => {
     const dom = makeDomShim()
     globalThis.document = dom
 
     const tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-md-test-'))
     try {
-      const md_src = (
-        await read(join(ROOT_DIR, 'site', 'lib', 'md.js'))
-      ).replaceAll("'@webc.site/web'", JSON.stringify(PKG_WEB))
+      write(
+        join(tmp_dir, 'code-stub.js'),
+        'export default () => [() => {}, () => {}]\n'
+      )
+      const md_src = (await read(join(ROOT_DIR, 'ui', 'Md', '_.js')))
+        .replace(/^import '\.\/_\.styl'\n?/m, '')
+        .replaceAll("'@webc.site/web'", JSON.stringify(PKG_WEB))
+        .replaceAll(
+          "'../Code/_.js'",
+          JSON.stringify(join(tmp_dir, 'code-stub.js'))
+        )
       write(join(tmp_dir, 'md.js'), md_src)
       const { mdRender, mdSplit } = await import(join(tmp_dir, 'md.js'))
 
@@ -100,21 +125,24 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       expect(body.startsWith('## Usage')).toBe(true)
 
       const host = dom.makeNode('div'),
-        copied_li = []
+        code_li = []
       let unmounted = 0
-      const un = mdRender(host, md, (slot, textGet) => {
-        copied_li.push(textGet())
-        const btn = dom.makeNode('b')
-        btn.textContent = 'Copy'
-        slot.append(btn)
-        return () => {
-          ++unmounted
-        }
+      const un = mdRender(host, md, (box, text, lang) => {
+        code_li.push([text, lang])
+        const pre = dom.makeNode('pre')
+        pre.textContent = text
+        box.append(pre)
+        return [
+          () => {},
+          () => {
+            ++unmounted
+          }
+        ]
       })
 
       expect(host.children.some((c) => c.className === 'MdH2')).toBe(true)
       expect(host.children.some((c) => c.className === 'MdUl')).toBe(true)
-      expect(copied_li).toEqual(['const x = 1'])
+      expect(code_li).toEqual([['const x = 1', 'js']])
 
       const p_node = host.children.find((c) => c.className === 'MdP')
       expect(
@@ -146,10 +174,20 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       })
 
       expect(res.comp_li).toEqual([
+        'Back',
         'Box',
+        'Card',
+        'Code',
         'Copy',
+        'H1',
         'I18n',
+        'Md',
+        'Nav',
+        'O',
+        'Pop',
         'Scroll',
+        'Search',
+        'Select',
         'Tab',
         'Toast'
       ])
@@ -165,9 +203,11 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       )
       expect(Object.keys(manifest_json.manifest).sort()).toEqual([
         'site',
+        'ui/Back',
         'ui/Box',
         'ui/Copy',
         'ui/I18n',
+        'ui/Search',
         'ui/Toast'
       ])
 
@@ -195,9 +235,9 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       expect(r_deep.status).toBe(200)
       expect(await r_deep.text()).toContain('<script')
       expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(6)
+      expect((await r_ls.json()).length).toBe(16)
       expect(r_doc.status).toBe(200)
-      expect(await r_doc.text()).toContain('Language switcher')
+      expect(await r_doc.text()).toContain('I18n(')
       expect(r_i18n.status).toBe(200)
       expect(await r_i18n.text()).toContain('export default')
     } finally {
@@ -232,10 +272,20 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       expect(r_ls.status).toBe(200)
       const ls_json = await r_ls.json()
       expect(ls_json.map(([n]) => n)).toEqual([
+        'Back',
         'Box',
+        'Card',
+        'Code',
         'Copy',
+        'H1',
         'I18n',
+        'Md',
+        'Nav',
+        'O',
+        'Pop',
         'Scroll',
+        'Search',
+        'Select',
         'Tab',
         'Toast'
       ])

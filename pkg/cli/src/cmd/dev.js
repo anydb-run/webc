@@ -45,8 +45,13 @@ export default async ({
     cache_dir = resolve(base_dir, '.cache', 'webc-dev', comp),
     html_file = join(cache_dir, 'index.html'),
     entry_wrap = join(cache_dir, 'entry.js'),
+    i18n_file = resolve(base_dir, ui_dir, 'I18n', '_.js'),
+    mount_i18n = !use_lynx && comp !== 'I18n' && existsSync(i18n_file),
     entry_code =
       "import { i18nDevDrop, langConf } from '@webc.site/i18n'\n" +
+      (mount_i18n
+        ? 'import I18n from ' + JSON.stringify(i18n_file) + '\n'
+        : '') +
       'import mount from ' +
       JSON.stringify(entry_file) +
       '\n\n' +
@@ -60,6 +65,15 @@ export default async ({
       '    if (data) i18nDevDrop(data)\n' +
       '  }\n' +
       '}\n' +
+      "Object.assign(document.body.style, { margin: '0', padding: '24px', minHeight: '100vh', boxSizing: 'border-box', background: 'linear-gradient(160deg, #eceef3, #f6f7fb)', fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif\" })\n" +
+      (mount_i18n
+        ? "const i18n_bar = document.createElement('div')\n" +
+          "Object.assign(i18n_bar.style, { position: 'fixed', top: '16px', right: '16px', zIndex: '1000' })\n" +
+          'document.body.append(i18n_bar)\n' +
+          'I18n(i18n_bar, ' +
+          JSON.stringify(lang_li) +
+          ', document.body)\n'
+        : '') +
       'mount(document.body)\n'
 
   write(html_file, htmlTpl(comp))

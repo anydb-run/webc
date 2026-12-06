@@ -119,11 +119,20 @@ describe('webc tran powered by @i18n.site/sdk', () => {
     expect(mock.count()).toBe(0)
   })
 
-  test('progressRender formats plan, done, fail, and warn events cleanly', () => {
+  test('progressRender formats plan, retry, done, fail, and warn events cleanly', () => {
     const out_li = [],
       onEv = progressRender(true, (s) => out_li.push(s))
 
     onEv({ kind: 'plan', done: 0, total: 2, hit: 1, fail: 0 })
+    onEv({
+      kind: 'retry',
+      done: 0,
+      total: 2,
+      hit: 1,
+      fail: 0,
+      out: 'ui/Btn/i18n/en/_.nt',
+      msg: 'round 1/32 (https://api.example/v1): timeout'
+    })
     onEv({
       kind: 'done',
       done: 1,
@@ -152,10 +161,65 @@ describe('webc tran powered by @i18n.site/sdk', () => {
 
     expect(out_li).toEqual([
       'plan: 2 jobs, 1 cached\n',
+      'RETRY ui/Btn/i18n/en/_.nt: round 1/32 (https://api.example/v1): timeout\n',
       '[1/2 50%] ui/Btn/i18n/en/_.nt\n',
       'FAIL [2/2 100%] ui/Btn/i18n/ja/_.nt: timeout\n',
       'WARN api fallback\n'
     ])
+  })
+
+  test('tranCmd retries partial failures cleanly on pass 2', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-tran-retry-'))
+    let failed_once = false
+    const server = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      async fetch(req) {
+        const body = await req.text()
+        if (!failed_once && body.includes('1:# 按钮')) {
+          failed_once = true
+          return new Response('bad request', { status: 400 })
+        }
+        const sse = body.includes('1:确定')
+          ? sseBody('1:确定\nen:OK\n-\n')
+          : sseBody('1:# 按钮\nen:# Button\n-\n')
+        return new Response(sse, {
+          headers: { 'Content-Type': 'text/event-stream' }
+        })
+      }
+    })
+    try {
+      write(join(tmp, 'ui/Btn/i18n/zh/_.nt'), 'ok: 确定\n')
+      write(join(tmp, 'ui/Btn/i18n/zh/README.md'), '# 按钮\n')
+      const res = await tranCmd({
+        cwd: tmp,
+        dir_li: ['ui'],
+        from_lang: 'zh',
+        to_li: ['en'],
+        quiet: true,
+        retry: 1,
+        api: [
+          {
+            base: 'http://127.0.0.1:' + server.port + '/v1',
+            model: 'm',
+            token: 'sk-test',
+            think: 'off'
+          }
+        ]
+      })
+      expect(failed_once).toBe(true)
+      expect(readFileSync(join(tmp, 'ui/Btn/i18n/en/_.nt'), 'utf8')).toBe(
+        'ok: OK\n'
+      )
+      expect(readFileSync(join(tmp, 'ui/Btn/i18n/en/README.md'), 'utf8')).toBe(
+        '# Button\n'
+      )
+      expect(res.tran).toBe(1)
+      expect(res.hit).toBeGreaterThanOrEqual(1)
+    } finally {
+      server.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 
   test('i18nCmd with tran: true translates and builds both zh and en packs', async () => {

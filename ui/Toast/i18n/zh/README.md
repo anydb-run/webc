@@ -5,8 +5,6 @@
 ## 使用示例
 
 ```js
-import { toast, toastErr } from './Toast/_.js'
-
 toast('已保存修改', 3)
 toastErr('网络请求失败')
 ```

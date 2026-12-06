@@ -99,10 +99,20 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         })
 
       expect(dl_res.comp_li).toEqual([
+        'Back',
         'Box',
+        'Card',
+        'Code',
         'Copy',
+        'H1',
         'I18n',
+        'Md',
+        'Nav',
+        'O',
+        'Pop',
         'Scroll',
+        'Search',
+        'Select',
         'Tab',
         'Toast'
       ])
@@ -155,8 +165,11 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         un = CopyPub(doc.body, () => 'https://webc.site')
 
       await waitTick()
-      const btn = doc.body.children[0].children[0]
-      expect(btn.textContent).toBe('复制')
+      const pop = doc.body.children[0].children[0],
+        btn = pop.children[0].children[0],
+        tip = pop.children[1]
+      expect(tip.textContent).toBe('复制')
+      expect(btn.attrs.get('aria-label')).toBe('复制')
       expect(
         doc.head.children.some(
           (el) => el.tagName === 'STYLE' && el.textContent.includes('.Copy')
@@ -165,7 +178,8 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
 
       langSet('en')
       await waitTick()
-      expect(btn.textContent).toBe('Copy')
+      expect(tip.textContent).toBe('Copy')
+      expect(btn.attrs.get('aria-label')).toBe('Copy')
       un()
     } finally {
       rmSync(tmp, { recursive: true, force: true })
@@ -252,7 +266,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
           fetchFn: cdnFetch,
           cdn_li: ['mock.cdn']
         })
-      expect(res_cdn.comp_li).toEqual(['Copy'])
+      expect(res_cdn.comp_li).toEqual(['Copy', 'Pop'])
       expect(existsSync(join(http_app, 'ui/cache.csv'))).toBe(true)
       expect(existsSync(join(http_app, 'ui/Copy/i18n/en.js'))).toBe(true)
 
@@ -299,7 +313,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
           cwd: direct_app,
           out: 'ui'
         })
-      expect(res_url.comp_li).toEqual(['Copy'])
+      expect(res_url.comp_li).toEqual(['Copy', 'Pop'])
       expect(existsSync(join(direct_app, 'ui/Copy/_.js'))).toBe(true)
     } finally {
       server?.stop(true)

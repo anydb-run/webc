@@ -153,6 +153,7 @@ Pirmiausia [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile
 - `--check`: prieš vertimą vykdyti `.nt` struktūros patikrinimą, galima praleisti su `--no-check`, numatyta `true`
 - `--plain`：Priverstinai išvedamas vertimo progreso rodymas eilutėmis; pagal numatytuosius nustatymus terminale automatiškai atnaujinamas progreso juostos rodinys; pagal numatytuosius nustatymus – `false`
 - `--quiet`：išjungia realaus laiko vertimo progreso rodymą, pagal nutylėjimą `false`
+- `--retry`: automatinio papildomo bandymo skaičius, kai dalis failų nepavyksta, pagal nutylėjimą `1`
 
 ### `build`
 

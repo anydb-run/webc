@@ -153,6 +153,7 @@ Najpierw za pomocą [@webc.site/compile](https://www.npmjs.com/package/@webc.sit
 - `--check`: przed tłumaczeniem wykonuje weryfikację struktury `.nt`, można pominąć przez `--no-check`, domyślnie `true`
 - `--plain`: wymusza wypisywanie postępu tłumaczenia linia po linii, domyślnie terminal automatycznie odświeża pasek postępu, domyślnie `false`
 - `--quiet`: wyłącza bieżące wypisywanie postępu tłumaczenia, domyślnie `false`
+- `--retry`：Liczba automatycznych rund ponowienia tłumaczenia w przypadku niepowodzenia części plików, domyślnie `1`
 
 ### `build`
 

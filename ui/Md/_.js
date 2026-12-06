@@ -1,7 +1,15 @@
-import { $a, $add, $attr, $div, $new, $span, $txt } from '@webc.site/web'
+import './_.styl'
+import { $a, $add, $attr, $div, $new, $rm, $span, $txt } from '@webc.site/web'
+import Code from '../Code/_.js'
 
-const SAFE_URL_RE = /^(https?:\/\/|\/)/,
+const C_ROOT = 'Md',
+  SAFE_URL_RE = /^(https?:\/\/|\/)/,
   INLINE_RE = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)/g,
+  HEAD_MAP = [
+    ['#### ', 'MdH4'],
+    ['### ', 'MdH3'],
+    ['## ', 'MdH2']
+  ],
   inlineAppend = (parent, text) => {
     let cursor = 0
     INLINE_RE.lastIndex = 0
@@ -60,21 +68,27 @@ export const mdSplit = (md_text = '') => {
     }
     return ['', String(md_text).trim()]
   },
-  // Render safe DOM markdown nodes with embedded Copy buttons for code blocks
-  mdRender = (host, md_text, Copy) => {
-    host.textContent = ''
+  // Render safe DOM markdown nodes inside host with embedded Code blocks
+  mdRender = (host, md_text = '', codeMount = Code) => {
     const [, body] = mdSplit(md_text),
-      un_li = []
+      un_li = [],
+      node_li = [],
+      addTop = (el) => {
+        $add(host, el)
+        node_li.push(el)
+      }
 
     if (!body) return () => {}
 
     const line_li = body.split('\n')
     let code_li = null,
       code_lang = '',
-      ul_el = null
+      ul_el = null,
+      quote_el = null
 
-    const flushUl = () => {
+    const flush = () => {
       ul_el = null
+      quote_el = null
     }
 
     for (const raw of line_li) {
@@ -82,20 +96,14 @@ export const mdSplit = (md_text = '') => {
 
       if (code_li !== null) {
         if (trimmed.startsWith('```')) {
-          const box = $div('MdCode'),
-            pre = $new('pre'),
-            code = $new('code'),
-            text = code_li.join('\n')
-          if (code_lang) $attr(code, 'data-lang', code_lang)
-          $txt(code, text)
-          $add(pre, code)
-          $add(box, pre)
-          if (Copy) {
-            const slot = $div('MdCodeCopy')
-            $add(box, slot)
-            un_li.push(Copy(slot, () => text))
-          }
-          $add(host, box)
+          const code_host = $div('MdCodeSlot')
+          addTop(code_host)
+          const [, un_code] = codeMount(
+            code_host,
+            code_li.join('\n'),
+            code_lang
+          )
+          if (typeof un_code === 'function') un_li.push(un_code)
           code_li = null
           code_lang = ''
         } else {
@@ -105,37 +113,49 @@ export const mdSplit = (md_text = '') => {
       }
 
       if (trimmed.startsWith('```')) {
-        flushUl()
+        flush()
         code_li = []
         code_lang = trimmed.slice(3).trim()
         continue
       }
 
       if (!trimmed) {
-        flushUl()
+        flush()
         continue
       }
 
-      if (trimmed.startsWith('### ')) {
-        flushUl()
-        const h3 = $div('MdH3')
-        inlineAppend(h3, trimmed.slice(4).trim())
-        $add(host, h3)
+      if (trimmed === '---' || trimmed === '***') {
+        flush()
+        addTop($div('MdHr'))
         continue
       }
 
-      if (trimmed.startsWith('## ')) {
-        flushUl()
-        const h2 = $div('MdH2')
-        inlineAppend(h2, trimmed.slice(3).trim())
-        $add(host, h2)
+      const head = HEAD_MAP.find(([prefix]) => trimmed.startsWith(prefix))
+      if (head) {
+        flush()
+        const h = $div(head[1])
+        inlineAppend(h, trimmed.slice(head[0].length).trim())
+        addTop(h)
+        continue
+      }
+
+      if (trimmed.startsWith('> ')) {
+        ul_el = null
+        if (!quote_el) {
+          quote_el = $div('MdQuote')
+          addTop(quote_el)
+        }
+        const qp = $div('MdP')
+        inlineAppend(qp, trimmed.slice(2).trim())
+        $add(quote_el, qp)
         continue
       }
 
       if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+        quote_el = null
         if (!ul_el) {
           ul_el = $div('MdUl')
-          $add(host, ul_el)
+          addTop(ul_el)
         }
         const li = $div('MdLi')
         inlineAppend(li, trimmed.slice(2).trim())
@@ -143,13 +163,37 @@ export const mdSplit = (md_text = '') => {
         continue
       }
 
-      flushUl()
+      flush()
       const p = $div('MdP')
       inlineAppend(p, trimmed)
-      $add(host, p)
+      addTop(p)
     }
 
     return () => {
       un_li.forEach((un) => un())
+      node_li.forEach((el) => $rm(host, el))
     }
   }
+
+// Mount Markdown viewer component and return [setMd, unmount]
+export default (dom, md_text = '', codeMount = Code) => {
+  const root = $div(C_ROOT)
+  $add(dom, root)
+
+  let un_body = mdRender(root, md_text, codeMount)
+
+  const setMd = (next_md) => {
+    un_body()
+    un_body = mdRender(root, next_md, codeMount)
+  }
+
+  let mounted = true
+  const unmount = () => {
+    if (!mounted) return
+    mounted = false
+    un_body()
+    $rm(dom, root)
+  }
+
+  return [setMd, unmount]
+}

@@ -153,6 +153,7 @@ Scannt alle Sprachbegriffe im Verzeichnis und kompiliert sie zu Sprachpaketen im
 - `--check`: Führt vor der Übersetzung eine Strukturprüfung der `.nt`-Dateien durch; mit `--no-check` überspringen, Standard: `true`
 - `--plain`: erzwingt die zeilenweise Ausgabe des Übersetzungsfortschritts, standardmäßig wird die Fortschrittsleiste im Terminal automatisch aktualisiert, Standardwert: `false`
 - `--quiet`: deaktiviert die Ausgabe des Echtzeit-Übersetzungsfortschritts, Standardwert: `false`
+- `--retry`: Anzahl der automatischen Neübersetzungs-Wiederholungen bei Fehlern einzelner Dateien, Standardwert `1`
 
 ### `build`
 

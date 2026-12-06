@@ -153,6 +153,7 @@ Pêşî bi [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile
 - `--check`: berî wergerandinê kontrolkirina avahiya `.nt` pêk bînin; bi `--no-check` dikare were derbas kirin, standard `true`
 - `--plain`：Pêşveçûna wergerandinê rêz bi rêz derxîne; bi asayî di termînalê de rêza pêşveçûnê xweber nû dike, bijêr `false`
 - `--quiet`：Pêşveçûna wergerandinê ya rast-demî bigire, bijêr `false`
+- `--retry`：Hejmara dorşroveşiyên zû ji nû ve wergêrîna pelan dema hin pelan serkevanbin, bi texmurî `1`
 
 ### `build`
 

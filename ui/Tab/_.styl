@@ -6,40 +6,103 @@
   &>.Nav
     display flex
     align-items flex-end
-    gap 6px
+    padding 4px 0 0
 
     &>.TabBtn
+      position relative
       display inline-flex
       align-items center
       justify-content center
-      height 34px
-      padding 0 16px
+      height 38px
+      padding 0 20px
+      margin-right 6px
       font-size 13px
       font-weight 500
-      color #64748b
+      color #777
       background transparent
       border 1px solid transparent
       border-radius 10px 10px 0 0
       cursor pointer
       user-select none
+      transition color 0.2s ease
 
       &:hover
-        color #0f172a
+        color #111
 
       &.A
-        color #0f172a
+        color #222
         background #fff
-        border-color #e2e8f0
-        border-bottom-color #fff
+        border 1px solid #eee
+        border-bottom 1px solid #fff
         margin-bottom -1px
         z-index 2
 
+        &:hover
+          color #222
+
+        &::before, &::after
+          content ''
+          position absolute
+          bottom -1px
+          width 8px
+          height 8px
+          pointer-events none
+
+        &::before
+          left -8px
+          background radial-gradient(circle at 0 0, transparent 7px, #eee 7px, #eee 8px, #fff 8px)
+
+        &::after
+          right -8px
+          background radial-gradient(circle at 8px 0, transparent 7px, #eee 7px, #eee 8px, #fff 8px)
+
+        &:first-child::before
+          display none
+
+      .Select
+        display none
+        margin-left 6px
+        height 100%
+
+        &>.Val
+          font-size 13px
+          font-weight 500
+          color #222
+          border none
+          border-bottom 1px solid #00000014
+          border-radius 0
+          background none
+          box-shadow none
+          padding 2px 16px 2px 0
+          height auto
+          line-height inherit
+
+          &::after
+            right 0
+            opacity 0.25
+
+        &:hover > .Val
+          background none
+          border-color transparent
+          border-bottom-color #0000004d
+          color #222
+
+          &::after
+            opacity 0.6
+
+      &.A .Select
+        display inline-flex
+
   &>.Panels
     background #fff
-    border 1px solid #e2e8f0
-    border-radius 0 12px 12px 12px
-    padding 16px
+    border 1px solid #eee
+    border-radius 16px
+    padding 18px 20px
     box-sizing border-box
+    box-shadow 0 4px 16px #00000005
+
+    &.First
+      border-top-left-radius 0
 
     &>.Panel
       display none

@@ -153,6 +153,7 @@ Validerer først enkel-lags `.nt`-syntaks og interpolasjonsvariabler via [@webc.
 - `--check`: Utfører `.nt`-strukturyerelse før oversettelse, kan skippes med `--no-check`, standard `true`
 - `--plain`：Tvinger linjevis utskrift av oversettelsesfremskritt, standard: fremdriftsbjørnen oppdateres automatisk i terminalen, standardverdi `false`
 - `--quiet`：Slår av sanntidsutskrift av oversettelsesfremskritt, standardverdi `false`
+- `--retry`：Antall automatiske gjenforsøk ved feil for enkelte filer, standardverdi `1`
 
 ### `build`
 

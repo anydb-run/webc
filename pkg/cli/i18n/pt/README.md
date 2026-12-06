@@ -153,6 +153,7 @@ Primeiro valida a sintaxe `.nt` de nível único e as variáveis de interpolaç�
 - `--check`: executa validação estrutural de `.nt` antes da tradução; pode ser ignorado com `--no-check`, padrão `true`
 - `--plain`：Força a exibição do progresso da tradução linha a linha; por padrão, a barra de progresso é atualizada automaticamente no terminal; padrão: `false`
 - `--quiet`: desativa a exibição do progresso de tradução em tempo real, padrão `false`
+- `--retry`: número de rodadas de nova tentativa de tradução automática de complemento em caso de falha parcial de arquivos, padrão `1`
 
 ### `build`
 

@@ -153,6 +153,7 @@ Valider først enkeltlags `.nt`-syntaks og interpolationsvariabler via [@webc.si
 - `--check`: Udfør `.nt`-strukturvalidering før oversættelse, kan springes over med `--no-check`, standard `true`
 - `--plain`: Tvinger oversættelsesfremskridt til at blive vist linje for linje. Som standard opdateres fremskridtslinjen automatisk i terminalen. Standardværdi: `false`
 - `--quiet`：Deaktiver realtidsudskrivning af oversættelsesfremskridt, standardværdi `false`
+- `--retry`：Antal automatiske omoversættelsesforsøg ved fiasko i enkelte filer, standard `1`
 
 ### `build`
 

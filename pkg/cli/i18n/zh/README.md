@@ -153,6 +153,7 @@ webc site --preview
 - `--check`：翻译前执行 `.nt` 结构校验，可用 `--no-check` 跳过，默认 `true`
 - `--plain`：强制按行输出翻译进度，默认在终端自动刷新进度栏，默认 `false`
 - `--quiet`：关闭实时翻译进度输出，默认 `false`
+- `--retry`：部分文件失败时的自动补译重试轮数，默认 `1`
 
 ### `build`
 

@@ -1,58 +1,90 @@
 import './_.styl'
-import { $add, $b, $cls, $div, $on, $txt } from '@webc.site/web'
+import { $add, $attr, $b, $cls, $div, $on, $rm, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 import { $i18n } from '@webc.site/i18n'
+import Pop from '../Pop/_.js'
 
 const C_ROOT = 'Copy',
   C_DONE = 'Done',
+  C_BTN = 'BtnIco',
   RESET_MS = 2000
 
-// Mount Copy button widget onto dom and return cleanup callback
+// Mount compact icon Copy button with Pop tooltip onto dom and return cleanup callback
 export default (dom, textGet) => {
-  const root = $div(C_ROOT),
-    btn = $b('BtnIco'),
-    tip = $div('Tip')
-
-  $add(root, btn, tip)
+  const root = $div(C_ROOT)
   $add(dom, root)
 
   let timer,
-    count = 0,
+    btn = null,
+    tip_el = null,
     is_done = false,
     t_copy = '',
-    t_done = '',
-    t_copied_n = (n) => String(n)
+    t_done = ''
 
-  const renderTip = () => {
-      $txt(tip, is_done ? t_done + ' · ' + t_copied_n(count) : '')
+  const [setOpen, un_pop] = Pop(
+      root,
+      (trig) => {
+        btn = $b(C_BTN)
+        $attr(btn, 'role', 'button')
+        $attr(btn, 'tabindex', '0')
+        $add(trig, btn)
+      },
+      (tip) => {
+        tip_el = tip
+      },
+      'top'
+    ),
+    syncText = () => {
+      if (btn) {
+        $attr(btn, 'aria-label', t_copy)
+        $attr(btn, 'title', t_copy)
+      }
+      if (tip_el) $txt(tip_el, is_done ? t_done : t_copy)
     },
-    un_lang = $i18n((copy, done, copied_n) => {
-      t_copy = copy
-      t_done = done
-      t_copied_n = copied_n
-      $txt(btn, t_copy)
-      renderTip()
-    }),
+    reset = () => {
+      if (!is_done) return
+      is_done = false
+      clearTimeout(timer)
+      $cls(root, C_ROOT)
+      setOpen(false, '')
+      syncText()
+    },
     onTap = () => {
-      const val = textGet?.() ?? ''
+      const val =
+        typeof textGet === 'function' ? (textGet() ?? '') : (textGet ?? '')
       if (!val) return
       clipWrite(val)
-      ++count
       is_done = true
       $cls(root, C_ROOT + ' ' + C_DONE)
-      renderTip()
+      setOpen(true, C_DONE)
+      syncText()
       clearTimeout(timer)
-      timer = setTimeout(() => {
-        is_done = false
-        $cls(root, C_ROOT)
-        renderTip()
-      }, RESET_MS)
+      timer = setTimeout(reset, RESET_MS)
     },
-    un_tap = $on(btn, 'tap', onTap)
+    un_lang = $i18n((copy, done) => {
+      t_copy = copy
+      t_done = done
+      syncText()
+    }),
+    un_tap = $on(btn, 'tap', onTap),
+    un_key = $on(btn, 'keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault?.()
+        onTap()
+      }
+    }),
+    un_enter = $on(btn, 'mouseenter', reset)
 
+  let mounted = true
   return () => {
+    if (!mounted) return
+    mounted = false
+    clearTimeout(timer)
     un_lang()
     un_tap()
-    clearTimeout(timer)
+    un_key()
+    un_enter()
+    un_pop()
+    $rm(dom, root)
   }
 }

@@ -1,13 +1,10 @@
-# 标签页切换组件（支持可选面板与本地持久化）
+# 标签页切换组件（支持无缝凹角与持久化）
 
-跨平台标签栏组件，支持纯导航标签切换及带内容面板的页签视图。
+跨平台标签栏组件，支持纯导航切换、函数式动态标签与带内容面板的无缝凹角页签视图。
 
 ## 使用示例
 
 ```js
-import Tab from './Tab/_.js'
-import { $txt } from '@webc.site/web'
-
 const [setVal, unmount] = Tab(
   container,
   [

@@ -153,6 +153,7 @@ Lehenik, erabili [@webc.site/compile](https://www.npmjs.com/package/@webc.site/c
 - `--check`：Itzulpena egin aurretik `.nt` egituraren egiaztapena egiten da, `--no-check` erabiliz gainda daiteke, balio lehenetsia `true`
 - `--plain`：Itzulpenaren aurrerapena lerroka irteera behartzen du, balio lehenetsiz aurrerapen-barra terminalean automatikoki freskatzen da, balio lehenetsia `false`
 - `--quiet`：Itzulpen aurrerapenaren erreal-orko irteera desaktibatzen du, balio lehenetsia `false`
+- `--retry`：fitxategi batzuek huts egiten dutenean automatikoki egiten diren itzulpen-berregiteen kopurua; lehenetsiz, `1`
 
 ### `build`
 
