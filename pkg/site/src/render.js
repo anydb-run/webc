@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import pug from 'pug'
 import read from '@1-/read'
 import ntLoad from '@i18n.site/nt/load.js'
+import { isDir, posNorm } from '@webc.site/compile/fs.js'
 import { ERR_SITE_PUG } from './const.js'
 import { faviconHeadHtml } from './favicon.js'
 import { rssPathOf } from './rss.js'
@@ -68,7 +69,10 @@ export const siteRenderer = async (conf) => {
   const pug_cache = new Map(),
     dict_cache = new Map(),
     md_cache = new Map(),
+    site_idx_cache = new Map(),
     md_mod = await loadUiMod(conf.ui_root, 'markdown/_.js'),
+    md_const_mod = await loadUiMod(conf.ui_root, 'markdown/const.js'),
+    url_mod = await loadUiMod(conf.ui_root, 'markdown/url.js'),
     math_url_path = join(conf.ui_root, 'math', '_.js')
 
   let math_mod = null
@@ -80,6 +84,69 @@ export const siteRenderer = async (conf) => {
         math_mod = await import(pathToFileURL(target).href)
       }
       return math_mod
+    },
+    siteIndexFor = (lang, page_li = [], comp_li = []) => {
+      if (site_idx_cache.has(lang)) return site_idx_cache.get(lang)
+      const map = new Map()
+      for (const p of page_li) {
+        if (p.from_file) map.set(p.from_file, p.out)
+        const lf = p.langFile?.(lang)
+        if (lf) map.set(lf, p.out)
+      }
+      for (const c of comp_li) {
+        map.set(join(conf.ui_root, c.name), 'ui/' + c.name)
+      }
+      map.set(conf.ui_root, 'ui/index')
+      site_idx_cache.set(lang, map)
+      return map
+    },
+    mdHrefResolver = (lang, page, abs_file, page_li, comp_li) => {
+      const md_conf = conf.md || {},
+        href_base = page?.href_base || md_conf.href_base || '',
+        dir_base = page?.dir_base || md_conf.dir_base || href_base,
+        img_base = page?.img_base || md_conf.img_base || href_base,
+        site_idx = siteIndexFor(lang, page_li, comp_li),
+        base_dir = dirname(abs_file)
+
+      return (raw_href, is_img) => {
+        if (!raw_href || !url_mod.isRelUrl(raw_href)) return raw_href
+        const [rel_path, tail] = url_mod.splitQueryHash(raw_href),
+          clean_rel = rel_path.endsWith('/') ? rel_path.slice(0, -1) : rel_path,
+          abs_target = resolve(base_dir, clean_rel || '.')
+
+        if (!is_img) {
+          if (site_idx.has(abs_target)) {
+            return hrefOf(lang, site_idx.get(abs_target), conf.ext) + tail
+          }
+          const readme_p = join(abs_target, 'README.md')
+          if (site_idx.has(readme_p)) {
+            return hrefOf(lang, site_idx.get(readme_p), conf.ext) + tail
+          }
+        }
+
+        const in_cwd =
+          abs_target === conf.cwd || abs_target.startsWith(conf.cwd + '/')
+        if (is_img) {
+          if (!img_base) return raw_href
+          if (in_cwd) {
+            const repo_rel = posNorm(relative(conf.cwd, abs_target))
+            return url_mod.urlResolve(img_base, repo_rel + tail)
+          }
+          return url_mod.urlResolve(img_base, raw_href)
+        }
+
+        const is_dir =
+            rel_path.endsWith('/') ||
+            (existsSync(abs_target) && isDir(abs_target)),
+          prefix = is_dir ? dir_base : href_base
+        if (!prefix) return raw_href
+        if (in_cwd) {
+          let repo_rel = posNorm(relative(conf.cwd, abs_target))
+          if (is_dir && repo_rel && !repo_rel.endsWith('/')) repo_rel += '/'
+          return url_mod.urlResolve(prefix, repo_rel + tail)
+        }
+        return url_mod.urlResolve(prefix, raw_href)
+      }
     },
     langDict = async (lang) => {
       if (dict_cache.has(lang)) return dict_cache.get(lang)
@@ -103,20 +170,45 @@ export const siteRenderer = async (conf) => {
       }
       return pug_cache.get(abs_pug)
     },
-    mdParsed = async (abs_file, strip_h1 = false) => {
-      const key = (strip_h1 ? '1:' : '0:') + abs_file
+    mdParsed = async (
+      abs_file,
+      strip_h1 = false,
+      lang = conf.from,
+      page = null,
+      page_li = [],
+      comp_li = []
+    ) => {
+      const key =
+        lang +
+        ':' +
+        (strip_h1 ? '1:' : '0:') +
+        abs_file +
+        ':' +
+        (page?.out || '')
       if (md_cache.has(key)) return md_cache.get(key)
       const raw = await read(abs_file),
-        parsed = md_mod.parse(raw)
+        parsed = md_mod.parse(raw),
+        ext_blank =
+          page?.ext_blank !== undefined
+            ? page.ext_blank
+            : conf.md?.ext_blank !== false,
+        md_conf_li = [
+          [md_const_mod.MD_STRIP_H1, strip_h1],
+          [md_const_mod.MD_EXT_BLANK, ext_blank],
+          [
+            md_const_mod.MD_HREF_RESOLVE,
+            mdHrefResolver(lang, page, abs_file, page_li, comp_li)
+          ]
+        ]
       let res
       if (parsed.has_math) {
         const { default: mathml } = await mathGet()
-        res = md_mod.toHtml(raw, {
-          strip_h1,
-          mathRender: (tex, block) => mathml(tex, block)
-        })
+        res = md_mod.toHtml(raw, [
+          ...md_conf_li,
+          [md_const_mod.MD_MATH_RENDER, (tex, block) => mathml(tex, block)]
+        ])
       } else {
-        res = md_mod.toHtml(raw, { strip_h1 })
+        res = md_mod.toHtml(raw, md_conf_li)
       }
       md_cache.set(key, res)
       return res
@@ -125,6 +217,7 @@ export const siteRenderer = async (conf) => {
       pug_cache.clear()
       dict_cache.clear()
       md_cache.clear()
+      site_idx_cache.clear()
     },
     renderPage = async ({
       page,
@@ -182,7 +275,14 @@ export const siteRenderer = async (conf) => {
       if (page.kind === 'md') {
         const md_file = page.fileFor(lang),
           is_comp_or_doc = page.pug === 'doc.pug' || page.pug === 'ui.pug'
-        md_res = await mdParsed(md_file, is_comp_or_doc)
+        md_res = await mdParsed(
+          md_file,
+          is_comp_or_doc,
+          lang,
+          page,
+          page_li,
+          comp_li
+        )
       }
 
       let head_math = ''
@@ -215,7 +315,14 @@ export const siteRenderer = async (conf) => {
             : [],
         doc_nav_li = await Promise.all(
           doc_nav_scope.map(async (p) => {
-            const info = await mdParsed(p.fileFor(lang), true)
+            const info = await mdParsed(
+              p.fileFor(lang),
+              true,
+              lang,
+              p,
+              page_li,
+              comp_li
+            )
             return {
               out: p.out,
               label: info.title || p.out.replace(/^doc\//, ''),
@@ -229,7 +336,14 @@ export const siteRenderer = async (conf) => {
           : [],
         blog_post_li = await Promise.all(
           blog_scope.map(async (p) => {
-            const info = await mdParsed(p.fileFor(lang), true),
+            const info = await mdParsed(
+                p.fileFor(lang),
+                true,
+                lang,
+                p,
+                page_li,
+                comp_li
+              ),
               date_raw = String(
                 info.meta?.date || history_map?.get(p.out)?.created || ''
               ),

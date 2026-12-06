@@ -1,4 +1,4 @@
-// Block and inline AST node type numeric codes
+// Block/inline AST node type codes, table alignments, and [[KEY, val]] config enum IDs
 export const N_H = 1,
   N_P = 2,
   N_CODE = 3,
@@ -27,4 +27,14 @@ export const N_H = 1,
   ALIGN_CENTER = 2,
   ALIGN_RIGHT = 3,
   ALIGN_CLASS = ['', 'left', 'center', 'right'],
-  ALERT_SET = new Set(['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION'])
+  ALERT_SET = new Set(['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION']),
+  MD_BREAKS = 1,
+  MD_STRIP_H1 = 2,
+  MD_HEADING_IDS = 3,
+  MD_EXT_BLANK = 4,
+  MD_HREF_PREFIX = 5,
+  MD_SRC_PREFIX = 6,
+  MD_HREF_RESOLVE = 7,
+  MD_MATH_RENDER = 8,
+  MD_ENSURE_FONT = 9,
+  MD_FONT_URL = 10

@@ -172,7 +172,9 @@ let tmp_dir = '',
   Side,
   scrollHide,
   rxMod,
-  routeMod
+  routeMod,
+  linkMod,
+  pjaxMod
 
 beforeAll(async () => {
   tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-ui-test-'))
@@ -210,9 +212,11 @@ beforeAll(async () => {
     'Search',
     'Side',
     'key',
+    'link',
     'markdown',
     'math',
     'outTap',
+    'pjax',
     'route',
     'rx',
     'scrollHide',
@@ -258,6 +262,8 @@ beforeAll(async () => {
   Side = (await import(join(tmp_dir, 'Side', '_.js'))).default
   scrollHide = (await import(join(tmp_dir, 'scrollHide', '_.js'))).default
   rxMod = await import(join(tmp_dir, 'rx', '_.js'))
+  linkMod = await import(join(tmp_dir, 'link', '_.js'))
+  pjaxMod = await import(join(tmp_dir, 'pjax', '_.js'))
   routeMod = await import(join(tmp_dir, 'route', '_.js'))
 })
 
@@ -1038,5 +1044,197 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(hyd_drawer.classList.contains('Open')).toBe(true)
     expect(findByClass(hyd_drawer, 'NavLink')[0].textContent).toBe('首页')
     un_hyd()
+  })
+
+  test('ui/link and ui/pjax intercept same-origin links, mark external _blank, and swap main without reload', async () => {
+    const prev = {
+        doc: globalThis.document,
+        loc: globalThis.location,
+        hist: globalThis.history,
+        fetch: globalThis.fetch,
+        DP: globalThis.DOMParser,
+        scrollTo: globalThis.scrollTo,
+        add: globalThis.addEventListener,
+        rm: globalThis.removeEventListener,
+        pjax: globalThis[Symbol.for('webc.pjax')]
+      },
+      dom = makeDomShim(),
+      html_el = dom.makeNode('html'),
+      head_el = dom.makeNode('head'),
+      main_el = dom.makeNode('main'),
+      title_el = dom.makeNode('h1'),
+      nav_events = [],
+      win_listeners = new Map()
+
+    html_el.setAttribute('lang', 'zh')
+    html_el.setAttribute('data-out', 'doc/dev')
+    head_el.querySelector = () => null
+    head_el.querySelectorAll = () => []
+    dom.documentElement = html_el
+    dom.head = head_el
+    dom.title = 'Dev'
+    main_el.className = 'SiteMain'
+    title_el.textContent = 'Dev Body'
+    main_el.appendChild(title_el)
+    dom.body.appendChild(main_el)
+    dom.querySelector = (sel) =>
+      sel === 'main.SiteMain' ? main_el : sel === 'main' ? main_el : null
+    dom.querySelectorAll = () => []
+    dom.importNode = (n) => n
+    dom.addEventListener = (t, fn, opt) => dom.body.addEventListener(t, fn, opt)
+    dom.removeEventListener = (t, fn) => dom.body.removeEventListener(t, fn)
+    main_el.replaceChildren = (...nodes) => {
+      main_el.children.length = 0
+      for (const n of nodes) {
+        n.parentNode = main_el
+        main_el.children.push(n)
+      }
+    }
+
+    let loc_obj = {
+      origin: 'https://webc.site',
+      hostname: 'webc.site',
+      href: 'https://webc.site/zh/doc/dev.html',
+      pathname: '/zh/doc/dev.html',
+      search: '',
+      hash: ''
+    }
+    const push_li = []
+    globalThis.document = dom
+    globalThis.location = loc_obj
+    globalThis.history = {
+      pushState: (_s, _t, url) => {
+        push_li.push(url)
+        const u = new URL(url, loc_obj.origin)
+        loc_obj.pathname = u.pathname
+        loc_obj.search = u.search
+        loc_obj.hash = u.hash
+        loc_obj.href = u.href
+      }
+    }
+    globalThis.scrollTo = () => {}
+    globalThis.addEventListener = (type, fn, opt) => {
+      win_listeners.set(type, fn)
+      opt?.signal?.addEventListener?.(
+        'abort',
+        () => win_listeners.delete(type),
+        {
+          once: true
+        }
+      )
+    }
+    globalThis.removeEventListener = (type, fn) => {
+      if (win_listeners.get(type) === fn) win_listeners.delete(type)
+    }
+    globalThis.DOMParser = function () {
+      return {
+        parseFromString: (html_str) => {
+          const next_html = dom.makeNode('html'),
+            next_head = dom.makeNode('head'),
+            next_main = dom.makeNode('main'),
+            p = dom.makeNode('p')
+          next_head.querySelector = () => null
+          next_head.querySelectorAll = () => []
+          next_html.setAttribute('lang', 'en')
+          next_html.setAttribute('data-out', 'doc/styl')
+          next_main.className = 'SiteMain'
+          p.textContent = html_str.includes('Styl') ? 'Styl Body' : 'Other'
+          next_main.appendChild(p)
+          next_main.childNodes = next_main.children
+          return {
+            title: 'Styl · WebC',
+            documentElement: next_html,
+            head: next_head,
+            body: next_main,
+            querySelector: (sel) =>
+              sel === 'main.SiteMain' || sel === 'main' ? next_main : null,
+            querySelectorAll: () => []
+          }
+        }
+      }
+    }
+    globalThis.fetch = async (u) => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'text/html' },
+      text: async () =>
+        u.includes('styl')
+          ? '<main class="SiteMain">Styl</main>'
+          : '<main>X</main>'
+    })
+
+    try {
+      delete globalThis[Symbol.for('webc.pjax')]
+
+      // 1. ui/link marks external origin with _blank and intercepts internal links
+      const ext_a = dom.makeNode('a'),
+        int_a = dom.makeNode('a')
+      ext_a.setAttribute('href', 'https://atomgit.com/anydb/webc')
+      int_a.setAttribute('href', './styl.md')
+      int_a.closest = (s) => (s === 'a' ? int_a : null)
+      ext_a.closest = (s) => (s === 'a' ? ext_a : null)
+
+      let prev_default = false
+      expect(linkMod.selfLink(ext_a, { button: 0 })).toBe(null)
+      expect(ext_a.getAttribute('target')).toBe('_blank')
+      expect(ext_a.getAttribute('rel')).toBe('noopener noreferrer')
+
+      const [picked_url, picked_same_doc, picked_hash] = linkMod.selfLink(
+        int_a,
+        {
+          button: 0,
+          preventDefault: () => {
+            prev_default = true
+          }
+        }
+      )
+      expect(prev_default).toBe(true)
+      expect(picked_url).toBe('/zh/doc/styl.md')
+      expect(picked_same_doc).toBe(false)
+      expect(picked_hash).toBe('')
+
+      // 2. ui/pjax swaps main, syncs html lang, and manages hook unmount/remount
+      let mounts = 0,
+        unmounts = 0
+      const [go, un_pjax] = pjaxMod.pjaxInit([
+        [pjaxMod.PJAX_MAIN, 'main.SiteMain'],
+        [
+          pjaxMod.PJAX_SWAP,
+          (next_doc) =>
+            nav_events.push(next_doc.documentElement.getAttribute('lang'))
+        ]
+      ])
+      pjaxMod.pjaxHook('doc', (m) => {
+        mounts += 1
+        expect(m).toBe(main_el)
+        return () => {
+          unmounts += 1
+        }
+      })
+      expect(mounts).toBe(1)
+
+      await go('/en/doc/styl.html')
+      expect(push_li).toEqual(['/en/doc/styl.html'])
+      expect(unmounts).toBe(1)
+      expect(mounts).toBe(2)
+      expect(nav_events).toEqual(['en'])
+      expect(dom.documentElement.getAttribute('lang')).toBe('en')
+      expect(dom.title).toBe('Styl · WebC')
+      expect(main_el.children[0].textContent).toBe('Styl Body')
+
+      un_pjax()
+      expect(unmounts).toBe(2)
+    } finally {
+      globalThis.document = prev.doc
+      globalThis.location = prev.loc
+      globalThis.history = prev.hist
+      globalThis.fetch = prev.fetch
+      globalThis.DOMParser = prev.DP
+      globalThis.scrollTo = prev.scrollTo
+      globalThis.addEventListener = prev.add
+      globalThis.removeEventListener = prev.rm
+      if (prev.pjax === undefined) delete globalThis[Symbol.for('webc.pjax')]
+      else globalThis[Symbol.for('webc.pjax')] = prev.pjax
+    }
   })
 })

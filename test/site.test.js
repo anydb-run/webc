@@ -53,7 +53,7 @@ afterEach(() => {
 })
 
 describe('SSG site discovery, ui/Md renderer, dev server, and static build', () => {
-  test('compScan, lsBuild, and docRead discover 29 components and fallback cleanly', async () => {
+  test('compScan, lsBuild, and docRead discover 31 components and fallback cleanly', async () => {
     const ui_root = join(ROOT_DIR, 'ui'),
       comp_li = compScan(ui_root)
 
@@ -80,9 +80,11 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       'Tab',
       'Toast',
       'key',
+      'link',
       'markdown',
       'math',
       'outTap',
+      'pjax',
       'route',
       'rx',
       'scrollHide',
@@ -96,7 +98,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
 
     const zh_ls = await lsBuild(ui_root, 'zh', 'zh'),
       missing_ls = await lsBuild(ui_root, 'xx', 'zh')
-    expect(zh_ls.length).toBe(29)
+    expect(zh_ls.length).toBe(31)
     expect(zh_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
     expect(missing_ls).toEqual(zh_ls)
 
@@ -204,7 +206,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
         port: 0
       })
 
-      expect(res.comp_li.length).toBe(29)
+      expect(res.comp_li.length).toBe(31)
       expect(res.any_math).toBe(true)
       expect(existsSync(join(res.out_dir, 'index.html'))).toBe(true)
       expect(existsSync(join(res.out_dir, '404.html'))).toBe(true)
@@ -299,7 +301,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(r_robots.status).toBe(200)
       expect(r_font.status).toBe(200)
       expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(29)
+      expect((await r_ls.json()).length).toBe(31)
       expect(r_404.status).toBe(404)
       void had_hash
     } finally {
@@ -344,7 +346,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(r_about.status).toBe(200)
       expect(await r_about.text()).toContain('/font/math.woff2')
       expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(29)
+      expect((await r_ls.json()).length).toBe(31)
       expect(r_sitemap.status).toBe(200)
       expect(r_rss.status).toBe(200)
       expect(r_nt.status).toBe(200)

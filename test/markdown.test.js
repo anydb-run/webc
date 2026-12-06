@@ -4,8 +4,22 @@ import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import read from '@1-/read'
 import render, { mdBrief, parse, toHtml } from '../ui/markdown/_.js'
+import {
+  MD_ENSURE_FONT,
+  MD_HREF_PREFIX,
+  MD_HREF_RESOLVE,
+  MD_MATH_RENDER,
+  MD_SRC_PREFIX,
+  MD_STRIP_H1
+} from '../ui/markdown/const.js'
 import { safeHtml, safeUrl } from '../ui/markdown/safe.js'
 import { streamParse } from '../ui/markdown/stream.js'
+import {
+  isExtUrl,
+  isRelUrl,
+  resolveHref,
+  urlResolve
+} from '../ui/markdown/url.js'
 import mathml from '../ui/math/_.js'
 
 const ROOT = resolve(import.meta.dirname, '..'),
@@ -78,7 +92,7 @@ After table without blank line.
 const x = "<a>";
 \`\`\`
 `
-    const res = toHtml(md, { strip_h1: true })
+    const res = toHtml(md, [[MD_STRIP_H1, true]])
     expect(res.meta.title).toBe('Custom Title')
     expect(res.meta.date).toBe('2026-12-06')
     expect(res.meta.tags).toEqual(['webc', 'ssg'])
@@ -124,7 +138,7 @@ $$`
     const parsed = parse(math_md)
     expect(parsed.has_math).toBe(true)
 
-    const rendered = await render(math_md, { ensure_font: false })
+    const rendered = await render(math_md, [[MD_ENSURE_FONT, false]])
     expect(rendered.has_math).toBe(true)
     expect(rendered.html).toContain(
       '<math xmlns="http://www.w3.org/1998/Math/MathML">'
@@ -132,9 +146,9 @@ $$`
     expect(rendered.html).toContain('display="block"')
     expect(rendered.html).toContain('<mfrac>')
 
-    const sync_with_cb = toHtml('Value $x^2$', {
-      mathRender: (tex, block) => mathml(tex, block)
-    })
+    const sync_with_cb = toHtml('Value $x^2$', [
+      [MD_MATH_RENDER, (tex, block) => mathml(tex, block)]
+    ])
     expect(sync_with_cb.html).toContain('<msup><mi>x</mi><mn>2</mn></msup>')
   })
 
@@ -188,5 +202,45 @@ $$`
     }
     expect(state.block_li.length).toBe(parse(sample).block_li.length)
     expect(toHtml(sample.slice(0, sample.length)).html).toBe(full_html)
+  })
+
+  test('resolves relative href_prefix and src_prefix without regex and marks external links target="_blank"', () => {
+    expect(isExtUrl('https://atomgit.com/anydb/webc')).toBe(true)
+    expect(isExtUrl('/zh/doc/dev.html')).toBe(false)
+    expect(isRelUrl('./styl.md')).toBe(true)
+    expect(isRelUrl('../../skill/js.md#rule')).toBe(true)
+    expect(isRelUrl('/zh/')).toBe(false)
+    expect(isRelUrl('#anchor')).toBe(false)
+    expect(isRelUrl('mailto:hi@webc.site')).toBe(false)
+
+    expect(
+      urlResolve(
+        'https://atomgit.com/anydb/webc/blob/main/i18n/zh/',
+        '../../skill/js.md#top'
+      )
+    ).toBe('https://atomgit.com/anydb/webc/blob/main/skill/js.md#top')
+
+    const md =
+        '[Styl](./styl.md) [Skill](../../skill/js.md) [Mail](mailto:a@b.com) ![Pic](./demo.png)',
+      res = toHtml(md, [
+        [MD_HREF_PREFIX, 'https://atomgit.com/anydb/webc/blob/main/i18n/zh/'],
+        [MD_SRC_PREFIX, 'https://atomgit.com/anydb/webc/raw/main/i18n/zh/'],
+        [
+          MD_HREF_RESOLVE,
+          (raw, is_img) =>
+            !is_img && raw === './styl.md' ? '/zh/doc/styl.html' : ''
+        ]
+      ])
+
+    expect(res.html).toContain('<a href="/zh/doc/styl.html">Styl</a>')
+    expect(res.html).not.toContain('href="/zh/doc/styl.html" target="_blank"')
+    expect(res.html).toContain(
+      '<a href="https://atomgit.com/anydb/webc/blob/main/skill/js.md" target="_blank" rel="noopener noreferrer">Skill</a>'
+    )
+    expect(res.html).toContain('<a href="mailto:a@b.com">Mail</a>')
+    expect(res.html).toContain(
+      '<img src="https://atomgit.com/anydb/webc/raw/main/i18n/zh/demo.png" alt="Pic">'
+    )
+    expect(resolveHref('#sec', 'https://example.com/')).toBe('#sec')
   })
 })

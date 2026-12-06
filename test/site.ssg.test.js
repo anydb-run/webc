@@ -261,4 +261,38 @@ describe('pkg/site SSG modules', () => {
     expect(html.indexOf('2026-12-06')).toBeLessThan(html.indexOf('2026-12-02'))
     expect(html.indexOf('2026-12-02')).toBeLessThan(html.indexOf('2026-11-25'))
   })
+
+  test('siteRenderer maps internal relative links to localized routes and repo links to configured remote base with _blank', async () => {
+    const conf = await confLoad({
+        cwd: join(import.meta.dirname, '..'),
+        site_dir: 'site',
+        ext: '.html'
+      }),
+      { lang_li, comp_li, page_li } = routeScan(conf),
+      renderer = await siteRenderer(conf),
+      dev_page = page_li.find((p) => p.out === 'doc/dev')
+
+    expect(dev_page).toBeDefined()
+    const { html } = await renderer.renderPage({
+      page: dev_page,
+      lang: 'zh',
+      lang_li,
+      comp_li,
+      page_li,
+      history_map: new Map(),
+      assets: { css_li: [], js_li: [] },
+      ls_li: []
+    })
+
+    expect(html).toContain('<a href="/zh/doc/styl.html">')
+    expect(html).not.toContain('href="/zh/doc/styl.html" target="_blank"')
+    expect(html).toContain('<a href="/zh/ui/Lg.html">Lg</a>')
+    expect(html).toContain('<a href="/zh/ui/">ui/</a>')
+    expect(html).toContain(
+      '<a href="https://atomgit.com/anydb/webc/blob/main/skill/js.md" target="_blank" rel="noopener noreferrer">'
+    )
+    expect(html).toContain(
+      '<a href="https://atomgit.com/anydb/webc/tree/main/pkg/" target="_blank" rel="noopener noreferrer">pkg/</a>'
+    )
+  })
 })

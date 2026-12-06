@@ -95,6 +95,12 @@ const substVars = (tpl, vars) => {
         vars,
         from_file: abs_file,
         comp_name: vars.name || '',
+        href_base: rule.href_base || '',
+        dir_base: rule.dir_base || '',
+        img_base: rule.img_base || '',
+        ext_blank: rule.ext_blank,
+        langFile: (lang) =>
+          resolve(conf.site_dir, substVars(rule.src, { ...vars, lang })),
         fileFor: (lang) => {
           const loc = resolve(
             conf.site_dir,
@@ -148,6 +154,11 @@ export const routeScan = (conf) => {
           vars: {},
           from_file: '',
           comp_name: '',
+          href_base: rule.href_base || '',
+          dir_base: rule.dir_base || '',
+          img_base: rule.img_base || '',
+          ext_blank: rule.ext_blank,
+          langFile: () => '',
           fileFor: () => ''
         })
       }

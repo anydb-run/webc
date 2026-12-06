@@ -1,4 +1,5 @@
 import { escHtml, slugify } from './char.js'
+import { isExtUrl, mdConf, resolveHref } from './url.js'
 import {
   ALIGN_CLASS,
   N_ALERT,
@@ -43,8 +44,6 @@ const inlinePlain = (node_li) => {
     }
     return out
   },
-  isExtHref = (href) =>
-    href.startsWith('http://') || href.startsWith('https://'),
   renderInlines = (node_li, opt) => {
     let out = ''
     for (const n of node_li || []) {
@@ -60,11 +59,17 @@ const inlinePlain = (node_li) => {
       } else if (t === N_DEL) {
         out += '<del>' + renderInlines(n[1], opt) + '</del>'
       } else if (t === N_LINK) {
-        const href = n[1],
+        const href = resolveHref(
+            n[1],
+            opt.href_prefix,
+            opt.src_prefix,
+            opt.hrefResolve,
+            false
+          ),
           inner = renderInlines(n[2], opt),
           title = n[3] ? ' title="' + escHtml(n[3]) + '"' : '',
           ext =
-            href && opt.ext_blank && isExtHref(href)
+            href && opt.ext_blank && isExtUrl(href)
               ? ' target="_blank" rel="noopener noreferrer"'
               : ''
         if (href) {
@@ -81,10 +86,17 @@ const inlinePlain = (node_li) => {
           out += '<a>' + inner + '</a>'
         }
       } else if (t === N_IMG) {
-        const title = n[3] ? ' title="' + escHtml(n[3]) + '"' : ''
+        const src = resolveHref(
+            n[1],
+            opt.href_prefix,
+            opt.src_prefix,
+            opt.hrefResolve,
+            true
+          ),
+          title = n[3] ? ' title="' + escHtml(n[3]) + '"' : ''
         out +=
           '<img src="' +
-          escHtml(n[1]) +
+          escHtml(src) +
           '" alt="' +
           escHtml(n[2]) +
           '"' +
@@ -237,14 +249,8 @@ const inlinePlain = (node_li) => {
   }
 
 // Render parsed AST blocks into semantic HTML plus extracted title, desc, and TOC
-export const blocksToHtml = (parsed, opts = {}) => {
-  const opt = {
-      breaks: opts.breaks !== false,
-      strip_h1: Boolean(opts.strip_h1),
-      heading_ids: opts.heading_ids !== false,
-      ext_blank: opts.ext_blank !== false,
-      mathRender: opts.mathRender || null
-    },
+export const blocksToHtml = (parsed, conf_li = []) => {
+  const opt = mdConf(conf_li),
     state = {
       title: String(parsed.meta?.title || ''),
       desc: String(parsed.meta?.desc || parsed.meta?.description || ''),

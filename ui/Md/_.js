@@ -2,6 +2,7 @@ import './_.styl'
 import { $a, $add, $attr, $div, $new, $rm, $span, $txt } from '@webc.site/web'
 import Code from '../Code/_.js'
 import { mdBrief, parse } from '../markdown/_.js'
+import { isExtUrl, mdConf, resolveHref } from '../markdown/url.js'
 import {
   ALIGN_CLASS,
   N_ALERT,
@@ -36,7 +37,7 @@ const C_ROOT = 'Md',
     $add(parent, el)
     return el
   },
-  appendInlines = (parent, node_li, math_slot_li) => {
+  appendInlines = (parent, node_li, math_slot_li, opt = {}) => {
     for (const n of node_li || []) {
       const t = n[0]
       if (t === N_TEXT) {
@@ -48,25 +49,41 @@ const C_ROOT = 'Md',
       } else if (t === N_STRONG || t === N_EM || t === N_DEL) {
         const cls = t === N_STRONG ? 'MdB' : t === N_EM ? 'MdI' : 'MdDel',
           wrap = $span(cls)
-        appendInlines(wrap, n[1], math_slot_li)
+        appendInlines(wrap, n[1], math_slot_li, opt)
         $add(parent, wrap)
       } else if (t === N_LINK) {
-        const href = n[1]
+        const href = resolveHref(
+          n[1],
+          opt.href_prefix,
+          opt.src_prefix,
+          opt.hrefResolve,
+          false
+        )
         if (href) {
           const link = $a('MdLink')
           $attr(link, 'href', href)
-          if (href.startsWith('http://') || href.startsWith('https://')) {
+          if (opt.ext_blank && isExtUrl(href)) {
             $attr(link, 'target', '_blank')
             $attr(link, 'rel', 'noopener noreferrer')
           }
-          appendInlines(link, n[2], math_slot_li)
+          appendInlines(link, n[2], math_slot_li, opt)
           $add(parent, link)
         } else {
-          appendInlines(parent, n[2], math_slot_li)
+          appendInlines(parent, n[2], math_slot_li, opt)
         }
       } else if (t === N_IMG) {
         const img = $new('img', 'MdImg')
-        $attr(img, 'src', n[1])
+        $attr(
+          img,
+          'src',
+          resolveHref(
+            n[1],
+            opt.href_prefix,
+            opt.src_prefix,
+            opt.hrefResolve,
+            true
+          )
+        )
         $attr(img, 'alt', n[2])
         $add(parent, img)
       } else if (t === N_CHECK) {
@@ -87,16 +104,23 @@ const C_ROOT = 'Md',
       }
     }
   },
-  mountBlockList = (parent, block_li, codeMount, un_li, math_slot_li) => {
+  mountBlockList = (
+    parent,
+    block_li,
+    codeMount,
+    un_li,
+    math_slot_li,
+    opt = {}
+  ) => {
     for (const b of block_li) {
       const t = b[0]
       if (t === N_H) {
         const h = $div(HEAD_CLS[b[1]] || 'MdH4')
-        appendInlines(h, b[2], math_slot_li)
+        appendInlines(h, b[2], math_slot_li, opt)
         $add(parent, h)
       } else if (t === N_P) {
         const p = $div('MdP')
-        appendInlines(p, b[1], math_slot_li)
+        appendInlines(p, b[1], math_slot_li, opt)
         $add(parent, p)
       } else if (t === N_CODE) {
         const code_host = $div('MdCodeSlot')
@@ -113,16 +137,23 @@ const C_ROOT = 'Md',
           $add(qt, $span('qi'))
           $add(q, qt)
         }
-        mountBlockList(q, b[is_alert ? 2 : 1], codeMount, un_li, math_slot_li)
+        mountBlockList(
+          q,
+          b[is_alert ? 2 : 1],
+          codeMount,
+          un_li,
+          math_slot_li,
+          opt
+        )
         $add(parent, q)
       } else if (t === N_UL || t === N_OL) {
         const ul = $div(t === N_OL ? 'MdOl' : 'MdUl')
         for (const [, sub_li] of b[1]) {
           const li = $div('MdLi')
           if (sub_li.length === 1 && sub_li[0][0] === N_P) {
-            appendInlines(li, sub_li[0][1], math_slot_li)
+            appendInlines(li, sub_li[0][1], math_slot_li, opt)
           } else {
-            mountBlockList(li, sub_li, codeMount, un_li, math_slot_li)
+            mountBlockList(li, sub_li, codeMount, un_li, math_slot_li, opt)
           }
           $add(ul, li)
         }
@@ -133,7 +164,7 @@ const C_ROOT = 'Md',
           hdr = $div('MdTr MdTrHead')
         head_li.forEach((cell, col) => {
           const th = $div('MdTh ' + (ALIGN_CLASS[align_li[col]] || ''))
-          appendInlines(th, cell, math_slot_li)
+          appendInlines(th, cell, math_slot_li, opt)
           $add(hdr, th)
         })
         $add(tbl, hdr)
@@ -141,7 +172,7 @@ const C_ROOT = 'Md',
           const tr = $div('MdTr')
           row.forEach((cell, col) => {
             const td = $div('MdTd ' + (ALIGN_CLASS[align_li[col]] || ''))
-            appendInlines(td, cell, math_slot_li)
+            appendInlines(td, cell, math_slot_li, opt)
             $add(tr, td)
           })
           $add(tbl, tr)
@@ -165,8 +196,8 @@ export const mdSplit = (md_text = '') => {
     const [brief, body] = mdBrief(md_text)
     return [brief, body]
   },
-  // Render safe DOM markdown nodes inside host with embedded Code blocks and lazy MathML
-  mdRender = (host, md_text = '', codeMount = Code) => {
+  // Render safe DOM markdown nodes inside host with embedded Code blocks, [[MD_XXX, val]] config, and lazy MathML
+  mdRender = (host, md_text = '', codeMount = Code, conf_li = []) => {
     const [, body] = mdSplit(md_text),
       un_li = [],
       math_slot_li = [],
@@ -174,8 +205,9 @@ export const mdSplit = (md_text = '') => {
 
     if (!body) return () => {}
 
-    const { block_li, has_math } = parse(body)
-    mountBlockList(host, block_li, codeMount, un_li, math_slot_li)
+    const { block_li, has_math } = parse(body),
+      opt = mdConf(conf_li)
+    mountBlockList(host, block_li, codeMount, un_li, math_slot_li, opt)
 
     const added_li = host.children ? host.children.slice(prev_len) : []
     let active = true
@@ -207,15 +239,15 @@ export const mdSplit = (md_text = '') => {
   }
 
 // Mount Markdown viewer component and return [setMd, unmount]
-export default (dom, md_text = '', codeMount = Code) => {
+export default (dom, md_text = '', codeMount = Code, conf_li = []) => {
   const root = $div(C_ROOT)
   $add(dom, root)
 
-  let un_body = mdRender(root, md_text, codeMount)
+  let un_body = mdRender(root, md_text, codeMount, conf_li)
 
-  const setMd = (next_md) => {
+  const setMd = (next_md, next_conf_li = conf_li) => {
     un_body()
-    un_body = mdRender(root, next_md, codeMount)
+    un_body = mdRender(root, next_md, codeMount, next_conf_li)
   }
 
   let mounted = true

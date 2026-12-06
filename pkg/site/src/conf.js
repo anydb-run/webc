@@ -48,6 +48,7 @@ export const confPathResolve = (
       eff_ext = ext !== undefined ? String(ext) : String(raw.ext ?? ''),
       fav_raw = raw.favicon || {},
       math_raw = raw.math || {},
+      md_raw = raw.md || {},
       nav_li = toArr(raw.nav)
         .filter((it) => it && typeof it === 'object')
         .map((it) => ({
@@ -63,7 +64,15 @@ export const confPathResolve = (
           out: String(r.out || ''),
           pug: String(r.pug || ''),
           js: String(r.js || 'base'),
-          rss: r.rss === true || r.rss === 'true' ? 'true' : String(r.rss || '')
+          rss:
+            r.rss === true || r.rss === 'true' ? 'true' : String(r.rss || ''),
+          href_base: String(r.href_base || ''),
+          dir_base: String(r.dir_base || ''),
+          img_base: String(r.img_base || ''),
+          ext_blank:
+            r.ext_blank === undefined
+              ? undefined
+              : r.ext_blank !== false && r.ext_blank !== 'false'
         }))
 
     return {
@@ -84,6 +93,12 @@ export const confPathResolve = (
       entry_dir: resolveUnder(base_site, raw.entry, 'entry'),
       history_file: resolveUnder(base_site, raw.history, 'history.csv'),
       math_font: String(math_raw.font || ''),
+      md: {
+        href_base: String(md_raw.href_base || ''),
+        dir_base: String(md_raw.dir_base || ''),
+        img_base: String(md_raw.img_base || ''),
+        ext_blank: md_raw.ext_blank !== false && md_raw.ext_blank !== 'false'
+      },
       favicon: {
         src: resolveUnder(base_site, fav_raw.src, 'logo.svg'),
         bg: String(fav_raw.bg || '#ffffff'),
