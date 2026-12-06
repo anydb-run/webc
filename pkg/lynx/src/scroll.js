@@ -20,9 +20,14 @@ export const scrollBind = (root, view, _inner, bar, si, is_h = false) => {
     view_size = 0,
     offset = 0,
     mounted = false,
-    timer
+    timer = 0
 
-  const renderThumb = (show) => {
+  const clearTimer = () => {
+      if (!timer) return
+      clearTimeout(timer)
+      timer = 0
+    },
+    renderThumb = (show) => {
       const ds = scroll_size - view_size
       if (ds <= 0 || view_size <= 0) {
         if (mounted) {
@@ -48,7 +53,7 @@ export const scrollBind = (root, view, _inner, bar, si, is_h = false) => {
       })
       $style(bar, { opacity: show ? 1 : 0 })
       if (show) {
-        clearTimeout(timer)
+        clearTimer()
         timer = setTimeout(() => {
           $style(bar, { opacity: 0 })
         }, HIDE_MS)
@@ -87,7 +92,7 @@ export const scrollBind = (root, view, _inner, bar, si, is_h = false) => {
       renderThumb(false)
     },
     unmount = () => {
-      clearTimeout(timer)
+      clearTimer()
       un_scroll()
       un_size()
       if (mounted) {

@@ -109,8 +109,12 @@ export default async ({
 
   if (!use_lynx) return { web: web_srv, url: web_url }
 
-  const lynx_wrap = join(cache_dir, 'entry-lynx.js')
-  write(lynx_wrap, lynxWrapCode(entry_file, lang_li, from_lang))
+  const lynx_wrap = join(cache_dir, 'entry-lynx.js'),
+    dev_origin = 'http://' + host + ':' + (port + 1)
+  write(
+    lynx_wrap,
+    lynxWrapCode(entry_file, lang_li, from_lang, null, dev_origin)
+  )
 
   const lynx_conf = await rsbuildConf({
     cwd: base_dir,
@@ -140,8 +144,19 @@ export default async ({
     if (existsSync(lynxtron_bin)) {
       desktop_proc = spawn(lynxtron_bin, ['.', '--inspect=9222'], {
         cwd: lynxtron_dir,
-        env: { ...process.env, WEBC_LYNX_URL: lynx_url },
+        env: { ...process.env, WEBC_LYNX_URL: lynx_url, WEBC_TITLE: comp },
         stdio: 'inherit'
+      })
+      const killDesktop = () => {
+        if (desktop_proc && !desktop_proc.killed) desktop_proc.kill('SIGTERM')
+      }
+      process.on('SIGINT', () => {
+        killDesktop()
+        process.exit(0)
+      })
+      process.on('SIGTERM', () => {
+        killDesktop()
+        process.exit(0)
       })
     } else {
       GREEN('Desktop host not initialized: cd desktop/lynxtron && bun i')

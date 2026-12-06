@@ -3,11 +3,17 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { compileNt } from '../pkg/compile/src/nt.js'
 import {
   i18nApply,
+  i18nDev,
   i18nReg,
   i18nReset,
   langConf
 } from '../pkg/i18n/src/state.js'
-import { btsI18nBind, mtsI18nBind } from '../pkg/lynx/src/bridge.js'
+import {
+  btsDevI18nBind,
+  btsI18nBind,
+  mtsDevLoad,
+  mtsI18nBind
+} from '../pkg/lynx/src/bridge.js'
 import { MSG_I18N_LOAD } from '../pkg/lynx/src/const.js'
 import { pageInit, renderFlagSet } from '../pkg/lynx/src/page.js'
 import {
@@ -186,6 +192,56 @@ describe('lynx Element PAPI & MTS/BTS bridge', () => {
 
     un_lang()
     un_mts()
+    un_bts()
+  })
+
+  test('mtsDevLoad and btsDevI18nBind round-trip dev i18n JSON across MTS and BTS', async () => {
+    const env = makeLynxEnv()
+    renderFlagSet(true)
+    pageInit(env.page)
+
+    const mts_bus = new Map(),
+      bts_bus = new Map(),
+      url_li = [],
+      mtsOnMessage = (type, fn) => {
+        mts_bus.set(type, fn)
+        return () => mts_bus.delete(type)
+      },
+      bts_page = {
+        onMessage: (type, fn) => {
+          bts_bus.set(type, fn)
+          return () => bts_bus.delete(type)
+        },
+        sendMessage: (type, data) => mts_bus.get(type)?.(data)
+      },
+      mtsSendToBts = (type, data) => bts_bus.get(type)?.(data)
+
+    const dev_load = mtsDevLoad(mtsSendToBts, mtsOnMessage),
+      un_bts = btsDevI18nBind(
+        bts_page,
+        'http://127.0.0.1:3001',
+        async (url) => {
+          url_li.push(url)
+          return {
+            ok: true,
+            json: async () => ['复制', '已复制']
+          }
+        }
+      )
+
+    langConf({ lang_li: ['zh', 'en'], lang: 'zh', dev_load })
+    const btn = $b('BtnIco')
+    $add(env.page, btn)
+    const un_dev = i18nDev('ui/Copy', ([copy]) => $txt(btn, copy))
+    renderFlagSet(false)
+
+    await sleep()
+    expect(url_li).toEqual([
+      'http://127.0.0.1:3001/_i18n/ui/Copy/zh.js?target=lynx'
+    ])
+    expect(btn.children[0].children[0].attrs.text).toBe('复制')
+
+    un_dev()
     un_bts()
   })
 })

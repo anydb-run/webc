@@ -24,14 +24,19 @@ export default (dom, textGet) => {
   const root = $div(C_ROOT)
   $add(dom, root)
 
-  let timer,
+  let timer = 0,
     btn = null,
     tip_el = null,
     is_done = false,
     t_copy = '',
     t_done = ''
 
-  const [setOpen, un_pop] = Pop(
+  const clearTimer = () => {
+      if (!timer) return
+      clearTimeout(timer)
+      timer = 0
+    },
+    [setOpen, un_pop] = Pop(
       root,
       (trig) => {
         btn = $btn(C_BTN)
@@ -52,7 +57,7 @@ export default (dom, textGet) => {
     reset = () => {
       if (!is_done) return
       is_done = false
-      clearTimeout(timer)
+      clearTimer()
       $toggle(root, C_DONE, false)
       setOpen(false, '')
       syncText()
@@ -66,7 +71,7 @@ export default (dom, textGet) => {
       $toggle(root, C_DONE, true)
       setOpen(true, C_DONE)
       syncText()
-      clearTimeout(timer)
+      clearTimer()
       timer = setTimeout(reset, RESET_MS)
     },
     un_lang = $i18n((copy, done) => {
@@ -81,7 +86,7 @@ export default (dom, textGet) => {
   return () => {
     if (!mounted) return
     mounted = false
-    clearTimeout(timer)
+    clearTimer()
     un_lang()
     un_tap()
     un_enter()

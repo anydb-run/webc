@@ -7,8 +7,10 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
   BUNDLE_FILE = join(import.meta.dirname, 'main.lynx.bundle'),
   SHOT_PATH = process.env.WEBC_SHOT || '',
   SHOT_MS = Math.max(0, Number(process.env.WEBC_SHOT_MS) || 1200),
+  WIN_TITLE = process.env.WEBC_TITLE || 'webc',
   RELOAD_PATH = '/_webc_reload',
   RETRY_MS = 1000,
+  WIN_SET = new Set(),
   // Watch dev server SSE reload channel and refresh LynxWindow on rebuild
   reloadWatch = async (win, bundle_url, signal) => {
     const sse_url = new URL(RELOAD_PATH, bundle_url).toString()
@@ -34,25 +36,6 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
       }
     }
   },
-  winCreate = () => {
-    const win = new LynxWindow({ width: 960, height: 680 }),
-      ctrl = new AbortController()
-    win.on('-lynx-message', (_evt, channel, payload) => {
-      if (channel === 'clipboard:write' && payload != null) {
-        clipboard.writeText(String(payload))
-      }
-    })
-    win.on('closed', () => ctrl.abort())
-    if (BUNDLE_URL) {
-      win.loadURL(BUNDLE_URL)
-      if (!SHOT_PATH) reloadWatch(win, BUNDLE_URL, ctrl.signal)
-    } else {
-      win.loadFile(BUNDLE_FILE)
-    }
-    if (SHOT_PATH) {
-      shotCapture(win)
-    }
-  },
   // Capture rendered frame to WEBC_SHOT and exit cleanly for desktop visual checks
   shotCapture = async (win) => {
     try {
@@ -66,10 +49,43 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
     } finally {
       app.quit()
     }
+  },
+  winCreate = () => {
+    const win = new LynxWindow({
+        width: 960,
+        height: 680,
+        show: true,
+        title: WIN_TITLE
+      }),
+      ctrl = new AbortController()
+    WIN_SET.add(win)
+    win.on('-lynx-message', (channel, payload) => {
+      if (channel === 'clipboard:write' && payload != null) {
+        clipboard.writeText(String(payload))
+      }
+    })
+    win.on('closed', () => {
+      WIN_SET.delete(win)
+      ctrl.abort()
+    })
+    if (BUNDLE_URL) {
+      win.loadURL(BUNDLE_URL)
+      if (!SHOT_PATH) reloadWatch(win, BUNDLE_URL, ctrl.signal)
+    } else {
+      win.loadFile(BUNDLE_FILE)
+    }
+    if (SHOT_PATH) shotCapture(win)
+  },
+  boot = async () => {
+    await app.whenReady()
+    winCreate()
   }
 
-await app.whenReady()
-winCreate()
+// Avoid top-level await so Lynxtron finishes main module load before emitting ready
+void boot()
+app.on('activate', () => {
+  if (!WIN_SET.size) winCreate()
+})
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit()
 })

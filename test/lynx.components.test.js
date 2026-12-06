@@ -21,6 +21,7 @@ import { MSG_I18N_LOAD } from '../pkg/lynx/src/const.js'
 import { pageInit, renderFlagSet } from '../pkg/lynx/src/page.js'
 import { $btn, $div, $toggle, eventDispatch } from '../pkg/lynx/src/papi.js'
 import { rsbuildConf } from '../pkg/rsbuild/src/plugin.js'
+import lynxCss from '../pkg/rsbuild/src/target/lynxCss.js'
 import { lynxWrapCode } from '../pkg/cli/src/lib/tpl.js'
 
 const ROOT_DIR = resolve(import.meta.dirname, '..'),
@@ -571,9 +572,131 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
           /\.(A|Open|Hide|Out|Done|Err|Main|Drag)\b/.test(msg)
       )
       expect(dropped_state_selectors).toEqual([])
+      expect(warn_li).toEqual([])
     } finally {
       rmSync(tmp_entry, { recursive: true, force: true })
       rmSync(abs_out, { recursive: true, force: true })
     }
+  })
+
+  test('dev-mode Copy demo Lynx build emits zero errors and zero CSS warnings', async () => {
+    const tmp_entry = mkdtempSync(join(ROOT_DIR, '.cache-lynx-copy-dev-')),
+      rel_out = join('.cache', 'test-lynx-copy-dev'),
+      abs_out = join(ROOT_DIR, rel_out)
+
+    rmSync(abs_out, { recursive: true, force: true })
+    try {
+      const wrap_file = join(tmp_entry, 'wrap.js')
+      write(
+        wrap_file,
+        lynxWrapCode(
+          join(ROOT_DIR, 'ui', 'Copy', 'demo', '_.js'),
+          ['zh'],
+          'zh',
+          {}
+        )
+      )
+      const conf = await rsbuildConf({
+          cwd: ROOT_DIR,
+          target: 'lynx',
+          entry: { main: wrap_file },
+          out_dir: rel_out,
+          from_lang: 'zh',
+          is_prod: false
+        }),
+        rsbuild = await createRsbuild({ rsbuildConfig: conf }),
+        res = await rsbuild.build(),
+        json = res.stats.toJson({ errors: true, warnings: true }),
+        warn_li = (json.warnings || []).map((w) => String(w.message || w))
+
+      expect(json.errors || []).toEqual([])
+      expect(warn_li).toEqual([])
+    } finally {
+      rmSync(tmp_entry, { recursive: true, force: true })
+      rmSync(abs_out, { recursive: true, force: true })
+    }
+  })
+
+  test('lynxCss expands inset, strips Web-only CSS, and rsbuildConf validates targets', async () => {
+    const plug = lynxCss(),
+      removed_decl_li = [],
+      removed_rule_li = [],
+      inset_out_li = [],
+      makeInset = (value) => {
+        const list = []
+        inset_out_li.push(list)
+        return {
+          prop: 'inset',
+          value,
+          cloneBefore: (item) => list.push([item.prop, item.value]),
+          remove: () => list.push('removed')
+        }
+      },
+      rule_hover = {
+        selectors: ['.Pop:focus-within>.PopTip', '.Pop:hover>.PopTip'],
+        nodes: [{ prop: 'opacity' }],
+        remove: () => removed_rule_li.push('hover')
+      },
+      rule_focus_only = {
+        selectors: ['.Search>.SearchHead:focus-within'],
+        nodes: [{ prop: 'border-color' }],
+        remove: () => removed_rule_li.push('focus')
+      },
+      rule_kf = {
+        selectors: ['100%'],
+        nodes: [],
+        parent: { type: 'atrule', name: 'keyframes' },
+        remove: () => removed_rule_li.push('kf')
+      },
+      rule_empty = {
+        selectors: ['.BackdropOnly'],
+        nodes: [],
+        remove: () => removed_rule_li.push('empty')
+      }
+
+    plug.Declaration(makeInset('0'))
+    plug.Declaration(makeInset('50% calc(100% + 6px) auto'))
+    plug.Declaration({
+      prop: '-webkit-mask-image',
+      remove: () => removed_decl_li.push('-webkit-mask-image')
+    })
+    plug.Declaration({
+      prop: 'backdrop-filter',
+      remove: () => removed_decl_li.push('backdrop-filter')
+    })
+    plug.Declaration({
+      prop: 'opacity',
+      remove: () => removed_decl_li.push('opacity')
+    })
+    plug.Rule(rule_hover)
+    plug.Rule(rule_focus_only)
+    plug.RuleExit(rule_kf)
+    plug.RuleExit(rule_empty)
+
+    expect(inset_out_li[0]).toEqual([
+      ['top', '0'],
+      ['right', '0'],
+      ['bottom', '0'],
+      ['left', '0'],
+      'removed'
+    ])
+    expect(inset_out_li[1]).toEqual([
+      ['top', '50%'],
+      ['right', 'calc(100% + 6px)'],
+      ['bottom', 'auto'],
+      ['left', 'calc(100% + 6px)'],
+      'removed'
+    ])
+    expect(removed_decl_li).toEqual(['-webkit-mask-image', 'backdrop-filter'])
+    expect(rule_hover.selectors).toEqual(['.Pop:hover>.PopTip'])
+    expect(removed_rule_li).toEqual(['focus', 'empty'])
+
+    let err_target
+    try {
+      await rsbuildConf({ target: 'unknown', entry: { main: 'x.js' } })
+    } catch (e) {
+      err_target = e
+    }
+    expect(err_target?.[0]).toBe(12)
   })
 })

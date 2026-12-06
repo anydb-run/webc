@@ -6,10 +6,19 @@ import { i18nTransform } from '@webc.site/compile/transform.js'
 import { pluginStylus } from '@rsbuild/plugin-stylus'
 import { stylCheck } from './stylCheck.js'
 
-const DEV_I18N_PREFIX = '/_i18n/',
+const ERR_TARGET = 12,
+  DEV_I18N_PREFIX = '/_i18n/',
   WATCH_DEBOUNCE_MS = 50,
   DEFAULT_FROM = 'zh',
   WS_PKG_ROOT = resolve(import.meta.dirname, '..', '..'),
+  CONTENT_TYPE = {
+    lynx: 'application/json; charset=utf-8',
+    web: 'application/javascript; charset=utf-8'
+  },
+  TARGET_LOAD = {
+    web: () => import('./target/web.js'),
+    lynx: () => import('./target/lynx.js')
+  },
   // Walk upward from a JS file to locate the nearest component root containing i18n/<from_lang>/_.nt
   compDirFind = (file_path, cwd, from_lang) => {
     let cur = realDir(dirname(file_path))
@@ -34,36 +43,19 @@ const DEV_I18N_PREFIX = '/_i18n/',
       asset_li: res.asset_li
     }
   },
-  baseAlias = () => ({
-    '@webc.site/web': join(WS_PKG_ROOT, 'web', 'src', 'dom.js'),
-    '@webc.site/web/clip.js': join(WS_PKG_ROOT, 'web', 'src', 'clip.js'),
-    '@webc.site/web/css.js': join(WS_PKG_ROOT, 'web', 'src', 'css.js'),
-    '@webc.site/web/scroll.js': join(WS_PKG_ROOT, 'web', 'src', 'scroll.js'),
-    '@webc.site/i18n': join(WS_PKG_ROOT, 'i18n', 'src', 'state.js'),
-    '@webc.site/lynx': join(WS_PKG_ROOT, 'lynx', 'src', 'papi.js'),
-    '@webc.site/lynx/page.js': join(WS_PKG_ROOT, 'lynx', 'src', 'page.js'),
-    '@webc.site/lynx/clip.js': join(WS_PKG_ROOT, 'lynx', 'src', 'clip.js'),
-    '@webc.site/lynx/scroll.js': join(WS_PKG_ROOT, 'lynx', 'src', 'scroll.js'),
-    '@webc.site/lynx/bridge.js': join(WS_PKG_ROOT, 'lynx', 'src', 'bridge.js'),
-    '@lynx-js/lynx-runtime/mts': join(
-      WS_PKG_ROOT,
-      'lynx',
-      'node_modules',
-      '@lynx-js',
-      'lynx-runtime',
-      'dist',
-      'mts.js'
-    ),
-    '@lynx-js/lynx-runtime/bts': join(
-      WS_PKG_ROOT,
-      'lynx',
-      'node_modules',
-      '@lynx-js',
-      'lynx-runtime',
-      'dist',
-      'bts.js'
-    )
-  })
+  // Parse dev i18n request path into component key, language, and target
+  devI18nReqParse = (pathname, query) => {
+    if (!pathname.startsWith(DEV_I18N_PREFIX) || !pathname.endsWith('.js'))
+      return null
+    const body = pathname.slice(DEV_I18N_PREFIX.length, -3),
+      slash = body.lastIndexOf('/')
+    if (slash <= 0) return null
+    return {
+      comp_key: body.slice(0, slash),
+      lang: body.slice(slash + 1),
+      target: query.includes('target=lynx') ? 'lynx' : 'web'
+    }
+  }
 
 export const I18N_WATCH_PATH = '/_i18n_watch',
   pluginWebc = ({
@@ -101,11 +93,21 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
           }
         )
         watch_map.set(comp_key, watcher)
+      },
+      serveSse = (req, res) => {
+        res.writeHead(200, {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          Connection: 'keep-alive'
+        })
+        res.write('retry: 1000\n\n')
+        sse_set.add(res)
+        req.on('close', () => sse_set.delete(res))
       }
 
     return {
       name: 'webc:rsbuild',
-      setup(api) {
+      setup: (api) => {
         api.transform({ test: /\.styl$/ }, ({ code, resourcePath }) => {
           if (!resourcePath.includes('/node_modules/'))
             stylCheck(code, resourcePath)
@@ -115,8 +117,11 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
         api.transform(
           { test: /\.js$/ },
           async ({ code, resourcePath, environment }) => {
-            if (resourcePath.includes('/node_modules/')) return code
-            if (!code.includes('$i18n')) return code
+            if (
+              resourcePath.includes('/node_modules/') ||
+              !code.includes('$i18n')
+            )
+              return code
 
             const comp_dir = compDirFind(resourcePath, root_dir, from_lang)
             if (!comp_dir) return code
@@ -150,42 +155,15 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
 
         api.onBeforeStartDevServer(({ server }) => {
           server.middlewares.use(async (req, res, next) => {
-            const url_str = req.url || '',
-              [pathname, query = ''] = url_str.split('?')
+            const [pathname, query = ''] = (req.url || '').split('?')
+            if (pathname === I18N_WATCH_PATH) return serveSse(req, res)
 
-            if (pathname === I18N_WATCH_PATH) {
-              res.writeHead(200, {
-                'Content-Type': 'text/event-stream; charset=utf-8',
-                'Cache-Control': 'no-cache',
-                Connection: 'keep-alive'
-              })
-              res.write('retry: 1000\n\n')
-              sse_set.add(res)
-              req.on('close', () => sse_set.delete(res))
-              return
-            }
+            const parsed = devI18nReqParse(pathname, query)
+            if (!parsed) return next()
 
-            if (!pathname.startsWith(DEV_I18N_PREFIX)) {
-              next()
-              return
-            }
-            const rel = pathname.slice(DEV_I18N_PREFIX.length)
-            if (!rel.endsWith('.js')) {
-              next()
-              return
-            }
-            const body = rel.slice(0, -3),
-              slash = body.lastIndexOf('/')
-            if (slash <= 0) {
-              next()
-              return
-            }
-            const comp_key = body.slice(0, slash),
-              lang = body.slice(slash + 1),
+            const { comp_key, lang, target } = parsed,
               comp_dir = resolve(root_dir, comp_key),
-              i18n_dir = join(comp_dir, 'i18n'),
-              target = query.includes('target=lynx') ? 'lynx' : 'web'
-
+              i18n_dir = join(comp_dir, 'i18n')
             if (!isDir(i18n_dir)) {
               res.statusCode = 404
               res.end('// i18n dir not found: ' + comp_key)
@@ -203,12 +181,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
                 asset_li.find((a) => a.lang === lang) ??
                 asset_li.find((a) => a.lang === from_lang) ??
                 asset_li[0]
-            res.setHeader(
-              'Content-Type',
-              target === 'lynx'
-                ? 'application/json; charset=utf-8'
-                : 'application/javascript; charset=utf-8'
-            )
+            res.setHeader('Content-Type', CONTENT_TYPE[target])
             res.end(matched ? matched.code : 'export default []')
           })
         })
@@ -239,78 +212,36 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
     extra_plugins = [],
     extra_alias = {}
   }) => {
-    const alias = { ...baseAlias(), ...extra_alias },
-      plugins = [
-        pluginStylus(),
-        pluginWebc({ cwd, from_lang, is_prod, manifest }),
-        ...extra_plugins
-      ]
+    const load = TARGET_LOAD[target]
+    if (!load) throw [ERR_TARGET, 'unsupported target: ' + target]
 
-    if (target === 'lynx') {
-      const { pluginLynx } = await import('@lynx-js/rsbuild-plugin')
-      plugins.push(pluginLynx())
-      return {
-        root: cwd,
-        plugins,
-        environments: {
-          lynx: {
-            source: {
-              entry,
-              define,
-              include: [
-                /@lynx-js[\\/]lynx-runtime/,
-                /@webc\.site[\\/]/,
-                /@i18n\.site[\\/]/
-              ]
-            },
-            resolve: {
-              alias: {
-                ...alias,
-                '@webc.site/web': join(WS_PKG_ROOT, 'lynx', 'src', 'papi.js'),
-                '@webc.site/web/clip.js': join(
-                  WS_PKG_ROOT,
-                  'lynx',
-                  'src',
-                  'clip.js'
-                ),
-                '@webc.site/web/scroll.js': join(
-                  WS_PKG_ROOT,
-                  'lynx',
-                  'src',
-                  'scroll.js'
-                )
-              }
-            },
-            performance: {
-              chunkSplit: { strategy: 'all-in-one' }
-            },
-            output: {
-              distPath: { root: resolve(cwd, out_dir, 'lynx') },
-              cleanDistPath: is_prod
-            }
-          }
-        }
-      }
-    }
-
-    const web_out = {
-      distPath: {
-        root: dist_root ? resolve(cwd, dist_root) : resolve(cwd, out_dir, 'web')
+    const { default: buildTarget } = await load(),
+      alias = {
+        '@webc.site/i18n': join(WS_PKG_ROOT, 'i18n', 'src', 'state.js'),
+        ...extra_alias
       },
-      cleanDistPath: clean_dist ?? is_prod
-    }
-    if (asset_prefix !== undefined) web_out.assetPrefix = asset_prefix
+      { plugins: target_plugins, environment } = await buildTarget({
+        cwd,
+        entry,
+        define,
+        html_template,
+        out_dir,
+        dist_root,
+        asset_prefix,
+        clean_dist,
+        is_prod,
+        ws_pkg_root: WS_PKG_ROOT,
+        alias
+      })
 
     return {
       root: cwd,
-      plugins,
-      environments: {
-        web: {
-          source: { entry, define },
-          html: html_template ? { template: html_template } : undefined,
-          resolve: { alias },
-          output: web_out
-        }
-      }
+      plugins: [
+        pluginStylus(),
+        pluginWebc({ cwd, from_lang, is_prod, manifest }),
+        ...extra_plugins,
+        ...target_plugins
+      ],
+      environments: { [target]: environment }
     }
   }
