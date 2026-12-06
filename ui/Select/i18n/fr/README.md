@@ -1,11 +1,11 @@
-# Sélecteur natif léger
+# Sélecteur de liste déroulante en verre liquide
 
-Contrôle de sélection déroulant léger utilisant un `select` natif transparent surmonté d'une étiquette au style verre neutre, offrant une expérience de menu contextuel native aussi bien sur ordinateur que sur mobile.
+Contrôleur de sélection déroulant flottant en verre dépoli, personnalisé par des fonctions pures, prenant en charge la mise à jour dynamique des libellés des options à l'exécution, la navigation par les touches directionnelles du clavier et la fermeture par un clic externe.
 
 ## Exemple d'utilisation
 
 ```js
-const [setVal, getVal, unmount] = Select(
+const { setVal, getVal, setOpts, unmount } = Select(
   host,
   ['bun', 'npx', 'deno'],
   'bun',
@@ -19,4 +19,4 @@ const [setVal, getVal, unmount] = Select(
 - `opt_li` : liste d'options, prenant en charge un tableau de chaînes ou un tableau à deux dimensions `[value, label]`
 - `val` : valeur sélectionnée par défaut
 - `onChange(val)` : rappel de changement d'option
-- Retourne `[setVal, getVal, unmount]` : fonctions pour définir la valeur, récupérer la valeur et nettoyer lors du démontage
+- Retourne `{ setVal, getVal, setOpts, unmount }` : fonctions de définition de la valeur, de récupération de la valeur, d'actualisation dynamique des options et de désinstallation/nettoyage

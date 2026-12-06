@@ -1,174 +1,208 @@
 import './_.styl'
 import { $a, $add, $attr, $div, $new, $rm, $span, $txt } from '@webc.site/web'
 import Code from '../Code/_.js'
+import { mdBrief, parse } from '../markdown/_.js'
+import {
+  ALIGN_CLASS,
+  N_ALERT,
+  N_BR,
+  N_CHECK,
+  N_CODE,
+  N_DEL,
+  N_EM,
+  N_H,
+  N_HR,
+  N_HTML,
+  N_IMG,
+  N_INLINE_CODE,
+  N_LINK,
+  N_MATH_BLOCK,
+  N_MATH_INLINE,
+  N_OL,
+  N_P,
+  N_QUOTE,
+  N_RAW_HTML,
+  N_STRONG,
+  N_TABLE,
+  N_TEXT,
+  N_UL
+} from '../markdown/const.js'
 
 const C_ROOT = 'Md',
-  SAFE_URL_RE = /^(https?:\/\/|\/)/,
-  INLINE_RE = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)/g,
-  HEAD_MAP = [
-    ['#### ', 'MdH4'],
-    ['### ', 'MdH3'],
-    ['## ', 'MdH2']
-  ],
-  inlineAppend = (parent, text) => {
-    let cursor = 0
-    for (const m of text.matchAll(INLINE_RE)) {
-      if (m.index > cursor) {
-        const plain = $span()
-        $txt(plain, text.slice(cursor, m.index))
-        $add(parent, plain)
-      }
-      if (m[1] !== undefined) {
+  HEAD_CLS = ['', 'MdH2', 'MdH2', 'MdH3', 'MdH4', 'MdH4', 'MdH4'],
+  appendSpan = (parent, cls, text) => {
+    const el = $span(cls)
+    $txt(el, text)
+    $add(parent, el)
+    return el
+  },
+  appendInlines = (parent, node_li, math_slot_li) => {
+    for (const n of node_li || []) {
+      const t = n[0]
+      if (t === N_TEXT) {
+        appendSpan(parent, '', n[1])
+      } else if (t === N_INLINE_CODE) {
         const code_el = $new('code', 'MdInlineCode')
-        $txt(code_el, m[1])
+        $txt(code_el, n[1])
         $add(parent, code_el)
-      } else {
-        const label = m[2],
-          href = m[3].trim()
-        if (SAFE_URL_RE.test(href)) {
+      } else if (t === N_STRONG || t === N_EM || t === N_DEL) {
+        const cls = t === N_STRONG ? 'MdB' : t === N_EM ? 'MdI' : 'MdDel',
+          wrap = $span(cls)
+        appendInlines(wrap, n[1], math_slot_li)
+        $add(parent, wrap)
+      } else if (t === N_LINK) {
+        const href = n[1]
+        if (href) {
           const link = $a('MdLink')
           $attr(link, 'href', href)
-          if (href.startsWith('http')) {
+          if (href.startsWith('http://') || href.startsWith('https://')) {
             $attr(link, 'target', '_blank')
             $attr(link, 'rel', 'noopener noreferrer')
           }
-          $txt(link, label)
+          appendInlines(link, n[2], math_slot_li)
           $add(parent, link)
         } else {
-          const plain = $span()
-          $txt(plain, label)
-          $add(parent, plain)
+          appendInlines(parent, n[2], math_slot_li)
         }
+      } else if (t === N_IMG) {
+        const img = $new('img', 'MdImg')
+        $attr(img, 'src', n[1])
+        $attr(img, 'alt', n[2])
+        $add(parent, img)
+      } else if (t === N_CHECK) {
+        const box = $span(n[1] ? 'MdChk On' : 'MdChk')
+        $txt(box, n[1] ? '☑ ' : '☐ ')
+        $add(parent, box)
+      } else if (t === N_BR) {
+        appendSpan(parent, 'MdBr', '\n')
+      } else if (t === N_MATH_INLINE) {
+        const slot = $span('MdMath')
+        $txt(slot, n[1])
+        $add(parent, slot)
+        math_slot_li.push([slot, n[1], false])
+      } else if (t === N_RAW_HTML) {
+        const s = $span()
+        $txt(s, n[1])
+        $add(parent, s)
       }
-      cursor = m.index + m[0].length
     }
-    if (cursor < text.length) {
-      const tail = $span()
-      $txt(tail, text.slice(cursor))
-      $add(parent, tail)
+  },
+  mountBlockList = (parent, block_li, codeMount, un_li, math_slot_li) => {
+    for (const b of block_li) {
+      const t = b[0]
+      if (t === N_H) {
+        const h = $div(HEAD_CLS[b[1]] || 'MdH4')
+        appendInlines(h, b[2], math_slot_li)
+        $add(parent, h)
+      } else if (t === N_P) {
+        const p = $div('MdP')
+        appendInlines(p, b[1], math_slot_li)
+        $add(parent, p)
+      } else if (t === N_CODE) {
+        const code_host = $div('MdCodeSlot')
+        $add(parent, code_host)
+        const [, un_code] = codeMount(code_host, b[2], b[1])
+        if (typeof un_code === 'function') un_li.push(un_code)
+      } else if (t === N_HR) {
+        $add(parent, $div('MdHr'))
+      } else if (t === N_QUOTE || t === N_ALERT) {
+        const is_alert = t === N_ALERT,
+          q = $div(is_alert ? 'MdQuote q ' + b[1].toLowerCase() : 'MdQuote')
+        if (is_alert) {
+          const qt = $div('qt')
+          $add(qt, $span('qi'))
+          $add(q, qt)
+        }
+        mountBlockList(q, b[is_alert ? 2 : 1], codeMount, un_li, math_slot_li)
+        $add(parent, q)
+      } else if (t === N_UL || t === N_OL) {
+        const ul = $div(t === N_OL ? 'MdOl' : 'MdUl')
+        for (const [, sub_li] of b[1]) {
+          const li = $div('MdLi')
+          if (sub_li.length === 1 && sub_li[0][0] === N_P) {
+            appendInlines(li, sub_li[0][1], math_slot_li)
+          } else {
+            mountBlockList(li, sub_li, codeMount, un_li, math_slot_li)
+          }
+          $add(ul, li)
+        }
+        $add(parent, ul)
+      } else if (t === N_TABLE) {
+        const [, align_li, head_li, row_li] = b,
+          tbl = $div('MdTbl'),
+          hdr = $div('MdTr MdTrHead')
+        head_li.forEach((cell, col) => {
+          const th = $div('MdTh ' + (ALIGN_CLASS[align_li[col]] || ''))
+          appendInlines(th, cell, math_slot_li)
+          $add(hdr, th)
+        })
+        $add(tbl, hdr)
+        for (const row of row_li) {
+          const tr = $div('MdTr')
+          row.forEach((cell, col) => {
+            const td = $div('MdTd ' + (ALIGN_CLASS[align_li[col]] || ''))
+            appendInlines(td, cell, math_slot_li)
+            $add(tr, td)
+          })
+          $add(tbl, tr)
+        }
+        $add(parent, tbl)
+      } else if (t === N_MATH_BLOCK) {
+        const box = $div('MdMath MdMathBlock')
+        $txt(box, b[1])
+        $add(parent, box)
+        math_slot_li.push([box, b[1], true])
+      } else if (t === N_HTML) {
+        const div = $div('MdP')
+        $txt(div, b[1])
+        $add(parent, div)
+      }
     }
   }
 
 // Extract first H1 heading as brief and return [brief, body]
 export const mdSplit = (md_text = '') => {
-    const line_li = String(md_text).replaceAll('\r\n', '\n').split('\n')
-    for (let i = 0; i < line_li.length; ++i) {
-      const trimmed = line_li[i].trim()
-      if (!trimmed) continue
-      if (trimmed.startsWith('# ')) {
-        const rest = [...line_li.slice(0, i), ...line_li.slice(i + 1)]
-          .join('\n')
-          .trim()
-        return [trimmed.slice(2).trim(), rest]
-      }
-      break
-    }
-    return ['', String(md_text).trim()]
+    const [brief, body] = mdBrief(md_text)
+    return [brief, body]
   },
-  // Render safe DOM markdown nodes inside host with embedded Code blocks
+  // Render safe DOM markdown nodes inside host with embedded Code blocks and lazy MathML
   mdRender = (host, md_text = '', codeMount = Code) => {
     const [, body] = mdSplit(md_text),
       un_li = [],
-      node_li = [],
-      addTop = (el) => {
-        $add(host, el)
-        node_li.push(el)
-      }
+      math_slot_li = [],
+      prev_len = host.children?.length ?? 0
 
     if (!body) return () => {}
 
-    const line_li = body.split('\n')
-    let code_li = null,
-      code_lang = '',
-      ul_el = null,
-      quote_el = null
+    const { block_li, has_math } = parse(body)
+    mountBlockList(host, block_li, codeMount, un_li, math_slot_li)
 
-    const flush = () => {
-      ul_el = null
-      quote_el = null
-    }
+    const added_li = host.children ? host.children.slice(prev_len) : []
+    let active = true
 
-    for (const raw of line_li) {
-      const trimmed = raw.trim()
-
-      if (code_li !== null) {
-        if (trimmed.startsWith('```')) {
-          const code_host = $div('MdCodeSlot')
-          addTop(code_host)
-          const [, un_code] = codeMount(
-            code_host,
-            code_li.join('\n'),
-            code_lang
-          )
-          if (typeof un_code === 'function') un_li.push(un_code)
-          code_li = null
-          code_lang = ''
-        } else {
-          code_li.push(raw)
-        }
-        continue
+    if (
+      has_math &&
+      math_slot_li.length > 0 &&
+      typeof document !== 'undefined'
+    ) {
+      const mountMath = async () => {
+        try {
+          const { default: mathml, mathFontEnsure } =
+            await import('../math/_.js')
+          if (!active) return
+          mathFontEnsure()
+          for (const [slot, tex, is_block] of math_slot_li) {
+            if ('innerHTML' in slot) slot.innerHTML = mathml(tex, is_block)
+          }
+        } catch {}
       }
-
-      if (trimmed.startsWith('```')) {
-        flush()
-        code_li = []
-        code_lang = trimmed.slice(3).trim()
-        continue
-      }
-
-      if (!trimmed) {
-        flush()
-        continue
-      }
-
-      if (trimmed === '---' || trimmed === '***') {
-        flush()
-        addTop($div('MdHr'))
-        continue
-      }
-
-      const head = HEAD_MAP.find(([prefix]) => trimmed.startsWith(prefix))
-      if (head) {
-        flush()
-        const h = $div(head[1])
-        inlineAppend(h, trimmed.slice(head[0].length).trim())
-        addTop(h)
-        continue
-      }
-
-      if (trimmed.startsWith('> ')) {
-        ul_el = null
-        if (!quote_el) {
-          quote_el = $div('MdQuote')
-          addTop(quote_el)
-        }
-        const qp = $div('MdP')
-        inlineAppend(qp, trimmed.slice(2).trim())
-        $add(quote_el, qp)
-        continue
-      }
-
-      if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-        quote_el = null
-        if (!ul_el) {
-          ul_el = $div('MdUl')
-          addTop(ul_el)
-        }
-        const li = $div('MdLi')
-        inlineAppend(li, trimmed.slice(2).trim())
-        $add(ul_el, li)
-        continue
-      }
-
-      flush()
-      const p = $div('MdP')
-      inlineAppend(p, trimmed)
-      addTop(p)
+      void mountMath()
     }
 
     return () => {
+      active = false
       un_li.forEach((un) => un())
-      node_li.forEach((el) => $rm(host, el))
+      added_li.forEach((el) => $rm(host, el))
     }
   }
 

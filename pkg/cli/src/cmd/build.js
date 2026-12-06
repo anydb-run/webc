@@ -10,7 +10,7 @@ import {
   DEFAULT_UI_DIR,
   ERR_COMP_NOT_FOUND
 } from '../const.js'
-import { htmlTpl, lynxWrapCode } from '../lib/tpl.js'
+import { htmlTpl, lynxWrapCode, webWrapCode } from '../lib/tpl.js'
 import i18nBuild from './i18n.js'
 
 const defaultEntryFind = (base_dir, ui_dir) => {
@@ -72,21 +72,13 @@ export default async ({
     lynx_wrap = join(cache_dir, 'entry-lynx.js'),
     lang_map = primary.lang_map,
     lang_li = Object.keys(lang_map).sort(),
-    entry_code =
-      "import { langConf } from '@webc.site/i18n'\n" +
-      'import mount from ' +
-      JSON.stringify(entry_src) +
-      '\n\n' +
-      'langConf({ lang_li: ' +
-      JSON.stringify(lang_li) +
-      ', lang: ' +
-      JSON.stringify(from_lang) +
-      ', lang_map: ' +
-      JSON.stringify(lang_map) +
-      ', base: ' +
-      JSON.stringify(s3 ? '' : lang_base) +
-      ' })\n' +
-      'mount(document.body)\n'
+    entry_code = webWrapCode({
+      entry_src,
+      lang_li,
+      from_lang,
+      lang_map,
+      lang_base: s3 ? '' : lang_base
+    })
 
   write(html_file, htmlTpl('WebC'))
   write(entry_wrap, entry_code)

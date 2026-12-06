@@ -9,7 +9,7 @@
 데모는 [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js)에서 가져왔습니다:
 
 ```js
-import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $style, $toggle, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 
 const TEXT = 'https://webc.site'
@@ -17,25 +17,24 @@ const TEXT = 'https://webc.site'
 // 클릭 시 복사 동작이 있는 상태 바를 마운트하고 언마운트 함수를 반환
 const mount = (dom) => {
   const root = $div('Copy'),
-    btn = $b('Btn'),
+    btn = $btn('Btn'),
     status = $div('Status')
 
   $txt(btn, 'Copy URL')
   $txt(status, 'Idle')
-  $attr(btn, 'role', 'button')
   $style(root, { display: 'flex', gap: '8px' })
   $add(root, btn, status)
   $add(dom, root)
 
   const unTap = $on(btn, 'tap', async () => {
     await clipWrite(TEXT)
-    $cls(root, 'Copy Done')
+    $toggle(root, 'Done', true)
     $txt(status, 'Copied')
   })
 
   return () => {
     unTap()
-    root.parentNode?.removeChild(root)
+    $rm(dom, root)
   }
 }
 
@@ -50,6 +49,7 @@ export default mount
 
 - `$new(tag, cls)`: 임의의 태그 이름으로 요소 생성
 - `$div(cls)`, `$b(cls)`, `$span(cls)`, `$a(cls)`, `$img(cls)`: 일반적인 의미론적 노드 생성
+- `$btn(cls)`：`type="button"` 네이티브 버튼 노드 생성(키보드 Enter/Space, 포커스 및 접근성 지원 내장)
 - `$scroll(cls)`: 스크롤 컨테이너 요소 생성
 - `$root()`: `document.body` 반환
 
@@ -57,15 +57,16 @@ export default mount
 
 - `$txt(el, text)`: `textContent` 설정. `null` 또는 `undefined`를 전달하면 빈 문자열로 설정
 - `$cls(el, cls)`: 요소의 `className` 덮어쓰기
+- `$toggle(el, cls, on)`：`classList.toggle` 기반으로 필요에 따라 단일 클래스명 추가/제거(다른 클래스명 덮어쓰지 않음, 불리언 결과 반환)
 - `$attr(el, key, val)`: 속성 값 작성. `val`이 `true`이면 빈 속성 작성, `false`/`null`/`undefined`이면 속성 제거
 - `$style(el, style_obj)`: 인라인 스타일 문자열 또는 스타일 객체 직접 병합 지원
 - `$add(parent, ...child_li)`: 끝에 하위 노드 일괄 추가
 - `$ins(parent, child, ref)`: `ref` 노드 앞에 하위 노드 삽입 (`ref` 생략 시 끝에 추가)
-- `$rm(parent, child)`: 부모 노드에서 지정된 하위 노드 제거
+- `$rm(parent, child)`：`child.remove()` 우선 호출로 멱등적 노드 제거(지원 불가 시 `parent.removeChild`로 폴백)
 
 ### 이벤트 리스닝
 
-- `$on(el, evt, fn)`: 이벤트 리스너 바인딩 및 언바인딩 함수 반환. 크로스 플랫폼 통일성을 위해 이벤트 이름 `tap`은 브라우저 `click`으로 자동 매핑됩니다
+- `$on(el, evt, fn, opt)`：이벤트 리스너 바인딩 후 언바인드 함수 반환; `tap`을 `click`으로 자동 매핑, `scroll`/`wheel`/`touchstart`/`touchmove`에 기본 `{ passive: true }` 적용
 - `$esc(fn)`: `document.body`에서 `keyup`의 `Escape` 키 리스닝. 현재 포커스가 `INPUT` 또는 `TEXTAREA` 내부이면 먼저 블러를 실행하고, 그렇지 않으면 `fn()`을 트리거하며 언바인딩 함수 반환
 
 ### css 및 cssLoad

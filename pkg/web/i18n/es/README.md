@@ -9,7 +9,7 @@ Todas las interfaces pueden ser mapeadas automáticamente a primitivas de nodo e
 La demostración proviene de [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js):
 
 ```js
-import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $style, $toggle, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 
 const TEXT = 'https://webc.site'
@@ -17,25 +17,24 @@ const TEXT = 'https://webc.site'
 // Monta una barra de estado con acción de copiar al hacer clic y devuelve la función de desmontaje
 const mount = (dom) => {
   const root = $div('Copy'),
-    btn = $b('Btn'),
+    btn = $btn('Btn'),
     status = $div('Status')
 
   $txt(btn, 'Copy URL')
   $txt(status, 'Idle')
-  $attr(btn, 'role', 'button')
   $style(root, { display: 'flex', gap: '8px' })
   $add(root, btn, status)
   $add(dom, root)
 
   const unTap = $on(btn, 'tap', async () => {
     await clipWrite(TEXT)
-    $cls(root, 'Copy Done')
+    $toggle(root, 'Done', true)
     $txt(status, 'Copied')
   })
 
   return () => {
     unTap()
-    root.parentNode?.removeChild(root)
+    $rm(dom, root)
   }
 }
 
@@ -50,6 +49,7 @@ Las siguientes funciones crean los elementos de etiqueta correspondientes y esta
 
 - `$new(tag, cls)`: Crea un elemento con cualquier nombre de etiqueta
 - `$div(cls)`, `$b(cls)`, `$span(cls)`, `$a(cls)`, `$img(cls)`: Crea nodos semánticos de uso común
+- `$btn(cls)`: crea un nodo de botón nativo con `type="button"` (con soporte integrado para teclado Enter/Espacio, foco y accesibilidad)
 - `$scroll(cls)`: Crea un elemento contenedor con desplazamiento
 - `$root()`: Devuelve `document.body`
 
@@ -57,15 +57,16 @@ Las siguientes funciones crean los elementos de etiqueta correspondientes y esta
 
 - `$txt(el, text)`: Establece `textContent`; si se pasa `null` o `undefined`, lo vacía a una cadena vacía
 - `$cls(el, cls)`: Sobrescribe el `className` del elemento
+- `$toggle(el, cls, on)`: añade o elimina una única clase según corresponda mediante `classList.toggle`, sin sobrescribir las demás clases (devuelve un valor booleano)
 - `$attr(el, key, val)`: Escribe un valor de atributo; si `val` es `true`, escribe un atributo vacío; si es `false`, `null` o `undefined`, elimina el atributo
 - `$style(el, style_obj)`: Admite cadenas de estilo en línea u objetos de estilo que se fusionan directamente
 - `$add(parent, ...child_li)`: Añade en lote hijos al final
 - `$ins(parent, child, ref)`: Inserta un hijo antes del nodo `ref` (si se omite `ref`, se añade al final)
-- `$rm(parent, child)`: Elimina un hijo específico del nodo padre
+- `$rm(parent, child)`: elimina el nodo de forma idempotente llamando primero a `child.remove()`; si no es compatible, recurre a `parent.removeChild`
 
 ### Escucha de eventos
 
-- `$on(el, evt, fn)`: Vincula un escuchador de eventos y devuelve la función para desvincularlo; para unificar la experiencia multiplataforma, el nombre del evento `tap` se mapea automáticamente a `click` en el navegador
+- `$on(el, evt, fn, opt)`: vincula un escuchador de eventos y devuelve una función para desvincularlo; mapea automáticamente `tap` a `click` y activa por defecto `{ passive: true }` para `scroll`/`wheel`/`touchstart`/`touchmove`
 - `$esc(fn)`: Escucha la tecla `Escape` en `keyup` dentro de `document.body`; si el foco actual está dentro de un `INPUT` o `TEXTAREA`, primero se ejecuta el desenfoque; de lo contrario, se llama a `fn()` y se devuelve la función para desvincularlo
 
 ### css y cssLoad

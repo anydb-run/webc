@@ -1,0 +1,38 @@
+doctype html
+html(lang=lang data-out=out data-ext=conf.ext)
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover")
+    title #{title}
+    if desc
+      meta(name="description" content=desc)
+    link(rel="canonical" href=canonical)
+    each alt in alt_li
+      link(rel="alternate" hreflang=alt.lang href=alt.href)
+    each r in rss_li
+      link(rel="alternate" type="application/rss+xml" title=r.title href=r.href)
+    != head_favicon
+    if head_math
+      != head_math
+    each css in css_li
+      link(rel="stylesheet" href=css)
+    each js in js_li
+      script(type="module" src=js)
+  body
+    header.Nav#Nav
+      .NavL#NavL
+        if is_subpage
+          a.BtnC.Back(href=back_href aria-label=(t.back_home || 'Back') title=(t.back_home || 'Back'))
+            span.Ico
+        else
+          nav.NavMenu#NavMenu
+            button.BtnC.NavMenuBtn(type="button" aria-label=(t.menu || 'Menu') title=(t.menu || 'Menu'))
+              span.Ico
+            .NavList
+              each nav in nav_li
+                a(class=(nav.active ? 'NavLink A' : 'NavLink') href=nav.href) #{nav.label}
+      .NavR#NavR
+    main.SiteMain
+      block body
+    if dev_reload
+      != dev_reload

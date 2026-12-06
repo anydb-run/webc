@@ -1,0 +1,98 @@
+import { existsSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import read from '@1-/read'
+import ntLoad from '@i18n.site/nt/load.js'
+import {
+  DEFAULT_CONF,
+  DEFAULT_FROM,
+  DEFAULT_OUT,
+  DEFAULT_UI_DIR,
+  ERR_SITE_CONF
+} from './const.js'
+
+const toArr = (v) => (Array.isArray(v) ? v : v ? [v] : []),
+  resolveUnder = (base, rel, fallback) => resolve(base, rel || fallback)
+
+// Resolve site configuration file path (explicit --conf, <site_dir>/site.nt, or default)
+export const confPathResolve = (
+    cwd = process.cwd(),
+    conf_opt = '',
+    site_dir = 'site'
+  ) => {
+    if (conf_opt) return resolve(cwd, conf_opt)
+    const candidate = resolve(cwd, site_dir, 'site.nt')
+    if (existsSync(candidate)) return candidate
+    return resolve(cwd, DEFAULT_CONF)
+  },
+  // Load and normalize site.nt configuration with optional CLI overrides
+  confLoad = async ({
+    cwd = process.cwd(),
+    conf = '',
+    site_dir = 'site',
+    ui_dir = '',
+    from_lang = '',
+    out = '',
+    ext = undefined
+  } = {}) => {
+    const abs_cwd = resolve(cwd),
+      conf_path = confPathResolve(abs_cwd, conf, site_dir)
+    if (!existsSync(conf_path)) throw [ERR_SITE_CONF, conf_path]
+
+    const raw = ntLoad(await read(conf_path))
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      throw [ERR_SITE_CONF, conf_path, 'invalid root object']
+    }
+
+    const base_site = dirname(conf_path),
+      from = from_lang || raw.from || DEFAULT_FROM,
+      eff_ext = ext !== undefined ? String(ext) : String(raw.ext ?? ''),
+      fav_raw = raw.favicon || {},
+      math_raw = raw.math || {},
+      nav_li = toArr(raw.nav)
+        .filter((it) => it && typeof it === 'object')
+        .map((it) => ({
+          key: String(it.key || ''),
+          href: String(it.href || '/'),
+          match: String(it.match || '')
+        })),
+      route_li = toArr(raw.route)
+        .filter((r) => r && typeof r === 'object')
+        .map((r) => ({
+          src: String(r.src || ''),
+          ignore: toArr(r.ignore).map(String),
+          out: String(r.out || ''),
+          pug: String(r.pug || ''),
+          js: String(r.js || 'base'),
+          rss: r.rss === true || r.rss === 'true' ? 'true' : String(r.rss || '')
+        }))
+
+    return {
+      cwd: abs_cwd,
+      conf_path,
+      site_dir: base_site,
+      ui_dir: ui_dir || String(raw.ui_dir || DEFAULT_UI_DIR),
+      ui_root: resolve(abs_cwd, ui_dir || String(raw.ui_dir || DEFAULT_UI_DIR)),
+      out_dir: resolve(abs_cwd, out || String(raw.out || DEFAULT_OUT)),
+      out_rel: out || String(raw.out || DEFAULT_OUT),
+      url: String(raw.url || 'http://127.0.0.1:3000').replace(/\/+$/, ''),
+      name: String(raw.name || 'WebC'),
+      from,
+      ext: eff_ext,
+      public_dir: resolveUnder(base_site, raw.public, 'public'),
+      pug_dir: resolveUnder(base_site, raw.pug, 'pug'),
+      i18n_dir: resolveUnder(base_site, raw.i18n, 'i18n'),
+      entry_dir: resolveUnder(base_site, raw.entry, 'entry'),
+      history_file: resolveUnder(base_site, raw.history, 'history.csv'),
+      math_font: String(math_raw.font || ''),
+      favicon: {
+        src: resolveUnder(base_site, fav_raw.src, 'logo.svg'),
+        bg: String(fav_raw.bg || '#ffffff'),
+        pad: Number(fav_raw.pad ?? 12),
+        name: String(fav_raw.name || raw.name || 'WebC'),
+        short_name: String(fav_raw.short_name || raw.name || 'WebC'),
+        theme: String(fav_raw.theme || '#0071e3')
+      },
+      nav_li,
+      route_li
+    }
+  }

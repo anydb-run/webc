@@ -7,6 +7,10 @@ const C_ROOT = 'Nav',
   C_LEFT = 'NavL',
   C_RIGHT = 'NavR'
 
+// Bind scroll auto-hide behavior onto an existing SSR/SSG Nav container
+export const navBind = (root, scroll_view) =>
+  scrollHide(scroll_view, (hide) => $toggle(root, C_HIDE, hide))
+
 // Mount transparent sticky floating navbar with scroll auto-hide and return [left, right, unmount]
 export default (dom, scroll_view) => {
   const root = $div(C_ROOT),
@@ -16,9 +20,7 @@ export default (dom, scroll_view) => {
   $add(root, left, right)
   $add(dom, root)
 
-  const un_scroll = scrollHide(scroll_view, (hide) => {
-    $toggle(root, C_HIDE, hide)
-  })
+  const un_scroll = navBind(root, scroll_view)
 
   let mounted = true
   const unmount = () => {

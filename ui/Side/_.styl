@@ -1,0 +1,73 @@
+.Side
+  position fixed
+  top 0
+  left 0
+  width 100%
+  height 100%
+  z-index 1100
+  overflow hidden
+  pointer-events none
+  visibility hidden
+
+  &>.SideMask
+    position fixed
+    top 0
+    left 0
+    width 100%
+    height 100%
+    background #0f172a2e
+    backdrop-filter blur(3px)
+    opacity 0
+    transition opacity 0.28s ease
+
+  &>.SideIn
+    position fixed
+    top 0
+    left 0
+    width 280px
+    max-width 85%
+    height 100%
+    background linear-gradient(180deg, #fffffffa 0%, #f5f7faf5 100%)
+    backdrop-filter blur(18px) saturate(160%)
+    box-shadow 12px 0 36px #0000001f
+    box-sizing border-box
+    transform translateX(-100%)
+    transition transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)
+
+    &>.SideScroll
+      width 100%
+      height 100%
+
+  &.Right>.SideIn
+    left auto
+    right 0
+    box-shadow -12px 0 36px #0000001f
+    transform translateX(100%)
+
+  &.Top>.SideIn
+    width 100%
+    max-width 100%
+    height 320px
+    max-height 85%
+    box-shadow 0 12px 36px #0000001f
+    transform translateY(-100%)
+
+  &.Bottom>.SideIn
+    top auto
+    bottom 0
+    width 100%
+    max-width 100%
+    height 320px
+    max-height 85%
+    box-shadow 0 -12px 36px #0000001f
+    transform translateY(100%)
+
+  &.Open
+    pointer-events auto
+    visibility visible
+
+    &>.SideMask
+      opacity 1
+
+    &>.SideIn
+      transform translate(0, 0)

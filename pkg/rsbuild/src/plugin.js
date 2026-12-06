@@ -4,6 +4,7 @@ import { isDir, posNorm, realDir } from '@webc.site/compile/fs.js'
 import { compileNt } from '@webc.site/compile/nt.js'
 import { i18nTransform } from '@webc.site/compile/transform.js'
 import { pluginStylus } from '@rsbuild/plugin-stylus'
+import { sseHub } from './sse.js'
 import { stylCheck } from './stylCheck.js'
 
 const ERR_TARGET = 12,
@@ -65,19 +66,9 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
     manifest = {}
   } = {}) => {
     const root_dir = realDir(cwd),
-      sse_set = new Set(),
+      hub = sseHub(),
       watch_map = new Map(),
       timer_map = new Map(),
-      broadcastDrop = (comp_key) => {
-        const msg = 'data: ' + comp_key + '\n\n'
-        sse_set.forEach((res) => {
-          try {
-            res.write(msg)
-          } catch {
-            sse_set.delete(res)
-          }
-        })
-      },
       ensureWatch = (comp_key, i18n_dir) => {
         if (watch_map.has(comp_key)) return
         const watcher = watch(
@@ -88,21 +79,11 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
             clearTimeout(timer_map.get(comp_key))
             timer_map.set(
               comp_key,
-              setTimeout(() => broadcastDrop(comp_key), WATCH_DEBOUNCE_MS)
+              setTimeout(() => hub.broadcast(comp_key), WATCH_DEBOUNCE_MS)
             )
           }
         )
         watch_map.set(comp_key, watcher)
-      },
-      serveSse = (req, res) => {
-        res.writeHead(200, {
-          'Content-Type': 'text/event-stream; charset=utf-8',
-          'Cache-Control': 'no-cache',
-          Connection: 'keep-alive'
-        })
-        res.write('retry: 1000\n\n')
-        sse_set.add(res)
-        req.on('close', () => sse_set.delete(res))
       }
 
     return {
@@ -156,7 +137,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
         api.onBeforeStartDevServer(({ server }) => {
           server.middlewares.use(async (req, res, next) => {
             const [pathname, query = ''] = (req.url || '').split('?')
-            if (pathname === I18N_WATCH_PATH) return serveSse(req, res)
+            if (pathname === I18N_WATCH_PATH) return hub.serve(req, res)
 
             const parsed = devI18nReqParse(pathname, query)
             if (!parsed) return next()
@@ -191,7 +172,7 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
           timer_map.clear()
           for (const watcher of watch_map.values()) watcher.close()
           watch_map.clear()
-          sse_set.clear()
+          hub.close()
         })
       }
     }
@@ -209,6 +190,8 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
     is_prod = false,
     manifest = {},
     define = {},
+    disable_html = false,
+    emit_manifest = false,
     extra_plugins = [],
     extra_alias = {}
   }) => {
@@ -229,6 +212,8 @@ export const I18N_WATCH_PATH = '/_i18n_watch',
         dist_root,
         asset_prefix,
         clean_dist,
+        disable_html,
+        emit_manifest,
         is_prod,
         ws_pkg_root: WS_PKG_ROOT,
         alias

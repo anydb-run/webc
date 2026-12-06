@@ -1,0 +1,12 @@
+extends ./_.pug
+
+block body
+  section.HomePage
+    .H1
+      h1 #{t.title || conf.name}
+      if t.brief
+        .Brief #{t.brief}
+      .HomeActs
+        a.Btn.Main(href=nav_li[2] ? nav_li[2].href : '/' + lang + '/ui/') #{t.all || 'UI'}
+        a.Btn(href=nav_li[1] ? nav_li[1].href : '/' + lang + '/doc/dev') #{t.nav_doc || 'Docs'}
+    article.Md!= body

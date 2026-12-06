@@ -1,22 +1,18 @@
 import { spawn } from 'node:child_process'
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import GREEN from '@3-/log/GREEN.js'
 import write from '@3-/write'
 import { createRsbuild } from '@rsbuild/core'
+import { dirSubList } from '@webc.site/compile/scan.js'
 import { rsbuildConf } from '@webc.site/rsbuild'
 import { lanIpFind, pluginLynxReload } from '@webc.site/rsbuild/lynxReload.js'
 import { DEFAULT_FROM, DEFAULT_UI_DIR, ERR_COMP_NOT_FOUND } from '../const.js'
-import { htmlTpl, lynxWrapCode } from '../lib/tpl.js'
+import { htmlTpl, lynxWrapCode, webWrapCode } from '../lib/tpl.js'
 import { siteDev } from './site.js'
 
 const langListOf = (comp_dir, from_lang) => {
-  const i18n_dir = join(comp_dir, 'i18n')
-  if (!existsSync(i18n_dir)) return [from_lang]
-  const li = readdirSync(i18n_dir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
-    .map((d) => d.name)
-    .sort()
+  const li = dirSubList(join(comp_dir, 'i18n'))
   return li.length > 0 ? li : [from_lang]
 }
 
@@ -24,7 +20,10 @@ export default async ({
   comp = '',
   cwd = process.cwd(),
   ui_dir = DEFAULT_UI_DIR,
+  site_dir = 'site',
+  conf = '',
   from_lang = DEFAULT_FROM,
+  ext = undefined,
   cache_dir: cache_opt = '',
   port = 3000,
   host = '127.0.0.1',
@@ -35,7 +34,10 @@ export default async ({
     return siteDev({
       cwd,
       ui_dir,
+      site_dir,
+      conf,
       from_lang,
+      ext,
       cache_dir: cache_opt,
       port,
       host
@@ -59,35 +61,15 @@ export default async ({
     bg_file = resolve(base_dir, ui_dir, 'Bg', '_.js'),
     mount_i18n = !use_lynx && comp !== 'I18n' && existsSync(i18n_file),
     mount_bg = !use_lynx && existsSync(bg_file),
-    entry_code =
-      "import { i18nDevDrop, langConf } from '@webc.site/i18n'\n" +
-      (mount_bg ? 'import ' + JSON.stringify(bg_file) + '\n' : '') +
-      (mount_i18n
-        ? 'import I18n from ' + JSON.stringify(i18n_file) + '\n'
-        : '') +
-      'import mount from ' +
-      JSON.stringify(entry_file) +
-      '\n\n' +
-      'langConf({ lang_li: ' +
-      JSON.stringify(lang_li) +
-      ', lang: ' +
-      JSON.stringify(from_lang) +
-      ' })\n' +
-      "if (typeof globalThis.EventSource === 'function') {\n" +
-      "  new globalThis.EventSource('/_i18n_watch').onmessage = ({ data }) => {\n" +
-      '    if (data) i18nDevDrop(data)\n' +
-      '  }\n' +
-      '}\n' +
-      "Object.assign(document.body.style, { padding: '24px', minHeight: '100vh', boxSizing: 'border-box' })\n" +
-      (mount_i18n
-        ? "const i18n_bar = document.createElement('div')\n" +
-          "Object.assign(i18n_bar.style, { position: 'fixed', top: '16px', right: '16px', zIndex: '1000' })\n" +
-          'document.body.append(i18n_bar)\n' +
-          'I18n(i18n_bar, ' +
-          JSON.stringify(lang_li) +
-          ', document.body)\n'
-        : '') +
-      'mount(document.body)\n'
+    entry_code = webWrapCode({
+      entry_src: entry_file,
+      lang_li,
+      from_lang,
+      dev_watch: true,
+      bg_file: mount_bg ? bg_file : '',
+      i18n_file: mount_i18n ? i18n_file : '',
+      body_pad: true
+    })
 
   write(html_file, htmlTpl(comp))
   write(entry_wrap, entry_code)

@@ -6,7 +6,7 @@ import {
   expect,
   test
 } from 'bun:test'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import read from '@1-/read'
@@ -166,7 +166,10 @@ let tmp_dir = '',
   Code,
   Md,
   Nav,
+  NavMenu,
+  navMenuHydrate,
   Search,
+  Side,
   scrollHide,
   rxMod,
   routeMod
@@ -203,21 +206,31 @@ beforeAll(async () => {
     'Code',
     'Md',
     'Nav',
+    'NavMenu',
     'Search',
+    'Side',
     'key',
+    'markdown',
+    'math',
     'outTap',
     'route',
     'rx',
     'scrollHide',
     'store'
   ]) {
+    const src_dir = join(ROOT_DIR, 'ui', name),
+      dst_dir = join(tmp_dir, name)
+    cpSync(src_dir, dst_dir, {
+      recursive: true,
+      filter: (p) => !p.includes('/demo') && !p.includes('/i18n')
+    })
     const rel = join('ui', name, '_.js'),
       meta = prod.manifest['ui/' + name]
     let src = await read(join(ROOT_DIR, rel))
     if (meta && src.includes('$i18n')) {
       src = i18nTransform(src, rel, 'ui/' + name, meta.keys, true, meta.id).code
     }
-    write(join(tmp_dir, name, '_.js'), stageCompiled(src))
+    write(join(dst_dir, '_.js'), stageCompiled(src))
   }
 
   Box = (await import(join(tmp_dir, 'Box', '_.js'))).default
@@ -238,7 +251,11 @@ beforeAll(async () => {
   Code = (await import(join(tmp_dir, 'Code', '_.js'))).default
   Md = (await import(join(tmp_dir, 'Md', '_.js'))).default
   Nav = (await import(join(tmp_dir, 'Nav', '_.js'))).default
+  const nav_menu_mod = await import(join(tmp_dir, 'NavMenu', '_.js'))
+  NavMenu = nav_menu_mod.default
+  navMenuHydrate = nav_menu_mod.navMenuHydrate
   Search = (await import(join(tmp_dir, 'Search', '_.js'))).default
+  Side = (await import(join(tmp_dir, 'Side', '_.js'))).default
   scrollHide = (await import(join(tmp_dir, 'scrollHide', '_.js'))).default
   rxMod = await import(join(tmp_dir, 'rx', '_.js'))
   routeMod = await import(join(tmp_dir, 'route', '_.js'))
@@ -918,5 +935,108 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
         Object.defineProperty(globalThis, 'localStorage', prev_ls_desc)
       else delete globalThis.localStorage
     }
+  })
+
+  test('ui/Side and ui/NavMenu support CSR, drawer open/close, active state, and progressive hydration', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    langConf({
+      lang_li,
+      lang: 'zh',
+      lang_map: { zh: 'zh.json', en: 'en.json' },
+      prod_load: async (code) => dict_by_lang[code]
+    })
+
+    // 1. ui/Side standalone drawer open, mask close, Esc close, unmount
+    let closed_n = 0
+    const side = Side(
+        dom.body,
+        'right',
+        (body) => {
+          const item = dom.makeNode('div')
+          item.textContent = 'SideItem'
+          body.appendChild(item)
+        },
+        () => ++closed_n
+      ),
+      side_el = findByClass(dom.body, 'Side')[0]
+    expect(side_el.classList.contains('Right')).toBe(true)
+    expect(side_el.classList.contains('Open')).toBe(false)
+
+    side.open()
+    expect(side.isOpen()).toBe(true)
+    expect(side_el.classList.contains('Open')).toBe(true)
+
+    findByClass(side_el, 'SideMask')[0].emit('click')
+    expect(side.isOpen()).toBe(false)
+    expect(closed_n).toBe(1)
+
+    side.open()
+    dom.body.emit('keyup', { key: 'Escape' })
+    expect(side.isOpen()).toBe(false)
+    side.unmount()
+    expect(findByClass(dom.body, 'Side').length).toBe(0)
+
+    // 2. ui/NavMenu CSR + mobile Side drawer + setActive
+    const picked = [],
+      nav_host = dom.makeNode('div'),
+      [, setActive, un_menu] = NavMenu(
+        nav_host,
+        [
+          ['首页', '/zh/', true],
+          ['组件', '/zh/ui/', false]
+        ],
+        dom.body,
+        (href) => picked.push(href)
+      )
+    await tick()
+    const links = findByClass(nav_host, 'NavLink')
+    expect(links.length).toBe(2)
+    expect(links[0].classList.contains('A')).toBe(true)
+    expect(links[1].classList.contains('A')).toBe(false)
+
+    setActive('/zh/ui/')
+    expect(links[0].classList.contains('A')).toBe(false)
+    expect(links[1].classList.contains('A')).toBe(true)
+
+    findByClass(nav_host, 'NavMenuBtn')[0].emit('click')
+    const drawer_links = findByClass(
+      findByClass(dom.body, 'Side')[0],
+      'NavLink'
+    )
+    expect(drawer_links.length).toBe(2)
+    drawer_links[0].emit('click', { preventDefault: () => {} })
+    expect(picked).toEqual(['/zh/'])
+    expect(findByClass(dom.body, 'Side')[0].classList.contains('Open')).toBe(
+      false
+    )
+    un_menu()
+    expect(nav_host.children.length).toBe(0)
+
+    // 3. navMenuHydrate binds existing SSG anchors without rebuilding list
+    const ssg_nav = dom.makeNode('nav'),
+      ssg_btn = dom.makeNode('button'),
+      ssg_list = dom.makeNode('div'),
+      a1 = dom.makeNode('a')
+    ssg_nav.className = 'NavMenu'
+    ssg_btn.className = 'BtnC NavMenuBtn'
+    ssg_list.className = 'NavList'
+    a1.className = 'NavLink A'
+    a1.setAttribute('href', '/zh/')
+    a1.textContent = '首页'
+    ssg_list.appendChild(a1)
+    ssg_nav.appendChild(ssg_btn)
+    ssg_nav.appendChild(ssg_list)
+    dom.body.appendChild(ssg_nav)
+
+    const un_hyd = navMenuHydrate(ssg_nav, dom.body)
+    await tick()
+    expect(ssg_btn.getAttribute('aria-label')).toBe('菜单')
+    ssg_btn.emit('click')
+    const hyd_drawer = findByClass(dom.body, 'Side').at(-1)
+    expect(hyd_drawer.classList.contains('Open')).toBe(true)
+    expect(findByClass(hyd_drawer, 'NavLink')[0].textContent).toBe('首页')
+    un_hyd()
   })
 })

@@ -1,4 +1,5 @@
 import { networkInterfaces } from 'node:os'
+import { sseHub } from './sse.js'
 
 export const RELOAD_PATH = '/_webc_reload',
   // Return first non-internal IPv4 address on host for mobile device preview
@@ -14,37 +15,23 @@ export const RELOAD_PATH = '/_webc_reload',
   },
   // Rsbuild SSE plugin notifying Lynx dev hosts on incremental rebuilds
   pluginLynxReload = () => {
-    const client_set = new Set(),
-      notify = () => {
-        for (const res of client_set) {
-          res.write('data: reload\n\n')
-        }
-      }
-
+    const hub = sseHub()
     return {
       name: 'webc:lynx-reload',
       setup(api) {
         api.onBeforeStartDevServer(({ server }) => {
           server.middlewares.use((req, res, next) => {
             const [pathname] = (req.url || '').split('?')
-            if (pathname !== RELOAD_PATH) {
-              next()
-              return
-            }
-            res.writeHead(200, {
-              'Content-Type': 'text/event-stream; charset=utf-8',
-              'Cache-Control': 'no-cache',
-              Connection: 'keep-alive'
-            })
-            res.write('retry: 1000\n\n')
-            client_set.add(res)
-            req.on('close', () => client_set.delete(res))
+            if (pathname !== RELOAD_PATH) return next()
+            hub.serve(req, res)
           })
         })
 
         api.onDevCompileDone(({ isFirstCompile, stats }) => {
-          if (!isFirstCompile && !stats?.hasErrors?.()) notify()
+          if (!isFirstCompile && !stats?.hasErrors?.()) hub.broadcast('reload')
         })
+
+        api.onCloseDevServer?.(() => hub.close())
       }
     }
   }

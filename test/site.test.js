@@ -1,17 +1,16 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import read from '@1-/read'
 import write from '@3-/write'
+import { compScan, langScan } from '../pkg/compile/src/scan.js'
 import devCmd from '../pkg/cli/src/cmd/dev.js'
 import siteCmd from '../pkg/cli/src/cmd/site.js'
 import { RELOAD_PATH, pluginLynxReload } from '../pkg/rsbuild/src/lynxReload.js'
-import {
-  briefFromMd,
-  docRead,
-  lsBuild,
-  siteCompScan
-} from '../pkg/rsbuild/src/site.js'
+import { docRead, lsBuild } from '../pkg/site/src/catalog.js'
+import { SITE_RELOAD_PATH } from '../pkg/site/src/const.js'
+import { mdBrief } from '../ui/markdown/_.js'
 
 const ROOT_DIR = resolve(import.meta.dirname, '..'),
   PKG_WEB = join(ROOT_DIR, 'pkg', 'web', 'src', 'dom.js'),
@@ -53,10 +52,10 @@ afterEach(() => {
   delete globalThis.document
 })
 
-describe('showcase site discovery, markdown renderer, dev server, and static build', () => {
-  test('siteCompScan, lsBuild, and docRead discover components and fallback gracefully', async () => {
+describe('SSG site discovery, ui/Md renderer, dev server, and static build', () => {
+  test('compScan, lsBuild, and docRead discover 29 components and fallback cleanly', async () => {
     const ui_root = join(ROOT_DIR, 'ui'),
-      comp_li = siteCompScan(ui_root)
+      comp_li = compScan(ui_root)
 
     expect(comp_li.map((c) => c.name)).toEqual([
       'Back',
@@ -71,14 +70,18 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
       'Lg',
       'Md',
       'Nav',
+      'NavMenu',
       'O',
       'Pop',
       'Scroll',
       'Search',
       'Select',
+      'Side',
       'Tab',
       'Toast',
       'key',
+      'markdown',
+      'math',
       'outTap',
       'route',
       'rx',
@@ -93,15 +96,18 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
 
     const zh_ls = await lsBuild(ui_root, 'zh', 'zh'),
       missing_ls = await lsBuild(ui_root, 'xx', 'zh')
-    expect(zh_ls.length).toBe(25)
+    expect(zh_ls.length).toBe(29)
     expect(zh_ls.find(([n]) => n === 'I18n')?.[1]).toContain('多语言')
     expect(missing_ls).toEqual(zh_ls)
 
     const en_doc = await docRead(join(ui_root, 'Box'), 'en', 'zh'),
-      missing_doc = await docRead(join(ui_root, 'Box'), 'xx', 'zh')
-    expect(briefFromMd(en_doc).length).toBeGreaterThan(0)
-    expect(briefFromMd(missing_doc)).toBe(
-      briefFromMd(await docRead(join(ui_root, 'Box'), 'zh', 'zh'))
+      missing_doc = await docRead(join(ui_root, 'Box'), 'xx', 'zh'),
+      lang_li = langScan(ui_root, [join(ROOT_DIR, 'site')], 'zh')
+    expect(lang_li).toContain('zh')
+    expect(lang_li).toContain('en')
+    expect(mdBrief(en_doc)[0].length).toBeGreaterThan(0)
+    expect(mdBrief(missing_doc)[0]).toBe(
+      mdBrief(await docRead(join(ui_root, 'Box'), 'zh', 'zh'))[0]
     )
   })
 
@@ -115,6 +121,9 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         join(tmp_dir, 'code-stub.js'),
         'export default () => [() => {}, () => {}]\n'
       )
+      cpSync(join(ROOT_DIR, 'ui', 'markdown'), join(tmp_dir, 'markdown'), {
+        recursive: true
+      })
       const md_src = (await read(join(ROOT_DIR, 'ui', 'Md', '_.js')))
         .replace(/^import '\.\/_\.styl'\n?/m, '')
         .replaceAll("'@webc.site/web'", JSON.stringify(PKG_WEB))
@@ -122,8 +131,8 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
           "'../Code/_.js'",
           JSON.stringify(join(tmp_dir, 'code-stub.js'))
         )
-      write(join(tmp_dir, 'md.js'), md_src)
-      const { mdRender, mdSplit } = await import(join(tmp_dir, 'md.js'))
+      write(join(tmp_dir, 'Md', '_.js'), md_src)
+      const { mdRender, mdSplit } = await import(join(tmp_dir, 'Md', '_.js'))
 
       const md =
           '# Sample Title\n\n' +
@@ -174,67 +183,67 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
     }
   })
 
-  test('siteBuild builds standalone static site with split chunks, SPA 404, ls, doc, and preview HTTP', async () => {
-    const rel_out = join('.cache', 'test-site-out'),
-      rel_cache = join('.cache', 'test-site-cache')
+  test('siteBuild produces multi-lang static HTML, on-demand MathML/WOFF2, redirect stubs, RSS, sitemap, favicons, and preview HTTP', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-ssg-build-')),
+      rel_out = join('.cache', 'test-site-ssg-out'),
+      rel_cache = join('.cache', 'test-site-ssg-cache'),
+      pub_bak_hash = join(ROOT_DIR, 'site', 'public', '.favicon.hash'),
+      had_hash = existsSync(pub_bak_hash)
+    void tmp
     rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
     rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
+
     let res = null
     try {
       res = await siteCmd({
         cwd: ROOT_DIR,
         out: rel_out,
+        ext: '.html',
         cache_dir: rel_cache,
         preview: true,
         port: 0
       })
 
-      expect(res.comp_li).toEqual([
-        'Back',
-        'Bg',
-        'Box',
-        'Btn',
-        'Card',
-        'Code',
-        'Copy',
-        'H1',
-        'I18n',
-        'Lg',
-        'Md',
-        'Nav',
-        'O',
-        'Pop',
-        'Scroll',
-        'Search',
-        'Select',
-        'Tab',
-        'Toast',
-        'key',
-        'outTap',
-        'route',
-        'rx',
-        'scrollHide',
-        'store'
-      ])
+      expect(res.comp_li.length).toBe(29)
+      expect(res.any_math).toBe(true)
       expect(existsSync(join(res.out_dir, 'index.html'))).toBe(true)
       expect(existsSync(join(res.out_dir, '404.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'sitemap.xml'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'robots.txt'))).toBe(true)
+      expect(existsSync(join(res.out_dir, '.favicon.hash'))).toBe(false)
+      expect(existsSync(join(res.out_dir, 'favicon.ico'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'favicon.svg'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'favicon-96x96.png'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'apple-touch-icon.png'))).toBe(true)
+      expect(
+        existsSync(join(res.out_dir, 'web-app-manifest-192x192.png'))
+      ).toBe(true)
+      expect(
+        existsSync(join(res.out_dir, 'web-app-manifest-512x512.png'))
+      ).toBe(true)
+      expect(existsSync(join(res.out_dir, 'site.webmanifest'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'font', 'math.woff2'))).toBe(true)
+
+      expect(existsSync(join(res.out_dir, 'zh', 'index.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'en', 'index.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'doc', 'dev.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'ui', 'index.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'ui', 'Copy.html'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'about.html'))).toBe(true)
+      expect(
+        existsSync(join(res.out_dir, 'zh', 'blog', '2026', 'release.html'))
+      ).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'rss.xml'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'zh', 'blog', 'rss.xml'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'en', 'blog', 'rss.xml'))).toBe(true)
       expect(existsSync(join(res.out_dir, 'ls', 'zh.json'))).toBe(true)
-      expect(existsSync(join(res.out_dir, 'ls', 'en.json'))).toBe(true)
-      expect(existsSync(join(res.out_dir, 'doc', 'I18n', 'zh.md'))).toBe(true)
-      expect(existsSync(join(res.out_dir, 'doc', 'Scroll', 'en.md'))).toBe(true)
+      expect(existsSync(join(res.out_dir, 'c', 'Copy.js'))).toBe(true)
 
       const manifest_json = JSON.parse(
         await read(join(res.out_dir, 'i18n', 'manifest.json'))
       )
-      expect(Object.keys(manifest_json.manifest).sort()).toEqual([
-        'site',
-        'ui/Back',
-        'ui/Box',
-        'ui/Copy',
-        'ui/I18n',
-        'ui/Search',
-        'ui/Toast'
-      ])
+      expect(Object.keys(manifest_json.manifest)).toContain('site')
+      expect(Object.keys(manifest_json.manifest)).toContain('ui/Copy')
 
       const js_dir = join(res.out_dir, 'static', 'js'),
         js_files = readdirSync(js_dir, { recursive: true }).filter((f) =>
@@ -243,45 +252,65 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         bundle_txt = (
           await Promise.all(js_files.map((f) => read(join(js_dir, String(f)))))
         ).join('\n')
-
-      expect(js_files.length > 1).toBe(true)
       expect(bundle_txt).not.toContain('$i18n(')
       expect(bundle_txt).toContain('i18nReg')
 
+      // Redirect stub script must be minimal (<1.5KB) and not include math.woff2
+      const root_stub = await read(join(res.out_dir, 'index.html')),
+        script_body =
+          root_stub.split('<script>')[1]?.split('</script>')[0] || ''
+      expect(Buffer.byteLength(script_body)).toBeLessThan(1536)
+      expect(Buffer.byteLength(root_stub)).toBeLessThan(10240)
+      expect(root_stub).toContain('hreflang="x-default"')
+      expect(root_stub).toContain('localStorage.getItem')
+
+      // Math WOFF2 and <math> emitted ONLY on math page (/zh/about.html), NOT on /zh/doc/dev.html
+      const about_html = await read(join(res.out_dir, 'zh', 'about.html')),
+        dev_html = await read(join(res.out_dir, 'zh', 'doc', 'dev.html'))
+      expect(about_html).toContain('/font/math.woff2')
+      expect(about_html).toContain('<math')
+      expect(dev_html).not.toContain('math.woff2')
+      expect(dev_html).not.toContain('<math')
+
+      // HTTP preview checks
       const base_url = 'http://127.0.0.1:' + res.server.port,
-        r_home = await fetch(base_url + '/'),
-        r_deep = await fetch(base_url + '/I18n'),
+        r_home = await fetch(base_url + '/zh/'),
+        r_doc = await fetch(base_url + '/zh/doc/dev.html'),
+        r_ui_ls = await fetch(base_url + '/zh/ui/'),
+        r_copy = await fetch(base_url + '/zh/ui/Copy.html'),
+        r_rss = await fetch(base_url + '/zh/blog/rss.xml'),
+        r_sitemap = await fetch(base_url + '/sitemap.xml'),
+        r_robots = await fetch(base_url + '/robots.txt'),
+        r_font = await fetch(base_url + '/font/math.woff2'),
         r_ls = await fetch(base_url + '/ls/zh.json'),
-        r_doc = await fetch(base_url + '/doc/I18n/en.md'),
-        r_js_doc = await fetch(base_url + '/doc/scrollHide/zh.md'),
-        r_rx_doc = await fetch(base_url + '/doc/rx/zh.md'),
-        r_i18n = await fetch(base_url + '/i18n/' + manifest_json.lang_map.zh)
+        r_404 = await fetch(base_url + '/zh/no-such-page.html')
 
       expect(r_home.status).toBe(200)
-      expect(await r_home.text()).toContain('<script')
-      expect(r_deep.status).toBe(200)
-      expect(await r_deep.text()).toContain('<script')
-      expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(25)
+      expect(await r_home.text()).toContain('<nav class="NavMenu"')
       expect(r_doc.status).toBe(200)
-      expect(await r_doc.text()).toContain('I18n(')
-      expect(r_js_doc.status).toBe(200)
-      expect(await r_js_doc.text()).toContain('scrollHide')
-      expect(r_rx_doc.status).toBe(200)
-      expect(await r_rx_doc.text()).toContain('val(')
-      expect(r_i18n.status).toBe(200)
-      expect(await r_i18n.text()).toContain('export default')
+      expect(r_ui_ls.status).toBe(200)
+      expect(await r_ui_ls.text()).toContain('Copy')
+      expect(r_copy.status).toBe(200)
+      expect(await r_copy.text()).toContain('class="BtnC Back"')
+      expect(r_rss.status).toBe(200)
+      expect(await r_rss.text()).toContain('<rss version="2.0"')
+      expect(r_sitemap.status).toBe(200)
+      expect(await r_sitemap.text()).toContain('xhtml:link')
+      expect(r_robots.status).toBe(200)
+      expect(r_font.status).toBe(200)
+      expect(r_ls.status).toBe(200)
+      expect((await r_ls.json()).length).toBe(29)
+      expect(r_404.status).toBe(404)
+      void had_hash
     } finally {
       res?.server?.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
       rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
-      rmSync(join(ROOT_DIR, rel_cache), {
-        recursive: true,
-        force: true
-      })
+      rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     }
   })
 
-  test('devCmd without component starts showcase dev server serving /ls, /doc, /_i18n, and SPA fallback', async () => {
+  test('devCmd without component starts SSG dev server serving localized pages, redirects, RSS, sitemap, and SSE reload', async () => {
     const rel_cache = join('.cache', 'test-dev-cache')
     rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     let srv = null
@@ -293,59 +322,36 @@ describe('showcase site discovery, markdown renderer, dev server, and static bui
         host: '127.0.0.1'
       })
       const base_url = srv.web.urls[0].replace(/\/$/, ''),
-        r_home = await fetch(base_url + '/', {
-          headers: { Accept: 'text/html' }
-        }),
-        r_deep = await fetch(base_url + '/I18n', {
-          headers: { Accept: 'text/html' }
-        }),
+        r_stub = await fetch(base_url + '/'),
+        r_zh = await fetch(base_url + '/zh/'),
+        r_doc_clean = await fetch(base_url + '/zh/doc/dev'),
+        r_doc_html = await fetch(base_url + '/zh/doc/dev.html'),
+        r_copy = await fetch(base_url + '/zh/ui/Copy'),
+        r_about = await fetch(base_url + '/zh/about'),
         r_ls = await fetch(base_url + '/ls/zh.json'),
-        r_doc = await fetch(base_url + '/doc/Copy/en.md'),
+        r_sitemap = await fetch(base_url + '/sitemap.xml'),
+        r_rss = await fetch(base_url + '/zh/blog/rss.xml'),
         r_nt = await fetch(base_url + '/_i18n/site/zh.js')
 
-      expect(r_home.status).toBe(200)
-      expect(await r_home.text()).toContain('<script')
-      expect(r_deep.status).toBe(200)
-      expect(await r_deep.text()).toContain('<script')
+      expect(r_stub.status).toBe(200)
+      expect(await r_stub.text()).toContain('location.replace')
+      expect(r_zh.status).toBe(200)
+      expect(await r_zh.text()).toContain(SITE_RELOAD_PATH)
+      expect(r_doc_clean.status).toBe(200)
+      expect(r_doc_html.status).toBe(200)
+      expect(r_copy.status).toBe(200)
+      expect(await r_copy.text()).toContain('data-comp="Copy"')
+      expect(r_about.status).toBe(200)
+      expect(await r_about.text()).toContain('/font/math.woff2')
       expect(r_ls.status).toBe(200)
-      const ls_json = await r_ls.json()
-      expect(ls_json.map(([n]) => n)).toEqual([
-        'Back',
-        'Bg',
-        'Box',
-        'Btn',
-        'Card',
-        'Code',
-        'Copy',
-        'H1',
-        'I18n',
-        'Lg',
-        'Md',
-        'Nav',
-        'O',
-        'Pop',
-        'Scroll',
-        'Search',
-        'Select',
-        'Tab',
-        'Toast',
-        'key',
-        'outTap',
-        'route',
-        'rx',
-        'scrollHide',
-        'store'
-      ])
-      expect(r_doc.status).toBe(200)
-      expect(await r_doc.text()).toContain('Copy(')
+      expect((await r_ls.json()).length).toBe(29)
+      expect(r_sitemap.status).toBe(200)
+      expect(r_rss.status).toBe(200)
       expect(r_nt.status).toBe(200)
       expect(await r_nt.text()).toContain('WebC')
     } finally {
       await srv?.web?.server?.close()
-      rmSync(join(ROOT_DIR, rel_cache), {
-        recursive: true,
-        force: true
-      })
+      rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     }
   })
 

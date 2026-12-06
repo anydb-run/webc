@@ -1,11 +1,11 @@
-# Lightweight Native Dropdown Selector
+# Liquid Glass Dropdown Selector
 
-A lightweight dropdown control that overlays a neutral glassmorphism label on a transparent native `select`, delivering a native popup experience on both desktop and mobile.
+A custom, purely functional frosted-glass floating dropdown select control, supporting runtime dynamic updates of option labels, keyboard arrow-key navigation, and click-outside-to-close.
 
 ## Usage Example
 
 ```js
-const [setVal, getVal, unmount] = Select(
+const { setVal, getVal, setOpts, unmount } = Select(
   host,
   ['bun', 'npx', 'deno'],
   'bun',
@@ -19,4 +19,4 @@ const [setVal, getVal, unmount] = Select(
 - `opt_li`: The options list, supporting either a string array or a `[value, label]` 2D array
 - `val`: The default selected value
 - `onChange(val)`: Callback triggered on selection change
-- Returns `[setVal, getVal, unmount]`: Functions for setting the value, getting the value, and unmount cleanup
+- Returns `{ setVal, getVal, setOpts, unmount }`: set value, get value, dynamically refresh options, and unmount cleanup function

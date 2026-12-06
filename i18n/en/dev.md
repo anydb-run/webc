@@ -1,0 +1,57 @@
+# Component Development Workflow
+
+A four-layer reusable component architecture and closed-loop development process for both Web and Lynx platforms.
+
+## 1. Layering and Public Code Reuse
+
+- Platform primitives layer [pkg/](../../pkg/): Stores cross-platform node mappings, reactivity systems, and compilers. Do not place visual themes or business logic here.
+- Pure JS utility layer (`ui/<name>/`, using camelCase, such as [scrollHide](../../ui/scrollHide/), [outTap](../../ui/outTap/), [key](../../ui/key/), [store](../../ui/store/), [rx](../../ui/rx/), [route](../../ui/route/)): Stores pure JS behaviors and utility logic reusable across components. It must not contain `_.styl` or `demo/` directories. These utilities can be treated as first-class modules for `webc add`, single-file CDN imports, and display in the "Pure JS Utilities" category of the showcase site (detail pages show only installation instructions and documentation).
+- Base style component layer (`style` class, using PascalCase): Examples include [Lg](../../ui/Lg/) (design tokens and glassmorphism), [Bg](../../ui/Bg/) (seamless canvas background), and [Btn](../../ui/Btn/) (unified button system). The `_.js` file should only import its own `_.styl` and the base components it depends on.
+- Interaction and content component layer (`ui` class, using PascalCase): Reuses base style components and pure JS utility modules. Exports a pure function for mounting and returns an `unmount` function.
+- Showcase site assembly layer [site/](../../site/): Retains only routing, data fetching for `/ls` and `/doc`, and the two-column layout. All generic interactions and utilities are moved down to `ui/`.
+
+## 2. Scaffold and Directory Structure
+
+- Before creating a new component, check existing components in [ui/](../../ui/) and the [Component Index](./README.md#built-in-components). Reuse or extend existing base capabilities whenever possible.
+- Run the command to generate the directory skeleton. Use PascalCase for the component name:
+
+```sh
+bun new Alert
+```
+
+- Directory structure conventions:
+  - `ui/<Comp>/_.js`: Component's main entry point
+  - `ui/<Comp>/_.styl`: Component styles
+  - `ui/<Comp>/demo/`: Standalone preview entry point (automatically ignored by `webc add`)
+  - `ui/<Comp>/i18n/zh/_.nt`: Chinese text entries (created when text content exists)
+  - `ui/<Comp>/i18n/zh/README.md`: Chinese documentation
+  - `ui/<Comp>/svg/`: Component-specific SVG icons (created as needed)
+
+## 3. Writing Component Logic (`ui/<Comp>/_.js`)
+
+- Before development, read the [JS Code Style Guide](../../skill/js.md) (pure functions without `class`, arrow functions, coalesced `const` declarations, list variables ending with `_li`, and English comments).
+- Import all node and event primitives uniformly from `@webc.site/web`:
+  - Containers and tags: `$div`, `$b`, `$btn`, `$span`, `$a`, `$img`, `$scroll`, `$new`
+  - Operations and bindings: `$txt`, `$cls`, `$toggle`, `$attr`, `$style`, `$add`, `$ins`, `$rm`, `$on`, `$root`, `$esc`
+- Do not call `document.createElement` directly. When clearing or replacing dynamic list child nodes, use `$rm` instead of relying on `.textContent = ''` to ensure consistent behavior across Web, Lynx, and headless test environments.
+- Decouple data interfaces from the backend. Pass data fetching and state callbacks via parameters. Components that accept external lists or options must support a `(lang) => ...` loader or provide `setList`/`setOpts` update handlers to ensure language switching updates content without refreshing (see [Multilingual and Documentation Standards](./i18n.md) for details).
+- Import cross-component dependencies directly using relative paths (e.g., `import '../Btn/_.js'` or `import scrollHide from '../scrollHide/_.js'`). [dl.js](../../pkg/cli/src/cmd/dl.js) and `webc add` will automatically resolve and pass down dependencies.
+
+## 4. Writing Styles and Icons (`ui/<Comp>/_.styl`)
+
+- Follow the [Style and Seamless Design Standards](./styl.md). Prioritize reusing `Lg` variable tokens and `Btn` class names. Cross-component `@import` is prohibited.
+
+## 5. Writing Standalone Demos and Documentation
+
+- See the [Demos and Debugging Guide](./demo.md) for demo standards. See the [Multilingual and Documentation Standards](./i18n.md) for text entry and README standards.
+
+## 6. Testing and Visual Acceptance
+
+1. Add unit tests for the new component in [ui.components.test.js](../../test/ui.components.test.js). When adding or removing files in the `ui/` directory or changing cross-component dependencies, also update [site.test.js](../../test/site.test.js), [dist.test.js](../../test/dist.test.js), and [cli.test.js](../../test/cli.test.js).
+2. Run `bun test` to verify component behavior, the two-step build process (`dl` -> `pub`), `add` dependency installation, and showcase site construction.
+3. Run `bun dev <Comp>` and `bun dev`, then open `http://127.0.0.1:3000` in a browser to check the desktop (`1280x800`) and mobile (`390x844`) views. To verify the Lynx client, follow the [Lynx Cross-Platform Debugging Guide](./lynx.md).
+
+## 7. Review and Multilingual Translation
+
+- Review for duplicate code and class name conflicts against the [JS Code Style Guide](../../skill/js.md) and [Style and Seamless Design Standards](./styl.md).
+- After finalizing the Chinese documentation and text entries, run `bun run tran` to generate the other language versions.

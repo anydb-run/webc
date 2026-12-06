@@ -1,9 +1,17 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync
+} from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
 import read from '@1-/read'
 import write from '@3-/write'
 import { importScan } from '@webc.site/compile/deps.js'
 import { posNorm } from '@webc.site/compile/fs.js'
+import { walkFiles } from '@webc.site/compile/scan.js'
 import { pubCompTransform } from '@webc.site/compile/transform.js'
 import {
   DEFAULT_DL_OUT,
@@ -13,17 +21,6 @@ import {
   ERR_COMP_NOT_FOUND
 } from '../const.js'
 import { cssMinify, cssSvgExtract, jsMinify } from '../lib/css.js'
-
-const walkFiles = (dir, skip_name = '') => {
-  const out_li = []
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (skip_name && entry.name === skip_name) continue
-    const full = join(dir, entry.name)
-    if (entry.isDirectory()) out_li.push(...walkFiles(full))
-    else out_li.push(full)
-  }
-  return out_li
-}
 
 // Step 2: build minified CDN/npm package (root=online URL ESM, dl/=Step 1 downloadable ESM)
 export default async ({
@@ -90,6 +87,16 @@ export default async ({
       rewritten = pubCompTransform(raw_js, comp, min_css, svg_hash_li),
       min_js = await jsMinify(rewritten, '/virtual/' + comp + '.js')
     write(join(out_dir, comp + '.js'), min_js)
+
+    const comp_font = join(comp_dl, 'font')
+    if (existsSync(comp_font)) {
+      for (const src_font of walkFiles(comp_font)) {
+        const rel_font = posNorm(relative(comp_dl, src_font)),
+          dst_font = join(out_dir, rel_font)
+        mkdirSync(dirname(dst_font), { recursive: true })
+        copyFileSync(src_font, dst_font)
+      }
+    }
 
     if (meta.i18n) {
       for (const lang of meta.i18n.lang_li) {

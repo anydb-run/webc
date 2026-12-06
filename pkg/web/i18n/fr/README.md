@@ -9,7 +9,7 @@ Toutes les interfaces sont automatiquement mappées par [@webc.site/rsbuild](htt
 Démonstration issue de [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js) :
 
 ```js
-import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $style, $toggle, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 
 const TEXT = 'https://webc.site'
@@ -17,25 +17,24 @@ const TEXT = 'https://webc.site'
 // Monte la barre d'état avec l'action de copier au clic et renvoie la fonction de démontage
 const mount = (dom) => {
   const root = $div('Copy'),
-    btn = $b('Btn'),
+    btn = $btn('Btn'),
     status = $div('Status')
 
   $txt(btn, 'Copy URL')
   $txt(status, 'Idle')
-  $attr(btn, 'role', 'button')
   $style(root, { display: 'flex', gap: '8px' })
   $add(root, btn, status)
   $add(dom, root)
 
   const unTap = $on(btn, 'tap', async () => {
     await clipWrite(TEXT)
-    $cls(root, 'Copy Done')
+    $toggle(root, 'Done', true)
     $txt(status, 'Copied')
   })
 
   return () => {
     unTap()
-    root.parentNode?.removeChild(root)
+    $rm(dom, root)
   }
 }
 
@@ -50,6 +49,7 @@ Les fonctions suivantes créent des éléments de balise correspondants et défi
 
 - `$new(tag, cls)` : crée un élément avec n'importe quel nom de balise
 - `$div(cls)`, `$b(cls)`, `$span(cls)`, `$a(cls)`, `$img(cls)` : créent des nœuds sémantiques courants
+- `$btn(cls)` : crée un nœud de bouton natif `type="button"` (avec prise en charge intégrée du clavier (Entrée/Espace), du focus et de l'accessibilité)
 - `$scroll(cls)` : crée un élément de conteneur de défilement
 - `$root()` : renvoie `document.body`
 
@@ -57,15 +57,16 @@ Les fonctions suivantes créent des éléments de balise correspondants et défi
 
 - `$txt(el, text)` : définit `textContent` ; passe une chaîne vide lorsque `null` ou `undefined` est transmis
 - `$cls(el, cls)` : remplace le `className` de l'élément
+- `$toggle(el, cls, on)` : ajoute ou retire un nom de classe via `classList.toggle` sans écraser les autres classes (retourne un booléen)
 - `$attr(el, key, val)` : écrit la valeur d'une propriété ; lorsque `val` est `true`, écrit une propriété vide ; lorsque `false`, `null` ou `undefined`, supprime la propriété
 - `$style(el, style_obj)` : prend en charge une chaîne de style inline ou fusionne directement un objet de style
 - `$add(parent, ...child_li)` : ajoute en lot des nœuds enfants à la fin
 - `$ins(parent, child, ref)` : insère le nœud enfant avant le nœud `ref` (si `ref` est omis, il est ajouté à la fin)
-- `$rm(parent, child)` : retire le nœud enfant spécifié du nœud parent
+- `$rm(parent, child)` : privilégie `child.remove()` pour un retrait idempotent du nœud (repli sur `parent.removeChild` si non pris en charge)
 
 ### Écoute d'événements
 
-- `$on(el, evt, fn)` : lie un écouteur d'événement et renvoie la fonction de dissociation ; pour assurer l'uniformité cross-plateforme, le nom d'événement `tap` est automatiquement mappé sur `click` du navigateur
+- `$on(el, evt, fn, opt)` : lie un écouteur d'événements et renvoie une fonction de déliaison ; mappe automatiquement `tap` vers `click` et active par défaut `{ passive: true }` pour `scroll`/`wheel`/`touchstart`/`touchmove`
 - `$esc(fn)` : écoute la touche `Escape` sur l'événement `keyup` de `document.body` ; si le focus est sur un `INPUT` ou `TEXTAREA`, exécute d'abord la perte de focus, sinon déclenche `fn()`, et renvoie la fonction de dissociation
 
 ### css et cssLoad

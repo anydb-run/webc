@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 デフォルトエントリは Web 側とシグネチャが一致するプリミティブのセットをエクスポートします：
 
-- ノード生成：`$new`、`$div`、`$b`、`$span`、`$a`（`__CreateView` / `__CreateText` / `__CreateElement` にマッピング）、`$img`（`__CreateImage`）、`$scroll`（`__CreateScrollView`）、`$root()`
-- ノード更新：`$txt(el, text)`（内部で `WeakMap` により `__CreateText` と `__CreateRawText` を管理し、マイクロタスクのフラッシュに集約）、`$cls`、`$attr`、`$style`、`$add`、`$ins`、`$rm`
+- ノード作成：`$new`、`$div`、`$b`、`$btn`、`$span`、`$a`（`__CreateView` / `__CreateText` / `__CreateElement` にマッピング）、`$img`（`__CreateImage`）、`$scroll`（`__CreateScrollView`）および `$root()`
+- ノード更新：`$txt(el, text)`（内部で `WeakMap` により `__CreateText` と `__CreateRawText` を管理し、マイクロタスクの更新に統合）、`$cls`、`$toggle(el, cls, on)`（`WeakMap<Set>` に基づきクラス名をインクリメンタルに追加・削除し `__SetClasses` と同期、ブール値を返す）、`$attr`、`$style`、`$add`、`$ins`、`$rm`
 - イベント機構：`$on(el, evt, fn)` はトークンとコールバックセットを基に `__AddEvent` を複数路复用（`click` を `tap` にマッピング）；`eventDispatch(token, evt_data)` はグローバルエントリから転送して登録済みコールバックをトリガーします
 - プレースホルダ互換：`$esc()` は何もしないアンバインド関数を返し、ビジネスロジックから無条件に呼び出せます
 

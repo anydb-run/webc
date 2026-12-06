@@ -1,0 +1,23 @@
+extends ./_.pug
+
+block body
+  section.DemoPage#DemoPage(data-comp=(comp ? comp.name : ''))
+    .H1
+      h1 #{md_title}
+      if md_brief
+        .Brief #{md_brief}
+    .DemoMain
+      .ColL
+        section.UseSec#InstallMount
+          .O
+            span.Text #{t.install || 'Install'}
+        if comp && comp.has_demo
+          section.DemoSec
+            .O
+              span.Text #{t.demo || 'Demo'}
+            .Sandbox#DemoMount
+      .ColR
+        section.DocSec
+          .O
+            span.Text #{t.doc || 'Document'}
+          article.Md!= body

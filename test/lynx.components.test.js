@@ -6,7 +6,7 @@ import {
   expect,
   test
 } from 'bun:test'
-import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -137,14 +137,18 @@ const MOD_LI = [
     'I18n',
     'Md',
     'Nav',
+    'NavMenu',
     'O',
     'Pop',
     'Scroll',
     'Search',
     'Select',
+    'Side',
     'Tab',
     'Toast',
     'key',
+    'markdown',
+    'math',
     'outTap',
     'rx',
     'scrollHide',
@@ -168,13 +172,19 @@ beforeAll(async () => {
   lang_li = prod.asset_li.map((a) => a.lang).sort()
 
   for (const name of MOD_LI) {
+    const src_dir = join(ROOT_DIR, 'ui', name),
+      dst_dir = join(tmp_dir, name)
+    cpSync(src_dir, dst_dir, {
+      recursive: true,
+      filter: (p) => !p.includes('/demo') && !p.includes('/i18n')
+    })
     const rel = join('ui', name, '_.js'),
       meta = prod.manifest['ui/' + name]
     let src = await read(join(ROOT_DIR, rel))
     if (meta && src.includes('$i18n')) {
       src = i18nTransform(src, rel, 'ui/' + name, meta.keys, true, meta.id).code
     }
-    write(join(tmp_dir, name, '_.js'), stageLynx(src))
+    write(join(dst_dir, '_.js'), stageLynx(src))
   }
 
   for (const name of MOD_LI) {
@@ -475,6 +485,45 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
       expect(emitEvt(findCls(search_box, 'Card')[0], 'tap')).toBe(true)
       expect(search_picked).toEqual(['Copy'])
       expect(findCls(env.page, 'SearchBox').length).toBe(0)
+
+      // 7. Side & NavMenu interactive drawer flows on Lynx
+      let side_closed = 0
+      const side = mod.Side.default(
+          env.page,
+          'left',
+          (body) => {
+            const inner = $div('SideTxt')
+            body.children.push(inner)
+          },
+          () => ++side_closed
+        ),
+        side_el = findCls(env.page, 'Side')[0]
+      side.open()
+      expect(hasCls(side_el, 'Open')).toBe(true)
+      expect(emitEvt(findCls(side_el, 'SideMask')[0], 'tap')).toBe(true)
+      expect(hasCls(side_el, 'Open')).toBe(false)
+      expect(side_closed).toBe(1)
+
+      const menu_picked = [],
+        [, setMenuActive, un_menu] = mod.NavMenu.default(
+          env.page,
+          [
+            ['首页', '/zh/', true],
+            ['组件', '/zh/ui/', false]
+          ],
+          env.page,
+          (href) => menu_picked.push(href)
+        )
+      await tick()
+      expect(emitEvt(findCls(env.page, 'NavMenuBtn')[0], 'tap')).toBe(true)
+      const menu_side = findCls(env.page, 'Side')[1]
+      expect(hasCls(menu_side, 'Open')).toBe(true)
+      expect(emitEvt(findCls(menu_side, 'NavLink')[1], 'tap')).toBe(true)
+      expect(menu_picked).toEqual(['/zh/ui/'])
+      expect(hasCls(menu_side, 'Open')).toBe(false)
+      setMenuActive('/zh/ui/')
+      un_menu()
+      side.unmount()
 
       // Clean unmount everything and assert empty Lynx page tree
       un_search()

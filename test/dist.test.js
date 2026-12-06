@@ -132,14 +132,18 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
         'Lg',
         'Md',
         'Nav',
+        'NavMenu',
         'O',
         'Pop',
         'Scroll',
         'Search',
         'Select',
+        'Side',
         'Tab',
         'Toast',
         'key',
+        'markdown',
+        'math',
         'outTap',
         'route',
         'rx',
@@ -157,6 +161,8 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       expect(existsSync(join(dl_dir, 'Copy/i18n/zh.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Copy/i18n/en.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Scroll/cursor/grab.svg'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'math/font/math.woff2'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'markdown/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, '_/web.js'))).toBe(true)
       expect(existsSync(join(dl_dir, '_/i18n.js'))).toBe(true)
       expect(existsSync(join(dl_dir, '_/css.js'))).toBe(true)
@@ -179,7 +185,14 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       expect(existsSync(join(pub_dir, 'scrollHide.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'rx.js'))).toBe(true)
       expect(existsSync(join(pub_dir, 'route.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'math.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'markdown.js'))).toBe(true)
+      expect(existsSync(join(pub_dir, 'font/math.woff2'))).toBe(true)
       expect(existsSync(join(pub_dir, 'i18n/Copy/zh.js'))).toBe(true)
+
+      const md_pub_src = await read(join(pub_dir, 'markdown.js'))
+      expect(md_pub_src).toContain('./math.js')
+      expect(md_pub_src).not.toContain('../math/_.js')
       expect(existsSync(join(pub_dir, 'i18n/Copy/en.js'))).toBe(true)
       expect(readdirSync(join(pub_dir, 'svg')).length).toBeGreaterThan(0)
 

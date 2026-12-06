@@ -8,12 +8,28 @@ A g baint úsáide as [oxc-parser](https://www.npmjs.com/package/oxc-parser) ag 
 
 Sa tréimhse forbairte, glactar le hiontrálacha de réir riachtanais de réir comhpháirte le tacaíocht do nuashonrú teasta; i bpacáistí seolta neamhspleách, glactar leis an teanga chomhfreagraíoch de réir riachtanais de réir comhpháirte; i dtógáil shlánuil, cuitear de réir teanga isteach i gcomhaidh hailse ábhair, roghnach uaslódáil chuig stóras oibiacht nó scríobh go n-eatráin áitiúil.
 
+## Treoir Forbartha
+
+- [Curséal Forbartha an Chomhpháirte](./dev.md): árcharcúr ceithre-shlabhra athúsáide, cruthú scéilíne, scríobh lóigh is srlóg ghlactha
+- [Spéacs Stíleanna & Dheartha Gan Seama](./styl.md): bun-eagraíocht `Lg`/`Bg`/`Btn`, cosaint clárasainn in aghaidh chonflicte is spéis glais leachtach
+- [Treoir Deimhneoireachta & Dífhabhtaithe](./demo.md): réamhamharc gan cúlchóras, nuashonrú teasa is liosta ghlactha an bhrabhsálaí
+- [Spéacs Ilteanga & Dhearcán ag an Lárphointe](./i18n.md): formáid téim, macra `$i18n`, athnuaireacht fhreagrach foinse dinimiciúla sonraí is aistriúchán
+- [Treoir Dheanfhabhtaithe Lynx Tras-Platófóir](./lynx.md): léarmhíniú prím-eilimintí dhá-thacar, láimhseáil chuímhaitheachta CSS uathoibríoch, athlódáil SSE teasa is réamhamharc déiscáin/fheidmiúil
+
 ## Suiteáil
 
 Suiteáil ginearálta an uirlis líne ordaithe (ní mór [Bun](https://bun.sh/) a shuiteáil ar dtús):
 
 ```sh
 bun i -g @webc.site/cli
+```
+
+Ag forbaradh foinse an ábhair seo, tar éis spleacshantais a shuiteáil, is féidir rith go tapa le scríbhinní:
+
+```sh
+bun i
+bun dev
+bun test
 ```
 
 ## Úsáid
@@ -24,11 +40,20 @@ Cruthaigh comhpháirt, tosú roghluí an láithreáin taispeána, déan tógáil
 # Cruthaigh scealadach nua comhpháirte
 webc new Alert
 
-# Tosú roghluí láithreán taispeána gach comhpháirt
+# Cuir an suíomh taispeána gach comhpháirte ar siúl (tráchtáil le brabhsálaí http://127.0.0.1:3000)
 webc dev
 
-# Tosú deighilt aonchomhpháirte ar leithligh (roghnach an sruth deighilte Lynx a thosú)
+# Cuir dífhabhtáil scartha aon chomhpháirte ar siúl (tráchtáil le brabhsálaí http://127.0.0.1:3000)
+webc dev Copy
+
+# Cuir sreath foirse & dífhabhtaithe beo dhá-thacar Web + Lynx ar siúl
 webc dev Copy --lynx
+
+# Osclaigh fuinneog Lynxtron déiscáin ag an am céanna agus cuir athlódáil theas ar siúl
+webc dev Copy --desktop
+
+# Foilsigh is réamhamharc go háitiúil suíomh staiticiúil neamhspleách
+webc site --preview
 
 # Céim 1: Tógáil comhpháirte inléite, nialas spleáchas npm, in-íoctha go dist/dl
 webc dl
@@ -49,40 +74,91 @@ Is féidir freisin an táirge tógála ón dara céim a íolrú tríd an URL ar 
 import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
 ```
 
+## Réamhamharc & Dífhabhtáil Lynx
+
+Nuair a rithtear `webc dev <ainm_comhpháirte> --lynx`, tosaíonn an teirminéal an seirbhís fhoriúna Web agus an seirbhís bundle Lynx le chéile:
+
+- Is leathanach réamhamhairc Web an chomhpháirte sin é `http://127.0.0.1:3000`; is féidir é a oscailt díreach sa bhrabhsálaí chomparáid stíleanna is idirghníomhaíochta.
+- Is toradh binéire ar leith don inneall léirithe Lynx naidiúil é `http://127.0.0.1:3001/main.lynx.bundle`; má théann brabhsálaí coitianta isteach, íosfáilfear an comhad go díreach – caithfidh comh-ósta Lynx é a lódáil chun é a shamhlú:
+  - Lynxtron ar an déiscán (tacaíonn sé le canáil SSE `/_webc_reload` athnuaireachta uathoibríoch; iontas ósta ag [main.js](../../desktop/lynxtron/main.js)):
+    - Ar dtús, suí spleacshanta an ósta déiscáin: `cd desktop/lynxtron && bun i @lynx-js/lynxtron`
+    - Ansin rith `webc dev Copy --desktop` (nó `bun dev Copy --desktop` laistigh den ábhar) chun fuinneog an dhéiscáin a bhreathnú uathoibríoch
+    - Má bhí seirbhís `--lynx` ar siúl cheana féin, is féidir é a thosú go lámhdach agus a cheangal: `WEBC_LYNX_URL=http://127.0.0.1:3001/main.lynx.bundle desktop/lynxtron/node_modules/.bin/lynxtron desktop/lynxtron`
+  - Fón nó imititheoir Lynx Explorer: oscail an seirbhís áitiúil a phrinteáiltear sa teirminéal `http://<IP_LAN>:3001/main.lynx.bundle` (ní féidir `127.0.0.1` a úsáid ar an bhfeadán féin), nó déan codán QR den seirbhís áitiúil chun é a shamhlú le scíomh.
+- Nuair a fhoirmítear don sprioc `lynx`, lódálann an snáith uirlisí cuíomha dínamacha de réir an sprioc, leathnaíonn sí go huathoibríoch an ghearrtheideal `inset` ina sainiú ceithre-thaobh agus bainíonn sí na roghnaithí `-webkit-*` nach n-aicsealaíonn Lynx, airíonna leathnaithe prógrataigh Web agus na roghnaíochtaí `:focus-within` / `::-webkit-*`, chun taimhle gan rabhadh a tháirgeadh – feic [Treoir Dúilgeáil trasphlatara Lynx](./lynx.md) do mionsonraí.
+
 ## Struchtúr na bpacáistí
 
-- [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli): Uirlis líne ordaithe, a chomhcheanglaíonn scealadach, deighilt, aistear, tógáil dhá chéim, íolrú nialas npm agus an próiseas pacála slánuil
-- [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile): Comhlódóir crinne sinteaxe abstracta `$i18n`, scanadóir spleáchais iontrála agus seoltóir bailíochta comhlódóireachta phacáiste teanga `.nt`
-- [@webc.site/i18n](https://www.npmjs.com/package/@webc.site/i18n): Bainisteacht stáit iltheangach, barr ghinearálta tras-ionsúin, tras-ghlúin agus lódóir ama-rith dhá thaobh
-- [@webc.site/rsbuild](https://www.npmjs.com/package/@webc.site/rsbuild): Plúgáin [Rsbuild](https://rsbuild.dev/) do chumraíocht tógáil aonair Web agus [Lynx](https://lynxjs.org/) agus meangán an láithreáin taispeána
-- [@webc.site/web](https://www.npmjs.com/package/@webc.site/web): Oibríochtaí nod dúchasach an bhrabhsálaí, ionchur stíleanna, ceanglaíocht imeachtaí, ghearrthábhlóid agus prionsabal scrollta fhoinsí
-- [@webc.site/lynx](https://www.npmjs.com/package/@webc.site/lynx): Prionsabal nód dhá thaobh comhcheangailte bunaithe ar PAPI Eilimint Lynx agus dríomhaire dhá phreime príomhchúlra
-- [@webc.site/rx](https://www.npmjs.com/package/@webc.site/rx): Coimeádair luach imoibríoch feidhmeanna glana íogair agus prionsabal ábharthóireachta díorthaithe
+- [@webc.site/cli](../../pkg/cli/): uirlis cháith ar an líne a nascann scéilín, dífhabhtú, aistriúchán, foirse dhá-chéim, leantóintí npm nialas is foirse suímh iomláin
+- [@webc.site/compile](../../pkg/compile/): comhphreomhadóir AST abstrach `$i18n`, sganálaí spleacshantais ioncha agus bailíomhaí compaill `.nt` teanga
+- [@webc.site/i18n](../../pkg/i18n/): bainisteacht stád ilteanga, bus tras-einseacht glóbach, traschaibhleá tras-chláisc agus luchtóir rith-ama dhá-thacar
+- [@webc.site/rsbuild](../../pkg/rsbuild/): plug-in [Rsbuild](https://rsbuild.dev/) a aontíonn cumraíocht foirse Web agus [Lynx](https://lynxjs.org/), lódáil aiseolaí dinimiciúil de réir sprioc, próiseálaí cuímhaitheachta CSS Lynx agus meánach suímh taispeána
+- [@webc.site/web](../../pkg/web/): prím-eilimintí nód braibhséire bunaithe ar `classList`, `<button>` naidiúil, `AbortController` agus éisteoirí pasív, greamán is barr rothlaithe fuaimneach
+- [@webc.site/lynx](../../pkg/lynx/): prím-eilimintí nód dhá-thacar bunaithe ar Element PAPI Lynx (lena mbronnear aithris stáda dhá-thacar) agus droichead dísreabhach dhá-threoshnó
 
 ## Eatráin chomhpháirteanna
 
-Tá gach comhpháirt i `ui/<ainm an chomhpháirte>/`, ag áireamh gach acmhainn ama-rith agus doiciméid:
-
-- `_.js`: Ionad príomhchuairte an chomhpháirte, a sheolann feidhm ceangail `(dom, ...args) => unmount`
-- `_.styl`: Stíleanna [Stylus](https://stylus-lang.com/), scríofa faoi scóip ainm cláir na húsáide, gan `@import` tras-chomhpháirt
-- `i18n/<teanga>/_.nt`: Iontrálacha uilleag uile aon-úsáide, a dhéanann tacaíocht do sháileadh teimpléid [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)
-- `i18n/<teanga>/README.md`: Doiciméad soláthair an chomhpháirte, a úsáideann ceannta an chéad mhír mar chomhartha eochair don láithreán taispeána
-- `demo/`: Ionad roghluí neamhspleách, a dearmaitear go huathoibríoch nuair a thógtar pacáiste íolrú neamhspleách
+- `ui/<ainm_modúile>/`: gach modúl neamhspleách a choinnítear sa [ui/](../../ui/) go leith:
+  - Uirlisí JS glan (ainm i mbeagán cam, mar shampla [key](../../ui/key/), [outTap](../../ui/outTap/), [route](../../ui/route/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [store](../../ui/store/)): `_.js` is `i18n/<teanga>/README.md` amháin, gan `_.styl` ná `demo/`; is féidir é a fheiceáil ar an suíomh taispeána
+  - Stíl bhunaidh (`Lg`, `Bg`, `Btn`): ní ionchaíonn `_.js` ach a `_.styl` féin is na stílthe bunaidh spleacshanta; ní bhraitheann sé ar `@webc.site/web`
+  - Comhpháirte idirghníomhaíochta is earráin (ainm mhór cam): áirítear `_.js`, `_.styl`, `i18n/<teanga>/README.md` is `demo/`, agus eascraíonn sé comhéagair fheidhmidh ghlan a chur ar an suíomh `(dom, ...args) => unmount`
+  - `i18n/<teanga>/_.nt`: Iontrálacha uilleag uile aon-úsáide, a dhéanann tacaíocht do sháileadh teimpléid [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)
+  - `demo/`: iontas samhlachta neamhspleách, déanta uathoibríoch nuair a dhéanar taimhle neamhspleách; níl samhlacha ar fáil do mhodúin JS ghlan
+- `site/`: ciseag a chuireann an suíomh taispeána le chéile, feic [site/](../../site/); coinnítear rothálacha, `/ls` is `/doc` sonraí a bhaint agus ciseag an leathanach amháin – gach idirghníomhaíocht ginearálta is stád á n-athúsáid ó `ui/`
 
 ## Comhpháirteanna inmheánacha
 
-- [Box](https://atomgit.com/anydb/webc/tree/main/ui/Box): Cairt coimeádair le lipéad agus cur síol iltheanga
-- [Copy](https://atomgit.com/anydb/webc/tree/main/ui/Copy): Cnappán cóipeála aon-chlice le fógra státa agus athshocrú uathoibríoch
-- [I18n](https://atomgit.com/anydb/webc/tree/main/ui/I18n): Roghnóir teanga tite
-- [Scroll](https://atomgit.com/anydb/webc/tree/main/ui/Scroll): Coimeádair scrollta snáithithe tras-phlatafoirm
-- [Tab](https://atomgit.com/anydb/webc/tree/main/ui/Tab): Painéal cluach slat stáite
-- [Toast](https://atomgit.com/anydb/webc/tree/main/ui/Toast): Fógra éasca barr, a dhéanann tacaíocht do dhúnadh uathoibríoch, ionscaoil an chluaiste agus amach trí Esc a shtréach
+### Stíl Bhunaidh
+
+- [Bg](../../ui/Bg/): cúlra canbáis síoda bog le solas bog gan seama
+- [Btn](../../ui/Btn/): córas cnaipe glais leachtach aonfhoirmeach
+- [Lg](../../ui/Lg/): ábhar bhunaidh glais leachtach is tócaí deartha
+
+### Comhpháirte Idirghníomhaíochta
+
+- [Back](../../ui/Back/): cnaipe fille glais bolgach ciorclach
+- [Box](../../ui/Box/): bosca pop-mhodalach (tacaíonn sé le scáthán, cnaipe dúntha is dúnadh le Esc)
+- [Card](../../ui/Card/): cárta glais maoraithe gan seama is liosta
+- [Copy](../../ui/Copy/): comhpháir cnápe íomáin cóipeála le haon bhrú (len mionsonraí bolg is athshocrú uathoibríoch)
+- [I18n](../../ui/I18n/): cnaipe roghnú teanga is bosca roghnú barr rothlaithe fuaimneach
+- [Nav](../../ui/Nav/): barra naisc tairseach glan atá ceangailte leis an níos airde
+- [Pop](../../ui/Pop/): comhpháir mionsonra bolg glas éadrom
+- [Scroll](../../ui/Scroll/): ábhar barr rothlaithe fuaimneach éadrom dhá-thacar
+- [Search](../../ui/Search/): comhpháir chuarda painéil ordú ghlóchai (tacaíonn sé le hathnuachan teanga gan athlódáil)
+- [Select](../../ui/Select/): roghnóir tite glais leachtach (tacaíonn sé le hathnuachan roghanna dinimiciúla)
+- [Tab](../../ui/Tab/): comhpháir roghnú cluaisín (tacaíonn sé le cóinne cróga gan seama is maireachtáil)
+- [Toast](../../ui/Toast/): bairrín nuascuimse éadroma (tacaíonn sé le gcóras gnáth agus earráide)
+
+### Earráin Inneacháin
+
+- [Code](../../ui/Code/): ábhar taispeána códéil éadrom is cóipeáil le haon bhrú
+- [H1](../../ui/H1/): ceannlitir meáchain gréidh sa lár
+- [Md](../../ui/Md/): comhpháir chomhphreomha Markdown shábháilte éadrom
+- [O](../../ui/O/): teideal mion-rannán ciorcal gorm
+
+### Uirlisí JS Glana
+
+- [key](../../ui/key/): áirí stád ionchaí an eagrais is guthú inrochtaineachta
+- [outTap](../../ui/outTap/): éisteoir bhrú lasmuigh eiliminte
+- [route](../../ui/route/): rotháil aonléimneach éadrom bunaithe ar an API Eachtraíochta
+- [rx](../../ui/rx/): ábhar luacha fuaimneach aonfhoirmithe is baisteach díorthach
+- [scrollHide](../../ui/scrollHide/): foláin ar scrollú síos, taispeáin ar scrollú suas
+- [store](../../ui/store/): léamh is scríobh eochairluach maireachta áitiúil
+
+## Tástáil & Deimhniú
+
+Ag bunphointe an ábhair, rith `bun test` chun na tástálacha iomlána a rith, a gclúdaíonn:
+
+- athscríobh `$i18n` ag an lárphointe, sganáil spleacshantais agus bailíomháil `.nt`
+- runtáim chomhpháir gúna-mhéin Web is Lynx dhá-thacar (lena mbronnear tras-líne athrú teanga is maireachtáil stáda clárasainn)
+- gát taimhle gan rabhadh `main.lynx.bundle` Lynx do gach comhpháir `ui/`
+- foirse dhá-thosca sprioc (`dl` -> `pub` -> `add`), sreabhadh CLI is foirse suímh staiticiúil neamhspleách
 
 ## Cumraíocht aistear
 
 Nuair a chuirtear `webc tran` i ngníomh nó nuair a chuirtear `--tran` isteach sa chleachas tógála, aistrítear iontrálacha `.nt` agus doiciméid tríd [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
 
-Sampla `i18n.nt` i n-eatráin fhréamh an stórais:
+Sampla [i18n.nt](../../i18n.nt) ag bunphointe an ábhair:
 
 ```nt
 -
@@ -96,4 +172,4 @@ Sampla `i18n.nt` i n-eatráin fhréamh an stórais:
 - `from`: Cóid na teanga foinse
 - `to`: Liosta cóid teangacha sprioc; nuair a shcaoileann, aistrítear chuig gach teanga sprioc atá san uirlis
 
-Chuig doiciméad [@webc.site/cli](https://www.npmjs.com/package/@webc.site/cli) feic do sholáthar eanglacha gach fo-pacáiste agus liosta iomlán paraiméad líne ordaithe.
+Feic [Treoir CLI](../../pkg/cli/i18n/zh/README.md) mionchoinníollacha idirghníomhú na n-úirlisí agus liosta iomlán argóintí cinn ar an líne.

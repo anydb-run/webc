@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 Der Standard-Einstiegspunkt exportiert eine Primitiv-Sammlung, deren Signaturen mit der Web-Seite übereinstimmen:
 
-- Knotenerstellung: `$new`, `$div`, `$b`, `$span`, `$a` (gemappt auf `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) und `$root()`
-- Knotenaktualisierung: `$txt(el, text)` (interne Wartung von `__CreateText` und `__CreateRawText` über eine `WeakMap`, zusammengeführt in Microtask-Updates), `$cls`, `$attr`, `$style`, `$add`, `$ins`, `$rm`
+- Knotenerstellung: `$new`, `$div`, `$b`, `$btn`, `$span`, `$a` (abgebildet auf `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) und `$root()`
+- Knotenaktualisierung: `$txt(el, text)` (intern anhand einer `WeakMap` werden `__CreateText` und `__CreateRawText` verwaltet und in einen Mikroauftrags-Refresh zusammengefasst), `$cls`, `$toggle(el, cls, on)` (basiert auf `WeakMap<Set>`, fügt Klassen inkrementell hinzu oder entfernt sie und synchronisiert `__SetClasses`, gibt ein boolesches Ergebnis zurück), `$attr`, `$style`, `$add`, `$ins`, `$rm`
 - Event-Mechanismus: `$on(el, evt, fn)` multiplexiert `__AddEvent` basierend auf Token und Callback-Mengen (mappt `click` auf `tap`); `eventDispatch(token, evt_data)` leitet über den globalen Einstiegspunkt registrierte Callbacks aus
 - Kompatibilitäts-Platzhalter: `$esc()` gibt eine No-Op-Debind-Funktion zurück, damit Application-Code sie bedingungslos aufrufen kann
 

@@ -10,6 +10,8 @@ export default ({
   dist_root,
   asset_prefix,
   clean_dist,
+  disable_html = false,
+  emit_manifest = false,
   is_prod,
   ws_pkg_root,
   alias
@@ -27,16 +29,20 @@ export default ({
         root: dist_root ? resolve(cwd, dist_root) : resolve(cwd, out_dir, 'web')
       },
       cleanDistPath: clean_dist ?? is_prod,
+      ...(emit_manifest && { manifest: true }),
       ...(asset_prefix !== undefined && { assetPrefix: asset_prefix })
-    }
-
-  return {
-    plugins: [],
-    environment: {
+    },
+    environment = {
       source: { entry, define },
-      html: html_template ? { template: html_template } : undefined,
       resolve: { alias: web_alias },
       output
     }
+
+  if (disable_html) environment.tools = { htmlPlugin: false }
+  else if (html_template) environment.html = { template: html_template }
+
+  return {
+    plugins: [],
+    environment
   }
 }

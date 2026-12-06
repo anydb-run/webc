@@ -2,7 +2,6 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
   rmSync
 } from 'node:fs'
@@ -13,6 +12,7 @@ import write from '@3-/write'
 import { importScan } from '@webc.site/compile/deps.js'
 import { posNorm, realDir } from '@webc.site/compile/fs.js'
 import { compileNt } from '@webc.site/compile/nt.js'
+import { dirSubList, walkFiles } from '@webc.site/compile/scan.js'
 import { i18nTransformComp } from '@webc.site/compile/transform.js'
 import { stylCompile } from '@webc.site/rsbuild/stylCheck.js'
 import {
@@ -41,15 +41,6 @@ const STYL_IMPORT_RE = /^\s*import\s+['"]\.\/_\.styl['"]\s*;?\r?\n?/m,
     '@webc.site/i18n': ['i18n.js', rtResolve('@webc.site/i18n')]
   },
   RT_SRC_BY_FILE = Object.fromEntries(Object.values(RUNTIME_MAP)),
-  walkFiles = (dir) => {
-    const out_li = []
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, entry.name)
-      if (entry.isDirectory()) out_li.push(...walkFiles(full))
-      else out_li.push(full)
-    }
-    return out_li
-  },
   sharedResolve = async (out_dir, rel_js, seen) => {
     if (seen.has(rel_js)) return
     seen.add(rel_js)
@@ -79,15 +70,9 @@ export default async ({
   }
   if (!existsSync(ui_root)) throw [ERR_COMP_NOT_FOUND, ui_root]
 
-  const comp_li = readdirSync(ui_root, { withFileTypes: true })
-    .filter(
-      (d) =>
-        d.isDirectory() &&
-        !d.name.startsWith('.') &&
-        existsSync(join(ui_root, d.name, '_.js'))
-    )
-    .map((d) => d.name)
-    .sort()
+  const comp_li = dirSubList(ui_root).filter((name) =>
+    existsSync(join(ui_root, name, '_.js'))
+  )
 
   if (comp_li.length === 0) throw [ERR_COMP_NOT_FOUND, ui_root]
 
@@ -123,6 +108,17 @@ export default async ({
           dst_asset = join(out_comp, rel_norm)
         mkdirSync(dirname(dst_asset), { recursive: true })
         copyFileSync(src_asset, dst_asset)
+        files_li.push(comp + '/' + rel_norm)
+      }
+    }
+
+    const font_dir = join(comp_dir, 'font')
+    if (existsSync(font_dir)) {
+      for (const src_font of walkFiles(font_dir)) {
+        const rel_norm = posNorm(relative(comp_dir, src_font)),
+          dst_font = join(out_comp, rel_norm)
+        mkdirSync(dirname(dst_font), { recursive: true })
+        copyFileSync(src_font, dst_font)
         files_li.push(comp + '/' + rel_norm)
       }
     }

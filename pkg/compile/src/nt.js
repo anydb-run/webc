@@ -18,6 +18,7 @@ import {
   TARGET_WEB
 } from './const.js'
 import { isDir, posNorm, realDir } from './fs.js'
+import { dirSubList } from './scan.js'
 
 const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
   COMP_FILE = '_.nt',
@@ -169,12 +170,11 @@ export const compileNt = async ({
     fb_li.forEach(({ key }, k) => (keys[key] = k))
 
     const lang_map = new Map()
-    for (const entry of readdirSync(i18n_dir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith('.')) continue
-      const dict = await langRead(join(i18n_dir, entry.name))
+    for (const lang of dirSubList(i18n_dir)) {
+      const dict = await langRead(join(i18n_dir, lang))
       if (!dict) continue
-      lang_set.add(entry.name)
-      lang_map.set(entry.name, dict)
+      lang_set.add(lang)
+      lang_map.set(lang, dict)
     }
 
     manifest[comp_key] = { id: comp_meta_li.length, keys }
@@ -266,9 +266,8 @@ export const checkNt = async ({
         if (dict) fbBuild(dict)
         continue
       }
-      for (const entry of readdirSync(i18n_dir, { withFileTypes: true })) {
-        if (!entry.isDirectory() || entry.name.startsWith('.')) continue
-        const dict = await langRead(join(i18n_dir, entry.name))
+      for (const lang of dirSubList(i18n_dir)) {
+        const dict = await langRead(join(i18n_dir, lang))
         if (dict) fbBuild(dict)
       }
     }

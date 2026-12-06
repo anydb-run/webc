@@ -3,6 +3,65 @@ export const htmlTpl = (title) =>
     '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
     title +
     '</title></head><body></body></html>\n',
+  // Generate Web entry wrapper bootstrapping @webc.site/i18n and mounting root component
+  webWrapCode = ({
+    entry_src,
+    lang_li,
+    from_lang,
+    lang_map = null,
+    lang_base = '/',
+    dev_watch = false,
+    bg_file = '',
+    i18n_file = '',
+    body_pad = false
+  }) => {
+    const i18n_imports = dev_watch ? 'i18nDevDrop, langConf' : 'langConf',
+      conf_fields = [
+        'lang_li: ' + JSON.stringify(lang_li),
+        'lang: ' + JSON.stringify(from_lang),
+        ...(lang_map
+          ? [
+              'lang_map: ' + JSON.stringify(lang_map),
+              'base: ' + JSON.stringify(lang_base)
+            ]
+          : [])
+      ].join(', ')
+
+    return (
+      'import { ' +
+      i18n_imports +
+      " } from '@webc.site/i18n'\n" +
+      (bg_file ? 'import ' + JSON.stringify(bg_file) + '\n' : '') +
+      (i18n_file
+        ? 'import I18n from ' + JSON.stringify(i18n_file) + '\n'
+        : '') +
+      'import mount from ' +
+      JSON.stringify(entry_src) +
+      '\n\n' +
+      'langConf({ ' +
+      conf_fields +
+      ' })\n' +
+      (dev_watch
+        ? "if (typeof globalThis.EventSource === 'function') {\n" +
+          "  new globalThis.EventSource('/_i18n_watch').onmessage = ({ data }) => {\n" +
+          '    if (data) i18nDevDrop(data)\n' +
+          '  }\n' +
+          '}\n'
+        : '') +
+      (body_pad
+        ? "Object.assign(document.body.style, { padding: '24px', minHeight: '100vh', boxSizing: 'border-box' })\n"
+        : '') +
+      (i18n_file
+        ? "const i18n_bar = document.createElement('div')\n" +
+          "Object.assign(i18n_bar.style, { position: 'fixed', top: '16px', right: '16px', zIndex: '1000' })\n" +
+          'document.body.append(i18n_bar)\n' +
+          'I18n(i18n_bar, ' +
+          JSON.stringify(lang_li) +
+          ', document.body)\n'
+        : '') +
+      'mount(document.body)\n'
+    )
+  },
   // Generate Lynx MTS/BTS dual-thread wrapper entry (uses dev_origin when lang_map is null)
   lynxWrapCode = (
     entry_src,

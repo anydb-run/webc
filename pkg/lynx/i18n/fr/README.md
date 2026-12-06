@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 Le point d'entrée par défaut exporte un ensemble de primitives dont la signature est identique à celle de la version Web :
 
-- Création de nœuds : `$new`, `$div`, `$b`, `$span`, `$a` (mappé sur `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) et `$root()`
-- Mise à jour de nœuds : `$txt(el, text)` (maintient en interne `__CreateText` et `__CreateRawText` via un `WeakMap` et les intègre au rafraîchissement des micro-tâches), `$cls`, `$attr`, `$style`, `$add`, `$ins`, `$rm`
+- Création de nœuds : `$new`, `$div`, `$b`, `$btn`, `$span`, `$a` (mappés à `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) et `$root()`
+- Mise à jour des nœuds : `$txt(el, text)` (internement, `__CreateText` et `__CreateRawText` sont gérés via un `WeakMap` et fusionnés dans la mise à jour des micro-tâches), `$cls`, `$toggle(el, cls, on)` (ajout/suppression incrémentiels de noms de classes basés sur un `WeakMap<Set>`, avec synchronisation de `__SetClasses` ; renvoie un booléen), `$attr`, `$style`, `$add`, `$ins`, `$rm`
 - Mécanisme d'événements : `$on(el, evt, fn)` multiplexe `__AddEvent` via des jetons et des collections de rappels (mappant `click` sur `tap`) ; `eventDispatch(token, evt_data)` est transmis par le point d'entrée global pour déclencher les rappels enregistrés
 - `Compatibilité des espaces réservés : `$esc()` renvoie une fonction de désassociation sans opération, permettant un appel inconditionnel par les services métier`
 

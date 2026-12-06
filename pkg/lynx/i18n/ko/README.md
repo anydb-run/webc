@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 기본 엔트리에서 Web 측과 시그니처가 동일한 원시 집합을 내보냅니다:
 
-- 노드 생성: `$new`, `$div`, `$b`, `$span`, `$a`(`__CreateView` / `__CreateText` / `__CreateElement`로 매핑), `$img`(`__CreateImage`), `$scroll`(`__CreateScrollView`), `$root()`
-- 노드 갱신: `$txt(el, text)`(내부적으로 `WeakMap`으로 `__CreateText`와 `__CreateRawText`를 관리하고 마이크로태스크 플러시로 병합), `$cls`, `$attr`, `$style`, `$add`, `$ins`, `$rm`
+- 노드 생성: `$new`, `$div`, `$b`, `$btn`, `$span`, `$a`(`__CreateView` / `__CreateText` / `__CreateElement`에 매핑), `$img`(`__CreateImage`), `$scroll`(`__CreateScrollView`) 및 `$root()`
+- 노드 업데이트: `$txt(el, text)`(내부적으로 `WeakMap`으로 `__CreateText`와 `__CreateRawText`를 관리하고 마이크로태스크 리프레시에 병합), `$cls`, `$toggle(el, cls, on)`(`WeakMap<Set>` 기반으로 클래스명 증분 추가/삭제하고 `__SetClasses`와 동기화, 부울 결과 반환), `$attr`, `$style`, `$add`, `$ins`, `$rm`
 - 이벤트 메커니즘: `$on(el, evt, fn)`은 토큰과 콜백 집합을 기반으로 `__AddEvent`를 멀티플렉싱하며(`click`을 `tap`으로 매핑); `eventDispatch(token, evt_data)`는 전역 엔트리를 통해 전달되어 등록된 콜백을 트리거합니다
 - 플레이스홀더 호환: `$esc()`는 no-op 언바인드 함수를 반환하여 비즈니스 로직에서 무조건적으로 호출할 수 있도록 합니다
 

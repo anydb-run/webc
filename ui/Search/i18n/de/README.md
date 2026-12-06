@@ -1,20 +1,26 @@
 # Globale Suchkomponente für das Befehlsfeld
 
-Runder, durchscheinender Suchbutton mit aufklappbarem Filterpanel; unterstützt die Tastenkombinationen `/` und `Cmd+K`, die Auswahl per Pfeiltasten sowie eine adaptive Layoutanpassung für die Soft-Tastatur auf Mobilgeräten.
+Runder Suchbutton mit Milchglas-Effekt in Kombination mit einem aufklappbaren Filterpanel, der Tastenkombinationen wie `/` und `Cmd+K` unterstützt, die Datenquelle für Suchanfragen bei einem Sprachwechsel automatisch ohne Neuladen aktualisiert sowie die Auswahl per Pfeiltasten nach oben/unten und ein an die mobile Soft-Tastatur angepasstes Layout bereitstellt.
 
 ## Anwendungsbeispiel
 
 ```js
-const unmount = Search(
+// Methode 1: Übergabe von (lang) => Listen-Loader, bei Sprachwechsel werden die Daten automatisch ohne Neuladen aktualisiert
+const [setList, unmount] = Search(
   nav_right,
-  () => [['Copy', 'Komponente per Klick kopieren', '/Copy']],
+  (lang) => fetchCatalog(lang),
   modal_host,
-  ([name, , href]) => console.log(name, href)
+  ([name, , href]) => go(href || '/' + name)
 )
+
+// Methode 2: Aktives Pushen der aktuellen Liste über $i18n (gilt sofort, solange das Panel geöffnet ist)
+const un_i18n = $i18n((copy_title, copy_brief) => {
+  setList([[copy_title, copy_brief, '/Copy']])
+})
 ```
 
 ## Parameter und Exporte
 
-- Standardexport `Search(dom, listGet, pop_dom, onPick)`: Mountet den Suchbutton sowie die globale Tastenkombination und gibt `unmount()` zurück
-- Benannter Export `searchOpen(pop_dom, listGet, onPick, onClose)`: Öffnet das Suchpanel direkt und gibt die Funktion zum Schließen zurück
-- `listGet`: Unterstützt entweder ein Array oder eine synchrone/asynchrone Funktion, die eine Liste im Format `[name, brief, href?]` zurückgibt
+- Standardexport `Search(dom, source, pop_dom, onPick)`: Montiert die Suchtaste und globale Tastenkürzel, gibt `[setList, unmount]` zurück
+- Benannter Export `searchOpen(pop_dom, source, onPick, onClose)`: Blendet die Suchmaske direkt ein und gibt eine Schließfunktion zurück
+- `source`: Unterstützt ein `[name, brief, href?]`-Listenarray oder eine dynamische Lade-Funktion `(lang) => list | Promise<list>`

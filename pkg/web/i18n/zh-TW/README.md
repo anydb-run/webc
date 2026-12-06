@@ -9,7 +9,7 @@
 示範來自 [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js)：
 
 ```js
-import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $style, $toggle, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 
 const TEXT = 'https://webc.site'
@@ -17,25 +17,24 @@ const TEXT = 'https://webc.site'
 // 掛載帶點擊複製動作的狀態條並傳回卸載函式
 const mount = (dom) => {
   const root = $div('Copy'),
-    btn = $b('Btn'),
+    btn = $btn('Btn'),
     status = $div('Status')
 
   $txt(btn, 'Copy URL')
   $txt(status, 'Idle')
-  $attr(btn, 'role', 'button')
   $style(root, { display: 'flex', gap: '8px' })
   $add(root, btn, status)
   $add(dom, root)
 
   const unTap = $on(btn, 'tap', async () => {
     await clipWrite(TEXT)
-    $cls(root, 'Copy Done')
+    $toggle(root, 'Done', true)
     $txt(status, 'Copied')
   })
 
   return () => {
     unTap()
-    root.parentNode?.removeChild(root)
+    $rm(dom, root)
   }
 }
 
@@ -50,6 +49,7 @@ export default mount
 
 - `$new(tag, cls)`：依任意標籤名建立元素
 - `$div(cls)`、`$b(cls)`、`$span(cls)`、`$a(cls)`、`$img(cls)`：建立常用語意節點
+- `$btn(cls)`：建立 `type="button"` 原生按鈕節點（內建鍵盤 Enter/Space、焦點與無障礙支援）
 - `$scroll(cls)`：建立捲動容器元素
 - `$root()`：傳回 `document.body`
 
@@ -57,15 +57,16 @@ export default mount
 
 - `$txt(el, text)`：設定 `textContent`，傳入 `null` 或 `undefined` 時置為空字串
 - `$cls(el, cls)`：覆寫元素的 `className`
+- `$toggle(el, cls, on)`：基於 `classList.toggle` 按需增删单个类名而不覆盖其他类名（返回布尔结果）
 - `$attr(el, key, val)`：寫入屬性值；`val` 為 `true` 時寫入空屬性，`false`、`null` 或 `undefined` 時移除屬性
 - `$style(el, style_obj)`：支援內聯樣式字串或直接合併樣式物件
 - `$add(parent, ...child_li)`：將子節點批次追加至末尾
 - `$ins(parent, child, ref)`：在 `ref` 節點前插入子節點（省略 `ref` 時追加至末尾）
-- `$rm(parent, child)`：從父節點移除指定子節點
+- `$rm(parent, child)`：優先呼叫 `child.remove()` 冪等移除節點（不支援時降級 `parent.removeChild`）
 
 ### 事件監聽
 
-- `$on(el, evt, fn)`：綁定事件監聽並傳回解綁函式；為實現跨端統一，事件名 `tap` 自動映射為瀏覽器 `click`
+- `$on(el, evt, fn, opt)`：綁定事件監聽並返回解綁函式；將 `tap` 自動映射為 `click`，且對 `scroll`/`wheel`/`touchstart`/`touchmove` 預設啟用 `{ passive: true }`
 - `$esc(fn)`：在 `document.body` 監聽 `keyup` 的 `Escape` 按鍵；若目前焦點在 `INPUT` 或 `TEXTAREA` 內先執行失焦，否則觸發 `fn()`，並傳回解綁函式
 
 ### css 與 cssLoad

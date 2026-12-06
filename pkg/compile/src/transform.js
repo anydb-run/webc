@@ -336,6 +336,30 @@ export const i18nTransform = (
     }
 
     visitAst(program, null, '', (node) => {
+      if (
+        node.type === 'ImportExpression' &&
+        node.source?.type === 'Literal' &&
+        typeof node.source.value === 'string'
+      ) {
+        const src = node.source.value
+        if (src.startsWith('../_/')) {
+          s.overwrite(
+            node.source.start,
+            node.source.end,
+            JSON.stringify('./_/' + src.slice(5))
+          )
+        } else {
+          const dep_match = src.match(/^\.\.\/([^/]+)\/_\.js$/)
+          if (dep_match) {
+            s.overwrite(
+              node.source.start,
+              node.source.end,
+              JSON.stringify('./' + dep_match[1] + '.js')
+            )
+          }
+        }
+        return
+      }
       if (node.type !== 'CallExpression' || node.callee.type !== 'Identifier') {
         return
       }

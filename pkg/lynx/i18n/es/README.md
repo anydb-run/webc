@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 La entrada predeterminada exporta un conjunto de primitivas con firmas coincidentes con las de Web:
 
-- Creación de nodos: `$new`, `$div`, `$b`, `$span`, `$a` (mapeados a `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) y `$root()`
-- Actualización de nodos: `$txt(el, text)` (mantiene internamente `__CreateText` y `__CreateRawText` mediante `WeakMap` y los fusiona en la actualización de microtareas), `$cls`, `$attr`, `$style`, `$add`, `$ins`, `$rm`
+- Creación de nodos: `$new`, `$div`, `$b`, `$btn`, `$span`, `$a` (mapeados a `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`) y `$root()`
+- Actualización de nodos: `$txt(el, text)` (mantiene internamente `__CreateText` y `__CreateRawText` mediante `WeakMap` y los fusiona en la actualización de microtareas), `$cls`, `$toggle(el, cls, on)` (añade o elimina clases de forma incremental basándose en `WeakMap<Set>` y sincroniza `__SetClasses`, devolviendo un valor booleano), `$attr`, `$style`, `$add`, `$ins`, `$rm`
 - Mecanismo de eventos: `$on(el, evt, fn)` multiplexa `__AddEvent` mediante tokens y colecciones de callbacks (mapea `click` a `tap`); `eventDispatch(token, evt_data)` reenvía desde la entrada global para activar los callbacks registrados
 - Compatibilidad de marcador de posición: `$esc()` devuelve una función de desvinculación sin efecto, permitiendo su uso incondicional en la lógica de negocio
 

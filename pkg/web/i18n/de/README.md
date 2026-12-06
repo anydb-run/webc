@@ -9,7 +9,7 @@ Alle Schnittstellen können im Build-Modus von [Lynx](https://lynxjs.org/) durch
 Die Demo stammt aus [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/web/examples/basic.js):
 
 ```js
-import { $add, $attr, $b, $cls, $div, $on, $style, $txt } from '@webc.site/web'
+import { $add, $btn, $div, $on, $style, $toggle, $txt } from '@webc.site/web'
 import { clipWrite } from '@webc.site/web/clip.js'
 
 const TEXT = 'https://webc.site'
@@ -17,25 +17,24 @@ const TEXT = 'https://webc.site'
 // Eine Statusleiste mit Klick-zu-Kopieren-Funktion anhängen und die Deinstallationsfunktion zurückgeben
 const mount = (dom) => {
   const root = $div('Copy'),
-    btn = $b('Btn'),
+    btn = $btn('Btn'),
     status = $div('Status')
 
   $txt(btn, 'Copy URL')
   $txt(status, 'Idle')
-  $attr(btn, 'role', 'button')
   $style(root, { display: 'flex', gap: '8px' })
   $add(root, btn, status)
   $add(dom, root)
 
   const unTap = $on(btn, 'tap', async () => {
     await clipWrite(TEXT)
-    $cls(root, 'Copy Done')
+    $toggle(root, 'Done', true)
     $txt(status, 'Copied')
   })
 
   return () => {
     unTap()
-    root.parentNode?.removeChild(root)
+    $rm(dom, root)
   }
 }
 
@@ -50,6 +49,7 @@ Die folgenden Funktionen erstellen die entsprechenden Tag-Elemente und setzen be
 
 - `$new(tag, cls)`: Erstellt ein Element nach beliebigen Tag-Namen
 - `$div(cls)`, `$b(cls)`, `$span(cls)`, `$a(cls)`, `$img(cls)`: Erstellt häufig verwendete semantische Knoten
+- `$btn(cls)`：Erstellt einen nativen Button-Knoten mit `type="button"` (integrierte Tastenunterstützung für Enter/Leertaste, Fokus und Barrierefreiheit)
 - `$scroll(cls)`: Erstellt ein Scroll-Container-Element
 - `$root()`: Gibt `document.body` zurück
 
@@ -57,15 +57,16 @@ Die folgenden Funktionen erstellen die entsprechenden Tag-Elemente und setzen be
 
 - `$txt(el, text)`: Setzt `textContent`; bei `null` oder `undefined` wird der Wert auf einen leeren String gesetzt
 - `$cls(el, cls)`: Überschreibt den `className` des Elements
+- `$toggle(el, cls, on)`：Fügt auf Basis von `classList.toggle` bedarfsgerecht einen einzelnen Klassennamen hinzu oder entfernt ihn, ohne andere Klassen zu überschreiben (gibt einen booleschen Wert zurück)
 - `$attr(el, key, val)`: Schreibt einen Attributwert; bei `true` wird ein leeres Attribut geschrieben, bei `false`, `null` oder `undefined` wird das Attribut entfernt
 - `$style(el, style_obj)`: Unterstützt sowohl Inline-Stil-Strings als auch direkte Stilobjekte zur Zusammenführung
 - `$add(parent, ...child_li)`: Fügt mehrere Kindknoten am Ende hinzu
 - `$ins(parent, child, ref)`: Fügt den Kindknoten vor dem `ref`-Knoten ein (wenn `ref` weggelassen wird, am Ende anhängen)
-- `$rm(parent, child)`: Entfernt den angegebenen Kindknoten vom Elternknoten
+- `$rm(parent, child)`：Ruft bevorzugt `child.remove()` auf, um den Knoten idempotent zu entfernen (Fallback: `parent.removeChild`, sofern nicht unterstützt)
 
 ### Ereignisüberwachung
 
-- `$on(el, evt, fn)`: Bindet ein Ereignis und gibt die Funktion zum Trennen der Bindung zurück; zur plattformübergreifenden Vereinheitlichung wird der Ereignisname `tap` automatisch auf das Browser-Ereignis `click` abgebildet
+- `$on(el, evt, fn, opt)`：Bindet einen Event-Listener und gibt eine Funktion zum Auflösen zurück; `tap` wird automatisch zu `click` gemappt, und für `scroll`/`wheel`/`touchstart`/`touchmove` ist `{ passive: true }` standardmäßig aktiviert
 - `$esc(fn)`: Überwacht die `Escape`-Taste beim `keyup`-Ereignis auf `document.body`; befindet sich der aktuelle Fokus in einem `INPUT` oder `TEXTAREA`, wird zunächst der Fokus entfernt, andernfalls wird `fn()` ausgelöst. Gibt die Funktion zum Trennen der Bindung zurück.
 
 ### CSS und cssLoad

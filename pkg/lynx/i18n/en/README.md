@@ -58,8 +58,8 @@ globalThis.__webcEvent = eventDispatch
 
 The default entry exports a set of primitives with signatures matching the Web side:
 
-- Node creation: `$new`, `$div`, `$b`, `$span`, `$a` (mapped to `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`), and `$root()`
-- Node update: `$txt(el, text)` (internally maintains `__CreateText` and `__CreateRawText` via `WeakMap` and coalesces into a microtask refresh), `$cls`, `$attr`, `$style`, `$add`, `$ins`, `$rm`
+- Node creation: `$new`, `$div`, `$b`, `$btn`, `$span`, `$a` (mapped to `__CreateView` / `__CreateText` / `__CreateElement`), `$img` (`__CreateImage`), `$scroll` (`__CreateScrollView`), and `$root()`
+- Node updates: `$txt(el, text)` (internally maintains `__CreateText` and `__CreateRawText` via a `WeakMap` and merges them into a microtask refresh), `$cls`, `$toggle(el, cls, on)` (incrementally adds/removes class names based on a `WeakMap<Set>` and syncs `__SetClasses`, returning a boolean result), `$attr`, `$style`, `$add`, `$ins`, `$rm`
 - Event mechanism: `$on(el, evt, fn)` multiplexes `__AddEvent` based on token and callback sets (mapping `click` to `tap`); `eventDispatch(token, evt_data)` is forwarded from the global entry to trigger registered callbacks
 - Placeholder compatibility: `$esc()` returns a no-op unbind function for unconditional business-side calls
 

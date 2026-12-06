@@ -1,21 +1,26 @@
 .Md
+  text-autospace normal
   display flex
   flex-direction column
   align-items flex-start
   gap 12px
   padding-left 22px
-  font-size 14px
-  line-height 1.7
+  font-variation-settings 'wght' 360
+  font-size 15px
+  font-weight 360
+  line-height 1.75
   color #333
   word-wrap break-word
 
-  .MdH2, .MdH3, .MdH4
+  .MdH2, .MdH3, .MdH4, >h1, >h2, >h3, >h4, >h5
     display flex
     align-items center
     gap 6px
     color #111
-    font-weight 600
-    margin-top 8px
+    font-variation-settings 'wght' 250
+    font-weight 250
+    margin 8px 0 0
+    text-shadow 0 -0.5px 0.5px #0002
 
     &::before
       content ''
@@ -26,51 +31,114 @@
       mask-position center
       mask-repeat no-repeat
       mask-size contain
-      opacity 0.75
+      opacity 0.8
+      transition all 0.25s cubic-bezier(0.4, 0, 0.2, 1)
 
-  .MdH2
-    font-size 18px
+    &+p
+      margin-top 4px
+
+  >h1
+    font-size 28px
+    line-height 1.3
     margin-left -22px
+
+    &::before
+      width 16px
+      height 16px
+
+  .MdH2, >h2
+    font-size 24px
+    line-height 1.35
+    margin-left -22px
+
+    &::before
+      width 16px
+      height 16px
+
+  .MdH3, >h3
+    font-size 20px
+    line-height 1.4
+    margin-left -20px
 
     &::before
       width 14px
       height 14px
 
-  .MdH3
-    font-size 16px
-    margin-left -20px
+  .MdH4, >h4
+    font-size 18px
+    line-height 1.4
+    margin-left -18px
 
     &::before
       width 12px
       height 12px
 
-  .MdH4
-    font-size 14px
-    margin-left -18px
+  >h5
+    font-size 16px
+    margin-left -16px
 
     &::before
       width 10px
       height 10px
 
-  .MdP
+  .MdP, >p
+    margin 0
     color #333
 
-  .MdUl
+  .MdB, b, strong
+    color #111
+    font-variation-settings 'wght' 600
+    font-weight 600
+
+  .MdI
+    font-style italic
+
+  .MdDel
+    text-decoration line-through
+    opacity 0.7
+
+  .MdUl, .MdOl, ul, ol
     display flex
     flex-direction column
     gap 8px
-    margin-left 18px
-    width calc(100% - 18px)
+    list-style none
+    margin 0
+    padding 0
+    position relative
+    width 100%
+
+    ul, ol
+      margin-top 6px
+
+  .MdUl, ul
+    margin-left 20px
+    width calc(100% - 20px)
+
+  .MdOl, ol
+    counter-reset index
+    margin-left 0
+    width 100%
+
+  li>ol
+    margin-left 24px
+    width calc(100% - 24px)
+
+  ul>li, ol>li
+    display block
+    list-style none
+    position relative
+    color #333
 
   .MdLi
     position relative
     color #333
 
+  .MdUl>.MdLi, ul>li
     &::before
       content ''
       position absolute
-      left -18px
-      top 6px
+      left -19px
+      top 8px
       width 11px
       height 11px
       background currentColor
@@ -78,76 +146,329 @@
       mask-position center
       mask-repeat no-repeat
       mask-size contain
-      opacity 0.55
+      opacity 0.52
 
-  .MdInlineCode
-    padding 2px 6px
-    margin 0 3px
+  .MdOl>.MdLi, ol>li
+    &::before
+      align-items center
+      background #00000008
+      border 1px solid #00000014
+      border-radius 10px
+      box-sizing border-box
+      color #333
+      content counters(index, '.')
+      counter-increment index
+      display inline-flex
+      font-size 10px
+      font-weight 600
+      height 18px
+      justify-content center
+      line-height 1
+      margin-right 10px
+      min-width 18px
+      opacity 0.85
+      padding 0 5px
+      vertical-align 1px
+      white-space nowrap
+
+  >ul>li:has(>input[type='checkbox'])::before
+    display none
+
+  >ul>li>input[type='checkbox']
+    appearance none
+    background url('./svg/todo.svg') no-repeat center / contain
+    border 0
+    cursor default
+    flex-shrink 0
+    height 18px
+    left -24px
+    margin 0
+    outline none
+    position absolute
+    top 5px
+    width 18px
+
+    &:checked
+      background url('./svg/done.svg') no-repeat center / contain
+
+  .MdInlineCode, :not(pre)>code
+    padding 3px 6px
+    margin 0 4px
     border-radius 6px
     background linear-gradient(180deg, #f5f5f5 0, #fff 100%)
-    border 1px solid #d4d4d8
-    box-shadow inset 0 1px 2px #0000000c
+    border 1px solid #ccc
+    box-shadow inset 0 1px 2px #0000000f
     font-family ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
-    font-size 12.5px
+    font-size 13px
     color #222
+    vertical-align 0
 
     &:first-child
       margin-left 0
 
-  .MdLink
+  .MdLink, a
     position relative
     color inherit
-    font-weight 500
+    font-variation-settings 'wght' 400
+    font-weight 400
     text-decoration none
-    transition color 0.2s ease
+    transition all 0.2s ease
     z-index 1
 
     &::after
       content ''
       position absolute
       left 0
-      bottom -3px
+      bottom -4px
       width 100%
       height 1px
       background currentColor
       mask-image url('./svg/line.svg')
       mask-size 100% 100%
-      transition all 0.22s ease
+      transition all 0.25s ease
       z-index -1
 
     &:hover
       color #06f
+      font-variation-settings 'wght' 600
+      font-weight 600
 
       &::after
-        bottom -6px
-        height 10px
+        bottom -8px
+        height 12px
         background #ffe00099
         mask-image none
 
-  .MdQuote
+  .MdQuote, blockquote
     position relative
-    padding 4px 0 4px 28px
+    margin 4px 0
+    padding 4px 0 4px 32px
     color #444
+
+    p
+      margin 0
+      line-height 1.7
+
+      &:not(:last-child)
+        margin-bottom 8px
 
     &::before
       content ''
       position absolute
       left 0
       top 6px
-      width 18px
-      height 18px
+      width 20px
+      height 20px
       background url('./svg/quote.svg') no-repeat left center / contain
       opacity 0.5
 
-  .MdHr
+    &.q
+      backdrop-filter blur(16px) saturate(160%)
+      border-radius 14px
+      box-shadow inset 0 1px 0 #ffffffcc
+      padding 15px 20px 15px 26px
+      width 100%
+      box-sizing border-box
+
+      &::before
+        display none
+
+      .qt
+        position absolute
+        left -14.5px
+        top 14px
+        width 28px
+        height 28px
+        border-radius 50%
+        box-sizing border-box
+        display flex
+        align-items center
+        justify-content center
+        font-size 0
+        margin 0
+        padding 0
+        background linear-gradient(180deg, #fffffff8 0%, #f5f7faf5 100%)
+        backdrop-filter blur(8px)
+        border 1px solid transparent
+        box-shadow inset 0 1px 0 #fff
+
+        .qi
+          display block
+          flex-shrink 0
+          width 15px
+          height 15px
+          mask-position center
+          mask-repeat no-repeat
+          mask-size contain
+
+      &.note
+        background #3b82f60a
+        border 1px solid #3b82f62e
+
+        .qt
+          border-color #3b82f63d
+
+        .qi
+          background #3b82f6
+          mask-image url('./svg/note.svg')
+
+      &.tip
+        background #10b98108
+        border 1px solid #10b9812e
+
+        .qt
+          border-color #10b9813d
+
+        .qi
+          background #10b981
+          mask-image url('./svg/tip.svg')
+
+      &.important
+        background #f59e0b0a
+        border 1px solid #f59e0b33
+
+        .qt
+          border-color #f59e0b42
+
+        .qi
+          background #f59e0b
+          mask-image url('./svg/important.svg')
+
+      &.warning
+        background #ea580c0d
+        border 1px solid #ea580c33
+
+        .qt
+          border-color #ea580c42
+
+        .qi
+          background #ea580c
+          mask-image url('./svg/warning.svg')
+
+      &.caution
+        background #dc26260d
+        border 1px solid #dc262633
+
+        .qt
+          border-color #dc262642
+
+        .qi
+          background #dc2626
+          mask-image url('./svg/caution.svg')
+
+  .MdHr, hr
     width 100%
     height 1px
-    margin 8px 0
+    border none
+    margin 16px 0
     background url('./svg/hline.svg') repeat-x left center / 512px
     opacity 0.5
 
   .MdCodeSlot
     width 100%
+
+  .MdCodeWrap
+    display flex
+    align-items flex-start
+    width 100%
+    border-radius 12px
+    background linear-gradient(180deg, #fdfdfd 0, #f6f8fa 100%)
+    border 1px solid #0000000f
+    box-shadow 0 4px 20px -5px #00000005, inset 0 1px 2px #fffc
+    box-sizing border-box
+    margin 8px 0 0
+
+    >pre.MdCode
+      flex 1
+      min-width 0
+      margin 0
+      padding 16px 10px 16px 20px
+      border none
+      background transparent
+      border-radius 0
+      font-family ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
+      font-size 13px
+      line-height 1.55
+      color #1f2937
+      overflow-x auto
+      box-sizing border-box
+
+  >pre.MdCode
+    width 100%
+    margin 8px 0 0
+    padding 16px 20px
+    border-radius 12px
+    background linear-gradient(180deg, #fdfdfd 0, #f6f8fa 100%)
+    border 1px solid #0000000f
+    box-shadow 0 4px 20px -5px #00000005, inset 0 1px 2px #fffc
+    font-family ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
+    font-size 13px
+    line-height 1.55
+    color #1f2937
+    overflow-x auto
+    box-sizing border-box
+
+  .MdTbl, >table
+    width 100%
+    backdrop-filter blur(10px)
+    background #fffd
+    border 1px solid #0000000f
+    border-collapse separate
+    border-spacing 0
+    border-radius 12px
+    box-shadow 0 4px 30px #00000008
+    overflow hidden
+    font-size 14px
+
+  .MdTr
+    display flex
+    width 100%
+    border-bottom 1px solid #eee
+
+  .MdTrHead
+    font-weight 600
+    background #00000005
+
+  .MdTh, .MdTd, th, td
+    flex 1
+    padding 14px 18px
+    border-bottom 1px solid #eee
+    border-right 1px solid #eee
+    text-align left
+    transition background-color 0.2s ease
+
+    &:last-child
+      border-right none
+
+    @media (max-width 600px)
+      padding 10px 12px
+      font-size 12.5px
+
+  >table
+    th
+      background-color #00000005
+      color #333
+      font-weight 600
+
+    tbody tr:last-child td
+      border-bottom none
+
+    tbody tr:hover td
+      background-color #00000005
+
+  .left
+    text-align left
+
+  .center
+    text-align center
+
+  .right
+    text-align right
+
+  .MdMathBlock
+    width 100%
+    overflow-x auto
+    padding 8px 0
 
   &>:first-child
     margin-top 0

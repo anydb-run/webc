@@ -1,11 +1,11 @@
-# 輕量原生下拉選取器
+# 液態玻璃下拉選擇器
 
-使用透明原生 `select` 疊加中性玻璃質感標籤的輕量下拉控制項，兼顧桌面與行動端原生彈出體驗。
+純函數自訂的霧面玻璃懸浮下拉選擇控件，支援執行時動態更新選項文案、鍵盤方向鍵切換與外部點擊關閉。
 
 ## 使用範例
 
 ```js
-const [setVal, getVal, unmount] = Select(
+const { setVal, getVal, setOpts, unmount } = Select(
   host,
   ['bun', 'npx', 'deno'],
   'bun',
@@ -19,4 +19,4 @@ const [setVal, getVal, unmount] = Select(
 - `opt_li`：選項清單，支援字串陣列或 `[value, label]` 二維陣列
 - `val`：預設選中值
 - `onChange(val)`：選項變化回調
-- 傳回 `[setVal, getVal, unmount]`：設值、取值與卸載清理函式
+- 回傳 `{ setVal, getVal, setOpts, unmount }`：設定值、取值、動態更新選項與卸載清理函數

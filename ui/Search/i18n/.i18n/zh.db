@@ -208,21 +208,44 @@ uUES30ptMMLDNq-6boxfgA # Parametre og eksport
 eot8aiGuuVYc97lck9Po8Q Standardeksport `Search(dom, listGet, pop_dom, onPick)`: monterer søgesymbolet og de globale genvejstaster og returnerer `unmount()`
 esftDF8rn-AkZQXLCN9r9Q Navngivet eksport `searchOpen(pop_dom, listGet, onPick, onClose)`: åbner søgepanelet direkte og returnerer en lukkefunktion
 duGu8piSuuqI3-rwbayrrA `listGet`: understøtter enten en array eller en synkron/asynkron funktion, der returnerer en liste i formatet `[name, brief, href?]`
-@README.md/de/4X7_Csi_2oKeANq3I8GQkg
+$9k6VMln9xRznsV8ipihClA
+3sPXhcM4NsS6TtrHbUXu5Q # 全局命令面板搜索组件
+7qdKNo9AJmf-Mp__0R580A 圆形毛玻璃搜索按钮配合弹出式筛选面板，支持 `/` 与 `Cmd+K` 快捷键、语言切换时自动无刷新更新搜索数据源、键盘上下选择及移动端软键盘自适应布局。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+W8dsQlFZ8xeUkNLpbFvEog // 方式一：传入 (lang) => 列表加载器，切换语言时自动无刷新更新数据
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
+RCBRZbk3bFgK23glJkuDqw nav_right,
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
+zBrT0fQEIu2RpMaG24wO-A modal_host,
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // 方式二：配合 $i18n 主动推送最新列表（面板开启期间即时生效）
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+bNDpx-VfMu-Nsj1-b2cEog 默认导出 `Search(dom, source, pop_dom, onPick)`：挂载搜索按钮及全局快捷键，返回 `[setList, unmount]`
+K7ocOQgTUuZIjtEuoJLgXQ 命名导出 `searchOpen(pop_dom, source, onPick, onClose)`：直接弹出搜索面板并返回关闭函数
+qeEQ_26-8iQ9UbE6YPmLEg `source`：支持 `[name, brief, href?]` 列表数组或 `(lang) => list | Promise<list>` 动态加载函数
+@README.md/de/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # Globale Suchkomponente für das Befehlsfeld
-U7tGiCwCKg8u9m2R0QxNxQ Runder, durchscheinender Suchbutton mit aufklappbarem Filterpanel; unterstützt die Tastenkombinationen `/` und `Cmd+K`, die Auswahl per Pfeiltasten sowie eine adaptive Layoutanpassung für die Soft-Tastatur auf Mobilgeräten.
+7qdKNo9AJmf-Mp__0R580A Runder Suchbutton mit Milchglas-Effekt in Kombination mit einem aufklappbaren Filterpanel, der Tastenkombinationen wie `/` und `Cmd+K` unterstützt, die Datenquelle für Suchanfragen bei einem Sprachwechsel automatisch ohne Neuladen aktualisiert sowie die Auswahl per Pfeiltasten nach oben/unten und ein an die mobile Soft-Tastatur angepasstes Layout bereitstellt.
 TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // Methode 1: Übergabe von (lang) => Listen-Loader, bei Sprachwechsel werden die Daten automatisch ohne Neuladen aktualisiert
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', 'Komponente per Klick kopieren', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // Methode 2: Aktives Pushen der aktuellen Liste über $i18n (gilt sofort, solange das Panel geöffnet ist)
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
-eot8aiGuuVYc97lck9Po8Q Standardexport `Search(dom, listGet, pop_dom, onPick)`: Mountet den Suchbutton sowie die globale Tastenkombination und gibt `unmount()` zurück
-esftDF8rn-AkZQXLCN9r9Q Benannter Export `searchOpen(pop_dom, listGet, onPick, onClose)`: Öffnet das Suchpanel direkt und gibt die Funktion zum Schließen zurück
-duGu8piSuuqI3-rwbayrrA `listGet`: Unterstützt entweder ein Array oder eine synchrone/asynchrone Funktion, die eine Liste im Format `[name, brief, href?]` zurückgibt
+bNDpx-VfMu-Nsj1-b2cEog Standardexport `Search(dom, source, pop_dom, onPick)`: Montiert die Suchtaste und globale Tastenkürzel, gibt `[setList, unmount]` zurück
+K7ocOQgTUuZIjtEuoJLgXQ Benannter Export `searchOpen(pop_dom, source, onPick, onClose)`: Blendet die Suchmaske direkt ein und gibt eine Schließfunktion zurück
+qeEQ_26-8iQ9UbE6YPmLEg `source`: Unterstützt ein `[name, brief, href?]`-Listenarray oder eine dynamische Lade-Funktion `(lang) => list | Promise<list>`
 @README.md/el/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # Συστατικό αναζήτησης για τον καθολικό πίνακα εντολών
 U7tGiCwCKg8u9m2R0QxNxQ Κυκλικό κουμπί αναζήτησης με εφέ θολού γυαλιού, σε συνδυασμό με αναδυόμενο πάνελ φιλτραρίσματος· υποστηρίζει τις συντομεύσεις `/` και `Cmd+K`, την επιλογή με τα πλήκτρα επάνω-κάτω και προσαρμοστική διάταξη για το εικονικό πληκτρολόγιο κινητών συσκευών.
@@ -238,21 +261,25 @@ uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
 eot8aiGuuVYc97lck9Po8Q Η προεπιλεγμένη εξαγωγή `Search(dom, listGet, pop_dom, onPick)`: εγκαθιστά το κουμπί αναζήτησης και τις καθολικές συντομεύσεις πληκτρολογίου, επιστρέφει την `unmount()`
 esftDF8rn-AkZQXLCN9r9Q Η επωνυμοποιημένη εξαγωγή `searchOpen(pop_dom, listGet, onPick, onClose)`: ανοίγει απευθείας το πάνελ αναζήτησης και επιστρέφει τη συνάρτηση κλεισίματος
 duGu8piSuuqI3-rwbayrrA `listGet`: υποστηρίζει είτε πίνακα είτε συγχρονική/ασύγχρονη συνάρτηση που επιστρέφει λίστα μορφής `[name, brief, href?]`
-@README.md/en/4X7_Csi_2oKeANq3I8GQkg
+@README.md/en/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # Global Command Palette Search Component
-U7tGiCwCKg8u9m2R0QxNxQ A circular frosted glass search button paired with a pop-up filter panel, supporting the `/` and `Cmd+K` shortcuts, keyboard up/down navigation, and adaptive layout for mobile soft keyboards.
+7qdKNo9AJmf-Mp__0R580A A circular frosted glass search button paired with a pop-up filter panel, supporting the `/` and `Cmd+K` shortcuts, automatic non-refresh updates to the search data source when switching languages, keyboard up/down selection, and adaptive layout for mobile soft keyboards.
 TavC9qa-0VxLnyqVAHBTug # Usage Example
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // Option 1: Pass in a `(lang) => list loader` to automatically update data without refreshing when switching languages
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', 'One-click copy component', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // Option 2: Use `$i18n` to actively push the latest list (takes effect immediately while the panel is open)
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # Parameters and Exports
-eot8aiGuuVYc97lck9Po8Q Default export `Search(dom, listGet, pop_dom, onPick)`: mounts the search button and global shortcuts, returns `unmount()`
-esftDF8rn-AkZQXLCN9r9Q Named export `searchOpen(pop_dom, listGet, onPick, onClose)`: directly opens the search panel and returns a close function
-duGu8piSuuqI3-rwbayrrA `listGet`: supports an array or a sync/async function that returns a list of `[name, brief, href?]`
+bNDpx-VfMu-Nsj1-b2cEog Default export `Search(dom, source, pop_dom, onPick)`: Mounts the search button and global shortcuts, returning `[setList, unmount]`
+K7ocOQgTUuZIjtEuoJLgXQ Named export `searchOpen(pop_dom, source, onPick, onClose)`: Directly pops up the search panel and returns a close function
+qeEQ_26-8iQ9UbE6YPmLEg `source`: Accepts either an array of `[name, brief, href?]` list items or a dynamic loading function `(lang) => list | Promise<list>`
 @README.md/eo/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # Ĝenerala komandpanela serĉkomponento
 U7tGiCwCKg8u9m2R0QxNxQ Ronda serĉbutono kun malklara vitra efiko, akompanata de elŝpruca filtrpanelo; ĝi subtenas la klavkombinojn `/` kaj `Cmd+K`, supran-malsupran elekton per klavaro, kaj adaptiĝan aranĝon por la virtua klavaro de porteblaj aparatoj.
@@ -268,21 +295,25 @@ uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
 eot8aiGuuVYc97lck9Po8Q La defaŭlta eksporto `Search(dom, listGet, pop_dom, onPick)`: ĝi alkroĉas la serĉbutonon kaj la ĝeneralajn klavkombinojn kaj redonas `unmount()`
 esftDF8rn-AkZQXLCN9r9Q La nomita eksporto `searchOpen(pop_dom, listGet, onPick, onClose)`: ĝi rekte elŝprucigas la serĉpanelon kaj redonas funkcion por fermi ĝin
 duGu8piSuuqI3-rwbayrrA `listGet`: subtenas arojn aŭ sinkronajn/asinkronajn funkciojn, kiuj redonas liston de formo `[name, brief, href?]`
-@README.md/es/4X7_Csi_2oKeANq3I8GQkg
+@README.md/es/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # Componente de búsqueda global para el panel de comandos
-U7tGiCwCKg8u9m2R0QxNxQ Botón de búsqueda circular con efecto de vidrio esmerilado, combinado con un panel de filtros emergente. Admite los atajos `/` y `Cmd+K`, la selección con las teclas de flecha arriba/abajo y un diseño adaptable al teclado virtual en dispositivos móviles.
+7qdKNo9AJmf-Mp__0R580A Botón de búsqueda circular con efecto de cristal esmerilado junto a un panel de filtros emergente; soporta los atajos `/` y `Cmd+K`, actualización automática de la fuente de datos de búsqueda sin recargar al cambiar de idioma, selección con las flechas arriba/abajo del teclado y diseño adaptable al teclado virtual en móviles.
 TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // Opción 1: pasar un cargador de listas `(lang) => lista` que actualice automáticamente los datos sin recargar al cambiar de idioma
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', 'Copiar componente con un clic', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // Opción 2: en conjunto con $i18n, empujar activamente la lista más reciente (se aplica de inmediato mientras el panel esté abierto)
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
-eot8aiGuuVYc97lck9Po8Q Exportación por defecto `Search(dom, listGet, pop_dom, onPick)`: monta el botón de búsqueda y el atajo global, y devuelve `unmount()`
-esftDF8rn-AkZQXLCN9r9Q Exportación con nombre `searchOpen(pop_dom, listGet, onPick, onClose)`: muestra directamente el panel de búsqueda y devuelve la función de cierre
-duGu8piSuuqI3-rwbayrrA `listGet`: admite un array o una función síncrona/asíncrona que devuelva una lista en formato `[name, brief, href?]`
+bNDpx-VfMu-Nsj1-b2cEog Exporta por defecto `Search(dom, source, pop_dom, onPick)`: monta el botón de búsqueda y los atajos de teclado globales, y devuelve `[setList, unmount]`.
+K7ocOQgTUuZIjtEuoJLgXQ Exporta con nombre `searchOpen(pop_dom, source, onPick, onClose)`: abre directamente el panel de búsqueda emergente y devuelve la función de cierre.
+qeEQ_26-8iQ9UbE6YPmLEg `source`: admite un array de listas `[name, brief, href?]` o una función de carga dinámica `(lang) => list | Promise<list>`.
 @README.md/et/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # Globaalse käsukpaneeli otsingukomponent
 U7tGiCwCKg8u9m2R0QxNxQ Ümmargune hägustatud klaasist otsingunupp koos hüpikaknaga filtripaneeliga, toetab kiirklahve `/` ja `Cmd+K`, klaviatuuriga üles-alla valimist ning mobiilseadme pehme klaviatuuri kohanduvat paigutust.
@@ -343,21 +374,25 @@ uUES30ptMMLDNq-6boxfgA # Parametrit ja vienti
 eot8aiGuuVYc97lck9Po8Q Oletusvientinä on `Search(dom, listGet, pop_dom, onPick)`: liittää hakupainikkeen ja globaalin pikanäppaimen sekä palauttaa funktion `unmount()`.
 esftDF8rn-AkZQXLCN9r9Q Nimetty vienti `searchOpen(pop_dom, listGet, onPick, onClose)`: näyttää suodatuspaneelin suoraan ja palauttaa sulkemistoiminnon.
 duGu8piSuuqI3-rwbayrrA `listGet`: tukee taulukkoa tai synkronista/epäsynkronista funktiota, joka palauttaa luettelon muodossa `[name, brief, href?]`.
-@README.md/fr/4X7_Csi_2oKeANq3I8GQkg
+@README.md/fr/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # Composant de recherche du panneau de commandes global
-U7tGiCwCKg8u9m2R0QxNxQ Bouton de recherche circulaire en verre dépoli associé à un panneau de filtrage contextuel, compatible avec les raccourcis clavier `/` et `Cmd+K`, la navigation par flèches haut/bas du clavier, ainsi qu'une mise en page adaptative pour le clavier logiciel sur mobile.
+7qdKNo9AJmf-Mp__0R580A Bouton de recherche circulaire en verre dépoli associé à un panneau de filtrage contextuel, avec prise en charge des raccourcis clavier `/` et `Cmd+K`, mise à jour sans rechargement de la source de données de recherche lors du changement de langue, navigation clavier (haut/bas) et mise en page adaptative du clavier virtuel sur mobile.
 TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // Méthode 1 : passer un chargeur de liste (lang) => liste, mise à jour sans rechargement des données lors du changement de langue
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', 'Composant de copie en un clic', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // Méthode 2 : pousser activement la dernière liste via $i18n (prise d'effet immédiate tant que le panneau est ouvert)
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # Paramètres et exportations
-eot8aiGuuVYc97lck9Po8Q Exportation par défaut de `Search(dom, listGet, pop_dom, onPick)` : monte le bouton de recherche et les raccourcis globaux, et renvoie `unmount()`
-esftDF8rn-AkZQXLCN9r9Q Exportation nommée `searchOpen(pop_dom, listGet, onPick, onClose)` : affiche directement le panneau de recherche et renvoie la fonction de fermeture
-duGu8piSuuqI3-rwbayrrA `listGet` : accepte un tableau ou une fonction synchrone/asynchrone renvoyant une liste au format `[name, brief, href?]`
+bNDpx-VfMu-Nsj1-b2cEog Export par défaut `Search(dom, source, pop_dom, onPick)` : monte le bouton de recherche et les raccourcis clavier globaux, retourne `[setList, unmount]`
+K7ocOQgTUuZIjtEuoJLgXQ Export nommé `searchOpen(pop_dom, source, onPick, onClose)` : ouvre directement le panneau de recherche et retourne la fonction de fermeture
+qeEQ_26-8iQ9UbE6YPmLEg `source` : prend en charge un tableau de listes `[name, brief, href?]` ou une fonction de chargement dynamique `(lang) => list | Promise<list>`
 @README.md/ga/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # Comhpháirt chuardaigh do phainéal ordaithe uileghabhach
 U7tGiCwCKg8u9m2R0QxNxQ Cnaipe cuardaigh cruinn gloine doiléir le painéal scagtha pop-up, ag tacú le gearrghnéithe `/` agus `Cmd+K`, roghnú suas-síos le méarchlár, agus leagan amach oibritheach do mhéarchlár bog ar ghlaes soghluaiste.
@@ -538,21 +573,25 @@ uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
 eot8aiGuuVYc97lck9Po8Q Esportazione predefinita `Search(dom, listGet, pop_dom, onPick)`: monta il pulsante di ricerca e le scorciatoie globali, restituendo `unmount()`
 esftDF8rn-AkZQXLCN9r9Q Esportazione nominata `searchOpen(pop_dom, listGet, onPick, onClose)`: apre direttamente il pannello di ricerca e restituisce la funzione di chiusura
 duGu8piSuuqI3-rwbayrrA `listGet`: accetta un array o una funzione sincrona/asincrona che restituisce una lista di `[name, brief, href?]`
-@README.md/ja/4X7_Csi_2oKeANq3I8GQkg
+@README.md/ja/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # 全体コマンドパレット検索コンポーネント
-U7tGiCwCKg8u9m2R0QxNxQ 円形のすりガラス調検索ボタンとポップアップ形式のフィルターパネルを組み合わせたもの。`/` と `Cmd+K` ショートカット、キーボード上下キーでの選択、モバイル端末のソフトウェアキーボードへの適応レイアウトに対応。
+7qdKNo9AJmf-Mp__0R580A 円形のすりガラス風検索ボタンとポップアップ式のフィルターパネルを組み合わせたUI。`/`と`Cmd+K`のショートカットキーに対応し、言語切り替え時に検索データソースをリフレッシュせずに自動更新、キーボードの上下キーによる選択、モバイル端末のソフトウェアキーボードへの適応レイアウトもサポートします。
 TavC9qa-0VxLnyqVAHBTug # 使用例
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // 方法1：(lang) => リストローダーを渡すことで、言語切り替え時にデータのリフレッシュなしで自動更新
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', 'ワンクリックでコピーするコンポーネント', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // 方法2：`$i18n`と連携して最新のリストをプッシュ（パネルが開いている間は即座に反映）
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
-eot8aiGuuVYc97lck9Po8Q デフォルトエクスポート `Search(dom, listGet, pop_dom, onPick)`：検索ボタンとグローバルショートカットをマウントし、`unmount()` を返す
-esftDF8rn-AkZQXLCN9r9Q 名前付きエクスポート `searchOpen(pop_dom, listGet, onPick, onClose)`：検索パネルを直接ポップアップ表示し、クローズ関数を返す
-duGu8piSuuqI3-rwbayrrA `listGet`：配列、または `[name, brief, href?]` リストを返す同期/非同期関数に対応
+bNDpx-VfMu-Nsj1-b2cEog デフォルトで`Search(dom, source, pop_dom, onPick)`をエクスポート。検索ボタンとグローバルショートカットキーをマウントし、`[setList, unmount]`を返します。
+K7ocOQgTUuZIjtEuoJLgXQ 名前で`searchOpen(pop_dom, source, onPick, onClose)`をエクスポート。検索パネルを直接ポップアップ表示し、閉じるための関数を返します。
+qeEQ_26-8iQ9UbE6YPmLEg `source`：`[name, brief, href?]`形式のリスト配列、または`(lang) => list | Promise<list>`形式の動的読み込み関数に対応。
 @README.md/ka/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # მთლიანი ბრძანებების პანელის საძიებო კომპონენტი
 U7tGiCwCKg8u9m2R0QxNxQ მრგვალი მატისებული მინის საძიებო ღილაკი, რომელიც გამოჩენად საფილტრე პანელთან ერთად მუშაობს; მხარს უჭერს `/` და `Cmd+K` სწრაფ კომბინაციებს, კლავიატურით ზემოთ-ქვემოთ გადასვლას და მობილურ მოწყობილობებზე მრბილი კლავიატურის ადაპტიურ განლაგებას.
@@ -613,21 +652,25 @@ uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್
 eot8aiGuuVYc97lck9Po8Q ಡೀಫಾಲ್ಟ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `Search(dom, listGet, pop_dom, onPick)`：ಹುಡುಕಾಟ ಬಟನ್ ಮತ್ತು ಸಮಗ್ರ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಮೌಂಟ್ ಮಾಡುತ್ತದೆ, `unmount()` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
 esftDF8rn-AkZQXLCN9r9Q ನಾಮಿತ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `searchOpen(pop_dom, listGet, onPick, onClose)`：ಹುಡುಕಾಟ ಪ್ಯಾನೆಲ್ ಅನ್ನು ನೇರವಾಗಿ ಪಾಪ್-ಅಪ್ ಮಾಡಿ ಮುಚ್ಚುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
 duGu8piSuuqI3-rwbayrrA `listGet`：ಅರೇ ಅಥವಾ `[name, brief, href?]` ಪಟ್ಟಿಯನ್ನು ಹಿಂತಿರುಗಿಸುವ ಸಿಂಕ್ರೋನಸ್/ಅಸಿಂಕ್ರೋನಸ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ
-@README.md/ko/4X7_Csi_2oKeANq3I8GQkg
+@README.md/ko/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # 전역 명령 패널 검색 컴포넌트
-U7tGiCwCKg8u9m2R0QxNxQ 반투명 글래스 효과 원형 검색 버튼과 팝업 필터 패널을 함께 제공하며, `/` 및 `Cmd+K` 단축키, 키보드 상하 선택, 모바일 소프트 키보드 자동 레이아웃 조정을 지원합니다.
+7qdKNo9AJmf-Mp__0R580A 원형 마제랑 검색 버튼과 팝업 필터 패널을 결합하여 `/` 및 `Cmd+K` 단축키, 언어 전환 시 새로고침 없이 검색 데이터 소스를 자동으로 업데이트, 키보드 상하 선택 및 모바일 소프트 키보드 적응형 레이아웃을 지원합니다.
 TavC9qa-0VxLnyqVAHBTug # 사용 예시
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // 방법 1: (lang) => 목록 로더를 전달하면, 언어 전환 시 새로고침 없이 데이터를 자동으로 업데이트합니다.
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', '원클릭 복사 컴포넌트', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // 방법 2: $i18n과 연동하여 최신 목록을 수동으로 푸시합니다(패널이 열려 있는 동안 즉시 적용됨).
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # 파라미터 및 내보내기
-eot8aiGuuVYc97lck9Po8Q 기본 내보내기 `Search(dom, listGet, pop_dom, onPick)`：검색 버튼 및 전역 단축키를 마운트하고 `unmount()`를 반환
-esftDF8rn-AkZQXLCN9r9Q 명명 내보내기 `searchOpen(pop_dom, listGet, onPick, onClose)`：검색 패널을 즉시 팝업하고 닫기 함수를 반환
-duGu8piSuuqI3-rwbayrrA `listGet`：배열 또는 `[name, brief, href?]` 목록을 반환하는 동기/비동기 함수를 지원
+bNDpx-VfMu-Nsj1-b2cEog 기본적으로 `Search(dom, source, pop_dom, onPick)`를 내보냅니다: 검색 버튼 및 전역 단축키를 마운트하고 `[setList, unmount]`를 반환합니다.
+K7ocOQgTUuZIjtEuoJLgXQ 명명 내보내기 `searchOpen(pop_dom, source, onPick, onClose)`: 검색 패널을 즉시 팝업으로 열고 닫기 함수를 반환합니다.
+qeEQ_26-8iQ9UbE6YPmLEg `source`: `[name, brief, href?]` 목록 배열 또는 `(lang) => list | Promise<list>` 동적 로딩 함수를 지원합니다.
 @README.md/ku/4X7_Csi_2oKeANq3I8GQkg
 3sPXhcM4NsS6TtrHbUXu5Q # Pêkhateya lêgerînê ya panela fermanan a giştî
 U7tGiCwCKg8u9m2R0QxNxQ Bişkojka lêgerînê ya dorhêlî ya ji camê şil e, bi paneleke hilbijartinê ya vedibe re tê bikaranîn; piştgirî dide kurtkeyên `/` û `Cmd+K`, hilbijartina bi jor û jêr a klavyeyê, û veavakirina adaptîf a klavyeya nermalavî ya li ser mobîlan.
@@ -1228,21 +1271,25 @@ uUES30ptMMLDNq-6boxfgA # Tham số và xuất
 eot8aiGuuVYc97lck9Po8Q Xuất mặc định `Search(dom, listGet, pop_dom, onPick)`: gắn nút tìm kiếm và phím tắt toàn cục, trả về `unmount()`
 esftDF8rn-AkZQXLCN9r9Q Xuất có tên `searchOpen(pop_dom, listGet, onPick, onClose)`: bật trực tiếp bảng tìm kiếm và trả về hàm đóng
 duGu8piSuuqI3-rwbayrrA `listGet`: hỗ trợ mảng hoặc hàm đồng bộ/dị bộ trả về danh sách `[name, brief, href?]`
-@README.md/zh-TW/4X7_Csi_2oKeANq3I8GQkg
+@README.md/zh-TW/9k6VMln9xRznsV8ipihClA
 3sPXhcM4NsS6TtrHbUXu5Q # 全域命令面板搜尋元件
-U7tGiCwCKg8u9m2R0QxNxQ 圓形毛玻璃搜尋按鈕搭配彈出式篩選面板，支援 `/` 與 `Cmd+K` 快速鍵、鍵盤上下選取及行動裝置軟鍵盤自適應佈局。
+7qdKNo9AJmf-Mp__0R580A 圓形毛玻璃搜索按鈕搭配彈出式篩選面板，支援 `/` 與 `Cmd+K` 快捷鍵、語言切換時自動無刷新更新搜索資料源、鍵盤上下選擇及行動裝置軟鍵盤自適應佈局。
 TavC9qa-0VxLnyqVAHBTug # 使用範例
 ZRHfgaJFERb4JTH5vTB1Zg ```js
-xPc0-307VfLN3aXD5_FN7A const unmount = Search(
+W8dsQlFZ8xeUkNLpbFvEog // 方式一：傳入 (lang) => 列表載入器，切換語言時自動無刷新更新資料
+jpSecxNwsG6H-bFnIpmLjw const [setList, unmount] = Search(
 RCBRZbk3bFgK23glJkuDqw nav_right,
-0y_O3d7i8Q86JrqY33SUgg () => [['Copy', '一鍵複製元件', '/Copy']],
+YNQS0HcEsQOq1WZqIuzyqg (lang) => fetchCatalog(lang),
 zBrT0fQEIu2RpMaG24wO-A modal_host,
-22M0QrxBDbtn4dTNkVWZUQ ([name, , href]) => console.log(name, href)
+zbkfYjsHb0GJ39Zyj4Hrgg ([name, , href]) => go(href || '/' + name)
+snQxf_KRr_fkMJNiZlpDjQ // 方式二：搭配 $i18n 主動推送最新列表（面板開啟期間即時生效）
+t9s0tEC6NXgTAwYJcJRiIg const un_i18n = $i18n((copy_title, copy_brief) => {
+vq1rdkiTNpuXpg6ymjsfow setList([[copy_title, copy_brief, '/Copy']])
 j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # 參數與匯出
-eot8aiGuuVYc97lck9Po8Q 預設匯出 `Search(dom, listGet, pop_dom, onPick)`：掛載搜尋按鈕及全域快速鍵，回傳 `unmount()`
-esftDF8rn-AkZQXLCN9r9Q 命名匯出 `searchOpen(pop_dom, listGet, onPick, onClose)`：直接彈出搜尋面板並回傳關閉函式
-duGu8piSuuqI3-rwbayrrA `listGet`：支援陣列或回傳 `[name, brief, href?]` 清單的同步/異步函式
+bNDpx-VfMu-Nsj1-b2cEog 預設匯出 `Search(dom, source, pop_dom, onPick)`：掛載搜索按鈕及全域快捷鍵，回傳 `[setList, unmount]`
+K7ocOQgTUuZIjtEuoJLgXQ 命名匯出 `searchOpen(pop_dom, source, onPick, onClose)`：直接彈出搜索面板並回傳關閉函數
+qeEQ_26-8iQ9UbE6YPmLEg `source`：支援 `[name, brief, href?]` 列表陣列或 `(lang) => list | Promise<list>` 動態載入函數
 $p4bZ9QvNappeQ3lzluaimw
 bPcPc9LrtJsKooPo0EC0WA 搜索
 n5aiO2nNriXEndNmyoQegg 搜索组件...

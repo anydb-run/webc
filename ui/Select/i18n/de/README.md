@@ -1,11 +1,11 @@
-# Leichter nativer Dropdown-Selektor
+# Flüssigglas-Dropdown-Auswahlfeld
 
-Ein leichtes Dropdown-Steuerelement, das einen transparenten nativen `select`-Befehl mit einem neutralen, glasartigen Label überlagert und sowohl auf dem Desktop als auch auf Mobilgeräten das native Pop-up-Erlebnis beibehält.
+Ein rein funktionales, schwebendes Dropdown-Auswahlfeld mit Milchglas-Effekt, das dynamische Aktualisierungen der Optionstexte zur Laufzeit sowie die Umschaltung per Pfeiltasten und das Schließen durch externe Klicks unterstützt.
 
 ## Anwendungsbeispiel
 
 ```js
-const [setVal, getVal, unmount] = Select(
+const { setVal, getVal, setOpts, unmount } = Select(
   host,
   ['bun', 'npx', 'deno'],
   'bun',
@@ -19,4 +19,4 @@ const [setVal, getVal, unmount] = Select(
 - `opt_li`: Die Optionsliste, unterstützt ein String-Array oder ein zweidimensionales Array aus `[value, label]`
 - `val`: Der standardmäßig ausgewählte Wert
 - `onChange(val)`: Der Callback bei einer Änderung der Option
-- Gibt `[setVal, getVal, unmount]` zurück: Funktionen zum Setzen, Abrufen und zum Unmount-Bereinigen
+- Gibt `{ setVal, getVal, setOpts, unmount }` zurück: Funktionen zum Setzen und Abrufen von Werten, zum dynamischen Aktualisieren der Optionen sowie zum Deinstallieren und Bereinigen.
