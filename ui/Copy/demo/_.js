@@ -7,7 +7,7 @@ export default (dom) => {
   const wrap = $div('CopyDemo'),
     sample = $span('Sample'),
     slot = $div('CopySlot'),
-    text = 'https://webc.site'
+    text = 'bun i -g @webc.site/cli'
 
   $txt(sample, text)
   $add(wrap, sample, slot)

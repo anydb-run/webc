@@ -4,6 +4,8 @@ import { $add, $div, $rm, $toggle } from '@webc.site/web'
 const C_ROOT = 'Pop',
   C_TRIG = 'PopTrig',
   C_TIP = 'PopTip',
+  C_BODY = 'PopBody',
+  C_ARROW = 'PopArrow',
   POS_MAP = {
     bottom: 'Bottom',
     left: 'Left',
@@ -17,13 +19,16 @@ export default (dom, triggerRender, popRender, pos = 'top', cls = '') => {
     root = $div(base_cls),
     trig = $div(C_TRIG),
     tip = $div(C_TIP),
+    body = $div(C_BODY),
+    arrow = $div(C_ARROW),
     un_li = []
 
+  $add(tip, body, arrow)
   $add(root, trig, tip)
   $add(dom, root)
 
   const un_trig = triggerRender?.(trig),
-    un_tip = popRender?.(tip)
+    un_tip = popRender?.(body)
   if (typeof un_trig === 'function') un_li.push(un_trig)
   if (typeof un_tip === 'function') un_li.push(un_tip)
 

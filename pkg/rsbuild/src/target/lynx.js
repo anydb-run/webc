@@ -3,10 +3,34 @@ import { pluginLynx } from '@lynx-js/rsbuild-plugin'
 import lynxCss from './lynxCss.js'
 
 const INCLUDE_LI = [
-  /@lynx-js[\\/]lynx-runtime/,
-  /@webc\.site[\\/]/,
-  /@i18n\.site[\\/]/
-]
+    /@lynx-js[\\/]lynx-runtime/,
+    /@webc\.site[\\/]/,
+    /@i18n\.site[\\/]/
+  ],
+  TEMPLATE_CSS_OPTS = {
+    enableCSSInheritance: true,
+    enableCSSInvalidation: true,
+    enableRemoveCSSScope: true,
+    removeDescendantSelectorScope: true
+  },
+  // Enable CSS inheritance, invalidation, and unscoped descendant matching in Lynx templates
+  lynxTemplateTune = () => ({
+    name: 'webc:lynx-template-tune',
+    setup: (api) => {
+      api.modifyBundlerChain({
+        order: 'post',
+        handler: (chain) => {
+          Object.keys(chain.plugins.entries()).forEach((name) => {
+            if (name.includes(':template:')) {
+              chain
+                .plugin(name)
+                .tap(([opts = {}]) => [{ ...opts, ...TEMPLATE_CSS_OPTS }])
+            }
+          })
+        }
+      })
+    }
+  })
 
 // Build Rsbuild plugin and environment config for Lynx target
 export default ({
@@ -42,7 +66,7 @@ export default ({
     }
 
   return {
-    plugins: [pluginLynx()],
+    plugins: [pluginLynx(), lynxTemplateTune()],
     environment: {
       source: { entry, define, include: INCLUDE_LI },
       resolve: { alias: lynx_alias },

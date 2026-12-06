@@ -206,7 +206,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       await waitTick()
       const pop = doc.body.children[0].children[0],
         btn = pop.children[0].children[0],
-        tip = pop.children[1]
+        tip = pop.children[1].children[0]
       expect(tip.textContent).toBe('复制')
       expect(btn.attrs.get('aria-label')).toBe('复制')
       expect(

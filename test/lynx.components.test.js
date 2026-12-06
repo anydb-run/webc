@@ -611,17 +611,25 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
 
       expect(json.errors || []).toEqual([])
       expect(warn_li).toEqual([])
+      const bundle_text = await Bun.file(
+        join(abs_out, 'lynx', 'main.lynx.bundle')
+      ).text()
+      expect(bundle_text.includes('data:image/png;base64,')).toBe(true)
+      expect(bundle_text.includes('data:image/svg+xml;base64,')).toBe(false)
     } finally {
       rmSync(tmp_entry, { recursive: true, force: true })
       rmSync(abs_out, { recursive: true, force: true })
     }
   })
 
-  test('lynxCss expands inset, strips Web-only CSS, and rsbuildConf validates targets', async () => {
-    const plug = lynxCss(),
+  test('lynxCss expands inset, strips Web-only CSS, converts SVGs, and rsbuildConf validates targets', async () => {
+    const plug = lynxCss(
+        (svg_path) => 'data:image/png;base64,MOCK:' + svg_path
+      ),
       removed_decl_li = [],
       removed_rule_li = [],
       inset_out_li = [],
+      bg_out_li = [],
       makeInset = (value) => {
         const list = []
         inset_out_li.push(list)
@@ -631,6 +639,17 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
           cloneBefore: (item) => list.push([item.prop, item.value]),
           remove: () => list.push('removed')
         }
+      },
+      bg_decl = {
+        prop: 'background',
+        value: "url('./svg/copy.svg') center / 16px no-repeat",
+        cloneBefore: (item) => bg_out_li.push([item.prop, item.value]),
+        remove: () => bg_out_li.push('removed')
+      },
+      bg_img_decl = {
+        prop: 'background-image',
+        value: "url('./svg/copy.svg')",
+        source: { input: { file: join(ROOT_DIR, 'ui/Copy/_.styl') } }
       },
       rule_hover = {
         selectors: ['.Pop:focus-within>.PopTip', '.Pop:hover>.PopTip'],
@@ -654,6 +673,20 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
         remove: () => removed_rule_li.push('empty')
       }
 
+    const display_inline = {
+        prop: 'display',
+        value: 'inline-flex',
+        remove: () => removed_decl_li.push('display')
+      },
+      display_block = {
+        prop: 'display',
+        value: 'block',
+        remove: () => removed_decl_li.push('display-block')
+      }
+    plug.Declaration(display_inline)
+    plug.Declaration(display_block)
+    plug.Declaration(bg_decl)
+    plug.Declaration(bg_img_decl)
     plug.Declaration(makeInset('0'))
     plug.Declaration(makeInset('50% calc(100% + 6px) auto'))
     plug.Declaration({
@@ -672,6 +705,21 @@ describe('Lynx PAPI component runtime & full bundle compatibility', () => {
     plug.Rule(rule_focus_only)
     plug.RuleExit(rule_kf)
     plug.RuleExit(rule_empty)
+
+    expect(display_inline.value).toBe('flex')
+    expect(display_block.value).toBe('flex')
+    expect(bg_out_li).toEqual([
+      ['background-image', "url('./svg/copy.svg')"],
+      ['background-position', 'center'],
+      ['background-size', '16px 16px'],
+      ['background-repeat', 'no-repeat'],
+      'removed'
+    ])
+    expect(bg_img_decl.value).toBe(
+      'url("data:image/png;base64,MOCK:' +
+        join(ROOT_DIR, 'ui/Copy/svg/copy.svg') +
+        '")'
+    )
 
     expect(inset_out_li[0]).toEqual([
       ['top', '0'],

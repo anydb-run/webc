@@ -18,6 +18,7 @@ export const htmlTpl = (title) =>
       mts_imports = is_dev
         ? 'onDestroy, onMessage, onRenderPage, sendMessage'
         : 'onDestroy, onMessage, onRenderPage',
+      web_imports = is_dev ? '$style' : '',
       consts =
         (lang_map ? 'LANG_MAP = ' + JSON.stringify(lang_map) + ',\n  ' : '') +
         (is_dev ? 'DEV_ORIGIN = ' + JSON.stringify(dev_origin) + ',\n  ' : '') +
@@ -30,10 +31,16 @@ export const htmlTpl = (title) =>
         ? '{ lang_li: LANG_LI, lang: FROM_LANG, lang_map: LANG_MAP }'
         : is_dev
           ? '{ lang_li: LANG_LI, lang: FROM_LANG, dev_load }'
-          : '{ lang_li: LANG_LI, lang: FROM_LANG }'
+          : '{ lang_li: LANG_LI, lang: FROM_LANG }',
+      stage_block = is_dev
+        ? "    $style(page, {\n      display: 'flex',\n      flexDirection: 'column',\n      alignItems: 'center',\n      justifyContent: 'center',\n      width: '100%',\n      height: '100%',\n      padding: '32px',\n      backgroundColor: '#f3f5f8',\n      boxSizing: 'border-box'\n    })\n"
+        : ''
 
     return (
       "import { langConf, i18nApply } from '@webc.site/i18n'\n" +
+      (web_imports
+        ? 'import { ' + web_imports + " } from '@webc.site/web'\n"
+        : '') +
       "import { pageInit, renderFlagSet } from '@webc.site/lynx/page.js'\n" +
       'import { ' +
       bridge_imports +
@@ -59,6 +66,7 @@ export const htmlTpl = (title) =>
       '    renderFlagSet(true)\n' +
       "    const page = globalThis.__CreatePage('0', 0, {})\n" +
       '    pageInit(page)\n' +
+      stage_block +
       '    langConf(' +
       lang_conf_arg +
       ')\n' +

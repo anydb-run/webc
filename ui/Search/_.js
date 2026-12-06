@@ -134,9 +134,13 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
               boxClose()
             }
           }
-        })
+        }),
+        focusSoon = async () => {
+          await Promise.resolve()
+          ipt.focus?.()
+        }
 
-      queueMicrotask(() => ipt.focus?.())
+      void focusSoon()
 
       return () => {
         active = false

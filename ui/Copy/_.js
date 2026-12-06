@@ -7,6 +7,7 @@ import {
   $div,
   $on,
   $rm,
+  $span,
   $toggle,
   $txt
 } from '@webc.site/web'
@@ -17,6 +18,7 @@ import Pop from '../Pop/_.js'
 const C_ROOT = 'Copy',
   C_DONE = 'Done',
   C_BTN = 'BtnIco',
+  C_ICO = 'Ico',
   RESET_MS = 2000
 
 // Mount compact icon Copy button with Pop tooltip onto dom and return cleanup callback
@@ -40,6 +42,7 @@ export default (dom, textGet) => {
       root,
       (trig) => {
         btn = $btn(C_BTN)
+        $add(btn, $span(C_ICO))
         $add(trig, btn)
       },
       (tip) => {

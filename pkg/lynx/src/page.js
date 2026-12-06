@@ -21,8 +21,12 @@ export const pageInit = (page) => {
       globalThis.__FlushElementTree(PAGE || undefined, {})
     }
   },
+  microFlush = async () => {
+    await Promise.resolve()
+    flushNow()
+  },
   flushSchedule = () => {
     if (IN_RENDER || flush_queued) return
     flush_queued = true
-    queueMicrotask(flushNow)
+    void microFlush()
   }

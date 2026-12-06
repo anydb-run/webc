@@ -55,7 +55,8 @@ const BUNDLE_URL = process.env.WEBC_LYNX_URL || '',
         width: 960,
         height: 680,
         show: true,
-        title: WIN_TITLE
+        title: WIN_TITLE,
+        backgroundColor: '#f3f5f8'
       }),
       ctrl = new AbortController()
     WIN_SET.add(win)
