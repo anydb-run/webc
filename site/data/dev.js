@@ -39,11 +39,13 @@ const DEV_DATA_PFX = '/_d/',
   // Subscribe to dev SSE reload stream and refresh active route in place
   onReady = (reloadFn) => {
     if (typeof globalThis.EventSource !== 'function') return () => {}
-    const es = new globalThis.EventSource(SITE_RELOAD_PATH)
+    const es = new globalThis.EventSource(SITE_RELOAD_PATH),
+      stop = () => es.close()
     es.onmessage = ({ data }) => {
       if (data === 'reload') reloadFn()
     }
-    return () => es.close()
+    globalThis.addEventListener?.('pagehide', stop, { once: true })
+    return stop
   }
 
 // Dev driver tuple: [pageLoad, sideLoad, langReady, onReady, skip_li]

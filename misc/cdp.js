@@ -181,13 +181,18 @@ export const cdpLaunch = async () => {
             fail_li.push([info[0], p.errorText || 'failed', info[1]])
           })
         ],
-        nav = async (url, wait_ms = 250) => {
-          await new Promise((ok) => {
-            const un = onEvent('Page.loadEventFired', (_p, sid) => {
-              if (sid !== sessionId) return
-              un()
-              ok()
-            })
+        nav = async (url, wait_ms = 250, timeout_ms = 12000) => {
+          await new Promise((ok, fail) => {
+            const timer = setTimeout(() => {
+                un()
+                fail(new Error('CDP nav timeout: ' + url))
+              }, timeout_ms),
+              un = onEvent('Page.loadEventFired', (_p, sid) => {
+                if (sid !== sessionId) return
+                clearTimeout(timer)
+                un()
+                ok()
+              })
             void psend('Page.navigate', { url })
           })
           await sleep(wait_ms)

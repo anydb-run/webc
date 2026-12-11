@@ -138,7 +138,11 @@ export default async ({
       }
 
   let prev_catalog = existsSync(catalog_file) ? await read(catalog_file) : '',
-    prev_meta = existsSync(meta_file) ? await read(meta_file) : ''
+    prev_meta = existsSync(meta_file) ? await read(meta_file) : '',
+    resolveFirst = null
+  const first_ready = new Promise((ok) => {
+    resolveFirst = ok
+  })
 
   const plugin_site_dev = {
       name: 'webc:site-ssg-dev',
@@ -158,6 +162,10 @@ export default async ({
               }
               entry_asset_map.set(name, { js_li, css_li })
             }
+          }
+          if (resolveFirst) {
+            resolveFirst()
+            resolveFirst = null
           }
           if (!isFirstCompile && !stats?.hasErrors?.()) hub.broadcast('reload')
         })
@@ -371,6 +379,7 @@ export default async ({
             }
 
             const serveNotFound = async () => {
+                await first_ready
                 res.statusCode = 404
                 res.setHeader('Content-Type', MIME_MAP['.html'])
                 res.end(
@@ -394,6 +403,7 @@ export default async ({
                 res.end(redirectHtml({ conf, lang_li, out: page.out }))
                 return
               }
+              await first_ready
               const ls_li = await lsGet(lang),
                 lang_idx = lang_li.indexOf(lang),
                 route_idx = page_li.indexOf(page),

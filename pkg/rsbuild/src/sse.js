@@ -21,7 +21,14 @@ export const sseHub = () => {
         }
       }
     },
-    close = () => client_set.clear()
+    close = () => {
+      for (const res of client_set) {
+        try {
+          res.end()
+        } catch {}
+      }
+      client_set.clear()
+    }
 
   return { serve, broadcast, close }
 }

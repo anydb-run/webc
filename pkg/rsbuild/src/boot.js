@@ -61,11 +61,13 @@ export const runtimeMapBuild = () => {
       " } from '@webc.site/i18n'\n" +
       (dev_watch
         ? "if (typeof globalThis.EventSource === 'function') {\n" +
-          '  new globalThis.EventSource(' +
+          '  const _es = new globalThis.EventSource(' +
           JSON.stringify(I18N_WATCH_PATH) +
-          ').onmessage = ({ data }) => {\n' +
+          ')\n' +
+          '  _es.onmessage = ({ data }) => {\n' +
           '    if (data) i18nDevDrop(data)\n' +
           '  }\n' +
+          "  globalThis.addEventListener?.('pagehide', () => _es.close(), { once: true })\n" +
           '}\n'
         : '') +
       'langConf({ ' +

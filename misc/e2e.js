@@ -328,10 +328,68 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
       assertNoHtmlReload('ui/Copy->ui')
       await assertMatchesSsr('/zh/ui/', 'ui/Copy->ui')
 
-      // UI -> About (lazy MathML font injection check)
-      await clickAndWait(evalJs, '#NavMenu a[data-key="about"]', '/zh/about')
-      assertNoHtmlReload('ui->about')
-      await assertMatchesSsr('/zh/about' + ext, 'ui->about')
+      // Visit UI detail (Bar) and verify slow-route progress bar (.Bar.Show) + history back/forward
+      await clickAndWait(evalJs, '.CardLi a[href*="/zh/ui/Bar"]', '/zh/ui/Bar')
+      assertNoHtmlReload('ui->ui/Bar')
+      const bar_title = await evalJs(
+        'document.querySelector("main h1")?.textContent?.trim()'
+      )
+      assert(bar_title === 'Bar', label + ' expected h1 Bar, got ' + bar_title)
+
+      await evalJs(`(() => {
+        const orig = window.fetch.bind(window)
+        window.__slowDone = false
+        window.fetch = async (...args) => {
+          if (!window.__slowDone) {
+            window.__slowDone = true
+            await new Promise((r) => setTimeout(r, 320))
+          }
+          return orig(...args)
+        }
+        return true
+      })()`)
+      await evalJs(`(() => {
+        const a = document.createElement('a')
+        a.href = '/zh/about' + ${JSON.stringify(ext)}
+        document.body.append(a)
+        a.click()
+        a.remove()
+        return true
+      })()`)
+      await sleep(250)
+      const bar_cnt_mid = await evalJs(
+        'document.querySelectorAll(".Bar.Show").length'
+      )
+      assert(
+        bar_cnt_mid === 1,
+        label +
+          ' expected 1 visible .Bar.Show on slow route, got ' +
+          bar_cnt_mid
+      )
+      await sleep(750)
+      const bar_cnt_end = await evalJs(
+        'document.querySelectorAll(".Bar").length'
+      )
+      assert(
+        bar_cnt_end === 0,
+        label + ' expected .Bar removed after completion, got ' + bar_cnt_end
+      )
+      assertNoHtmlReload('ui/Bar->about(slow)')
+      await assertMatchesSsr('/zh/about' + ext, 'ui/Bar->about(slow)')
+
+      await evalJs('(history.back(), true)')
+      await sleep(260)
+      assert(
+        (await evalJs('location.pathname')).includes('/zh/ui/Bar'),
+        label + ' history.back did not restore /zh/ui/Bar'
+      )
+      await evalJs('(history.forward(), true)')
+      await sleep(260)
+      assert(
+        (await evalJs('location.pathname')).includes('/zh/about'),
+        label + ' history.forward did not restore /zh/about'
+      )
+
       const math_ok = await evalJs(
         'Boolean(document.querySelector("math") && document.head.querySelector("style[data-webc-math]"))'
       )
@@ -341,7 +399,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
       )
 
       console.log(
-        '  [ok] CSR diff equality, zero HTML reload, & in-place DOM reuse'
+        '  [ok] CSR diff equality, zero HTML reload, in-place reuse, slow Bar, & history back/forward'
       )
 
       // Pass 3: In-place language switch (zh -> en) via I18n popup
