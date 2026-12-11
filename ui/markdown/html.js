@@ -41,13 +41,11 @@ const renderInlines = (node_li, opt) => {
       } else if (t === N_DEL) {
         out += '<del>' + renderInlines(n[1], opt) + '</del>'
       } else if (t === N_LINK) {
-        const href = resolveHref(
-            n[1],
-            opt.href_prefix,
-            opt.src_prefix,
-            opt.hrefResolve,
-            false
-          ),
+        const href = resolveHref(n[1], {
+            href_prefix: opt.href_prefix,
+            src_prefix: opt.src_prefix,
+            hrefResolve: opt.hrefResolve
+          }),
           inner = renderInlines(n[2], opt),
           title = n[3] ? ' title="' + escHtml(n[3]) + '"' : '',
           ext =
@@ -68,13 +66,12 @@ const renderInlines = (node_li, opt) => {
           out += '<a>' + inner + '</a>'
         }
       } else if (t === N_IMG) {
-        const src = resolveHref(
-            n[1],
-            opt.href_prefix,
-            opt.src_prefix,
-            opt.hrefResolve,
-            true
-          ),
+        const src = resolveHref(n[1], {
+            href_prefix: opt.href_prefix,
+            src_prefix: opt.src_prefix,
+            hrefResolve: opt.hrefResolve,
+            is_img: true
+          }),
           title = n[3] ? ' title="' + escHtml(n[3]) + '"' : ''
         out +=
           '<img src="' +

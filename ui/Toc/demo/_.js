@@ -7,7 +7,10 @@ import Toc from '../_.js'
 // Interactive demo scrolling an article container with live Toc spy highlighting
 export default (dom) => {
   const wrap = $div('TocDemo'),
-    [article, sync, un_scroll] = Scroll(wrap, 'v', 'TocArticle'),
+    [article, sync, un_scroll] = Scroll(wrap, {
+      axis: 'v',
+      cls: 'TocArticle'
+    }),
     scroll_view = wrap.children[0]?.children[0],
     aside = $div('TocRail'),
     sec_li = ['intro', 'layers', 'style'].map((id) => {
@@ -18,13 +21,10 @@ export default (dom) => {
       return [h_el, p_el]
     })
 
-  const [setSource, setTitle, un_toc] = Toc(
-      aside,
-      '',
-      article,
+  const [setSource, setTitle, un_toc] = Toc(aside, '', article, {
       scroll_view,
-      48
-    ),
+      offset: 48
+    }),
     un_i18n = $i18n((title, h1, b1, h2, b2, h3, b3) => {
       const pair_li = [
         [h1, b1],

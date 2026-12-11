@@ -225,7 +225,7 @@ export const RT_MAIN = 1,
           }
           void visit(url, true, false, hash, false)
         },
-        skip_li
+        { skip_li }
       ),
       un_pop = $on(globalThis, 'popstate', onPop),
       un_pref = prefetch_on
@@ -233,7 +233,7 @@ export const RT_MAIN = 1,
             if (globalThis.navigator?.connection?.saveData) return
             const link = e.target?.closest?.('a')
             if (!link) return
-            const picked = selfLink(link, null, skip_li)
+            const picked = selfLink(link, null, { skip_li })
             if (!picked || picked[1]) return
             clearTimeout(pref_timer)
             pref_timer = setTimeout(() => {

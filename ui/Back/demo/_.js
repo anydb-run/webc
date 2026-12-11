@@ -15,9 +15,12 @@ export default (dom) => {
 
   const renderMsg = () =>
       $txt(msg, count > 0 && tappedFn ? tappedFn(count) : tap_str),
-    un_back = Back(wrap, '', () => {
-      ++count
-      renderMsg()
+    un_back = Back(wrap, {
+      href: '',
+      onTap: () => {
+        ++count
+        renderMsg()
+      }
     }),
     un_i18n = $i18n((tap, tapped) => {
       tap_str = tap

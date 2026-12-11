@@ -13,9 +13,11 @@ export default (dom) => {
       setActive,
       setTitle,
       unmount: un_menu
-    } = Menu(wrap, '', [], (href) => {
-      active_href = href
-      setActive(href)
+    } = Menu(wrap, '', [], {
+      onPick: (href) => {
+        active_href = href
+        setActive(href)
+      }
     }),
     un_i18n = $i18n((title, m1, m2, m3, m4, m5, m6) => {
       setTitle(title)

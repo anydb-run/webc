@@ -16,9 +16,12 @@ export default (dom) => {
 
   const renderStatus = () =>
       $txt(status, picked_name && pickedFn ? pickedFn(picked_name) : txt_hint),
-    [setList, un_search] = Search(bar, [], dom, ([name]) => {
-      picked_name = name
-      renderStatus()
+    [setList, un_search] = Search(bar, [], {
+      pop_dom: dom,
+      onPick: ([name]) => {
+        picked_name = name
+        renderStatus()
+      }
     }),
     un_i18n = $i18n(
       (

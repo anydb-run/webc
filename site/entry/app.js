@@ -117,7 +117,7 @@ const APP_KEY = Symbol.for('webc.app'),
     if (!(flags & FLAG_MATH) || !FONT_MATH) return
     if (document.head?.querySelector('style[data-webc-math]')) return
     const { mathFontEnsure } = await import('../../ui/math/font.js')
-    mathFontEnsure(urlOf(PFX_LI[PFX_FONT], FONT_MATH))
+    mathFontEnsure({ font_url: urlOf(PFX_LI[PFX_FONT], FONT_MATH) })
   }
 
 if (!globalThis[APP_KEY]) {
@@ -152,7 +152,7 @@ if (!globalThis[APP_KEY]) {
     cur_out =
       boot_view === VIEW_404 ? '404' : ROUTE_LI[boot_route_idx] || 'index',
     cur_menu_el = document.getElementById('NavMenu'),
-    un_nav_menu = navMenuHydrate(cur_menu_el, document.body),
+    un_nav_menu = navMenuHydrate(cur_menu_el, { pop_dom: document.body }),
     nav_inst = null,
     un_ssr = null,
     cur_view = null,
@@ -271,7 +271,7 @@ if (!globalThis[APP_KEY]) {
         un_nav_menu?.()
         cur_menu_el = next_menu_el
         un_nav_menu = cur_menu_el
-          ? navMenuHydrate(cur_menu_el, document.body)
+          ? navMenuHydrate(cur_menu_el, { pop_dom: document.body })
           : null
       }
     },
@@ -373,21 +373,25 @@ if (!globalThis[APP_KEY]) {
           desc,
           hrefOf(lang, 'ui/' + name, ext)
         ]),
-      document.body,
-      ([, , href]) => {
-        if (href) go(href)
+      {
+        pop_dom: document.body,
+        onPick: ([, , href]) => {
+          if (href) go(href)
+        }
       }
     )
 
-    I18n(nav_r, CODE, document.body, (next_lang) => {
-      if (cur_out === '404') {
-        cur_lang = next_lang
-        document.documentElement?.setAttribute('lang', next_lang)
-        langSet(next_lang)
-        return
+    I18n(nav_r, CODE, document.body, {
+      onPick: (next_lang) => {
+        if (cur_out === '404') {
+          cur_lang = next_lang
+          document.documentElement?.setAttribute('lang', next_lang)
+          langSet(next_lang)
+          return
+        }
+        const target = hrefOf(next_lang, cur_out, ext)
+        go(target + location.search + location.hash)
       }
-      const target = hrefOf(next_lang, cur_out, ext)
-      go(target + location.search + location.hash)
     })
   }
 

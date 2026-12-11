@@ -35,8 +35,12 @@ const C_ROOT = 'I18n',
   }
 
 // Open language picker modal with virtual scrollbar backed by @i18n.site/lang
-export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
-  Box(
+export const i18nOpen = (
+  pop_dom,
+  code_li,
+  { onPick = null, onClose = null } = {}
+) => {
+  return Box(
     (card, boxClose) => {
       const root = $div(C_ROOT),
         title = $div(C_TITLE),
@@ -48,7 +52,10 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
       $add(root, title)
       $add(card, root)
 
-      const [inner, sync, un_scroll] = Scroll(root, 'v', C_LIST)
+      const [inner, sync, un_scroll] = Scroll(root, {
+        axis: 'v',
+        cls: C_LIST
+      })
       $add(inner, grid)
       un_li.push(un_scroll)
 
@@ -80,12 +87,12 @@ export const i18nOpen = (pop_dom, code_li, onPick, onClose) =>
       return $un(un_li)
     },
     pop_dom,
-    'Wide',
-    onClose
+    { cls: 'Wide', onClose }
   )
+}
 
 // Mount language button trigger that opens i18n picker modal
-export default (dom, code_li, pop_dom, onPick) => {
+export default (dom, code_li, pop_dom, { onPick = null } = {}) => {
   const btn = $btn(C_TRIGGER),
     ico = $span(C_ICO)
 
@@ -96,8 +103,11 @@ export default (dom, code_li, pop_dom, onPick) => {
 
   const openPop = () => {
       if (active_close) return
-      active_close = i18nOpen(pop_dom, code_li, onPick, () => {
-        active_close = null
+      active_close = i18nOpen(pop_dom, code_li, {
+        onPick,
+        onClose: () => {
+          active_close = null
+        }
       })
     },
     un_li = [

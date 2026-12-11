@@ -11,7 +11,7 @@ const { setGroups, setActive, setTitle, unmount } = Timeline(
   host,
   '博客',
   [['2026', [['引擎发布', '12-06', '/blog/release', true, '2026-12-06']]]],
-  (href) => {}
+  { onPick: (href) => {} }
 )
 
 // 渐进水合静态 DOM（挂载标签下拉筛选）
@@ -20,5 +20,5 @@ const unHydrate = timelineHydrate(document.getElementById('BlogSide'))
 
 ## 参数与导出
 
-- 默认导出 `Timeline(dom, title, group_li, onPick, extraRender)`：返回 `{ setGroups, setActive, setTitle, unmount }`
+- 默认导出 `Timeline(dom, title, group_li, { onPick, extraRender })`：返回 `{ setGroups, setActive, setTitle, unmount }`
 - 命名导出 `timelineHydrate(root)`：把 SSR 直出的 `.TagFilter` 下拉水合为 `ui/TagFilter`，按卡片 `data-tag` 隐藏不匹配卡片与空年份，返回卸载函数

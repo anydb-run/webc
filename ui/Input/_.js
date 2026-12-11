@@ -5,7 +5,7 @@ import { $add, $attr, $new, $rm, $span, $txt, $un } from '../dom/_.js'
 const C_ROOT = 'Input'
 
 // Mount floating-label liquid-glass input and return [ipt, set, unmount]
-export default (dom, val = '', type = 'text', cls = '') => {
+export default (dom, { val = '', type = 'text', cls = '' } = {}) => {
   const box = $new('label', cls ? C_ROOT + ' ' + cls : C_ROOT),
     ipt = $new('input'),
     lbl = $span(),

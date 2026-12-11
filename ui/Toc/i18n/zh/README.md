@@ -16,5 +16,5 @@ const unHydrate = tocHydrate(document.querySelector('.Toc'))
 
 ## 参数与导出
 
-- 默认导出 `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` 支持容器元素或 `[[label, id, level], ...]`，返回 `[setSource, setTitle, unmount]`
-- 命名导出 `tocHydrate(root, scroll_view = window, offset = 110)`：接管静态渲染 `.Menu.Toc` 节点并绑定滚动高亮，返回卸载函数
+- 默认导出 `Toc(dom, title, src, { scroll_view = window, offset = 110 })`：`src` 支持容器元素或 `[[label, id, level], ...]`，返回 `[setSource, setTitle, unmount]`
+- 命名导出 `tocHydrate(root, { scroll_view = window, offset = 110 })`：接管静态渲染 `.Menu.Toc` 节点并绑定滚动高亮，返回卸载函数

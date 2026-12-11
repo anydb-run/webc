@@ -13,27 +13,30 @@ export const MATH_FONT_FAMILY = 'Latin Modern Math',
     }
   },
   // Build @font-face and MathML layout CSS string for a given WOFF2 URL
-  mathFontCss = (font_url = mathFontUrl()) =>
-    '@font-face{font-family:' +
-    JSON.stringify(MATH_FONT_FAMILY) +
-    ';src:url(' +
-    JSON.stringify(font_url) +
-    ') format("woff2");font-weight:400;font-style:normal;font-display:swap}' +
-    MATH_CSS,
+  mathFontCss = ({ font_url = mathFontUrl() } = {}) => {
+    return (
+      '@font-face{font-family:' +
+      JSON.stringify(MATH_FONT_FAMILY) +
+      ';src:url(' +
+      JSON.stringify(font_url) +
+      ') format("woff2");font-weight:400;font-style:normal;font-display:swap}' +
+      MATH_CSS
+    )
+  },
   // Generate static SSG <head> preload and inline style tags for pages containing formulas
-  mathHeadHtml = (font_url = '/font/math.woff2') => {
+  mathHeadHtml = ({ font_url = '/font/math.woff2' } = {}) => {
     const safe_url = String(font_url).replaceAll('"', '&quot;')
     return (
       '<link rel="preload" href="' +
       safe_url +
       '" as="font" type="font/woff2" crossorigin>' +
       '<style data-webc-math="1">' +
-      mathFontCss(font_url) +
+      mathFontCss({ font_url }) +
       '</style>'
     )
   },
   // Idempotently inject Latin Modern Math @font-face and layout rules into current document
-  mathFontEnsure = (font_url = '', doc = globalThis.document) => {
+  mathFontEnsure = ({ font_url = '', doc = globalThis.document } = {}) => {
     if (!doc || !doc.head || INJECTED_DOCS.has(doc)) return false
     if (doc.head.children?.some?.((el) => el.attrs?.get?.('data-webc-math'))) {
       INJECTED_DOCS.add(doc)
@@ -49,7 +52,7 @@ export const MATH_FONT_FAMILY = 'Latin Modern Math',
     INJECTED_DOCS.add(doc)
     const style = doc.createElement('style')
     style.setAttribute?.('data-webc-math', '1')
-    style.textContent = mathFontCss(font_url || mathFontUrl())
+    style.textContent = mathFontCss({ font_url: font_url || mathFontUrl() })
     doc.head.append(style)
     return true
   }

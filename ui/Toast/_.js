@@ -33,7 +33,10 @@ const C_STACK = 'ToastStack',
   }
 
 // Show stacked toast notification and return idempotent close closure
-export const toast = (msg_or_render, timeout_s = 5, dom, cls = '') => {
+export const toast = (
+    msg_or_render,
+    { timeout_s = 5, dom = null, cls = '' } = {}
+  ) => {
     const parent = dom ?? $root(),
       stack = stackGet(parent),
       item = $div(cls ? C_TOAST + ' ' + cls : C_TOAST),
@@ -97,7 +100,7 @@ export const toast = (msg_or_render, timeout_s = 5, dom, cls = '') => {
     return toastClose
   },
   // Show error-styled stacked toast notification
-  toastErr = (msg_or_render, timeout_s = 5, dom) =>
-    toast(msg_or_render, timeout_s, dom, C_ERR)
+  toastErr = (msg_or_render, { cls = C_ERR, ...opt } = {}) =>
+    toast(msg_or_render, { ...opt, cls })
 
 export default toast

@@ -266,9 +266,11 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
         }
       },
       null,
-      'Wide',
-      () => {
-        ++closed_count
+      {
+        cls: 'Wide',
+        onClose: () => {
+          ++closed_count
+        }
       }
     )
 
@@ -300,7 +302,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(closed_count).toBe(1)
 
     // Non-closable modal ignores mask/Esc and omits .X
-    const close_locked = Box(() => {}, dom.body, '', null, false)
+    const close_locked = Box(() => {}, dom.body, { closable: false })
     const locked_box = findByClass(dom.body, 'Box')[0]
     expect(findByClass(locked_box, 'X').length).toBe(0)
     findByClass(locked_box, 'Mask')[0].emit('click')
@@ -315,7 +317,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     globalThis.CSS = { supports: () => true }
 
     const host = dom.makeNode('div'),
-      [inner, sync, unmount] = Scroll(host, 'v')
+      [inner, sync, unmount] = Scroll(host)
 
     const root = findByClass(host, 'Scroll')[0],
       view = findByClass(root, 'View')[0]
@@ -373,7 +375,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     // Horizontal scrollbar sanity check
     const h_host = dom.makeNode('div'),
-      [h_inner, h_sync, h_unmount] = Scroll(h_host, 'h'),
+      [h_inner, h_sync, h_unmount] = Scroll(h_host, { axis: 'h' }),
       h_root = findByClass(h_host, 'Scroll')[0],
       h_view = findByClass(h_root, 'View')[0]
 
@@ -402,7 +404,9 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     const host = dom.makeNode('div'),
       picked_li = [],
-      unmount = I18n(host, CODE, dom.body, (code) => picked_li.push(code))
+      unmount = I18n(host, CODE, dom.body, {
+        onPick: (code) => picked_li.push(code)
+      })
 
     await tick()
     const trigger = findByClass(host, 'I18nBtn')[0]
@@ -472,8 +476,8 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       prod_load: async (code) => dict_by_lang[code]
     })
 
-    const c1 = toast('Hello Toast', 0),
-      c2 = toastErr('Error Toast', 0)
+    const c1 = toast('Hello Toast', { timeout_s: 0 }),
+      c2 = toastErr('Error Toast', { timeout_s: 0 })
 
     await tick()
     const stack_li = findByClass(dom.body, 'ToastStack'),
@@ -500,7 +504,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       () => () => {
         ++timed_clean
       },
-      0.01
+      { timeout_s: 0.01 }
     )
     c2()
     await sleep(30)
@@ -511,7 +515,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(timed_clean).toBe(1)
     expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
 
-    const c3 = toast('Immediate', 0)
+    const c3 = toast('Immediate', { timeout_s: 0 })
     c3(true)
     expect(findByClass(dom.body, 'ToastStack').length).toBe(0)
     c1()
@@ -538,9 +542,11 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
           ['one', 'One', () => () => ++unmounted_panel],
           ['two', 'Two', () => {}]
         ],
-        'one',
-        (v) => changed_li.push(v),
-        'test_tab_key'
+        {
+          active_val: 'one',
+          onChange: (v) => changed_li.push(v),
+          store_key: 'test_tab_key'
+        }
       )
 
       const btn_li = findByClass(host, 'TabBtn'),
@@ -592,7 +598,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
         (p) => {
           p.textContent = 'Tip'
         },
-        'bottom'
+        { pos: 'bottom' }
       )
     const pop_el = findByClass(host, 'Pop')[0]
     expect(pop_el.classList.contains('Bottom')).toBe(true)
@@ -601,21 +607,27 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(pop_el.classList.contains('Done')).toBe(true)
 
     let back_taps = 0
-    const un_back = Back(host, '/home', () => ++back_taps)
+    const un_back = Back(host, { href: '/home', onTap: () => ++back_taps })
     await tick()
     const back_el = findByClass(host, 'Back')[0]
     expect(back_el.getAttribute('aria-label')).toBe('返回')
     back_el.emit('click', { preventDefault: () => {} })
     expect(back_taps).toBe(1)
 
-    const [setTitle, setBrief, un_h1] = H1(host, 'WebC', 'Intro')
+    const [setTitle, setBrief, un_h1] = H1(host, {
+      title: 'WebC',
+      brief: 'Intro'
+    })
     expect(host.children.some((c) => c.className === 'H1')).toBe(true)
     setTitle('Updated')
     setBrief('Brief')
     expect(findByClass(host, 'Brief')[0].textContent).toBe('Brief')
 
-    const [setO, un_o] = O(host, 'Sec', (extra) => {
-      extra.textContent = 'R'
+    const [setO, un_o] = O(host, {
+      title: 'Sec',
+      rightRender: (extra) => {
+        extra.textContent = 'R'
+      }
     })
     setO('Section')
     expect(findByClass(host, 'O')[0].children[0].textContent).toBe('Section')
@@ -624,7 +636,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       [setCards, setCardActive, un_card] = Card(
         host,
         [['Box', 'Modal', '/Box']],
-        (item) => picked_li.push(item[0])
+        { onPick: (item) => picked_li.push(item[0]) }
       )
     setCards([
       ['Copy', 'Copy btn', '/Copy'],
@@ -649,7 +661,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       getVal,
       setOpts,
       unmount: un_sel
-    } = Select(host, ['bun', 'npx', 'deno'], 'bun', (v) => sel_changes.push(v))
+    } = Select(host, ['bun', 'npx', 'deno'], {
+      val: 'bun',
+      onChange: (v) => sel_changes.push(v)
+    })
     expect(getVal()).toBe('bun')
     const sel_el = findByClass(host, 'Select')[0],
       sel_trig = findByClass(sel_el, 'Val')[0],
@@ -668,7 +683,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     ])
     expect(sel_trig.children[0].textContent).toBe('Deno CLI')
 
-    const [setCode, un_code] = Code(host, 'echo 1', 'sh', true)
+    const [setCode, un_code] = Code(host, 'echo 1', {
+      lang: 'sh',
+      inline: true
+    })
     expect(findByClass(host, 'Code')[0].classList.contains('Inline')).toBe(true)
     setCode('echo 2')
     expect(findByClass(host, 'Code')[0].children[0].textContent).toBe('echo 2')
@@ -722,8 +740,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     const un_sh = scrollHide(
       sh_view,
       (hide, floated) => sh_states.push([hide, floated]),
-      48,
-      6
+      { offset: 48, delta: 6 }
     )
     sh_view.scrollTop = 50
     sh_view.emit('scroll')
@@ -778,8 +795,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     const un_mid_sh = scrollHide(
       mid_view,
       (hide, floated) => mid_states.push([hide, floated]),
-      48,
-      6
+      { offset: 48, delta: 6 }
     )
     expect(mid_states).toEqual([[false, true]])
     un_mid_sh()
@@ -822,8 +838,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
                 ['Copy', '一键复制按钮', '/Copy'],
                 ['Tab', '页签切换组件', '/Tab']
               ],
-        dom.body,
-        (item) => picked_li.push(item[0])
+        {
+          pop_dom: dom.body,
+          onPick: (item) => picked_li.push(item[0])
+        }
       )
 
     await tick()
@@ -917,13 +935,12 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     let closed_n = 0
     const side = Side(
         dom.body,
-        'right',
         (body) => {
           const item = dom.makeNode('div')
           item.textContent = 'SideItem'
           body.appendChild(item)
         },
-        () => ++closed_n
+        { side: 'right', onClose: () => ++closed_n }
       ),
       side_el = findByClass(dom.body, 'Side')[0]
     expect(side_el.classList.contains('Right')).toBe(true)
@@ -952,8 +969,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
           ['首页', '/zh/', true],
           ['组件', '/zh/ui/', false]
         ],
-        dom.body,
-        (href) => picked.push(href)
+        {
+          pop_dom: dom.body,
+          onPick: (href) => picked.push(href)
+        }
       )
     await tick()
     const links = findByClass(nav_host, 'NavLink')
@@ -995,7 +1014,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     ssg_nav.appendChild(ssg_list)
     dom.body.appendChild(ssg_nav)
 
-    const un_hyd = navMenuHydrate(ssg_nav, dom.body)
+    const un_hyd = navMenuHydrate(ssg_nav, { pop_dom: dom.body })
     await tick()
     expect(ssg_btn.getAttribute('aria-label')).toBe('菜单')
     ssg_btn.emit('click')
@@ -1244,7 +1263,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     ])
 
     const spy_active = [],
-      un_spy = scrollSpy([h2_a, h3_b], (idx) => spy_active.push(idx), sv, 100)
+      un_spy = scrollSpy([h2_a, h3_b], (idx) => spy_active.push(idx), {
+        scroll_view: sv,
+        offset: 100
+      })
     expect(spy_active).toEqual([0])
     h2_a.rect = { top: -180 }
     h3_b.rect = { top: 40 }
@@ -1267,7 +1289,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
           ['Dev', '/doc/dev', true],
           ['Style', '/doc/styl', false, 3]
         ],
-        (href) => menu_picked.push(href)
+        { onPick: (href) => menu_picked.push(href) }
       ),
       m_items = findByClass(menu_host, 'MenuItem')
     expect(m_items.length).toBe(2)
@@ -1301,9 +1323,9 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     hyd_a2.setAttribute('href', '#two')
     hyd_list.append(hyd_a1, hyd_a2)
     hyd_menu.append(hyd_list)
-    const [setHydActive, un_hyd_menu] = menuHydrate(hyd_menu, (href) =>
-      hyd_picks.push(href)
-    )
+    const [setHydActive, un_hyd_menu] = menuHydrate(hyd_menu, {
+      onPick: (href) => hyd_picks.push(href)
+    })
     hyd_a2.emit('click', { preventDefault: () => {} })
     expect(hyd_picks).toEqual(['#two'])
     expect(hyd_a2.classList.contains('A')).toBe(true)
@@ -1315,7 +1337,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     h2_a.rect = { top: 20 }
     h3_b.rect = { top: 240 }
     const toc_host = dom.makeNode('div'),
-      [setTocSrc, setTocTitle, un_toc] = Toc(toc_host, 'TOC', article, sv, 100),
+      [setTocSrc, setTocTitle, un_toc] = Toc(toc_host, 'TOC', article, {
+        scroll_view: sv,
+        offset: 100
+      }),
       toc_links = findByClass(toc_host, 'MenuItem')
     expect(toc_links.length).toBe(2)
     setTocTitle('Outline')
@@ -1345,7 +1370,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     st_a2.setAttribute('href', '#b')
     st_list.append(st_a1, st_a2)
     static_toc.append(st_list)
-    const un_hyd_toc = tocHydrate(static_toc, sv, 100)
+    const un_hyd_toc = tocHydrate(static_toc, {
+      scroll_view: sv,
+      offset: 100
+    })
     expect(st_a2.classList.contains('A')).toBe(true)
     un_hyd_toc()
     dom.getElementById = prev_get
@@ -1370,7 +1398,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
             ]
           ]
         ],
-        (href) => tl_picks.push(href)
+        { onPick: (href) => tl_picks.push(href) }
       )
     await tick()
     setTlTitle('Updates')
@@ -1450,8 +1478,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
           ],
           ['local', 'Local', ['bun', 'npx'], (p) => p + ' add', 'sh']
         ],
-        'online',
-        'test_cmd_tab'
+        { active_val: 'online', store_key: 'test_cmd_tab' }
       )
     await tick()
     expect(findByClass(cmd_host, 'SelMenu').length).toBe(2)
@@ -1499,8 +1526,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
               })
             }
           }),
-        null,
-        () => 'Retry me'
+        { errTextGet: () => 'Retry me' }
       )
     expect(findByClass(lazy_host, 'LoadBox').length).toBe(1)
     expect(findByClass(lazy_host, 'Load').length).toBe(1)
@@ -2042,7 +2068,11 @@ describe('ui/Input component and Captcha demo reuse', () => {
 
     // Test Input(dom, val, type, cls) -> [ipt, set, unmount]
     const in_host = dom.makeNode('div'),
-      [ipt, setInput, un_input] = Input(in_host, 'a@b.c', 'email', 'Sm Err')
+      [ipt, setInput, un_input] = Input(in_host, {
+        val: 'a@b.c',
+        type: 'email',
+        cls: 'Sm Err'
+      })
     expect(ipt.type).toBe('email')
     expect(ipt.value).toBe('a@b.c')
     expect(ipt.getAttribute('placeholder')).toBe(' ')
@@ -2196,7 +2226,10 @@ describe('ui/Input component and Captcha demo reuse', () => {
     }
     try {
       const code_host = dom.makeNode('div'),
-        [setCode, un_code] = Code(code_host, () => 'echo 1', 'sh', true)
+        [setCode, un_code] = Code(code_host, () => 'echo 1', {
+          lang: 'sh',
+          inline: true
+        })
       setCode('echo 2')
       findByClass(code_host, 'BtnIco')[0].emit('click')
       await tick()
@@ -2213,7 +2246,7 @@ describe('ui/Input component and Captcha demo reuse', () => {
     expect(box_x.tagName).toBe('BUTTON')
     close_box()
 
-    const close_toast = toast('Hi', 0, dom.body),
+    const close_toast = toast('Hi', { timeout_s: 0, dom: dom.body }),
       toast_x = findByClass(dom.body, 'Toast')[0].children[1]
     expect(toast_x.tagName).toBe('BUTTON')
     close_toast(true)
@@ -2241,7 +2274,10 @@ describe('ui/Input component and Captcha demo reuse', () => {
 
     const host = dom.makeNode('div'),
       picked_li = [],
-      [setHref, un_404] = Http404(host, '/zh/', (href) => picked_li.push(href)),
+      [setHref, un_404] = Http404(host, {
+        home_href: '/zh/',
+        onHome: (href) => picked_li.push(href)
+      }),
       tick = () => sleep()
 
     await tick()

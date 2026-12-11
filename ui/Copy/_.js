@@ -49,7 +49,7 @@ export default (dom, textGet) => {
       (tip) => {
         tip_el = tip
       },
-      'top'
+      { pos: 'top' }
     ),
     syncText = () => {
       if (btn) $label(btn, t_copy)

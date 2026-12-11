@@ -34,5 +34,7 @@ export default (scope) => {
     $one(el, C_OPT_META)?.textContent || ''
   ])
   $clear(host)
-  return Select(host, opt_li, '', (tag) => tagApply(scope, tag)).unmount
+  return Select(host, opt_li, {
+    onChange: (tag) => tagApply(scope, tag)
+  }).unmount
 }

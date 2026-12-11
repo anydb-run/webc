@@ -43,8 +43,12 @@ const C_ROOT = 'Search',
   }
 
 // Open command-palette search modal reactive to language switches and dynamic list updates
-export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
-  Box(
+export const searchOpen = (
+  pop_dom,
+  source,
+  { onPick = null, onClose = null, onPushSub = null } = {}
+) => {
+  return Box(
     (card, boxClose) => {
       const root = $div(C_ROOT),
         head = $div(C_HEAD),
@@ -61,10 +65,15 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
       $add(root, head)
       $add(card, root)
 
-      const [inner, sync, un_scroll] = Scroll(root, 'v', C_LIST),
-        [setList, setActive, un_card] = Card(inner, [], (item) => {
-          onPick?.(item)
-          boxClose()
+      const [inner, sync, un_scroll] = Scroll(root, {
+          axis: 'v',
+          cls: C_LIST
+        }),
+        [setList, setActive, un_card] = Card(inner, [], {
+          onPick: (item) => {
+            onPick?.(item)
+            boxClose()
+          }
         })
 
       $add(inner, empty_el)
@@ -152,12 +161,12 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
       return $un(un_li)
     },
     pop_dom,
-    C_BOX,
-    onClose
+    { cls: C_BOX, onClose }
   )
+}
 
 // Mount circular Search button with Pop tooltip, / or Cmd+K shortcut, and return [setList, unmount]
-export default (dom, source, pop_dom, onPick) => {
+export default (dom, source, { pop_dom = null, onPick = null } = {}) => {
   const doc = globalThis.document,
     [onPush, emitPush] = hook()
   let cur_source = source,
@@ -171,11 +180,13 @@ export default (dom, source, pop_dom, onPick) => {
         pop_dom,
         (lang) =>
           typeof cur_source === 'function' ? cur_source(lang) : cur_source,
-        onPick,
-        () => {
-          active_close = null
-        },
-        onPush
+        {
+          onPick,
+          onClose: () => {
+            active_close = null
+          },
+          onPushSub: onPush
+        }
       )
     },
     setList = (next_source) => {
@@ -193,7 +204,7 @@ export default (dom, source, pop_dom, onPick) => {
       (tip) => {
         tip_el = tip
       },
-      'bottom'
+      { pos: 'bottom' }
     ),
     un_i18n = $i18n((search) => {
       if (btn) $label(btn, search)

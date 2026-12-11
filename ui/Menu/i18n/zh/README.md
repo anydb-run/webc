@@ -14,7 +14,7 @@ const { setItems, setActive, setTitle, unmount } = Menu(
     ['快速上手', '#start', true],
     ['目录结构', '#tree', false, 3]
   ],
-  (href, idx) => {}
+  { onPick: (href, idx) => {} }
 )
 
 // 渐进水合静态渲染 DOM
@@ -23,5 +23,5 @@ const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
 
 ## 参数与导出
 
-- 默认导出 `Menu(dom, title, item_li, onPick)`：条目指 `[label, href, active, level]`，返回 `{ setItems, setActive, setTitle, unmount }`
-- 命名导出 `menuHydrate(root, onPick)`：直接接管预渲染的 `.Menu` 节点，返回 `[setActive, unmount]`
+- 默认导出 `Menu(dom, title, item_li, { onPick, cls })`：条目指 `[label, href, active, level]`，返回 `{ setItems, setActive, setTitle, unmount }`
+- 命名导出 `menuHydrate(root, { onPick })`：直接接管预渲染的 `.Menu` 节点，返回 `[setActive, unmount]`

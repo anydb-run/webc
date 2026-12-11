@@ -14,7 +14,7 @@ const block_html = mathml(String.raw`\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\p
 mathFontEnsure()
 
 // 静态站点生成 (SSG) 仅在含公式页面注入头部标签
-const head_tags = mathHeadHtml('/font/math.woff2')
+const head_tags = mathHeadHtml({ font_url: '/font/math.woff2' })
 ```
 
 ## 特性

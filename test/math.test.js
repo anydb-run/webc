@@ -59,7 +59,7 @@ describe('ui/math MathML compiler and WOFF2 font helpers', () => {
     )
     expect(MATH_CSS).toContain(MATH_FONT_FAMILY)
 
-    const head_html = mathHeadHtml('/font/math.woff2')
+    const head_html = mathHeadHtml({ font_url: '/font/math.woff2' })
     expect(head_html).toContain(
       '<link rel="preload" href="/font/math.woff2" as="font" type="font/woff2" crossorigin>'
     )
@@ -83,11 +83,11 @@ describe('ui/math MathML compiler and WOFF2 font helpers', () => {
         }
       }
 
-    expect(mathFontEnsure('/font/math.woff2', doc)).toBe(true)
+    expect(mathFontEnsure({ font_url: '/font/math.woff2', doc })).toBe(true)
     expect(head_children.length).toBe(1)
     expect(head_children[0].attrs.get('data-webc-math')).toBe('1')
     expect(head_children[0].textContent).toContain('/font/math.woff2')
-    expect(mathFontEnsure('/font/math.woff2', doc)).toBe(false)
+    expect(mathFontEnsure({ font_url: '/font/math.woff2', doc })).toBe(false)
     expect(head_children.length).toBe(1)
   })
 })

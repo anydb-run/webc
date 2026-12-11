@@ -91,10 +91,12 @@ export const isExtUrl = (href = '') =>
   },
   resolveHref = (
     raw = '',
-    href_prefix = '',
-    src_prefix = '',
-    hrefResolve = null,
-    is_img = false
+    {
+      href_prefix = '',
+      src_prefix = '',
+      hrefResolve = null,
+      is_img = false
+    } = {}
   ) => {
     if (!raw) return ''
     if (typeof hrefResolve === 'function') {

@@ -87,8 +87,7 @@ export default (
   dom,
   title = '',
   group_li = [],
-  onPick = null,
-  extraRender = null
+  { onPick = null, extraRender = null } = {}
 ) => {
   const root = $div(C_ROOT),
     head = $div(C_HEAD),

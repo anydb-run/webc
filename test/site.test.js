@@ -109,17 +109,19 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       const host = dom.makeNode('div'),
         code_li = []
       let unmounted = 0
-      const un = mdRender(host, md, (box, text, lang) => {
-        code_li.push([text, lang])
-        const pre = dom.makeNode('pre')
-        pre.textContent = text
-        box.append(pre)
-        return [
-          () => {},
-          () => {
-            ++unmounted
-          }
-        ]
+      const un = mdRender(host, md, {
+        codeMount: (box, text, lang) => {
+          code_li.push([text, lang])
+          const pre = dom.makeNode('pre')
+          pre.textContent = text
+          box.append(pre)
+          return [
+            () => {},
+            () => {
+              ++unmounted
+            }
+          ]
+        }
       })
 
       expect(host.children.some((c) => c.tagName === 'H2')).toBe(true)

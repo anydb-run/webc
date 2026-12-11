@@ -5,12 +5,12 @@
 ## 使用示例
 
 ```js
-toast('已保存修改', 3)
+toast('已保存修改', { timeout_s: 3 })
 toastErr('网络请求失败')
 ```
 
 ## 参数与导出
 
-- `toast(msg_or_render, timeout_s = 5, dom, cls)`：显示提示条并返回 `close()` 关闭函数，`timeout_s = 0` 时不自动关闭
-- `toastErr(msg_or_render, timeout_s = 5, dom)`：显示红色错误样式提示条
+- `toast(msg_or_render, { timeout_s = 5, dom = null, cls = '' })`：显示提示条并返回 `close()` 关闭函数，`timeout_s = 0` 时不自动关闭
+- `toastErr(msg_or_render, { timeout_s = 5, dom = null })`：显示红色错误样式提示条
 - 默认导出同 `toast`

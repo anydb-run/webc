@@ -524,7 +524,9 @@ export const siteRenderer = async (conf) => {
       let head_math = ''
       if (flags & FLAG_MATH) {
         const { mathHeadHtml } = await mathGet()
-        head_math = mathHeadHtml(math_font_url || '/font/math.woff2')
+        head_math = mathHeadHtml({
+          font_url: math_font_url || '/font/math.woff2'
+        })
       }
 
       const [js_li = [], css_li = []] = asset_pair || [[], []],

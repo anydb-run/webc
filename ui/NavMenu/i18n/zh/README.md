@@ -15,11 +15,13 @@ const [setItems, setActive, unmount] = NavMenu(
     ['文档', '/zh/doc/dev', false],
     ['组件', '/zh/ui/', false]
   ],
-  document.body
+  { pop_dom: document.body }
 )
 
 // SSG 静态 HTML 渐进水合（保留 SEO 直出 <a> 标签）
-const un = navMenuHydrate(document.getElementById('NavMenu'), document.body)
+const un = navMenuHydrate(document.getElementById('NavMenu'), {
+  pop_dom: document.body
+})
 ```
 
 ## 特性

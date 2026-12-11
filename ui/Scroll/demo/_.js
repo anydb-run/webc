@@ -13,8 +13,8 @@ export default (dom) => {
   $add(wrap, h_box, v_box)
   $add(dom, wrap)
 
-  const [v_inner, syncV, un_v] = Scroll(v_box, 'v'),
-    [h_inner, syncH, un_h] = Scroll(h_box, 'h'),
+  const [v_inner, syncV, un_v] = Scroll(v_box),
+    [h_inner, syncH, un_h] = Scroll(h_box, { axis: 'h' }),
     v_list = $div('List'),
     h_row = $div('Row')
 

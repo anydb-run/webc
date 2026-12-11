@@ -33,7 +33,7 @@ export const parse = (md_text = '') => parseBlocks(md_text),
     if (!parsed.has_math) return blocksToHtml(parsed, conf_li)
     const { ensure_font, font_url, mathRender } = mdConf(conf_li),
       { default: mathml, mathFontEnsure } = await import('../math/_.js')
-    if (ensure_font) mathFontEnsure(font_url)
+    if (ensure_font) mathFontEnsure({ font_url })
     return blocksToHtml(
       parsed,
       mathRender ? conf_li : [...conf_li, [MD_MATH_RENDER, mathml]]

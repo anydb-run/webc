@@ -80,8 +80,7 @@ const HOST_LI = [
               ['online', '', HOST_LI, onlineCmd, 'js', KEY_CDN],
               ['local', '', PM_LI, localCmd, 'sh', KEY_PM]
             ],
-            'online',
-            KEY_TAB
+            { active_val: 'online', store_key: KEY_TAB }
           ),
           un_i18n = $i18n((online, local, load_err) => {
             err_text = load_err
@@ -93,7 +92,9 @@ const HOST_LI = [
 
         if (demo_box && comp[COMP_DEMO] && DEMO_MAP[comp_name]) {
           comp_un_li.push(
-            lazyMount(demo_box, DEMO_MAP[comp_name], null, () => err_text)
+            lazyMount(demo_box, DEMO_MAP[comp_name], {
+              errTextGet: () => err_text
+            })
           )
         }
       },

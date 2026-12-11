@@ -17,6 +17,7 @@ const close = Box((card, boxClose) => {
 
 - `render(card, boxClose)`：挂载弹窗内容并可返回清理闭包
 - `dom`：挂载目标容器，默认使用 `$root()`
-- `cls`：附加至根节点 `.Box` 的额外类名（如 `Wide` 宽弹窗）
-- `onClose`：弹窗关闭后的通知回调
-- `closable`：是否允许遮罩、关闭按钮及 `Esc` 关闭，默认 `true`
+- 可选配置对象 `{ cls = '', onClose = null, closable = true }`
+  - `cls`：附加至根节点 `.Box` 的额外类名（如 `Wide` 宽弹窗）
+  - `onClose`：弹窗关闭后的通知回调
+  - `closable`：是否允许遮罩、关闭按钮及 `Esc` 关闭，默认 `true`

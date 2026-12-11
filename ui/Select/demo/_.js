@@ -15,15 +15,13 @@ export default (dom) => {
   const renderMsg = () => {
       if (selectedFn) $txt(msg, selectedFn(cur_val))
     },
-    { unmount: un_sel } = Select(
-      wrap,
-      ['bun', 'npx', 'deno'],
-      cur_val,
-      (val) => {
+    { unmount: un_sel } = Select(wrap, ['bun', 'npx', 'deno'], {
+      val: cur_val,
+      onChange: (val) => {
         cur_val = val
         renderMsg()
       }
-    ),
+    }),
     un_i18n = $i18n((selected) => {
       selectedFn = selected
       renderMsg()

@@ -5,9 +5,13 @@
 ## 使用示例
 
 ```js
-const [in_email, setEmail, un_email] = Input(form, '', 'email'),
-  [in_pass, setPass, un_pass] = Input(form, '', 'password'),
-  [in_url, setUrl, un_url] = Input(form, DEFAULT_URL, 'url', 'Sm Mono'),
+const [in_email, setEmail, un_email] = Input(form, { type: 'email' }),
+  [in_pass, setPass, un_pass] = Input(form, { type: 'password' }),
+  [in_url, setUrl, un_url] = Input(form, {
+    val: DEFAULT_URL,
+    type: 'url',
+    cls: 'Sm Mono'
+  }),
   un_t = $i18n((email, pass, pass_hint, verify_url) => {
     setEmail(email)
     setPass(pass, pass_hint(8))
@@ -26,7 +30,7 @@ const [in_email, setEmail, un_email] = Input(form, '', 'email'),
 
 ## 接口与参数
 
-- `Input(dom, val = '', type = 'text', cls = '')`：向 `dom` 挂载 `<label class="Input">` 并返回 `[ipt, set, unmount]`
+- `Input(dom, { val = '', type = 'text', cls = '' })`：向 `dom` 挂载 `<label class="Input">` 并返回 `[ipt, set, unmount]`
 - `ipt`：原生 `<input>` 元素，可直接读写 `.value` 或设置 `.disabled = true`
 - `set(label, hint?)`：原地更新浮动标签文本；传入 `hint` 时同步更新聚焦次级提示（未传或空值时自动保持 `' '` 以驱动 CSS 状态切换）
 - `unmount()`：卸载节点并清理

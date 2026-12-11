@@ -32,14 +32,18 @@ const C_LIST = 'CardLi',
   }
 
 // Mount a single glassmorphic card and return unmount callback
-export const cardOne = (dom, name, brief = '', href = '', onTap) => {
+export const cardOne = (
+  dom,
+  name,
+  { brief = '', href = '', onTap = null } = {}
+) => {
   const el = cardMake(name, brief, href)
   $add(dom, el)
   return $un(onTap ? [$on(el, 'tap', onTap)] : [], () => $rm(dom, el))
 }
 
 // Mount a responsive glassmorphic card grid and return [setList, setActive, unmount]
-export default (dom, item_li = [], onPick) => {
+export default (dom, item_li = [], { onPick = null } = {}) => {
   const list_el = $div(C_LIST)
   $add(dom, list_el)
 

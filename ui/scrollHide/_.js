@@ -6,7 +6,7 @@ const topOf = (sv, e) => {
 }
 
 // Toggle visibility and float callback on scroll down (hide) and scroll up (show) with anti-jitter delta
-export default (scroll_view, onChange, offset = 48, delta = 6) => {
+export default (scroll_view, onChange, { offset = 48, delta = 6 } = {}) => {
   if (!scroll_view || typeof onChange !== 'function') return () => {}
   let last_top = scroll_view.scrollTop ?? scroll_view.scrollY ?? 0,
     hidden = false,

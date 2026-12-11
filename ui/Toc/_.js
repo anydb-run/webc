@@ -34,8 +34,7 @@ const C_ACTIVE = 'A',
 // Bind scroll-spy highlighting onto a pre-rendered SSG .Menu.Toc panel
 export const tocHydrate = (
   root,
-  scroll_view = globalThis.window,
-  offset = 110
+  { scroll_view = globalThis.window, offset = 110 } = {}
 ) => {
   if (!root || !scroll_view) return () => {}
   const doc = globalThis.document,
@@ -57,8 +56,7 @@ export const tocHydrate = (
       const cur = pair_li[idx]?.[0] || null
       pair_li.forEach(([a]) => $toggle(a, C_ACTIVE, a === cur))
     },
-    scroll_view,
-    offset
+    { scroll_view, offset }
   )
 }
 
@@ -67,8 +65,7 @@ export default (
   dom,
   title = '',
   src = [],
-  scroll_view = globalThis.window,
-  offset = 110
+  { scroll_view = globalThis.window, offset = 110 } = {}
 ) => {
   let target_li = [],
     un_spy = () => {}
@@ -78,19 +75,16 @@ export default (
     setActive,
     setTitle,
     unmount: un_menu
-  } = Menu(
-    dom,
-    title,
-    [],
-    (_href, idx) => {
+  } = Menu(dom, title, [], {
+    onPick: (_href, idx) => {
       const t = target_li[idx],
         doc = globalThis.document,
         el = typeof t === 'string' ? doc?.getElementById?.(t) : t
       setActive(idx)
       el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
     },
-    C_TOC
-  )
+    cls: C_TOC
+  })
 
   const setSource = (next_src = []) => {
     un_spy()
@@ -104,7 +98,7 @@ export default (
         level
       ])
     )
-    un_spy = scrollSpy(target_li, setActive, scroll_view, offset)
+    un_spy = scrollSpy(target_li, setActive, { scroll_view, offset })
   }
 
   setSource(src)

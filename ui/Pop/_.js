@@ -13,7 +13,12 @@ const C_ROOT = 'Pop',
   }
 
 // Mount floating glassmorphic popover tooltip around a trigger and return [setOpen, unmount]
-export default (dom, triggerRender, popRender, pos = 'top', cls = '') => {
+export default (
+  dom,
+  triggerRender,
+  popRender,
+  { pos = 'top', cls = '' } = {}
+) => {
   const pos_cls = POS_MAP[pos] || '',
     base_cls = [C_ROOT, pos_cls, cls].filter(Boolean).join(' '),
     root = $div(base_cls),

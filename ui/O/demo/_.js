@@ -10,10 +10,12 @@ export default (dom) => {
   $add(dom, wrap)
 
   let badge = null
-  const [setTitle1, un_1] = O(wrap, ''),
-    [setTitle2, un_2] = O(wrap, '', (extra) => {
-      badge = $span('Note')
-      $add(extra, badge)
+  const [setTitle1, un_1] = O(wrap),
+    [setTitle2, un_2] = O(wrap, {
+      rightRender: (extra) => {
+        badge = $span('Note')
+        $add(extra, badge)
+      }
     }),
     un_i18n = $i18n((demo, comps, items_n) => {
       setTitle1(demo)

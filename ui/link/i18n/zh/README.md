@@ -15,6 +15,6 @@ const un_link = linkBind(document, (url, same_doc, hash) => {
 
 ## 导出接口
 
-- `selfLink(a, e, skip_li)`：同源 HTML 链接阻止默认跳转并返回 `[url, same_doc, hash]`（外链自动补齐 `target="_blank"` 与 `rel="noopener noreferrer"` 并返回 `null`）
-- `linkBind(root, onNav, skip_li)`：在容器上代理 `click` 事件，回调签名为 `(url, same_doc, hash, link)`，返回卸载函数
+- `selfLink(a, e, { skip_li = DEFAULT_SKIP_LI })`：同源 HTML 链接阻止默认跳转并返回 `[url, same_doc, hash]`（外链自动补齐 `target="_blank"` 与 `rel="noopener noreferrer"` 并返回 `null`）
+- `linkBind(root, onNav, { skip_li = DEFAULT_SKIP_LI })`：在容器上代理 `click` 事件，回调签名为 `(url, same_doc, hash, link)`，返回卸载函数
 - `DEFAULT_SKIP_LI`：默认跳过的静态资源前缀列表（`/static/`、`/ls/`、`/font/` 等）

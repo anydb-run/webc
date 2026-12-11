@@ -7,7 +7,7 @@ const C_ROOT = 'O',
   C_EXTRA = 'Extra'
 
 // Mount blue-ring section heading with optional right slot and return [setTitle, unmount]
-export default (dom, title = '', rightRender) => {
+export default (dom, { title = '', rightRender = null } = {}) => {
   const root = $div(C_ROOT),
     text_el = $span(C_TEXT),
     setTitle = (val) => $txt(text_el, val)

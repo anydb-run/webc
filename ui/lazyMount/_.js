@@ -17,7 +17,7 @@ const C_LOAD_BOX = 'LoadBox',
   C_ERR = 'Btn LoadErr'
 
 // Dynamically import and mount a view module inside host with loading indicator, race protection, and tap retry
-export default (host, loader, onReady, errTextGet) => {
+export default (host, loader, { onReady = null, errTextGet = null } = {}) => {
   if (!host || typeof loader !== 'function') return () => {}
   let active = true,
     child_un = null,

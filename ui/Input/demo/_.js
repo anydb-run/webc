@@ -7,17 +7,19 @@ import Input from '../_.js'
 // Standalone demo showcasing empty, preset, focus-hint, compact monospace, error, and disabled Input states
 export default (dom) => {
   const wrap = $div('DemoCol InputDemo'),
-    [, setEmail, un_email] = Input(wrap, '', 'email'),
-    [, setSite, un_site] = Input(wrap, 'https://webc.site', 'url'),
-    [, setPass, un_pass] = Input(wrap, '', 'password'),
-    [, setEnd, un_end] = Input(
-      wrap,
-      'http://127.0.0.1:8088/verify',
-      'url',
-      'Sm Mono'
-    ),
-    [, setUser, un_user] = Input(wrap, 'bad@name', 'text', 'Err'),
-    [in_id, setId, un_id] = Input(wrap, 'usr_9f2a4c'),
+    [, setEmail, un_email] = Input(wrap, { type: 'email' }),
+    [, setSite, un_site] = Input(wrap, {
+      val: 'https://webc.site',
+      type: 'url'
+    }),
+    [, setPass, un_pass] = Input(wrap, { type: 'password' }),
+    [, setEnd, un_end] = Input(wrap, {
+      val: 'http://127.0.0.1:8088/verify',
+      type: 'url',
+      cls: 'Sm Mono'
+    }),
+    [, setUser, un_user] = Input(wrap, { val: 'bad@name', cls: 'Err' }),
+    [in_id, setId, un_id] = Input(wrap, { val: 'usr_9f2a4c' }),
     un_i18n = $i18n(
       (email, site, pass, pass_hint, endpoint, user, account_id) => {
         setEmail(email)
