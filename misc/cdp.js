@@ -24,18 +24,18 @@ const BIN_CAND_LI = [
   wsConnect = (ws_url) =>
     new Promise((resolve, reject) => {
       const ws = new WebSocket(ws_url),
-        pending = new Map(),
+        pending_map = new Map(),
         evt_map = new Map()
       let seq = 0
 
       ws.onopen = () => {
-        const send = (method, params = {}, session_id = '') =>
+        const send = (method, param_obj = {}, session_id = '') =>
             new Promise((ok, fail) => {
               const id = ++seq,
                 msg = session_id
-                  ? { id, method, params, sessionId: session_id }
-                  : { id, method, params }
-              pending.set(id, [ok, fail])
+                  ? { id, method, params: param_obj, sessionId: session_id }
+                  : { id, method, params: param_obj }
+              pending_map.set(id, [ok, fail])
               ws.send(JSON.stringify(msg))
             }),
           onEvent = (method, fn) => {
@@ -56,25 +56,27 @@ const BIN_CAND_LI = [
       }
       ws.onerror = (err) => reject(err)
       ws.onmessage = (ev) => {
-        const msg = JSON.parse(String(ev.data))
-        if (msg.id) {
-          const hit = pending.get(msg.id)
+        const { id, error, result, method, params, sessionId } = JSON.parse(
+          String(ev.data)
+        )
+        if (id) {
+          const hit = pending_map.get(id)
           if (hit) {
-            pending.delete(msg.id)
-            if (msg.error) hit[1](new Error(msg.error.message || 'CDP error'))
-            else hit[0](msg.result)
+            pending_map.delete(id)
+            if (error) hit[1](new Error(error.message || 'CDP error'))
+            else hit[0](result)
           }
           return
         }
-        if (msg.method) {
-          const set = evt_map.get(msg.method)
+        if (method) {
+          const set = evt_map.get(method)
           if (set) {
-            for (const fn of [...set]) fn(msg.params, msg.sessionId || '')
+            for (const fn of [...set]) fn(params, sessionId || '')
           }
         }
       }
     }),
-  // Wait for browser stderr to print "DevTools listening on ws://..."
+  // Wait for browser stderr to print DevTools WebSocket URL
   wsUrlRead = async (proc, timeout_ms = 10000) => {
     const reader = proc.stderr.getReader(),
       dec = new TextDecoder(),
@@ -84,16 +86,16 @@ const BIN_CAND_LI = [
       const { value, done } = await reader.read()
       if (done) break
       buf += dec.decode(value, { stream: true })
-      const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/)
-      if (m) {
+      const hit = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/)
+      if (hit) {
         void reader.cancel().catch(() => {})
-        return m[1]
+        return hit[1]
       }
     }
     throw new Error('Timed out waiting for headless CDP WebSocket URL: ' + buf)
   }
 
-// Launch local headless Chromium (or connect to CDP_WS) and return [openPage, close]
+// Launch local headless Chromium (or connect to CDP_WS) and return [pageOpen, close]
 export const cdpLaunch = async () => {
   let proc = null,
     user_dir = '',
@@ -121,8 +123,8 @@ export const cdpLaunch = async () => {
   }
 
   const [send, onEvent, wsClose] = await wsConnect(ws_url),
-    // Open an isolated page target and return [nav, evalJs, resize, statsGet, statsClear, closePage]
-    openPage = async (w = 1280, h = 800) => {
+    // Open an isolated page target and return [nav, evalJs, resize, statsGet, statsClear, pageClose]
+    pageOpen = async (w = 1280, h = 800) => {
       const { targetId } = await send('Target.createTarget', {
           url: 'about:blank'
         }),
@@ -150,9 +152,11 @@ export const cdpLaunch = async () => {
       const un_li = [
           onEvent('Runtime.exceptionThrown', (p, sid) => {
             if (sid !== sessionId) return
-            const d = p.exceptionDetails
+            const detail = p.exceptionDetails
             err_li.push(
-              d?.exception?.description || d?.text || 'Runtime exception'
+              detail?.exception?.description ||
+                detail?.text ||
+                'Runtime exception'
             )
           }),
           onEvent('Runtime.consoleAPICalled', (p, sid) => {
@@ -169,11 +173,9 @@ export const cdpLaunch = async () => {
           }),
           onEvent('Network.responseReceived', (p, sid) => {
             if (sid !== sessionId) return
-            const url = p.response.url,
-              status = p.response.status,
-              mime = p.response.mimeType || '',
+            const { url, status, mimeType } = p.response,
               type = p.type || req_map.get(p.requestId)?.[1] || ''
-            req_li.push([url, status, mime, type])
+            req_li.push([url, status, mimeType || '', type])
           }),
           onEvent('Network.loadingFailed', (p, sid) => {
             if (sid !== sessionId || p.canceled) return
@@ -198,19 +200,19 @@ export const cdpLaunch = async () => {
           await sleep(wait_ms)
         },
         evalJs = async (expr) => {
-          const res = await psend('Runtime.evaluate', {
+          const { exceptionDetails, result } = await psend('Runtime.evaluate', {
             expression: '(async () => { return (' + expr + ') })()',
             awaitPromise: true,
             returnByValue: true
           })
-          if (res.exceptionDetails) {
+          if (exceptionDetails) {
             throw new Error(
-              res.exceptionDetails.exception?.description ||
-                res.exceptionDetails.text ||
+              exceptionDetails.exception?.description ||
+                exceptionDetails.text ||
                 'eval failed'
             )
           }
-          return res.result?.value
+          return result?.value
         },
         resize = (nw, nh) =>
           psend('Emulation.setDeviceMetricsOverride', {
@@ -225,12 +227,12 @@ export const cdpLaunch = async () => {
           req_li.length = 0
           fail_li.length = 0
         },
-        closePage = async () => {
+        pageClose = async () => {
           for (const un of un_li) un()
           await send('Target.closeTarget', { targetId }).catch(() => {})
         }
 
-      return [nav, evalJs, resize, statsGet, statsClear, closePage]
+      return [nav, evalJs, resize, statsGet, statsClear, pageClose]
     },
     close = async () => {
       wsClose()
@@ -243,5 +245,5 @@ export const cdpLaunch = async () => {
       if (user_dir) rmSync(user_dir, { recursive: true, force: true })
     }
 
-  return [openPage, close]
+  return [pageOpen, close]
 }

@@ -1,177 +1,187 @@
 import { describe, expect, test } from 'bun:test'
 import { domCompile } from '../pkg/pugc/src/dom.js'
+import {
+  $a,
+  $c,
+  $cls,
+  $each,
+  $f,
+  $h,
+  $if,
+  $n,
+  $rmBlock,
+  $t,
+  $tpl
+} from '../pkg/pugc/src/rt.js'
 import { ssrCompile } from '../pkg/pugc/src/ssr.js'
-import * as rt from '../pkg/pugc/src/rt.js'
 
-// Minimal browser-like DOM mock with <template> HTML parser for testing compiled DOM patch modules
-const makeTemplateDom = () => {
-  const mkNode = (nodeType, tag = '') => {
-    const node = {
-      nodeType,
-      tagName: tag.toUpperCase(),
-      className: '',
-      data: '',
-      attrs: new Map(),
-      children: [],
-      parentNode: null,
-      get childNodes() {
-        return node.children
-      },
-      get firstChild() {
-        return node.children[0] || null
-      },
-      get nextSibling() {
-        if (!node.parentNode) return null
-        const li = node.parentNode.children,
-          i = li.indexOf(node)
-        return i >= 0 ? li[i + 1] || null : null
-      },
-      get textContent() {
-        if (node.nodeType === 3) return node.data
-        return node.children.map((c) => c.textContent).join('')
-      },
-      set textContent(v) {
-        if (node.nodeType === 3) {
-          node.data = String(v ?? '')
-          return
-        }
-        node.children.length = 0
-        if (v !== '' && v != null) {
-          const t = mkNode(3)
-          t.data = String(v)
-          t.parentNode = node
-          node.children.push(t)
-        }
-      },
-      get innerHTML() {
-        return node._raw_html ?? node.textContent
-      },
-      set innerHTML(v) {
-        node._raw_html = String(v ?? '')
-      },
-      setAttribute: (k, v) => {
-        if (k === 'class') node.className = String(v)
-        node.attrs.set(k, String(v))
-      },
-      removeAttribute: (k) => {
-        if (k === 'class') node.className = ''
-        node.attrs.delete(k)
-      },
-      getAttribute: (k) =>
-        k === 'class' ? node.className : (node.attrs.get(k) ?? null),
-      appendChild: (child) => {
-        if (child.nodeType === 11) {
-          for (const c of [...child.children]) node.appendChild(c)
+// Minimal browser-like DOM mock with <template> HTML parser for compiled DOM patch tests
+const templateDomMake = () => {
+  const nodeMake = (nodeType, tag = '') => {
+      const node = {
+        nodeType,
+        tagName: tag.toUpperCase(),
+        className: '',
+        data: '',
+        attr_map: new Map(),
+        children: [],
+        parentNode: null,
+        get childNodes() {
+          return node.children
+        },
+        get firstChild() {
+          return node.children[0] || null
+        },
+        get nextSibling() {
+          if (!node.parentNode) return null
+          const li = node.parentNode.children,
+            i = li.indexOf(node)
+          return i >= 0 ? li[i + 1] || null : null
+        },
+        get textContent() {
+          if (node.nodeType === 3) return node.data
+          return node.children.map((c) => c.textContent).join('')
+        },
+        set textContent(v) {
+          if (node.nodeType === 3) {
+            node.data = String(v ?? '')
+            return
+          }
+          node.children.length = 0
+          if (v !== '' && v != null) {
+            const t = nodeMake(3)
+            t.data = String(v)
+            t.parentNode = node
+            node.children.push(t)
+          }
+        },
+        get innerHTML() {
+          return node._raw_html ?? node.textContent
+        },
+        set innerHTML(v) {
+          node._raw_html = String(v ?? '')
+        },
+        setAttribute: (k, v) => {
+          if (k === 'class') node.className = String(v)
+          node.attr_map.set(k, String(v))
+        },
+        removeAttribute: (k) => {
+          if (k === 'class') node.className = ''
+          node.attr_map.delete(k)
+        },
+        getAttribute: (k) =>
+          k === 'class' ? node.className : (node.attr_map.get(k) ?? null),
+        appendChild: (child) => {
+          if (child.nodeType === 11) {
+            for (const c of [...child.children]) node.appendChild(c)
+            return child
+          }
+          if (child.parentNode) child.remove()
+          child.parentNode = node
+          node.children.push(child)
           return child
-        }
-        if (child.parentNode) child.remove()
-        child.parentNode = node
-        node.children.push(child)
-        return child
-      },
-      append: (...items) => {
-        for (const it of items) node.appendChild(it)
-      },
-      before: (...items) => {
-        const parent = node.parentNode
-        if (!parent) return
-        for (const it of items) {
-          if (it.nodeType === 11) {
-            node.before(...[...it.children])
-            continue
+        },
+        append: (...item_li) => {
+          for (const it of item_li) node.appendChild(it)
+        },
+        before: (...item_li) => {
+          const parent = node.parentNode
+          if (!parent) return
+          for (const it of item_li) {
+            if (it.nodeType === 11) {
+              node.before(...[...it.children])
+              continue
+            }
+            if (it.parentNode) it.remove()
+            const idx = parent.children.indexOf(node)
+            it.parentNode = parent
+            parent.children.splice(idx, 0, it)
           }
-          if (it.parentNode) it.remove()
+        },
+        remove: () => {
+          const parent = node.parentNode
+          if (!parent) return
           const idx = parent.children.indexOf(node)
-          it.parentNode = parent
-          parent.children.splice(idx, 0, it)
-        }
-      },
-      remove: () => {
-        const parent = node.parentNode
-        if (!parent) return
-        const idx = parent.children.indexOf(node)
-        if (idx >= 0) parent.children.splice(idx, 1)
-        node.parentNode = null
-      },
-      cloneNode: (deep) => {
-        const cp = mkNode(node.nodeType, node.tagName)
-        cp.className = node.className
-        cp.data = node.data
-        cp.attrs = new Map(node.attrs)
-        if (deep) {
-          for (const c of node.children) cp.appendChild(c.cloneNode(true))
-        }
-        return cp
-      }
-    }
-    return node
-  }
-
-  // Parse simple well-formed static HTML generated by pkg/pugc
-  const parseHtml = (html) => {
-    const frag = mkNode(11),
-      stack = [frag],
-      voids = new Set(['meta', 'link', 'br', 'hr', 'img', 'input'])
-    let i = 0
-    while (i < html.length) {
-      if (html.startsWith('<!--', i)) {
-        const end = html.indexOf('-->', i + 4),
-          cmt = mkNode(8)
-        cmt.data = html.slice(i + 4, end)
-        stack[stack.length - 1].appendChild(cmt)
-        i = end + 3
-      } else if (html.startsWith('</', i)) {
-        const end = html.indexOf('>', i + 2)
-        stack.pop()
-        i = end + 1
-      } else if (html[i] === '<') {
-        const end = html.indexOf('>', i + 1),
-          inside = html.slice(i + 1, end).trim(),
-          sp = inside.search(/\s/),
-          tag = (sp === -1 ? inside : inside.slice(0, sp)).toLowerCase(),
-          el = mkNode(1, tag)
-        if (sp !== -1) {
-          const attr_str = inside.slice(sp + 1),
-            re = /([a-zA-Z0-9_-]+)(?:="([^"]*)")?/g
-          let m
-          while ((m = re.exec(attr_str))) {
-            el.setAttribute(m[1], m[2] ?? '')
+          if (idx >= 0) parent.children.splice(idx, 1)
+          node.parentNode = null
+        },
+        cloneNode: (deep) => {
+          const cp = nodeMake(node.nodeType, node.tagName)
+          cp.className = node.className
+          cp.data = node.data
+          cp.attr_map = new Map(node.attr_map)
+          if (deep) {
+            for (const c of node.children) cp.appendChild(c.cloneNode(true))
           }
+          return cp
         }
-        stack[stack.length - 1].appendChild(el)
-        if (!voids.has(tag)) stack.push(el)
-        i = end + 1
-      } else {
-        const next_lt = html.indexOf('<', i),
-          end = next_lt === -1 ? html.length : next_lt,
-          txt = mkNode(3)
-        txt.data = html.slice(i, end)
-        stack[stack.length - 1].appendChild(txt)
-        i = end
       }
+      return node
+    },
+    htmlParse = (html) => {
+      const frag = nodeMake(11),
+        stack_li = [frag],
+        void_set = new Set(['meta', 'link', 'br', 'hr', 'img', 'input'])
+      let i = 0
+      while (i < html.length) {
+        if (html.startsWith('<!--', i)) {
+          const end = html.indexOf('-->', i + 4),
+            cmt = nodeMake(8)
+          cmt.data = html.slice(i + 4, end)
+          stack_li[stack_li.length - 1].appendChild(cmt)
+          i = end + 3
+        } else if (html.startsWith('</', i)) {
+          const end = html.indexOf('>', i + 2)
+          stack_li.pop()
+          i = end + 1
+        } else if (html[i] === '<') {
+          const end = html.indexOf('>', i + 1),
+            inside = html.slice(i + 1, end).trim(),
+            sp = inside.search(/\s/),
+            tag = (sp === -1 ? inside : inside.slice(0, sp)).toLowerCase(),
+            el = nodeMake(1, tag)
+          if (sp !== -1) {
+            const attr_str = inside.slice(sp + 1),
+              re = /([a-zA-Z0-9_-]+)(?:="([^"]*)")?/g
+            let hit
+            while ((hit = re.exec(attr_str))) {
+              el.setAttribute(hit[1], hit[2] ?? '')
+            }
+          }
+          stack_li[stack_li.length - 1].appendChild(el)
+          if (!void_set.has(tag)) stack_li.push(el)
+          i = end + 1
+        } else {
+          const next_lt = html.indexOf('<', i),
+            end = next_lt === -1 ? html.length : next_lt,
+            txt = nodeMake(3)
+          txt.data = html.slice(i, end)
+          stack_li[stack_li.length - 1].appendChild(txt)
+          i = end
+        }
+      }
+      return frag
     }
-    return frag
-  }
 
   return {
     createElement: (tag) => {
       if (tag === 'template') {
         let html = ''
         const tpl = {
-          content: mkNode(11),
+          content: nodeMake(11),
           get innerHTML() {
             return html
           },
           set innerHTML(v) {
             html = String(v ?? '')
-            tpl.content = parseHtml(html)
+            tpl.content = htmlParse(html)
           }
         }
         return tpl
       }
-      return mkNode(1, tag)
+      return nodeMake(1, tag)
     },
-    makeRoot: () => mkNode(1, 'main')
+    rootMake: () => nodeMake(1, 'main')
   }
 }
 
@@ -216,9 +226,8 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
     expect(code).not.toContain('pug-lexer')
     expect(code).not.toContain('pug-parser')
 
-    // Evaluate compiled module against mock DOM and real pkg/pugc/src/rt.js
     const prev_doc = globalThis.document,
-      mock_doc = makeTemplateDom()
+      mock_doc = templateDomMake()
     globalThis.document = mock_doc
 
     try {
@@ -238,20 +247,8 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
           '$t',
           '$tpl',
           body_only
-        )(
-          rt.$a,
-          rt.$c,
-          rt.$cls,
-          rt.$each,
-          rt.$f,
-          rt.$h,
-          rt.$if,
-          rt.$n,
-          rt.$rmBlock,
-          rt.$t,
-          rt.$tpl
-        ),
-        host = mock_doc.makeRoot(),
+        )($a, $c, $cls, $each, $f, $h, $if, $n, $rmBlock, $t, $tpl),
+        host = mock_doc.rootMake(),
         [frag, node_li, patch, unmount] = factory([
           'Title 1',
           'Sub 1',
@@ -267,18 +264,16 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
       const sec = node_li[0],
         h1 = sec.children[0],
         ul = sec.children.find((c) => c.tagName === 'UL'),
-        md = sec.children.find((c) => c.tagName === 'ARTICLE')
+        md = sec.children.find((c) => c.tagName === 'ARTICLE'),
+        li_a = ul.children[0],
+        li_b = ul.children[1]
 
       expect(h1.textContent).toBe('Title 1')
       expect(sec.children.some((c) => c.className === 'Note')).toBe(true)
       expect(md.innerHTML).toBe('<p>v1</p>')
-
-      const li_a = ul.children[0],
-        li_b = ul.children[1]
       expect(li_a.className).toBe('Item A')
       expect(li_b.className).toBe('Item')
 
-      // Patch in place: hide conditional branch, swap active item, reorder & add new item
       patch([
         'Title 2',
         '',
@@ -295,15 +290,14 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
       expect(sec.children.some((c) => c.className === 'Note')).toBe(false)
       expect(md.innerHTML).toBe('<p>v2</p>')
 
-      // Keyed nodes 'a' and 'b' MUST be the exact same DOM node instances reused in place
-      const items = ul.children.filter((c) => c.tagName === 'LI')
-      expect(items.length).toBe(3)
-      expect(items[0]).toBe(li_b)
-      expect(items[0].className).toBe('Item A')
-      expect(items[1].textContent).toBe('Gamma')
-      expect(items[2]).toBe(li_a)
-      expect(items[2].className).toBe('Item')
-      expect(items[2].textContent).toBe('Alpha!')
+      const item_li = ul.children.filter((c) => c.tagName === 'LI')
+      expect(item_li.length).toBe(3)
+      expect(item_li[0]).toBe(li_b)
+      expect(item_li[0].className).toBe('Item A')
+      expect(item_li[1].textContent).toBe('Gamma')
+      expect(item_li[2]).toBe(li_a)
+      expect(item_li[2].className).toBe('Item')
+      expect(item_li[2].textContent).toBe('Alpha!')
 
       unmount()
       expect(host.children.length).toBe(0)

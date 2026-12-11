@@ -272,20 +272,13 @@ describe('pkg/site SSG modules', () => {
         ext: '.html'
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
-      renderer = await siteRenderer(conf),
+      [, pageBuild, pageHtml] = await siteRenderer(conf),
       r_idx = page_li.findIndex((p) => p.out === 'blog/2026/release'),
       page = page_li[r_idx]
 
     expect(page).toBeDefined()
-    const built = await renderer.pageBuild(
-        page,
-        'zh',
-        comp_li,
-        page_li,
-        new Map(),
-        []
-      ),
-      html = await renderer.pageHtml(
+    const built = await pageBuild(page, 'zh', comp_li, page_li, new Map(), []),
+      html = await pageHtml(
         built[PB_PAGE],
         built[PB_SIDE],
         built[PB_EXTRA],
@@ -296,7 +289,7 @@ describe('pkg/site SSG modules', () => {
         lang_li,
         comp_li,
         page_li,
-        { css_li: [], js_li: [] }
+        [[], []]
       )
 
     expect(html).toContain(
@@ -335,20 +328,13 @@ describe('pkg/site SSG modules', () => {
         ext: '.html'
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
-      renderer = await siteRenderer(conf),
+      [, pageBuild, pageHtml] = await siteRenderer(conf),
       r_idx = page_li.findIndex((p) => p.out === 'blog/index'),
       page = page_li[r_idx]
 
     expect(page).toBeDefined()
-    const built = await renderer.pageBuild(
-        page,
-        'zh',
-        comp_li,
-        page_li,
-        new Map(),
-        []
-      ),
-      html = await renderer.pageHtml(
+    const built = await pageBuild(page, 'zh', comp_li, page_li, new Map(), []),
+      html = await pageHtml(
         built[PB_PAGE],
         built[PB_SIDE],
         built[PB_EXTRA],
@@ -359,7 +345,7 @@ describe('pkg/site SSG modules', () => {
         lang_li,
         comp_li,
         page_li,
-        { css_li: [], js_li: [] }
+        [[], []]
       )
 
     expect(html).toContain('class="DocGrid WideSide BlogIdx"')
@@ -378,12 +364,12 @@ describe('pkg/site SSG modules', () => {
         ext: '.html'
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
-      renderer = await siteRenderer(conf),
+      [, pageBuild, pageHtml] = await siteRenderer(conf),
       r_idx = page_li.findIndex((p) => p.out === 'doc/dev'),
       dev_page = page_li[r_idx]
 
     expect(dev_page).toBeDefined()
-    const built = await renderer.pageBuild(
+    const built = await pageBuild(
         dev_page,
         'zh',
         comp_li,
@@ -391,7 +377,7 @@ describe('pkg/site SSG modules', () => {
         new Map(),
         []
       ),
-      html = await renderer.pageHtml(
+      html = await pageHtml(
         built[PB_PAGE],
         built[PB_SIDE],
         built[PB_EXTRA],
@@ -402,7 +388,7 @@ describe('pkg/site SSG modules', () => {
         lang_li,
         comp_li,
         page_li,
-        { css_li: [], js_li: [] }
+        [[], []]
       )
 
     expect(html).toContain('<a href="/zh/doc/styl.html">')
