@@ -1,15 +1,12 @@
 import './_.styl'
 import { $find, $get, $toggle, $un } from '../dom/_.js'
 import Menu from '../Menu/_.js'
-import scrollSpy, { spyScan } from '../scrollSpy/_.js'
+import scrollSpy from '../scrollSpy/_.js'
 
 const C_ACTIVE = 'A',
   C_TOC = 'Toc',
   C_ITEM = 'MenuItem',
-  collectItems = (root) =>
-    typeof root?.querySelectorAll === 'function'
-      ? [...root.querySelectorAll('.' + C_ITEM)]
-      : $find(root, C_ITEM),
+  collectItems = (root) => $find(root, C_ITEM),
   idFromHref = (raw_href = '') => {
     if (!raw_href.startsWith('#')) return ''
     const raw_id = raw_href.slice(1)
@@ -19,17 +16,13 @@ const C_ACTIVE = 'A',
       return raw_id
     }
   },
-  normalizeItems = (src) => {
-    if (Array.isArray(src)) {
-      return src.map(([label, id_or_el = '', level = 2, el = null]) => {
-        const is_str = typeof id_or_el === 'string',
-          id = is_str ? id_or_el.replace(/^#/, '') : ''
-        return [id, label, level, el || (is_str ? id : id_or_el)]
-      })
-    }
-    if (src?.querySelectorAll) return spyScan(src)
-    return []
-  }
+  normalizeItems = (src = []) =>
+    src.map(([label, id = '', level = 2, el = null]) => [
+      String(id).replace(/^#/, ''),
+      label,
+      level,
+      el
+    ])
 
 // Bind scroll-spy highlighting onto a pre-rendered SSG .Menu.Toc panel
 export const tocHydrate = (
@@ -94,8 +87,11 @@ export default (
 
   const setSource = (next_src = []) => {
     un_spy()
-    const entry_li = normalizeItems(next_src)
-    target_li = entry_li.map(([, , , target]) => target)
+    const entry_li = normalizeItems(next_src),
+      doc = globalThis.document
+    target_li = entry_li.map(
+      ([id, , , el]) => el || doc?.getElementById?.(id) || null
+    )
     setMenuItems(
       entry_li.map(([id, label, level], idx) => [
         label,

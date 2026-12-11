@@ -24,8 +24,7 @@ const C_ROOT = 'Copy',
 
 // Mount compact icon Copy button with Pop tooltip onto dom and return cleanup callback
 export default (dom, textGet) => {
-  const root = $div(C_ROOT),
-    text_get = typeof textGet === 'function' ? textGet : () => textGet
+  const root = $div(C_ROOT)
   $add(dom, root)
 
   let timer = 0,
@@ -65,7 +64,7 @@ export default (dom, textGet) => {
       syncText()
     },
     onTap = () => {
-      const val = text_get() ?? ''
+      const val = textGet() ?? ''
       if (!val) return
       clipWrite(val)
       is_done = true

@@ -27,8 +27,8 @@ export default (dom, triggerRender, popRender, pos = 'top', cls = '') => {
   $add(root, trig, tip)
   $add(dom, root)
 
-  const un_trig = triggerRender?.(trig),
-    un_tip = popRender?.(body)
+  const un_trig = triggerRender(trig),
+    un_tip = popRender(body)
   $unPush(un_li, un_trig)
   $unPush(un_li, un_tip)
 

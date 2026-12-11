@@ -53,7 +53,7 @@ export default (render, dom, cls = '', onClose, closable = true) => {
     )
   }
 
-  const child_un = render?.(card, boxClose)
+  const child_un = render(card, boxClose)
   $unPush(un_li, child_un)
   return boxClose
 }

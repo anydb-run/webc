@@ -11,5 +11,5 @@ const unmount = Copy(container, () => 'https://webc.site')
 ## 参数说明
 
 - `dom`：挂载目标节点
-- `textGet`：待复制字符串或读取文本的函数 `() => string`
+- `textGet()`：每次点击时读取待复制文本的函数，必须返回字符串
 - 返回值：`unmount()` 清理函数，销毁事件、定时器与语言订阅

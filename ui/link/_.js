@@ -76,7 +76,7 @@ export const DEFAULT_SKIP_LI = [
   },
   // Bind delegated click handler for internal navigation and automatic external _blank handling
   linkBind = (root, onNav, skip_li = DEFAULT_SKIP_LI) => {
-    if (!root || typeof onNav !== 'function') return () => {}
+    if (!root) return () => {}
     return $hub(root, 'click', (e) => {
       if (hasModKey(e)) return
       const link = e.target?.closest?.('a')

@@ -47,7 +47,7 @@ export default (dom, render, side = 'left', onClose = null) => {
     close = () => setOpen(false),
     toggle = () => setOpen(!is_open),
     isOpen = () => is_open,
-    child_un = render ? render(body, close) : null
+    child_un = render(body, close)
 
   if (child_un !== null) sync()
 

@@ -16,10 +16,15 @@ export default (dom) => {
 
   const renderStatus = () =>
       $txt(status, picked_name && pickedFn ? pickedFn(picked_name) : txt_hint),
-    [setList, un_search] = Search(bar, [], dom, ([name]) => {
-      picked_name = name
-      renderStatus()
-    }),
+    [setList, un_search] = Search(
+      bar,
+      () => [],
+      dom,
+      ([name]) => {
+        picked_name = name
+        renderStatus()
+      }
+    ),
     un_i18n = $i18n(
       (
         hint,
@@ -38,7 +43,7 @@ export default (dom) => {
       ) => {
         txt_hint = hint
         pickedFn = picked
-        setList([
+        setList(() => [
           ['Back', d_back],
           ['Bg', d_bg],
           ['Box', d_box],

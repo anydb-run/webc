@@ -62,28 +62,15 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       if (notify && changed) onChange?.(next_val)
     },
     setLabels = (label_li = []) => {
-      if (!label_li.length) return
-      if (Array.isArray(label_li[0])) {
-        const map = new Map(label_li)
-        row_li.forEach(([val, btn, , is_fn]) => {
-          if (!is_fn && map.has(val)) $txt(btn, map.get(val))
-        })
-        return
-      }
-      row_li.forEach(([, btn, , is_fn], idx) => {
-        if (!is_fn && label_li[idx] !== undefined) $txt(btn, label_li[idx])
+      row_li.forEach(([, btn], idx) => {
+        if (label_li[idx] !== undefined) $txt(btn, label_li[idx])
       })
     }
 
-  item_li.forEach(([val, label, renderPanel]) => {
-    const btn = $b(C_BTN),
-      is_fn = typeof label === 'function'
-    if (is_fn) {
-      const un_lbl = label(btn)
-      $unPush(un_li, un_lbl)
-    } else {
-      $txt(btn, label)
-    }
+  item_li.forEach(([val, label = '', renderPanel, labelRender]) => {
+    const btn = $b(C_BTN)
+    $txt(btn, label)
+    if (labelRender) $unPush(un_li, labelRender(btn))
     $add(nav, btn)
 
     let panel = null
@@ -96,7 +83,7 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       }
     }
 
-    row_li.push([val, btn, panel, is_fn])
+    row_li.push([val, btn, panel])
     un_li.push($on(btn, 'tap', () => setVal(val, true)))
   })
 

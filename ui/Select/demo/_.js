@@ -17,7 +17,11 @@ export default (dom) => {
     },
     { unmount: un_sel } = Select(
       wrap,
-      ['bun', 'npx', 'deno'],
+      [
+        ['bun', 'bun'],
+        ['npx', 'npx'],
+        ['deno', 'deno']
+      ],
       cur_val,
       (val) => {
         cur_val = val

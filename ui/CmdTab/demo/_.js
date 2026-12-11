@@ -12,7 +12,10 @@ export default (dom) => {
         [
           'online',
           '',
-          ['cdn.jsdmirror.com', 'cdn.jsdelivr.net'],
+          [
+            ['cdn.jsdmirror.com', 'cdn.jsdmirror.com'],
+            ['cdn.jsdelivr.net', 'cdn.jsdelivr.net']
+          ],
           (host) =>
             "import Box from 'https://" + host + "/npm/@webc.site/ui/Box.js'",
           'js'
@@ -20,7 +23,11 @@ export default (dom) => {
         [
           'local',
           '',
-          ['bun', 'npx', 'deno'],
+          [
+            ['bun', 'bun'],
+            ['npx', 'npx'],
+            ['deno', 'deno']
+          ],
           (pm) =>
             pm === 'deno'
               ? 'deno run -A npm:@webc.site/cli add Box'

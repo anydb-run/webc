@@ -23,6 +23,8 @@ const HOST_LI = [
     'gcore.jsdelivr.net'
   ],
   PM_LI = ['bun', 'npx', 'deno'],
+  HOST_OPT_LI = HOST_LI.map((host) => [host, host]),
+  PM_OPT_LI = PM_LI.map((pm) => [pm, pm]),
   PM_CMD_LI = [
     (name) => 'bun x @webc.site/cli add ' + name,
     (name) => 'npx @webc.site/cli add ' + name,
@@ -77,8 +79,8 @@ const HOST_LI = [
         const [setLabels, , un_cmd] = CmdTab(
             use_box,
             [
-              ['online', '', HOST_LI, onlineCmd, 'js', KEY_CDN],
-              ['local', '', PM_LI, localCmd, 'sh', KEY_PM]
+              ['online', '', HOST_OPT_LI, onlineCmd, 'js', KEY_CDN],
+              ['local', '', PM_OPT_LI, localCmd, 'sh', KEY_PM]
             ],
             'online',
             KEY_TAB

@@ -6,11 +6,16 @@
 
 ```js
 toast('已保存修改', 3)
+toastRender((body, close) => {
+  body.textContent = '自定义内容'
+  close()
+})
 toastErr('网络请求失败')
 ```
 
 ## 参数与导出
 
-- `toast(msg_or_render, timeout_s = 5, dom = null)`：显示提示条并返回 `close()` 关闭函数，`timeout_s = 0` 时不自动关闭
-- `toastErr(msg_or_render, timeout_s = 5, dom = null)`：共用底层实现，显示红色错误样式提示条
+- `toast(msg, timeout_s = 5, dom = null)`：显示纯文本提示条并返回 `close()` 关闭函数，`timeout_s = 0` 时不自动关闭
+- `toastRender(render, timeout_s = 5, dom = null)`：`render(body, close)` 自定义内容并返回清理函数
+- `toastErr(msg, timeout_s = 5, dom = null)`：共用底层实现，显示红色错误样式文本提示条
 - 默认导出同 `toast`

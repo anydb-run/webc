@@ -23,9 +23,8 @@ const C_ROOT = 'Select',
   C_OPT = 'Opt',
   C_OPT_TXT = 'OptTxt',
   C_OPT_META = 'OptMeta',
-  C_ACTIVE = 'A',
-  // Option forms: 'v' | [value, label] | [value, label, meta]; meta is a muted trailing hint
-  normOpt = (item) => (Array.isArray(item) ? item : [item, item])
+  C_ACTIVE = 'A'
+// Option tuple: [value, label, meta?]; meta is a muted trailing hint
 
 // Mount liquid-glass custom dropdown select and return { setVal, getVal, setOpts, unmount }
 export default (dom, opt_li = [], val = '', onChange) => {
@@ -74,7 +73,7 @@ export default (dom, opt_li = [], val = '', onChange) => {
       opt_row_li.forEach(([, opt_el]) => $rm(menu, opt_el))
       opt_un_li = []
       opt_row_li = []
-      pair_li = next_opt_li.map(normOpt)
+      pair_li = next_opt_li
       label_map = new Map(pair_li)
       if (!label_map.has(cur_val)) cur_val = pair_li[0]?.[0] ?? ''
 

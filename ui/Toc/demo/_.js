@@ -2,6 +2,7 @@ import './_.styl'
 import { $add, $div, $new, $rm, $txt, $un } from '../../dom/_.js'
 import { $i18n } from '@webc.site/i18n'
 import Scroll from '../../Scroll/_.js'
+import { spyScan } from '../../scrollSpy/_.js'
 import Toc from '../_.js'
 
 // Interactive demo scrolling an article container with live Toc spy highlighting
@@ -21,7 +22,7 @@ export default (dom) => {
   const [setSource, setTitle, un_toc] = Toc(
       aside,
       '',
-      article,
+      spyScan(article),
       scroll_view,
       48
     ),
@@ -36,7 +37,7 @@ export default (dom) => {
         $txt(p_el, pair_li[idx][1].repeat(3))
       })
       setTitle(title)
-      setSource(article)
+      setSource(spyScan(article))
       sync()
     })
 

@@ -16,5 +16,5 @@ const heading_li = spyScan(article_el),
 
 ## 参数与导出
 
-- 默认导出 `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：监听 `scroll_view` 滚动事件，当命中元素下标变化时回调 `onActive(idx, el)`，返回清理函数 `unmount()`
+- 默认导出 `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` 固定为元素数组，监听 `scroll_view` 滚动事件，当命中元素下标变化时回调 `onActive(idx, el)`，返回清理函数 `unmount()`
 - 命名导出 `spyScan(container, sel = 'h2[id], h3[id]')`：扫描容器内带 `id` 的标题元素，返回 `[[id, text, level, el], ...]`

@@ -18,7 +18,6 @@ const C_LOAD_BOX = 'LoadBox',
 
 // Dynamically import and mount a view module inside host with loading indicator, race protection, and tap retry
 export default (host, loader, onReady, errTextGet) => {
-  if (!host || typeof loader !== 'function') return () => {}
   let active = true,
     child_un = null,
     un_err = null

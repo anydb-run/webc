@@ -59,6 +59,7 @@ let tmp_dir = '',
   Input,
   i18nOpen,
   toast,
+  toastRender,
   toastErr,
   Tab,
   Pop,
@@ -188,6 +189,7 @@ beforeAll(async () => {
   Input = (await import(join(tmp_dir, 'Input', '_.js'))).default
   const toast_mod = await import(join(tmp_dir, 'Toast', '_.js'))
   toast = toast_mod.toast
+  toastRender = toast_mod.toastRender
   toastErr = toast_mod.toastErr
   Tab = (await import(join(tmp_dir, 'Tab', '_.js'))).default
   Pop = (await import(join(tmp_dir, 'Pop', '_.js'))).default
@@ -496,7 +498,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
 
     // Auto-dismiss timeout applies exit animation then cleans remaining toast + stack
     let timed_clean = 0
-    toast(
+    toastRender(
       () => () => {
         ++timed_clean
       },
@@ -551,7 +553,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       setTabLabels(['First', 'Second'])
       expect(btn_li[0].textContent).toBe('First')
       expect(btn_li[1].textContent).toBe('Second')
-      setTabLabels([['one', 'Uno']])
+      setTabLabels(['Uno'])
       expect(btn_li[0].textContent).toBe('Uno')
 
       btn_li[0].emit('click')
@@ -649,7 +651,16 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       getVal,
       setOpts,
       unmount: un_sel
-    } = Select(host, ['bun', 'npx', 'deno'], 'bun', (v) => sel_changes.push(v))
+    } = Select(
+      host,
+      [
+        ['bun', 'bun'],
+        ['npx', 'npx'],
+        ['deno', 'deno']
+      ],
+      'bun',
+      (v) => sel_changes.push(v)
+    )
     expect(getVal()).toBe('bun')
     const sel_el = findByClass(host, 'Select')[0],
       sel_trig = findByClass(sel_el, 'Val')[0],
@@ -849,7 +860,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     )
 
     // Pushing new source via setList updates open modal immediately
-    setList([
+    setList(() => [
       ['Box', 'Pushed Modal', '/Box'],
       ['Copy', 'Pushed Copy', '/Copy']
     ])
@@ -1309,7 +1320,13 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     h2_a.rect = { top: 20 }
     h3_b.rect = { top: 240 }
     const toc_host = dom.makeNode('div'),
-      [setTocSrc, setTocTitle, un_toc] = Toc(toc_host, 'TOC', article, sv, 100),
+      [setTocSrc, setTocTitle, un_toc] = Toc(
+        toc_host,
+        'TOC',
+        spyScan(article),
+        sv,
+        100
+      ),
       toc_links = findByClass(toc_host, 'MenuItem')
     expect(toc_links.length).toBe(2)
     setTocTitle('Outline')
@@ -1320,7 +1337,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     sv.emit('scroll')
     expect(toc_links[0].classList.contains('A')).toBe(false)
     expect(toc_links[1].classList.contains('A')).toBe(true)
-    setTocSrc([['Custom', h2_a, 2]])
+    setTocSrc([['Custom', 'a', 2, h2_a]])
     expect(findByClass(toc_host, 'MenuItem').length).toBe(1)
     un_toc()
     expect(toc_host.children.length).toBe(0)
@@ -1437,12 +1454,24 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
           [
             'online',
             'Online',
-            ['cdn1', 'cdn2'],
+            [
+              ['cdn1', 'cdn1'],
+              ['cdn2', 'cdn2']
+            ],
             (h) => 'import ' + h + '@' + cmd_suffix,
             'js',
             'test_cmd_cdn'
           ],
-          ['local', 'Local', ['bun', 'npx'], (p) => p + ' add', 'sh']
+          [
+            'local',
+            'Local',
+            [
+              ['bun', 'bun'],
+              ['npx', 'npx']
+            ],
+            (p) => p + ' add',
+            'sh'
+          ]
         ],
         'online',
         'test_cmd_tab'
@@ -2190,7 +2219,7 @@ describe('ui/Input component and Captcha demo reuse', () => {
     }
     try {
       const code_host = dom.makeNode('div'),
-        [setCode, un_code] = Code(code_host, () => 'echo 1', 'sh', true)
+        [setCode, un_code] = Code(code_host, 'echo 1', 'sh', true)
       setCode('echo 2')
       findByClass(code_host, 'BtnIco')[0].emit('click')
       await tick()

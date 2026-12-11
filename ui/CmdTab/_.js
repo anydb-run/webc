@@ -6,12 +6,11 @@ import { storeRead, storeWrite } from '../store/_.js'
 import Tab from '../Tab/_.js'
 
 const C_ROOT = 'CmdTab',
-  optValOf = (item) => (Array.isArray(item) ? item[0] : item),
   findSavedOpt = (opt_li, store_key) => {
     if (!opt_li?.length) return ''
     const saved = store_key ? storeRead(store_key) : ''
-    if (saved && opt_li.some((item) => optValOf(item) === saved)) return saved
-    return optValOf(opt_li[0]) ?? ''
+    if (saved && opt_li.some(([val]) => val === saved)) return saved
+    return opt_li[0]?.[0] ?? ''
   }
 
 // Mount persistent command-switcher tabs combining Tab, Select, Code, and store
@@ -42,6 +41,17 @@ export default (dom, tab_li = [], active_val = '', store_key = '') => {
 
         return [
           val,
+          '',
+          (panel) => {
+            const [setCode, un_code] = Code(
+              panel,
+              renderCmd(cur_opt),
+              code_lang,
+              true
+            )
+            setCodeFn = setCode
+            return un_code
+          },
           (btn) => {
             lbl_el = $span('CmdLbl')
             $txt(lbl_el, label)
@@ -58,16 +68,6 @@ export default (dom, tab_li = [], active_val = '', store_key = '') => {
               }
             )
             return un_sel
-          },
-          (panel) => {
-            const [setCode, un_code] = Code(
-              panel,
-              () => renderCmd(cur_opt),
-              code_lang,
-              true
-            )
-            setCodeFn = setCode
-            return un_code
           }
         ]
       }
@@ -80,15 +80,6 @@ export default (dom, tab_li = [], active_val = '', store_key = '') => {
       store_key
     ),
     setLabels = (label_li = []) => {
-      if (!label_li.length) return
-      if (Array.isArray(label_li[0])) {
-        const map = new Map(label_li)
-        slot_li.forEach(({ val, getLbl }) => {
-          const el = getLbl()
-          if (el && map.has(val)) $txt(el, map.get(val))
-        })
-        return
-      }
       slot_li.forEach(({ getLbl }, idx) => {
         const el = getLbl()
         if (el && label_li[idx] !== undefined) $txt(el, label_li[idx])

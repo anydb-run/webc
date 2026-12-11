@@ -33,8 +33,8 @@ const C_STACK = 'ToastStack',
     return rec
   }
 
-// Build one stacked toast; shared by toast and toastErr
-const toastMake = (msg_or_render, timeout_s, dom, cls) => {
+// Build one stacked toast; shared by string and render entries
+const toastMake = (bodyRender, timeout_s, dom, cls) => {
   const parent = dom ?? $root(),
     stack = stackGet(parent),
     item = $div($join(C_TOAST, cls)),
@@ -85,11 +85,7 @@ const toastMake = (msg_or_render, timeout_s, dom, cls) => {
     },
     un_tap = $on(x_btn, 'tap', () => toastClose())
 
-  if (typeof msg_or_render === 'function') {
-    child_un = msg_or_render(body, toastClose)
-  } else {
-    $txt(body, msg_or_render)
-  }
+  child_un = bodyRender(body, toastClose)
 
   if (timeout_s > 0) {
     timer = setTimeout(() => toastClose(), timeout_s * 1000)
@@ -98,11 +94,14 @@ const toastMake = (msg_or_render, timeout_s, dom, cls) => {
   return toastClose
 }
 
-// Show stacked toast notification and return idempotent close closure
-export const toast = (msg_or_render, timeout_s = 5, dom = null) =>
-    toastMake(msg_or_render, timeout_s, dom, ''),
-  // Show error-styled stacked toast notification
-  toastErr = (msg_or_render, timeout_s = 5, dom = null) =>
-    toastMake(msg_or_render, timeout_s, dom, C_ERR)
+// Show a plain text toast and return an idempotent close closure
+export const toast = (msg, timeout_s = 5, dom = null) =>
+    toastMake((body) => $txt(body, msg), timeout_s, dom, ''),
+  // Show a custom rendered toast and return an idempotent close closure
+  toastRender = (render, timeout_s = 5, dom = null) =>
+    toastMake(render, timeout_s, dom, ''),
+  // Show an error-styled text toast
+  toastErr = (msg, timeout_s = 5, dom = null) =>
+    toastMake((body) => $txt(body, msg), timeout_s, dom, C_ERR)
 
 export default toast

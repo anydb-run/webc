@@ -15,7 +15,6 @@ const headLevel = (el) => {
 
 // Scan heading anchors inside container into [[id, text, level, el], ...]
 export const spyScan = (container, sel = 'h2[id], h3[id]') => {
-  if (!container?.querySelectorAll) return []
   const out_li = []
   for (const el of container.querySelectorAll(sel)) {
     const id = $get(el, 'id'),
@@ -32,13 +31,8 @@ export default (
   scroll_view = globalThis.window,
   offset = 110
 ) => {
-  if (!scroll_view || typeof onActive !== 'function') return () => {}
-  const doc = globalThis.document,
-    item_li = target_li
-      .map((raw) =>
-        typeof raw === 'string' ? doc?.getElementById?.(raw) || null : raw
-      )
-      .filter(Boolean)
+  if (!scroll_view) return () => {}
+  const item_li = target_li.filter(Boolean)
   if (item_li.length === 0) return () => {}
 
   let last_idx = -1

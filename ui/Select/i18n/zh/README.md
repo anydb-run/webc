@@ -7,7 +7,11 @@
 ```js
 const { setVal, getVal, setOpts, unmount } = Select(
   host,
-  ['bun', 'npx', 'deno'],
+  [
+    ['bun', 'bun'],
+    ['npx', 'npx'],
+    ['deno', 'deno']
+  ],
   'bun',
   (val) => console.log(val)
 )
@@ -16,7 +20,7 @@ const { setVal, getVal, setOpts, unmount } = Select(
 ## 参数与返回值
 
 - `dom`：挂载宿主节点
-- `opt_li`：选项列表，支持字符串数组、`[value, label]` 或 `[value, label, meta]`（`meta` 为右侧弱化的辅助文字，如篇数，使用等宽数字）
+- `opt_li`：选项元组列表 `[[value, label, meta?], ...]`，`meta` 为右侧弱化的辅助文字，如篇数，使用等宽数字
 - `val`：默认选中值
 - 选项节点带 `data-val`（值）、`.OptTxt`（文案）与可选 `.OptMeta`（辅助文字），便于克隆后按 DOM 重新水合
 - `onChange(val)`：选项变化回调
