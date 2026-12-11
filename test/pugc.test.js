@@ -1,4 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import write from '@3-/write'
 import { domCompile } from '../pkg/pugc/src/dom.js'
 import {
   $a,
@@ -303,6 +307,25 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
       expect(host.children.length).toBe(0)
     } finally {
       globalThis.document = prev_doc
+    }
+  })
+
+  test('ssrCompile and domCompile flatten included Pug partials cleanly', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-pugc-inc-'))
+    try {
+      write(join(tmp, '_sub.pug'), 'if show\n  span.Sub= show\n')
+      const src =
+          '- const [title, show] = p\ndiv.Box\n  h1= title\n  include _sub.pug\n',
+        entry = join(tmp, 'main.pug'),
+        html = ssrCompile(src, entry, tmp)(['Doc', 'OK']),
+        code = domCompile(src, entry, tmp)
+
+      expect(html).toBe(
+        '<div class="Box"><h1>Doc</h1><span class="Sub">OK</span></div>'
+      )
+      expect(code).toContain('Sub')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
     }
   })
 })

@@ -6,7 +6,28 @@ import parse from 'pug-parser'
 import { ERR_PUGC_PARSE } from './const.js'
 
 const parseRaw = (src, filename) =>
-  parse(lex(src, { filename }), { filename, src })
+    parse(lex(src, { filename }), { filename, src }),
+  // Flatten nested Block nodes produced by pug-linker for `include` partials
+  blockFlat = (node) => {
+    if (!node || typeof node !== 'object') return node
+    if (node.type === 'Block' && Array.isArray(node.nodes)) {
+      const flat_li = []
+      for (const child of node.nodes) {
+        blockFlat(child)
+        if (child?.type === 'Block' && Array.isArray(child.nodes)) {
+          flat_li.push(...child.nodes)
+        } else {
+          flat_li.push(child)
+        }
+      }
+      node.nodes = flat_li
+      return node
+    }
+    if (node.block) blockFlat(node.block)
+    if (node.consequent) blockFlat(node.consequent)
+    if (node.alternate) blockFlat(node.alternate)
+    return node
+  }
 
 // Parse Pug source string with optional filename/basedir and resolve includes via pug-load + pug-linker
 export const pugAstParse = (src, filename = 'tpl.pug', basedir = '') => {
@@ -18,7 +39,7 @@ export const pugAstParse = (src, filename = 'tpl.pug', basedir = '') => {
           basedir: basedir || undefined,
           read: (p) => readFileSync(p, 'utf8')
         })
-      return link(loaded)
+      return blockFlat(link(loaded))
     } catch (err) {
       throw [ERR_PUGC_PARSE, filename, err?.message || String(err)]
     }

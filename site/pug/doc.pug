@@ -1,56 +1,13 @@
-- const [, title, , flags, , md_title, doc_date, doc_author, toc_li, body] = p
-- const [lang, out, ext, , def_author, t_li] = c
-- const [hrefOf, , , blogPostTotal] = h
-- const is_blog = Boolean(flags & 4)
-- const is_blog_idx = Boolean(flags & 8)
-- const blog_tag_li = is_blog && s ? (s[0] || []) : []
-- const blog_group_li = is_blog && s ? (s[1] || []) : []
-- const blog_rss_href = is_blog && s ? (s[2] || '') : ''
-- const has_blog_side = Boolean(is_blog && blog_group_li.length)
-- const doc_nav_li = !is_blog && Array.isArray(s) ? s : []
-- const has_doc_side = Boolean(!is_blog && doc_nav_li.length)
+- const [, title, , , , md_title, toc_li, body] = p
+- const [lang, out, ext, , , t_li] = c
+- const [hrefOf] = h
+- const doc_nav_li = Array.isArray(s) ? s : []
+- const has_side = Boolean(doc_nav_li.length)
 - const has_toc = Boolean(toc_li && toc_li.length)
-- const grid_cls = (has_blog_side ? 'DocGrid WideSide' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc') + (is_blog ? (is_blog_idx ? ' BlogIdx' : ' BlogPost') : '')
-- const post_total = blogPostTotal(blog_group_li)
-- const eff_author = doc_author || def_author || ''
-- const all_tag_txt = t_li[19] || 'All'
-- const rss_txt = t_li[18] || 'RSS'
+- const grid_cls = (has_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc')
 section.DocPage
   div(class=grid_cls)
-    if has_blog_side
-      aside#BlogSide(class=(is_blog_idx ? 'Timeline First' : 'Timeline'))
-        .TlHead
-          if blog_tag_li.length
-            .TagFilter
-              .Select
-                button.Val(type="button" aria-haspopup="listbox" aria-expanded="false")
-                  span.ValTxt= all_tag_txt
-                .SelMenu(role="listbox")
-                  button.Opt.A(type="button" role="option" aria-selected="true" data-val="")
-                    span.OptTxt= all_tag_txt
-                    span.OptMeta= String(post_total)
-                  each tag in blog_tag_li
-                    button.Opt(key=tag[0] type="button" role="option" aria-selected="false" data-val=tag[0])
-                      span.OptTxt= tag[1]
-                      span.OptMeta= String(tag[2])
-          .TlHeadLine
-          .TlAct
-            if blog_rss_href
-              a.BtnC.Sm.BlogRss(href=blog_rss_href title=rss_txt aria-label=rss_txt)
-                span.Ico
-        nav.TlTrack#BlogTimeline(aria-label=(t_li[14] || 'Blog'))
-          each grp in blog_group_li
-            section.TlYear(key=grp[0])
-              if grp[0]
-                .TlYearHead
-                  span.TlYearTxt= grp[0]
-              .TlList
-                each post in grp[1]
-                  a(key=post[0] class=(post[0] === out ? 'TlCard A' : 'TlCard') href=hrefOf(lang, post[0], ext) data-tag=(post[4] || []).join(' '))
-                    if post[2]
-                      time.TlDate(datetime=post[2])= post[3] || post[2]
-                    span.TlName= post[1]
-    else if has_doc_side
+    if has_side
       aside.Menu.DocSide
         .MenuHead= t_li[12] || 'Docs'
         nav.MenuList
@@ -59,16 +16,5 @@ section.DocPage
     .DocMain
       .H1
         h1= md_title || title
-      if doc_date || eff_author
-        .DocMeta
-          if doc_date
-            time.DocDate(datetime=doc_date)= doc_date
-          if eff_author
-            span.DocAuthor= eff_author
       article.Md!= body
-    if has_toc
-      aside.Menu.Toc
-        .MenuHead= t_li[17] || 'TOC'
-        nav.MenuList
-          each item in toc_li
-            a(key=item[1] class=('MenuItem L' + item[0]) href=('#' + item[1]))= item[2]
+    include _toc.pug

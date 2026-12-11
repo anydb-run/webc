@@ -3,14 +3,14 @@ export const SCHEMA_VER = 1,
   // View IDs
   VIEW_HOME = 1,
   VIEW_DOC = 2,
-  VIEW_UI_LS = 3,
-  VIEW_UI = 4,
-  VIEW_404 = 5,
-  VIEW_NAME_LI = ['', 'home', 'doc', 'uiLs', 'ui', 'http404'],
+  VIEW_BLOG = 3,
+  VIEW_UI_LS = 4,
+  VIEW_UI = 5,
+  VIEW_404 = 6,
+  VIEW_NAME_LI = ['', 'home', 'doc', 'blog', 'uiLs', 'ui', 'http404'],
   // Bitmask flags on page tuple (low 8 bits = page flags, high bits = back_id index into BACK_LI)
   FLAG_MATH = 1,
-  FLAG_BLOG = 4,
-  FLAG_BLOG_IDX = 8,
+  FLAG_BLOG_IDX = 2,
   // Back button display mode in #NavL
   BACK_NONE = 0,
   BACK_ALL = 1,
@@ -34,12 +34,16 @@ export const SCHEMA_VER = 1,
   P_SIDE = 4,
   // VIEW_HOME payload
   HOME_BODY = 5,
-  // VIEW_DOC payload
+  // VIEW_DOC payload: [..., title, toc_li, body]
   DOC_TITLE = 5,
-  DOC_DATE = 6,
-  DOC_AUTHOR = 7,
-  DOC_TOC = 8,
-  DOC_BODY = 9,
+  DOC_TOC = 6,
+  DOC_BODY = 7,
+  // VIEW_BLOG payload: extends VIEW_DOC with [..., date, author]
+  BLOG_TITLE = DOC_TITLE,
+  BLOG_TOC = DOC_TOC,
+  BLOG_BODY = DOC_BODY,
+  BLOG_DATE = 8,
+  BLOG_AUTHOR = 9,
   // TOC item tuple: [level, id, text]
   TOC_LEVEL = 0,
   TOC_ID = 1,

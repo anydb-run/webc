@@ -30,6 +30,7 @@ import {
   PB_SIDE,
   siteRenderer
 } from '../pkg/site/src/render.js'
+import { BLOG_DATE, P_VIEW, VIEW_BLOG, VIEW_DOC } from '../site/proto.js'
 import { routeScan } from '../pkg/site/src/route.js'
 import { rssBuild, rssPathOf } from '../pkg/site/src/rss.js'
 import { robotsEnsure, sitemapBuild } from '../pkg/site/src/sitemap.js'
@@ -303,8 +304,10 @@ describe('pkg/site SSG modules', () => {
     expect(html).toContain('class="TlYear"')
     expect(html).toContain('<span class="TlYearTxt">2026</span>')
     expect(html).toContain('class="TlCard A" href="/zh/blog/2026/release.html"')
+    expect(built[PB_PAGE][P_VIEW]).toBe(VIEW_BLOG)
+    expect(built[PB_PAGE][BLOG_DATE]).toBe('2026-12-06')
     expect(html).toContain(
-      '<time class="DocDate" datetime="2026-12-06">2026-12-06</time>'
+      '<time class="BlogDate" datetime="2026-12-06">2026-12-06</time>'
     )
     expect(html).not.toContain('发布于')
     expect(html).not.toContain('更新于')
@@ -348,13 +351,72 @@ describe('pkg/site SSG modules', () => {
         [[], []]
       )
 
+    expect(built[PB_PAGE][P_VIEW]).toBe(VIEW_BLOG)
     expect(html).toContain('class="DocGrid WideSide BlogIdx"')
     expect(html).toContain('class="Timeline First" id="BlogSide"')
     expect(html).toContain('class="TagFilter"')
     expect(html).toContain('class="TlCard"')
     expect(html).toContain('class="DocMain"')
     expect(html).toContain('<h1>WebC SSG 与零正则 Markdown 引擎发布</h1>')
+    expect(html).toContain(
+      '<time class="BlogDate" datetime="2026-12-06">2026-12-06</time>'
+    )
     expect(html).not.toContain('BlogBack')
+  })
+
+  test('siteRenderer omits dates on doc and standalone pages even when history has timestamps', async () => {
+    const conf = await confLoad({
+        cwd: join(import.meta.dirname, '..'),
+        site_dir: 'site',
+        ext: '.html'
+      }),
+      { lang_li, comp_li, page_li } = routeScan(conf),
+      [, pageBuild, pageHtml] = await siteRenderer(conf),
+      history_map = new Map([
+        [
+          'doc/dev',
+          {
+            created: '2026-12-06T08:45:35.000Z',
+            updated: '2026-12-08T10:11:07.475Z',
+            hash: 'abc'
+          }
+        ],
+        [
+          'about',
+          {
+            created: '2026-12-06T12:17:38.314Z',
+            updated: '2026-12-07T22:40:08.061Z',
+            hash: 'def'
+          }
+        ]
+      ])
+
+    for (const target of ['doc/dev', 'about']) {
+      const r_idx = page_li.findIndex((p) => p.out === target),
+        page = page_li[r_idx],
+        built = await pageBuild(page, 'zh', comp_li, page_li, history_map, []),
+        html = await pageHtml(
+          built[PB_PAGE],
+          built[PB_SIDE],
+          built[PB_EXTRA],
+          'zh',
+          lang_li.indexOf('zh'),
+          r_idx,
+          page.out,
+          lang_li,
+          comp_li,
+          page_li,
+          [[], []]
+        )
+
+      expect(built[PB_PAGE][P_VIEW]).toBe(VIEW_DOC)
+      expect(built[PB_PAGE].length).toBe(8)
+      expect(html).not.toContain('<time')
+      expect(html).not.toContain('BlogDate')
+      expect(html).not.toContain('BlogMeta')
+      expect(html).not.toContain('2026-12-08')
+      expect(html).not.toContain('2026-12-07')
+    }
   })
 
   test('siteRenderer maps internal relative links to localized routes and repo links to configured remote base with _blank', async () => {
