@@ -283,6 +283,30 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
       assertNoHtmlReload('doc->blog')
       await assertMatchesSsr('/zh/blog/', 'doc->blog')
 
+      // Verify desktop-only auto highlight on first blog card (double border on desktop, solid on mobile)
+      const desk_bdr = await evalJs(
+        'getComputedStyle(document.querySelector("#BlogSide .TlYear:first-child .TlCard:first-child")).borderTopStyle'
+      )
+      assert(
+        desk_bdr === 'double',
+        label +
+          ' expected first blog card highlighted on desktop, got borderTopStyle=' +
+          desk_bdr
+      )
+      await resize(390, 844)
+      await sleep(60)
+      const mob_bdr = await evalJs(
+        'getComputedStyle(document.querySelector("#BlogSide .TlYear:first-child .TlCard:first-child")).borderTopStyle'
+      )
+      assert(
+        mob_bdr === 'solid',
+        label +
+          ' expected first blog card NOT highlighted on mobile, got borderTopStyle=' +
+          mob_bdr
+      )
+      await resize(1280, 800)
+      await sleep(60)
+
       // Mark #BlogSide to prove in-place reuse across blog posts
       await evalJs(
         '(window.__blogSide = document.getElementById("BlogSide"), true)'

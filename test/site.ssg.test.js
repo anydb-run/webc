@@ -361,6 +361,7 @@ describe('pkg/site SSG modules', () => {
       )
 
     expect(html).toContain('class="DocGrid WideSide BlogIdx"')
+    expect(html).toContain('class="Timeline First" id="BlogSide"')
     expect(html).toContain('class="TagFilter"')
     expect(html).toContain('class="TlCard"')
     expect(html).toContain('class="DocMain"')
