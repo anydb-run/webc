@@ -13,7 +13,8 @@ import {
   $rm,
   $span,
   $txt,
-  $un
+  $un,
+  $unPush
 } from '../dom/_.js'
 import Code from '../Code/_.js'
 import Copy from '../Copy/_.js'
@@ -62,7 +63,7 @@ const C_ROOT = 'Md',
     $add(parent, el)
     return el
   },
-  appendInlines = (parent, node_li, math_slot_li, opt = {}) => {
+  appendInlines = (parent, node_li, math_slot_li, opt) => {
     for (const n of node_li || []) {
       const t = n[0]
       if (t === N_TEXT || t === N_RAW_HTML) {
@@ -187,8 +188,8 @@ const C_ROOT = 'Md',
     codeMount,
     un_li,
     math_slot_li,
-    opt = {},
-    slug_map = null
+    opt,
+    slug_map
   ) => {
     for (const b of block_li) {
       const t = b[0]
@@ -214,7 +215,7 @@ const C_ROOT = 'Md',
         const code_host = $div('MdCodeSlot')
         $add(parent, code_host)
         const [, un_code] = codeMount(code_host, b[2], b[1])
-        if (typeof un_code === 'function') un_li.push(un_code)
+        $unPush(un_li, un_code)
       } else if (t === N_HR) {
         $add(parent, $new('hr'))
       } else if (t === N_QUOTE || t === N_ALERT) {
@@ -249,7 +250,7 @@ export const mdHydrate = (root) => {
       const copy_box = $div('MdCodeCopy')
       $add(wrap, copy_box)
       const un_copy = Copy(copy_box, () => code_txt)
-      if (typeof un_copy === 'function') un_li.push(un_copy)
+      $unPush(un_li, un_copy)
     }
     const head_sel = $has(root, C_ROOT)
       ? 'h2[id], h3[id], h4[id], h5[id]'

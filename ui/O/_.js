@@ -16,11 +16,10 @@ export default (dom, title = '', rightRender) => {
   $add(root, text_el)
 
   let un_right = null
-  if (typeof rightRender === 'function') {
+  if (rightRender) {
     const extra = $div(C_EXTRA)
     $add(root, extra)
-    const res = rightRender(extra)
-    if (typeof res === 'function') un_right = res
+    un_right = rightRender(extra)
   }
 
   $add(dom, root)

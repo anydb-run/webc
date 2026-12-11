@@ -29,10 +29,8 @@ const hasUrlScheme = (href = '') => {
 // Resolve one raw URL with an optional prefix and custom resolver
 const resolveOne = (raw, prefix, hrefResolve, is_img) => {
   if (!raw) return ''
-  if (typeof hrefResolve === 'function') {
-    const custom = hrefResolve(raw, is_img)
-    if (typeof custom === 'string' && custom) return custom
-  }
+  const custom = hrefResolve?.(raw, is_img)
+  if (custom) return custom
   return prefix ? urlResolve(prefix, raw) : raw
 }
 

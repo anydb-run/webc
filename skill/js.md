@@ -81,7 +81,35 @@
 
 - 配置对象保持单层扁平，禁止再拆成键值对数组做合并或映射；已有的 `[[键, 值]]` 协议仅作兼容保留，新接口不再新增
 
-### 3.2 返回值
+### 3.2 类型判断与多态
+
+- 类型判断只放在边界：值或函数、单项或列表等便利输入，在入口一次归一化成统一契约，内部直接调用，不再层层判断
+- 可选回调优先写成 `fn?.(...)`；热路径或需要统一调用时用共享的空函数作为默认值，不写 `if (typeof fn === 'function') fn()`
+- 可选卸载句柄直接交给 `$unPush` 收集，由 `$un` 统一清理，不在业务代码里逐处判断返回值类型
+- 内部多态、节点类型与状态分支使用数字常量标签，配合查表分派，禁止字符串标签和长 `if/else` 链
+- 能力检测（如 `typeof globalThis.requestAnimationFrame === 'function'`）属于环境适配，可以保留；不要为契约之外、实际不可能出现的类型组合兜底
+
+  ```js
+  // 入口归一化一次，内部只调用 get()
+  const sourceGet = typeof source === 'function' ? source : () => source,
+    load = async () => sourceGet();
+
+  // 可选回调与可选清理句柄
+  onPick?.(item);
+  $unPush(un_li, render(card));
+
+  // 数字类型标签 + 查表分派
+  export const N_TEXT = 1,
+    N_LINK = 2,
+    MOUNT = {
+      [N_TEXT]: mountText,
+      [N_LINK]: mountLink
+    };
+
+  MOUNT[node[0]]?.(node);
+  ```
+
+### 3.3 返回值
 
 - 单值直接返回标量，无值不返回
 - 多值返回数组 `[值1, 值2, ...]`，并用 `export const` 导出下标常量（从 `0` 起）；调用方可按位置解构，只取单个字段时用下标常量访问，避免硬编码位置

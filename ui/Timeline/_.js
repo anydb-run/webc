@@ -105,10 +105,7 @@ export default (
 
   $txt(title_txt, title)
   $add(title_box, title_txt, title_cnt)
-  if (typeof extraRender === 'function') {
-    const res = extraRender(act)
-    if (typeof res === 'function') un_extra = res
-  }
+  if (extraRender) un_extra = extraRender(act)
   $add(head, title_box, act)
   $add(root, head, track)
   $add(dom, root)

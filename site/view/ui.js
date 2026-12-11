@@ -1,7 +1,7 @@
 import { COMP_LI, DEMO_MAP, PKG_NAME, PKG_VER } from '@webc.site/catalog'
 import { $i18n } from '@webc.site/i18n'
 import CmdTab from '../../ui/CmdTab/_.js'
-import { $un, $unClear } from '../../ui/dom/_.js'
+import { $un, $unClear, $unPush } from '../../ui/dom/_.js'
 import lazyMount from '../../ui/lazyMount/_.js'
 import { mdHydrate } from '../../ui/Md/_.js'
 import {
@@ -89,7 +89,7 @@ const HOST_LI = [
           })
 
         comp_un_li.push(un_cmd)
-        if (typeof un_i18n === 'function') comp_un_li.push(un_i18n)
+        $unPush(comp_un_li, un_i18n)
 
         if (demo_box && comp[COMP_DEMO] && DEMO_MAP[comp_name]) {
           comp_un_li.push(

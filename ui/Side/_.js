@@ -1,5 +1,5 @@
 import './_.styl'
-import { $add, $div, $esc, $on, $rm, $toggle, $un } from '../dom/_.js'
+import { $add, $div, $esc, $on, $rm, $toggle, $un, $unPush } from '../dom/_.js'
 import Scroll from '../Scroll/_.js'
 
 const C_ROOT = 'Side',
@@ -47,7 +47,7 @@ export default (dom, render, side = 'left', onClose = null) => {
     close = () => setOpen(false),
     toggle = () => setOpen(!is_open),
     isOpen = () => is_open,
-    child_un = typeof render === 'function' ? render(body, close) : null
+    child_un = render ? render(body, close) : null
 
   if (child_un !== null) sync()
 
@@ -69,7 +69,7 @@ export default (dom, render, side = 'left', onClose = null) => {
       if (swipeClose(t.clientX - sx, t.clientY - sy)) close()
     })
   ]
-  if (typeof child_un === 'function') un_li.push(child_un)
+  $unPush(un_li, child_un)
 
   return {
     open,

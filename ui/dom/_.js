@@ -6,6 +6,16 @@ const EVT_MAP = { tap: 'click' },
     const el = doc().createElement(tag)
     if (cls) el.className = cls
     return el
+  },
+  // Depth-first walk returning the first node accepted by hit
+  walk = (root, hit) => {
+    if (!root) return null
+    if (hit(root)) return root
+    for (const child of root.children || []) {
+      const found = walk(child, hit)
+      if (found) return found
+    }
+    return null
   }
 
 // Web-native DOM creation, attribute/class/event helpers, and idempotent cleanup ($un)
@@ -120,30 +130,23 @@ export const $new = create,
             .includes(cls)
     ),
   $find = (root, cls) => {
-    const out_li = [],
-      walk = (node) => {
-        if (!node) return
-        if ($has(node, cls)) out_li.push(node)
-        for (const child of node.children || []) walk(child)
-      }
-    walk(root)
+    const out_li = []
+    walk(root, (node) => {
+      if ($has(node, cls)) out_li.push(node)
+    })
     return out_li
   },
-  $one = (root, cls) => {
-    if (!root) return null
-    if ($has(root, cls)) return root
-    for (const child of root.children || []) {
-      const hit = $one(child, cls)
-      if (hit) return hit
-    }
-    return null
-  },
+  $one = (root, cls) => walk(root, (node) => $has(node, cls)),
   $clear = (el) => {
     if (el?.replaceChildren) el.replaceChildren()
     else while (el?.children?.length) $rm(el, el.children[0])
   },
   $unClear = (un_li) => {
     while (un_li.length) un_li.pop()?.()
+  },
+  // Push optional render cleanup only when a function is returned
+  $unPush = (un_li, un) => {
+    if (typeof un === 'function') un_li.push(un)
   },
   $un = (un_li, onDone) => {
     let active = true

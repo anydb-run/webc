@@ -50,4 +50,21 @@ export const outNorm = (out = '') => {
       .replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
-      .replaceAll("'", '&apos;')
+      .replaceAll("'", '&apos;'),
+  // Build hreflang alternate link tags for sitemap or redirect stubs
+  altHreflangLi = (conf, lang_li, out, tag, self_close = false) => {
+    const end = self_close ? '/>' : '>'
+    return altHrefLi(conf, lang_li, out)
+      .map(
+        ({ lang, href }) =>
+          '<' +
+          tag +
+          ' rel="alternate" hreflang="' +
+          xmlEsc(lang) +
+          '" href="' +
+          xmlEsc(href) +
+          '"' +
+          end
+      )
+      .join('')
+  }

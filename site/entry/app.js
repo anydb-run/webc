@@ -346,16 +346,14 @@ if (!globalThis[APP_KEY]) {
   )
   routerGo = go
 
-  if (typeof onReady === 'function') {
-    onReady(() => {
-      cacheClear()
-      const loc = globalThis.location
-      void go(
-        (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || ''),
-        true
-      )
-    })
-  }
+  onReady?.(() => {
+    cacheClear()
+    const loc = globalThis.location
+    void go(
+      (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || ''),
+      true
+    )
+  })
 
   if (nav_r) {
     Search(

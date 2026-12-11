@@ -9,8 +9,8 @@ const C_ROOT = 'Code',
 
 // Mount light seamless code block or inline command row with embedded Copy button
 export default (dom, textGet, lang = '', inline = false) => {
-  let cur_text =
-    typeof textGet === 'function' ? (textGet() ?? '') : (textGet ?? '')
+  const text_get = typeof textGet === 'function' ? textGet : () => textGet
+  let cur_text = text_get() ?? ''
 
   const root = $div($join(C_ROOT, inline && C_INLINE)),
     code_el = $new('code'),

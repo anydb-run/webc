@@ -10,7 +10,8 @@ import {
   $rm,
   $root,
   $span,
-  $un
+  $un,
+  $unPush
 } from '../dom/_.js'
 import { $i18n } from '@webc.site/i18n'
 
@@ -53,6 +54,6 @@ export default (render, dom, cls = '', onClose, closable = true) => {
   }
 
   const child_un = render?.(card, boxClose)
-  if (typeof child_un === 'function') un_li.push(child_un)
+  $unPush(un_li, child_un)
   return boxClose
 }

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import write from '@3-/write'
-import { absUrl, altHrefLi, hrefOf, xmlEsc } from './url.js'
+import { absUrl, altHreflangLi, hrefOf, xmlEsc } from './url.js'
 
 // Generate multilingual XML sitemap with hreflang xhtml:link alternates and lastmod dates
 export const sitemapBuild = ({ conf, lang_li, page_li, history_map }) => {
@@ -9,16 +9,7 @@ export const sitemapBuild = ({ conf, lang_li, page_li, history_map }) => {
     for (const page of page_li) {
       const hist = history_map?.get(page.out),
         lastmod = hist?.updated ? hist.updated.slice(0, 10) : '',
-        alt_xml = altHrefLi(conf, lang_li, page.out)
-          .map(
-            ({ lang, href }) =>
-              '<xhtml:link rel="alternate" hreflang="' +
-              xmlEsc(lang) +
-              '" href="' +
-              xmlEsc(href) +
-              '"/>'
-          )
-          .join('')
+        alt_xml = altHreflangLi(conf, lang_li, page.out, 'xhtml:link', true)
 
       for (const l of lang_li) {
         const loc = absUrl(conf.url, hrefOf(l, page.out, conf.ext))

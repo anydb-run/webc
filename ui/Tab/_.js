@@ -1,5 +1,15 @@
 import './_.styl'
-import { $add, $b, $div, $on, $rm, $toggle, $txt, $un } from '../dom/_.js'
+import {
+  $add,
+  $b,
+  $div,
+  $on,
+  $rm,
+  $toggle,
+  $txt,
+  $un,
+  $unPush
+} from '../dom/_.js'
 import { storeRead, storeWrite } from '../store/_.js'
 
 const C_TAB = 'Tab',
@@ -14,7 +24,7 @@ const C_TAB = 'Tab',
 export default (dom, item_li, active_val = '', onChange, store_key = '') => {
   const root = $div(C_TAB),
     nav = $div(C_NAV),
-    has_panels = item_li.some((item) => typeof item[2] === 'function'),
+    has_panels = item_li.some((item) => item[2]),
     panels = has_panels ? $div(C_PANELS) : null,
     row_li = [],
     un_li = []
@@ -70,7 +80,7 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
       is_fn = typeof label === 'function'
     if (is_fn) {
       const un_lbl = label(btn)
-      if (typeof un_lbl === 'function') un_li.push(un_lbl)
+      $unPush(un_li, un_lbl)
     } else {
       $txt(btn, label)
     }
@@ -80,9 +90,9 @@ export default (dom, item_li, active_val = '', onChange, store_key = '') => {
     if (panels) {
       panel = $div(C_PANEL)
       $add(panels, panel)
-      if (typeof renderPanel === 'function') {
+      if (renderPanel) {
         const un_panel = renderPanel(panel)
-        if (typeof un_panel === 'function') un_li.push(un_panel)
+        $unPush(un_li, un_panel)
       }
     }
 

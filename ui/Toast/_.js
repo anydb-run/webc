@@ -56,7 +56,7 @@ const toastMake = (msg_or_render, timeout_s, dom, cls) => {
       if (removed) return
       removed = true
       if (out_timer) clearTimeout(out_timer)
-      if (typeof child_un === 'function') child_un()
+      child_un?.()
       un_i18n()
       un_tap()
       $rm(stack.el, item)

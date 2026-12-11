@@ -71,7 +71,7 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
       $add(inner, empty_el)
 
       let active = true,
-        cur_source = source,
+        source_get = typeof source === 'function' ? source : () => source,
         cur_lang = '',
         seq = 0,
         all_li = [],
@@ -91,10 +91,7 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
         load = async (lang = cur_lang) => {
           cur_lang = lang
           const my_seq = ++seq,
-            raw =
-              typeof cur_source === 'function'
-                ? await cur_source(lang)
-                : cur_source || []
+            raw = (await source_get(lang)) || []
           if (!active || my_seq !== seq) return
           all_li = Array.isArray(raw) ? raw : []
           render()
@@ -126,7 +123,10 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
             active = false
           },
           onPushSub?.((next_source) => {
-            cur_source = next_source
+            source_get =
+              typeof next_source === 'function'
+                ? next_source
+                : () => next_source
             load(cur_lang)
           }),
           onLang(load),
@@ -170,8 +170,7 @@ export default (dom, source, pop_dom, onPick) => {
       if (active_close) return
       active_close = searchOpen(
         pop_dom,
-        (lang) =>
-          typeof cur_source === 'function' ? cur_source(lang) : cur_source,
+        cur_source,
         onPick,
         () => {
           active_close = null

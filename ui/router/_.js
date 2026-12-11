@@ -1,4 +1,4 @@
-import { $hub, $on, $un, $unClear } from '../dom/_.js'
+import { $hub, $on, $un, $unClear, $unPush } from '../dom/_.js'
 import { DEFAULT_SKIP_LI, linkBind, selfLink } from '../link/_.js'
 
 const PREFETCH_DELAY_MS = 60,
@@ -75,7 +75,7 @@ export const RT_OK = 0,
     const page_cache = new Map(),
       scroll_map = new Map(),
       un_page_li = []
-    if (typeof initUn === 'function') un_page_li.push(initUn)
+    $unPush(un_page_li, initUn)
 
     let inflight = null,
       pref_timer = null,
@@ -123,7 +123,7 @@ export const RT_OK = 0,
 
         inflight?.abort()
         const ac = new AbortController(),
-          stopLoad = typeof onStart === 'function' ? onStart(next_url) : null
+          stopLoad = onStart?.(next_url) ?? null
         inflight = ac
 
         try {
@@ -132,7 +132,7 @@ export const RT_OK = 0,
 
           const code = res ? res[0] : RT_NET_ERR
           if (code === RT_NET_ERR) {
-            if (typeof onErr === 'function') onErr(next_url, res?.[1])
+            onErr?.(next_url, res?.[1])
             return
           }
 
@@ -152,9 +152,7 @@ export const RT_OK = 0,
           cur_path = canon_path
           cur_hash = next_hash
 
-          if (typeof onSwap === 'function') {
-            await onSwap(page_li, side_li, route_li, is_nf)
-          }
+          await onSwap?.(page_li, side_li, route_li, is_nf)
 
           const next_un = await viewSwap(
             main_el,
@@ -164,7 +162,7 @@ export const RT_OK = 0,
             route_li,
             is_nf
           )
-          if (typeof next_un === 'function') un_page_li.push(next_un)
+          $unPush(un_page_li, next_un)
 
           if (pop) globalThis.scrollTo?.(0, scroll_map.get(next_key) || 0)
           else hashScroll(next_hash)
@@ -172,9 +170,9 @@ export const RT_OK = 0,
           onDone?.(next_url, canon_path, next_hash, is_nf)
         } catch (err) {
           if (ac.signal.aborted || err?.name === 'AbortError') return
-          if (typeof onErr === 'function') onErr(next_url, err)
+          onErr?.(next_url, err)
         } finally {
-          if (typeof stopLoad === 'function') stopLoad()
+          stopLoad?.()
           if (inflight === ac) inflight = null
         }
       },

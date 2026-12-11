@@ -1,20 +1,11 @@
 import { STORAGE_LANG_KEY } from './const.js'
-import { absUrl, altHrefLi, hrefOf, xmlEsc } from './url.js'
+import { absUrl, altHreflangLi, hrefOf, xmlEsc } from './url.js'
 
 // Generate ultra-lightweight (<1.5KB) browser language auto-redirect stub with hreflang SEO metadata
 export const redirectHtml = ({ conf, lang_li, out, title = '' }) => {
     const def_href = hrefOf(conf.from, out, conf.ext),
       canon_url = absUrl(conf.url, def_href),
-      alt_links = altHrefLi(conf, lang_li, out)
-        .map(
-          ({ lang, href }) =>
-            '<link rel="alternate" hreflang="' +
-            xmlEsc(lang) +
-            '" href="' +
-            xmlEsc(href) +
-            '">'
-        )
-        .join(''),
+      alt_links = altHreflangLi(conf, lang_li, out, 'link'),
       rel_suffix = def_href.startsWith('/' + conf.from)
         ? def_href.slice(conf.from.length + 1)
         : def_href,
