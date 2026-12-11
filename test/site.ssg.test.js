@@ -265,7 +265,7 @@ describe('pkg/site SSG modules', () => {
     expect(html.indexOf('2026-12-06')).toBeLessThan(html.indexOf('2026-12-02'))
   })
 
-  test('siteRenderer renders the blog index as a list-only page with tag dropdown and no article', async () => {
+  test('siteRenderer renders the blog index with the tag dropdown, newest article for wide screens, and no back button', async () => {
     const conf = await confLoad({
         cwd: join(import.meta.dirname, '..'),
         site_dir: 'site',
@@ -288,10 +288,10 @@ describe('pkg/site SSG modules', () => {
     })
 
     expect(html).toContain('class="DocGrid WideSide NoToc BlogIdx"')
-    expect(html).toContain('data-blog-idx="1"')
     expect(html).toContain('class="TagFilter"')
     expect(html).toContain('class="TlCard"')
-    expect(html).not.toContain('class="DocMain"')
+    expect(html).toContain('class="DocMain"')
+    expect(html).toContain('<h1>WebC SSG 与零正则 Markdown 引擎发布</h1>')
     expect(html).not.toContain('BlogBack')
   })
 

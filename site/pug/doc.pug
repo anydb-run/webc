@@ -9,7 +9,7 @@ block body
   - var post_total = blog_post_li ? blog_post_li.length : 0
   - var doc_date = (meta && meta.date ? String(meta.date) : (history && (history.updated || history.created) ? String(history.updated || history.created) : '')).slice(0, 10)
   - var doc_author = (meta && meta.author) || conf.author || ''
-  section.DocPage(data-blog-idx=(is_blog_idx ? '1' : null))
+  section.DocPage
     div(class=grid_cls)
       if has_blog_side
         aside.Timeline#BlogSide
@@ -50,20 +50,19 @@ block body
           nav.MenuList
             each d in doc_nav_li
               a(class=(d.active ? 'MenuItem A' : 'MenuItem') href=d.href) #{d.label}
-      if !is_blog_idx
-        .DocMain
-          if is_blog
-            a.BtnC.Back.BlogBack(href=blog_index_href aria-label=(t.back_blog || 'Blog') title=(t.back_blog || 'Blog'))
-              span.Ico
-          .H1
-            h1 #{md_title || title}
-          if doc_date || doc_author
-            .DocMeta
-              if doc_date
-                time.DocDate(datetime=doc_date) #{doc_date}
-              if doc_author
-                span.DocAuthor #{doc_author}
-          article.Md!= body
+      .DocMain
+        if is_blog && !is_blog_idx
+          a.BtnC.Back.BlogBack(href=blog_index_href aria-label=(t.back_blog || 'Blog') title=(t.back_blog || 'Blog'))
+            span.Ico
+        .H1
+          h1 #{md_title || title}
+        if doc_date || doc_author
+          .DocMeta
+            if doc_date
+              time.DocDate(datetime=doc_date) #{doc_date}
+            if doc_author
+              span.DocAuthor #{doc_author}
+        article.Md!= body
       if has_toc
         aside.Menu.Toc
           .MenuHead #{t.toc || 'TOC'}

@@ -354,6 +354,28 @@ export const siteRenderer = async (conf) => {
             page.pug === 'doc.pug' ||
             page.pug === 'ui.pug'
         md_res = await mdParsed(md_file, strip_h1, lang, page, page_li, comp_li)
+      } else if (page.out === 'blog/index') {
+        // Wide screens show list + article, so the index carries the newest post's article (CSS hides it on narrow screens)
+        const { blog_group_li } = await blogDataBuild(
+            page_li,
+            page,
+            lang,
+            comp_li,
+            history_map,
+            rss_li,
+            t
+          ),
+          latest = blog_group_li[0]?.items[0],
+          src = latest && page_li.find((p) => p.out === latest.out)
+        if (src)
+          md_res = await mdParsed(
+            src.fileFor(lang),
+            true,
+            lang,
+            src,
+            page_li,
+            comp_li
+          )
       }
 
       let head_math = ''
