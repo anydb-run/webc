@@ -17,7 +17,7 @@ const C_ACTIVE = 'A',
     }
   },
   normalizeItems = (src = []) =>
-    src.map(([label, id = '', level = 2, el = null]) => [
+    src.map(([id = '', label = '', level = 2, el = null]) => [
       String(id).replace(/^#/, ''),
       label,
       level,

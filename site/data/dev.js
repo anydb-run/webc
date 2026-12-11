@@ -28,7 +28,7 @@ const DEV_DATA_PFX = '/_d/',
       signal
     )
     if (code === RT_NOT_FOUND) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    if (code !== RT_OK || !Array.isArray(page_li)) {
+    if (code !== RT_OK) {
       return [RT_NET_ERR, page_li]
     }
     const side_id = page_li[P_SIDE] || SIDE_NONE,

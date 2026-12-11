@@ -35,13 +35,7 @@ export const C_ROOT = 'Captcha Lg',
   CLS_LI = ['wait', 'ready', 'suc', 'fail'],
   argAssert = (create_url, verify_url, browser_id, binFetch) => {
     if (!create_url || !verify_url) throw [ERR_EMPTY, 0]
-    if (
-      !browser_id ||
-      (typeof browser_id !== 'string' && !(browser_id instanceof Uint8Array)) ||
-      !browser_id.length
-    ) {
-      throw [ERR_EMPTY, 1]
-    }
+    if (!browser_id) throw [ERR_EMPTY, 1]
     if (typeof binFetch !== 'function') throw [ERR_EMPTY, 2]
   },
   urlRevoke = (url) => {

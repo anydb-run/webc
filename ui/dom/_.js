@@ -70,9 +70,7 @@ export const $new = create,
   },
   $rm = (parent, child) => {
     const target = child ?? parent
-    if (!target) return
-    if (typeof target.remove === 'function') target.remove()
-    else parent?.removeChild?.(target)
+    target?.remove()
   },
   $on = (el, evt, fn, opt) => {
     if (!el?.addEventListener) return () => {}
@@ -84,7 +82,7 @@ export const $new = create,
   $root = () => doc().body,
   // Share one native DOM listener per (target, event) across multiple hook subscribers
   $hub = (target, evt, fn) => {
-    if (!target || typeof fn !== 'function') return () => {}
+    if (!target) return () => {}
     let evt_map = HUB_MAP.get(target)
     if (!evt_map) {
       evt_map = new Map()

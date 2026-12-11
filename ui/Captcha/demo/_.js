@@ -8,12 +8,9 @@ import Captcha, { captchaOpen } from '../_.js'
 const DEFAULT_CREATE = 'http://127.0.0.1:8088/captcha?rounds=2',
   DEFAULT_VERIFY = 'http://127.0.0.1:8088/verify',
   DEFAULT_BID = 'webc-demo-browser',
-  hexEncode = (u8) =>
-    Array.from(u8, (byte) => byte.toString(16).padStart(2, '0')).join(''),
   binFetch = async (url, method, body, browser_id) => {
-    const hdr = new Headers(),
-      bid = typeof browser_id === 'string' ? browser_id : hexEncode(browser_id)
-    hdr.set('X-Browser-Id', bid)
+    const hdr = new Headers()
+    hdr.set('X-Browser-Id', browser_id)
     if (body) hdr.set('Content-Type', 'application/octet-stream')
     const res = await fetch(
       url,

@@ -17,5 +17,5 @@ const unHydrate = tocHydrate(document.querySelector('.Toc'))
 
 ## 参数与导出
 
-- 默认导出 `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` 固定为 `[[label, id, level, el?], ...]` 数组，返回 `[setSource, setTitle, unmount]`；需要从容器扫描时先调用 `spyScan(container)`
+- 默认导出 `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` 固定为 `[[id, label, level, el?], ...]` 数组，与 `spyScan` 输出一致，返回 `[setSource, setTitle, unmount]`；需要从容器扫描时先调用 `spyScan(container)`
 - 命名导出 `tocHydrate(root, scroll_view = window, offset = 110)`：接管静态渲染 `.Menu.Toc` 节点并绑定滚动高亮，返回卸载函数
