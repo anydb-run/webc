@@ -5,7 +5,8 @@ import { I18N_WATCH_PATH } from './plugin.js'
 const WS_PKG_ROOT = resolve(import.meta.dirname, '..', '..'),
   RUNTIME_SPEC_LI = [
     ['@webc.site/rsbuild/css.js', 'css.js', join('rsbuild', 'src', 'css.js')],
-    ['@webc.site/i18n', 'i18n.js', join('i18n', 'src', 'state.js')]
+    ['@webc.site/i18n', 'i18n.js', join('i18n', 'src', 'state.js')],
+    ['@webc.site/pugc/rt.js', 'pugc.js', join('pugc', 'src', 'rt.js')]
   ],
   specResolve = (spec, ws_rel) => {
     try {
@@ -32,6 +33,7 @@ export const runtimeMapBuild = () => {
     from_lang = '',
     lang_expr = '',
     lang_map = null,
+    lang_hash_li = null,
     lang_base = '/',
     dev_watch = false
   }) => {
@@ -40,12 +42,17 @@ export const runtimeMapBuild = () => {
         'lang_li: ' + JSON.stringify(lang_li),
         ...(lang_expr ? ['lang: ' + lang_expr] : []),
         ...(from_lang ? ['from_lang: ' + JSON.stringify(from_lang)] : []),
-        ...(lang_map
+        ...(lang_hash_li
           ? [
-              'lang_map: ' + JSON.stringify(lang_map),
+              'lang_hash_li: ' + JSON.stringify(lang_hash_li),
               'base: ' + JSON.stringify(lang_base)
             ]
-          : [])
+          : lang_map
+            ? [
+                'lang_map: ' + JSON.stringify(lang_map),
+                'base: ' + JSON.stringify(lang_base)
+              ]
+            : [])
       ].join(', ')
 
     return (

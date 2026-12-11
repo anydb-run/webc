@@ -1,0 +1,17 @@
+- const [is_subpage] = p
+- const [lang, out, ext, , , t_li, nav_li] = c
+- const [hrefOf, navActive, , , tKeyOf] = h
+- const back_txt = t_li[6] || 'Back'
+- const menu_txt = t_li[16] || 'Menu'
+if is_subpage
+  a.BtnC.Back(href=hrefOf(lang, 'ui/index', ext) aria-label=back_txt title=back_txt)
+    span.Ico
+else
+  nav.NavMenu#NavMenu
+    button.BtnC.NavMenuBtn(type="button" aria-label=menu_txt title=menu_txt)
+      span.Ico
+    .NavList
+      each nav in nav_li
+        - const k_name = tKeyOf(nav[0])
+        - const label = (nav[0] >= 0 ? t_li[nav[0]] : '') || k_name || nav[1]
+        a(key=nav[1] class=(navActive(nav, out) ? 'NavLink BtnP A' : 'NavLink BtnP') href=hrefOf(lang, nav[1], ext) data-key=k_name data-out=nav[1])= label

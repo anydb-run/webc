@@ -2,7 +2,10 @@ import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import read from '@1-/read'
 import ntLoad from '@i18n.site/nt/load.js'
+import { tIdxOf } from '../../../site/proto.js'
 import {
+  DEFAULT_CDN_OUT,
+  DEFAULT_CDN_PREFIX,
   DEFAULT_CONF,
   DEFAULT_DOC_COMP_LI,
   DEFAULT_FROM,
@@ -13,6 +16,16 @@ import {
 
 const toArr = (v) => (Array.isArray(v) ? v : v ? [v] : []),
   resolveUnder = (base, rel, fallback) => resolve(base, rel || fallback),
+  pfxNorm = (p) => {
+    const s = String(p ?? '').trim()
+    if (!s) return ''
+    return s.endsWith('/') ? s : s + '/'
+  },
+  navOutNorm = (raw_href) => {
+    const clean = String(raw_href || '/').replace(/^\/+/, '')
+    if (!clean) return 'index'
+    return clean.endsWith('/') ? clean + 'index' : clean
+  },
   // Resolve site configuration file path (explicit --conf, <site_dir>/site.nt, or default)
   confPathResolve = (cwd = process.cwd(), conf_opt = '', site_dir = 'site') => {
     if (conf_opt) return resolve(cwd, conf_opt)
@@ -29,7 +42,10 @@ export const confLoad = async ({
   ui_dir = '',
   from_lang = '',
   out = '',
-  ext = undefined
+  ext = undefined,
+  cdn_out = '',
+  cdn_prefix = undefined,
+  suffix = undefined
 } = {}) => {
   const abs_cwd = resolve(cwd),
     conf_path = confPathResolve(abs_cwd, conf, site_dir)
@@ -46,36 +62,54 @@ export const confLoad = async ({
     fav_raw = raw.favicon || {},
     math_raw = raw.math || {},
     md_raw = raw.md || {},
+    cdn_raw = raw.cdn && typeof raw.cdn === 'object' ? raw.cdn : {},
     nf_raw = raw.not_found || null,
     pug_dir = resolveUnder(base_site, raw.pug, 'pug'),
+    view_dir = resolveUnder(base_site, raw.view, 'view'),
     entry_dir = resolveUnder(base_site, raw.entry, 'entry'),
-    not_found =
+    out_rel = out || String(raw.out || DEFAULT_OUT),
+    out_dir = resolve(abs_cwd, out_rel),
+    base_pfx = pfxNorm(
+      cdn_prefix !== undefined
+        ? cdn_prefix
+        : (cdn_raw.prefix ?? DEFAULT_CDN_PREFIX)
+    ),
+    cdn_pfx_li = [
+      pfxNorm(cdn_raw.asset ?? base_pfx),
+      pfxNorm(cdn_raw.data ?? base_pfx),
+      pfxNorm(cdn_raw.i18n ?? base_pfx),
+      pfxNorm(cdn_raw.font ?? base_pfx)
+    ],
+    cdn_out_rel =
+      cdn_out ||
+      (out ? join(out_rel, 'a') : String(cdn_raw.out || DEFAULT_CDN_OUT)),
+    cdn_suffix =
+      suffix !== undefined
+        ? suffix
+        : cdn_raw.suffix !== undefined && cdn_raw.suffix !== null
+          ? String(cdn_raw.suffix)
+          : undefined,
+    not_found_view =
       nf_raw && typeof nf_raw === 'object'
-        ? {
-            pug: String(nf_raw.pug || ''),
-            js: String(nf_raw.js || 'base')
-          }
+        ? String(nf_raw.view || 'http404')
         : existsSync(join(pug_dir, '404.pug'))
-          ? {
-              pug: '404.pug',
-              js: existsSync(join(entry_dir, 'http404.js')) ? 'http404' : 'base'
-            }
-          : null,
+          ? 'http404'
+          : '',
+    // Nav items as flat tuples: [t_idx, out, match]
     nav_li = toArr(raw.nav)
       .filter((it) => it && typeof it === 'object')
-      .map((it) => ({
-        key: String(it.key || ''),
-        href: String(it.href || '/'),
-        match: String(it.match || '')
-      })),
+      .map((it) => [
+        tIdxOf(String(it.key || '')),
+        navOutNorm(it.href),
+        String(it.match || '')
+      ]),
     route_li = toArr(raw.route)
       .filter((r) => r && typeof r === 'object')
       .map((r) => ({
         src: String(r.src || ''),
         ignore: toArr(r.ignore).map(String),
         out: String(r.out || ''),
-        pug: String(r.pug || ''),
-        js: String(r.js || 'base'),
+        view: String(r.view || 'doc'),
         rss: r.rss === true || r.rss === 'true' ? 'true' : String(r.rss || ''),
         href_base: String(r.href_base || ''),
         dir_base: String(r.dir_base || ''),
@@ -92,20 +126,24 @@ export const confLoad = async ({
     site_dir: base_site,
     ui_dir: ui_dir || String(raw.ui_dir || DEFAULT_UI_DIR),
     ui_root: resolve(abs_cwd, ui_dir || String(raw.ui_dir || DEFAULT_UI_DIR)),
-    out_dir: resolve(abs_cwd, out || String(raw.out || DEFAULT_OUT)),
-    out_rel: out || String(raw.out || DEFAULT_OUT),
+    out_dir,
+    out_rel,
+    cdn_out_dir: resolve(abs_cwd, cdn_out_rel),
+    cdn_out_rel,
+    cdn_pfx_li,
+    cdn_suffix,
     url: String(raw.url || 'http://127.0.0.1:3000').replace(/\/+$/, ''),
     name: String(raw.name || 'WebC'),
-    // Default author for pages whose frontmatter omits `author`
     author: String(raw.author || ''),
     from,
     ext: eff_ext,
     public_dir: resolveUnder(base_site, raw.public, 'public'),
     pug_dir,
+    view_dir,
     i18n_dir: resolveUnder(base_site, raw.i18n, 'i18n'),
     entry_dir,
     history_file: resolveUnder(base_site, raw.history, 'history.csv'),
-    not_found,
+    not_found_view,
     css_li: toArr(raw.css).map(String),
     math_font: String(math_raw.font || ''),
     doc_comp: toArr(raw.doc_comp || DEFAULT_DOC_COMP_LI).map(String),

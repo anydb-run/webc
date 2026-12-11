@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import read from '@1-/read'
 import { compScan, langScan } from '@webc.site/compile/scan.js'
+import { compKindId } from '../../../site/proto.js'
 import { DEFAULT_FROM, DEFAULT_PKG_NAME } from './const.js'
 import { uiModLoad } from './ui.js'
 
@@ -30,7 +31,16 @@ export const docRead = async (comp_dir, lang, from_lang = DEFAULT_FROM) => {
     }
     return out_li
   },
-  // Generate @webc.site/catalog module exposing component metadata and dynamic demo loaders
+  // Convert scanned component metadata to flat array tuples: [[name, kind_id, has_demo, has_export, has_default], ...]
+  compTuples = (comp_li) =>
+    comp_li.map((c) => [
+      c.name,
+      compKindId(c.kind),
+      c.has_demo ? 1 : 0,
+      c.has_export ? 1 : 0,
+      c.has_default ? 1 : 0
+    ]),
+  // Generate @webc.site/catalog module exposing array-based component metadata and dynamic demo loaders
   catalogCodeGen = (
     ui_root,
     site_root,
@@ -44,25 +54,7 @@ export const docRead = async (comp_dir, lang, from_lang = DEFAULT_FROM) => {
       lang_li =
         scanned_lang_li ??
         langScan(ui_root, site_root ? [site_root] : [], from_lang, comp_li),
-      meta_li = comp_li.map(
-        ({
-          name,
-          kind,
-          has_demo,
-          has_styl,
-          has_export,
-          has_default,
-          has_i18n
-        }) => ({
-          name,
-          kind,
-          has_demo,
-          has_styl,
-          has_export,
-          has_default,
-          has_i18n
-        })
-      ),
+      meta_li = compTuples(comp_li),
       demo_entries = comp_li
         .filter((c) => c.has_demo)
         .map(
@@ -77,7 +69,7 @@ export const docRead = async (comp_dir, lang, from_lang = DEFAULT_FROM) => {
 
     return (
       'export const COMP_LI = ' +
-      JSON.stringify(meta_li, null, 2) +
+      JSON.stringify(meta_li) +
       ',\n' +
       '  LANG_LI = ' +
       JSON.stringify(lang_li) +

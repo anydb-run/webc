@@ -1,14 +1,15 @@
-extends ./_.pug
-
-block body
-  section.HomePage.Center
-    .H1
-      h1 #{t.title || conf.name}
-      if t.brief
-        .Brief #{t.brief}
-      - const nav_ui = nav_li.find((n) => n.key === 'ui')
-      - const nav_doc = nav_li.find((n) => n.key === 'nav_doc')
-      .HomeActs
-        a.Btn.Main(href=nav_ui ? nav_ui.href : '/' + lang + '/ui/') #{t.all || 'UI'}
-        a.Btn(href=nav_doc ? nav_doc.href : '/' + lang + '/doc/dev') #{t.nav_doc || 'Docs'}
-    article.Md!= body
+- const [, , , , , body] = p
+- const [lang, , ext, site_name, , t_li, nav_li] = c
+- const [hrefOf] = h
+- const nav_ui = nav_li.find((n) => n[0] === 13)
+- const nav_doc = nav_li.find((n) => n[0] === 12)
+- const brief = t_li[1] || ''
+section.HomePage.Center
+  .H1
+    h1= t_li[0] || site_name
+    if brief
+      .Brief= brief
+    .HomeActs
+      a.Btn.Main(href=hrefOf(lang, nav_ui ? nav_ui[1] : 'ui/index', ext))= t_li[2] || 'UI'
+      a.Btn(href=hrefOf(lang, nav_doc ? nav_doc[1] : 'doc/dev', ext))= t_li[12] || 'Docs'
+  article.Md!= body

@@ -10,12 +10,26 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import read from '@1-/read'
 import write from '@3-/write'
+import {
+  ASSET_CSS,
+  ASSET_JS,
+  ASSET_JSON,
+  diskEmitMake,
+  emitPoolMake,
+  extResolve,
+  urlJoin
+} from '../pkg/site/src/asset.js'
 import { confLoad } from '../pkg/site/src/conf.js'
 import { faviconSync } from '../pkg/site/src/favicon.js'
 import { historySync } from '../pkg/site/src/history.js'
 import { icoBuild } from '../pkg/site/src/ico.js'
 import { redirectHtml } from '../pkg/site/src/redirect.js'
-import { siteRenderer } from '../pkg/site/src/render.js'
+import {
+  PB_EXTRA,
+  PB_PAGE,
+  PB_SIDE,
+  siteRenderer
+} from '../pkg/site/src/render.js'
 import { routeScan } from '../pkg/site/src/route.js'
 import { rssBuild, rssPathOf } from '../pkg/site/src/rss.js'
 import { robotsEnsure, sitemapBuild } from '../pkg/site/src/sitemap.js'
@@ -45,6 +59,40 @@ describe('pkg/site SSG modules', () => {
     expect(stubFileOf('doc/dev', '.html')).toBe('doc/dev.html')
     expect(stubFileOf('ui/index', '.html')).toBe('ui/index.html')
     expect(absUrl('https://webc.site/', '/zh/')).toBe('https://webc.site/zh/')
+  })
+
+  test('asset emitter supports default ext, extensionless MIME mode, dedup pool, and custom callbacks', async () => {
+    expect(extResolve(ASSET_JS, undefined)).toBe('.js')
+    expect(extResolve(ASSET_JSON, '')).toBe('')
+    expect(extResolve(ASSET_JS, [[ASSET_JS, '.mjs']])).toBe('.mjs')
+    expect(urlJoin('https://s.example.com/', 'abc')).toBe(
+      'https://s.example.com/abc'
+    )
+    expect(urlJoin('https://s.example.com/', 'https://x.io/k')).toBe(
+      'https://x.io/k'
+    )
+
+    const tmp = mkdtempSync(join(tmpdir(), 'webc-asset-'))
+    try {
+      const mime_li = [],
+        [emit, stats] = emitPoolMake(diskEmitMake(tmp, mime_li), '', 4),
+        [k1, k2, k3] = await Promise.all([
+          emit('{"a":1}', ASSET_JSON),
+          emit('{"a":1}', ASSET_JSON),
+          emit('body{}', ASSET_CSS)
+        ])
+
+      expect(k1).toBe(k2)
+      expect(k1).not.toContain('.')
+      expect(k3).not.toContain('.')
+      expect(existsSync(join(tmp, k1))).toBe(true)
+      expect(existsSync(join(tmp, k3))).toBe(true)
+      expect(stats()).toEqual([2, 1])
+      expect(mime_li.find(([n]) => n === k1)?.[1]).toBe(ASSET_JSON)
+      expect(mime_li.find(([n]) => n === k3)?.[1]).toBe(ASSET_CSS)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 
   test('faviconSync generates RealFavicon set, caches via .favicon.hash, and skips unchanged reruns', async () => {
@@ -217,7 +265,7 @@ describe('pkg/site SSG modules', () => {
     }
   })
 
-  test('siteRenderer builds blog year groups and date-ordered BlogCard sidebar blocks', async () => {
+  test('siteRenderer builds blog year groups and date-ordered BlogCard sidebar blocks via @webc.site/pugc', async () => {
     const conf = await confLoad({
         cwd: join(import.meta.dirname, '..'),
         site_dir: 'site',
@@ -225,20 +273,31 @@ describe('pkg/site SSG modules', () => {
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
       renderer = await siteRenderer(conf),
-      page = page_li.find((p) => p.out === 'blog/2026/release')
+      r_idx = page_li.findIndex((p) => p.out === 'blog/2026/release'),
+      page = page_li[r_idx]
 
     expect(page).toBeDefined()
-    const rendered = await renderer.renderPage({
+    const built = await renderer.pageBuild(
         page,
-        lang: 'zh',
+        'zh',
+        comp_li,
+        page_li,
+        new Map(),
+        []
+      ),
+      html = await renderer.pageHtml(
+        built[PB_PAGE],
+        built[PB_SIDE],
+        built[PB_EXTRA],
+        'zh',
+        lang_li.indexOf('zh'),
+        r_idx,
+        page.out,
         lang_li,
         comp_li,
         page_li,
-        history_map: new Map(),
-        assets: { css_li: [], js_li: [] },
-        ls_li: []
-      }),
-      { html } = rendered
+        { css_li: [], js_li: [] }
+      )
 
     expect(html).toContain(
       '<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/18s@0.2.24/_.css">'
@@ -263,6 +322,8 @@ describe('pkg/site SSG modules', () => {
       '<time class="TlDate" datetime="2026-12-02">12-02</time>'
     )
     expect(html.indexOf('2026-12-06')).toBeLessThan(html.indexOf('2026-12-02'))
+    expect(html).toContain('<script id="W" type="application/json">')
+    expect(html).not.toContain('<!--')
   })
 
   test('siteRenderer renders the blog index with the tag dropdown, newest article for wide screens, and no back button', async () => {
@@ -273,19 +334,31 @@ describe('pkg/site SSG modules', () => {
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
       renderer = await siteRenderer(conf),
-      page = page_li.find((p) => p.out === 'blog/index')
+      r_idx = page_li.findIndex((p) => p.out === 'blog/index'),
+      page = page_li[r_idx]
 
     expect(page).toBeDefined()
-    const { html } = await renderer.renderPage({
-      page,
-      lang: 'zh',
-      lang_li,
-      comp_li,
-      page_li,
-      history_map: new Map(),
-      assets: { css_li: [], js_li: [] },
-      ls_li: []
-    })
+    const built = await renderer.pageBuild(
+        page,
+        'zh',
+        comp_li,
+        page_li,
+        new Map(),
+        []
+      ),
+      html = await renderer.pageHtml(
+        built[PB_PAGE],
+        built[PB_SIDE],
+        built[PB_EXTRA],
+        'zh',
+        lang_li.indexOf('zh'),
+        r_idx,
+        page.out,
+        lang_li,
+        comp_li,
+        page_li,
+        { css_li: [], js_li: [] }
+      )
 
     expect(html).toContain('class="DocGrid WideSide BlogIdx"')
     expect(html).toContain('class="TagFilter"')
@@ -303,19 +376,31 @@ describe('pkg/site SSG modules', () => {
       }),
       { lang_li, comp_li, page_li } = routeScan(conf),
       renderer = await siteRenderer(conf),
-      dev_page = page_li.find((p) => p.out === 'doc/dev')
+      r_idx = page_li.findIndex((p) => p.out === 'doc/dev'),
+      dev_page = page_li[r_idx]
 
     expect(dev_page).toBeDefined()
-    const { html } = await renderer.renderPage({
-      page: dev_page,
-      lang: 'zh',
-      lang_li,
-      comp_li,
-      page_li,
-      history_map: new Map(),
-      assets: { css_li: [], js_li: [] },
-      ls_li: []
-    })
+    const built = await renderer.pageBuild(
+        dev_page,
+        'zh',
+        comp_li,
+        page_li,
+        new Map(),
+        []
+      ),
+      html = await renderer.pageHtml(
+        built[PB_PAGE],
+        built[PB_SIDE],
+        built[PB_EXTRA],
+        'zh',
+        lang_li.indexOf('zh'),
+        r_idx,
+        dev_page.out,
+        lang_li,
+        comp_li,
+        page_li,
+        { css_li: [], js_li: [] }
+      )
 
     expect(html).toContain('<a href="/zh/doc/styl.html">')
     expect(html).not.toContain('href="/zh/doc/styl.html" target="_blank"')

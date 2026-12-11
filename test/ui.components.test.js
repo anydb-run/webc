@@ -90,7 +90,8 @@ let tmp_dir = '',
   mdHydrate,
   rxMod,
   linkMod,
-  pjaxMod
+  routerMod,
+  barMod
 
 beforeAll(async () => {
   tmp_dir = mkdtempSync(join(ROOT_DIR, '.cache-ui-test-'))
@@ -131,6 +132,7 @@ beforeAll(async () => {
     'Pop',
     'Copy',
     'Back',
+    'Bar',
     'H1',
     'Http404',
     'O',
@@ -154,7 +156,7 @@ beforeAll(async () => {
     'markdown',
     'math',
     'outTap',
-    'pjax',
+    'router',
     'rx',
     'scrollHide',
     'scrollSpy',
@@ -227,7 +229,8 @@ beforeAll(async () => {
   lazyMount = (await import(join(tmp_dir, 'lazyMount', '_.js'))).default
   rxMod = await import(join(tmp_dir, 'rx', '_.js'))
   linkMod = await import(join(tmp_dir, 'link', '_.js'))
-  pjaxMod = await import(join(tmp_dir, 'pjax', '_.js'))
+  routerMod = await import(join(tmp_dir, 'router', '_.js'))
+  barMod = await import(join(tmp_dir, 'Bar', '_.js'))
 })
 
 afterAll(() => {
@@ -1002,60 +1005,40 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     un_hyd()
   })
 
-  test('ui/link and ui/pjax intercept same-origin links, mark external _blank, and swap main without reload', async () => {
+  test('ui/link and ui/router intercept same-origin links, handle 404 in place, and manage lifecycle without reload', async () => {
     const prev = {
         doc: globalThis.document,
         loc: globalThis.location,
         hist: globalThis.history,
-        fetch: globalThis.fetch,
-        DP: globalThis.DOMParser,
         scrollTo: globalThis.scrollTo,
         add: globalThis.addEventListener,
-        rm: globalThis.removeEventListener,
-        pjax: globalThis[Symbol.for('webc.pjax')]
+        rm: globalThis.removeEventListener
       },
       dom = makeDomShim(),
       html_el = dom.makeNode('html'),
-      head_el = dom.makeNode('head'),
       main_el = dom.makeNode('main'),
-      title_el = dom.makeNode('h1'),
       nav_events = [],
       win_listeners = new Map()
 
     html_el.setAttribute('lang', 'zh')
-    html_el.setAttribute('data-out', 'doc/dev')
-    head_el.querySelector = () => null
-    head_el.querySelectorAll = () => []
     dom.documentElement = html_el
-    dom.head = head_el
     dom.title = 'Dev'
     main_el.className = 'SiteMain'
-    title_el.textContent = 'Dev Body'
-    main_el.appendChild(title_el)
     dom.body.appendChild(main_el)
     dom.querySelector = (sel) =>
       sel === 'main.SiteMain' ? main_el : sel === 'main' ? main_el : null
-    dom.querySelectorAll = () => []
-    dom.importNode = (n) => n
     dom.addEventListener = (t, fn, opt) => dom.body.addEventListener(t, fn, opt)
     dom.removeEventListener = (t, fn) => dom.body.removeEventListener(t, fn)
-    main_el.replaceChildren = (...nodes) => {
-      main_el.children.length = 0
-      for (const n of nodes) {
-        n.parentNode = main_el
-        main_el.children.push(n)
-      }
-    }
 
-    let loc_obj = {
-      origin: 'https://webc.site',
-      hostname: 'webc.site',
-      href: 'https://webc.site/zh/doc/dev.html',
-      pathname: '/zh/doc/dev.html',
-      search: '',
-      hash: ''
-    }
-    const push_li = []
+    const loc_obj = {
+        origin: 'https://webc.site',
+        hostname: 'webc.site',
+        href: 'https://webc.site/zh/doc/dev.html',
+        pathname: '/zh/doc/dev.html',
+        search: '',
+        hash: ''
+      },
+      push_li = []
     globalThis.document = dom
     globalThis.location = loc_obj
     globalThis.history = {
@@ -1066,6 +1049,11 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
         loc_obj.search = u.search
         loc_obj.hash = u.hash
         loc_obj.href = u.href
+      },
+      replaceState: (_s, _t, url) => {
+        const u = new URL(url, loc_obj.origin)
+        loc_obj.pathname = u.pathname
+        loc_obj.href = u.href
       }
     }
     globalThis.scrollTo = () => {}
@@ -1074,54 +1062,14 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       opt?.signal?.addEventListener?.(
         'abort',
         () => win_listeners.delete(type),
-        {
-          once: true
-        }
+        { once: true }
       )
     }
     globalThis.removeEventListener = (type, fn) => {
       if (win_listeners.get(type) === fn) win_listeners.delete(type)
     }
-    globalThis.DOMParser = function () {
-      return {
-        parseFromString: (html_str) => {
-          const next_html = dom.makeNode('html'),
-            next_head = dom.makeNode('head'),
-            next_main = dom.makeNode('main'),
-            p = dom.makeNode('p')
-          next_head.querySelector = () => null
-          next_head.querySelectorAll = () => []
-          next_html.setAttribute('lang', 'en')
-          next_html.setAttribute('data-out', 'doc/styl')
-          next_main.className = 'SiteMain'
-          p.textContent = html_str.includes('Styl') ? 'Styl Body' : 'Other'
-          next_main.appendChild(p)
-          next_main.childNodes = next_main.children
-          return {
-            title: 'Styl · WebC',
-            documentElement: next_html,
-            head: next_head,
-            body: next_main,
-            querySelector: (sel) =>
-              sel === 'main.SiteMain' || sel === 'main' ? next_main : null,
-            querySelectorAll: () => []
-          }
-        }
-      }
-    }
-    globalThis.fetch = async (u) => ({
-      ok: true,
-      status: 200,
-      headers: { get: () => 'text/html' },
-      text: async () =>
-        u.includes('styl')
-          ? '<main class="SiteMain">Styl</main>'
-          : '<main>X</main>'
-    })
 
     try {
-      delete globalThis[Symbol.for('webc.pjax')]
-
       // 1. ui/link marks external origin with _blank and intercepts internal links
       const ext_a = dom.makeNode('a'),
         int_a = dom.makeNode('a')
@@ -1149,49 +1097,117 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
       expect(picked_same_doc).toBe(false)
       expect(picked_hash).toBe('')
 
-      // 2. ui/pjax swaps main, syncs html lang, and manages hook unmount/remount
-      let mounts = 0,
+      // 2. ui/router loads array payloads, triggers onStart/onSwap, handles 404 in place, and cleans up
+      let starts = 0,
+        stops = 0,
+        mounts = 0,
         unmounts = 0
-      const [go, un_pjax] = pjaxMod.pjaxInit([
-        [pjaxMod.PJAX_MAIN, 'main.SiteMain'],
+      const [go, , , un_router] = routerMod.routeInit(
+        (pathname, hash) => {
+          const seg = pathname.split('/').filter(Boolean)
+          return [
+            seg[0] || 'zh',
+            seg
+              .slice(1)
+              .join('/')
+              .replace(/\.html$/, '') || 'index',
+            hash
+          ]
+        },
+        async (lang, out) => {
+          if (out === 'missing') return [routerMod.RT_NOT_FOUND, [5, '404']]
+          return [
+            routerMod.RT_OK,
+            [2, 'Styl · WebC', '', 0, 0, lang + ':' + out]
+          ]
+        },
+        async (page_li, is_nf) => [is_nf ? 5 : page_li[0]],
+        (m, [vid], page_li) => {
+          ++mounts
+          m.textContent = vid === 5 ? 'NOT_FOUND' : page_li[5]
+          return () => {
+            ++unmounts
+          }
+        },
         [
-          pjaxMod.PJAX_SWAP,
-          (next_doc) =>
-            nav_events.push(next_doc.documentElement.getAttribute('lang'))
+          [routerMod.RT_MAIN, 'main.SiteMain'],
+          [routerMod.RT_PREFETCH, false],
+          [
+            routerMod.RT_ON_START,
+            () => {
+              ++starts
+              return () => {
+                ++stops
+              }
+            }
+          ],
+          [
+            routerMod.RT_ON_SWAP,
+            (_p, _s, r, is_nf) => nav_events.push([r[0], r[1], is_nf])
+          ]
         ]
-      ])
-      pjaxMod.pjaxHook('doc', (m) => {
-        mounts += 1
-        expect(m).toBe(main_el)
-        return () => {
-          unmounts += 1
-        }
-      })
-      expect(mounts).toBe(1)
+      )
 
       await go('/en/doc/styl.html')
       expect(push_li).toEqual(['/en/doc/styl.html'])
+      expect(starts).toBe(1)
+      expect(stops).toBe(1)
+      expect(mounts).toBe(1)
+      expect(main_el.textContent).toBe('en:doc/styl')
+      expect(nav_events).toEqual([['en', 'doc/styl', false]])
+
+      await go('/en/missing.html')
       expect(unmounts).toBe(1)
       expect(mounts).toBe(2)
-      expect(nav_events).toEqual(['en'])
-      expect(dom.documentElement.getAttribute('lang')).toBe('en')
-      expect(dom.title).toBe('Styl · WebC')
-      expect(main_el.children[0].textContent).toBe('Styl Body')
+      expect(main_el.textContent).toBe('NOT_FOUND')
+      expect(nav_events[1]).toEqual(['en', 'missing', true])
 
-      un_pjax()
+      un_router()
       expect(unmounts).toBe(2)
     } finally {
       globalThis.document = prev.doc
       globalThis.location = prev.loc
       globalThis.history = prev.hist
-      globalThis.fetch = prev.fetch
-      globalThis.DOMParser = prev.DP
       globalThis.scrollTo = prev.scrollTo
       globalThis.addEventListener = prev.add
       globalThis.removeEventListener = prev.rm
-      if (prev.pjax === undefined) delete globalThis[Symbol.for('webc.pjax')]
-      else globalThis[Symbol.for('webc.pjax')] = prev.pjax
     }
+  })
+
+  test('ui/Bar delays visibility for fast tasks, deduplicates concurrent starts into one bar, and makes done() idempotent', async () => {
+    const dom = makeDomShim()
+    globalThis.document = dom
+
+    // 1. Fast task finishes before delay -> bar never renders
+    const fast_done = barMod.barStart([[barMod.BAR_DELAY, 40]])
+    await sleep(10)
+    fast_done()
+    fast_done()
+    await sleep(50)
+    expect(
+      dom.body.children.filter((c) => c.className.includes('Bar')).length
+    ).toBe(0)
+
+    // 2. Concurrent slow tasks share a single Bar DOM node and stay visible until both finish
+    const d1 = barMod.barStart([[barMod.BAR_DELAY, 20]]),
+      d2 = barMod.barStart([[barMod.BAR_DELAY, 20]])
+    await sleep(35)
+    expect(
+      dom.body.children.filter((c) => c.className.includes('Bar')).length
+    ).toBe(1)
+
+    d1()
+    d1() // idempotent duplicate call must not finish d2
+    await sleep(30)
+    expect(
+      dom.body.children.filter((c) => c.className.includes('Bar')).length
+    ).toBe(1)
+
+    d2()
+    await sleep(540)
+    expect(
+      dom.body.children.filter((c) => c.className.includes('Bar')).length
+    ).toBe(0)
   })
 
   test('ui/Menu, ui/Toc, ui/Timeline, ui/CmdTab, ui/scrollSpy, ui/lazyMount, mdHydrate, and pure-style modules work and hydrate cleanly', async () => {

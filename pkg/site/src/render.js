@@ -1,81 +1,88 @@
 import { existsSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import pug from 'pug'
 import read from '@1-/read'
 import ntLoad from '@i18n.site/nt/load.js'
 import { isDir, isPathIn, posNorm } from '@webc.site/compile/fs.js'
-import { DEFAULT_DOC_COMP_LI, ERR_SITE_PUG } from './const.js'
+import { ssrCompileFile } from '@webc.site/pugc/ssr.js'
+import helper_li from '../../../site/helper.js'
+import {
+  BG_POST,
+  BP_OUT,
+  FLAG_BLOG,
+  FLAG_BLOG_IDX,
+  FLAG_MATH,
+  FLAG_SUBPAGE,
+  P_DESC,
+  P_FLAGS,
+  P_TITLE,
+  P_VIEW,
+  SB_GROUP,
+  SIDE_BLOG,
+  SIDE_DOC,
+  SIDE_NONE,
+  SIDE_UI_LS,
+  VIEW_404,
+  VIEW_DOC,
+  VIEW_HOME,
+  VIEW_UI,
+  VIEW_UI_LS,
+  tDictToLi,
+  viewIdOf
+} from '../../../site/proto.js'
+import { compTuples } from './catalog.js'
+import { ERR_SITE_VIEW } from './const.js'
 import { faviconHeadHtml } from './favicon.js'
 import { rssPathOf } from './rss.js'
 import { uiModLoad } from './ui.js'
-import { altHrefLi, absUrl, hrefOf } from './url.js'
+import { absUrl, altHrefLi, hrefOf } from './url.js'
 
-const groupComps = (comp_li, desc_map, doc_comp_set) => {
-    const style_li = [],
-      ui_li = [],
-      doc_li = [],
-      js_li = []
-    for (const c of comp_li) {
-      const item = { ...c, brief: desc_map.get(c.name) || '' }
-      if (c.kind === 'style') style_li.push(item)
-      else if (c.kind === 'js') js_li.push(item)
-      else if (doc_comp_set.has(c.name)) doc_li.push(item)
-      else ui_li.push(item)
-    }
-    return [
-      ['cat_style', style_li],
-      ['cat_ui', ui_li],
-      ['cat_doc', doc_li],
-      ['cat_js', js_li]
-    ]
-  },
-  ntDictRead = async (nt_path) => {
+const VIEW_PUG_LI = [
+    '',
+    'home.pug',
+    'doc.pug',
+    'uiLs.pug',
+    'ui.pug',
+    '404.pug'
+  ],
+  jsonScriptSafe = (val) => JSON.stringify(val).replaceAll('<', '\\u003c')
+
+// Tuple indices for pageBuild return: [page_li, side_li, extra_li]
+export const PB_PAGE = 0,
+  PB_SIDE = 1,
+  PB_EXTRA = 2,
+  PE_MD_TITLE = 0,
+  PE_BODY = 1,
+  PE_MATH = 2,
+  PE_HREF = 3,
+  PE_CREATED = 4,
+  PE_BOOT = 5
+
+const ntDictRead = async (nt_path) => {
     if (!existsSync(nt_path)) return {}
     const raw = ntLoad(await read(nt_path))
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
   },
-  matchNavActive = (nav, out) => {
-    if (nav.match) return out.startsWith(nav.match)
-    const raw_out = nav.href.replace(/^\/+/, '').replace(/\/+$/, '') || 'index'
-    if (raw_out === 'index') return out === 'index'
-    const base_seg = raw_out.split('/')[0]
-    return out === raw_out || out.startsWith(base_seg + '/')
-  },
-  navBuild = (conf, t, lang, out) =>
-    conf.nav_li.map((nav) => {
-      const clean = nav.href.replace(/^\/+/, ''),
-        nav_out = !clean
-          ? 'index'
-          : clean.endsWith('/')
-            ? clean + 'index'
-            : clean
-      return {
-        key: nav.key,
-        out: nav_out,
-        label: t[nav.key] || nav.key,
-        href: hrefOf(lang, nav_out, conf.ext),
-        active: matchNavActive(nav, out)
-      }
-    }),
   // Count tags across posts, ordered by count desc then first appearance: [[slug, name, count], ...]
-  blogTagBuild = (post_li, t = {}) => {
+  blogTagBuild = (post_li, dict) => {
     const count_map = new Map()
-    for (const { tag_li } of post_li)
-      for (const tag of tag_li)
+    for (const post of post_li) {
+      for (const tag of post[4]) {
         count_map.set(tag, (count_map.get(tag) || 0) + 1)
+      }
+    }
     return [...count_map.entries()]
       .toSorted((a, b) => b[1] - a[1])
-      .map(([tag, count]) => [tag, t['tag_' + tag] || tag, count])
+      .map(([tag, count]) => [tag, dict['tag_' + tag] || tag, count])
   },
+  // Group posts by year: [[year, [[out, title, date, month_day, tag_li], ...]], ...]
   blogGroupBuild = (post_li) => {
     const sorted_li = post_li.toSorted(
         (a, b) =>
-          (b.date || '').localeCompare(a.date || '') ||
-          b.out.localeCompare(a.out)
+          (b[2] || '').localeCompare(a[2] || '') || b[0].localeCompare(a[0])
       ),
       year_map = new Map()
     for (const item of sorted_li) {
-      const yr = item.year || ''
+      const yr = (item[2] || '').slice(0, 4)
       let bucket = year_map.get(yr)
       if (!bucket) {
         bucket = []
@@ -83,19 +90,38 @@ const groupComps = (comp_li, desc_map, doc_comp_set) => {
       }
       bucket.push(item)
     }
-    return [...year_map.entries()].map(([year, items]) => ({ year, items }))
+    return [...year_map.entries()]
+  },
+  rssLiBuild = (conf, dict, lang, page_li) => {
+    const site_title = dict.title || conf.name,
+      rss_set = new Set(page_li.filter((p) => p.rss).map((p) => p.rss))
+    return [...rss_set].map((ch) => [
+      site_title + (ch !== 'true' ? ' · ' + ch : '') + ' RSS',
+      rssPathOf(lang, ch)
+    ])
   }
 
-// Create cached Pug + Markdown + i18n renderer shared across build and dev
+// Create cached isomorphic Pug renderer shared by SSG build and dev server
 export const siteRenderer = async (conf) => {
-  const doc_comp_set = new Set(conf.doc_comp || DEFAULT_DOC_COMP_LI),
-    pug_cache = new Map(),
+  const pug_cache = new Map(),
     dict_cache = new Map(),
+    t_li_cache = new Map(),
     md_cache = new Map(),
+    side_cache = new Map(),
     site_idx_cache = new Map(),
     md_mod = await uiModLoad(conf.ui_root, 'markdown/_.js'),
     md_const_mod = await uiModLoad(conf.ui_root, 'markdown/const.js'),
-    url_mod = await uiModLoad(conf.ui_root, 'markdown/url.js')
+    url_mod = await uiModLoad(conf.ui_root, 'markdown/url.js'),
+    pugFn = (rel_pug) => {
+      const abs_pug = resolve(conf.pug_dir, rel_pug)
+      if (!existsSync(abs_pug)) throw [ERR_SITE_VIEW, abs_pug]
+      let fn = pug_cache.get(abs_pug)
+      if (!fn) {
+        fn = ssrCompileFile(abs_pug, conf.pug_dir)
+        pug_cache.set(abs_pug, fn)
+      }
+      return fn
+    }
 
   let math_mod = null
   const mathGet = async () =>
@@ -173,18 +199,12 @@ export const siteRenderer = async (conf) => {
       dict_cache.set(lang, merged)
       return merged
     },
-    pugFn = (pug_rel) => {
-      const abs_pug = resolve(conf.pug_dir, pug_rel)
-      if (!existsSync(abs_pug)) throw [ERR_SITE_PUG, abs_pug]
-      let compiled = pug_cache.get(abs_pug)
-      if (!compiled) {
-        compiled = pug.compileFile(abs_pug, {
-          basedir: conf.pug_dir,
-          pretty: false
-        })
-        pug_cache.set(abs_pug, compiled)
-      }
-      return compiled
+    langTLi = async (lang) => {
+      const cached = t_li_cache.get(lang)
+      if (cached) return cached
+      const li = tDictToLi(await langDict(lang))
+      t_li_cache.set(lang, li)
+      return li
     },
     mdParsed = async (
       abs_file,
@@ -229,115 +249,113 @@ export const siteRenderer = async (conf) => {
         res = md_mod.toHtml(raw, md_conf_li)
       }
       // Metadata (tag/date/author/publish) is language-neutral: always read from the source file
-      if (page?.from_file && page.from_file !== abs_file)
+      if (page?.from_file && page.from_file !== abs_file) {
         res = {
           ...res,
           meta: md_mod.parse(await read(page.from_file)).meta
         }
+      }
       md_cache.set(key, res)
       return res
     },
-    docNavBuild = (page_li, page, lang, comp_li) => {
-      const src_li = page_li.filter(
-        (p) => p.pug === 'doc.pug' && p.out.startsWith('doc/')
-      )
-      return Promise.all(
-        src_li.map(async (p) => {
-          const info = await mdParsed(
-            p.fileFor(lang),
-            true,
-            lang,
-            p,
-            page_li,
-            comp_li
-          )
-          return {
-            out: p.out,
-            label: info.title || p.out.replace(/^doc\//, ''),
-            href: hrefOf(lang, p.out, conf.ext),
-            active: p.out === page.out
-          }
-        })
-      )
-    },
-    blogDataBuild = async (
-      page_li,
-      page,
-      lang,
-      comp_li,
-      history_map,
-      rss_li,
-      t
-    ) => {
-      const src_li = page_li.filter(
-          (p) =>
-            p.kind === 'md' && (p.out.startsWith('blog/') || p.rss === 'blog')
-        ),
-        blog_post_li = await Promise.all(
+    // Build cached per-language shared side array for SIDE_DOC / SIDE_BLOG / SIDE_UI_LS
+    sideBuild = async (lang, side_id, page_li, comp_li, history_map, ls_li) => {
+      if (!side_id) return null
+      if (side_id === SIDE_UI_LS) return ls_li || []
+      const key = lang + ':' + side_id,
+        hit = side_cache.get(key)
+      if (hit) return hit
+
+      let data = null
+      if (side_id === SIDE_DOC) {
+        const src_li = page_li.filter(
+          (p) => p.view === 'doc' && p.out.startsWith('doc/')
+        )
+        data = await Promise.all(
           src_li.map(async (p) => {
             const info = await mdParsed(
-                p.fileFor(lang),
-                true,
-                lang,
-                p,
-                page_li,
-                comp_li
-              ),
-              date_raw = String(
-                info.meta?.date || history_map?.get(p.out)?.created || ''
-              ),
-              date = date_raw.slice(0, 10)
-            return {
-              out: p.out,
-              title: info.title || p.out,
-              desc: info.desc || '',
-              date,
-              year: date.slice(0, 4),
-              month_day: date.slice(5, 10),
-              tag_li: info.meta.tag_li,
-              href: hrefOf(lang, p.out, conf.ext),
-              active: p.out === page.out
-            }
+              p.fileFor(lang),
+              true,
+              lang,
+              p,
+              page_li,
+              comp_li
+            )
+            return [p.out, info.title || p.out.replace(/^doc\//, '')]
           })
         )
-      return {
-        blog_post_li,
-        blog_tag_li: blogTagBuild(blog_post_li, t),
-        blog_group_li: blogGroupBuild(blog_post_li),
-        blog_rss_href:
-          rss_li.find((r) => r.href.includes('/blog/'))?.href ||
-          rss_li[0]?.href ||
-          ''
+      } else if (side_id === SIDE_BLOG) {
+        const dict = await langDict(lang),
+          rss_li = rssLiBuild(conf, dict, lang, page_li),
+          src_li = page_li.filter(
+            (p) =>
+              p.kind === 'md' && (p.out.startsWith('blog/') || p.rss === 'blog')
+          ),
+          post_li = await Promise.all(
+            src_li.map(async (p) => {
+              const info = await mdParsed(
+                  p.fileFor(lang),
+                  true,
+                  lang,
+                  p,
+                  page_li,
+                  comp_li
+                ),
+                date_raw = String(
+                  info.meta?.date || history_map?.get(p.out)?.created || ''
+                ),
+                date = date_raw.slice(0, 10)
+              return [
+                p.out,
+                info.title || p.out,
+                date,
+                date.slice(5, 10),
+                info.meta.tag_li
+              ]
+            })
+          ),
+          tag_li = blogTagBuild(post_li, dict),
+          group_li = blogGroupBuild(post_li),
+          rss_href =
+            rss_li.find((r) => r[1].includes('/blog/'))?.[1] ||
+            rss_li[0]?.[1] ||
+            ''
+        data = [tag_li, group_li, rss_href]
       }
+
+      side_cache.set(key, data)
+      return data
     },
-    clearCache = () => {
-      pug_cache.clear()
-      dict_cache.clear()
-      md_cache.clear()
-      site_idx_cache.clear()
-    },
-    renderPage = async ({
+    // Build pure array page tuple + side tuple + extra build metadata
+    pageBuild = async (
       page,
       lang,
-      lang_li,
       comp_li,
-      page_li,
+      page_li_all,
       history_map,
-      assets,
-      ls_li,
-      dev_reload = ''
-    }) => {
-      const t = await langDict(lang),
-        href = hrefOf(lang, page.out, conf.ext),
-        canonical = absUrl(conf.url, href),
-        alt_li = altHrefLi(conf, lang_li, page.out),
-        rss_set = new Set(page_li.filter((p) => p.rss).map((p) => p.rss)),
-        rss_li = [...rss_set].map((ch) => ({
-          title:
-            (t.title || conf.name) + (ch !== 'true' ? ' · ' + ch : '') + ' RSS',
-          href: rssPathOf(lang, ch)
-        })),
-        nav_li = navBuild(conf, t, lang, page.out)
+      ls_li
+    ) => {
+      const dict = await langDict(lang),
+        view_id = viewIdOf(page.view) || VIEW_DOC,
+        is_blog = page.out.startsWith('blog/') || page.rss === 'blog',
+        is_blog_idx = page.out === 'blog/index',
+        is_subpage = view_id === VIEW_UI,
+        side_id =
+          view_id === VIEW_UI_LS
+            ? SIDE_UI_LS
+            : is_blog
+              ? SIDE_BLOG
+              : view_id === VIEW_DOC && page.out.startsWith('doc/')
+                ? SIDE_DOC
+                : SIDE_NONE,
+        side_li = await sideBuild(
+          lang,
+          side_id,
+          page_li_all,
+          comp_li,
+          history_map,
+          ls_li
+        )
 
       let md_res = {
         html: '',
@@ -348,194 +366,272 @@ export const siteRenderer = async (conf) => {
         has_math: false
       }
       if (page.kind === 'md') {
-        const md_file = page.fileFor(lang),
-          strip_h1 =
-            page.pug === 'home.pug' ||
-            page.pug === 'doc.pug' ||
-            page.pug === 'ui.pug'
-        md_res = await mdParsed(md_file, strip_h1, lang, page, page_li, comp_li)
-      } else if (page.out === 'blog/index') {
-        // Wide screens show list + article, so the index carries the newest post's article (CSS hides it on narrow screens)
-        const { blog_group_li } = await blogDataBuild(
-            page_li,
-            page,
-            lang,
-            comp_li,
-            history_map,
-            rss_li,
-            t
-          ),
-          latest = blog_group_li[0]?.items[0],
-          src = latest && page_li.find((p) => p.out === latest.out)
-        if (src)
+        const strip_h1 =
+          view_id === VIEW_HOME || view_id === VIEW_DOC || view_id === VIEW_UI
+        md_res = await mdParsed(
+          page.fileFor(lang),
+          strip_h1,
+          lang,
+          page,
+          page_li_all,
+          comp_li
+        )
+      } else if (is_blog_idx && side_li) {
+        const latest_out = side_li[SB_GROUP]?.[0]?.[BG_POST]?.[0]?.[BP_OUT],
+          src = latest_out && page_li_all.find((p) => p.out === latest_out)
+        if (src) {
           md_res = await mdParsed(
             src.fileFor(lang),
             true,
             lang,
             src,
-            page_li,
+            page_li_all,
             comp_li
           )
+        }
       }
 
-      let head_math = ''
-      if (md_res.has_math) {
-        const { mathHeadHtml } = await mathGet()
-        head_math = mathHeadHtml(conf.math_font || '/font/math.woff2')
-      }
-
-      const desc_map = new Map(ls_li.map(([n, d]) => [n, d])),
+      const desc_map = new Map((ls_li || []).map(([n, d]) => [n, d])),
         comp = page.comp_name
           ? comp_li.find((c) => c.name === page.comp_name) || null
           : null,
-        group_li =
-          page.pug === 'uiLs.pug'
-            ? groupComps(comp_li, desc_map, doc_comp_set).map(([k, items]) => ({
-                key: k,
-                label: t[k] || k,
-                items: items.map((it) => ({
-                  ...it,
-                  href: hrefOf(lang, 'ui/' + it.name, conf.ext)
-                }))
-              }))
-            : [],
-        is_blog = page.out.startsWith('blog/') || page.rss === 'blog',
-        doc_nav_li =
-          !is_blog && page.out.startsWith('doc/')
-            ? await docNavBuild(page_li, page, lang, comp_li)
-            : [],
-        { blog_post_li, blog_tag_li, blog_group_li, blog_rss_href } = is_blog
-          ? await blogDataBuild(
-              page_li,
-              page,
-              lang,
-              comp_li,
-              history_map,
-              rss_li,
-              t
-            )
-          : {
-              blog_post_li: [],
-              blog_tag_li: [],
-              blog_group_li: [],
-              blog_rss_href: ''
-            },
-        site_title = t.title || conf.name,
+        site_title = dict.title || conf.name,
         page_title =
           page.out === 'index'
             ? site_title
-            : page.out === 'blog/index'
-              ? (t.blog || 'Blog') + ' · ' + site_title
+            : is_blog_idx
+              ? (dict.blog || 'Blog') + ' · ' + site_title
               : page.out === 'ui/index'
-                ? (t.all || 'UI') + ' · ' + site_title
+                ? (dict.all || 'UI') + ' · ' + site_title
                 : (comp ? comp.name : md_res.title || page.out) +
                   ' · ' +
                   site_title,
         page_desc =
-          md_res.desc || (comp ? desc_map.get(comp.name) : '') || t.brief || '',
-        is_subpage = page.pug === 'ui.pug',
-        blog_index_href = hrefOf(lang, 'blog/index', conf.ext),
-        back_href = is_subpage ? hrefOf(lang, 'ui/index', conf.ext) : '',
+          md_res.desc ||
+          (comp ? desc_map.get(comp.name) : '') ||
+          dict.brief ||
+          '',
         hist = history_map?.get(page.out) || null,
-        html = pugFn(page.pug)({
-          conf,
-          lang,
-          lang_li,
-          t,
-          title: page_title,
-          desc: page_desc,
-          md_title: comp ? comp.name : md_res.title || '',
-          md_brief: comp
-            ? md_res.title || desc_map.get(comp.name) || ''
-            : md_res.desc || '',
-          body: md_res.html,
-          toc_li: md_res.toc_li,
-          meta: md_res.meta,
-          out: page.out,
-          href,
-          canonical,
-          alt_li,
-          nav_li,
-          rss_li,
-          css_li: [...(conf.css_li || []), ...(assets.css_li || [])],
-          js_li: assets.js_li || [],
-          head_favicon: faviconHeadHtml(conf),
-          head_math,
-          comp_li,
-          comp,
-          group_li,
-          doc_nav_li,
-          is_blog,
-          blog_group_li,
-          blog_post_li,
-          blog_tag_li,
-          blog_rss_href,
-          blog_index_href,
-          is_subpage,
-          back_href,
-          history: hist,
-          dev_reload
-        })
+        flags =
+          (md_res.has_math ? FLAG_MATH : 0) |
+          (is_subpage ? FLAG_SUBPAGE : 0) |
+          (is_blog ? FLAG_BLOG : 0) |
+          (is_blog_idx ? FLAG_BLOG_IDX : 0),
+        href = hrefOf(lang, page.out, conf.ext),
+        created = hist?.created || String(md_res.meta?.date || '')
 
-      return {
-        html,
-        title: page_title,
-        md_title: md_res.title,
-        body_html: md_res.html,
-        has_math: md_res.has_math,
-        href,
-        created: hist?.created || String(md_res.meta?.date || '')
+      let page_tuple
+      if (view_id === VIEW_HOME) {
+        page_tuple = [
+          VIEW_HOME,
+          page_title,
+          page_desc,
+          flags,
+          SIDE_NONE,
+          md_res.html
+        ]
+      } else if (view_id === VIEW_UI_LS) {
+        page_tuple = [VIEW_UI_LS, page_title, page_desc, flags, SIDE_UI_LS]
+      } else if (view_id === VIEW_UI) {
+        const comp_name = comp ? comp.name : page.comp_name || '',
+          ui_brief = comp
+            ? md_res.title || desc_map.get(comp.name) || ''
+            : md_res.desc || ''
+        page_tuple = [
+          VIEW_UI,
+          page_title,
+          page_desc,
+          flags,
+          SIDE_NONE,
+          comp_name,
+          comp_name,
+          ui_brief,
+          md_res.html
+        ]
+      } else {
+        const doc_date = (
+            md_res.meta?.date
+              ? String(md_res.meta.date)
+              : hist?.updated || hist?.created
+                ? String(hist.updated || hist.created)
+                : ''
+          ).slice(0, 10),
+          doc_author = md_res.meta?.author || conf.author || '',
+          toc_tuples = (md_res.toc_li || []).map((item) => [
+            item.level,
+            item.id,
+            item.text
+          ])
+        page_tuple = [
+          VIEW_DOC,
+          page_title,
+          page_desc,
+          flags,
+          side_id,
+          md_res.title || '',
+          doc_date,
+          doc_author,
+          toc_tuples,
+          md_res.html
+        ]
       }
+
+      const boot_extra = view_id === VIEW_UI ? page.comp_name || '' : ''
+      return [
+        page_tuple,
+        side_li,
+        [
+          md_res.title || '',
+          md_res.html,
+          md_res.has_math,
+          href,
+          created,
+          boot_extra
+        ]
+      ]
     },
-    renderNotFound = async ({
+    // Render full static HTML document from pre-built page_tuple and side_li
+    pageHtml = async (
+      page_tuple,
+      side_li,
+      extra_li,
+      lang,
+      lang_idx,
+      route_idx,
+      out,
       lang_li,
       comp_li,
-      page_li,
+      page_li_all,
       assets,
+      preload_li = [],
+      math_font_url = '/font/math.woff2',
       dev_reload = ''
-    }) => {
+    ) => {
+      const dict = await langDict(lang),
+        t_li = await langTLi(lang),
+        view_id = page_tuple[P_VIEW],
+        flags = page_tuple[P_FLAGS] || 0,
+        view_pug = VIEW_PUG_LI[view_id]
+      if (!view_pug) throw [ERR_SITE_VIEW, view_id]
+
+      let head_math = ''
+      if (flags & FLAG_MATH) {
+        const { mathHeadHtml } = await mathGet()
+        head_math = mathHeadHtml(math_font_url || '/font/math.woff2')
+      }
+
+      const href = extra_li[PE_HREF],
+        canonical = absUrl(conf.url, href),
+        alt_li = altHrefLi(conf, lang_li, out).map((a) => [a.lang, a.href]),
+        rss_li = rssLiBuild(conf, dict, lang, page_li_all),
+        is_subpage = Boolean(flags & FLAG_SUBPAGE),
+        ctx_li = [
+          lang,
+          out,
+          conf.ext,
+          conf.name,
+          conf.author,
+          t_li,
+          conf.nav_li,
+          compTuples(comp_li),
+          conf.doc_comp
+        ],
+        nav_l_html = pugFn('navL.pug')([is_subpage], null, ctx_li, helper_li),
+        main_html = pugFn(view_pug)(page_tuple, side_li, ctx_li, helper_li),
+        head_li = [
+          page_tuple[P_TITLE],
+          page_tuple[P_DESC],
+          canonical,
+          alt_li,
+          rss_li,
+          faviconHeadHtml(conf),
+          head_math,
+          preload_li,
+          [...(conf.css_li || []), ...(assets.css_li || [])],
+          assets.js_li || [],
+          false
+        ],
+        boot_li = [
+          lang_idx,
+          route_idx,
+          view_id,
+          conf.ext,
+          flags,
+          extra_li[PE_BOOT] || ''
+        ]
+
+      return pugFn('_.pug')(
+        head_li,
+        [nav_l_html, main_html, jsonScriptSafe(boot_li), dev_reload],
+        ctx_li,
+        helper_li
+      )
+    },
+    // Render static 404.html using isomorphic 404.pug + navL.pug + _.pug
+    notFoundPageHtml = async (
+      lang_li,
+      comp_li,
+      page_li_all,
+      assets,
+      preload_li = [],
+      dev_reload = ''
+    ) => {
       const lang = conf.from,
-        t = await langDict(lang),
-        site_title = t.title || conf.name,
-        href = hrefOf(lang, 'index', conf.ext),
-        nav_li = navBuild(conf, t, lang, '404'),
-        rss_set = new Set(page_li.filter((p) => p.rss).map((p) => p.rss)),
-        rss_li = [...rss_set].map((ch) => ({
-          title: site_title + (ch !== 'true' ? ' · ' + ch : '') + ' RSS',
-          href: rssPathOf(lang, ch)
-        }))
-      return pugFn(conf.not_found.pug)({
-        conf,
-        lang,
-        lang_li,
-        t,
-        title: '404 · ' + site_title,
-        desc: '',
-        out: '404',
-        href,
-        canonical: '',
-        alt_li: [],
-        nav_li,
-        rss_li,
-        css_li: [...(conf.css_li || []), ...(assets.css_li || [])],
-        js_li: assets.js_li || [],
-        head_favicon: faviconHeadHtml(conf),
-        head_math: '',
-        comp_li,
-        comp: null,
-        group_li: [],
-        doc_nav_li: [],
-        is_blog: false,
-        blog_group_li: [],
-        blog_post_li: [],
-        blog_tag_li: [],
-        blog_rss_href: '',
-        is_subpage: false,
-        back_href: '',
-        history: null,
-        dev_reload
-      })
+        lang_idx = Math.max(0, lang_li.indexOf(lang)),
+        dict = await langDict(lang),
+        t_li = await langTLi(lang),
+        site_title = dict.title || conf.name,
+        rss_li = rssLiBuild(conf, dict, lang, page_li_all),
+        ctx_li = [
+          lang,
+          '404',
+          conf.ext,
+          conf.name,
+          conf.author,
+          t_li,
+          conf.nav_li,
+          compTuples(comp_li),
+          conf.doc_comp
+        ],
+        page_tuple = [VIEW_404, '404 · ' + site_title, '', 0, SIDE_NONE],
+        nav_l_html = pugFn('navL.pug')([false], null, ctx_li, helper_li),
+        main_html = pugFn('404.pug')(page_tuple, null, ctx_li, helper_li),
+        head_li = [
+          '404 · ' + site_title,
+          '',
+          '',
+          [],
+          rss_li,
+          faviconHeadHtml(conf),
+          '',
+          preload_li,
+          [...(conf.css_li || []), ...(assets.css_li || [])],
+          assets.js_li || [],
+          true
+        ],
+        boot_li = [lang_idx, -1, VIEW_404, conf.ext, 0, '']
+
+      return pugFn('_.pug')(
+        head_li,
+        [nav_l_html, main_html, jsonScriptSafe(boot_li), dev_reload],
+        ctx_li,
+        helper_li
+      )
+    },
+    clearCache = () => {
+      pug_cache.clear()
+      dict_cache.clear()
+      t_li_cache.clear()
+      md_cache.clear()
+      side_cache.clear()
+      site_idx_cache.clear()
     }
 
-  return { renderPage, renderNotFound, clearCache }
+  return {
+    sideBuild,
+    pageBuild,
+    pageHtml,
+    notFoundPageHtml,
+    clearCache
+  }
 }

@@ -1,25 +1,26 @@
-extends ./_.pug
-
-block body
-  section.DemoPage#DemoPage(data-comp=(comp ? comp.name : ''))
-    .H1
-      h1 #{md_title}
-      if md_brief
-        .Brief #{md_brief}
-    .Col2.DemoMain
-      .Col
-        section.UseSec#InstallMount
+- const [, , , , , comp_name, md_title, md_brief, body] = p
+- const [, , , , , t_li, , comp_li] = c
+- const comp = (comp_li || []).find((x) => x[0] === comp_name)
+- const has_demo = Boolean(comp && comp[2])
+section.DemoPage#DemoPage(data-comp=comp_name)
+  .H1
+    h1= md_title || comp_name
+    if md_brief
+      .Brief= md_brief
+  .Col2.DemoMain
+    .Col
+      section.UseSec#InstallMount
+        .O
+          span.Text= t_li[3] || 'Install'
+      if has_demo
+        section.DemoSec
           .O
-            span.Text #{t.install || 'Install'}
-        if comp && comp.has_demo
-          section.DemoSec
-            .O
-              span.Text #{t.demo || 'Demo'}
-            .Sandbox#DemoMount
-              .LoadBox(role="status" aria-busy="true")
-                span.Load
-      .Col
-        section.DocSec
-          .O
-            span.Text #{t.doc || 'Document'}
-          article.Md!= body
+            span.Text= t_li[4] || 'Demo'
+          .Sandbox#DemoMount
+            .LoadBox(role="status" aria-busy="true")
+              span.Load
+    .Col
+      section.DocSec
+        .O
+          span.Text= t_li[5] || 'Document'
+        article.Md!= body

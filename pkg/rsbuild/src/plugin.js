@@ -7,6 +7,7 @@ import {
   i18nTransform,
   i18nTransformComp
 } from '@webc.site/compile/transform.js'
+import { domCompile } from '@webc.site/pugc/dom.js'
 import { pluginStylus } from '@rsbuild/plugin-stylus'
 import { runtimeMapBuild } from './boot.js'
 import { sseHub } from './sse.js'
@@ -156,6 +157,11 @@ export const DEV_I18N_PREFIX = '/_i18n/',
           return code
         })
 
+        // Compile .pug templates at build time into pure browser DOM patch ESM modules
+        api.transform({ test: /\.pug$/ }, ({ code, resourcePath }) =>
+          domCompile(code, resourcePath, dirname(resourcePath))
+        )
+
         api.transform({ test: /\.js$/ }, ({ code, resourcePath }) =>
           jsTransform({
             code,
@@ -217,6 +223,8 @@ export const DEV_I18N_PREFIX = '/_i18n/',
     out_dir = 'dist',
     asset_prefix,
     clean_dist,
+    flat_hash = false,
+    flat_ext_li = null,
     from_lang = DEFAULT_FROM,
     is_prod = false,
     manifest = {},
@@ -232,10 +240,39 @@ export const DEV_I18N_PREFIX = '/_i18n/',
         ...rt_alias,
         ...extra_alias
       },
+      [js_ext, css_ext, font_ext, svg_ext, img_ext] = flat_ext_li || [
+        '.js',
+        '.css',
+        '.woff2',
+        '.svg',
+        '.png'
+      ],
       output = {
-        distPath: {
-          root: resolve(cwd, out_dir)
-        },
+        distPath: flat_hash
+          ? {
+              root: resolve(cwd, out_dir),
+              js: '',
+              jsAsync: '',
+              css: '',
+              cssAsync: '',
+              font: '',
+              image: '',
+              media: '',
+              svg: ''
+            }
+          : {
+              root: resolve(cwd, out_dir)
+            },
+        ...(flat_hash && {
+          filename: {
+            js: '[contenthash:12]' + js_ext,
+            css: '[contenthash:12]' + css_ext,
+            font: '[contenthash:12]' + font_ext,
+            svg: '[contenthash:12]' + svg_ext,
+            image: '[contenthash:12]' + img_ext
+          },
+          legalComments: 'none'
+        }),
         cleanDistPath: clean_dist ?? is_prod,
         ...(emit_manifest && { manifest: true }),
         ...(asset_prefix !== undefined && { assetPrefix: asset_prefix })

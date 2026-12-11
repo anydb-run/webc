@@ -97,8 +97,7 @@ const substVars = (tpl, vars) => {
       out_li.push({
         kind: 'md',
         out,
-        pug: rule.pug,
-        js: rule.js,
+        view: rule.view,
         rss: rule.rss,
         src_tpl: rule.src,
         vars,
@@ -128,7 +127,7 @@ const substVars = (tpl, vars) => {
     }
   }
 
-// Discover languages, components, and canonical pages from site.nt rules
+// Discover languages, components, and deterministically sorted canonical pages from site.nt rules
 export const routeScan = (conf) => {
   const comp_li = compScan(conf.ui_root),
     comp_map = new Map(comp_li.map((c) => [c.name, c])),
@@ -150,8 +149,7 @@ export const routeScan = (conf) => {
         page_map.set(out, {
           kind: 'virtual',
           out,
-          pug: rule.pug,
-          js: rule.js,
+          view: rule.view,
           rss: rule.rss,
           src_tpl: '',
           vars: {},
@@ -184,6 +182,6 @@ export const routeScan = (conf) => {
     lang_li: [...lang_set].sort(),
     comp_li,
     comp_map,
-    page_li: [...page_map.values()]
+    page_li: [...page_map.values()].sort((a, b) => a.out.localeCompare(b.out))
   }
 }

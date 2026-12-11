@@ -28,7 +28,9 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
     expect(names).toContain('Captcha')
     expect(names).toContain('I18n')
     expect(names).toContain('dom')
-    expect(names).toContain('pjax')
+    expect(names).toContain('router')
+    expect(names).toContain('Bar')
+    expect(names).not.toContain('pjax')
     expect(names).not.toContain('route')
     expect(
       comp_li.every((c) =>
@@ -141,7 +143,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
     }
   })
 
-  test('siteBuild produces multi-lang static HTML, on-demand MathML/WOFF2, redirect stubs, RSS, sitemap, favicons, and preview HTTP', async () => {
+  test('siteBuild produces flat content-hashed CDN assets, 2-level array manifests, isomorphic HTML, extensionless preview MIME, and zero compiler in browser bundle', async () => {
     const expected_cnt = compScan(join(ROOT_DIR, 'ui')).length,
       rel_out = join('.cache', 'test-site-ssg-out'),
       rel_cache = join('.cache', 'test-site-ssg-cache')
@@ -154,6 +156,7 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
         cwd: ROOT_DIR,
         out: rel_out,
         ext: '.html',
+        suffix: '',
         cache_dir: rel_cache,
         write_history: false,
         preview: true,
@@ -162,8 +165,13 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
 
       expect(res.comp_li.length).toBe(expected_cnt)
       expect(res.any_math).toBe(true)
+      expect(res.emit_cnt).toBeGreaterThan(20)
+      expect(res.dedup_cnt).toBeGreaterThan(0)
+      expect(res.lang_hash_li.length).toBe(res.lang_li.length)
+      expect(res.route_li.length).toBe(res.page_count)
       expect(existsSync(join(res.out_dir, 'index.html'))).toBe(true)
       expect(existsSync(join(res.out_dir, '404.html'))).toBe(true)
+
       const html_404 = await read(join(res.out_dir, '404.html'))
       expect(html_404).toContain('name="robots" content="noindex"')
       expect(html_404).toContain('id="Nav"')
@@ -185,7 +193,6 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
         existsSync(join(res.out_dir, 'web-app-manifest-512x512.png'))
       ).toBe(true)
       expect(existsSync(join(res.out_dir, 'site.webmanifest'))).toBe(true)
-      expect(existsSync(join(res.out_dir, 'font', 'math.woff2'))).toBe(true)
 
       expect(existsSync(join(res.out_dir, 'zh', 'index.html'))).toBe(true)
       expect(existsSync(join(res.out_dir, 'en', 'index.html'))).toBe(true)
@@ -199,36 +206,33 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(existsSync(join(res.out_dir, 'zh', 'rss.xml'))).toBe(true)
       expect(existsSync(join(res.out_dir, 'zh', 'blog', 'rss.xml'))).toBe(true)
       expect(existsSync(join(res.out_dir, 'en', 'blog', 'rss.xml'))).toBe(true)
-      expect(existsSync(join(res.out_dir, 'ls', 'zh.json'))).toBe(true)
       expect(existsSync(join(res.out_dir, 'c', 'Copy.js'))).toBe(true)
 
-      const manifest_json = JSON.parse(
-        await read(join(res.out_dir, 'i18n', 'manifest.json'))
-      )
-      expect(Object.keys(manifest_json.manifest)).toContain('site')
-      expect(Object.keys(manifest_json.manifest)).toContain('ui/Copy')
-      expect(Object.keys(manifest_json.manifest)).not.toContain('ui/Input/demo')
-      expect(Object.keys(manifest_json.manifest)).not.toContain('ui/Toast/demo')
-      expect(manifest_json.manifest['ui/Toast'].keys).toEqual({ close: 0 })
-      expect(
-        existsSync(join(res.out_dir, 'i18n', 'demo', 'Input', 'zh.js'))
-      ).toBe(true)
-      expect(
-        existsSync(join(res.out_dir, 'i18n', 'demo', 'Toast', 'zh.js'))
-      ).toBe(true)
+      // Flat extensionless CDN directory: no nested subdirs, no dots in hashed keys
+      const cdn_files = readdirSync(res.cdn_out_dir)
+      expect(cdn_files.length).toBeGreaterThan(20)
+      expect(cdn_files.every((f) => !f.includes('.'))).toBe(true)
 
-      const js_dir = join(res.out_dir, 'static', 'js'),
-        js_files = readdirSync(js_dir, { recursive: true }).filter((f) =>
-          String(f).endsWith('.js')
+      // Browser bundle must emit separate <link rel="stylesheet"> and <script type="module"> even without extensions
+      const zh_idx = res.lang_li.indexOf('zh'),
+        [zh_i18n_key, zh_pack_key] = res.lang_hash_li[zh_idx],
+        zh_home_html = await read(join(res.out_dir, 'zh', 'index.html')),
+        app_js_match = zh_home_html.match(
+          /<script type="module" src="\/a\/([^"]+)"><\/script>/
         ),
-        bundle_txt = (
-          await Promise.all(js_files.map((f) => read(join(js_dir, String(f)))))
-        ).join('\n')
-      expect(bundle_txt).not.toContain('$i18n(')
-      expect(bundle_txt).toContain('i18nReg')
-      expect(bundle_txt).toContain('i18nComp')
+        app_css_match = zh_home_html.match(
+          /<link rel="stylesheet" href="\/a\/([^"]+)">/
+        )
+      expect(app_js_match).toBeTruthy()
+      expect(app_css_match).toBeTruthy()
+      expect(app_js_match[1]).not.toBe(app_css_match[1])
+      const app_js_src = await read(join(res.cdn_out_dir, app_js_match[1]))
+      expect(app_js_src).not.toContain('$i18n(')
+      expect(app_js_src).not.toContain('pug-lexer')
+      expect(app_js_src).not.toContain('pug-parser')
+      expect(app_js_src).toContain('i18nReg')
 
-      // Redirect stub script must be minimal (<1.5KB) and not include math.woff2
+      // Redirect stub script must be minimal (<1.5KB)
       const root_stub = await read(join(res.out_dir, 'index.html')),
         script_body =
           root_stub.split('<script>')[1]?.split('</script>')[0] || ''
@@ -237,15 +241,15 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(root_stub).toContain('hreflang="x-default"')
       expect(root_stub).toContain('localStorage.getItem')
 
-      // Math WOFF2 and <math> emitted ONLY on math page (/zh/about.html), NOT on /zh/doc/dev.html
+      // Math WOFF2 emitted ONLY on math page (/zh/about.html), NOT on /zh/doc/dev.html
       const about_html = await read(join(res.out_dir, 'zh', 'about.html')),
         dev_html = await read(join(res.out_dir, 'zh', 'doc', 'dev.html'))
-      expect(about_html).toContain('/font/math.woff2')
+      expect(about_html).toContain('/a/' + res.font_math_key)
       expect(about_html).toContain('<math')
-      expect(dev_html).not.toContain('math.woff2')
+      expect(dev_html).not.toContain(res.font_math_key)
       expect(dev_html).not.toContain('<math')
 
-      // HTTP preview checks
+      // HTTP preview checks including extensionless MIME headers for JS / JSON / font
       const base_url = 'http://127.0.0.1:' + res.server.port,
         r_home = await fetch(base_url + '/zh/'),
         r_doc = await fetch(base_url + '/zh/doc/dev.html'),
@@ -254,15 +258,18 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
         r_rss = await fetch(base_url + '/zh/blog/rss.xml'),
         r_sitemap = await fetch(base_url + '/sitemap.xml'),
         r_robots = await fetch(base_url + '/robots.txt'),
-        r_font = await fetch(base_url + '/font/math.woff2'),
-        r_ls = await fetch(base_url + '/ls/zh.json'),
-        r_demo_nt = await fetch(base_url + '/i18n/demo/Input/zh.js'),
+        r_font = await fetch(base_url + '/a/' + res.font_math_key),
+        r_i18n = await fetch(base_url + '/a/' + zh_i18n_key),
+        r_pack = await fetch(base_url + '/a/' + zh_pack_key),
         r_404 = await fetch(base_url + '/zh/no-such-page.html')
 
       expect(r_home.status).toBe(200)
       const home_html = await r_home.text()
       expect(home_html).toContain('<section class="HomePage Center">')
       expect(home_html).toContain('<nav class="NavMenu"')
+      expect(home_html).toContain(
+        '<link rel="modulepreload" href="/a/' + zh_pack_key + '">'
+      )
       expect(home_html).not.toMatch(/<article class="Md"><h1>WebC<\/h1>/)
       expect(r_doc.status).toBe(200)
       expect(r_ui_ls.status).toBe(200)
@@ -275,10 +282,32 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(await r_sitemap.text()).toContain('xhtml:link')
       expect(r_robots.status).toBe(200)
       expect(r_font.status).toBe(200)
+      expect(r_font.headers.get('content-type')).toContain('font/woff2')
+      expect(r_i18n.status).toBe(200)
+      expect(r_i18n.headers.get('content-type')).toContain('javascript')
+      expect(r_pack.status).toBe(200)
+      expect(r_pack.headers.get('content-type')).toContain('javascript')
+
+      // Load zh pack ESM array and fetch one page JSON + SIDE_UI_LS JSON via content hash
+      const pack_txt = await r_pack.text(),
+        [side_hash_li, page_hash_li] = JSON.parse(
+          pack_txt.replace(/^export default /, '')
+        ),
+        r_ls = await fetch(base_url + '/a/' + side_hash_li[3]),
+        dev_r_idx = res.route_li.indexOf('doc/dev'),
+        r_dev_json = await fetch(base_url + '/a/' + page_hash_li[dev_r_idx])
+
       expect(r_ls.status).toBe(200)
+      expect(r_ls.headers.get('content-type')).toContain('application/json')
       expect((await r_ls.json()).length).toBe(expected_cnt)
-      expect(r_demo_nt.status).toBe(200)
-      expect(await r_demo_nt.text()).toContain('邮箱')
+      expect(r_dev_json.status).toBe(200)
+      expect(r_dev_json.headers.get('content-type')).toContain(
+        'application/json'
+      )
+      const dev_tuple = await r_dev_json.json()
+      expect(Array.isArray(dev_tuple)).toBe(true)
+      expect(dev_tuple[0]).toBe(2)
+
       expect(r_404.status).toBe(404)
       expect(await r_404.text()).toContain('id="Http404Host"')
     } finally {
@@ -286,9 +315,42 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
       rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
     }
-  }, 15000)
+  }, 20000)
 
-  test('devCmd without component starts SSG dev server serving localized pages, redirects, RSS, sitemap, and SSE reload', async () => {
+  test('siteBuild invokes custom emit callback with CDN prefix and zero local CDN disk writes', async () => {
+    const rel_out = join('.cache', 'test-site-cdn-emit-out'),
+      rel_cache = join('.cache', 'test-site-cdn-emit-cache'),
+      uploaded = new Map()
+    rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
+    rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
+
+    try {
+      const res = await siteCmd({
+          cwd: ROOT_DIR,
+          out: rel_out,
+          ext: '.html',
+          cdn_prefix: 'https://cdn.webc.test/',
+          suffix: '',
+          cache_dir: rel_cache,
+          write_history: false,
+          emit: async (buf, kind, ext, hash_key) => {
+            const key = 'u_' + hash_key + ext
+            uploaded.set(key, [kind, buf.length])
+            return 'https://cdn.webc.test/' + key
+          }
+        }),
+        home_html = await read(join(res.out_dir, 'zh', 'index.html'))
+
+      expect(uploaded.size).toBeGreaterThan(20)
+      expect(home_html).toContain('https://cdn.webc.test/u_')
+      expect(existsSync(join(res.out_dir, 'a'))).toBe(false)
+    } finally {
+      rmSync(join(ROOT_DIR, rel_out), { recursive: true, force: true })
+      rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
+    }
+  }, 20000)
+
+  test('devCmd without component starts SSG dev server serving isomorphic HTML, /_d/ JSON endpoints, redirects, RSS, and sitemap', async () => {
     const expected_cnt = compScan(join(ROOT_DIR, 'ui')).length,
       rel_cache = join('.cache', 'test-dev-cache')
     rmSync(join(ROOT_DIR, rel_cache), { recursive: true, force: true })
@@ -307,7 +369,9 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
         r_doc_html = await fetch(base_url + '/zh/doc/dev.html'),
         r_copy = await fetch(base_url + '/zh/ui/Copy'),
         r_about = await fetch(base_url + '/zh/about'),
-        r_ls = await fetch(base_url + '/ls/zh.json'),
+        r_side_ls = await fetch(base_url + '/_d/zh/_3'),
+        r_page_dev = await fetch(base_url + '/_d/zh/doc/dev'),
+        r_page_404 = await fetch(base_url + '/_d/zh/no-such-page'),
         r_sitemap = await fetch(base_url + '/sitemap.xml'),
         r_rss = await fetch(base_url + '/zh/blog/rss.xml'),
         r_nt = await fetch(base_url + '/_i18n/site/zh.js'),
@@ -319,15 +383,22 @@ describe('SSG site discovery, ui/Md renderer, dev server, and static build', () 
       expect(r_stub.status).toBe(200)
       expect(await r_stub.text()).toContain('location.replace')
       expect(r_zh.status).toBe(200)
-      expect(await r_zh.text()).toContain(SITE_RELOAD_PATH)
+      expect(await r_zh.text()).toContain(
+        '<script id="W" type="application/json">'
+      )
       expect(r_doc_clean.status).toBe(200)
       expect(r_doc_html.status).toBe(200)
       expect(r_copy.status).toBe(200)
       expect(await r_copy.text()).toContain('data-comp="Copy"')
       expect(r_about.status).toBe(200)
       expect(await r_about.text()).toContain('/font/math.woff2')
-      expect(r_ls.status).toBe(200)
-      expect((await r_ls.json()).length).toBe(expected_cnt)
+      expect(r_side_ls.status).toBe(200)
+      expect((await r_side_ls.json()).length).toBe(expected_cnt)
+      expect(r_page_dev.status).toBe(200)
+      const dev_json = await r_page_dev.json()
+      expect(Array.isArray(dev_json)).toBe(true)
+      expect(dev_json[0]).toBe(2)
+      expect(r_page_404.status).toBe(404)
       expect(r_sitemap.status).toBe(200)
       expect(r_rss.status).toBe(200)
       expect(r_nt.status).toBe(200)

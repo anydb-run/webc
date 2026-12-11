@@ -30,6 +30,7 @@ const BUS_KEY = Symbol.for('webc:i18n'),
   },
   CFG = {
     lang_map: {},
+    lang_hash_li: null,
     from_lang: '',
     base: '/',
     dev_base: '/_i18n/',
@@ -81,11 +82,25 @@ const syncExport = () => BUS.sync_set.forEach((fn) => fn()),
       if (data && data !== BUS.lang) langApply(data, false)
     }
   },
-  prodUrl = (code) => {
-    const target =
+  prodTarget = (code) => {
+    if (Array.isArray(CFG.lang_hash_li)) {
+      const idx = BUS.lang_li.indexOf(code)
+      if (idx >= 0 && CFG.lang_hash_li[idx]) return CFG.lang_hash_li[idx]
+      const fb_idx = BUS.lang_li.indexOf(CFG.from_lang)
+      if (fb_idx >= 0 && CFG.lang_hash_li[fb_idx]) {
+        return CFG.lang_hash_li[fb_idx]
+      }
+      return CFG.lang_hash_li[0] || ''
+    }
+    return (
       CFG.lang_map[code] ??
       CFG.lang_map[CFG.from_lang] ??
-      CFG.lang_map[LANG_LI[0]]
+      CFG.lang_map[LANG_LI[0]] ??
+      ''
+    )
+  },
+  prodUrl = (code) => {
+    const target = prodTarget(code)
     if (!target) return ''
     if (
       target.startsWith('http://') ||
@@ -101,7 +116,7 @@ const syncExport = () => BUS.sync_set.forEach((fn) => fn()),
     if (cached) return cached
     const task = (async () => {
       if (CFG.prod_load) {
-        return CFG.prod_load(code, CFG.lang_map[code])
+        return CFG.prod_load(code, prodTarget(code))
       }
       const url = prodUrl(code)
       if (!url) return []
@@ -179,6 +194,7 @@ export const langConf = ({
     lang,
     from_lang,
     lang_map,
+    lang_hash_li,
     base,
     dev_base,
     prod_load,
@@ -191,6 +207,7 @@ export const langConf = ({
     if (from_lang) CFG.from_lang = from_lang
     else if (lang && !CFG.from_lang) CFG.from_lang = lang
     if (lang_map) CFG.lang_map = lang_map
+    if (lang_hash_li !== undefined) CFG.lang_hash_li = lang_hash_li
     if (base !== undefined) CFG.base = base
     if (dev_base !== undefined) CFG.dev_base = dev_base
     if (prod_load !== undefined) CFG.prod_load = prod_load
@@ -199,6 +216,19 @@ export const langConf = ({
     const initial =
       (lang ?? storeGet(STORAGE_KEY)) || CFG.from_lang || BUS.lang_li[0] || 'zh'
     if (initial && initial !== BUS.lang) langApply(initial, false)
+  },
+  // Preload and await language bundle (prod bundle or optional dev component bundle)
+  langWait = async (code, dev_comp_key = '') => {
+    const target = code || BUS.lang || CFG.from_lang || BUS.lang_li[0] || 'zh'
+    if (
+      Array.isArray(CFG.lang_hash_li) ||
+      Object.keys(CFG.lang_map).length > 0 ||
+      CFG.prod_load
+    ) {
+      return prodFetch(target)
+    }
+    if (dev_comp_key) return devFetch(dev_comp_key, target)
+    return null
   },
   langSet = (code) => {
     if (!code || code === BUS.lang) return
@@ -220,8 +250,21 @@ export const langConf = ({
     }
     return langBind(
       (code) => {
-        const target = langMatch(code, lang_li, from_lang),
-          path = base_rel + target + '.js',
+        const target = langMatch(code, lang_li, from_lang)
+        if (Array.isArray(base_rel)) {
+          const [pfx, hash_li] = base_rel,
+            idx = lang_li.indexOf(target),
+            key = hash_li[idx >= 0 ? idx : 0] || ''
+          if (!key) return []
+          const url =
+            key.startsWith('http://') ||
+            key.startsWith('https://') ||
+            key.startsWith('/')
+              ? key
+              : pfx + key
+          return compFetch(url)
+        }
+        const path = base_rel + target + '.js',
           url = base_rel.startsWith('/') ? path : new URL(path, meta_url).href
         return compFetch(url)
       },
@@ -273,6 +316,7 @@ export const langConf = ({
     DEV_VER_MAP.clear()
     DEV_HOOK_MAP.clear()
     CFG.lang_map = {}
+    CFG.lang_hash_li = null
     CFG.from_lang = ''
     CFG.base = '/'
     CFG.dev_base = '/_i18n/'

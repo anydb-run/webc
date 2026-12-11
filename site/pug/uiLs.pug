@@ -1,18 +1,19 @@
-extends ./_.pug
-
-block body
-  section.IndexPage
-    .H1
-      h1 #{t.all || 'UI'}
-      if t.brief
-        .Brief #{t.brief}
-    each grp in group_li
-      section.Section
-        .O
-          span.Text #{grp.label}
-        .CardLi
-          each item in grp.items
-            a.Card(href=item.href)
-              .Name #{item.name}
-              if item.brief
-                .Brief #{item.brief}
+- const [lang, , ext, , , t_li, , comp_li, doc_comp_li] = c
+- const [hrefOf, , groupComps] = h
+- const brief = t_li[1] || ''
+- const group_li = groupComps(comp_li, s, doc_comp_li)
+section.IndexPage
+  .H1
+    h1= t_li[2] || 'UI'
+    if brief
+      .Brief= brief
+  each grp in group_li
+    section.Section(key=grp[0])
+      .O
+        span.Text= t_li[grp[0]] || ''
+      .CardLi
+        each item in grp[1]
+          a.Card(key=item[0] href=hrefOf(lang, 'ui/' + item[0], ext))
+            .Name= item[0]
+            if item[1]
+              .Brief= item[1]

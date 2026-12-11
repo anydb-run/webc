@@ -5,14 +5,18 @@ out: dist/site
 ui_dir: ui
 public: public
 pug: pug
+view: view
 i18n: i18n
 entry: entry
 history: history.csv
 ext: .html
 
+cdn:
+  prefix: /a/
+  out: dist/site/a
+
 not_found:
-  pug: 404.pug
-  js: http404
+  view: http404
 
 css:
   - https://cdn.jsdmirror.com/npm/18s@0.2.24/_.css
@@ -58,37 +62,30 @@ route:
   -
     src: doc/{lang}/index.md
     out: index
-    pug: home.pug
-    js: home
+    view: home
   -
     src: doc/{lang}/about.md
     out: about
-    pug: doc.pug
-    js: doc
+    view: doc
   -
     out: blog/index
-    pug: doc.pug
-    js: doc
+    view: doc
   -
     src: doc/{lang}/blog/{path}.md
     out: blog/{path}
-    pug: doc.pug
-    js: doc
+    view: doc
     rss: blog
   -
     src: ../i18n/{lang}/{name}.md
     ignore:
       - README.md
     out: doc/{name}
-    pug: doc.pug
-    js: doc
+    view: doc
     rss: true
   -
     out: ui/index
-    pug: uiLs.pug
-    js: base
+    view: uiLs
   -
     src: ../ui/{name}/i18n/{lang}/README.md
     out: ui/{name}
-    pug: ui.pug
-    js: ui
+    view: ui

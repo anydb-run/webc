@@ -72,11 +72,13 @@ const cmd =
       )
       .command(
         'site',
-        'Build standalone static site (HTML + Islands)',
+        'Build standalone static site (HTML + JSON + CDN assets)',
         (y) =>
           optNet(optTran(optS3(optOut(optSite(y), 'dist/site'))), 4173)
             .option('preview', { type: 'boolean', default: false })
-            .option('suffix', { type: 'string' }),
+            .option('suffix', { type: 'string' })
+            .option('cdn-out', { type: 'string', default: '' })
+            .option('cdn-prefix', { type: 'string' }),
         async (args) => {
           const res = await cmd('./cmd/site.js')({
             ui_dir: args.uiDir,
@@ -86,6 +88,8 @@ const cmd =
             out: args.out,
             ext: args.ext,
             suffix: args.suffix,
+            cdn_out: args.cdnOut,
+            cdn_prefix: args.cdnPrefix,
             s3: args.s3,
             tran: args.tran,
             preview: args.preview,

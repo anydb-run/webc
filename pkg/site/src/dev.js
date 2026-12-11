@@ -1,5 +1,5 @@
 import { createReadStream, existsSync, statSync, watch } from 'node:fs'
-import { extname, resolve } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import GREEN from '@3-/log/GREEN.js'
 import read from '@1-/read'
 import write from '@3-/write'
@@ -13,25 +13,32 @@ import { confLoad } from './conf.js'
 import {
   DEFAULT_CACHE_REL,
   DEFAULT_PKG_NAME,
+  DEV_DATA_PREFIX,
   MATH_FONT_REL,
   MIME_MAP,
   SITE_RELOAD_PATH
 } from './const.js'
-import { siteEntriesPrep } from './entry.js'
+import { devEntryPrep } from './entry.js'
 import { faviconSync } from './favicon.js'
 import { historyRead } from './history.js'
+import { metaCodeGen } from './meta.js'
 import { notFoundHtml, redirectHtml } from './redirect.js'
-import { siteRenderer } from './render.js'
+import {
+  PB_EXTRA,
+  PB_PAGE,
+  PB_SIDE,
+  PE_BODY,
+  PE_CREATED,
+  PE_MD_TITLE,
+  siteRenderer
+} from './render.js'
 import { routeScan } from './route.js'
 import { rssBuild } from './rss.js'
-import { sitemapBuild, robotsEnsure } from './sitemap.js'
+import { robotsEnsure, sitemapBuild } from './sitemap.js'
 import { uiPathResolve } from './ui.js'
 import { hrefOf, outNorm } from './url.js'
 
-const RELOAD_SCRIPT =
-    '<script>(() => { if (typeof EventSource !== "function") return; new EventSource("' +
-    SITE_RELOAD_PATH +
-    '").onmessage = () => location.reload() })()</script>',
+const DEV_PFX_LI = ['/', DEV_DATA_PREFIX, DEV_I18N_PREFIX, '/font/'],
   safeSeg = (seg) =>
     Boolean(seg) &&
     !seg.includes('..') &&
@@ -50,9 +57,9 @@ const RELOAD_SCRIPT =
           rest === '' ? ['index'] : [outNorm(rest), outNorm(rest) + '/index']
       for (const cand of cand_out_li) {
         const page = page_by_out.get(cand)
-        if (page) return { lang, page }
+        if (page) return [lang, page]
       }
-      return { lang, page: null }
+      return [lang, null]
     }
 
     // 2. Stub redirect routes: / or /doc/dev(.html) or /ui/
@@ -63,31 +70,23 @@ const RELOAD_SCRIPT =
           : [stub_out, stub_out + '/index']
     for (const cand of stub_cand_li) {
       const page = page_by_out.get(cand)
-      if (page) return { lang: '', page }
+      if (page) return ['', page]
     }
     return null
   },
   servePublicFile = (conf, pathname, res) => {
     const pub_rel = pathname.replace(/^\/+/, '')
     if (!pub_rel || pub_rel === '.favicon.hash') return false
-    const pub_file = resolve(conf.public_dir, pub_rel)
-    if (
-      !isPathIn(conf.public_dir, pub_file) ||
-      pub_file === conf.public_dir ||
-      !existsSync(pub_file) ||
-      statSync(pub_file).isDirectory()
-    ) {
-      return false
-    }
-    res.setHeader(
-      'Content-Type',
-      MIME_MAP[extname(pub_file)] ?? 'application/octet-stream'
-    )
-    createReadStream(pub_file).pipe(res)
+    const abs = resolve(conf.public_dir, pub_rel)
+    if (!isPathIn(conf.public_dir, abs)) return false
+    if (!existsSync(abs) || statSync(abs).isDirectory()) return false
+    const type = MIME_MAP[extname(abs)] ?? 'application/octet-stream'
+    res.setHeader('Content-Type', type)
+    createReadStream(abs).pipe(res)
     return true
   }
 
-// Start live SSG + Rsbuild Islands dev server for a site.nt site
+// Start live SSG dev server serving both isomorphic HTML and /_d/ JSON endpoints
 export default async ({
   cwd = process.cwd(),
   conf: conf_opt = '',
@@ -100,33 +99,27 @@ export default async ({
   host = '127.0.0.1'
 } = {}) => {
   const conf = await confLoad({
-    cwd,
-    conf: conf_opt,
-    site_dir,
-    ui_dir,
-    from_lang,
-    ext: ext === undefined ? '' : ext
-  })
+      cwd,
+      conf: conf_opt,
+      site_dir,
+      ui_dir,
+      from_lang,
+      ext
+    }),
+    abs_cache = cache_opt
+      ? resolve(conf.cwd, cache_opt)
+      : resolve(conf.cwd, DEFAULT_CACHE_REL)
 
   await faviconSync(conf)
   robotsEnsure(conf.public_dir, conf.url)
 
-  const abs_cache = cache_opt
-      ? resolve(conf.cwd, cache_opt)
-      : resolve(conf.cwd, DEFAULT_CACHE_REL),
-    scanInit = () => routeScan(conf)
-
+  const scanInit = () => routeScan(conf)
   let { lang_li, comp_li, page_li } = scanInit()
 
   const history_map = await historyRead(conf.history_file),
     renderer = await siteRenderer(conf),
-    { catalog_file, entry_map, pkg_ver } = await siteEntriesPrep({
-      conf,
-      lang_li,
-      comp_li,
-      cache_dir: abs_cache,
-      dev_watch: true
-    }),
+    [catalog_file, meta_file, data_driver, entry_map, pkg_ver] =
+      await devEntryPrep(conf, lang_li, comp_li, page_li, abs_cache),
     hub = sseHub(),
     entry_asset_map = new Map(),
     ls_cache = new Map(),
@@ -138,13 +131,14 @@ export default async ({
       ls_cache.set(lang, list)
       return list
     },
-    assetByEntry = (name) =>
-      entry_asset_map.get(name) || {
-        js_li: ['/static/js/' + name + '.js'],
+    appAssets = () =>
+      entry_asset_map.get('app') || {
+        js_li: ['/static/js/app.js'],
         css_li: []
       }
 
-  let prev_catalog = existsSync(catalog_file) ? await read(catalog_file) : ''
+  let prev_catalog = existsSync(catalog_file) ? await read(catalog_file) : '',
+    prev_meta = existsSync(meta_file) ? await read(meta_file) : ''
 
   const plugin_site_dev = {
       name: 'webc:site-ssg-dev',
@@ -183,19 +177,31 @@ export default async ({
                   }
                   const ok = is_ui
                     ? name.endsWith('.md') ||
-                      name.endsWith('.pug') ||
                       name.endsWith('.nt') ||
                       name.endsWith('.js') ||
                       name.endsWith('.styl')
                     : name.endsWith('.md') ||
                       name.endsWith('.pug') ||
-                      name.endsWith('.nt')
+                      name.endsWith('.nt') ||
+                      name.endsWith('.js')
                   if (!ok) return
                   clearTimeout(timer)
                   timer = setTimeout(() => {
                     renderer.clearCache()
                     if (is_ui) ls_cache.clear()
                     ;({ lang_li, comp_li, page_li } = scanInit())
+                    const next_meta = metaCodeGen(
+                      conf,
+                      lang_li,
+                      page_li.map((p) => p.out),
+                      DEV_PFX_LI,
+                      [],
+                      'math.woff2'
+                    )
+                    if (next_meta !== prev_meta) {
+                      prev_meta = next_meta
+                      write(meta_file, next_meta)
+                    }
                     if (is_ui) {
                       const next_cat = catalogCodeGen(
                         conf.ui_root,
@@ -265,19 +271,61 @@ export default async ({
               return
             }
 
-            if (servePublicFile(conf, pathname, res)) return
-
-            if (pathname.startsWith('/ls/') && pathname.endsWith('.json')) {
-              const lang = pathname.slice(4, -5)
-              if (!safeSeg(lang)) {
-                res.statusCode = 400
-                res.end('[]')
+            // Live JSON endpoints: /_d/<lang>/_<side_id> and /_d/<lang>/<out>
+            if (pathname.startsWith(DEV_DATA_PREFIX)) {
+              const rest = pathname.slice(DEV_DATA_PREFIX.length),
+                slash = rest.indexOf('/')
+              if (slash <= 0) {
+                res.statusCode = 404
+                res.end('null')
                 return
               }
+              const lang = rest.slice(0, slash),
+                sub = rest.slice(slash + 1)
+              if (!safeSeg(lang)) {
+                res.statusCode = 400
+                res.end('null')
+                return
+              }
+              if (sub.startsWith('_')) {
+                const side_id = Number(sub.slice(1)),
+                  ls_li = await lsGet(lang),
+                  data = await renderer.sideBuild(
+                    lang,
+                    side_id,
+                    page_li,
+                    comp_li,
+                    history_map,
+                    ls_li
+                  )
+                res.setHeader('Content-Type', MIME_MAP['.json'])
+                res.end(JSON.stringify(data))
+                return
+              }
+              const out = outNorm(sub),
+                page =
+                  page_li.find((p) => p.out === out) ||
+                  page_li.find((p) => p.out === out + '/index')
+              if (!page || !lang_li.includes(lang)) {
+                res.statusCode = 404
+                res.end('null')
+                return
+              }
+              const ls_li = await lsGet(lang),
+                built = await renderer.pageBuild(
+                  page,
+                  lang,
+                  comp_li,
+                  page_li,
+                  history_map,
+                  ls_li
+                )
               res.setHeader('Content-Type', MIME_MAP['.json'])
-              res.end(JSON.stringify(await lsGet(lang)))
+              res.end(JSON.stringify(built[PB_PAGE]))
               return
             }
+
+            if (servePublicFile(conf, pathname, res)) return
 
             if (pathname === '/sitemap.xml') {
               res.setHeader('Content-Type', MIME_MAP['.xml'])
@@ -299,22 +347,20 @@ export default async ({
                   const ls_li = await lsGet(lang),
                     item_li = []
                   for (const p of rss_page_li) {
-                    const r = await renderer.renderPage({
-                      page: p,
+                    const built = await renderer.pageBuild(
+                      p,
                       lang,
-                      lang_li,
                       comp_li,
                       page_li,
                       history_map,
-                      assets: { js_li: [], css_li: [] },
                       ls_li
-                    })
+                    )
                     item_li.push({
                       out: p.out,
-                      title: r.md_title || r.title,
+                      title: built[PB_EXTRA][PE_MD_TITLE] || built[PB_PAGE][1],
                       href: hrefOf(lang, p.out, conf.ext),
-                      html: r.body_html,
-                      created: r.created
+                      html: built[PB_EXTRA][PE_BODY],
+                      created: built[PB_EXTRA][PE_CREATED]
                     })
                   }
                   res.setHeader('Content-Type', MIME_MAP['.xml'])
@@ -328,45 +374,59 @@ export default async ({
                 res.statusCode = 404
                 res.setHeader('Content-Type', MIME_MAP['.html'])
                 res.end(
-                  conf.not_found?.pug
-                    ? await renderer.renderNotFound({
+                  conf.not_found_view
+                    ? await renderer.notFoundPageHtml(
                         lang_li,
                         comp_li,
                         page_li,
-                        assets: assetByEntry(conf.not_found.js),
-                        dev_reload: RELOAD_SCRIPT
-                      })
+                        appAssets()
+                      )
                     : notFoundHtml({ conf })
                 )
               },
               lang_set = new Set(lang_li),
               matched = parseDevHtmlRoute(pathname, lang_set, page_li)
 
-            if (matched?.page) {
-              if (!matched.lang) {
+            if (matched?.[1]) {
+              const [lang, page] = matched
+              if (!lang) {
                 res.setHeader('Content-Type', MIME_MAP['.html'])
-                res.end(redirectHtml({ conf, lang_li, out: matched.page.out }))
+                res.end(redirectHtml({ conf, lang_li, out: page.out }))
                 return
               }
-              const ls_li = await lsGet(matched.lang),
-                rendered = await renderer.renderPage({
-                  page: matched.page,
-                  lang: matched.lang,
-                  lang_li,
+              const ls_li = await lsGet(lang),
+                lang_idx = lang_li.indexOf(lang),
+                route_idx = page_li.indexOf(page),
+                built = await renderer.pageBuild(
+                  page,
+                  lang,
                   comp_li,
                   page_li,
                   history_map,
-                  assets: assetByEntry(matched.page.js),
-                  ls_li,
-                  dev_reload: RELOAD_SCRIPT
-                })
+                  ls_li
+                ),
+                html = await renderer.pageHtml(
+                  built[PB_PAGE],
+                  built[PB_SIDE],
+                  built[PB_EXTRA],
+                  lang,
+                  lang_idx,
+                  route_idx,
+                  page.out,
+                  lang_li,
+                  comp_li,
+                  page_li,
+                  appAssets(),
+                  [],
+                  conf.math_font || '/font/math.woff2'
+                )
               res.setHeader('Content-Type', MIME_MAP['.html'])
-              res.end(rendered.html)
+              res.end(html)
               return
             }
 
             if (
-              matched?.lang ||
+              matched?.[0] ||
               (!matched && (!extname(pathname) || pathname.endsWith('.html')))
             ) {
               await serveNotFound()
@@ -391,7 +451,11 @@ export default async ({
       asset_prefix: '/',
       disable_html: true,
       extra_plugins: [plugin_site_dev],
-      extra_alias: { '@webc.site/catalog': catalog_file }
+      extra_alias: {
+        '@webc.site/catalog': catalog_file,
+        '@webc.site/meta': meta_file,
+        '@webc.site/data': data_driver
+      }
     })
   web_conf.dev = { hmr: false, liveReload: false }
   web_conf.server = { port, host, printUrls: false }

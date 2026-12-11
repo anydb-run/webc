@@ -1,39 +1,38 @@
+- const [title, desc, canonical, alt_li, rss_li, head_favicon, head_math, preload_li, css_li, js_li, noindex] = p
+- const [nav_l_html, main_html, boot_json, dev_reload] = s
+- const [lang, out, ext] = c
 doctype html
-html(lang=lang data-out=out data-ext=conf.ext)
+html(lang=lang data-out=out data-ext=ext)
   head
     meta(charset="utf-8")
     meta(name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover")
-    title #{title}
+    title= title
     if desc
       meta(name="description" content=desc)
-    block head_seo
-      link(rel="canonical" href=canonical)
+    if noindex
+      meta(name="robots" content="noindex")
+    else
+      if canonical
+        link(rel="canonical" href=canonical)
       each alt in alt_li
-        link(rel="alternate" hreflang=alt.lang href=alt.href)
+        link(rel="alternate" hreflang=alt[0] href=alt[1])
     each r in rss_li
-      link(rel="alternate" type="application/rss+xml" title=r.title href=r.href)
-    != head_favicon
+      link(rel="alternate" type="application/rss+xml" title=r[0] href=r[1])
+    if head_favicon
+      != head_favicon
     if head_math
       != head_math
+    each pre in preload_li
+      link(rel="modulepreload" href=pre)
     each css in css_li
       link(rel="stylesheet" href=css)
     each js in js_li
       script(type="module" src=js)
   body
     header.Nav#Nav
-      .NavL#NavL
-        if is_subpage
-          a.BtnC.Back(href=back_href aria-label=(t.back_home || 'Back') title=(t.back_home || 'Back'))
-            span.Ico
-        else
-          nav.NavMenu#NavMenu
-            button.BtnC.NavMenuBtn(type="button" aria-label=(t.menu || 'Menu') title=(t.menu || 'Menu'))
-              span.Ico
-            .NavList
-              each nav in nav_li
-                a(class=(nav.active ? 'NavLink BtnP A' : 'NavLink BtnP') href=nav.href data-key=nav.key data-out=nav.out) #{nav.label}
+      .NavL#NavL!= nav_l_html
       .NavR#NavR
-    main.SiteMain.PageW
-      block body
+    main.SiteMain.PageW!= main_html
+    script#W(type="application/json")!= boot_json
     if dev_reload
       != dev_reload
