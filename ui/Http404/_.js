@@ -5,6 +5,7 @@ import {
   $add,
   $attr,
   $b,
+  $join,
   $div,
   $hub,
   $new,
@@ -435,7 +436,7 @@ export default (dom, home_href = '/', onHome = null) => {
       explode(particle_li, base_cx + escape_x, base_cy + escape_y, 120)
       shake_intensity = 35
 
-      temp_ghost = $div('ghost ' + C_ANGRY + ' ' + C_FURIOUS)
+      temp_ghost = $div($join('ghost', C_ANGRY, C_FURIOUS))
       $style(
         temp_ghost,
         'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background-image:none;animation:none'

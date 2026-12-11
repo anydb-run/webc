@@ -6,6 +6,7 @@ import {
   $add,
   $attr,
   $clear,
+  $join,
   $div,
   $new,
   $on,
@@ -50,7 +51,7 @@ const C_ROOT = 'Timeline',
       const list = $div(C_LIST)
       post_li.forEach(
         ([name, date_short = '', href = '', active = false, date_iso = '']) => {
-          const a = $a(active ? C_CARD + ' ' + C_ACTIVE : C_CARD)
+          const a = $a($join(C_CARD, active && C_ACTIVE))
           if (href) $attr(a, 'href', href)
           if (date_short) {
             const dt = $new('time', C_DATE)

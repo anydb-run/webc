@@ -21,6 +21,7 @@ export const $new = create,
   $a = (cls) => create('a', cls),
   $img = (cls) => create('img', cls),
   $scroll = $div,
+  $join = (...name_li) => name_li.filter(Boolean).join(' '),
   $txt = (el, text) => {
     el.textContent = String(text ?? '')
   },

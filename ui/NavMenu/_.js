@@ -5,6 +5,7 @@ import {
   $add,
   $attr,
   $btn,
+  $join,
   $div,
   $get,
   $has,
@@ -35,7 +36,7 @@ const C_ROOT = 'NavMenu',
   I_HREF = 1,
   // Build a link element, appended to parent, with optional href and active mark
   linkAdd = (parent, cls, label, href, active) => {
-    const a = $a(active ? cls + ' ' + C_ACTIVE : cls)
+    const a = $a($join(cls, active && C_ACTIVE))
     if (href) $attr(a, 'href', href)
     $txt(a, label)
     $add(parent, a)

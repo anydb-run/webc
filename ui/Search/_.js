@@ -4,6 +4,7 @@ import {
   $add,
   $attr,
   $btn,
+  $join,
   $div,
   $hub,
   $label,
@@ -50,7 +51,7 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
         head = $div(C_HEAD),
         ico = $span(C_ICO),
         ipt = $new('input', C_IPT),
-        clr = $btn(C_CLR + ' ' + C_HIDE),
+        clr = $btn($join(C_CLR, C_HIDE)),
         clr_ico = $span(C_TRIG_ICO),
         empty_el = $div(C_EMPTY)
 

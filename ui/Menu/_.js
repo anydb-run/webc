@@ -4,6 +4,7 @@ import {
   $a,
   $add,
   $attr,
+  $join,
   $div,
   $get,
   $has,
@@ -64,11 +65,9 @@ const C_ROOT = 'Menu',
         })
         item_li = next_li.map(
           ([label, href = '', active = false, level = 2]) => {
-            const cls =
-                C_ITEM +
-                (level > 2 ? ' L' + level : '') +
-                (active ? ' ' + C_ACTIVE : ''),
-              a = $a(cls)
+            const a = $a(
+              $join(C_ITEM, level > 2 && 'L' + level, active && C_ACTIVE)
+            )
             if (href) $attr(a, 'href', href)
             $txt(a, label)
             $add(list_el, a)
@@ -98,7 +97,7 @@ export const menuHydrate = (root, onPick = null) => {
 
 // Mount sticky frosted-glass vertical Menu panel and return { setItems, setActive, setTitle, root, unmount }
 export default (dom, title = '', item_li = [], onPick = null, cls = '') => {
-  const root = $div(cls ? C_ROOT + ' ' + cls : C_ROOT),
+  const root = $div($join(C_ROOT, cls)),
     list_el = $div(C_LIST)
 
   let head = null

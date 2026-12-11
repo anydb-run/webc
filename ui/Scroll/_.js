@@ -1,5 +1,5 @@
 import './_.styl'
-import { $add, $b, $div, $rm, $scroll, $span, $un } from '../dom/_.js'
+import { $add, $b, $join, $div, $rm, $scroll, $span, $un } from '../dom/_.js'
 import { scrollBind } from './scroll.js'
 
 const AXIS_H = 'h',
@@ -13,7 +13,7 @@ const AXIS_H = 'h',
 // Mount virtual overlay scrollbar container and return [inner, sync, unmount]
 export default (dom, axis = 'v', cls = '') => {
   const is_h = axis === AXIS_H,
-    root = $div((is_h ? CLS_H : CLS_V) + (cls ? ' ' + cls : '')),
+    root = $div($join(is_h ? CLS_H : CLS_V, cls)),
     view = $scroll(C_VIEW),
     inner = $div(C_INNER),
     bar = $b(C_BAR),

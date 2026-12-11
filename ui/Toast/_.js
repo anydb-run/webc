@@ -2,6 +2,7 @@ import './_.styl'
 import {
   $add,
   $btn,
+  $join,
   $div,
   $label,
   $on,
@@ -36,7 +37,7 @@ const C_STACK = 'ToastStack',
 const toastMake = (msg_or_render, timeout_s, dom, cls) => {
   const parent = dom ?? $root(),
     stack = stackGet(parent),
-    item = $div(cls ? C_TOAST + ' ' + cls : C_TOAST),
+    item = $div($join(C_TOAST, cls)),
     body = $div(C_BODY),
     x_btn = $btn(C_X)
 

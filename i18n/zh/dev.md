@@ -33,7 +33,7 @@ bun new Alert
 - 开发前阅读 [JS 代码规范](../../skill/js.md)（纯函数无 `class`、箭头函数、合并 `const` 声明、列表变量以 `_li` 结尾、英文注释）。
 - 节点、查询与清理统一从 [dom](../../ui/dom/)（`../dom/_.js`）导入原语：
   - 容器与标签：`$div`、`$b`、`$btn`、`$span`、`$a`、`$img`、`$scroll`、`$new`
-  - 操作与查询：`$txt`、`$cls`、`$toggle`、`$attr`、`$get`、`$has`、`$find`、`$style`、`$add`、`$ins`、`$rm`、`$clear`
+  - 操作与查询：`$txt`、`$cls`、`$join`、`$toggle`、`$attr`、`$get`、`$has`、`$find`、`$style`、`$add`、`$ins`、`$rm`、`$clear`
   - 事件与卸载：`$on`、`$esc`、`$root`、`$un`（聚合多个卸载函数并保证幂等清理）
 - 禁止直接调用 `document.createElement`；清理或替换动态列表子节点时使用 `$rm` 或 `$clear`，不要依赖 `.textContent = ''`，保证浏览器与无头测试环境行为一致。
 - 数据接口与后端解耦，数据获取及状态回调通过参数传入；接受外部列表或标签的组件，需支持 `(lang) => ...` 加载器或提供 `setList`/`setLabels`/`setTitle` 等原地更新句柄，确保切换语言时无刷新同步变更并保留用户交互状态（详见 [多语言与文档规范](./i18n.md)）。

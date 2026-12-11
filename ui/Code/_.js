@@ -1,6 +1,6 @@
 import './_.styl'
 import '../Lg/_.js'
-import { $add, $attr, $div, $new, $rm, $txt, $un } from '../dom/_.js'
+import { $add, $attr, $join, $div, $new, $rm, $txt, $un } from '../dom/_.js'
 import Copy from '../Copy/_.js'
 
 const C_ROOT = 'Code',
@@ -12,7 +12,7 @@ export default (dom, textGet, lang = '', inline = false) => {
   let cur_text =
     typeof textGet === 'function' ? (textGet() ?? '') : (textGet ?? '')
 
-  const root = $div(inline ? C_ROOT + ' ' + C_INLINE : C_ROOT),
+  const root = $div($join(C_ROOT, inline && C_INLINE)),
     code_el = $new('code'),
     copy_slot = $div(C_COPY),
     setText = (next_val) => {
