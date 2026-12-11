@@ -3,6 +3,7 @@ import { extname, join, relative } from 'node:path'
 import write from '@3-/write'
 import { jsParse } from '@webc.site/compile/ast.js'
 import { posNorm, sha } from '@webc.site/compile/fs.js'
+import { isArr, isBuf, isStr } from '@webc.site/compile/type.js'
 import { walkFiles } from '@webc.site/compile/scan.js'
 
 const prefixStrip = (url, prefix) => {
@@ -41,8 +42,8 @@ export const ASSET_JS = 1,
   // Resolve output suffix for a given numeric ASSET_* kind
   extResolve = (kind, suffix) => {
     if (suffix === undefined || suffix === null) return ASSET_EXT_LI[kind] || ''
-    if (typeof suffix === 'string') return suffixNorm(suffix)
-    if (Array.isArray(suffix)) {
+    if (isStr(suffix)) return suffixNorm(suffix)
+    if (isArr(suffix)) {
       const hit = suffix.find(([k]) => k === kind)
       return hit ? suffixNorm(hit[1]) : ASSET_EXT_LI[kind] || ''
     }
@@ -152,12 +153,11 @@ export const ASSET_JS = 1,
           pump()
         }),
       emit = (input, kind, forced_key = '') => {
-        const buf =
-            typeof input === 'string'
-              ? Buffer.from(input, 'utf8')
-              : Buffer.isBuffer(input)
-                ? input
-                : Buffer.from(input),
+        const buf = isStr(input)
+            ? Buffer.from(input, 'utf8')
+            : isBuf(input)
+              ? input
+              : Buffer.from(input),
           ext = extResolve(kind, suffix),
           hash_key = forced_key || sha(buf),
           dedup_key = hash_key + ':' + kind + ':' + ext,

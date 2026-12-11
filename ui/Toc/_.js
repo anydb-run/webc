@@ -78,7 +78,7 @@ export default (
     (_href, idx) => {
       const t = target_li[idx],
         doc = globalThis.document,
-        el = typeof t === 'string' ? doc?.getElementById?.(t) : t
+        el = t?.constructor === String ? doc?.getElementById?.(t) : t
       setActive(idx)
       el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
     },

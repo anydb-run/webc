@@ -1,6 +1,6 @@
 import { langWait } from '@webc.site/i18n'
 import { RT_NET_ERR, RT_NOT_FOUND, RT_OK } from '../../ui/router/_.js'
-import { P_SIDE, SIDE_NONE, VIEW_404 } from '../proto.js'
+import { pageLoadMake } from './common.js'
 
 const DEV_DATA_PFX = '/_d/',
   SITE_RELOAD_PATH = '/_site_reload',
@@ -22,19 +22,11 @@ const DEV_DATA_PFX = '/_d/',
     )
     return code === RT_OK ? data : null
   },
-  pageLoad = async (lang, out, signal) => {
-    const [code, page_li] = await jsonFetch(
-      DEV_DATA_PFX + encodeURIComponent(lang) + '/' + out,
-      signal
-    )
-    if (code === RT_NOT_FOUND) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    if (code !== RT_OK) {
-      return [RT_NET_ERR, page_li]
-    }
-    const side_id = page_li[P_SIDE] || SIDE_NONE,
-      side_li = side_id ? await sideLoad(lang, side_id, signal) : null
-    return [RT_OK, page_li, side_li]
-  },
+  pageLoad = pageLoadMake(
+    (lang, out, signal) =>
+      jsonFetch(DEV_DATA_PFX + encodeURIComponent(lang) + '/' + out, signal),
+    sideLoad
+  ),
   langReady = (lang) => langWait(lang, 'site'),
   onReady = (reloadFn) => {
     if (typeof globalThis.EventSource !== 'function') return () => {}

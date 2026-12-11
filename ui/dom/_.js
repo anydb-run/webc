@@ -56,7 +56,7 @@ export const $new = create,
     $attr(el, 'title', text)
   },
   $style = (el, style_obj) => {
-    if (typeof style_obj === 'string') {
+    if (style_obj?.constructor === String) {
       el.setAttribute('style', style_obj)
       return
     }

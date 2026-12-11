@@ -62,7 +62,7 @@ export const RT_OK = 0,
     } = {}
   ) => {
     const main_el =
-      typeof main === 'string' ? document.querySelector(main) : main
+      main?.constructor === String ? document.querySelector(main) : main
     if (!main_el) {
       return [
         (to = '/') => globalThis.location?.assign?.(to),

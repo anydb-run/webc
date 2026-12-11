@@ -73,6 +73,7 @@ import {
 import { routeScan } from './route.js'
 import { rssBuild, rssPathOf } from './rss.js'
 import { robotsEnsure, sitemapBuild } from './sitemap.js'
+import { isStr } from '@webc.site/compile/type.js'
 import { uiModLoad, uiPathResolve } from './ui.js'
 import { fileOf, stubFileOf } from './url.js'
 
@@ -126,7 +127,7 @@ const publicDirCopy = (public_dir, out_dir) => {
       null,
       null
     ]
-    if (typeof first === 'string') {
+    if (isStr(first)) {
       cfg[0] = first
       for (const [k, v] of second || []) {
         if (k === SITE_CONF) cfg[1] = v

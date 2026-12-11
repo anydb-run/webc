@@ -80,7 +80,7 @@ export const R_SIDE = 0,
 const ntDictRead = async (nt_path) => {
     if (!existsSync(nt_path)) return {}
     const raw = ntLoad(await read(nt_path))
-    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+    return raw?.constructor === Object ? raw : {}
   },
   tocTuples = (toc_li) =>
     (toc_li || []).map(({ level, id, text }) => [level, id, text]),

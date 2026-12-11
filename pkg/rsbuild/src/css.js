@@ -18,7 +18,7 @@ export const css = (txt, root = globalThis.document) => {
 
     if (
       typeof globalThis.CSSStyleSheet === 'function' &&
-      Array.isArray(root.adoptedStyleSheets)
+      root.adoptedStyleSheets?.constructor === Array
     ) {
       const sheet = new globalThis.CSSStyleSheet()
       if (typeof sheet.replaceSync === 'function') sheet.replaceSync(txt)

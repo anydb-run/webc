@@ -1,6 +1,7 @@
 import { dirname } from 'node:path'
 import { condChain, htmlEsc, litEval } from './analyze.js'
 import { ERR_PUGC_UNSUPPORTED, VOID_TAG_SET } from './const.js'
+import { isArr } from '@webc.site/compile/type.js'
 import { pugAstParse, pugFileParse } from './parse.js'
 
 const ssrCls = (...part_li) => {
@@ -8,7 +9,7 @@ const ssrCls = (...part_li) => {
     for (let i = 0; i < part_li.length; ++i) {
       const p = part_li[i]
       if (!p) continue
-      const s = Array.isArray(p) ? ssrCls(...p) : String(p).trim()
+      const s = isArr(p) ? ssrCls(...p) : String(p).trim()
       if (s) out = out ? out + ' ' + s : s
     }
     return out

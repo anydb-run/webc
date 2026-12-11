@@ -13,7 +13,7 @@ export const stripQuotes = (val) => {
   },
   // Split `#a #b` or list items into bare tag names, dropping empties and leading `#`
   tagLi = (raw) =>
-    (Array.isArray(raw) ? raw : String(raw ?? '').split(' '))
+    (raw?.constructor === Array ? raw : String(raw ?? '').split(' '))
       .map((s) => s.trim())
       .map((s) => (s.startsWith('#') ? s.slice(1) : s))
       .filter(Boolean),

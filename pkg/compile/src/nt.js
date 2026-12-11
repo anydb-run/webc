@@ -3,6 +3,7 @@ import { basename, join, relative, resolve } from 'node:path'
 import read from '@1-/read'
 import { ESC_INLINE } from '@i18n.site/bfmt/esc.js'
 import { varLi } from '@i18n.site/bfmt/parse.js'
+import { isArr, isStr } from './type.js'
 import { toJs } from '@i18n.site/bfmt/toJs.js'
 import ntLoad from '@i18n.site/nt/load.js'
 import {
@@ -68,13 +69,13 @@ const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
     if (!existsSync(nt_path)) return null
     const raw = ntLoad(await read(nt_path))
     if (raw === null) return {}
-    if (typeof raw !== 'object' || Array.isArray(raw)) {
+    if (raw?.constructor !== Object) {
       throw [ERR_NT_NESTED, nt_path, 'root']
     }
     for (const [key, val] of Object.entries(raw)) {
       if (!IDENT_RE.test(key)) throw [ERR_NT_KEY, nt_path, key]
-      if (typeof val === 'string') continue
-      if (Array.isArray(val) && val.every((item) => typeof item === 'string')) {
+      if (isStr(val)) continue
+      if (isArr(val) && val.every(isStr)) {
         continue
       }
       throw [ERR_NT_NESTED, nt_path, key]
@@ -84,7 +85,7 @@ const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
   // Parse fallback language entries into ordered slot metadata
   fbBuild = (fb_dict) =>
     Object.entries(fb_dict).map(([key, raw_val]) => {
-      if (Array.isArray(raw_val)) {
+      if (isArr(raw_val)) {
         const var_set = new Set()
         for (const item of raw_val) {
           for (const v of varLi(item)) var_set.add(v)
@@ -94,7 +95,7 @@ const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.cache', 'target']),
       return { key, raw_val, var_li: varLi(raw_val) }
     }),
   compileEntry = (val, var_li) => {
-    if (Array.isArray(val)) {
+    if (isArr(val)) {
       let has_esc = false
       const out_li = val.map((item) => {
         const [compiled, esc] = toJs(item, var_li)

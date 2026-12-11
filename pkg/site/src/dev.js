@@ -35,6 +35,7 @@ import {
 import { routeScan } from './route.js'
 import { rssBuild } from './rss.js'
 import { robotsEnsure, sitemapBuild } from './sitemap.js'
+import { isStr } from '@webc.site/compile/type.js'
 import { uiPathResolve } from './ui.js'
 import { hrefOf, outNorm } from './url.js'
 
@@ -151,7 +152,7 @@ export default async ({
               const js_li = [],
                 css_li = []
               for (const asset of info.assets || []) {
-                const rel = typeof asset === 'string' ? asset : asset?.name
+                const rel = isStr(asset) ? asset : asset?.name
                 if (!rel) continue
                 const url = rel.startsWith('/') ? rel : '/' + rel
                 if (url.endsWith('.js')) js_li.push(url)

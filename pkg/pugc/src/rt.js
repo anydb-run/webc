@@ -42,7 +42,7 @@ export const $tpl = (html) => {
     for (let i = 0; i < part_li.length; ++i) {
       const p = part_li[i]
       if (!p) continue
-      const s = Array.isArray(p) ? $cls(...p) : String(p).trim()
+      const s = p?.constructor === Array ? $cls(...p) : String(p).trim()
       if (s) out = out ? out + ' ' + s : s
     }
     return out
@@ -93,7 +93,7 @@ export const $tpl = (html) => {
       cur_map = new Map()
 
     const update = (raw_li, outer_li) => {
-        const list = Array.isArray(raw_li) ? raw_li : [],
+        const list = raw_li?.constructor === Array ? raw_li : [],
           next_li = [],
           next_map = new Map()
 

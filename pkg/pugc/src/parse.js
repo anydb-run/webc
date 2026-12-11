@@ -10,11 +10,11 @@ const parseRaw = (src, filename) =>
   // Flatten nested Block nodes produced by pug-linker for `include` partials
   blockFlat = (node) => {
     if (!node || typeof node !== 'object') return node
-    if (node.type === 'Block' && Array.isArray(node.nodes)) {
+    if (node.type === 'Block' && node.nodes?.constructor === Array) {
       const flat_li = []
       for (const child of node.nodes) {
         blockFlat(child)
-        if (child?.type === 'Block' && Array.isArray(child.nodes)) {
+        if (child?.type === 'Block' && child.nodes?.constructor === Array) {
           flat_li.push(...child.nodes)
         } else {
           flat_li.push(child)

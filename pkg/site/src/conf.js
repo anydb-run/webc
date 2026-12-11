@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import read from '@1-/read'
 import ntLoad from '@i18n.site/nt/load.js'
 import { BACK_ALL, BACK_MOB, BACK_NONE, tIdxOf } from '../../../site/proto.js'
+import { isArr } from '@webc.site/compile/type.js'
 import {
   DEFAULT_CDN_OUT,
   DEFAULT_CDN_PREFIX,
@@ -14,7 +15,7 @@ import {
   ERR_SITE_CONF
 } from './const.js'
 
-const toArr = (v) => (Array.isArray(v) ? v : v ? [v] : []),
+const toArr = (v) => (isArr(v) ? v : v ? [v] : []),
   resolveUnder = (base, rel, fallback) => resolve(base, rel || fallback),
   pfxNorm = (p) => {
     const s = String(p ?? '').trim()
@@ -52,7 +53,7 @@ export const confLoad = async ({
   if (!existsSync(conf_path)) throw [ERR_SITE_CONF, conf_path]
 
   const raw = ntLoad(await read(conf_path))
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+  if (raw?.constructor !== Object) {
     throw [ERR_SITE_CONF, conf_path, 'invalid root object']
   }
 

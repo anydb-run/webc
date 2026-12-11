@@ -9,7 +9,7 @@ import {
   ROUTE_LI
 } from '@webc.site/meta'
 import { RT_NET_ERR, RT_NOT_FOUND, RT_OK } from '../../ui/router/_.js'
-import { P_SIDE, SIDE_NONE, VIEW_404 } from '../proto.js'
+import { pageLoadMake } from './common.js'
 
 const SKIP_LI = ['/c/'],
   ROUTE_MAP = new Map(ROUTE_LI.map((out, idx) => [out, idx])),
@@ -72,27 +72,16 @@ const SKIP_LI = ['/c/'],
     SIDE_CACHE.set(cache_key, task)
     return task
   },
-  pageLoad = async (lang, out, signal) => {
+  pageFetch = async (lang, out, signal) => {
     const lang_idx = LANG_LI.indexOf(lang),
       route_idx = ROUTE_MAP.get(out)
-    if (lang_idx < 0 || route_idx === undefined) {
-      return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    }
-    const [side_hash_li, page_hash_li] = await packLoad(lang_idx),
+    if (lang_idx < 0 || route_idx === undefined) return [RT_NOT_FOUND, null]
+    const [, page_hash_li] = await packLoad(lang_idx),
       page_hash = page_hash_li?.[route_idx] || ''
-    if (!page_hash) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    const [code, page_li] = await jsonFetch(page_hash, signal)
-    if (code === RT_NOT_FOUND) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    if (code !== RT_OK) {
-      return [RT_NET_ERR, page_li]
-    }
-    const side_id = page_li[P_SIDE] || SIDE_NONE,
-      side_li =
-        side_id && side_hash_li?.[side_id]
-          ? await sideLoad(lang, side_id, signal)
-          : null
-    return [RT_OK, page_li, side_li]
+    if (!page_hash) return [RT_NOT_FOUND, null]
+    return jsonFetch(page_hash, signal)
   },
+  pageLoad = pageLoadMake(pageFetch, sideLoad),
   langReady = (lang) => langWait(lang)
 
 // Prod driver tuple: [pageLoad, sideLoad, langReady, onReady, skip_li]

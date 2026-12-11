@@ -83,7 +83,7 @@ const syncExport = () => BUS.sync_set.forEach((fn) => fn()),
     }
   },
   prodTarget = (code) => {
-    if (Array.isArray(CFG.lang_hash_li)) {
+    if (CFG.lang_hash_li?.constructor === Array) {
       const idx = BUS.lang_li.indexOf(code)
       if (idx >= 0 && CFG.lang_hash_li[idx]) return CFG.lang_hash_li[idx]
       const fb_idx = BUS.lang_li.indexOf(CFG.from_lang)
@@ -221,7 +221,7 @@ export const langConf = ({
   langWait = async (code, dev_comp_key = '') => {
     const target = code || BUS.lang || CFG.from_lang || BUS.lang_li[0] || 'zh'
     if (
-      Array.isArray(CFG.lang_hash_li) ||
+      CFG.lang_hash_li?.constructor === Array ||
       Object.keys(CFG.lang_map).length > 0 ||
       CFG.prod_load
     ) {
@@ -251,7 +251,7 @@ export const langConf = ({
     return langBind(
       (code) => {
         const target = langMatch(code, lang_li, from_lang)
-        if (Array.isArray(base_rel)) {
+        if (base_rel?.constructor === Array) {
           const [pfx, hash_li] = base_rel,
             idx = lang_li.indexOf(target),
             key = hash_li[idx >= 0 ? idx : 0] || ''
