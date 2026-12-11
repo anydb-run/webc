@@ -1,0 +1,118 @@
+.Select
+  position relative
+  display inline-flex
+  align-items center
+  user-select none
+
+  &>.Val
+    position relative
+    display inline-flex
+    align-items center
+    height 26px
+    line-height 24px
+    padding 0 24px 0 10px
+    font-size 14px
+    font-weight inherit
+    color inherit
+    border 1px solid #00000026
+    border-radius 8px
+    background var(--bg-ctl)
+    box-shadow 0 1px 2px #0000000d
+    box-sizing border-box
+    white-space nowrap
+    cursor pointer
+    transition border-color 0.2s ease, background 0.2s ease, color 0.2s ease
+
+    &::after
+      content ''
+      position absolute
+      right 7px
+      top 50%
+      transform translateY(-50%)
+      width 10px
+      height 10px
+      background url('./svg/arrow.svg') no-repeat center / contain
+      opacity 0.55
+      transition transform 0.2s ease, opacity 0.2s ease
+
+    &:hover
+      border-color #0000003d
+      color var(--c-ink, #111)
+
+      &::after
+        opacity 0.85
+
+  &>.SelMenu
+    position absolute
+    top calc(100% + 6px)
+    left 0
+    min-width 100%
+    width max-content
+    max-width calc(100vw - 32px)
+    padding 4px
+    box-sizing border-box
+    border-radius 12px
+    background linear-gradient(180deg, #fffffff5 0%, #f5f5f7eb 100%)
+    backdrop-filter blur(20px) saturate(180%)
+    border 1px solid var(--c-line, #00000014)
+    box-shadow 0 12px 32px #00000014, 0 2px 6px #00000008, inset 0 1px 0 #fff
+    z-index 1200
+    display flex
+    flex-direction column
+    gap 2px
+    opacity 0
+    visibility hidden
+    pointer-events none
+    transform translateY(-4px) scale(0.97)
+    transform-origin top left
+    transition opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.18s ease
+
+  &>.SelMenu>.Opt
+    display flex
+    align-items center
+    justify-content space-between
+    gap 12px
+    padding 6px 10px
+    border none
+    border-radius 8px
+    background transparent
+    font-size 14px
+    font-weight 400
+    line-height 1.4
+    text-align left
+    color var(--c-txt, #333)
+    white-space nowrap
+    cursor pointer
+    transition background 0.15s ease, color 0.15s ease
+
+    &:hover
+      background #0000000a
+      color var(--c-ink, #111)
+
+    &>.OptDot
+      width 6px
+      height 6px
+      border-radius 50%
+      background var(--c-main, #0071e3)
+      opacity 0
+      flex-shrink 0
+      transition opacity 0.15s ease
+
+    &.A
+      color var(--c-main, #0071e3)
+      font-weight 500
+      background #0071e30f
+
+      &>.OptDot
+        opacity 1
+
+  &.Open
+    &>.Val::after
+      transform translateY(-50%) rotate(180deg)
+      opacity 0.85
+
+    &>.SelMenu
+      opacity 1
+      visibility visible
+      pointer-events auto
+      transform translateY(0) scale(1)

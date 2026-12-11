@@ -1,0 +1,20 @@
+# Vieritysankkurin korostuksen seuranta
+
+Kevyt, puhtaasti JS:ään perustuva vieritystunnistin, joka laskee reaaliajassa näkymän tai vierityskontekstin sisällä parhaillaan luettavan otsikon indeksin ja ohjaa sivupalkin sisällysluettelon automaattista korostusta; sisältää myös otsikoiden automaattisen tarkastelutyökalun `spyScan`.
+
+## Käyttöesimerkki
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## Parametrit ja viennit
+
+- Oletusvienni `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: seuraa `scroll_view`-kohteen vieritystapahtumia ja kutsuu `onActive(idx, el)`-kutsun, kun osuvan elementin indeksi muuttuu; palauttaa siivousfunktion `unmount()`
+- Nimetty vienti `spyScan(container, sel = 'h2[id], h3[id]')`: tarkastelee kontekstin `id`-ominaisuudella varustettuja otsikkoelementtejä ja palauttaa muotoa `[[id, text, level, el], ...]` olevan taulukon

@@ -1,0 +1,1411 @@
+$zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # 异步模块挂载与重试加载器
+SyiVeJlwvnX2n3UE26zQOQ 纯 JS 异步沙箱挂载工具，挂载期间自动展示纯 CSS [Load](../Load/) 加载动画，并处理动态 `import()` 的竞态取消、错误捕获与点击重试按钮渲染，在卸载时自动回收子模块生命周期。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => '加载失败，点击重试'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 参数与返回值
+aJnYuNo1zLPrYZHx_BwnMQ `host`：挂载容器节点
+AZjUlzipt9Io7IHq6e7wUg `loader`：返回 Promise 的模块加载函数 `() => import(...)`，需默认导出 `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：可选完成回调（成功挂载或渲染重试按钮后触发）
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：可选失败文案读取函数 `() => string`
+IlVOZASFvMQF8-H5lSlxCw 返回 `unmount()` 清理函数，取消未完成加载并卸载已挂载子视图
+@README.md/af/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinkrone modulmontering en herlaaier met herlaaipogings
+SyiVeJlwvnX2n3UE26zQOQ ’n Asynchrone sandbox-monteringshulpmiddel in suiwer JS wat tydens montering outomaties die suiwer CSS-[Load](../Load/)-laaianimering vertoon, en die wedloopkansellasie, foutvang en weergawe van ’n klik-herprobeerknoppie vir dinamiese `import()`-aanroepe hanteer; tydens ontmontering word die lewensiklus van submodules outomaties vrygestel.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Laai misluk, klik om weer te probeer'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en teruggawes
+aJnYuNo1zLPrYZHx_BwnMQ `host`: die monteringsbak-element
+AZjUlzipt9Io7IHq6e7wUg `loader`: 'n modulalaaiingsfunksie wat 'n Promise teruggee, `() => import(...)`, en wat standaard `(dom) => unmount` moet uitvoer
+zuOl4M-vdc5A12cYYmHahQ `onReady`: opsionele voltooiingsaanroep (word geaktiveer nadat die modul suksesvol gemonteer is of die herlaaiknoppie weergegee is)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: opsionele funksie om die foutboodskap op te haal, `() => string`
+IlVOZASFvMQF8-H5lSlxCw gee `unmount()` terug as die skoonmaakfunksie, wat onvoltooide laaipogings kanselleer en reeds gemonteerde sub-aansigte onttrek
+@README.md/am/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # የአሲንክሮኒስ ሞዱል ማስገጃጀት እና የእንደገና ሙከራ መጫኛ ሎደር
+SyiVeJlwvnX2n3UE26zQOQ ንጹሕ JS የአሲንክሮኒስ ሳንድቦክስ ማውጣት መሳሪያ፤ በማውጣት ጊዜ በንጹሕ CSS የተሠራውን [Load](../Load/) የመጫን አኒሜሽን በራሱ ያሳያል፣ እንዲሁም የዳይናሚክ `import()`ን የውድድር ሁኔታ መሰረዝ፣ ስህተት መያዝ እና የመልሶ ጠቅ አሞሌን ማሳየት ይቆጣጠራል፤ በማስወገድ ጊዜም የንዑስ ሞዱሎቹን የሕይወት ዑደት በራሱ ይመልሳል።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'መጫን አልተሳካም፤ እባክዎ እንደገና ለመጫን ጠቅ ያድርጉ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # መለኪያዎች እና መመለሻ
+aJnYuNo1zLPrYZHx_BwnMQ `host`፦ የማስገጃጀት መያዣ ኖድ
+AZjUlzipt9Io7IHq6e7wUg `loader`፦ Promise የሚመልስ የሞዱል መጫኛ ፈንክሽን `() => import(...)`፤ በዋናነት `(dom) => unmount`ን ማውጣት ያስፈልጋል
+zuOl4M-vdc5A12cYYmHahQ `onReady`፦ ምርጫዊ የፈጸመ ማሳሰቢያ (ከተሳካ ማስገጃጀት ወይም ከእንደገና ሙከራ ቁልፍ ማገላጭ በኋላ ይነሳል)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`፦ ምርጫዊ የስህተት መግለጫ የሚያነብብ ፈንክሽን `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()`ን የማጽዳት ፈንክሽን ይመልሳል፤ ገና ያልተጠናቀቀውን መጫኛ ይሰርዛል እና የተገጠሙትን የቁልፍ እይታዎች ያስወግዳል
+@README.md/ar/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # أداة تحميل الوحدات غير المتزامنة وإعادة المحاولة
+SyiVeJlwvnX2n3UE26zQOQ أداة JS خالصة لتحميل بيئة اختبار غير متزامنة، تعرض تلقائيًا أثناء التحميل رسومًا متحركة للتحميل [Load](../Load/) باستخدام CSS خالص، وتتعامل مع إلغاء التداخل التنافسي لـ `import()` الديناميكي، والتقاط الأخطاء، وعرض زر إعادة المحاولة عند النقر، وعند إلغاء التثبيت تستعيد تلقائيًا دورة حياة الوحدات الفرعية.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'فشل التحميل، انقر لإعادة المحاولة'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # المعلمات والقيم المُرجعة
+aJnYuNo1zLPrYZHx_BwnMQ `host`: عقدة حاوية التثبيت
+AZjUlzipt9Io7IHq6e7wUg `loader`: دالة تحميل وحدة تُرجع Promise بصيغة `() => import(...)`، ويتطلب تصديرًا افتراضيًا على هيئة `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: استدعاء اختياري عند الاكتمال (يُشغَّل بعد نجاح التثبيت أو عرض زر إعادة المحاولة)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: دالة اختيارية لقراءة نص الخطأ بصيغة `() => string`
+IlVOZASFvMQF8-H5lSlxCw تُرجع دالة التنظيف `unmount()`، التي تلغي التحميلات غير المكتملة وتزيل العرض الفرعي المثبَّت بالفعل
+@README.md/as/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # অসমসাময়িক মডিউল মাউণ্ট আৰু পুনৰ প্ৰয়াস লোডাৰ
+SyiVeJlwvnX2n3UE26zQOQ একেবাৰে JS-ভিত্তিক অসমকালীন ছেণ্ডবক্স মাউণ্টিং টুল; মাউণ্ট কৰাৰ সময়ত স্বয়ংক্ৰিয়ভাৱে একেবাৰে CSS-ভিত্তিক [Load](../Load/) লোডিং এনিমেচন প্ৰদৰ্শন কৰে, লগতে ডাইনামিক `import()`-ৰ ৰেচ কন্ডিচন বাতিলকৰণ, ত্ৰুটি ধৰা আৰু ক্লিক কৰি পুনৰ চেষ্টা কৰাৰ বুটাম ৰেণ্ডাৰিং পৰিচালনা কৰে; আনআনমাউণ্ট কৰাৰ সময়ত উপ-মডিউলৰ জীৱনচক্ৰ স্বয়ংক্ৰিয়ভাৱে মুক্ত কৰে।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'লোড বিফল, পুনৰ প্ৰয়াস কৰিবলৈ ক্লিক কৰক'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # পেৰামিটাৰ আৰু ৰিটাৰ্ন মান
+aJnYuNo1zLPrYZHx_BwnMQ `host`：মাউণ্ট কৰিবলগীয়া কণ্টেইনাৰ ন'ড
+AZjUlzipt9Io7IHq6e7wUg `loader`：Promise ঘূৰাই দিয়া মডিউল ল'ডাৰ ফাংচন `() => import(...)`, ডিফল্ট এক্সপ'ৰ্ট হিচাপে `(dom) => unmount` থাকিব লাগিব
+zuOl4M-vdc5A12cYYmHahQ `onReady`：বৈকল্পিক সম্পূৰ্ণতা কলবেক (সফল মাউণ্ট বা পুনৰ প্ৰয়াস বুটাম ৰেণ্ডাৰ হোৱাৰ পিছত ট্ৰিগাৰ হয়)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：বৈকল্পিক বিফলতা-পাঠ পঢ়া ফাংচন `() => string`
+IlVOZASFvMQF8-H5lSlxCw ৰিটাৰ্ন কৰা `unmount()` ক্লিনআপ ফাংচনে অসম্পূৰ্ণ ল'ডিং বাতিল কৰি ইতিমধ্যে মাউণ্ট হোৱা উপ-ভিউসমূহ আনমাউণ্ট কৰে
+@README.md/az/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinxron modul montajı və yenidən yükləmə yükleyicisi
+SyiVeJlwvnX2n3UE26zQOQ Təm JS ilə işləyən asinkron sandbox montaj aləti; montaj zamanı avtomatik olaraq təm CSS ilə hazırlanmış [Load](../Load/) yüklənmə animasiyasını göstərir, dinamik `import()` əməliyyatlarında yarış şəraitində ləğvetməni, xəta tutmağı və kliklə yenidən cəhd düyməsinin render edilməsini idarə edir, sökülmə zamanı isə alt modulların həyat dövrünü avtomatik olaraq geri qaytarır.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Yükləmə uğursuz oldu, yenidən yükləmək üçün klikləyin'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlər və qaytarılan dəyər
+aJnYuNo1zLPrYZHx_BwnMQ `host`: montaj konteyneri düyünü
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise qaytaran modul yükləmə funksiyası `() => import(...)`; default olaraq `(dom) => unmount` qaytarmalıdır
+zuOl4M-vdc5A12cYYmHahQ `onReady`: istəmə bağlı tamamlanma geri çağırması (uğurlu montajdan və ya yenidən yükləmə düyməsinin render edilməsindən sonra işə düşür)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: istəmə bağlı səhv mətnini oxuyan funksiya `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` təmizləmə funksiyasını qaytarır; tamamlanmamış yükləməni ləğv edir və artıq montaj edilmiş alt görünüşü sökürlər
+@README.md/be/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асінхроннае мацаванне модуляў і загружальнік з паўторнай спробай
+SyiVeJlwvnX2n3UE26zQOQ Чысты асінкронны інструмент для манціравання пясочніцы на JS; падчас манціравання ён аўтаматычна паказвае анімацыю загрузкі [Load](../Load/) на чыстым CSS, а таксама апрацоўвае скасаванне гонкі дынамічнага `import()`, збор памылак і адлюстраванне кнопкі паўторнага націску. Пры дэманціраванні аўтаматычна вызваляе рэсурсы жыццёвага цыкла ўкладзенага модуля.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Не ўдалося загрузіць. Націсніце, каб паўтарыць спробу'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры і вяртальныя значэнні
+aJnYuNo1zLPrYZHx_BwnMQ `host`: вузел-кантэйнер для мацавання
+AZjUlzipt9Io7IHq6e7wUg `loader`: функцыя загрузкі модуля, якая вяртае `Promise` у выглядзе `() => import(...)`, павінна экспартаваць па змаўчанні `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: апцыянальны калбэк завяршэння (спрацоўвае пасля паспяховага мацавання або адлюстравання кнопкі паўторнай спробы)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: апцыянальная функцыя атрымання тэксту памылкі `() => string`
+IlVOZASFvMQF8-H5lSlxCw Вяртае функцыю ачысткі `unmount()`, якая адмяняе незавершаную загрузку і дэмантуе ўжо замацаваныя падвіды
+@README.md/bg/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхронно монтиране на модули и повторно зареждане при неуспех
+SyiVeJlwvnX2n3UE26zQOQ Инструмент за асинхронно монтиране на пясъчници с чист JS, който по време на монтирането автоматично показва CSS анимацията за зареждане [Load](../Load/), обработва отмяната на гонки при динамичен `import()`, улавя грешки и рендерира бутон за повторен опит при кликване, а при размонтиране автоматично освобождава жизнения цикъл на подмодулите.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Зареждането е неуспешно, щракнете за повторно зареждане'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и връщани стойности
+aJnYuNo1zLPrYZHx_BwnMQ `host`: възел на контейнера за монтиране
+AZjUlzipt9Io7IHq6e7wUg `loader`: функция за зареждане на модул, връщаща Promise `() => import(...)`, която по подразбиране трябва да експортира `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: опционален колбек при завършване (активира се след успешно монтиране или рендиране на бутона за повторно зареждане)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: опционална функция за получаване на текст при неуспех `() => string`
+IlVOZASFvMQF8-H5lSlxCw Връща функцията за почистване `unmount()`, която отменя незавереното зареждане и демонтира вече монтираните подизгледи
+@README.md/bn/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # অ্যাসিঙ্ক্রোনাস মডিউল মাউন্টিং ও রিট্রাই লোডার
+SyiVeJlwvnX2n3UE26zQOQ একেবারে JS-ভিত্তিক অ্যাসিঙ্ক্রোনাস স্যান্ডবক্স মাউন্টিং টুল; মাউন্টিং চলাকালে স্বয়ংক্রিয়ভাবে বিশুদ্ধ CSS-ভিত্তিক [Load](../Load/) লোডিং অ্যানিমেশন প্রদর্শন করে এবং ডাইনামিক `import()`-এর রেস কন্ডিশন বাতিল, ত্রুটি ধরে ফেলা ও ক্লিক করে পুনরায় চেষ্টা করার বোতাম রেন্ডারিং পরিচালনা করে। আনমাউন্ট করার সময় সাব-মডিউলের লাইফসাইকেল স্বয়ংক্রিয়ভাবে পরিষ্কার করে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'লোড ব্যর্থ হয়েছে, পুনরায় চেষ্টা করতে ক্লিক করুন'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # প্যারামিটার ও রিটার্ন মান
+aJnYuNo1zLPrYZHx_BwnMQ `host`: মাউন্ট করার কনটেইনার নোড
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise-ফেরতদানকারী মডিউল লোডিং ফাংশন `() => import(...)`; এতে ডিফল্টভাবে `(dom) => unmount` এক্সপোর্ট করতে হবে
+zuOl4M-vdc5A12cYYmHahQ `onReady`: অপশনাল সমাপ্তি কলব্যাক (সফলভাবে মাউন্ট বা রিট্রাই বোতাম রেন্ডার হওয়ার পর ট্রিগার হয়)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: অপশনাল ব্যর্থতার টেক্সট পড়ার ফাংশন `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` পরিষ্কারকরণ ফাংশন ফেরত দেয়; অসম্পূর্ণ লোড বাতিল করে এবং ইতিমধ্যে মাউন্ট হওয়া উপ-ভিউ আনমাউন্ট করে
+@README.md/ca/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Càrrega asíncrona de mòduls i carregador de reintent
+SyiVeJlwvnX2n3UE26zQOQ Eina d'acoblament asíncrona en JS pur per a entorns sandbox; durant l'acoblament mostra automàticament l'animació de càrrega [Load](../Load/) feta exclusivament amb CSS, gestiona la cancel·lació per condicions de carrera dels `import()` dinàmics, captura errors i renderitza un botó de reintent al fer-hi clic; en desmuntar-se, neteja automàticament el cicle de vida dels submòduls.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Error en carregar, feu clic per reintentar'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paràmetres i valors de retorn
+aJnYuNo1zLPrYZHx_BwnMQ `host`: node del contenidor de muntatge
+AZjUlzipt9Io7IHq6e7wUg `loader`: funció de càrrega del mòdul que retorna un `Promise` (`() => import(...)`), i que ha d'exportar per defecte `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback opcional de finalització (es dispara després de muntar correctament o de renderitzar el botó de reintent)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: funció opcional per llegir el text d'error (`() => string`)
+IlVOZASFvMQF8-H5lSlxCw Retorna la funció de neteja `unmount()`, que cancel·la les càrregues pendents i desmunta les vistes subordinades ja muntades.
+@README.md/ckb/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # بارکردنی مۆدیولە ئاسینکڕۆنیەکان و بارکەرەوەی هەوڵدانەوە
+SyiVeJlwvnX2n3UE26zQOQ ئامرازێکی JS-ی تەنها بۆ بارکردنی ساندبۆکسی ناهەماهەنگ؛ لە ماوەی بارکردندا بە شێوەی خۆکار ئەنیمەیشنی بارکردنی [Load](../Load/) بە CSS-ی تەنها پیشان دەدات، هەروەها کێشەکانی پێشبڕکێی `import()`-ی دینامیکی هەڵدەستێنێت، هەڵەکان دەگرێتەوە و دوگمەی هەوڵدانەوە بە کرتە دروست دەکات؛ لە کاتی لابردنداش دەورەژی ژیانی مۆدیولە لاوەکییەکان بە شێوەی خۆکار دەخاتەوە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'بارکردن شکستی هێنا، بۆ هەوڵدانەوە کلیک بکە'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامەتەرەکان و ئەو بەیانەی دەگەڕێنرێتەوە
+aJnYuNo1zLPrYZHx_BwnMQ `host`: گرێی کۆنتەینەری بارکردن
+AZjUlzipt9Io7IHq6e7wUg `loader`: فانکشنی بارکردنی مۆدیول کە Promise دەگەڕێنێتەوە `() => import(...)`، پێویستە بە شێوەی بنەڕەتی `(dom) => unmount` هەناردە بکات
+zuOl4M-vdc5A12cYYmHahQ `onReady`: کالباکی تەواوبوونی هەڵبژێردراو (دوای بارکردنی سەرکەوتوو یان پیشاندانی دوگمەی هەوڵدانەوە دەست پێ دەکات)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: فانکشنی هەڵبژێردراو بۆ خوێندنەوەی دەقی هەڵە `() => string`
+IlVOZASFvMQF8-H5lSlxCw فانکشنی پاککردنەوەی `unmount()` دەگەڕێنێتەوە؛ بارکردنی تەواونەبوو هەڵدەوەشێنێتەوە و بینراوە لاوەکییە بارکراوەکان لابەدەست دەبات
+@README.md/cs/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchronní připojení modulů a načítání s opakováním
+SyiVeJlwvnX2n3UE26zQOQ Nástroj pro asynchronní montáž sandboxu v čistém JS, který během montáže automaticky zobrazuje načítávací animaci [Load](../Load/) vytvořenou čistě v CSS a zajišťuje řešení závodních stavů při dynamickém `import()`, zachycování chyb a vykreslování tlačítka pro opakované kliknutí. Při odmontování navíc automaticky uvolňuje životní cyklus podřízených modulů.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Načítání selhalo, klikněte pro opakované načítání'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry a návratové hodnoty
+aJnYuNo1zLPrYZHx_BwnMQ `host`：Uzel kontejneru pro připojení
+AZjUlzipt9Io7IHq6e7wUg `loader`：Funkce pro načítání modulu vracející Promise `() => import(...)`, která musí výchozím způsobem exportovat `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：Volitelný callback spuštěný po úspěšném připojení nebo vykreslení tlačítka pro opakované načítání
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：Volitelná funkce pro načtení textu chyby `() => string`
+IlVOZASFvMQF8-H5lSlxCw Vrací funkci `unmount()` pro vyčištění – zruší rozpracované načítání a odinstaluje již připojené podřízené zobrazení
+@README.md/cy/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Llwythwr gosod modiwl asincron ac ailgeisio
+SyiVeJlwvnX2n3UE26zQOQ Offerthol asincronaidd JS pur ar gyfer mowntio sandbox; yn ystod y mowntio, mae'n dangos yn awtomatig yr animeiddiad llwytho [Load](../Load/) CSS pur, ac yn trin canslo cystadleuaeth `import()` dynamig, dalgylch camfanteisiadau a rhwystro, ynghyd â rhwystro adnewyddu clic; wrth ddadmowntio, mae'n ailgylchu cylch bywyd y is-fodiwl yn awtomatig.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Methu llwytho, cliciwch i ailgeisio'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a gwerth dychwelyd
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nod cynhwysydd i'w osod
+AZjUlzipt9Io7IHq6e7wUg `loader`: ffwythiant llwytho modiwl sy'n dychwelyd Promise `() => import(...)`, sy'n gofyn am allforio rhagosodedig `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: galwad ôl ddewisol (yn cael ei ysgogi ar ôl gosod llwyddiannus neu ddangos botwm ailgeisio)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ffwythiant darllen testun methiant dewisol `() => string`
+IlVOZASFvMQF8-H5lSlxCw Dychwela ffwythiant glanhau `unmount()`, sy'n canslo llwythi heb eu cwblhau ac yn dadgosod y golwg isod a osodwyd
+@README.md/da/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynkron modulmontering og genindlæsningsloader
+SyiVeJlwvnX2n3UE26zQOQ Et asynkront sandbox-monteringsværktøj i ren JS, som automatisk viser en CSS-baseret [Load](../Load/)-indlæsningsanimation under monteringen og håndterer race condition-afbrydelser, fejlfangst og gengivelse af en genforsøgs-knap ved dynamisk `import()`. Ved afinstallation frigøres undermodulernes livscyklus automatisk.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Indlæsning fejlede. Klik for at prøve igen'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+aJnYuNo1zLPrYZHx_BwnMQ `host`: monteringsbeholderens node
+AZjUlzipt9Io7IHq6e7wUg `loader`: modulindlæsningsfunktion, der returnerer et Promise `() => import(...)`, skal eksportere standard `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valgfri færdiggøringscallback (udløses efter succesfuld montering eller rendering af genindlæsningsknappen)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valgfri funktion til hentning af fejltekst `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnerer oprydningsfunktionen `unmount()`, som afbryder ufuldstændige indlæsninger og afinstallerer allerede monterede subvisninger
+@README.md/de/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchrones Mounten von Modulen und Retry-Loader
+SyiVeJlwvnX2n3UE26zQOQ Ein reines JS-Tool zum asynchronen Mounten von Sandboxes. Während des Mountvorgangs wird automatisch die rein CSS-basierte Ladeanimation [Load](../Load/) angezeigt. Es behandelt zudem Renegate-Abbrüche bei dynamischen `import()`-Aufrufen, Fehlerbehandlung sowie die Darstellung eines „Nochmal versuchen“-Buttons. Beim Entfernen werden die Lebenszyklen der Untermodule automatisch bereinigt.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Laden fehlgeschlagen, zum Wiederholen klicken'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter und Rückgabewerte
+aJnYuNo1zLPrYZHx_BwnMQ `host`: Das Container-Node, an das gemountet wird
+AZjUlzipt9Io7IHq6e7wUg `loader`: Eine Modul-Ladefunktion, die ein Promise zurückgibt `() => import(...)`. Sie muss standardmäßig `(dom) => unmount` exportieren.
+zuOl4M-vdc5A12cYYmHahQ `onReady`: Optionaler Abschluss-Callback (wird nach erfolgreichem Mounten oder nach Anzeige des Retry-Buttons ausgelöst)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: Optionale Funktion zum Abrufen der Fehlermeldung `() => string`
+IlVOZASFvMQF8-H5lSlxCw Gibt die Bereinigungsfunktion `unmount()` zurück, die unvollständige Ladevorgänge abbricht und bereits gemountete Unterviews entfernt.
+@README.md/el/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Ασύγχρονη προσάρτηση μονάδας και φορτωτής επαναφόρτωσης
+SyiVeJlwvnX2n3UE26zQOQ Ασύγχρονο εργαλείο sandbox για φόρτωση με καθαρό JS· κατά τη φόρτωση εμφανίζει αυτόματα το καθαρά CSS φορτωτή [Load](../Load/), ενώ διαχειρίζεται την ακύρωση λόγω κόντρας, τη σύλληψη σφαλμάτων και την απόδοση κουμπιού επανεκκίνησης με κλικ για δυναμικές κλήσεις `import()`, καθώς και την αυτόματη απελευθέρωση του κύκλου ζωής των υποπροτύπων κατά την απεγκατάσταση.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Αποτυχία φόρτωσης, κάντε κλικ για επαναφόρτιση'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Παράμετροι και τιμές επιστροφής
+aJnYuNo1zLPrYZHx_BwnMQ `host`：κόμβος-δοχείο προσάρτησης
+AZjUlzipt9Io7IHq6e7wUg `loader`：συνάρτηση φόρτωσης μονάδας που επιστρέφει Promise `() => import(...)`, η οποία πρέπει να εξάγει προεπιλεγμένα τη `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：προαιρετική συνάρτηση ανάκλησης ολοκλήρωσης (εκτελείται μετά την επιτυχή προσάρτηση ή την απόδοση του κουμπιού επαναφόρτωσης)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：προαιρετική συνάρτηση ανάκτησης κειμένου σφάλματος `() => string`
+IlVOZASFvMQF8-H5lSlxCw Επιστρέφει τη συνάρτηση καθαρισμού `unmount()`, η οποία ακυρώνει τις εκκρεμείς φορτώσεις και απεγκαθιστά τις ήδη προσαρτημένες υποπροβολές
+@README.md/en/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchronous Module Mounting and Retry Loader
+SyiVeJlwvnX2n3UE26zQOQ A pure JS asynchronous sandbox mounting tool that automatically displays a pure CSS [Load](../Load/) loading animation during mounting, handles race condition cancellation, error capture, and retry button rendering for dynamic `import()` calls, and automatically reclaims the lifecycle of child modules upon unmounting.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Loading failed, click to retry'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters and Return Values
+aJnYuNo1zLPrYZHx_BwnMQ `host`: The container node for mounting
+AZjUlzipt9Io7IHq6e7wUg `loader`: A module loading function that returns a Promise, `() => import(...)`. It must provide a default export `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: Optional completion callback (triggered after successful mounting or rendering of the retry button)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: Optional function to read the error message text, `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returns the `unmount()` cleanup function, which cancels any in-progress loading and unmounts mounted child views
+@README.md/eo/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinkrona modul-muntado kaj reproviga ŝargilo
+SyiVeJlwvnX2n3UE26zQOQ Pura JS-ilo por asinkrona montado de sandujo; dum montado ĝi aŭtomate montras la pur-CSS-an ŝarĝan animacion [Load](../Load/), traktas konkurencajn nuligojn de dinamika `import()`, kaptas erarojn kaj rendiras butonon por reprovado per klako, kaj malŝarĝante ĝi aŭtomate liberigas la vivociklojn de submoduloj.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Ŝargado malsukcesis; klaku por provi denove'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroj kaj valoro de reveno
+aJnYuNo1zLPrYZHx_BwnMQ `host`: la munta ujo-nodo
+AZjUlzipt9Io7IHq6e7wUg `loader`: modul-ŝarga funkcio kiu returnas Promise-on `() => import(...)`, kiu devas defaŭlte eksporti `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: opcia kompletiga revokfunkcio (lanĉata post sukcesa muntado aŭ post rendrado de la reproviga butono)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: opcia funkcio por akiri la eraran tekston `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnas la purigan funkcion `unmount()`, kiu nuligas nekompletigitan ŝargadon kaj malŝargas la jam muntitajn subrigardojn
+@README.md/es/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Montaje asíncrono de módulos y cargador de reintentos
+SyiVeJlwvnX2n3UE26zQOQ Herramienta asíncrona de sandboxing en JS puro para montar entornos; durante el montaje, muestra automáticamente la animación de carga [Load](../Load/) en CSS puro, gestiona la cancelación de condiciones de carrera en `import()` dinámicos, captura errores y renderiza un botón de reintentar al hacer clic; al desmontar, libera automáticamente el ciclo de vida de los submódulos.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Error al cargar. Haz clic para reintentar'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valor de retorno
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nodo contenedor de montaje
+AZjUlzipt9Io7IHq6e7wUg `loader`: función de carga de módulos que devuelve una Promise `() => import(...)`, que debe exportar por defecto `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback opcional al completar (se dispara tras el montaje exitoso o la renderización del botón de reintentar)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: función opcional para obtener el texto de error `() => string`
+IlVOZASFvMQF8-H5lSlxCw Devuelve la función de limpieza `unmount()`, que cancela las cargas pendientes y desmonta las subvistas ya montadas
+@README.md/et/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asünkroonse mooduli kinnitamine ja korduskatsega laadija
+SyiVeJlwvnX2n3UE26zQOQ Puhta JS-i asünkroonne liivakastimontaažitööriist, mis kuvab montaaži ajal automaatselt puhta CSS-i põhineva [Load](../Load/) laadimisanimatsiooni ning käsitleb dünaamiliste `import()`-ide võistlusolukordade tühistamist, vigade püüdmist ja uuesti proovimise nupu kuvamist; desmonteerimisel vabastab see automaatselt alamoodulite elutsüklid.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Laadimine ebaõnnestus, klõpsake korduskatseks'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameetrid ja tagastusväärtused
+aJnYuNo1zLPrYZHx_BwnMQ `host`: kinnitamise konteineri sõlm
+AZjUlzipt9Io7IHq6e7wUg `loader`: mooduli laadimisfunktsioon, mis tagastab Promise'i `() => import(...)`, ning peab vaikimisi eksportima `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valikuline lõpetuskutse (käivitub pärast edukat kinnitamist või korduskatse nupu kuvamist)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valikuline ebaõnnestumise teksti lugemise funktsioon `() => string`
+IlVOZASFvMQF8-H5lSlxCw Tagastab `unmount()` puhastusfunktsiooni, mis tühistab poolelioleva laadimise ja eemaldab juba kinnitatud allvaated
+@README.md/eu/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Modulu asinkronoen muntaketa eta berriro kargatzeko kargagailua
+SyiVeJlwvnX2n3UE26zQOQ JS hutseko sandbox asinkronoaren muntaketa-tresna; muntaketa-prozesuan, CSS hutsezko [Load](../Load/) kargatze-animazioa automatikoki erakusten du, eta `import()` dinamikoen lehiaketa-baldintzen bertan behera uztea, akatsen detekzioa eta berrsaio-botoiaren errendatzea kudeatzen ditu. Desmuntatzean, azpimoduluen bizitza-zikloa automatikoki askatzen du.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Kargatzeak huts egin du, egin klik berriro saiatzeko'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroak eta itzulketak
+aJnYuNo1zLPrYZHx_BwnMQ `host`: muntaketa-kontainerraren nodoa
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise bat itzultzen duen modulua kargatzeko funtzioa `() => import(...)`; beharrezkoa da `(dom) => unmount` esportazio lehenetsia
+zuOl4M-vdc5A12cYYmHahQ `onReady`: aukerako osatze-atzeraeragina (arrakastarekin muntatu edo berriro saiatzeko botoia errendatu ondoren exekutatzen da)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: aukerako akats-testua irakurtzeko funtzioa `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` garbitze-funtzioa itzultzen du; kargatze amaitu gabekoak bertan behera uzten ditu eta dagoeneko muntatutako azpikusadak desmuntatzen ditu
+@README.md/fa/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # بارگذار غیرهمگام ماژول‌ها و بارگذاری مجدد
+SyiVeJlwvnX2n3UE26zQOQ ابزاری برای بارگذاری آسان‌کرون (sandbox) با JS خالص؛ در حین بارگذاری، به‌طور خودکار انیمیشن بارگذاری [Load](../Load/) با CSS خالص را نمایش می‌دهد و مدیریت رقابت‌های زمانی لغو `import()` پویا، مدیریت خطاها و نمایش دکمهٔ تلاش مجدد با کلیک را بر عهده دارد؛ هنگام حذف نیز چرخهٔ حیات ماژول‌های فرعی را به‌طور خودکار آزاد می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'بارگذاری ناموفق بود، برای تلاش مجدد کلیک کنید'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامترها و مقدار برگشتی
+aJnYuNo1zLPrYZHx_BwnMQ `host`: گرهٔ کانتینر برای بارگذاری
+AZjUlzipt9Io7IHq6e7wUg `loader`: تابع بارگذاری ماژول که یک Promise برمی‌گرداند `() => import(...)`؛ باید به‌صورت پیش‌فرض `(dom) => unmount` را صادر کند
+zuOl4M-vdc5A12cYYmHahQ `onReady`: فراخوانی اختیاری پس از تکمیل (پس از بارگذاری موفق یا نمایش دکمهٔ بارگذاری مجدد فعال می‌شود)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: تابع اختیاری برای دریافت متن خطا `() => string`
+IlVOZASFvMQF8-H5lSlxCw تابع پاک‌سازی `unmount()` را برمی‌گرداند؛ بارگذاری‌های ناتمام را لغو کرده و نمای‌های فرعی بارگذاری‌شده را حذف می‌کند
+@README.md/fi/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynkroninen moduulien kiinnitys ja uudelleenlatauslaturi
+SyiVeJlwvnX2n3UE26zQOQ Puhdas JS:n asynkroninen hiekkalaatikkomonteerityökalu, joka näyttää monteerauksen aikana automaattisesti puhtaalla CSS:llä toteutetun [Load](../Load/)-latausanimaation sekä käsittelee dynaamisten `import()`-kutsujen kilpailutilanteiden peruutuksen, virheiden käsittelyn ja uudelleenkäynnistyspainikkeen renderöinnin. Purkamisen yhteydessä se vapauttaa automaattisesti alimoduulien elinkaaren resurssit.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Lataus epäonnistui, napsauta uudelleenlatausta'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrit ja palautusarvot
+aJnYuNo1zLPrYZHx_BwnMQ `host`: kiinnityssäiliön solmu
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise-palauttava moduulin lataustoiminto `() => import(...)`, jonka oletusviennin tulee olla `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valinnainen valmis-kutsu (kutsutaan onnistuneen kiinnityksen tai uudelleenlatauspainikkeen renderöinnin jälkeen)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valinnainen virhetekstin hakutoiminto `() => string`
+IlVOZASFvMQF8-H5lSlxCw Palauttaa `unmount()`-siivoustoiminnon, joka keskeyttää kesken olevan latauksen ja purkaa jo kiinnitetyn alinäkymän
+@README.md/fr/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Chargement asynchrone de modules et chargeur de réessai
+SyiVeJlwvnX2n3UE26zQOQ Outil d'assemblage sandbox asynchrone en JS pur, qui affiche automatiquement l'animation de chargement [Load](../Load/) en CSS pur pendant le montage, gère l'annulation des conflits liés aux `import()` dynamiques, la capture d'erreurs et le rendu du bouton de réessai, et nettoie automatiquement le cycle de vie des sous-modules lors de la désinstallation.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Échec du chargement, cliquez pour réessayer'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramètres et valeurs de retour
+aJnYuNo1zLPrYZHx_BwnMQ `host` : nœud du conteneur de montage
+AZjUlzipt9Io7IHq6e7wUg `loader` : fonction de chargement de module retournant une Promise `() => import(...)`, devant exporter par défaut `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady` : rappel optionnel de fin (déclenché après un montage réussi ou le rendu du bouton de réessai)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet` : fonction optionnelle de lecture du texte d'erreur `() => string`
+IlVOZASFvMQF8-H5lSlxCw Renvoie la fonction de nettoyage `unmount()`, annulant les chargements en cours et désinstallant les sous-vues déjà montées
+@README.md/ga/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Luchtaitheoir athdhéanta do mountáil asioncronach modúl
+SyiVeJlwvnX2n3UE26zQOQ Uirlis JS glan chun sáibhreas asioncronach a chur i bhfeidhm; le linn an phróisis, taispeánann sé go huathoibríoch an t-anaiméad luchtaithe [Load](../Load/) atá déanta as CSS glan, déileálann sé le heaglaíocht agus le cur isteach `import()` dinimiciúil, gabhann sé earráidí, agus léiríonn sé cnaipe athdhéanaimh nuair a chliceáiltear air; agus é á dhíshuiteáil, déanann sé saolré na mionmhodúl a athchúrsáil go huathoibríoch.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Theip ar an luchtú, cliceáil chun athdhéanamh'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraiméadair agus luachanna ar ais
+aJnYuNo1zLPrYZHx_BwnMQ `host`: an nód coimeádán do mountáil
+AZjUlzipt9Io7IHq6e7wUg `loader`: feidhm luchtaithe modúil a thugann Promise ar ais `() => import(...)`, agus ní mór di aschur réamhshocraithe `(dom) => unmount` a bheith aici
+zuOl4M-vdc5A12cYYmHahQ `onReady`: cúlchur roghnach críochnaithe (a tharlaíonn tar éis mountáil rathúil nó tar éis an cnaipe athdhéanta a thaispeáint)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: feidhm roghnach chun téacs teip a léamh `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` a thabhairt ar ais mar fheidhm glantacháin, lena stopaítear luchtuithe neamhiomlán agus a dhímountáiltear na radhairc fho-mhodúil atá mountáilte cheana féin
+@README.md/gd/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Mountadh modalan asioncronach is luchdaiche ath-chosgais
+SyiVeJlwvnX2n3UE26zQOQ Uirlis JS fìor-ghlan airson sandbox a chur suas gu asioncronach; rè a’ chur suas, taisgeas i gu fèin-obrachail beòthachadh luchdachaidh [Load](../Load/) ann an CSS fìor-ghlan, agus làimhsichidh i cancellation rèis, glacadh mearachdan agus taisbeanadh putan ath-chosnaidh airson `import()` dinimigeach; rè an t-sguabadh às, glanaidh i beatha-mhodalan fo-àrd gu fèin-obrachail.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Dh'fhàillig an luchdachadh, briog airson ath-chosgais'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramadairean is luachan tilleadh
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nód conntain airson mountadh
+AZjUlzipt9Io7IHq6e7wUg `loader`: gnìomh luchdachaidh modail a thilleas Promise `() => import(...)`, le `(dom) => unmount` mar àrthar brìogheil
+zuOl4M-vdc5A12cYYmHahQ `onReady`: call-back roghnach airson crìochnachadh (a' tachairt às dèidh mountadh soirbheachail no putan ath-chosgais a thaisbeanadh)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: gnìomh roghnach airson teacsa meallachd a leughadh `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` a thilleas mar ghnìomh glanaidh, a' cur às do luchdachadh nach eil deiseil agus a' dì-mhountadh seallaidhean fo-thaice a chaidh a mhountadh mu thràth
+@README.md/gl/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Montaxe asíncrona de módulos e cargador con reintento
+SyiVeJlwvnX2n3UE26zQOQ Ferramenta asíncrona de JS puro para montar un sandbox: durante a montaxe mostra automaticamente a animación de carga [Load](../Load/) feita con CSS puro, xestiona a cancelación por condicións de carreira dos `import()` dinámicos, captura erros e renderiza un botón de reintento ao facer clic; ao desmontarse, recolle automaticamente o ciclo de vida dos submódulos.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Erro ao cargar, preme para reintentalo'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros e valor de retorno
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nodo contedor onde se monta
+AZjUlzipt9Io7IHq6e7wUg `loader`: función de carga do módulo que devolve unha Promise `() => import(...)`; debe exportar por defecto `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback de finalización opcional (execútase tras montar con éxito ou renderizar o botón de reintento)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: función opcional que obten o texto de erro `() => string`
+IlVOZASFvMQF8-H5lSlxCw Devolve a función de limpeza `unmount()`, que cancela as cargas pendentes e desmonta as subvistas xa montadas
+@README.md/gu/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # અસમકાલિક મોડ્યુલ માઉન્ટિંગ અને પુનઃપ્રયાસ લોડર
+SyiVeJlwvnX2n3UE26zQOQ શુદ્ધ JS અસમમિત સેન્ડબોક્સ માઉન્ટિંગ ટૂલ, માઉન્ટિંગ દરમિયાન સ્વચાલિત રીતે શુદ્ધ CSS [Load](../Load/) લોડિંગ એનિમેશન દર્શાવે છે, તેમજ ગતિશીલ `import()` ની રેસ કન્ડિશન કેન્સલેશન, એરર કેપ્ચર અને ક્લિક રીટ્રાય બટન રેન્ડરિંગનું સંચાલન કરે છે; અનમાઉન્ટ કરતી વખતે સબમોડ્યુલના લાઇફસાયકલને સ્વચાલિત રીતે રિલીઝ કરે છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'લોડિંગ નિષ્ફળ ગયું, પુનઃપ્રયાસ કરવા ક્લિક કરો'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # પેરામીટર અને રિટર્ન મૂલ્ય
+aJnYuNo1zLPrYZHx_BwnMQ `host`: માઉન્ટિંગ કન્ટેનર નોડ
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise પાછું આપતું મોડ્યુલ લોડિંગ ફંક્શન `() => import(...)`, જેનું ડિફૉલ્ટ એક્સપોર્ટ `(dom) => unmount` હોવું જરૂરી છે
+zuOl4M-vdc5A12cYYmHahQ `onReady`: વૈકલ્પિક સંપૂર્ણતા કૉલબૅક (સફળતાપૂર્વક માઉન્ટ થયા પછી અથવા પુનઃપ્રયાસ બટન રેન્ડર થયા પછી ટ્રિગર થાય છે)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: વૈકલ્પિક નિષ્ફળતા સંદેશ વાંચવાનું ફંક્શન `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` ક્લીનઅપ ફંક્શન પાછું આપે છે, જે અધૂરું લોડિંગ કેન્સલ કરે છે અને પહેલેથી માઉન્ટ થયેલ સબ-વ્યૂને અનમાઉન્ટ કરે છે
+@README.md/he/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # העלאה אסינכרונית של מודולים ומטען ניסיונות חוזרים
+SyiVeJlwvnX2n3UE26zQOQ כלי פשוט לטעינה אסינכרונית של sandbox ב-JS בלבד; במהלך הטעינה מציג אוטומטית את אנימציית הטעינה [Load](../Load/) ב-CSS בלבד, מטפל בביטול תחרותי של `import()` דינמי, בתפיסת שגיאות ובהצגת כפתור נסיון חוזר, ובעת הסרה משחרר אוטומטית את מחזור החיים של המודולים המשניים.
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'הטעינה נכשלה, לחצו לניסיון חוזר'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # פרמטרים וערכים מוחזרים
+aJnYuNo1zLPrYZHx_BwnMQ `host`: צומת המיכל להעלאה
+AZjUlzipt9Io7IHq6e7wUg `loader`: פונקציית טעינת מודולים המחזירה Promise `() => import(...)`, וצריכה לייצא כברירת מחדל `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: פונקציית גימור אופציונלית (מופעלת לאחר העלאה מוצלחת או הצגת כפתור הניסיון החוזר)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: פונקציית קריאה אופציונלית לטקסט השגיאה `() => string`
+IlVOZASFvMQF8-H5lSlxCw מחזיר את פונקציית הניקוי `unmount()`, המבטלת טעינות שלא הושלמו ומסירה תצוגות משניות שכבר הועלו
+@README.md/hi/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # असिंक्रोनस मॉड्यूल माउंटिंग और रिट्राई लोडर
+SyiVeJlwvnX2n3UE26zQOQ शुद्ध JS असिंक्रोनस सैंडबॉक्स माउंटिंग टूल, माउंटिंग के दौरान स्वचालित रूप से शुद्ध CSS [Load](../Load/) लोडिंग एनिमेशन प्रदर्शित करता है, और डायनामिक `import()` की रेस कंडीशन कैंसलेशन, एरर कैप्चर और क्लिक-रिट्राई बटन रेंडरिंग को संभालता है, साथ ही अनमाउंट होने पर सब-मॉड्यूल के लाइफसाइकिल को स्वचालित रूप से रिकवर करता है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'लोड विफल, रिट्राई करें'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पैरामीटर और रिटर्न वैल्यू
+aJnYuNo1zLPrYZHx_BwnMQ `host`：माउंट कंटेनर नोड
+AZjUlzipt9Io7IHq6e7wUg `loader`：Promise लौटाने वाला मॉड्यूल लोडिंग फ़ंक्शन `() => import(...)` डिफ़ॉल्ट एक्सपोर्ट `(dom) => unmount` होना चाहिए
+zuOl4M-vdc5A12cYYmHahQ `onReady`：वैकल्पिक कंप्लीशन कॉलबैक (सफल माउंटिंग या रिट्राई बटन रेंडर के बाद ट्रिगर होता है)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：वैकल्पिक विफलता टेक्स्ट रीड फ़ंक्शन `() => string`
+IlVOZASFvMQF8-H5lSlxCw रिटर्न करता है `unmount()` क्लीनअप फ़ंक्शन, जो अधूरी लोडिंग कैंसल करता है और माउंटेड सबव्यू को अनमाउंट करता है
+@README.md/hr/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinkrono montiranje modula i učitivač s ponovnim pokušajem
+SyiVeJlwvnX2n3UE26zQOQ Alat za asinkrono montiranje pješčanika u čistom JS-u tijekom montiranja automatski prikazuje animaciju učitavanja [Load](../Load/) izrađenu isključivo u CSS-u te obrađuje otkazivanje zbog utrke, hvatanje pogrešaka i prikaz gumba za ponovno pokušavanje klikom kod dinamičkog `import()`, a pri deinstalaciji automatski oslobađa životni ciklus podmodula.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Učitavanje nije uspjelo, kliknite za ponovni pokušaj'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri i povratna vrijednost
+aJnYuNo1zLPrYZHx_BwnMQ `host`: čvor spremnika za montiranje
+AZjUlzipt9Io7IHq6e7wUg `loader`: funkcija za učitavanje modula koja vraća `Promise` u obliku `() => import(...)`, a mora zadano izvoziti `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: opcionalna povratna funkcija nakon dovršetka (aktivira se nakon uspješnog montiranja ili prikazivanja gumba za ponovni pokušaj)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: opcionalna funkcija za dohvaćanje teksta pogreške `() => string`
+IlVOZASFvMQF8-H5lSlxCw Vraća funkciju čišćenja `unmount()` koja otkazuje neriješena učitavanja i uklanja već montirane podprikaze
+@README.md/hu/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Aszinkron modulcsatolási és újratöltési betöltő
+SyiVeJlwvnX2n3UE26zQOQ Tiszta JS-ben írt aszinkron szandbox-meghajtó eszköz, amely a meghajtás során automatikusan megjeleníti a tiszta CSS-alapú [Load](../Load/) betöltési animációt, kezeli a dinamikus `import()`-ok versenykondíciós törlését, a hibafogást és az újrakísérlet gomb megjelenítését, valamint az eltávolításkor automatikusan felszabadítja az almodulok élettartamát.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Betöltési hiba, kattintson az újratöltéshez'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraméterek és visszatérési érték
+aJnYuNo1zLPrYZHx_BwnMQ `host`: csatolási tartályelem
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise-t visszaadó modulbetöltő függvény `() => import(...)`, amelynek alapértelmezett exportjának `(dom) => unmount` formát kell visszaadnia
+zuOl4M-vdc5A12cYYmHahQ `onReady`: opcionális befejezési visszahívás (sikeres csatolás vagy az újratöltési gomb megjelenítése után fut le)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: opcionális hibaszöveg-olvasó függvény `() => string`
+IlVOZASFvMQF8-H5lSlxCw Visszatér az `unmount()` takarítófüggvénnyel, amely megszakítja a befejezetlen betöltést és eltávolítja a már csatolt alnézeteket
+@README.md/hy/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Ասինխրոն մոդուլների կախման և կրկին բեռնման բեռնիչ
+SyiVeJlwvnX2n3UE26zQOQ Զուտ JS-ով աշխատող ասինխրոն սանդուղքի մոնտաժման գործիք․ մոնտաժման ընթացքում ինքնաբերաբար ցուցադրում է զուտ CSS-ով [Load](../Load/) բեռնման անիմացիան, ինչպես նաև կարգավորում է դինամիկ `import()`-ի մրցավազքային չեղարկումները, սխալների բռնկումը և կրկին փորձելու կոճակի պատկերումը, իսկ ապամոնտաժման ժամանակ ինքնաբերաբար ապազբաղեցնում ենթամոդուլների կյանքի ցիկլերը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Բեռնումը ձախողվել է, սեղմեք՝ կրկին փորձելու համար'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Պարամետրեր և վերադարձվող արժեքներ
+aJnYuNo1zLPrYZHx_BwnMQ `host`՝ կախման կոնտեյների հանգույցը
+AZjUlzipt9Io7IHq6e7wUg `loader`՝ Promise վերադարձնող մոդուլի բեռնման ֆունկցիա՝ `() => import(...)`, որը լռելյայն արտահանում է `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`՝ ընտրովի ավարտի խթանիչ (գործարկվում է հաջողությամբ կախման կամ կրկին փորձելու կոճակի պատկերման հետո)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`՝ ընտրովի սխալի տեքստի կարդացման ֆունկցիա՝ `() => string`
+IlVOZASFvMQF8-H5lSlxCw Վերադարձնում է `unmount()` մաքրման ֆունկցիան, որը չեղարկում է ավարտված չլինող բեռնումները և ապակախում է արդեն կախված ենթատեսարանները
+@README.md/id/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Pemuatan Modul Asinkron dan Pemuat Coba Ulang
+SyiVeJlwvnX2n3UE26zQOQ Alat pemasangan sandbox asinkron murni JS, selama pemasangan secara otomatis menampilkan animasi pemuatan [Load](../Load/) berbasis CSS murni, serta menangani pembatalan kontensi, penangkapan kesalahan, dan perenderan tombol coba lagi untuk `import()` dinamis; saat pelepasan, alat ini secara otomatis membersihkan siklus hidup submodul.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Gagal dimuat, klik untuk mencoba lagi'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Kembali
+aJnYuNo1zLPrYZHx_BwnMQ `host`: node wadah pemuatan
+AZjUlzipt9Io7IHq6e7wUg `loader`: fungsi pemuat modul yang mengembalikan Promise `() => import(...)`, harus mengekspor secara default `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback penyelesaian opsional (dipicu setelah pemuatan berhasil atau tombol coba ulang dirender)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: fungsi pembacaan teks kegagalan opsional `() => string`
+IlVOZASFvMQF8-H5lSlxCw Mengembalikan fungsi pembersih `unmount()` untuk membatalkan pemuatan yang belum selesai dan melepas tampilan sub yang telah dimuat
+@README.md/is/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asýnkron uppsetning eininga og endurtilraunahleðslulið
+SyiVeJlwvnX2n3UE26zQOQ Algjörlega JS-ásýndar ósamhliða sandkassatengitæki sem sýnir sjálfkrafa hreint CSS-[Load](../Load/) hleðsluanímation meðan á tengingu stendur, ásamt því að meðhöndla samkeppnisafmörkun, villuöflun og birtu endurtilraunartakka fyrir kvikar `import()`-skrár, og endurheimtar lífhringi undirmódúla sjálfkrafa við afmáun.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Hleðsla misheppnaðist, smelltu til að reyna aftur'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Stiklar og afturköll
+aJnYuNo1zLPrYZHx_BwnMQ `host`: uppsetningarnótt (gámhnútur)
+AZjUlzipt9Io7IHq6e7wUg `loader`: hleðslufall einingar sem skilar Promise, `() => import(...)`, þarf að útflýta sjálfgefið `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valfrjátt lokafall (keyrir eftir vel heppnaðri uppsetningu eða myndun á endurtilraunartakka)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valfrjátt villutextasækiefall `() => string`
+IlVOZASFvMQF8-H5lSlxCw Skilar `unmount()`-hreinsifalli sem afbýtur ókláraða hleðslu og afmálar þegar uppsett undirsýnir
+@README.md/it/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Caricamento asincrono di moduli e loader con riprova
+SyiVeJlwvnX2n3UE26zQOQ Strumento asincrono in puro JS per il montaggio di sandbox; durante il montaggio mostra automaticamente l'animazione di caricamento in puro CSS [Load](../Load/), gestisce l'annullamento delle race condition dovute a `import()` dinamici, la cattura degli errori e la visualizzazione di un pulsante di riprova al clic; al momento della disinstallazione, recupera automaticamente il ciclo di vita dei sottomoduli.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Caricamento fallito, fare clic per riprovare'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri e valori di ritorno
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nodo contenitore in cui montare il modulo
+AZjUlzipt9Io7IHq6e7wUg `loader`: funzione di caricamento del modulo che restituisce una Promise `() => import(...)`, la quale deve esportare di default `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback opzionale eseguita al completamento (dopo il montaggio riuscito o la visualizzazione del pulsante di riprova)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: funzione opzionale per ottenere il testo di errore `() => string`
+IlVOZASFvMQF8-H5lSlxCw Restituisce la funzione di pulizia `unmount()`, che interrompe i caricamenti non ancora completati e disinstalla le viste figlie già montate
+@README.md/ja/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # 非同期モジュールのマウントとリトライローダー
+SyiVeJlwvnX2n3UE26zQOQ 純粋なJSの非同期サンドボックスマウントツール。マウント中は自動的に純粋なCSSの[Load](../Load/)ローディングアニメーションを表示し、動的な`import()`の競合状態によるキャンセル、エラーキャッチ、クリック再試行ボタンのレンダリングを処理します。アンインストール時には子モジュールのライフサイクルを自動的に回収します。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => '読み込みに失敗しました。クリックして再試行'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+aJnYuNo1zLPrYZHx_BwnMQ `host`：マウント先のコンテナノード
+AZjUlzipt9Io7IHq6e7wUg `loader`：Promise を返すモジュール読み込み関数 `() => import(...)`、デフォルトエクスポートが `(dom) => unmount` であること
+zuOl4M-vdc5A12cYYmHahQ `onReady`：オプションの完了コールバック（マウント成功時、またはリトライボタンのレンダリング後にトリガー）
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：オプションのエラーメッセージ取得関数 `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` クリーンアップ関数を返す。未完了の読み込みをキャンセルし、マウント済みの子ビューをアンマウント
+@README.md/ka/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ასინქრონული მოდულების მონტაჟისა და ხელახლა ჩატვირთვის ლოდერი
+SyiVeJlwvnX2n3UE26zQOQ სუფთა JS-ის ასინქრონული საბურღი სადგამის დასამაუნტებელი ინსტრუმენტი; დამაუნტებლობის დროს ავტომატურად აჩვენებს სუფთა CSS-ის [Load](../Load/) ჩატვირთვის ანიმაციას, ასევე აკონტროლებს დინამიკური `import()`-ის კონკურენტულობის გაუქმებას, შეცდომების დაჭერას და დაჭერით გასაუმეორებელი ღილაკის გამოსახულებას, ხოლო გაუმაუნტებლობისას ავტომატურად ათავისუფლებს ქვემოდულების ცხოვრების ციკლს.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ჩატვირთვა ვერ მოხერხდა, დააწკაპუნეთ ხელახლა ჩატვირთვისთვის'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # პარამეტრები და დაბრუნებული მნიშვნელობა
+aJnYuNo1zLPrYZHx_BwnMQ `host`: მონტაჟის კონტეინერის ნოდი
+AZjUlzipt9Io7IHq6e7wUg `loader`: მოდულის ჩამოტვირთვის ფუნქცია, რომელიც აბრუნებს Promise-ს `() => import(...)` და რომელსაც აუცილებლად უნდა ჰქონდეს დეფოლტური ექსპორტი `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: არააუცილებელი დასრულების კოლბეკი (იგუზბრუნება წარმატებითი მონტაჟის ან ხელახლა ჩატვირთვის ღილაკის გამოსახვის შემდეგ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: არააუცილებელი ფუნქცია შეცდომის ტექსტის მისაღებად `() => string`
+IlVOZASFvMQF8-H5lSlxCw აბრუნებს `unmount()`-ის გამწმენდ ფუნქციას, რომელიც აუქმებს დაუსრულებელ ჩამოტვირთვას და ანადგურებს უკვე მონტაჟირებულ ქვემოსახლეობას
+@README.md/kk/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхронды модульді іліп қою және қайта жүктеу жүктегіші
+SyiVeJlwvnX2n3UE26zQOQ Таза JS асинхронды sandbox-ты орналастыру құралы; орналастыру кезінде таза CSS арқылы [Load](../Load/) жүктеу анимациясын автоматты түрде көрсетеді, сондай-ақ динамикалық `import()` операцияларындағы жарыстық жағдайларды тоқтату, қателерді ұстап алу және қайта жүктеу түймесін салу жұмыстарын атқарады, ал жойылған кезде ішкі модульдердің өмірлік циклін автоматты түрде босатады.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Жүктеу сәтсіз аяқталды, қайта жүктеу үшін басыңыз'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер және қайтаратын мәндер
+aJnYuNo1zLPrYZHx_BwnMQ `host`: іліп қою контейнерінің түйіні
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise қайтаратын модуль жүктеу функциясы `() => import(...)`, міндетті түрде `(dom) => unmount` деп экспортталуы керек
+zuOl4M-vdc5A12cYYmHahQ `onReady`: таңдаулы аяқталу колбэкі (сәтті іліп қойылған немесе қайта жүктеу түймесі бейнеленгеннен кейін іске қосылады)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: таңдаулы сәтсіздік мәтінін оқу функциясы `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` тазалау функциясын қайтарады; аяқталмаған жүктеуді тоқтатып, іліп қойылған ішкі көріністерді бөлшектейді
+@README.md/km/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ការផ្គុំម៉ូឌុលអស៊ីនគ្រ និងឧបករណ៍ផ្ទុកដោយសាកល្បងឡើងវិញ
+SyiVeJlwvnX2n3UE26zQOQ ឧបករណ៍ដំឡើងសាចង្វាក់អសមកាលដោយប្រើតែ JS ប៉ុណ្ណោះ ដែលនឹងបង្ហាញអានីមេសិនផ្ទុក [Load](../Load/) ដែលបង្កើតដោយ CSS សុទ្ធសាធដោយស្វ័យប្រវត្តិក្នុងអំឡុងពេលដំឡើង ព្រមទាំងដោះស្រាយការលុបចោលដោយសារការប្រកួតប្រជែង ការចាប់យកកំហុស និងការបង្ហាញប៊ូតុងសាកល្បងឡើងវិញសម្រាប់ `import()` ដែលប្រើប្រាស់បែបឌីណាមិក ហើយនៅពេលដោះដំឡើង វានឹងបិទបញ្ចប់វដ្តជីវិតរបស់ម៉ូឌុលរងដោយស្វ័យប្រវត្តិ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ផ្ទុកបរាជ័យ សូមចុចសាកល្បងឡើងវិញ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ប៉ារ៉ាម៉ែត្រ និងតម្លៃដែលត្រឡប់មកវិញ
+aJnYuNo1zLPrYZHx_BwnMQ `host`៖ ណូតកុងតឺន័រផ្គុំ
+AZjUlzipt9Io7IHq6e7wUg `loader`៖ អនុគមន៍ផ្ទុកម៉ូឌុលដែលត្រឡប់ Promise `() => import(...)` ត្រូវមានការនាំចេញស្តង់ដារ `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`៖ អនុគមន៍ពេលបញ្ចប់ជម្រើស (ត្រូវបានបញ្ចេញក្រោយផ្គុំជោគជ័យ ឬបង្ហាញប៊ូតុងសាកល្បងឡើងវិញ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`៖ អនុគមន៍អានអត្ថបទកំហុសជម្រើស `() => string`
+IlVOZASFvMQF8-H5lSlxCw ត្រឡប់អនុគមន៍សម្អាត `unmount()` ដែលលុបចោលការផ្ទុកដែលមិនទាន់បញ្ចប់ និងដោះចេញទិដ្ឋភាពរងដែលបានផ្គុំរួច
+@README.md/kn/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ಅಸಿಂಕ್ರನಸ್ ಮಾಡ್ಯೂಲ್ ಮೌಂಟಿಂಗ್ ಮತ್ತು ಮರುಪ್ರಯತ್ನ ಲೋಡರ್
+SyiVeJlwvnX2n3UE26zQOQ ಶುದ್ಧ JS ಅಸಿಂಕ್ರನಸ್ ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಮೌಂಟಿಂಗ್ ಟೂಲ್, ಮೌಂಟಿಂಗ್ ಸಮಯದಲ್ಲಿ ಶುದ್ಧ CSS [Load](../Load/) ಲೋಡಿಂಗ್ ಅನಿಮೇಷನ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರದರ್ಶಿಸುತ್ತದೆ ಮತ್ತು ಡೈನಾಮಿಕ್ `import()` ನ ರೇಸ್ ಕಾಂಡಿಷನ್ ರದ್ದತಿ, ದೋಷ ಪತ್ತೆ ಹಾಗೂ ಕ್ಲಿಕ್ ಮಾಡಿ ಮರುಪ್ರಯತ್ನಿಸಿ ಬಟನ್ ರೆಂಡರಿಂಗ್ ಅನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ; ಅನ್‌ಮೌಂಟ್ ಆಗುವಾಗ ಉಪಮಾಡ್ಯೂಲ್‌ಗಳ ಜೀವನಚಕ್ರವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರಳಿ ಪಡೆಯುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ಲೋಡ್ ವಿಫಲವಾಯಿತು, ಮರುಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಮರುಪಾವತಿ ಮೌಲ್ಯಗಳು
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ಮೌಂಟ್ ಮಾಡುವ ಕಂಟೇನರ್ ನೋಡ್
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise ಅನ್ನು ಮರುಪಾವತಿಸುವ ಮಾಡ್ಯೂಲ್ ಲೋಡಿಂಗ್ ಫಂಕ್ಷನ್ `() => import(...)`; ಡೀಫಾಲ್ಟ್ ಆಗಿ `(dom) => unmount` ಅನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಬೇಕು
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ಐಚ್ಛಿಕ ಪೂರ್ಣತಾ ಕಾಲ್‌ಬ್ಯಾಕ್ (ಸಫಲ ಮೌಂಟಿಂಗ್ ಅಥವಾ ಮರುಪ್ರಯತ್ನ ಬಟನ್ ರೆಂಡರಿಂಗ್ ನಂತರ ಪ್ರೇರಿತವಾಗುತ್ತದೆ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ಐಚ್ಛಿಕ ವಿಫಲತಾ ಪಠ್ಯ ಓದುವ ಫಂಕ್ಷನ್ `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` ಕ್ಲೀನಪ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಮರುಪಾವತಿಸುತ್ತದೆ; ಪೂರ್ಣಗೊಳ್ಳದ ಲೋಡಿಂಗ್‌ಗಳನ್ನು ರದ್ದುಪಡಿಸಿ, ಈಗಾಗಲೇ ಮೌಂಟ್ ಆಗಿರುವ ಉಪವೀಕ್ಷಣೆಗಳನ್ನು ಅನ್‌ಮೌಂಟ್ ಮಾಡುತ್ತದೆ
+@README.md/ko/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # 비동기 모듈 마운트 및 재시도 로더
+SyiVeJlwvnX2n3UE26zQOQ 순수 JS 비동기 샌드박스 마운팅 도구로, 마운팅 중에는 순수 CSS [Load](../Load/) 로딩 애니메이션을 자동으로 표시하고 동적 `import()`의 경합 취소, 오류 캡처 및 클릭 재시도 버튼 렌더링을 처리하며, 언마운트 시 하위 모듈의 생명 주기를 자동으로 정리합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => '로딩 실패, 클릭하여 재시도'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 매개변수 및 반환값
+aJnYuNo1zLPrYZHx_BwnMQ `host`: 마운트 컨테이너 노드
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise를 반환하는 모듈 로딩 함수 `() => import(...)`이며, 기본 내보내기로 `(dom) => unmount`를 제공해야 합니다.
+zuOl4M-vdc5A12cYYmHahQ `onReady`: 선택적 완료 콜백(성공적으로 마운트되거나 재시도 버튼이 렌더링된 후 트리거됨)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: 선택적 오류 메시지 읽기 함수 `() => string`
+IlVOZASFvMQF8-H5lSlxCw 정리 함수 `unmount()`를 반환하며, 미완료 로딩을 취소하고 이미 마운트된 하위 뷰를 언마운트합니다.
+@README.md/ku/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Barkeftina modûlên asînkron û barînera dubarekirinê
+SyiVeJlwvnX2n3UE26zQOQ Amûrekî JS-ê tenê ji bo bar kirina sandbox-a asînkron e; di dema bar kirinê de bi awayekî xweber animasyona bar kirinê ya tenê-CSS [Load](../Load/) nîşan dide, pêşî li rakirina pêşbirkî ya `import()`-a dînamîk digire, xeletan digire û bişkojka dubarekirina bi klîkê çêdike, û di dema rakirinê de jî jiyana modulên jêrîn bi awayekî xweber paqij dike.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Barandin bi ser neket, ji bo dubarekirinê klîk bikin'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre û nirxên vegerandî
+aJnYuNo1zLPrYZHx_BwnMQ `host`: girêka konteynerê ya barkeftinê
+AZjUlzipt9Io7IHq6e7wUg `loader`: fonksiyona barandina modûlê ku Promise vedigere `() => import(...)`; divê bi awayê standard `(dom) => unmount` derxe
+zuOl4M-vdc5A12cYYmHahQ `onReady`: fonksiyona vegerandina bijare ya piştî temamkirinê (piştî barkeftina serkeftî an nîşandana bişkojka dubarekirinê tê xebitandin)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: fonksiyona bijare ya xwendina nivîsa xeletiyê `() => string`
+IlVOZASFvMQF8-H5lSlxCw Nirxê vegerandî fonksiyona paqijkirinê `unmount()` e; barandina neqediyayî betal dike û dîtinên jêrîn ên barkeftî radibe
+@README.md/ky/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхрондуу модулдарды орнотуу жана кайра жүктөө жүктөгүчү
+SyiVeJlwvnX2n3UE26zQOQ JS менен жазылган асинхрондук sandbox-монтаждоо куралы; монтаждоо учурунда CSS аркылуу жасалган [Load](../Load/) жүктөлүү анимациясын автоматтык түрдө көрсөтөт, динамикалык `import()` иштетилгендеги жарыш шарттарды токтотууну, ката кабыл алууну жана кайра басуу баскычын чагылдырууну камсыздайт, ал эми өчүрүлгөндө астындагы модулдардын жашоо циклин автоматтык түрдө тазалайт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Жүктөө ишке ашкан жок, кайра жүктөө үчүн басыңыз'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлери жана кайтаруучу мааниси
+aJnYuNo1zLPrYZHx_BwnMQ `host`: орнотуу контейнеринин түйүнү
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise кайтарган модулду жүктөө функциясы `() => import(...)`. Ал сөзсүз түрдө `(dom) => unmount` деп демейки экспорттолушу керек
+zuOl4M-vdc5A12cYYmHahQ `onReady`: тандоо боюнча аяктоо колбелгиси (модул ийгиликтүү орнотулгандан же кайра жүктөө баскычы чагылдырылгандан кийин ишке ашат)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: тандоо боюнча каталык текстти окуп алуу функциясы `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` тазалоо функциясын кайтарат; ал бүтө элек жүктөөлөрдү токтотуп, орнотулган астыңкы көрүнүштөрдү алып салат
+@README.md/lo/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ເຄື່ອງໂຫຼດການຕິດຕັ້ງໂມດູນອະສິງຄຣອນ ແລະ ການລອງໃໝ່
+SyiVeJlwvnX2n3UE26zQOQ ເຄື່ອງມືແກັງສາກແບບ asynchronous ດ້ວຍ JS ລ້ວນ, ໃນລະຫວ່າງການແກັງຈະສະແດງແອນິເມຊັນການໂຫຼດ [Load](../Load/) ດ້ວຍ CSS ລ້ວນໂດຍອັດຕະໂນມັດ, ພ້ອມທັງຈັດການກັບການຍົກເລີກເຫດການແຂ່ງຂັນຈາກ `import()` ແບບໄດນາມິກ, ການຈັບຂໍ້ຜິດພາດ ແລະ ການສະແດງປຸ່ມລອງໃໝ່ເມື່ອກົດ, ພ້ອມທັງກູ້ຄືນວົງຈອນຊີວິດຂອງໂມດູນຍ່ອຍໂດຍອັດຕະໂນມັດເມື່ອຖອນການຕິດຕັ້ງ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ໂຫຼດລົ້ມເຫຼວ, ກົດເພື່ອລອງໃໝ່'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ພາຣາມິເຕີ ແລະ ຄ່າກັບຄືນ
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ເນດໂຈຄອນເທເນີສຳລັບການຕິດຕັ້ງ
+AZjUlzipt9Io7IHq6e7wUg `loader`: ຟັງຊັນໂຫຼດໂມດູນທີ່ສົ່ງຄືນ Promise `() => import(...)`, ຕ້ອງມີ default export `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ຟັງຊັນກັບຄືນເມື່ອສຳເລັດ (ເປັນໄປໄດ້) ເກີດຂຶ້ນຫຼັງຈາກຕິດຕັ້ງສຳເລັດ ຫຼື ສະແດງປຸ່ມລອງໃໝ່
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ຟັງຊັນອ່ານຂໍ້ຄວາມເມື່ອລົ້ມເຫຼວ (ເປັນໄປໄດ້) `() => string`
+IlVOZASFvMQF8-H5lSlxCw ສົ່ງຄືນຟັງຊັນ `unmount()` ສຳລັບການລ້າງ, ຍົກເລີກການໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ ແລະ ຖອນມຸມມອງຍ່ອຍທີ່ໄດ້ຕິດຕັ້ງແລ້ວ
+@README.md/lt/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinchronis modulio prijungimas ir bandymų iš naujo įkroviklis
+SyiVeJlwvnX2n3UE26zQOQ Grynai JS asinchroninis „sandbox“ prisijungimo įrankis, prisijungimo metu automatiškai rodoma grynai CSS [Load](../Load/) įkėlimo animacija, taip pat tvarkomos dinaminio `import()` lenktyninės būsenos nutraukimo, klaidų sugavimo ir paspaudimų perbandymo mygtuko atvaizdavimo problemos, o atjungiant automatiškai atkuriamas modulių gyvavimo ciklas.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Įkėlimas nepavyko, spustelėkite, kad bandytumėte iš naujo'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrai ir grąžinamosios reikšmės
+aJnYuNo1zLPrYZHx_BwnMQ `host`: prijungimo konteinerio mazgas
+AZjUlzipt9Io7IHq6e7wUg `loader`: modulio įkėlimo funkcija, grąžinanti `Promise` (`() => import(...)`), kuri pagal nutylėjimą privalo eksportuoti `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: neprivalomas užbaigimo grįžtamasis skambutis (suveikia sėkmingai prijungus arba atvaizdavus bandymo iš naujo mygtuką)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: neprivaloma klaidos teksto gavimo funkcija `() => string`
+IlVOZASFvMQF8-H5lSlxCw Grąžina `unmount()` valymo funkciją, kuri nutraukia nebaigtą įkėlimą ir atjungia jau prijungtus subvaizdus
+@README.md/lv/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinhrono moduļu piesaiste un atkārtota ielādes ielādētājs
+SyiVeJlwvnX2n3UE26zQOQ Tīrs JS asinhronās smiltakšas ielādes rīks; ielādes laikā tas automātiski parāda tīra CSS [Load](../Load/) ielādes animāciju, apstrādā dinamiskās `import()` konkurences atcelšanu, kļūdu uztveršanu un atkārtotas mēģināšanas pogas atveidi, bet atinstalēšanas laikā automātiski atbrīvo apakšmoduļu dzīvesciklu resursus.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Ielāde neizdevās, noklikšķiniet, lai mēģinātu vēlreiz'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgrieztās vērtības
+aJnYuNo1zLPrYZHx_BwnMQ `host`: piesaistes konteinera mezgls
+AZjUlzipt9Io7IHq6e7wUg `loader`: moduļa ielādes funkcija, kas atgriež Promise `() => import(...)`, tai pēc noklusējuma jāeksportē `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: opcionāla pabeigšanas apstrāde (tiek izsaukta pēc sekmīgas piesaistes vai atkārtota mēģinājuma pogas atveidošanas)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: opcionāla kļūdas teksta nolasīšanas funkcija `() => string`
+IlVOZASFvMQF8-H5lSlxCw Atgriež `unmount()` tīrīšanas funkciju, kas pārtrauc nepabeigtu ielādi un atinstalē jau piesaistīto apakšskatu
+@README.md/mk/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхронно монтирање модули и повторен обид за вчитување
+SyiVeJlwvnX2n3UE26zQOQ Алатка за асинхроното монтирање во песочник со чист JS; за време на монтирањето автоматски ја прикажува анимацијата за вчитување [Load](../Load/) изработена со чист CSS, а исто така ги обработува трките при отмена на динамичниот `import()`, фаќа грешки и прикажува копче за повторен обид при кликнување; при отмонтирање автоматски го ослободува животниот циклус на подмодулот.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Вчитувањето не успеа, кликнете за повторен обид'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратни вредности
+aJnYuNo1zLPrYZHx_BwnMQ `host`: јазолот на контејнерот за монтирање
+AZjUlzipt9Io7IHq6e7wUg `loader`: функција за вчитување модули што враќа Promise `() => import(...)`, која мора да извезува по подразбирање `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: опционален повик по завршувањето (се активира по успешно монтирање или по прикажување на копчето за повторен обид)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: опционална функција за добивање текст за грешка `() => string`
+IlVOZASFvMQF8-H5lSlxCw Враќа функција за чистење `unmount()`, која го прекинува недовршеното вчитување и ги отстранува веќе монтираните подпогледи
+@README.md/ml/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # അസിങ്ക്രണസ് മോഡ്യൂൾ മൗണ്ടിങ്ങും റിട്രൈ ലോഡറും
+SyiVeJlwvnX2n3UE26zQOQ ശുദ്ധ JS അസിങ്ക്രണസ് സാൻഡ്‌ബോക്സ് മൗണ്ടിങ് ഉപകരണം; മൗണ്ടിങ് സമയത്ത് ശുദ്ധ CSS ഉപയോഗിച്ചുള്ള [Load](../Load/) ലോഡിങ് ആനിമേഷൻ സ്വയം പ്രദർശിപ്പിക്കുകയും ഡൈനാമിക് `import()`-ന്റെ രേസ് കോണ്ടീഷൻ കൻസലേഷൻ, എറർ ക്യാപ്ചർ, ക്ലിക്ക് റിട്രൈ ബട്ടൺ റെൻഡറിങ് എന്നിവ കൈകാര്യം ചെയ്യുകയും ചെയ്യുന്നു. അൺമൗണ്ട് ചെയ്യുമ്പോൾ ഉപമോഡ്യൂളുകളുടെ ലൈഫ്‌സൈക്കിൾ സ്വയം റീസൈക്കിൾ ചെയ്യുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ലോഡ് ചെയ്യാൻ പരാജയപ്പെട്ടു, വീണ്ടും ശ്രമിക്കാൻ ക്ലിക്ക് ചെയ്യുക'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # പരാമീറ്ററുകളും മടക്കമൂല്യങ്ങളും
+aJnYuNo1zLPrYZHx_BwnMQ `host`: മൗണ്ട് ചെയ്യേണ്ട കണ്ടെയ്നർ നോഡ്
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise തിരികെ നൽകുന്ന മോഡ്യൂൾ ലോഡിങ് ഫങ്ഷൻ `() => import(...)`; ഡിഫോൾട്ട് എക്സ്പോർട്ടായി `(dom) => unmount` നൽകണം
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ഐച്ഛിക കംപ്ലീഷൻ കോൾബാക്ക് (വിജയകരമായി മൗണ്ട് ചെയ്തതിനോ റിട്രൈ ബട്ടൺ റെൻഡർ ചെയ്തതിനോ ശേഷം ട്രിഗർ ചെയ്യും)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ഐച്ഛിക എറർ ടെക്സ്റ്റ് വായനാ ഫങ്ഷൻ `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` ക്ലീൻഅപ്പ് ഫങ്ഷൻ തിരികെ നൽകുന്നു; പൂർത്തിയാകാത്ത ലോഡിങ്ങുകൾ കാൻസൽ ചെയ്ത് മൗണ്ട് ചെയ്ത ഉപവ്യൂകൾ അൺമൗണ്ട് ചെയ്യുന്നു
+@README.md/mn/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхрон модулийг холбох болон дахин ачаалах лоадер
+SyiVeJlwvnX2n3UE26zQOQ Цэвэр JS-ээр бичигдсэн асинхрон сан-багцыг суулгах хэрэгсэл. Суулгах үедээ цэвэр CSS-ээр хийсэн [Load](../Load/) ачаалах анимэйшнийг автоматаар харуулж, динамик `import()`-ийн өрсөлдөөнт цуцлалт, алдаа баримтлах болон товшилтоор дахин оролдох товчийг дүрслэхийг хариуцна. Мөн устгах үедээ дэд модулийн амьдралын мөчлөгийг автоматаар цэвэрлэнэ.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Ачаалал бүтэлгүйтлээ, дахин ачаалахын тулд дарна уу'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрүүд болон буцаах утга
+aJnYuNo1zLPrYZHx_BwnMQ `host`: холбох контейнерийн элемент
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise буцаах модулийн ачаалах функц `() => import(...)`, анхдагч экспорт нь `(dom) => unmount` байх ёстой
+zuOl4M-vdc5A12cYYmHahQ `onReady`: сонгох боломжтой дуусгалтын колбек (амжилттай холбогдсон эсвэл дахин ачаалах товч дүрслэгдсэний дараа ажиллана)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: сонгох боломжтой алдааны текст авах функц `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` цэвэрлэх функцийг буцааж, дуусаагүй ачааллыг цуцалж, холбогдсон дэд үзэлтийг устгана
+@README.md/mr/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # असिंक्रोनस मॉड्यूल माउंटिंग आणि पुनःप्रयत्न लोडर
+SyiVeJlwvnX2n3UE26zQOQ शुद्ध JS असिंक्रोनस सँडबॉक्स माउंटिंग टूल, माउंटिंगदरम्यान स्वयंचलितपणे शुद्ध CSS [Load](../Load/) लोडिंग अॅनिमेशन दर्शवते, तसेच डायनॅमिक `import()` च्या रेस कंडिशन कॅन्सलेशन, एरर कॅप्चरिंग आणि क्लिक-टू-रिट्राय बटण रेंडरिंग हाताळते; अनमाउंट होताना सबमॉड्यूलचा लाइफसायकल स्वयंचलितपणे रिलीज करते.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'लोडिंग अपयशी झाले, पुन्हा प्रयत्न करण्यासाठी क्लिक करा'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पॅरामीटर आणि परत मूल्य
+aJnYuNo1zLPrYZHx_BwnMQ `host`：माउंटिंग कंटेनर नोड
+AZjUlzipt9Io7IHq6e7wUg `loader`：Promise परत करणारे मॉड्यूल लोडिंग फंक्शन `() => import(...)`; डिफॉल्ट एक्सपोर्ट `(dom) => unmount` आवश्यक
+zuOl4M-vdc5A12cYYmHahQ `onReady`：ऐच्छिक पूर्णता कॉलबॅक (यशस्वी माउंटिंग किंवा पुनःप्रयत्न बटण रेंडर झाल्यानंतर ट्रिगर होते)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：ऐच्छिक त्रुटी-मजकूर वाचन फंक्शन `() => string`
+IlVOZASFvMQF8-H5lSlxCw अनमाउंट करणारे `unmount()` क्लीनअप फंक्शन परत करते; अपूर्ण लोडिंग रद्द करते आणि आधीच माउंट केलेले उप-व्ह्यू अनमाउंट करते
+@README.md/ms/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Pemuatan Modul Asinkron dan Pemuat Cubaan Semula
+SyiVeJlwvnX2n3UE26zQOQ Alat pemasangan sandbox asinkron JS tulen, yang secara automatik memaparkan animasi pemuatan [Load](../Load/) berasaskan CSS tulen semasa pemasangan, serta mengendalikan pembatalan perlumbaan, penangkapan ralat, dan paparan butang cuba semula untuk `import()` dinamik; semasa nyahpasang, ia secara automatik mengitar semula kitaran hayat submodul.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Pemuatan gagal, klik untuk cuba semula'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Pulangan
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nod bekas pemuatan
+AZjUlzipt9Io7IHq6e7wUg `loader`: fungsi pemuatan modul yang mengembalikan Promise `() => import(...)`, perlu mengeksport secara lalai `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: panggilan balik pilihan yang dicetuskan selepas pemuatan berjaya atau butang cuba semula dipaparkan
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: fungsi pilihan untuk mendapatkan teks ralat `() => string`
+IlVOZASFvMQF8-H5lSlxCw Mengembalikan fungsi pembersihan `unmount()` untuk membatalkan pemuatan yang belum selesai dan menyahpasang paparan sub yang telah dipasang
+@README.md/my/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # အဆင့်မတူသော မော်ဂျူး တပ်ဆင်ရေးနှင့် ပြန်ကြိုးစားဖွင့်လှစ်သည့် လိုဒါ
+SyiVeJlwvnX2n3UE26zQOQ သန့်စင်သော JS အဆင့်မတူသည့် sandbox မောင့်တင်ကိရိယာတစ်ခုဖြစ်ပြီး၊ မောင့်တင်နေစဉ်အတွင်း သန့်စင်သော CSS [Load](../Load/) လုပ်ဆောင်နေဆဲအန်နီမေးရှင်းကို အလိုအလျောက်ပြသပေးကာ၊ ဒိုင်းနမစ် `import()` များ၏ ပြိုင်ဆိုင်မှုကြောင့် ဖျက်သိမ်းခြင်း၊ အမှားဖမ်းဆီးခြင်းနှင့် နှိပ်ခြင်းဖြင့် ပြန်လည်ကြိုးစားမည့် ခလုတ်ကို ရုပ်သွင်းခြင်းတို့ကို ကိုင်တွယ်ပေးသည်။ ထုတ်လိုက်သည့်အခါလည်း လက်အောက်ခံမော်ဂျူးများ၏ ဘဝသက်တမ်းကို အလိုအလျောက် ပြန်လည်ရယူသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ဖွင့်လှစ်ရန် မအောင်မြင်ပါ၊ ပြန်ကြိုးစားရန် နှိပ်ပါ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ပါရာမီတာများနှင့် ပြန်လည်တန်ဖိုးများ
+aJnYuNo1zLPrYZHx_BwnMQ `host`：တပ်ဆင်မည့် ကွန်တိန်နာ နိုဒ်
+AZjUlzipt9Io7IHq6e7wUg `loader`：Promise ပြန်ပေးသည့် မော်ဂျူးဖွင့်လှစ်ရေး ဖန်ရှင် `() => import(...)` ဖြစ်ပြီး၊ default export အဖြစ် `(dom) => unmount` ကို ပါဝင်ရမည်
+zuOl4M-vdc5A12cYYmHahQ `onReady`：ရွေးချယ်နိုင်သော ပြီးစီးမှု callback (အောင်မြင်စွာ တပ်ဆင်ပြီးနောက် သို့မဟုတ် ပြန်ကြိုးစားခလုတ်ကို ပုံဖော်ပြီးနောက် လှုံ့ဆော်မည်)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：ရွေးချယ်နိုင်သော အရှုံးကြုံရန် စာသားဖတ်ရှုရေး ဖန်ရှင် `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` သန့်ရှင်းရေး ဖန်ရှင်ကို ပြန်ပေးသည်။ မပြီးစီးသေးသော ဖွင့်လှစ်မှုများကို ရုပ်သိမ်းပြီး တပ်ဆင်ပြီးသား လက်အောက်မြင်ကွင်းများကို ဖယ်ရှားပေးသည်။
+@README.md/ne/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # असिङक्रोनस मोड्युल माउन्ट र रिट्राइ लोडर
+SyiVeJlwvnX2n3UE26zQOQ शुद्ध JS असिङ्क्रोनस स्यान्डबक्स माउन्टिङ टुल, माउन्टिङका क्रममा स्वचालित रूपमा शुद्ध CSS [Load](../Load/) लोडिङ एनिमेसन देखाउँछ, साथै डाइनामिक `import()` का रेस कन्डिसन क्यान्सलेसन, त्रुटि समाहार र क्लिक गरेर पुनः प्रयास गर्ने बटन रेन्डरिङ सम्हाल्छ, अनि अनमाउन्टिङका बेला सब-मोड्युलको लाइफसाइकल स्वचालित रूपमा रिकभर गर्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'लोड असफल, पुनः प्रयास गर्न क्लिक गर्नुहोस्'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # प्यारामिटर र रिटर्न मान
+aJnYuNo1zLPrYZHx_BwnMQ `host`: माउन्ट कन्टेनर नोड
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise फर्काउने मोड्युल लोड फलन `() => import(...)`, डिफाल्ट एक्सपोर्ट `(dom) => unmount` हुनुपर्छ
+zuOl4M-vdc5A12cYYmHahQ `onReady`: वैकल्पिक पूरा हुने कलब्याक (सफल माउन्ट वा रिट्राइ बटन रेन्डर भएपछि ट्रिगर हुन्छ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: वैकल्पिक विफलता सन्देश पढ्ने फलन `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` सफा फलन फर्काउँछ, जसले अपूर्ण लोडिङ रद्द गर्छ र माउन्ट भएका उप-दृश्यहरू अनमाउन्ट गर्छ
+@README.md/nl/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchrone module-mounting en herlaadloader
+SyiVeJlwvnX2n3UE26zQOQ Een asynchrone sandbox-mountingtool in pure JS die tijdens het mounten automatisch een pure CSS [Load](../Load/)-laadanimatie weergeeft, en die race conditions bij dynamische `import()`-aanroepen afhandelt, fouten opvangt en een herstartknop rendert. Bij het onmounten worden de levenscycli van de submodules automatisch opgeruimd.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Laden mislukt, klik om opnieuw te proberen'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en retourwaarde
+aJnYuNo1zLPrYZHx_BwnMQ `host`：het container-node-element voor mounting
+AZjUlzipt9Io7IHq6e7wUg `loader`：een module-laadfunctie die een Promise retourneert `() => import(...)`, met een standaardexport van `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：optionele callback die wordt getriggerd na succesvolle mounting of het renderen van de "opnieuw proberen"-knop
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：optionele functie voor het ophalen van de foutmelding `() => string`
+IlVOZASFvMQF8-H5lSlxCw retourneert de `unmount()`-functie die onvoltooide laadacties annuleert en reeds gemounte subviews ontkoppelt
+@README.md/nn/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynkron modulmontering og lastar med nytt forsøk
+SyiVeJlwvnX2n3UE26zQOQ Eit asynkront sandkasseverktøy for montering med rein JS. Under monteringa viser det automatisk ei rein CSS-[Load](../Load/)-lasterute, handterer konkurranseavbrot og feilfangst for dynamisk `import()`, og teiknar ein knapp for å prøve på nytt ved klikk. Ved avmontering blir livssyklusen til undermodulane automatisk rydda opp.
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Lastinga mislukkast, klikk for å prøve på nytt'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter og returverdiar
+aJnYuNo1zLPrYZHx_BwnMQ `host`: node for monteringscontainer
+AZjUlzipt9Io7IHq6e7wUg `loader`: modullastingsfunksjon som returnerer eit Promise `() => import(...)`, må ha standardeksport `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valfri fullføringstilbakekalling (vert utløyst etter vellukka montering eller etter at «prøv igjen»-knappen er rendra)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valfri funksjon for å lese feiltekst `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnerer oppryddingsfunksjonen `unmount()`, som avbryt uferdig lasting og avmonterer monterte delvisningar
+@README.md/no/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynkron modulmontering og gjenoppsøkningslaster
+SyiVeJlwvnX2n3UE26zQOQ Et asynkront sanntidsmiljøverktøy skrevet ren JS som automatisk viser en ren CSS-[Load](../Load/)-ladeanimasjon under montering, håndterer konkurranseavbrudd, feilfangst og gjengivelse av en «Prøv igjen»-knapp for dynamisk `import()`, og automatisk rydder opp i undermodulenes livssyklus ved avmontering.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Lasting mislyktes, klikk for å prøve igjen'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametere og returverdier
+aJnYuNo1zLPrYZHx_BwnMQ `host`: Beholdernoden for montering
+AZjUlzipt9Io7IHq6e7wUg `loader`: Modulinnlastingsfunksjon som returnerer et Promise `() => import(...)`, med standardeksport `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: Valgfri ferdighetscallback som utløses etter vellykket montering eller gjengivelse av gjenoppsøkningsknappen
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: Valgfri funksjon for å hente feilmelding `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnerer en `unmount()`-ryddingsfunksjon som avbryter uferdig innlasting og avmonterer allerede monterte barnvisninger
+@README.md/or/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ଅସମକାଳୀନ ମଡ୍ୟୁଲ୍ ମାଉଣ୍ଟିଂ ଓ ପୁନଃପ୍ରୟାସ ଲୋଡର୍
+SyiVeJlwvnX2n3UE26zQOQ ଶୁଦ୍ଧ JS ଆସିଙ୍କ୍ରୋନସ୍ ସ୍ୟାଣ୍ଡବକ୍ସ ମାଉଣ୍ଟିଂ ଟୁଲ୍, ମାଉଣ୍ଟିଂ ସମୟରେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଶୁଦ୍ଧ CSS [Load](../Load/) ଲୋଡିଂ ଆନିମେସନ୍ ପ୍ରଦର୍ଶନ କରେ ଏବଂ ଡାଇନାମିକ୍ `import()` ର କମ୍ପିଟିସନ୍ କ୍ୟାନ୍ସଲ୍, ତ୍ରୁଟି ଧରାପଡ଼ିବା ଓ କ୍ଲିକ୍ କରି ପୁନଃପ୍ରୟାସ ବଟନ୍ ରେଣ୍ଡରିଂକୁ ସମ୍ଭାଳେ; ଅନମାଉଣ୍ଟ୍ ସମୟରେ ଉପ-ମଡ୍ୟୁଲ୍‌ର ଲାଇଫ୍‌ସାଇକେଲ୍‌କୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ପୁନରୁଦ୍ଧାର କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ଲୋଡ୍ ବିଫଳ, ପୁନଃପ୍ରୟାସ ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ପାରାମିଟର୍ ଓ ଫେରତ ମୂଲ୍ୟ
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ମାଉଣ୍ଟ କଣ୍ଟେନର୍ ନୋଡ୍
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise ଫେରାଇଥିବା ମଡ୍ୟୁଲ୍ ଲୋଡିଂ ଫଙ୍କସନ୍ `() => import(...)`, ଡିଫଲ୍ଟ ଏକ୍ସପୋର୍ଟ ଭାବେ `(dom) => unmount` ଆବଶ୍ୟକ
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ବୈକଳ୍ପିକ ସମ୍ପୂର୍ଣ୍ଣତା କଲବ୍ୟାକ୍ (ସଫଳ ମାଉଣ୍ଟିଂ କିମ୍ବା ପୁନଃପ୍ରୟାସ ବଟନ୍ ରେଣ୍ଡରିଂ ପରେ ଟ୍ରିଗର୍ ହୁଏ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ବୈକଳ୍ପିକ ବିଫଳତା ପାଠ୍ୟ ପଢ଼ିବା ଫଙ୍କସନ୍ `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` କ୍ଲିନଅପ୍ ଫଙ୍କସନ୍ ଫେରାଏ, ଅସମ୍ପୂର୍ଣ୍ଣ ଲୋଡିଂକୁ ବାତିଲ କରେ ଏବଂ ପୂର୍ବରୁ ମାଉଣ୍ଟ ହୋଇଥିବା ଉପ-ଦୃଶ୍ୟକୁ ଅନମାଉଣ୍ଟ କରେ
+@README.md/pa/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ਅਸਿੰਕਰੋਨਸ ਮੋਡੀਊਲ ਮਾਊਂਟਿੰਗ ਅਤੇ ਰੀਟ੍ਰਾਈ ਲੋਡਰ
+SyiVeJlwvnX2n3UE26zQOQ ਸ਼ੁੱਧ JS ਅਸਿੰਕਰਨਸ ਸੈਂਡਬਾਕਸ ਮਾਊਂਟਿੰਗ ਟੂਲ, ਮਾਊਂਟਿੰਗ ਦੌਰਾਨ ਸਵੈਚਾਲਿਤ ਤੌਰ ’ਤੇ ਸ਼ੁੱਧ CSS [Load](../Load/) ਲੋਡਿੰਗ ਐਨੀਮੇਸ਼ਨ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ ਗਤੀਸ਼ੀਲ `import()` ਦੀ ਰੇਸ ਕੰਡੀਸ਼ਨ ਰੱਦੀਕਰਨ, ਤਰੁੱਟੀ ਫੜਨ ਅਤੇ ਕਲਿੱਕ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਵਾਲੇ ਬਟਨ ਨੂੰ ਰੈਂਡਰ ਕਰਨ ਦਾ ਪ੍ਰਬੰਧ ਕਰਦਾ ਹੈ; ਅਨਮਾਊਂਟ ਹੋਣ ਵੇਲੇ ਉਪ-ਮੋਡੀਊਲ ਦੇ ਜੀਵਨ-ਚੱਕਰ ਨੂੰ ਸਵੈਚਾਲਿਤ ਤੌਰ ’ਤੇ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'ਲੋਡਿੰਗ ਨਾਕਾਮ ਰਹੀ, ਰੀਟ੍ਰਾਈ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਵਾਪਸੀ ਮੁੱਲ
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ਮਾਊਂਟ ਕੰਟੇਨਰ ਨੋਡ
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise ਵਾਪਸ ਕਰਨ ਵਾਲਾ ਮੋਡੀਊਲ ਲੋਡਿੰਗ ਫੰਕਸ਼ਨ `() => import(...)`; ਡਿਫਾਲਟ ਐਕਸਪੋਰਟ `(dom) => unmount` ਲਾਜ਼ਮੀ ਹੈ
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ਵਿਕਲਪਿਕ ਕੰਪਲੀਸ਼ਨ ਕਾਲਬੈਕ (ਸਫਲ ਮਾਊਂਟਿੰਗ ਜਾਂ ਰੀਟ੍ਰਾਈ ਬਟਨ ਰੈਂਡਰ ਹੋਣ ਤੋਂ ਬਾਅਦ ਟ੍ਰਿਗਰ ਹੁੰਦਾ ਹੈ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ਵਿਕਲਪਿਕ ਤਰੁੱਟੀ-ਟੈਕਸਟ ਪੜ੍ਹਨ ਵਾਲਾ ਫੰਕਸ਼ਨ `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` ਕਲੀਨਅੱਪ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ, ਜੋ ਅਧੂਰੀ ਲੋਡਿੰਗ ਰੱਦ ਕਰਦਾ ਹੈ ਅਤੇ ਪਹਿਲਾਂ ਮਾਊਂਟ ਹੋਏ ਉਪ-ਵਿਊਜ਼ ਨੂੰ ਅਨਮਾਊਂਟ ਕਰਦਾ ਹੈ
+@README.md/pl/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchroniczne montowanie modułów i ładowarka z ponawianiem prób
+SyiVeJlwvnX2n3UE26zQOQ Narzędzie do asynchronicznego montowania piaskownicy w czystym JS; podczas montowania automatycznie wyświetla animację ładowania [Load](../Load/) w czystym CSS, obsługuje anulowanie wyścigów przy dynamicznym `import()`, przechwytywanie błędów oraz renderuje przycisk ponownego próbowania. Po odmontowaniu automatycznie zwalnia zasoby związane z cyklem życia modułów podrzędnych.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Ładowanie nie powiodło się, kliknij, aby spróbować ponownie'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i wartość zwracana
+aJnYuNo1zLPrYZHx_BwnMQ `host`：węzeł kontenera do montowania
+AZjUlzipt9Io7IHq6e7wUg `loader`：funkcja ładowania modułu zwracająca `Promise` w postaci `() => import(...)`, która musi domyślnie eksportować `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：opcjonalna funkcja wywoływana po zakończeniu（po pomyślnym zamontowaniu lub wyrenderowaniu przycisku ponowienia prób）
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：opcjonalna funkcja pobierania tekstu błędu w postaci `() => string`
+IlVOZASFvMQF8-H5lSlxCw Zwraca funkcję czyszczącą `unmount()`, która anuluje nieukończone ładowanie i odinstalowuje już zamontowane podwidoki
+@README.md/pt/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Montagem assíncrona de módulos e carregador com nova tentativa
+SyiVeJlwvnX2n3UE26zQOQ Ferramenta de montagem assíncrona em sandbox com JS puro que, durante a montagem, exibe automaticamente a animação de carregamento [Load](../Load/) em CSS puro, além de lidar com a cancelamento de condições de corrida em `import()` dinâmicos, captura de erros e renderização de botões de nova tentativa ao clicar; na desmontagem, libera automaticamente o ciclo de vida dos submódulos.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Falha ao carregar, clique para tentar novamente'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parâmetros e valor de retorno
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nó do contêiner de montagem
+AZjUlzipt9Io7IHq6e7wUg `loader`: função de carregamento de módulo que retorna uma Promise `() => import(...)`, deve exportar por padrão `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback opcional de conclusão (acionado após montagem bem-sucedida ou renderização do botão de nova tentativa)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: função opcional de leitura do texto de falha `() => string`
+IlVOZASFvMQF8-H5lSlxCw Retorna a função de limpeza `unmount()`, que cancela carregamentos incompletos e desmonta subexibições já montadas
+@README.md/ro/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Încărcarea asincronă a modulelor și reîncercarea cu loader
+SyiVeJlwvnX2n3UE26zQOQ Unelte asincrone de montare în sandbox scrise pur în JS; în timpul montării, afișează automat animația de încărcare [Load](../Load/) realizată exclusiv în CSS și gestionează anularea condițiilor de concurs la `import()`-urile dinamice, capturarea erorilor și randarea butonului de reîncercare la clic; la dezinstalare, recuperează automat ciclul de viață al submodulului.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Încărcarea a eșuat, faceți clic pentru reîncercare'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri și valori returnate
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nodul container de montare
+AZjUlzipt9Io7IHq6e7wUg `loader`: funcția de încărcare a modulului care returnează un Promise `() => import(...)`, care trebuie să exporte implicit `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: callback opțional la finalizare (declanșat după montarea cu succes sau randarea butonului de reîncercare)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: funcție opțională pentru citirea textului de eroare `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnează funcția de curățare `unmount()`, care anulează încărcările nefinalizate și dezinstalează sub-vizualizările deja montate
+@README.md/ru/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхронная загрузка модулей и загрузчик с повторной попыткой
+SyiVeJlwvnX2n3UE26zQOQ Инструмент для асинхронной загрузки песочницы на чистом JS. Во время загрузки автоматически отображается анимация загрузки [Load](../Load/) на чистом CSS, а также обрабатываются гонки при отмене динамического `import()`, перехват ошибок и рендеринг кнопки повторной попытки при клике. При удалении автоматически завершается жизненный цикл дочерних модулей.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Не удалось загрузить, нажмите для повторной попытки'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры и возвращаемые значения
+aJnYuNo1zLPrYZHx_BwnMQ `host`: узел-контейнер для монтирования
+AZjUlzipt9Io7IHq6e7wUg `loader`: функция загрузки модуля, возвращающая Promise `() => import(...)`, по умолчанию должна экспортировать `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: необязательный колбэк завершения (срабатывает после успешного монтирования или отрисовки кнопки повторной попытки)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: необязательная функция получения текста ошибки `() => string`
+IlVOZASFvMQF8-H5lSlxCw Возвращает функцию очистки `unmount()`, отменяет незавершённую загрузку и размонтирует уже смонтированные дочерние представления
+@README.md/si/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # අසමකාලික මොඩියුල් මවුන්ට් කිරීම සහ නැවත උත්සාහ කිරීමේ ලෝඩරය
+SyiVeJlwvnX2n3UE26zQOQ සම්පූර්ණයෙන්ම JS භාවිතයෙන් නිර්මාණය කරන ලද අසමකාලීන සැන්ඩ්බොක්ස් මවුටින් උපකරණයකි; මවුටින් ක්‍රියාවලිය අතරතුර සම්පූර්ණයෙන්ම CSS භාවිතයෙන් නිර්මාණය කරන ලද [Load](../Load/) ප්‍රවේශන ඇනිමේෂන් ස්වයංක්‍රීයව පෙන්වන අතර, ගතික `import()` කැඳවීම්වල තරඟකාරී අවලංගු කිරීම්, දෝෂ අල්ලාගැනීම සහ ක්ලික් කිරීමෙන් නැවත උත්සාහ කිරීමේ බොත්තම් නිරූපණය කිරීමත් කළමනාකරණය කරයි. අන්ඉන්ස්ටෝල් කිරීමේදී උප මොඩියුලවල ජීවන චක්‍ර සම්පත් ස්වයංක්‍රීයව නැවත ලබාගනී.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'පෘති ගොඩයැවීම අසාර්ථකයි, නැවත උත්සාහ කිරීමට ක්ලික් කරන්න'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # පරාමිති සහ ආපසු ලබා දෙන අගය
+aJnYuNo1zLPrYZHx_BwnMQ `host`: මවුන්ට් කළ පාත්‍ර නෝඩය
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise එකක් ආපසු ලබා දෙන මොඩියුල් පෘති ගොඩයැවීමේ ශ්‍රිතයක් `() => import(...)`; ඩිෆෝල්ට් අපනයනයක් ලෙස `(dom) => unmount` අවශ්‍යයි
+zuOl4M-vdc5A12cYYmHahQ `onReady`: විකල්ප සම්පූර්ණතා කෝල්බැක් එකක් (සාර්ථකව මවුන්ට් කිරීමෙන් හෝ නැවත උත්සාහ බොත්තම නිරූපණය කිරීමෙන් පසු ක්‍රියාත්මක වේ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: විකල්ප අසාර්ථකතා පණිවිඩ කියවීමේ ශ්‍රිතයක් `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` පිරිසිදු කිරීමේ ශ්‍රිතයක් ආපසු ලබා දෙයි; අවසන් නොවූ පෘති ගොඩයැවීම් අවලංගු කර, දැනටමත් මවුන්ට් කර ඇති උප-දර්ශන අන්මවුන්ට් කරයි
+@README.md/sk/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynchrónne načítavanie modulov a načítavanie s opätovným pokusom
+SyiVeJlwvnX2n3UE26zQOQ Nástroj na asynchrónne montovanie pieskoviska v čistej JS, ktorý počas montovania automaticky zobrazuje načítavaciu animáciu [Load](../Load/) v čistej CSS, rieši pretekanie a zrušenie dynamického `import()`, zachytáva chyby a vykresľuje tlačidlo opätovného pokusu po kliknutí; pri odmontovaní automaticky uvoľňuje životný cyklus podmodulov.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Načítanie zlyhalo, kliknite na opätovný pokus'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+aJnYuNo1zLPrYZHx_BwnMQ `host`: uzol kontajnera, do ktorého sa načíta modul
+AZjUlzipt9Io7IHq6e7wUg `loader`: funkcia načítavania modulu vrátiaca Promise `() => import(...)`, ktorá musí predvolene exportovať `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: voliteľný spätný volač po dokončení (spustí sa po úspešnom načítaní alebo vykreslení tlačidla na opätovný pokus)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: voliteľná funkcia na získanie textu chyby `() => string`
+IlVOZASFvMQF8-H5lSlxCw Vráti čistiacu funkciu `unmount()`, ktorá zruší rozpracované načítavanie a odinštaluje už načítané podzobrazenia
+@README.md/sl/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinhrona montaža modulov in nalagalnik za ponovni poskus
+SyiVeJlwvnX2n3UE26zQOQ Čisto asinhrono orodje JS za priklop peskovnikov; med priklopom samodejno prikaže animacijo nalaganja [Load](../Load/), izdelano zgolj s CSS-jem, ter obravnava preklic tekmovalnih operacij pri dinamičnem `import()`, zajema napake in prikaže gumb za ponovni poskus ob kliku; ob odstranitvi pa samodejno očisti življenjski cikel podmodulov.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Nalaganje ni uspelo, kliknite za ponovni poskus'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri in vračane vrednosti
+aJnYuNo1zLPrYZHx_BwnMQ `host`: vozlišče vsebnika za montažo
+AZjUlzipt9Io7IHq6e7wUg `loader`: funkcija za nalaganje modulov, ki vrne Promise `() => import(...)`, ter mora imeti privzeti izvoz `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: neobvezna povratna klica ob zaključku (se sproži po uspešni montaži ali izrisu gumba za ponovni poskus)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: neobvezna funkcija za branje besedila ob neuspehu `() => string`
+IlVOZASFvMQF8-H5lSlxCw Vrne čistilno funkcijo `unmount()`, ki prekliče nedokončano nalaganje in odstrani že montirane podpoglede
+@README.md/sq/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Montimi asinkron i moduleve dhe ngarkuesi me ripërpjekje
+SyiVeJlwvnX2n3UE26zQOQ Mjet asinkron i sandbox-it me JS të pastër për ngarkimin, i cili gjatë procesit shfaq automatikisht animacionin e ngarkimit [Load](../Load/) me CSS të pastër, trajton anulimin e përplasjeve, kapjen e gabimeve dhe renderimin e butonit të ripërpjekjes për `import()` dinamike, ndërsa çinstalimi i rikthen automatikisht ciklet e jetës të nënmodulëve.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Ngarkimi dështoi, klikoni për ripërpjekje'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrat dhe vlerat e kthyera
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nyja e enës së montimit
+AZjUlzipt9Io7IHq6e7wUg `loader`: funksioni i ngarkimit të modulit që kthen një Promise `() => import(...)`, i cili duhet të eksportojë si default `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: kthim opsional i përfundimit (aktivizohet pas montimit të suksesshëm ose paraqitjes së butonit të ripërpjekjes)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: funksion opsional për marrjen e tekstit të dështimit `() => string`
+IlVOZASFvMQF8-H5lSlxCw kthen funksionin e pastrimit `unmount()`, i cili anullon ngarkimet e papërfunduara dhe çmonton pamjet nënë të montuara
+@README.md/sr/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхрона монтирања модула и учитавач са поновним покушајем
+SyiVeJlwvnX2n3UE26zQOQ Алатка за асинхрону монтирање у песковнику помоћу чистог JS-а; током монтирања аутоматски приказује анимацију учитавања [Load](../Load/) написану искључиво у CSS-у, а такође решава ретке услове при отказивању динамичког `import()`, хвата грешке и рендура дугме за поновни покушај кликом, док приликом одмонтирања аутоматски обавља чишћење животног циклуса подмодула.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Учитавање није успело, кликните за поновни покушај'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратна вредност
+aJnYuNo1zLPrYZHx_BwnMQ `host`: чвор контејнера за монтирање
+AZjUlzipt9Io7IHq6e7wUg `loader`: функција за учитавање модула која враћа Promise `() => import(...)`, а која мора подразумевано да извози `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: опционални колбек по завршетку (покреће се након успешног монтирања или рендеровања дугмета за поновни покушај)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: опционална функција за добијање поруке грешке `() => string`
+IlVOZASFvMQF8-H5lSlxCw враћа функцију чишћења `unmount()`, која отказује незаверена учитавања и уклања већ монтиране подпригледе
+@README.md/sv/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asynkron modulmontering och återförsöksomponent
+SyiVeJlwvnX2n3UE26zQOQ Ett asynkront sandlådemonteringsverktyg i ren JS som under monteringen automatiskt visar en ren CSS-[Load](../Load/)-laddningsanimation samt hanterar avbrytning vid race conditions, felfångning och renderar en knapp för att försöka igen vid klick för dynamiska `import()`-anrop, och som vid avmontering automatiskt återställer undermodulernas livscykel.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Laddning misslyckades, klicka för att försöka igen'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärden
+aJnYuNo1zLPrYZHx_BwnMQ `host`: monteringsbehållarens nod
+AZjUlzipt9Io7IHq6e7wUg `loader`: modulbelastningsfunktion som returnerar ett Promise `() => import(...)`, måste ha standardexport `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: valfri slutförandecallback (anropas efter lyckad montering eller rendering av återförsök-knappen)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: valfri funktion för att läsa felmeddelande `() => string`
+IlVOZASFvMQF8-H5lSlxCw Returnerar en `unmount()`-rengöringsfunktion som avbryter pågående laddningar och avmonterar redan monterade undervyer
+@README.md/sw/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Ufungaji wa Moduli za Asinkroni na Kifaa cha Kupakia Upya
+SyiVeJlwvnX2n3UE26zQOQ Zana ya JS tupu ya kuweka sandbox kwa njia ya asynchronous; wakati wa kuweka, inaonyesha kiotomatiki mchoro wa kupakia wa CSS tupu [Load](../Load/), na hudhibiti kughairi kwa mashindano ya `import()` ya kiotomatiki, kuzuia makosa, na kuonyesha kitufe cha kujaribu tena kwa kubofya; wakati wa kuondoa, inafunga kiotomatiki maisha ya moduli ndogo.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Upakaji umeshindwa, bonyeza kupakia upya'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Vigezo na Thamani Zinazorudishwa
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nodi ya chombo cha kufungia
+AZjUlzipt9Io7IHq6e7wUg `loader`: utendakazi wa kupakia moduli unaorudisha Promise `() => import(...)`; unahitaji kutoa export ya chaguo-msingi `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: utendakazi wa kurejea wa hiari (hufanyika baada ya kufungwa kwa mafanikio au baada ya kuonyeshwa kwa kitufe cha kupakia upya)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: utendakazi wa hiari wa kusoma maandishi ya hitilafu `() => string`
+IlVOZASFvMQF8-H5lSlxCw Hurudisha utendakazi wa `unmount()` wa kusafisha; hughairisha upakaji usiokamilika na hufuta maono ya ndani yaliyofungwa
+@README.md/ta/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # அசிங்க்ரனஸ் மெட்ரிக்ஸ் மவுண்ட் மற்றும் மீண்டும் முயற்சி லோடர்
+SyiVeJlwvnX2n3UE26zQOQ தூய JS அசிங்க்ரனஸ் சாண்ட்பாக்ஸ் மவுண்டிங் கருவி; மவுண்டிங் நேரத்தில் தானாகவே தூய CSS [Load](../Load/) பதிவேற்ற அனிமேஷனைக் காட்டி, இயங்கு `import()`-இன் போட்டி நிலை ரத்து, பிழைப் பிடித்தல் மற்றும் கிளிக் செய்து மீண்டும் முயற்சி செய்யும் பொத்தான் வரைதல் ஆகியவற்றைக் கையாள்கிறது; அன்மவுண்ட் செய்யும்போது துணை மாட்யூல்களின் வாழ்க்கைச் சுழற்சியைத் தானாகவே மீட்கிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'பதிவேற்றம் தோல்வி, மீண்டும் முயற்சி செய்யவும்'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # அளவுருக்கள் மற்றும் திருப்பித் தரப்படும் மதிப்புகள்
+aJnYuNo1zLPrYZHx_BwnMQ `host`: மவுண்ட் கொள்கலன் நோடு
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise-ஐத் திருப்பித் தரும் மெட்ரிக்ஸ் பதிவேற்றச் செயல்பாடு `() => import(...)`, டிஃபால்ட் ஏற்றுமதி `(dom) => unmount` தேவை
+zuOl4M-vdc5A12cYYmHahQ `onReady`: தேர்வுத் தீர்மானக் காலிபேக் (வெற்றிகரமாக மவுண்ட் செய்து அல்லது மீண்டும் முயற்சி பொத்தானை வரைந்த பிறகு தூண்டப்படும்)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: தேர்வுத் தோல்வி உரை படிப்புச் செயல்பாடு `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` சுத்திகரிப்புச் செயல்பாட்டைத் திருப்பித் தருகிறது; முடிக்கப்படாத பதிவேற்றத்தை ரத்து செய்து, ஏற்கனவே மவுண்ட் செய்யப்பட்ட துணைக் காட்சிகளை அன்மவுண்ட் செய்கிறது
+@README.md/te/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # అసింక్రనస్ మాడ్యూల్ మౌంటింగ్ మరియు రీట్రై లోడర్
+SyiVeJlwvnX2n3UE26zQOQ స్వచ్ఛమైన JS అసింక్రనస్ స్యాండ్‌బాక్స్ మౌంటింగ్ టూల్; మౌంటింగ్ సమయంలో స్వచ్ఛమైన CSS [Load](../Load/) లోడింగ్ యానిమేషన్‌ను స్వయంచాలకంగా ప్రదర్శిస్తుంది, అలాగే డైనమిక్ `import()` యొక్క రేస్ కండీషన్ రద్దు, దోష పట్టుబడి మరియు క్లిక్ చేసి మళ్లీ ప్రయత్నించే బటన్ రెండరింగ్‌ను నిర్వహిస్తుంది; అన్‌మౌంట్ చేసేటప్పుడు ఉప మాడ్యూల్ జీవితచక్రాన్ని స్వయంచాలకంగా పునరుద్ధరిస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'లోడ్ విఫలమైంది, రీట్రై కోసం క్లిక్ చేయండి'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # పారామీటర్లు మరియు రిటర్న్ విలువలు
+aJnYuNo1zLPrYZHx_BwnMQ `host`: మౌంట్ కంటైనర్ నోడ్
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise ని తిరిగిచ్చే మాడ్యూల్ లోడింగ్ ఫంక్షన్ `() => import(...)`; డిఫాల్ట్ ఎక్స్‌పోర్ట్‌లో `(dom) => unmount` ఉండాలి
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ఐచ్ఛిక పూర్తయిన కాల్‌బ్యాక్ (సఫలంగా మౌంట్ అయిన తర్వాత లేదా రీట్రై బటన్ రెండర్ అయిన తర్వాత ట్రిగ్గర్ అవుతుంది)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ఐచ్ఛిక విఫలతా సందేశం పాఠన ఫంక్షన్ `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` క్లీనప్ ఫంక్షన్‌ను తిరిగిస్తుంది; పూర్తికాలేని లోడింగ్లను రద్దు చేసి, ఇప్పటికే మౌంట్ చేయబడిన ఉప-వ్యూస్‌ను అన్‌మౌంట్ చేస్తుంది
+@README.md/tg/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Боргузории асинхронии модулҳо ва боргузори дубора
+SyiVeJlwvnX2n3UE26zQOQ Асбоби асинхронии соф-JS барои мунтақили санҷишгоҳ: ҳангоми мунтақилкуӣ ба таври худкор аниматсияи боркунии соф-CSS-и [Load](../Load/)-ро нишон медиҳад, мушкилоти рақобатии `import()`-и динамикӣ, гирифтани хатоҳо ва тавлиди тугмаи такроркунии пахшро идора мекунад ва ҳангоми ғайрифаъол кардан давраи зиндагии модули зериро ба таври худкор бармегардонад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Боргузорӣ ноком шуд, барои такрор пахш кунед'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардондашуда
+aJnYuNo1zLPrYZHx_BwnMQ `host`: гиреҳи контейнери боргузорӣ
+AZjUlzipt9Io7IHq6e7wUg `loader`: функсияи боргузории модул, ки Promise бармегардонад `() => import(...)`, бояд ба таври пешфарз `(dom) => unmount`-ро содир кунад
+zuOl4M-vdc5A12cYYmHahQ `onReady`: колбэки ихтиёрии анҷомёбӣ (пас аз боргузории муваффақ ё тавлиди тугмаи такрор иҷро мешавад)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: функсияи ихтиёрии гирифтани матни хато `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()`-и тозакунандаро бармегардонад: боргузории ноанҷомшударо бекор карда, дидгоҳҳои боргузорӣшудаи зериро хориҷ мекунад
+@README.md/th/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ตัวติดตั้งโมดูลแบบอะซิงโครนัสและตัวโหลดแบบลองใหม่
+SyiVeJlwvnX2n3UE26zQOQ เครื่องมือสำหรับโหลดแซนด์บ็อกซ์แบบอะซิงโครนัสด้วย JS ล้วน ในระหว่างการโหลดจะแสดงแอนิเมชันการโหลด [Load](../Load/) ที่สร้างด้วย CSS ล้วนโดยอัตโนมัติ พร้อมจัดการกับการยกเลิกการแข่งขันของ `import()` แบบไดนามิก การดักจับข้อผิดพลาด และการเรนเดอร์ปุ่มลองใหม่เมื่อคลิก และเมื่อถอนการติดตั้งจะทำการคืนทรัพยากรตามวงจรชีวิตของโมดูลย่อยโดยอัตโนมัติ
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'โหลดไม่สำเร็จ คลิกเพื่อลองใหม่'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่ส่งกลับ
+aJnYuNo1zLPrYZHx_BwnMQ `host`: โหนดคอนเทนเนอร์สำหรับติดตั้ง
+AZjUlzipt9Io7IHq6e7wUg `loader`: ฟังก์ชันโหลดโมดูลที่ส่งคืน Promise `() => import(...)` ต้องส่งออกค่าเริ่มต้นเป็น `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ฟังก์ชันอ้างอิงเมื่อเสร็จสิ้น (ไม่บังคับ) จะทำงานเมื่อติดตั้งสำเร็จหรือเรนเดอร์ปุ่มลองใหม่แล้ว
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ฟังก์ชันดึงข้อความแสดงข้อผิดพลาด (ไม่บังคับ) `() => string`
+IlVOZASFvMQF8-H5lSlxCw ส่งคืนฟังก์ชันทำความสะอาด `unmount()` ซึ่งยกเลิกการโหลดที่ยังไม่เสร็จและถอนการติดตั้งมุมมองย่อยที่ติดตั้งแล้ว
+@README.md/tl/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Mga Module na Asynchronous Mounting at Retry Loader
+SyiVeJlwvnX2n3UE26zQOQ Isang pure JS na asynchronous sandbox mounting tool na awtomatikong nagpapakita ng pure CSS na [Load](../Load/) loading animation habang nagma-mount, at humahawak sa race condition cancellation, error capture, at pag-render ng retry button para sa dynamic na `import()`, habang awtomatikong nagre-recycle ng lifecycle ng mga sub-module kapag nag-u-unmount.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Nabigo ang pag-load, i-click para subukang muli'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Mga Parameter at Return Value
+aJnYuNo1zLPrYZHx_BwnMQ `host`: Ang container node para sa mounting
+AZjUlzipt9Io7IHq6e7wUg `loader`: Isang module loading function na nagre-return ng Promise `() => import(...)`, na kailangang mag-default export ng `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: Opsyonal na completion callback (na-trigger pagkatapos ng matagumpay na mounting o pag-render ng retry button)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: Opsyonal na function para makuha ang error text `() => string`
+IlVOZASFvMQF8-H5lSlxCw Nagre-return ng `unmount()` cleanup function, na kinakansela ang hindi pa tapos na pag-load at nag-u-unmount sa mga na-mount nang child view
+@README.md/tr/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asenkron Modül Bağlama ve Yeniden Yükleme Yükleyicisi
+SyiVeJlwvnX2n3UE26zQOQ Saf JS ile asenkron sandbox yükleme aracı; yükleme sırasında otomatik olarak saf CSS ile oluşturulmuş [Load](../Load/) yükleme animasyonunu gösterir, dinamik `import()` işlemlerindeki yarış durumlarını iptal eder, hataları yakalar, tıklanabilir yeniden deneme düğmesini oluşturur ve kaldırma sırasında alt modüllerin yaşam döngüsünü otomatik olarak temizler.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Yükleme başarısız, yeniden denemek için tıklayın'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametreler ve Dönüş Değeri
+aJnYuNo1zLPrYZHx_BwnMQ `host`: Bağlama kapsayıcı düğümü
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise döndüren modül yükleme fonksiyonu `() => import(...)`; varsayılan olarak `(dom) => unmount` dışa aktarmalıdır
+zuOl4M-vdc5A12cYYmHahQ `onReady`: İsteğe bağlı tamamlama geri çağrısı (başarılı bağlama veya yeniden deneme düğmesi render edilmesinden sonra tetiklenir)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: İsteğe bağlı hata metni okuma fonksiyonu `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` temizlik fonksiyonunu döndürür; tamamlanmamış yüklemeleri iptal eder ve bağlanmış alt görünümleri kaldırır
+@README.md/tt/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхрон модуль урнаштыру һәм кабат йөкләүче
+SyiVeJlwvnX2n3UE26zQOQ Саф JS асинхрон песочницасын урнаштыру коралы; урнаштыру вакытында автоматик рәвештә саф CSS белән ясалган [Load](../Load/) йөкләнү анимациясен күрсәтә, шулай ук динамик `import()` өчен ярышуны юкка чыгаруны, хаталарны тотып алуны һәм басып кабат тырышу төймәсен күрсәтүне хәл итә, ә алып ташлаганда ас модульләрнең гомер циклын автоматик рәвештә җыя.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Йөкләү уңышсыз, кабат йөкләү өчен басыгыз'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлар һәм кайтарылган кыйммәт
+aJnYuNo1zLPrYZHx_BwnMQ `host`: урнаштыру контейнеры булган элемент
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise кайтаручы модуль йөкләү функциясе `() => import(...)`, ул `(dom) => unmount` дип дефолт рәвештә экспортланырга тиеш
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ихтимал тәмамлану колбэчы (модуль уңышлы урнаштырылганнан яки кабат йөкләү төймәсе күрсәтелгәннән соң эшкәртелә)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ихтимал хата текстын уку функциясе `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` чистарту функциясен кайтара: тәмамланмаган йөкләүне юкка чыгара һәм инде урнаштырылган эчке күренешләрне бетерә
+@README.md/ug/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ئاسىنخرون مودۇل ئورۇنلاشتۇرۇش ۋە قايتا يۈكلەش يۈكلەيدىغۇچىسى
+SyiVeJlwvnX2n3UE26zQOQ ساپ JS ئارقىلىق ئاسىنخرون ساندۇقنى ئورۇنلاشتۇرۇش قورالى؛ ئورۇنلاشتۇرۇش مەزگىلىدە ساپ CSS ئارقىلىق [Load](../Load/) يۈكلەش ئانىماتسىيەسىنى ئاپتوماتىك كۆرسىتىدۇ، شۇنداقلا دينامىكىلىق `import()` نىڭ رېيس-كوندىتسىيەسىنى ھەرىكەتسىزلەشتۈرۈش، خاتالىقنى تۇتۇش ۋە چېكىش ئارقىلىق قايتا سىناش كۇنۇپكىسىنى ياساشنى باشقۇرىدۇ؛ ئېلىۋېتىلگەندە بولسا، تارماق مودۇللارنىڭ ھاياتلىق دەۋرىنى ئاپتوماتىك تازىلايدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'يۈكلەش مەغلۇپ بولدى، قايتا يۈكلەشكە بېسىڭ'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېتىرلار ۋە قايتۇرۇلغان قىممەت
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ئورۇنلاشتۇرۇش قاپلىغۇچى تۈگۈنى
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise قايتۇرىدىغان مودۇل يۈكلەش فۇنكسىيەسى `() => import(...)`، بىۋاسىتە ئېكسپورت قىلىنغان `(dom) => unmount` بولۇشى كېرەك
+zuOl4M-vdc5A12cYYmHahQ `onReady`: تاللاشلىق تاماملاش قايتۇرۇش فۇنكسىيەسى (مودۇل مۇۋەپپەقىيەتلىك ئورۇنلاشتۇرۇلغاندا ياكى قايتا يۈكلەش كۇنۇپكىسى كۆرسىتىلگەندىن كېيىن قوزغىتىلىدۇ)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: تاللاشلىق مەغلۇبىيەت تېكىستى ئوقۇش فۇنكسىيەسى `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` تازىلاش فۇنكسىيەسىنى قايتۇرىدۇ؛ تاماملانمىغان يۈكلەشنى توختىتىپ، ئاللىقاچان ئورۇنلاشتۇرۇلغان تارماق كۆرۈنۈشلەرنى ئۇلىنىشتىن ئۈزىدۇ
+@README.md/uk/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Асинхронне підключення модулів і завантажувач із повторною спробою
+SyiVeJlwvnX2n3UE26zQOQ Інструмент для асинхронного монтування пісочниці на чистому JS: під час монтування автоматично відображає анімацію завантаження [Load](../Load/) на чистому CSS, обробляє скасування перегонів, перехоплення помилок і відображає кнопку повторного натискання для динамічних `import()`, а під час розмонтування автоматично завершує життєвий цикл дочірніх модулів.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Не вдалося завантажити. Натисніть, щоб повторити спробу'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри та значення, що повертаються
+aJnYuNo1zLPrYZHx_BwnMQ `host`: вузол-контейнер для підключення
+AZjUlzipt9Io7IHq6e7wUg `loader`: функція завантаження модуля, що повертає Promise `() => import(...)`, яка має за замовчуванням експортувати `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: необов'язковий колбек завершення (спрацьовує після успішного підключення або відображення кнопки повторного запуску)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: необов'язкова функція отримання тексту помилки `() => string`
+IlVOZASFvMQF8-H5lSlxCw Повертає функцію очищення `unmount()`, яка скасовує незавершене завантаження та вивантажує вже підключені дочірні представлення
+@README.md/ur/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # ایسکرونس ماڈیول ماؤنٹنگ اور ریٹرائی لوڈر
+SyiVeJlwvnX2n3UE26zQOQ خالص JS میں غیر متزامن سانڈ باکس ماؤنٹنگ ٹول، ماؤنٹنگ کے دوران خودکار طور پر خالص CSS [Load](../Load/) لوڈنگ اینیمیشن دکھاتا ہے، اور ڈائنامک `import()` کے ریسی کنڈیشنز کو منسوخ کرنے، ایررز کو کیپچر کرنے اور کلائک ریٹرائ بٹن رینڈر کرنے کا انتظام کرتا ہے؛ اَن ماؤنٹ ہونے پر سب ماڈیولز کی لائف سائیکل کو خودکار طور پر ریلیز کرتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'لوڈنگ ناکام، دوبارہ کوشش کے لیے کلک کریں'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پیرامیٹرز اور ریٹرن ویلیو
+aJnYuNo1zLPrYZHx_BwnMQ `host`: ماؤنٹ کرنے کے لیے کنٹینر نوڈ
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise لوٹانے والا ماڈیول لوڈنگ فنکشن `() => import(...)`، جسے ڈیفالٹ طور پر `(dom) => unmount` ایکسپورٹ کرنا ضروری ہے
+zuOl4M-vdc5A12cYYmHahQ `onReady`: اختیاری کامیابی کال بیک (ماڈیول کامیابی سے ماؤنٹ ہونے یا ریٹرائی بٹن رینڈر ہونے کے بعد ٹرگر ہوتا ہے)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: اختیاری ناکامی پیغام پڑھنے والا فنکشن `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` کلیئرنس فنکشن واپس کرتا ہے، جو مکمل نہ ہونے والی لوڈنگ کو کینسل کرتا ہے اور پہلے سے ماؤنٹ ہوئے سب ویوز کو ان انسٹال کرتا ہے
+@README.md/uz/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Asinxron modul joylashtirish va qayta yuklash yuklagichi
+SyiVeJlwvnX2n3UE26zQOQ Sof JS asinxron sandbox ulash vositasi; ulash vaqtida avtomatik ravishda sof CSS asosidagi [Load](../Load/) yuklanish animatsiyasini ko‘rsatadi, dinamik `import()` ning poyga holatida bekor qilinishi, xatolarni qayd etish va bosish orqali qayta urinish tugmasini chiqarishni boshqaradi, uzilish paytida esa qo‘shimcha modullarning hayot siklini avtomatik ravishda tozalaydi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Yuklash muvaffaqiyatsiz, qayta urinish uchun bosing'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlar va qaytariladigan qiymatlar
+aJnYuNo1zLPrYZHx_BwnMQ `host`: joylashtiriladigan konteyner tuguni
+AZjUlzipt9Io7IHq6e7wUg `loader`: Promise qaytaradigan modul yuklash funksiyasi `() => import(...)`, u standart eksport sifatida `(dom) => unmount` funksiyasini taqdim etishi kerak
+zuOl4M-vdc5A12cYYmHahQ `onReady`: ixtiyoriy yakunlovchi callback (muvaffaqiyatli joylashtirilgandan yoki qayta yuklash tugmasi chiqarilgandan keyin ishga tushadi)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: ixtiyoriy xato matnini o'qish funksiyasi `() => string`
+IlVOZASFvMQF8-H5lSlxCw `unmount()` tozalash funksiyasini qaytaradi: tugallanmagan yuklashlarni bekor qiladi va joylashtirilgan quyi ko'rinishlarni uzadi
+@README.md/vi/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # Nạp mô-đun bất đồng bộ và bộ tải thử lại
+SyiVeJlwvnX2n3UE26zQOQ Công cụ gắn sandbox bất đồng bộ bằng JS thuần túy, trong quá trình gắn sẽ tự động hiển thị hiệu ứng tải [Load](../Load/) bằng CSS thuần túy, đồng thời xử lý việc hủy bỏ do tranh chấp, bắt lỗi và hiển thị nút thử lại khi dùng `import()` động; khi gỡ bỏ, công cụ sẽ tự động thu hồi vòng đời của các mô-đun con.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => 'Nạp thất bại, nhấp để thử lại'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Tham số và giá trị trả về
+aJnYuNo1zLPrYZHx_BwnMQ `host`: nút chứa để nạp
+AZjUlzipt9Io7IHq6e7wUg `loader`: hàm nạp mô-đun trả về Promise `() => import(...)`, cần xuất mặc định `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`: hàm gọi lại tùy chọn khi hoàn tất (kích hoạt sau khi nạp thành công hoặc hiển thị nút thử lại)
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`: hàm tùy chọn để lấy văn bản lỗi `() => string`
+IlVOZASFvMQF8-H5lSlxCw Trả về hàm dọn dẹp `unmount()`, hủy các lần nạp chưa hoàn tất và gỡ bỏ các chế độ xem con đã được nạp
+@README.md/zh-TW/zNLiJZNApRHSg3R_zt-aqw
+XSLSHSWYhYRMy4RbEONxEA # 異步模組掛載與重試載入器
+SyiVeJlwvnX2n3UE26zQOQ 純 JS 異步沙盒掛載工具，掛載期間自動展示純 CSS [Load](../Load/) 載入動畫，並處理動態 `import()` 的競態取消、錯誤擷取與點擊重新嘗試按鈕渲染，在卸載時自動回收子模組的生命週期。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XCYFtSst0f32yFVHvmqsqw import lazyMount from './ui/lazyMount/_.js'
+ruOB7K4kkb4NzgzGoqY9iA const unmount = lazyMount(
+BhUVX5C5XW13HyVRPR0xZw demo_box,
+37Av6svbPuHtio_LK4E0iQ () => import('./demo.js'),
+dSIVPGtAUX27dE2bXIxzHg () => '載入失敗，點擊重試'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 參數與傳回值
+aJnYuNo1zLPrYZHx_BwnMQ `host`：掛載容器節點
+AZjUlzipt9Io7IHq6e7wUg `loader`：傳回 Promise 的模組載入函數 `() => import(...)`，需預設匯出 `(dom) => unmount`
+zuOl4M-vdc5A12cYYmHahQ `onReady`：選填完成回調（成功掛載或渲染重試按鈕後觸發）
+jQNYBK9TVKQw2iWLo1WWvw `errTextGet`：選填失敗文案讀取函數 `() => string`
+IlVOZASFvMQF8-H5lSlxCw 傳回 `unmount()` 清理函數，取消未完成載入並卸載已掛載子檢視

@@ -1,0 +1,168 @@
+# webc
+
+Minimumista senkadro funkciuma Web-komponentaro kun konstru-ilarĉeno.
+
+Ĉiu komponanto metas sian fontkodon, stilojn, plurlingvajn voĉojn kaj antaŭvidean eniron en sendependa dosieraro; la konstru-fazo subtenas produktadon de natuvaj ESM-eldonaĵoj kun nulaj npm-dependecoj, rekte elŝevebla kaj modificebla aŭ per reta URL `import`.
+
+Baze de [oxc-parser](https://www.npmjs.com/package/oxc-parser) la kompila fazon reformulas `$i18n`-vokojn al lingvapakaj aliroj laŭ poziciaj indeksoj; dum lingva ŝalto la interfaca teksto refreŝiĝas surloke sen la neceso reŝarĝi la paĝon.
+
+Dum la disvolva fazo voĉoj ŝargas laŭ postulo por ĉiu komponanto kun subteno de varmaj ĝisdatigoj; sendependaj publikaj pakoj kaj komponanta demonstrado laŭ postulo neŝargas laŭ komponanto laŭpostule korrespondajn lingvapakojn; la ĉefa teksto de la tuta retejo kunfandiĝas laŭ lingvo en enhav-hash-dosierojn, kun opcio superrigi al objekta stoko aŭ skribi en lokan dosieraron.
+
+## Disvolva gvidilo
+
+- [Procezo de komponanta disvolvo](./dev.md): kvar-kamisa reuzarĥitekturo, ŝablonkreado, logika verkado kaj akcepta procezo
+- [Stila kaj seama desegna normo](./styl.md): `Lg`/`Bg`/`Btn` baza sistemo, klasnomaj senkonfliktoj kaj likvida glasa normo
+- [Demonstrada redakto kaj senpintila gvidilo](./demo.md): sen backenda antaŭvido, laŭpostula plurlingveco, varma ĝisdatigo kaj retuma akcepta listo
+- [Kompilada-faza plurlingveco kaj dokumenta normo](./i18n.md): voĉa formato, `$i18n`-makro, respondema refreŝo de dinamikaj datasursoj kaj traduko
+
+## Instalo
+
+Globala instalo de komandlinia ilaro (devas antaŭe instali [Bun](https://bun.sh/)):
+
+```sh
+bun i -g @webc.site/cli
+```
+
+Kiam disvolvi en la fonta kodo de ĉi tiu depozito, post la instalo de dependecoj rapide eksekubebla per skriptoj:
+
+```sh
+bun i
+bun dev
+bun test
+```
+
+## Uzo
+
+Kre komponanton, lanĉi la montra stacion antaŭvidon, du-paŝe konstrui sendependan komponantan pakaĵon kaj elŝeti ĝin al la konsumanta projekto:
+
+```sh
+# Kre novan komponantan ŝablonon
+webc new Alert
+
+# Lanĉi antaŭvidon de la tuta komponanta montra stacio (retumilo al http://127.0.0.1:3000)
+webc dev
+
+# Lanĉi izolitan senpintilon de unu komponanto (retumilo al http://127.0.0.1:3000)
+webc dev Copy
+
+# Konstruktu kaj loka antaŭvidu sendependan statan montra stacion (HTML + Insuloj + demonstrada neŝargata lingvapakaĵo)
+webc site --preview
+
+# Unua paŝo: konstrui legeblajn, nulaj npm-dependecajn elŝevajn komponantojn en dist/dl
+webc dl
+
+# Dua paŝo: el dist/dl konstrui duĉikan pakaĵon por reta URL-rifero kaj npm-publikigo en dist/pub
+webc pub
+
+# Elŝevi komponantojn kaj iliajn dependecojn sen npm el CDN aŭ loka dosieraro al src/ui (sen ŝanĝi package.json)
+webc add Copy Toast -o src/ui
+```
+
+Ankaŭ rekte en la retumilo aŭ frontkodaĵo, oni povas importi la produkton de la dua konstruŝtupo per reta URL (nur-stilaj komponantoj estas importataj nur kiel flankefekto):
+
+```js
+import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+import 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Load.js'
+```
+
+## Pakstrukturo
+
+- [@webc.site/cli](../../pkg/cli/): komandlinia ilo, kunigitaj ŝablono, senpintilo, traduko, du-paŝa konstruo, nulaj npm-eltenebleco kaj statika stacia pakprocezo
+- [@webc.site/compile](../../pkg/compile/): `$i18n` abstrakta sintaksa arbara kompililo, enportaj dependecaj skanilo kaj `.nt` lingvapakaj kompilaj validiloj
+- [@webc.site/i18n](../../pkg/i18n/): plurlingva stato-administro, globala trans-eca buso, inter-eca dissendado kaj ekzeca laŭpostula ŝargilo
+- [@webc.site/rsbuild](../../pkg/rsbuild/): [Rsbuild](https://rsbuild.dev/)-a kromaĵo kunigitaj Stylus-validilo, komuna boot-generilo kaj `$i18n` kompila transformo
+- [@webc.site/site](../../pkg/site/): stataj retejoj kaj demonstrada subpak-ilo bazitaj sur Pug kaj sen regulaĵoj Markdown (kun situmapo, RSS, RealFavicon kaj historia tempoŝtupo)
+
+## Komponenta katalogo
+
+- `ui/<modulnomo>/`: ĉiuj sendependaj citaj kaj elŝevaj unuarangaj moduloj unue neŭtraligitaj en [ui/](../../ui/):
+  - Puraj JS-iloj (malgranda kameloforma nomado, kiel [dom](../../ui/dom/), [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/) ktp.): defaŭlte enhavas nur `_.js` kaj `i18n/<lingvo>/README.md` (moduloj bezonantaj interagan provuzon, kiel `dom`, povas ankaŭ inkluzivi `demo/`), sen `_.styl`
+  - Bazstilaj komponantoj (klaso `style`, granda kameloforma nomado): enhavas nur `_.styl` kaj flankefektan enirpunkton `_.js` sen ajna JS-eksporto (importas sian propran stilon kaj la bazajn stilojn de la dependaĵoj), rekte referencata per `import 'https://.../Load.js'`
+  - Interagaj kaj aranĝaj komponantoj (klaso `ui`, granda kameloforma nomado): enhavas `_.js`, `_.styl`, `i18n/<lingvo>/README.md` kaj `demo/`, eksportas interfacojn por montado de puraj funkcioj
+  - `i18n/<lingvo>/_.nt`: unuetaĝa neŭtraligita ŝlosvalora voĉoj, subtenante [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) ŝablonan interpoladon
+  - `demo/`: sendependa antaŭvidea eniro kaj demonstrada ekzcesa `demo/i18n/<lingvo>/_.nt` voĉoj, aŭtomate izolitaj dum la konstruo de `dl`/`pub` komponantaj pakaĵoj kaj ĉefretaj lingvapakoj, ne enpakigitaj en la ĉefpaĝon
+- `site/`: komponanta monstra stacia aranĝa tavolo, vidu [site/](../../site/), bazita sur [site.nt](../../site/site.nt) kaj Pug-ŝablonoj por aranĝi la tutan retan skeleton kaj interagajn insulojn
+
+## Enkonstruitaj komponantoj
+
+### Bazaj stiloj
+
+- [Badge](../../ui/Badge/): likvida glasa insigna etikedo
+- [Bg](../../ui/Bg/): seama kaj sojka mallaŭta lumo kanvasa fono
+- [Btn](../../ui/Btn/): likvida glasa unuiga butona sistemo
+- [DocGrid](../../ui/DocGrid/) : du- kaj tri-kolona dokumenta grida aranĝstilo
+- [Lg](../../ui/Lg/): likvida glasa baza materialo kaj dizajna tokenoj
+- [Load](../../ui/Load/): pura CSS-cirkla ŝarĝa animacio kaj rezervloka ujo
+
+### Interagaj komponantoj
+
+- [Back](../../ui/Back/): ronda nebula glasa revena butono
+- [Box](../../ui/Box/): modala poplita fenestro (subtenas maskon, fermilan butonon kaj Esc-fermon)
+- [Captcha](../../ui/Captcha/): ne-zependa binara vizuala interaga kontrolkodo kaj poplita procezo
+- [Card](../../ui/Card/): seama matita glasa karto kaj listo
+- [CmdTab](../../ui/CmdTab/) : ujo por ŝanĝi paĝetilojn inter komandlinio kaj instala fonto
+- [Copy](../../ui/Copy/) : unuklaka kopila ikona butona komponanto (kun bulbopromesa indiko kaj aŭtomata restarigo)
+- [I18n](../../ui/I18n/) : plurlingva ŝanĝbutono kaj popap por elekto per virtuala rulado
+- [Input](../../ui/Input/) : fluktanta etikedo likviglasa eniga kampo (subtenas RTL kaj eraran staton)
+- [Menu](../../ui/Menu/) : matvitra flankbenda naviga menuo
+- [Nav](../../ui/Nav/) : travidebla flosanta fiksita supera naviga bendo
+- [NavMenu](../../ui/NavMenu/) : respondeca supra naviga bendo kaj ĉesiga menuo por poŝtelefonaj ekranoj
+- [Pop](../../ui/Pop/) : malpeza vitrostata flosanta bulbopromesa indika komponanto
+- [Scroll](../../ui/Scroll/) : malpeza ujo kun virtuala supermetita rulumilo
+- [Search](../../ui/Search/) : ĝenerala komandpanela serĉkomponanto (subtenas lingvan ŝanĝon sen refreŝigo)
+- [Select](../../ui/Select/) : likviglasa falmenua elektilo (subtenas dinamikan ĝisdatigon de opcioj)
+- [Side](../../ui/Side/) : maldekstran kaj dekstran glitante eliriĝanta matvitra ĉesiga panelo
+- [Tab](../../ui/Tab/) : paĝetila ŝanĝkomponanto (subtenas senŝvabajn konkavajn angulojn, ĝisdatigon de paĝetiloj kaj konservadon)
+- [Timeline](../../ui/Timeline/) : jargrupoita bloga tempolinia flankbendo kaj ĉesiga menuo por poŝtelefonaj ekranoj
+- [Toast](../../ui/Toast/) : stakita malpeza mesaĝa indikbendo (subtenas normalan kaj eraran statojn)
+- [Toc](../../ui/Toc/) : flosanta enhavtabelo, kiu kunrulas kun la ĉefa teksto kaj emfazas la aktalan sekcion
+
+### Enhava aranĝo
+
+- [Code](../../ui/Code/) : hela koda montrujo kaj unuklaka kopio
+- [H1](../../ui/H1/) : centrita metala gradita titola kapo
+- [Md](../../ui/Md/) : malpeza sekura Markdown-renderiga komponanto (kun hidrata kodbloka kopibutono)
+- [O](../../ui/O/) : blua ringa sekcia subtitolo
+
+### Pura JS-ilaro
+
+- [key](../../ui/key/) : klavara eniga stato determinado kaj alirebla aktivigo
+- [lazyMount](../../ui/lazyMount/) : intersekca rigarda malfrua montado de altkostaj demonstraĵoj aŭ moduloj
+- [link](../../ui/link/) : samdomana ligila interkaptado kaj ekstera ligila `_blank`-markado
+- [markdown](../../ui/markdown/) : senreĝulaŭma ŝtatemacia Markdown-parsilo kaj sekura filtrilo
+- [math](../../ui/math/) : laŭbezona ŝargata senreĝulaŭma TeX-al-MathML-kompililo
+- [outTap](../../ui/outTap/) : aŭskultado de klako ekster la elemento
+- [pjax](../../ui/pjax/) : sen-tuta-paĝa-refreŝiga glata ŝanĝilo de la ĉefa paĝa zono
+- [rx](../../ui/rx/) : minimalisma respondeca valorujo kaj derivitaj abonoj
+- [scrollHide](../../ui/scrollHide/) : kaŝi ĉe rulado malsupren, montri ĉe rulado supren
+- [scrollSpy](../../ui/scrollSpy/) : rula aŭskultado de pozicioj de dokumentaj titoloj
+- [store](../../ui/store/) : loka daŭra lego kaj skribo de ŝlosil-valoroj
+
+## Testado kaj verifo
+
+En la radika katalogo de la deponejo, plenumu `bun test` por ruli la tutan testaron, kiu kovras:
+
+- Kompila reskribo de `$i18n`, skanado de dependaĵoj, interlima izolado de terminoj en `demo/` kaj kontrolo de `.nt`
+- Sennaĝa komponanta rula tempo, senreĝulaŭmaj Markdown-/MathML-parsiloj kaj realtema plurlingva ŝanĝo
+- Duŝtapa distribuada konstruado (`dl` -> `pub` -> `add`), CLI-procezo kaj sendependa statika prezenta reteja konstruado
+
+## Tradukagordo
+
+Kiam oni plenumas `webc tran` aŭ transdonas `--tran` en la konstruokomando, oni tradukas `.nt`-terminojn kaj dokumentojn per [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
+
+Egzemplo de [i18n.nt](../../i18n.nt) en la radika katalogo de la deponejo:
+
+```nt
+-
+  dir: ./**/i18n
+  from: zh
+-
+  dir: site/doc
+  from: zh
+```
+
+- `dir` : ĝenerala signo por la katalogo, kiu devas esti skanita por tradukado
+- `from` : kodo de la fonta lingvo
+- `to` : listo de kodoj de la celaj lingvoj; se preterlasita, oni tradukas al ĉiuj celaj lingvoj enkonstruitaj en la ilon
+
+Por detala priskribo de la interfaĉoj de ĉiu subpaketo kaj la plena listo de komandliniaj parametroj, vidu la [CLI-dokumentaron](../../pkg/cli/i18n/zh/README.md).

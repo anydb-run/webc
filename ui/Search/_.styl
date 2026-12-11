@@ -1,0 +1,121 @@
+.SearchBtn > .Ico
+  background currentColor
+  mask url('./svg/search.svg') center / 20px no-repeat
+
+.Search
+  display flex
+  flex-direction column
+  min-height 0
+  max-height 100%
+  overflow hidden
+
+  &>.SearchHead
+    display flex
+    align-items center
+    gap 10px
+    width 100%
+    box-sizing border-box
+    padding 0 12px
+    margin-bottom 14px
+    height 44px
+    flex-shrink 0
+    border-radius 14px
+    background var(--bg-glass)
+    border 1px solid var(--c-line, #00000016)
+    box-shadow inset 0 1px 2px #00000008
+
+    &:focus-within
+      border-color #0071e380
+
+  .SearchIco
+    width 18px
+    height 18px
+    flex-shrink 0
+    background var(--c-sub, #666)
+    mask url('./svg/search.svg') center / 18px no-repeat
+
+  .SearchIpt
+    flex 1
+    min-width 0
+    height 100%
+    border none
+    outline none
+    background transparent
+    font-size 15px
+    color var(--c-ink, #111)
+
+    &::placeholder
+      color #888
+
+    &::-webkit-search-cancel-button
+      display none
+
+  .ClearBtn
+    width 26px
+    height 26px
+    padding 0
+    border none
+    background transparent
+    border-radius 13px
+    display inline-flex
+    align-items center
+    justify-content center
+    flex-shrink 0
+    color var(--c-sub, #666)
+    cursor pointer
+    transition background 0.2s ease, color 0.2s ease
+
+    &:hover
+      background #0000000d
+      color var(--c-ink, #111)
+
+    &.Hide
+      display none
+
+    &>.Ico
+      width 14px
+      height 14px
+      background currentColor
+      mask url('./svg/clear.svg') center / 14px no-repeat
+
+  &>.SearchList
+    max-height 54vh
+
+    &>.View
+      max-height 54vh
+
+    .CardLi
+      padding 2px 0 4px
+      box-sizing border-box
+
+  .SearchEmpty
+    padding 28px 12px
+    text-align center
+    font-size 14px
+    color var(--c-sub, #666)
+
+    &.Hide
+      display none
+
+@media (max-width 640px)
+  .Box.SearchBox
+    align-items flex-start
+    padding 14px 12px
+
+    &>.Wrap>.BoxCard
+      max-height 68dvh
+      padding 16px
+      border-radius 20px
+
+    .SearchIpt
+      font-size 16px
+
+    .SearchList
+      max-height 48dvh
+
+      &>.View
+        max-height 48dvh
+
+    .CardLi
+      grid-template-columns minmax(0, 1fr)
+      padding 2px 0 4px

@@ -1,0 +1,20 @@
+# ການນຳທາງໂຄງຮ່າງບັນຊີລາຍເນື້ອຫາຂອງບົດຄວາມ
+
+ສ່ວນປະກອບບັນຊີລາຍເນື້ອຫາທີ່ລອຍຢູ່ດ້ານຂວາ ທີ່ປະກອບຈາກ `Menu` ແລະ `scrollSpy` ຮ່ວມກັນ ຮອງຮັບການສະແກນຫົວຂໍ້ທີ່ມີ `id` ຈາກ container ຂອງບົດຄວາມໂດຍອັດຕະໂນມັດ ການເນັ້ນໜັກເມື່ອເລື່ອນໜ້າຈໍ ແລະ ການ hydrate ບັນຊີລາຍເນື້ອຫາ static ຈາກ SSG ໂດຍກົງ
+
+## ຕົວຢ່າງການໃຊ້ງານ
+
+```js
+import Toc, { tocHydrate } from './ui/Toc/_.js'
+
+// ການສະແກນ ແລະ render ໂດຍອັດຕະໂນມັດໃນ CSR
+const [setSource, setTitle, unmount] = Toc(aside, 'ບັນຊີລາຍເນື້ອຫາ', article_el)
+
+// ການ hydrate static ໃນ SSG
+const unHydrate = tocHydrate(document.querySelector('.Toc'))
+```
+
+## ພາລາມິເຕີ ແລະ ສິ່ງທີ່ export
+
+- export ແບບ default ແມ່ນ `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` ຮອງຮັບທັງ element ຂອງ container ຫຼື `[[label, id, level], ...]` ສົ່ງຄືນ `[setSource, setTitle, unmount]`
+- export ແບບມີຊື່ແມ່ນ `tocHydrate(root, scroll_view = window, offset = 110)`: ຮັບເອົາ node `.Menu.Toc` ທີ່ render ແບບ static ແລະ ຜູກເຊື່ອມການເນັ້ນໜັກເມື່ອເລື່ອນໜ້າຈໍ ສົ່ງຄືນຟັງຊັນ unmount

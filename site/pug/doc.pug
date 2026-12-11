@@ -1,0 +1,71 @@
+extends ./_.pug
+
+block body
+  - var has_blog_side = Boolean(is_blog && blog_group_li && blog_group_li.length)
+  - var has_doc_side = Boolean(!is_blog && doc_nav_li && doc_nav_li.length)
+  - var has_toc = Boolean(toc_li && toc_li.length)
+  - var grid_cls = (has_blog_side ? 'DocGrid WideSide' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc')
+  - var post_total = blog_post_li ? blog_post_li.length : 0
+  - var doc_date = (meta && meta.date ? String(meta.date) : (history && (history.updated || history.created) ? String(history.updated || history.created) : '')).slice(0, 10)
+  - var doc_author = (meta && meta.author) || conf.author || ''
+  section.DocPage
+    div(class=grid_cls)
+      if has_blog_side
+        aside.Timeline#BlogSide
+          .TlHead
+            if blog_tag_li.length
+              .TlTagSel
+                .Select
+                  button.Val(type="button" aria-haspopup="listbox" aria-expanded="false")
+                    span.ValTxt #{(t.all_tag || 'All') + ' (' + post_total + ')'}
+                  .SelMenu(role="listbox")
+                    button.Opt.A(type="button" role="option" aria-selected="true" data-tag="")
+                      span.OptTxt #{(t.all_tag || 'All') + ' (' + post_total + ')'}
+                      span.OptDot
+                    each tag in blog_tag_li
+                      button.Opt(type="button" role="option" aria-selected="false" data-tag=tag[0])
+                        span.OptTxt #{tag[1] + ' (' + tag[2] + ')'}
+                        span.OptDot
+            .TlAct
+              button.Btn.Pill.TlMobBtn#BlogMobBtn(type="button" aria-label=(t.blog || 'Blog'))
+                span.Ico
+                span.TlMobTxt #{t.blog || 'Blog'}
+                span.Badge #{post_total}
+              if blog_rss_href
+                a.BtnC.Sm.BlogRss(href=blog_rss_href title=(t.rss || 'RSS') aria-label=(t.rss || 'RSS'))
+                  span.Ico
+          nav.TlTrack#BlogTimeline(aria-label=(t.blog || 'Blog'))
+            each grp in blog_group_li
+              section.TlYear
+                if grp.year
+                  .TlYearHead
+                    span.TlYearTxt #{grp.year}
+                    span.TlYearLine
+                .TlList
+                  each post in grp.items
+                    a(class=(post.active ? 'TlCard A' : 'TlCard') href=post.href data-tag=post.tag_li.join(' '))
+                      if post.date
+                        time.TlDate(datetime=post.date) #{post.month_day || post.date}
+                      span.TlName #{post.title}
+      else if has_doc_side
+        aside.Menu.DocSide
+          .MenuHead #{t.nav_doc || 'Docs'}
+          nav.MenuList
+            each d in doc_nav_li
+              a(class=(d.active ? 'MenuItem A' : 'MenuItem') href=d.href) #{d.label}
+      .DocMain
+        .H1
+          h1 #{md_title || title}
+        if doc_date || doc_author
+          .DocMeta
+            if doc_date
+              time.DocDate(datetime=doc_date) #{doc_date}
+            if doc_author
+              span.DocAuthor #{doc_author}
+        article.Md!= body
+      if has_toc
+        aside.Menu.Toc
+          .MenuHead #{t.toc || 'TOC'}
+          nav.MenuList
+            each item in toc_li
+              a(class=('MenuItem L' + item.level) href=('#' + item.id)) #{item.text}

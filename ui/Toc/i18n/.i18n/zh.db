@@ -1,0 +1,1162 @@
+$ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # 文章目录大纲导航
+snYrsTbRmPYvrMUdpy0xFw 基于 `Menu` 与 `scrollSpy` 组合的右侧浮动大纲组件，支持从文章容器自动扫描带 `id` 的标题、滚动联动高亮，以及 SSG 静态目录直接水合。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR 自动扫描渲染
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, '目录', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG 静态水合
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+CeG3JccLhR3ICAS7uJRj5Q 默认导出 `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` 支持容器元素或 `[[label, id, level], ...]`，返回 `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg 命名导出 `tocHydrate(root, scroll_view = window, offset = 110)`：接管静态渲染 `.Menu.Toc` 节点并绑定滚动高亮，返回卸载函数
+@README.md/af/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasie deur die artikel-inhoudsopgawe
+snYrsTbRmPYvrMUdpy0xFw 'n Regs-vloeiende inhoudsopgawekomponent wat `Menu` en `scrollSpy` kombineer. Dit ondersteun outomatiese skandering van opskrifte met `id` binne die artikelbak, skakel die hoogligting tydens rol aan, en kan die statiese inhoudsopgawe direk hidreer met SSG.
+TavC9qa-0VxLnyqVAHBTug # Voorbeeldgebruik
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Outomatiese skandering en weergawe met CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Inhoudsopgawe', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statiese hidrasie met SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoere
+CeG3JccLhR3ICAS7uJRj5Q Die standaarduitvoer `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` ondersteun 'n bak-element of `[[label, id, level], ...]`, en lewer `[setSource, setTitle, unmount]` terug
+dS412ZSzfhzkcRH3twrjxg Die benoemde uitvoer `tocHydrate(root, scroll_view = window, offset = 110)`: neem beheer oor die staties weergegee `.Menu.Toc`-knope, skakel rolgebaseerde hoogligting in, en lewer die dekonstruksiefunksie terug
+@README.md/am/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # የጽሑፍ ይዘት ማዕቀፍ መሪ
+snYrsTbRmPYvrMUdpy0xFw ከ `Menu` ከ `scrollSpy` ጋር በተዋሃደ የቀኝ በኩል የሚንሳፈፍ የጽሑፍ ይዘት ክፍል፤ ከጽሑፉ ኮንቴይነር ውስጥ `id` ያላቸውን ርዕሶች በራሱ በመመርመር፣ በመንሳፈጥ ጊዜ በራሱ ማጎልበት፣ እና በSSG ስታቲክ ይዘት ላይ በቀጥታ ሃይድሬሽን ማድረግ ይችላል።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // በCSR ራሱን በመመርመር የማቅረብ ሂደት
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ይዘት', article_el)
+m0Dk98JMN_8AjMAnGEItoA // በSSG ስታቲክ ሃይድሬሽን
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # መለኪያዎች እና የሚመለሱት
+CeG3JccLhR3ICAS7uJRj5Q በነባሪ የሚመለሰው `Toc(dom, title, src, scroll_view = window, offset = 110)` ነው፤ `src` የኮንቴይነር ኤለመንትን ወይም `[[label, id, level], ...]`ን ይደግፋል፣ እና `[setSource, setTitle, unmount]`ን ይመልሳል።
+dS412ZSzfhzkcRH3twrjxg የተሰየመው የመውጫ `tocHydrate(root, scroll_view = window, offset = 110)` ነው፤ የስታቲክ ማቅረቢያውን `.Menu.Toc` ኖድ በመቆጣጠር ከመንሳፈጥ ጋር የተያያዘ ማጎልበትን ያስገባል፣ እና የማስወገጃ ፋንክሽንን ይመልሳል።
+@README.md/ar/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # دليل التنقل في هيكل المقال
+snYrsTbRmPYvrMUdpy0xFw مكوّن جانبي عائم على اليمين يعتمد على مزيج من `Menu` و`scrollSpy`، ويدعم المسح التلقائي للعناوين التي تحتوي على `id` من حاوية المقال، والتظليل المتزامن مع التمرير، بالإضافة إلى التهيئة المباشرة للدليل الثابت في بيئة SSG.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // المسح والتقديم التلقائي في CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'الفهرس', article_el)
+m0Dk98JMN_8AjMAnGEItoA // التهيئة الثابتة في SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # المعلمات والمخرجات
+CeG3JccLhR3ICAS7uJRj5Q الإخراج الافتراضي هو `Toc(dom, title, src, scroll_view = window, offset = 110)`: تقبل `src` عنصر حاوية أو مصفوفة من النمط `[[label, id, level], ...]`، وتُرجع `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg الإخراج المسمى `tocHydrate(root, scroll_view = window, offset = 110)`: يتولى عقد `.Menu.Toc` الناتجة عن التقديم الثابت ويربطها بالتظليل عند التمرير، ويُرجع دالة إلغاء التثبيت
+@README.md/as/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ৰচনাৰ বিষয়বস্তুৰ ৰূপৰেখা নেভিগেচন
+snYrsTbRmPYvrMUdpy0xFw `Menu` আৰু `scrollSpy`-ৰ সংযোজনৰ ভিত্তিত নিৰ্মিত সোঁফালে ভাসমান ৰূপৰেখা কম্পোনেণ্ট; ই ৰচনাৰ কণ্টেইনাৰৰ পৰা স্বয়ংক্ৰিয়ভাৱে `id` থকা শিৰোনামসমূহ স্কেন কৰা, স্ক্ৰ'লৰ লগত সমন্বয় কৰি হাইলাইট কৰা আৰু SSG-ৰ স্থিৰ বিষয়বস্তুৰ তালিকা প্ৰত্যক্ষভাৱে হাইড্ৰেট কৰাৰ সুবিধা দিয়ে।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR-ত স্বয়ংক্ৰিয় স্কেনিং আৰু ৰেণ্ডাৰিং
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'বিষয়বস্তু', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG-ত স্থিৰ হাইড্ৰেচন
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+CeG3JccLhR3ICAS7uJRj5Q ডিফ'ল্ট এক্সপ'ৰ্ট `Toc(dom, title, src, scroll_view = window, offset = 110)`-ত `src`-এ কণ্টেইনাৰ এলিমেণ্ট বা `[[label, id, level], ...]` দুয়োটাই সমৰ্থন কৰে আৰু `[setSource, setTitle, unmount]` ৰিটাৰ্ন কৰে
+dS412ZSzfhzkcRH3twrjxg নামযুক্ত এক্সপ'ৰ্ট `tocHydrate(root, scroll_view = window, offset = 110)`-এ স্থিৰভাৱে ৰেণ্ডাৰ কৰা `.Menu.Toc` ন'ডসমূহ গ্ৰহণ কৰি স্ক্ৰ'ল-হাইলাইট লিংক কৰে আৰু আনমাউণ্ট ফাংচন ৰিটাৰ্ন কৰে
+@README.md/az/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Məqalə məzmunu üzrə navigasiya
+snYrsTbRmPYvrMUdpy0xFw `Menu` və `scrollSpy` kombinasiyasına əsaslanan sağ tərəfdə üzən məzmun komponenti. Məqalə konteynerindən `id` atributu olan başlıqları avtomatik skan etməyi, sürüşdürmə ilə sinxron işıqlandırmanı və SSG statik məzmununun birbaşa hidratasiyasını dəstəkləyir.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR avtomatik skanlama və render
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Məzmun', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG statik hidratasiya
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+CeG3JccLhR3ICAS7uJRj5Q Standart ixrac `Toc(dom, title, src, scroll_view = window, offset = 110)` funksiyasıdır: `src` konteyner elementini və ya `[[label, id, level], ...]` formatını dəstəkləyir; `[setSource, setTitle, unmount]` qaytarır.
+dS412ZSzfhzkcRH3twrjxg Adlandırılmış ixrac `tocHydrate(root, scroll_view = window, offset = 110)` funksiyasıdır: statik render edilmiş `.Menu.Toc` düyününü idarə edir və sürüşdürmə zamanı işıqlandırmanı bağlayır; silinmə funksiyası qaytarır.
+@README.md/be/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навігацыя па змесце артыкула
+snYrsTbRmPYvrMUdpy0xFw Кампанент плаваючага змесця справа, заснаваны на спалучэнні `Menu` і `scrollSpy`, які падтрымлівае аўтаматычнае сканаванне загалоўкаў з `id` у кантэйнеры артыкула, сінхронізацыю вылучэння пры пракручванні, а таксама гідратацыю статычнага змесця пры SSG.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Аўтаматычнае сканаванне і рэндэрынг пры CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Змест', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Статычная гідратацыя пры SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарты
+CeG3JccLhR3ICAS7uJRj5Q Экспарт па змаўчанні `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` можа быць элементам кантэйнера або масівам `[[label, id, level], ...]`, вяртае `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Іменаваны экспарт `tocHydrate(root, scroll_view = window, offset = 110)`: перахоплівае вузел `.Menu.Toc` статычнага рэндэрынгу і прывязвае да яго вылучэнне пры пракручванні, вяртае функцыю размонтавання
+@README.md/bg/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навигация по съдържанието на статията
+snYrsTbRmPYvrMUdpy0xFw Компонент за плаващ списък със съдържание вдясно, базиран на комбинацията между `Menu` и `scrollSpy`. Поддържа автоматично сканиране на заглавията с `id` в контейнера на статията, синхронизирано подчертаване при превъртане и директна хидратация на статичния списък при SSG.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Автоматично сканиране и рендериране при CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Съдържание', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Статична хидратация при SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експортирани функции
+CeG3JccLhR3ICAS7uJRj5Q По подразбиране се експортира `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` може да бъде елемент на контейнера или `[[label, id, level], ...]`, а функцията връща `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Експортираната с име функция `tocHydrate(root, scroll_view = window, offset = 110)`: поема контрола върху рендерирания статично възел `.Menu.Toc` и свързва подчертаването при превъртане, като връща функция за отписване
+@README.md/bn/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # নিবন্ধের বিষয়বস্তু সূচিপত্র নেভিগেশন
+snYrsTbRmPYvrMUdpy0xFw `Menu` ও `scrollSpy`-এর সমন্বয়ে তৈরি ডানদিকে ভাসমান সূচিপত্র কম্পোনেন্ট; এটি নিবন্ধের কনটেইনার থেকে `id`-সহ শিরোনামগুলো স্বয়ংক্রিয়ভাবে স্ক্যান, স্ক্রল-সমন্বয়িত হাইলাইটিং এবং SSG-এর স্থির সূচিপত্র সরাসরি হাইড্রেশন সাপোর্ট করে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR-এ স্বয়ংক্রিয় স্ক্যানিং ও রেন্ডারিং
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'সূচিপত্র', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG-এ স্থির হাইড্রেশন
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+CeG3JccLhR3ICAS7uJRj5Q ডিফল্ট এক্সপোর্ট `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src`-এর জন্য কনটেইনার এলিমেন্ট বা `[[label, id, level], ...]` সমর্থিত; ফিরে পাঠায় `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg নামযুক্ত এক্সপোর্ট `tocHydrate(root, scroll_view = window, offset = 110)`: স্থিরভাবে রেন্ডার করা `.Menu.Toc` নোড নিয়ে স্ক্রল-হাইলাইটিং সংযুক্ত করে; ফিরে পাঠায় আনমাউন্ট ফাংশন
+@README.md/ca/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navegació per l'índex d'esquema de l'article
+snYrsTbRmPYvrMUdpy0xFw Component flotant lateral d'esquema basat en la combinació de `Menu` i `scrollSpy`, que permet escanejar automàticament els títols amb `id` des del contenidor de l'article, destacar-los amb sincronització del desplaçament i hidratar directament el catàleg estàtic en SSG.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Renderització i escaneig automàtics en CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Índex', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratació estàtica en SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportacions
+CeG3JccLhR3ICAS7uJRj5Q Exportació per defecte `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` admet un element contenidor o `[[label, id, level], ...]`, i retorna `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Exportació anomenada `tocHydrate(root, scroll_view = window, offset = 110)`: pren el control del node `.Menu.Toc` renderitzat estàticament i hi vincula el destacat per desplaçament; retorna la funció de desmuntatge
+@README.md/ckb/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ڕێنیشاندەری پێڕستی سەرەداوی وتار
+snYrsTbRmPYvrMUdpy0xFw پێکهاتەی فڵۆتی پێڕستی سەرەداوی لەلای ڕاست کە لە تێکەڵکردنی `Menu` و `scrollSpy` دروستکراوە؛ پشتگیری لە خۆکارانە پشکنینی سەردێڕەکانی هەبوو بە `id` لەناو کۆنتەینەری وتار، ڕووناکبوونەوەی هاوکات لەگەڵ سکڕۆڵ، و هایدڕەیتکردنی ڕاستەوخۆی پێڕستی وێستەی SSG دەکات.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // ڕەندەرکردنی پشکنینی خۆکارانەی CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'پێڕست', article_el)
+m0Dk98JMN_8AjMAnGEItoA // هایدڕەیتکردنی وێستەی SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و دەرچوونەکان
+CeG3JccLhR3ICAS7uJRj5Q دەرچوونی بنەڕەتی `Toc(dom, title, src, scroll_view = window, offset = 110)`ە: `src` پشتگیری لە توخمی کۆنتەینەر یان `[[label, id, level], ...]` دەکات، دەگەڕێنێتەوە `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg دەرچوونی ناودارکراو `tocHydrate(root, scroll_view = window, offset = 110)`ە: گرێبەستی گرتنەدەست دەکات بۆ گرێی `.Menu.Toc`ی ڕەندەرکراوی وێست و ڕووناککردنەوەی هاوکاتی سکڕۆڵ پەیوەند دەکات، فانکشنی دەرکردن دەگەڕێنێتەوە
+@README.md/cs/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigace v obsahu článku
+snYrsTbRmPYvrMUdpy0xFw Komponenta plovoucího obsahu na pravé straně založená na kombinaci `Menu` a `scrollSpy`. Automaticky skenuje nadpisy s atributem `id` v kontejneru článku, synchronizuje zvýraznění při posouvání a umožňuje přímou hydrataci statického obsahu při SSG.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatické skenování a vykreslení při CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Obsah', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratace statického obsahu při SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+CeG3JccLhR3ICAS7uJRj5Q Výchozí export `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` přijímá element kontejneru nebo `[[label, id, level], ...]`, vrací `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Názevovaný export `tocHydrate(root, scroll_view = window, offset = 110)`: Přebírá staticky vykreslené uzly `.Menu.Toc`, naváže zvýraznění při posouvání a vrací funkci pro odinstalaci.
+@README.md/cy/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Nwyddiant cynllun yr erthygl
+snYrsTbRmPYvrMUdpy0xFw Cydran nwyddiant sy'n arnofio ar y dde, wedi'i seilio ar gyfuniad o `Menu` a `scrollSpy`, sy'n cefnogi sganio awtomatig o deitlau ag `id` o fewn cynhwysydd yr erthygl, uwchlawdio cysylltiedig wrth sgrolio, a hydradiad uniongyrchol o gynllun statig SSG.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Sganio a rhwymeddio awtomatig CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Cynnwys', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydradiad statig SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allbynnau
+CeG3JccLhR3ICAS7uJRj5Q Allbwn rhagosodedig `Toc(dom, title, src, scroll_view = window, offset = 110)`: mae `src` yn cefnogi elfen gynhwysydd neu `[[label, id, level], ...]`, ac yn dychwelyd `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Allbwn enwedig `tocHydrate(root, scroll_view = window, offset = 110)`: mae'n ymgymryd â nodau `.Menu.Toc` a rwybwyd yn statig ac yn eu cysylltu â'u uwchlawdio wrth sgrolio, gan ddychwelyd ffwythiant dadgysylltu
+@README.md/da/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigationsmenu til artiklens indholdsfortegnelse
+snYrsTbRmPYvrMUdpy0xFw En flydende indholdsfortegnelseskompoment i højre side baseret på kombinationen af `Menu` og `scrollSpy`, der understøtter automatisk scanning af overskrifter med `id` i artikelbeholderen, fremhævelse i takt med rulning samt direkte hydrering af SSG-statisk indholdsfortegnelse.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatisk scanning og gengivning med CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Indholdsfortegnelse', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statisk hydrering med SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+CeG3JccLhR3ICAS7uJRj5Q Standardeksporten `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` understøtter enten et beholderelement eller `[[label, id, level], ...]` og returnerer `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Navngivet eksport `tocHydrate(root, scroll_view = window, offset = 110)`: Overtager de statisk gengivne `.Menu.Toc`-knuder og binder dem til fremhævelse ved rulning; returnerer en afinstallationsfunktion
+@README.md/de/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Inhaltsverzeichnis-Navigation des Artikels
+snYrsTbRmPYvrMUdpy0xFw Eine rechts schwebende Inhaltsverzeichniskomponente auf Basis der Kombination aus `Menu` und `scrollSpy`, die die automatische Erfassung von Überschriften mit `id` aus dem Artikelcontainer, eine synchrone Hervorhebung beim Scrollen sowie die direkte Hydratisierung statischer Verzeichnisse bei SSG unterstützt。
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatische Erfassung und Rendern bei CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Inhaltsverzeichnis', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statische Hydratisierung bei SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+CeG3JccLhR3ICAS7uJRj5Q Standardexport `Toc(dom, title, src, scroll_view = window, offset = 110)`：Für `src` werden ein Container-Element oder das Format `[[label, id, level], ...]` unterstützt, Rückgabewert ist `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Benannter Export `tocHydrate(root, scroll_view = window, offset = 110)`：Übernimmt statisch gerenderte `.Menu.Toc`-Knoten und bindet die Scroll-Hervorhebung ein, gibt eine Funktion zum Entfernen der Bindung zurück
+@README.md/el/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Πλοήγηση στον πίνακα περιεχομένων του άρθρου
+snYrsTbRmPYvrMUdpy0xFw Ένα δεξιό πλωτό συστατικό πίνακα περιεχομένων που συνδυάζει το `Menu` με το `scrollSpy`, υποστηρίζοντας αυτόματη σάρωση τίτλων με `id` από το περιέκτημα του άρθρου, συγχρονισμένη επισήμανση κατά την κύλιση και άμεση ενυδάτωση στατικού πίνακα περιεχομένων SSG.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Αυτόματη σάρωση και απόδοση σε CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Περιεχόμενα', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Στατική ενυδάτωση SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+CeG3JccLhR3ICAS7uJRj5Q Προεπιλεγμένη εξαγωγή `Toc(dom, title, src, scroll_view = window, offset = 110)`: το `src` υποστηρίζει στοιχείο περιέκτημα ή `[[label, id, level], ...]`, επιστρέφει `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Ονομασμένη εξαγωγή `tocHydrate(root, scroll_view = window, offset = 110)`: αναλαμβάνει τον στατικά αποδομένο κόμβο `.Menu.Toc` και συνδέει την επισήμανση κατά την κύλιση, επιστρέφοντας τη συνάρτηση απεγκατάστασης
+@README.md/en/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Article TOC Navigation
+snYrsTbRmPYvrMUdpy0xFw A right-side floating TOC component built from a combination of `Menu` and `scrollSpy`, supporting automatic scanning of headings with `id` attributes from the article container, scroll-linked highlighting, and direct hydration of static TOCs in SSG.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR automatic scanning and rendering
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'TOC', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG static hydration
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+CeG3JccLhR3ICAS7uJRj5Q The default export `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` accepts a container element or `[[label, id, level], ...]`, and returns `[setSource, setTitle, unmount]`.
+dS412ZSzfhzkcRH3twrjxg The named export `tocHydrate(root, scroll_view = window, offset = 110)` takes over the statically rendered `.Menu.Toc` nodes, binds scroll highlighting, and returns an unmount function.
+@README.md/eo/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigado per artikola enhavtabelo
+snYrsTbRmPYvrMUdpy0xFw Dekstre flotanta enhavtabela komponanto bazita sur la kombino de `Menu` kaj `scrollSpy`, kiu subtenas aŭtomatan skanadon de titoloj kun `id` el la artikola ujo, elstariĝon ligitan al rulado, kaj rektan hidratigon de SSG statika enhavtabelo.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Aŭtomata skanado kaj rendado en CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Enhavtabelo', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statika hidratigo en SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
+CeG3JccLhR3ICAS7uJRj5Q La defaŭlta eksporto `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` subtenas ujan elementon aŭ `[[label, id, level], ...]`, kaj revenigas `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg La nomita eksporto `tocHydrate(root, scroll_view = window, offset = 110)`: ĝi transprenas la statike renditan nodon `.Menu.Toc` kaj ligas rulan elstariĝon, revenigante malmuntan funkcion
+@README.md/es/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navegación por el índice del artículo
+snYrsTbRmPYvrMUdpy0xFw Componente flotante lateral para el índice, basado en la combinación de `Menu` y `scrollSpy`. Permite escanear automáticamente los encabezados con `id` dentro del contenedor del artículo, sincronizar el resaltado al desplazarse y realizar la hidratación directa del índice estático en SSG.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Renderizado y escaneo automático en CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Índice', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratación estática en SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+CeG3JccLhR3ICAS7uJRj5Q Exportación por defecto `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` acepta un elemento contenedor o `[[label, id, level], ...]`, y devuelve `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Exportación nombrada `tocHydrate(root, scroll_view = window, offset = 110)`: se encarga de los nodos `.Menu.Toc` renderizados estáticamente y los vincula al resaltado por desplazamiento; devuelve la función de desmontaje.
+@README.md/et/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Artikli sisukorra navigatsioon
+snYrsTbRmPYvrMUdpy0xFw Rekkomponendi parempoolsel poolel hõljuv sisukord, mis ühendab `Menu` ja `scrollSpy` ning toetab artikli konteinerist `id`-ga pealkirjade automaatset skaneerimist, kerimisega sünkroniseeritud esiletõstmist ja SSG-staatilise sisukorra otse hüdreerimist.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR-i automaatne skaneerimine ja renderdamine
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Sisukord', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG-staatiline hüdreerimine
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja ekportid
+CeG3JccLhR3ICAS7uJRj5Q Vaikimisi ekport `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` toetab konteinerielementi või `[[label, id, level], ...]` ning tagastab `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Nimetatud ekport `tocHydrate(root, scroll_view = window, offset = 110)`: võtab üle staatiliselt renderdatud `.Menu.Toc` sõlmed ja seob neile kerimiseesiletõstmise, tagastades lahtiseopimise funktsiooni
+@README.md/eu/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Artikuluaren aurkibidearen nabigazioa
+snYrsTbRmPYvrMUdpy0xFw `Menu` eta `scrollSpy` konbinatuz sortutako eskuineko aurkibide flotatzailea; artikuluaren edukiontzitik `id` duten izenburuak automatikoki eskaneatzeko, irristatzearekin batera nabarmendutzeko eta SSG bidezko aurkibide estatikoak zuzenean hidratatzeko aukera ematen du.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR bidezko eskaneatze eta errendatze automatikoa
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Aurkibidea', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG bidezko hidratazio estatikoa
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+CeG3JccLhR3ICAS7uJRj5Q Esportazio lehenetsia: `Toc(dom, title, src, scroll_view = window, offset = 110)`; `src`-k edukiontzi-elementu bat edo `[[label, id, level], ...]` onartzen du, eta `[setSource, setTitle, unmount]` itzultzen du.
+dS412ZSzfhzkcRH3twrjxg Esportazio izendatua: `tocHydrate(root, scroll_view = window, offset = 110)`; errendatze estatikoaren `.Menu.Toc` nodoa bereganatu eta irristatzearen araberako nabarmenketari lotzen du, eta desmuntatzeko funtzio bat itzultzen du.
+@README.md/fa/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # پیمایش فهرست و چارچوب مقاله
+snYrsTbRmPYvrMUdpy0xFw مؤلفهٔ چارچوب شناور در سمت راست، مبتنی بر ترکیب `Menu` و `scrollSpy`؛ از اسکن خودکار عناوین دارای `id` درون حاوی مقاله، برجسته‌سازی هم‌گام با اسکرول، و هیدراسیون مستقیم فهرست استاتیک SSG پشتیبانی می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // رندر و اسکن خودکار در CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'فهرست', article_el)
+m0Dk98JMN_8AjMAnGEItoA // هیدراسیون استاتیک SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامترها و خروجی‌ها
+CeG3JccLhR3ICAS7uJRj5Q خروجی پیش‌فرض `Toc(dom, title, src, scroll_view = window, offset = 110)` است: `src` می‌تواند یک عنصر حاوی یا `[[label, id, level], ...]` باشد و `[setSource, setTitle, unmount]` را برمی‌گرداند
+dS412ZSzfhzkcRH3twrjxg خروجی نام‌گذاری‌شده `tocHydrate(root, scroll_view = window, offset = 110)` است: گره‌های استاتیکِ رندرشدهٔ `.Menu.Toc` را مدیریت کرده و برجسته‌سازی اسکرول را به آن‌ها متصل می‌کند و تابع حذف‌بارگذاری را برمی‌گرداند
+@README.md/fi/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Sisällysluettelon navigointi
+snYrsTbRmPYvrMUdpy0xFw `Menu`-komponentin ja `scrollSpy`-toiminnon yhdistelmään perustuva oikealle kelluva sisällysluettelo, joka skannaa automaattisesti artikkelikontainerista kaikki `id`-attribuutilla varustetut otsikot, synkronoi korostukset vierityksen kanssa ja tukee SSG:n staattisen sisällysluettelon suoraan hydratoimista.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR:n automaattinen skannaus ja renderöinti
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Sisällysluettelo', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG:n staattinen hydratoiminen
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrit ja tuonnit
+CeG3JccLhR3ICAS7uJRj5Q Oletustuonti `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` voi olla joko kontainerielementti tai `[[label, id, level], ...]`, palauttaa `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Nimetty tuonti `tocHydrate(root, scroll_view = window, offset = 110)`: ottaa haltuunsa staattisesti renderöidyn `.Menu.Toc`-solmun ja yhdistää siihen vierityskorostukset, palauttaa purkufunktion
+@README.md/fr/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigation par le plan du sommaire de l’article
+snYrsTbRmPYvrMUdpy0xFw Composant de sommaire flottant à droite basé sur la combinaison de `Menu` et `scrollSpy`, prenant en charge l’analyse automatique des titres avec `id` depuis le conteneur de l’article, la mise en surbrillance synchronisée au défilement, ainsi que l’hydratation directe d’un sommaire statique en SSG.
+TavC9qa-0VxLnyqVAHBTug # Exemple d’utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Rendu avec analyse automatique en CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Sommaire', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratation statique en SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramètres et exports
+CeG3JccLhR3ICAS7uJRj5Q Export par défaut `Toc(dom, title, src, scroll_view = window, offset = 110)` : `src` accepte un élément conteneur ou `[[label, id, level], ...]`, et renvoie `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Export nommé `tocHydrate(root, scroll_view = window, offset = 110)` : prend en charge les nœuds `.Menu.Toc` rendus statiquement et lie la mise en surbrillance au défilement, puis renvoie une fonction de désinstallation
+@README.md/ga/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Treoirlíne Cionnphléará Conar na hAilt
+snYrsTbRmPYvrMUdpy0xFw Comhpháirt chliste chionnphléará taobh na láimhe deise, bunaithe ar chomhcheangal `Menu` agus `scrollSpy`. Tacaíonn sí le scanadh uathoibríoch teidil a bhfuil `id` acu ó chomhthéacs na haidh, le hiondúil rith-chomhcheangailte, agus le hionramháil dhíreach chonair stataigh SSG.
+TavC9qa-0VxLnyqVAHBTug # Sampla Úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Rindreáil agus scanadh uathoibríoch CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Conar', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Ionramháil shatach SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraiméadair agus Aschur
+CeG3JccLhR3ICAS7uJRj5Q Aschur réamhshocraithe `Toc(dom, title, src, scroll_view = window, offset = 110)`: glacann `src` le heilimint chomhthéacs nó le `[[label, id, level], ...]`, agus tugann sé ar ais `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Aschur ainmnithe `tocHydrate(root, scroll_view = window, offset = 110)`: glacann sé le nóid `.Menu.Toc` a rinneadh go statach agus nascann iad le hiondúil ghluaiseachta; tugann sé ar ais feidhm dhíshuiteála
+@README.md/gd/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Stiùireadh clàr-innse artaigil
+snYrsTbRmPYvrMUdpy0xFw Co-phàirt clàr-innse snàmh air an taobh dheis stèidhichte air cothlamadh `Menu` agus `scrollSpy`, a' toirt taic do sgrùdadh fèin-obrachail air tiotalan le `id` bho chomharrachairean an artaigil, soilleachadh co-òrdanaichte le sgroladh, agus hydrachadh dìreach air clàr-innse staitigeach SSG.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Sgrùdadh is rèiteachadh fèin-obrachail CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Clàr-innse', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydrachadh staitigeach SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramadairean agus às-tharraingean
+CeG3JccLhR3ICAS7uJRj5Q Às-tharraing bhunaiteach `Toc(dom, title, src, scroll_view = window, offset = 110)`：tha `src` a' toirt taic do eileamaid chomharrachaidh no `[[label, id, level], ...]`, agus a' tilleadh `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Às-tharraing ainmichte `tocHydrate(root, scroll_view = window, offset = 110)`：gabh os làimh nód `.Menu.Toc` a chaidh a rèiteachadh gu staitigeach agus ceangail soilleachadh sgroladh ris, agus till an gnìomh dì-cheangail
+@README.md/gl/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navegación polo índice do artigo
+snYrsTbRmPYvrMUdpy0xFw Compoñente de esquema flotante á dereita baseado na combinación de `Menu` e `scrollSpy`, que permite escanear automaticamente os títulos con `id` desde o contedor do artigo, resaltalos en sincronía co desprazamento e hidratar directamente o índice estático de SSG.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Renderizado con escaneo automático en CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Índice', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratación estática en SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+CeG3JccLhR3ICAS7uJRj5Q Exportación por defecto `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` admite un elemento contedor ou `[[label, id, level], ...]`, e devolve `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Exportación nomeada `tocHydrate(root, scroll_view = window, offset = 110)`: toma o control dos nodos `.Menu.Toc` renderizados estaticamente e vincula o resaltado co desprazamento; devolve a función de desmontaxe
+@README.md/gu/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # લેખના વિષયસૂચિનું માર્ગદર્શન
+snYrsTbRmPYvrMUdpy0xFw `Menu` અને `scrollSpy` ના સંયોજન પર આધારિત જમણી બાજુએ તરતા વિષયસૂચિ ઘટક, જે લેખ કન્ટેનરમાંથી `id` ધરાવતા શીર્ષકોને સ્વચાલિત રીતે સ્કેન કરે છે, સ્ક્રોલિંગ સાથે હાઇલાઇટિંગ સમક્રમિત કરે છે અને SSG સ્ટેટિક વિષયસૂચિને સીધા હાઇડ્રેટ કરે છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગના ઉદાહરણો
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR સ્વચાલિત સ્કેનિંગ અને રેન્ડરિંગ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'વિષયસૂચિ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG સ્ટેટિક હાઇડ્રેશન
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # પેરામીટર અને એક્સપોર્ટ
+CeG3JccLhR3ICAS7uJRj5Q ડિફૉલ્ટ એક્સપોર્ટ `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` કન્ટેનર એલિમેન્ટ અથવા `[[label, id, level], ...]` ને સમર્થિત કરે છે અને `[setSource, setTitle, unmount]` પરત કરે છે.
+dS412ZSzfhzkcRH3twrjxg નામિત એક્સપોર્ટ `tocHydrate(root, scroll_view = window, offset = 110)`: સ્ટેટિક રેન્ડરિંગના `.Menu.Toc` નોડને સંભાળીને સ્ક્રોલ હાઇલાઇટિંગ બાંધે છે અને અનમાઉન્ટ ફંક્શન પરત કરે છે.
+@README.md/he/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ניווט במבנה המאמר
+snYrsTbRmPYvrMUdpy0xFw רכיב מבנה צף ימני המבוסס על שילוב של `Menu` ו-`scrollSpy`. תומך בסריקה אוטומטית של כותרות בעלות `id` מתוך מכולת המאמר, בהארה המתואמת לגלילה, ובהידרציה ישירה של תוכן עניינים סטטי ב-SSG.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // סריקה והצגה אוטומטיות ב-CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'תוכן עניינים', article_el)
+m0Dk98JMN_8AjMAnGEItoA // הידרציה סטטית ב-SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # פרמטרים ופלט
+CeG3JccLhR3ICAS7uJRj5Q פלט מובלע: `Toc(dom, title, src, scroll_view = window, offset = 110)`: ה-`src` תומך באלמנט מכולה או ב-`[[label, id, level], ...]`, ומחזיר `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg פלט מנוהל: `tocHydrate(root, scroll_view = window, offset = 110)`: לוקח שליטה על צומת `.Menu.Toc` שהוצג סטטית ומקשר אותו להארה בזמן גלילה, ומחזיר פונקציית פירוק
+@README.md/hi/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # लेख की विषय-सूची नेविगेशन
+snYrsTbRmPYvrMUdpy0xFw `Menu` और `scrollSpy` के संयोजन पर आधारित दाईं ओर तैरती हुई विषय-सूची कंपोनेंट, जो लेख कंटेनर से `id` वाले शीर्षकों का स्वचालित स्कैन, स्क्रॉल-संचालित हाइलाइटिंग, और SSG स्थैतिक विषय-सूची का सीधा हाइड्रेशन सपोर्ट करती है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR स्वचालित स्कैन और रेंडरिंग
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'विषय-सूची', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG स्थैतिक हाइड्रेशन
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और एक्सपोर्ट
+CeG3JccLhR3ICAS7uJRj5Q डिफ़ॉल्ट एक्सपोर्ट `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` कंटेनर एलिमेंट या `[[label, id, level], ...]` का समर्थन करता है, और `[setSource, setTitle, unmount]` लौटाता है
+dS412ZSzfhzkcRH3twrjxg नामित एक्सपोर्ट `tocHydrate(root, scroll_view = window, offset = 110)`: स्थैतिक रूप से रेंडर किए गए `.Menu.Toc` नोड को संभालता है और स्क्रॉल हाइलाइटिंग को बाइंड करता है, तथा अनमाउंट फ़ंक्शन लौटाता है
+@README.md/hr/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigacija po osnutku sadržaja članka
+snYrsTbRmPYvrMUdpy0xFw Komponenta plutajuće strukture s desne strane, zasnovana na kombinaciji `Menu` i `scrollSpy`, koja automatski skenira naslove s atributom `id` unutar kontejnera članka, sinhronizira isticanje pri pomicanju i omogućava direktnu hidrataciju statičkog sadržaja pri SSG-u.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR: automatsko skeniranje i renderiranje
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Sadržaj', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG: hidratacija statičkog sadržaja
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+CeG3JccLhR3ICAS7uJRj5Q Zadani izvoz `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` može biti element kontejnera ili `[[label, id, level], ...]`, vraća `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Imenovani izvoz `tocHydrate(root, scroll_view = window, offset = 110)`: preuzima statički renderirane čvorove `.Menu.Toc`, povezuje isticanje pri pomicanju i vraća funkciju za ukidanje
+@README.md/hu/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Cikk tartalomjegyzék navigációja
+snYrsTbRmPYvrMUdpy0xFw A `Menu` és a `scrollSpy` kombinációján alapuló, jobb oldalon lebegő tartalomjegyzék-összetevő, amely automatikusan beolvassa a cikk tartályában az `id`-vel ellátott fejléceket, a görgetéshez igazodó kiemelést, valamint SSG statikus tartalomjegyzékek közvetlen hidrolizálását is támogatja.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR esetén automatikus beolvasás és renderelés
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Tartalomjegyzék', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG statikus hidrolizálás
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportok
+CeG3JccLhR3ICAS7uJRj5Q Alapértelmezett export: `Toc(dom, title, src, scroll_view = window, offset = 110)`: a `src` tartályelemet vagy `[[label, id, level], ...]` formátumú tömböt is elfogad, visszatérési értéke: `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Névszintű export: `tocHydrate(root, scroll_view = window, offset = 110)`: átveszi a statikusan renderelt `.Menu.Toc` csomópontokat, összekapcsolja őket a görgetéshez igazodó kiemeléssel, visszatérési értéke az elpusztítási függvény.
+@README.md/hy/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Հոդվածի բովանդակության ուղեցույցի նավիգացիա
+snYrsTbRmPYvrMUdpy0xFw `Menu`-ի և `scrollSpy`-ի համադրության վրա հիմնված աջ կողմում լողացող բովանդակության բաղադրիչը, որը աջակցում է հոդվածի կոնտեյներից `id` ունեցող վերնագրերի ինքնաբերաբար սկանավորման, սահքի հետ կապված ընդգծման և SSG ստատիկ բովանդակության ուղղակի հիդրատացման։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ինքնաբերաբար սկանավորմամբ պատկերում
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Բովանդակություն', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ստատիկ հիդրատացում
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտածումներ
+CeG3JccLhR3ICAS7uJRj5Q Դեֆոլտ արտածումը՝ `Toc(dom, title, src, scroll_view = window, offset = 110)`։ `src`-ը աջակցում է կոնտեյների տարր կամ `[[label, id, level], ...]` և վերադարձնում է `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Անվանակոչված արտածումը՝ `tocHydrate(root, scroll_view = window, offset = 110)`։ Ստանձնում է ստատիկ պատկերման `.Menu.Toc` հանգույցները և կապում սահքի ընդգծումը, վերադարձնում է ապամոնտաժման ֆունկցիա։
+@README.md/id/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasi kerangka isi artikel
+snYrsTbRmPYvrMUdpy0xFw Komponen kerangka isi yang melayang di sisi kanan, menggunakan kombinasi `Menu` dan `scrollSpy`, mendukung pemindaian otomatis judul ber-`id` dari kontainer artikel, penyorotan terhubung guliran, serta hidrasi langsung kerangka statis SSG.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR: render pemindaian otomatis
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Kerangka Isi', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG: hidrasi statis
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan ekspor
+CeG3JccLhR3ICAS7uJRj5Q Ekspor default `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` mendukung elemen kontainer atau `[[label, id, level], ...]`, mengembalikan `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Ekspor bernama `tocHydrate(root, scroll_view = window, offset = 110)`: mengambil alih node `.Menu.Toc` yang dirender statis dan mengikat penyorotan guliran, mengembalikan fungsi pelepasan
+@README.md/is/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Efnis- og yfirlitsleiðsögn í grein
+snYrsTbRmPYvrMUdpy0xFw Hliðarefnisyfirlitshlutur á hægri hlið sem samfestir `Menu` og `scrollSpy`. Styrkir sjálfvirka skönnun fyrirsagna með `id` úr greinarmótunareiningu, undirstrikingu við skruna og beina vökvaning stöðugs SSG-efnisyfirlits.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Sjálfvirk skönnun og myndun í CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Efnisyfirlit', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Stöðug vökvaning í SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Stikar og útfærslur
+CeG3JccLhR3ICAS7uJRj5Q Sjálfgefna útfærslan `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` getur verið mótunareining eða `[[label, id, level], ...]` og skilar `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Nafngreinda útfærslan `tocHydrate(root, scroll_view = window, offset = 110)`: tekur yfir stöðugt mynduð `.Menu.Toc` hnúta og tengir skruna með undirstrikingu, skilar afmáunarfalli
+@README.md/it/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigazione tramite indice dell'articolo
+snYrsTbRmPYvrMUdpy0xFw Componente a indice fluttuante laterale basato sulla combinazione di `Menu` e `scrollSpy`, in grado di scansionare automaticamente i titoli con `id` dal contenitore dell'articolo, sincronizzare l'evidenziazione durante lo scorrimento e idratare direttamente l'indice statico in SSG.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Rendering automatico tramite scansione in CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Indice', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Idratazione statica in SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+CeG3JccLhR3ICAS7uJRj5Q L'esportazione predefinita `Toc(dom, title, src, scroll_view = window, offset = 110)` accetta come `src` un elemento contenitore o un array `[[label, id, level], ...]` e restituisce `[setSource, setTitle, unmount]`.
+dS412ZSzfhzkcRH3twrjxg L'esportazione nominata `tocHydrate(root, scroll_view = window, offset = 110)` gestisce i nodi `.Menu.Toc` renderizzati staticamente, vi associa l'evidenziazione tramite scorrimento e restituisce la funzione di dismontaggio.
+@README.md/ja/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # 記事目次アウトラインナビゲーション
+snYrsTbRmPYvrMUdpy0xFw `Menu`と`scrollSpy`を組み合わせた右側フローティングアウトラインコンポーネント。記事コンテナから`id`付きの見出しを自動スキャン、スクロール連動ハイライト、SSG静的目次の直接ハイドレーションに対応。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSRによる自動スキャンレンダリング
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, '目次', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG静的ハイドレーション
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+CeG3JccLhR3ICAS7uJRj5Q デフォルトエクスポート`Toc(dom, title, src, scroll_view = window, offset = 110)`：`src`はコンテナ要素または`[[label, id, level], ...]`に対応、`[setSource, setTitle, unmount]`を返す
+dS412ZSzfhzkcRH3twrjxg 名前付きエクスポート`tocHydrate(root, scroll_view = window, offset = 110)`：静的レンダリングされた`.Menu.Toc`ノードを引き継ぎ、スクロールハイライトをバインド、アンマウント関数を返す
+@README.md/ka/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # სტატიის შინაარსის ორიენტაციის ნავიგაცია
+snYrsTbRmPYvrMUdpy0xFw `Menu`-სა და `scrollSpy`-ის კომბინაციაზე დაფუძნებული მარჯვნივ მცურავი შინაარსის კომპონენტი, რომელიც ავტომატურად სკანირებს სტატიის კონტეინერში `id`-იანი სათაურებს, ახდენს მათ გამოსაკვეთად მონიშვნას სქროლისას და უზრუნველყოფს SSG-ის სტატიკური კატალოგის პირდაპირ ჰიდრატაციას。
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR-ის ავტომატური სკანირება და გამოსახულება
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'შინაარსი', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG-ის სტატიკური ჰიდრატაცია
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტები
+CeG3JccLhR3ICAS7uJRj5Q დუდუმალური ექსპორტი `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` მხარს უჭერს როგორც კონტეინერის ელემენტს, ისე `[[label, id, level], ...]`-ს; აბრუნებს `[setSource, setTitle, unmount]`-ს
+dS412ZSzfhzkcRH3twrjxg დასახელებული ექსპორტი `tocHydrate(root, scroll_view = window, offset = 110)`：აიღებს სტატიკურად გამოსახულ `.Menu.Toc` კვანძს და დააბამს მას სქროლისას გამოსაკვეთ მონიშვნას; აბრუნებს გაუქმების ფუნქციას
+@README.md/kk/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Мақала мазмұнының картасына навигация
+snYrsTbRmPYvrMUdpy0xFw `Menu` мен `scrollSpy` комбинациясы негізіндегі оң жақта қалқымалы мазмұн картасы компоненті; мақала контейнерінен `id` белгісі бар тақырыптарды автоматты түрде сканерлеуді, жылжу кезіндегі белсенді тақырыпты ажыратуды және SSG кезіндегі статикалық мазмұнды тікелей гидратациялауды қолдайды.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR кезінде автоматты сканерлеу және рендерлеу
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Мазмұн', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG кезіндегі статикалық гидратация
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер мен экспорттар
+CeG3JccLhR3ICAS7uJRj5Q Дәстүрлі экспорт `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` контейнер элементін немесе `[[label, id, level], ...]` нысанын қабылдайды және `[setSource, setTitle, unmount]` массивін қайтарады.
+dS412ZSzfhzkcRH3twrjxg Атаулы экспорт `tocHydrate(root, scroll_view = window, offset = 110)`: статикалық рендерленген `.Menu.Toc` түйінін басқарып, жылжу кезіндегі белсенді тақырыпты байланыстырады және жойу функциясын қайтарады.
+@README.md/km/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ផ្លូវនាំសម្រាប់ផែនទីមាតិកាអត្ថបទ
+snYrsTbRmPYvrMUdpy0xFw សមាសភាគផែនទីមាតិកាអណ្តែតនៅខាងស្តាំ ដែលផ្អែកលើការរួមបញ្ចូលគ្នារវាង `Menu` និង `scrollSpy` គាំទ្រការស្កេនដោយស្វ័យប្រវត្តិនូវចំណងជើងដែលមាន `id` ពីកុងតឺន័រអត្ថបទ ការសម្គាល់ឱ្យលេចធ្លោតាមការរំកិល និងការធ្វើហៃដ្រាតដោយផ្ទាល់ចំពោះផែនទីមាតិកាស្ថិតស្ថេររបស់ SSG។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ការស្កេន និងរ៉ឺនឌ័រដោយស្វ័យប្រវត្តិ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'មាតិកា', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ការធ្វើហៃដ្រាតស្ថិតស្ថេរ
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រ និងការនាំចេញ
+CeG3JccLhR3ICAS7uJRj5Q នាំចេញស្តង់ដារ `Toc(dom, title, src, scroll_view = window, offset = 110)`៖ `src` គាំទ្រទាំងធាតុកុងតឺន័រ ឬ `[[label, id, level], ...]` ហើយបង្ហាញត្រឡប់ `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg នាំចេញតាមឈ្មោះ `tocHydrate(root, scroll_view = window, offset = 110)`៖ ទទួលបន្តកំណត់ត្រា `.Menu.Toc` ដែលត្រូវបានរ៉ឺនឌ័រជាស្ថិតស្ថេរ និងភ្ជាប់ការសម្គាល់ឱ្យលេចធ្លោតាមការរំកិល ហើយបង្ហាញត្រឡប់អនុគមន៍ដោះចេញ
+@README.md/kn/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ಲೇಖನದ ವಿಷಯಸೂಚಿ ನ್ಯಾವಿಗೇಷನ್
+snYrsTbRmPYvrMUdpy0xFw `Menu` ಮತ್ತು `scrollSpy` ಸಂಯೋಜನೆಯ ಮೇಲೆ ಆಧಾರಿತ ಬಲಪಾರ್ಶ್ವದ ತೇಲುವ ವಿಷಯಸೂಚಿ ಘಟಕ; ಲೇಖನ ಕಂಟೇನರ್‌ನಿಂದ `id` ಹೊಂದಿರುವ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡುವುದು, ಸ್ಕ್ರೋಲ್-ಅನುಗುಣ ಹೈಲೈಟಿಂಗ್, ಮತ್ತು SSG ಸ್ಥಿರ ವಿಷಯಸೂಚಿಯ ನೇರ ಹೈಡ್ರೇಷನ್ ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ಸ್ವಯಂಚಾಲಿತ ಸ್ಕ್ಯಾನಿಂಗ್ ಮತ್ತು ರೆಂಡರಿಂಗ್
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ವಿಷಯಸೂಚಿ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ಸ್ಥಿರ ಹೈಡ್ರೇಷನ್
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು
+CeG3JccLhR3ICAS7uJRj5Q ಡೀಫಾಲ್ಟ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `Toc(dom, title, src, scroll_view = window, offset = 110)`:`src` ಕಂಟೇನರ್ ಎಲಿಮೆಂಟ್ ಅಥವಾ `[[label, id, level], ...]` ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ; `[setSource, setTitle, unmount]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+dS412ZSzfhzkcRH3twrjxg ನಾಮಿತ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `tocHydrate(root, scroll_view = window, offset = 110)`：ಸ್ಥಿರವಾಗಿ ರೆಂಡರ್ ಮಾಡಲಾದ `.Menu.Toc` ನೋಡ್‌ಗಳನ್ನು ವಹಿಸಿಕೊಂಡು ಸ್ಕ್ರೋಲ್ ಹೈಲೈಟಿಂಗ್‌ಗಳನ್ನು ಬೈಂಡ್ ಮಾಡುತ್ತದೆ; ಅನ್‌ಮೌಂಟ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+@README.md/ko/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # 문서 목차 개요 탐색
+snYrsTbRmPYvrMUdpy0xFw `Menu`와 `scrollSpy` 조합을 기반으로 한 우측 플로팅 목차 컴포넌트로, 문서 컨테이너에서 `id`가 있는 제목을 자동 스캔하고, 스크롤 연동 하이라이트 및 SSG 정적 목차 직접 하이드레이션을 지원합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR 자동 스캔 렌더링
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, '목차', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG 정적 하이드레이션
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 파라미터 및 내보내기
+CeG3JccLhR3ICAS7uJRj5Q 기본 내보내기 `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src`는 컨테이너 요소 또는 `[[label, id, level], ...]`를 지원하며, `[setSource, setTitle, unmount]`를 반환합니다.
+dS412ZSzfhzkcRH3twrjxg 명명 내보내기 `tocHydrate(root, scroll_view = window, offset = 110)`: 정적 렌더링된 `.Menu.Toc` 노드를 인수받아 스크롤 하이라이트를 바인드하고, 언마운트 함수를 반환합니다.
+@README.md/ku/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navîgasyona Pêşniyara Naverê ya Gotarê
+snYrsTbRmPYvrMUdpy0xFw Pêkhateya pêşniyara naverokê ya li aliyê rastê ku bi kombînasyona `Menu` û `scrollSpy` tê avakirin; ji konteynera gotarê bi awayekî xweber sernavên xwedî `id` vedikole, bi skrolê re nîşankirina çalak têkildar dike û kataloga statîk a SSG rasterast hydrate dike.
+TavC9qa-0VxLnyqVAHBTug # Mînaka Bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Skankirin û renderkirina xweber a CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Pêşniya', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratekirina statîk a SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre û Derxistin
+CeG3JccLhR3ICAS7uJRj5Q Derxistina standard `Toc(dom, title, src, scroll_view = window, offset = 110)` e: `src` dikare elementeke konteynerê an jî `[[label, id, level], ...]` be; vedigerîne `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Derxistina bi nav `tocHydrate(root, scroll_view = window, offset = 110)` e: xwebata `.Menu.Toc` ya ku bi awayekî statîk hatiye renderkirin digire û nîşankirina bi skrolê têkildar dike; fonksiyona rakirinê vedigerîne.
+@README.md/ky/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Макала мазмунуна навигация
+snYrsTbRmPYvrMUdpy0xFw `Menu` жана `scrollSpy` компоненттеринин айкалышына негизделген оң жакта калкып жүргөн мазмун компоненти; макала контейнеринен `id` белгиси бар баш беттерди автоматтык түрдө сканерлөөнү, скроллдоо менен байланышкан белгилөөнү жана SSG статикалык мазмунун түздөн-түз гидратациялоону колдойт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR автоматтык сканерлөө жана рендерлөө
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Мазмун', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG статикалык гидратация
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+CeG3JccLhR3ICAS7uJRj5Q Демейки экспорт `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` контейнер элементин же `[[label, id, level], ...]` форматын колдойт жана `[setSource, setTitle, unmount]` массивин кайтарат
+dS412ZSzfhzkcRH3twrjxg Аталган экспорт `tocHydrate(root, scroll_view = window, offset = 110)`: статикалык рендерленген `.Menu.Toc` түйүнүн башкарып, скроллдоо белгилөөсүн байланыштырат жана ажыратуу функциясын кайтарат
+@README.md/lo/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ການນຳທາງໂຄງຮ່າງບັນຊີລາຍເນື້ອຫາຂອງບົດຄວາມ
+snYrsTbRmPYvrMUdpy0xFw ສ່ວນປະກອບບັນຊີລາຍເນື້ອຫາທີ່ລອຍຢູ່ດ້ານຂວາ ທີ່ປະກອບຈາກ `Menu` ແລະ `scrollSpy` ຮ່ວມກັນ ຮອງຮັບການສະແກນຫົວຂໍ້ທີ່ມີ `id` ຈາກ container ຂອງບົດຄວາມໂດຍອັດຕະໂນມັດ ການເນັ້ນໜັກເມື່ອເລື່ອນໜ້າຈໍ ແລະ ການ hydrate ບັນຊີລາຍເນື້ອຫາ static ຈາກ SSG ໂດຍກົງ
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // ການສະແກນ ແລະ render ໂດຍອັດຕະໂນມັດໃນ CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ບັນຊີລາຍເນື້ອຫາ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // ການ hydrate static ໃນ SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ສິ່ງທີ່ export
+CeG3JccLhR3ICAS7uJRj5Q export ແບບ default ແມ່ນ `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` ຮອງຮັບທັງ element ຂອງ container ຫຼື `[[label, id, level], ...]` ສົ່ງຄືນ `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg export ແບບມີຊື່ແມ່ນ `tocHydrate(root, scroll_view = window, offset = 110)`: ຮັບເອົາ node `.Menu.Toc` ທີ່ render ແບບ static ແລະ ຜູກເຊື່ອມການເນັ້ນໜັກເມື່ອເລື່ອນໜ້າຈໍ ສົ່ງຄືນຟັງຊັນ unmount
+@README.md/lt/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Straipsnio turinio struktūros naršymas
+snYrsTbRmPYvrMUdpy0xFw Dešinėje pusėje plaukiojantis turinio komponentas, sukurtas derinant `Menu` ir `scrollSpy`. Jis automatiškai nuskaito straipsnio konteineryje esančias antraštes su `id`, paryškina jas slenkant puslapį ir hidruoja SSG generuotą statinį turinį.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatinis nuskaitymas ir atvaizdavimas CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Turinys', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG statinė hidratacija
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportai
+CeG3JccLhR3ICAS7uJRj5Q Numatytasis eksportas `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` gali būti konteinerio elementas arba `[[label, id, level], ...]`, grąžinamas `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Vardinis eksportas `tocHydrate(root, scroll_view = window, offset = 110)`: perima statinio atvaizdavimo `.Menu.Toc` mazgus ir susieja slenkimo paryškinimą, grąžina išjungimo funkciją
+@README.md/lv/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Raksta satura rādījuma navigācija
+snYrsTbRmPYvrMUdpy0xFw Labajā pusē peldošs satura rādījuma komponents, kas balstīts uz `Menu` un `scrollSpy` kombināciju. Tas automātiski skenē raksta konteinerī esošos virsrakstus ar `id`, sinhronizē izcelšanu ritināšanas laikā un atbalsta SSG statiskā satura rādījuma tiešu hidratāciju.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR automātiskā skenēšana un renderēšana
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Saturs', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG statiskā hidratācija
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri un eksportējamie elementi
+CeG3JccLhR3ICAS7uJRj5Q Noklusējuma eksports `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` var būt konteinera elements vai `[[label, id, level], ...]`; tiek atgriezts `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Nosauktais eksports `tocHydrate(root, scroll_view = window, offset = 110)`: pārņem statiski renderēto `.Menu.Toc` mezglu un piesaista ritināšanas izcelšanu; atgriež atinstalēšanas funkciju
+@README.md/mk/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навигација низ содржината на статијата
+snYrsTbRmPYvrMUdpy0xFw Компонента за флотирана содржина на десната страна, заснована на комбинација од `Menu` и `scrollSpy`, која автоматски ги скенира насловите со `id` од контејнерот на статијата, синхронизира истакнување при скролање и директно хидрира статички каталог при SSG.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR: автоматско скенирање и рендерирање
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Содржина', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG: статичко хидрирање
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извози
+CeG3JccLhR3ICAS7uJRj5Q Подразбиен извоз `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` прифаќа контејнерски елемент или `[[label, id, level], ...]`, враќа `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Именуван извоз `tocHydrate(root, scroll_view = window, offset = 110)`: презема статички рендирани чворови `.Menu.Toc` и ги поврзува со истакнување при скролање, враќајќи функција за отстранување
+@README.md/ml/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ലേഖന ഉള്ളടക്കപ്പട്ടിക നാവിഗേഷൻ
+snYrsTbRmPYvrMUdpy0xFw `Menu`-യും `scrollSpy`-യും ചേർന്ന് നിർമിച്ച വലതുവശത്ത് നീങ്ങിനിൽക്കുന്ന ഉള്ളടക്കപ്പട്ടിക കമ്പോണന്റ്; ലേഖന കണ്ടെയ്നറിൽ നിന്ന് `id` ഉള്ള തലക്കെട്ടുകൾ സ്വയം സ്കാൻ ചെയ്യുകയും സ്ക്രോളിനൊപ്പം ഹൈലൈറ്റ് ചെയ്യുകയും, SSG സ്റ്റാറ്റിക് ഉള്ളടക്കപ്പട്ടിക നേരിട്ട് ഹൈഡ്രേറ്റ് ചെയ്യുകയും ചെയ്യുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ഓട്ടോമാറ്റിക് സ്കാൻ റെൻഡറിംഗ്
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ഉള്ളടക്കപ്പട്ടിക', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG സ്റ്റാറ്റിക് ഹൈഡ്രേഷൻ
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # പാരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+CeG3JccLhR3ICAS7uJRj5Q ഡിഫോൾട്ട് എക്സ്പോർട്ട് `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src`-ന് കണ്ടെയ്നർ എലമെന്റോ `[[label, id, level], ...]` ഫോർമാറ്റോ പിന്തുണയ്ക്കുന്നു; `[setSource, setTitle, unmount]` തിരികെ നൽകുന്നു
+dS412ZSzfhzkcRH3twrjxg നെയിമഡ് എക്സ്പോർട്ട് `tocHydrate(root, scroll_view = window, offset = 110)`: സ്റ്റാറ്റിക്കായി റെൻഡർ ചെയ്ത `.Menu.Toc` നോഡുകൾ ഏറ്റെടുത്ത് സ്ക്രോൾ ഹൈലൈറ്റുമായി ബന്ധിപ്പിക്കുന്നു; അൺമൗണ്ട് ഫങ്ഷൻ തിരികെ നൽകുന്നു
+@README.md/mn/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Нийтлэлийн агуулгын хүснэгтийн навигаци
+snYrsTbRmPYvrMUdpy0xFw `Menu` болон `scrollSpy`-ийн хослолоор бүтээсэн баруун талд хөвж буй агуулгын хүснэгтийн компонент бөгөөд нийтлэлийн контейнерээс `id` бүхий гарчигуудыг автоматаар скан хийж илрүүлэх, гүйлгэхэд уялдаа өнгөөр онцлог болгох, мөн SSG-ийн статик хүснэгтийг шууд гидратлах боломжтой。
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR-ийн автоматаар скан хийж рендерлэх
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Агуулга', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG-ийн статик гидратаци
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметр болон экспортууд
+CeG3JccLhR3ICAS7uJRj5Q Өгөгдмэл экспорт `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` нь контейнер элемент эсвэл `[[label, id, level], ...]` хэлбэрийг дэмждэг，`[setSource, setTitle, unmount]` буцааж өгнө
+dS412ZSzfhzkcRH3twrjxg Нэртэй экспорт `tocHydrate(root, scroll_view = window, offset = 110)`：статик рендерлэлтийн `.Menu.Toc` зангилааг хүлээн авч гүйлгэхэд өнгөөр онцлог болгохыг холбоно，унтраах функцийг буцааж өгнө
+@README.md/mr/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # लेखाची विषयसूची आउटलाइन नेव्हिगेशन
+snYrsTbRmPYvrMUdpy0xFw उजव्या बाजूला तरंगणारा आउटलाइन घटक, जो `Menu` आणि `scrollSpy` यांच्या संयोगावर आधारित आहे; लेखाच्या कंटेनरमधून `id` असलेल्या शीर्षकांचे स्वयंचलित स्कॅनिंग, स्क्रोलिंगशी जोडलेले हायलाइटिंग आणि SSG स्थिर विषयसूचीचे थेट हायड्रेशन यांचे समर्थन करतो.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR स्वयंचलित स्कॅनिंग रेंडरिंग
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'विषयसूची', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG स्थिर हायड्रेशन
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर आणि एक्सपोर्ट
+CeG3JccLhR3ICAS7uJRj5Q डीफॉल्ट एक्सपोर्ट `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` मध्ये कंटेनर एलिमेंट किंवा `[[label, id, level], ...]` समर्थित आहे; परतावा `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg नामित एक्सपोर्ट `tocHydrate(root, scroll_view = window, offset = 110)`: स्थिर रेंडरिंगमधील `.Menu.Toc` नोड ताब्यात घेऊन स्क्रोलिंग हायलाइटिंगशी जोडतो; परतावा अनमाउंट फंक्शन
+@README.md/ms/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasi Rangka Kandungan Artikel
+snYrsTbRmPYvrMUdpy0xFw Komponen rangka kandungan terapung di sebelah kanan yang menggabungkan `Menu` dan `scrollSpy`, menyokong pengimbasan automatik tajuk ber-`id` daripada bekas artikel, penyorotan segerak tatalan, serta penghidratan langsung direktori statik SSG.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Imbasan automatik render CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Direktori', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Penghidratan statik SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan Eksport
+CeG3JccLhR3ICAS7uJRj5Q Eksport lalai `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` menyokong elemen bekas atau `[[label, id, level], ...]`, mengembalikan `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Eksport bernama `tocHydrate(root, scroll_view = window, offset = 110)`: mengambil alih nod `.Menu.Toc` yang dirender secara statik dan mengikat penyorotan tatalan, mengembalikan fungsi nyahpasang
+@README.md/my/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ဆောင်းပါးအကြောင်းအရာအညွှန်း နေဗီဂိတ်
+snYrsTbRmPYvrMUdpy0xFw `Menu` နှင့် `scrollSpy` တို့ ပေါင်းစပ်ထားသော ညာဘက်ပေါ်တွင် ပါးရွဲနေသည့် အကြောင်းအရာအညွှန်း ကော့မ္ပိုနင့်ဖြစ်ပြီး၊ ဆောင်းပါးကွန်တိန်နာထဲမှ `id` ပါသော ခေါင်းစဉ်များကို အလိုအလျောက် စကင်ဖတ်နိုင်ခြင်း၊ စာမျက်နှာရွှေ့သည့်အခါ အလိုက်သင့် အလင်းရောင်ပေးနိုင်ခြင်းနှင့် SSG စတေတစ်အညွှန်းကို တိုက်ရိုက် ဟိုက်ဒရိတ်လုပ်နိုင်ခြင်းတို့ ပံ့ပိုးပေးသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR အလိုအလျောက် စကင်ဖတ်ပြီး ရင်းစိုက်ခြင်း
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'အကြောင်းအရာအညွှန်း', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG စတေတစ်ဟိုက်ဒရိတ်လုပ်ခြင်း
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် ထုတ်ပေးချက်များ
+CeG3JccLhR3ICAS7uJRj5Q မူလထုတ်ပေးချက်မှာ `Toc(dom, title, src, scroll_view = window, offset = 110)` ဖြစ်သည်။ `src` သည် ကွန်တိန်နာအစိတ်အပိုင်း သို့မဟုတ် `[[label, id, level], ...]` ကို ပံ့ပိုးပြီး၊ `[setSource, setTitle, unmount]` ကို ပြန်လည်ပေးသည်။
+dS412ZSzfhzkcRH3twrjxg အမည်ပေးထုတ်ပေးချက်မှာ `tocHydrate(root, scroll_view = window, offset = 110)` ဖြစ်သည်။ စတေတစ်ရင်းစိုက်ထားသော `.Menu.Toc` နုဒ်များကို လွှဲပြောင်းယူဆောင်ပြီး စာမျက်နှာရွှေ့မှုနှင့် အလင်းရောင်ပေးမှုကို ချိတ်ဆက်ပေးကာ ဖျက်သိမ်းရေးဖန်ရှင်ကို ပြန်လည်ပေးသည်။
+@README.md/ne/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # लेख विषय-वस्तु सारांश नेभिगेसन
+snYrsTbRmPYvrMUdpy0xFw `Menu` र `scrollSpy` को संयोजनमा आधारित दायाँतर्फ तैरिने सारांश कम्पोनेन्ट, लेख कन्टेनरबाट `id` भएका शीर्षकहरू स्वतः स्क्यान गर्ने, स्क्रोलसँगै हाइलाइट गर्ने र SSG स्थिर सारांशलाई सिधै हाइड्रेट गर्ने सुविधा दिन्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR स्वतः स्क्यानिङ रेन्डरिङ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'विषय-वस्तु सारांश', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG स्थिर हाइड्रेसन
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र एक्सपोर्ट
+CeG3JccLhR3ICAS7uJRj5Q डिफल्ट एक्सपोर्ट `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` ले कन्टेनर एलिमेन्ट वा `[[label, id, level], ...]` लाई समर्थन गर्छ, फिर्ता `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg नामित एक्सपोर्ट `tocHydrate(root, scroll_view = window, offset = 110)`：स्थिर रेन्डरिङका `.Menu.Toc` नोडहरूलाई सम्हाली स्क्रोल हाइलाइटसँग बाँध्छ, अनमाउन्ट फलन फिर्ता गर्छ
+@README.md/nl/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigatie via de inhoudsopgave van een artikel
+snYrsTbRmPYvrMUdpy0xFw Een zwevende inhoudsopgave aan de rechterkant, gebaseerd op een combinatie van `Menu` en `scrollSpy`. Deze scanst automatisch koppen met een `id` uit de artikelcontainer, koppelt de actieve markering aan het scrollen en ondersteunt directe hydratatie van statische inhoudsopgaven bij SSG.
+TavC9qa-0VxLnyqVAHBTug # Voorbeeldgebruik
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatisch scannen en renderen met CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Inhoudsopgave', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratatie van statische inhoud bij SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+CeG3JccLhR3ICAS7uJRj5Q Standaardexport `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` accepteert een containerelement of `[[label, id, level], ...]` en retourneert `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Genaamde export `tocHydrate(root, scroll_view = window, offset = 110)`: neemt de statisch gerenderde `.Menu.Toc`-nodes over en koppelt de scrollgebaseerde actieve markering; retourneert een onmount-functie
+@README.md/nn/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasjon i innhaldsoversikt
+snYrsTbRmPYvrMUdpy0xFw Ein flytande innhaldsoversikt på høgre side, bygd på kombinasjonen av `Menu` og `scrollSpy`, som støttar automatisk skanning av overskrifter med `id` i artikkelbeholderen, rullingssynkronisert framheving og direkte hydrering av statisk SSG-innhaldsoversikt.
+TavC9qa-0VxLnyqVAHBTug # Brukareksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatisk skanning og vising med CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Innhaldsoversikt', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statisk hydrering med SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksportar
+CeG3JccLhR3ICAS7uJRj5Q Standardeksporten `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` tek imot ein behaldarelement eller `[[label, id, level], ...]`, returnerer `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Namneksporten `tocHydrate(root, scroll_view = window, offset = 110)` tek over dei statisk rendera `.Menu.Toc`-nodane og knytar dei til framheving ved rulling, returnerer ein avinstalleringsfunksjon
+@README.md/no/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasjon i artikkeloversikt
+snYrsTbRmPYvrMUdpy0xFw En flytende oversiktskomponent på høyre side, basert på kombinasjonen av `Menu` og `scrollSpy`. Støtter automatisk skanning av overskrifter med `id` i artikkelbeholderen, synkronisert markering ved rulling og direkte hydrering av statisk SSG-oversikt.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatisk skanning og gjengivelse med CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Innhold', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statisk hydrering med SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametere og eksport
+CeG3JccLhR3ICAS7uJRj5Q Standardeksporten `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` godtar et beholderelement eller `[[label, id, level], ...]`, og returnerer `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Navngitt eksport `tocHydrate(root, scroll_view = window, offset = 110)`: Tar over statisk gjengivde `.Menu.Toc`-noder og knytter dem til rullingsmarkering. Returnerer en opprydningsfunksjon.
+@README.md/or/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ଲେଖାର ବିଷୟବସ୍ତୁ ସାରାଂଶ ନେଭିଗେସନ୍
+snYrsTbRmPYvrMUdpy0xFw `Menu` ଏବଂ `scrollSpy` ସଂଯୋଜନ ଉପରେ ଆଧାରିତ ଡାହାଣ ପାର୍ଶ୍ୱରେ ଭାସମାନ ବିଷୟବସ୍ତୁ ସାରାଂଶ ଉପାଦାନ; ଏହା ଲେଖା କଣ୍ଟେନରରୁ `id` ଥିବା ଶୀର୍ଷକଗୁଡ଼ିକୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ସ୍କାନ୍ କରିବା, ସ୍କ୍ରୋଲ୍ ସହିତ ହାଇଲାଇଟ୍ ସମନ୍ୱୟ କରିବା ଏବଂ SSG ସ୍ଥିର ବିଷୟବସ୍ତୁ ସାରାଂଶକୁ ସିଧାସଳଖ ହାଇଡ୍ରେଟ୍ କରିବାକୁ ସମର୍ଥନ କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ସ୍ୱୟଂଚାଳିତ ସ୍କାନ୍ ରେଣ୍ଡରିଂ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ବିଷୟବସ୍ତୁ ସାରାଂଶ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ସ୍ଥିର ହାଇଡ୍ରେସନ୍
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର ଏବଂ ଏକ୍ସପୋର୍ଟ
+CeG3JccLhR3ICAS7uJRj5Q ଡିଫଲ୍ଟ ଏକ୍ସପୋର୍ଟ `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` କଣ୍ଟେନର ଏଲିମେଣ୍ଟ କିମ୍ବା `[[label, id, level], ...]`କୁ ସମର୍ଥନ କରେ ଏବଂ `[setSource, setTitle, unmount]` ଫେରାଏ
+dS412ZSzfhzkcRH3twrjxg ନାମିତ ଏକ୍ସପୋର୍ଟ `tocHydrate(root, scroll_view = window, offset = 110)`：ସ୍ଥିର ରେଣ୍ଡରିଂର `.Menu.Toc` ନୋଡ୍‌କୁ ଗ୍ରହଣ କରି ସ୍କ୍ରୋଲ୍ ହାଇଲାଇଟ୍ ସହିତ ବାଇଣ୍ଡ କରେ ଏବଂ ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଏ
+@README.md/pa/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ਲੇਖ ਸੰਕੇਤਨ-ਸੂਚੀ ਨੈਵੀਗੇਸ਼ਨ
+snYrsTbRmPYvrMUdpy0xFw `Menu` ਅਤੇ `scrollSpy` ਦੇ ਸੰਯੋਜਨ ਨਾਲ ਬਣਿਆ ਸੱਜੇ ਪਾਸੇ ਦਾ ਫਲੋਟਿੰਗ ਆਊਟਲਾਈਨ ਕੰਪੋਨੈਂਟ, ਜੋ ਲੇਖ ਕੰਟੇਨਰ ਵਿੱਚੋਂ `id` ਵਾਲੇ ਸਿਰਲੇਖਾਂ ਨੂੰ ਆਪ-ਸਕੈਨ ਕਰਨ, ਸਕ੍ਰੋਲ-ਜੋੜੀ ਹਾਈਲਾਈਟਿੰਗ, ਅਤੇ SSG ਸਟੈਟਿਕ ਸੰਕੇਤਨ-ਸੂਚੀ ਦੀ ਸਿੱਧੀ ਹਾਈਡ੍ਰੇਸ਼ਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੇ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ਆਪ-ਸਕੈਨ ਰੈਂਡਰਿੰਗ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'ਸੰਕੇਤਨ-ਸੂਚੀ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ਸਟੈਟਿਕ ਹਾਈਡ੍ਰੇਸ਼ਨ
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+CeG3JccLhR3ICAS7uJRj5Q ਡਿਫੋਲਟ ਐਕਸਪੋਰਟ `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` ਕੰਟੇਨਰ ਐਲੀਮੈਂਟ ਜਾਂ `[[label, id, level], ...]` ਦੋਵਾਂ ਨੂੰ ਸਮਰਥਨ ਦਿੰਦਾ ਹੈ, ਅਤੇ `[setSource, setTitle, unmount]` ਵਾਪਸ ਕਰਦਾ ਹੈ
+dS412ZSzfhzkcRH3twrjxg ਨਾਮ-ਵਾਲਾ ਐਕਸਪੋਰਟ `tocHydrate(root, scroll_view = window, offset = 110)`: ਸਟੈਟਿਕ ਰੈਂਡਰ ਕੀਤੇ `.Menu.Toc` ਨੋਡ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ ਅਤੇ ਸਕ੍ਰੋਲ-ਹਾਈਲਾਈਟਿੰਗ ਨਾਲ ਜੋੜਦਾ ਹੈ, ਅਤੇ ਅਨਮਾਊਂਟ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ
+@README.md/pl/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Nawigacja po spisie treści artykułu
+snYrsTbRmPYvrMUdpy0xFw Prawostronny, pływający komponent spisu treści oparty na połączeniu `Menu` i `scrollSpy`, który automatycznie skanuje nagłówki z atrybutem `id` w kontenerze artykułu, synchronizuje podświetlenie podczas przewijania oraz umożliwia bezpośrednią hydratację statycznego spisu treści w trybie SSG.
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatyczne skanowanie i renderowanie w trybie CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Spis treści', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratacja statycznego spisu treści w trybie SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry i eksporty
+CeG3JccLhR3ICAS7uJRj5Q Domyślny eksport `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` może być elementem kontenera lub `[[label, id, level], ...]`, zwraca `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Eksport nazwany `tocHydrate(root, scroll_view = window, offset = 110)`: przejmuje statycznie renderowane węzły `.Menu.Toc` i wiąże je z podświetlaniem podczas przewijania, zwraca funkcję odinstalowującą
+@README.md/pt/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navegação pelo índice do artigo
+snYrsTbRmPYvrMUdpy0xFw Componente flutuante lateral de índice, baseado na combinação de `Menu` e `scrollSpy`. Suporta a varredura automática de títulos com `id` a partir do contêiner do artigo, a sincronização de destaque com a rolagem e a hidratação direta do índice estático em SSG.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Varredura e renderização automáticas em CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Índice', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratação estática em SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportações
+CeG3JccLhR3ICAS7uJRj5Q Exportação padrão `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` aceita um elemento contêiner ou `[[label, id, level], ...]`, retornando `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Exportação nomeada `tocHydrate(root, scroll_view = window, offset = 110)`: assume os nós `.Menu.Toc` renderizados estáticamente e vincula o destaque por rolagem, retornando a função de desmontagem
+@README.md/ro/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigare prin cuprinsul articolului
+snYrsTbRmPYvrMUdpy0xFw Componentă flotantă laterală dreapta pentru cuprins, bazată pe combinația `Menu` și `scrollSpy`, care permite scanarea automată a titlurilor cu `id` din containerul articolului, evidențierea sincronizată la derulare și hidratarea directă a cuprinsului static în SSG.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Randare automată prin scanare CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Cuprins', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratare statică SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+CeG3JccLhR3ICAS7uJRj5Q Exportul implicit `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` acceptă un element container sau `[[label, id, level], ...]`, returnând `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Exportul numit `tocHydrate(root, scroll_view = window, offset = 110)`: preia nodurile `.Menu.Toc` randate static și le leagă de evidențierea la derulare, returnând funcția de dezmontare
+@README.md/ru/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навигация по оглавлению статьи
+snYrsTbRmPYvrMUdpy0xFw Компонент плавающего справа оглавления на основе комбинации `Menu` и `scrollSpy`, поддерживающий автоматическое сканирование заголовков с `id` из контейнера статьи, синхронизацию прокрутки с подсветкой, а также прямую гидратацию статического оглавления при SSG.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Автоматическое сканирование и рендеринг при CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Оглавление', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Гидратация статического оглавления при SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры и экспорт
+CeG3JccLhR3ICAS7uJRj5Q По умолчанию экспортируется `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` может быть элементом контейнера или массивом вида `[[label, id, level], ...]`, возвращает `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Именованный экспорт `tocHydrate(root, scroll_view = window, offset = 110)`: перехватывает узел `.Menu.Toc` статического рендеринга и привязывает к нему подсветку при прокрутке, возвращает функцию удаления привязки
+@README.md/si/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ලිපි වගන්ති සටහන් නැවිගේෂන්
+snYrsTbRmPYvrMUdpy0xFw `Menu` සහ `scrollSpy` සංයෝජනයක් මත පදනම් වූ දකුණු පැත්තේ පාවෙන වගන්ති සටහන් සංරචකයකි; එය ලිපි වාහකයෙන් `id` සහිත මාතෘකා ස්වයංක්‍රීයව ස්කෑන් කිරීමට, ස්ක්‍රෝල් සමඟ ඉස්මතු කිරීමට සහ SSG ස්ථිතික වගන්ති සටහන් සෘජුවම හයිඩ්‍රේට් කිරීමට සහාය වේ.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ස්වයංක්‍රීය ස්කෑන් රෙන්ඩරින්
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'සටහන්', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ස්ථිතික හයිඩ්‍රේෂන්
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ ආනයනය
+CeG3JccLhR3ICAS7uJRj5Q සාමාන්‍ය ආනයනය `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` වාහක මූලද්‍රව්‍යයක් හෝ `[[label, id, level], ...]` සඳහා සහාය වේ; `[setSource, setTitle, unmount]` ආපසු ලබා දෙයි.
+dS412ZSzfhzkcRH3twrjxg නම් කළ ආනයනය `tocHydrate(root, scroll_view = window, offset = 110)`: ස්ථිතික රෙන්ඩරින් `.Menu.Toc` නෝඩය අත්පත් කරගෙන ස්ක්‍රෝල් ඉස්මතු කිරීම සමඟ බැඳයි; අන්මෝන්ට් ශ්‍රිතයක් ආපසු ලබා දෙයි.
+@README.md/sk/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigácia v obsahu článku
+snYrsTbRmPYvrMUdpy0xFw Prvok s obsahom po pravej strane, ktorý kombinuje `Menu` a `scrollSpy`. Podporuje automatické skenovanie nadpisov s atribútom `id` v kontajneri článku, synchronizované zvýrazňovanie pri posúvaní a priamu hydrataciu statického obsahu pri SSG.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatické skenovanie a vykreslenie pri CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Obsah', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hydratácia statického obsahu pri SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre a exporty
+CeG3JccLhR3ICAS7uJRj5Q Predvolaný export `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` môže byť prvok kontajnera alebo pole `[[label, id, level], ...]`. Vracia `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Menovaný export `tocHydrate(root, scroll_view = window, offset = 110)`: prevezme staticky vykreslené uzly `.Menu.Toc` a prepojí zvýrazňovanie pri posúvaní. Vracia funkciu na odmontovanie
+@README.md/sl/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigacija po vsebini članka
+snYrsTbRmPYvrMUdpy0xFw Plavajoča stranska komponenta za pregled vsebine, ki združuje `Menu` in `scrollSpy`. Samodejno pregleda naslove z `id` v vsebniku članka, jih poudari ob pomiku ter omogoča neposredno hidracijo statične vsebine pri SSG.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Samodejno iskanje in izrisovanje pri CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Kazalo', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statična hidracija pri SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+CeG3JccLhR3ICAS7uJRj5Q Privzeti izvoz `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` podpira element vsebnika ali `[[label, id, level], ...]`, vrača pa `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Imenovani izvoz `tocHydrate(root, scroll_view = window, offset = 110)`: prevzame statično izrisane vozle `.Menu.Toc` in jih poveže s poudarjanjem ob pomiku ter vrača funkcijo za raznamestitev
+@README.md/sq/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigimi në përmbajtjen e artikullit
+snYrsTbRmPYvrMUdpy0xFw Përbërës strukturës lundruese në anën e djathtë, i bazuar në kombinimin e `Menu` me `scrollSpy`, që mbështet skanimin automatik të titujve me `id` nga kontejneri i artikullit, veçimin dinamik gjatë rrëshqitjes dhe hidratimin e drejtpërdrejtë të përmbajtjes statike në SSG.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Renderim automatik me CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Përmbajtja', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Hidratim statik me SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+CeG3JccLhR3ICAS7uJRj5Q Eksporti parazgjedhur `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` pranonë element kontejneri ose `[[label, id, level], ...]`, kthen `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Eksporti me emër `tocHydrate(root, scroll_view = window, offset = 110)`: merr nën kontroll nyjet `.Menu.Toc` të renderuara statikisht dhe i lidh me veçimin gjatë rrëshqitjes; kthen funksionin e çinstalimit
+@README.md/sr/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навигација по садржају чланка
+snYrsTbRmPYvrMUdpy0xFw Компонента садржаја која се креће десно, заснована на комбинацији `Menu` и `scrollSpy`; подржава аутоматско скенирање наслова са атрибутом `id` из контејнера чланка, синхронизовано истицање при скроловању, као и директну хидратацију статичког садржаја при SSG-у.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR аутоматско скенирање и рендеровање
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Садржај', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG статичка хидратација
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извози
+CeG3JccLhR3ICAS7uJRj5Q Подразумевани извоз `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` подржава елемент контејнера или `[[label, id, level], ...]`, враћа `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Именовани извоз `tocHydrate(root, scroll_view = window, offset = 110)`: преузима статички рендероване чворове `.Menu.Toc` и повезује их са истицањем при скроловању, враћајући функцију за уклањање
+@README.md/sv/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigering i artikelns innehållsförteckning
+snYrsTbRmPYvrMUdpy0xFw En flytande innehållsförteckning i högerkanten som kombinerar `Menu` och `scrollSpy`. Den kan automatiskt skanna rubriker med `id` i artikelns behållare, synkronisera markeringar vid skrollning och hydrera en statisk innehållsförteckning direkt vid SSG.
+TavC9qa-0VxLnyqVAHBTug # Exempel på användning
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Automatisk skanning och rendering med CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Förteckning', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Statisk hydrering med SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+CeG3JccLhR3ICAS7uJRj5Q Standardexporten `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` accepterar antingen ett behållarelement eller `[[label, id, level], ...]` och returnerar `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Namngiven export `tocHydrate(root, scroll_view = window, offset = 110)`: tar över statiskt renderade `.Menu.Toc`-noder och binder skrollningsmarkeringar, returnerar en avmonteringsfunktion
+@README.md/sw/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Urambishaji wa orodha ya maudhui ya makala
+snYrsTbRmPYvrMUdpy0xFw Kijenzi cha orodha ya maudhui kinachoelea upande wa kulia, kitakachotumia muunganisho wa `Menu` na `scrollSpy`, kinachoweza kusanya kiotomatiki vichwa vyenye `id` kutoka kwenye chombo cha makala, kuonyesha vichwa vinavyosogezwa kwa kuunganisha kusogea, na pia kuunda moja kwa moja orodha ya maudhui ya kimiminika ya SSG.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Uchoraji kiotomatiki wa CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Orodha ya Maudhui', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Uundaji wa kimiminika wa SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Vigezo na matoleo
+CeG3JccLhR3ICAS7uJRj5Q Matoleo ya chaguo-msingi `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` inakubali elementi ya chombo au `[[label, id, level], ...]`, hurudisha `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Matoleo ya kijina `tocHydrate(root, scroll_view = window, offset = 110)`: huchukua nodi ya `.Menu.Toc` iliyochorwa kimiminika na kuifungamana na kuonyesha vichwa vinavyosogezwa, halafu hurudisha utendaji wa kuondoa
+@README.md/ta/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # கட்டுரை உள்ளடக்கப் பட்டியல் வழிசெலுத்தல்
+snYrsTbRmPYvrMUdpy0xFw `Menu` மற்றும் `scrollSpy` ஆகியவற்றை ஒருங்கிணைத்து உருவாக்கப்பட்ட வலதுபுற மிதக்கும் உள்ளடக்கப் பட்டியல் கூறு; கட்டுரைக் கொள்கலனில் `id` கொண்ட தலைப்புகளைத் தானாகக் கண்டறிதல், ஸ்க்ரோல் செய்யும்போது ஒளிர்ந்து காட்டுதல், மேலும் SSG நிலையான உள்ளடக்கப் பட்டியலை நேரடியாக ஹைட்ரேட் செய்தல் ஆகியவற்றை ஆதரிக்கிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR தானியங்கிக் கண்டறிதல் மற்றும் வெளியீடு
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'உள்ளடக்கப் பட்டியல்', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG நிலையான ஹைட்ரேஷன்
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+CeG3JccLhR3ICAS7uJRj5Q இயல்புநிலை ஏற்றுதல் `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` கொள்கலன் உறுப்பு அல்லது `[[label, id, level], ...]` ஆகிய இரண்டையும் ஆதரிக்கிறது; `[setSource, setTitle, unmount]` என்பதைத் திருப்பி அளிக்கிறது.
+dS412ZSzfhzkcRH3twrjxg பெயரிடப்பட்ட ஏற்றுதல் `tocHydrate(root, scroll_view = window, offset = 110)`: நிலையாக வெளியிடப்பட்ட `.Menu.Toc` நோட்டைக் கையிலெடுத்து, ஸ்க்ரோல் செய்யும்போது ஒளிர்ந்து காட்டும் வசதியுடன் இணைக்கிறது; நீக்கும் செயலியைத் திருப்பி அளிக்கிறது.
+@README.md/te/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # వ్యాసం సూచిక అవుట్‌లైన్ నావిగేషన్
+snYrsTbRmPYvrMUdpy0xFw `Menu` మరియు `scrollSpy` కలయికపై ఆధారపడిన కుడివైపు ఫ్లోటింగ్ అవుట్‌లైన్ కంపోనెంట్; ఇది వ్యాసం కంటైనర్ నుంచి `id` ఉన్న శీర్షికలను స్వయంచాలకంగా స్కాన్ చేయడం, స్క్రోల్‌తో అనుసంధానించి హైలైట్ చేయడం, అలాగే SSG స్టాటిక్ సూచికను నేరుగా హైడ్రేట్ చేయడాన్ని మద్దతు ఇస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR స్వయంచాలక స్కానింగ్ మరియు రెండరింగ్
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'సూచిక', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG స్టాటిక్ హైడ్రేషన్
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతులు
+CeG3JccLhR3ICAS7uJRj5Q డిఫాల్ట్ ఎగుమతి `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` కంటైనర్ ఎలిమెంట్‌ను లేదా `[[label, id, level], ...]`ను మద్దతు ఇస్తుంది; `[setSource, setTitle, unmount]`ను తిరిగి ఇస్తుంది
+dS412ZSzfhzkcRH3twrjxg నామిత ఎగుమతి `tocHydrate(root, scroll_view = window, offset = 110)`：స్టాటిక్‌గా రెండర్ చేసిన `.Menu.Toc` నోడ్‌ను స్వాధీనం చేసుకుని స్క్రోల్ హైలైటింగ్‌తో బంధిస్తుంది; అన్‌మౌంట్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది
+@README.md/tg/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навигатсияи нақшарии муҳтавои мақола
+snYrsTbRmPYvrMUdpy0xFw Компоненти нақшарии шиновар дар тарафи рост, ки бар асоси таркиби `Menu` ва `scrollSpy` сохта шудааст; сканкунии худкори сарлавҳаҳои дорои `id` аз контейнери мақола, равшанкунии пайваста ҳангоми скролл ва гидрататсияи мустақими каталоги статикии SSG-ро дастгирӣ мекунад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR: сканкунӣ ва рендеринги худкор
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Муҳтаво', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG: гидрататсияи статикӣ
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва экспортҳо
+CeG3JccLhR3ICAS7uJRj5Q Экпорти пешфарз `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` элемент-контейнер ё `[[label, id, level], ...]`-ро дастгирӣ мекунад; қимати баргардондашуда: `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Экпорти номгузорӣшуда `tocHydrate(root, scroll_view = window, offset = 110)`: гиреҳҳои `.Menu.Toc`-и рендеринги статикиро идора карда, равшанкунии ҳангоми скроллро ба онҳо пайваст мекунад; функсияи беҳдоштро бармегардонад
+@README.md/th/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # การนำทางโครงร่างสารบัญของบทความ
+snYrsTbRmPYvrMUdpy0xFw ส่วนประกอบสารบัญแบบลอยด้านขวาที่ทำงานร่วมกันระหว่าง `Menu` และ `scrollSpy` รองรับการสแกนหัวข้อที่มี `id` จากคอนเทนเนอร์บทความโดยอัตโนมัติ การไฮไลต์ที่เชื่อมโยงกับการเลื่อนหน้าจอ และการไฮเดรตสารบัญแบบสถิตสำหรับ SSG โดยตรง
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // การสแกนและเรนเดอร์อัตโนมัติสำหรับ CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'สารบัญ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // การไฮเดรตแบบสถิตสำหรับ SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และค่าส่งคืน
+CeG3JccLhR3ICAS7uJRj5Q ค่าส่งคืนโดยค่าเริ่มต้น `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` รองรับทั้งคอนเทนเนอร์แบบองค์ประกอบหรือ `[[label, id, level], ...]` และส่งคืน `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg ค่าส่งคืนแบบระบุชื่อ `tocHydrate(root, scroll_view = window, offset = 110)`: เข้าควบคุมโหนด `.Menu.Toc` ที่เรนเดอร์แบบสถิตและผูกไฮไลต์การเลื่อนหน้าจอ พร้อมส่งคืนฟังก์ชันยกเลิกการติดตั้ง
+@README.md/tl/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Navigasyon sa Balangkas ng Artikulo
+snYrsTbRmPYvrMUdpy0xFw Isang floating na component ng balangkas sa kanang gilid na binubuo ng `Menu` at `scrollSpy`, na sumusuporta sa awtomatikong pag-scan ng mga heading na may `id` mula sa container ng artikulo, pag-highlight na nauugnay sa pag-scroll, at direktang hydration ng static na directory sa SSG.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Awtomatikong pag-scan at pag-render sa CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Balangkas', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Static na hydration sa SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Mga Parameter at Export
+CeG3JccLhR3ICAS7uJRj5Q Ang default export na `Toc(dom, title, src, scroll_view = window, offset = 110)`: ang `src` sumusuporta sa isang container element o `[[label, id, level], ...]`, at nagbabalik ng `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Ang named export na `tocHydrate(root, scroll_view = window, offset = 110)`: kinukuha nito ang mga node ng `.Menu.Toc` na na-render nang static at iniuugnay ang pag-highlight sa pag-scroll, at nagbabalik ng function para sa pag-unmount
+@README.md/tr/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Makale İçindekiler Tablosu Navigasyonu
+snYrsTbRmPYvrMUdpy0xFw `Menu` ve `scrollSpy` birleşimine dayalı sağda sabit duran içindekiler tablosu bileşeni; makale kapsayıcısından `id` etiketli başlıkları otomatik olarak tarar, kaydırma ile eş zamanlı vurgulama yapar ve SSG statik içindekiler tablosunu doğrudan su basarak oluşturur.
+TavC9qa-0VxLnyqVAHBTug # Kullanım Örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR otomatik tarama ve oluşturma
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'İçindekiler', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG statik su basma
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametreler ve Dışa Aktarımlar
+CeG3JccLhR3ICAS7uJRj5Q Varsayılan dışa aktarım `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` bir kapsayıcı öğesini veya `[[label, id, level], ...]` formatını destekler; `[setSource, setTitle, unmount]` döndürür.
+dS412ZSzfhzkcRH3twrjxg İsimli dışa aktarım `tocHydrate(root, scroll_view = window, offset = 110)`: Statik olarak oluşturulmuş `.Menu.Toc` düğümünü devralır ve kaydırma vurgulamasını bağlar; kaldırma işlevi döndürür.
+@README.md/tt/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Мәкалә эчтәлегенә навигация
+snYrsTbRmPYvrMUdpy0xFw `Menu` һәм `scrollSpy` комбинациясенә нигезләнгән уң якта йөзүче эчтәлек компоненты; ул мәкалә контейнерындагы `id` булган башлыкларны автоматик сканерлый, скроллау белән бәйле ялтыратуны тәэмин итә һәм SSG статик эчтәлеген турыдан-туры гидратацияли.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR режимында автоматик сканерлау һәм рендеринг
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Эчтәлек', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG режимында статик гидратация
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспортлар
+CeG3JccLhR3ICAS7uJRj5Q Дәү импорты `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` контейнер элементы яки `[[label, id, level], ...]` форматындагы массив кабул итә; `[setSource, setTitle, unmount]` кайтара.
+dS412ZSzfhzkcRH3twrjxg Исемен белән экспортланган `tocHydrate(root, scroll_view = window, offset = 110)`: статик рендерингтагы `.Menu.Toc` төеннәрен идарәгә ала һәм скроллау ялтыратуын бәйли; юк итү функциясен кайтара.
+@README.md/ug/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # ماقالە كاتالوگ نەۋىگاتسىيەسى
+snYrsTbRmPYvrMUdpy0xFw `Menu` بىلەن `scrollSpy` نى بىرلەشتۈرۈپ ياسالغان ئوڭ تەرەپتە يۈزۈۋاتقان كاتالوگ كومپونېنتى بولۇپ، ماقالە قۇتىسىدىن `id` سى بار ماۋزۇلارنى ئاپتوماتىك تەكشۈرۈش، سىيرىلغاندا ماسلاشتۇرۇپ يورۇتۇش ۋە SSG تۇراقلىق كاتالوگنى بىۋاسىتە گىدراتسىيە قىلىشنى قوللايدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR ئاپتوماتىك تەكشۈرۈپ نەتىجىلەش
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'كاتالوگ', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG تۇراقلىق گىدراتسىيە
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە ئېكسپورت
+CeG3JccLhR3ICAS7uJRj5Q ئۈنۈملۈك ئېكسپورت `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` قۇتى ئېلېمېنتى ياكى `[[label, id, level], ...]` شەكلىنى قوللايدۇ، قايتۇرۇلۇشى `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg ئاتلىق ئېكسپورت `tocHydrate(root, scroll_view = window, offset = 110)`: تۇراقلىق نەتىجىلەنگەن `.Menu.Toc` تۈگۈنلىرىنى باشقۇرۇپ سىيرىلغاندا يورۇتۇشنى باغلايدۇ، ئۇلىنىشنى توختىتىش فۇنكسىيەسىنى قايتۇرىدۇ
+@README.md/uk/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Навігація за змістом статті
+snYrsTbRmPYvrMUdpy0xFw Компонент плаваючого правого змісту на основі поєднання `Menu` та `scrollSpy`, що підтримує автоматичне сканування заголовків із `id` у контейнері статті, синхронізацію виділення під час прокручування та пряму гідратацію статичного змісту при SSG.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Автоматичне сканування та рендеринг у CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Зміст', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Гідратація статичного змісту при SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри та експорти
+CeG3JccLhR3ICAS7uJRj5Q За замовчуванням експортується `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` може бути елементом контейнера або масивом `[[label, id, level], ...]`; повертає `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Іменовано експортується `tocHydrate(root, scroll_view = window, offset = 110)`: бере під контроль вузли `.Menu.Toc` статичного рендерингу та прив'язує до них виділення під час прокручування; повертає функцію розмонтування
+@README.md/ur/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # مضمون کی فہرستِ مطالبات کا خاکہ نیویگیشن
+snYrsTbRmPYvrMUdpy0xFw `Menu` اور `scrollSpy` کے امتزاج پر مبنی دائیں جانب تیرتا ہوا فہرستِ مطالبات کمپوننٹ، جو مضمون کے کنٹینر سے خودکار طور پر `id` والے عنوانات اسکین کرتا ہے، اسکرولنگ کے ساتھ نمایاں کرنے کی سہولت دیتا ہے، اور SSG کے ساکن فہرستِ مطالبات کو براہِ راست ہائیڈریٹ کرتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR خودکار اسکیننگ اور رینڈرنگ
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'فہرست', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG ساکن ہائیڈریشن
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+CeG3JccLhR3ICAS7uJRj5Q ڈیفالٹ ایکسپورٹ `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` کنٹینر عنصر یا `[[label, id, level], ...]` دونوں کو سپورٹ کرتا ہے، اور `[setSource, setTitle, unmount]` واپس کرتا ہے۔
+dS412ZSzfhzkcRH3twrjxg نامزد ایکسپورٹ `tocHydrate(root, scroll_view = window, offset = 110)`: یہ ساکن رینڈرنگ کے `.Menu.Toc` نوڈ کو سنبھالتا ہے اور اسکرولنگ کے ساتھ نمایاں کرنے کی سہولت منسلک کرتا ہے، اور انماؤنٹ فنکشن واپس کرتا ہے۔
+@README.md/uz/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Maqola mazmuni konturi navigatsiyasi
+snYrsTbRmPYvrMUdpy0xFw `Menu` va `scrollSpy` kombinatsiyasiga asoslangan o‘ng tomondagi suzuvchi kontur komponenti; maqola konteyneridan `id` belgisi bor sarlavhalarni avtomatik skanerlash, aylantirish bilan bog‘liq ajratib ko‘rsatish hamda SSG statik mazmunini bevosita gidratatsiya qilishni qo‘llab-quvvatlaydi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR orqali avtomatik skanerlash va renderlash
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Mazmun', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG orqali statik gidratatsiya
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksportlar
+CeG3JccLhR3ICAS7uJRj5Q Standart eksport `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` konteyner elementini yoki `[[label, id, level], ...]` formatini qo‘llab-quvvatlaydi, `[setSource, setTitle, unmount]` ni qaytaradi
+dS412ZSzfhzkcRH3twrjxg Nomlangan eksport `tocHydrate(root, scroll_view = window, offset = 110)`: statik renderlangan `.Menu.Toc` tugunlarini boshqarib, ularni aylantirishda ajratib ko‘rsatish bilan bog‘laydi va bekor qilish funksiyasini qaytaradi
+@README.md/vi/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # Điều hướng sơ đồ mục lục bài viết
+snYrsTbRmPYvrMUdpy0xFw Thành phần sơ đồ mục lục nổi bên phải kết hợp giữa `Menu` và `scrollSpy`, hỗ trợ tự động quét các tiêu đề có `id` từ vùng chứa bài viết, đồng bộ hóa khi cuộn để làm nổi bật, cũng như thủy hợp trực tiếp mục lục tĩnh SSG.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // Tự động quét và render CSR
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, 'Mục lục', article_el)
+m0Dk98JMN_8AjMAnGEItoA // Thủy hợp tĩnh SSG
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Tham số và giá trị xuất ra
+CeG3JccLhR3ICAS7uJRj5Q Hàm mặc định xuất ra `Toc(dom, title, src, scroll_view = window, offset = 110)`: `src` hỗ trợ phần tử vùng chứa hoặc `[[label, id, level], ...]`, trả về `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg Hàm được đặt tên xuất ra `tocHydrate(root, scroll_view = window, offset = 110)`: tiếp quản các nút `.Menu.Toc` đã render tĩnh và liên kết hiệu ứng làm nổi bật khi cuộn, trả về hàm hủy kết nối
+@README.md/zh-TW/ZTg3SkKDAO8PL-mPY0ZqaQ
+luQ2CtXIC3JgX60vEjbhCg # 文章目錄大綱導航
+snYrsTbRmPYvrMUdpy0xFw 基於 `Menu` 與 `scrollSpy` 組合的右側浮動大綱組件，支援從文章容器自動掃描帶 `id` 的標題、滾動聯動高亮，以及 SSG 靜態目錄直接水合。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+psMEeqxPuzem5KDtMNy4UQ import Toc, { tocHydrate } from './ui/Toc/_.js'
+xXhUKHntnJ02yZz3dDRUyw // CSR 自動掃描渲染
+3rS67F9c7HET-ZhBjPQ50A const [setSource, setTitle, unmount] = Toc(aside, '目錄', article_el)
+m0Dk98JMN_8AjMAnGEItoA // SSG 靜態水合
+m5BbjPiRNrYN3vOF18L8oA const unHydrate = tocHydrate(document.querySelector('.Toc'))
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 參數與導出
+CeG3JccLhR3ICAS7uJRj5Q 預設導出 `Toc(dom, title, src, scroll_view = window, offset = 110)`：`src` 支援容器元素或 `[[label, id, level], ...]`，傳回 `[setSource, setTitle, unmount]`
+dS412ZSzfhzkcRH3twrjxg 命名導出 `tocHydrate(root, scroll_view = window, offset = 110)`：接管靜態渲染 `.Menu.Toc` 節點並綁定滾動高亮，傳回解除安裝函式

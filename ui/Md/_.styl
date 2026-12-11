@@ -1,0 +1,503 @@
+.Md
+  text-autospace normal
+  display block
+  font-variation-settings 'wght' 360
+  font-size 15px
+  font-weight 360
+  line-height 1.875
+  color #333
+  word-wrap break-word
+
+  &>*
+    margin-block 14px
+
+  @media (max-width 700px)
+    &>*
+      margin-block 12px
+
+  >h1, >h2, >h3, >h4, >h5
+    display block
+    width fit-content
+    max-width 100%
+    position relative
+    font-variation-settings 'wght' 600
+    font-weight 600
+    background var(--bg-head)
+    background-clip text
+    color transparent
+    text-shadow var(--sh-head, 0 1px 1px #ffffff1f)
+    scroll-margin-top calc(var(--nav-top, 82px) + 14px)
+
+    >.MdA
+      position absolute
+      left -22px
+      top 0
+      width 22px
+      height 22px
+      display inline-flex
+      align-items center
+      justify-content center
+      text-decoration none
+      background transparent
+      background-clip border-box
+      text-shadow none
+      color var(--c-meta, #86868b)
+      opacity 0
+      transition opacity 0.18s ease, color 0.18s ease
+
+      &::before
+        content ''
+        display block
+        width 14px
+        height 14px
+        background currentColor
+        mask-image url('./svg/h.svg')
+        mask-position center
+        mask-repeat no-repeat
+        mask-size contain
+
+      @media (max-width 700px)
+        position static
+        width 20px
+        height 20px
+        margin-left 6px
+        vertical-align middle
+
+    &:hover > .MdA, > .MdA:focus-visible
+      opacity 0.85
+      color var(--c-sub, #666)
+
+    > .MdA:hover, > .MdA:focus-visible
+      opacity 1
+      color var(--c-main, #0071e3)
+
+  >h1
+    font-size 28px
+    line-height 1.3
+    margin-block-start var(--sp-sec, 16px)
+
+    >.MdA
+      height 36px
+
+  >h2
+    font-size 22px
+    line-height 1.3
+    margin-block-start var(--sp-sec, 16px)
+
+    >.MdA
+      height 29px
+
+  >h3
+    font-size 18px
+    line-height 1.35
+    margin-block-start var(--sp-sec, 16px)
+
+    >.MdA
+      height 24px
+
+    >.MdA::before
+      width 12px
+      height 12px
+
+  >h4
+    font-size 16px
+    line-height 1.4
+
+    >.MdA::before
+      width 12px
+      height 12px
+
+  >h5
+    font-size 15px
+    line-height 1.5
+
+    >.MdA::before
+      width 12px
+      height 12px
+
+  b, strong
+    color #111
+    font-variation-settings 'wght' 600
+    font-weight 600
+
+  del
+    text-decoration line-through
+    opacity 0.7
+
+  ul, ol
+    display flex
+    flex-direction column
+    gap 8px
+    list-style none
+    margin-inline 0
+    padding 0
+    position relative
+    width 100%
+
+    ul, ol
+      margin-block 6px 0
+
+  ul
+    margin-left 20px
+    width calc(100% - 20px)
+
+  ol
+    counter-reset index
+    margin-left 0
+    width 100%
+
+  li>ol
+    margin-left 24px
+    width calc(100% - 24px)
+
+  ul>li, ol>li
+    display block
+    list-style none
+    position relative
+    color #333
+
+    >p
+      margin 0
+
+      &:not(:last-child)
+        margin-bottom 8px
+
+  ul>li
+    &::before
+      content ''
+      position absolute
+      left -19px
+      top 9px
+      width 11px
+      height 11px
+      background currentColor
+      mask-image url('./svg/arrow.svg')
+      mask-position center
+      mask-repeat no-repeat
+      mask-size contain
+      opacity 0.52
+
+  ol>li
+    &::before
+      align-items center
+      background #00000008
+      border 1px solid #00000014
+      border-radius 10px
+      box-sizing border-box
+      color #333
+      content counters(index, '.')
+      counter-increment index
+      display inline-flex
+      font-size 10px
+      font-weight 600
+      height 18px
+      justify-content center
+      line-height 1
+      margin-right 10px
+      min-width 18px
+      opacity 0.85
+      padding 0 5px
+      vertical-align 1px
+      white-space nowrap
+
+  >ul>li:has(>input[type='checkbox'])::before
+    display none
+
+  >ul>li>input[type='checkbox']
+    appearance none
+    background url('./svg/todo.svg') no-repeat center / contain
+    border 0
+    cursor default
+    flex-shrink 0
+    height 16px
+    left -20px
+    margin 0
+    outline none
+    position absolute
+    top 6px
+    width 16px
+
+    &:checked
+      background url('./svg/done.svg') no-repeat center / contain
+
+  :not(pre)>code
+    padding 3px 6px
+    margin 0 4px
+    border-radius 6px
+    background linear-gradient(180deg, #f5f5f5 0, #fff 100%)
+    background-clip border-box
+    border 1px solid #ccc
+    box-shadow inset 0 1px 2px #0000000f
+    text-shadow none
+    font-variation-settings 'wght' 400
+    font-weight 400
+    font-size 13px
+    color #222
+    vertical-align 0
+
+    &:first-child
+      margin-left 0
+
+  a:not(.MdA)
+    position relative
+    color inherit
+    font-variation-settings 'wght' 400
+    font-weight 400
+    text-decoration none
+    transition all 0.2s ease
+    z-index 1
+
+    &::after
+      content ''
+      position absolute
+      left 0
+      bottom -4px
+      width 100%
+      height 1px
+      background currentColor
+      mask-image url('./svg/line.svg')
+      mask-size 100% 100%
+      transition all 0.25s ease
+      z-index -1
+
+    &:hover
+      color #06f
+      font-variation-settings 'wght' 600
+      font-weight 600
+
+      &::after
+        bottom -8px
+        height 12px
+        background #ffe00099
+        mask-image none
+
+  blockquote
+    position relative
+    margin-inline 0
+    padding 4px 0 4px 32px
+    color #444
+
+    p
+      margin 0
+
+      &:not(:last-child)
+        margin-bottom 8px
+
+    &::before
+      content ''
+      position absolute
+      left 0
+      top 6px
+      width 20px
+      height 20px
+      background url('./svg/quote.svg') no-repeat left center / contain
+      opacity 0.5
+
+    &.q
+      backdrop-filter blur(16px) saturate(160%)
+      border-radius 14px
+      box-shadow inset 0 1px 0 #ffffffcc
+      padding 15px 20px 15px 54px
+      width 100%
+      box-sizing border-box
+
+      &::before
+        display none
+
+      .qt
+        position absolute
+        left 14px
+        top 14px
+        width 28px
+        height 28px
+        border-radius 50%
+        box-sizing border-box
+        display flex
+        align-items center
+        justify-content center
+        font-size 0
+        margin 0
+        padding 0
+        background linear-gradient(180deg, #fffffff8 0%, #f5f7faf5 100%)
+        backdrop-filter blur(8px)
+        border 1px solid transparent
+        box-shadow inset 0 1px 0 #fff
+
+        .qi
+          display block
+          flex-shrink 0
+          width 15px
+          height 15px
+          mask-position center
+          mask-repeat no-repeat
+          mask-size contain
+
+      &.note
+        background #3b82f60a
+        border 1px solid #3b82f62e
+
+        .qt
+          border-color #3b82f63d
+
+        .qi
+          background #3b82f6
+          mask-image url('./svg/note.svg')
+
+      &.tip
+        background #10b98108
+        border 1px solid #10b9812e
+
+        .qt
+          border-color #10b9813d
+
+        .qi
+          background #10b981
+          mask-image url('./svg/tip.svg')
+
+      &.important
+        background #f59e0b0a
+        border 1px solid #f59e0b33
+
+        .qt
+          border-color #f59e0b42
+
+        .qi
+          background #f59e0b
+          mask-image url('./svg/important.svg')
+
+      &.warning
+        background #ea580c0d
+        border 1px solid #ea580c33
+
+        .qt
+          border-color #ea580c42
+
+        .qi
+          background #ea580c
+          mask-image url('./svg/warning.svg')
+
+      &.caution
+        background #dc26260d
+        border 1px solid #dc262633
+
+        .qt
+          border-color #dc262642
+
+        .qi
+          background #dc2626
+          mask-image url('./svg/caution.svg')
+
+  hr
+    width 100%
+    height 1px
+    border none
+    margin-block 20px
+    margin-inline 0
+    background url('./svg/hline.svg') repeat-x left center / 512px
+    opacity 0.5
+
+  .MdCodeSlot
+    width 100%
+
+  .MdCodeWrap
+    display flex
+    align-items flex-start
+    width 100%
+    border-radius 12px
+    background var(--bg-code)
+    border 1px solid #0000000f
+    box-shadow 0 4px 20px -5px #00000005, inset 0 1px 2px #fffc
+    box-sizing border-box
+
+    >pre.MdCode
+      flex 1
+      min-width 0
+      margin 0
+      padding 16px 10px 16px 20px
+      border none
+      background transparent
+      border-radius 0
+      font-size 13px
+      line-height 1.55
+      color #1f2937
+      overflow-x auto
+      box-sizing border-box
+
+    &>.MdCodeCopy
+      flex-shrink 0
+      padding 10px 10px 0 0
+
+  >pre.MdCode
+    width 100%
+    padding 16px 20px
+    border-radius 12px
+    background var(--bg-code)
+    border 1px solid #0000000f
+    box-shadow 0 4px 20px -5px #00000005, inset 0 1px 2px #fffc
+    font-size 13px
+    line-height 1.55
+    color #1f2937
+    overflow-x auto
+    box-sizing border-box
+
+  >table
+    width 100%
+    backdrop-filter blur(10px)
+    background #fffd
+    border 1px solid #0000000f
+    border-collapse separate
+    border-spacing 0
+    border-radius 12px
+    box-shadow 0 4px 30px #00000008
+    overflow hidden
+    font-size 14px
+
+    th, td
+      padding 14px 18px
+      border-bottom 1px solid #eee
+      border-right 1px solid #eee
+      text-align left
+      transition background-color 0.2s ease
+
+      &:last-child
+        border-right none
+
+      @media (max-width 600px)
+        padding 10px 12px
+        font-size 12px
+
+    th
+      background-color #00000005
+      color #333
+      font-weight 600
+
+    tbody tr:last-child td
+      border-bottom none
+
+    tbody tr:hover td
+      background-color #00000005
+
+  .left
+    text-align left
+
+  .center
+    text-align center
+
+  .right
+    text-align right
+
+  .MdMathBlock
+    width 100%
+    overflow-x auto
+    padding 8px 0
+
+  img
+    max-width 100%
+    height auto
+    display block
+
+  &>:first-child
+    margin-block-start 0
+
+  &>:last-child
+    margin-block-end 0

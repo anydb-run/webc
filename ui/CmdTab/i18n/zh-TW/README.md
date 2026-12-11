@@ -1,0 +1,27 @@
+# 多來源命令切換面板
+
+整合 `Tab`、`Select`、`Code` 與 `store` 的複合命令展示面板，支援在分頁標題內嵌下拉選單、實時聯動命令輸出與本機偏好設定持久化。
+
+## 使用範例
+
+```js
+import CmdTab from './ui/CmdTab/_.js'
+
+const [setLabels, refresh, unmount] = CmdTab(
+  host,
+  [
+    ['online', '線上', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+    ['local', '本機', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+  ],
+  'online',
+  'tab_key'
+)
+```
+
+## 參數與傳回值
+
+- `dom`：掛載宿主節點
+- `tab_li`：分頁元組清單 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+- `active_val`：預設啟動的分頁鍵值
+- `store_key`：可選的分頁選取狀態持久化鍵名
+- 傳回 `[setLabels, refresh, unmount]`：動態更新分頁標題、強制刷新命令內容與解除掛載清理函式

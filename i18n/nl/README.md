@@ -1,0 +1,168 @@
+# webc
+
+Minimale frameworkvrije functionele webcomponentenarchitectuur en buildtoolchain.
+
+Elk component wordt in een eigen map opgeslagen met broncode, stijlen, meertalige termen en een preview-ingangspunt; de buildfase ondersteunt het produceren van native ESM-artifacten zonder npm-afhankelijkheden, die rechtstreeks gedownload en aangepast kunnen worden of via een online-URL geïmporteerd kunnen worden.
+
+Op basis van [oxc-parser](https://www.npmjs.com/package/oxc-parser) worden `$i18n`-aanroepen op compileertijd herschreven naar taalpakkettoegang via positie-indexering, zodat interface-tekst bij taalwissel ter plaatse vernieuwd wordt zonder de pagina te herladen.
+
+Tijdens de ontwikkelfase worden termen per component op aanvraag geladen met hot-reloadondersteuning; onafhankelijke release-pakketten en componentdemos laden het bijbehorende taalpakket per component op aanvraag; de hoofdtekst van de gehele site wordt per taal samengevoegd tot bestanden met inhouds-hash, optioneel te uploaden naar objectopslag of te schrijven naar een lokale map.
+
+## Handleiding
+
+- [Componentontwikkelingsflow](./dev.md): vierlagen-reusearchitectuur, scaffolding-aanmaak, logische implementatie en acceptatietraject
+- [Style- en naadloze ontwerpspecificaties](./styl.md): `Lg`/`Bg`
+- [Gids voor demo's schrijven en debuggen](./demo.md): preview zonder backend, meertalig op aanvraag, hot reload en browser-acceptatielijst
+- [Compile-time meertaligheid en documentatiestandaard](./i18n.md): itemformaat, `$i18n`-macro, reactief bijwerken van dynamische databronnen en vertalingen
+
+## Installatie
+
+De command line tool globaal installeren ([Bun](https://bun.sh/) moet eerst geïnstalleerd zijn):
+
+```sh
+bun i -g @webc.site/cli
+```
+
+Bij ontwikkeling in de broncode van dit repo kun je na het installeren van dependencies via scripts snel uitvoeren:
+
+```sh
+bun i
+bun dev
+bun test
+```
+
+## Gebruik
+
+Componenten maken, showcase-site preview starten, in twee stappen een onafhankelijk componentpakket bouwen en downloaden naar het consumentenproject:
+
+```sh
+# Nieuw component-scaffold aanmaken
+webc new Alert
+
+# Volledige component-showcase-site starten (browser bezoeken: http://127.0.0.1:3000)
+webc dev
+
+# Geïsoleerde debug van een enkele component starten (browser bezoeken: http://127.0.0.1:3000)
+webc dev Copy
+
+# Onafhankelijke statische showcase-site bouwen en lokaal voorvertonen (HTML + Islands + demo-taalpakket via lazy load)
+webc site --preview
+
+# Stap 1: Leesbaar, nul-npm-afhankelijk downloadbaar component naar dist/dl bouwen
+webc dl
+
+# Stap 2: Tweeklaagspakket met online-URL-verwijzing en npm-publicatie van dist/dl naar dist/pub bouwen
+webc pub
+
+# Component en afhankelijks met nul npm downloaden van CDN of lokale map naar src/ui (package.json blijft ongewijzigd)
+webc add Copy Toast -o src/ui
+```
+
+U kunt de bouwproducten van de tweede stap ook rechtstreeks importeren via een online-URL in de browser of front-ende-code (pure stijlonderdelen worden uitsluitend als side-effect geïmporteerd):
+
+```js
+import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+import 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Load.js'
+```
+
+## Pakketstructuur
+
+- [@webc.site/cli](../../pkg/cli/): command line tool met geïntegreerde scaffolding, debugging, vertaling, tweestaps-bouw, nul-npm-download en statische site-verpakkingsworkflow
+- [@webc.site/compile](../../pkg/compile/): `$i18n`-abstract syntax tree-compiler, import-afhankelijkheidsscanner en `.nt`-taalpakket compileer-verifier
+- [@webc.site/i18n](../../pkg/i18n/): meertalig statbeheer, globale cross-instance bus, cross-tab-pagina broadcast en runtime-on-aanvraag-loader
+- [@webc.site/rsbuild](../../pkg/rsbuild/): [Rsbuild](https://rsbuild.dev/)-plug-in met geïntegreerde Stylus-validatie, common bootstrap-generator en `$i18n`-compileer-transformatie
+- [@webc.site/site](../../pkg/site/): statische site- en demo-subpakketengine op basis van Pug en zero-regex Markdown (incl. sitekaart, RSS, RealFavicon en geschiedenis-tijdlijn)
+
+## Componentcatalogus
+
+- `ui/<modulenaam>/`: alle onafhankelijk referentieerbare en downloadbare first-class modules zijn geplatst in [ui/](../../ui/):
+  - Pure JS-hulpmiddelen (camelCase-benoeming, bijv. [dom](../../ui/dom/), [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/) e.d.): standaard bevat alleen `_.js` en `i18n/<taal>/README.md` (modules voor interactieve testen, zoals `dom`, kunnen ook een `demo/` bevatten), zonder `_.styl`
+  - Basisstijlonderdelen (`style`-klasse, PascalCase-benoeming): bevat uitsluitend `_.styl` en een side-effect-entry `_.js` zonder JS-exports (importeert eigen stijlen en afhankelijke basisstijlen), rechtstreeks aangeroepen via `import 'https://.../Load.js'`
+  - Interactieve en typografische onderdelen (`ui`-klasse, PascalCase-benoeming): bevat `_.js`, `_.styl`, `i18n/<taal>/README.md` en `demo/`, exporteert een pure mounting-interface
+  - `i18n/<taal>/_.nt`: egaal vlakke sleutel-waarde-items, met [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt)-sjablooninterpolatie
+  - `demo/`: onafhankelijke preview-ingang en demo-specifieke `demo/i18n/<taal>/_.nt`-items; wordt automatisch geïsoleerd bij het bouwen van `dl`/`pub`-componenten en taulpakketten van de hoofdsite, niet opgenomen in de homepage
+- `site/`: assemblage-laag van de component-showcase-site, zie [site/](../../site/), bouwt op basis van [site.nt](../../site/site.nt) en Pug-sjablonen het volledige site-skelet en interactieve eilanden
+
+## Ingebouwde componenten
+
+### Basisstijlen
+
+- [Badge](../../ui/Badge/): liquid-glass badge/label
+- [Bg](../../ui/Bg/): naadloze zijdezachte canvasachtergrond
+- [Btn](../../ui/Btn/): uniforme liquid-glass knopstelsel
+- stijlen voor documentrooster met twee of drie kolommen
+- [Lg](../../ui/Lg/): basis-materiaal en ontwerptokens van liquid glass
+- [Load](../../ui/Load/): pure CSS-ringladinganimatie en placeholder-container
+
+### Interactieve componenten
+
+- [Back](../../ui/Back/): ronde matglas terugknop
+- [Box](../../ui/Box/): modaal pop-upvenster (ondersteunt masker, sluitknop en Esc-sluiter)
+- [Captcha](../../ui/Captcha/): afhangingsvrije binaire visuele interactieve CAPTCHA en pop-up-workflow
+- [Card](../../ui/Card/): naadloze matglas kaarten en lijsten
+- container voor het wisselen tussen de opdrachtregel- en de installatiebron-tabbladen
+- component voor een icoonknop om met één klik te kopiëren (met ballonhint en automatische reset)
+- knop voor het wisselen tussen talen en een selectiepop-up met virtueel scrollen
+- invoerveld met zwevend label en vloeibaar glas (ondersteunt RTL en foutstatus)
+- navigatiemenu in zijbalk met frosted-glas-effect
+- transparante, zwevende en bij scrollen vastzittende navigatiebalk
+- responsieve bovenste navigatiebalk en uitschuifbaar menu voor mobiele apparaten
+- lichtgewicht component voor zwevende ballonhints in glas-effect
+- lichtgewicht container voor virtuele, overlappende scrollbalken
+- zoekcomponent voor het globale opdrachtpaneel (ondersteunt taalwissel zonder verversen)
+- vloeibaar-glas dropdown-selector (ondersteunt dynamisch verversen van opties)
+- uitschuifbaar paneel met frosted-glas-effect aan de linkerkant of rechterkant
+- component voor het wisselen tussen tabbladen (ondersteunt naadloze ingesnoerde hoeken, bijwerken van tabbladen en persistentie)
+- zijbalk met blogtijdlijn gegroepeerd per jaar en uitschuifbaar menu voor mobiel
+- gestapelde, lichtgewicht meldingsbalk (ondersteunt normale en foutstatus)
+- zwevend inhoudsopgavepaneel dat meescrolt met de tekst en de actieve sectie markeert
+
+### Inhoudsindeling
+
+- container voor het weergeven van code in lichte stijl met één-klik-kopieerfunctie
+- gecentreerde titel met metalen kleurverloop
+- lichtgewicht en veilige component voor het renderen van Markdown (incl. kopieerknop voor gehydrateerde codeblokken)
+- blauwe cirkelvormige subtitel voor secties
+
+### Puur JS-hulpmiddelen
+
+- bepaalt de status van toetsaanslagen en zorgt voor toegankelijke activering
+- traag laden van kostbare demo's of modules pas wanneer deze het viewport kruisen
+- onderschept links naar dezelfde site en voegt `_blank` toe aan externe links
+- Markdown-parser zonder reguliere expressies, gebaseerd op een toestandsautomaat, met veiligheidsfilter
+- compiler die TeX naar MathML omzet, op aanvraag geladen, zonder reguliere expressies
+- luistert naar klikken buiten een element
+- schakelt soepel tussen paginagedeelten zonder volledige paginaverversing
+- minimale container voor reactieve waarden en afgeleide abonnementen
+- verbergt bij naar beneden scrollen en toont bij naar boven scrollen
+- houdt bij waar koppen in het document zich bevinden tijdens het scrollen
+- lezen en schrijven van lokale, persistente sleutel-waardeparen
+
+## Testen en verifiëren
+
+Voer `bun test` uit in de rootmap van de repository om de volledige testsuite uit te voeren, die het volgende dekt:
+
+- herschrijving van `$i18n` tijdens compilatie, detectie van afhankelijkheden, isolatie van termengrenzen in `demo/` en verificatie van `.nt`-bestanden
+- runtime voor headless componenten, Markdown- en MathML-parser zonder reguliere expressies en real-time taalwissel
+- tweestaps distributiebuild (`dl` -> `pub` -> `add`), CLI-workflow en build van een onafhankelijke statische demonstratiewebsite
+
+## Vertaalconfiguratie
+
+Bij het uitvoeren van `webc tran` of het meegeven van `--tran` aan het build-commando, worden `.nt`-termen en documenten vertaald via [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
+
+Voorbeeld van [i18n.nt](../../i18n.nt) in de rootmap van de repository:
+
+```nt
+-
+  dir: ./**/i18n
+  from: zh
+-
+  dir: site/doc
+  from: zh
+```
+
+- `dir`: wildcard voor mappen die gescand worden voor vertaling
+- `from`: code van de brontaal
+- `to`: lijst met codes van doeltalen; bij weglating wordt er naar alle ingebouwde doeltalen van de tool vertaald
+
+Zie de [CLI-documentatie](../../pkg/cli/i18n/zh/README.md) voor de interfacebeschrijvingen van elk subpakket en de volledige lijst met commandoregelparameters.

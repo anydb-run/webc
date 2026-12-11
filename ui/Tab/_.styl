@@ -1,0 +1,78 @@
+.Tab
+  display flex
+  flex-direction column
+  width 100%
+
+  &>.TabNav
+    display flex
+    align-items flex-end
+    padding 4px 0 0
+    overflow visible
+
+    &>.TabBtn
+      position relative
+      display inline-flex
+      align-items center
+      justify-content center
+      height 38px
+      padding 0 20px
+      margin-right 6px
+      font-size 13px
+      font-weight 500
+      color var(--c-sub, #666)
+      background transparent
+      border 1px solid transparent
+      border-radius 10px 10px 0 0
+      cursor pointer
+      user-select none
+      transition color 0.2s ease
+
+      &:hover
+        color var(--c-ink, #111)
+
+      &.A
+        color var(--c-ink, #111)
+        background #fff
+        border 1px solid #eee
+        border-bottom 1px solid #fff
+        margin-bottom -1px
+        z-index 2
+
+        &:hover
+          color var(--c-ink, #111)
+
+        &::before, &::after
+          content ''
+          position absolute
+          bottom -1px
+          width 8px
+          height 8px
+          pointer-events none
+
+        &::before
+          left -8px
+          background radial-gradient(circle at 0 0, transparent 7px, #eee 7px, #eee 8px, #fff 8px)
+
+        &::after
+          right -8px
+          background radial-gradient(circle at 8px 0, transparent 7px, #eee 7px, #eee 8px, #fff 8px)
+
+        &:first-child::before
+          display none
+
+  &>.Panels
+    background #fff
+    border 1px solid #eee
+    border-radius 16px
+    padding 18px 20px
+    box-sizing border-box
+    box-shadow 0 4px 16px #00000005
+
+    &.First
+      border-top-left-radius 0
+
+    &>.Panel
+      display none
+
+      &.A
+        display block

@@ -1,0 +1,168 @@
+# webc
+
+Minimalist, framework-free functional Web component system and build toolchain.
+
+Her bileşen; kaynak kodu, stilleri, çok dilli girdileri ve önizleme giriş noktasını bağımsız bir dizinde barındırır; derleme aşamasında sıfır npm bağımlılığı içeren, doğrudan indirilip düzenlenebilecek veya çevrimiçi URL `import` ile kullanılabilen yerel ESM çıktıları üretilir.
+
+[oxc-parser](https://www.npmjs.com/package/oxc-parser) tabanlı; derleme sırasında `$i18n` çağrıları, konum endeksine göre okunan dil paketi erişimine yeniden yazılır; dil değiştirildiğinde sayfa yeniden yüklenmeden arayüz metinleri yerinde tazelenir.
+
+Geliştirme aşamasında girdiler bileşen bazında ihtiyaca göre yüklenir ve sıcak güncelleme desteklenir; bağımsız yayın paketleri ile bileşen demosu, ilgili dil paketlerini bileşen bazında gecikmeli olarak yükler; sitenin ana metinleri dile göre içerik özet dosyalarına birleştirilir, isteğe bağlı olarak nesne depolamaya yüklenebilir veya yerel dizine yazılabilir.
+
+## Geliştirme Rehberi
+
+- [Bileşen geliştirme akışı](./dev.md): dört katmanlı yeniden kullanım mimarisi, iskelet oluşturma, mantık yazımı ve kabul süreci
+- [Stil ve kesintisiz tasarım spesifikasyonu](./styl.md): `Lg`/`Bg`/`Btn` temel sistemi, sınıf adı çakışma önleme ve sıvı cam standardı
+- [Demo yazma ve hata ayıklama rehberi](./demo.md): sıfır arka uç önizleme, ihtiyaca göre çok dillilik, sıcak güncelleme ve tarayıcı kabul kontrol listesi
+- [Derleme anı çok dillilik ve dokümantasyon spesifikasyonu](./i18n.md): girdi biçimi, `$i18n` makrosu, dinamik veri kaynaklarının duyarlı tazelemesi ve çeviri
+
+## Yükleme
+
+Komut satırı aracını global olarak yükleyin (öncelikle [Bun](https://bun.sh/) kurulumu gereklidir):
+
+```sh
+bun i -g @webc.site/cli
+```
+
+Bu depoda kaynak kod üzerinde geliştirme yaparken, bağımlılıklar kurulduktan sonra betikler aracılığıyla hızlı çalıştırma yapılabilir:
+
+```sh
+bun i
+bun dev
+bun test
+```
+
+## Kullanım
+
+Bileşen oluşturma, vitrin sitesi önizlemesini başlatma, bağımsız bileşen paketlerini iki adımla derleme ve tüketici projeye indirme:
+
+```sh
+# Yeni bileşen iskeletini oluşturma
+webc new Alert
+
+# Tüm bileşenler için vitrin sitesi önizlemesini başlatma (tarayıcıda http://127.0.0.1:3000 adresini ziyaret edin)
+webc dev
+
+# Tek bileşen için izole hata ayıklamayı başlatma (tarayıcıda http://127.0.0.1:3000 adresini ziyaret edin)
+webc dev Copy
+
+# Bağımsız statik vitrin sitesini derleyip yerel olarak önizleme (HTML + Islands + demo gecikmeli yüklenen dil paketleri)
+webc site --preview
+
+# Adım 1: Okunabilir, sıfır npm bağımlılığı içeren indirilebilir bileşenleri dist/dl'e derleme
+webc dl
+
+# Adım 2: dist/dl'den çevrimiçi URL referansı ve npm yayını içeren çift katmanlı paketleri dist/pub'a derleme
+webc pub
+
+# CDN'den veya yerel dizinden bileşenleri ve bağımlılıklarını sıfır npm ile src/ui'e indirme (package.json değiştirilmez)
+webc add Copy Toast -o src/ui
+```
+
+İkinci adımda oluşturulan derleme çıktılarını tarayıcıda ya da ön yüz kodunda çevrimiçi URL üzerinden de doğrudan içe aktarabilirsiniz (saf stillendirme bileşenleri yalnızca yan etki olarak içe aktarılır):
+
+```js
+import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+import 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Load.js'
+```
+
+## Paket Yapısı
+
+- [@webc.site/cli](../../pkg/cli/): Komut satırı aracı; iskelet oluşturma, hata ayıklama, çeviri, iki adımlı derleme, sıfır npm indirme ve statik site paketleme iş akışlarını birleştirir
+- [@webc.site/compile](../../pkg/compile/): `$i18n` soyut sözdizimi ağacı derleyici, içe aktarma bağımlılık tarayıcısı ve `.nt` dil paketi derleme doğrulayıcısı
+- [@webc.site/i18n](../../pkg/i18n/): Çok dilli durum yönetimi, global örnekler arası otobüs, sekmeler arası yayın ve çalışma anında ihtiyaca göre yükleyici
+- [@webc.site/rsbuild](../../pkg/rsbuild/): Stylus doğrulama, genel başlangıç üreteç ve `$i18n` derleme dönüşümünü birleştiren [Rsbuild](https://rsbuild.dev/) eklentisi
+- [@webc.site/site](../../pkg/site/): Pug ve regex'siz Markdown tabanlı statik site ve demo alt paketleme motoru (site haritası, RSS, RealFavicon ve geçmiş çizelgesi içerir)
+
+## Bileşen Dizinleri
+
+- `ui/<modül_adi>/`: Bağımsız olarak referans alınabilir ve indirilebilir tüm birincil modüller, [ui/](../../ui/) altında düz olarak yer alır:
+  - Saf JS araçları (küçük tukağalı adlandırma, örn. [dom](../../ui/dom/), [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/) vb.): varsayılan olarak yalnızca `_.js` ve `i18n/<dil>/README.md` içerir (etkileşim testi gerektiren modüllerde, örn. `dom`, `demo/` da bulunabilir), `_.styl` içermez
+  - Temel stillendirme bileşenleri (`style` sınıfı, büyük tukağalı adlandırma): yalnızca `_.styl` ve hiçbir JS dışa aktarması olmayan yan etki giriş noktası `_.js` (kendi stillerini ve bağımlı temel stilleri içe aktarır) içerir, `import 'https://.../Load.js'` biçiminde doğrudan referans alınır
+  - Etkileşim ve tipografi bileşenleri (`ui` sınıfı, büyük tukağalı adlandırma): `_.js`, `_.styl`, `i18n/<dil>/README.md` ve `demo/` içerir; saf fonksiyon montaj arayüzlerini dışa aktarır
+  - `i18n/<dil>/_.nt`: Tek katmanlı düz anahtar-değer girdileri, [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) şablon içerlemesini destekler
+  - `demo/`: Bağımsız önizleme girişi ve demo'ya özel `demo/i18n/<dil>/_.nt` girdileri; `dl`/`pub` bileşen paketleri ile ana site dil paketleri derlenirken otomatik izole edilir, ana sayfaya paketlenmez
+- `site/`: Bileşen vitrin sitesi montaj katmanı, bkz. [site/](../../site/); [site.nt](../../site/site.nt) ve Pug şablonlarına dayalı tam site iskeleti ve etkileşimli adalar
+
+## Yerleşik Bileşenler
+
+### Temel Stiller
+
+- [Badge](../../ui/Badge/): Sıvı cam rozet etiketi
+- [Bg](../../ui/Bg/): Kesintisiz ipek yumuşak ışık tuval arka planı
+- [Btn](../../ui/Btn/): Sıvı cam birleşik düğme sistemi
+- [DocGrid](../../ui/DocGrid/): İki ve üç sütunlu belge ızgara düzeni stilleri
+- [Lg](../../ui/Lg/): Sıvı cam temel malzemesi ve tasarım jetonları
+- [Load](../../ui/Load/): Saf CSS halka yükleme animasyonu ve yer tutucu kapsayıcı
+
+### Etkileşimli Bileşenler
+
+- [Back](../../ui/Back/): Yuvarlak buzlu cam geri düğmesi
+- [Box](../../ui/Box/): Modaldı açılır pencere (örtü, kapatma düğmesi ve Esc ile kapatma destekler)
+- [Captcha](../../ui/Captcha/): Bağımlılıksız ikili görsel etkileşimli doğrulama kodu ve açılır pencere akışı
+- [Card](../../ui/Card/): Kesintisiz buzlu cam kart ve listesi
+- [CmdTab](../../ui/CmdTab/): Komut satırı ve kurulum kaynağı sekme değiştirme konteyneri
+- [Copy](../../ui/Copy/): Tek tıkla kopyalama simge düğmesi bileşeni (baloncuğu ve otomatik sıfırlama ile)
+- [I18n](../../ui/I18n/): Çoklu dil değiştirme düğmesi ve sanal kaydırmalı seçim açılır penceresi
+- [Input](../../ui/Input/): Hareketli etiketli sıvı cam giriş alanı (RTL ve hata durumunu destekler)
+- [Menu](../../ui/Menu/): Buzlu cam kenar çubuğu navigasyon menüsü
+- [Nav](../../ui/Nav/): Şeffaf, sabitlenmiş ve kayan navigasyon çubuğu
+- [NavMenu](../../ui/NavMenu/): Duyarlı üst navigasyon çubuğu ve mobil çekmece menüsü
+- [Pop](../../ui/Pop/): Hafif, cam görünümlü, kayan baloncuğu uyarı bileşeni
+- [Scroll](../../ui/Scroll/): Hafif, sanal ve katmanlı kaydırma çubuğu konteyneri
+- [Search](../../ui/Search/): Global komut paneli arama bileşeni (dil değiştirme ve yenilemesiz güncellemeyi destekler)
+- [Select](../../ui/Select/): Sıvı cam açılır liste seçici (dinamik seçenek yenilemeyi destekler)
+- [Side](../../ui/Side/): Sağa ve sola kayarak açılan buzlu cam çekmece paneli
+- [Tab](../../ui/Tab/): Sekme değiştirme bileşeni (kesintisiz içbükey köşe, sekme güncellemesi ve kalıcılığı destekler)
+- [Timeline](../../ui/Timeline/): Yıl gruplu blog zaman çizelgesi kenar çubuğu ve mobil çekmece
+- [Toast](../../ui/Toast/): Yığınlı, hafif mesaj uyarı çubuğu (standart ve hata durumlarını destekler)
+- [Toc](../../ui/Toc/): Metinle birlikte kayan ve vurgulanan kayan içindekiler paneli
+
+### İçerik düzeni
+
+- [Code](../../ui/Code/): Açık renkli kod gösterim konteyneri ve tek tıkla kopyalama
+- [H1](../../ui/H1/): Ortalanmış metalik gradyan başlık
+- [Md](../../ui/Md/): Hafif ve güvenli Markdown işleme bileşeni (hidrate edilmiş kod bloğu kopyalama düğmesi ile)
+- [O](../../ui/O/): Mavi halkalı bölüm alt başlığı
+
+### Saf JS araçları
+
+- [key](../../ui/key/): Klavye giriş durumu tespiti ve erişilebilir tetikleme
+- [lazyMount](../../ui/lazyMount/): İzleme alanı üzerinden yavaş yüklenen, yüksek maliyetli gösterimler veya modüller
+- [link](../../ui/link/): Aynı kaynak bağlantı engelleme ve harici bağlantılar için `_blank` işaretleme
+- [markdown](../../ui/markdown/): Sıfır düzenli ifade kullanan durum makinesi Markdown ayrıştırıcısı ve güvenlik filtresi
+- [math](../../ui/math/): İsteğe bağlı yüklenen, sıfır düzenli ifade kullanan TeX'ten MathML'e derleyici
+- [outTap](../../ui/outTap/): Element dışı tıklama dinleyicisi
+- [pjax](../../ui/pjax/): Tam sayfa yenilemesi olmadan ana bölgeyi akıcı bir şekilde değiştiren araç
+- [rx](../../ui/rx/): Minimal, duyarlı değer konteyneri ve türetilmiş abonelikler
+- [scrollHide](../../ui/scrollHide/): Aşağı kaydırıldığında gizleyen, yukarı kaydırıldığında gösteren
+- [scrollSpy](../../ui/scrollSpy/): Belge başlık konumunu izleyen kaydırma dinleyicisi
+- [store](../../ui/store/): Yerel, kalıcı anahtar-değer okuma/yazma
+
+## Test ve doğrulama
+
+Depo kök dizininde `bun test` komutunu çalıştırarak tüm testleri çalıştırabilirsiniz; testler şunları kapsar:
+
+- `$i18n` derleme zamanı yeniden yazma, bağımlılık taraması, `demo/` girdi sınırlarının izole edilmesi ve `.nt` doğrulaması
+- Başsız bileşen çalışma zamanı, sıfır düzenli ifade kullanan Markdown/MathML ayrıştırıcısı ve çoklu dil gerçek zamanlı geçişi
+- İki adımlı dağıtım derlemesi (`dl` -> `pub` -> `add`), CLI iş akışı ve bağımsız statik gösterim sitesi derlemesi
+
+## Çeviri yapılandırması
+
+`webc tran` komutunu çalıştırdığınızda veya derleme komutuna `--tran` parametresini eklediğinizde, [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) aracılığıyla `.nt` girdileri ve belgeler çevrilir.
+
+Depo kök dizinindeki [i18n.nt](../../i18n.nt) örneği:
+
+```nt
+-
+  dir: ./**/i18n
+  from: zh
+-
+  dir: site/doc
+  from: zh
+```
+
+- `dir`: Taranacak çeviri dizinleri için joker karakter
+- `from`: Kaynak dil kodu
+- `to`: Hedef dil kodları listesi; belirtilmezse araçta yerleşik tüm hedef dillere çeviri yapılır
+
+Her alt paketin arayüz açıklamaları ve komut satırı parametrelerinin tam listesi için [CLI belgelerine](../../pkg/cli/i18n/zh/README.md) bakın.

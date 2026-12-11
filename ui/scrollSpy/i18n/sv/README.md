@@ -1,0 +1,20 @@
+# Spårning av markerade ankare vid skrollning
+
+Lättvikts-lyssnare i ren JS som i realtid beräknar indexet för den rubrik som för närvarande läses inom viewporten eller en skrollbar behållare, och driver automatisk markering av innehållsförteckningen i sidofältet; tillhandahåller även verktyget `spyScan` för automatisk skanning av rubriker.
+
+## Användningsexempel
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## Parametrar och export
+
+- Standardexporten `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: lyssnar på skrollhändelser i `scroll_view`, anropar `onActive(idx, el)` när indexet för det matchande elementet ändras, och returnerar rensningsfunktionen `unmount()`
+- Namngiven export `spyScan(container, sel = 'h2[id], h3[id]')`: skannar rubrikelement med `id` i behållaren och returnerar `[[id, text, level, el], ...]`

@@ -1,0 +1,14 @@
+extends ./_.pug
+
+block body
+  section.HomePage.Center
+    .H1
+      h1 #{t.title || conf.name}
+      if t.brief
+        .Brief #{t.brief}
+      - const nav_ui = nav_li.find((n) => n.key === 'ui')
+      - const nav_doc = nav_li.find((n) => n.key === 'nav_doc')
+      .HomeActs
+        a.Btn.Main(href=nav_ui ? nav_ui.href : '/' + lang + '/ui/') #{t.all || 'UI'}
+        a.Btn(href=nav_doc ? nav_doc.href : '/' + lang + '/doc/dev') #{t.nav_doc || 'Docs'}
+    article.Md!= body

@@ -1,0 +1,20 @@
+# スクロールアンカーのハイライト追跡
+
+軽量な純粋 JS のスクロールリスナー。ビューポートまたはスクロールコンテナ内で現在読まれている見出しのインデックスをリアルタイムで計算し、サイドバーの目次の自動ハイライトを駆動します。また、見出しを自動スキャンするツール `spyScan` を提供します。
+
+## 使用例
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## パラメータとエクスポート
+
+- デフォルトエクスポート `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`scroll_view` のスクロールイベントをリッスンし、一致する要素のインデックスが変更された際に `onActive(idx, el)` をコールバックし、クリーンアップ関数 `unmount()` を返します。
+- 名前付きエクスポート `spyScan(container, sel = 'h2[id], h3[id]')`：コンテナ内の `id` 付き見出し要素をスキャンし、`[[id, text, level, el], ...]` を返します。

@@ -1,0 +1,59 @@
+# Processo di sviluppo dei componenti
+
+Architettura a quattro livelli per la riutilizzazione dei componenti e ciclo di sviluppo chiuso.
+
+## 1. Stratificazione e riutilizzo del codice comune
+
+- Strato delle primitive di piattaforma [pkg/](../../pkg/): contiene le primitive DOM, la reattività, il compilatore e gli strumenti di build; non vi si scrivono temi visivi né logiche di business
+- Strato di utility in puro JS (`ui/<name>/`, con naming in camelCase, ad esempio [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [outTap](../../ui/outTap/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/)): contiene comportamenti e logiche utility in puro JS riutilizzabili tra componenti; non include `_.styl` né `demo/` e può essere trattato come modulo di primo livello in `webc add`, nell'importazione CDN di un singolo file e nella categoria «Utility in puro JS» del sito di dimostrazione
+- Livello dei componenti di stile di base (classe `style`, denominazione in PascalCase): ad esempio [Lg](../../ui/Lg/) (token di design e materiale vetroso), [Bg](../../ui/Bg/) (sfondo tela senza cuciture), [Btn](../../ui/Btn/) (sistema unificato di pulsanti), [Badge](../../ui/Badge/), [DocGrid](../../ui/DocGrid/), [Load](../../ui/Load/); `_.js` non ha alcuna esportazione JS, si limita a importare per effetti collaterali il proprio `_.styl` e i componenti di stile di base
+- Strato di componenti interattivi e di contenuto (classe `ui`, con naming in PascalCase): riutilizza i componenti di stile di base e i moduli utility in puro JS; esporta un'interfaccia di montaggio basata su funzioni pure e restituisce un handle di smontaggio o un insieme di controlli (in caso di tupla con più handle, `unmount` va posizionato per ultimo; per 4 o più elementi, restituisce un oggetto nominato)
+- Strato di assemblaggio del sito di dimostrazione [site/](../../site/): conserva la configurazione della pagina [site.nt](../../site/site.nt), lo scheletro Pug e gli script di ingresso; tutte le interazioni generiche, le primitive e la tipografia vengono spostate in `ui/` o `pkg/`
+- Layout condiviso per le dimostrazioni [ui/_demo/](../../ui/_demo/): le directory con prefisso `_` sono utilizzate esclusivamente per la riutilizzazione di stili di layout comuni nei `demo/` dei componenti (ad esempio `.DemoRow`, `.DemoCol`, `.DemoMsg`); il processo di compilazione e distribuzione ignora automaticamente le directory con prefisso underscore
+
+## 2. Scaffold e pianificazione della directory
+
+- Prima di creare un nuovo componente, consultare i componenti già presenti in [ui/](../../ui/) e l'[indice dei componenti](./README.md#componenti-integrati); le capacità di base riutilizzabili vanno prioritariamente riutilizzate o estese.
+- Esecuzione del comando per generare lo scheletro della directory; il nome del componente deve essere in PascalCase:
+
+```sh
+bun new Alert
+```
+
+- Convenzioni sulla struttura delle directory:
+  - `ui/<Comp>/_.js`: punto di ingresso principale del componente
+  - `ui/<Comp>/_.styl`: stili del componente
+  - `ui/<Comp>/demo/`: punto di ingresso indipendente per l'anteprima e voci di dimostrazione in `demo/i18n/zh/_.nt` (`dl`/`pub` e `add` le ignorano automaticamente)
+  - `ui/<Comp>/i18n/zh/_.nt`: voci in cinese del componente (contenere solo il testo effettivamente utilizzato dal componente stesso)
+  - `ui/<Comp>/i18n/zh/README.md`: documentazione in cinese del componente
+  - `ui/<Comp>/svg/`: icone SVG di uso interno del componente (creare solo se necessario)
+
+## 3. Scrittura della logica del componente (`ui/<Comp>/_.js`)
+
+- Prima dello sviluppo, leggere le [linee guida per il codice JS](../../skill/js.md) (funzioni pure senza `class`, funzioni freccia, unione delle dichiarazioni `const`, variabili di elenco che terminano con `_li`, commenti in inglese).
+- Nodi, query e pulizia: le primitive vengono importate in modo unificato da [dom](../../ui/dom/) (`../dom/_.js`):
+  - Contenitori e tag: `$div`, `$b`, `$btn`, `$span`, `$a`, `$img`, `$scroll`, `$new`
+  - Operazioni e query: `$txt`, `$cls`, `$toggle`, `$attr`, `$get`, `$has`, `$find`, `$style`, `$add`, `$ins`, `$rm`, `$clear`
+  - Eventi e smontaggio: `$on`, `$esc`, `$root`, `$un` (aggrega più funzioni di smontaggio e garantisce una pulizia idempotente)
+- È vietato chiamare direttamente `document.createElement`; per la pulizia o la sostituzione dei nodi figli di un elenco dinamico, utilizzare `$rm` o `$clear` senza fare affidamento su `.textContent = ''`, per garantire un comportamento coerente tra browser e ambienti di test headless.
+- Interfacce dati e backend disaccoppiati: il recupero dei dati e i callback sullo stato vengono passati tramite parametri; i componenti che accettano elenchi o tag esterni devono supportare un caricatore `(lang) => ...` oppure fornire handle di aggiornamento in loco come `setList`/`setLabels`/`setTitle`, in modo da garantire la sincronizzazione senza ricaricamento al cambio di lingua e di preservare lo stato dell'interazione utente (per i dettagli, consultare le [linee guida su multilingua e documentazione](./i18n.md)).
+- Le dipendenze tra componenti vanno importate direttamente tramite percorsi relativi (ad esempio `import '../Btn/_.js'` o `import scrollHide from '../scrollHide/_.js'`); [dl.js](../../pkg/cli/src/cmd/dl.js) e `webc add` risolveranno automaticamente le dipendenze transitive.
+
+## 4. Scrittura degli stili e delle icone (`ui/<Comp>/_.styl`)
+
+- Seguire le [linee guida su stili e design senza interruzioni](./styl.md), riutilizzando prioritariamente i token variabili di `Lg` e i nomi di classe di `Btn`/`Badge`; è vietato l'`@import` tra componenti diversi.
+
+## 5. Scrittura delle dimostrazioni indipendenti e della documentazione
+
+- Per le convenzioni sulle dimostrazioni, consultare la [guida alla dimostrazione e al debug](./demo.md); per quelle su voci e README, consultare le [linee guida su multilingua e documentazione](./i18n.md).
+
+## 6. Test e approvazione visiva
+
+1. Aggiungere i test unitari per il nuovo componente in [ui.components.test.js](../../test/ui.components.test.js); in caso di aggiunte o rimozioni in `ui/` o di modifiche alle dipendenze tra componenti, aggiornare contemporaneamente [site.test.js](../../test/site.test.js), [dist.test.js](../../test/dist.test.js) e [cli.test.js](../../test/cli.test.js).
+2. Esegui `bun test` per verificare il comportamento dei componenti, la build in due fasi (`dl` -> `pub`), l'installazione delle dipendenze con `add` e la build del sito di showcase.
+3. Esegui `bun dev <Comp>` e `bun dev`, apri `http://127.0.0.1:3000` nel browser e controlla la visualizzazione desktop (`1280x800`) e mobile (`390x844`).
+
+## 7. Revisione e traduzione multilingue
+
+- Verifica il codice duplicato e i conflitti di nomi di classe confrontando con le [norme di codifica JS](../../skill/js.md) e le [linee guida di stile e design seamless](./styl.md).
+- Dopo aver confermato che la documentazione e le voci in cinese sono definitive, esegui `bun run tran` per generare sincronamente le versioni nelle altre lingue.

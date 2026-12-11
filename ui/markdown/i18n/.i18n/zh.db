@@ -1,0 +1,1494 @@
+$YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown 零正则状态机 Markdown 解析器
+upVJJJjAd9IdNRsJNLL9cQ 纯 JS 状态机实现的 CommonMark / GFM / Frontmatter / Math Markdown 解析与 HTML 编译器，核心解析代码零正则表达式，内置同构 HTML 安全过滤并按需动态导入 `ui/math` 渲染公式。
+mam74TXYfvXwZ8xNmyZa9A # 用法
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // 异步渲染：检测到数学公式时才动态加载 ui/math 与 WOFF2 字体
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // 同步解析与渲染
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # 特性
+K_t23h4YCT70NzunvWW4Ow 零正则纯字符状态机，兼容浏览器、Node 与 Bun
+FRkF8FlXzDMbrDsUhyZEzQ 支持 Frontmatter、GFM 表格、任务复选框、GitHub Alert 引用块、标题锚点 TOC
+UOf_hMZpz8K_KQetlQz3zQ 内置同构状态机 XSS 过滤（拦截 `javascript:`、`vbscript:`、非图片 `data:` 及危险标签/事件）
+cz7WK89Cid1HZA0SDBAQ3Q 自动区分价格 `$100` 与行内公式 `$E=mc^2$` / `$$...$$`，按需动态导入 `../math/_.js`
+@README.md/af/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown nulreguliere-toestandsmasjien-ontleder
+upVJJJjAd9IdNRsJNLL9cQ 'n Suiwer JS-toestandsmasjien-ondersteunde CommonMark / GFM / Frontmatter / Math Markdown-ontleder en HTML-kompilator; die kernontledingskode bevat nul reguliere uitdrukkings, 'n ingeboude isomorfe HTML-veiligheidsfilter en dinamiese laai van `ui/math` vir formule-rendering.
+mam74TXYfvXwZ8xNmyZa9A # Gebruik
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchrone rendering: laai slegs dinamies ui/math en WOFF2-lettertipes wanneer wiskundige formules bespeur word
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinchrone ontleeding en rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Kenmerke
+K_t23h4YCT70NzunvWW4Ow 'n Nulreguliere, suiwer karaktergebaseerde toestandsmasjien; versoenbaar met blaaier, Node en Bun
+FRkF8FlXzDMbrDsUhyZEzQ Ondersteun Frontmatter, GFM-tabelle, taakmerkies, GitHub Alert-aanhalingsblokke en titelanker-TOC
+UOf_hMZpz8K_KQetlQz3zQ Ingeboude isomorfe toestandsmasjien-XSS-filter (keer `javascript:`, `vbscript:`, nie-beeld `data:`-skemas en gevaarlike tags/gebeurtenisse af)
+cz7WK89Cid1HZA0SDBAQ3Q Maak outomaties onderskei tussen pryse soos `$100` en inline-formules soos `$E=mc^2$` / `$$...$$`, en laai `../math/_.js` dinamies wanneer nodig
+@README.md/am/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # የ Markdown ዜሮ-ሬጉላር-ኢክስፕረሽን ስቴት ማሽን ትንታኝ
+upVJJJjAd9IdNRsJNLL9cQ በንጹሕ JS ስቴት ማሽን የተገነባ CommonMark / GFM / Frontmatter / Math Markdown ትንታኔ እና HTML ኮምፓይለር፤ ዋናው የትንታኔ ኮድ ዜሮ ሬጉላር ኢክስፕረሽን ይጠቀማል፣ የተዋሃደ HTML ደህንነት ማጣሪያን ያካትታል እና ፎርሙላዎችን ለማቅረጽ `ui/math`ን በአስፈላጊነት በዳይናሚክ ያስገባል።
+mam74TXYfvXwZ8xNmyZa9A # አጠቃቀም
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // አሲንክሮኒስ ሪንደሪንግ፦ የሂሳብ ፎርሙላ ሲገኝ ብቻ ui/mathን እና WOFF2 ፊደልን በዳይናሚክ ያጫን።
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ሲንክሮኒስ ትንታኔ እና ሪንደሪንግ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ባህሪያት
+K_t23h4YCT70NzunvWW4Ow ዜሮ ሬጉላር ኢክስፕረሽን ያለው ሙሉ በሙሉ የታህል ስቴት ማሽን፤ በብራውዘር፣ Node እና Bun ጋር ይስማማል።
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter፣ GFM ሰንጠረዦች፣ የተግባር ቼክቦክሶች፣ የGitHub Alert ማጠቃለያ ክፍሎች እና የርዕስ አንኮል TOCን ይደግፋል።
+UOf_hMZpz8K_KQetlQz3zQ የተዋሃደ ስቴት ማሽን XSS ማጣሪያን ያካትታል (`javascript:`፣ `vbscript:`፣ ከምስል ውጭ ያሉ `data:` እና አደገኛ ታግዎች/ኢቨንቶችን ይከላከላል)።
+cz7WK89Cid1HZA0SDBAQ3Q የዋጋ `$100` እና የመስመር ውስጥ ፎርሙላ `$E=mc^2$` / `$$...$$`ን በራሱ ይለያል፣ በአስፈላጊነትም `../math/_.js`ን በዳይናሚክ ያስገባል።
+@README.md/ar/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # محلل Markdown بآلة حالات خالية من التعابير النمطية
+upVJJJjAd9IdNRsJNLL9cQ محلل Markdown ومُجمِّع HTML للـ CommonMark / GFM / Frontmatter / Math مُنفَّذ بآلة حالات بـ JS خالص، حيث يعتمد الكود الأساسي للتحليل على صفر تعابير نمطية، مع مرشِّح أمان HTML متجانس مدمج واستيراد ديناميكي لـ `ui/math` حسب الحاجة لعرض المعادلات.
+mam74TXYfvXwZ8xNmyZa9A # الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // عرض غير متزامن: يُحمَّل ui/math وخطوط WOFF2 ديناميكيًا فقط عند اكتشاف معادلة رياضية
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // تحليل وعرض متزامنان
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # الميزات
+K_t23h4YCT70NzunvWW4Ow آلة حالات تعتمد على الأحرف فقط وخالية من التعابير النمطية، متوافقة مع المتصفحات وNode وBun
+FRkF8FlXzDMbrDsUhyZEzQ يدعم Frontmatter، وجداول GFM، ومربعات اختيار المهام، وكتل اقتباس تنبيهات GitHub، وفهرس محتويات بنقاط رباط العناوين
+UOf_hMZpz8K_KQetlQz3zQ مرشِّح XSS متجانس قائم على آلة الحالات مدمج (يعترض `javascript:` و`vbscript:` و`data:` غير الخاصة بالصور، إضافةً إلى الوسوم والأحداث الخطرة)
+cz7WK89Cid1HZA0SDBAQ3Q يميّز تلقائيًا بين الأسعار مثل `$100` والمعادلات المضمَّنة مثل `$E=mc^2$` / `$$...$$`، ويستورد `../math/_.js` ديناميكيًا حسب الحاجة
+@README.md/as/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown শূন্য-ৰেগুলাৰ এক্সপ্ৰেছন ষ্টেট মেচিন Markdown পাৰ্সাৰ
+upVJJJjAd9IdNRsJNLL9cQ শুদ্ধ JS ষ্টেট মেচিনেৰে বাস্তৱায়িত CommonMark / GFM / Frontmatter / Math Markdown পাৰ্সিং আৰু HTML কম্পাইলাৰ, মূল পাৰ্সিং ক’ডত একো ৰেগুলাৰ এক্সপ্ৰেছন নাই। সমন্বিত HTML সুৰক্ষা ফিল্টাৰ সংযোজিত আছে আৰু প্ৰয়োজন অনুসৰি `ui/math` ডাইনামিকভাৱে ইম্প’ৰ্ট কৰি সূত্ৰ ৰেণ্ডাৰ কৰা হয়।
+mam74TXYfvXwZ8xNmyZa9A # ব্যৱহাৰ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // এছিংক্ৰোনাছ ৰেণ্ডাৰিং: গাণিতিক সূত্ৰ পোৱা গ’লেহে ui/math আৰু WOFF2 ফণ্ট ডাইনামিকভাৱে লোড কৰা হয়
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ছিংক্ৰোনাছ পাৰ্সিং আৰু ৰেণ্ডাৰিং
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # বৈশিষ্ট্যসমূহ
+K_t23h4YCT70NzunvWW4Ow শূন্য-ৰেগুলাৰ এক্সপ্ৰেছনৰ শুদ্ধ কেৰেক্টাৰ-ভিত্তিক ষ্টেট মেচিন; ব্ৰাউজাৰ, Node আৰু Bun—সকলোৰে সৈতে সামঞ্জস্যপূৰ্ণ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM টেবুল, টাস্ক চেকবক্স, GitHub Alert ক’ট ব্লক, শিৰোনাম এংকৰ TOC সমৰ্থন কৰে
+UOf_hMZpz8K_KQetlQz3zQ সমন্বিত ষ্টেট মেচিন XSS ফিল্টাৰ সংযোজিত (`javascript:`, `vbscript:`, ছবি নহোৱা `data:`, আৰু বিপজ্জনক টেগ/ইভেণ্টসমূহ বাধা দিয়ে)
+cz7WK89Cid1HZA0SDBAQ3Q দাম `$100` আৰু ইনলাইন সূত্ৰ `$E=mc^2$` / `$$...$$` স্বয়ংক্ৰিয়ভাৱে পৃথক কৰে; প্ৰয়োজন অনুসৰি `../math/_.js` ডাইনামিকভাৱে ইম্প’ৰ্ট কৰে
+@README.md/az/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown sıfır düzgün ifadəli vəziyyət maşını Markdown parçalayıcısı
+upVJJJjAd9IdNRsJNLL9cQ Sırf JS vəziyyət maşını ilə həyata keçirilmiş CommonMark / GFM / Frontmatter / Math Markdown parçalayıcısı və HTML kompilyatoru; əsas parçalama kodunda düzgün ifadə yoxdur, daxili izomorfik HTML təhlükəsizlik filtri var və düsturları göstərmək üçün lazımi vaxtda `ui/math` dinamik idxal olunur.
+mam74TXYfvXwZ8xNmyZa9A # İstifadə
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinxron göstərmə: yalnız matematik düstur aşkar edildikdə ui/math və WOFF2 şriftləri dinamik yüklənir
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinkron parçalama və göstərmə
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Xüsusiyyətlər
+K_t23h4YCT70NzunvWW4Ow Düzgün ifadəsiz, sırf simvol əsaslı vəziyyət maşını; brauzerlər, Node və Bun ilə uyğundur
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM cədvəlləri, tapşırıq qeyd xanaları, GitHub Alert sitat blokları və başlıq ankerləri əsasında TOC-ni dəstəkləyir
+UOf_hMZpz8K_KQetlQz3zQ Daxili izomorfik vəziyyət maşını XSS filtri (`javascript:`, `vbscript:`, şəkil olmayan `data:` və təhlükəli etiketləri/hadisləri bloklayır)
+cz7WK89Cid1HZA0SDBAQ3Q Qiymətləri (`$100`) satır daxilindəki düsturlardan (`$E=mc^2$` / `$$...$$`) avtomatik ayırır və lazımi vaxtda `../math/_.js`-i dinamik idxal edir
+@README.md/be/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Парсер Markdown на стэйч-машыне без рэгулярных выразоў
+upVJJJjAd9IdNRsJNLL9cQ Рэалізацыя на чыстай JS-стэйч-машыне: парсінг і кампіляцыя HTML для CommonMark / GFM / Frontmatter / Math Markdown. Асноўны код парсінгу не выкарыстоўвае рэгулярных выразоў; убудаваны ізоморфны бяспечны фільтр HTML ды пры неабходнасці дынамічны імпорт `ui/math` для рэндэрынгу формул.
+mam74TXYfvXwZ8xNmyZa9A # Выкарыстанне
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асінхронны рэндэрынг: дынамічна загружае ui/math і шрыфты WOFF2 толькі пры выяўленні матэматычных формул
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Сінхронны парсінг і рэндэрынг
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Асаблівасці
+K_t23h4YCT70NzunvWW4Ow Чыста сімвалічная стэйч-машына без рэгулярных выразоў, сумяшчальная з браўзерамі, Node і Bun
+FRkF8FlXzDMbrDsUhyZEzQ Падтрымлівае Frontmatter, табліцы GFM, сцяжкі задач, блокі-цытаты GitHub Alert, анкары загалоўкаў і TOC
+UOf_hMZpz8K_KQetlQz3zQ Убудаваны ізоморфны фільтр XSS на стэйч-машыне (блакуе `javascript:`, `vbscript:`, не-выяўныя `data:` і небяспечныя тэгі/падзеі)
+cz7WK89Cid1HZA0SDBAQ3Q Аўтаматычна адрознівае цану `$100` ад убудаванай формулы `$E=mc^2$` / `$$...$$`, пры неабходнасці дынамічна імпартуе `../math/_.js`
+@README.md/bg/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown парсер със състояниева машина без регулярни изрази
+upVJJJjAd9IdNRsJNLL9cQ Парсер за CommonMark / GFM / Frontmatter / Math Markdown и компайлър за HTML, реализиран изцяло със състояниева машина в чист JS. Основният парсер не използва регулярни изрази, вграден е изоморфен филтър за безопасност на HTML и при необходимост динамично импортира `ui/math` за рендеринг на формули.
+mam74TXYfvXwZ8xNmyZa9A # Начин на употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхронен рендеринг: ui/math и шрифтовете WOFF2 се зареждат динамично само при откриване на математически формули
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхронен парсинг и рендеринг
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Характеристики
+K_t23h4YCT70NzunvWW4Ow Състояниева машина, базирана изцяло на знаци и без регулярни изрази, съвместима с браузъри, Node и Bun
+FRkF8FlXzDMbrDsUhyZEzQ Поддържа Frontmatter, таблици в GFM, отметки за задачи, блокове с препратки GitHub Alert и якорни заглавия за съдържание
+UOf_hMZpz8K_KQetlQz3zQ Вграден изоморфен филтър за XSS чрез състояниева машина (блокира `javascript:`, `vbscript:`, `data:` изключения от изображения, както и опасни тагове/събития)
+cz7WK89Cid1HZA0SDBAQ3Q Автоматично разграничава цени като `$100` от формули в реда `$E=mc^2$` / `$$...$$` и при необходимост динамично импортира `../math/_.js`
+@README.md/bn/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown শূন্য-রেগুলার এক্সপ্রেশন স্টেট মেশিন Markdown পার্সার
+upVJJJjAd9IdNRsJNLL9cQ নিছক JS স্টেট মেশিনে তৈরি CommonMark / GFM / Frontmatter / Math Markdown পার্সার ও HTML কম্পাইলার; মূল পার্সিং কোডে কোনো রেগুলার এক্সপ্রেশন নেই, অন্তর্নির্মিত সমরূপ HTML সুরক্ষা ফিল্টার ও প্রয়োজনমতো `ui/math` ডাইনামিকভাবে ইম্পোর্ট করে সূত্র রেন্ডার করে।
+mam74TXYfvXwZ8xNmyZa9A # ব্যবহার
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // অ্যাসিঙ্ক্রোনাস রেন্ডারিং: গাণিতিক সূত্র শনাক্ত হলেই ডাইনামিকভাবে ui/math ও WOFF2 ফন্ট লোড করে
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // সিঙ্ক্রোনাস পার্সিং ও রেন্ডারিং
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # বৈশিষ্ট্য
+K_t23h4YCT70NzunvWW4Ow শূন্য-রেগুলার এক্সপ্রেশনের নিছক ক্যারেক্টার-ভিত্তিক স্টেট মেশিন; ব্রাউজার, Node ও Bun-এর সঙ্গে সামঞ্জস্যপূর্ণ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM টেবিল, টাস্ক চেকবক্স, GitHub Alert কোট ব্লক ও শিরোনাম অ্যাঙ্করযুক্ত TOC সমর্থন করে
+UOf_hMZpz8K_KQetlQz3zQ অন্তর্নির্মিত সমরূপ স্টেট মেশিন XSS ফিল্টারিং (`javascript:`, `vbscript:`, ছবি নয় এমন `data:`, এবং বিপজ্জনক ট্যাগ/ইভেন্ট আটকায়)
+cz7WK89Cid1HZA0SDBAQ3Q দাম `$100` ও ইনলাইন সূত্র `$E=mc^2$` / `$$...$$` স্বয়ংক্রিয়ভাবে পৃথক করে; প্রয়োজনমতো `../math/_.js` ডাইনামিকভাবে ইম্পোর্ট করে
+@README.md/ca/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Analitzador Markdown amb màquina d'estats sense expressions regulars
+upVJJJjAd9IdNRsJNLL9cQ Analitzador de CommonMark / GFM / Frontmatter / Math Markdown i compilador HTML implementat amb una màquina d'estats en JS pur. El codi central d'anàlisi no utilitza cap expressió regular; incorpora un filtre de seguretat HTML isomòrfic i importa dinàmicament `ui/math` per renderitzar fórmules quan cal.
+mam74TXYfvXwZ8xNmyZa9A # Ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderització asíncrona: només quan es detecten fórmules matemàtiques es carreguen dinàmicament ui/math i les tipografies WOFF2
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Anàlisi i renderització síncrons
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Característiques
+K_t23h4YCT70NzunvWW4Ow Màquina d'estats basada exclusivament en caràcters, sense expressions regulars, compatible amb navegadors, Node i Bun
+FRkF8FlXzDMbrDsUhyZEzQ Compatibilitat amb Frontmatter, taules GFM, caselles de verificació de tasques, blocs de citació d'alerta de GitHub i TOC amb anclatges de títol
+UOf_hMZpz8K_KQetlQz3zQ Filtre XSS isomòrfic integrat basat en màquina d'estats (bloqueja `javascript:`, `vbscript:`, `data:` que no siguin imatges i etiquetes/esdeveniments perillosos)
+cz7WK89Cid1HZA0SDBAQ3Q Distingeix automàticament entre preus com `$100` i fórmules en línia com `$E=mc^2$` / `$$...$$`, i importa dinàmicament `../math/_.js` quan cal
+@README.md/ckb/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown ئەرێژی بێ ڕێگولەر: وەرگیرەری Markdown
+upVJJJjAd9IdNRsJNLL9cQ وەرگیرەری CommonMark / GFM / Frontmatter / Math Markdown و کۆمپایلەری HTML کە بە ئەرێزی JSی خاوێن جێبەجێ کراوە؛ کۆدی سەرەکیی وەرگرتن هیچ ڕێگولەرێک بەکارناهێنێت، پاڵاوتنی سەلامەتیی HTMLی هاوشێوەی ناوخۆیی هەیە و بەپێی پێویستی `ui/math` بۆ پیشاندانی فۆرمولەکان بە شێوەی دینامیکی هەناردە دەکات.
+mam74TXYfvXwZ8xNmyZa9A # بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // پیشاندانی دینامیکی: تەنها کاتێک فۆرمولێکی بیرکاری دۆزرایەوە `ui/math` و فۆنتی WOFF2 بار دەکات
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // وەرگرتن و پیشاندانی هاوکات
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # تایبەتمەندییەکان
+K_t23h4YCT70NzunvWW4Ow ئەرێژی تەنها کاراکتەری بێ ڕێگولەر، سازگار لەگەڵ پەڕەگەڕ، Node و Bun
+FRkF8FlXzDMbrDsUhyZEzQ پشتگیری لە Frontmatter، خشتەی GFM، چەسپەی کار، بلۆکی ئاماژەی GitHub Alert و خاڵی سەردێڕ بۆ TOC
+UOf_hMZpz8K_KQetlQz3zQ پاڵاوتنی XSSی ئەرێزی هاوشێوەی ناوخۆیی (ڕێگری لە `javascript:`، `vbscript:`، `data:`ی جگە لە وێنە و تاق/ڕووداوی مەترسیدار)
+cz7WK89Cid1HZA0SDBAQ3Q بە شێوەی خۆکار جیا دەکاتەوە نێوان نرخی `$100` و فۆرمولە ناوڕاستەوخۆکانی `$E=mc^2$` / `$$...$$`، و بەپێی پێویستی `../math/_.js` بە شێوەی دینامیکی هەناردە دەکات
+@README.md/cs/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown parser se stavovým automatem bez regulárních výrazů
+upVJJJjAd9IdNRsJNLL9cQ Parser CommonMark / GFM / Frontmatter / Math Markdown a kompilátor HTML, implementovaný čistě pomocí stavového automatu v JS. Základní parser neobsahuje žádné regulární výrazy, integruje izomorfní bezpečnostní filtr HTML a podle potřeby dynamicky importuje `ui/math` pro vykreslování vzorců.
+mam74TXYfvXwZ8xNmyZa9A # Použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchronní vykreslování: ui/math a písmo WOFF2 se dynamicky načítají pouze při detekci matematických vzorců
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchronní analýza a vykreslování
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Vlastnosti
+K_t23h4YCT70NzunvWW4Ow Čistý znakový stavový automat bez regulárních výrazů, kompatibilní s prohlížeči, Node i Bun
+FRkF8FlXzDMbrDsUhyZEzQ Podporuje Frontmatter, tabulky GFM, zaškrtávací políčka úloh, výzvy GitHub Alert, kotvy nadpisů a obsah (TOC)
+UOf_hMZpz8K_KQetlQz3zQ Integrovaný izomorfní stavový automat pro filtraci XSS (blokuje `javascript:`, `vbscript:`, neobrazové `data:` a nebezpečné tagy/události)
+cz7WK89Cid1HZA0SDBAQ3Q Automaticky rozlišuje ceny `$100` od inline vzorců `$E=mc^2$` / `$$...$$` a podle potřeby dynamicky importuje `../math/_.js`
+@README.md/cy/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown Dadansoddwr Markdown peiriant cyflwr dim reoleiddiau
+upVJJJjAd9IdNRsJNLL9cQ Dadansoddwr a chodydd CommonMark / GFM / Frontmatter / Math Markdown i HTML, wedi'i weithredu fel peiriant cyflwr JS pur; dim reoleiddiau ar y cod craidd, gyda hidlo diogelwch HTML isomorfig mewnol ac mewnforio `ui/math` yn ddinamig pan fo angen i ddangos fformiwlâu.
+mam74TXYfvXwZ8xNmyZa9A # Defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Rhwymo anghydffurfiol: dim ond pan ddarganfyddir fformiwlâu mathemategol y llwythir ui/math a'r ffontiau WOFF2'n ddinamig
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Dadansoddi a rhwymo'n gydgyffurfiol
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Nodweddion
+K_t23h4YCT70NzunvWW4Ow Peiriant cyflwr dim reoleiddiau sy'n defnyddio nodau yn unig, cydnaws â phorwyr, Node a Bun
+FRkF8FlXzDMbrDsUhyZEzQ Cefnoga Frontmatter, tablau GFM, blwch ticio tasgau, blociau dyfyniad GitHub Alert, a TOC â phwyntiau angor teitl
+UOf_hMZpz8K_KQetlQz3zQ Hidlo XSS peiriant cyflwr isomorfig mewnol (rhwystro `javascript:`, `vbscript:`, `data:` nad yw'n ddelw, a thagiau/digwyddiadau peryglus)
+cz7WK89Cid1HZA0SDBAQ3Q Gwahaniaethu'n awtomatig rhwng pris `$100` a fformiwlâu llinell `$E=mc^2$` / `$$...$$`, gan fewnforio `../math/_.js` yn ddinamig pan fo angen
+@README.md/da/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown regulærudtryksfri tilstandsmaskine Markdown-parser
+upVJJJjAd9IdNRsJNLL9cQ Parser og HTML-kompiler for CommonMark / GFM / Frontmatter / Math Markdown, implementeret som ren JS-tilstandsmaskine. Kerneparseringen bruger nul regulære udtryk, indbygget isomorfisk HTML-sikkerhedsfiltrering og dynamisk import af `ui/math` til gengivelse af formler efter behov.
+mam74TXYfvXwZ8xNmyZa9A # Brug
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynkron gengivelse: ui/math og WOFF2-skrifttyper indlæses dynamisk først, når der registreres matematiske formler
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synkron parsing og gengivelse
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funktioner
+K_t23h4YCT70NzunvWW4Ow Regulærudtryksfri ren tegn-baseret tilstandsmaskine, kompatibel med browsere, Node og Bun
+FRkF8FlXzDMbrDsUhyZEzQ Understøtter Frontmatter, GFM-tabeller, afkrydsningsfelter til opgaver, GitHub Alert-citeringsblokke samt TOC med ankre til overskrifter
+UOf_hMZpz8K_KQetlQz3zQ Indbygget isomorfisk tilstandsmaskine til XSS-filtrering (blokerer `javascript:`, `vbscript:`, ikke-billedbaserede `data:`-URL'er samt farlige tags/hændelser)
+cz7WK89Cid1HZA0SDBAQ3Q Skelner automatisk mellem priser som `$100` og inline-formler som `$E=mc^2$` / `$$...$$` samt importerer dynamisk `../math/_.js` efter behov
+@README.md/de/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown-Parser als regulär-ausdrucksfreier Zustandsautomat
+upVJJJjAd9IdNRsJNLL9cQ Ein in reinem JS implementierter Zustandsautomat für die Analyse von CommonMark / GFM / Frontmatter / Math-Markdown und die Kompilierung zu HTML. Der Kern des Parsers verwendet keinerlei reguläre Ausdrücke, verfügt über einen integrierten, isomorphen XSS-Sicherheitsfilter und lädt bei Bedarf dynamisch `ui/math` zum Rendern von Formeln.
+mam74TXYfvXwZ8xNmyZa9A # Verwendung
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchrones Rendern: ui/math und die WOFF2-Schriftart werden erst bei Erkennung von mathematischen Formeln dynamisch geladen
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchrone Analyse und Rendern
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funktionen
+K_t23h4YCT70NzunvWW4Ow Regex-freie, rein zeichenbasierte Zustandsmaschine, kompatibel mit Browsern, Node und Bun
+FRkF8FlXzDMbrDsUhyZEzQ Unterstützt Frontmatter, GFM-Tabellen, Aufgaben-Checkboxes, GitHub-Alert-Zitate, Titel-Anker und TOC
+UOf_hMZpz8K_KQetlQz3zQ Integrierter isomorpher XSS-Filter im Zustandsautomaten (blockiert `javascript:`, `vbscript:`, nicht-bildbezogene `data:`-URIs sowie gefährliche Tags/Events)
+cz7WK89Cid1HZA0SDBAQ3Q Unterscheidet automatisch zwischen Preisen wie `$100` und Inline-Formeln wie `$E=mc^2$` / `$$...$$` und lädt bei Bedarf dynamisch `../math/_.js`
+@README.md/el/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown αναλυτής με μηδενικές κανονικές εκφράσεις και μηχανή καταστάσεων
+upVJJJjAd9IdNRsJNLL9cQ Αναλυτής CommonMark / GFM / Frontmatter / Math Markdown και μεταγλωττιστής HTML, υλοποιημένος εξ ολοκλήρου με μηχανή καταστάσεων σε JS. Ο πυρήνας της ανάλυσης δεν χρησιμοποιεί καθόλου κανονικές εκφράσεις, διαθέτει ενσωματωμένο φιλτράρισμα ασφάλειας HTML και εισάγει δυναμικά το `ui/math` όταν απαιτείται για την απόδοση μαθηματικών τύπων.
+mam74TXYfvXwZ8xNmyZa9A # Χρήση
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Ασύγχρονη απόδοση: το ui/math και οι γραμματοσειρές WOFF2 φορτώνονται δυναμικά μόνο όταν εντοπιστούν μαθηματικοί τύποι
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Συγχρονική ανάλυση και απόδοση
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Χαρακτηριστικά
+K_t23h4YCT70NzunvWW4Ow Καθαρή μηχανή καταστάσεων με μηδενικές κανονικές εκφράσεις, συμβατή με προγράμματα περιήγησης, Node και Bun
+FRkF8FlXzDMbrDsUhyZEzQ Υποστηρίζει Frontmatter, πίνακες GFM, πλαίσια ελέγχου εργασιών, αποσπάσματα αναφοράς GitHub Alert, αγκύρες τίτλων και TOC
+UOf_hMZpz8K_KQetlQz3zQ Ενσωματωμένο φιλτράρισμα XSS με μηχανή καταστάσεων (μπλοκάρει `javascript:`, `vbscript:`, μη εικονογραφικά `data:` καθώς και επικίνδυνες ετικέτες/γεγονότα)
+cz7WK89Cid1HZA0SDBAQ3Q Διακρίνει αυτόματα την τιμή `$100` από τους ενσωματωμένους τύπους `$E=mc^2$` / `$$...$$` και εισάγει δυναμικά το `../math/_.js` όταν απαιτείται
+@README.md/en/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown Zero-Regex State Machine Markdown Parser
+upVJJJjAd9IdNRsJNLL9cQ A pure JS state machine implementation for parsing CommonMark / GFM / Frontmatter / Math Markdown and compiling to HTML. The core parser uses zero regular expressions, includes built-in isomorphic HTML sanitization, and dynamically imports `ui/math` on demand to render equations.
+mam74TXYfvXwZ8xNmyZa9A # Usage
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchronous rendering: Dynamically loads ui/math and WOFF2 fonts only when mathematical formulas are detected
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchronous parsing and rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Features
+K_t23h4YCT70NzunvWW4Ow Zero-regex pure character state machine, compatible with browsers, Node, and Bun
+FRkF8FlXzDMbrDsUhyZEzQ Supports Frontmatter, GFM tables, task checkboxes, GitHub Alert blockquotes, and title anchor TOC
+UOf_hMZpz8K_KQetlQz3zQ Built-in isomorphic state machine XSS filtering (blocks `javascript:`, `vbscript:`, non-image `data:` URIs, and dangerous tags/events)
+cz7WK89Cid1HZA0SDBAQ3Q Automatically distinguishes between prices like `$100` and inline formulas like `$E=mc^2$` / `$$...$$`, dynamically importing `../math/_.js` on demand
+@README.md/eo/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown nulregula staŝmaŝina Markdown-analilo
+upVJJJjAd9IdNRsJNLL9cQ Per pura JS-staŝmaŝino realigitaj CommonMark / GFM / Frontmatter / Math Markdown-analilo kaj HTML-kompililo; la kerna analokodo sen ajna regula esprimo, kun enkonstruita izomorfia sekura HTML-filtrilo kaj laŭbeza dinamika enportado de `ui/math` por rendersi formulojn.
+mam74TXYfvXwZ8xNmyZa9A # Uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinkrona rendersiĝo: dinamike ŝarĝas ui/math kaj WOFF2-tiparojn nur kiam matematikaj formuloj estas detektitaj
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinkrona analizo kaj rendersiĝo
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Trajtoj
+K_t23h4YCT70NzunvWW4Ow Nulregula, pura signostara staŝmaŝino, kongrua kun retumiloj, Node kaj Bun
+FRkF8FlXzDMbrDsUhyZEzQ Subtenas Frontmatter, GFM-tabulojn, taskajn kontrolskatolojn, GitHub Alert-citblokojn kaj titolajn ankrojn por enhavtabelo
+UOf_hMZpz8K_KQetlQz3zQ Enkonstruita izomorfia staŝmaŝina XSS-filtrilo (interceptas `javascript:`, `vbscript:`, nebildajn `data:` kaj danĝerajn etikedojn/eventojn)
+cz7WK89Cid1HZA0SDBAQ3Q Aŭtomate distingas prezon `$100` de enliniaj formuloj `$E=mc^2$` / `$$...$$`, kaj laŭbezone dinamike enportas `../math/_.js`
+@README.md/es/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Analizador de Markdown con máquina de estados sin expresiones regulares
+upVJJJjAd9IdNRsJNLL9cQ Analizador y compilador de HTML para CommonMark / GFM / Frontmatter / Math Markdown implementado con una máquina de estados en JS puro, con código de análisis núcleo sin expresiones regulares, filtro de seguridad HTML isomorfo integrado y carga dinámica bajo demanda de `ui/math` para renderizar fórmulas.
+mam74TXYfvXwZ8xNmyZa9A # Uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderizado asíncrono: solo se carga dinámicamente ui/math y las fuentes WOFF2 al detectar fórmulas matemáticas
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Análisis y renderizado síncrono
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Características
+K_t23h4YCT70NzunvWW4Ow Máquina de estados de caracteres puros con regex cero, compatible con navegadores, Node y Bun
+FRkF8FlXzDMbrDsUhyZEzQ Soporte para Frontmatter, tablas GFM, casillas de verificación de tareas, bloques de alerta GitHub Alert y anclas de encabezados TOC
+UOf_hMZpz8K_KQetlQz3zQ Filtro XSS isomorfo por máquina de estados integrado (bloquea `javascript:`, `vbscript:`, `data:` no de imagen y etiquetas/eventos peligrosos)
+cz7WK89Cid1HZA0SDBAQ3Q Distingue automáticamente precios `$100` de fórmulas en línea `$E=mc^2$` / `$$...$$` y carga dinámicamente `../math/_.js` bajo demanda
+@README.md/et/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown nullregulaarse seisundimasina Markdowni parser
+upVJJJjAd9IdNRsJNLL9cQ Puhta JS-i seisundimasina abil teostatud CommonMarki / GFM-i / Frontmatteri / matemaatilise Markdowni parser ja HTML-i kompileerija; põhiline parsimiskood ei kasuta regulaaravaldisi, sisemine isomorfne HTML-i turvafilter ning vajaduse korral dünaamiline `ui/math` import valemite kuvamiseks.
+mam74TXYfvXwZ8xNmyZa9A # Kasutamine
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asünkroonne renderdamine: `ui/math` ja WOFF2-kirjafondid laaditakse dünaamiliselt alles siis, kui avastatakse matemaatilisi valemeid
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sünkroonne parsimine ja renderdamine
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Omadused
+K_t23h4YCT70NzunvWW4Ow Nullregulaarne, puhtalt sümboleid töötleva seisundimasina, ühilduv brauserite, Node'ga ja Buniga
+FRkF8FlXzDMbrDsUhyZEzQ Toetab Frontmatterit, GFM-i tabeleid, ülesannete märkeruute, GitHubi Alert-tsiteeringuplokke ning pealkirjade ankruid ja sisukorda (TOC)
+UOf_hMZpz8K_KQetlQz3zQ Sisemine isomorfne seisundimasinaga XSS-filter (blokeerib `javascript:`, `vbscript:`, pildist erinevad `data:`-kaudsed ühendused ning ohtlikud sildid/sündmused)
+cz7WK89Cid1HZA0SDBAQ3Q Eristab automaatselt hinda `$100` ja reasisesi valemeid `$E=mc^2$` / `$$...$$`; vajaduse korral impordib dünaamiliselt `../math/_.js`
+@README.md/eu/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown: erregularrik gabeko egoera-makinazko analisatzailea
+upVJJJjAd9IdNRsJNLL9cQ JS hutsezko egoera-makina bidez CommonMark / GFM / Frontmatter / Math Markdown formatuak aztertu eta HTML bihurtzen dituen konpilatzailea; funtsezko analisi-kodeak ez du erregularrik erabiltzen, HTMLaren filtratze seguru homogeneoa barne hartzen du, eta behar denean `ui/math` dinamikoki inportatzen du formulak errendatzeko.
+mam74TXYfvXwZ8xNmyZa9A # Erabilera
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Errendatze asinkronoa: formula matematikoak detektatzean bakarrik kargatzen ditu dinamikoki ui/math eta WOFF2 letra-tipoa
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Azterketa eta errendatze sinkronoa
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Ezaugarriak
+K_t23h4YCT70NzunvWW4Ow Erregularrik gabeko karaktere-bidezko egoera-makina; nabigatzaileekin, Node-rekin eta Bun-rekin bateragarria
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM taulak, egiteko-arkuak, GitHub Alert erreferentzia-blokeak eta izenburuen TOC estekak onartzen ditu
+UOf_hMZpz8K_KQetlQz3zQ Barneko egoera-makina homogeneoak XSS filtratzea egiten du (`javascript:`, `vbscript:`, irudiak ez diren `data:`, eta etiketa/ekitaldi arriskutsuak blokeatuz)
+cz7WK89Cid1HZA0SDBAQ3Q Autonomikoki bereizten ditu `$100` prezioak eta `$E=mc^2$` / `$$...$$` formula linealekoak; behar denean, `../math/_.js` dinamikoki inportatzen du
+@README.md/fa/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # تجزیه‌گر Markdown مبتنی بر حالت‌ماشینِ بدونِ عبارت منظم
+upVJJJjAd9IdNRsJNLL9cQ تجزیه‌گر CommonMark / GFM / Frontmatter / Math Markdown و کامپایلر HTML، پیاده‌سازی‌شده با حالت‌ماشینِ خالصِ JS؛ کد اصلی تجزیه‌گر فاقد هرگونه عبارت منظم است، فیلتر امنیتی HTML هم‌ریختِ داخلی دارد و برای رندر فرمول‌ها، بسته به نیاز، ماژول `ui/math` را به‌صورت پویا وارد می‌کند.
+mam74TXYfvXwZ8xNmyZa9A # نحوه استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // رندر ناهمگام: تنها در صورت تشخیص فرمول‌های ریاضی، ui/math و فونت‌های WOFF2 به‌صورت پویا بارگذاری می‌شوند
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // تجزیه و رندر همگام
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # قابلیت‌ها
+K_t23h4YCT70NzunvWW4Ow حالت‌ماشینِ خالصِ کاراکتری و بدونِ عبارت منظم، سازگار با مرورگرها، Node و Bun
+FRkF8FlXzDMbrDsUhyZEzQ پشتیبانی از Frontmatter، جدول‌های GFM، چک‌باکس‌های وظیفه، بلوک‌های ارجاع GitHub Alert و فهرست مطالبِ نقاطِ اتصالِ عنوان (TOC)
+UOf_hMZpz8K_KQetlQz3zQ فیلتر XSS مبتنی بر حالت‌ماشینِ هم‌ریختِ داخلی (مسدود کردن `javascript:`، `vbscript:`، `data:` غیرتصویری و تگ‌ها/رویدادهای خطرناک)
+cz7WK89Cid1HZA0SDBAQ3Q تشخیص خودکار تفاوت میان قیمت `$100` و فرمول‌های درون‌خطی `$E=mc^2$` / `$$...$$` و وارد کردن پویای `../math/_.js` بسته به نیاز
+@README.md/fi/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown nollaregulaarinen tilakone Markdown-tulkki
+upVJJJjAd9IdNRsJNLL9cQ Puhtaalla JS-tilakoneella toteutettu CommonMark / GFM / Frontmatter / Math Markdown -tulkki ja HTML-kääntäjä, jonka ydintulkkauskoodi on nollaregulaarinen; sisältää isomorfisen HTML-turvallisuussuodattimen ja ladataan tarvittaessa dynaamisesti `ui/math` kaavojen renderöintiin.
+mam74TXYfvXwZ8xNmyZa9A # Käyttö
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynkroninen renderöinti: ui/math ja WOFF2-fontit ladataan dynaamisesti vasta, kun matemaattisia kaavoja havaitaan
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synkroninen tulkkaus ja renderöinti
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Ominaisuudet
+K_t23h4YCT70NzunvWW4Ow Nollaregulaarinen, puhtaasti merkkikohtainen tilakone, yhteensopiva selainten, Noden ja Bunin kanssa
+FRkF8FlXzDMbrDsUhyZEzQ Tukee Frontmatteria, GFM-taulukoita, tehtäväruutuja, GitHub Alert -lainausblokkeja sekä otsikkotekstien ankkuri-TOC
+UOf_hMZpz8K_KQetlQz3zQ Sisäänrakennettu isomorfinen tilakonepohjainen XSS-suodatin (estää `javascript:`, `vbscript:`, muut kuin kuvatyyppiset `data:`-osoitteet sekä vaaralliset tunnisteet ja tapahtumat)
+cz7WK89Cid1HZA0SDBAQ3Q Erottaa automaattisesti hinnat `$100` rivikaavoista `$E=mc^2$` / `$$...$$` ja ladataa tarvittaessa dynaamisesti `../math/_.js`
+@README.md/fr/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Analyseur Markdown à machine à états sans expression régulière
+upVJJJjAd9IdNRsJNLL9cQ Analyse et compilation Markdown (CommonMark / GFM / Frontmatter / Math) vers HTML, implémentées par une machine à états en JS pur, sans aucune expression régulière dans le code de parsing central, avec filtre de sécurité HTML isomorphe intégré et importation dynamique de `ui/math` à la demande pour le rendu des formules.
+mam74TXYfvXwZ8xNmyZa9A # Utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Rendu asynchrone : charge dynamiquement ui/math et les polices WOFF2 uniquement lorsqu'une formule mathématique est détectée
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Analyse et rendu synchrones
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Caractéristiques
+K_t23h4YCT70NzunvWW4Ow Machine à états à caractères purs sans regex, compatible navigateur, Node et Bun
+FRkF8FlXzDMbrDsUhyZEzQ Prise en charge de Frontmatter, tables GFM, cases à cocher de tâches, blocs de citation Alert de GitHub et ancres de titres TOC
+UOf_hMZpz8K_KQetlQz3zQ Filtre XSS isomorphe par machine à états intégré (intercepte `javascript:`, `vbscript:`, `data:` non image et les balises/événements dangereux)
+cz7WK89Cid1HZA0SDBAQ3Q Distingue automatiquement les prix `$100` des formules en ligne `$E=mc^2$` / `$$...$$`, avec importation dynamique de `../math/_.js` à la demande
+@README.md/ga/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown: meaisín staid gan rialtáin – breithníomhóir Markdown
+upVJJJjAd9IdNRsJNLL9cQ Breithníomhóir CommonMark / GFM / Frontmatter / Math Markdown agus compordóir HTML, curtha i gcrích le meaisín staid JS glan; gan aon rialtán sa chód breithnithe coimpléid, scagaire sábháilteachta HTML iseamorfach ionsuite, agus `ui/math` á thabhairt isteach go dinimiciúil de réir mar is gá chun cothromóidí a léiriú.
+mam74TXYfvXwZ8xNmyZa9A # Úsáid
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Léiriú asioncronach: ní lódáiltear ui/math ná clónna WOFF2 go dinimiciúil ach amháin nuair a aimsítear cothromóidí matamaitice
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Breithniú agus léiriú sioncronach
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Gnéithe
+K_t23h4YCT70NzunvWW4Ow Meaisín staid carachtair glan gan rialtáin, comhoiriúnach le brabhsálaithe, Node agus Bun
+FRkF8FlXzDMbrDsUhyZEzQ Tacaíonn sé le Frontmatter, táblaí GFM, boscaí seiceála tascanna, bloic luaite GitHub Alert agus TOC le heangacha teidil
+UOf_hMZpz8K_KQetlQz3zQ Scagaire XSS iseamorfach bunaithe ar mheaisín staid ionsuite (bacann sé ar `javascript:`, `vbscript:`, `data:` nach íomhánna, agus clibeanna/imeachtaí contúirteacha)
+cz7WK89Cid1HZA0SDBAQ3Q Idirdhealann sé go huathoibríoch idir praghas `$100` agus cothromóidí líne inmheánacha `$E=mc^2$` / `$$...$$`, agus tugann sé `../math/_.js` isteach go dinimiciúil de réir mar is gá
+@README.md/gd/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Sgrùdaire Markdown: inneal-staid gun reul-chomharran
+upVJJJjAd9IdNRsJNLL9cQ Sgrùdadh CommonMark / GFM / Frontmatter / Math Markdown agus coimpiutadh HTML le inneal-staid JS glan, gun reul-chomharran sa phrìomh chòd sgrùdaidh, le sgagair sàbhailteachd HTML co-ionann togte agus toirt a-steach dinimigeach `ui/math` airson foirmlean a thaisbeanadh mar a dh'fheumar.
+mam74TXYfvXwZ8xNmyZa9A # Cleachdadh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Taisbeanadh asioncronach: cha tèid ui/math agus na clòichean WOFF2 a luchdadh gu dinimigeach ach nuair a lorgar foirmlean matamataigeach
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sgrùdadh agus taisbeanadh sioncronach
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Feartan
+K_t23h4YCT70NzunvWW4Ow Inneal-staid charactaran glan gun reul-chomharran, co-chòrdail ri brabhsairean, Node agus Bun
+FRkF8FlXzDMbrDsUhyZEzQ Taic do Frontmatter, tablaidean GFM, bogsaichean-suidheachaidh gnothaichean, bloighean-iomradh GitHub Alert, agus TOC le maileidh nan ceann-lìn
+UOf_hMZpz8K_KQetlQz3zQ Sgagair XSS le inneal-staid co-ionann togte (a' cur bacadh air `javascript:`, `vbscript:`, `data:` nach eil nan dealbhan, agus tagaichean/tachartasan cunnartach)
+cz7WK89Cid1HZA0SDBAQ3Q A' dèanamh eadar-dhealachadh fèin-obrachail eadar prìsean `$100` agus foirmlean lìn `$E=mc^2$` / `$$...$$`, agus a' toirt a-steach `../math/_.js` gu dinimigeach mar a dh'fheumar
+@README.md/gl/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Analizador Markdown con máquina de estados de caracteres sen expresións regulares
+upVJJJjAd9IdNRsJNLL9cQ Analizador de CommonMark / GFM / Frontmatter / Math Markdown e compilador a HTML, implementados mediante unha máquina de estados en JS puro; o código central de análise non emprega expresións regulares, inclúe un filtro de seguridade HTML isomorfo e importa dinamicamente `ui/math` para renderizar fórmulas cando sexa necesario.
+mam74TXYfvXwZ8xNmyZa9A # Uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderización asíncrona: só carga dinamicamente ui/math e as fontes WOFF2 cando detecta fórmulas matemáticas
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Análise e renderización síncronas
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Características
+K_t23h4YCT70NzunvWW4Ow Máquina de estados de caracteres puros sen expresións regulares, compatible con navegadores, Node e Bun
+FRkF8FlXzDMbrDsUhyZEzQ Compatible con Frontmatter, táboas GFM, caixas de verificación de tarefas, bloques de cita GitHub Alert e TOC con anclas de títulos
+UOf_hMZpz8K_KQetlQz3zQ Filtro XSS isomorfo integrado mediante máquina de estados (bloquea `javascript:`, `vbscript:`, `data:` que non sexan imaxes e etiquetas/eventos perigosos)
+cz7WK89Cid1HZA0SDBAQ3Q Distingue automaticamente entre prezos como `$100` e fórmulas en liña como `$E=mc^2$` / `$$...$$`, e importa dinamicamente `../math/_.js` cando sexa necesario
+@README.md/gu/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown શૂન્ય-રેગ્યુલર સ્ટેટ મશીન Markdown પાર્સર
+upVJJJjAd9IdNRsJNLL9cQ શુદ્ધ JS સ્ટેટ મશીનથી અમલમાં મૂકાયેલો CommonMark / GFM / Frontmatter / Math Markdown પાર્સર અને HTML કમ્પાઇલર; મુખ્ય પાર્સિંગ કોડમાં શૂન્ય રેગ્યુલર એક્સપ્રેશન છે, અંતર્નિહિત સમરૂપ HTML સુરક્ષા ફિલ્ટરિંગ કરે છે અને જરૂર પડતાં સૂત્રો રેન્ડર કરવા માટે `ui/math` ને ગતિશીલ રીતે આયાત કરે છે.
+mam74TXYfvXwZ8xNmyZa9A # ઉપયોગ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // અસમકાલિક રેન્ડરિંગ: ગણિતીય સૂત્રો શોધાતાં જ ui/math અને WOFF2 ફોન્ટ ગતિશીલ રીતે લોડ થાય છે
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // સમકાલિક પાર્સિંગ અને રેન્ડરિંગ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # વિશેષતાઓ
+K_t23h4YCT70NzunvWW4Ow શૂન્ય-રેગ્યુલર શુદ્ધ કેરેક્ટર સ્ટેટ મશીન, બ્રાઉઝર, Node અને Bun સાથે સુસંગત
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM ટેબલ, ટાસ્ક ચેકબોક્સ, GitHub Alert ક્વોટ બ્લોક, શીર્ષક એંકર અને TOC ને સપોર્ટ કરે છે
+UOf_hMZpz8K_KQetlQz3zQ અંતર્નિહિત સમરૂપ સ્ટેટ મશીન XSS ફિલ્ટરિંગ (`javascript:`, `vbscript:`, ઇમેજ સિવાયના `data:` અને જોખમી ટૅગ્સ/ઇવેન્ટ્સને અવરોધે છે)
+cz7WK89Cid1HZA0SDBAQ3Q કિંમત `$100` અને ઇન્લાઇન સૂત્ર `$E=mc^2$` / `$$...$$` વચ્ચે સ્વચાલિત રીતે ભેદ કરે છે અને જરૂર પડતાં `../math/_.js` ને ગતિશીલ રીતે આયાત કરે છે
+@README.md/he/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # מפרש Markdown מבוסס מכונת מצבים ללא ביטויים רגולריים
+upVJJJjAd9IdNRsJNLL9cQ מפרש CommonMark / GFM / Frontmatter / Math Markdown ומקדם ל-HTML, המיושם כמכונת מצבים ב-JS טהור; קוד הניתוח המרכזי ללא ביטויים רגולריים, עם סינון אבטחת HTML איזומורפי מובנה וייבוא דינמי של `ui/math` להצגת נוסחאות לפי הצורך.
+mam74TXYfvXwZ8xNmyZa9A # שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // הצגה אסינכרונית: טעינה דינמית של ui/math ופונט WOFF2 רק לאחר זיהוי נוסחאות מתמטיות
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ניתוח והצגה סינכרוניים
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # תכונות
+K_t23h4YCT70NzunvWW4Ow מכונת מצבים טהורה המבוססת על תווים בלבד ללא ביטויים רגולריים, תואמת לדפדפנים, ל-Node ול-Bun
+FRkF8FlXzDMbrDsUhyZEzQ תמיכה ב-Frontmatter, בטבלאות GFM, בתיבות סימון למשימות, בבלוקי איתות GitHub Alert ובתוכן עניינים (TOC) עם עוגנים לכותרות
+UOf_hMZpz8K_KQetlQz3zQ סינון XSS איזומורפי מובנה המבוסס על מכונת מצבים (חוסם `javascript:`, `vbscript:`, `data:` שאינו תמונה וכן תגיות ואירועים מסוכנים)
+cz7WK89Cid1HZA0SDBAQ3Q הבחנה אוטומטית בין מחיר כגון `$100` לנוסחאות בתוך טקסט כגון `$E=mc^2$` / `$$...$$`, וייבוא דינמי של `../math/_.js` לפי הצורך
+@README.md/hi/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # मार्कडाउन ज़ीरो-रेगुलर एक्सप्रेशन स्टेट मशीन मार्कडाउन पार्सर
+upVJJJjAd9IdNRsJNLL9cQ शुद्ध JS स्टेट मशीन द्वारा लागू CommonMark / GFM / Frontmatter / Math मार्कडाउन पार्सर और HTML कंपाइलर, जिसका मुख्य पार्सिंग कोड ज़ीरो-रेगुलर एक्सप्रेशन पर आधारित है; अंतर्निहित आइसोमॉर्फिक HTML सुरक्षा फ़िल्टरिंग तथा फ़ॉर्मुलों को रेंडर करने हेतु आवश्यकतानुसार `ui/math` का डायनामिक इम्पोर्ट।
+mam74TXYfvXwZ8xNmyZa9A # उपयोग
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // असिंक्रोनस रेंडरिंग: गणितीय फ़ॉर्मुले का पता चलने पर ही `ui/math` और WOFF2 फ़ॉन्ट को डायनामिक रूप से लोड किया जाता है
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // सिंक्रोनस पार्सिंग और रेंडरिंग
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # विशेषताएँ
+K_t23h4YCT70NzunvWW4Ow ज़ीरो-रेगुलर एक्सप्रेशन वाली शुद्ध कैरेक्टर-बेस्ड स्टेट मशीन, जो ब्राउज़र, Node और Bun के साथ संगत है
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM टेबल, टास्क चेकबॉक्स, GitHub Alert क्वोट ब्लॉक और हेडिंग एंकर TOC का समर्थन
+UOf_hMZpz8K_KQetlQz3zQ अंतर्निहित आइसोमॉर्फिक स्टेट मशीन XSS फ़िल्टरिंग (`javascript:`, `vbscript:`, गैर-इमेज `data:`, और खतरनाक टैग/इवेंट्स को इंटरसेप्ट करती है)
+cz7WK89Cid1HZA0SDBAQ3Q कीमत `$100` और इनलाइन फ़ॉर्मुले `$E=mc^2$` / `$$...$$` के बीच स्वचालित अंतर करती है, और आवश्यकतानुसार `../math/_.js` को डायनामिक रूप से इम्पोर्ट करती है
+@README.md/hr/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown parser na temelju stanjskog stroja bez regularnih izraza
+upVJJJjAd9IdNRsJNLL9cQ CommonMark / GFM / Frontmatter / Math Markdown parser i HTML kompajler implementiran čistim JS stanjskim strojem; ključni parsirajući kod ne koristi niti jedan regularni izraz, ugrađeno je izotropsko sigurnosno HTML filtriranje te se po potrebi dinamički uvozi `ui/math` za renderiranje formula.
+mam74TXYfvXwZ8xNmyZa9A # Upotreba
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinkrono renderiranje: `ui/math` i WOFF2 fontovi učitavaju se dinamički tek kad se otkriju matematičke formule
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinkrono parsiranje i renderiranje
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Značajke
+K_t23h4YCT70NzunvWW4Ow Čisti znakovni stanjski stroj bez regularnih izraza, kompatibilan s preglednicima, Nodeom i Bunom
+FRkF8FlXzDMbrDsUhyZEzQ Podržava Frontmatter, GFM tablice, potvrdne okvire za zadatke, GitHub blokove citata s upozorenjima te TOC s sidrima za naslove
+UOf_hMZpz8K_KQetlQz3zQ Ugrađeno izotropsko XSS filtriranje stanjskim strojem (blokira `javascript:`, `vbscript:`, `data:` koji nisu slike te opasne oznake i događaje)
+cz7WK89Cid1HZA0SDBAQ3Q Automatski razlikuje cijene `$100` od inline formula `$E=mc^2$` / `$$...$$` te po potrebi dinamički uvozi `../math/_.js`
+@README.md/hu/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Regexmentes állapotgép-alapú Markdown-feldolgozó
+upVJJJjAd9IdNRsJNLL9cQ Tiszta JS-ben megvalósított állapotgép-alapú CommonMark / GFM / Frontmatter / Math Markdown-feldolgozó és HTML-konverter. A magfeldolgozó kód regexmentes, beépített izomorf HTML-biztonsági szűrővel rendelkezik, és szükség esetén dinamikusan importálja az `ui/math` modult a képletek megjelenítéséhez.
+mam74TXYfvXwZ8xNmyZa9A # Használat
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Aszinkron megjelenítés: az ui/math modult és a WOFF2 betűtípusokat csak matematikai képletek észlelésekor tölti be dinamikusan
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Szinkron feldolgozás és megjelenítés
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Jellemzők
+K_t23h4YCT70NzunvWW4Ow Regexmentes, tisztán karakteralapú állapotgép; böngészőkkel, Node-dal és Bunnel egyaránt kompatibilis
+FRkF8FlXzDMbrDsUhyZEzQ Támogatja a Frontmatter-t, a GFM-táblázatokat, a feladatjelölőnégyzeteket, a GitHub Alert-idézetblokkokat, valamint a fejlécekhez tartozó horgonyos TOC-ot
+UOf_hMZpz8K_KQetlQz3zQ Beépített izomorf állapotgép-alapú XSS-szűrő (blokkolja a `javascript:`, `vbscript:`, valamint a nem képi `data:` hivatkozásokat, továbbá veszélyes címkéket és eseményeket)
+cz7WK89Cid1HZA0SDBAQ3Q Automatikusan megkülönbözteti az `$100` árat az `$E=mc^2$` / `$$...$$` sorbeli képletektől, és szükség esetén dinamikusan importálja a `../math/_.js` fájlt
+@README.md/hy/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown զրոյական ռեգուլյար արտահայտություններով վիճակային մեքենայի Markdown վերլուծիչ
+upVJJJjAd9IdNRsJNLL9cQ Մաքուր JS վիճակային մեքենայով իրականացված CommonMark / GFM / Frontmatter / Math Markdown վերլուծիչ և HTML կոմպիլյատոր, հիմնական վերլուծման կոդը զրոյական ռեգուլյար արտահայտություններ օգտագործում է, ներկառուցված համահունչ HTML անվտանգության զտիչ, ինչպես նաև անհրաժեշտության դեպքում դինամիկորեն ներմուծվում է `ui/math`-ը՝ բանաձևերը ցուցադրելու համար։
+mam74TXYfvXwZ8xNmyZa9A # Օգտագործում
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Ասինխրոն վերարտադրում՝ մաթեմատիկական բանաձևեր հայտնաբերելու դեպքում դինամիկորեն բեռնվում են ui/math-ը և WOFF2 տառատեսակները
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Սինխրոն վերլուծություն և վերարտադրում
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Հատկանիշներ
+K_t23h4YCT70NzunvWW4Ow Զրոյական ռեգուլյար արտահայտություններով զուտ նիշային վիճակային մեքենա, համատեղելի է դիտարկիչների, Node-ի և Bun-ի հետ
+FRkF8FlXzDMbrDsUhyZEzQ Աջակցում է Frontmatter-ին, GFM աղյուսակներին, առաջադրանքների ստուգման վանդակներին, GitHub Alert մեջբերման բլոկներին, վերնագրերի անկյունագծային հղումներով TOC-ին
+UOf_hMZpz8K_KQetlQz3zQ Ներկառուցված համահունչ վիճակային մեքենայի XSS զտիչ (արգելափակում է `javascript:`-ը, `vbscript:`-ը, ոչ պատկերային `data:`-ները, ինչպես նաև վտանգավոր պիտակներն ու իրադարձությունները)
+cz7WK89Cid1HZA0SDBAQ3Q Ավտոմատ տարբերակում է գինը՝ `$100`, և տողային բանաձևերը՝ `$E=mc^2$` / `$$...$$`, անհրաժեշտության դեպքում դինամիկորեն ներմուծում է `../math/_.js`-ը
+@README.md/id/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Parser Markdown mesin status tanpa regex
+upVJJJjAd9IdNRsJNLL9cQ Parser dan kompiler HTML CommonMark / GFM / Frontmatter / Math Markdown yang diimplementasikan dengan mesin status JS murni; kode parsing intinya tanpa regex, dilengkapi filter keamanan HTML isomorfik bawaan serta impor dinamis `ui/math` untuk merender rumus sesuai kebutuhan.
+mam74TXYfvXwZ8xNmyZa9A # Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Perenderan asinkron: memuat ui/math dan font WOFF2 secara dinamis hanya saat rumus matematika terdeteksi
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Parsing dan perenderan sinkron
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Fitur
+K_t23h4YCT70NzunvWW4Ow Mesin status karakter murni tanpa regex, kompatibel dengan browser, Node, dan Bun
+FRkF8FlXzDMbrDsUhyZEzQ Mendukung Frontmatter, tabel GFM, kotak centang tugas, blok kutipan GitHub Alert, serta TOC dengan jangkar judul
+UOf_hMZpz8K_KQetlQz3zQ Filter XSS mesin status isomorfik bawaan (memblokir `javascript:`, `vbscript:`, `data:` non-gambar, serta tag/event berbahaya)
+cz7WK89Cid1HZA0SDBAQ3Q Otomatis membedakan harga `$100` dengan rumus inline `$E=mc^2$` / `$$...$$`, mengimpor `../math/_.js` secara dinamis sesuai kebutuhan
+@README.md/is/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown – reglulaus stöðumaskína-Markdown-greiningarforrit
+upVJJJjAd9IdNRsJNLL9cQ Hreinn JS-stöðumaskína sem greinir og þýðir CommonMark / GFM / Frontmatter / Math Markdown í HTML. Kjarnagreiningin notar engar reglulegar úttrykkir. Innbyggður XSS-öryggissía virkar sámmæri í vafra og á þjónu, og `ui/math` er innlögð örugðin þegar þörf er á að sýna stærðfræðijöfnur.
+mam74TXYfvXwZ8xNmyZa9A # Notkun
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Ósamstillt sýn: ui/math og WOFF2-letrið eru aðeins hlaðin þegar stærðfræðijöfnur greinast
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Samstillt greining og sýn
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Eiginleikar
+K_t23h4YCT70NzunvWW4Ow Reglulaus stöðumaskína byggð eingöngu á stafgreiningu, samhæf við vafra, Node og Bun
+FRkF8FlXzDMbrDsUhyZEzQ Styður Frontmatter, GFM-töflur, verkefnakassa, GitHub-viðvörunarvismunnir og ankar í efnisyfirlit fyrir yfirskriftir
+UOf_hMZpz8K_KQetlQz3zQ Innbyggður stöðumaskína XSS-sía (sámmæri í vafra og á þjónu) sem hindrar `javascript:`, `vbscript:`, `data:`-fæli sem ekki eru myndir og hættulegar merkingar/atburði
+cz7WK89Cid1HZA0SDBAQ3Q Aðgreinir sjálfkrafa verð `$100` frá jöfnum í texta `$E=mc^2$` / `$$...$$` og innleiðir `../math/_.js` þegar þörf krefur
+@README.md/it/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Parser Markdown a stati senza espressioni regolari
+upVJJJjAd9IdNRsJNLL9cQ Parser e compilatore HTML per CommonMark / GFM / Frontmatter / Math Markdown implementati con una macchina a stati in JS puro. Il codice di parsing principale non contiene espressioni regolari, integra un filtro di sicurezza HTML isomorfo e importa dinamicamente `ui/math` per il rendering delle formule quando necessario.
+mam74TXYfvXwZ8xNmyZa9A # Utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Rendering asincrono: carica dinamicamente ui/math e i font WOFF2 solo quando vengono rilevate formule matematiche
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Parsing e rendering sincroni
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Caratteristiche
+K_t23h4YCT70NzunvWW4Ow Macchina a stati basata su caratteri senza espressioni regolari, compatibile con browser, Node e Bun
+FRkF8FlXzDMbrDsUhyZEzQ Supporta Frontmatter, tabelle GFM, checkbox per task, blocchi di citazione GitHub Alert e TOC con ancoraggi per i titoli
+UOf_hMZpz8K_KQetlQz3zQ Filtro XSS isomorfo integrato tramite macchina a stati (intercetta `javascript:`, `vbscript:`, `data:` non relativi a immagini e tag/eventi pericolosi)
+cz7WK89Cid1HZA0SDBAQ3Q Distingue automaticamente tra prezzi come `$100` e formule inline come `$E=mc^2$` / `$$...$$`, importando dinamicamente `../math/_.js` quando necessario
+@README.md/ja/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown 正規表現ゼロ状態マシン Markdown パーサー
+upVJJJjAd9IdNRsJNLL9cQ 純粋な JS 状態マシンで実装した CommonMark / GFM / Frontmatter / Math Markdown パーサー兼 HTML コンパイラ。コア解析コードは正規表現を一切使用せず、同型 HTML セキュリティフィルターを内蔵し、必要に応じて `ui/math` を動的にインポートして数式をレンダリングします。
+mam74TXYfvXwZ8xNmyZa9A # 使い方
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // 非同期レンダリング：数式が検出された場合にのみ ui/math と WOFF2 フォントを動的にロード
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // 同期解析とレンダリング
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # 特徴
+K_t23h4YCT70NzunvWW4Ow ゼロ正規表現・純文字状態マシン、ブラウザ・Node・Bunに対応
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter、GFM 表、タスクチェックボックス、GitHub Alert 引用ブロック、見出しアンカー TOC をサポート
+UOf_hMZpz8K_KQetlQz3zQ 同型状態マシンによる XSS フィルターを内蔵（`javascript:`、`vbscript:`、画像以外の `data:`、および危険なタグ/イベントをブロック）
+cz7WK89Cid1HZA0SDBAQ3Q 価格 `$100` とインライン数式 `$E=mc^2$` / `$$...$$` を自動で区別し、必要に応じて `../math/_.js` を動的にインポート
+@README.md/ka/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # რეგულარული გამოთქმებისგან თავისუფალი მდგომარეობების მანქანაზე დაფუძნებული Markdown-ის პარსერი
+upVJJJjAd9IdNRsJNLL9cQ სუფთა JS-ის მდგომარეობების მანქანით განხორციელებული CommonMark / GFM / Frontmatter / Math Markdown-ის პარსინგი და HTML-ის კომპილაცია; ძირითადი პარსინგის კოდი რეგულარულ გამოთქმებს არ იყენებს, აქვს ჩაშენებული იზომორფული HTML-ის უსაფრთხოების ფილტრი და საჭიროებისამებრ დინამიკურად იტვირთება `ui/math` ფორმულების შესარულებლად.
+mam74TXYfvXwZ8xNmyZa9A # გამოყენება
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ასინქრონული რენდერინგი: მათემატიკური ფორმულების აღმოჩენის შემთხვევაში დინამიკურად იტვირთება ui/math და WOFF2 შრიფტები
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // სინქრონული პარსინგი და რენდერინგი
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # მახასიათებლები
+K_t23h4YCT70NzunvWW4Ow რეგულარული გამოთქმებისგან თავისუფალი სუფთა სიმბოლოური მდგომარეობების მანქანა; თავსებადი ბრაუზერებთან, Node-თან და Bun-თან
+FRkF8FlXzDMbrDsUhyZEzQ უჭერს მხარს Frontmatter-ს, GFM-ის ცხრილებს, დავალებათა ჩასაწერ კოჭებს, GitHub Alert-ის ციტატის ბლოკებს, სათაურების ანკორებსა და TOC-ს
+UOf_hMZpz8K_KQetlQz3zQ ჩაშენებული იზომორფული მდგომარეობების მანქანის XSS-ფილტრი (ბლოკავს `javascript:`, `vbscript:`, არასურათო `data:` URI-ს და საშიშ ტეგებს/მოვლენებს)
+cz7WK89Cid1HZA0SDBAQ3Q ავტომატურად განასხვავებს ფასს `$100` ინლაინ ფორმულა `$E=mc^2$` / `$$...$$`-სგან და საჭიროებისამებრ დინამიკურად იტვირთება `../math/_.js`
+@README.md/kk/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown нөлдік регулярлық күйлер машинасы Markdown талдағышы
+upVJJJjAd9IdNRsJNLL9cQ Таза JS күйлер машинасы арқылы іске асырылған CommonMark / GFM / Frontmatter / Math Markdown талдағышы мен HTML компиляторы; негізгі талдау кодында регулярлық өрнектер қолданылмайды, ішінара изоморфты HTML қауіпсіздік сүзгісі орнатылған және формулаларды кескіндеу үшін қажет болған жағдайда `ui/math` модулі динамикалық импортталады.
+mam74TXYfvXwZ8xNmyZa9A # Қолдану
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхронды кескіндеу: математикалық формулалар анықталған кезде ғана ui/math және WOFF2 қаріптері динамикалық жүктеледі
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхронды талдау және кескіндеу
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Ерекшеліктері
+K_t23h4YCT70NzunvWW4Ow Нөлдік регулярлық таза таңбалық күйлер машинасы; браузерлерге, Node және Bun орталарына сәйкестік көрсетеді
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM кестелерін, тапсырмалардың белгілеу шаршаларын, GitHub Alert анықтамалық блоктарын, тақырыптардың TOC анкерлерін қолдайды
+UOf_hMZpz8K_KQetlQz3zQ Ішінара изоморфты күйлер машинасы негізіндегі XSS сүзгісі орнатылған (`javascript:`, `vbscript:`, сурет емес `data:` және қауіпті тегтер/оқиғалар бұғатталады)
+cz7WK89Cid1HZA0SDBAQ3Q `$100` бағасы мен `$E=mc^2$` / `$$...$$` жолішілік формулаларын автоматты ажыратады және қажет болған жағдайда `../math/_.js` модулін динамикалық импорттайды
+@README.md/km/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # វិភាគករ Markdown ម៉ាស៊ីនស្ថានភាពគ្មានប្រើប្រាស់ប្រព័ន្ធប្រៀបធៀប
+upVJJJjAd9IdNRsJNLL9cQ រចនាដោយម៉ាស៊ីនស្ថានភាព JS សុទ្ធ សម្រាប់វិភាគ CommonMark / GFM / Frontmatter / Math Markdown និងបំព្រឿន HTML។ កូដវិភាគស្នូលមិនប្រើប្រាស់ប្រព័ន្ធប្រៀបធៀបទាល់តែសោះ មានប្រព័ន្ធន័រ HTML សុវត្ថិភាពដែលមានរចនាសម្ព័ន្ធដូចគ្នា ហើយនាំចូល `ui/math` ដោយស្វ័យប្រវត្តិតាមតម្រូវការ ដើម្បីបង្ហាញរូបមន្ត។
+mam74TXYfvXwZ8xNmyZa9A # របៀបប្រើ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ការបង្ហាញដោយអស៊ីនគ្រន៍៖ តែនៅពេលរកឃើញរូបមន្តគណិតវិទ្យា ទើបផ្ទុក `ui/math` និងអក្សរ WOFF2 ដោយស្វ័យប្រវត្តិ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ការវិភាគ និងការបង្ហាញដោយស៊ីនគ្រន៍
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # លក្ខណៈពិសេស
+K_t23h4YCT70NzunvWW4Ow ម៉ាស៊ីនស្ថានភាពដែលប្រើតែអក្សរ គ្មានប្រើប្រាស់ប្រព័ន្ធប្រៀបធៀប ដំណើរការលើកម្មវិធីរុករក, Node និង Bun
+FRkF8FlXzDMbrDsUhyZEzQ គាំទ្រ Frontmatter, តារាង GFM, ប្រអប់ជ្រើសរើសកិច្ចការ, ប្លុកយោង GitHub Alert និង TOC ដែលមានចំណុចភ្ជាប់ចំណងជើង
+UOf_hMZpz8K_KQetlQz3zQ មានប្រព័ន្ធន័រ XSS ដោយម៉ាស៊ីនស្ថានភាពដែលមានរចនាសម្ព័ន្ធដូចគ្នា (រារាំង `javascript:`, `vbscript:`, `data:` ដែលមិនមែនជារូបភាព និងស្លាក/ព្រឹត្តិការណ៍ដែលមានគ្រោះថ្នាក់)
+cz7WK89Cid1HZA0SDBAQ3Q បែងចែកដោយស្វ័យប្រវត្តិរវាងតម្លៃ `$100` និងរូបមន្តក្នុងខ្លឹមសារ `$E=mc^2$` / `$$...$$` ហើយនាំចូល `../math/_.js` ដោយស្វ័យប្រវត្តិតាមតម្រូវការ
+@README.md/kn/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown ಶೂನ್ಯ-ರೆಗ್ಯುಲರ್-ಎಕ್ಸ್‌ಪ್ರೆಷನ್ ಸ್ಟೇಟ್ ಮೆಷಿನ್ Markdown ವಿಶ್ಲೇಷಕ
+upVJJJjAd9IdNRsJNLL9cQ ಶುದ್ಧ JS ಸ್ಟೇಟ್ ಮೆಷಿನ್ ಆಧಾರಿತ CommonMark / GFM / Frontmatter / Math Markdown ವಿಶ್ಲೇಷಣೆ ಮತ್ತು HTML ಕಂಪೈಲರ್; ಮುಖ್ಯ ವಿಶ್ಲೇಷಣಾ ಕೋಡ್‌ನಲ್ಲಿ ಶೂನ್ಯ ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಷನ್‌ಗಳು, ಒಳಗೊಂಡಿರುವ ಸಮರೂಪ HTML ಸುರಕ್ಷತಾ ಫಿಲ್ಟರ್, ಮತ್ತು ಅಗತ್ಯಾನುಸಾರವಾಗಿ `ui/math` ಅನ್ನು ಡೈನಾಮಿಕ್ ಆಗಿ ಆಮದು ಮಾಡಿಕೊಂಡು ಸೂತ್ರಗಳನ್ನು ರೆಂಡರ್ ಮಾಡಲಾಗುತ್ತದೆ.
+mam74TXYfvXwZ8xNmyZa9A # ಬಳಕೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ಅಸಿಂಕ್ರೋನಸ್ ರೆಂಡರಿಂಗ್: ಗಣಿತೀಯ ಸೂತ್ರಗಳು ಪತ್ತೆಯಾದಾಗ ಮಾತ್ರ ui/math ಮತ್ತು WOFF2 ಫಾಂಟ್‌ಗಳನ್ನು ಡೈನಾಮಿಕ್ ಆಗಿ ಲೋಡ್ ಮಾಡುತ್ತದೆ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ಸಿಂಕ್ರೋನಸ್ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ರೆಂಡರಿಂಗ್
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ವೈಶಿಷ್ಟ್ಯಗಳು
+K_t23h4YCT70NzunvWW4Ow ಶೂನ್ಯ ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಷನ್‌ಗಳ ಶುದ್ಧ ಅಕ್ಷರ-ಆಧಾರಿತ ಸ್ಟೇಟ್ ಮೆಷಿನ್; ಬ್ರೌಸರ್, Node ಮತ್ತು Bun ಗೆ ಸಹ್ಯುಕ್ತ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM ಕೋಷ್ಟಕಗಳು, ಕಾರ್ಯ ಚೆಕ್‌ಬಾಕ್ಸ್‌ಗಳು, GitHub Alert ಉಲ್ಲೇಖ ಬ್ಲಾಕ್‌ಗಳು, ಶೀರ್ಷಿಕೆ ಆಂಕರ್ TOC ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ
+UOf_hMZpz8K_KQetlQz3zQ ಒಳಗೊಂಡಿರುವ ಸಮರೂಪ ಸ್ಟೇಟ್ ಮೆಷಿನ್ XSS ಫಿಲ್ಟರ್ (`javascript:`, `vbscript:`, ಚಿತ್ರವಲ್ಲದ `data:` ಮತ್ತು ಅಪಾಯಕಾರಿ ಟ್ಯಾಗ್‌ಗಳು/ಇವೆಂಟ್‌ಗಳನ್ನು ತಡೆಯುತ್ತದೆ)
+cz7WK89Cid1HZA0SDBAQ3Q ಬೆಲೆ `$100` ಮತ್ತು ಇನ್‌ಲೈನ್ ಸೂತ್ರಗಳು `$E=mc^2$` / `$$...$$` ನಡುವೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ವ್ಯತ್ಯಾಸ ಮಾಡುತ್ತದೆ; ಅಗತ್ಯಾನುಸಾರವಾಗಿ `../math/_.js` ಅನ್ನು ಡೈನಾಮಿಕ್ ಆಗಿ ಆಮದು ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ
+@README.md/ko/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown 정규식 없는 상태 머신 Markdown 파서
+upVJJJjAd9IdNRsJNLL9cQ 순수 JS 상태 머신으로 구현한 CommonMark / GFM / Frontmatter / Math Markdown 파서 및 HTML 컴파일러. 핵심 파싱 코드는 정규식이 전혀 없으며, 동형 HTML 보안 필터를 내장하고 필요에 따라 `ui/math`를 동적으로 임포트하여 수식을 렌더링합니다.
+mam74TXYfvXwZ8xNmyZa9A # 사용법
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // 비동기 렌더링: 수식이 감지된 경우에만 ui/math와 WOFF2 폰트를 동적으로 로드합니다.
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // 동기 파싱 및 렌더링
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # 특징
+K_t23h4YCT70NzunvWW4Ow 브라우저, Node 및 Bun과 호환되는 순수 문자 기반 정규식 상태 머신
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM 표, 작업 체크박스, GitHub Alert 인용 블록, 제목 앵커 TOC를 지원합니다.
+UOf_hMZpz8K_KQetlQz3zQ 동형 상태 머신 XSS 필터를 내장하여 `javascript:`, `vbscript:`, 이미지 이외의 `data:`, 그리고 위험한 태그/이벤트를 차단합니다.
+cz7WK89Cid1HZA0SDBAQ3Q `$100`과 같은 가격과 `$E=mc^2$` / `$$...$$`와 같은 인라인 수식을 자동으로 구분하며, 필요에 따라 `../math/_.js`를 동적으로 임포트합니다.
+@README.md/ku/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Analîzkerek Markdown a rewşemaşîna sifir-regex
+upVJJJjAd9IdNRsJNLL9cQ Analîzkerek CommonMark / GFM / Frontmatter / Math Markdown û kompîlerek HTML-ê ku bi rewşemaşîna saf JS tê pêkanîn; di koda bingehîn a analîzê de sifir regex e, parzûna ewlehiya HTML-ê ya îzomorffîk di hundir de heye û li gorî pêdiviyê `ui/math` bi awayekî dînamîk tê importkirin da ku formûlan nîşan bide.
+mam74TXYfvXwZ8xNmyZa9A # Bikaranîn
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Nîşandana asînkron: tenê dema formûlên matematîkî tên dîtin, ui/math û tîpên WOFF2 bi awayekî dînamîk tên barkirin
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Analîz û nîşandana senkron
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Taybetmendî
+K_t23h4YCT70NzunvWW4Ow Rewşemaşîna karakterên saf bê regex, li gerokan, Node û Bun re lihevhatî
+FRkF8FlXzDMbrDsUhyZEzQ Piştgirî ji Frontmatter, tabloyên GFM, qûtikên hilbijartinê yên erkan, bloka referansê ya GitHub Alert û TOC-ya ankora sernav re
+UOf_hMZpz8K_KQetlQz3zQ Parzûna XSS-ê ya rewşemaşîna îzomorffîk a hundirîn (astengkirina `javascript:`, `vbscript:`, `data:`-yên ne-wêne û etîket/çîroksaziyan xeternak)
+cz7WK89Cid1HZA0SDBAQ3Q Bi xweber di navbera bihayê `$100` û formûlên navxetî `$E=mc^2$` / `$$...$$` de cudahiyê dike û li gorî pêdiviyê `../math/_.js` bi awayekî dînamîk import dike
+@README.md/ky/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown нөл регулярдуу абалдар машинасы Markdown талдоочусу
+upVJJJjAd9IdNRsJNLL9cQ Таза JS абалдар машинасы негизинде иштеген CommonMark / GFM / Frontmatter / Math Markdown талдоочусу жана HTML компилятору. Негизги талдоо коду нөл регулярдуу туюнтма колдонбойт, ичинен изоморфтуу HTML коопсуздук чыпкасы бар жана формулаларды көрсөтүү үчүн зарыл болгондо `ui/math` динамикалуу импорттолот.
+mam74TXYfvXwZ8xNmyZa9A # Колдонуу
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхрондуу көрсөтүү: математикалык формула аныкталганда гана ui/math жана WOFF2 шрифти динамикалуу жүктөлөт
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхрондуу талдоо жана көрсөтүү
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Өзгөчөлүктөр
+K_t23h4YCT70NzunvWW4Ow Нөл регулярдуу, таза символдук абалдар машинасы; браузерлерге, Node жана Bun'га шайкеш
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM таблицалары, тапшырма чек-тизерлери, GitHub Alert шилтемелеринин блоктору, баш сандардын якорелери жана TOC'ту колдойт
+UOf_hMZpz8K_KQetlQz3zQ Ичинен изоморфтуу абалдар машинасына негизделген XSS чыпкасы (`javascript:`, `vbscript:`, сүрөт эмес `data:` жана кооптуу тегдер/окуяларды тосот)
+cz7WK89Cid1HZA0SDBAQ3Q `$100` баасы менен ичиндеги `$E=mc^2$` / `$$...$$` формулаларды автоматтык ажыратат, зарыл болгондо `../math/_.js` динамикалуу импорттолот
+@README.md/lo/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # ໂຕແຍກວິເຄາະ Markdown ແບບ state machine ທີ່ບໍ່ໃຊ້ regular expression
+upVJJJjAd9IdNRsJNLL9cQ ໂຕແຍກວິເຄາະ CommonMark / GFM / Frontmatter / Math Markdown ແລະ ໂຕປ່ຽນເປັນ HTML ທີ່ສ້າງຂຶ້ນດ້ວຍ state machine ໃນ JS ລ້ວນໆ, ໂດຍສ່ວນໃຈກາງຂອງການແຍກວິເຄາະບໍ່ໃຊ້ regular expression ເລີຍ, ມີໂຕກອງກັນ HTML ແບບ isomorphic ໃນຕົວ ແລະ ຈະ import `ui/math` ແບບໄດນາມິກຕາມຄວາມຈຳເປັນເພື່ອແຕ້ມສູດຄະນິດສາດ
+mam74TXYfvXwZ8xNmyZa9A # ວິທີໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ການແຕ້ມຜົນແບບ asynchronous: ຈະ load ui/math ແລະ ຟອນ WOFF2 ແບບໄດນາມິກກໍ່ຕໍ່ເມື່ອກວດພົບສູດຄະນິດສາດ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ການແຍກວິເຄາະ ແລະ ແຕ້ມຜົນແບບ synchronous
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ຄຸນສົມບັດ
+K_t23h4YCT70NzunvWW4Ow state machine ແບບໃຊ້ແຕ່ character ລ້ວນໆ ໂດຍບໍ່ໃຊ້ regular expression, ສາມາດໃຊ້ງານໄດ້ທັງໃນ browser, Node ແລະ Bun
+FRkF8FlXzDMbrDsUhyZEzQ ຮອງຮັບ Frontmatter, ແຖວ GFM, ກ່ອງກຳກັບວ່າງານ, ແບບ block ຂອງ GitHub Alert ແລະ TOC ຂອງ title anchor
+UOf_hMZpz8K_KQetlQz3zQ ມີໂຕກອງກັນ XSS ແບບ state machine ໃນຕົວ (ບລັອກ `javascript:`, `vbscript:`, `data:` ທີ່ບໍ່ແມ່ນຮູບພາບ ແລະ tag/event ທີ່ອັນຕະລາຍ)
+cz7WK89Cid1HZA0SDBAQ3Q ຈຳແນກລະຫວ່າງລາຄາ `$100` ກັບສູດຄະນິດສາດແບບ inline `$E=mc^2$` / `$$...$$` ໂດຍອັດຕະໂນມັດ, ແລະ import `../math/_.js` ແບບໄດນາມິກຕາມຄວາມຈຳເປັນ
+@README.md/lt/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # „Markdown" nulinių reguliariųjų išraiškų būsenų mašinos „Markdown" analizatorius
+upVJJJjAd9IdNRsJNLL9cQ Grynai JS būsenų mašinos pagrindu sukurtas CommonMark / GFM / Frontmatter / Math „Markdown" analizatorius ir HTML kompiliatorius. Pagrindinis analizavimo kodas nenaudoja reguliariųjų išraiškų, turi integruotą izomorfinį HTML saugos filtrą ir prireikus dinamiškai importuoja `ui/math` formulių atvaizdavimui.
+mam74TXYfvXwZ8xNmyZa9A # Naudojimas
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinchroninis atvaizdavimas: „ui/math" ir WOFF2 šriftai dinamiškai įkeliami tik aptikus matematinių formulių
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinchroninis analizavimas ir atvaizdavimas
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Savybės
+K_t23h4YCT70NzunvWW4Ow Nulinės reguliariųjų išraiškų, tik simboliu grindžiama būsenų mašina, suderinama su naršyklėmis, Node ir Bun
+FRkF8FlXzDMbrDsUhyZEzQ Palaiko Frontmatter, GFM lenteles, užduočių patikrinimo langelius, „GitHub Alert" citatų blokus, antraščių inkarus ir TOC
+UOf_hMZpz8K_KQetlQz3zQ Integruotas izomorfus būsenų mašinos XSS filtras (blokuoja `javascript:`, `vbscript:`, ne paveikslėlių `data:` bei pavojingas žymas/įvykius)
+cz7WK89Cid1HZA0SDBAQ3Q Automatiškai atskiria kainą `$100` nuo eilutinės formulės `$E=mc^2$` / `$$...$$`, prireikus dinamiškai importuoja `../math/_.js`
+@README.md/lv/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown — nulles regulāro izteikumu stāvokļu automāta Markdown parsētājs
+upVJJJjAd9IdNRsJNLL9cQ CommonMark / GFM / Frontmatter / Math Markdown parsētājs un HTML kompilators, kas reālisēts ar tīru JS stāvokļu automātu; pamatā parsēšanas kodā nav regulāro izteikumu, iebūvēta izomorfiska HTML drošības filtrēšana un pēc vajadzības notiek dinamisks moduļa `ui/math` importēšana formulu renderēšanai.
+mam74TXYfvXwZ8xNmyZa9A # Lietošana
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinhrona renderēšana: modulis ui/math un WOFF2 fonti tiek dinamiski ielādēti tikai tad, ja tiek atpazītas matemātiskas formulas
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinhrona parsēšana un renderēšana
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Iespējas
+K_t23h4YCT70NzunvWW4Ow Nulles regulāro izteikumu tīrs simbolu stāvokļu automāts, kas saderīgs ar pārlūkprogrammām, Node un Bun
+FRkF8FlXzDMbrDsUhyZEzQ Atbalsta Frontmatter, GFM tabulas, uzdevumu izvēles rūtiņas, GitHub Alert citātu blokus, virsrakstu enkurus un saturrādītāju
+UOf_hMZpz8K_KQetlQz3zQ Iebūvēts izomorfiska stāvokļu automāta XSS filtrs (bloķē `javascript:`, `vbscript:`, neattēlu `data:` un bīstamus tagus/notikumus)
+cz7WK89Cid1HZA0SDBAQ3Q Automātiski atšķir cenu `$100` no rindas formulas `$E=mc^2$` / `$$...$$` un pēc vajadzības dinamiski importē `../math/_.js`
+@README.md/mk/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown парсер со состојбен механизам без регуларни изрази
+upVJJJjAd9IdNRsJNLL9cQ Парсер за CommonMark / GFM / Frontmatter / Math Markdown и компилер за HTML, реализиран со состојбен механизам во чист JS. Основниот код за парсирање не користи регуларни изрази, а вградениот изооморпен механизам за безбедно филтрирање на HTML при потреба динамично го увезува `ui/math` за рендерирање на формули.
+mam74TXYfvXwZ8xNmyZa9A # Употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхроно рендерирање: ui/math и WOFF2-фонтови се вчитуваат динамично само кога ќе се откријат математички формули
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхроно парсирање и рендерирање
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Карактеристики
+K_t23h4YCT70NzunvWW4Ow Чист состојбен механизам заснован на знаци, без регуларни изрази, компатибилен со прелистувачи, Node и Bun
+FRkF8FlXzDMbrDsUhyZEzQ Поддржува Frontmatter, GFM-табели, потврдни полиња за задачи, GitHub Alert-цитати и TOC со сидра за наслови
+UOf_hMZpz8K_KQetlQz3zQ Вграден изооморпен состојбен механизам за филтрирање на XSS (блокира `javascript:`, `vbscript:`, `data:`-адреси што не се слики, како и опасни тагови и настани)
+cz7WK89Cid1HZA0SDBAQ3Q Автоматски разликува меѓу цена `$100` и формули во текст `$E=mc^2$` / `$$...$$`, при што динамично го увезува `../math/_.js` само кога е потребно
+@README.md/ml/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown സീറോ-റെഗുലർ സ്റ്റേറ്റ് മെഷീൻ Markdown പാർസർ
+upVJJJjAd9IdNRsJNLL9cQ ശുദ്ധ JS സ്റ്റേറ്റ് മെഷീൻ ഉപയോഗിച്ച് നടപ്പിലാക്കിയ CommonMark / GFM / Frontmatter / Math Markdown പാർസറും HTML കമ്പൈലറുമാണിത്; പ്രധാന പാർസിങ് കോഡിൽ ഒരു റെഗുലർ എക്സ്പ്രഷനും ഇല്ല, ഉള്ളടക്കത്തിൽ ഐസോമോർഫിക് HTML സുരക്ഷാ ഫിൽട്ടറും ഉൾക്കൊള്ളുന്നു, കൂടാതെ സൂത്രവാക്യങ്ങൾ റെൻഡർ ചെയ്യാൻ ആവശ്യമനുസരിച്ച് `ui/math` ഡൈനാമിക്കായി ഇംപോർട്ട് ചെയ്യുന്നു。
+mam74TXYfvXwZ8xNmyZa9A # ഉപയോഗരീതി
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // അസിങ്ക്രോണസ് റെൻഡറിംഗ്: ഗണിത സൂത്രവാക്യങ്ങൾ കണ്ടെത്തിയാൽ മാത്രം ui/math-ഉം WOFF2 ഫോണ്ടുകളും ഡൈനാമിക്കായി ലോഡ് ചെയ്യും
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // സിങ്ക്രണസ് പാർസിംഗും റെൻഡറിംഗും
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # സവിശേഷതകൾ
+K_t23h4YCT70NzunvWW4Ow സീറോ-റെഗുലർ, ശുദ്ധ കാരക്റ്റർ-ബേസ്ഡ് സ്റ്റേറ്റ് മെഷീൻ; ബ്രൗസറുകൾ, Node, Bun എന്നിവയുമായി പൊരുത്തപ്പെടുന്നു
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM ടേബിളുകൾ, ടാസ്ക് ചെക്ക്ബോക്സുകൾ, GitHub Alert ക്വോട്ട് ബ്ലോക്കുകൾ, ടൈറ്റിൽ ആങ്കർ TOC എന്നിവ പിന്തുണയ്ക്കുന്നു
+UOf_hMZpz8K_KQetlQz3zQ ഉള്ളടക്കത്തിൽ ഐസോമോർഫിക് സ്റ്റേറ്റ് മെഷീൻ XSS ഫിൽട്ടർ (`javascript:`, `vbscript:`, ചിത്രമല്ലാത്ത `data:` എന്നിവയും അപകടകരമായ ടാഗുകൾ/ഇവന്റുകളും തടയുന്നു)
+cz7WK89Cid1HZA0SDBAQ3Q വിലയായ `$100`-ഉം ഇൻലൈൻ സൂത്രവാക്യങ്ങളായ `$E=mc^2$` / `$$...$$`-ഉം സ്വയം വേർതിരിക്കുന്നു; ആവശ്യമനുസരിച്ച് `../math/_.js` ഡൈനാമിക്കായി ഇംപോർട്ട് ചെയ്യുന്നു
+@README.md/mn/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown тэгш хэмт бус илэрхийлэлгүй төлөвийн автомат Markdown задлагч
+upVJJJjAd9IdNRsJNLL9cQ Цэвэр JS төлөвийн автоматаар хэрэгжсэн CommonMark / GFM / Frontmatter / Math Markdown задлагч болон HTML компилятор, гол задлах кодоо тэгш хэмт бус илэрхийлэл ашигладаггүй, дотроо нэгэн төрлийн HTML аюулгүй шүүлтүүр суулгасан бөгөөд шаардлагатай үед `ui/math`-ийг динамик импортлож томьёо дэлгэнэ.
+mam74TXYfvXwZ8xNmyZa9A # Хэрэглээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхрон дэлгэх: математик томьёо илэрвэл л ui/math болон WOFF2 шрифтийг динамик ачаална
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхрон задлах болон дэлгэх
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Онцлог
+K_t23h4YCT70NzunvWW4Ow Тэгш хэмт бус илэрхийлэлгүй, цэвэр тэмдэгтэд суурилсан төлөвийн автомат, браузер, Node болон Bun-тай нийцнэ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM хүснэгт, даалгаврын тэмдэглэгч, GitHub Alert эшлэлийн блок, гарчгийн холбоос бүхий TOC-ийг дэмжинэ
+UOf_hMZpz8K_KQetlQz3zQ Дотроо нэгэн төрлийн төлөвийн автоматаар XSS шүүлтүүр суулгасан (`javascript:`, `vbscript:`, зураг биш `data:`, аюултай тэмдэглэгч/үйл явдлыг хаана)
+cz7WK89Cid1HZA0SDBAQ3Q Үнэ `$100` болон мөр доторх томьёо `$E=mc^2$` / `$$...$$`-ыг автоматаар ялган, шаардлагатай үед `../math/_.js`-ийг динамик импортлоно
+@README.md/mr/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown शून्य-रेग्युलर-एक्सप्रेशन स्टेट मशीन Markdown पार्सर
+upVJJJjAd9IdNRsJNLL9cQ शुद्ध JS स्टेट मशीनद्वारे कार्यान्वित CommonMark / GFM / Frontmatter / Math Markdown पार्सिंग आणि HTML कंपाइलर; मुख्य पार्सिंग कोडमध्ये शून्य रेग्युलर एक्सप्रेशन वापरले आहेत. यात अंतर्निहित समरूप HTML सुरक्षा फिल्टर असून, सूत्रे रेंडर करण्यासाठी आवश्यकतेनुसार `ui/math` डायनॅमिक इम्पोर्ट केले जाते.
+mam74TXYfvXwZ8xNmyZa9A # वापर
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // अॅसिंक्रोनस रेंडरिंग: गणितीय सूत्रे आढळल्यासच ui/math आणि WOFF2 फॉन्ट डायनॅमिकपणे लोड केले जातात
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // सिंक्रोनस पार्सिंग आणि रेंडरिंग
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # वैशिष्ट्ये
+K_t23h4YCT70NzunvWW4Ow शून्य-रेग्युलर-एक्सप्रेशन शुद्ध-अक्षर स्टेट मशीन; ब्राउझर, Node आणि Bun यांच्याशी सुसंगत
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM टेबल्स, टास्क चेकबॉक्स, GitHub Alert कोट ब्लॉक्स आणि शीर्षक-ॲंकरयुक्त TOC यांचे समर्थन
+UOf_hMZpz8K_KQetlQz3zQ अंतर्निहित समरूप स्टेट मशीन XSS फिल्टर (`javascript:`, `vbscript:`, प्रतिमा-नसलेले `data:`, तसेच धोकादायक टॅग/इव्हेंट्स अडवते)
+cz7WK89Cid1HZA0SDBAQ3Q किंमत `$100` आणि इनलाइन सूत्रे `$E=mc^2$` / `$$...$$` यांमध्ये स्वयंचलितपणे फरक करते; आवश्यकतेनुसार `../math/_.js` डायनॅमिकपणे इम्पोर्ट केले जाते
+@README.md/ms/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Penganalisis Markdown mesin keadaan tanpa ungkapan regular
+upVJJJjAd9IdNRsJNLL9cQ Penganalisis CommonMark / GFM / Frontmatter / Math Markdown dan pengkompil HTML yang dilaksanakan menggunakan mesin keadaan JS tulen, dengan kod penganalisisan teras bebas ungkapan regular. Penapis keselamatan HTML isomorfik terbina dalam dan import dinamik `ui/math` mengikut keperluan untuk memaparkan formula.
+mam74TXYfvXwZ8xNmyZa9A # Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Paparan asinkron: ui/math dan fon WOFF2 hanya dimuatkan secara dinamik apabila formula matematik dikesan
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Penganalisisan dan paparan sinkron
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Ciri-ciri
+K_t23h4YCT70NzunvWW4Ow Mesin keadaan berasaskan aksara tulen tanpa ungkapan regular, serasi dengan pelayar, Node dan Bun
+FRkF8FlXzDMbrDsUhyZEzQ Mendukung Frontmatter, jadual GFM, kotak semak tugasan, blok petikan GitHub Alert, serta TOC sauh tajuk
+UOf_hMZpz8K_KQetlQz3zQ Penapis XSS mesin keadaan isomorfik terbina dalam (menyekat `javascript:`, `vbscript:`, `data:` bukan imej, serta tag/kejadian berbahaya)
+cz7WK89Cid1HZA0SDBAQ3Q Secara automatik membezakan antara harga `$100` dengan formula dalam baris `$E=mc^2$` / `$$...$$`, dan mengimport `../math/_.js` secara dinamik mengikut keperluan
+@README.md/my/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown regex-သုံးစွဲမှု သုည state machine Markdown parser
+upVJJJjAd9IdNRsJNLL9cQ JS သန့်သန့် state machine ဖြင့် implement ပါသော CommonMark / GFM / Frontmatter / Math Markdown ဖတ်ရှုမှုနှင့် HTML ဖွဲ့စည်းကိရိယာဖြစ်ပြီး၊ အဓိက ဖတ်ရှုမှု code တွင် regular expression တစ်ခုမျှ မပါဝင်ဘဲ isomorphic HTML security filter ကို အတွင်းသွင်းကာ လိုအပ်သည့်အခါ `ui/math` ကို dynamic import လုပ်ငွေမ္တော်ဖြင့် formula များကို render ပေးသည်။
+mam74TXYfvXwZ8xNmyZa9A # အသုံးပြုနည်း
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // async render: math formula များကို တွေ့ရှိသည့်အခါမှသာ ui/math နှင့် WOFF2 font များကို dynamic load လုပ်သည်
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // sync parse နှင့် render
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # အင်္ဂါရပ်များ
+K_t23h4YCT70NzunvWW4Ow regex မသုံးဘဲ character state machine သက်သက်ဖြင့်၊ browser, Node နှင့် Bun တို့နှင့် ကိုက်ညီသည်
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM table, task checkbox, GitHub Alert block, heading anchor TOC များကို ထောက်ပံ့သည်
+UOf_hMZpz8K_KQetlQz3zQ isomorphic state machine XSS filter ကို အတွင်းသွင်းထားသည် ( `javascript:`, `vbscript:`, image မဟုတ်သော `data:` နှင့် အန္တရာယ်ရှိသော tag/event များကို ဟန့်တားသည် )
+cz7WK89Cid1HZA0SDBAQ3Q price `$100` နှင့် inline formula `$E=mc^2$` / `$$...$$` တို့ကို အလိုအလျောက် ခွဲခြားပြီး လိုအပ်သည့်အခါ `../math/_.js` ကို dynamic import လုပ်သည်
+@README.md/ne/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown शून्य-रेगुलर अवस्था-यन्त्र Markdown पार्सर
+upVJJJjAd9IdNRsJNLL9cQ शुद्ध JS अवस्था-यन्त्रद्वारा कार्यान्वित CommonMark / GFM / Frontmatter / Math Markdown पार्सिङ र HTML कम्पाइलर; मूल पार्सिङ कोडमा शून्य रेगुलर एक्सप्रेसन छ, समावेशित समरूप HTML सुरक्षा फिल्टर र आवश्यकतानुसार सूत्र रेन्डर गर्न `ui/math` लाई गतिशील रूपमा आयात गरिन्छ।
+mam74TXYfvXwZ8xNmyZa9A # प्रयोग
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // असमकालिक रेन्डरिङ: गणितीय सूत्र पत्ता लागेपछि मात्र ui/math र WOFF2 फन्ट गतिशील रूपमा लोड गरिन्छ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // समकालिक पार्सिङ र रेन्डरिङ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # विशेषताहरू
+K_t23h4YCT70NzunvWW4Ow शून्य-रेगुलर शुद्ध अक्षर-आधारित अवस्था-यन्त्र, ब्राउजर, Node र Bun सँग सुसङ्गत
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM तालिका, कार्य चेकबक्स, GitHub Alert उद्धरण ब्लक, शीर्षक एङ्कर TOC समर्थन गर्छ
+UOf_hMZpz8K_KQetlQz3zQ समावेशित समरूप अवस्था-यन्त्र XSS फिल्टर (`javascript:`, `vbscript:`, तस्बिरबाहेकका `data:` र खतरनाक ट्याग/इभेन्टहरू अवरोध गर्ने)
+cz7WK89Cid1HZA0SDBAQ3Q मूल्य `$100` र इनलाइन सूत्र `$E=mc^2$` / `$$...$$` लाई स्वतः छुट्याउँछ, आवश्यकतानुसार `../math/_.js` लाई गतिशील रूपमा आयात गर्छ
+@README.md/nl/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown-parser: reguliere-vrije toestandsmachine
+upVJJJjAd9IdNRsJNLL9cQ Een in pure JS geïmplementeerde toestandsmachine voor het parsen van CommonMark / GFM / Frontmatter / Math Markdown en het compileren naar HTML. De kern van de parser bevat geen enkele reguliere expressie, heeft een ingebouwde isomorfe HTML-beveiligingsfilter en importeert dynamisch `ui/math` om formules te renderen wanneer dat nodig is.
+mam74TXYfvXwZ8xNmyZa9A # Gebruik
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchrone rendering: laadt dynamisch ui/math en WOFF2-lettertypen pas wanneer er wiskundige formules worden gedetecteerd
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchrone parsing en rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Kenmerken
+K_t23h4YCT70NzunvWW4Ow Een reguliere-vrije, puur op tekens werkende toestandsmachine, compatibel met browsers, Node en Bun
+FRkF8FlXzDMbrDsUhyZEzQ Ondersteunt Frontmatter, GFM-tabellen, taakvinkvakjes, GitHub Alert-citeerblokken en TOC met koppenankers
+UOf_hMZpz8K_KQetlQz3zQ Ingebouwde isomorfe XSS-filtering via toestandsmachine (blokkeert `javascript:`, `vbscript:`, niet-afbeelding `data:`-URI's en gevaarlijke tags/events)
+cz7WK89Cid1HZA0SDBAQ3Q Maakt automatisch onderscheid tussen prijzen als `$100` en inline formules als `$E=mc^2$` / `$$...$$`, en importeert dynamisch `../math/_.js` wanneer dat nodig is
+@README.md/nn/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown-parser med null-regulær tilstandsmaskin
+upVJJJjAd9IdNRsJNLL9cQ Parser og HTML-kompilar for CommonMark / GFM / Frontmatter / Math Markdown, implementert med rein JS-tilstandsmaskin. Kjernekoden for parsing inneheld null regulære uttrykk. Innebygd isomorf HTML-tryggleiksfiltrering, og `ui/math` blir dynamisk importert ved behov for å rendre formlar.
+mam74TXYfvXwZ8xNmyZa9A # Bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynkron rendering: ui/math og WOFF2-skrifttypar blir berre dynamisk lasta når det blir oppdaga matematiske formlar
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synkron parsing og rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funksjonar
+K_t23h4YCT70NzunvWW4Ow Null-regulær, teiknbasert tilstandsmaskin, kompatibel med nettlesarar, Node og Bun
+FRkF8FlXzDMbrDsUhyZEzQ Støttar Frontmatter, GFM-tabellar, oppgåveavkryssingsfelt, GitHub Alert-sitatblokker og TOC med ankar for overskrifter
+UOf_hMZpz8K_KQetlQz3zQ Innebygd isomorf tilstandsmaskin for XSS-filtrering (blokkerer `javascript:`, `vbscript:`, ikkje-bilete `data:` og farlege taggar/hendingar)
+cz7WK89Cid1HZA0SDBAQ3Q Skil automatisk mellom prisar som `$100` og inline-formlar som `$E=mc^2$` / `$$...$$`, og importerer dynamisk `../math/_.js` ved behov
+@README.md/no/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown null-regulær tilstandsmaskin Markdown-parser
+upVJJJjAd9IdNRsJNLL9cQ CommonMark / GFM / Frontmatter / Math Markdown-parsing og HTML-kompilering implementert som ren JS-tilstandsmaskin, kjerneparserkoden er uten regulære uttrykk, innebygd isomorf HTML-sikkerhetsfiltrering og dynamisk import av `ui/math` for formulgjengivelse ved behov.
+mam74TXYfvXwZ8xNmyZa9A # Bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynkron gjengivelse: ui/math og WOFF2-skriftlastes dynamisk først når matematiske formler oppdages
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synkron parsning og gjengivelse
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funksjoner
+K_t23h4YCT70NzunvWW4Ow Null-regulær, ren tegnbasert tilstandsmaskin, kompatibel med nettlesere, Node og Bun
+FRkF8FlXzDMbrDsUhyZEzQ Støtter Frontmatter, GFM-tabeller, oppgaveavmerkingsbokser, GitHub Alert-sitatblokker, TOC med anker for overskrifter
+UOf_hMZpz8K_KQetlQz3zQ Innebygd isomorf tilstandsmaskin for XSS-filtrering (blokkerer `javascript:`, `vbscript:`, `data:`-URIs som ikke er bilder samt farlige tagger/hendelser)
+cz7WK89Cid1HZA0SDBAQ3Q Skiller automatisk mellom priser som `$100` og inline-formler som `$E=mc^2$` / `$$...$$`, dynamisk import av `../math/_.js` ved behov
+@README.md/or/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown ଶୂନ୍ୟ-ରେଗୁଲାର୍-ଏକ୍ସପ୍ରେସନ୍ ଷ୍ଟେଟ୍ ମେସିନ୍ Markdown ପାର୍ସର୍
+upVJJJjAd9IdNRsJNLL9cQ ଶୁଦ୍ଧ JS ଷ୍ଟେଟ୍ ମେସିନ୍‌ରେ କାର୍ଯ୍ୟାନ୍ୱିତ CommonMark / GFM / Frontmatter / Math Markdown ପାର୍ସିଂ ଏବଂ HTML କମ୍ପାଇଲର୍, ମୂଳ ପାର୍ସିଂ କୋଡ୍‌ରେ ଶୂନ୍ୟଟି ରେଗୁଲାର୍ ଏକ୍ସପ୍ରେସନ୍, ଅନ୍ତର୍ନିହିତ ସମାକାର HTML ସୁରକ୍ଷା ଫିଲ୍ଟର୍ ଏବଂ ସୂତ୍ର ରେଣ୍ଡର୍ କରିବା ପାଇଁ ଆବଶ୍ୟକତା ଅନୁସାରେ `ui/math`କୁ ଡାଇନାମିକ୍ ଭାବେ ଇମ୍ପୋର୍ଟ କରାଯାଏ।
+mam74TXYfvXwZ8xNmyZa9A # ବ୍ୟବହାର
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ଆସିଙ୍କ୍ରୋନସ୍ ରେଣ୍ଡରିଂ: ଗଣିତୀୟ ସୂତ୍ର ଚିହ୍ନଟ ହେଲେ ମାତ୍ର ui/math ଏବଂ WOFF2 ଫଣ୍ଟକୁ ଡାଇନାମିକ୍ ଭାବେ ଲୋଡ୍ କରାଯାଏ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ସିଙ୍କ୍ରୋନସ୍ ପାର୍ସିଂ ଏବଂ ରେଣ୍ଡରିଂ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ବୈଶିଷ୍ଟ୍ୟ
+K_t23h4YCT70NzunvWW4Ow ଶୂନ୍ୟ-ରେଗୁଲାର୍ ଶୁଦ୍ଧ କ୍ୟାରେକ୍ଟର୍ ଷ୍ଟେଟ୍ ମେସିନ୍, ବ୍ରାଉଜର୍, Node ଏବଂ Bun ସହ ସୁସଙ୍ଗତ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM ଟେବୁଲ୍, ଟାସ୍କ ଚେକ୍‌ବକ୍ସ, GitHub Alert କୋଟ୍ ବ୍ଲକ୍, ଶୀର୍ଷକ ଆଙ୍କର୍‌ଯୁକ୍ତ TOCକୁ ସମର୍ଥନ କରେ
+UOf_hMZpz8K_KQetlQz3zQ ଅନ୍ତର୍ନିହିତ ସମାକାର ଷ୍ଟେଟ୍ ମେସିନ୍ XSS ଫିଲ୍ଟର୍ (`javascript:`, `vbscript:`, ଚିତ୍ର ନୁହେଁ ଥିବା `data:`, ଏବଂ ବିପଜ୍ଜନକ ଟ୍ୟାଗ୍/ଇଭେଣ୍ଟ୍‌ଗୁଡ଼ିକୁ ଅଟକାଏ)
+cz7WK89Cid1HZA0SDBAQ3Q ଦାମ `$100` ଏବଂ ଇନ୍‌ଲାଇନ୍ ସୂତ୍ର `$E=mc^2$` / `$$...$$` ମଧ୍ୟରେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ପାର୍ଥକ୍ୟ କରେ; ଆବଶ୍ୟକତା ଅନୁସାରେ `../math/_.js`କୁ ଡାଇନାମିକ୍ ଭାବେ ଇମ୍ପୋର୍ଟ କରେ
+@README.md/pa/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown ਸਿਫ਼ਰ ਰੈਗੂਲਰ-ਐਕਸ਼ਨ ਸਟੇਟ ਮਸ਼ੀਨ Markdown ਪਾਰਸਰ
+upVJJJjAd9IdNRsJNLL9cQ ਸ਼ੁੱਧ JS ਸਟੇਟ ਮਸ਼ੀਨ ਰਾਹੀਂ ਲਾਗੂ ਕੀਤਾ CommonMark / GFM / Frontmatter / Math Markdown ਪਾਰਸਰ ਅਤੇ HTML ਕੰਪਾਈਲਰ, ਮੁੱਖ ਪਾਰਸਿੰਗ ਕੋਡ ਵਿੱਚ ਸਿਫ਼ਰ ਰੈਗੂਲਰ-ਐਕਸ਼ਨ, ਅੰਦਰੂਨੀ ਸਮਾਨ-ਰੂਪੀ HTML ਸੁਰੱਖਿਆ ਫਿਲਟਰ ਅਤੇ ਲੋੜ ਅਨੁਸਾਰ ਡਾਇਨਾਮਿਕ ਤੌਰ 'ਤੇ `ui/math` ਨੂੰ ਇੰਪੋਰਟ ਕਰਕੇ ਫਾਰਮੂਲੇ ਰੈਂਡਰ ਕਰਦਾ ਹੈ।
+mam74TXYfvXwZ8xNmyZa9A # ਵਰਤੋਂ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ਅਸਿੰਕਰਨਸ ਰੈਂਡਰਿੰਗ: ਗਣਿਤਕ ਫਾਰਮੂਲਾ ਪਤਾ ਲੱਗਣ 'ਤੇ ਹੀ ui/math ਅਤੇ WOFF2 ਫੌਂਟ ਡਾਇਨਾਮਿਕ ਤੌਰ 'ਤੇ ਲੋਡ ਹੁੰਦੇ ਹਨ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // ਸਿੰਕਰਨਸ ਪਾਰਸਿੰਗ ਅਤੇ ਰੈਂਡਰਿੰਗ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
+K_t23h4YCT70NzunvWW4Ow ਸਿਫ਼ਰ ਰੈਗੂਲਰ-ਐਕਸ਼ਨ ਵਾਲੀ ਸ਼ੁੱਧ ਕੈਰੈਕਟਰ-ਆਧਾਰਿਤ ਸਟੇਟ ਮਸ਼ੀਨ, ਬ੍ਰਾਊਜ਼ਰ, Node ਅਤੇ Bun ਨਾਲ ਅਨੁਕੂਲ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM ਸਾਰਣੀਆਂ, ਟਾਸਕ ਚੈੱਕਬਾਕਸ, GitHub Alert ਕੋਟ ਬਲਾਕ ਅਤੇ ਸਿਰਲੇਖ ਐਂਕਰ TOC ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ
+UOf_hMZpz8K_KQetlQz3zQ ਅੰਦਰੂਨੀ ਸਮਾਨ-ਰੂਪੀ ਸਟੇਟ ਮਸ਼ੀਨ XSS ਫਿਲਟਰ (`javascript:`, `vbscript:`, ਗੈਰ-ਤਸਵੀਰ `data:`, ਅਤੇ ਖ਼ਤਰਨਾਕ ਟੈਗ/ਇਵੈਂਟਾਂ ਨੂੰ ਰੋਕਦਾ ਹੈ)
+cz7WK89Cid1HZA0SDBAQ3Q ਕੀਮਤ `$100` ਅਤੇ ਇੰਲਾਈਨ ਫਾਰਮੂਲੇ `$E=mc^2$` / `$$...$$` ਵਿੱਚ ਆਪਣੇ ਆਪ ਫ਼ਰਕ ਕਰਦਾ ਹੈ, ਅਤੇ ਲੋੜ ਅਨੁਸਾਰ `../math/_.js` ਨੂੰ ਡਾਇਨਾਮਿਕ ਤੌਰ 'ਤੇ ਇੰਪੋਰਟ ਕਰਦਾ ਹੈ
+@README.md/pl/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown – zero-regex parser oparty na maszynie stanów
+upVJJJjAd9IdNRsJNLL9cQ Parser CommonMark / GFM / Frontmatter / Math Markdown i kompilator HTML zaimplementowany w czystym JS jako maszyna stanów. Kluczowy kod parsujący nie zawiera żadnych wyrażeń regularnych. Posiada wbudowany izomorficzny filtr bezpieczeństwa HTML i dynamicznie importuje `ui/math` do renderowania wzorów matematycznych na żądanie.
+mam74TXYfvXwZ8xNmyZa9A # Użycie
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderowanie asynchroniczne: moduł ui/math oraz czcionki WOFF2 są ładowane dynamicznie wyłącznie po wykryciu wzorów matematycznych
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Parsowanie i renderowanie synchroniczne
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funkcje
+K_t23h4YCT70NzunvWW4Ow Czysta maszyna stanów oparta na znakach, bez wyrażeń regularnych; kompatybilna z przeglądarkami, Node i Bun
+FRkF8FlXzDMbrDsUhyZEzQ Obsługuje Frontmatter, tabele GFM, pola wyboru zadań, bloki cytowań GitHub Alert oraz spis treści (TOC) z kotwicami nagłówków
+UOf_hMZpz8K_KQetlQz3zQ Wbudowany izomorficzny filtr XSS oparty na maszynie stanów (blokuje `javascript:`, `vbscript:`, nieobrazowe `data:` oraz niebezpieczne tagi i zdarzenia)
+cz7WK89Cid1HZA0SDBAQ3Q Automatycznie rozróżnia ceny `$100` od wzorów w tekście `$E=mc^2$` / `$$...$$`; dynamicznie importuje `../math/_.js` na żądanie
+@README.md/pt/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown: analisador Markdown com máquina de estados sem regex
+upVJJJjAd9IdNRsJNLL9cQ Analisador e compilador HTML para CommonMark / GFM / Frontmatter / Math Markdown, implementado como máquina de estados em JS puro. O código central de análise não utiliza expressões regulares, possui filtro de segurança HTML isomorfo integrado e importa dinamicamente `ui/math` para renderizar fórmulas conforme necessário.
+mam74TXYfvXwZ8xNmyZa9A # Como usar
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderização assíncrona: carrega dinamicamente ui/math e as fontes WOFF2 apenas quando fórmulas matemáticas são detectadas
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Análise e renderização síncronas
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Recursos
+K_t23h4YCT70NzunvWW4Ow Máquina de estados baseada em caracteres, sem regex, compatível com navegadores, Node e Bun
+FRkF8FlXzDMbrDsUhyZEzQ Suporte a Frontmatter, tabelas GFM, caixas de seleção de tarefas, blocos de citação GitHub Alert e TOC com âncoras de título
+UOf_hMZpz8K_KQetlQz3zQ Filtro XSS isomorfo integrado com máquina de estados (bloqueia `javascript:`, `vbscript:`, `data:` não imagem e tags/eventos perigosos)
+cz7WK89Cid1HZA0SDBAQ3Q Distingue automaticamente preços como `$100` de fórmulas inline como `$E=mc^2$` / `$$...$$`, importando dinamicamente `../math/_.js` conforme necessário
+@README.md/ro/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Parser Markdown cu mașină de stări, fără expresii regulate
+upVJJJjAd9IdNRsJNLL9cQ Parser CommonMark / GFM / Frontmatter / Math Markdown și compilator HTML, implementat printr-o mașină de stări pur JS. Codul de parsare principal nu folosește nicio expresie regulată, integrează un filtru de securitate HTML izomorf și importă dinamic, la nevoie, modulul `ui/math` pentru randarea ecuațiilor.
+mam74TXYfvXwZ8xNmyZa9A # Utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Randare asincronă: ui/math și fonturile WOFF2 se încarcă dinamic doar la detectarea ecuațiilor matematice
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Parsare și randare sincronă
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Caracteristici
+K_t23h4YCT70NzunvWW4Ow Mașină de stări pur, bazată pe caractere, fără expresii regulate, compatibilă cu browsere, Node și Bun
+FRkF8FlXzDMbrDsUhyZEzQ Suportă Frontmatter, tabele GFM, căsuțe de bifat pentru sarcini, blocuri de citare GitHub Alert și TOC cu ancore pentru titluri
+UOf_hMZpz8K_KQetlQz3zQ Filtru XSS izomorf integrat, bazat pe mașină de stări (interceptează `javascript:`, `vbscript:`, `data:` care nu sunt imagini și tag-uri/evenimente periculoase)
+cz7WK89Cid1HZA0SDBAQ3Q Distinge automat între prețuri precum `$100` și ecuații inline precum `$E=mc^2$` / `$$...$$`, importând dinamic, la nevoie, `../math/_.js`
+@README.md/ru/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Парсер Markdown на основе конечного автомата без регулярных выражений
+upVJJJjAd9IdNRsJNLL9cQ Парсер и HTML-компилятор для CommonMark / GFM / Frontmatter / Math Markdown, реализованный на чистом JS с конечным автоматом. Ядро парсера не использует регулярных выражений, включает изоморфную фильтрацию безопасности HTML и при необходимости динамически импортирует `ui/math` для рендеринга формул.
+mam74TXYfvXwZ8xNmyZa9A # Использование
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхронный рендеринг: ui/math и шрифты WOFF2 загружаются динамически только при обнаружении математических формул
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхронный парсинг и рендеринг
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Особенности
+K_t23h4YCT70NzunvWW4Ow Чистый символьный конечный автомат без регулярных выражений, совместимый с браузерами, Node и Bun
+FRkF8FlXzDMbrDsUhyZEzQ Поддержка Frontmatter, таблиц GFM, чекбоксов задач, блоков цитат GitHub Alert, якорей заголовков и оглавления (TOC)
+UOf_hMZpz8K_KQetlQz3zQ Встроенная изоморфная XSS-фильтрация на основе конечного автомата (блокирует `javascript:`, `vbscript:`, неграфические `data:`-ссылки, а также опасные теги и обработчики событий)
+cz7WK89Cid1HZA0SDBAQ3Q Автоматически различает цены вроде `$100` и встроенные формулы `$E=mc^2$` / `$$...$$`, при необходимости динамически импортирует `../math/_.js`
+@README.md/si/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown ශුන්‍ය රෙගුලර්-එක්ස්ප්‍රෙෂන් තත්ත්ව යන්ත්‍ර Markdown විශ්ලේෂකය
+upVJJJjAd9IdNRsJNLL9cQ ශුද්ධ JS තත්ත්ව යන්ත්‍රයක් මඟින් ක්‍රියාත්මක කරන CommonMark / GFM / Frontmatter / Math Markdown විශ්ලේෂණය සහ HTML සංකේතකරණ යන්ත්‍රයකි. මූලික විශ්ලේෂණ කේතයේ රෙගුලර්-එක්ස්ප්‍රෙෂන් ශුන්‍ය වන අතර, අන්තර්ගත ඒකාකාර HTML ආරක්ෂිත පෙරීමක් ඇති අතර අවශ්‍යතාව අනුව `ui/math` ඩයනමික්ව ආයාත් කර සූත්‍ර ප්‍රදර්ශනය කෙරේ.
+mam74TXYfvXwZ8xNmyZa9A # භාවිතය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // අසමකාලීන ප්‍රදර්ශනය: ගණිත සූත්‍ර හඳුනාගත් විට පමණක් ui/math සහ WOFF2 ෆොන්ට් ඩයනමික්ව බාගනී
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // සමකාලීන විශ්ලේෂණය සහ ප්‍රදර්ශනය
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # විශේෂාංග
+K_t23h4YCT70NzunvWW4Ow රෙගුලර්-එක්ස්ප්‍රෙෂන් ශුන්‍ය, ශුද්ධ අක්ෂර තත්ත්ව යන්ත්‍රයක්. බ්‍රවුසර, Node සහ Bun සමඟ අනුකූල වේ.
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM වගු, කාර්ය සටහන් චෙක්බොක්ස්, GitHub Alert උපුටාගැනීම් කුටි, මාතෘකා ඇංකර සහ TOC සඳහා සහාය දක්වයි
+UOf_hMZpz8K_KQetlQz3zQ අන්තර්ගත ඒකාකාර තත්ත්ව යන්ත්‍ර XSS පෙරීමක් ඇත (`javascript:`, `vbscript:`, රූප නොවන `data:` සහ අවදානම් ටැග්/සිදුවීම් අවහිර කරයි)
+cz7WK89Cid1HZA0SDBAQ3Q මිල `$100` සහ පේළි අභ්‍යන්තර සූත්‍ර `$E=mc^2$` / `$$...$$` ස්වයංක්‍රීයව වෙන් කර හඳුනාගෙන, අවශ්‍යතාව අනුව `../math/_.js` ඩයනමික්ව ආයාත් කරයි
+@README.md/sk/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown parser so stavovým automatom bez regulárnych výrazov
+upVJJJjAd9IdNRsJNLL9cQ Parser CommonMark / GFM / Frontmatter / Math Markdown a kompilátor HTML implementovaný čistým JS stavovým automatom. Jadro parsera nepoužíva žiadne regulárne výrazy, obsahuje integrovaný izomorfný bezpečnostný filter HTML a podľa potreby dynamicky importuje `ui/math` na vykreslenie vzorcov.
+mam74TXYfvXwZ8xNmyZa9A # Použitie
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchrónne vykresľovanie: ui/math a písmo WOFF2 sa dynamicky načítajú iba pri detekcii matematických vzorcov
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchrónne parsovanie a vykresľovanie
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funkcie
+K_t23h4YCT70NzunvWW4Ow Čistý znakový stavový automat bez regulárnych výrazov, kompatibilný s prehliadačmi, Node a Bun
+FRkF8FlXzDMbrDsUhyZEzQ Podporuje Frontmatter, tabuľky GFM, zaškrtávacie políčka úloh, výstražné bloky GitHub Alert a obsahové indexy s kotvami nadpisov
+UOf_hMZpz8K_KQetlQz3zQ Integrovaný izomorfný stavový automat na filtrovanie XSS (blokuje `javascript:`, `vbscript:`, neobrazové `data:` a nebezpečné tagy/udalosti)
+cz7WK89Cid1HZA0SDBAQ3Q Automaticky rozlišuje ceny `$100` od inline vzorcov `$E=mc^2$` / `$$...$$` a podľa potreby dynamicky importuje `../math/_.js`
+@README.md/sl/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Parser za Markdown – stanjski stroj brez regularnih izrazov
+upVJJJjAd9IdNRsJNLL9cQ Prevajalec CommonMark / GFM / Frontmatter / Math Markdown v HTML, implementiran kot stanjski stroj v čistem JS. Osnovna koda za analizo ne uporablja regularnih izrazov; vključuje izomorfno varnostno filtriranje HTML-ja in po potrebi dinamično uvaža `ui/math` za izris formul.
+mam74TXYfvXwZ8xNmyZa9A # Uporaba
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinhroni izris: `ui/math` in pisave WOFF2 se dinamično naložita šele, ko se zaznajo matematične formule
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinhrona analiza in izris
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Značilnosti
+K_t23h4YCT70NzunvWW4Ow Stanjski stroj brez regularnih izrazov, ki obdeluje zgolj znake; združljiv z brskalniki, Nodeom in Bunom
+FRkF8FlXzDMbrDsUhyZEzQ Podpira Frontmatter, tabele GFM, potrditvena polja za opravila, opombe GitHub Alert ter kazalo vsebine (TOC) s sidri naslovov
+UOf_hMZpz8K_KQetlQz3zQ Vgrajeno izomorfno filtriranje XSS s stanjskim strojem (blokira `javascript:`, `vbscript:`, `data:` za neslike ter nevarne oznake in dogodke)
+cz7WK89Cid1HZA0SDBAQ3Q Samodejno loči ceno `$100` od formule v vrstici `$E=mc^2$` / `$$...$$` in po potrebi dinamično uvaža `../math/_.js`
+@README.md/sq/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Parseri Markdown me makinë gjendjeshme pa shprehje rregullore
+upVJJJjAd9IdNRsJNLL9cQ Parser dhe kompilator HTML për CommonMark / GFM / Frontmatter / Math Markdown, i implementuar me makinë gjendjeshme të pastër JS, kodi kryesor i analizimit pa asnjë shprehje rregullore, me filtrim të integruar sigurie HTML të izomorfik dhe import dinamik të `ui/math` për renderim formulash sipas nevojës.
+mam74TXYfvXwZ8xNmyZa9A # Përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Renderim asinkron: ui/math dhe fontet WOFF2 ngarkohen dinamikisht vetëm kur zbulohen formula matematike
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Analizim dhe renderim sinkron
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Karakteristikat
+K_t23h4YCT70NzunvWW4Ow Makinë gjendjeshme pa shprehje rregullore, bazuar vetëm në karaktere, me përputhshmëri për shfletues, Node dhe Bun
+FRkF8FlXzDMbrDsUhyZEzQ Mbështet Frontmatter, tabela GFM, kutitë e kontrollit për detyra, blloqe citimi GitHub Alert, TOC me ankorime titujsh
+UOf_hMZpz8K_KQetlQz3zQ Filtrim XSS me makinë gjendjeshme të integruar të izomorfik (bllokon `javascript:`, `vbscript:`, `data:` jo-imazhe dhe etiketa/ngjarje të rrezikshme)
+cz7WK89Cid1HZA0SDBAQ3Q Ndonat me automatikisht çmimin `$100` nga formulat brenda tekstit `$E=mc^2$` / `$$...$$`, duke importuar dinamikisht `../math/_.js` sipas nevojës
+@README.md/sr/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown parser sa stanama bez regularnih izraza
+upVJJJjAd9IdNRsJNLL9cQ Parser i HTML kompajler za CommonMark / GFM / Frontmatter / Math Markdown, implementiran pomoću stanama u čistom JS-u. Osnovni kod za parsiranje ne koristi regularne izraze, ugrađen je izomorfni filter za bezbednost HTML-a, a modul `ui/math` se dinamički uvozi po potrebi za renderovanje formula.
+mam74TXYfvXwZ8xNmyZa9A # Upotreba
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinhrono renderovanje: moduli ui/math i WOFF2 fontovi učitavaju se dinamično tek kada se otkriju matematičke formule
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinhrono parsiranje i renderovanje
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Karakteristike
+K_t23h4YCT70NzunvWW4Ow Čista stanama zasnovana na znakovima, bez regularnih izraza, kompatibilna sa pregledačima, Node-om i Bun-om
+FRkF8FlXzDMbrDsUhyZEzQ Podržava Frontmatter, GFM tabele, okvire za zadatke, GitHub blokove citata sa upozorenjima, sidra za naslove i TOC
+UOf_hMZpz8K_KQetlQz3zQ Ugrađen izomorfni filter XSS-a pomoću stanama (blokira `javascript:`, `vbscript:`, `data:` linkove koji nisu slike, kao i opasne tagove i događaje)
+cz7WK89Cid1HZA0SDBAQ3Q Automatski razlikuje cenu `$100` od inline formule `$E=mc^2$` / `$$...$$` i dinamički uvozi `../math/_.js` po potrebi
+@README.md/sv/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown – reguljärlös tillståndsmaskin-baserad Markdown-parser
+upVJJJjAd9IdNRsJNLL9cQ En ren JS-tillståndsmaskin för parsning av CommonMark / GFM / Frontmatter / Math Markdown och kompilering till HTML. Kärnparsningen använder noll reguljära uttryck, med inbyggd isomorfisk HTML-säkerhetsfiltrering och dynamisk import av `ui/math` för att rendera formler vid behov.
+mam74TXYfvXwZ8xNmyZa9A # Användning
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynkron rendering: ui/math och WOFF2-teckensnitt laddas dynamiskt endast när formler upptäcks
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synkron parsning och rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Funktioner
+K_t23h4YCT70NzunvWW4Ow Noll reguljära uttryck, ren teckenbaserad tillståndsmaskin, kompatibel med webbläsare, Node och Bun
+FRkF8FlXzDMbrDsUhyZEzQ Stöd för Frontmatter, GFM-tabeller, uppgiftskryssrutor, GitHub Alert-citeringsblock och innehållsförteckning med ankare för rubriker
+UOf_hMZpz8K_KQetlQz3zQ Inbyggd isomorfisk tillståndsmaskin för XSS-filtrering (blockerar `javascript:`, `vbscript:`, icke-bildbaserade `data:` samt farliga taggar/händelser)
+cz7WK89Cid1HZA0SDBAQ3Q Skiljer automatiskt mellan priser som `$100` och inline-formler som `$E=mc^2$` / `$$...$$`, med dynamisk import av `../math/_.js` vid behov
+@README.md/sw/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Mkaguzi wa Markdown wa Hali ya Sifuri ya Regex
+upVJJJjAd9IdNRsJNLL9cQ Mkaguzi wa CommonMark / GFM / Frontmatter / Math Markdown na kizalishaji cha HTML uliojengwa kwa hali za JS safi; msimbo wa msingi wa uchanganuzi hauktumii regex hata kidogo, kina kichujio cha usalama cha HTML kilicho kote na huweka `ui/math` kwa njia ya kiotomatiki inapohitajika ili kuonyesha milinganyo.
+mam74TXYfvXwZ8xNmyZa9A # Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Uonyeshaji wa asinkroni: ui/math na fonti za WOFF2 huwekwa kiotomatiki tu inapogunduliwa milinganyo
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Uchanganuzi na uonyeshaji wa sinkroni
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Sifa
+K_t23h4YCT70NzunvWW4Ow Hali ya sifuri ya regex inayotumia wahusika tu, inayofaa kwa kivinjari, Node na Bun
+FRkF8FlXzDMbrDsUhyZEzQ Husaidia Frontmatter, meza za GFM, visanduku vya kazi, rejea la GitHub Alert, na TOC ya viambajengo vya vichwa
+UOf_hMZpz8K_KQetlQz3zQ Kichujio cha XSS cha hali kilicho kote (huzuia `javascript:`, `vbscript:`, `data:` isiyokuwa picha, na lebo/matukio hatari)
+cz7WK89Cid1HZA0SDBAQ3Q Hutofautisha kiotomatiki bei `$100` na milinganyo ya ndani ya mstari `$E=mc^2$` / `$$...$$`, huku ikiweka `../math/_.js` kwa njia ya kiotomatiki inapohitajika
+@README.md/ta/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown பூஜ்ய ரெகுலர் எக்ஸ்பிரஷன் நிலை இயந்திர Markdown பகுப்பாய்வி
+upVJJJjAd9IdNRsJNLL9cQ தூய JS நிலை இயந்திரத்தால் செயல்படுத்தப்பட்ட CommonMark / GFM / Frontmatter / Math Markdown பகுப்பாய்வி மற்றும் HTML தொகுப்பி; மையப் பகுப்பாய்வுக் குறியீட்டில் பூஜ்ய ரெகுலர் எக்ஸ்பிரஷன்கள் மட்டுமே, உள்ளமைக்கப்பட்ட ஐசோமார்ஃபிக் HTML பாதுகாப்பு வடிகட்டலுடன், சூத்திரங்களை வெளிப்படுத்த `ui/math`-ஐ தேவைக்கேற்ப மாறும் முறையில் இறக்குமதி செய்கிறது.
+mam74TXYfvXwZ8xNmyZa9A # பயன்பாடு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ஆசிங்க்ரனஸ் வெளிப்படுத்தல்: கணிதச் சூத்திரங்கள் கண்டறியப்பட்டால் மட்டுமே ui/math மற்றும் WOFF2 எழுத்துருக்கள் மாறும் முறையில் ஏற்றப்படும்
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // சிங்க்ரனஸ் பகுப்பாய்வு மற்றும் வெளிப்படுத்தல்
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # அம்சங்கள்
+K_t23h4YCT70NzunvWW4Ow பூஜ்ய ரெகுலர் எக்ஸ்பிரஷன் அற்ற தூய எழுத்து நிலை இயந்திரம்; உலாவிகள், Node மற்றும் Bun ஆகியவற்றுடன் இணக்கமானது
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM அட்டவணைகள், பணி செக்க்பாக்ஸ்கள், GitHub Alert குறிப்புத் தொகுதிகள், தலைப்பு ஆங்கர் TOC ஆகியவற்றை ஆதரிக்கிறது
+UOf_hMZpz8K_KQetlQz3zQ உள்ளமைக்கப்பட்ட ஐசோமார்ஃபிக் நிலை இயந்திர XSS வடிகட்டல் (`javascript:`, `vbscript:`, படமல்லாத `data:`, ஆபத்தான டேக்குகள்/இயற்றுநிகழ்வுகள் ஆகியவற்றைத் தடுக்கிறது)
+cz7WK89Cid1HZA0SDBAQ3Q விலை `$100` மற்றும் வரிசைச் சூத்திரங்கள் `$E=mc^2$` / `$$...$$` ஆகியவற்றைத் தானாகப் பிரித்து, `../math/_.js`-ஐத் தேவைக்கேற்ப மாறும் முறையில் இறக்குமதி செய்கிறது
+@README.md/te/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown జీరో-రెగ్యులర్-ఎక్స్‌ప్రెషన్ స్టేట్ మెషిన్ మార్క్‌డౌన్ పార్సర్
+upVJJJjAd9IdNRsJNLL9cQ స్వచ్ఛమైన JS స్టేట్ మెషిన్ ద్వారా అమలు చేసిన CommonMark / GFM / Frontmatter / Math మార్క్‌డౌన్ పార్సింగ్ మరియు HTML కంపైలర్; ప్రధాన పార్సింగ్ కోడ్‌లో జీరో రెగ్యులర్ ఎక్స్‌ప్రెషన్‌లు, అంతర్నిర్మిత సమరూప HTML సురక్షిత ఫిల్టరింగ్ మరియు అవసరానుసారం `ui/math`‌ను డైనమిక్‌గా దిగుమతి చేసి సూత్రాలను రెండర్ చేస్తుంది.
+mam74TXYfvXwZ8xNmyZa9A # ఉపయోగం
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // అసింక్రనస్ రెండరింగ్: గణిత సూత్రాలు గుర్తించినప్పుడు మాత్రమే ui/math మరియు WOFF2 ఫాంట్‌లను డైనమిక్‌గా లోడ్ చేస్తుంది
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // సింక్రనస్ పార్సింగ్ మరియు రెండరింగ్
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ప్రత్యేకతలు
+K_t23h4YCT70NzunvWW4Ow జీరో-రెగ్యులర్-ఎక్స్‌ప్రెషన్ స్వచ్ఛమైన క్యారెక్టర్ స్టేట్ మెషిన్; బ్రౌజర్లు, Node మరియు Bun‌లతో అనుకూలంగా ఉంటుంది
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM టేబుల్‌లు, టాస్క్ చెక్‌బాక్స్‌లు, GitHub Alert కోట్ బ్లాక్‌లు, టైటిల్ యాంకర్‌లతో కూడిన TOC‌ను మద్దతు ఇస్తుంది
+UOf_hMZpz8K_KQetlQz3zQ అంతర్నిర్మిత సమరూప స్టేట్ మెషిన్ XSS ఫిల్టరింగ్ (`javascript:`, `vbscript:`, చిత్రాలు కాని `data:`, మరియు ప్రమాదకర ట్యాగ్‌లు/ఈవెంట్‌లను అడ్డుకుంటుంది)
+cz7WK89Cid1HZA0SDBAQ3Q దర `$100` మరియు ఇన్‌లైన్ సూత్రాలు `$E=mc^2$` / `$$...$$` మధ్య స్వయంచాలకంగా తేడాను గుర్తిస్తుంది; అవసరానుసారం `../math/_.js`‌ను డైనమిక్‌గా దిగుమతి చేస్తుంది
+@README.md/tg/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Парсер Markdown бо машинаи ҳолатҳои бе ифодаи регулярӣ
+upVJJJjAd9IdNRsJNLL9cQ Парсер ва компилери HTML барои CommonMark / GFM / Frontmatter / Math Markdown, ки бо машинаи ҳолати софи JS иҷро мешавад; дар қисми асосии парс ҳеҷ ифодаи регулярӣ истифода намешавад, филтри амниятии HTML-и ҳамшакалӣ сохташуда дошта, барои намоиши формулаҳо дар ҳоҷат `ui/math`-ро динамикӣ ворид мекунад.
+mam74TXYfvXwZ8xNmyZa9A # Истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Намоиши асинхронӣ: танҳо ҳангоми ошкор шудани формулаҳои математикӣ `ui/math` ва шрифти WOFF2 ба таври динамикӣ боргузорӣ мешаванд
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Парс ва намоиши синхронӣ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Хусусиятҳо
+K_t23h4YCT70NzunvWW4Ow Машинаи ҳолати софи ҳарфӣ бе истифода аз ифодаи регулярӣ, мутобиқ ба браузерҳо, Node ва Bun
+FRkF8FlXzDMbrDsUhyZEzQ Дастгирии Frontmatter, ҷадвалҳои GFM, чекбоксҳои вазифаҳо, блокҳои истинодии GitHub Alert, TOC бо анкерҳои сарлавҳаҳо
+UOf_hMZpz8K_KQetlQz3zQ Филтри XSS-и ҳамшакал бо машинаи ҳолат сохташуда (боздоштани `javascript:`, `vbscript:`, `data:`-и ғайри тасвирӣ ва тег/воқеаҳои хатарнок)
+cz7WK89Cid1HZA0SDBAQ3Q Ба таври худкор нархи `$100`-ро аз формулаҳои дохилии сатри `$E=mc^2$` / `$$...$$` фарқ мекунад ва дар ҳоҷат `../math/_.js`-ро динамикӣ ворид мекунад
+@README.md/th/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # เครื่องจักรสถานะแบบไม่ใช้เรกูลาร์สำหรับวิเคราะห์ Markdown
+upVJJJjAd9IdNRsJNLL9cQ เครื่องมือวิเคราะห์ CommonMark / GFM / Frontmatter / Math Markdown และคอมไพเลอร์ HTML ที่สร้างด้วยเครื่องจักรสถานะ JS ล้วน โค้ดวิเคราะห์หลักไม่ใช้เรกูลาร์เอ็กซ์เพรสชันเลย มีฟิลเตอร์ความปลอดภัย HTML แบบ Isomorphic ในตัว และนำเข้า `ui/math` แบบไดนามิกตามความจำเป็นเพื่อเรนเดอร์สูตร
+mam74TXYfvXwZ8xNmyZa9A # วิธีใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // การเรนเดอร์แบบอะซิงโครนัส: จะโหลด ui/math และฟอนต์ WOFF2 แบบไดนามิกเฉพาะเมื่อตรวจพบสูตรคณิตศาสตร์
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // การวิเคราะห์และเรนเดอร์แบบซิงโครนัส
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # คุณสมบัติ
+K_t23h4YCT70NzunvWW4Ow เครื่องจักรสถานะที่ใช้ตัวอักษรล้วนโดยไม่มีเรกูลาร์เอ็กซ์เพรสชัน รองรับทั้งเบราว์เซอร์ Node และ Bun
+FRkF8FlXzDMbrDsUhyZEzQ รองรับ Frontmatter ตาราง GFM ช่องทำเครื่องหมายงาน ข้อความอ้างอิง GitHub Alert และ TOC ที่มีจุดยึดสำหรับหัวข้อ
+UOf_hMZpz8K_KQetlQz3zQ มีฟิลเตอร์ XSS ด้วยเครื่องจักรสถานะแบบ Isomorphic ในตัว (บล็อก `javascript:` `vbscript:` `data:` ที่ไม่ใช่รูปภาพ และแท็ก/เหตุการณ์ที่เป็นอันตราย)
+cz7WK89Cid1HZA0SDBAQ3Q แยกแยะระหว่างราคา `$100` กับสูตรในบรรทัด `$E=mc^2$` / `$$...$$` โดยอัตโนมัติ และนำเข้า `../math/_.js` แบบไดนามิกตามความจำเป็น
+@README.md/tl/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Zero-regex state machine Markdown parser
+upVJJJjAd9IdNRsJNLL9cQ Isang CommonMark / GFM / Frontmatter / Math Markdown parser at HTML compiler na ipinatupad gamit ang purong JS state machine. Walang regex sa core parsing code, may built-in na isomorphic HTML security filter, at dinamikong ini-import ang `ui/math` para sa rendering ng mga formula kung kinakailangan.
+mam74TXYfvXwZ8xNmyZa9A # Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asynchronous rendering: dinamikong i-load ang ui/math at WOFF2 font kapag may natukoy na math formula
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Synchronous parsing at rendering
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Mga Tampok
+K_t23h4YCT70NzunvWW4Ow Zero-regex, purong character-based state machine; compatible sa browser, Node, at Bun
+FRkF8FlXzDMbrDsUhyZEzQ Sumusuporta sa Frontmatter, GFM tables, task checkboxes, GitHub Alert blockquotes, at title anchor TOC
+UOf_hMZpz8K_KQetlQz3zQ May built-in na isomorphic state machine XSS filter (haharangin ang `javascript:`, `vbscript:`, hindi-larawang `data:`, at mga mapanganib na tag/event)
+cz7WK89Cid1HZA0SDBAQ3Q Awtomatikong kinikilala ang pagkakaiba ng presyong `$100` at inline na formula na `$E=mc^2$` / `$$...$$`, at dinamikong ini-import ang `../math/_.js` kung kinakailangan
+@README.md/tr/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown sıfır düzenli ifade durum makinesi Markdown ayrıştırıcısı
+upVJJJjAd9IdNRsJNLL9cQ Saf JS durum makinesiyle uygulanan CommonMark / GFM / Frontmatter / Math Markdown ayrıştırma ve HTML derleyicisi; çekirdek ayrıştırma kodu sıfır düzenli ifade kullanır, yerleşik izomorfik HTML güvenlik filtresi bulunur ve formülleri işlemek için `ui/math` modülünü gerektiğinde dinamik olarak içe aktarır.
+mam74TXYfvXwZ8xNmyZa9A # Kullanım
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asenkron işleme: Yalnızca matematiksel formül algılandığında ui/math ve WOFF2 yazı tipini dinamik olarak yükler
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Senkron ayrıştırma ve işleme
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Özellikler
+K_t23h4YCT70NzunvWW4Ow Sıfır düzenli ifadeye sahip, saf karakter tabanlı durum makinesi; tarayıcı, Node ve Bun ile uyumludur
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM tabloları, görev onay kutuları, GitHub Alert alıntı blokları, başlık çapraz referanslı içindekiler tablosu desteği
+UOf_hMZpz8K_KQetlQz3zQ Yerleşik izomorfik durum makinesi XSS filtresi (`javascript:`, `vbscript:`, resim olmayan `data:` verileri ile tehlikeli etiketleri/olayları engeller)
+cz7WK89Cid1HZA0SDBAQ3Q Fiyatları (`$100`) satır içi formüllerden (`$E=mc^2$` / `$$...$$`) otomatik olarak ayırır, `../math/_.js` modülünü gerektiğinde dinamik olarak içe aktarır
+@README.md/tt/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown нуль регулярлы хәлләр машинасы буенча Markdown парсеры
+upVJJJjAd9IdNRsJNLL9cQ Саф JS хәлләр машинасы нигезендә төзелгән CommonMark / GFM / Frontmatter / Math Markdown парсеры һәм HTML компиляторы; төп парсер кодында бер генә регуляр аңлатма да юк, эчке бер төрле HTML иминлек фильтры урнаштырылган, формулаларны рендерлау өчен `ui/math` кирәк булганда гына динамик рәвештә импортлана.
+mam74TXYfvXwZ8xNmyZa9A # Куллану
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхрон рендерлау: математик формула табылганда гына ui/math һәм WOFF2 шрифтын динамик рәвештә йөкләү
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхрон парсерлау һәм рендерлау
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Үзенчәлекләр
+K_t23h4YCT70NzunvWW4Ow Нуль регулярлы, саф символларга нигезләнгән хәлләр машинасы; браузерларга, Node һәм Bun белән ярашлы
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM таблицаларын, бурыч чек-боксларын, GitHub Alert сылтамалы блокларын, башлык анкорларына нигезләнгән TOC-не хуплый
+UOf_hMZpz8K_KQetlQz3zQ Эчке бер төрле хәлләр машинасына нигезләнгән XSS фильтры урнаштырылган (`javascript:`, `vbscript:`, рәсем булмаган `data:`, шулай ук хәтәр тегларны/вакыйгаларны тоткарлый)
+cz7WK89Cid1HZA0SDBAQ3Q `$100` бәясен һәм `$E=mc^2$` / `$$...$$` эчке формулаларын автоматик рәвештә аера, кирәк булганда `../math/_.js` динамик рәвештә импортлый
+@README.md/ug/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown نۆل رېگۇلار ھالەت ماشىنىسى Markdown تەھلىللىگۈچىسى
+upVJJJjAd9IdNRsJNLL9cQ ساپ JS ھالەت ماشىنىسى ئارقىلىق ئەمەلگە ئاشۇرۇلغان CommonMark / GFM / Frontmatter / Math Markdown تەھلىللىگۈچىسى ۋە HTML كومپىلياتورى؛ يادرولۇق تەھلىل كودىدا رېگۇلار ئىپادە ئىشلىتىلمىگەن، ئىچكى قۇرۇلما ئوخشاش تۈردىكى HTML بىخەتەرلىك سۈزگۈچىسى بار ھەمدە فورمۇلالارنى رەسىملەشتۈرۈش ئۈچۈن كېرەك بولغاندا `ui/math` نى دىنامىكىلىق كىرگۈزىدۇ.
+mam74TXYfvXwZ8xNmyZa9A # ئىشلىتىش ئۇسۇلى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ئاسىنخرون رەسىملەشتۈرۈش: ماتېماتىكىلىق فورمۇلا بايقالغاندىلا ui/math ۋە WOFF2 خەت نۇسخىسىنى دىنامىكىلىق يۈكلەيدۇ
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // سىنخرون تەھلىل ۋە رەسىملەشتۈرۈش
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # ئالاھىدىلىكلىرى
+K_t23h4YCT70NzunvWW4Ow نۆل رېگۇلار، ساپ ھەرپلەر ئارقىلىق ماس ھالەت ماشىنىسى؛ كۆرگەزمە، Node ۋە Bun بىلەن ماسلىشىدۇ
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter، GFM جەدۋىلى، ۋەزىپە تاللاش رامكىسى، GitHub Alert سىلتامە بۆلىكى، ماۋزۇ ئانكورى ۋە TOC نى قوللايدۇ
+UOf_hMZpz8K_KQetlQz3zQ ئىچكى قۇرۇلما ئوخشاش ھالەت ماشىنىسى XSS سۈزگۈچىسى بار (`javascript:`، `vbscript:`، رەسىم ئەمەس `data:` ۋە خەتەرلىك بەلگە/ۋەقەلەرنى توسىدۇ)
+cz7WK89Cid1HZA0SDBAQ3Q باھا `$100` بىلەن قۇر ئىچى فورمۇلا `$E=mc^2$` / `$$...$$` نى ئاپتوماتىك پەرقلەندۈرىدۇ، كېرەك بولغاندا `../math/_.js` نى دىنامىكىلىق كىرگۈزۈدۇ
+@README.md/uk/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown-парсер: автомат станів без регулярних виразів
+upVJJJjAd9IdNRsJNLL9cQ Парсер CommonMark / GFM / Frontmatter / Math Markdown і компілятор HTML на чистому JS-автоматі станів. Основний код парсингу не містить регулярних виразів; вбудовано ізотропний фільтр безпеки HTML та динамічне імпортування `ui/math` за потреби для рендерингу формул.
+mam74TXYfvXwZ8xNmyZa9A # Використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Асинхронний рендеринг: ui/math і шрифти WOFF2 завантажуються динамічно лише за виявлення математичних формул
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Синхронний парсинг і рендеринг
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Можливості
+K_t23h4YCT70NzunvWW4Ow Чисто символьний автомат станів без регулярних виразів, сумісний із браузерами, Node та Bun
+FRkF8FlXzDMbrDsUhyZEzQ Підтримка Frontmatter, таблиць GFM, прапорців завдань, блоків-сповіщень GitHub Alert, якорів заголовків і TOC
+UOf_hMZpz8K_KQetlQz3zQ Вбудований ізотропний автомат станів для фільтрації XSS (блокує `javascript:`, `vbscript:`, неграфічні `data:` та небезпечні теги/події)
+cz7WK89Cid1HZA0SDBAQ3Q Автоматично розрізняє ціну `$100` і внутрішньорядкові формули `$E=mc^2$` / `$$...$$`, за потреби динамічно імпортує `../math/_.js`
+@README.md/ur/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # مارک ڈاؤن زیرو ریگولر اسٹیٹ مشین مارک ڈاؤن پارسر
+upVJJJjAd9IdNRsJNLL9cQ خالص JS اسٹیٹ مشین پر مبنی CommonMark / GFM / Frontmatter / Math مارک ڈاؤن پارسنگ اور HTML کمپائلر؛ مرکزی پارسنگ کوڈ میں کوئی ریگولر ایکسپریشن استعمال نہیں ہوتا، اندرونی طور پر آئسومارفک HTML سیفٹی فلٹرنگ شامل ہے اور ضرورت پڑنے پر `ui/math` کو ڈائنامک امپورٹ کرکے فارمولے رینڈر کیے جاتے ہیں۔
+mam74TXYfvXwZ8xNmyZa9A # استعمال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // ایسنک رینڈرنگ: ریاضیاتی فارمولے ملنے پر ہی ui/math اور WOFF2 فونٹس ڈائنامک لوڈ ہوتے ہیں
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // سنکرونس پارسنگ اور رینڈرنگ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # خصوصیات
+K_t23h4YCT70NzunvWW4Ow زیرو ریگولر، خالص کرداروں پر مبنی اسٹیٹ مشین؛ براؤزرز، Node اور Bun کے ساتھ مطابقت
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter، GFM ٹیبلز، ٹاسک چیک باکسز، GitHub Alert بلوک کوائٹس، ٹائٹل اینکرز اور TOC کی حمایت
+UOf_hMZpz8K_KQetlQz3zQ اندرونی آئسومارفک اسٹیٹ مشین XSS فلٹرنگ (`javascript:`، `vbscript:`، غیر تصویری `data:` اور خطرناک ٹیگز/ایونٹس کو بلاک کرتی ہے)
+cz7WK89Cid1HZA0SDBAQ3Q قیمت `$100` اور ان لائن فارمولوں `$E=mc^2$` / `$$...$$` میں خودکار امتیاز؛ ضرورت پڑنے پر `../math/_.js` کو ڈائنامک امپورٹ کرتا ہے
+@README.md/uz/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # markdown nol regulyar ifodali holatlar mashinasi Markdown tahlilchisi
+upVJJJjAd9IdNRsJNLL9cQ Sof JS holatlar mashinasiga asoslangan CommonMark / GFM / Frontmatter / Math Markdown tahlilchisi va HTML kompilyatori. Asosiy tahlil kodida nol regulyar ifoda mavjud, ichki izomorfik HTML xavfsizlik filtri to'la integratsiya qilingan va formulalarni ko'rsatish uchun `ui/math` zarur bo'lganda dinamik ravishda import qilinadi.
+mam74TXYfvXwZ8xNmyZa9A # Ishlatish
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Asinkron ko'rsatish: matematik formula aniqlangandagina ui/math va WOFF2 shriftlari dinamik ravishda yuklanadi
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Sinkron tahlil va ko'rsatish
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Xususiyatlar
+K_t23h4YCT70NzunvWW4Ow Nol regulyar ifodali sof belgilarga asoslangan holatlar mashinasi; brauzerlar, Node va Bun bilan mos
+FRkF8FlXzDMbrDsUhyZEzQ Frontmatter, GFM jadvallari, vazifa belgilari, GitHub Alert izoh bloklari, sarlavha yanchma nuqtalari va TOC'ni qo'llab-quvvatlaydi
+UOf_hMZpz8K_KQetlQz3zQ Ichki izomorfik holatlar mashinasi XSS filtri (`javascript:`, `vbscript:`, rasm bo'lmagan `data:` ulanishlari hamda xavfli teglar va voqealarni to'sadi)
+cz7WK89Cid1HZA0SDBAQ3Q Narx `$100` ni ichki formulalardan `$E=mc^2$` / `$$...$$` avtomatik ajratib oladi; `../math/_.js` zarur bo'lganda dinamik ravishda import qilinadi
+@README.md/vi/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Trình phân tích Markdown bằng máy trạng thái không dùng chính quy
+upVJJJjAd9IdNRsJNLL9cQ Trình phân tích và biên dịch Markdown CommonMark / GFM / Frontmatter / Math thành HTML được triển khai bằng máy trạng thái JS thuần, lõi phân tích không dùng biểu thức chính quy, tích hợp sẵn bộ lọc HTML an toàn đồng cấu và nhập động `ui/math` để render công thức khi cần.
+mam74TXYfvXwZ8xNmyZa9A # Cách sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // Render bất đồng bộ: chỉ tải động ui/math và phông WOFF2 khi phát hiện có công thức toán
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // Phân tích và render đồng bộ
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # Tính năng
+K_t23h4YCT70NzunvWW4Ow Máy trạng thái thuần ký tự không dùng chính quy, tương thích trình duyệt, Node và Bun
+FRkF8FlXzDMbrDsUhyZEzQ Hỗ trợ Frontmatter, bảng GFM, ô đánh dấu tác vụ, khối trích dẫn GitHub Alert, mục lục neo tiêu đề
+UOf_hMZpz8K_KQetlQz3zQ Tích hợp bộ lọc XSS bằng máy trạng thái đồng cấu (chặn `javascript:`, `vbscript:`, `data:` không phải ảnh và thẻ/sự kiện nguy hiểm)
+cz7WK89Cid1HZA0SDBAQ3Q Tự động phân biệt giá `$100` với công thức nội dòng `$E=mc^2$` / `$$...$$`, nhập động `../math/_.js` khi cần
+@README.md/zh-TW/YjFpRDKORKsKZHcJpE8pcA
+wWzT0YFGiWDtfPhNeIaZZw # Markdown 零正則狀態機 Markdown 解析器
+upVJJJjAd9IdNRsJNLL9cQ 以純 JS 狀態機實作的 CommonMark / GFM / Frontmatter / Math Markdown 解析與 HTML 編譯器，核心解析程式碼完全不含正則表達式，內建同構 HTML 安全過濾功能，並根據需要動態匯入 `ui/math` 來渲染公式。
+mam74TXYfvXwZ8xNmyZa9A # 用法
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+QKE3WHhs4JCSu-M2mkrY8g import render, { mdBrief, parse, toHtml } from '@webc.site/ui/markdown.js'
+x_LiJuvUjVXL-RSOZSNxIg // 異步渲染：偵測到數學公式時才會動態載入 ui/math 與 WOFF2 字型
+YnLDdqKz3-BjHk12NhfySw const { html, title, desc, toc_li, meta, has_math } = await render(md_text)
+-BAr-b6Ib8ivptbDWG-B0g // 同步解析與渲染
+GeqsFIJnuhTTsDBHo2gvlg const ast = parse(md_text)
+4V2W6dg-gEtX8UOH6lhqoA const sync_res = toHtml(md_text)
+5m6o_WoelmD1-hf6XV82cg const [h1_title, body] = mdBrief(md_text)
+j9puHgaNvpb1sY_XsgqlVw ```
+_GojbSemJblchqyzfyB9cg # 特色
+K_t23h4YCT70NzunvWW4Ow 零正則純字符狀態機，相容瀏覽器、Node 與 Bun
+FRkF8FlXzDMbrDsUhyZEzQ 支援 Frontmatter、GFM 表格、任務選取方塊、GitHub Alert 引用區塊、標題锚點 TOC
+UOf_hMZpz8K_KQetlQz3zQ 內建同構狀態機 XSS 過濾（攔截 `javascript:`、`vbscript:`、非圖片 `data:` 以及危險標籤/事件）
+cz7WK89Cid1HZA0SDBAQ3Q 自動區分價格 `$100` 與行內公式 `$E=mc^2$` / `$$...$$`，並根據需要動態匯入 `../math/_.js`

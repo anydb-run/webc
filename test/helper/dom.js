@@ -1,0 +1,121 @@
+// Shared lightweight DOM shim for headless component, runtime, and distribution tests
+export const makeDomShim = () => {
+  const makeClassList = (el) => {
+      const words = () => (el.className || '').split(/\s+/).filter(Boolean)
+      return {
+        add: (...cls_li) => {
+          const set = new Set(words())
+          for (const c of cls_li) set.add(c)
+          el.className = [...set].join(' ')
+        },
+        remove: (...cls_li) => {
+          const set = new Set(words())
+          for (const c of cls_li) set.delete(c)
+          el.className = [...set].join(' ')
+        },
+        toggle: (cls, force) => {
+          const set = new Set(words()),
+            on = force === undefined ? !set.has(cls) : Boolean(force)
+          if (on) set.add(cls)
+          else set.delete(cls)
+          el.className = [...set].join(' ')
+          return on
+        },
+        contains: (cls) => words().includes(cls)
+      }
+    },
+    makeEvents = () => {
+      const listeners = new Map()
+      return {
+        addEventListener: (evt, fn, opt) => {
+          if (!listeners.has(evt)) listeners.set(evt, new Set())
+          listeners.get(evt).add(fn)
+          opt?.signal?.addEventListener?.(
+            'abort',
+            () => listeners.get(evt)?.delete(fn),
+            { once: true }
+          )
+        },
+        removeEventListener: (evt, fn) => listeners.get(evt)?.delete(fn),
+        emit: (evt, payload = {}) => {
+          listeners.get(evt)?.forEach((fn) => fn(payload))
+        }
+      }
+    },
+    makeNode = (tag) => {
+      const el = {
+        tagName: tag.toUpperCase(),
+        className: '',
+        textContent: '',
+        style: {},
+        attrs: new Map(),
+        children: [],
+        parentNode: null,
+        ownerDocument: null,
+        rel: '',
+        href: '',
+        clientHeight: 0,
+        scrollHeight: 0,
+        scrollTop: 0,
+        clientWidth: 0,
+        scrollWidth: 0,
+        scrollLeft: 0,
+        blurred: false,
+        rect: { top: 0, left: 0, width: 0, height: 0 },
+        append: (...child_li) => {
+          for (const child of child_li) el.appendChild(child)
+        },
+        appendChild: (child) => {
+          if (child.parentNode) child.parentNode.removeChild(child)
+          child.parentNode = el
+          child.ownerDocument = doc
+          el.children.push(child)
+          return child
+        },
+        insertBefore: (child, ref) => {
+          if (child.parentNode) child.parentNode.removeChild(child)
+          const idx = ref ? el.children.indexOf(ref) : -1
+          child.parentNode = el
+          child.ownerDocument = doc
+          if (idx === -1) el.children.push(child)
+          else el.children.splice(idx, 0, child)
+        },
+        removeChild: (child) => {
+          const idx = el.children.indexOf(child)
+          if (idx !== -1) {
+            el.children.splice(idx, 1)
+            child.parentNode = null
+          }
+        },
+        remove: () => el.parentNode?.removeChild(el),
+        replaceChildren: (...child_li) => {
+          for (const child of [...el.children]) el.removeChild(child)
+          el.append(...child_li)
+        },
+        setAttribute: (k, v) => el.attrs.set(k, v),
+        removeAttribute: (k) => el.attrs.delete(k),
+        getAttribute: (k) => el.attrs.get(k),
+        ...makeEvents(),
+        getBoundingClientRect: () => el.rect,
+        setPointerCapture: () => {},
+        blur: () => {
+          el.blurred = true
+        }
+      }
+      el.classList = makeClassList(el)
+      return el
+    },
+    doc = {
+      head: null,
+      body: null,
+      ...makeEvents(),
+      createElement: (tag) => makeNode(tag),
+      makeNode
+    }
+
+  doc.head = makeNode('head')
+  doc.body = makeNode('body')
+  doc.head.ownerDocument = doc
+  doc.body.ownerDocument = doc
+  return doc
+}

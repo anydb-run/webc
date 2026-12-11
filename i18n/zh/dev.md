@@ -1,0 +1,59 @@
+# 组件开发流程
+
+四层复用组件架构与开发闭环。
+
+## 1. 分层与公共代码复用
+
+- 平台原语层 [pkg/](../../pkg/)：存放 DOM 原语、响应式、编译器与构建工具，不写视觉主题或业务逻辑
+- 纯 JS 工具层（`ui/<name>/`，小驼峰命名，如 [key](../../ui/key/)、[lazyMount](../../ui/lazyMount/)、[link](../../ui/link/)、[outTap](../../ui/outTap/)、[pjax](../../ui/pjax/)、[rx](../../ui/rx/)、[scrollHide](../../ui/scrollHide/)、[scrollSpy](../../ui/scrollSpy/)、[store](../../ui/store/)）：存放跨组件复用的纯 JS 行为与工具逻辑；不含 `_.styl` 与 `demo/`，可作为一等模块参与 `webc add`、CDN 单文件导入以及展示站「纯 JS 工具」分类展示
+- 基础样式组件层（`style` 类，大驼峰命名）：如 [Lg](../../ui/Lg/)（设计令牌与玻璃材质）、[Bg](../../ui/Bg/)（无缝画布背景）、[Btn](../../ui/Btn/)（统一按钮体系）、[Badge](../../ui/Badge/)、[DocGrid](../../ui/DocGrid/)、[Load](../../ui/Load/)；`_.js` 无任何 JS 导出，仅做自身 `_.styl` 与基础样式组件的副作用导入
+- 交互与内容组件层（`ui` 类，大驼峰命名）：复用基础样式组件与纯 JS 工具模块，导出纯函数挂载接口并返回卸载句柄或控制集合（多句柄元组时 `unmount` 放最后，4 项及以上返回具名对象）
+- 展示站拼装层 [site/](../../site/)：保留页面配置 [site.nt](../../site/site.nt)、Pug 骨架与入口脚本，通用交互、原语与排版全部下沉到 `ui/` 或 `pkg/`
+- 共享演示排版 [ui/_demo/](../../ui/_demo/)：`_` 前缀目录仅用于组件 `demo/` 复用公共布局样式（如 `.DemoRow`、`.DemoCol`、`.DemoMsg`），编译与分发流程自动忽略下划线前缀目录
+
+## 2. 脚手架与目录规划
+
+- 新建前先查看 [ui/](../../ui/) 已有组件与 [组件索引](./README.md#内置组件)，能复用的基础能力优先复用或扩展。
+- 执行命令生成目录骨架，组件名使用大驼峰（PascalCase）：
+
+```sh
+bun new Alert
+```
+
+- 目录结构约定：
+  - `ui/<Comp>/_.js`：组件主入口
+  - `ui/<Comp>/_.styl`：组件样式
+  - `ui/<Comp>/demo/`：独立预览入口与 `demo/i18n/zh/_.nt` 演示词条（`dl`/`pub` 与 `add` 自动忽略）
+  - `ui/<Comp>/i18n/zh/_.nt`：组件中文词条（仅放组件本体用到的文案）
+  - `ui/<Comp>/i18n/zh/README.md`：组件中文说明文档
+  - `ui/<Comp>/svg/`：组件自用 SVG 图标（按需创建）
+
+## 3. 编写组件逻辑（`ui/<Comp>/_.js`）
+
+- 开发前阅读 [JS 代码规范](../../skill/js.md)（纯函数无 `class`、箭头函数、合并 `const` 声明、列表变量以 `_li` 结尾、英文注释）。
+- 节点、查询与清理统一从 [dom](../../ui/dom/)（`../dom/_.js`）导入原语：
+  - 容器与标签：`$div`、`$b`、`$btn`、`$span`、`$a`、`$img`、`$scroll`、`$new`
+  - 操作与查询：`$txt`、`$cls`、`$toggle`、`$attr`、`$get`、`$has`、`$find`、`$style`、`$add`、`$ins`、`$rm`、`$clear`
+  - 事件与卸载：`$on`、`$esc`、`$root`、`$un`（聚合多个卸载函数并保证幂等清理）
+- 禁止直接调用 `document.createElement`；清理或替换动态列表子节点时使用 `$rm` 或 `$clear`，不要依赖 `.textContent = ''`，保证浏览器与无头测试环境行为一致。
+- 数据接口与后端解耦，数据获取及状态回调通过参数传入；接受外部列表或标签的组件，需支持 `(lang) => ...` 加载器或提供 `setList`/`setLabels`/`setTitle` 等原地更新句柄，确保切换语言时无刷新同步变更并保留用户交互状态（详见 [多语言与文档规范](./i18n.md)）。
+- 跨组件依赖直接用相对路径导入（例如 `import '../Btn/_.js'` 或 `import scrollHide from '../scrollHide/_.js'`），[dl.js](../../pkg/cli/src/cmd/dl.js) 与 `webc add` 会自动解析传递依赖。
+
+## 4. 编写样式与图标（`ui/<Comp>/_.styl`）
+
+- 遵循 [样式与无缝设计规范](./styl.md)，优先复用 `Lg` 变量令牌与 `Btn`/`Badge` 类名，禁止跨组件 `@import`。
+
+## 5. 编写独立演示与文档
+
+- 演示规范见 [演示与调试指南](./demo.md)，词条与 README 规范见 [多语言与文档规范](./i18n.md)。
+
+## 6. 测试与视觉验收
+
+1. 在 [ui.components.test.js](../../test/ui.components.test.js) 补充新组件单元测试；涉及 `ui/` 目录增删或跨组件依赖变更时同步更新 [site.test.js](../../test/site.test.js)、[dist.test.js](../../test/dist.test.js) 与 [cli.test.js](../../test/cli.test.js)。
+2. 运行 `bun test` 验证组件行为、两步构建（`dl` -> `pub`）、`add` 依赖安装与展示站构建。
+3. 执行 `bun dev <Comp>` 与 `bun dev`，在浏览器打开 `http://127.0.0.1:3000` 检查桌面端（`1280x800`）与移动端（`390x844`）。
+
+## 7. 复查与多语言翻译
+
+- 对照 [JS 代码规范](../../skill/js.md) 与 [样式与无缝设计规范](./styl.md) 复查重复代码与类名冲突。
+- 确认中文文档与词条定稿后，运行 `bun run tran` 同步生成其余语言版本。

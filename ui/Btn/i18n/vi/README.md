@@ -1,0 +1,16 @@
+# Hệ thống nút thủy tinh lỏng thống nhất
+
+Dựa trên token thiết kế `Lg` để cung cấp các nút thông thường, nút thao tác chính, nút cảnh báo, nút công cụ dạng tròn và nút biểu tượng nội dòng với quy cách thống nhất.
+
+## Ví dụ sử dụng
+
+```js
+const primary = $btn('Btn Main'),
+  circle = $btn('BtnC')
+```
+
+## Giải thích các lớp kiểu
+
+- `.Btn`: Nút viên nang thủy tinh thông thường, hỗ trợ các bộ sửa đổi `.Main` (màu xanh chính), `.Err` (màu đỏ cảnh báo) và `.Pill` (viên thủy tinh lỏng bo tròn)
+- `.BtnC`: Nút công cụ nổi dạng tròn `44x44px`, hỗ trợ `.Sm` (nút tròn nhỏ gọn `28x28px`), tích hợp sẵn vị trí giữ chỗ biểu tượng `.Ico`
+- `.BtnIco`: Nút biểu tượng nội dòng `32x32px` (tự động chống chen lấn)

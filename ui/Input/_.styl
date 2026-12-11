@@ -1,0 +1,162 @@
+.Input
+  --in-y -11px
+  --in-s 0.74
+  --in-w calc(135% - 38px)
+  display flex
+  align-items stretch
+  position relative
+  width 100%
+  max-width 100%
+  min-width 0
+  height 52px
+  box-sizing border-box
+  border-radius 14px
+  background var(--bg-glass)
+  backdrop-filter blur(10px) saturate(150%)
+  border 1px solid var(--c-line, #00000014)
+  box-shadow inset 0 1px 0 #ffffffd9, 0 1px 2px #00000008
+  cursor text
+  transition border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease
+
+  &:hover
+    background linear-gradient(180deg, #fffffff8 0%, #f7f8fac8 100%)
+    border-color #0000002e
+
+  &:focus-within
+    background linear-gradient(180deg, #ffffff 0%, #fafbfc 100%)
+    border-color var(--c-main, #0071e3)
+    box-shadow 0 0 0 3px #0071e31f, 0 2px 8px #0071e312, inset 0 1px 0 #fff
+
+  & > input
+    flex 1
+    width 100%
+    min-width 0
+    height 100%
+    margin 0
+    padding 21px 14px 7px
+    box-sizing border-box
+    border none
+    outline none
+    background transparent
+    color var(--c-ink, #111)
+    caret-color var(--c-main, #0071e3)
+    font-size 15px
+    font-weight 400
+    line-height 22px
+
+    &::placeholder
+      color transparent
+      transition color 0.16s ease
+
+    &:focus::placeholder
+      color #9ca3af
+
+    &:autofill
+      transition background-color 999999s ease-in-out 0s
+
+  & > input + span
+    position absolute
+    inset-inline-start 14px
+    top 50%
+    max-width calc(100% - 28px)
+    overflow hidden
+    text-overflow ellipsis
+    white-space nowrap
+    color var(--c-sub, #666)
+    font-size 15px
+    font-weight 400
+    line-height 20px
+    pointer-events none
+    user-select none
+    transform translateY(-50%) scale(1)
+    transform-origin left center
+    transition transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.18s ease
+
+    &:dir(rtl)
+      transform-origin right center
+
+  & > input:focus + span,
+  & > input:not(:placeholder-shown) + span,
+  & > input:autofill + span
+    color var(--c-sub, #666)
+    font-weight 500
+    letter-spacing 0.5px
+    max-width var(--in-w)
+    transform translateY(calc(-50% + var(--in-y))) scale(var(--in-s))
+
+  & > input:focus + span
+    color var(--c-main, #0071e3)
+
+  &.Sm
+    --in-y -9px
+    --in-s 0.78
+    --in-w calc(128% - 30px)
+    height 42px
+    border-radius 10px
+
+    & > input
+      font-size 13px
+      line-height 18px
+      padding 17px 12px 5px
+
+    & > input + span
+      inset-inline-start 12px
+      font-size 13px
+      line-height 18px
+      max-width calc(100% - 24px)
+
+  &.Mono
+    & > input
+      font-size 13px
+
+    &.Sm > input
+      font-size 12px
+
+  &.Err
+    --c-main var(--c-err, #dc2626)
+    --c-sub var(--c-err, #dc2626)
+    border-color var(--c-err, #dc2626)
+
+    &:hover
+      border-color var(--c-err, #dc2626)
+
+    &:focus-within
+      border-color var(--c-err, #dc2626)
+      box-shadow 0 0 0 3px #dc26261f, 0 2px 8px #dc262610, inset 0 1px 0 #fff
+
+  &:has(input:disabled)
+    background #f3f4f6a8
+    border-color var(--c-line, #00000014)
+    cursor not-allowed
+    opacity 0.62
+
+  & > input:disabled
+    color var(--c-sub, #666)
+    cursor not-allowed
+
+  @media (max-width 640px)
+    --in-s 0.69
+    --in-w calc(144% - 40px)
+
+    & > input
+      font-size 16px
+
+    & > input + span
+      font-size 16px
+
+    &.Sm
+      --in-y -10px
+      --in-s 0.72
+      --in-w calc(138% - 34px)
+      height 46px
+
+      & > input
+        font-size 16px
+        line-height 20px
+        padding 19px 12px 5px
+
+      & > input + span
+        font-size 15px
+
+    &.Mono > input, &.Mono.Sm > input
+      font-size 16px

@@ -1,0 +1,27 @@
+# Painéal malartaithe ordaithe ilfhoinse
+
+Painéal taispeána ordaithe comhcheangailte a chomhcheanglaíonn `Tab`, `Select`, `Code` agus `store`, ag tacú le roghanna anuasacha a chur isteach i dteidil na ngluaisíní, nascadh fíor-ama le heisean ordaithe agus coinneáil bhuan socrúcháin áitiúla.
+
+## Samplaí úsáide
+
+```js
+import CmdTab from './ui/CmdTab/_.js'
+
+const [setLabels, refresh, unmount] = CmdTab(
+  host,
+  [
+    ['online', 'Ar líne', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+    ['local', 'Áitiúil', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+  ],
+  'online',
+  'tab_key'
+)
+```
+
+## Paraiméadair agus luachanna ar ais
+
+- `dom`: an nód óstach le nascadh leis
+- `tab_li`: liosta d'fhéithigí cluaisíní `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+- `active_val`: eochair luacha don chluaisín gníomhach réamhshocraithe
+- `store_key`: ainm eochair roghnach chun rogha na cluaisín a choinneáil go buan
+- Ar ais `[setLabels, refresh, unmount]`: feidhmeanna chun teidil na ngluaisíní a nuashonrú go dinimiciúil, eisiúint na n-orduithe a athnuachan go héigeantach agus glanadh agus dí-nascadh a dhéanamh

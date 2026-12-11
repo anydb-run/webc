@@ -1,0 +1,20 @@
+# O‘tiladigan yanchma nuqtalarni ajratib ko‘rsatishni kuzatish
+
+Yengil, sof JS asosidagi o‘tilish kuzatuvchisi — viewport yoki o‘tiladigan konteyner ichida hozir o‘qilayotgan sarlavha indeksini real vaqt rejimida hisoblab, yon panel mazmunining avtomatik ajratib ko‘rsatilishini boshqaradi; shuningdek, sarlavhalarni avtomatik skanerlash `spyScan` vositasini ham taqdim etadi.
+
+## Ishlatish misoli
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## Parametrlar va eksportlar
+
+- Standart eksport `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `scroll_view` ning o‘tilish voqealarini kuzatadi; mos element indeksi o‘zgarganda `onActive(idx, el)` funksiyasini chaqiradi va tozalash funksiyasi `unmount()` ni qaytaradi
+- Nomlangan eksport `spyScan(container, sel = 'h2[id], h3[id]')`: konteyner ichidagi `id` atributiga ega sarlavha elementlarini skanerlaydi va `[[id, text, level, el], ...]` formatidagi ro‘yxatni qaytaradi

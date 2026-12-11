@@ -1,0 +1,59 @@
+# Fluxo de desenvolvimento de componentes
+
+Arquitetura de componentes reutilizáveis em quatro camadas e ciclo de desenvolvimento fechado.
+
+## 1. Camadas e reuso de código compartilhado
+
+- Camada de primitivas da plataforma [pkg/](../../pkg/): armazena primitivas DOM, reatividade, compilador e ferramentas de build; sem temas visuais nem lógica de negócio
+- Camada de ferramentas em JS puro (`ui/<name>/`, nomenclatura camelCase, como [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [outTap](../../ui/outTap/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/)): armazena comportamentos e lógica de ferramentas em JS puro para reuso entre componentes; não inclui `_.styl` nem `demo/`, podendo atuar como módulo de primeira classe em `webc add`, importação de arquivo único via CDN e na categoria "Ferramentas em JS puro" do site de demonstração
+- Camada de componentes de estilo básicos (classe `style`, em PascalCase): como [Lg](../../ui/Lg/) (tokens de design e material de vidro), [Bg](../../ui/Bg/) (fundo de tela contínuo), [Btn](../../ui/Btn/) (sistema unificado de botões), [Badge](../../ui/Badge/), [DocGrid](../../ui/DocGrid/), [Load](../../ui/Load/); o `_.js` não possui nenhuma exportação em JS, servindo apenas para importar, como efeito colateral, seu próprio `_.styl` e os componentes de estilo básicos
+- Camada de componentes de interação e conteúdo (classe `ui`, nomenclatura PascalCase): reutiliza componentes de estilos base e módulos de ferramentas em JS puro; exporta interface de montagem com funções puras e retorna um manipulável de desmontagem ou um conjunto de controles (em tuplas com múltiplos manipuláveis, `unmount` fica por último; com 4 ou mais itens, retorna um objeto nomeado)
+- Camada de montagem do site de demonstração [site/](../../site/): mantém a configuração de página [site.nt](../../site/site.nt), o esqueleto Pug e o script de entrada; interações genéricas, primitivas e tipografia são totalmente transferidas para `ui/` ou `pkg/`
+- Layout de demonstração compartilhado [ui/_demo/](../../ui/_demo/): diretórios com prefixo `_` servem apenas para reuso de estilos de layout público nos `demo/` dos componentes (ex.: `.DemoRow`, `.DemoCol`, `.DemoMsg`); o fluxo de compilação e distribuição ignora automaticamente diretórios com prefixo de sublinhado
+
+## 2. Scaffolding e planejamento de diretórios
+
+- Antes de criar um novo, verifique os componentes existentes em [ui/](../../ui/) e o [índice de componentes](./README.md#内置组件); priorize o reuso ou a extensão de capacidades base reutilizáveis.
+- Execute o comando para gerar a estrutura de diretórios; o nome do componente usa PascalCase:
+
+```sh
+bun new Alert
+```
+
+- Convenções de estrutura de diretórios:
+  - `ui/<Comp>/_.js`: entrada principal do componente
+  - `ui/<Comp>/_.styl`: estilos do componente
+  - `ui/<Comp>/demo/`: entrada de preview independente e termos de demonstração em `demo/i18n/zh/_.nt` (`dl`/`pub` e `add` ignoram automaticamente)
+  - `ui/<Comp>/i18n/zh/_.nt`: termos em chinês do componente (apenas textos usados pelo próprio componente)
+  - `ui/<Comp>/i18n/zh/README.md`: documentação descritiva do componente em chinês
+  - `ui/<Comp>/svg/`: ícones SVG de uso próprio do componente (criados sob demanda)
+
+## 3. Escrita da lógica do componente (`ui/<Comp>/_.js`)
+
+- Antes do desenvolvimento, leia as [Convenções de código JS](../../skill/js.md) (funções puras sem `class`, arrow functions, declarações `const` unificadas, variáveis de lista com sufixo `_li`, comentários em inglês).
+- Nós, consultas e limpeza são todos importados de forma unificada de [dom](../../ui/dom/) (primitivos de `../dom/_.js`):
+  - Contêineres e etiquetas: `$div`, `$b`, `$btn`, `$span`, `$a`, `$img`, `$scroll`, `$new`
+  - Operações e consultas: `$txt`, `$cls`, `$toggle`, `$attr`, `$get`, `$has`, `$find`, `$style`, `$add`, `$ins`, `$rm`, `$clear`
+  - Eventos e desmontagem: `$on`, `$esc`, `$root`, `$un` (agrega múltiplas funções de desmontagem e garante limpeza idempotente)
+- É proibido chamar `document.createElement` diretamente; ao limpar ou substituir nós filhos de listas dinâmicas, use `$rm` ou `$clear`, não dependa de `.textContent = ''`, garantindo comportamento consistente entre navegador e ambiente de teste headless.
+- A interface de dados é desacoplada do backend; a obtenção de dados e os callbacks de estado são passados por parâmetro; componentes que aceitam listas ou etiquetas externas devem suportar um carregador `(lang) => ...` ou fornecer manipuláveis de atualização in-place como `setList`/`setLabels`/`setTitle`, garantindo sincronização sem recarregamento ao alternar idioma e preservando o estado de interação do usuário (ver [Convenções de internacionalização e documentação](./i18n.md) para detalhes).
+- Dependências entre componentes são importadas diretamente por caminho relativo (por exemplo, `import '../Btn/_.js'` ou `import scrollHide from '../scrollHide/_.js'`); [dl.js](../../pkg/cli/src/cmd/dl.js) e `webc add` resolvem automaticamente dependências transitivas.
+
+## 4. Escrita de estilos e ícones (`ui/<Comp>/_.styl`)
+
+- Siga as [Convenções de estilo e design contínuo](./styl.md); priorize o reuso de tokens de variáveis do `Lg` e dos nomes de classe `Btn`/`Badge`; `@import` entre componentes é proibido.
+
+## 5. Escrita de demonstração independente e documentação
+
+- Convenções de demonstração em [Guia de demonstração e depuração](./demo.md); convenções de termos e README em [Convenções de internacionalização e documentação](./i18n.md).
+
+## 6. Testes e aceitação visual
+
+1. Acrescente testes unitários do novo componente em [ui.components.test.js](../../test/ui.components.test.js); ao adicionar ou remover itens no diretório `ui/` ou ao alterar dependências entre componentes, atualize simultaneamente [site.test.js](../../test/site.test.js), [dist.test.js](../../test/dist.test.js) e [cli.test.js](../../test/cli.test.js).
+2. Execute `bun test` para verificar o comportamento dos componentes, o build em duas etapas (`dl` -> `pub`), a instalação de dependências via `add` e a construção do site de demonstração.
+3. Execute `bun dev <Comp>` e `bun dev`, abra `http://127.0.0.1:3000` no navegador e verifique a versão desktop (`1280x800`) e a versão mobile (`390x844`).
+
+## 7. Revisão e tradução multilíngue
+
+- Revise código duplicado e conflitos de nomes de classes com base nas [Convenções de código JS](../../skill/js.md) e nas [Diretrizes de estilo e design sem costura](./styl.md).
+- Após confirmar a versão final dos documentos e do glossário em chinês, execute `bun run tran` para gerar e sincronizar as demais versões de idioma.

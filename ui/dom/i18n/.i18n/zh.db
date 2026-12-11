@@ -1,0 +1,1494 @@
+$-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # 极简原生 Web DOM 原语库
+hh2hCoDq5gv7LmP2F1VEGw 零第三方依赖的浏览器原生 DOM 操作、事件绑定与幂等清理工具集，替代手写样板代码并兼容无头 DOM 测试。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, '确定')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+Ch0Lj-UjJ3FreOGJVJzu3w 节点创建：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（自动设置 `type="button"`）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg 节点读写：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A 树形操作：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw 事件与清理：`$on(el, evt, fn, opt)`（支持 `tap -> click` 映射与被动滚动监听）、`$hub(target, evt, fn)`（基于 `WeakMap + Set` 按目标事件共享单一原生监听并在归零时自动解绑）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/af/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistiese inheemse Web-DOM-primitiefbiblioteek
+hh2hCoDq5gv7LmP2F1VEGw ’n Gereedskapstel vir inheemse DOM-bewerking, gebeurteniskoppeling en idempotente opruiming in die blaaier, sonder derdeparty-afhanklikhede; vervang handgeskrewe sjabloonkode en is versoenbaar met koplose DOM-toetsing.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bevestig')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëksporteerde API
+Ch0Lj-UjJ3FreOGJVJzu3w Node-skepping: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (stel outomaties `type="button"` in), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Node-lees en -skryf: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Boomstruktuurbewerking: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Gebeurtenisse en opruiming: `$on(el, evt, fn, opt)` (ondersteun `tap -> click`-toewysing en passiewe rolluisteraars), `$hub(target, evt, fn)` (gebaseer op `WeakMap + Set`; deel ’n enkele inheemse luisteraar per teikengebeurtenis en ontkoppel outomaties wanneer die telling nul bereik), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/am/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ሚኒማል ኔቲቭ የዌብ DOM ፕሪሚቲቭ ላይብራሪ
+hh2hCoDq5gv7LmP2F1VEGw ከሶስተኛ ወገን ጥገኝነት ነፃ የሆነ፣ የአሳሽ ኔቲቭ DOM ስራዎችን፣ የኢቨንት ማሰሪያን እና ኢዲምፖተንት ጽዳትን የሚያካትት የመሳሪያዎች ስብስብ ሲሆን፣ በእጅ የተጻፈን ቦይለርፕሌት ኮድ ይተካል እንዲሁም ከሄድለስ DOM ሙከራ ጋር ተኳሃኝ ነው።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'እሺ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የማውጫ ኢንተርፌስ
+Ch0Lj-UjJ3FreOGJVJzu3w ኖድ መፍጠር፦ `$new(tag, cls)`፣ `$div(cls)`፣ `$b(cls)`፣ `$btn(cls)`（`type="button"` በራስሰር ያዘጋጃል）፣ `$span(cls)`፣ `$a(cls)`፣ `$img(cls)`፣ `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ኖድ ማንበብና መጻፍ፦ `$txt(el, text)`፣ `$cls(el, cls)`፣ `$toggle(el, cls, on)`፣ `$attr(el, key, val)`፣ `$get(el, key)`፣ `$has(el, cls)`፣ `$find(root, cls)`፣ `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A የዛፍ ሥራዎች፦ `$add(parent, ...children)`፣ `$ins(parent, child, ref)`፣ `$rm(parent, child)`፣ `$clear(el)`፣ `$root()`
+pE8nq3iuDd_YTif2I-1cOw ኢቨንቶችና ማጽዳት፦ `$on(el, evt, fn, opt)`（የ `tap -> click` ማመሳከሪያንና ተገብሮ የስክሮል ማዳመጫን ይደግፋል）፣ `$hub(target, evt, fn)`（በ `WeakMap + Set` ላይ የተመሠረተ፤ እንደ ዒላማ ኢቨንት አንድ የተፈጥሮ ማዳመጫ ያጋራል፤ ወደ ዜሮ ሲደርስ በራስሰር ይለያል）፣ `$esc(fn)`፣ `un = $un(un_li, onDone)`
+@README.md/ar/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # مكتبة بدائية أصلية بسيطة لنماذج DOM الخاصة بالويب
+hh2hCoDq5gv7LmP2F1VEGw مجموعة أدوات أصلية للمتصفح لمعالجة DOM وربط الأحداث والتنظيف المتساوي النتيجة دون أي اعتماديات خارجية، تغني عن كتابة الشيفرة النموذجية يدويًا وتدعم اختبارات DOM بدون واجهة.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'تأكيد')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # واجهة التصدير
+Ch0Lj-UjJ3FreOGJVJzu3w إنشاء العقد: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（يضبط تلقائيًا `type="button"`）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg قراءة/كتابة العقد: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A عمليات الشجرة: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw الأحداث والتنظيف: `$on(el, evt, fn, opt)`（يدعم تعيين `tap -> click` والاستماع السلبي للتمرير）、`$hub(target, evt, fn)`（يعتمد على `WeakMap + Set` لمشاركة مستمع أصلي واحد لكل هدف/حدث وإلغاء الربط تلقائيًا عند عودة العداد إلى الصفر）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/as/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # অতি সৰল নেটিভ Web DOM প্ৰিমিটিভ লাইব্ৰেৰী
+hh2hCoDq5gv7LmP2F1VEGw কোনো তৃতীয়-পক্ষ নিৰ্ভৰতা নথকা ব্ৰাউজাৰ-নেটিভ DOM অপাৰেচন, ইভেণ্ট বাইণ্ডিং আৰু আইডেম্পটেণ্ট ক্লিনআপ টুলছেট; হাতেৰে লিখা বোৰলাৰ কোডৰ স্থান লয় আৰু হেডলেছ DOM টেষ্টিংৰ সৈতে সামঞ্জস্যপূৰ্ণ।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'নিশ্চিত')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপ’ৰ্ট কৰা ইণ্টাৰফেচসমূহ
+Ch0Lj-UjJ3FreOGJVJzu3w ন’ড সৃষ্টি: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (স্বয়ংক্ৰিয়ভাৱে `type="button"` সেট কৰে), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ন’ড পঢ়া-লিখা: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ট্ৰী-ভিত্তিক অপাৰেচন: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw ইভেণ্ট আৰু ক্লিনআপ: `$on(el, evt, fn, opt)` (`tap -> click` মেপিং আৰু পেছিভ স্ক্ৰ’ল লিছেনিং সমৰ্থন কৰে), `$hub(target, evt, fn)` (`WeakMap + Set`-ভিত্তিক, লক্ষ্য অনুসৰি ইভেণ্টৰ বাবে এটামাত্ৰ নেটিভ লিছেনাৰ শ্বেয়াৰ কৰে আৰু গণনা শূন্য হ’লে স্বয়ংক্ৰিয়ভাৱে আনবাইণ্ড কৰে), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/az/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalist native Web DOM primitives kitabxanası
+hh2hCoDq5gv7LmP2F1VEGw Heç bir üçüncü tərəf asılılığı olmayan, brauzerin native DOM əməliyyatları, hadisə bağlanması və idempotent təmizləmə üçün alətlər dəstidir; əl ilə yazılan şablon kodun əvəzini tutur və headless DOM testləri ilə uyğundur.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Təsdiqlə')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac olunan interfeyslər
+Ch0Lj-UjJ3FreOGJVJzu3w Düğüm yaratma: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (avtomatik olaraq `type="button"` təyin edir), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Düğüm oxuma və yazma: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Ağac əməliyyatları: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Hadisələr və təmizləmə: `$on(el, evt, fn, opt)` (`tap -> click` uyğunlaşdırmasını və passiv sürüşdürmə dinləməsini dəstəkləyir), `$hub(target, evt, fn)` (`WeakMap + Set` əsasında hədəf hadisələri üzrə vahid native dinləyicini paylaşır və sıfırlananda avtomatik olaraq bağlanır), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/be/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Мінімалістычная натыўная бібліятэка прымітываў для Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Набор інструментаў для натыўных аперацый з DOM у браўзеры, звязвання падзей і ідэмпатэнтнага ачышчэння без залежнасцей ад трэціх бакоў; замяняе напісаны ўручную шаблонны код і сумяшчальны з безгаловым тэставаннем DOM.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Пацвердзіць')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспартаваныя інтэрфейсы
+Ch0Lj-UjJ3FreOGJVJzu3w Стварэнне вузлоў: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (аўтаматычна задае `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Чытанне і запіс вузлоў: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Аперацыі над дрэвам: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Падзеі і ачышчэнне: `$on(el, evt, fn, opt)` (падтрымлівае адлюстраванне `tap -> click` і пасіўныя слухачы прагорткі), `$hub(target, evt, fn)` (на аснове `WeakMap + Set` агульны адзіны натыўны слухач для падзей па кожнай мэце з аўтаматычным адвязваннем пры дасягненні нуля), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/bg/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималистична библиотека за нативни Web DOM примитиви
+hh2hCoDq5gv7LmP2F1VEGw Набор от инструменти за нативна DOM операция в браузъра, свързване на събития и идемпотентно почистване, без зависимости от трети страни. Заменя ръкописен шаблонен код и е съвместим с тестване на безглав DOM.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Потвърди')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+Ch0Lj-UjJ3FreOGJVJzu3w Създаване на възли: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматично задава `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Четене и запис на възли: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Операции с дървото: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Събития и почистване: `$on(el, evt, fn, opt)` (поддържа съответствие `tap -> click` и неактивно прослушване на превъртания), `$hub(target, evt, fn)` (на база `WeakMap + Set` споделя единичен нативен слушател за събития по целеви обект и автоматично го отменя при нулиране), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/bn/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # সারল্যমূলক নেটিভ Web DOM প্রিমিটিভ লাইব্রেরি
+hh2hCoDq5gv7LmP2F1VEGw কোনো তৃতীয় পক্ষের নির্ভরতা ছাড়াই ব্রাউজার-নেটিভ DOM অপারেশন, ইভেন্ট বাইন্ডিং ও আইডিওটেপট ক্লিনআপের টুলসেট; হাতে লেখা বোস্টপ্লেট কোডের বিকল্প এবং হেডলেস DOM টেস্টের সাথে সামঞ্জস্যপূর্ণ।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'নিশ্চিত করুন')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপোর্ট ইন্টারফেস
+Ch0Lj-UjJ3FreOGJVJzu3w নোড তৈরি: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (স্বয়ংক্রিয়ভাবে `type="button"` সেট করে), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg নোড পড়া-লেখা: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ট্রি অপারেশন: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw ইভেন্ট ও ক্লিনআপ: `$on(el, evt, fn, opt)` (`tap -> click` ম্যাপিং ও প্যাসিভ স্ক্রল লিসেনিং সমর্থন করে), `$hub(target, evt, fn)` (`WeakMap + Set`-ভিত্তিক, প্রতিটি টার্গেট-ইভেন্টে একটি নেটিভ লিসেনার শেয়ার করে এবং কাউন্ট শূন্য হলে স্বয়ংক্রিয়ভাবে আনবাইন্ড করে), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ca/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Biblioteca mínima de primitives natives del DOM web
+hh2hCoDq5gv7LmP2F1VEGw Conjunt d'eines per a l'operació del DOM natiu del navegador, la vinculació d'esdeveniments i la neteja idempotent, sense dependències de tercers; substitueix el codi repetitiu escrit a mà i és compatible amb proves de DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'D\'acord')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies exportades
+Ch0Lj-UjJ3FreOGJVJzu3w Creació de nodes: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (estableix automàticament `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lectura i escriptura de nodes: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacions d'arbre: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Esdeveniments i neteja: `$on(el, evt, fn, opt)` (admet el mapeig `tap -> click` i l'escolta passiva de desplaçament), `$hub(target, evt, fn)` (comparteix un únic escolta natiu per objectiu i esdeveniment mitjançant `WeakMap + Set` i el desvincula automàticament quan arriba a zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ckb/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # کتێبخانەیەکی زۆر سادە و ڕەسەن بۆ پریمیتڤەکانی Web DOM
+hh2hCoDq5gv7LmP2F1VEGw کۆمەڵێک ئامرازی ڕەسەنی پەڕەگەڕ بۆ کارکردن بە DOM، بەستنی ڕووداو و پاککردنەوەی هێز‌هاوتا، بێ هیچ پشتبەستنێک بە لایەنی سێیەم؛ جێگرتنەوەی کۆدی نموونەیی دەست‌نووس و سازگار لەگەڵ تاقیکردنەوەی DOMی بێ‌سەر.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'دڵنیام')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ڕووکارە هەناردەکراوەکان
+Ch0Lj-UjJ3FreOGJVJzu3w دروستکردنی نۆد: `$new(tag, cls)`، `$div(cls)`، `$b(cls)`، `$btn(cls)` (بە شێوەی خۆکار `type="button"` دادەنێت)، `$span(cls)`، `$a(cls)`، `$img(cls)`، `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg خوێندنەوە و نووسینی نۆد: `$txt(el, text)`، `$cls(el, cls)`، `$toggle(el, cls, on)`، `$attr(el, key, val)`، `$get(el, key)`، `$has(el, cls)`، `$find(root, cls)`، `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A کارکردن لەگەڵ دار: `$add(parent, ...children)`، `$ins(parent, child, ref)`، `$rm(parent, child)`، `$clear(el)`، `$root()`
+pE8nq3iuDd_YTif2I-1cOw ڕووداو و پاککردنەوە: `$on(el, evt, fn, opt)` (پشتگیری لە نەخشاندنی `tap -> click` و گوێگرتنی پاسیڤی ڕۆڵان)، `$hub(target, evt, fn)` (بە پشتبەستن بە `WeakMap + Set`، یەک گوێگرەوەی ڕەسەن بۆ ڕووداوە هاوبەشەکانی ئامانج بەکار دەهێنێت و کاتێک ژمارە دەگەڕێتەوە سفر، خۆکارانە دەبەستێتەوە)، `$esc(fn)`، `un = $un(un_li, onDone)`
+@README.md/cs/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistická knihovna nativních primitiv pro webový DOM
+hh2hCoDq5gv7LmP2F1VEGw Sada nástrojů pro nativní operace s DOM v prohlížeči, vazbu událostí a idempotentní čištění bez závislostí na třetích stranách, která nahrazuje ručně psaný standardní kód a je kompatibilní s testováním DOM v režimu headless.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Potvrdit')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhraní
+Ch0Lj-UjJ3FreOGJVJzu3w Vytváření uzlů: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automaticky nastavuje `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Čtení a zápis uzlů: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operace se stromem: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Události a čištění: `$on(el, evt, fn, opt)` (podporuje mapování `tap -> click` a pasivní sledování scrollování), `$hub(target, evt, fn)` (na základě `WeakMap + Set` sdílí jediný nativní posluchač pro cílovou událost a při dosažení nuly se automaticky odpojí), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/cy/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Llyfrgell fân-fyw DOM gwreiddiol ar gyfer y we
+hh2hCoDq5gv7LmP2F1VEGw Set o offer gwreiddiol y porwr ar gyfer gweithredu DOM, rhwymo digwyddiadau a glanhau idempotent heb unrhyw ddibyniaethau trydydd parti, yn disodli cod sampl ysgrifennedig â llaw ac yn gydnaws â phrofiadau DOM di-anglodd.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Cadarnhau')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwynebau allforio
+Ch0Lj-UjJ3FreOGJVJzu3w Soni creu nod: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (yn gosod `type="button"` yn awtomatig), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Darllen a ysgrifennu nodau: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Gweithrediadau coed: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Digwyddiadau a glanhau: `$on(el, evt, fn, opt)` (yn cefnogi mapio `tap -> click` a gwrando ar sgrolio pasif), `$hub(target, evt, fn)` (yn seiliedig ar `WeakMap + Set` i rannu un gwrthrych gwreiddiol ar gyfer digwyddiadau'r un targed ac yn datgysylltu'n awtomatig pan fydd y cyfrif yn sero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/da/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistisk bibliotek til native Web DOM-primitiver
+hh2hCoDq5gv7LmP2F1VEGw Et værktøjssæt uden tredjepartsafhængigheder til native DOM-manipulation i browseren, hændelsesbinding og idempotent oprydning, som erstatter håndskrevet boilerplate-kode og er kompatibelt med headless DOM-testning.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bekræft')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportgrænseflade
+Ch0Lj-UjJ3FreOGJVJzu3w Nodeoprettelse: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (indstiller automatisk `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Læsning og skrivning af noder: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Træoperationer: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Hændelser og oprydning: `$on(el, evt, fn, opt)` (understøtter `tap -> click`-mapping og passive scroll-lyttere), `$hub(target, evt, fn)` (baseret på `WeakMap + Set`, deler én enkelt native listener pr. målhændelse og afregistrerer automatisk, når tælleren når nul), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/de/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistische native Web-DOM-Primitivbibliothek
+hh2hCoDq5gv7LmP2F1VEGw Ein Toolset für native Browser-DOM-Operationen, Ereignisbindung und idempotente Bereinigung ohne Abhängigkeiten von Drittanbietern – ersetzt handgeschriebenen Boilerplate-Code und ist mit Headless-DOM-Tests kompatibel.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bestätigen')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+Ch0Lj-UjJ3FreOGJVJzu3w Knotenerstellung: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (setzt automatisch `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Knoten lesen/schreiben: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Baumoperationen: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Ereignisse und Bereinigung: `$on(el, evt, fn, opt)` (unterstützt die Zuordnung `tap -> click` sowie passive Scroll-Listener), `$hub(target, evt, fn)` (teilt über `WeakMap + Set` einen einzigen nativen Listener pro Zielereignis und hebt ihn automatisch auf, sobald der Zähler auf null steht), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/el/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Μινιμαλιστική εγγενής βιβλιοθήκη πρωτογενών λειτουργιών Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Συλλογή εργαλείων για εγγενείς λειτουργίες DOM του προγράμματος περιήγησης, σύνδεση συμβάντων και ταυτοδύναμη εκκαθάριση, χωρίς εξαρτήσεις τρίτων· αντικαθιστά τον χειρόγραφο επαναλαμβανόμενο κώδικα και είναι συμβατή με δοκιμές headless DOM.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ΟΚ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Εξαγόμενες διεπαφές
+Ch0Lj-UjJ3FreOGJVJzu3w Δημιουργία κόμβων: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (ορίζει αυτόματα το `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Ανάγνωση και εγγραφή κόμβων: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Δενδρικές λειτουργίες: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Συμβάντα και εκκαθάριση: `$on(el, evt, fn, opt)` (υποστηρίζει αντιστοίχιση `tap -> click` και παθητική παρακολούθηση κύλισης), `$hub(target, evt, fn)` (βάσει `WeakMap + Set`, μοιράζεται έναν μόνο εγγενή ακροατή ανά στόχο και συμβάν και τον αποδεσμεύει αυτόματα όταν μηδενιστεί), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/en/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalist Native Web DOM Primitive Library
+hh2hCoDq5gv7LmP2F1VEGw A zero-dependency toolkit of browser-native DOM manipulation, event binding, and idempotent cleanup that replaces hand-written boilerplate and works with headless DOM testing.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Confirm')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported APIs
+Ch0Lj-UjJ3FreOGJVJzu3w Node creation: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automatically sets `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Node read/write: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Tree operations: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Events and cleanup: `$on(el, evt, fn, opt)` (supports `tap -> click` mapping and passive scroll listening), `$hub(target, evt, fn)` (shares a single native listener per target event via `WeakMap + Set` and automatically unbinds when the count reaches zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/eo/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimumisma biblioteko de denaskaj Web-DOM-primitivoj
+hh2hCoDq5gv7LmP2F1VEGw Ilaro sen dependoj de triaj partioj por denaskaj retumilaj DOM-operacioj, ligado de eventoj kaj idempotenta purigado, kiu anstataŭigas permane skribitan ŝablonkodon kaj kongruas kun senkapa DOM-testado.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Konfirmi')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ekportita interfaco
+Ch0Lj-UjJ3FreOGJVJzu3w Kreado de nodoj:`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`(aŭtomate metanta `type="button"`)、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lego kaj scrivo de nodoj:`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Arbo-operacioj:`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventoj kaj purigo:`$on(el, evt, fn, opt)`(subtenanta la korelon `tap -> click` kaj pasivan ruluman aŭskultadon)、`$hub(target, evt, fn)`(bazita sur `WeakMap + Set`, dividanta unu originan aŭskultadon per celo kaj evento, aŭtomate maligante ĝin ĉe nuligo)、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/es/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Biblioteca minimalista de primitivas nativas para el DOM web
+hh2hCoDq5gv7LmP2F1VEGw Conjunto de herramientas nativas del navegador, sin dependencias de terceros, para manipular el DOM, vincular eventos y realizar limpiezas idempotentes; sustituye el código repetitivo escrito a mano y es compatible con pruebas de DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Aceptar')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+Ch0Lj-UjJ3FreOGJVJzu3w Creación de nodos: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (establece automáticamente `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lectura y escritura de nodos: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operaciones en el árbol: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventos y limpieza: `$on(el, evt, fn, opt)` (admite el mapeo `tap -> click` y la escucha pasiva de desplazamiento), `$hub(target, evt, fn)` (comparte un único listener nativo por destino y evento mediante `WeakMap + Set`, y se desvincula automáticamente al llegar a cero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/et/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistiline natiivne veebi DOM primaaride raamatukogu
+hh2hCoDq5gv7LmP2F1VEGw Natiivse brauseri DOM-operatsioonide, sündmuste sidumise ja idempotentse puhastamise tööriistade komplekt ilma kolmande isiku sõltuvusteta, mis asendab käsitsi kirjutatud šablonkoodi ja on ühilduv peata DOM testidega.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Kinnita')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ekspordi liides
+Ch0Lj-UjJ3FreOGJVJzu3w Sõlmede loomine: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (määrab automaatselt `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Sõlmede lugemine ja kirjutamine: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Puuoperatsioonid: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Sündmused ja puhastamine: `$on(el, evt, fn, opt)` (toetab `tap -> click` vastendust ja passiivset kerimiskuulamist), `$hub(target, evt, fn)` (põhineb `WeakMap + Set`-il, jagab iga sihtsündmuse kohta ühte natiivset kuulajat ja eemaldab selle automaatselt, kui loendur jõuab nulli), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/eu/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Web DOMaren jatorrizko primitibo-liburutegi minimalista
+hh2hCoDq5gv7LmP2F1VEGw Hirugarrenen mendekotasunik gabeko arakatzailearen jatorrizko DOM eragiketak, gertaeren lotura eta garbiketa idempotenteei tresna-multzoa; eskuz idatzitako kode ereduak ordezten ditu eta burugabeko DOM testekin bateragarria da.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Berretsi')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportatutako interfazeak
+Ch0Lj-UjJ3FreOGJVJzu3w Nodoen sorrera: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)`（automatikoki `type="button"` ezartzen du）, `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Nodoen irakurketa eta idazketa: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Zuhaitz-eragiketak: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Gertaerak eta garbiketa: `$on(el, evt, fn, opt)`（`tap -> click` mapaketa eta gorbeheraren entzuleak pasiboak sostengatzen ditu）, `$hub(target, evt, fn)`（`WeakMap + Set` oinarritzat hartuta, helburu-gertaeraren arabera entzule jatorrizko bakarra partekatzen du eta zero-ra itzultzean automatikoki deskonektatzen da）, `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/fa/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # کتابخانهٔ مینیمال پریمیتیوهای بومی DOM وب
+hh2hCoDq5gv7LmP2F1VEGw مجموعه‌ابزاری بدون هیچ وابستگی ثالث برای عملیات بومی DOM مرورگر، اتصال رویداد و پاک‌سازی ایدمپوتنت، جایگزین کدهای قالبی دست‌نویس و سازگار با تست DOM بی‌سر.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'تأیید')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های صادرشده
+Ch0Lj-UjJ3FreOGJVJzu3w ایجاد گره: `$new(tag, cls)`، `$div(cls)`، `$b(cls)`، `$btn(cls)` (تنظیم خودکار `type="button"`)، `$span(cls)`، `$a(cls)`، `$img(cls)`، `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg خواندن و نوشتن گره: `$txt(el, text)`، `$cls(el, cls)`، `$toggle(el, cls, on)`، `$attr(el, key, val)`، `$get(el, key)`، `$has(el, cls)`، `$find(root, cls)`، `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A عملیات درختی: `$add(parent, ...children)`، `$ins(parent, child, ref)`، `$rm(parent, child)`، `$clear(el)`، `$root()`
+pE8nq3iuDd_YTif2I-1cOw رویداد و پاک‌سازی: `$on(el, evt, fn, opt)` (پشتیبانی از نگاشت `tap -> click` و شنود غیرفعال اسکرول)، `$hub(target, evt, fn)` (بر پایهٔ `WeakMap + Set`، اشتراک یک شنود بومی واحد بر اساس رویداد هدف و جداسازی خودکار هنگام صفر شدن شمارنده)، `$esc(fn)`، `un = $un(un_li, onDone)`
+@README.md/fi/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistinen natiivi Web-DOM-primitiivikirjasto
+hh2hCoDq5gv7LmP2F1VEGw Työkalukokoelma selaimen natiiveja DOM-operaatioita, tapahtumien sitomista ja idempotenttia siivousta varten ilman kolmansien osapuolten riippuvuuksia. Korvaa käsin kirjoitetun boilerplate-koodin ja toimii headless-DOM-testauksessa.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Vahvista')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Viedyt rajapinnat
+Ch0Lj-UjJ3FreOGJVJzu3w Solmujen luonti: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (asettaa automaattisesti `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Solmujen luku ja kirjoitus: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Puuoperaatiot: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Tapahtumat ja siivous: `$on(el, evt, fn, opt)` (tukee `tap -> click` -kartoitusta ja passiivista vierityskuuntelua), `$hub(target, evt, fn)` (jakaa `WeakMap + Set` -toteutuksella yhden natiivin kuuntelijan kutakin kohde–tapahtuma-yhdistelmää kohti ja irrottaa sen automaattisesti kuuntelijoiden määrän nollautuessa), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/fr/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Bibliothèque minimaliste de primitives DOM natives pour le Web
+hh2hCoDq5gv7LmP2F1VEGw Ensemble d’outils natifs du navigateur pour la manipulation du DOM, la liaison d’événements et le nettoyage idempotent, sans aucune dépendance tierce ; remplace le code passe-partout écrit à la main et reste compatible avec les tests DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Exemples d’utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Confirmer')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportées
+Ch0Lj-UjJ3FreOGJVJzu3w Création de nœuds : `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (définit automatiquement `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lecture/écriture de nœuds : `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Opérations arborescentes : `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Événements et nettoyage : `$on(el, evt, fn, opt)` (prend en charge le mappage `tap -> click` et l’écoute passive du défilement), `$hub(target, evt, fn)` (s’appuie sur `WeakMap + Set` pour partager un seul écouteur natif par cible et par événement, et se délie automatiquement lorsque le compteur revient à zéro), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ga/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Leabharlann phríomhúil DOM gréasáin nádúrtha fíorshimplí
+hh2hCoDq5gv7LmP2F1VEGw Sraith uirlisí nádúrtha bhrabhsálaí don oibriú DOM, don nascadh eachtraí agus don ghlanadh idempotent, gan spleáchais tríú páirtí ar bith; cuireann sí isteach ar chóid shamplach lámhscríofa agus tá sé comhoiriúnach le tástálacha DOM gan cheann.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Cinntigh')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadain aschuir
+Ch0Lj-UjJ3FreOGJVJzu3w Cruthú nóid: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（socraíonn `type="button"` go huathoibríoch）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Léamh agus scríobh nóid: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Oibríochtaí crainn: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw Eachtraí agus glanadh: `$on(el, evt, fn, opt)`（tacaíonn sé le mapáil `tap -> click` agus le heisteach scrollaithe pasif）、`$hub(target, evt, fn)`（bunaithe ar `WeakMap + Set`, comhroinneann sé éisteachtaí nádúrtha aonair de réir eachtraí an sprioc agus déanann sé dí-nascadh go huathoibríoch nuair a shroichtear nialas）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/gd/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Leabharlann bhun-ghnìomhan DOM tùsail airson an Lìn, air leth sìmplidh
+hh2hCoDq5gv7LmP2F1VEGw Seata innealan airson obrachaidhean DOM tùsail ann am brabhsair, ceangal thachartasan agus glanadh idempotent, gun eisimeileachdan treas-phàrtaidh sam bith; tha e a’ gabhail àite còd samplach sgrìobhte le làimh agus co-chòrdail ri deuchainnean DOM gun cheann.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Dearbhaich')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean air an às-phortadh
+Ch0Lj-UjJ3FreOGJVJzu3w Cruthachadh nodha: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (a’ suidheachadh `type="button"` gu fèin-obrachail), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Leughadh is sgrìobhadh nodha: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Obrachaidhean craoibhe: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Tachartasan is glanadh: `$on(el, evt, fn, opt)` (le taic do mhapatadh `tap -> click` agus èisteachd sgrolaidh neo-ghnìomhach), `$hub(target, evt, fn)` (stèidhichte air `WeakMap + Set`, a’ co-roinn aon èisteachd tùsail a rèir targaid is tachartais agus ga dì-cheangal gu fèin-obrachail nuair a thèid an cunntas gu neoni), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/gl/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Biblioteca minimalista de primitivas nativas para o DOM web
+hh2hCoDq5gv7LmP2F1VEGw Conxunto de ferramentas nativas do navegador para manipular o DOM, asociar eventos e realizar limpeza idempotente, sen dependencias de terceiros; substitúe o código repetitivo escrito a man e é compatible coas probas de DOM sen cabeza.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Confirmar')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+Ch0Lj-UjJ3FreOGJVJzu3w Creación de nós: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (establece automaticamente `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Leitura e escritura de nós: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacións na árbore: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventos e limpeza: `$on(el, evt, fn, opt)` (admite o mapeo `tap -> click` e a escoita pasiva de desprazamento), `$hub(target, evt, fn)` (comparte un único listener nativo por evento e obxectivo mediante `WeakMap + Set` e desvincúlao automaticamente cando chega a cero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/gu/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # અત્યંત સરળ નેટિવ વેબ DOM પ્રિમિટિવ લાઇબ્રેરી
+hh2hCoDq5gv7LmP2F1VEGw શૂન્ય તૃતીય-પક્ષ નિર્ભરતા સાથેનું બ્રાઉઝર નેટિવ DOM ઓપરેશન, ઇવેન્ટ બાઇન્ડિંગ અને આઇડેમ્પોટન્ટ સફાઈ માટેનું ટૂલસેટ, જે હાથે લખાતા બોઈલરપ્લેટ કોડનો વિકલ્પ છે અને હેડલેસ DOM ટેસ્ટિંગ સાથે સુસંગત છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'નિશ્ચિત કરો')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # એક્સપોર્ટ કરેલા ઇન્ટરફેસ
+Ch0Lj-UjJ3FreOGJVJzu3w નોડ સર્જન: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（સ્વચાલિત રીતે `type="button"` સેટ કરે છે）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg નોડ વાંચન/લેખન: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ટ્રી-આધારિત ઓપરેશન: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ઇવેન્ટ અને સફાઈ: `$on(el, evt, fn, opt)`（`tap -> click` મેપિંગ અને પેસિવ સ્ક્રોલ લિસનિંગને સપોર્ટ કરે છે）、`$hub(target, evt, fn)`（`WeakMap + Set` પર આધારિત, લક્ષ્ય ઇવેન્ટ પ્રમાણે એક જ નેટિવ લિસનર શેર કરે છે અને ગણતરી શૂન્ય થતાં સ્વચાલિત રીતે અનબાઇન્ડ કરે છે）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/he/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ספריית פרימיטיבים מינימליסטית ונטולת תלותים ל-DOM המקורי של הדפדפן
+hh2hCoDq5gv7LmP2F1VEGw מכלול כלים לפעולות DOM מקוריות בדפדפן, לקישור אירועים ולניקוי אידמפוטנטי, ללא תלות בצד שלישי; מחליף קוד תבנית שנכתב ידנית ותואם לבדיקות DOM ללא ראש.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'אישור')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ממשקי יצוא
+Ch0Lj-UjJ3FreOGJVJzu3w יצירת צמתים: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)` (מגדיר אוטומטית `type="button"`)、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg קריאה וכתיבה של צמתים: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A פעולות על עץ: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw אירועים וניקוי: `$on(el, evt, fn, opt)` (תומך במיפוי `tap -> click` ובהאזנה פסיבית לגלילה)、`$hub(target, evt, fn)` (מבוסס על `WeakMap + Set` כדי לשתף מאזין מקורי יחיד לפי אירוע יעד, ולנתק אוטומטית כאשר הספירה מגיעה לאפס)、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/hi/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # अत्यंत सरल नेटिव वेब DOM प्रिमिटिव लाइब्रेरी
+hh2hCoDq5gv7LmP2F1VEGw बिना किसी थर्ड-पार्टी निर्भरता के ब्राउज़र का नेटिव DOM ऑपरेशन, इवेंट बाइंडिंग और इडेम्पोटेंट क्लीनअप टूलसेट, जो हाथ से लिखे बॉयलरप्लेट कोड की जगह लेता है और हेडलेस DOM परीक्षण के साथ संगत है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'पुष्टि करें')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्टेड इंटरफ़ेस
+Ch0Lj-UjJ3FreOGJVJzu3w नोड बनाना: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (स्वचालित रूप से `type="button"` सेट करता है), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg नोड पढ़ना-लिखना: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ट्री ऑपरेशन: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw इवेंट और क्लीनअप: `$on(el, evt, fn, opt)` (`tap -> click` मैपिंग और पैसिव स्क्रॉल लिसनिंग का समर्थन करता है), `$hub(target, evt, fn)` (`WeakMap + Set` पर आधारित, लक्ष्य-आधारित इवेंट के लिए एक ही नेटिव लिसनर साझा करता है और शून्य होने पर स्वचालित रूप से अनबाइंड हो जाता है), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/hr/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistička izvorna biblioteka DOM primitiva za web
+hh2hCoDq5gv7LmP2F1VEGw Alatni skup za izvorne DOM operacije, vezanje događaja i idempotentno čišćenje u pregledaču, bez zavisnosti od trećih strana. Zamenjuje ručno pisane šablonske kodove i kompatibilan je s testiranjem DOM-a bez glave.
+TavC9qa-0VxLnyqVAHBTug # Primer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Potvrdi')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozne interfejske funkcije
+Ch0Lj-UjJ3FreOGJVJzu3w Kreiranje čvorova: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automatski postavlja `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Čitanje i pisanje čvorova: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacije nad stablom: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Događaji i čišćenje: `$on(el, evt, fn, opt)` (podržava preslikavanje `tap -> click` i pasivno praćenje pomeranja), `$hub(target, evt, fn)` (na osnovu `WeakMap + Set` po cilju i događaju deli jedan izvorni slušalac i automatski ga odvezuje kada broj veza padne na nulu), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/hu/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimális natív Web DOM primitívkönyvtár
+hh2hCoDq5gv7LmP2F1VEGw Zéró harmadik féltől származó függőséget igénylő, böngészőben natív DOM-műveleteket, eseménykötést és idempotens tisztítást biztosító eszközkészlet, amely kiváltja a kézzel írt sablonkódot, és kompatibilis a fej nélküli DOM-tesztekkel.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Megerősítés')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfészek
+Ch0Lj-UjJ3FreOGJVJzu3w Node létrehozása: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automatikusan beállítja a `type="button"` attribútumot), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Node olvasása és írása: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Fa műveletek: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Események és tisztítás: `$on(el, evt, fn, opt)` (támogatja a `tap -> click` leképezést és a passzív görgetésfigyelést), `$hub(target, evt, fn)` (a `WeakMap + Set` alapján egyetlen natív figyelőt oszt meg a cél szerinti eseményekhez, és automatikusan leválasztja, amikor a referencia eléri a nullát), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/hy/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Նվազագույն բնիկ Web DOM պրիմիտիվների գրադարան
+hh2hCoDq5gv7LmP2F1VEGw Երրորդ կողմի կախվածություններից զերծ բրաուզերի բնիկ DOM-ի գործողությունների, իրադարձությունների կապման և պաուտենտային մաքրման գործիքների հավաքածու, որը փոխարինում է ձեռքով գրվող կրկնվող կոդին և համատեղելի է առանց գլխավոր DOM-ի թեստավորման հետ։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Հաստատել')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտահանվող ինտերֆեյսներ
+Ch0Lj-UjJ3FreOGJVJzu3w Հանգույցների ստեղծում՝ `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (ավտոմատ սահմանում է `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Հանգույցների կարդացում և գրում՝ `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Ծառային գործողություններ՝ `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Իրադարձություններ և մաքրում՝ `$on(el, evt, fn, opt)` (աջակցում է `tap -> click` համապատասխանեցմանը և պասիվ սահքի լսարաններին), `$hub(target, evt, fn)` (հիմնված է `WeakMap + Set`-ի վրա՝ ըստ թիրախի և իրադարձության մեկ բնիկ լսարանի կիսմամբ, զրոյացման դեպքում ավտոմատ անկապակցվում է), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/id/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Pustaka primitif DOM Web native yang minimalis
+hh2hCoDq5gv7LmP2F1VEGw Kumpulan alat operasi DOM native peramban, pengikatan peristiwa, dan pembersihan idempoten tanpa dependensi pihak ketiga, menggantikan kode boilerplate buatan tangan dan kompatibel dengan pengujian DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Konfirmasi')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antarmuka yang diekspor
+Ch0Lj-UjJ3FreOGJVJzu3w Pembuatan node: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (otomatis mengatur `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Pembacaan dan penulisan node: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operasi pohon: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Peristiwa dan pembersihan: `$on(el, evt, fn, opt)` (mendukung pemetaan `tap -> click` dan pendengaran guliran pasif), `$hub(target, evt, fn)` (berbasis `WeakMap + Set` untuk berbagi satu pendengar native per peristiwa berdasarkan target dan otomatis melepas ikatan saat kembali ke nol), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/is/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Lítinn innbyggður Web-DOM-frumefnasafn
+hh2hCoDq5gv7LmP2F1VEGw Eftirgeðsla-alausn safn fyrir innbyggðar DOM-aðgerðir, atburðatengingu og endurteknunaróháða hreinsun í vafranum, án þriðja aðila háðs, sem kemur í stað handskrifs sýnishorns og er samhæft við höfuðlausa DOM-prófanir.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Staðfesta')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Útfluttri gögn
+Ch0Lj-UjJ3FreOGJVJzu3w Nótaköpun: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (setur sjálfkrafa `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Nótalestr og rit: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Trjáformaðar aðgerðir: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Atburðir og hreinsun: `$on(el, evt, fn, opt)` (styður `tap -> click`-vörpun og passíva rúllunareftirlit), `$hub(target, evt, fn)` (miðað við `WeakMap + Set` deilir einum innbyggðum hlustara eftir markmiði og atburði og losar sjálfkrafa þegar talan kemur í núll), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/it/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Libreria minimalista di primitive native per il DOM Web
+hh2hCoDq5gv7LmP2F1VEGw Set di strumenti nativi del browser per la manipolazione del DOM, il binding degli eventi e la pulizia idempotente, senza dipendenze di terze parti; sostituisce il codice boilerplate scritto a mano ed è compatibile con i test DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Conferma')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfacce esportate
+Ch0Lj-UjJ3FreOGJVJzu3w Creazione di nodi: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (imposta automaticamente `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lettura e scrittura dei nodi: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operazioni sull'albero: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventi e pulizia: `$on(el, evt, fn, opt)` (supporta la mappatura `tap -> click` e i listener passivi di scroll), `$hub(target, evt, fn)` (basato su `WeakMap + Set`, condivide un unico listener nativo per evento del target e lo rimuove automaticamente quando il conteggio arriva a zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ja/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ミニマルなネイティブWeb DOMプリミティブライブラリ
+hh2hCoDq5gv7LmP2F1VEGw サードパーティ依存ゼロのブラウザネイティブDOM操作、イベントバインディング、冪等なクリーンアップのツールセット。手書きのボイラープレートコードを置き換え、ヘッドレスDOMテストにも対応。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, '確定')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポートインターフェース
+Ch0Lj-UjJ3FreOGJVJzu3w ノード作成：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（`type="button"`を自動設定）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ノードの読み書き：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ツリー操作：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw イベントとクリーンアップ：`$on(el, evt, fn, opt)`（`tap -> click` マッピングとパッシブスクロールリスナーに対応）、`$hub(target, evt, fn)`（`WeakMap + Set` に基づき、ターゲットのイベントごとに単一のネイティブリスナーを共有し、ゼロになると自動的に解除）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/ka/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # მინიმალისტური ნეტივი Web DOM პრიმიტივების ბიბლიოთეკა
+hh2hCoDq5gv7LmP2F1VEGw მესამე მხარის დამოკიდებულების გარეშე ბრაუზერის ნეტივი DOM ოპერაციების, მოვლენების მიბმისა და იდემპოტენტური გასუფთავების ინსტრუმენტების ნაკრები, რომელიც ცვლის ხელით დაწერილ შაბლონურ კოდს და თავსებადია headless DOM ტესტირებასთან.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'დადასტურება')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტირებული ინტერფეისები
+Ch0Lj-UjJ3FreOGJVJzu3w კვანძების შექმნა: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (ავტომატურად აყენებს `type="button"`-ს), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg კვანძების კითხვა/წერა: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ხისებრი ოპერაციები: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw მოვლენები და გასუფთავება: `$on(el, evt, fn, opt)` (მხარს უჭერს `tap -> click` ასახვას და პასიური სქროლის მოსმენას), `$hub(target, evt, fn)` (`WeakMap + Set`-ზე დაფუძნებული, სამიზნე მოვლენის მიხედვით იზიარებს ერთ ნეტივ მსმენელს და ნულამდე დაწევისას ავტომატურად ხსნის მიბმას), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/kk/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималистік нативті Web DOM примитивтері кітапханасы
+hh2hCoDq5gv7LmP2F1VEGw Үшінші тарапқа тәуелділігі нөл браузер нативті DOM операциялары, оқиғаларды байланыстыру және идемпотентті тазарту құралдары жиынтығы; қолмен жазылатын үлгілік кодты алмастырып, DOM-сыз тестілеумен үйлесімді.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Растау')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортталатын интерфейстер
+Ch0Lj-UjJ3FreOGJVJzu3w Түйін жасау: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматты түрде `type="button"` белгіленеді), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Түйіндерді оқу және жазу: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Ағаш операциялары: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Оқиғалар мен тазарту: `$on(el, evt, fn, opt)` (`tap -> click` сәйкестендіруі мен пассивті айналдыруды бақылауды қолдайды), `$hub(target, evt, fn)` (`WeakMap + Set` негізінде нысан бойынша оқиғалар үшін бір нативті тыңдауышты бөліседі және санақ нөлге түскенде автоматты түрде байланыстан шығады), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/km/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # បណ្ណាល័យ DOM Primitives ដើមសាមញ្ញបំផុតសម្រាប់ Web
+hh2hCoDq5gv7LmP2F1VEGw ឈុតឧបករណ៍សម្រាប់ប្រតិបត្តិការ DOM ដើមរបស់កម្មវិធីរុករក ការចងភ្ជាប់ព្រឹត្តិការណ៍ និងការសម្អាតបែប idempotent ដោយគ្មានការពឹងផ្អែកលើភាគីទីបី ជំនួសកូដ boilerplate ដែលសរសេរដោយដៃ និងឆបគ្នានឹងការធ្វើតេស្ត headless DOM។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'បញ្ជាក់')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ចំណុចប្រទាក់ដែលនាំចេញ
+Ch0Lj-UjJ3FreOGJVJzu3w ការបង្កើតណូត៖ `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（កំណត់ `type="button"` ដោយស្វ័យប្រវត្តិ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ការអាន និងសរសេរណូត៖ `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ប្រតិបត្តិការលើរចនាសម្ព័ន្ធដើមឈើ៖ `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ព្រឹត្តិការណ៍ និងការសម្អាត៖ `$on(el, evt, fn, opt)`（គាំទ្រការផ្គូផ្គង `tap -> click` និងការស្តាប់ការរំកិលបែប passive）、`$hub(target, evt, fn)`（ផ្អែកលើ `WeakMap + Set` ដើម្បីចែករំលែក listener ដើមតែមួយតាមព្រឹត្តិការណ៍របស់គោលដៅ និងដោះការចងភ្ជាប់ដោយស្វ័យប្រវត្តិនៅពេលចំនួនរាប់ថយដល់សូន្យ）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/kn/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ಅತ್ಯಂತ ಸರಳ ನೇಟಿವ್ Web DOM ಮೂಲಭೂತ ಕ್ರಿಯೆಗಳ ಲೈಬ್ರರಿ
+hh2hCoDq5gv7LmP2F1VEGw ಯಾವುದೇ ತೃತೀಯ-ಪಕ್ಷ ಅವಲಂಬನೆಗಳಿಲ್ಲದ ಬ್ರೌಸರ್ ನೇಟಿವ್ DOM ಕಾರ್ಯಾಚರಣೆ, ಇವೆಂಟ್ ಬೈಂಡಿಂಗ್ ಮತ್ತು ಪವರ್-ಐಡೆಂಟಿಕ್ ಕ್ಲೀನಪ್ ಉಪಕರಣಗಳ ಸಮೂಹ; ಕೈಯಿಂದ ಬರೆಯುವ ಮಾದರಿ ಕೋಡ್‌ಗೆ ಪರ್ಯಾಯವಾಗಿ, ಹೆಡ್‌ಲೆಸ್ DOM ಪರೀಕ್ಷೆಗಳೊಂದಿಗೆ ಸಾಮರ್ಥ್ಯವೂ ಹೊಂದಿದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ನಿಶ್ಚಯಿಸು')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ರಫ್ತು ಮಾಡುವ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+Ch0Lj-UjJ3FreOGJVJzu3w ನೋಡ್ ಸೃಷ್ಟಿ: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（ಸ್ವಯಂಚಾಲಿತವಾಗಿ `type="button"` ಸೆಟ್ ಮಾಡುತ್ತದೆ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ನೋಡ್ ಓದು-ಬರಹ: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ಟ್ರೀ ರಚನಾ ಕಾರ್ಯಾಚರಣೆಗಳು: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ಇವೆಂಟ್‌ಗಳು ಮತ್ತು ಕ್ಲೀನಪ್: `$on(el, evt, fn, opt)`（`tap -> click` ಮ್ಯಾಪಿಂಗ್ ಮತ್ತು ಪ್ಯಾಸಿವ್ ಸ್ಕ್ರೋಲ್ ಲಿಸನಿಂಗ್‌ಗೆ ಬೆಂಬಲ）、`$hub(target, evt, fn)`（`WeakMap + Set` ಆಧಾರಿತವಾಗಿ, ಗುರಿ-ಇವೆಂಟ್ ಪ್ರಕಾರ ಒಂದೇ ನೇಟಿವ್ ಲಿಸನರ್‌ನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ ಮತ್ತು ಶೂನ್ಯಕ್ಕೆ ಇಳಿದಾಗ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್‌ಬೈಂಡ್ ಮಾಡುತ್ತದೆ）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/ko/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # 미니멀 네이티브 Web DOM 프리미티브 라이브러리
+hh2hCoDq5gv7LmP2F1VEGw 제3자 의존성이 없는 브라우저 네이티브 DOM 조작, 이벤트 바인딩 및 멱등 정리 도구 모음으로, 직접 작성하는 보일러플레이트 코드를 대체하고 헤드리스 DOM 테스트와 호환됩니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, '확인')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내기 인터페이스
+Ch0Lj-UjJ3FreOGJVJzu3w 노드 생성: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)`(`type="button"` 자동 설정), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg 노드 읽기/쓰기: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A 트리 조작: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw 이벤트와 정리: `$on(el, evt, fn, opt)`(`tap -> click` 매핑 및 패시브 스크롤 리스너 지원), `$hub(target, evt, fn)`(`WeakMap + Set` 기반으로 대상 이벤트별 단일 네이티브 리스너를 공유하며 0이 되면 자동으로 바인딩 해제), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ku/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Pirtûkxaneya bingehîn a DOM-a Webê ya xwemalî ya herî sade
+hh2hCoDq5gv7LmP2F1VEGw Komeke amûran a xwemalî ya gerokê ji bo xebitandina DOMê, girêdana bûyeran û paqijkirina îdempotent bêyî tu girêdayiyên aliyê sêyem, ku cihê koda şablonê ya destnivîsk digire û bi ceribandina DOM-a bêserî re lihevhatî ye.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Piştrast bike')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Navrûyên derxistî
+Ch0Lj-UjJ3FreOGJVJzu3w Afirandina girêdanan: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（bi xweber `type="button"` saz dike）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Xwendin û nivîsîna girêdanan: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Kiryarên darî: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw Bûyer û paqijkirin: `$on(el, evt, fn, opt)`（piştgirî dide nexşekirina `tap -> click` û guhdarîkirina skrola pasîf）、`$hub(target, evt, fn)`（li ser bingeha `WeakMap + Set` li gorî bûyera armancê guhdarîkerekî xwemalî yê yekane parve dike û dema ku jimartin sifir dibe bi xweber girêdanê radike）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/ky/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималисттик нативдүү Web DOM примитивдери китепканасы
+hh2hCoDq5gv7LmP2F1VEGw Үчүнчү тарап көз карандылыктарын талап кылбаган браузердин нативдүү DOM операциялары, окуяларды байланыштыруу жана идиентемпенттик тазалоо куралдарынын жыйындысы; кол менен жазылган шаблондук кодду алмаштырып, DOMсуз тестирлөөлөр менен шайкеш келет.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Ырастоо')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттолгон интерфейстер
+Ch0Lj-UjJ3FreOGJVJzu3w Түйүндөрдү түзүү: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（автоматтык түрдө `type="button"` коёт）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Түйүндөрдү окуу жана жазуу: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Дарак түзүмүн башкаруу: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw Окуялар жана тазалоо: `$on(el, evt, fn, opt)`（`tap -> click` шайкештигин жана скролду пассивдүү көзөмөлдөөнү колдойт）、`$hub(target, evt, fn)`（`WeakMap + Set` негизинде максат боюнча окуялар үчүн бир гана нативдүү угуп алуучуну бөлүшөт жана санагы нөлгө түшкөндө автоматтык түрдө байланышты алып салат）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/lo/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ຄັງປະຕິບັດການພື້ນຖານ DOM ຂອງ Web ແບບ native ທີ່ມິນິມອນ
+hh2hCoDq5gv7LmP2F1VEGw ຊຸດເຄື່ອງມືສຳລັບການຈັດການ DOM ພື້ນເມືອງຂອງໂປຣແກຣມທ່ອງເວັບ ການຜູກເຫດການ ແລະ ການເຮັດຄວາມສະອາດແບບ idempotent ທີ່ບໍ່ມີການເພິ່ງພາພາກສ່ວນທີສາມ ທົດແທນລະຫັດແບບບູມເທີແລດທີ່ຂຽນດ້ວຍມື ແລະ ຮອງຮັບການທົດສອບ DOM ແບບ headless
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການນຳໃຊ້
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ຢືນຢັນ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ສ່ວນຕ່າງໆອະດີບອດ
+Ch0Lj-UjJ3FreOGJVJzu3w ການສ້າງຈຸດ：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（ຕັ້ງຄ່າ `type="button"` ອັດຕະໂນມັດ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ການອ່ານ ແລະ ຂຽນຈຸດ：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ການປະຕິບັດຮູບຕົ້ນໄມ້：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ເຫດການ ແລະ ການລ້າງ：`$on(el, evt, fn, opt)`（ຮອງຮັບການແກ້ໄຂ `tap -> click` ແລະ ການຕິດຕາມການເລື່ອນແບບບ້ຽມບັງ）、`$hub(target, evt, fn)`（ອີງໃສ່ `WeakMap + Set` ເພື່ອແບ່ງປັນການຕິດຕາມແບບເດີມຕາມເຫດການປະເດັດ ແລະ ວນີບອດອັດຕະໂນມັດເມື່ອຫາຍໄປ）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/lt/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimali natyvinio Web DOM primityvių biblioteka
+hh2hCoDq5gv7LmP2F1VEGw Natūralių naršyklės DOM operacijų, įvykių surišimo ir idempotentinio valymo įrankių rinkinys be trečiųjų šalių priklausomybių, pakeičiantis rankiniu būdu rašomus šabloninius kodo fragmentus ir suderinamas su DOM testavimu be galvos.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Patvirtinti')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojami metodai
+Ch0Lj-UjJ3FreOGJVJzu3w Mazgo kūrimas: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automatiškai nustato `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Mazgo duomenų skaitymas ir rašymas: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Medžio operacijos: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Įvykiai ir valymas: `$on(el, evt, fn, opt)` (palaiko `tap -> click` atitikimą ir pasyvų slinkties stebėjimą), `$hub(target, evt, fn)` (pasitelkdamas `WeakMap + Set` bendrina vieną natūvinį klausytoją pagal tikslo įvykį ir automatiškai atšaukia jį pasiekus nulį), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/lv/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimālistiska natīvā Web DOM primitīvu bibliotēka
+hh2hCoDq5gv7LmP2F1VEGw Natīvu pārlūkprogrammas DOM darbību, notikumu piesaistes un idempotentas tīrīšanas rīku kopums bez trešo pušu atkarībām, kas aizstāj manuāli rakstītu šablonkodu un ir saderīgs ar headless DOM testēšanu.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Apstiprināt')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportējamā saskarne
+Ch0Lj-UjJ3FreOGJVJzu3w Mezglu izveide: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automātiski iestata `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Mezglu lasīšana un rakstīšana: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Darbības ar koka struktūru: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Notikumi un tīrīšana: `$on(el, evt, fn, opt)` (atbalsta `tap -> click` kartēšanu un pasīvo ritināšanas klausīšanos), `$hub(target, evt, fn)` (izmantojot `WeakMap + Set`, katrai mērķa un notikuma kombinācijai kopīgo vienu natīvo klausītāju un automātiski atceļ piesaisti, kad skaits samazinās līdz nullei), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/mk/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималистичка библиотека со нативни веб DOM-примитиви
+hh2hCoDq5gv7LmP2F1VEGw Сет алатки за нативни DOM-операции во прелистувач, поврзување настани и идемпотентно чистење, без зависности од трети страни; го заменува рачно пишаниот шаблонски код и е компатибилен со headless DOM-тестирање.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Потврди')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Извезени интерфејси
+Ch0Lj-UjJ3FreOGJVJzu3w Креирање јазли: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматски поставува `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Читање и запишување јазли: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Операции врз дрвото: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Настани и чистење: `$on(el, evt, fn, opt)` (поддржува мапирање `tap -> click` и пасивно следење на скролувањето), `$hub(target, evt, fn)` (врз основа на `WeakMap + Set`, споделува еден нативен слушател за секој настан на целта и автоматски го одврзува кога бројот ќе падне на нула), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ml/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # അത്യന്തം ലളിതമായ നേറ്റീവ് Web DOM പ്രിമിറ്റീവ് ലൈബ്രറി
+hh2hCoDq5gv7LmP2F1VEGw തേർഡ്-പാർട്ടി ഡിപ്പൻഡൻസികളൊന്നുമില്ലാതെ ബ്രൗസറിന്റെ നേറ്റീവ് DOM ഓപ്പറേഷനുകൾ, ഇവന്റ് ബൈൻഡിങ്ങും ഐഡെമ്പോട്ടന്റ് ക്ലീനപ്പും ഉൾക്കൊള്ളുന്ന ടൂൾസെറ്റ്; കൈയെഴുത്ത് ബോയ്ലർപ്ലേറ്റ് കോഡിന് പകരമായും ഹെഡ്‌ലെസ് DOM ടെസ്റ്റുകളുമായി പൊരുത്തപ്പെടുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'നിശ്ചയിക്കുക')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # എക്സ്പോർട്ട് ഇന്റർഫേസുകൾ
+Ch0Lj-UjJ3FreOGJVJzu3w നോഡ് സൃഷ്ടി: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（സ്വയം `type="button"` സജ്ജീകരിക്കും）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg നോഡ് വായന/എഴുത്ത്: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ട്രീ ഓപ്പറേഷനുകൾ: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ഇവന്റുകളും ക്ലീനപ്പും: `$on(el, evt, fn, opt)` (`tap -> click` മാപ്പിംഗിനും പാസീവ് സ്ക്രോൾ ലിസണറുകൾക്കും പിന്തുണ), `$hub(target, evt, fn)` (`WeakMap + Set` അടിസ്ഥാനമാക്കി ഓരോ ടാർഗറ്റ് ഇവന്റിനും ഒരേ നേറ്റീവ് ലിസണർ പങ്കിടുകയും കൗണ്ട് പൂജ്യമാകുമ്പോൾ സ്വയമേവ അൺബൈൻഡ് ചെയ്യുകയും ചെയ്യുന്നു), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/mn/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималист натив вэб DOM примитивийн сан
+hh2hCoDq5gv7LmP2F1VEGw Гуравдагч талын хамааралгүй, браузерын натив DOM-ыг ажиллуулах, үйл явдал холбох, иделент чөлөөлөх хэрэгслийн багц бөгөөд гараар бичдэг загвар кодыг орлохын зэрэгцээ толгойгүй DOM тесттэй нийцнэ.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Баталгаажуулах')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Гаргах интерфейсүүд
+Ch0Lj-UjJ3FreOGJVJzu3w Сүүл үүсгэх: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматаар `type="button"` тохируулна), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Сүүл унших-бичих: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Модон бүтэцтэй ажиллах: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Үйл явдал ба чөлөөлөх: `$on(el, evt, fn, opt)` (`tap -> click` тохируулга болон саармаг гүйлгээний хяналтыг дэмжинэ), `$hub(target, evt, fn)` (`WeakMap + Set` дээр суурилсан, зорилгын үйл явдал бүрээр нэг натив хяналт хуваалцаж, тоо тэг болоход автоматаар тайлагдана), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/mr/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # अत्यंत साधे नेटिव्ह वेब DOM प्रिमिटिव्ह लायब्ररी
+hh2hCoDq5gv7LmP2F1VEGw तृतीय-पक्ष अवलंबनांशिवाय ब्राउझर-नेटिव्ह DOM ऑपरेशन्स, इव्हेंट बाइंडिंग आणि आयडेम्पॉटेंट क्लीनअप यांचा टूलसेट; हाताने लिहिलेल्या बॉयलरप्लेट कोडची जागा घेतो आणि हेडलेस DOM चाचण्यांशी सुसंगत आहे.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'निश्चित करा')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट केलेले इंटरफेस
+Ch0Lj-UjJ3FreOGJVJzu3w नोड निर्मिती: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (स्वयंचलितपणे `type="button"` सेट करते), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg नोड वाचन आणि लेखन: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ट्री ऑपरेशन्स: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw इव्हेंट आणि क्लीनअप: `$on(el, evt, fn, opt)` (`tap -> click` मॅपिंग आणि पॅसिव्ह स्क्रोल लिसनिंगला समर्थन देते), `$hub(target, evt, fn)` (`WeakMap + Set` वर आधारित, प्रत्येक लक्ष्य इव्हेंटसाठी एकच नेटिव्ह लिसनर शेअर करते आणि शून्यावर आल्यावर स्वयंचलितपणे अनबाइंड करते), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ms/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Pustaka primitif DOM Web asli yang minimal
+hh2hCoDq5gv7LmP2F1VEGw Set alat operasi DOM asli pelayar, pengikatan peristiwa dan pembersihan idempoten tanpa kebergantungan pihak ketiga, menggantikan kod boilerplate tulisan tangan dan serasi dengan ujian DOM tanpa kepala.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Sahkan')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antara muka eksport
+Ch0Lj-UjJ3FreOGJVJzu3w Penciptaan nod: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (menetapkan `type="button"` secara automatik), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Pembacaan dan penulisan nod: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operasi pepohon: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Peristiwa dan pembersihan: `$on(el, evt, fn, opt)` (menyokong pemetaan `tap -> click` dan pendengaran tatalan pasif), `$hub(target, evt, fn)` (berdasarkan `WeakMap + Set` untuk berkongsi satu pendengar asli tunggal bagi peristiwa mengikut sasaran dan menyahikat secara automatik apabila kiraan kembali sifar), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/my/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # အလွန်ရိုးရှင်းသော မူလ Web DOM primitives လိုင်းဘရိုင်း
+hh2hCoDq5gv7LmP2F1VEGw တတိယပါတီမှ မှီခိုမှုမရှိဘဲ ဘရောက်ဇာ၏ မူလ DOM လုပ်ဆောင်မှုများ၊ အဖြစ်အပျက်ချိတ်ဆက်မှုများနှင့် idempotent သန့်စင်မှုကိရိယာအစုဖြစ်ပြီး လက်ဖြင့်ရေးသားရသော boilerplate code များကို အစားထိုးနိုင်သကဲ့သို့ headless DOM စမ်းသပ်မှုများနှင့်လည်း ကိုက်ညီသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'အတည်ပြု')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ပြင်ပထုတ်ပေးသည့် အင်တာဖေ့စ်များ
+Ch0Lj-UjJ3FreOGJVJzu3w နုဒ်ဖန်တီးခြင်း：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（အလိုအလျောက် `type="button"` သတ်မှတ်ပေးသည်）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg နုဒ်ဖတ်ရေးခြင်း：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ပင်ပုံစံ လုပ်ဆောင်မှုများ：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw အဖြစ်အပျက်နှင့် သန့်စင်မှု：`$on(el, evt, fn, opt)`（`tap -> click` mapping နှင့် passive scroll listener ကို ပံ့ပိုးသည်）、`$hub(target, evt, fn)`（`WeakMap + Set` အခြေခံ၍ target-based event အလိုက် native listener တစ်ခုတည်းကို မျှဝေပြီး ref count သုညသို့ ရောက်သောအခါ အလိုအလျောက် unbind လုပ်သည်）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/ne/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # अत्यन्त सरल नेटिभ Web DOM प्रिमिटिभ लाइब्रेरी
+hh2hCoDq5gv7LmP2F1VEGw कुनै थर्ड-पार्टी निर्भरता नभएको ब्राउजर नेटिभ DOM सञ्चालन, इभेन्ट बाइन्डिङ र आइडेम्पोटेन्ट सफाइ उपकरणसमूह; हातैले लेखिएको बोइलरप्लेट कोडको विकल्प हो र हेडलेस DOM परीक्षणसँग पनि सुसङ्गत छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ठीक छ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट गरिएका इन्टरफेसहरू
+Ch0Lj-UjJ3FreOGJVJzu3w नोड सिर्जना: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (स्वतः `type="button"` सेट गर्छ), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg नोड पढाइ-लेखाइ: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ट्री सञ्चालन: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw इभेन्ट र सफाइ: `$on(el, evt, fn, opt)` (`tap -> click` म्यापिङ र प्यासिभ स्क्रोल लिसनर समर्थन गर्छ), `$hub(target, evt, fn)` (`WeakMap + Set` मा आधारित; प्रत्येक लक्ष्य-इभेन्टका लागि एउटै नेटिभ लिसनर साझा गर्छ र गणना शून्य हुँदा स्वतः अनबाइन्ड गर्छ), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/nl/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistische native Web DOM-primitivebibliotheek
+hh2hCoDq5gv7LmP2F1VEGw Een set tools voor native DOM-manipulatie, eventbinding en idempotente opruiming in de browser, zonder afhankelijkheden van derden. Vervangt handgeschreven boilerplatecode en is compatibel met headless DOM-tests.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bevestigen')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëxporteerde interfaces
+Ch0Lj-UjJ3FreOGJVJzu3w Nodes aanmaken: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (stelt automatisch `type="button"` in), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Nodes lezen en schrijven: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Boomstructuur bewerken: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventen en opruiming: `$on(el, evt, fn, opt)` (ondersteunt `tap -> click`-mapping en passieve scroll-luisteraars), `$hub(target, evt, fn)` (deelt via `WeakMap + Set` één enkele native luisteraar per doel-event en ontbindt deze automatisch wanneer de telling nul wordt), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/nn/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistisk, nativt bibliotek for Web-DOM-primitivar
+hh2hCoDq5gv7LmP2F1VEGw Eit verktøyssett for nativ DOM-operasjonar, hendingstilkopling og idempotent opprydding i nettlesaren, utan avhengigheiter til tredjepart. Erstattar manuelt skriven malkode og er kompatibelt med hovudlause DOM-testar.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bekreft')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+Ch0Lj-UjJ3FreOGJVJzu3w Oppretting av nodar: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (set automatisk `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lesing og skriving av nodar: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Treetoperasjonar: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Hendingar og opprydding: `$on(el, evt, fn, opt)` (støttar `tap -> click`-kartlegging og passiv rulleovervaking), `$hub(target, evt, fn)` (delar éin nativ lyttar per mål og hending via `WeakMap + Set`, og koplar frå automatisk når teljaren når null), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/no/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistisk nativt Web DOM-primitivbibliotek
+hh2hCoDq5gv7LmP2F1VEGw Verktøysett for nativ DOM-manipulasjon, hendelsesbinding og idempotent opprydding i nettleseren uten avhengigheter til tredjepartsbiblioteker. Erstatter manuelt skrevet mønsterkode og er kompatibelt med headless DOM-testing.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bekreft')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+Ch0Lj-UjJ3FreOGJVJzu3w Opprettelse av noder: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (setter automatisk `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Lesing og skriving av noder: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operasjoner på nodetreet: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Hendelser og opprydding: `$on(el, evt, fn, opt)` (støtter kartlegging fra `tap` til `click` og passiv rulleovervåking), `$hub(target, evt, fn)` (basert på `WeakMap + Set`, deler én nativ lytter per mål-hendelse og avbinder automatisk når referanseantallet når null), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/or/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ଅତ୍ୟନ୍ତ ସରଳ ନେଟିଭ୍ Web DOM ପ୍ରାଇମିଟିଭ୍ ଲାଇବ୍ରେରୀ
+hh2hCoDq5gv7LmP2F1VEGw କୌଣସି ତୃତୀୟ-ପକ୍ଷ ନିର୍ଭରତା ବିନା ବ୍ରାଉଜର୍‌ର ନେଟିଭ୍ DOM ପରିଚାଳନା、ଇଭେଣ୍ଟ ବାଇଣ୍ଡିଂ ଏବଂ ଆଇଡେମ୍ପୋଟେଣ୍ଟ ସଫା କରିବା ଉପକରଣ ସମୂହ，ହାତ ଲେଖା ବୋଇଲରପ୍ଲେଟ୍ କୋଡ୍‌ର ପ୍ରତିସ୍ଥାପନ କରେ ଏବଂ ହେଡ୍‌ଲେସ୍ DOM ପରୀକ୍ଷଣ ସହ ସୁସଂଗତ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ନିଶ୍ଚିତ କରନ୍ତୁ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ରପ୍ତାନି ଇଣ୍ଟରଫେସ୍
+Ch0Lj-UjJ3FreOGJVJzu3w ନୋଡ୍ ସୃଷ୍ଟି：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（ସ୍ୱୟଂଚାଳିତ ଭାବରେ `type="button"` ସେଟ୍ କରେ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ନୋଡ୍ ପଢ଼ିବା ଓ ଲେଖିବା：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ଟ୍ରି ପରିଚାଳନା：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ଇଭେଣ୍ଟ ଏବଂ ସଫା କରିବା：`$on(el, evt, fn, opt)`（`tap -> click` ମ୍ୟାପିଂ ଏବଂ ପ୍ୟାସିଭ୍ ସ୍କ୍ରୋଲ୍ ଶୁଣିବାକୁ ସମର୍ଥନ କରେ）、`$hub(target, evt, fn)`（`WeakMap + Set` ଉପରେ ଆଧାରିତ，ଲକ୍ଷ୍ୟ ଇଭେଣ୍ଟ ଅନୁଯାୟୀ ଏକକ ନେଟିଭ୍ ଲିସେନର୍ ଅଂଶୀଦାର କରେ ଏବଂ ଗଣନା ଶୂନ୍ୟ ହେଲେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅନବାଇଣ୍ଡ କରେ）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/pa/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ਬਹੁਤ ਹੀ ਸਰਲ ਨੇਟਿਵ Web DOM ਪ੍ਰਿਮਿਟਿਵ ਲਾਇਬ੍ਰੇਰੀ
+hh2hCoDq5gv7LmP2F1VEGw ਬਿਨਾਂ ਕਿਸੇ ਤੀਜੇ-ਪੱਖ ਦੀ ਨਿਰਭਰਤਾ ਵਾਲਾ ਬ੍ਰਾਊਜ਼ਰ-ਨੇਟਿਵ DOM ਆਪਰੇਸ਼ਨ, ਇਵੈਂਟ ਬਾਈਂਡਿੰਗ ਅਤੇ ਇਡੈਂਪੋਟੈਂਟ ਕਲੀਨਅੱਪ ਟੂਲਸੈੱਟ, ਜੋ ਹੱਥੀਂ ਲਿਖੇ ਬੋਇਲਰਪਲੇਟ ਕੋਡ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ ਅਤੇ ਹੈੱਡਲੈੱਸ DOM ਟੈਸਟਿੰਗ ਨਾਲ ਅਨੁਕੂਲ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ਪੁਸ਼ਟੀ ਕਰੋ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਐਕਸਪੋਰਟ ਕੀਤੇ ਇੰਟਰਫੇਸ
+Ch0Lj-UjJ3FreOGJVJzu3w ਨੋਡ ਬਣਾਉਣਾ: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)`（ਆਪਣੇ ਆਪ `type="button"` ਸੈੱਟ ਕਰਦਾ ਹੈ）, `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg ਨੋਡ ਪੜ੍ਹਨਾ ਅਤੇ ਲਿਖਣਾ: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ਟ੍ਰੀ ਆਪਰੇਸ਼ਨ: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw ਇਵੈਂਟ ਅਤੇ ਕਲੀਨਅੱਪ: `$on(el, evt, fn, opt)`（`tap -> click` ਮੈਪਿੰਗ ਅਤੇ ਪੈਸਿਵ ਸਕ੍ਰੋਲ ਲਿਸਨਿੰਗ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ）, `$hub(target, evt, fn)`（`WeakMap + Set` ਦੇ ਆਧਾਰ 'ਤੇ ਟਾਰਗੇਟ ਇਵੈਂਟ ਅਨੁਸਾਰ ਇੱਕੋ ਨੇਟਿਵ ਲਿਸਨਰ ਸਾਂਝਾ ਕਰਦਾ ਹੈ ਅਤੇ ਗਿਣਤੀ ਸਿਫ਼ਰ ਹੋਣ 'ਤੇ ਆਪਣੇ ਆਪ ਅਨਬਾਈਂਡ ਕਰਦਾ ਹੈ）, `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/pl/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistyczna natywna biblioteka prymitywów Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Zestaw narzędzi do natywnej obsługi DOM, wiązania zdarzeń i idempotentnego czyszczenia w przeglądarce, bez zależności od stron trzecich; zastępuje ręcznie pisany kod szablonowy i jest kompatybilny z testami DOM w trybie bezgłowym.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Potwierdź')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+Ch0Lj-UjJ3FreOGJVJzu3w Tworzenie węzłów: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automatycznie ustawia `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Odczyt i zapis węzłów: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacje na drzewie: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Zdarzenia i czyszczenie: `$on(el, evt, fn, opt)` (obsługuje mapowanie `tap -> click` oraz pasywny nasłuch przewijania), `$hub(target, evt, fn)` (na podstawie `WeakMap + Set` współdzieli pojedynczy natywny nasłuch dla zdarzenia celu i automatycznie go odowiązuje, gdy licznik spadnie do zera), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/pt/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Biblioteca minimalista de primitivas nativas de DOM Web
+hh2hCoDq5gv7LmP2F1VEGw Conjunto de ferramentas nativas do navegador para manipulação de DOM, vinculação de eventos e limpeza idempotente, sem dependências de terceiros, que substitui código boilerplate escrito manualmente e é compatível com testes de DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Confirmar')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+Ch0Lj-UjJ3FreOGJVJzu3w Criação de nós: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (define automaticamente `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Leitura e escrita de nós: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operações na árvore: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Eventos e limpeza: `$on(el, evt, fn, opt)` (suporta mapeamento de `tap -> click` e escuta passiva de rolagem), `$hub(target, evt, fn)` (com base em `WeakMap + Set`, compartilha um único listener nativo por alvo e evento e o desvincula automaticamente quando a contagem chega a zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ro/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # O bibliotecă minimalistă de primitive DOM web native
+hh2hCoDq5gv7LmP2F1VEGw Un set de instrumente native pentru browser, fără dependențe terțe, pentru manipularea DOM, legarea evenimentelor și curățarea idempotentă, care înlocuiește codul standard scris manual și este compatibil cu testarea DOM headless.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Confirmare')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfețe exportate
+Ch0Lj-UjJ3FreOGJVJzu3w Crearea nodurilor: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (setează automat `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Citirea și scrierea nodurilor: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operații pe arbore: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Evenimente și curățare: `$on(el, evt, fn, opt)` (acceptă maparea `tap -> click` și ascultarea pasivă a derulării), `$hub(target, evt, fn)` (partajează un singur ascultător nativ pentru evenimentul țintă pe baza `WeakMap + Set` și se dezleagă automat când contorul ajunge la zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ru/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималистичная библиотека нативных примитивов Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Набор инструментов для нативных операций с DOM браузера, привязки событий и идемпотентной очистки без сторонних зависимостей, заменяющий рукописный шаблонный код и совместимый с тестированием в headless DOM.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ОК')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемый интерфейс
+Ch0Lj-UjJ3FreOGJVJzu3w Создание узлов: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматически устанавливает `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Чтение и запись узлов: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Древовидные операции: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw События и очистка: `$on(el, evt, fn, opt)` (поддерживает сопоставление `tap -> click` и пассивное прослушивание прокрутки), `$hub(target, evt, fn)` (на основе `WeakMap + Set` разделяет единый нативный обработчик по событию цели и автоматически отвязывает его при обнулении), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/si/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # අතිසරල මුල් Web DOM මූලික ක්‍රියා පුස්තකාලය
+hh2hCoDq5gv7LmP2F1VEGw තෙවන පාර්ශ්ව පරායත්තතා රහිත බ්‍රවුසර මුල් DOM මෙහෙයුම්, සිදුවීම් බැඳීම සහ අයිඩම්පොටන්ට් පිරිසිදු කිරීම සඳහා මෙවලම් කට්ටලයකි; අතින් ලියන ප්‍රමිත කේත වෙනුවට භාවිත කළ හැකි අතර හෙඩ්ලෙස් DOM පරීක්ෂණ සමඟ ද සංගත වේ.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'හරි')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අපනයන අතුරුමුහුණත්
+Ch0Lj-UjJ3FreOGJVJzu3w නෝඩ් නිර්මාණය: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（ස්වයංක්‍රීයව `type="button"` සකසයි）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg නෝඩ් කියවීම හා ලිවීම: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A වෘක්ෂාකාර මෙහෙයුම්: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw සිදුවීම් සහ පිරිසිදු කිරීම: `$on(el, evt, fn, opt)`（`tap -> click` සම්බන්ධීකරණය සහ නිශ්ක්‍රීය ස්ක්‍රෝල් නිරීක්ෂණය සඳහා සහාය දක්වයි）、`$hub(target, evt, fn)`（`WeakMap + Set` මත පදනම්ව ඉලක්කයේ සිදුවීම අනුව තනි මුල් නිරීක්ෂකයෙකු බෙදාගෙන, ගණන ශුන්‍ය වූ විට ස්වයංක්‍රීයව අසබැඳයි）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/sk/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistická natívna knižnica Web DOM primitív
+hh2hCoDq5gv7LmP2F1VEGw Súbor nástrojov pre natívne manipulácie s DOM, viazanie udalostí a idempotentné čistenie priamo v prehliadači, bez závislostí od tretích strán. Nahradzuje ručne písaný boilerplate kód a je kompatibilný s testovaním DOM bez hlavy.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Potvrdiť')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhrania
+Ch0Lj-UjJ3FreOGJVJzu3w Tvorba uzlov: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (automaticky nastaví `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Čítanie a zápis do uzlov: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operácie so stromom: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Udalosti a čistenie: `$on(el, evt, fn, opt)` (podporuje mapovanie `tap -> click` a pasívne počúvanie posúvania), `$hub(target, evt, fn)` (na základe `WeakMap + Set` zdieľa jediný natívny odpočúvač pre daný cieľ a udalosť a automaticky ho odpojí pri dosiahnutí nuly), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/sl/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistična knjižnica izvornih primitivov za spletni DOM
+hh2hCoDq5gv7LmP2F1VEGw Nabor orodij za izvorno upravljanje DOM v brskalniku, vezavo dogodkov in idempotentno čiščenje, brez odvisnosti od zunanjih knjižnic. Nadomešča ročno pisano ponavljajočo kodo in je združljiv s testiranjem DOM v brezglavem okolju.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Potrdi')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozni vmesniki
+Ch0Lj-UjJ3FreOGJVJzu3w Ustvarjanje vozlišč: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (samodejno nastavi `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Branje in pisanje vozlišč: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacije na drevesu: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Dogodki in čiščenje: `$on(el, evt, fn, opt)` (podpira preslikavo `tap -> click` in pasivno poslušanje drsenja), `$hub(target, evt, fn)` (na podlagi `WeakMap + Set` za vsak dogodek na cilju uporablja en sam izvorni poslušalec in ga ob padcu števila na nič samodejno odstrani), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/sq/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Bibliotekë minimale e primitiveve native të DOM-it në Web
+hh2hCoDq5gv7LmP2F1VEGw Një grup mjetesh native të shfletuesit për manipulimin e DOM-it, lidhjen e ngjarjeve dhe pastrimin idempotent, pa varësi nga palë të treta; zëvendëson kodin shabllon të shkruar me dorë dhe është i pajtueshëm me testime të DOM-it pa kokë.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Konfirmo')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ndërfaqet e eksportuara
+Ch0Lj-UjJ3FreOGJVJzu3w Krijimi i nyjeve: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (vendos automatikisht `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Leximi dhe shkrimi i nyjeve: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Operacione mbi pemën: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Ngjarjet dhe pastrimi: `$on(el, evt, fn, opt)` (mbështet mapimin `tap -> click` dhe dëgjimin pasiv të skrollimit), `$hub(target, evt, fn)` (bazuar në `WeakMap + Set`, ndan një dëgjues të vetëm native sipas objektit dhe ngjarjes dhe shkëputet automatikisht kur numri shkon në zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/sr/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималистичка библиотека нативних Web DOM примитива
+hh2hCoDq5gv7LmP2F1VEGw Скуп алата без зависности од трећих страна за нативне DOM операције, повезивање догађаја и идемпотентно чишћење у прегледачу; замењује ручно писани шаблонски код и компатибилан је са headless DOM тестирањем.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Потврди')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовани интерфејси
+Ch0Lj-UjJ3FreOGJVJzu3w Креирање чворова: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (аутоматски поставља `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Читање и писање чворова: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Операције над дрветом: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Догађаји и чишћење: `$on(el, evt, fn, opt)` (подржава мапирање `tap -> click` и пасивно слушање скроловања), `$hub(target, evt, fn)` (на основу `WeakMap + Set` за циљни догађај дели један нативни слушалац и аутоматски га одвезује када се број врати на нулу), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/sv/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistiskt inbyggt Web DOM-primitivbibliotek
+hh2hCoDq5gv7LmP2F1VEGw Ett verktygsset för inbyggd DOM-manipulering, händelsebindning och idempotent sanering i webbläsaren, helt utan tredjepartsberoenden. Det ersätter manuellt skriven boilerplate-kod och är kompatibelt med headless DOM-testning.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Bekräfta')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterade gränssnitt
+Ch0Lj-UjJ3FreOGJVJzu3w Skapa noder: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (sätter automatiskt `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Läsa och skriva noder: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Trädoperationer: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Händelser och sanering: `$on(el, evt, fn, opt)` (stöder `tap -> click`-mappning och passiv scroll-lyssning), `$hub(target, evt, fn)` (delar en enda inbyggd lyssnare per mål och händelse med hjälp av `WeakMap + Set` och avbinder automatiskt vid nollställning), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/sw/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Maktaba ndogo sana ya asili ya DOM ya Wavuti
+hh2hCoDq5gv7LmP2F1VEGw Seti ya zana za asili za kivinjari za uendeshaji wa DOM, ufungaji wa matukio na usafishaji unaoweza kurudiwa bila kutegemea vyombo vya upande wa tatu, inayobadilisha msimbo wa kiolezo ulioandikwa kwa mkono na inaendana na majaribio ya DOM yasiyo na kichwa.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Thibitisha')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Vianzio vinavyotolewa
+Ch0Lj-UjJ3FreOGJVJzu3w Uundaji wa nodi: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (huweka `type="button"` kiotomatiki), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Usomaji na uandishi wa nodi: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Uendeshaji wa muundo wa mti: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Matukio na usafishaji: `$on(el, evt, fn, opt)` (inaunga mkono uchoraji ramani wa `tap -> click` na usikilizaji wa kusogeza unaotumika), `$hub(target, evt, fn)` (kwa msingi wa `WeakMap + Set` hushirikisha msikilizaji mmoja wa asili kwa tukio lengwa na hujifungua kiotomatiki wakati idadi inapofikia sifuri), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ta/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # மிக எளிய நேட்டிவ் Web DOM அடிப்படைக் கருவிநூலகம்
+hh2hCoDq5gv7LmP2F1VEGw மூன்றாம் தரப்பு சார்புகள் எதுவுமின்றி உலாவியின் நேட்டிவ் DOM செயல்பாடுகள், நிகழ்வு இணைப்புகள் மற்றும் ஐடெம்போட்டன்ட் துடைப்பு ஆகியவற்றின் கருவித்தொகுப்பு; கையால் எழுதும் போயிலர்பிளேட் குறியீட்டுக்கு மாற்றாக அமைந்து, ஹெட்லெஸ் DOM சோதனைகளுடனும் இணக்கமாக இயங்கும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'உறுதிப்படுத்து')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ஏற்றுமதி இடைமுகங்கள்
+Ch0Lj-UjJ3FreOGJVJzu3w நோடு உருவாக்கம்: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (தானாகவே `type="button"` அமைக்கும்), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg நோடு வாசிப்பு/எழுத்து: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A மரக் கட்டமைப்பு செயல்பாடுகள்: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw நிகழ்வுகள் மற்றும் துடைப்பு: `$on(el, evt, fn, opt)` (`tap -> click` பொருத்தம் மற்றும் பாசிவ் ஸ்க்ரோல் கேட்பான்களை ஆதரிக்கும்), `$hub(target, evt, fn)` (`WeakMap + Set` அடிப்படையில் ஒவ்வொரு இலக்கு நிகழ்வுக்கும் ஒரே நேட்டிவ் கேட்பானைப் பகிர்ந்துகொண்டு, எண்ணிக்கை பூஜ்யமாகும்போது தானாகவே பிணைப்பை நீக்கும்), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/te/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # అత్యంత సరళమైన నేటివ్ Web DOM ప్రిమిటివ్ లైబ్రరీ
+hh2hCoDq5gv7LmP2F1VEGw మూడవ పక్ష ఆధారిత నిర్భరతలు లేని బ్రౌజర్ నేటివ్ DOM ఆపరేషన్లు, ఈవెంట్ బైండింగ్ మరియు ఐడెంపోటెంట్ క్లీనప్ సాధనాల సమితి; చేతితో రాసే బోయిలర్‌ప్లేట్ కోడ్‌కు ప్రత్యామ్నాయంగా, హెడ్‌లెస్ DOM టెస్టింగ్‌తో కూడా అనుకూలంగా ఉంటుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'నిర్ధారించు')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఎగుమతి ఇంటర్‌ఫేస్‌లు
+Ch0Lj-UjJ3FreOGJVJzu3w నోడ్ సృష్టి: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)` (స్వయంచాలకంగా `type="button"` సెట్ చేస్తుంది)、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg నోడ్ చదవడం/రాయడం: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A ట్రీ ఆపరేషన్లు: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ఈవెంట్లు మరియు క్లీనప్: `$on(el, evt, fn, opt)` (`tap -> click` మ్యాపింగ్ మరియు పాసివ్ స్క్రోల్ లిస్నింగ్‌కు మద్దతు)、`$hub(target, evt, fn)` (`WeakMap + Set` ఆధారంగా లక్ష్య-ఈవెంట్ ఆధారంగా ఒకే నేటివ్ లిస్నర్‌ను పంచుకుని, సంఖ్య శూన్యమైనప్పుడు స్వయంచాలకంగా అన్‌బైండ్ అవుతుంది)、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/tg/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Китобхонаи примитивҳои аслии Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Маҷмӯаи абзорҳои аслии браузерӣ барои коркарди DOM, пайваст кардани ҳодисаҳо ва тозакунии идемпотентӣ бе ягон вобастагии тарафи сеюм, ки рамзи намунавии дастнависро иваз мекунад ва бо санҷишҳои DOM-и сарнок мутобиқ аст.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Тасдиқ')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсҳои содиршаванда
+Ch0Lj-UjJ3FreOGJVJzu3w Эҷоди гиреҳҳо: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматӣ `type="button"`-ро муқаррар мекунад), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Хондан ва навиштани гиреҳҳо: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Амалиётҳои дарахтӣ: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Ҳодисаҳо ва тозакунӣ: `$on(el, evt, fn, opt)` (дастгирии табдили `tap -> click` ва шунидани пассивии скролл), `$hub(target, evt, fn)` (дар асоси `WeakMap + Set` як шунавандаи аслиро барои ҳодисаҳои ҳадаф муштарак мекунад ва ҳангоми ба сифр расидан худкор ҷудо мешавад), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/th/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ไลบรารีไพรมิทีฟ Web DOM แบบเนทีฟที่มินิมอล
+hh2hCoDq5gv7LmP2F1VEGw ชุดเครื่องมือสำหรับการจัดการ DOM แบบเนทีฟของเบราว์เซอร์ การผูกอีเวนต์ และการล้างข้อมูลแบบ idempotent โดยไม่มีดีเพนเดนซีจากบุคคลที่สาม แทนที่โค้ดบอยเลอร์เพลตที่เขียนด้วยมือ และรองรับการทดสอบ DOM แบบ headless。
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'ตกลง')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซที่ส่งออก
+Ch0Lj-UjJ3FreOGJVJzu3w การสร้างโหนด：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（ตั้งค่า `type="button"` โดยอัตโนมัติ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg การอ่านเขียนโหนด：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A การจัดการโครงสร้างต้นไม้：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw เหตุการณ์และการล้างข้อมูล：`$on(el, evt, fn, opt)`（รองรับการแมป `tap -> click` และการดักฟังการเลื่อนแบบพาสซีฟ）、`$hub(target, evt, fn)`（อิงจาก `WeakMap + Set` แชร์ตัวดักฟังเนทีฟตัวเดียวตามเหตุการณ์ของเป้าหมาย และยกเลิกการผูกโดยอัตโนมัติเมื่อจำนวนลดลงเป็นศูนย์）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/tl/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistang native na Web DOM primitive library
+hh2hCoDq5gv7LmP2F1VEGw Isang toolset para sa native na DOM manipulation, event binding, at idempotent cleanup sa browser na walang third-party dependencies, na pumapalit sa manu-manong boilerplate code at compatible sa headless DOM testing.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Kumpirmahin')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mga inilabas na interface
+Ch0Lj-UjJ3FreOGJVJzu3w Paggawa ng node: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (awtomatikong nagtatakda ng `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Pagbasa at pagsulat sa node: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Mga operasyon sa tree: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Mga event at cleanup: `$on(el, evt, fn, opt)` (sumusuporta sa `tap -> click` mapping at passive scroll listening), `$hub(target, evt, fn)` (batay sa `WeakMap + Set`, nagbabahagi ng iisang native listener ayon sa target event at awtomatikong nag-a-unbind kapag umabot sa zero), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/tr/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalist yerel Web DOM ilkel kütüphanesi
+hh2hCoDq5gv7LmP2F1VEGw Üçüncü taraf bağımlılığı olmayan, tarayıcı yerel DOM işlemleri, olay bağlama ve idempotent temizleme araç seti; elle yazılan şablon kodların yerini alır ve headsiz DOM testleriyle uyumludur.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Onayla')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Dışa aktarılan arayüzler
+Ch0Lj-UjJ3FreOGJVJzu3w Düğüm oluşturma: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (otomatik olarak `type="button"` ayarlar), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Düğüm okuma/yazma: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Ağaç yapısı işlemleri: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Olaylar ve temizleme: `$on(el, evt, fn, opt)` (`tap -> click` eşlemesini ve pasif kaydırma dinlemeyi destekler), `$hub(target, evt, fn)` (`WeakMap + Set` tabanlı, hedefe göre olayları paylaşan tek bir yerel dinleyici kullanır ve sıfırlandığında otomatik olarak bağını koparır), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/tt/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Минималь натив Web DOM примитивлары китапханәсе
+hh2hCoDq5gv7LmP2F1VEGw Өченче як бәйлелекләреннән азат браузерның натив DOM операцияләре, вакыйгаларны бәйләү һәм идемпотент чистарту кораллары җыелмасы; кулдан язылган шаблон кодны алыштыра һәм башсыз DOM сынаулары белән туры килә.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Раслау')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортланган интерфейслар
+Ch0Lj-UjJ3FreOGJVJzu3w Төеннәр булдыру: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (`type="button"` автоматик рәвештә билгеләнә), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Төеннәрне уку һәм язу: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Агач операцияләре: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Вакыйгалар һәм чистарту: `$on(el, evt, fn, opt)` (`tap -> click` туры китерүен һәм пассив скроллауны тыңлауны хуплый), `$hub(target, evt, fn)` (`WeakMap + Set` нигезендә һәр максат-вакыйга өчен бер генә натив тыңлаучыны уртаклаша һәм счётчик нульгә төшкәндә автоматик рәвештә бәйләнешне өзә), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ug/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # ئىنتايىن ئاددىي تۇغما Web DOM پرىمىتىپلىرى كۇتۇپخانىسى
+hh2hCoDq5gv7LmP2F1VEGw ئۈچىنچى تەرەپكە ھېچقانداق تايانمايدىغان، توركۆرگۈنىڭ تۇغما DOM مەشغۇلاتى، ۋەقە باغلاش ۋە قايتا-قايتا ئىجرا قىلغاندا ئوخشاش نەتىجە بېرىدىغان تازىلاش قوراللىرى توپلىمى؛ قولدا يېزىلغان ئۈلگە كودلارنىڭ ئورنىنى باسىدۇ ۋە باشسىز DOM سىناقلىرى بىلەن ماسلىشىدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'تەستىقلا')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ئېكسپورت قىلىنغان ئارايۈزلەر
+Ch0Lj-UjJ3FreOGJVJzu3w تۈگۈن قۇرۇش: `$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（`type="button"` نى ئاپتوماتىك تەڭشەيدۇ）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg تۈگۈن ئوقۇش-يېزىش: `$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A دەرەخ مەشغۇلاتلىرى: `$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw ۋەقە ۋە تازىلاش: `$on(el, evt, fn, opt)`（`tap -> click` ماسلاشتۇرۇشى ۋە پاسسىپ سۈرۈلۈش كۆزىتىشىنى قوللايدۇ）、`$hub(target, evt, fn)`（`WeakMap + Set` ئاساسىدا نىشان بويىچە ۋەقە ئۈچۈن بىرلا تۇغما كۆزىتىشچىنى ئورتاقلىشىپ، سان نۆلگە چۈشكەندە ئاپتوماتىك باغلانمىنى ئېچىۋېتىدۇ）、`$esc(fn)`、`un = $un(un_li, onDone)`
+@README.md/uk/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Мінімалістична нативна бібліотека примітивів Web DOM
+hh2hCoDq5gv7LmP2F1VEGw Набір інструментів для нативної роботи з DOM у браузері, прив’язки подій та ідемпотентного очищення без сторонніх залежностей; замінює ручний шаблонний код і сумісний із тестуванням безголового DOM.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Підтвердити')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+Ch0Lj-UjJ3FreOGJVJzu3w Створення вузлів: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (автоматично встановлює `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Читання та запис вузлів: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Операції з деревом: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Події та очищення: `$on(el, evt, fn, opt)` (підтримує зіставлення `tap -> click` і пасивне прослуховування прокручування), `$hub(target, evt, fn)` (на основі `WeakMap + Set` використовує спільний єдиний нативний слухач для події кожної цілі та автоматично відв’язує його, коли кількість слухачів стає нульовою), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/ur/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # انتہائی سادہ قدرتی ویب DOM بنیادی عملیات لائبریری
+hh2hCoDq5gv7LmP2F1VEGw بغیر کسی تھرڈ پارٹی انحصار کے براؤزر کی قدرتی DOM آپریشنز، ایونٹ بائنڈنگ اور پوٹرینٹ کلیئرنس ٹول سیٹ، جو دستی سانپل کوڈ کی جگہ لیتا ہے اور ہیڈلیس DOM ٹیسٹنگ کے ساتھ مطابقت رکھتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'تصدیق')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ایکسپورٹ انٹرفیس
+Ch0Lj-UjJ3FreOGJVJzu3w نوڈ تخلیق: `$new(tag, cls)`، `$div(cls)`، `$b(cls)`، `$btn(cls)` (خودکار طور پر `type="button"` مقرر کرتا ہے)، `$span(cls)`، `$a(cls)`، `$img(cls)`، `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg نوڈ پڑھنا اور لکھنا: `$txt(el, text)`، `$cls(el, cls)`، `$toggle(el, cls, on)`، `$attr(el, key, val)`، `$get(el, key)`، `$has(el, cls)`، `$find(root, cls)`، `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A درخت نما آپریشنز: `$add(parent, ...children)`، `$ins(parent, child, ref)`، `$rm(parent, child)`، `$clear(el)`، `$root()`
+pE8nq3iuDd_YTif2I-1cOw ایونٹس اور کلیئرنس: `$on(el, evt, fn, opt)` (`tap -> click` میپنگ اور پیسو اسکرول لسننگ کی حمایت کرتا ہے)، `$hub(target, evt, fn)` (`WeakMap + Set` پر مبنی، ہدف کے لحاظ سے ایونٹ پر مشترکہ واحد قدرتی لسنر شیئر کرتا ہے اور صفر ہونے پر خودکار ان بائنڈ ہو جاتا ہے)، `$esc(fn)`، `un = $un(un_li, onDone)`
+@README.md/uz/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Minimalistik native Web DOM primitivlari kutubxonasi
+hh2hCoDq5gv7LmP2F1VEGw Uchinchi tomon bogʻliqliklarisiz brauzerning native DOM operatsiyalari, hodisalarni bogʻlash va idempotent tozalash vositalari toʻplami boʻlib, qoʻlda yozilgan shablon kodlarini almashtiradi va boshsiz DOM testlariga mos keladi.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Tasdiqlash')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport interfeysi
+Ch0Lj-UjJ3FreOGJVJzu3w Tugun yaratish: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (`type="button"` avtomatik oʻrnatiladi), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Tugunni oʻqish va yozish: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Daraxt operatsiyalari: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Hodisalar va tozalash: `$on(el, evt, fn, opt)` (`tap -> click` xaritalash va passiv scroll tinglashni qoʻllab-quvvatlaydi), `$hub(target, evt, fn)` (`WeakMap + Set` asosida maqsad hodisasi boʻyicha yagona native tinglovchini umumiy ishlatadi va nolga tushganda avtomatik ravishda bogʻlanishdan chiqaradi), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/vi/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # Thư viện nguyên thủy Web DOM gốc tối giản
+hh2hCoDq5gv7LmP2F1VEGw Bộ công cụ thao tác DOM gốc trên trình duyệt, gắn sự kiện và dọn dẹp lũy đẳng không phụ thuộc bên thứ ba, thay thế mã mẫu viết tay và tương thích với kiểm thử DOM không giao diện.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, 'Xác nhận')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất ra
+Ch0Lj-UjJ3FreOGJVJzu3w Tạo nút: `$new(tag, cls)`, `$div(cls)`, `$b(cls)`, `$btn(cls)` (tự động đặt `type="button"`), `$span(cls)`, `$a(cls)`, `$img(cls)`, `$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg Đọc ghi nút: `$txt(el, text)`, `$cls(el, cls)`, `$toggle(el, cls, on)`, `$attr(el, key, val)`, `$get(el, key)`, `$has(el, cls)`, `$find(root, cls)`, `$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A Thao tác cây: `$add(parent, ...children)`, `$ins(parent, child, ref)`, `$rm(parent, child)`, `$clear(el)`, `$root()`
+pE8nq3iuDd_YTif2I-1cOw Sự kiện và dọn dẹp: `$on(el, evt, fn, opt)` (hỗ trợ ánh xạ `tap -> click` và lắng nghe cuộn thụ động), `$hub(target, evt, fn)` (dựa trên `WeakMap + Set` chia sẻ một trình lắng nghe gốc duy nhất theo sự kiện mục tiêu và tự động gỡ liên kết khi về không), `$esc(fn)`, `un = $un(un_li, onDone)`
+@README.md/zh-TW/-jtFKiVXLTKuQOdBduOJig
+iR_RDr3bXn_omJt7smLdVA # 極簡原生 Web DOM 原語庫
+hh2hCoDq5gv7LmP2F1VEGw 零第三方依賴的瀏覽器原生 DOM 操作、事件綁定與冪等清理工具集，替代手寫樣板代碼並相容無頭 DOM 測試。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+lXS5mtprLCnoailCvcpvJA import { $add, $btn, $div, $on, $rm, $txt, $un } from './ui/dom/_.js'
+tKhyMpb_etU_R1a6y6SlYA const box = $div('Panel'),
+b1k1cojCBL7Llpq22_pK3A btn = $btn('Btn Main')
+JJf1h8R39y3KQ0NBGpkW6g $txt(btn, '確定')
+XVtRoYfksLdBk6l7YOYKNw $add(box, btn)
+v8E-ti-NSQLfFj1jr8waZg $add(dom, box)
+Sfj9OcrAVdRXxgFnlEZjEQ const unmount = $un([$on(btn, 'tap', () => {})], () => $rm(dom, box))
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+Ch0Lj-UjJ3FreOGJVJzu3w 節點建立：`$new(tag, cls)`、`$div(cls)`、`$b(cls)`、`$btn(cls)`（自動設定 `type="button"`）、`$span(cls)`、`$a(cls)`、`$img(cls)`、`$scroll(cls)`
+mwRaoK-K09gl2zo_SWfBlg 節點讀寫：`$txt(el, text)`、`$cls(el, cls)`、`$toggle(el, cls, on)`、`$attr(el, key, val)`、`$get(el, key)`、`$has(el, cls)`、`$find(root, cls)`、`$style(el, obj)`
+A1o_7q4gItFeX8ceq0_f2A 樹形操作：`$add(parent, ...children)`、`$ins(parent, child, ref)`、`$rm(parent, child)`、`$clear(el)`、`$root()`
+pE8nq3iuDd_YTif2I-1cOw 事件與清理：`$on(el, evt, fn, opt)`（支援 `tap -> click` 映射與被動滾動監聽）、`$hub(target, evt, fn)`（基於 `WeakMap + Set` 按目標事件共享單一原生監聽並在歸零時自動解綁）、`$esc(fn)`、`un = $un(un_li, onDone)`

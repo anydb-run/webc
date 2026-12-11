@@ -1,0 +1,18 @@
+extends ./_.pug
+
+block body
+  section.IndexPage
+    .H1
+      h1 #{t.all || 'UI'}
+      if t.brief
+        .Brief #{t.brief}
+    each grp in group_li
+      section.Section
+        .O
+          span.Text #{grp.label}
+        .CardLi
+          each item in grp.items
+            a.Card(href=item.href)
+              .Name #{item.name}
+              if item.brief
+                .Brief #{item.brief}

@@ -1,0 +1,27 @@
+# Çoxsaylı mənbə əmrləri keçid paneli
+
+`Tab`、`Select`、`Code` və `store` elementlərindən ibarət birləşmiş əmr göstərmə paneli; səhifə başlıqlarına daxili endirimli seçimlər əlavə etmək, real vaxtda əmr çıxışını sinxronizasiya etmək və yerli tərcihləri qorumaq mümkündür.
+
+## İstifadə nümunəsi
+
+```js
+import CmdTab from './ui/CmdTab/_.js'
+
+const [setLabels, refresh, unmount] = CmdTab(
+  host,
+  [
+    ['online', 'Onlayn', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+    ['local', 'Yerli', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+  ],
+  'online',
+  'tab_key'
+)
+```
+
+## Parametr və qayıt dəyərləri
+
+- `dom`：sahib düyünün montaj nöqtəsi
+- `tab_li`：səhifə məlumat cütləri siyahısı `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+- `active_val`：defolt aktiv səhifənin açar dəyəri
+- `store_key`：seçilmiş səhifənin qorunması üçün istifadə olunan seçilən açar adı
+- Qayıtdırır `[setLabels, refresh, unmount]`：səhifə başlıqlarının dinamik yenilənməsi, əmr məzmununun məcburi yenilənməsi və montajdan çıxarılma təmizləmə funksiyası

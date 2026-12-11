@@ -1,0 +1,1411 @@
+$dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # 极简响应式值容器与派生订阅
+YO3e1ScVhRzi0Za7ekFNhQ 零依赖纯函数响应式信号容器，提供状态容器、派生计算与副作用绑定。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：创建基于 `Set` 的模块化订阅总线 `[on, emit]`；开启 `replay` 时，后续订阅者会立即收到最近一次触发的参数
+jfURrqMGjAjAvZKiTamnQg `val(init)`：创建响应值并返回 `[get, set, sub]`，值不变时通过 `Object.is` 自动跳过通知
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：根据依赖信号列表派生计算值，返回 `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：立即执行一次回调并订阅变化，返回取消订阅函数
+@README.md/af/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimumle reaksiewe waardehouer en afgeleide intekeninge
+YO3e1ScVhRzi0Za7ekFNhQ 'n Afhanklikheidsvrye, suiwer funksie-gebaseerde reaksiewe seinhouer wat 'n toestandhouer, afgeleide berekeninge en newe-effek-koppeling bied.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelde
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëksporteerde koppelvlakke
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Skep ’n modulêre intekenbus op grond van `Set` met `[on, emit]`; wanneer `replay` aangeskakel word, ontvang latere intekenare onmiddellik die parameters van die mees onlangse trigger
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Skep 'n reaksiewe waarde en gee `[get, set, sub]` terug; indien die waarde onveranderd bly, word kennisgewings outomaties oorgeslaan deur `Object.is` te gebruik
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Bereken 'n afgeleide waarde op grond van 'n lys van afhanklike seine en gee `[get, unmount, sub]` terug
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Voer die terugroepfunksie onmiddellik een keer uit en teken in op veranderinge; gee die kanselleerfunksie terug
+@README.md/am/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ሚኒማል ሪስፖንሲቭ የእሴት መያዣ እና የተወሰዱ ምዝገባ
+YO3e1ScVhRzi0Za7ekFNhQ ምንም ጥገኝነት የሌለው ንጹሕ ፈንክሽን ሪስፖንሲቭ ሲግናል መያዣ፤ የሁኔታ መያዣ፣ የተወሰዱ ስሌቶች እና የጎንዮሽ ውጤት ታስሮን ይሰጣል።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የሚያወጡት ኢንተርፌሶች
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：በ `Set` ላይ የተመሠረተ ሞዱላር ስብስክሪፕት ባስ `[on, emit]` ይፈጥራል፤ `replay` ሲነቃ፣ በኋላ የሚቀላቀሉ ተመዝጋቢዎች በቅርቡ የተነሳውን መለኪያ ወዲያው ይቀበላሉ።
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ሪስፖንሲቭ እሴት ይፈጥራል እና `[get, set, sub]`ን ይመልሳል፤ እሴቱ ሳይለወጥ ሲሆን `Object.is`ን በመጠቀም ማሳወቂያውን በራሱ ያሳልፋል
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：በጥገኝነት ሲግናሎች ዝርዝር ላይ በመመሥረት የተወሰደ እሴትን ያሰላል፤ `[get, unmount, sub]`ን ይመልሳል
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：ኮልባኩን ወዲያውኑ አንድ ጊዜ ያስፈጽማል እና ለለውጥ ይመዘገባል፤ ምዝገባውን የሚያሰናብት ፈንክሽንን ይመልሳል
+@README.md/ar/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # حاوية قيم استجابية مبسطة واشتقاقات قابلة للاشتراك
+YO3e1ScVhRzi0Za7ekFNhQ حاوية إشارات استجابية خالية من التبعيات ومعتمدة على دوال صرفة، توفر حاوية للحالة وحسابات مشتقة وربطًا للآثار الجانبية.
+TavC9qa-0VxLnyqVAHBTug # أمثلة على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # الواجهات المصدّرة
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：إنشاء ناشر اشتراكات معياري قائم على `Set` يوفّر `[on, emit]`؛ عند تفعيل `replay`، يتلقى المشتركون اللاحقون فورًا آخر وسيطة تم إطلاقها
+jfURrqMGjAjAvZKiTamnQg `val(init)`: إنشاء قيمة استجابية وإرجاع `[get, set, sub]`، مع تخطي الإشعارات تلقائيًا عند عدم تغير القيمة باستخدام `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: اشتقاق قيمة حسابية بناءً على قائمة إشارات الاعتماد، وإرجاع `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: تنفيذ الاستدعاء فورًا والاشتراك في التغيرات، وإرجاع دالة لإلغاء الاشتراك
+@README.md/as/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # অতি সৰল ৰেছপনছিভ মান কণ্টেইনাৰ আৰু বংশগত সাবস্ক্ৰিপচন
+YO3e1ScVhRzi0Za7ekFNhQ শূন্য-নিৰ্ভৰশীল পৰিশুদ্ধ ফাংচন ৰেছপনছিভ চিগনেল কণ্টেইনাৰ, যিয়ে ষ্টেট কণ্টেইনাৰ, বংশগত গণনা আৰু পাৰ্শ্ব-প্ৰভাৱ বান্ডলিং প্ৰদান কৰে।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপ'ৰ্ট কৰা ইণ্টাৰফেচ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set`-ভিত্তিক মডিউলাৰ চাবস্ক্ৰিপচন বাছ এটা সৃষ্টি কৰে `[on, emit]`；`replay` সক্ৰিয় কৰিলে, পিছৰ চাবস্ক্ৰাইবাৰসকলে শেহতীয়াকৈ ট্ৰিগাৰ হোৱা পেৰামিটাৰসমূহ তৎক্ষণাৎ পাব।
+jfURrqMGjAjAvZKiTamnQg `val(init)`：এটা ৰেছপনছিভ মান সৃষ্টি কৰি `[get, set, sub]` ঘূৰাই দিয়ে, মান অৱিকৃত থাকিলে `Object.is`-ৰ জৰিয়তে স্বয়ংক্ৰিয়ভাৱে নোটিফিকেচন বাদ দিয়ে
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：নিৰ্ভৰশীল চিগনেলৰ তালিকা অনুসৰি বংশগত গণনা মান, `[get, unmount, sub]` ঘূৰাই দিয়ে
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：কলবেক তৎক্ষণাৎ এবাৰ কাৰ্যকৰী কৰি পৰিৱৰ্তনৰ বাবে সাবস্ক্ৰাইব কৰে, সাবস্ক্ৰিপচন বাতিল কৰা ফাংচন ঘূৰাই দিয়ে
+@README.md/az/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimal reaktiv qiymət konteyneri və törəmə abunəliklər
+YO3e1ScVhRzi0Za7ekFNhQ Heç bir asılılığı olmayan, sırf funksional reaktiv siqnal konteyneri; vəziyyət konteyneri, törəmə hesablamalar və yan təsir bağlaması təmin edir.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunələri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac olunan interfeyslər
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` əsaslı modulyar abunə şinası `[on, emit]` yaradır; `replay` aktivləşdirildikdə, sonradan abunə olanlar ən son işə salınan parametrləri dərhal alırlar
+jfURrqMGjAjAvZKiTamnQg `val(init)`：reaktiv qiymət yaradır və `[get, set, sub]` qaytarır; qiymət dəyişmədikdə `Object.is` vasitəsilə bildiriş avtomatik keçirilir
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：asılılıq siqnalları siyahısına əsasən törəmə hesablama qiyməti yaradır və `[get, unmount, sub]` qaytarır
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：callback-i dərhal bir dəfə icra edir və dəyişikliklərə abunə olur; abunədən çıxma funksiyasını qaytarır
+@README.md/be/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Мінімалістычны рэактыўны кантэйнер значэнняў і падпіскі на вытворныя значэнні
+YO3e1ScVhRzi0Za7ekFNhQ Кантэйнер рэактыўных сігналаў на чыстых функцыях без залежнасцей, які забяспечвае кантэйнер стану, вытворнае вылічэнне і прывязку пабочных эфектаў.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспартныя інтэрфейсы
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：стварае мадульны шыну падпіскі на аснове `Set` `[on, emit]`；калі ўключана `replay`, наступныя падпісчыкі адразу атрымліваюць параметры апошняга спрацоўвання
+jfURrqMGjAjAvZKiTamnQg `val(init)` — стварае рэактыўнае значэнне і вяртае `[get, set, sub]`; калі значэнне не змяняецца, апавешчэнне аўтаматычна прапускаецца праз `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)` — вылічвае вытворнае значэнне на аснове спісу залежных сігналаў і вяртае `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)` — адразу выконвае зваротны выклік і падпісваецца на змены; вяртае функцыю адмены падпіскі
+@README.md/bg/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималистичен реактивен контейнер за стойности и производни абонаменти
+YO3e1ScVhRzi0Za7ekFNhQ Контейнер за реактивни сигнали с чисти функции и нулеви зависимости; предоставя контейнер за състояние, производни изчисления и свързване на странични ефекти.
+TavC9qa-0VxLnyqVAHBTug # Примери за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Създава модулен шинен механизъм за абонамент на базата на `Set` с методи `[on, emit]`；когато `replay` е активиран, последвалите абонати незабавно получават параметрите от последното задействане
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Създава реактивна стойност и връща `[get, set, sub]`; при непроменена стойност уведомленията се пропускат автоматично чрез `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Произвежда изчислена стойност въз основа на списък със сигнали-зависимости; връща `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Веднага изпълнява колбекa веднъж и се абонира за промени; връща функция за прекратяване на абонамента
+@README.md/bn/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # সর্বনিম্ন রেসপনসিভ মান-কনটেইনার ও ডেরাইভড সাবস্ক্রিপশন
+YO3e1ScVhRzi0Za7ekFNhQ শূন্য-নির্ভরতার পিউর-ফাংশন রেসপনসিভ সিগন্যাল কনটেইনার, যা স্টেট কনটেইনার, ডেরাইভড গণনা ও সাইড-ইফেক্ট বাইন্ডিং প্রদান করে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপোর্ট করা ইন্টারফেস
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set`-ভিত্তিক মডিউলার সাবস্ক্রিপশন বাস `[on, emit]` তৈরি করে; `replay` সক্রিয় থাকলে পরবর্তী সাবস্ক্রাইবাররা সর্বশেষ ট্রিগার হওয়া প্যারামিটারগুলো তৎক্ষণাৎ পাবে
+jfURrqMGjAjAvZKiTamnQg `val(init)`：একটি রেসপনসিভ মান তৈরি করে `[get, set, sub]` ফেরত দেয়, মান অপরিবর্তিত থাকলে `Object.is` দিয়ে স্বয়ংক্রিয়ভাবে নোটিফিকেশন এড়িয়ে যায়
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：নির্ভরশীল সিগন্যাল তালিকা থেকে ডেরাইভড মান গণনা করে `[get, unmount, sub]` ফেরত দেয়
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：কলব্যাকটি অবিলম্বে একবার নির্বাহ করে এবং পরিবর্তনের জন্য সাবস্ক্রাইব করে, সাবস্ক্রিপশন বাতিলের ফাংশন ফেরত দেয়
+@README.md/ca/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Contenidor de valors reactius minimalista amb subscripcions derivades
+YO3e1ScVhRzi0Za7ekFNhQ Contenidor de senyals reactius de funcions pures sense dependències, que ofereix contenidors d'estat, càlculs derivats i vinculació d'efectes secundaris.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies exportades
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：crea un bus de subscripció modular basat en `Set` amb `[on, emit]`；quan s'activa `replay`, els subscriptors posteriors reben immediatament els paràmetres de l'últim desencadenament
+jfURrqMGjAjAvZKiTamnQg `val(init)`: crea un valor reactiu i retorna `[get, set, sub]`; si el valor no canvia, omet automàticament les notificacions mitjançant `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: deriva un valor a partir d'una llista de senyals de dependència i retorna `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: executa immediatament el callback una vegada i se subscriu als canvis; retorna una funció per cancel·lar la subscripció
+@README.md/ckb/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # کۆنتەینەری بەهای ڕیسپۆنسڤی زۆر سادە و سووبسکریپشنی دەرهێنراو
+YO3e1ScVhRzi0Za7ekFNhQ کۆنتەینەری سیگناڵی ڕیسپۆنسڤی فەنکشناڵی خاڵی بەبێ هیچ وابەستەییەکی، کۆنتەینەری دۆخ، هەژمارکردنی دەرهێنراو و بەستنی کاریگەریی لاوەکی دابین دەکات.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ڕووکارە هەناردەکراوەکان
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：بە دروستکردنی باسی پەیوەندیی مۆدیولارێکی بنیاتنراو لەسەر `Set`، `[on, emit]` دروست دەکات؛ کاتێک `replay` چالاک دەکرێت، پەیوەندیدارانی دواتر دەستبەجێ پارامەتەرەکانی دوا جار هەڵگیرسێنراو وەردەگرن
+jfURrqMGjAjAvZKiTamnQg `val(init)`：بەهای ڕیسپۆنسڤ دروست دەکات و `[get, set, sub]` دەگەڕێنێتەوە؛ کاتێک بەها ناگۆڕێت، بە `Object.is` بە شێوەیەکی ئۆتۆماتیکی ئاگادارکردنەوەکان دەپەڕێنێتەوە
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：بەپێی لیستی سیگناڵە پشتبەستراوەکان بەهای هەژمارکراوی دەرهێنراو دروست دەکات و `[get, unmount, sub]` دەگەڕێنێتەوە
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：دەستبەجای جارێک کالباکەکە جێبەجێ دەکات و سووبسکرایب بە گۆڕانکارییەکان دەکات؛ فانکشنی هەڵوەشاندنەوەی سووبسکریپشن دەگەڕێنێتەوە
+@README.md/cs/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistický reaktivní kontejner hodnot a odvozených odběrů
+YO3e1ScVhRzi0Za7ekFNhQ Reaktivní kontejner signálů založený čistě na funkcích bez závislostí, který nabízí kontejner stavu, odvozené výpočty a vazbu vedlejších efektů.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportovaná rozhraní
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Vytvoří modulární odběratelskou sběrnici založenou na `Set` s metodami `[on, emit]`; při zapnutém `replay` obdrží noví odběratelé okamžitě parametry z posledního spuštění.
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Vytvoří reaktivní hodnotu a vrátí `[get, set, sub]`; pokud se hodnota nezmění, oznámení se pomocí `Object.is` automaticky přeskočí
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Odvodí výpočtovou hodnotu na základě seznamu závislých signálů a vrátí `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Okamžitě jednou spustí zpětné volání a odebírá změny, vrátí funkci pro zrušení odběru
+@README.md/cy/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Cynhwysydd gwerthoedd ymatebol syml iawn a chlymu deilliadol
+YO3e1ScVhRzi0Za7ekFNhQ Cynhwysydd signalau ymatebol swyddogaethau pur heb ddibyniaethau, sy'n darparu cynhwysydd cyflwr, cyfrifiadau deilliadol a chlymu effeithiau ochr.
+TavC9qa-0VxLnyqVAHBTug # Enghreifftiau defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwynebau allforio
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：creu bws tanysgrifio modiwlaidd `[on, emit]` yn seiliedig ar `Set`；pan fydd `replay` yn cael ei alluogi, bydd tanysgrifwyr dilynol yn derbyn ar unwaith y paramedrau a ysgogwyd ddiwethaf
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Creu gwerth ymatebol a dychwelyd `[get, set, sub]`; os oes dim newid yn y gwerth, sgorio hysbysiadau'n awtomatig drwy `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Cyfrifo gwerth deilliadol yn seiliedig ar restr signalau dibynnol, a dychwelyd `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Gweithredu'r callback unwaith ar unwaith a chlymu i newidiadau, a dychwelyd swyddogaeth canslo clym
+@README.md/da/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistisk responsiv værdikontainer og afledte abonnementer
+YO3e1ScVhRzi0Za7ekFNhQ Responsiv signalkontainer med rene funktioner uden afhængigheder, der tilbyder tilstandskontainere, afledte beregninger og binding af sideeffekter.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterede grænseflader
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Opret en modulær abonnementsbus baseret på `Set` med `[on, emit]`; når `replay` er aktiveret, modtager efterfølgende abonnenter straks de parametre, der blev udløst senest
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Opret en responsiv værdi og returnér `[get, set, sub]`, hvorpå notifikation automatisk springes over via `Object.is`, når værdien ikke ændres
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Beregn en afledt værdi ud fra listen over afhængige signaler og returnér `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Udfør callback'en én gang med det samme og abonner på ændringer, og returnér en funktion til at opsige abonnementet
+@README.md/de/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimaler responsiver Wertcontainer mit abgeleiteten Abonnements
+YO3e1ScVhRzi0Za7ekFNhQ Ein zustandsloser, reiner Funktions-Container für reaktive Signale, der Zustandsverwaltung, abgeleitete Berechnungen und die Bindung von Seiteneffekten bereitstellt.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiele
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Erstellt einen modularen, auf `Set` basierenden Abonnement-Bus `[on, emit]`；wenn `replay` aktiviert ist, erhalten nachfolgende Abonnenten sofort die Parameter des zuletzt ausgelösten Ereignisses
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Erstellt einen reaktiven Wert und gibt `[get, set, sub]` zurück; bleibt der Wert unverändert, werden Benachrichtigungen über `Object.is` automatisch übersprungen
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Leitet aus einer Liste von Abhängigkeitssignalen einen berechneten Wert ab und gibt `[get, unmount, sub]` zurück
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Führt den Callback sofort einmal aus und abonniert Änderungen; gibt eine Abbestellfunktion zurück
+@README.md/el/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Ελάχιστο αντιδραστικό δοχείο τιμών και παραγόμενες συνδρομές
+YO3e1ScVhRzi0Za7ekFNhQ Αντιδραστικό δοχείο σημάτων με αμιγείς συναρτήσεις και μηδενικές εξαρτήσεις, που παρέχει δοχείο κατάστασης, παραγόμενους υπολογισμούς και δέσμευση παρενεργειών.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Εξαγόμενες διεπαφές
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Δημιουργεί ένα αρθρωτό υποσυστηματικό λεωφορείο συνδρομών βασισμένο σε `Set` με τις λειτουργίες `[on, emit]`· όταν ενεργοποιηθεί η `replay`, οι επόμενοι συνδρομητές λαμβάνουν αμέσως τις παραμέτρους της τελευταίας εκκίνησης.
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Δημιουργεί μια αντιδραστική τιμή και επιστρέφει `[get, set, sub]`, με αυτόματη παράλειψη της ειδοποίησης μέσω `Object.is` όταν η τιμή δεν αλλάζει
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Παράγει μια υπολογισμένη τιμή βάσει της λίστας εξαρτώμενων σημάτων και επιστρέφει `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Εκτελεί αμέσως μία φορά τη συνάρτηση επανάκλησης και δημιουργεί συνδρομή στις μεταβολές, επιστρέφοντας τη συνάρτηση ακύρωσης της συνδρομής
+@README.md/en/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimal Reactive Value Container with Derived Subscriptions
+YO3e1ScVhRzi0Za7ekFNhQ A zero-dependency, pure-function reactive signal container that provides state management, derived computations, and side-effect binding.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported API
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Create a modular subscription bus `[on, emit]` based on `Set`; when `replay` is enabled, subsequent subscribers will immediately receive the parameters from the most recent trigger.
+jfURrqMGjAjAvZKiTamnQg `val(init)` creates a reactive value and returns `[get, set, sub]`, automatically skipping notification via `Object.is` when the value is unchanged
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)` derives a computed value from a list of dependent signals and returns `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)` immediately invokes the callback once and subscribes to changes, returning an unsubscribe function
+@README.md/eo/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalisma respondebla valorujo kaj derivita abono
+YO3e1ScVhRzi0Za7ekFNhQ Sendependa, pura-funkcia respondebla signalujo, kiu provizas statan ujon, derivitajn kalkulojn kaj ligadon de flankefektoj.
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportitaj interfacoj
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：kreas modulajn abonanĉan buson surbaze de `Set` kun `[on, emit]`；kiam `replay` estas ŝaltita, postaj abonantoj tuj ricevas la parametrojn de la lasta aktivigo
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Kreas respondeblan valoron kaj returnas `[get, set, sub]`; se la valoro ne ŝanĝiĝas, ĝi aŭtomate preterlasas sciigojn per `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Derivas kalkulitan valoron laŭ listo de dependaj signaloj kaj returnas `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Tuj plenumas la revenofunkcion unufoje kaj abonas ŝanĝojn; returnas funkcion por nuligi la abonon
+@README.md/es/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Contenedor reactivo de valores minimalista y suscripciones derivadas
+YO3e1ScVhRzi0Za7ekFNhQ Contenedor de señales reactivas sin dependencias y de funciones puras, que ofrece contenedores de estado, cálculos derivados y vinculación de efectos secundarios.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Crea un bus de suscripción modular basado en `Set` con `[on, emit]`; cuando `replay` está activado, los suscriptores posteriores reciben inmediatamente los parámetros del último disparo.
+jfURrqMGjAjAvZKiTamnQg `val(init)`: crea un valor reactivo y devuelve `[get, set, sub]`; si el valor no cambia, omite la notificación automáticamente mediante `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: calcula un valor derivado a partir de la lista de señales de dependencias y devuelve `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: ejecuta el callback de inmediato y se suscribe a los cambios; devuelve una función para cancelar la suscripción
+@README.md/et/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistlik reageeriv väärtusekonteiner ja tuletatud jälgimine
+YO3e1ScVhRzi0Za7ekFNhQ Sõltuvusteta puhtate funktsioonide põhine reageeriv signaalikonteiner, mis pakub olekukonteinerit, tuletatud arvutusi ja kõrvalmõjude sidumist.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporditavad liidesed
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Loo `Set`-põhine modulaarne tellimussõlm `[on, emit]`; kui `replay` on lubatud, saavad hilisemad tellijad kohe viimati käivitatud parameetrid
+jfURrqMGjAjAvZKiTamnQg `val(init)`: loob reageeriva väärtuse ja tagastab `[get, set, sub]`; kui väärtus ei muutu, jätab see `Object.is` abil teavitamise automaatselt vahele
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: arvutab sõltuvussignaalide loendi põhjal tuletatud väärtuse ja tagastab `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: täidab tagasisidefunktsiooni kohe ühe korra ja jälgib muutusi, tagastades tellimuse tühistamise funktsiooni
+@README.md/eu/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Balio-kontainer minimalista erreaktibo eta deribaturiko harpidetzak
+YO3e1ScVhRzi0Za7ekFNhQ Mendetasunik gabeko funtzio hutsen seinale-kontainer erreaktiboa; egoera-kontainerrak, kalkulu deribatuekin eta alde-efektuen loturak eskaintzen ditu.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportaturiko interfazeak
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：sortu `Set` batean oinarritutako harpidetza-bus modular bat `[on, emit]`；`replay` aktibatzen denean, ondorengo harpidedunek berehala jasoko dute azken aldiz aktibatutako parametroa
+jfURrqMGjAjAvZKiTamnQg `val(init)`: balio erreaktiboa sortzen du eta `[get, set, sub]` itzultzen du; balioa aldatzen ez denean, `Object.is` bidez jakinarazpena automatikoki saltatzen du
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: menpe dauden seinaleen zerrendan oinarrituz balio deribatua kalkulatzen du, eta `[get, unmount, sub]` itzultzen du
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: deialdia berehala behin exekutatzen du eta aldaketen harpidetza egiten du; harpidetza bertan behera uzteko funtzioa itzultzen du
+@README.md/fa/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # کانتینر مقادیر واکنش‌گرای مینیمال و اشتراک‌گذاری مشتق‌شده
+YO3e1ScVhRzi0Za7ekFNhQ کانتینر سیگنال واکنش‌گرای تابعی خالص و بدون وابستگی؛ کانتینر وضعیت، محاسبات مشتق‌شده و اتصال اثرات جانبی را فراهم می‌کند.
+TavC9qa-0VxLnyqVAHBTug # مثال‌های استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های قابل صادرات
+NYsD5v-AVfjp9Qzb_lhmMg یک باس اشتراک‌گذاری ماژولار مبتنی بر `Set` به‌شکل `[on, emit]` ایجاد می‌کند؛ هنگام فعال‌کردن `replay`، مشترکان بعدی بلافاصله آخرین پارامترهای تحریک‌شده را دریافت خواهند کرد
+jfURrqMGjAjAvZKiTamnQg `val(init)`: یک مقدار واکنش‌گرا ایجاد و `[get, set, sub]` را برمی‌گرداند؛ اگر مقدار تغییر نکند، اطلاع‌رسانی با `Object.is` به‌طور خودکار رد می‌شود
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: بر اساس لیست سیگنال‌های وابسته، مقدار محاسبه‌شده‌ی مشتق‌شده را ایجاد و `[get, unmount, sub]` را برمی‌گرداند
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: فراخوانی را یک‌بار بلافاصله اجرا و به تغییرات آن اشتراک می‌گذارد؛ تابع لغو اشتراک را برمی‌گرداند
+@README.md/fi/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimaalinen responsiivinen arvosäiliö ja johdettu tilaus
+YO3e1ScVhRzi0Za7ekFNhQ Riippumaton, puhtaasti funktiomainen responsiivinen signaalikonteksti, joka tarjoaa tilakontekstin, johdettuja laskelmia ja sivuvaikutusten sitomisen.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Viedyt rajapinnat
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Luo modulaarinen tilausväylä `Set`-tietorakenteeseen perustuen `[on, emit]`; kun `replay` on käytössä, myöhemmin tilaavat vastaanottavat välittömästi viimeksi laukaistujen parametrien arvot.
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Luo responsiivisen arvon ja palauttaa `[get, set, sub]`. Jos arvo ei muutu, ilmoitus ohitetaan automaattisesti `Object.is`-vertailulla
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Laskee johdetun arvon riippuvuussignaalien luettelon perusteella ja palauttaa `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Suorittaa kutsufunktion välittömästi kerran ja tilaa muutokset. Palauttaa tilauksen purkamiseen tarvittavan funktion
+@README.md/fr/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Conteneur de valeurs réactives minimaliste et abonnements dérivés
+YO3e1ScVhRzi0Za7ekFNhQ Conteneur de signaux réactifs en fonction pure, sans dépendance, offrant un conteneur d'état, un calcul dérivé et une liaison d'effets de bord.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interface exportée
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)` : crée un bus d'abonnement modulaire basé sur `Set` `[on, emit]` ; lorsque `replay` est activé, les abonnés ultérieurs reçoivent immédiatement les paramètres de la dernière activation
+jfURrqMGjAjAvZKiTamnQg `val(init)` : crée une valeur réactive et renvoie `[get, set, sub]` ; si la valeur ne change pas, la notification est automatiquement ignorée via `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)` : dérive une valeur calculée à partir d'une liste de signaux dépendants et renvoie `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)` : exécute immédiatement le rappel une fois et s'abonne aux changements ; renvoie la fonction de désabonnement
+@README.md/ga/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Coinníleoir luach freagrúil simplí agus fógraíochtaí díorthaithe
+YO3e1ScVhRzi0Za7ekFNhQ Coinníleoir comharthaí freagrúla glanfheidhme gan aon spleáchas, a sholáthraíonn coinníleoir stádais, ríomhanna díorthaithe agus nascadh éifeachtaí taobh.
+TavC9qa-0VxLnyqVAHBTug # Samplaí úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadain easpórtáilte
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：cruthaíonn bus fógraíochta modúlach bunaithe ar `Set` `[on, emit]`; nuair a chuirtear `replay` ar siúl, gheobhaidh fógróirí níos déanaí na paraiméadair ón bpreabadh is déanaí láithreach
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Cruthaíonn luach freagrúil agus tabhairtear ar ais `[get, set, sub]`; nuair nach n-athraíonn an luach, seachnaítear fógraí go huathoibríoch trí `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Ríomhann luach díorthaithe bunaithe ar liosta comharthaí spleáchais, agus tabhairtear ar ais `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Riteann an cúlbhriseadh uair amháin láithreach agus foscróitear athruithe; tabhairtear ar ais an fheidhm chun an fógraíocht a chur deireadh léi
+@README.md/gd/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Containgeadh luachan freagairteach sònraichte agus fo-sgrìobhadhean às a dh'aindeoin
+YO3e1ScVhRzi0Za7ekFNhQ Containgeadh comharran freagairteach le gnìomhan glan gun eisimeileachdan, a' toirt seachad containgeadh staid, àireamhachadh às a dh'aindeoin agus ceangal buaidhean taobhach.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean a-mach
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：cruthaich bus fo-sgrìobhaidh modhail stèidhichte air `Set` `[on, emit]`; nuair a thèid `replay` a chur air, gheibh fo-sgrìobhadairean às dèidh sin paramadairean an truiceir mu dheireadh sa bhad
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Cruthaich luach freagairteach agus till `[get, set, sub]`; nuair nach atharraich an luach, thathar a' leigeil seachad fiosan gu fèin-ghluasadach tro `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Àireamh luach às a dh'aindeoin stèidhichte air liosta chomharran eisimeileachd, agus till `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Ruit an cùl-gairm aon uair sa bhad agus fo-sgrìobh ri atharrachaidhean, agus till gnìomh airson an fo-sgrìobhadh a chur dheth
+@README.md/gl/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Contedor de valores reactivo minimalista e subscricións derivadas
+YO3e1ScVhRzi0Za7ekFNhQ Contedor de sinais reactivos de funcións puras e sen dependencias, que proporciona contedores de estado, cálculos derivados e vinculación de efectos secundarios.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Crea un bus de subscrición modular baseado en `Set` `[on, emit]`; cando se activa `replay`, os subscritores posteriores reciben de inmediato os parámetros da última activación
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Crea un valor reactivo e devolve `[get, set, sub]`; se o valor non cambia, omítese automaticamente a notificación mediante `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Deriva un valor a partir dunha lista de sinais de dependencia e devolve `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Executa a función de retorno unha vez de inmediato e subscríbese aos cambios; devolve a función para cancelar a subscrición
+@README.md/gu/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # અત્યંત સરળ રિસ્પોન્સિવ મૂલ્ય કન્ટેનર અને વ્યુત્પન્ન સબ્સ્ક્રિપ્શન
+YO3e1ScVhRzi0Za7ekFNhQ શૂન્ય-નિર્ભરતાવાળું શુદ્ધ-ફંક્શન રિસ્પોન્સિવ સિગ્નલ કન્ટેનર, જે સ્ટેટ કન્ટેનર, વ્યુત્પન્ન ગણતરી અને સાઇડ-ઇફેક્ટ બાઇન્ડિંગ પૂરું પાડે છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # એક્સપોર્ટ કરેલા ઇન્ટરફેસ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` પર આધારિત મોડ્યુલર સબ્સ્ક્રિપ્શન બસ `[on, emit]` બનાવે છે; `replay` સક્રિય હોય ત્યારે, પછીથી સબ્સ્ક્રાઇબ થયેલા સબ્સ્ક્રાઇબર્સને તરત જ છેલ્લી વાર ટ્રિગર થયેલા પેરામીટર્સ મળે છે
+jfURrqMGjAjAvZKiTamnQg `val(init)`: રિસ્પોન્સિવ મૂલ્ય બનાવે છે અને `[get, set, sub]` પાછું આપે છે; મૂલ્ય ન બદલાય ત્યારે `Object.is` દ્વારા સૂચનાઓ સ્વચાલિત રીતે ટાળવામાં આવે છે
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: નિર્ભરતા સિગ્નલ યાદીના આધારે વ્યુત્પન્ન ગણતરીનું મૂલ્ય બનાવે છે, `[get, unmount, sub]` પાછું આપે છે
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: કોલબેકને તરત એક વાર નિષ્પાદિત કરે છે અને પરિવર્તનો માટે સબ્સ્ક્રાઇબ કરે છે, સબ્સ્ક્રિપ્શન રદ કરવાનું ફંક્શન પાછું આપે છે
+@README.md/he/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # מכלית ערכים רספונסיבית מינימליסטית ומנויים נגזרים
+YO3e1ScVhRzi0Za7ekFNhQ מכלית אותות רספונסיבית מבוססת פונקציות טהורות ללא תלויות, המספקת מכלית מצב, חישובים נגזרים וקישור לאפקטים צדדיים.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ממשקים המיוצאים
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：יוצר אוטובוס מנויים מודולרי מבוסס `Set` `[on, emit]`；כאשר `replay` מופעל, מנויים חדשים יקבלו מיד את הפרמטרים של ההפעלה האחרונה
+jfURrqMGjAjAvZKiTamnQg `val(init)`: יוצרת ערך רספונסיבי ומחזירה `[get, set, sub]`, וכשהערך אינו משתנה, ההתראות מדלגות אוטומטית באמצעות `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: מחשבת ערך נגזר על סמך רשימת אותות התלות, ומחזירה `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: מבצעת את פונקציית החזרה פעם אחת מיד ומנוסה לשינויים, ומחזירה פונקציה לביטול המנוי
+@README.md/hi/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # अत्यंत सरल रिस्पॉन्सिव वैल्यू कंटेनर और डेरिव्ड सब्सक्रिप्शन
+YO3e1ScVhRzi0Za7ekFNhQ शून्य-डिपेंडेंसी, शुद्ध-फ़ंक्शन रिस्पॉन्सिव सिग्नल कंटेनर, जो स्टेट कंटेनर, डेरिव्ड कंप्यूटेशन और साइड-इफ़ेक्ट बाइंडिंग प्रदान करता है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यात इंटरफ़ेस
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` पर आधारित मॉड्यूलर सब्सक्रिप्शन बस `[on, emit]` बनाता है; जब `replay` चालू होता है, तो बाद के सब्सक्राइबर तुरंत हाल ही में ट्रिगर किए गए पैरामीटर प्राप्त कर लेते हैं।
+jfURrqMGjAjAvZKiTamnQg `val(init)`: रिस्पॉन्सिव वैल्यू बनाता है और `[get, set, sub]` लौटाता है; वैल्यू अपरिवर्तित रहने पर `Object.is` के द्वारा नोटिफ़िकेशन स्वचालित रूप से स्किप कर देता है
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: डिपेंडेंसी सिग्नल सूची के आधार पर डेरिव्ड कंप्यूटेड वैल्यू बनाता है, और `[get, unmount, sub]` लौटाता है
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: कॉलबैक को तुरंत एक बार निष्पादित करता है और परिवर्तनों के लिए सब्सक्राइब करता है; अनसब्सक्राइब फ़ंक्शन लौटाता है
+@README.md/hr/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistički responsivni spremnik vrijednosti i izvedene pretplate
+YO3e1ScVhRzi0Za7ekFNhQ Responsivni spremnik signala u obliku čistih funkcija bez ovisnosti, koji pruža spremnik stanja, izvedene izračune i vezanje nuspojava.
+TavC9qa-0VxLnyqVAHBTug # Primjeri uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozena sučelja
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：stvara modularnu sabirnicu pretplata zasnovanu na `Set`u `[on, emit]`；kada je `replay` uključen, kasniji pretplatnici odmah primaju parametre posljednjeg pokretanja
+jfURrqMGjAjAvZKiTamnQg `val(init)`: stvara responsivnu vrijednost i vraća `[get, set, sub]`; ako se vrijednost ne promijeni, obavijesti se automatski izostavljaju putem `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: izračunava izvedenu vrijednost na temelju popisa ovisnih signala i vraća `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: odmah jednom izvršava povratnu funkciju i pretplaćuje se na promjene, vraća funkciju za otkazivanje pretplate
+@README.md/hu/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimális reaktív értéktároló és származtatott feliratkozások
+YO3e1ScVhRzi0Za7ekFNhQ Nullafüggőségű, tisztán funkcionális reaktív jeltároló, amely állapottárolót, származtatott számításokat és mellékhatás-kötést biztosít.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfészek
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Létrehoz egy `Set` alapú, moduláris előfizetési buszt `[on, emit]`; ha a `replay` be van kapcsolva, az ezt követő előfizetők azonnal megkapják az utolsó kiváltás paramétereit
+jfURrqMGjAjAvZKiTamnQg `val(init)`: reaktív értéket hoz létre, és `[get, set, sub]`-t ad vissza; változatlan érték esetén az `Object.is` segítségével automatikusan kihagyja az értesítést.
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: a függőségi jellista alapján származtatott értéket számít ki, és `[get, unmount, sub]`-t ad vissza.
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: azonnal végrehajtja egyszer a visszahívást, és feliratkozik a változásokra; visszaadja a leiratkozó függvényt.
+@README.md/hy/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Մինիմալ ռեսպոնսիվ արժեքի կոնտեյներ և արտածված բաժանորդագրություն
+YO3e1ScVhRzi0Za7ekFNhQ Զրոյական կախվածություններով զուտ ֆունկցիոնալ ռեսպոնսիվ ազդանշանային կոնտեյներ, որը ապահովում է վիճակի կոնտեյներ, արտածված հաշվարկներ և կողմնակի ազդեցությունների կապում։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտահանվող ինտերֆեյսներ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：ստեղծում է `Set`-ի վրա հիմնված մոդուլային բաժանորդագրման անունակ `[on, emit]`․ `replay`-ը միացնելու դեպքում հետագա բաժանորդները անմիջապես կստանան վերջին գործարկման պարամետրերը
+jfURrqMGjAjAvZKiTamnQg `val(init)`․ ստեղծում է ռեսպոնսիվ արժեք և վերադարձնում `[get, set, sub]`․ արժեքի անփոփոխության դեպքում `Object.is`-ի միջոցով ինքնաբերաբար բաց է թողնվում ծանուցումը
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`․ կախված ազդանշանների ցանկի հիման վրա արտածում է հաշվարկված արժեք և վերադարձնում `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`․ անմիջապես մեկ անգամ կատարում է հետադարձ ֆունկցիան և բաժանորդագրվում փոփոխություններին, վերադարձնում է բաժանորդագրությունը չեղարկող ֆունկցիա
+@README.md/id/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Wadah nilai responsif minimalis dan langganan turunan
+YO3e1ScVhRzi0Za7ekFNhQ Wadah sinyal responsif berbasis fungsi murni tanpa dependensi, menyediakan wadah status, komputasi turunan, dan pengikatan efek samping.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antarmuka yang diekspor
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Membuat bus berlangganan modular berbasis `Set` `[on, emit]`; saat `replay` diaktifkan, pelanggan berikutnya akan langsung menerima parameter dari pemicuan terakhir
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Membuat nilai responsif dan mengembalikan `[get, set, sub]`, jika nilai tidak berubah, notifikasi otomatis dilewati melalui `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Menghasilkan nilai komputasi turunan berdasarkan daftar sinyal dependensi, mengembalikan `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Menjalankan callback sekali secara langsung dan berlangganan perubahannya, mengembalikan fungsi pembatal langganan
+@README.md/is/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Einfalt viðbragðsvætt gildisgeymir og afleidd áskrift
+YO3e1ScVhRzi0Za7ekFNhQ Hreinfallur viðbragðsvætt merki án háðlegra, með ástandsgeyma, afleiddum útreikningum og bindingu við aukáhrif.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Útflutt viðmót
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Býr til móðulbundið áskriftarskort á grundvelli `Set` með `[on, emit]`; þegar `replay` er virkjað fá síðari áskrifendur samstundis síðustu stillingar sem virkjuðu viðburðinn
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Setur upp viðbragðsvætt gildi og skilar `[get, set, sub]`; ef gildið breytist ekki er tilkynning sjálfkrafa sleppt með `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Útiréknar afleitt gildi út frá list yfir háð merki og skilar `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Keyrir afturkall einu sinni samstundis og skráir sig fyrir breytingum; skilar falli til að hætta áskriftinni
+@README.md/it/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Contenitore di valori reattivi minimalista e sottoscrizioni derivate
+YO3e1ScVhRzi0Za7ekFNhQ Contenitore di segnali reattivi in funzioni pure senza dipendenze, che offre contenitori di stato, calcoli derivati e gestione degli effetti collaterali.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfacce esportate
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：crea un bus di sottoscrizione modulare basato su `Set` `[on, emit]`；se `replay` è abilitato, i sottoscrittori successivi riceveranno immediatamente gli ultimi parametri attivati
+jfURrqMGjAjAvZKiTamnQg `val(init)`: crea un valore reattivo e restituisce `[get, set, sub]`; se il valore non cambia, le notifiche vengono automaticamente saltate tramite `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: deriva un valore calcolato in base a una lista di segnali di dipendenza e restituisce `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: esegue immediatamente una volta il callback e si iscrive alle modifiche, restituendo la funzione per annullare la sottoscrizione
+@README.md/ja/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # 最小限のレスポンシブ値コンテナと派生サブスクライブ
+YO3e1ScVhRzi0Za7ekFNhQ ゼロ依存の純関数的リアクティブシグナルコンテナで、状態コンテナ、派生計算、サイドエフェクトのバインディングを提供する。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポートされるインターフェース
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` を基にしたモジュール式のサブスクリプションバス `[on, emit]` を作成します。`replay` を有効にすると、後続の購読者は直近でトリガーされた引数を即座に受け取ります
+jfURrqMGjAjAvZKiTamnQg `val(init)`：レスポンシブ値を作成し、`[get, set, sub]` を返します。値が変わらない場合は `Object.is` によって通知が自動的にスキップされます。
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：依存シグナルリストに基づいて派生計算値を生成し、`[get, unmount, sub]` を返します。
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：コールバックを直ちに1回実行し、その後の変化をサブスクライブします。アンサブスクライブ関数を返します。
+@README.md/ka/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # მინიმალისტური რეაგირებადი მნიშვნელობის კონტეინერი და წარმოებული გამოწერა
+YO3e1ScVhRzi0Za7ekFNhQ ნულოვანი დამოკიდებულების, სუფთა ფუნქციური რეაგირებადი სიგნალის კონტეინერი, რომელიც უზრუნველყოფს მდგომარეობის კონტეინერს, წარმოებულ გამოთვლასა და გვერდითი ეფექტების დაბმას.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტირებული ინტერფეისი
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：შექმნის `Set`-ზე დაფუძნებულ მოდულურ გამოწერის შინაარსს `[on, emit]`；როდესაც `replay` ჩართულია, შემდგომი გამომწერები დაუყოვნებლივ მიიღებენ ბოლო გაშვების პარამეტრებს
+jfURrqMGjAjAvZKiTamnQg `val(init)`: რეაგირებად მნიშვნელობას ქმნის და `[get, set, sub]`-ს აბრუნებს; მნიშვნელობის შეუცვლელი შემთხვევაში `Object.is`-ის მეშვეობით ავტომატურად ხტის შეტყობინებას
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: დამოკიდებულების სიგნალების სიის საფუძველზე წარმოებულ გამოთვლილ მნიშვნელობას ქმნის და `[get, unmount, sub]`-ს აბრუნებს
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: მოწვევით ფუნქციას ერთხელ მაშინვე ასრულებს და ცვლილებებზე გამოწერას აკეთებს; აბრუნებს გამოწერის გაუქმების ფუნქციას
+@README.md/kk/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималды реактивті мәндер ыдысы мен туынды жазылымдар
+YO3e1ScVhRzi0Za7ekFNhQ Тәуелділіксіз таза функциялық реактивті сигнал ыдысы, күй ыдысын, туынды есептеуді және қосымша әсерлерді байланыстыруды ұсынады.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортталған интерфейстер
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` негізіндегі модульдік жазылу шинасын `[on, emit]` құрастырады; `replay` қосылғанда, кейінгі жазылушылар ең соңғы іске қосылған параметрлерді дереу алады
+jfURrqMGjAjAvZKiTamnQg `val(init)`: реактивті мәнді жасап `[get, set, sub]` қайтарады, мән өзгермесе `Object.is` арқылы хабарламаны автоматты өткізіп жібереді
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: тәуелді сигналдар тізімі бойынша туынды мәнді есептеп `[get, unmount, sub]` қайтарады
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: қайтару функциясын бір рет дереу орындап өзгерістерге жазылады, жазылымнан бас тарту функциясын қайтарады
+@README.md/km/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # កុងតឺន័រតម្លៃឆ្លើយតបខ្លីបំផុត និងការជាវបន្ថែម
+YO3e1ScVhRzi0Za7ekFNhQ កុងតឺន័រសញ្ញាឆ្លើយតប ហ្វាំងសុនសុទ្ធ មិនពឹងផ្អែកលើអ្វីទាំងអស់ ផ្តល់នូវកុងតឺន័រស្ថានភាព ការគណនាបន្ថែម និងការភ្ជាប់ផលឥទ្ធិពលបន្ថែម។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # អ៊ីនធឺហ្វេសដែលបាននាំចេញ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：បង្កើតប៊ូសសារព័ត៌មានសម្រាប់ការសរសេរតាមម៉ូឌុលដែលផ្អែកលើ `Set` `[on, emit]`；នៅពេលបើក `replay` អ្នកសរសេរដែលបន្ទាប់មកនឹងទទួលបានប៉ារ៉ាម៉ែត្រដែលត្រូវបានបញ្ជូនលើកចុងក្រោយភ្លាមៗ
+jfURrqMGjAjAvZKiTamnQg `val(init)`៖ បង្កើតតម្លៃឆ្លើយតប ហើយត្រឡប់ `[get, set, sub]` ពេលតម្លៃមិនផ្លាស់ប្តូរ នឹងលុបការជូនដំណឹងដោយស្វ័យប្រវត្តិតាមរយៈ `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`៖ បង្កើតតម្លៃគណនាបន្ថែមដោយផ្អែកលើបញ្ជីសញ្ញាអាស្រ័យ ហើយត្រឡប់ `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`៖ ដំណើរការកូដប្រតិកម្មម្តងភ្លាមៗ និងជាវការផ្លាស់ប្តូរ ហើយត្រឡប់ហ្វាំងសុនសម្រាប់លុបចោលការជាវ
+@README.md/kn/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ಅತ್ಯಂತ ಸರಳ ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ಮೌಲ್ಯ ಸಂಗ್ರಾಹಕ ಮತ್ತು ವ್ಯುತ್ಪನ್ನ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್
+YO3e1ScVhRzi0Za7ekFNhQ ಶೂನ್ಯ ಅವಲಂಬನೆ ಶುದ್ಧ-ಫಂಕ್ಷನ್ ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ಸಿಗ್ನಲ್ ಸಂಗ್ರಾಹಕ; ಸ್ಥಿತಿ ಸಂಗ್ರಾಹಕ, ವ್ಯುತ್ಪನ್ನ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಪಾರ್ಶ್ವಪರಿಣಾಮ ಬಂಧನವನ್ನು ಒದಗಿಸುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ರಫ್ತು ಮಾಡುವ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` ಆಧಾರಿತ ಮಾಡ್ಯುಲರ್ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್ ಬಸ್ `[on, emit]` ಅನ್ನು ಸೃಷ್ಟಿಸುತ್ತದೆ; `replay` ಸಕ್ರಿಯವಾಗಿದ್ದಾಗ, ನಂತರದ ಸಬ್‌ಸ್ಕ್ರೈಬರ್‌ಗಳು ಇತ್ತೀಚೆಗೆ ಟ್ರಿಗರ್ ಆದ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳನ್ನು ತಕ್ಷಣವೇ ಪಡೆಯುತ್ತಾರೆ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ಮೌಲ್ಯವನ್ನು ಸೃಷ್ಟಿಸಿ `[get, set, sub]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಮೌಲ್ಯ ಬದಲಾಗದಿದ್ದರೆ `Object.is` ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಧಿಸೂಚನೆ ತಪ್ಪಿಸುತ್ತದೆ
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ಅವಲಂಬನಾ ಸಿಗ್ನಲ್‌ಗಳ ಪಟ್ಟಿಯ ಆಧಾರದಲ್ಲಿ ವ್ಯುತ್ಪನ್ನ ಲೆಕ್ಕಾಚಾರ ಮೌಲ್ಯವನ್ನು ರಚಿಸಿ, `[get, unmount, sub]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：ಕಾಲ್‌ಬ್ಯಾಕ್ ಅನ್ನು ತಕ್ಷಣ ಒಮ್ಮೆ ನಿರ್ವಹಿಸಿ ಬದಲಾವಣೆಗಳಿಗೆ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡುತ್ತದೆ; ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್ ರದ್ದುಪಡಿಸುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+@README.md/ko/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # 최소한 반응형 값 컨테이너 및 파생 구독
+YO3e1ScVhRzi0Za7ekFNhQ 의존성이 없는 순수 함수 기반 반응형 시그널 컨테이너로, 상태 컨테이너, 파생 계산 및 부수 효과 바인딩을 제공합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내기 인터페이스
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` 기반의 모듈형 구독 버스 `[on, emit]`를 생성합니다. `replay`가 활성화된 경우, 이후 구독자는 가장 최근에 트리거된 파라미터를 즉시 받게 됩니다.
+jfURrqMGjAjAvZKiTamnQg `val(init)`：반응형 값을 생성하고 `[get, set, sub]`를 반환하며, 값이 변경되지 않으면 `Object.is`를 통해 자동으로 알림을 건너뛴다
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：의존 신호 목록에 따라 파생 계산 값을 생성하고 `[get, unmount, sub]`를 반환한다
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：콜백을 즉시 한 번 실행하고 변경 사항을 구독하며, 구독 취소 함수를 반환한다
+@README.md/ku/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Konteynera nirxên responsîv a hêsan û aboneyên ji wê derketî
+YO3e1ScVhRzi0Za7ekFNhQ Konteynera sînyalên responsîv a bi fonksiyonên saf û bêyî kêmasiyên derveyî; konteynera rewşê, hesabkirina ji nirxên din û girêdana bandorên alî pêşkêş dike.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Navgînên derxistinê
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set`-ê li ser avakirina busa aboneya moduler `[on, emit]` ava dike; dema `replay` tê çalak kirin, aboneyên paşê yekser parametreyên cara dawî yên ku hatine tetmînkirin werdigirin
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Nirxekî responsîv diafirîne û `[get, set, sub]` vedigere; dema nirx neguherî, bi `Object.is` agahdarkirin bixweber tê derbas kirin
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Li gorî lîsteya sînyalên girêdayî nirxekî hesabkirî derdixe; `[get, unmount, sub]` vedigere
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Yek carê bixweber fonksiyona paşvevedanê pêk tîne û ji guherînên wê abone dibe; fonksiyona betalkirina aboneyê vedigere
+@README.md/ky/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималдуу адаптивдүү маани контейнери жана туунду жазылуу
+YO3e1ScVhRzi0Za7ekFNhQ Эч кандай көз карандылыгы жок, таза функцияларга негизделген адаптивдүү сигнал контейнери; абал контейнерин, туунду эсептөөлөрдү жана кошуучу таасирлерди байланыштырууну камсыздайт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттолгон интерфейс
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` негизиндеги модульдук жазылуу шинасын `[on, emit]` түзөт; `replay` иштетилгенде, кийинки жазылуучулар акыркы ирет иштетилген параметрлерди дароо алышат
+jfURrqMGjAjAvZKiTamnQg `val(init)`：адаптивдүү маанини түзүп, `[get, set, sub]` кайтарат; маани өзгөрбөсө, `Object.is` аркылуу билдирүүнү автоматтык түрдө өткөрүп жиберет
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：көз каранды сигналдардын тизмеси боюнча туунду маанини эсептеп, `[get, unmount, sub]` кайтарат
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：каллбекти дароо бир жолу аткарып, өзгөрүүлөргө жазылат; жазылуудан баш тартуучу функцияны кайтарат
+@README.md/lo/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ກ່ອງຄ່າແບບ Responsive ທີ່ງ່າຍດາຍ ແລະ ການສັບສະໝັກຄ່າທີ່ສ້າງຕາມ
+YO3e1ScVhRzi0Za7ekFNhQ ກ່ອງສັນຍານແບບ Responsive ທີ່ເປັນຟັງຊັນບໍລິສຸດ ແລະ ບໍ່ຕ້ອງອາໄສເຄື່ອງມືເພີ່ມ, ໃຫ້ບໍລິການກ່ອງສະຖານະ, ການຄຳນວນຄ່າທີ່ສ້າງຕາມ ແລະ ການຜູກມັດຜົນຂ້າງຄຽງ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ໜ້າຕໍ່ທີ່ສົ່ງອອກ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：ສ້າງບັສສະບັບສາຍແບບໂມດູລາທີ່ອີງໃສ່ `Set` `[on, emit]`；ເມື່ອເປີດໃຊ້ `replay`，ຜູ້ຕິດຕາມທີ່ເຂົ້າມາໃໝ່ຈະໄດ້ຮັບພາລາມິເຕີທີ່ຖືກກະທົບຄັ້ງລ່າສຸດທັນທີ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ສ້າງຄ່າແບບ Responsive ແລະ ສົ່ງຄືນ `[get, set, sub]`，ເມື່ອຄ່າບໍ່ປ່ຽນແປງຈະຂ້າມການແຈ້ງເຕືອນໂດຍອັດຕະໂນມັດຜ່ານ `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ສ້າງຄ່າຄຳນວນຕາມຈາກລາຍການສັນຍານທີ່ເປັນຕົວຂຶ້ນກັບ，ສົ່ງຄືນ `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：ດຳເນີນການເອີ້ນກັບໜຶ່ງຄັ້ງທັນທີ ແລະ ສັບສະໝັກການປ່ຽນແປງ，ສົ່ງຄືນຟັງຊັນຍົກເລີກການສັບສະໝັກ
+@README.md/lt/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistinis reaktyvus vertės konteineris su išvestinėmis prenumeratomis
+YO3e1ScVhRzi0Za7ekFNhQ Nulinių priklausomybių grynosios funkcijos reaktyvus signalų konteineris, teikiantis būsenos konteinerį, išvestinius skaičiavimus ir šalutinių poveikių susiejimą.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojamos sąsajos
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：sukuria moduliuotą prenumeratos magistralę, pagrįstą `Set` `[on, emit]`; įjungus `replay`, vėliau prisijungę abonentai iškart gauna paskutinio sužadinimo parametrus
+jfURrqMGjAjAvZKiTamnQg `val(init)`: sukuria reaktyviąją vertę ir grąžina `[get, set, sub]`; kai vertė nekinta, pranešimai automatiškai praleidžiami per `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: pagal priklausomybių signalų sąrašą apskaičiuoja išvestinę vertę ir grąžina `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: nedelsdamas vieną kartą vykdo skambučio funkciją ir prenumeruoja pokyčius, grąžindamas prenumeratos nutraukimo funkciją
+@README.md/lv/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimālistisks responsīvu vērtību konteiners un atvasināta abonēšana
+YO3e1ScVhRzi0Za7ekFNhQ Atkarību neizmantojot, tīri funkcionāls responsīvu signālu konteiners, kas nodrošina stāvokļa konteinerus, atvasinātus aprēķinus un blakusefektu piesaisti.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemēri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportējamā saskarne
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：izveido uz `Set` balstītu modulāru abonēšanas sīklielgabalu `[on, emit]`; aktivizējot `replay`, turpmākie abonenti nekavējoties saņem pēdējās izraisīšanas parametrus
+jfURrqMGjAjAvZKiTamnQg `val(init)`: izveido responsīvu vērtību un atgriež `[get, set, sub]`; ja vērtība nemainās, paziņojums tiek automātiski izlaists, izmantojot `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: atvasina aprēķināto vērtību no atkarīgo signālu saraksta, atgriež `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: nekavējoties vienu reizi izpilda atgriezenisko saiti un abonē izmaiņas, atgriežot abonēšanas pārtraukšanas funkciju
+@README.md/mk/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималистички реактивен контейнер за вредности и изведени претплати
+YO3e1ScVhRzi0Za7ekFNhQ Реактивен контейнер за сигнали во форма на чисти функции без зависности, што нуди контейнер за состојба, изведени пресметки и врзување на споредни ефекти.
+TavC9qa-0VxLnyqVAHBTug # Примери за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Извезени интерфејси
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：креира модуларен шина за претплати базиран на `Set` со `[on, emit]`; кога `replay` е вклучен, следните претплатници веднаш ги добиваат параметрите од последното активирање
+jfURrqMGjAjAvZKiTamnQg `val(init)`: креира реактивна вредност и враќа `[get, set, sub]`; кога вредноста не се менува, известувањето автоматски се прескокнува преку `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: изведува пресметка на вредноста според список на зависни сигнали и враќа `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: веднаш ја извршува повратната функција еднаш и се претплаќа на промените, враќајќи функција за откажување од претплатата
+@README.md/ml/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # അത്യന്ത ലളിതമായ റെസ്പോൺസീവ് വാല്യൂ കണ്ടെയ്നറും ഡെറൈവ്ഡ് സബ്‌സ്‌ക്രിപ്ഷനും
+YO3e1ScVhRzi0Za7ekFNhQ ഡിപ്പെൻഡൻസില്ലാത്ത പ്യൂർ ഫങ്ഷൻ റെസ്പോൺസീവ് സിഗ്നൽ കണ്ടെയ്നർ; സ്റ്റേറ്റ് കണ്ടെയ്നറിംഗ്, ഡെറൈവ്ഡ് കമ്പ്യൂട്ടേഷൻ, സൈഡ്-ഇഫക്റ്റ് ബൈൻഡിംഗ് എന്നിവ നൽകുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # എക്‌സ്പോർട്ട് ഇന്റർഫേസുകൾ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` അടിസ്ഥാനമാക്കിയുള്ള മോഡ്യുലാർ സബ്‌സ്‌ക്രിപ്ഷൻ ബസ് `[on, emit]` സൃഷ്ടിക്കുന്നു; `replay` സജീവമാക്കിയാൽ, പിന്നീട് സബ്‌സ്‌ക്രൈബ് ചെയ്യുന്നവർക്ക് ഏറ്റവും ഒടുവിൽ ട്രിഗർ ചെയ്ത പാരാമീറ്ററുകൾ ഉടൻ ലഭിക്കും
+jfURrqMGjAjAvZKiTamnQg `val(init)`：റെസ്പോൺസീവ് വാല്യൂ സൃഷ്ടിച്ച് `[get, set, sub]` തിരികെ നൽകുന്നു; വാല്യൂ മാറാത്തപ്പോൾ `Object.is` വഴി അറിയിപ്പ് സ്വയം ഒഴിവാക്കും
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ഡിപ്പെൻഡൻസി സിഗ്നൽ ലിസ്റ്റിന്റെ അടിസ്ഥാനത്തിൽ ഡെറൈവ്ഡ് കമ്പ്യൂട്ടേഷൻ വാല്യൂ സൃഷ്ടിച്ച് `[get, unmount, sub]` തിരികെ നൽകുന്നു
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：കോൾബാക്ക് ഉടൻ ഒരിക്കൽ പ്രവർത്തിപ്പിച്ച് മാറ്റങ്ങൾ സബ്‌സ്ക്രൈബ് ചെയ്യുന്നു; സബ്‌സ്ക്രിപ്ഷൻ റദ്ദാക്കുന്ന ഫങ്ഷൻ തിരികെ നൽകുന്നു
+@README.md/mn/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималист хариу үйлдэлтэй утгын контейнер болон уламжлалт захиалга
+YO3e1ScVhRzi0Za7ekFNhQ Хамааралгүй, цэвэр функцэд суурилсан хариу үйлдэлтэй дохионы контейнер бөгөөд төлөвийн контейнер, уламжлалт тооцоолол болон гаднын нөлөөний холболтыг санал болгодог.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Гаргах интерфейсүүд
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` дээр суурилсан модульчлагдсан захиалгын шина `[on, emit]` үүсгэнэ; `replay`-ыг идэвхжүүлэхэд дараагийн захиалагчид сүүлдээ идэвхжсэн параметрүүдийг даруй хүлээн авна
+jfURrqMGjAjAvZKiTamnQg `val(init)`:Хариу үйлдэлтэй утга үүсгэж `[get, set, sub]` буцаана, утга өөрчлөгдөхгүй бол `Object.is` ашиглан мэдэгдлийг автоматаар алгасах болно
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`:Хамааралтын дохионы жагсаалтад үндэслэн уламжлалт тооцооллын утга гаргаж, `[get, unmount, sub]` буцаана
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`:Коллбэгийг нэг удаа даруй гүйцэтгэж, өөрчлөлтөд захиална, захиалга цуцлах функцийг буцаана
+@README.md/mr/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # अत्यंत कमी प्रतिसादात्मक मूल्य कंटेनर आणि व्युत्पन्न सब्सक्रिप्शन
+YO3e1ScVhRzi0Za7ekFNhQ शून्य-अवलंबित्व असलेला शुद्ध-फंक्शन प्रतिसादात्मक सिग्नल कंटेनर; स्थिती कंटेनर, व्युत्पन्न गणना आणि दुष्प्रभाव बंधन प्रदान करतो.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यात इंटरफेस
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` वर आधारित मॉड्यूलर सब्सक्रिप्शन बस `[on, emit]` तयार करते; `replay` सक्रिय असताना, नंतरचे सब्सक्राइबर त्वरित शेवटच्या ट्रिगरमधील पॅरामीटर प्राप्त करतात
+jfURrqMGjAjAvZKiTamnQg `val(init)`：प्रतिसादात्मक मूल्य तयार करून `[get, set, sub]` परत करते; मूल्य न बदलल्यास `Object.is` वापरून स्वयंचलितपणे सूचना टाळते
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：अवलंबित्व सिग्नल सूचीनुसार व्युत्पन्न मूल्याची गणना करून `[get, unmount, sub]` परत करते
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：कॉलबॅक लगेच एकदा चालवून बदलांसाठी सब्सक्राइब करते; सब्सक्रिप्शन रद्द करणारे फंक्शन परत करते
+@README.md/ms/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Bekas nilai responsif minimalis dan langganan terbitan
+YO3e1ScVhRzi0Za7ekFNhQ Bekas isyarat responsif fungsi tulen tanpa kebergantungan, menyediakan bekas status, pengiraan terbitan dan pautan kesan sampingan.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antara muka eksport
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Mencipta bas langganan modular berasaskan `Set` `[on, emit]`; apabila `replay` diaktifkan, pelanggan yang melanggan kemudian akan serta-merta menerima parameter yang dicetuskan kali terakhir
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Mencipta nilai responsif dan mengembalikan `[get, set, sub]`; apabila nilai tidak berubah, pemberitahuan dilangkau secara automatik melalui `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Mengira nilai terbitan berdasarkan senarai isyarat kebergantungan, mengembalikan `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Melaksanakan fungsi balik sekali serta-merta dan melanggan perubahan, mengembalikan fungsi pembatalan langganan
+@README.md/my/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # အလွန်ရိုးရှင်းသော responsive value container နှင့် derived subscription
+YO3e1ScVhRzi0Za7ekFNhQ အမှီအခိုကင်းသော pure function responsive signal container ဖြစ်ပြီး state container၊ derived computation နှင့် side effect binding တို့ကို ပံ့ပိုးပေးသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုနည်းဥပမာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Export လုပ်ထားသော interface များ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` အခြေပြု မော်ဂျူးပုံစံ စာရင်းသွင်းမှုဘတ်စ် `[on, emit]` ကို ဖန်တီးသည်။ `replay` ကို ဖွင့်ထားသည့်အခါ နောက်ပိုင်း စာရင်းသွင်းသူများသည် နောက်ဆုံးဖြစ်ပေါ်ခဲ့သော ပါရာမီတာများကို ချက်ချင်းရရှိမည်။
+jfURrqMGjAjAvZKiTamnQg `val(init)`：responsive value တစ်ခုကို ဖန်တီးပြီး `[get, set, sub]` ကို ပြန်ပေးသည်။ value မပြောင်းလဲသည့်အခါ `Object.is` မှတစ်ဆင့် အလိုအလျောက် notification ကို လျစ်လျူရှုသည်
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：dependent signal list အပေါ် အခြေခံ၍ derived value ကို တွက်ချက်ပြီး `[get, unmount, sub]` ကို ပြန်ပေးသည်
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：callback ကို ချက်ချင်းတစ်ကြိမ် အကောင်အထည်ဖော်ပြီး ပြောင်းလဲမှုများကို subscribe လုပ်သည်။ unsubscribe လုပ်ရန် function ကို ပြန်ပေးသည်
+@README.md/ne/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # अत्यन्त सरल रेस्पोन्सिभ मान कन्टेनर र व्युत्पन्न सब्सक्रिप्सन
+YO3e1ScVhRzi0Za7ekFNhQ शून्य निर्भरता भएका शुद्ध फलन रेस्पोन्सिभ सिग्नल कन्टेनर, जसले अवस्था कन्टेनर, व्युत्पन्न गणना र पार्श्वप्रभाव बाइन्डिङ प्रदान गर्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यात इन्टरफेसहरू
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` मा आधारित मोड्युलर सब्सक्रिप्सन बस `[on, emit]` सिर्जना गर्छ; `replay` सक्रिय हुँदा, पछि सब्सक्राइब गर्नेहरूले तुरुन्तै पछिल्लो पटक ट्रिगर भएका प्यारामिटरहरू प्राप्त गर्छन्
+jfURrqMGjAjAvZKiTamnQg `val(init)`：रेस्पोन्सिभ मान सिर्जना गरी `[get, set, sub]` फिर्ता गर्छ; मान परिवर्तन नभए `Object.is` मार्फत सूचना स्वतः छोडिन्छ
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：निर्भरता सिग्नल सूचीअनुसार व्युत्पन्न गणनात्मक मान निर्माण गरी `[get, unmount, sub]` फिर्ता गर्छ
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：कलब्याकलाई तुरुन्तै एकपटक कार्यान्वयन गरी परिवर्तनका लागि सब्सक्राइब गर्छ, र सब्सक्रिप्सन रद्द गर्ने फलन फिर्ता गर्छ
+@README.md/nl/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistische responsieve waardecontainer en afgeleide abonnementen
+YO3e1ScVhRzi0Za7ekFNhQ Responsieve signaalcontainer met pure functies zonder afhankelijkheden, die een statecontainer, afgeleide berekeningen en binding voor neveneffecten biedt.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëxporteerde interfaces
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Maakt een modulaire, op `Set` gebaseerde abonnementsbus `[on, emit]` aan; wanneer `replay` is ingeschakeld, ontvangen latere abonnees onmiddellijk de parameters van de laatst getriggerde gebeurtenis
+jfURrqMGjAjAvZKiTamnQg `val(init)`: creëert een responsieve waarde en retourneert `[get, set, sub]`; als de waarde onveranderd blijft, worden meldingen automatisch overgeslagen via `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: berekent een afgeleide waarde op basis van een lijst met afhankelijke signalen en retourneert `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: voert de callback onmiddellijk één keer uit en abonneert zich op wijzigingen; retourneert een functie om het abonnement te annuleren
+@README.md/nn/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimal responsiv verdikontainer og avleide abonnement
+YO3e1ScVhRzi0Za7ekFNhQ Responsiv signalkontainer på reine funksjonar utan avhengnader, som gjev tilstandskontainarar, avleide utrekningar og binding av sideeffektar.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Opprett ein modulær abonnementsbuss basert på `Set` med `[on, emit]`; når `replay` er aktivert, får seinare abonnentar straks dei siste parametrane som vart utløyste
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Opprettar ein responsiv verdi og returnerar `[get, set, sub]`, dersom verdien ikkje endrar seg blir varselet automatisk hoppa over ved hjelp av `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Utreknar ein avleidd verdi ut frå ei liste over avhengnadssignal og returnerar `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Kallar callbacken med ein gong og abonnerer på endringar, returnerer ein funksjon for å avmelde abonnementet
+@README.md/no/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistisk responsiv verdikontainer med deriverte abonnementer
+YO3e1ScVhRzi0Za7ekFNhQ Responsiv signalkontainer med null avhengigheter og rene funksjoner, som tilbyr tilstandskontainere, deriverte beregninger og binding for sideeffekter.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Oppretter en modulær abonnementsbuss basert på `Set` med `[on, emit]`；når `replay` er aktivert, mottar senere abonnenter umiddelbart parameterne fra den siste utløsningen
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Oppretter en responsiv verdi og returnerer `[get, set, sub]`. Hvis verdien ikke endres, utelates varsling automatisk ved hjelp av `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Beregner en derivert verdi basert på en liste over avhengige signaler og returnerer `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Kaller tilbakefunksjonen én gang umiddelbart og abonnerer på endringer, returnerer en funksjon for å avbryte abonnementet
+@README.md/or/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ସରଳ ରେସ୍ପନ୍ସିଭ୍ ମୂଲ୍ୟ କଣ୍ଟେନର୍ ଓ ବ୍ୟୁତ୍ପନ୍ନ ସବ୍‌ସ୍କ୍ରିପ୍ସନ୍
+YO3e1ScVhRzi0Za7ekFNhQ ଶୂନ୍ୟ-ନିର୍ଭରତା ଥିବା ଶୁଦ୍ଧ-ଫଙ୍କସନ୍ ରେସ୍ପନ୍ସିଭ୍ ସିଗ୍ନାଲ୍ କଣ୍ଟେନର୍, ଯାହା ଷ୍ଟେଟ୍ କଣ୍ଟେନର୍, ବ୍ୟୁତ୍ପନ୍ନ ଗଣନା ଓ ସାଇଡ୍-ଇଫେକ୍ଟ ବାଇଣ୍ଡିଂ ପ୍ରଦାନ କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ଏକ୍ସପୋର୍ଟ ଇଣ୍ଟରଫେସ୍
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` ଆଧାରିତ ମଡ୍ୟୁଲାର ସବ୍‌ସ୍କ୍ରିପ୍ସନ୍ ବସ୍ `[on, emit]` ସୃଷ୍ଟି କରେ; `replay` ସକ୍ରିୟ ହେଲେ, ପରବର୍ତ୍ତୀ ସବ୍‌ସ୍କ୍ରାଇବର୍‌ମାନେ ଶେଷ ଥର ଟ୍ରିଗର୍ ହୋଇଥିବା ପାରାମିଟର୍‌ଗୁଡ଼ିକୁ ତୁରନ୍ତ ପାଇବେ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ରେସ୍ପନ୍ସିଭ୍ ମୂଲ୍ୟ ସୃଷ୍ଟି କରି `[get, set, sub]` ଫେରାଏ, ମୂଲ୍ୟ ଅପରିବର୍ତ୍ତିତ ରହିଲେ `Object.is` ମାଧ୍ୟମରେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ସୂଚନାକୁ ଏଡ଼ାଇଦିଏ
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ନିର୍ଭରତା ସିଗ୍ନାଲ୍ ତାଲିକା ଆଧାରରେ ବ୍ୟୁତ୍ପନ୍ନ ଗଣନା ମୂଲ୍ୟ ସୃଷ୍ଟି କରି `[get, unmount, sub]` ଫେରାଏ
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：କଲବ୍ୟାକ୍‌କୁ ତୁରନ୍ତ ଥରେ ନିର୍ବାହ କରି ପରିବର୍ତ୍ତନ ପାଇଁ ସବ୍‌ସ୍କ୍ରାଇବ୍ କରେ ଏବଂ ଅନ୍‌ସବ୍‌ସ୍କ୍ରାଇବ୍ ଫଙ୍କସନ୍ ଫେରାଏ
+@README.md/pa/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ਨਿਊਨਤਮ ਰਿਸਪਾਂਸਿਵ ਮੁੱਲ ਕੰਟੇਨਰ ਅਤੇ ਵਿਉਤਪੰਨ ਸਬਸਕ੍ਰਿਪਸ਼ਨ
+YO3e1ScVhRzi0Za7ekFNhQ ਬਿਨਾਂ ਕਿਸੇ ਨਿਰਭਰਤਾ ਵਾਲਾ ਸ਼ੁੱਧ-ਫੰਕਸ਼ਨ ਰਿਸਪਾਂਸਿਵ ਸਿਗਨਲ ਕੰਟੇਨਰ, ਜੋ ਸਟੇਟ ਕੰਟੇਨਰ, ਵਿਉਤਪੰਨ ਗਣਨਾ ਅਤੇ ਸਾਈਡ-ਇਫੈਕਟ ਬਾਈਂਡਿੰਗ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਐਕਸਪੋਰਟ ਕੀਤੇ ਇੰਟਰਫੇਸ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` ’ਤੇ ਆਧਾਰਿਤ ਮੋਡੀਊਲਰ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਬੱਸ `[on, emit]` ਬਣਾਓ；`replay` ਚਾਲੂ ਹੋਣ ’ਤੇ, ਬਾਅਦ ਵਿੱਚ ਸਬਸਕ੍ਰਾਈਬ ਕਰਨ ਵਾਲਿਆਂ ਨੂੰ ਤੁਰੰਤ ਆਖ਼ਰੀ ਵਾਰ ਟ੍ਰਿਗਰ ਹੋਏ ਪੈਰਾਮੀਟਰ ਮਿਲਣਗੇ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ਰਿਸਪਾਂਸਿਵ ਮੁੱਲ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ `[get, set, sub]` ਵਾਪਸ ਕਰਦਾ ਹੈ; ਮੁੱਲ ਨਾ ਬਦਲਣ ’ਤੇ `Object.is` ਰਾਹੀਂ ਸੂਚਨਾਆਂ ਆਪਣੇ ਆਪ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ਨਿਰਭਰਤਾ ਸਿਗਨਲਾਂ ਦੀ ਸੂਚੀ ਦੇ ਆਧਾਰ ’ਤੇ ਵਿਉਤਪੰਨ ਮੁੱਲ ਦੀ ਗਣਨਾ ਕਰਦਾ ਹੈ ਅਤੇ `[get, unmount, sub]` ਵਾਪਸ ਕਰਦਾ ਹੈ
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：ਕਾਲਬੈਕ ਨੂੰ ਤੁਰੰਤ ਇੱਕ ਵਾਰ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ ਬਦਲਾਵਾਂ ਲਈ ਸਬਸਕ੍ਰਾਈਬ ਕਰਦਾ ਹੈ; ਅਨਸਬਸਕ੍ਰਾਈਬ ਕਰਨ ਵਾਲਾ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ
+@README.md/pl/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistyczny responsywny kontener wartości i subskrypcje pochodne
+YO3e1ScVhRzi0Za7ekFNhQ Kontener sygnałów responsywnych oparty wyłącznie na czystych funkcjach, bez zależności, oferujący kontener stanu, obliczenia pochodne oraz powiązania efektów ubocznych.
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Tworzy modułową szynę subskrypcji opartą na `Set` `[on, emit]`; po włączeniu `replay` późniejsi subskrybenci natychmiast otrzymują parametry z ostatniego wyzwolenia
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Tworzy responsywną wartość i zwraca `[get, set, sub]`, a gdy wartość się nie zmienia, powiadomienia są automatycznie pomijane za pomocą `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Oblicza wartość pochodną na podstawie listy sygnałów zależnych, zwraca `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Natychmiastowo wykonuje raz funkcję zwrotną i subskrybuje zmiany, zwracając funkcję do odsubskrybowania
+@README.md/pt/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Contêiner minimalista de valores reativos e assinaturas derivadas
+YO3e1ScVhRzi0Za7ekFNhQ Contêiner de sinais reativos em funções puras, sem dependências, que oferece contêiner de estado, cálculo derivado e vinculação de efeitos colaterais.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Cria um barramento de assinatura modular baseado em `Set` `[on, emit]`；quando `replay` é ativado, os assinantes subsequentes recebem imediatamente os parâmetros do último disparo
+jfURrqMGjAjAvZKiTamnQg `val(init)`: cria um valor reativo e retorna `[get, set, sub]`; se o valor não mudar, as notificações são automaticamente puladas via `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: deriva um valor de cálculo com base em uma lista de sinais de dependência, retornando `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: executa o callback imediatamente uma vez e assina as mudanças, retornando a função de cancelamento da assinatura
+@README.md/ro/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Container minimalist de valori reactive și abonamente derivate
+YO3e1ScVhRzi0Za7ekFNhQ Container de semnale reactive, pur funcțional și cu zero dependențe, care oferă un container de stare, calcule derivate și legarea efectelor secundare.
+TavC9qa-0VxLnyqVAHBTug # Exemple de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfețe exportate
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Creează un magistrală de abonare modulară bazată pe `Set` `[on, emit]`；când `replay` este activat, abonații ulteriori vor primi imediat parametrii declanșați ultima dată
+jfURrqMGjAjAvZKiTamnQg `val(init)`: creează o valoare reactivă și returnează `[get, set, sub]`; dacă valoarea nu se schimbă, notificările sunt omise automat prin `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: derivează o valoare de calcul pe baza unei liste de semnale dependente și returnează `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: execută imediat o dată funcția de callback și se abonează la modificări; returnează funcția de anulare a abonamentului
+@README.md/ru/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималистичный контейнер реактивных значений и производных подписок
+YO3e1ScVhRzi0Za7ekFNhQ Контейнер реактивных сигналов на чистых функциях без зависимостей: контейнер состояния, производные вычисления и привязка побочных эффектов.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемые интерфейсы
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：создаёт модульную шину подписки на основе `Set` с методами `[on, emit]`；при включённом `replay` последующие подписчики немедленно получают параметры последнего срабатывания
+jfURrqMGjAjAvZKiTamnQg `val(init)`: создаёт реактивное значение и возвращает `[get, set, sub]`; при неизменном значении уведомления автоматически пропускаются через `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: вычисляет производное значение на основе списка зависимых сигналов, возвращает `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: немедленно выполняет обратный вызов один раз и подписывается на изменения, возвращая функцию отписки
+@README.md/si/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # අතිසරල ප්‍රතිචාරී වටිනාකම් පාත්‍රය සහ ව්‍යුත්පන්න භාරගැනීම්
+YO3e1ScVhRzi0Za7ekFNhQ නිරපේක්ෂ ශුද්ධ ශ්‍රිත පදනම් ප්‍රතිචාරී සංඥා පාත්‍රයක්; තත්ත්ව පාත්‍ර, ව්‍යුත්පන්න ගණනය කිරීම් සහ අතුරුප්‍රයෝජන බැඳීම් සපයයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අපනයන අතුරුමුහුණ
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` මත පදනම් වූ මොඩියුලාර් සබ්ස්ක්‍රිප්ෂන් බස් එකක් `[on, emit]` නිර්මාණය කරයි; `replay` සක්‍රිය කළ විට, පසුව සබ්ස්ක්‍රයිබ් වන අයට මෑතම ට්‍රිගර් වූ පරාමිති වහාම ලැබේ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ප්‍රතිචාරී වටිනාකමක් නිර්මාණය කර `[get, set, sub]` ආපසු ලබා දෙයි; වටිනාකම නොවෙනස්ව පවතින විට `Object.is` මඟින් දැනුම්දීම ස්වයංක්‍රීයව මඟහරියි
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：නිර්භරතා සංඥා ලැයිස්තුව මත පදනම්ව ව්‍යුත්පන්න වටිනාකමක් ගණනය කර `[get, unmount, sub]` ආපසු ලබා දෙයි
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：කැල්බැක් එකක් වහාම එක් වරක් ක්‍රියාත්මක කර වෙනස්වීම් සඳහා භාරගැනීමක් සිදු කර, භාරගැනීම ඉවත් කිරීමේ ශ්‍රිතයක් ආපසු ලබා දෙයි
+@README.md/sk/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistický reaktívny kontajner hodnôt a odvodené odbery
+YO3e1ScVhRzi0Za7ekFNhQ Reaktívny kontajner signálov bez závislostí, založený na čistých funkciách, ktorý poskytuje kontajnery stavu, odvodené výpočty a väzbu vedľajších efektov.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhrania
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Vytvorí modulárnu odberateľskú zbernicu založenú na `Set` s metódami `[on, emit]`; po zapnutí `replay` dostanú noví odberatelia okamžite najnovšie spustené parametre
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Vytvorí reaktívnu hodnotu a vráti `[get, set, sub]`; ak sa hodnota nezmení, upozornenie sa automaticky preskočí pomocou `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Odvodí výpočtovú hodnotu na základe zoznamu závislých signálov a vráti `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Okamžite raz vyvolá spätné volanie a odoberá zmeny; vráti funkciu na zrušenie odberu
+@README.md/sl/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistični reaktivni vsebnik vrednosti in izpeljane naročnine
+YO3e1ScVhRzi0Za7ekFNhQ Reaktivni vsebnik signalov s čistimi funkcijami brez odvisnosti, ki zagotavlja vsebnik stanja, izpeljane izračune in vezanje stranskih učinkov.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoženi vmesniki
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Ustvari modularno naročniško vodilo na osnovi `Set` `[on, emit]`; ko je `replay` vklopljen, bodo poznejši naročniki takoj prejeli parametre zadnjega sprožitve.
+jfURrqMGjAjAvZKiTamnQg `val(init)`: ustvari reaktivno vrednost in vrne `[get, set, sub]`; če se vrednost ne spremeni, obvestilo samodejno preskoči z uporabo `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: izpelje izračunano vrednost na podlagi seznama odvisnih signalov in vrne `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: takoj enkrat izvede povratno funkcijo in se naroči na spremembe ter vrne funkcijo za preklic naročnine
+@README.md/sq/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Kontejner minimal dhe reagues vlerash me abonime të nxjerra
+YO3e1ScVhRzi0Za7ekFNhQ Kontejner sinjalesh reagues me funksione të pastra dhe pa varësi, që ofron kontejner gjendjeje, llogaritje të nxjerra dhe lidhje me efekte anësore.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaçet e eksportuara
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Krijon një magjistare abonesh modulare, bazuar në `Set`, me `[on, emit]`; kur `replay` aktivizohet, abonentët e mëvonshëm marrin menjëherë parametrat e aktivizimit të fundit
+jfURrqMGjAjAvZKiTamnQg `val(init)`: krijon një vlerë reaguese dhe kthen `[get, set, sub]`; kur vlera nuk ndryshon, njoftimet anashkalohen automatikisht përmes `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: nxjerr një vlerë të llogaritur bazuar në listën e sinjaleve të varësisë dhe kthen `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: ekzekuton menjëherë një herë funksionin e kthimit dhe abonohet ndaj ndryshimeve; kthen funksionin për anulimin e abonimit
+@README.md/sr/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistički responsivni kontejner vrednosti i izvedene pretplate
+YO3e1ScVhRzi0Za7ekFNhQ Responsivni kontejner signala na čistim funkcijama, bez zavisnosti; pruža kontejner stanja, izvedeno računanje i vezivanje sporednih efekata.
+TavC9qa-0VxLnyqVAHBTug # Primeri korišćenja
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvezeni interfejsi
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：kreira modularnu sabirnicu za pretplate zasnovanu na `Set`-u `[on, emit]`；kada je `replay` uključen, kasniji pretplatnici odmah dobijaju parametre poslednjeg okidanja
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Kreira responsivnu vrednost i vraća `[get, set, sub]`; kada vrednost ostane nepromenjena, obaveštavanje se automatski preskače putem `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Izračunava izvedenu vrednost na osnovu liste zavisnih signala, vraća `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Odmah izvršava povratnu funkciju jednom i pretplaćuje se na promene, vraća funkciju za otkazivanje pretplate
+@README.md/sv/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistisk responsiv värdecontainer med härledda prenumerationer
+YO3e1ScVhRzi0Za7ekFNhQ En responsiv signalcontainer med rena funktioner och noll beroenden, som erbjuder tillståndscontainrar, härledda beräkningar och prenumerationer för sidoeffekter.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterade gränssnitt
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Skapar en modulär prenumerationsbuss baserad på `Set` med `[on, emit]`；när `replay` är aktiverat får efterföljande prenumeranter omedelbart de senaste parametrarna från den senaste utlösningen
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Skapar ett responsivt värde och returnerar `[get, set, sub]`, och om värdet inte ändras hoppas notiser automatiskt över via `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Härleder ett beräknat värde baserat på listan med beroendesignaler och returnerar `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Exekverar kallbacken omedelbart en gång och prenumererar på ändringar, och returnerar en funktion för att avbryta prenumerationen
+@README.md/sw/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Kikoa cha thamani chenye mwitikio cha rahisi zaidi na usajili wa thamani zinazotokana nayo
+YO3e1ScVhRzi0Za7ekFNhQ Bikoa cha ishara chenye mwitikio kilichoundwa kwa vitendaji safi bila utegemezi wowote, kinachotoa kikoa cha hali, ukokotoaji wa thamani zinazotokana nayo na uunganishaji wa athari za pembeni.
+TavC9qa-0VxLnyqVAHBTug # Mifano ya matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Vifungo vinavyotolewa
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：unda busi ya kiholela ya usajili inayotegemea `Set` `[on, emit]`；`replay` inapowashwa, wasajili wanaojiunga baadaye hupokea mara moja vigezo vya ukishikizaji wa mwisho
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Huanzisha thamani yenye mwitikio na kurudisha `[get, set, sub]`; ikiwa thamani haibadiliki, taarifa hupitwa kiotomatiki kwa `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Hukokotoa thamani inayotokana na orodha ya ishara tegemezi, kisha hurudisha `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Huitimisha mara moja kazi ya kurejea na kujisajili kwa mabadiliko, kisha hurudisha kazi ya kufuta usajili
+@README.md/ta/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # மிக எளிய ரெஸ்பான்சிவ் மதிப்பு கண்டெய்னரும் பரிணாம சப்ஸ்கிரிப்ஷனும்
+YO3e1ScVhRzi0Za7ekFNhQ பூஜ்ய சார்புகளைக் கொண்ட சுத்தமான சார்பு ரெஸ்பான்சிவ் சிக்னல் கண்டெய்னர்; நிலை கண்டெய்னர், பரிணாமக் கணக்கீடு, பக்க விளைவு இணைப்பு ஆகியவற்றை வழங்குகிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ஏற்றுமதி இடைமுகம்
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` அடிப்படையிலான மாட்யூலர் சப்ஸ்கிரிப்ஷன் பஸ் `[on, emit]`-ஐ உருவாக்குகிறது; `replay` இயக்கப்பட்டால், பின்னர் சப்ஸ்கிரைப் செய்பவர்கள் சமீபத்திய முறை தூண்டப்பட்ட பாராமீட்டர்களை உடனடியாகப் பெறுவார்கள்
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ரெஸ்பான்சிவ் மதிப்பை உருவாக்கி `[get, set, sub]`-ஐத் திருப்பித் தருகிறது; மதிப்பு மாறாதபோது `Object.is` மூலம் அறிவிப்புகளை தானாகவே தவிர்க்கிறது
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：சார்பு சிக்னல் பட்டியலின் அடிப்படையில் பரிணாமக் கணக்கீட்டு மதிப்பை உருவாக்கி, `[get, unmount, sub]`-ஐத் திருப்பித் தருகிறது
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：கால்பேக்கை உடனடியாக ஒருமுறை இயக்கி மாற்றங்களுக்கு சப்ஸ்கிரைப் செய்கிறது; சப்ஸ்கிரிப்ஷனை ரத்து செய்யும் சார்பைத் திருப்பித் தருகிறது
+@README.md/te/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # సూక్ష్మ రెస్పాన్సివ్ విలువ కంటైనర్ మరియు వ్యుత్పన్న సబ్‌స్క్రిప్షన్
+YO3e1ScVhRzi0Za7ekFNhQ జీరో-డిపెండెన్సీ ప్యూర్-ఫంక్షన్ రెస్పాన్సివ్ సిగ్నల్ కంటైనర్; స్థితి కంటైనర్, వ్యుత్పన్న గణనలు మరియు సైడ్-ఎఫెక్ట్ బైండింగ్‌లను అందిస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఎక్స్‌పోర్ట్ ఇంటర్‌ఫేస్‌లు
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` ఆధారిత మాడ్యులర్ సబ్‌స్క్రిప్షన్ బస్ `[on, emit]`ను సృష్టిస్తుంది; `replay`ను ఆన్ చేసినప్పుడు, తరువాతి సబ్‌స్క్రైబర్లు ఇటీవల ట్రిగ్గర్ అయిన పారామీటర్లను వెంటనే పొందుతారు
+jfURrqMGjAjAvZKiTamnQg `val(init)`：రెస్పాన్సివ్ విలువను సృష్టించి `[get, set, sub]`ను తిరిగి ఇస్తుంది; విలువ మారకపోతే `Object.is` ద్వారా నోటిఫికేషన్‌ను స్వయంచాలకంగా స్కిప్ చేస్తుంది
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：డిపెండెన్సీ సిగ్నల్ జాబితా ఆధారంగా వ్యుత్పన్న గణనా విలువను సృష్టించి, `[get, unmount, sub]`ను తిరిగి ఇస్తుంది
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：కాల్‌బ్యాక్‌ను వెంటనే ఒకసారి నిర్వహించి, మార్పులకు సబ్‌స్క్రైబ్ చేస్తుంది; అన్‌సబ్‌స్క్రైబ్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది
+@README.md/tg/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Контейнери арзиши реактивии минималӣ ва обунаи ҳисобшуда
+YO3e1ScVhRzi0Za7ekFNhQ Контейнери сигнали реактивии комилан функсионалӣ ва бе вобастагӣ, ки контейнери ҳолат, ҳисобҳои ҳосилшуда ва пайвасткунии таъсирҳои ҷонибиро пешниҳод мекунад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсҳои содиршаванда
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Сохтани автобуси модулии обунашавӣ дар асоси `Set` бо функсияҳои `[on, emit]`; ҳангоми фаъол кардани `replay`, обунашавандагони минбаъда фавран параметрҳои охирин тасдиқшударо мегиранд
+jfURrqMGjAjAvZKiTamnQg `val(init)`: арзиши реактивиро месозад ва `[get, set, sub]`-ро бармегардонад; агар арзиш тағйир наёбад, огоҳиро тавассути `Object.is` худкор сарфи назар мекунад
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: аз рӯйи рӯйхати сигналҳои вобаста арзиши ҳисобшударо ба вуҷуд меорад ва `[get, unmount, sub]`-ро бармегардонад
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: функсияи колбэкро як бор фавран иҷро карда, ба тағйирот обуна мешавад; функсияи бекоркунии обунаро бармегардонад
+@README.md/th/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # คอนเทนเนอร์ค่าแบบตอบสนองฉบับย่อและการสมัครรับข้อมูลค่าที่สืบทอด
+YO3e1ScVhRzi0Za7ekFNhQ คอนเทนเนอร์สัญญาณแบบตอบสนองที่เป็นฟังก์ชันล้วนและไม่ต้องพึ่งพาไลบรารีภายนอก ให้บริการคอนเทนเนอร์สถานะ การคำนวณค่าที่สืบทอด และการผูกเอฟเฟกต์ข้างเคียง
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซที่ส่งออก
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：สร้างบัสการสมัครรับข้อมูลแบบโมดูลาร์ที่ใช้ `Set` เป็นพื้นฐาน `[on, emit]`；เมื่อเปิดใช้งาน `replay` ผู้สมัครรับข้อมูลที่ตามมาจะได้รับพารามิเตอร์ที่ถูกเรียกใช้ล่าสุดทันที
+jfURrqMGjAjAvZKiTamnQg `val(init)`：สร้างค่าแบบตอบสนองและคืนค่า `[get, set, sub]` เมื่อค่าไม่เปลี่ยนแปลงจะข้ามการแจ้งเตือนโดยอัตโนมัติผ่าน `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：คำนวณค่าที่สืบทอดจากลิสต์สัญญาณต้นทาง คืนค่า `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：เรียกใช้ฟังก์ชันคอลแบ็กทันทีหนึ่งครั้งและสมัครรับข้อมูลการเปลี่ยนแปลง คืนค่าฟังก์ชันยกเลิกการสมัครรับข้อมูล
+@README.md/tl/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalistang Responsive na Container ng Value at Deribadong Subscription
+YO3e1ScVhRzi0Za7ekFNhQ Zero-dependency na pure-function na responsive na signal container，nagbibigay ng state container、derived computation、at side-effect binding。
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mga Inilabas na Interface
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Gumagawa ng modular na subscription bus na nakabase sa `Set` na may `[on, emit]`; kapag naka-enable ang `replay`, agad na matatanggap ng mga susunod na subscriber ang mga parameter mula sa huling pag-trigger
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Gumagawa ng responsive na value at nagbabalik ng `[get, set, sub]`，kapag hindi nagbago ang value，awtomatikong nilalaktawan ang notification gamit ang `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Gumagawa ng derived value batay sa listahan ng mga dependency signal，nagbabalik ng `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Agad na isinasagawa ang callback nang isang beses at nag-su-subscribe sa mga pagbabago，nagbabalik ng function para kanselahin ang subscription
+@README.md/tr/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimalist duyarlı değer kapsayıcısı ve türetilmiş abonelik
+YO3e1ScVhRzi0Za7ekFNhQ Bağımlılıksız, saf fonksiyon tabanlı duyarlı sinyal kapsayıcısı; durum kapsayıcısı, türetilmiş hesaplama ve yan etki bağlama özellikleri sunar.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Dışa aktarılan arayüzler
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` tabanlı modüler bir abonelik veri yolu olan `[on, emit]` oluşturur; `replay` etkinleştirildiğinde, daha sonraki aboneler en son tetiklenen parametreleri anında alır
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Duyarlı bir değer oluşturur ve `[get, set, sub]` döndürür; değer değişmediğinde `Object.is` ile bildirimleri otomatik olarak atlar
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Bağımlılık sinyalleri listesine göre türetilmiş hesaplama değeri üretir, `[get, unmount, sub]` döndürür
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Geri çağırmayı hemen bir kez çalıştırır ve değişikliklere abone olur; aboneliği iptal eden fonksiyonu döndürür
+@README.md/tt/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Минималь ярашлы кыйммәт конейнеры һәм аныкланган язулар
+YO3e1ScVhRzi0Za7ekFNhQ Бәйлелекләрнең таләбе юк, саф функцияле ярашлы сигнал конейнеры; хәл конейнеры, аныкланган исәпләү һәм тышкы эффект бәйләү мөмкинлекләрен тәкъдим итә.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорт интерфейслары
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` нигезендәге модульле язылу шинын `[on, emit]` булдыра; `replay` кабызылганда, соңрак язылучылар иң соңгы эшләтелгән параметрларны шунда ук ала
+jfURrqMGjAjAvZKiTamnQg `val(init)`: ярашлы кыйммәт булдыра һәм `[get, set, sub]` кайтара; кыйммәт үзгәрмәгәндә `Object.is` аша хәбәр итүне автоматик рәвештә читләтеп үтә
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: бәйлелек сигналлары исемлегенә нигезләнеп аныкланган кыйммәт исәпли һәм `[get, unmount, sub]` кайтара
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: callback-ны шунда ук бер тапкыр башкара һәм үзгәрешләргә яза; язуны туктату функциясен кайтара
+@README.md/ug/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # ئىنتايىن ئاددىي رېسپونسىپ قىممەت قۇتىسى ۋە كېلەچەك ئەگىشىش
+YO3e1ScVhRzi0Za7ekFNhQ ھېچقانداق تايانچسىز ساپ فۇنكسىيەلىك رېسپونسىپ سىگنال قۇتىسى، ھالەت قۇتىسى، كېلەچەك ھېسابلاش ۋە تەسىر تەرەپ باغلىنىشىنى تەمىنلەيدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # سىرتقا چىقىرىلىدىغان ئارايىز
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` ئاساسىدا قۇرۇلغان مودۇللاشقان ئەگىشىش شىنىسى `[on, emit]` نى يارىتىدۇ؛ `replay` ئاچقاندا، كېيىنكى ئەگىشىۋالغۇچىلار ئەڭ يېقىندا قوزغىتىلغان پارامېتىرلارنى دەرھال قوبۇل قىلىدۇ
+jfURrqMGjAjAvZKiTamnQg `val(init)`：رېسپونسىپ قىممەت يارىتىپ `[get, set, sub]` قايتۇرىدۇ، قىممەت ئۆزگەرمىگەندە `Object.is` ئارقىلىق ئاپتوماتىك ھالدا ئۇقتۇرۇشنى سەكرەيدۇ
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：تايانچ سىگناللار تىزىملىكىگە ئاساسەن كېلەچەك ھېسابلاش قىممىتىنى ھاسىل قىلىپ، `[get, unmount, sub]` قايتۇرىدۇ
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：بىر قېتىم دەرھال ئىجرا قىلىپ ئۆزگىرىشكە ئەگىشىدۇ، ئەگىشىشنى توختىتىش فۇنكسىيەسىنى قايتۇرىدۇ
+@README.md/uk/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Мінімалістичний реактивний контейнер значень і підписка на похідні
+YO3e1ScVhRzi0Za7ekFNhQ Беззалежний реактивний контейнер сигналів на чистих функціях, що забезпечує контейнер стану, обчислення похідних значень та прив'язку побічних ефектів.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：створює модульну шину підписки на основі `Set` із методами `[on, emit]`; якщо `replay` увімкнено, нові підписники одразу отримують параметри останнього спрацювання
+jfURrqMGjAjAvZKiTamnQg `val(init)`: створює реактивне значення та повертає `[get, set, sub]`; якщо значення не змінюється, сповіщення автоматично пропускаються через `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: обчислює похідне значення на основі списку залежних сигналів, повертає `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: одразу виконує зворотний виклик і підписується на зміни, повертає функцію відписки
+@README.md/ur/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # انتہائی سادہ ری ایکٹو ویلیو کنٹینر اور مشتق سبسکرپشنز
+YO3e1ScVhRzi0Za7ekFNhQ صفر انحصار والے خالص فنکشنز پر مبنی ری ایکٹو سگنل کنٹینر، جو اسٹیٹ کنٹینرز، مشتق کمپیوٹیشنز اور سائیڈ ایفیکٹس بائنڈنگ فراہم کرتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثالیں
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ایکسپورٹ انٹرفیسز
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` پر مبنی ماڈیولر سبسکرپشن بس `[on, emit]` بناتا ہے؛ `replay` فعال ہونے پر، بعد میں سبسکرائب کرنے والے فوراً آخری بار ٹرگر ہونے والے پیرامیٹرز وصول کر لیتے ہیں
+jfURrqMGjAjAvZKiTamnQg `val(init)`：ایک ری ایکٹو ویلیو بناتا ہے اور `[get, set, sub]` واپس کرتا ہے؛ ویلیو تبدیل نہ ہونے کی صورت میں `Object.is` کے ذریعے خودکار طور پر نوٹیفیکیشنز سے گریز کرتا ہے
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：ڈیپنڈنسی سگنلز کی فہرست کی بنیاد پر ایک مشتق کمپیوٹڈ ویلیو بناتا ہے، اور `[get, unmount, sub]` واپس کرتا ہے
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：کال بیک کو فوراً ایک بار اجرا کرتا ہے اور تبدیلیوں کے لیے سبسکرائب کرتا ہے؛ سبسکرپشن منسوخ کرنے والا فنکشن واپس کرتا ہے
+@README.md/uz/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Minimal responsiv qiymat konteyneri va hosil obunalari
+YO3e1ScVhRzi0Za7ekFNhQ Noldan bogʻliqliksiz sof funksional responsiv signal konteyneri; holat konteyneri, hosil hisoblash va nooʻya taʼirlarni bogʻlashni taqdim etadi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport interfeyslari
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：`Set` asosida yaratilgan modulyar obuna magistrali `[on, emit]` ni hosil qiladi; `replay` yoqilganda, keyingi obunachilar eng so‘nggi ishga tushirilgan parametrlarni darhol oladi
+jfURrqMGjAjAvZKiTamnQg `val(init)`：Responsiv qiymat yaratadi va `[get, set, sub]` ni qaytaradi; qiymat oʻzgarmaganda `Object.is` orqali bildirishnomani avtomatik oʻtkazib yuboradi
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：Bogʻliq signal roʻyxatiga asosan hosil qiymatni hisoblaydi, `[get, unmount, sub]` ni qaytaradi
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：Qaytarilgan funksiyani darhol bir marta bajaradi va oʻzgarishlarga obuna boʻladi; obunani bekor qilish funksiyasini qaytaradi
+@README.md/vi/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # Hộp chứa giá trị phản ứng tối giản và đăng ký phái sinh
+YO3e1ScVhRzi0Za7ekFNhQ Hộp chứa tín hiệu phản ứng dạng hàm thuần túy, không phụ thuộc, cung cấp hộp chứa trạng thái, tính toán phái sinh và liên kết tác dụng phụ.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：Tạo bus đăng ký theo mô-đun dựa trên `Set` gồm `[on, emit]`; khi bật `replay`, những người đăng ký sau sẽ ngay lập tức nhận được tham số của lần kích hoạt gần nhất
+jfURrqMGjAjAvZKiTamnQg `val(init)`: Tạo giá trị phản ứng và trả về `[get, set, sub]`, khi giá trị không thay đổi sẽ tự động bỏ qua thông báo thông qua `Object.is`
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`: Tính toán giá trị phái sinh dựa trên danh sách tín hiệu phụ thuộc, trả về `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`: Thực thi callback ngay lập tức một lần và đăng ký theo dõi thay đổi, trả về hàm hủy đăng ký
+@README.md/zh-TW/dbxOdS99tCdf7ZJev7Z-DA
+AaSWIOkXA-2NHIVmBorMdQ # 極簡響應式值容器與派生訂閱
+YO3e1ScVhRzi0Za7ekFNhQ 零依賴純函數響應式訊號容器，提供狀態容器、衍生計算與副作用綁定。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+MrjbI2sA4YiO9u2TsKbCvg import { bind, calc, val } from './ui/rx/_.js'
+xAY_Z8i0Yl2hUtWz8aSRkg const count = val(1),
+wtI2chJ0XjlFMjCS9vz6jg doubled = calc([count], (n) => n * 2),
+Kf4evE4-q5x26cZ2DuJ4yw un = bind(doubled, (v) => console.log(v))
+o2zuQbOjZwgPBvLLmn8q-Q count[1](2)
+YG16wFej5PXR6hXQxIe-FQ un()
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+NYsD5v-AVfjp9Qzb_lhmMg `hook(replay = false)`：建立一個基於 `Set` 的模組化訂閱匯流排 `[on, emit]`；當開啟 `replay` 時，後續訂閱者會立即收到最近一次觸發的參數
+jfURrqMGjAjAvZKiTamnQg `val(init)`：建立響應值並回傳 `[get, set, sub]`，值不變時透過 `Object.is` 自動略過通知
+cLKos2P89LJaqm6LXmqzIA `calc(dep_li, fn)`：依據依賴信號列表派生計算值，回傳 `[get, unmount, sub]`
+FUC2Eo2ZpaW4q01nrpedgA `bind(src, fn)`：立即執行一次回調並訂閱變化，回傳取消訂閱函式

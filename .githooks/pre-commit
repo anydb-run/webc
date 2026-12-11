@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run before every commit: format staged files, check px style units, and sync the CodeGraph index.
+
+if ! command -v bun >/dev/null 2>&1; then
+  echo "pre-commit: bun not found, skipping" >&2
+  exit 0
+fi
+
+exec bun misc/pre-commit.js

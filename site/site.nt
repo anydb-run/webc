@@ -1,0 +1,90 @@
+url: https://webc.site
+name: WebC
+from: zh
+out: dist/site
+ui_dir: ui
+public: public
+pug: pug
+i18n: i18n
+entry: entry
+history: history.csv
+ext: .html
+
+not_found:
+  pug: 404.pug
+  js: http404
+
+css:
+  - https://cdn.jsdmirror.com/npm/18s@0.2.24/_.css
+
+math:
+  font:
+
+md:
+  href_base: https://atomgit.com/anydb/webc/blob/main/
+  dir_base: https://atomgit.com/anydb/webc/tree/main/
+  img_base: https://atomgit.com/anydb/webc/raw/main/
+  ext_blank: true
+
+favicon:
+  src: logo.svg
+  bg: #ffffff
+  pad: 12
+  name: WebC
+  short_name: WebC
+  theme: #0071e3
+
+nav:
+  -
+    key: home
+    href: /
+  -
+    key: nav_doc
+    href: /doc/dev
+    match: doc/
+  -
+    key: ui
+    href: /ui/
+    match: ui/
+  -
+    key: blog
+    href: /blog/2026/release
+    match: blog/
+  -
+    key: about
+    href: /about
+
+route:
+  -
+    src: doc/{lang}/index.md
+    out: index
+    pug: home.pug
+    js: home
+  -
+    src: doc/{lang}/about.md
+    out: about
+    pug: doc.pug
+    js: doc
+  -
+    src: doc/{lang}/blog/{path}.md
+    out: blog/{path}
+    pug: doc.pug
+    js: doc
+    rss: blog
+  -
+    src: ../i18n/{lang}/{name}.md
+    ignore:
+      - README.md
+    out: doc/{name}
+    pug: doc.pug
+    js: doc
+    rss: true
+  -
+    out: ui/index
+    pug: uiLs.pug
+    js: base
+  -
+    src: ../ui/{name}/i18n/{lang}/README.md
+    out: ui/{name}
+    pug: ui.pug
+    js: ui

@@ -1,0 +1,20 @@
+# Ndjekja e theksimit të ankorave gjatë rrëshqitjes
+
+Monitorues i lehtë i rrëshqitjes, i bazuar vetëm në JS, që llogarit në kohë reale indeksin e titullit aktual të lexuar brenda dritares ose kontejnerit të rrëshqitjes, duke shtyrë theksimin automatik të përmbajtjes në shirin anësor; ofron gjithashtu mjetin e skanimit automatik të titujve `spyScan`.
+
+## Shembuj përdorimi
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## Parametrat dhe eksportet
+
+- Eksporti parazgjedhur `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: monitoron ngjarjet e rrëshqitjes së `scroll_view` dhe, kur ndryshon indeksi i elementit të përputhur, thërret `onActive(idx, el)`; kthen funksionin e pastrimit `unmount()`
+- Eksporti me emërtim `spyScan(container, sel = 'h2[id], h3[id]')`: skanon elementet e titujve me `id` brenda kontejnerit dhe kthen `[[id, text, level, el], ...]`

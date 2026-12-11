@@ -1,0 +1,1577 @@
+$NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # 多源命令切换面板
+vLMaxwEDZOrr-3mABAlzVw 组合 `Tab`、`Select`、`Code` 与 `store` 的复合命令展示面板，支持在标签页标题内嵌下拉选项、实时联动命令输出与本地偏好持久化。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', '在线', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', '本地', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 参数与返回值
+-WARnfh-oyLenk6infwkBw `dom`：挂载宿主节点
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：页签元组列表 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：默认激活页签键值
+R38hvjBNDMfO6LzFMP2kWA `store_key`：可选页签选中持久化键名
+xfKjMozWmenJ5pgwYXTa9A 返回 `[setLabels, refresh, unmount]`：动态更新页签标题、强制刷新命令内容与卸载清理函数
+@README.md/af/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Paneel vir om te skakel tussen kommandos van verskeie bronne
+vLMaxwEDZOrr-3mABAlzVw 'n Samestel-kommandopaneel wat `Tab`, `Select`, `Code` en `store` kombineer, met ondersteuning vir ingeboude vervolgkeuelyste in oortjie-koppe, werkstyd-koppel van kommandoutset en volhouding van plaaslike voorkeure.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Aanlyn', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Plaaslik', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en terugkeerwaardes
+-WARnfh-oyLenk6infwkBw `dom`: Die gasheerknooppunt waar die paneel geheg word
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: 'n Lys van oortjie-tuple-eenhede `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Die sleutelwaarde van die oortjie wat as versteking geaktiveer word
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Opsionele sleutelnaam vir die volhouding van die geselekteerde oortjie
+xfKjMozWmenJ5pgwYXTa9A Gee `[setLabels, refresh, unmount]` terug: funksies om oortjie-koppe dinamies by te werk, die kommando-inhoud met geweld te ververs, en die ontkoppel-opskuiffunksie
+@README.md/am/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # የብዙ ምንጮች ትዕዛዝ የመቀየሪያ ፓነል
+vLMaxwEDZOrr-3mABAlzVw `Tab`፣ `Select`፣ `Code` እና `store`ን የሚያዋህድ የተዋሃደ ትዕዛዝ ማሳያ ፓነል፤ በታብ ርዕስ ውስጥ የድርብ ምርጫዎችን መጥቀም፣ ከትዕዛዝ ውጤት ጋር በቅጽበት የሚሰራ ግንኙነት እና የአካባቢ ምርጫዎችን በረጅም ጊዜ ለማስቀመጥ ይደግፋል።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'በመስመር ላይ', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'የአካባቢ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # መለኪያዎች እና የመመለሻ እሴቶች
+-WARnfh-oyLenk6infwkBw `dom`፦ የሚቀመጠው ዋና ኖድ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`፦ የታብ ቱፕል ዝርዝር `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`፦ በነባሪ የሚነቃው የታብ ቁልፍ እሴት
+R38hvjBNDMfO6LzFMP2kWA `store_key`፦ የሚመረጥ የታብ ምርጫን በረጅም ጊዜ ለማስቀመጥ የሚውል የቁልፍ ስም
+xfKjMozWmenJ5pgwYXTa9A የሚመልሰው `[setLabels, refresh, unmount]`፦ የታብ ርዕሶችን በዳይናሚክ ለመዘመን፣ የትዕዛዝ ይዘትን በግድ ለማሳደስ እና ለማስወገድ የሚረዱ ተግባራት
+@README.md/ar/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # لوحة تبديل الأوامر متعددة المصادر
+vLMaxwEDZOrr-3mABAlzVw لوحة عرض أوامر مركبة تجمع بين `Tab` و`Select` و`Code` و`store`، تدعم إدراج قوائم منسدلة ضمن عناوين علامات التبويب، والربط الفوري لمخرجات الأوامر، والحفاظ الدائم على التفضيلات المحلية.
+TavC9qa-0VxLnyqVAHBTug # أمثلة على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'عبر الإنترنت', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'محلي', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # المعلمات والقيم المُرجعة
+-WARnfh-oyLenk6infwkBw `dom`: العقدة المضيفة التي يتم ربط الواجهة بها
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: قائمة من الصفوف الخاصة بعلامات التبويب `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: مفتاح علامة التبويب التي يتم تفعيلها افتراضيًا
+R38hvjBNDMfO6LzFMP2kWA `store_key`: مفتاح اختياري للحفاظ على اختيار علامة التبويب بشكل دائم
+xfKjMozWmenJ5pgwYXTa9A تُرجع `[setLabels, refresh, unmount]`: دوال لتحديث عناوين علامات التبويب ديناميكيًا، وإجبار محتوى الأوامر على التحديث، ودالة إلغاء التثبيت والتنظيف
+@README.md/as/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # বহু-উৎস কমাণ্ড সুইচিং পেনেল
+vLMaxwEDZOrr-3mABAlzVw সংযোজিত `Tab`, `Select`, `Code` আৰু `store`-ৰ সংমিশ্ৰ কমাণ্ড প্ৰদৰ্শন পেনেল; টেবৰ শিৰোনামৰ ভিতৰত ড্ৰপ-ডাউন বিকল্প সন্নিৱেশ, কমাণ্ডৰ আউটপুটৰ সৈতে ৰিয়েল-টাইম সমন্বয় আৰু স্থানীয় পছন্দৰ স্থায়ীকৰণ সমৰ্থন কৰে।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'অনলাইন', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'স্থানীয়', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # পেৰামিটাৰ আৰু ৰিটাৰ্ন মান
+-WARnfh-oyLenk6infwkBw `dom`：সংযুক্ত কৰিবলগীয়া হোষ্ট ন'ড
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：টেব টুপলৰ তালিকা `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ডিফ'ল্টভাৱে সক্ৰিয় টেবৰ কী-মান
+R38hvjBNDMfO6LzFMP2kWA `store_key`：অপচনেল টেব-নিৰ্বাচনৰ স্থায়ীকৰণ কী-নাম
+xfKjMozWmenJ5pgwYXTa9A ৰিটাৰ্ন কৰে `[setLabels, refresh, unmount]`：টেবৰ শিৰোনাম গতিশীলভাৱে আপডেট কৰা, কমাণ্ডৰ বিষয়বস্তু জোৰকৰি ৰিফ্ৰেছ কৰা আৰু আনমাউণ্ট কৰি পৰিষ্কাৰ কৰা ফাংচনসমূহ
+@README.md/az/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Çoxsaylı mənbə əmrləri keçid paneli
+vLMaxwEDZOrr-3mABAlzVw `Tab`、`Select`、`Code` və `store` elementlərindən ibarət birləşmiş əmr göstərmə paneli; səhifə başlıqlarına daxili endirimli seçimlər əlavə etmək, real vaxtda əmr çıxışını sinxronizasiya etmək və yerli tərcihləri qorumaq mümkündür.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Onlayn', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Yerli', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametr və qayıt dəyərləri
+-WARnfh-oyLenk6infwkBw `dom`：sahib düyünün montaj nöqtəsi
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：səhifə məlumat cütləri siyahısı `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：defolt aktiv səhifənin açar dəyəri
+R38hvjBNDMfO6LzFMP2kWA `store_key`：seçilmiş səhifənin qorunması üçün istifadə olunan seçilən açar adı
+xfKjMozWmenJ5pgwYXTa9A Qayıtdırır `[setLabels, refresh, unmount]`：səhifə başlıqlarının dinamik yenilənməsi, əmr məzmununun məcburi yenilənməsi və montajdan çıxarılma təmizləmə funksiyası
+@README.md/be/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панель пераключэння паміж крыніцамі каманд
+vLMaxwEDZOrr-3mABAlzVw Панель паказу камбінаваных каманд, што спалучае `Tab`, `Select`, `Code` і `store`; падтрымлівае ўстаўку выпадальных опцый у загаловкі ўкладак, сінхроннае адлюстраванне вынікаў каманд у рэальным часе і захаванне лакальных налад.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Анлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Лакальна', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры і вяртаныя значэнні
+-WARnfh-oyLenk6infwkBw `dom`: вузел-кантэйнер для манціравання
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: спіс кортежаў укладак `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ключавое значэнне ўкладкі, актыўнай па змаўчанні
+R38hvjBNDMfO6LzFMP2kWA `store_key`: апцыянальная назва ключа для захавання выбару ўкладкі
+xfKjMozWmenJ5pgwYXTa9A Вяртае `[setLabels, refresh, unmount]`: функцыі дынамічнага абнаўлення загалоўкаў укладак, прымусовага абнаўлення зместу каманд і разманціравання з ачысткай
+@README.md/bg/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панел за превключване между множество източници на команди
+vLMaxwEDZOrr-3mABAlzVw Панел за показване на комбинирани команди, съчетаващи `Tab`, `Select`, `Code` и `store`, който поддържа вградени падащи опции в заглавията на разделите, синхронизирано показване на командните резултати в реално време и трайно запазване на локалните предпочитания.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Локално', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и върнати стойности
+-WARnfh-oyLenk6infwkBw `dom`: възелът-носител за монтиране
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: списък от кортежи на разделите `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: стойността на подразбиране за активния раздел
+R38hvjBNDMfO6LzFMP2kWA `store_key`: опционален ключ за трайно запазване на избраните раздели
+xfKjMozWmenJ5pgwYXTa9A Връща `[setLabels, refresh, unmount]`: функции за динамично обновяване на заглавията на разделите, принудително обновяване на командното съдържание и почистване при размонтиране
+@README.md/bn/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # বহু-উৎস কমান্ড সুইচিং প্যানেল
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` এবং `store`-কে সমন্বয় করে তৈরি কম্পোজিট কমান্ড প্রদর্শন প্যানেল; ট্যাবের শিরোনামে ড্রপডাউন অপশন অন্তর্ভুক্ত, কমান্ডের আউটপুটের সঙ্গে রিয়েল-টাইম সমন্বয় এবং স্থানীয় পছন্দের স্থায়ী সংরক্ষণ সমর্থন করে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'অনলাইন', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'স্থানীয়', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # প্যারামিটার ও রিটার্ন মান
+-WARnfh-oyLenk6infwkBw `dom`：মাউন্ট করার হোস্ট নোড
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ট্যাবের টুপল তালিকা `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ডিফল্টভাবে সক্রিয় ট্যাবের কী-মান
+R38hvjBNDMfO6LzFMP2kWA `store_key`：অপশনাল ট্যাব নির্বাচনের স্থায়ী সংরক্ষণের কী-নাম
+xfKjMozWmenJ5pgwYXTa9A রিটার্ন করে `[setLabels, refresh, unmount]`：ট্যাবের শিরোনাম ডাইনামিকভাবে আপডেট, কমান্ডের বিষয়বস্তু জোরপূর্বক রিফ্রেশ এবং আনমাউন্ট ও পরিষ্কারকরণ ফাংশন
+@README.md/ca/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panell de commutació de comandaments de múltiples fonts
+vLMaxwEDZOrr-3mABAlzVw Panell de comandaments compostos que combina `Tab`, `Select`, `Code` i `store`, amb suport per incrustar opcions desplegables als títols de les pestanyes, vinculació en temps real de la sortida dels comandaments i persistència de les preferències locals.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'En línia', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paràmetres i valors de retorn
+-WARnfh-oyLenk6infwkBw `dom`: node amfitrió de muntatge
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: llista de tuples de pestanyes `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: clau de la pestanya activada per defecte
+R38hvjBNDMfO6LzFMP2kWA `store_key`: clau opcional de persistència de la selecció de pestanya
+xfKjMozWmenJ5pgwYXTa9A Retorna `[setLabels, refresh, unmount]`: actualització dinàmica dels títols de les pestanyes, renovació forçosa del contingut dels comandaments i funció de neteja de desmuntatge
+@README.md/ckb/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # پانێڵی گۆڕینی فەرمانە چەندسەرچاوەییەکان
+vLMaxwEDZOrr-3mABAlzVw پانێڵێکی پیشاندانی فەرمانە تێکەڵەکانی `Tab`، `Select`، `Code` و `store`؛ پشتگیری لە جێگیرکردنی هەڵبژاردەی داکەوتوو لە ناونیشانی تەبەکان، هاوکات‌کردنی دەرئەنجامی فەرمان و هەڵگرتنی هەڵبژاردە ناوخۆییەکان.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ئۆنلاین', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ناوخۆیی', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامەتەرەکان و بەهاگەڕاوەکان
+-WARnfh-oyLenk6infwkBw `dom`：گرێدانی گرێی میواندار
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：لیستی تاپلی تەبەکان `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：بەهای تەبی چالاککراوی بنەڕەتی
+R38hvjBNDMfO6LzFMP2kWA `store_key`：ناوی کلیلە هەڵبژاردەیی بۆ هەڵگرتنی هەڵبژاردەی تەب
+xfKjMozWmenJ5pgwYXTa9A بەهاگەڕاوەکە `[setLabels, refresh, unmount]`ـە: نوێکردنەوەی دینامیکیی ناونیشانی تەبەکان، نوێکردنەوەی زۆرەملێی ناوەڕۆکی فەرمان و فەنکشنی پاککردنەوەی هەڵوەشاندنەوە
+@README.md/cs/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel pro přepínání příkazů z více zdrojů
+vLMaxwEDZOrr-3mABAlzVw Kompozitní panel pro zobrazení příkazů kombinujících `Tab`, `Select`, `Code` a `store`, podporující vestavěná rozevírací pole v názvech karet, propojení s výstupem příkazů v reálném čase a trvalé uchovávání místních preferencí.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Místní', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry a návratové hodnoty
+-WARnfh-oyLenk6infwkBw `dom`：Uzel, do kterého se komponenta namontuje
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：Seznam korek karet `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：Výchozí klíčová hodnota aktivní karty
+R38hvjBNDMfO6LzFMP2kWA `store_key`：Volitelný klíč pro trvalé uchování vybrané karty
+xfKjMozWmenJ5pgwYXTa9A Vrací `[setLabels, refresh, unmount]`：Funkce pro dynamickou aktualizaci názvů karet, vynucené obnovení obsahu příkazů a odmontování s vyčištěním
+@README.md/cy/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel newid cyfarwyddiadau o sawl ffynhonnell
+vLMaxwEDZOrr-3mABAlzVw Panel arddangos cyfarwyddiadau cymhleth sy'n cyfuno `Tab`, `Select`, `Code` a `store`, sy'n gefnogi dewisiadau disgyn wedi'u hwynebu o fewn teitlau tabiau, allbwn cyfarwyddiadau'n gysylltiedig mewn amser real, a pharhad dewisiadau lleol.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Ar-lein', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lleol', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a gwerthoedd dychwelyd
+-WARnfh-oyLenk6infwkBw `dom`：nod y gwesteiwr i'w gysylltu
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：rhestr o tublau tabiau `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：allwedd y tab sy'n cael ei chynnal yn ddiofyn
+R38hvjBNDMfO6LzFMP2kWA `store_key`：enw allwedd parhad dewis tab yn dewisol
+xfKjMozWmenJ5pgwYXTa9A Dychwelir `[setLabels, refresh, unmount]`：ffwythiannau i ddiweddaru teitlau tabiau'n ddeinamig, i orfodi ail-llwytho cynnwys y cyfarwyddiadau ac i glirio wrth dynnu'n ôl
+@README.md/da/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel til skift mellem kommandoer fra flere kilder
+vLMaxwEDZOrr-3mABAlzVw Et kommandovisepanel, der kombinerer `Tab`, `Select`, `Code` og `store`, med understøttelse af indlejrede rullemenuer i faneoverskrifter, realtidssynkronisering af kommandoudskrifter og vedvarende gemning af lokale præferencer.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+-WARnfh-oyLenk6infwkBw `dom`: Værtnoden, som panelet knyttes til
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Fane-tupelliste `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Nøglen til den fane, der aktiveres som standard
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Valgfrit nøgle navn til vedvarende gemning af den valgte fane
+xfKjMozWmenJ5pgwYXTa9A Returnerer `[setLabels, refresh, unmount]`: Funktioner til dynamisk opdatering af faneoverskrifter, tvangsopdatering af kommandoudskrift samt oprydning ved afmontering
+@README.md/de/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel für das Umschalten mehrerer Befehlsquellen
+vLMaxwEDZOrr-3mABAlzVw Ein Panel zur Anzeige zusammengesetzter Befehle, das `Tab`, `Select`, `Code` und `store` kombiniert. Es unterstützt eingebettete Dropdown-Optionen in den Tab-Titeln, eine Echtzeit-Synchronisation der Befehlsausgabe sowie die persistente Speicherung lokaler Einstellungen.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter und Rückgabewerte
+-WARnfh-oyLenk6infwkBw `dom`: Das zu mountende Host-Element
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Liste von Tab-Tupeln `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Standardwert des aktivierten Tabs
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Optionaler Schlüsselname zur persistenten Speicherung der Tab-Auswahl
+xfKjMozWmenJ5pgwYXTa9A Gibt `[setLabels, refresh, unmount]` zurück: zum dynamischen Aktualisieren der Tab-Titel, zum Erzwingen der Aktualisierung des Befehlsinhalts und zur Bereinigung beim Entfernen
+@README.md/el/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Πίνακας εναλλαγής εντολών πολλαπλών πηγών
+vLMaxwEDZOrr-3mABAlzVw Πίνακας παρουσίασης σύνθετων εντολών που συνδυάζουν τα `Tab`, `Select`, `Code` και `store`, με υποστήριξη για ενσωματωμένες αναπτυσσόμενες επιλογές στους τίτλους των καρτελών, συγχρονισμό σε πραγματικό χρόνο της εξόδου των εντολών και διαρκή αποθήκευση των τοπικών προτιμήσεων.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Διαδικτυακά', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Τοπικά', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Παράμετροι και τιμές επιστροφής
+-WARnfh-oyLenk6infwkBw `dom`: το στοιχείο-δοχείο στο οποίο προσαρτάται
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: λίστα tuples καρτελών `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: η τιμή-κλειδί της καρτέλας που ενεργοποιείται από προεπιλογή
+R38hvjBNDMfO6LzFMP2kWA `store_key`: προαιρετικό όνομα κλειδιού για τη διαρκή αποθήκευση της επιλεγμένης καρτέλας
+xfKjMozWmenJ5pgwYXTa9A Επιστρέφει `[setLabels, refresh, unmount]`: συναρτήσεις για δυναμική ενημέρωση των τίτλων των καρτελών, αναγκαστική ανανέωση του περιεχομένου των εντολών και αποεγκατάσταση/εκκαθάριση
+@README.md/en/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Multi-source command switcher panel
+vLMaxwEDZOrr-3mABAlzVw A composite command display panel combining `Tab`, `Select`, `Code`, and `store`, supporting dropdown options embedded in tab titles, real-time command output synchronization, and persistent local preferences.
+TavC9qa-0VxLnyqVAHBTug # Usage example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters and return values
+-WARnfh-oyLenk6infwkBw `dom`: The host node to mount to
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: A list of tab tuples `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: The key value of the default active tab
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Optional key name for persisting the selected tab
+xfKjMozWmenJ5pgwYXTa9A Returns `[setLabels, refresh, unmount]`: Functions for dynamically updating tab titles, forcibly refreshing command content, and cleanup on unmount
+@README.md/eo/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panelo por interŝanĝi komandojn el pluraj fontoj
+vLMaxwEDZOrr-3mABAlzVw Panelo por prezenti kombinitajn komandojn de `Tab`, `Select`, `Code` kaj `store`, kiu subtenas enmetitajn falmenujn en la titoloj de paĝfolioj, realtempan kunligon de komandaj eligoj kaj daŭrigon de lokaj preferoj.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Enrete', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Loke', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroj kaj revenaj valoroj
+-WARnfh-oyLenk6infwkBw `dom`: la gastiga nodo por montado
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: listo de paĝfoliaj tupletoj `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: la ŝlosilvaloro de la defaŭlte aktivigita paĝfolio
+R38hvjBNDMfO6LzFMP2kWA `store_key`: opcia daŭrigoŝlosilo por la elektita paĝfolio
+xfKjMozWmenJ5pgwYXTa9A Revenas `[setLabels, refresh, unmount]`: funkcioj por dinamike ĝisdatigi paĝfoliajn titolojn, devige refreŝigi la komandan enhavon kaj malmonti kun purigo
+@README.md/es/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel de conmutación de comandos de múltiples fuentes
+vLMaxwEDZOrr-3mABAlzVw Panel de visualización de comandos compuestos que combina `Tab`, `Select`, `Code` y `store`. Permite insertar opciones desplegables en los títulos de las pestañas, vincular en tiempo real la salida de los comandos y persistir las preferencias locales.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'En línea', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo anfitrión donde se adjunta el componente
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lista de tuplas de pestañas `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: clave de la pestaña activa por defecto
+R38hvjBNDMfO6LzFMP2kWA `store_key`: clave opcional para persistir la selección de pestañas
+xfKjMozWmenJ5pgwYXTa9A Devuelve `[setLabels, refresh, unmount]`: funciones para actualizar dinámicamente los títulos de las pestañas, forzar la actualización del contenido de los comandos y desmontar y limpiar el componente
+@README.md/et/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Mitme allika käskude lülituspaneel
+vLMaxwEDZOrr-3mABAlzVw Kombineerib `Tab`, `Select`, `Code` ja `store` komposiitkäskude kuvamise paneeliks, mis toetab rippmenüüde sisseehitamist vahekaartide pealkirjadesse, käskude väljundi reaalajas seotud uuendamist ning kohalike eelistuste püsivat salvestamist.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Veebis', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Kohalik', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameetrid ja tagastusväärtused
+-WARnfh-oyLenk6infwkBw `dom`: kinnitamiseks kasutatav perenoodi element
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: vahekaartide korraliste paaride loend `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: vaikimisi aktiveeritava vahekaardi võtmeväärtus
+R38hvjBNDMfO6LzFMP2kWA `store_key`: valikuline võti vahekaardi valiku püsivaks salvestamiseks
+xfKjMozWmenJ5pgwYXTa9A Tagastab `[setLabels, refresh, unmount]`: vahekaartide pealkirju dünaamiliselt uuendav, käskude sisu sunniviisiliselt värskendav ning puhastust teostav funktsioon
+@README.md/eu/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Iturri anitzeko komandoak txandatzeko panela
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` eta `store` konbinatzen dituen komando konposatuen erakusketa-panela; fitxaren izenburuetan beherako aukerak integratzea, komandoen irteerarekin errealitatean lotutako koordinazioa eta tokiko hobespenen iraunkortasuna ahalbidetzen ditu.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokala', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroak eta itzulketak
+-WARnfh-oyLenk6infwkBw `dom`: muntatzeko nodo nagusia
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: fitxetako tupla-zerrenda `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: leheniz aktibatutako fitxaren giltza-balioa
+R38hvjBNDMfO6LzFMP2kWA `store_key`: aukerako giltza izena fitxa hautatuaren iraunkortasun gordailurako
+xfKjMozWmenJ5pgwYXTa9A Itzultzen du `[setLabels, refresh, unmount]`: fitxetaren izenburuak dinamikoki eguneratzeko, komandoaren edukia behartzeko freskatzeko eta deskonektatzeko garbiketa-funtzioak
+@README.md/fa/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # پنل سوئیچ فرمان‌های چندمنبعی
+vLMaxwEDZOrr-3mABAlzVw پنل نمایش فرمان ترکیبی از `Tab`، `Select`، `Code` و `store` که از تعبیهٔ گزینه‌های کشویی در عنوان برگه‌ها، هم‌زمان‌سازی زندهٔ خروجی فرمان و ذخیرهٔ دائمی ترجیحات محلی پشتیبانی می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'آنلاین', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'محلی', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامترها و مقادیر بازگشتی
+-WARnfh-oyLenk6infwkBw `dom`：گرهٔ میزبان برای اتصال
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：فهرست تاپل‌های برگه `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：مقدار کلید برگهٔ فعال پیش‌فرض
+R38hvjBNDMfO6LzFMP2kWA `store_key`：نام کلید اختیاری برای ذخیرهٔ انتخاب برگه
+xfKjMozWmenJ5pgwYXTa9A بازمی‌گرداند `[setLabels, refresh, unmount]`：توابع به‌روزرسانی پویای عنوان برگه‌ها، بازآوری اجباری محتوای فرمان و پاک‌سازی هنگام جداسازی
+@README.md/fi/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Monilähteinen komentovaihtopaneeli
+vLMaxwEDZOrr-3mABAlzVw Paneeli, joka yhdistää `Tab`-, `Select`-, `Code`- ja `store`-komennot. Tukeaa laskevien vaihtoehtojen upottamista välilehtien otsikoihin, komentojen tulosteen reaaliaikaista synkronointia sekä paikallisten asetusten pysyvää tallennusta.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Verkossa', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Paikallinen', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrit ja palautusarvot
+-WARnfh-oyLenk6infwkBw `dom`: kiinnityskohtana oleva isäntäsolmu
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: välilehtituplet luettelo `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: oletusarvoisesti aktivoitavan välilehden avainarvo
+R38hvjBNDMfO6LzFMP2kWA `store_key`: valinnainen välilehden valinnan pysyvää tallennusta varten tarkoitettu avainnimi
+xfKjMozWmenJ5pgwYXTa9A Palauttaa `[setLabels, refresh, unmount]`: välilehtien otsikoiden dynaaminen päivitys, komentosisällön pakotettu päivitys sekä purkamis- ja siivousfunktio
+@README.md/fr/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panneau de commutation des commandes multi-sources
+vLMaxwEDZOrr-3mABAlzVw Panneau d'affichage des commandes composites combinant `Tab`, `Select`, `Code` et `store`, prenant en charge l'intégration d'options déroulantes dans les titres d'onglets, la synchronisation en temps réel des sorties de commandes et la persistance des préférences locales.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'En ligne', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramètres et valeurs de retour
+-WARnfh-oyLenk6infwkBw `dom` : nœud hôte de montage
+3HQufgAEXRFL2DVNLRs7gA `tab_li` : liste de tuples d'onglets `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val` : valeur de l'onglet activé par défaut
+R38hvjBNDMfO6LzFMP2kWA `store_key` : nom de clé optionnel pour la persistance de la sélection d'onglet
+xfKjMozWmenJ5pgwYXTa9A Retourne `[setLabels, refresh, unmount]` : fonctions pour mettre à jour dynamiquement les titres d'onglets, forcer l'actualisation du contenu des commandes et effectuer le nettoyage lors du démontage
+@README.md/ga/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Painéal malartaithe ordaithe ilfhoinse
+vLMaxwEDZOrr-3mABAlzVw Painéal taispeána ordaithe comhcheangailte a chomhcheanglaíonn `Tab`, `Select`, `Code` agus `store`, ag tacú le roghanna anuasacha a chur isteach i dteidil na ngluaisíní, nascadh fíor-ama le heisean ordaithe agus coinneáil bhuan socrúcháin áitiúla.
+TavC9qa-0VxLnyqVAHBTug # Samplaí úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Ar líne', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Áitiúil', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraiméadair agus luachanna ar ais
+-WARnfh-oyLenk6infwkBw `dom`: an nód óstach le nascadh leis
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: liosta d'fhéithigí cluaisíní `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: eochair luacha don chluaisín gníomhach réamhshocraithe
+R38hvjBNDMfO6LzFMP2kWA `store_key`: ainm eochair roghnach chun rogha na cluaisín a choinneáil go buan
+xfKjMozWmenJ5pgwYXTa9A Ar ais `[setLabels, refresh, unmount]`: feidhmeanna chun teidil na ngluaisíní a nuashonrú go dinimiciúil, eisiúint na n-orduithe a athnuachan go héigeantach agus glanadh agus dí-nascadh a dhéanamh
+@README.md/gd/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Pannal gluasaid òrdughan ioma-stòrais
+vLMaxwEDZOrr-3mABAlzVw Pannal taisbeanaidh òrdughan co-dhèanta a tha a' cothlamadh `Tab`, `Select`, `Code` agus `store`; tha e a' toirt taic do roghainnean fosgailte a chur a-steach do thiotalan nan tabaichean, co-òrdanachadh fìor-ùine le toradh nan òrdughan, agus mairsinn roghainnean ionadail.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Air-loidhne', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Ionadail', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramadairean agus luachan tilleadh
+-WARnfh-oyLenk6infwkBw `dom`：am nod-host airson ceangal a dhèanamh
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：liosta t-uplaichean tabaichean `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：an iuchair-luach airson a' chiad thaba a ghnìomhachadh
+R38hvjBNDMfO6LzFMP2kWA `store_key`：iuchair roghnach airson mairsinn taghadh nan tabaichean
+xfKjMozWmenJ5pgwYXTa9A Tilleadh `[setLabels, refresh, unmount]`：tiotalan nan tabaichean ùrachadh gu dinimigeach, susbaint nan òrdughan ùrachadh gu làidir, agus gnìomh-glantadh airson an structar a thoirt air falbh
+@README.md/gl/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel de conmutación de comandos multifonte
+vLMaxwEDZOrr-3mABAlzVw Panel de visualización de comandos compostos que combina `Tab`, `Select`, `Code` e `store`, compatible con opcións desplegables incorporadas nos títulos das pestanas, sincronización en tempo real da saída dos comandos e persistencia das preferencias locais.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'En liña', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros e valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo anfitrión ao que se acopla
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lista de tuplas de pestanas `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: clave da pestana activada por defecto
+R38hvjBNDMfO6LzFMP2kWA `store_key`: clave opcional para persistir a selección de pestana
+xfKjMozWmenJ5pgwYXTa9A Devolve `[setLabels, refresh, unmount]`: funcións para actualizar dinamicamente os títulos das pestanas, forzar a actualización do contido dos comandos e desanclar e limpar os recursos
+@README.md/gu/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # બહુ-સ્રોત કમાન્ડ સ્વિચિંગ પેનલ
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` અને `store` ને મિશ્રિત કરેલ કમાન્ડ પ્રદર્શન પેનલ; ટેબ શીર્ષકમાં ડ્રોપડાઉન વિકલ્પો એમ્બેડ કરવા, કમાન્ડ આઉટપુટ સાથે રિયલ-ટાઇમ સિંક અને સ્થાનિક પસંદગીઓના સ્થાયી સંગ્રહનો સહારો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ઑનલાઇન', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'સ્થાનિક', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # પેરામીટર અને રિટર્ન મૂલ્યો
+-WARnfh-oyLenk6infwkBw `dom`：માઉન્ટ કરવા માટેનું હોસ્ટ નોડ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ટેબ ટુપલ યાદી `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ડિફૉલ્ટ સક્રિય ટેબનું કી-વેલ્યૂ
+R38hvjBNDMfO6LzFMP2kWA `store_key`：વૈકલ્પિક ટેબ પસંદગીના સ્થાયી સંગ્રહ કી-નામ
+xfKjMozWmenJ5pgwYXTa9A રિટર્ન `[setLabels, refresh, unmount]`：ટેબ શીર્ષકો ગતિશીલ રીતે અપડેટ કરવા, કમાન્ડ સામગ્રી જબરદસ્તી રિફ્રેશ કરવા અને અનમાઉન્ટ-સફાઈ ફંક્શન
+@README.md/he/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # לוח לסירוגי פקודות ממקורות מרובים
+vLMaxwEDZOrr-3mABAlzVw לוח להצגת פקודות מורכבות המשלב את `Tab`, `Select`, `Code` ו-`store`, התומך בהטמעת אפשרויות נפתלות בכותרות הכרטיסיות, בסנכרון בזמן אמת של תוצאות הפקודות ובשמירה מתמשכת של ההעדפות המקומיות.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'אונליין', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'מקומי', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # פרמטרים וערכי החזרה
+-WARnfh-oyLenk6infwkBw `dom`: צומת האירוח שאליו יוצמד המרכיב
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: רשימת טורים (קבוצות) של הכרטיסיות `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ערך המפתח של הכרטיסיה המופעלת כברירת מחדל
+R38hvjBNDMfO6LzFMP2kWA `store_key`: שם מפתח אופציונלי לשמירה מתמשכת של הכרטיסיה הנבחרת
+xfKjMozWmenJ5pgwYXTa9A מחזיר `[setLabels, refresh, unmount]`: עדכון דינמי של כותרות הכרטיסיות, חידוש כפייה של תוכן הפקודות ופונקציית ניקוי הסרה
+@README.md/hi/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # बहु-स्रोत कमांड स्विचिंग पैनल
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` और `store` के संयुक्त कमांड प्रदर्शन पैनल, जो टैब शीर्षक में ड्रॉपडाउन विकल्प एम्बेड करने, कमांड आउटपुट के साथ रीयल-टाइम लिंकेज और स्थानीय प्राथमिकताओं को स्थायी रूप से सहेजने का समर्थन करता है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ऑनलाइन', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'स्थानीय', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पैरामीटर और रिटर्न मान
+-WARnfh-oyLenk6infwkBw `dom`：माउंटिंग होस्ट नोड
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：टैब ट्यूपल सूची `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：डिफ़ॉल्ट रूप से सक्रिय टैब की-वैल्यू
+R38hvjBNDMfO6LzFMP2kWA `store_key`：वैकल्पिक टैब चयन के स्थायीकरण हेतु कुंजी नाम
+xfKjMozWmenJ5pgwYXTa9A लौटाता है `[setLabels, refresh, unmount]`：टैब शीर्षक को गतिशील रूप से अपडेट करने, कमांड सामग्री को ज़बरदस्ती रीफ़्रेश करने और अनमाउंट क्लीनअप फ़ंक्शन।
+@README.md/hr/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel za prebacivanje zapova s više izvora
+vLMaxwEDZOrr-3mABAlzVw Složeni panel za prikaz zapova koji kombinira `Tab`, `Select`, `Code` i `store`. Podržava ugrađene padajuće izbornike u naslovima kartica, sinkronizaciju izlaza zapova u realnom vremenu i trajno spremanje lokalnih postavki.
+TavC9qa-0VxLnyqVAHBTug # Primjer korištenja
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokalno', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri i vraćane vrijednosti
+-WARnfh-oyLenk6infwkBw `dom`：čvor domaćina za montažu
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：popis tuplova kartica `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：zadani ključ aktivne kartice
+R38hvjBNDMfO6LzFMP2kWA `store_key`：izborni naziv ključa za trajno spremanje odabira kartice
+xfKjMozWmenJ5pgwYXTa9A Vraća `[setLabels, refresh, unmount]`: dinamičko ažuriranje naslova kartica, prisilno osvježavanje sadržaja zapova i funkcija za odmontiranje i čišćenje
+@README.md/hu/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Többforrásos parancsváltó panel
+vLMaxwEDZOrr-3mABAlzVw A `Tab`, `Select`, `Code` és `store` komponensből álló összetett parancsmegjelenítő panel, amely támogatja a legördöző opciók beágyazását a lapfülek címébe, a parancskimenet valós idejű összekapcsolását és a helyi beállítások tartós mentését.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Helyi', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraméterek és visszatérési értékek
+-WARnfh-oyLenk6infwkBw `dom`: a csatolási gazdacsomópont
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: a lapfülek tuple-listája `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: az alapértelmezés szerint aktív lapfül kulcsértéke
+R38hvjBNDMfO6LzFMP2kWA `store_key`: opcionális kulcsnév a kiválasztott lapfül tartós mentéséhez
+xfKjMozWmenJ5pgwYXTa9A Visszatérési érték: `[setLabels, refresh, unmount]` – dinamikus lapfülcím-frissítés, a parancskimenet kényszeres újratöltése és az eltávolítási/tisztítási függvény
+@README.md/hy/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Բազմաղբյուր հրահանգների փոխարկման վահանակ
+vLMaxwEDZOrr-3mABAlzVw Միացնում է `Tab`, `Select`, `Code` և `store` հրահանգների համակցված ցուցադրման վահանակը, որը աջակցում է ներդրված անկարկաչ ընտրանքներին էջակիցների վերնագրերում, հրահանգների ելքի իրական ժամանակային փոխազդեցությանը և տեղական նախապատվությունների մշտական պահպանմանը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Առցանց', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Տեղային', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Պարամետրեր և վերադարձվող արժեքներ
+-WARnfh-oyLenk6infwkBw `dom`․ կառուցակցող հյուրընկալ հանգույցը
+3HQufgAEXRFL2DVNLRs7gA `tab_li`․ էջակիցների տուփերի ցանկ՝ `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`․ լռելյայն ակտիվացվող էջակիցի բանալու արժեքը
+R38hvjBNDMfO6LzFMP2kWA `store_key`․ ընտրովի՝ էջակիցների ընտրության մշտական պահպանման բանալու անունը
+xfKjMozWmenJ5pgwYXTa9A Վերադարձնում է `[setLabels, refresh, unmount]`․ էջակիցների վերնագրերի դինամիկ թարմացման, հրահանգների բովանդակության հարկադիր թարմացման և ապամոնտաժման մաքրման ֆունկցիաները
+@README.md/id/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel Peralihan Perintah Multi-Sumber
+vLMaxwEDZOrr-3mABAlzVw Panel tampilan perintah komposit yang menggabungkan `Tab`, `Select`, `Code`, dan `store`, mendukung opsi dropdown tertanam di dalam judul tab, sinkronisasi output perintah secara real-time, serta persistensi preferensi lokal.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Kembalian
+-WARnfh-oyLenk6infwkBw `dom`: Node induk tempat pemasangan
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Daftar tuple tab `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Kunci nilai tab yang aktif secara default
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Nama kunci persistensi pilihan tab (opsional)
+xfKjMozWmenJ5pgwYXTa9A Mengembalikan `[setLabels, refresh, unmount]`: fungsi untuk memperbarui judul tab secara dinamis, memaksa penyegaran konten perintah, dan fungsi pembersihan saat pelepasan
+@README.md/is/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Stjórnborð fyrir skiptingu milli margra skipanakeldna
+vLMaxwEDZOrr-3mABAlzVw Samsett skipanasýnborð sem sameinar `Tab`, `Select`, `Code` og `store`, styður fellival innbyrjuð í flipatitla, rauntíms tengingu við skipanaúttak og varanlega geymslu staðbundinna stillinga.
+TavC9qa-0VxLnyqVAHBTug # Dæmi um notkun
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Á netinu', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Staðbundið', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Stuðlar og afturköll
+-WARnfh-oyLenk6infwkBw `dom`：Festingarnóttan sem innihaldseiningin er fest við
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：Listi yfir flipa-túplur `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：Gildi lykkilsins fyrir sjálfgefna virka flipann
+R38hvjBNDMfO6LzFMP2kWA `store_key`：Valfrjált lykilnafn fyrir varanlega geymslu velds flippa
+xfKjMozWmenJ5pgwYXTa9A Afturköll `[setLabels, refresh, unmount]`：Föll til að uppfæra flipatitla dynamískt, þvinga endurnýjun skipunarefnis og hreinsa og fjarlægja uppsetningu
+@README.md/it/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Pannello di commutazione comandi multi-sorgente
+vLMaxwEDZOrr-3mABAlzVw Pannello di visualizzazione per comandi composti che combinano `Tab`, `Select`, `Code` e `store`, con supporto per opzioni a discesa integrate nei titoli delle schede, aggiornamento in tempo reale dell'output dei comandi e persistenza delle preferenze locali.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Locale', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri e valori di ritorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo host su cui montare il componente
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: elenco di tuple per le schede `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: chiave del valore della scheda attiva di default
+R38hvjBNDMfO6LzFMP2kWA `store_key`: chiave opzionale per la persistenza della selezione della scheda
+xfKjMozWmenJ5pgwYXTa9A Restituisce `[setLabels, refresh, unmount]`: funzioni per aggiornare dinamicamente i titoli delle schede, forzare l'aggiornamento del contenuto dei comandi e gestire lo smontaggio e la pulizia
+@README.md/ja/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # マルチソースコマンド切り替えパネル
+vLMaxwEDZOrr-3mABAlzVw `Tab`、`Select`、`Code`、`store` を組み合わせた複合コマンド表示パネル。タブタイトル内でのドロップダウンオプションの埋め込み、コマンド出力とのリアルタイム連動、ローカル設定の永続化に対応。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'オンライン', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ローカル', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+-WARnfh-oyLenk6infwkBw `dom`：格納先のホストノード
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：タブのタプル配列 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：デフォルトでアクティブにするタブのキー値
+R38hvjBNDMfO6LzFMP2kWA `store_key`：オプション。タブ選択状態を永続化するキー名
+xfKjMozWmenJ5pgwYXTa9A 戻り値 `[setLabels, refresh, unmount]`：タブタイトルの動的更新、コマンド内容の強制リフレッシュ、アンマウント・クリーンアップ関数
+@README.md/ka/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # მრავალსადროშო კომანდების გადამრთველი პანელი
+vLMaxwEDZOrr-3mABAlzVw მრავალსადროშო კომანდების გამოსაჩენი პანელი, რომელიც აერთიანებს `Tab`-ს, `Select`-ს, `Code`-ს და `store`-ს; მხარს უჭერს ჩაშვებადი ვარიანტების ჩასვლას ჩანართების სათაურებში, რეალურ დროში კომანდის გამოყვანას და ლოკალური პრეფერენციების მუდმივ შენახვას.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ონლაინში', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ლოკალური', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # პარამეტრები და დაბრუნებადი მნიშვნელობები
+-WARnfh-oyLenk6infwkBw `dom`：მასპინძელი კვანძი, რომელზეც კომპონენტი მიმაგრდება
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ჩანართების მეტა-კორტეჟის სია `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：გაფუხსნილი ჩანართის ნაგულისხმები კლუჩი
+R38hvjBNDMfO6LzFMP2kWA `store_key`：არის სასურველი ჩანართის არჩევასთან დაკავშირებული მუდმივი შესწორების კლუჩის სახელი
+xfKjMozWmenJ5pgwYXTa9A ბრუნავს `[setLabels, refresh, unmount]`：ჩანართების სათაურების დინამური განახლება, კომანდის კონტენტის აიძიებით განახლება და დაშლის გასუფთავების ფუნქცია
+@README.md/kk/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Көп көзден келетін командаларды ауыстыру панелі
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` және `store` құрама командаларын біріктіретін көрсету панелі; вкладка тақырыптарына түсірілетін тізімдерді енгізуге, командалардың шығарылымдарымен нақты уақытта өзара байланысуға және жергілікті қалауларды сақтауға мүмкіндік береді.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Жергілікті', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер және қайтаратын мәндер
+-WARnfh-oyLenk6infwkBw `dom`: орнатылатын аналық түйін
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: вкладка кортеждерінің тізімі `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: әдепкі белсендірілетін вкладканың кілттік мәні
+R38hvjBNDMfO6LzFMP2kWA `store_key`: таңдаулы вкладканы сақтауға арналған опциялық кілт атауы
+xfKjMozWmenJ5pgwYXTa9A Қайтарады `[setLabels, refresh, unmount]`: вкладка тақырыптарын динамикалық жаңарту, командалар мазмұнын мәжбүрлі жаңарту және тазалау функциялары
+@README.md/km/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ផ្ទាំងប្ដូរបញ្ជាពីប្រភពច្រើន
+vLMaxwEDZOrr-3mABAlzVw ផ្ទាំងបង្ហាញបញ្ជាស្មុគស្មាញដែលរួមបញ្ចូល `Tab`、`Select`、`Code` និង `store` ដោយគាំទ្រការបញ្ចូលជម្រើសបញ្ច្រាមក្នុងចំណងជើងស្លាក ការតភ្ជាប់ផលលទ្ធផលបញ្ជាតាមពេលវេលាជាក់ស្ដែង និងការរក្សាទុកការកំណត់ផ្ទាល់ខ្លួនយូរអង្វែង។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'អនឡាញ', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ក្នុងម៉ាស៊ីន', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ប៉ារ៉ាម៉ែត្រ និងតម្លៃត្រឡប់
+-WARnfh-oyLenk6infwkBw `dom`៖ ថ្នាំងដែលត្រូវភ្ជាប់
+3HQufgAEXRFL2DVNLRs7gA `tab_li`៖ បញ្ជីទុបល់ស្លាក `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`៖ តម្លៃគន្លឹះស្លាកដែលត្រូវបានសកម្មជាលំដាប់ដើម
+R38hvjBNDMfO6LzFMP2kWA `store_key`៖ គន្លឹះជម្រើសសម្រាប់រក្សាទុកការជ្រើសរើសស្លាកយូរអង្វែង
+xfKjMozWmenJ5pgwYXTa9A ត្រឡប់ `[setLabels, refresh, unmount]`៖ ធ្វើបច្ចុប្បន្នភាពចំណងជើងស្លាកដោយឌីណាមិក បង្ខំឱ្យធ្វើបច្ចុប្បន្នភាពខ្លឹមសារបញ្ជា និងផ្ដល់អនុគមន៍ដកចេញ និងសម្អាត
+@README.md/kn/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ಬಹು-ಮೂಲ ಕಮಾಂಡ್ ಸ್ವಿಚ್ ಪ್ಯಾನೆಲ್
+vLMaxwEDZOrr-3mABAlzVw `Tab`、`Select`、`Code` ಮತ್ತು `store` ಅನ್ನು ಸಂಯೋಜಿಸಿದ ಸಂಯುಕ್ತ ಕಮಾಂಡ್ ಪ್ರದರ್ಶನ ಪ್ಯಾನೆಲ್; ಟ್ಯಾಬ್ ಶೀರ್ಷಿಕೆಯೊಳಗೆ ಡ್ರಾಪ್-ಡೌನ್ ಆಯ್ಕೆಗಳನ್ನು ನಮ್ಬಿಸುವುದು, ಕಮಾಂಡ್ ಔಟ್‌ಪುಟ್‌ನೊಂದಿಗೆ ರಿಯಲ್-ಟೈಮ್ ಸಮನ್ವಯ ಮತ್ತು ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳ ಶಾಶ್ವತ ಸಂಗ್ರಹಣೆಯನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ಆನ್‌ಲೈನ್', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ಸ್ಥಳೀಯ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಮರುಪಾವತಿ ಮೌಲ್ಯಗಳು
+-WARnfh-oyLenk6infwkBw `dom`：ಅಂಟಿಸಬೇಕಾದ ಹೋಸ್ಟ್ ನೋಡ್
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ಟ್ಯಾಬ್ ಟ್ಯೂಪಲ್‌ಗಳ ಪಟ್ಟಿ `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ಡೀಫಾಲ್ಟ್‌ವಾಗಿ ಸಕ್ರಿಯಗೊಳಿಸುವ ಟ್ಯಾಬ್ ಕೀ-ವ್ಯಾಲ್ಯೂ
+R38hvjBNDMfO6LzFMP2kWA `store_key`：ಐಚ್ಛಿಕ ಟ್ಯಾಬ್ ಆಯ್ಕೆಯ ಶಾಶ್ವತ ಸಂಗ್ರಹಣಾ ಕೀ-ಹೆಸರು
+xfKjMozWmenJ5pgwYXTa9A ಮರುಪಾವತಿ `[setLabels, refresh, unmount]`：ಟ್ಯಾಬ್ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಗತಿಶೀಲವಾಗಿ ನವೀಕರಿಸುವ, ಕಮಾಂಡ್ ವಿಷಯವನ್ನು ಬಲವಂತವಾಗಿ ರಿಫ್ರೆಶ್ ಮಾಡುವ ಮತ್ತು ಅನ್‌ಮೌಂಟ್ ಮಾಡಿ ಸ್ವಚ್ಛಗೊಳಿಸುವ ಫಂಕ್ಷನ್‌ಗಳು
+@README.md/ko/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # 여러 소스 명령 전환 패널
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code`, `store`를 조합한 복합 명령 표시 패널로, 탭 제목에 드롭다운 옵션을 내장하고 명령 출력을 실시간으로 연동하며 로컬 기본 설정을 영구 저장할 수 있습니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', '온라인', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', '로컬', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 매개변수 및 반환값
+-WARnfh-oyLenk6infwkBw `dom`：마운트할 호스트 노드
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：탭 튜플 목록 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：기본적으로 활성화되는 탭의 키 값
+R38hvjBNDMfO6LzFMP2kWA `store_key`：선택한 탭을 영구 저장할 키 이름(선택 사항)
+xfKjMozWmenJ5pgwYXTa9A `[setLabels, refresh, unmount]` 반환：탭 제목을 동적으로 업데이트하고 명령 내용을 강제로 새로고치며 언마운트 시 정리하는 함수
+@README.md/ku/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panela guhertina fermanan ji çavkaniyên cuda
+vLMaxwEDZOrr-3mABAlzVw Panela nîşandana fermanên pêkhatî ya ku `Tab`, `Select`, `Code` û `store` bi hev ve digire; piştgirî dide vebijartinên rûniştî yên di sernavên taban de, hevahengkirina dema rastîn a derketina fermanan û parastina heyamî ya tercîhên herêmî.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Serhêl', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Herêmî', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre û nirxên vegerandî
+-WARnfh-oyLenk6infwkBw `dom`: girêdana girêka mêvandar
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lîsteya tuple-yên taban `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: nirxê taba ku bi xweber tê çalak kirin
+R38hvjBNDMfO6LzFMP2kWA `store_key`: navê mifteya vebijarkî ji bo parastina heyamî ya hilbijartina taban
+xfKjMozWmenJ5pgwYXTa9A `[setLabels, refresh, unmount]` vedigerîne: nûkirina dinîmîk a sernavên taban, nûvekirina zorî ya naveroka fermanan û fonksiyona paqijkirina dema rakirinê
+@README.md/ky/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Көп булактуу командаларды алмаштыруу панели
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` жана `store` командаларын айкалыштырган комплекс көрсөтүү панели; вкладкалардын баштыгына түшүрмө тизме орнотууну, командалардын чыгарылышын реалдуу убакытта байланыштырууну жана жергиликтүү жактырууларды сактап калууну колдойт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Жергиликтүү', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер жана кайтаруу маанилери
+-WARnfh-oyLenk6infwkBw `dom`: орнотула турган ата-эне түйүнү
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: вкладкалардын кортеждер тизмеси `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: демейки активдештирилген вкладканын ачкыч мааниси
+R38hvjBNDMfO6LzFMP2kWA `store_key`: тандоону сактап калуу үчүн опциялык ачкычтын аты
+xfKjMozWmenJ5pgwYXTa9A Кайтара тургандар: `[setLabels, refresh, unmount]` — вкладкалардын баштыктарын динамикалык жаңыртуу, командалардын мазмунун мажбурлап жаңыртуу жана тазалоо функциялары
+@README.md/lo/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ໜ້າແຜງສະຫຼັບຄຳສັ່ງຈາກຫຼາຍແຫຼ່ງ
+vLMaxwEDZOrr-3mABAlzVw ໜ້າແຜງສະແດງຄຳສັ່ງປະສົມທີ່ລວມ `Tab`, `Select`, `Code` ແລະ `store` ເຂົ້າກັນ ຮອງຮັບການແຊກຕົວເລືອກແບບດຣອບລົງໃນຫົວຂໍ້ແຜງ ການເຊື່ອມໂຍງຜົນທາງການຂອງຄຳສັ່ງແບບທັນທີ ແລະ ການບັນທຶກການຕັ້ງຄ່າສ່ວນຕົວທ້ອງຖິ່ນຢ່າງຄົງທີ່
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ອອນລາຍ', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ທ້ອງຖິ່ນ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ພາລາມິເຕີ ແລະ ຄ່າສົ່ງຄືນ
+-WARnfh-oyLenk6infwkBw `dom`: ໂນດ DOM ແມ່ທີ່ຈະຕິດຕັ້ງ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: ລິສຕ໌ທູເພີລ໌ຂອງແຜງ `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ຄ່າກຸ່ງແຜງທີ່ເປີດໃຊ້ເປັນຄ່າເລີ່ມຕົ້ນ
+R38hvjBNDMfO6LzFMP2kWA `store_key`: ຊື່ກຸ່ງທາງເລືອກສຳລັບການບັນທຶກການເລືອກແຜງຢ່າງຄົງທີ່
+xfKjMozWmenJ5pgwYXTa9A ສົ່ງຄືນ `[setLabels, refresh, unmount]`: ຟັງຊັນອັບເດດຫົວຂໍ້ແຜງແບບໄດນາມິກ ບັງຄັບໂຫຼດຄຳສັ່ງຄືນໃໝ່ ແລະ ຟັງຊັນລຶບຂໍ້ມູນເມື່ອປິດການໃຊ້ງານ
+@README.md/lt/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Kelių šaltinių komandų perjungimo skydelis
+vLMaxwEDZOrr-3mABAlzVw Derinius, apimančius `Tab`, `Select`, `Code` ir `store`, rodymo skydelis, palaikantis išskleidžiamuosius pasirinkimus skirtukų antraštėse, realaus laiko komandų išvesties sinchronizavimą ir vietinių nustatymų išsaugojimą.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Internete', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Vietinis', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrai ir grąžinamosios reikšmės
+-WARnfh-oyLenk6infwkBw `dom`: tvirtinimo šakos mazgas
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: skirtukų tuple sąrašas `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: numatytojo aktyvaus skirtuko raktinė reikšmė
+R38hvjBNDMfO6LzFMP2kWA `store_key`: neprivalomas pasirinkto skirtuko išsaugojimo raktas
+xfKjMozWmenJ5pgwYXTa9A Grąžina `[setLabels, refresh, unmount]`: funkcijos, skirtos dinamiškai atnaujinti skirtukų antraštes, priverstinai atnaujinti komandų turinį ir išvalymą pašalinant komponentą
+@README.md/lv/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Daudzu avotu komandu pārslēgšanas panelis
+vLMaxwEDZOrr-3mABAlzVw Panelis, kas apvieno `Tab`, `Select`, `Code` un `store` komandas, atbalsta izvēles saraksta ievietošanu cilnes nosaukumā, komandu izvades sinhronizāciju reāllaikā un vietējo iestatījumu saglabāšanu.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Tiešsaistē', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Vietējais', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgriežamās vērtības
+-WARnfh-oyLenk6infwkBw `dom`：piesaistes saimniekmezgls
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：cilņu kāršu saraksts `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：noklusējuma aktivizētās cilnes atslēgvērtība
+R38hvjBNDMfO6LzFMP2kWA `store_key`：nepieciešamības gadījuma cilnes izvēles saglabāšanas atslēga
+xfKjMozWmenJ5pgwYXTa9A Atgriež `[setLabels, refresh, unmount]`：cilņu nosaukumu dinamiskai atjaunināšanai, komandu satura piespiedu atsvaidzei un atinstalēšanas tīrīšanai
+@README.md/mk/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панел за префрлање меѓу повеќе извори на команди
+vLMaxwEDZOrr-3mABAlzVw Панел за прикажување сложени команди што комбинираат `Tab`, `Select`, `Code` и `store`, со поддршка за вградени паѓачки опции во насловите на јазичињата, синхронизирано прикажување на излезот од командите во реално време и трајно зачувување на локалните поставки.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлајн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Локално', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратни вредности
+-WARnfh-oyLenk6infwkBw `dom`: јазолот на кој ќе се монтира панелот
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: листа од кортежи за јазичињата `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: клучната вредност на стандардно активираното јазиче
+R38hvjBNDMfO6LzFMP2kWA `store_key`: опционален клуч за трајно зачувување на избраното јазиче
+xfKjMozWmenJ5pgwYXTa9A Враќа `[setLabels, refresh, unmount]`: функции за динамичко ажурирање на насловите на јазичињата, принудно освежување на содржината на командите и чистење при отстранување
+@README.md/ml/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ബഹു-സ്രോതസ്സ് കമാൻഡ് സ്വിച്ച് പാനൽ
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code`, `store` എന്നിവ സംയോജിപ്പിച്ച കോംപൗണ്ട് കമാൻഡ് ഡിസ്പ്ലേ പാനൽ; ടാബ് തലക്കെട്ടുകളിൽ ഡ്രോപ്പ്-ഡൗൺ ഓപ്ഷനുകൾ ഉൾച്ചേർക്കാനും, കമാൻഡ് ഔട്ട്പുട്ടുമായി റിയൽ-ടൈമിൽ ലിങ്ക് ചെയ്യാനും, ലോക്കൽ പ്രെഫറൻസുകൾ സ്ഥിരതയോടെ സൂക്ഷിക്കാനും കഴിയും.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ഓൺലൈൻ', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ലോക്കൽ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # പാരാമീറ്ററുകളും തിരിച്ചുവരുത്തലുകളും
+-WARnfh-oyLenk6infwkBw `dom`： ഹോസ്റ്റ് നോഡ് അറ്റാച്ച് ചെയ്യാനുള്ളത്
+3HQufgAEXRFL2DVNLRs7gA `tab_li`： ടാബ് ട്യൂപ്പിൾ പട്ടിക `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`： ഡിഫോൾട്ടായി സജീവമാക്കേണ്ട ടാബിന്റെ കീ-വാല്യൂ
+R38hvjBNDMfO6LzFMP2kWA `store_key`： ഐച്ഛിക ടാബ് തിരഞ്ഞെടുപ്പ് പ്രസിഡൻസ് കീ പേര്
+xfKjMozWmenJ5pgwYXTa9A തിരിച്ചുനൽകുന്നത് `[setLabels, refresh, unmount]`： ടാബ് തലക്കെട്ടുകൾ ഡൈനാമിക് ആയി അപ്ഡേറ്റ് ചെയ്യുന്നതും, കമാൻഡ് ഉള്ളടക്കം റിഫ്രഷ് ചെയ്യുന്നതും, അൺമൗണ്ട് ക്ലീൻ അപ്പ് ഫങ്ഷനും
+@README.md/mn/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Олон эх сурвалжийн команд солих самбар
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` болон `store`-ыг нэгтгэсэн нийлмэл командуудыг харуулах самбар бөгөөд вкладкин гарчигт дотогш буулгах сонголтыг суулгах, командын гаралтыг бодит цагт уялдуулан харуулах, орон нутгийн тааруулгыг тогтвортой хадгалах боломжтой.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Орон нутаг', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрүүд ба буцаах утгууд
+-WARnfh-oyLenk6infwkBw `dom`: холбох эзэн зангилаа
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: вкладкин кортежийн жагсаалт `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: анхнаас идэвхжүүлэх вкладкин түлхүүр утга
+R38hvjBNDMfO6LzFMP2kWA `store_key`: сонголтоор вкладкин сонголтыг тогтвортой хадгалах түлхүүрийн нэр
+xfKjMozWmenJ5pgwYXTa9A буцаах утга `[setLabels, refresh, unmount]`: вкладкин гарчгийг динамик шинэчлэх, командын агуулгыг албадан шинэчлэх болон устган цэвэрлэх функцүүд
+@README.md/mr/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # बहु-स्रोत कमांड स्विचिंग पॅनेल
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` आणि `store` यांचे संयुक्त कमांड प्रदर्शन पॅनेल; टॅब शीर्षकांमध्ये ड्रॉप-डाउन पर्याय समाविष्ट करणे, कमांड आउटपुटसोबत रिअल-टाइम समन्वय आणि स्थानिक प्राधान्यांचे स्थायित्व यांचे समर्थन.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ऑनलाइन', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'स्थानिक', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पॅरामीटर आणि रिटर्न मूल्ये
+-WARnfh-oyLenk6infwkBw `dom`: माउंट करण्यासाठीचे होस्ट नोड
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: टॅब टुपल्सची सूची `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: डीफॉल्टने सक्रिय केलेल्या टॅबचे की-वॅल्यू
+R38hvjBNDMfO6LzFMP2kWA `store_key`: पर्यायी टॅब-निवड स्थायित्व की-नाव
+xfKjMozWmenJ5pgwYXTa9A रिटर्न करते `[setLabels, refresh, unmount]`: टॅबची शीर्षके गतिशीलरीत्या अद्ययावत करणे, कमांड मजकूर सक्तीने रिफ्रेश करणे आणि अनमाउंट करून सफाई करण्याचे फंक्शन
+@README.md/ms/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel Penukaran Perintah Pelbagai Sumber
+vLMaxwEDZOrr-3mABAlzVw Panel paparan perintah komposit yang menggabungkan `Tab`, `Select`, `Code` dan `store`, menyokong pilihan juntai bawah terbenam dalam tajuk tab, penyelarasan output perintah masa nyata serta simpanan berterusan keutamaan tempatan.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Dalam Talian', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Tempatan', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Pulangan
+-WARnfh-oyLenk6infwkBw `dom`: nod hos untuk pemasangan
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: senarai tupel tab `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: nilai kunci tab yang diaktifkan secara lalai
+R38hvjBNDMfO6LzFMP2kWA `store_key`: nama kunci pilihan untuk simpanan berterusan pemilihan tab
+xfKjMozWmenJ5pgwYXTa9A Mengembalikan `[setLabels, refresh, unmount]`: fungsi untuk mengemas kini tajuk tab secara dinamik, memuat semula kandungan perintah secara paksa, dan membersihkan semasa nyahpasang
+@README.md/my/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # အရင်းအမြစ်များစွာမှ ကမန်းပြောင်းပန်နယ်
+vLMaxwEDZOrr-3mABAlzVw `Tab`၊ `Select`၊ `Code` နှင့် `store` တို့ကို ပေါင်းစပ်ထားသော ကမန်းပြပွင့်ပန်နယ်ဖြစ်ပြီး၊ တက်ဘ်ခေါင်းစဉ်အတွင်း ဒေါင်ဆွဲရွေးချယ်မှုများ ထည့်သွင်းနိုင်ခြင်း၊ ကမန်းထုတ်ပြန်မှုနှင့် အချိန်နှင့်တစ်ပြေးညီ ဆက်သွယ်ခြင်း၊ ဒေသဆိုင်ရာ ကြိုက်နှစ်သက်မှုများကို ထာဝရသိမ်းဆည်းခြင်းတို့ကို ပံ့ပိုးပေးသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'အွန်လိုင်း', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ဒေသဆိုင်ရာ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ပါရာမီတာများနှင့် ပြန်လည်တန်ဖိုးများ
+-WARnfh-oyLenk6infwkBw `dom`：တပ်ဆင်မည့် အဓိကနိုဒ်
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：တက်ဘ်တူပ်စာရင်း `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：မူလကတည်းက အက်တစ်ဖ်လုပ်ထားသော တက်ဘ်၏ တန်ဖိုး
+R38hvjBNDMfO6LzFMP2kWA `store_key`：ရွေးချယ်ထားသော တက်ဘ်ကို ထာဝရသိမ်းဆည်းရန် အသုံးပြုနိုင်သော ကီးနာမည်
+xfKjMozWmenJ5pgwYXTa9A `[setLabels, refresh, unmount]` ကို ပြန်ပေးသည်：တက်ဘ်ခေါင်းစဉ်များကို ဒိုင်းနမစ်အသစ်ပြောင်းခြင်း၊ ကမန်းအကြောင်းအရာကို အတင်းအကျပ် ပြန်လည်ဖြည့်စွက်ခြင်းနှင့် ဖယ်ရှားရှင်းလင်းရေး ဖန်ရှင်တို့ ဖြစ်သည်
+@README.md/ne/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # बहु-स्रोत कमाण्ड स्विच प्यानल
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` र `store` लाई संयोजन गरेर बनेको जटिल कमाण्ड प्रदर्शन प्यानल; ट्याब शीर्षकभित्र ड्रपडाउन विकल्प समावेश गर्ने, कमाण्ड आउटपुटसँग वास्तविक-समय समन्वय गर्ने र स्थानीय प्राथमिकताहरू स्थायी रूपमा सञ्चय गर्ने सुविधा सहित।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'अनलाइन', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'स्थानीय', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # प्यारामिटर र रिटर्न मान
+-WARnfh-oyLenk6infwkBw `dom`：माउन्ट हुने होस्ट नोड
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ट्याब टुपल सूची `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：डिफल्ट सक्रिय ट्याबको कुञ्जी-मान
+R38hvjBNDMfO6LzFMP2kWA `store_key`：वैकल्पिक ट्याब चयन स्थायीकरणको कुञ्जी नाम
+xfKjMozWmenJ5pgwYXTa9A रिटर्न `[setLabels, refresh, unmount]`：ट्याब शीर्षकहरू गतिशील रूपमा अद्यावधिक गर्ने, कमाण्ड सामग्री बलपूर्वक रिफ्रेस गर्ने र अनमाउन्ट सफाइ फलन
+@README.md/nl/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Schakelpaneel voor multi-broncommando's
+vLMaxwEDZOrr-3mABAlzVw Toont een samengesteld commandopaneel dat `Tab`, `Select`, `Code` en `store` combineert, met ondersteuning voor ingebouwde vervolgkeuzemenu's in tabbladtitels, realtime koppeling van commando-output en persistent opslaan van lokale voorkeuren.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokaal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en retourwaarden
+-WARnfh-oyLenk6infwkBw `dom`: de hostnode waarop de component wordt gemonteerd
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lijst met tabblad-tupels `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: de sleutelwaarde van het standaard geactiveerde tabblad
+R38hvjBNDMfO6LzFMP2kWA `store_key`: optionele sleutelnaam voor persistent opslaan van de geselecteerde tabbladkeuze
+xfKjMozWmenJ5pgwYXTa9A Retourneert `[setLabels, refresh, unmount]`: functies voor het dynamisch bijwerken van tabbladtitels, het forceren van een update van de commando-inhoud en de opruimfunctie bij unmount
+@README.md/nn/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel for bytjing mellom kommandoar frå fleire kjelder
+vLMaxwEDZOrr-3mABAlzVw Eit panel som viser kombinerte kommandoar baserte på `Tab`, `Select`, `Code` og `store`. Støttar nedtrekksval i faneoverskriftar, sanntidskopling av kommandoutskrifter og varig lagring av lokale preferansar.
+TavC9qa-0VxLnyqVAHBTug # Brukardøme
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'På nett', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokalt', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar og returverdiar
+-WARnfh-oyLenk6infwkBw `dom`: Vertsnoden som panelet festast til
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Ei liste med fanetuplar `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Nøkkelen for fanen som er aktiv som standard
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Valfri nøkkel for varig lagring av den valde fanen
+xfKjMozWmenJ5pgwYXTa9A Returnerer `[setLabels, refresh, unmount]`: Funksjonar for dynamisk oppdatering av faneoverskrifter, tvangsoppdatering av kommandoinnhald og opprydding ved avmontering
+@README.md/no/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel for å bytte mellom kommandoer fra flere kilder
+vLMaxwEDZOrr-3mABAlzVw Et komposittpanel for kommandovisning som kombinerer `Tab`, `Select`, `Code` og `store`. Støtter innebygd nedtrekksmeny i fanetittelen, sanntidskobling av kommandoresultater og varig lagring av lokale preferanser.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'På nett', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokalt', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametere og returverdier
+-WARnfh-oyLenk6infwkBw `dom`: Vertsnoden som panelet festes til
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Liste med fane-tupler `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Nøkkelverdien for den aktiverte fanen som standard
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Valgfritt nøkkelnavn for varig lagring av valgt fane
+xfKjMozWmenJ5pgwYXTa9A Returnerer `[setLabels, refresh, unmount]`: Funksjoner for dynamisk oppdatering av fanetitler, tvangsoppdatering av kommandoinnhold og opprydding ved avmontering
+@README.md/or/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ବହୁ-ସ୍ରୋତ କମାଣ୍ଡ ସ୍ୱିଚିଂ ପ୍ୟାନେଲ୍
+vLMaxwEDZOrr-3mABAlzVw ଏକ ସଂଯୁକ୍ତ କମାଣ୍ଡ ପ୍ରଦର୍ଶନ ପ୍ୟାନେଲ୍ ଯାହା `Tab`、`Select`、`Code` ଓ `store` କୁ ସଂଯୋଜିତ କରେ; ଟ୍ୟାବ୍ ଶୀର୍ଷକରେ ଡ୍ରପ୍‌ଡାଉନ୍ ବିକଳ୍ପ ସନ୍ନିବେଶ, ରିଅଲ୍‌ଟାଇମ୍ କମାଣ୍ଡ ଆଉଟପୁଟ୍ ସମନ୍ୱୟ ଏବଂ ସ୍ଥାନୀୟ ପସନ୍ଦର ସ୍ଥାୟୀକରଣକୁ ସମର୍ଥନ କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ଅନଲାଇନ୍', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ସ୍ଥାନୀୟ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ପାରାମିଟର୍ ଏବଂ ପ୍ରତ୍ୟାହୃତ ମୂଲ୍ୟ
+-WARnfh-oyLenk6infwkBw `dom`：ମାଉଣ୍ଟ ହୋଷ୍ଟ ନୋଡ୍
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ଟ୍ୟାବ୍ ଟୁପଲ୍ ତାଲିକା `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ଡିଫଲ୍ଟ ସକ୍ରିୟ ଟ୍ୟାବ୍‌ର କୀ-ମୂଲ୍ୟ
+R38hvjBNDMfO6LzFMP2kWA `store_key`：ବୈକଳ୍ପିକ ଟ୍ୟାବ୍-ନିର୍ବାଚନ ସ୍ଥାୟୀକରଣ କୀ-ନାମ
+xfKjMozWmenJ5pgwYXTa9A ରିଟର୍ନ `[setLabels, refresh, unmount]`：ଟ୍ୟାବ୍ ଶୀର୍ଷକ ଡାଇନାମିକ୍ ଅପଡେଟ୍, କମାଣ୍ଡ ବିଷୟବସ୍ତୁ ବାଧ୍ୟତାମୂଳକ ରିଫ୍ରେଶ୍ ଏବଂ ଅନମାଉଣ୍ଟ୍ କ୍ଲିନିଂ ଫଙ୍କସନ୍
+@README.md/pa/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # ਬਹੁ-ਸਰੋਤ ਕਮਾਂਡ ਸਵਿੱਚ ਪੈਨਲ
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` ਅਤੇ `store` ਨੂੰ ਮਿਲਾ ਕੇ ਬਣਿਆ ਕੰਪਾਊਂਡ ਕਮਾਂਡ ਪ੍ਰਦਰਸ਼ਨ ਪੈਨਲ, ਜਿਸ ਵਿੱਚ ਟੈਬ ਸਿਰਲੇਖਾਂ ਵਿੱਚ ਡਰਾਪ-ਡਾਊਨ ਵਿਕਲਪ ਨੈਸਟ ਕੀਤੇ ਜਾਂਦੇ ਹਨ, ਕਮਾਂਡ ਆਉਟਪੁੱਟ ਨਾਲ ਰੀਅਲ-ਟਾਈਮ ਲਿੰਕੇਜ, ਅਤੇ ਸਥਾਨਕ ਤਰਜੀਹਾਂ ਦਾ ਸਥਾਈ ਸੰਭਾਲਨ ਸਮਰਥਿਤ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ਆਨਲਾਈਨ', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ਸਥਾਨਕ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਵਾਪਸੀ ਮੁੱਲ
+-WARnfh-oyLenk6infwkBw `dom`：ਮਾਊਂਟ ਹੋਸਟ ਨੋਡ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ਟੈਬ ਟੁਪਲ ਸੂਚੀ `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ਡਿਫਾਲਟ ਸਰਗਰਮ ਟੈਬ ਕੀ-ਮੁੱਲ
+R38hvjBNDMfO6LzFMP2kWA `store_key`：ਵਿਕਲਪਿਕ ਟੈਬ-ਚੋਣ ਸਥਾਈ ਕੀ-ਨਾਮ
+xfKjMozWmenJ5pgwYXTa9A ਵਾਪਸ ਕਰਦਾ ਹੈ `[setLabels, refresh, unmount]`：ਟੈਬ ਸਿਰਲੇਖ ਗਤੀਸ਼ੀਲ ਤੌਰ 'ਤੇ ਅੱਪਡੇਟ ਕਰਨ, ਕਮਾਂਡ ਸਮੱਗਰੀ ਜ਼ਬਰਦਸਤੀ ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਅਤੇ ਅਨਮਾਊਂਟ ਕਲੀਨਅੱਪ ਫੰਕਸ਼ਨ
+@README.md/pl/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel przełączania poleceń z wielu źródeł
+vLMaxwEDZOrr-3mABAlzVw Panel do wyświetlania złożonych poleceń łączących `Tab`, `Select`, `Code` i `store`, obsługujący osadzanie rozwijanych opcji w nagłówkach kart, powiązanie z wyjściem poleceń w czasie rzeczywistym oraz trwałe przechowywanie lokalnych preferencji.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokalnie', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i wartości zwracane
+-WARnfh-oyLenk6infwkBw `dom`: węzeł nadrzędny do zamontowania
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lista krotek kart `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: domyślna wartość aktywnej karty
+R38hvjBNDMfO6LzFMP2kWA `store_key`: opcjonalny klucz do trwałego przechowywania wybranej karty
+xfKjMozWmenJ5pgwYXTa9A Zwraca `[setLabels, refresh, unmount]`: funkcje do dynamicznej aktualizacji nagłówków kart, wymuszenia odświeżenia zawartości poleceń oraz czyszczenia przy odmontowaniu
+@README.md/pt/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Painel de alternância de comandos de múltiplas fontes
+vLMaxwEDZOrr-3mABAlzVw Painel de exibição de comandos compostos que combinam `Tab`, `Select`, `Code` e `store`, com suporte a opções suspensas incorporadas nos títulos das abas, sincronização em tempo real da saída dos comandos e persistência das preferências locais.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parâmetros e valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`：nó hospedeiro para montagem
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：lista de tuplas de abas `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：valor da aba ativada por padrão
+R38hvjBNDMfO6LzFMP2kWA `store_key`：chave opcional para persistência da seleção de aba
+xfKjMozWmenJ5pgwYXTa9A Retorna `[setLabels, refresh, unmount]`：funções para atualizar dinamicamente os títulos das abas, forçar a atualização do conteúdo dos comandos e realizar a desmontagem e limpeza
+@README.md/ro/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panou de comutare a comenzilor din surse multiple
+vLMaxwEDZOrr-3mABAlzVw Panou de afișare a comenzilor compuse care combină `Tab`, `Select`, `Code` și `store`, cu suport pentru opțiuni derulante integrate în titlurile tab-urilor, sincronizare în timp real a ieșirilor comandelor și persistența preferințelor locale.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Local', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri și valori returnate
+-WARnfh-oyLenk6infwkBw `dom`: nodul gazdă de montare
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: listă de tupluri pentru tab-uri `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: cheia valorii tab-ului activat implicit
+R38hvjBNDMfO6LzFMP2kWA `store_key`: cheie opțională pentru persistarea selecției tab-ului
+xfKjMozWmenJ5pgwYXTa9A Returnează `[setLabels, refresh, unmount]`: funcții pentru actualizarea dinamică a titlurilor tab-urilor, forțarea reîncărcării conținutului comenzilor și curățarea la dezmontare
+@README.md/ru/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панель переключения команд из нескольких источников
+vLMaxwEDZOrr-3mABAlzVw Панель отображения составных команд, объединяющая `Tab`, `Select`, `Code` и `store`. Поддерживает встраивание выпадающих списков в заголовки вкладок, синхронизацию вывода команд в реальном времени и сохранение локальных предпочтений.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Локально', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры и возвращаемые значения
+-WARnfh-oyLenk6infwkBw `dom`: узел-контейнер для монтирования
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: список кортежей вкладок `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ключ значения по умолчанию для активной вкладки
+R38hvjBNDMfO6LzFMP2kWA `store_key`: опциональный ключ для сохранения выбранной вкладки
+xfKjMozWmenJ5pgwYXTa9A Возвращает `[setLabels, refresh, unmount]`: функции для динамического обновления заголовков вкладок, принудительного обновления содержимого команд и очистки при размонтировании
+@README.md/si/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # බහු-මූලාශ්‍ර අණ පරිවර්තන පැනලය
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` සහ `store` සංයෝජනය කළ සංයුක්ත අණ ප්‍රදර්ශන පැනලයකි; ටැබ් හිරික්කු තුළ ද්‍රෝණි විකල්ප ඇතුළත් කිරීම, අණ ප්‍රතිදානය සමඟ සජීවී සම්බන්ධතාවය සහ ප්‍රාදේශීය කැමැත්ති ස්ථිරකරණය සපයයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'අන්‍යය', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ස්ථානීය', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # පරාමිති සහ ආපසු ලබා දෙන අගයන්
+-WARnfh-oyLenk6infwkBw `dom`：සවි කළ යුතු පෝෂක නෝඩය
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：ටැබ් ටුපල් ලැයිස්තුව `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：පෙරනිමි සක්‍රිය ටැබ් යතුරු අගය
+R38hvjBNDMfO6LzFMP2kWA `store_key`：විකල්ප ටැබ් තෝරාගැනීම ස්ථිරකරණය කිරීමේ යතුරු නාමය
+xfKjMozWmenJ5pgwYXTa9A ආපසු ලබා දෙන්න `[setLabels, refresh, unmount]`：ටැබ් හිරික්කු ගතිකව යාවත්කාලීන කිරීම, අණ අන්තර්ගතය බලහත්කාරයෙන් යාවත්කාලීන කිරීම සහ අප්මවුන්ට් පිරිසිදුකරණ ශ්‍රිතය
+@README.md/sk/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel na prepínanie príkazov z viacerých zdrojov
+vLMaxwEDZOrr-3mABAlzVw Panel zobrazujúci kombinované príkazy `Tab`, `Select`, `Code` a `store`, ktorý podporuje vložené rozbaľovacie možnosti v názvoch záložiek, prepojenie výstupu príkazov v reálnom čase a trvalé uchovávanie lokálnych predvolieb.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Miestne', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+-WARnfh-oyLenk6infwkBw `dom`: uzol hostiteľa, ku ktorému sa komponent pripojí
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: zoznam tuplov záložiek `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: kľúčová hodnota predvolene aktivovanej záložky
+R38hvjBNDMfO6LzFMP2kWA `store_key`: voliteľný názov kľúča na trvalé uchovávanie vybranej záložky
+xfKjMozWmenJ5pgwYXTa9A Navrátí `[setLabels, refresh, unmount]`: funkcie na dynamickú aktualizáciu názvov záložiek, vynútené obnovenie obsahu príkazov a odstránenie komponentu
+@README.md/sl/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel za preklop med več virov ukazov
+vLMaxwEDZOrr-3mABAlzVw Panel za prikaz kombiniranih ukazov, ki združuje `Tab`, `Select`, `Code` in `store`. Podpira vstavljene spustne možnosti v naslovih zavihkov, sinhronizacijo izhodnih podatkov ukazov v realnem času ter trajno shranjevanje lokalnih nastavitev.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Spletno', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokalno', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri in vračane vrednosti
+-WARnfh-oyLenk6infwkBw `dom`: vozlišče gostitelj, na katerega se pripenja komponenta
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: seznam tuplejev zavihkov `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: privzeta ključna vrednost aktiviranega zavihka
+R38hvjBNDMfO6LzFMP2kWA `store_key`: neobvezno ime ključa za trajno shranjevanje izbranega zavihka
+xfKjMozWmenJ5pgwYXTa9A Vrača `[setLabels, refresh, unmount]`: funkcije za dinamično posodabljanje naslovov zavihkov, prisilno osvežitev vsebine ukazov ter odstranitev in čiščenje
+@README.md/sq/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Paneli i ndërkalimit të komandave nga burime të shumta
+vLMaxwEDZOrr-3mABAlzVw Panel paraqitjeje i komandave të ndërparuara që kombinojnë `Tab`, `Select`, `Code` dhe `store`, me mbështetje për opsione rrëzuese të çmontuara brenda titujve të tabave, lidhje në kohë reale me daljen e komandave dhe ruajtje të përhershme të parapëlqimeve lokale.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Në linjë', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrat dhe kthimet
+-WARnfh-oyLenk6infwkBw `dom`: nyja pritëse ku lidhet përbërësi
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: lista e tupleve të tabave `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: vlera e çelësit i tabit të aktivizuar paraprakisht
+R38hvjBNDMfO6LzFMP2kWA `store_key`: emri opsional i çelësit për ruajtjen e përzgjedhjes së tabave
+xfKjMozWmenJ5pgwYXTa9A Kthen `[setLabels, refresh, unmount]`: përditësimi dinamik i titujve të tabave, rifreskimi i detyruar i përmbajtjes së komandave dhe funksioni i pastrimit gjatë çmontimit
+@README.md/sr/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панел за алтернирање команди из више извора
+vLMaxwEDZOrr-3mABAlzVw Композитни панел за приказ команди који комбинује `Tab`, `Select`, `Code` и `store`, са уграђеним падајућим опцијама у насловима табова, синхронизацијом излаза команди у реалном времену и перзистентношћу локалних подешавања.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлајн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Локално', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и вредности поврата
+-WARnfh-oyLenk6infwkBw `dom`: чвор домаћина за монтирање
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: листа кортеза табова `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: подразумевана вредност активације таба
+R38hvjBNDMfO6LzFMP2kWA `store_key`: опционални кључ за перзистентност изабраног таба
+xfKjMozWmenJ5pgwYXTa9A Враћа `[setLabels, refresh, unmount]`: динамичко ажурирање наслова табова, приморно освежавање садржаја команди и функција чишћења при уклањању
+@README.md/sv/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel för växling mellan kommandokällor
+vLMaxwEDZOrr-3mABAlzVw En panel som kombinerar kommandon från `Tab`, `Select`, `Code` och `store`, med stöd för rullgardinsmenyer i flikrubriker, realtidskoppling av kommandoutdata och persistent lagring av lokala inställningar.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärden
+-WARnfh-oyLenk6infwkBw `dom`: Värdnoden där panelen fästs
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: En lista med tupler för flikar `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Nyckelvärdet för den flik som aktiveras som standard
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Valfri nyckel för persistent lagring av vald flik
+xfKjMozWmenJ5pgwYXTa9A Returnerar `[setLabels, refresh, unmount]`: funktioner för att dynamiskt uppdatera flikrubriker, tvinga en uppdatering av kommandoinnehållet samt avmontera och städa upp
+@README.md/sw/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Kioo cha kubadilisha amri kutoka vyanzo vingi
+vLMaxwEDZOrr-3mABAlzVw Kioo cha kuonyesha amri changamano zinazounganisha `Tab`, `Select`, `Code` na `store`, kinachounga mkono uwekaji wa chaguo za drop-down ndani ya kichwa cha tab, uendeshaji wa amri unaobadilika kwa wakati halisi na kuhifadhi mipangilio ya ndani.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Mtandaoni', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Ndani', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Vigezo na thamani zinazorudishwa
+-WARnfh-oyLenk6infwkBw `dom`：nodi mwenyeji ya kuunganisha
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：orodha ya tupeli za tab `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：thamani ya ufunguo wa tab inayofunguliwa kwa msingi
+R38hvjBNDMfO6LzFMP2kWA `store_key`：jina la ufunguo la hiari la kuhifadhi tab iliyochaguliwa
+xfKjMozWmenJ5pgwYXTa9A Inarudisha `[setLabels, refresh, unmount]`：kusasisha kichwa cha tab kwa utendakazi, kusasisha mara kwa maudhui ya amri na kazi ya kufufua na kusafisha
+@README.md/ta/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # பல-ஆதார கட்டளை மாற்றுப் பலகை
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` மற்றும் `store` ஆகியவற்றை ஒருங்கிணைக்கும் சேர்க்கைக் கட்டளைக் காட்சிப்பலகை; டேப் தலைப்புகளுக்குள் வீழ்ச்சி விருப்பங்களை ஒருங்கிணைத்தல், கட்டளை வெளியீடுகளுடன் நேரலை இணைப்பு மற்றும் உள்ளூர் விருப்பங்களின் நிலையான சேமிப்பு ஆகியவற்றை ஆதரிக்கிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ஆன்லைன்', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'உள்ளூர்', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # அளவுருக்கள் மற்றும் திருப்பி வழங்கப்படும் மதிப்புகள்
+-WARnfh-oyLenk6infwkBw `dom`：இணைக்கப்படும் தாய் நோடு
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：டேப் குறியீட்டுப் பட்டியல் `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：இயல்பாகச் செயல்படுத்தப்படும் டேப் சாவி மதிப்பு
+R38hvjBNDMfO6LzFMP2kWA `store_key`：தேர்வுசெய்யப்பட்ட டேப்பை நிலையாகச் சேமிப்பதற்கான தேர்வுச் சாவிப்பெயர்
+xfKjMozWmenJ5pgwYXTa9A திருப்பி வழங்கப்படுவது `[setLabels, refresh, unmount]`：டேப் தலைப்புகளை இயக்கவழிப் புதுப்பித்தல், கட்டளை உள்ளடக்கத்தை வற்புறுத்திப் புதுப்பித்தல் மற்றும் நீக்கித் துடைப்பதற்கான செயல்பாடுகள்
+@README.md/te/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # బహుళ-మూల కమాండ్ స్విచ్ ప్యానెల్
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` మరియు `store` కలయికతో ఏర్పడే కాంపౌండ్ కమాండ్ ప్రదర్శన ప్యానెల్, ట్యాబ్ శీర్షికల్లో డ్రాప్‌డౌన్ ఎంపికలను అంతర్నిర్మించడాన్ని, కమాండ్ అవుట్‌పుట్‌తో రియల్‌టైమ్ సమకాలీకరణను మరియు స్థానిక ప్రాధాన్యాల శాశ్వతీకరణను మద్దతు ఇస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ఆన్‌లైన్', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'స్థానిక', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # పారామీటర్లు మరియు రిటర్న్ విలువలు
+-WARnfh-oyLenk6infwkBw `dom`: హోస్ట్ నోడ్‌కు అటాచ్ చేయడం
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: ట్యాబ్ టుపుల్ జాబితా `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: డిఫాల్ట్‌గా యాక్టివేట్ చేయాల్సిన ట్యాబ్ కీ-విలువ
+R38hvjBNDMfO6LzFMP2kWA `store_key`: ఐచ్ఛిక ట్యాబ్ ఎంపిక శాశ్వతీకరణ కీ పేరు
+xfKjMozWmenJ5pgwYXTa9A రిటర్న్ `[setLabels, refresh, unmount]` : ట్యాబ్ శీర్షికలను డైనమిక్‌గా నవీకరించడం, కమాండ్ కంటెంట్‌ను బలవంతంగా రిఫ్రెష్ చేయడం మరియు అన్‌మౌంట్ క్లీన్‌అప్ ఫంక్షన్
+@README.md/tg/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панели ивази фармонҳо аз манбаъҳои гуногун
+vLMaxwEDZOrr-3mABAlzVw Панели намоиши фармонҳои мураккабе, ки `Tab`, `Select`, `Code` ва `store`-ро муттаҳид мекунад; дар сарлавҳаи варақҳо имкони ҷойгиркунии интихобҳои поёнрав, ҳамгироии фаврии баромади фармонҳо ва нигоҳдории доимии танзимоти маҳаллӣ фароҳам меорад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Маҳаллӣ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардондашуда
+-WARnfh-oyLenk6infwkBw `dom`：nosb кардани guri mezbon
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：рӯйхати кортҳои варақҳо `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：калиди варақи аз пеш фаъолшуда
+R38hvjBNDMfO6LzFMP2kWA `store_key`：номи калиди ихтиёрии нигоҳдории доимии интихоби варақ
+xfKjMozWmenJ5pgwYXTa9A Бармегардонад `[setLabels, refresh, unmount]`：функсияҳои навсозии динамикӣ сарлавҳаҳои варақҳо, навсозии маҷбурии муҳтавои фармонҳо ва поксозии ҳангоми хориҷкунӣ
+@README.md/th/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # แผงสลับคำสั่งจากหลายแหล่ง
+vLMaxwEDZOrr-3mABAlzVw แผงแสดงผลคำสั่งแบบผสมผสานที่รวม `Tab`, `Select`, `Code` และ `store` เข้าด้วยกัน รองรับการฝังตัวเลือกแบบดรอปดาวน์ในชื่อแท็บ การเชื่อมโยงผลลัพธ์ของคำสั่งแบบเรียลไทม์ และการบันทึกค่าที่ตั้งค่าไว้ในเครื่องอย่างถาวร
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'ออนไลน์', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'ในเครื่อง', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่ส่งกลับ
+-WARnfh-oyLenk6infwkBw `dom`：โหนดโฮสต์สำหรับการเชื่อมต่อ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：รายการแท็บในรูปแบบทูเพิล `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：ค่าของแท็บที่เปิดใช้งานโดยค่าเริ่มต้น
+R38hvjBNDMfO6LzFMP2kWA `store_key`：(ไม่บังคับ) ชื่อคีย์สำหรับบันทึกสถานะการเลือกแท็บอย่างถาวร
+xfKjMozWmenJ5pgwYXTa9A ส่งกลับ `[setLabels, refresh, unmount]`：ฟังก์ชันสำหรับอัปเดตชื่อแท็บแบบไดนามิก บังคับรีเฟรชเนื้อหาของคำสั่ง และฟังก์ชันล้างข้อมูลเมื่อถอดการเชื่อมต่อ
+@README.md/tl/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Panel para sa Pagpapalit ng Command mula sa Mga Iba't Ibang Source
+vLMaxwEDZOrr-3mABAlzVw Panel ng composite command na nagpupugay ng `Tab`, `Select`, `Code`, at `store`. Sinusuportahan ang pag-embed ng mga dropdown option sa pamagat ng tab, real-time na pag-uugnay sa command output, at pagpapanatili ng mga lokal na preference.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Online', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Lokal', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Mga Parameter at Return Value
+-WARnfh-oyLenk6infwkBw `dom`：host node kung saan i-mount
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：listahan ng mga tuple ng tab `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：default na active tab key value
+R38hvjBNDMfO6LzFMP2kWA `store_key`：opsyonal na key name para sa pagpapanatili ng pagpili ng tab
+xfKjMozWmenJ5pgwYXTa9A Magbabalik ng `[setLabels, refresh, unmount]`：dinamikong pag-update ng mga pamagat ng tab, pilit na pag-refresh ng nilalaman ng command, at unmount cleanup function
+@README.md/tr/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Çok kaynak komut geçiş paneli
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` ve `store`'ı birleştiren bileşik komut gösterim paneli; sekme başlıklarına açılır menü seçenekleri yerleştirmeyi, komut çıktılarının gerçek zamanlı senkronizasyonunu ve yerel tercihlerin kalıcı olarak saklanmasını destekler.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Çevrimiçi', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Yerel', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametreler ve dönüş değerleri
+-WARnfh-oyLenk6infwkBw `dom`: Eklenecek ana düğüm
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Sekme demetleri listesi `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Varsayılan etkin sekme anahtar değeri
+R38hvjBNDMfO6LzFMP2kWA `store_key`: İsteğe bağlı sekme seçimi kalıcılığı anahtar adı
+xfKjMozWmenJ5pgwYXTa9A `[setLabels, refresh, unmount]` döndürür: Sekme başlıklarını dinamik olarak güncelleyen, komut içeriğini zorla yenileyen ve sökülme temizleme fonksiyonu
+@README.md/tt/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Берничә чыганаклы командаларны алыштыру панеле
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` һәм `store` компонентларын берләштергән комплекслы командалар күрсәтү панеле; вкладка башлыгына төшмә вариантларны урнаштыруны, командалар чыгармасы белән реаль вакытта бәйләнешне һәм җирле көйләүләрне саклап калуды тәэмин итә.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Җирле', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлар һәм кайтарылган кыйммәтләр
+-WARnfh-oyLenk6infwkBw `dom`: урнаштырыла торган төп төен
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: вкладка кортежлары исемлеге `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: дефолт активлаштырылган вкладканың ачкыч кыйммәте
+R38hvjBNDMfO6LzFMP2kWA `store_key`: теләсә сайланган вкладканы саклау өчен ачкыч исеме
+xfKjMozWmenJ5pgwYXTa9A Кайтара `[setLabels, refresh, unmount]`: вкладка башлыкларын динамик яңарту, командалар эчтәлеген мәҗбүри яңарту һәм системаны юю функцияләре
+@README.md/ug/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # كۆپ مەنبەلىك بۇيرۇق ئالماشتۇرۇش تاختىسى
+vLMaxwEDZOrr-3mABAlzVw `Tab`، `Select`، `Code` ۋە `store` نى بىرلەشتۈرگەن مۇرەككەپ بۇيرۇق كۆرسىتىش تاختىسى؛ بەلگە سەھىپىسى ماۋزۇسىغا چۈشۈرۈلمە تاللاشنى ئورۇنلاشتۇرۇش، بۇيرۇق نەتىجىسى بىلەن ھەقىقىي ۋاقىتتا باغلىنىش ۋە يەرلىك تەڭشەكلەرنى ساقلاپ قېلىشنى قوللايدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'توردا', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'يەرلىك', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېتىرلار ۋە قايتۇرۇلغان قىممەتلەر
+-WARnfh-oyLenk6infwkBw `dom`：ئورۇنلاشتۇرۇلىدىغان ئانا تۈگۈن
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：بەلگە سەھىپىسى ئۇنىت تىزىملىكى `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：كۆڭۈلدىكى ئاكتىپلاشتۇرۇلغان بەلگە سەھىپىسىنىڭ ئاچقۇچ قىممىتى
+R38hvjBNDMfO6LzFMP2kWA `store_key`：تاللاشلىق، بەلگە سەھىپىسى تاللانما نەتىجىسىنى ساقلايدىغان ئاچقۇچ نامى
+xfKjMozWmenJ5pgwYXTa9A قايتۇرىدىغىنى `[setLabels, refresh, unmount]`：بەلگە سەھىپىسى ماۋزۇلىرىنى دىنامىكىلىق يېڭىلاش، بۇيرۇق مەزمۇنىنى زورلۇق بىلەن قايتا يېڭىلاش ۋە ئۇلىنىشنى تۈگىتىپ تازىلاش ئىقتىدارلىرى
+@README.md/uk/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Панель перемикання команд із кількох джерел
+vLMaxwEDZOrr-3mABAlzVw Панель відображення складених команд, що поєднує `Tab`, `Select`, `Code` та `store`. Підтримує вбудовані в назви вкладок спадні списки, синхронне оновлення виводу команд і збереження локальних уподобань.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Онлайн', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Локально', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри та повернені значення
+-WARnfh-oyLenk6infwkBw `dom`: вузол-контейнер для кріплення
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: список кортежів вкладок `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ключове значення вкладки, активної за замовчуванням
+R38hvjBNDMfO6LzFMP2kWA `store_key`: необов'язковий ключ для збереження обраної вкладки
+xfKjMozWmenJ5pgwYXTa9A Повертає `[setLabels, refresh, unmount]`: функції для динамічного оновлення назв вкладок, примусового оновлення вмісту команд та очищення під час вилучення
+@README.md/ur/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # کثیر ماخذ کمانڈ سوئچنگ پینل
+vLMaxwEDZOrr-3mABAlzVw `Tab`، `Select`، `Code` اور `store` کو ملا کر بننے والے مرکب کمانڈ پریزنٹیشن پینل۔ یہ ٹیب کے عنوان میں اندرونی ڈراپ ڈاؤن انتخاب، کمانڈ آؤٹ پٹ کا حقیقی وقت میں مربوط، اور مقامی ترجیحات کی مستقل بقا کی سہولت دیتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'آن لائن', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'مقامی', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پیرامیٹرز اور واپسی قدریں
+-WARnfh-oyLenk6infwkBw `dom`: ماؤنٹ ہونے والا میزبان نوڈ
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: ٹیبز کی ٹیپل فہرست `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: ڈیفالٹ فعال ٹیب کی کلیدی قدر
+R38hvjBNDMfO6LzFMP2kWA `store_key`: اختیاری، منتخب ٹیب کی مستقل کلیدی نام
+xfKjMozWmenJ5pgwYXTa9A واپسی `[setLabels, refresh, unmount]`: ٹیبز کے عناوین کا متحرک اپ ڈیٹ، کمانڈ مواد کی زبردستی تازہ کاری، اور ان ماؤنٹ صفائی فنکشن
+@README.md/uz/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Kўp manbali buyruqlarni almashtirish paneli
+vLMaxwEDZOrr-3mABAlzVw `Tab`, `Select`, `Code` va `store` elementlarini birlashtirgan murakkab buyruqlarni ko'rsatish paneli; vkladka sarlavhasiga tusiruvchi ro'yxat variantlarini joylashtirish, buyruq chiqarilmalari bilan real vaqt rejimida o'zaro bog'lashni va mahalliy afzalliklarni saqlab qolishni qo'llab-quvvatlaydi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Onlayn', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Mahalliy', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametr va qaytariladigan qiymatlar
+-WARnfh-oyLenk6infwkBw `dom`: joylashtiriladigan ustun tuguni
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: vkladka kortejlari ro'yxati `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: dastlab faollashtiriladigan vkladka kaliti
+R38hvjBNDMfO6LzFMP2kWA `store_key`: ixtiyoriy vkladka tanlovi saqlanadigan kalit nomi
+xfKjMozWmenJ5pgwYXTa9A Qaytaradi `[setLabels, refresh, unmount]`: vkladka sarlavhalarini dinamik yangilash, buyruq mazmunini majburiy yangilash va yuklab olishni to'xtatish funksiyalari
+@README.md/vi/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # Bảng chuyển đổi lệnh đa nguồn
+vLMaxwEDZOrr-3mABAlzVw Bảng hiển thị lệnh phức hợp kết hợp `Tab`, `Select`, `Code` và `store`, hỗ trợ nhúng tùy chọn thả xuống vào tiêu đề tab, liên kết thời gian thực với đầu ra lệnh và lưu trữ bền vững tùy chọn cục bộ.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', 'Trực tuyến', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', 'Cục bộ', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Tham số và giá trị trả về
+-WARnfh-oyLenk6infwkBw `dom`: Nút chủ để gắn vào
+3HQufgAEXRFL2DVNLRs7gA `tab_li`: Danh sách tuple tab `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`: Khóa giá trị tab được kích hoạt mặc định
+R38hvjBNDMfO6LzFMP2kWA `store_key`: Tên khóa tùy chọn để lưu trữ bền vững trạng thái chọn tab
+xfKjMozWmenJ5pgwYXTa9A Trả về `[setLabels, refresh, unmount]`: Các hàm cập nhật tiêu đề tab linh hoạt, làm mới bắt buộc nội dung lệnh và hàm dọn dẹp khi hủy gắn kết
+@README.md/zh-TW/NFEtF71Lds3_rlcn6Ixn0g
+fGUbEYvcJmHLmPS1jj1vUQ # 多來源命令切換面板
+vLMaxwEDZOrr-3mABAlzVw 整合 `Tab`、`Select`、`Code` 與 `store` 的複合命令展示面板，支援在分頁標題內嵌下拉選單、實時聯動命令輸出與本機偏好設定持久化。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KmFybzlc_Vk-7_FwuqvR9g import CmdTab from './ui/CmdTab/_.js'
+6_t4bP42PddmjKCYzy_H-g const [setLabels, refresh, unmount] = CmdTab(
+uJ6M4amzS2JmUFqU78kvQg host,
+oj3tOf_RyhMrH1xVtTka9g ['online', '線上', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+2y4b-vBsAYOhNdHGs0YJow ['local', '本機', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+l_P2ZEj9TD3fZpMObnXt9Q 'online',
+9eREWC5bt6CYoN_grS602g 'tab_key'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 參數與傳回值
+-WARnfh-oyLenk6infwkBw `dom`：掛載宿主節點
+3HQufgAEXRFL2DVNLRs7gA `tab_li`：分頁元組清單 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+GyTbYN9jBQfuemG0I0Nl-g `active_val`：預設啟動的分頁鍵值
+R38hvjBNDMfO6LzFMP2kWA `store_key`：可選的分頁選取狀態持久化鍵名
+xfKjMozWmenJ5pgwYXTa9A 傳回 `[setLabels, refresh, unmount]`：動態更新分頁標題、強制刷新命令內容與解除掛載清理函式

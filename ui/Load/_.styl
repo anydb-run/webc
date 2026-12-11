@@ -1,0 +1,63 @@
+.Load
+  position relative
+  display inline-block
+  width 24px
+  height 24px
+  flex-shrink 0
+  vertical-align middle
+  box-sizing border-box
+
+  &::before
+    content ''
+    position absolute
+    inset 0
+    border-radius 50%
+    border 2px solid var(--c-line, #00000014)
+    box-sizing border-box
+
+  &::after
+    content ''
+    position absolute
+    inset 0
+    border-radius 50%
+    background conic-gradient(from 0deg, transparent 15%, #0000001a 55%, var(--c-sub, #666) 94%, transparent 100%)
+    mask radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px))
+    animation loadSpin 0.9s linear infinite
+
+  &.Sm
+    width 16px
+    height 16px
+
+  &.Big
+    width 36px
+    height 36px
+
+    &::before
+      border-width 3px
+
+    &::after
+      mask radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px))
+
+.LoadBox
+  display flex
+  align-items center
+  justify-content center
+  width 100%
+  min-height 120px
+  padding 24px 0
+  box-sizing border-box
+
+@keyframes loadSpin
+  to
+    transform rotate(360deg)
+
+@keyframes loadPulse
+  0%, 100%
+    opacity 0.35
+  50%
+    opacity 1
+
+@media (prefers-reduced-motion reduce)
+  .Load::after
+    background var(--c-sub, #666)
+    animation loadPulse 1.6s ease-in-out infinite

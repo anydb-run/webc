@@ -1,0 +1,27 @@
+# Side پنل کشوی جانبی
+
+اجزای کشوی جانبی شیشه‌ای با ظاهر کشویی، مجهز به اسکرول مجازی `ui/Scroll`، قابلیت بستن با ماسک، کلید میانبر Esc و حرکت کششی در دستگاه‌های موبایل.
+
+## نحوه استفاده
+
+```js
+import Side from '@webc.site/ui/Side.js'
+
+const side = Side(document.body, 'left', (body, close) => {
+  const item = document.createElement('div')
+  item.textContent = 'محتوای کشو'
+  item.onclick = close
+  body.append(item)
+})
+
+side.open()
+```
+
+## پارامترها
+
+- `dom`: حاوی اصلی که نود کشو در آن متصل می‌شود
+- `side`: جهت کشویی، مقادیر مجاز `'left'` (پیش‌فرض)، `'right'`، `'top'` و `'bottom'`
+- `render(body, close)`: فراخوانی بازگشتی برای رندر محتوا که می‌تواند تابعی برای پاک‌سازی برگرداند
+- `onClose`: فراخوانی بازگشتی که هنگام بسته شدن اجرا می‌شود
+
+`{ open, close, toggle, isOpen, body, sync, unmount }` را برمی‌گرداند.

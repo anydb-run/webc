@@ -1,0 +1,27 @@
+# Monilähteinen komentovaihtopaneeli
+
+Paneeli, joka yhdistää `Tab`-, `Select`-, `Code`- ja `store`-komennot. Tukeaa laskevien vaihtoehtojen upottamista välilehtien otsikoihin, komentojen tulosteen reaaliaikaista synkronointia sekä paikallisten asetusten pysyvää tallennusta.
+
+## Käyttöesimerkki
+
+```js
+import CmdTab from './ui/CmdTab/_.js'
+
+const [setLabels, refresh, unmount] = CmdTab(
+  host,
+  [
+    ['online', 'Verkossa', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+    ['local', 'Paikallinen', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+  ],
+  'online',
+  'tab_key'
+)
+```
+
+## Parametrit ja palautusarvot
+
+- `dom`: kiinnityskohtana oleva isäntäsolmu
+- `tab_li`: välilehtituplet luettelo `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+- `active_val`: oletusarvoisesti aktivoitavan välilehden avainarvo
+- `store_key`: valinnainen välilehden valinnan pysyvää tallennusta varten tarkoitettu avainnimi
+- Palauttaa `[setLabels, refresh, unmount]`: välilehtien otsikoiden dynaaminen päivitys, komentosisällön pakotettu päivitys sekä purkamis- ja siivousfunktio

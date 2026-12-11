@@ -1,0 +1,168 @@
+# webc
+
+Minimal çərçivəsiz funksional veb komponentlər sistemi və qurma alətləri zənciri.
+
+Hər komponentin mənbə kodu, üslubları, çoxdilli terminləri və önizləmə girişi ayrıca qovluqda saxlanılır; qurma mərhələsində heç bir npm asılılığı olmayan, birbaşa yüklənib dəyişdirilə və ya onlayn URL vasitəsilə `import` edilə bilən nativ ESM hasilatları dəstəklənir.
+
+[oxc-parser](https://www.npmjs.com/package/oxc-parser) əsasında `$i18n` çağırışları kompilyasiya zamanı mövqe indeksinə görə dil paketinə daxil olmağa yenidən yazılır; dil dəyişdirilərkən səhifə yüklənmədən mətnlər yerində yenilənir.
+
+İnkişaf mərhələsində terminlər komponentə görə ehtiyac əsasında yüklənir və isti yeniləmə dəstəklənir; ayrıca buraxılan paketlər və komponent nümayişləri müvafiq dil paketlərini ehtiyac əsasında gec yükləyir; bütün saytın əsas mətnləri dilə görə birləşdirilərək məzmun haş fayllarına çevrilir və seçmə olaraq obyekt yaddaşına yüklənir və ya lokal qovluğa yazılır.
+
+## İnkişaf bələdçisi
+
+- [Komponent inkişaf prosesi](./dev.md): dördqat təkrar istifadə arxitekturası, skelet yaratma, məntiqin yazılması və qəbul prosesi
+- [Üslub və qüsursuz dizayn qaydaları](./styl.md): `Lg`/`Bg`/`Btn` əsas sistemi, sinif adlarındakı toqquşmaların qarşısının alınması və maye şüşə standartları
+- [Nümayiş yazma və səhvəbaxma bələdçisi](./demo.md): arxa ucsuz önizləmə, ehtiyac əsasında çoxdillilik, isti yeniləmə və brauzer qəbulu yoxlama siyahısı
+- [Kompilyasiya zamanı çoxdillilik və sənədləşdirmə standartları](./i18n.md): termin formatı, `$i18n` makrosu, dinamik məlumat mənbələrinin reaktiv yenilənməsi və tərcümə
+
+## Quraşdırma
+
+Komanda xətti alətini qlobal quraşdırın (əvvəlcə [Bun](https://bun.sh/) quraşdırılmalıdır):
+
+```sh
+bun i -g @webc.site/cli
+```
+
+Bu repozitoridə mənbə kodu üzrə inkişat apararkən asılılıqları quraşdırdıqdan sonra skript vasitəsilə tez işə salmaq olar:
+
+```sh
+bun i
+bun dev
+bun test
+```
+
+## İstifadə
+
+Komponent yaradın, nümayiş saytını işə salın, müstəqil komponent paketini iki addımda qurun və istehlakçı layihəyə yükləyin:
+
+```sh
+# Yeni komponent skeleti yaradın
+webc new Alert
+
+# Bütün komponentlərin nümayiş saytını işə salın (brauzerdə http://127.0.0.1:3000 ünvanına daxil olun)
+webc dev
+
+# Tək komponentin təcrid olunmuş səhvəbaxmasını işə salın (brauzerdə http://127.0.0.1:3000 ünvanına daxil olun)
+webc dev Copy
+
+# Müstəqil statik nümayiş saytını qurun və lokal önizləyin (HTML + Islands + nümayiş üçün gec yüklənən dil paketləri)
+webc site --preview
+
+# Birinci addım: oxunaqlı, heç bir npm asılılığı olmayan yüklənə bilən komponenti dist/dl qovluğuna qurun
+webc dl
+
+# İkinci addım: dist/dl qovluğundan onlayn URL istinadları və npm buraxılışı üçün ikiqat paketi dist/pub qovluğuna qurun
+webc pub
+
+# Komponenti və onun asılılıqlarını CDN-dən və ya lokal qovluqdan heç bir npm asılılığı olmadan src/ui qovluğuna yükləyin (package.json dəyişdirilmədən)
+webc add Copy Toast -o src/ui
+```
+
+İkinci addımda hazırlanmış quruluş məhsulunu (təmiz stil komponentləri yalnız yan təsir kimi idxal edilir) brauzerdə və ya frontend kodunda onlayn URL vasitəsilə birbaşa idxal etmək də mümkündür：
+
+```js
+import Copy from 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Copy.js'
+import 'https://cdn.jsdmirror.com/npm/@webc.site/ui@0.1.0/Load.js'
+```
+
+## Paket strukturu
+
+- [@webc.site/cli](../../pkg/cli/): komanda xətti aləti; skelet yaratma, səhvəbaxma, tərcümə, iki addımlı qurma, heç bir npm asılılığı olmadan yükləmə və statik sayt paketləmə proseslərini birləşdirir
+- [@webc.site/compile](../../pkg/compile/): `$i18n` abstrakt sintaksis ağacı kompilyatoru, idxal asılılıqları skaneri və `.nt` dil paketlərinin kompilyasiya yoxlayıcısı
+- [@webc.site/i18n](../../pkg/i18n/): çoxdilli vəziyyət idarəetməsi, qlobal instanslararası şina, sekmələr arası yayım və işləmə zamanı ehtiyac əsasında yükləyici
+- [@webc.site/rsbuild](../../pkg/rsbuild/): Stylus yoxlamasını, ümumi başlanğıc faylı yaradıcısını və `$i18n` kompilyasiya çevirməsini birləşdirən [Rsbuild](https://rsbuild.dev/) plagini
+- [@webc.site/site](../../pkg/site/): Pug və sıfır düzgün ifadəli Markdown əsasında statik sayt və nümayiş alt-paketi mühərriki (sayt xəritəsi, RSS, RealFavicon və tarixçə zaman çərqini ilə birlikdə)
+
+## Komponent qovluqları
+
+- `ui/<modul_adı>/`: müstəqil şəkildə istinad edilə və yüklənə bilən bütün birinci dərəcəli modullar [ui/](../../ui/) altında birtəbəqəli şəkildə yerləşdirilir:
+  - Təmiz JS alətləri (lowerCamelCase adlandırması, məsələn, [dom](../../ui/dom/), [key](../../ui/key/), [lazyMount](../../ui/lazyMount/), [link](../../ui/link/), [pjax](../../ui/pjax/), [rx](../../ui/rx/), [scrollHide](../../ui/scrollHide/), [scrollSpy](../../ui/scrollSpy/), [store](../../ui/store/) və s.): standart yalnız `_.js` və `i18n/<dil>/README.md` ehtiva edir (interaktiv sınaq tələb edən modullar, məsələn, `dom`, `demo/` qovluğunu da əlavə edə bilər), `_.styl` yoxdur
+  - Əsas stil komponentləri (`style` sinfi, UpperCamelCase adlandırması): yalnız `_.styl` və heç bir JS ixracı olmayan yan təsir giriş faylı `_.js` (öz stilini və asılı olduğu əsas stilləri idxal edən) ehtiva edir, `import 'https://.../Load.js'` üsulu ilə birbaşa istinad olunur
+  - İnteraktiv və tərtibat komponentləri (`ui` sinfi, UpperCamelCase adlandırması): `_.js`, `_.styl`, `i18n/<dil>/README.md` və `demo/` ehtiva edir, sırf funksiyadan ibarət montaj interfeysini ixrac edir
+  - `i18n/<dil>/_.nt`: birtəbəqəli düz açar-deyər terminləri; [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) şablon interpolyasını dəstəkləyir
+  - `demo/`: müstəqil önizləmə girişi və nümayişə xas `demo/i18n/<dil>/_.nt` terminləri; `dl`/`pub` komponent paketləri və əsas saytın dil paketləri qurularkən avtomatik təcrid olunur, ana səhifəyə daxil edilmir
+- `site/`: komponent nümayiş saytının yığılma qatı, baxın [site/](../../site/); [site.nt](../../site/site.nt) və Pug şablonları əsasında bütün saytın skeletini və interaktiv adaları qurur
+
+## Daxili komponentlər
+
+### Əsas üslublar
+
+- [Badge](../../ui/Badge/): maye şüşə nişan etiketləri
+- [Bg](../../ui/Bg/): qüsursuz ipək yumşaq işıqlı kətan fonu
+- [Btn](../../ui/Btn/): maye şüşə vahid düymə sistemi
+- [DocGrid](../../ui/DocGrid/)：İki və üç sütunlu sənəd qəfəsi yerləşdirmə üslubları
+- [Lg](../../ui/Lg/): maye şüşə əsas materialları və dizayn tokenləri
+- [Load](../../ui/Load/): Təmiz CSS dairəvi yüklənmə animasiyası və yer tutucu konteyner
+
+### İnteraktiv komponentlər
+
+- [Back](../../ui/Back/): dairəvi dumanlı şüşə geri düyməsi
+- [Box](../../ui/Box/): modal açılan qutu (maska, bağlama düyməsi və Esc ilə bağlanmanı dəstəkləyir)
+- [Captcha](../../ui/Captcha/): asılılıqsız binar vizual interaktiv doğrulama kodu və pop-up prosesi
+- [Card](../../ui/Card/): qüsursuz dumanlı şüşə kartları və siyahılar
+- [CmdTab](../../ui/CmdTab/)：Komanda sətiri və quraşdırma mənbəyi sekmələrini dəyişdirmə konteyneri
+- [Copy](../../ui/Copy/)：Bir kliklə kopyalamaq ikon düymə komponenti (baloncuk ipucu və avtomatik sıfırlama ilə)
+- [I18n](../../ui/I18n/)：Çoxdilli keçid düyməsi və virtual sürüşdürməli seçim pəncərəsi
+- [Input](../../ui/Input/)：Üzən etiketli maye şüşə giriş sahəsi (RTL və xəta vəziyyətlərini dəstəkləyir)
+- [Menu](../../ui/Menu/)：Dumanlı şüşə yan panel naviqasiya menyusu
+- [Nav](../../ui/Nav/)：Şəffaf üzən, səhifənin yuxarısına yapışan naviqasiya paneli
+- [NavMenu](../../ui/NavMenu/)：Reaktiv yuxarı naviqasiya paneli və mobil çəkmə menyu
+- [Pop](../../ui/Pop/)：Yüngül şüşəvari üzən baloncuk ipucu komponenti
+- [Scroll](../../ui/Scroll/)：Yüngül virtual üst-üstə sürüşdürmə çubuğu konteyneri
+- [Search](../../ui/Search/)：Ümumi komanda paneli axtarış komponenti (dil dəyişikliyi zamanı səhifəni yeniləmədən yeniləməni dəstəkləyir)
+- [Select](../../ui/Select/)：Maye şüşə açılan seçim aləti (seçimlərin dinamik yenilənməsini dəstəkləyir)
+- [Side](../../ui/Side/)：Sol və sağa sürüşən dumanlı şüşə çəkmə paneli
+- [Tab](../../ui/Tab/)：Sekmə dəyişmə komponenti (səlis içbucaqlı künclər, sekmələrin yenilənməsi və davamlılıq dəstəyi)
+- [Timeline](../../ui/Timeline/)：İllər üzrə qruplaşdırılmış bloq zaman xətti yan paneli və mobil çəkmə menyu
+- [Toast](../../ui/Toast/)：Üst-üstə yığılan yüngül mesaj zolağı (adi və xəta vəziyyətlərini dəstəkləyir)
+- [Toc](../../ui/Toc/)：Mətnlə birlikdə sürüşən və vurğulanan üzən məzmun siyahısı paneli
+
+### Məzmun tərtibatı
+
+- [Code](../../ui/Code/)：Açıq rəngli kod nümayiş konteyneri və bir kliklə kopyalama
+- [H1](../../ui/H1/)：Mərkəzləşdirilmiş metal rəng keçidli başlıq
+- [Md](../../ui/Md/)：Yüngül və təhlükəsiz Markdown render komponenti (hidratlaşdırılmış kod bloklarında kopyalama düyməsi ilə)
+- [O](../../ui/O/)：Mavi dairəvi bölmə altbaşlığı
+
+### Təkcə JS alətləri
+
+- [key](../../ui/key/)：Klaviatura giriş vəziyyətinin müəyyənləşdirilməsi və əlçatanlıq üçün işə salma
+- [lazyMount](../../ui/lazyMount/)：Kəsişmə baxış zonasında yüksək resurs tələb edən nümayiş və ya modulların gecikdirilmiş yerləşdirilməsi
+- [link](../../ui/link/)：Eyni domenli keçidlərin bloklanması və xarici keçidlər üçün `_blank` işarələnməsi
+- [markdown](../../ui/markdown/)：Requlyar ifadəsiz vəziyyət maşını Markdown ayırıcısı və təhlükəsizlik filtri
+- [math](../../ui/math/)：Tələb üzrə yüklənən requlyar ifadəsiz TeX-dən MathML-yə kompilyator
+- [outTap](../../ui/outTap/)：Elementin xaric
+- [pjax](../../ui/pjax/): Tam səhifə yeniləməsi olmadan səhifənin əsas bölməsini hamar şəkildə dəyişdirən alət
+- [rx](../../ui/rx/): Minimal reaktiv dəyər konteyneri və törəmə abonəliklər
+- [scrollHide](../../ui/scrollHide/): Aşağı sürüşdürdə gizlədir, yuxarı sürüşdürdə göstərir
+- [scrollSpy](../../ui/scrollSpy/): Sənəd başlıqlarının mövqeyini sürüşmə zamanı izləyir
+- [store](../../ui/store/): Lokal daimi açar-dəyər oxuma və yazma
+
+## Test və yoxlama
+
+Repozitoriyanın kök qovluğunda `bun test` əmrini işə salmaqla bütün test dəstini icra etmək olar; əhatə dairəsi:
+
+- `$i18n`-in kompilyasiya zamanı yenidən yazılması, asılılıqların skan edilməsi, `demo/` daxilində sözlük sərhədlərinin təcridi və `.nt` yoxlaması
+- Başsız komponentlərin işləmə zamanı aləti, sıfır düzgün ifadəli Markdown/MathML ayırdedicisi və çoxdilli realvaxt keçidi
+- İki addımlı yayım quruluşu (`dl` -> `pub` -> `add`), CLI axını və müstəqil statik göstəriş saytı quruluşu
+
+## Tərcümə konfiqurasiyası
+
+`webc tran` əmrini işə saldıqda və ya quruluş əmrinə `--tran` parametri ötürüldükdə, [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) vasitəsilə `.nt` sözlük maddələri və sənədlər tərcümə olunur.
+
+Repozitoriyanın kök qovluğundakı [i18n.nt](../../i18n.nt) nümunəsi:
+
+```nt
+-
+  dir: ./**/i18n
+  from: zh
+-
+  dir: site/doc
+  from: zh
+```
+
+- `dir`: Tərcümə üçün skan ediləcək qovluqların qeyri-müəyyən simvollar ifadəsi
+- `from`: Mənbə dilinin kodu
+- `to`: Hədəf dillərin kodları siyahısı; göstərilmədikdə alət daxilindəki bütün hədəf dillərə tərcümə olunur
+
+Hər alt paketin interfeys izahları və komanda sətirinin tam parametr siyahısı üçün [CLI sənədinə](../../pkg/cli/i18n/zh/README.md) baxın.

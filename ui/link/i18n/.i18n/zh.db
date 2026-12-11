@@ -1,0 +1,1162 @@
+$z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # 站内无刷新拦截与外链新窗口打开
+HChG8xd7kjQXbvjjbcPgMg 面向浏览器端的纯 JS 链接分类与点击拦截工具，同源 HTML 链接交由路由或 PJAX 无刷新接管，外链自动设置新窗口打开（仅适用于 Web 端）。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：同源 HTML 链接阻止默认跳转并返回 `[url, same_doc, hash]`（外链自动补齐 `target="_blank"` 与 `rel="noopener noreferrer"` 并返回 `null`）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：在容器上代理 `click` 事件，回调签名为 `(url, same_doc, hash, link)`，返回卸载函数
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：默认跳过的静态资源前缀列表（`/static/`、`/ls/`、`/font/` 等）
+@README.md/af/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interne bladsyherlaai-vrye onderskep en buitestaande skakels in nuwe vensters oopmaak
+HChG8xd7kjQXbvjjbcPgMg 'n Volledige JS-gereedskap aan die blaaierkant vir skakelklassifikasie en klik-onderskepping; HTML-skakels binne dieselfde oorsprong word deur die roeteerder of PJAX sonder bladsyherlaai oorgeneem, terwyl buitestaande skakels outomaties in 'n nuwe venster oopgemaak word (slegs van toepassing op die web).
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Uitvoer-interfaces
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Voorkom die verstek-naarverwysing van HTML-skakels binne dieselfde oorsprong en gee `[url, same_doc, hash]` terug (buitestaande skakels word outomaties met `target="_blank"` en `rel="noopener noreferrer"` aangevul en gee `null` terug)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proksieer die `click`-gebeurtenis op die houer; die terugroepfunksie het die handtekening `(url, same_doc, hash, link)` en gee 'n de-installasiefunksie terug
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Die versteklys met voorvoegsels vir statiese hulpbronne wat oorgeslaan word (`/static/`, `/ls/`, `/font/`, ens.)
+@README.md/am/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # የድረ-ገጹ ውስጣዊ አገናኞችን ያለ ገጹን ማደስ መያዝ እና ውጫዊ አገናኞችን በአዲስ መስኮት መክፈት
+HChG8xd7kjQXbvjjbcPgMg ለድር አሳሽ በኩል የተዘጋጀ የንጹሕ JS የአገናኝ ምደባ እና የጠቅታ መያዣ መሣሪያ ነው፤ ተመሳሳይ ምንጭ ያላቸው HTML አገናኞች ገጹ ሳይደስ በራውተር ወይም PJAX ይተካሉ፣ ውጫዊ አገናኞች ደግሞ በራስ-ሰር በአዲስ መስኮት እንዲከፈቱ ይዋቀራሉ（ለ Web በኩል ብቻ）。
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የሚወሰዱ በይነገጾች
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`፦ ተመሳሳይ ምንጭ ያላቸው HTML አገናኞች ነባሪ ሽግግሩን ይከልክላል እና `[url, same_doc, hash]`ን ይመልሳል（ውጫዊ አገናኞች ላይ `target="_blank"` እና `rel="noopener noreferrer"` በራስ-ሰር ይጨመራል፣ ከዚያም `null` ይመልሳል）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`፦ በመያዣው ላይ የ`click` ክስተትን ይወክላል፤ የመመለሻ ጥሪ ፊርማው `(url, same_doc, hash, link)` ሲሆን የማስወገጃ ተግባርን ይመልሳል
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`፦ በነባሪ የሚዘለሉ የስታቲክ ሀብቶች ቅድመ ቅጥያዎች ዝርዝር（`/static/`፣ `/ls/`፣ `/font/` ወዘተ）
+@README.md/ar/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # اعتراض روابط الموقع دون تحديث الصفحة وفتح الروابط الخارجية في نافذة جديدة
+HChG8xd7kjQXbvjjbcPgMg أداة JavaScript خالصة لتصنيف الروابط واعتراض النقرات في المتصفح. تُستلم روابط HTML من نفس النطاق عبر التوجيه أو PJAX دون تحديث الصفحة، وتُفتح الروابط الخارجية تلقائيًا في نافذة جديدة (تنطبق على الويب فقط).
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # واجهات التصدير
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: تمنع روابط HTML من نفس النطاق الانتقال الافتراضي وتُرجع `[url, same_doc, hash]` (أما الروابط الخارجية فتُستكمل تلقائيًا بـ `target="_blank"` و`rel="noopener noreferrer"` وتُرجع `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: تتوسط حدث `click` على الحاوية، توقيع دالة الاستدعاء `(url, same_doc, hash, link)`، تُرجع دالة إلغاء الاشتراك
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: قائمة بادئات الموارد الثابتة المُتجاهَلة افتراضيًا (`/static/`، `/ls/`، `/font/`، إلخ)
+@README.md/as/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ইণ্টাৰ্নাল লিংকৰ ৰিফ্ৰেছ-বিহীন ইণ্টাৰচেপ্ট আৰু বাহ্যিক লিংক নতুন উইণ্ড'ত খোলা
+HChG8xd7kjQXbvjjbcPgMg ব্ৰাউজাৰ-পক্ষৰ বাবে বিশুদ্ধ JS-ভিত্তিক লিংক শ্ৰেণীবিভাজন আৰু ক্লিক ইণ্টাৰচেপ্ট টুল। একে উৎসৰ HTML লিংকসমূহ ৰাউটিং বা PJAX-ৰ দ্বাৰা ৰিফ্ৰেছ-বিহীনভাৱে সামলোৱা হয়, আৰু বাহ্যিক লিংকসমূহ স্বয়ংক্ৰিয়ভাৱে নতুন উইণ্ড'ত খোলা হয় (কেৱল ৱেব-পক্ষৰ বাবে প্ৰযোজ্য)।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপ'ৰ্ট ইণ্টাৰফেচ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: একে উৎসৰ HTML লিংকৰ ডিফ'ল্ট জাম্প ৰোধ কৰি `[url, same_doc, hash]` ৰিটাৰ্ন কৰে (বাহ্যিক লিংকৰ ক্ষেত্ৰত স্বয়ংক্ৰিয়ভাৱে `target="_blank"` আৰু `rel="noopener noreferrer"` যোগ কৰি `null` ৰিটাৰ্ন কৰে)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: কণ্টেইনাৰত `click` ইভেণ্ট প্ৰক্সি কৰে; কলবেকৰ স্বাক্ষৰ `(url, same_doc, hash, link)`, আৰু ই এনইনষ্টল ফাংচন ৰিটাৰ্ন কৰে
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: ডিফ'ল্টভাৱে বাদ দিয়া ষ্টেটিক ৰিছ'ৰ্চৰ প্ৰিফিক্সৰ তালিকা (`/static/`, `/ls/`, `/font/` আদি)
+@README.md/az/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Saytda yenilənməsiz bloklama və xarici keçidlərin yeni pəncərədə açılması
+HChG8xd7kjQXbvjjbcPgMg Brauzer tərəfi üçün sırf JS əsaslı keçid təsnifatı və klikləmə bloklama alətidir. Eyni domenə aid HTML keçidləri marşrutlaşdırma və ya PJAX vasitəsilə yenilənməsiz şəkildə idarə edilir, xarici keçidlər isə avtomatik yeni pəncərədə açılır (yalnız veb tərəfi üçün).
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunələri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac interfeysləri
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Eyni domenə aid HTML keçidlərində standart keçidi bloklayır və `[url, same_doc, hash]` qaytarır (xarici keçidlər üçün avtomatik `target="_blank"` və `rel="noopener noreferrer"` əlavə olunur, `null` qaytarılır)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Konteyner üzərində `click` hadisəsini proksi edir, geri çağırma imzası `(url, same_doc, hash, link)` şəklindədir, deaktivləşdirmə funksiyasını qaytarır
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Avtomatik atlanan statik resurs prefiksləri siyahısı (`/static/`, `/ls/`, `/font/` və s.)
+@README.md/be/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Блокіроўка абнаўлення ў межах сайту і адкрыццё знешніх спасылак у новым акне
+HChG8xd7kjQXbvjjbcPgMg Інструмент на чыстым JS для класіфікацыі спасылак і блакіроўкі клікаў на баку браўзера: спасылкі на HTML з таго ж дамена перадаюцца маршрутызацыі або PJAX для кіравання без перазагрузкі, знешнія спасылкі аўтаматычна наладжваюцца на адкрыццё ў новым акне (толькі для вэб-платформы).
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспартаваныя інтэрфейсы
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: блакіруе стандартны пераход па спасылках на HTML з таго ж дамена і вяртае `[url, same_doc, hash]` (для знешніх спасылак аўтаматычна дадаюцца `target="_blank"` і `rel="noopener noreferrer"`, вяртаецца `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: перахоплівае падзею `click` у кантэйнеры, падпіс калбэку — `(url, same_doc, hash, link)`, вяртае функцыю дэзактывацыі
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: спіс па змаўчанні прэфіксаў статычных рэсурсаў, якія прапускаюцца (`/static/`, `/ls/`, `/font/` і г. д.)
+@README.md/bg/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Прехващане без презареждане на вътрешни връзки и отваряне на външни в нов прозорец
+HChG8xd7kjQXbvjjbcPgMg Чист JS инструмент на ниво браузър за класифициране на връзки и прехващане на кликвания – връзките към HTML от същия домейн се обработват без презареждане чрез маршрутизатор или PJAX, а външните връзки автоматично се отварят в нов прозорец (само за уеб).
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: При HTML връзки от същия домейн пречи на стандартното пренасочване и връща `[url, same_doc, hash]` (при външни връзки автоматично добавя `target="_blank"` и `rel="noopener noreferrer"` и връща `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Прехваща събитията `click` в контейнера, сигнатурата на обратното повикване е `(url, same_doc, hash, link)`, връща функция за деинсталация
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Списък по подразбиране с префикси на статични ресурси, които се прескачат (`/static/`, `/ls/`, `/font/` и др.)
+@README.md/bn/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # সাইটের অভ্যন্তরীণ নন-রিফ্রেশ ইন্টারসেপশন এবং বাহ্যিক লিংক নতুন উইন্ডোতে খোলা
+HChG8xd7kjQXbvjjbcPgMg ব্রাউজার-সাইডের জন্য নিছক JS-ভিত্তিক লিংক শ্রেণিবিন্যাস ও ক্লিক ইন্টারসেপশন টুল; একই ডোমেনের HTML লিংক রাউটিং বা PJAX-এর মাধ্যমে নন-রিফ্রেশভাবে সামাল দেওয়া হয়, আর বাহ্যিক লিংক স্বয়ংক্রিয়ভাবে নতুন উইন্ডোতে খোলার জন্য সেট করা হয় (শুধুমাত্র Web-এর জন্য প্রযোজ্য)।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপোর্ট ইন্টারফেস
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：একই ডোমেনের HTML লিংকের ডিফল্ট নেভিগেশন প্রতিরোধ করে `[url, same_doc, hash]` ফেরত দেয় (বাহ্যিক লিংকের ক্ষেত্রে স্বয়ংক্রিয়ভাবে `target="_blank"` ও `rel="noopener noreferrer"` যোগ করে `null` ফেরত দেয়)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：কন্টেইনারে `click` ইভেন্ট প্রক্সি করে; কলব্যাকের সিগনেচার হলো `(url, same_doc, hash, link)` এবং একটি আনলাইন্ড ফাংশন ফেরত দেয়
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ডিফল্টভাবে স্কিপ করা স্ট্যাটিক রিসোর্সের প্রিফিক্স তালিকা (`/static/`, `/ls/`, `/font/` ইত্যাদি)
+@README.md/ca/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intercepció sense actualització dins del lloc i obertura d'enllaços externs en una finestra nova
+HChG8xd7kjQXbvjjbcPgMg Eina de JS pur per al navegador per classificar enllaços i interceptar-ne els clics; els enllaços HTML del mateix domini es lliuren a la ruta o a PJAX per a la presa de relleu sense actualització, mentre que els enllaços externs es configuren automàticament per obrir-se en una finestra nova (només aplicable al costat web).
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies d'exportació
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: impedeix el salt per defecte dels enllaços HTML del mateix domini i retorna `[url, same_doc, hash]` (els enllaços externs completen automàticament `target="_blank"` i `rel="noopener noreferrer"` i tornen `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: delega l'esdeveniment `click` en el contenidor; la signatura del callback és `(url, same_doc, hash, link)` i retorna una funció de desmuntatge
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: llista de prefixos de recursos estàtics que s'ometen per defecte (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/ckb/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ڕێگری لە نوێکردنەوەی ناو ماڵپەڕ و کردنەوەی لینکە دەرەکییەکان لە پەنجەرەی نوێ
+HChG8xd7kjQXbvjjbcPgMg ئامرازێکی تەنها JS بۆ پۆلێنکردنی لینکەکان و ڕێگری لە کلیک لە لای گەڕۆک، لینکە HTMLـەکانی هەمان ماڵپەڕ بە ڕوت یان PJAX بەبێ نوێکردنەوە جێبەجێ دەکرێن، لینکە دەرەکییەکان بە شێوەی خۆکار لە پەنجەرەی نوێ دەکرێنەوە (تەنها بۆ وەشانی وێب)
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ڕووکارەکانی دەرچوون
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: لینکە HTMLـەکانی هەمان ماڵپەڕ لە گواستنەوەی بنەڕەتی ڕادەگرێت و `[url, same_doc, hash]` دەگەڕێنێتەوە (لینکە دەرەکییەکان بە شێوەی خۆکار `target="_blank"` و `rel="noopener noreferrer"` تەواو دەکرێن و `null` دەگەڕێنێتەوە)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: لەسەر کۆنتەینەرەکە ڕووداوی `click` نوێنەرایەتی دەکات، واژۆی کالباک `(url, same_doc, hash, link)`ـە و فەنکشنێکی پاککردنەوە دەگەڕێنێتەوە
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: لیستی پێشگرەکانی سەرچاوە جێگیرەکان کە بە شێوەی بنەڕەتی پشتگوێ دەخرێن (`/static/`، `/ls/`، `/font/` و هتد)
+@README.md/cs/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Záchyt bezobnovovacího přechodu uvnitř webu a otevírání externích odkazů v novém okně
+HChG8xd7kjQXbvjjbcPgMg Nástroj pro klasifikaci odkazů a zachycení kliknutí čistě v JS na straně prohlížeče. Odkazy v HTML ze stejného původu předává routeru nebo PJAX pro bezobnovovací přechod, externí odkazy automaticky nastaví otevření v novém okně (pouze pro webovou stránku).
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhraní
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: U HTML odkazů ze stejného původu zabrání výchozímu přesměrování a vrátí `[url, same_doc, hash]` (u externích odkazů automaticky doplní `target="_blank"` a `rel="noopener noreferrer"` a vrátí `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Převzme událost `click` v zadaném kontejneru, podpis zpětného volání je `(url, same_doc, hash, link)`, vrací funkci pro odinstalování
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Výchozí seznam předpon statických zdrojů, které se přeskočí (`/static/`, `/ls/`, `/font/` atd.)
+@README.md/cy/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Atal diweddaru mewn safle a chychwyn dolenni allanol mewn ffenestr newydd
+HChG8xd7kjQXbvjjbcPgMg Offer JS pur ar gyfer y porwr i ddosbarthu dolenni ac atal cliciau; mae dolenni HTML o'r un parth yn cael eu rheoli gan lwybr neu PJAX heb ddiweddaru, tra bo dolenni allanol yn cael eu hagor yn awtomatig mewn ffenestr newydd (ar gyfer y we yn unig).
+TavC9qa-0VxLnyqVAHBTug # Enghraifft defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwyneb allforio
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Mae dolenni HTML o'r un parth yn atal nawfio rhagosodedig ac yn dychwelyd `[url, same_doc, hash]` (mae dolenni allanol yn ychwanegu `target="_blank"` a `rel="noopener noreferrer"` yn awtomatig ac yn dychwelyd `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Mae'n rhagori digwyddiad `click` ar y cynhwysydd, gyda llofnod y galwad ôl o `(url, same_doc, hash, link)`, yn dychwelyd ffwythiant dadsefydlu
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Rhestr ragflaenwyr adnoddau statig y rhaid eu hepgor yn ddiofyn (`/static/`, `/ls/`, `/font/`, ac ati)
+@README.md/da/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interceptering uden sideopdatering på sitet og åbning af eksterne links i nyt vindue
+HChG8xd7kjQXbvjjbcPgMg Et rent JS-værktøj til browseren, der klassificerer links og intercepterer klik. Links til HTML-filer på samme domæne overtages af routing eller PJAX uden sideopdatering, mens eksterne links automatisk åbnes i et nyt vindue (kun gældende for web).
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterede grænseflader
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Forhindrer standardnavigation for links til HTML-filer på samme domæne og returnerer `[url, same_doc, hash]` (eksterne links får automatisk `target="_blank"` og `rel="noopener noreferrer"` tilføjet, og returnerer `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proxyer `click`-hændelser i en beholder. Callback-signaturen er `(url, same_doc, hash, link)`, og funktionen returnerer en afinstallationsfunktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste over præfikser for statiske ressourcer, der som standard springes over (`/static/`, `/ls/`, `/font/` osv.)
+@README.md/de/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interne Links ohne Neuladen abfangen und externe Links in neuem Fenster öffnen
+HChG8xd7kjQXbvjjbcPgMg Ein reines JS-Tool für die Browser-Seite zur Klassifizierung und zum Abfangen von Link-Klicks. HTML-Links derselben Domain werden per Routing oder PJAX ohne Neuladen übernommen, externe Links werden automatisch im neuen Fenster geöffnet (nur für die Web-Seite).
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: HTML-Links derselben Domain blocken die Standard-Weiterleitung und geben `[url, same_doc, hash]` zurück (bei externen Links werden `target="_blank"` und `rel="noopener noreferrer"` automatisch ergänzt und es wird `null` zurückgegeben)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Leitet das `click`-Ereignis im Container weiter. Die Callback-Signatur lautet `(url, same_doc, hash, link)`, und es wird eine Deinitialisierungsfunktion zurückgegeben
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste der Standardpräfixe für statische Ressourcen, die übersprungen werden (`/static/`, `/ls/`, `/font/` u. a.)
+@README.md/el/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Αποτροπή ανανέωσης σελίδας εντός του ιστότοπου και άνοιγμα εξωτερικών συνδέσμων σε νέο παράθυρο
+HChG8xd7kjQXbvjjbcPgMg Εργαλείο αποκλειστικά βασισμένο σε JS για την ταξινόμηση συνδέσμων και την αποτροπή κλικ, αφιερωμένο στην πλευρά του προγράμματος περιήγησης. Οι σύνδεσμοι HTML του ίδιου τομέα αναλαμβάνονται χωρίς ανανέωση από τη διαδρομή ή το PJAX, ενώ οι εξωτερικοί σύνδεσμοι ρυθμίζονται αυτόματα για άνοιγμα σε νέο παράθυρο (ισχύει μόνο για το Web).
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Διεπαφές εξαγωγής
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Αποτρέπει την προεπιλεγμένη μετάβαση για συνδέσμους HTML του ίδιου τομέα και επιστρέφει `[url, same_doc, hash]` (για εξωτερικούς συνδέσμους προσθέτει αυτόματα τα `target="_blank"` και `rel="noopener noreferrer"` και επιστρέφει `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Προξενεύει το συμβάν `click` σε ένα περιέχον, με υπογραφή ανάκλησης `(url, same_doc, hash, link)`, επιστρέφει συνάρτηση απεγκατάστασης
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Κατάλογος προθεμάτων στατικών πόρων που παρακάμπτονται προεπιλεγμένα (`/static/`, `/ls/`, `/font/` κ.λπ.)
+@README.md/en/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Refresh-Free Interception for Same-Site Links and New-Window Opening for External Links
+HChG8xd7kjQXbvjjbcPgMg A browser-side, pure JS tool for link classification and click interception. Same-origin HTML links are delegated to the router or PJAX for refresh-free navigation, while external links are automatically set to open in a new window (Web-only).
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported Interfaces
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Prevents default navigation for same-origin HTML links and returns `[url, same_doc, hash]` (external links automatically get `target="_blank"` and `rel="noopener noreferrer"` added, and `null` is returned).
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Delegates `click` events on a container. The callback signature is `(url, same_doc, hash, link)`, and it returns an unmount function.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: A default list of static resource prefixes to skip (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/eo/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interkaptado sen refreŝigo interne de la retejo kaj malfermo de eksteraj ligiloj en nova fenestro
+HChG8xd7kjQXbvjjbcPgMg Pura JS-ilo por la retumila flanko, kiu klasifikas ligilojn kaj interkaptas iliajn klakojn; HTML-ligiloj de la sama domajno estas senrefreŝige prenitaj de la rutado aŭ PJAX, dum eksteraj ligiloj aŭtomate estas agorditaj por malfermiĝi en nova fenestro (nur por la reta flanko).
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportitaj interfacoj
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: por HTML-ligiloj de la sama domajno ĉesas la defaŭltan transiron kaj redonas `[url, same_doc, hash]` (por eksteraj ligiloj ĝi aŭtomate aldonas `target="_blank"` kaj `rel="noopener noreferrer"` kaj redonas `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: proksias la eventon `click` en la ujo; la signaturo de la revenkialo estas `(url, same_doc, hash, link)`, kaj redonas funkcion por malmunti la aŭskultadon
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: listo de defaŭltaj prefiksoj de statikaj rimedoj, kiuj estas preterlasataj (`/static/`, `/ls/`, `/font/` ktp.)
+@README.md/es/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intercepción sin recarga en el sitio y apertura de enlaces externos en una nueva ventana
+HChG8xd7kjQXbvjjbcPgMg Herramienta puramente en JS para el navegador que clasifica enlaces e intercepta clics. Los enlaces HTML del mismo origen son gestionados por el enrutamiento o PJAX para una navegación sin recarga, y los enlaces externos se abren automáticamente en una nueva ventana (solo aplica en el entorno web).
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces de exportación
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Evita la navegación predeterminada para enlaces HTML del mismo origen y devuelve `[url, same_doc, hash]` (para enlaces externos, añade automáticamente `target="_blank"` y `rel="noopener noreferrer"` y devuelve `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Intercepta eventos `click` en un contenedor; la firma de la función de devolución de llamada es `(url, same_doc, hash, link)` y devuelve una función para desinstalar el interceptor
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lista de prefijos de recursos estáticos que se omiten por defecto (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/et/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Saitisisese värskendamata blokeerimine ja väliste linkide avamine uues aknas
+HChG8xd7kjQXbvjjbcPgMg Puhast JS-põhine brauseritööriist linkide klassifitseerimiseks ja klõpsude blokeerimiseks. Sama domeeni HTML-linkid võtab värskendamata režiimi alla marsruuter või PJAX, välistel linkidel seatakse automaatselt uue akna avamine (kehtib ainult veebiversiooni puhul).
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporditavad liidesed
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: blokeerib sama domeeni HTML-linkide vaikimisi ümbersuunamise ja tagastab `[url, same_doc, hash]` (väliste linkide puhul lisab automaatselt `target="_blank"` ja `rel="noopener noreferrer"` ning tagastab `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: vahendab konteineris `click`-sündmusi; tagasiside allkiri on `(url, same_doc, hash, link)` ning funktsioon tagastab desinstallimise funktsiooni
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: vaikimisi loend staatiliste ressursside eesliidetest, mida vahele jäetakse (`/static/`, `/ls/`, `/font/` jne)
+@README.md/eu/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Gune barruko berrkargarik gabeko blokeoa eta kanpoko estekak leiho berrian irekitzea
+HChG8xd7kjQXbvjjbcPgMg Nabigatzailearentzako JS hutseko esteken sailkapen- eta klik-blokeo-tresna; domeinu bereko HTML estekak bideratzaileak edo PJAXek berrkargarik gabe kudeatzen dituzte, eta kanpoko estekak automatikoki leiho berrian irekitzen dira (Web aldean soilik).
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibideak
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportatutako interfazeak
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: domeinu bereko HTML estekak lehenetsitako bideratzea blokeatu eta `[url, same_doc, hash]` itzultzen du (kanpoko estekentzat, automatikoki `target="_blank"` eta `rel="noopener noreferrer"` gehitu eta `null` itzultzen du)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: edukiontzian `click` gertaeren proxi bat ezartzen du; itzulketaren sinatura `(url, same_doc, hash, link)` da, eta desinstalazio-funtzio bat itzultzen du
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lehenespenetan saltatzen diren baliabide estatikoen aurrizkien zerrenda (`/static/`, `/ls/`, `/font/`, etab.)
+@README.md/fa/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # مسدودسازی بدون رفرش درون‌سایت و بازکردن لینک‌های خارجی در پنجره‌ی جدید
+HChG8xd7kjQXbvjjbcPgMg ابزاریِ صرفاً JS برای طبقه‌بندی لینک‌ها و مسدودسازی کلیک در سمت مرورگر؛ لینک‌های HTML هم‌ریشه را به روتینگ یا PJAX واگذار می‌کند تا بدون رفرش مدیریت شوند و لینک‌های خارجی را به‌صورت خودکار در پنجره‌ی جدید باز می‌کند (فقط برای سمت وب).
+TavC9qa-0VxLnyqVAHBTug # نمونه‌ی استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های خروجی
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: لینک‌های HTML هم‌ریشه از انتقال پیش‌فرض جلوگیری می‌شود و `[url, same_doc, hash]` برمی‌گردد (برای لینک‌های خارجی، `target="_blank"` و `rel="noopener noreferrer"` به‌صورت خودکار افزوده می‌شود و `null` برمی‌گردد)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: رویداد `click` را روی کانتینر واسطه‌گری می‌کند، امضای کلب‌بک `(url, same_doc, hash, link)` است و تابعی برای جداسازی برمی‌گرداند
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: فهرست پیش‌فرضِ پیشوندهای منابع ایستا که نادیده گرفته می‌شوند (`/static/`، `/ls/`، `/font/` و غیره)
+@README.md/fi/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Sivustonsisäisten linkkien päivitysvapaa ohjaus ja ulkoisten linkkien avaaminen uudessa välilehdessä
+HChG8xd7kjQXbvjjbcPgMg Selaintason puhdas JS-pohjainen työkalu linkkien luokitteleemiseksi ja klikkauksen torjumiseksi. Sama alkuperä HTML-linkit ohjataan reitittimen tai PJAX:n kautta päivitysvapaasti, ja ulkoiset linkit asetetaan automaattisesti avautumaan uudessa välilehdessä (vain web-ympäristössä).
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Viedyt rajapinnat
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Estää sama alkuperä HTML-linkkien oletusohjauksen ja palauttaa `[url, same_doc, hash]` (ulkoisille linkeille lisätään automaattisesti `target="_blank"` ja `rel="noopener noreferrer"` ja palautetaan `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Välittää `click`-tapahtuman määritetystä alustasta, palautuskutsun allekirjoitus on `(url, same_doc, hash, link)`, palauttaa poistofunktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Oletusarvoisesti ohitettavat staattisten resurssien etuliitteet (`/static/`, `/ls/`, `/font/` jne.)
+@README.md/fr/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interception sans rafraîchissement des liens internes et ouverture des liens externes dans un nouvel onglet
+HChG8xd7kjQXbvjjbcPgMg Outil JS pur côté navigateur pour le classement des liens et l'interception des clics : les liens HTML internes sont repris sans rafraîchissement par le routeur ou PJAX, et les liens externes sont automatiquement ouverts dans un nouvel onglet (Web uniquement).
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportées
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)` : pour un lien HTML interne, empêche la navigation par défaut et renvoie `[url, same_doc, hash]` (pour un lien externe, ajoute automatiquement `target="_blank"` et `rel="noopener noreferrer"` et renvoie `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)` : délégue les événements `click` sur un conteneur, le rappel a la signature `(url, same_doc, hash, link)` et renvoie une fonction de désabonnement
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI` : liste par défaut des préfixes de ressources statiques à ignorer (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/ga/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Cosc ar uasdathú laistigh den suíomh agus oscailt naisc sheachtracha i bhfuinneog nua
+HChG8xd7kjQXbvjjbcPgMg Uirlis íon JS don bhrabhsálaí chun naisc a aicmiú agus cliceanna a chosc; tugtar naisc HTML den bhunús céanna do rútháil nó do PJAX le láimhseáil gan uasdathú, agus socraítear naisc sheachtracha go huathoibríoch le hoscailt i bhfuinneog nua (le haghaidh an ghréasáin amháin).
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadan easpórtála
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Cuireann naisc HTML den bhunús céanna cosc ar an léim réamhshocraithe agus filleann sé `[url, same_doc, hash]` (cuirtear `target="_blank"` agus `rel="noopener noreferrer"` leis go huathoibríoch i gcás naisc sheachtracha agus filleann sé `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Déanann sé seachfhreastal ar an eachtra `click` ar an gcoimeádán; is é `(url, same_doc, hash, link)` síniú na haischlice, agus filleann sé feidhm díshuiteála
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Liosta réamhshocraithe de réimíreanna acmhainní statacha a ngearrtar tharstu (`/static/`、`/ls/`、`/font/` etc.)
+@README.md/gd/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Stadadh gun ùrachadh taobh a-staigh làrach agus fosgladh ceanglaichean taobh a-muigh ann an uinneag ùr
+HChG8xd7kjQXbvjjbcPgMg Huidheal JS glan airson brabhsairean gus ceanglaichean a sheòrsachadh agus briogaidhean a stadadh: thèid ceanglaichean HTML bhon dearbh thùs a thoirt seachad do ruithear no PJAX airson gabhail ris gun ùrachadh, agus thèid ceanglaichean taobh a-muigh a shuidheachadh gu fèin-obrachail airson fosgladh ann an uinneag ùr (airson an taobh Web a-mhàin).
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean air an cur a-mach
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Stadaidh e leum bunaiteach ceanglaichean HTML bhon dearbh thùs agus tilleidh e `[url, same_doc, hash]` (airson ceanglaichean taobh a-muigh, cuiridh e `target="_blank"` agus `rel="noopener noreferrer"` ris gu fèin-obrachail agus tilleidh e `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Dèan iomairt air tachartas `click` anns an t-àireamh, is e `(url, same_doc, hash, link)` comharra an fhreagairt, agus tilleidh e gnìomh dì-dhèanamh
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Liosta ro-làimh de roghainnean-rois goireasan stèidhichte ri leum thairidh (`/static/`, `/ls/`, `/font/`, msaa)
+@README.md/gl/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intercepción sen recarga no sitio e apertura de ligazóns externas en nova pestana
+HChG8xd7kjQXbvjjbcPgMg Ferramenta de JS puro orientada ao navegador para clasificar ligazóns e interceptar clics. As ligazóns HTML do mesmo dominio son xestionadas sen recarga polo enrutamento ou PJAX, mentres que as ligazóns externas ábrense automaticamente nunha nova pestana (só aplicable a Web).
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces de exportación
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: impide a navegación predeterminada das ligazóns HTML do mesmo dominio e devolve `[url, same_doc, hash]` (as ligazóns externas engaden automaticamente `target="_blank"` e `rel="noopener noreferrer"` e devolven `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: proxecta o evento `click` nun contedor; a sinatura da función de retrochamada é `(url, same_doc, hash, link)` e devolve a función de desinstalación
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lista predeterminada de prefijos de recursos estáticos que se omiten (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/gu/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # સાઇટ-અંદરની વિના-રિફ્રેશ ઇન્ટરસેપ્શન અને બહારના લિંક માટે નવી વિન્ડોમાં ખોલવું
+HChG8xd7kjQXbvjjbcPgMg બ્રાઉઝર-સાઇડ માટેનું શુદ્ધ JS લિંક વર્ગીકરણ અને ક્લિક ઇન્ટરસેપ્શન ટૂલ, સમાન-ડોમેન HTML લિંકને રાઉટિંગ અથવા PJAX દ્વારા વિના-રિફ્રેશ સંભાળવામાં આવે છે, બહારના લિંક સ્વયંચાલિત રીતે નવી વિન્ડોમાં ખોલવા માટે સેટ કરવામાં આવે છે (ફક્ત Web સાઇડ માટે લાગુ)।
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # એક્સપોર્ટ ઇન્ટરફેસ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：સમાન-ડોમેન HTML લિંકને ડિફૉલ્ટ નેવિગેશન અવરોધે છે અને `[url, same_doc, hash]` પરત કરે છે (બહારના લિંક માટે `target="_blank"` અને `rel="noopener noreferrer"` સ્વયંચાલિત રીતે ઉમેરે છે અને `null` પરત કરે છે)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：કન્ટેનર પર `click` ઇવેન્ટને પ્રોક્સી કરે છે, કૉલબેક સિગ્નેચર `(url, same_doc, hash, link)` છે, અને અન-બાઇન્ડ ફંક્શન પરત કરે છે
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ડિફૉલ્ટ રીતે સ્કિપ કરવામાં આવતા સ્ટેટિક રિસોર્સ પ્રીફિક્સની યાદી (`/static/`, `/ls/`, `/font/` વગેરે)
+@README.md/he/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # חסימה ללא רענון של קישורים בתוך האתר ופתיחת קישורים חיצוניים בחלון חדש
+HChG8xd7kjQXbvjjbcPgMg כלי JS טהור לצד הדפדפן לסיווג קישורים ולחסימת לחיצות. קישורי HTML מאותו מקור מועברים לניהול ללא רענון על ידי הרוטינג או PJAX, ואילו קישורים חיצוניים נפתחים אוטומטית בחלון חדש (תקף לצד ה-Web בלבד).
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ממשקי יצוא
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：מונע את המעבר המוגדר מראש של קישורי HTML מאותו מקור ומחזיר `[url, same_doc, hash]` (בקישורים חיצוניים מוסיף אוטומטית `target="_blank"` ו-`rel="noopener noreferrer"` ומחזיר `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：מייצג אירוע `click` בתוך המכולה, חתימת הפונקציה המזומנת היא `(url, same_doc, hash, link)`, ומחזיר פונקציית פירוק
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：רשימת קידומות ברירת המחדל למשאבים סטטיים שנמנעים מהם (`/static/`, `/ls/`, `/font/` וכדומה)
+@README.md/hi/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # साइट-आंतरिक बिना-रिफ़्रेश इंटरसेप्शन और बाहरी लिंक को नई विंडो में खोलना
+HChG8xd7kjQXbvjjbcPgMg ब्राउज़र-साइड के लिए एक शुद्ध JS लिंक वर्गीकरण और क्लिक इंटरसेप्शन टूल; समान-डोमेन HTML लिंक को रूटिंग या PJAX द्वारा बिना-रिफ़्रेश संभाला जाता है, बाहरी लिंक स्वतः नई विंडो में खोले जाते हैं (केवल Web साइड के लिए)।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इंटरफ़ेस
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: समान-डोमेन HTML लिंक के डिफ़ॉल्ट जंप को रोकता है और `[url, same_doc, hash]` लौटाता है (बाहरी लिंक के लिए स्वतः `target="_blank"` और `rel="noopener noreferrer"` जोड़े जाते हैं तथा `null` लौटाया जाता है)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: कंटेनर पर `click` इवेंट की प्रॉक्सी करता है, कॉलबैक सिग्नेचर `(url, same_doc, hash, link)` है, और अनइंस्टॉल फ़ंक्शन लौटाता है
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: डिफ़ॉल्ट रूप से छोड़े जाने वाले स्टैटिक रिसोर्स प्रीफ़िक्स की सूची (`/static/`, `/ls/`, `/font/` आदि)
+@README.md/hr/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Zaustavljanje osvežavanja unutar stranice i otvaranje vanjskih poveznica u novom prozoru
+HChG8xd7kjQXbvjjbcPgMg Alat za preglednike, napisan isključivo u JS-u, za kategorizaciju poveznica i zaustavljanje klikova. Poveznice unutar iste domene preuzima rutiranje ili PJAX radi navigacije bez osvežavanja, a vanjske poveznice automatski se otvaraju u novom prozoru (samo za web).
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozna sučelja
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Zaustavlja standardno preusmjeravanje poveznica unutar iste domene i vraća `[url, same_doc, hash]` (za vanjske poveznice automatski dodaje `target="_blank"` i `rel="noopener noreferrer"` te vraća `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proslijeđuje događaj `click` unutar zadanog kontejnera; potpis povratne funkcije je `(url, same_doc, hash, link)`, a vraća funkciju za odjavu
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Popis prefiksa statičkih resursa koji se prema zadanom preskaču (`/static/`, `/ls/`, `/font/` itd.)
+@README.md/hu/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Oldalon belüli frissítésmentes átirányítás és külső linkek új ablakban megnyitása
+HChG8xd7kjQXbvjjbcPgMg Böngészőoldali, tisztán JS-alapú linkosztályozó és kattintás-figyelő eszköz. Az azonos forrásból származó HTML-linkek kezelését a router vagy a PJAX veszi át frissítés nélkül, a külső linkeknél pedig automatikusan új ablakban történő megnyitás van beállítva (kizárólag webes környezetben alkalmazható).
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfészek
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: az azonos forrásból származó HTML-linkek esetén megakadályozza az alapértelmezett átirányítást, és `[url, same_doc, hash]` értéket ad vissza (a külső linkeknél automatikusan kiegészíti a `target="_blank"` és a `rel="noopener noreferrer"` attribútumokat, majd `null` értéket ad vissza).
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: a megadott tartályon átveszi a `click` eseményeket; a visszahívás szignatúrája `(url, same_doc, hash, link)`, egy eltávolító függvényt ad vissza.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: az alapértelmezés szerint átugrott statikus erőforrások elérésiútvonal-előtagjainak listája (`/static/`, `/ls/`, `/font/` stb.).
+@README.md/hy/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Միջ-կայքային առանց թարմացման արգելափակում և արտաքին հղումների նոր պատուհանում բացում
+HChG8xd7kjQXbvjjbcPgMg Բրաուզերային զուտ JS հղումների դասակարգման և սեղմումների արգելափակման գործիք․ նույն աղբյուրի HTML հղումները թողնվում են ռուտինգին կամ PJAX-ին՝ առանց թարմացման ընդունել, իսկ արտաքին հղումներն ինքնաբերաբար բացվում են նոր պատուհանում (միայն Web-ի համար)։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտածրման ինտերֆեյսներ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`․ նույն աղբյուրի HTML հղումների դեպքում կանխում է սովորական անցումը և վերադարձնում `[url, same_doc, hash]` (արտաքին հղումների համար ինքնաբերաբար ավելացնում է `target="_blank"` և `rel="noopener noreferrer"` ու վերադարձնում `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`․ կոնտեյներում պրոքսիավորում է `click` իրադարձությունը․ ռետակոչի ստորագրությունը `(url, same_doc, hash, link)` է, և վերադարձնում է ապատեղադրման ֆունկցիա
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`․ լռելյայն անտեսվող ստատիկ ռեսուրսների նախածանցների ցանկ (`/static/`, `/ls/`, `/font/` և այլն)
+@README.md/id/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Pemblokiran tanpa refresh internal dan pembukaan tautan eksternal di jendela baru
+HChG8xd7kjQXbvjjbcPgMg Alat klasifikasi tautan dan pemblokiran klik berbasis JS murni untuk sisi browser. Tautan HTML asal-sama ditangani oleh routing atau PJAX tanpa refresh, sedangkan tautan eksternal secara otomatis diatur dibuka di jendela baru (hanya berlaku untuk sisi Web).
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # API yang diekspor
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Tautan HTML asal-sama dicegah alur defaultnya dan mengembalikan `[url, same_doc, hash]` (tautan eksternal secara otomatis dilengkapi `target="_blank"` dan `rel="noopener noreferrer"` serta mengembalikan `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Mendelegasikan peristiwa `click` pada kontainer, tanda tangan callback-nya `(url, same_doc, hash, link)`, mengembalikan fungsi unmount
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Daftar awalan sumber daya statis yang secara default dilewati (`/static/`, `/ls/`, `/font/`, dll.)
+@README.md/is/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Stöðvun tengla án endurnýjunar á vefnum og opnun ytri tengla í nýjum glugga
+HChG8xd7kjQXbvjjbcPgMg Rennt JS-verkfæri fyrir vafrana til flokkunar tengla og stöðvunar smellita. HTML-tenglar á sömu uppruna eru yfirteknir án endurnýjunar með beinlínisvörpun eða PJAX, en ytri tenglar opnast sjálfkrafa í nýjum glugga (aðeins fyrir vef).
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Úttaksviðmót
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Hindrar sjálfgefna stökkun HTML-tengla á sömu uppruna og skilar `[url, same_doc, hash]` (ytri tenglar fá sjálfkrafa `target="_blank"` og `rel="noopener noreferrer"` og skila `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Umboðar `click`-atburð í rétthöfundi, form afturkalls er `(url, same_doc, hash, link)`, skilar fjarlægslufalli
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listi yfir fyrirfram viðmið fyrir kyrrstæðar auðlindir sem sleppt er yfir (eins og `/static/`, `/ls/`, `/font/` o.s.frv.)
+@README.md/it/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intercettazione senza ricaricamento in-app e apertura di link esterni in nuova finestra
+HChG8xd7kjQXbvjjbcPgMg Strumento puro in JS lato browser per la classificazione dei link e l'intercettazione dei clic. I link HTML dello stesso dominio vengono gestiti senza ricaricamento tramite routing o PJAX, mentre i link esterni vengono automaticamente impostati per l'apertura in nuova finestra (applicabile solo al Web).
+TavC9qa-0VxLnyqVAHBTug # Esempi di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfacce esportate
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: per i link HTML dello stesso dominio, impedisce il reindirizzamento predefinito e restituisce `[url, same_doc, hash]` (per i link esterni aggiunge automaticamente `target="_blank"` e `rel="noopener noreferrer"` e restituisce `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: delega l'evento `click` sul contenitore; la firma della callback è `(url, same_doc, hash, link)` e restituisce una funzione di disattivazione
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: elenco dei prefissi delle risorse statiche da ignorare per impostazione predefinita (`/static/`, `/ls/`, `/font/`, ecc.)
+@README.md/ja/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # サイト内リフレッシュなしのインターセプトと外部リンクの新ウィンドウ開き
+HChG8xd7kjQXbvjjbcPgMg ブラウザ向けの純粋 JS によるリンク分類・クリックインターセプトツール。同一オリジンの HTML リンクはルーティングまたは PJAX によるリフレッシュなしの遷移到番し、外部リンクは自動的に新ウィンドウで開くよう設定される（Web 端でのみ利用可能）。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポート API
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：同一オリジンの HTML リンクについてデフォルトの遷移を阻止し、`[url, same_doc, hash]` を返す（外部リンクの場合は自動的に `target="_blank"` と `rel="noopener noreferrer"` が補完され、`null` が返される）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：コンテナ上で `click` イベントをプロキシし、コールバックのシグネチャは `(url, same_doc, hash, link)`、アンインストール関数を返す
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：デフォルトでスキップする静的リソースのプレフィックスリスト（`/static/`、`/ls/`、`/font/` など）
+@README.md/ka/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # საიტის შიდა გვერდებზე რეფრეშის გარეშე დაბლოკვა და გარე ბმულების ახალ ფანჯარაში გახსნა
+HChG8xd7kjQXbvjjbcPgMg ბრაუზერის მხრივ სუფთა JS ინსტრუმენტი ბმულების კლასიფიკაციისა და დაწკაპუნებების დასაბლოკად; ერთი და იმავე დომენის HTML ბმულებს როუტინგს ან PJAX-ს რეფრეშის გარეშე გადააბარებს, გარე ბმულებს კი ავტომატურად ახალ ფანჯარაში ხსნის (მხოლოდ ვებ-ვერსიისთვის).
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტის ინტერფეისები
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：ერთი და იმავე დომენის HTML ბმულებს აუქმებს დეფოლტურ გადასვლას და აბრუნებს `[url, same_doc, hash]` (გარე ბმულებზე ავტომატურად ამატებს `target="_blank"`-სა და `rel="noopener noreferrer"`-ს და აბრუნებს `null`-ს)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：კონტეინერზე აპროქსირებს `click` მოვლენას, კოლბექის სიგნატურაა `(url, same_doc, hash, link)`, და აბრუნებს დაუნიშნავ ფუნქციას
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：დეფოლტურად გამოსატოვებელი სტატიკური რესურსების პრეფიქსების სია (`/static/`, `/ls/`, `/font/` და სხვ.)
+@README.md/kk/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Сайт ішіндегі жаңартусыз бөгтеу және сыртқы сілтемелерді жаңа терезеде ашу
+HChG8xd7kjQXbvjjbcPgMg Браузер жағына арналған таза JS сілтемелерін жіктеу және басылуын бөгтеу құралы. Бір домендегі HTML сілтемелерін бағыттаушы немесе PJAX арқылы жаңартусыз басқаруға өткізеді, ал сыртқы сілтемелерді автоматты түрде жаңа терезеде ашуға бағыттайды (тек веб-нұсқаға арналған).
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортталған интерфейстер
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Бір домендегі HTML сілтемесінің стандартты ауысуын бөгтеп, `[url, same_doc, hash]` қайтарады (сыртқы сілтеме автоматты түрде `target="_blank"` және `rel="noopener noreferrer"` қосылып, `null` қайтарады)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Контейнерде `click` оқиғасын проксилейді, қайтарым функциясының қолтаңбасы `(url, same_doc, hash, link)`, босату функциясын қайтарады
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Автоматты түрде өткізіліп кететін статикалық ресурстар префикстерінің тізімі (`/static/`, `/ls/`, `/font/` және т.б.)
+@README.md/km/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ការរារាំងដោយមិនផ្ទុកទំព័រឡើងវិញក្នុងគេហទំព័រ និងការបើកតំណភ្ជាប់ខាងក្រៅក្នុងបង្អួចថ្មី
+HChG8xd7kjQXbvjjbcPgMg ឧបករណ៍ប្រើ JS សុទ្ធសម្រាប់ចែកប្រភេទតំណភ្ជាប់ និងរារាំងការចុច ផ្តាក់ឱ្យផ្នែកកម្មវិធីរុករក។ តំណភ្ជាប់ HTML ដែលមានប្រភពដើមដូចគ្នា ត្រូវបានផ្តគឱ្យរ៉ូតឬ PJAX គ្រប់គ្រងដោយមិនផ្ទុកទំព័រឡើងវិញ ខណៈតំណភ្ជាប់ខាងក្រៅនឹងត្រូវកំណត់ឱ្យបើកក្នុងបង្អួចថ្មីដោយស្វ័យប្រវត្តិ (សម្រាប់ផ្នែក Web ប៉ុណ្ណោះ)។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ការប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ចម្លើងដែលអាចនាំចេញ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`៖ តំណភ្ជាប់ HTML ដែលមានប្រភពដើមដូចគ្នា នឹងរារាំងការផ្លាស់ទីដោយស្តង់ដារ ហើយត្រឡប់ `[url, same_doc, hash]` (តំណភ្ជាប់ខាងក្រៅនឹងបំពេញ `target="_blank"` និង `rel="noopener noreferrer"` ដោយស្វ័យប្រវត្តិ ហើយត្រឡប់ `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`៖ ធ្វើជាតំណាងព្រឹត្តិការណ៍ `click` នៅលើផ្ទាំងកំណត់ រូបសញ្ញាអនុគមន៍ប្រតិកម្មជា `(url, same_doc, hash, link)` ត្រឡប់អនុគមន៍ដោះចេញ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`៖ បញ្ជីបុព្វបទធនធានស្តាទីកដែលត្រូវលុបចោលជាស្តង់ដារ (`/static/`、`/ls/`、`/font/` ជាដើម)
+@README.md/kn/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ಸೈಟ್‌ನೊಳಗಿನ ರಿಫ್ರೆಶ್‌ರಹಿತ ಇಂಟರ್‌ಸೆಪ್ಷನ್ ಮತ್ತು ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳನ್ನು ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯುವಿಕೆ
+HChG8xd7kjQXbvjjbcPgMg ಬ್ರೌಸರ್-ಸೈಡ್‌ಗಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಿದ ಶುದ್ಧ JS ಲಿಂಕ್ ವರ್ಗೀಕರಣ ಮತ್ತು ಕ್ಲಿಕ್ ಇಂಟರ್‌ಸೆಪ್ಷನ್ ಸಾಧನ. ಒಂದೇ ಮೂಲದ HTML ಲಿಂಕ್‌ಗಳನ್ನು ರೂಟಿಂಗ್ ಅಥವಾ PJAX ಮೂಲಕ ರಿಫ್ರೆಶ್‌ರಹಿತವಾಗಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ; ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯಲ್ಪಡುತ್ತವೆ (ವೆಬ್‌ಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ).
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`ಃ ಒಂದೇ ಮೂಲದ HTML ಲಿಂಕ್‌ಗಳ ಡೀಫಾಲ್ಟ್ ಜಂಪ್ ಅನ್ನು ತಡೆದು `[url, same_doc, hash]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ (ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ `target="_blank"` ಮತ್ತು `rel="noopener noreferrer"` ಸೇರಿಸಿ `null` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`ಃ ಕಂಟೇನರ್‌ನಲ್ಲಿ `click` ಇವೆಂಟ್ ಅನ್ನು ಪ್ರಾಕ್ಸಿ ಮಾಡುತ್ತದೆ; ಕಾಲ್‌ಬ್ಯಾಕ್ ಸಹಿ `(url, same_doc, hash, link)` ಆಗಿದ್ದು, ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`ಃ ಡೀಫಾಲ್ಟ್‌ವಾಗಿ ಸ್ಕಿಪ್ ಮಾಡಲಾಗುವ ಸ್ಥಿರ ಸಂಪನ್ಮೂಲಗಳ ಪ್ರೀಫಿಕ್ಸ್ ಪಟ್ಟಿ (`/static/`, `/ls/`, `/font/` ಇತ್ಯಾದಿ)
+@README.md/ko/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # 사이트 내 새로고침 없는 인터셉트 및 외부 링크 새 탭 열기
+HChG8xd7kjQXbvjjbcPgMg 브라우저 기반의 순수 JS 링크 분류 및 클릭 인터셉트 도구로, 동일 도메인 HTML 링크는 라우팅 또는 PJAX를 통해 새로고침 없이 처리하고, 외부 링크는 자동으로 새 탭에서 열리도록 설정합니다（웹 환경에서만 적용 가능）.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내기 인터페이스
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：동일 도메인 HTML 링크의 기본 이동을 차단하고 `[url, same_doc, hash]`를 반환（외부 링크는 자동으로 `target="_blank"` 및 `rel="noopener noreferrer"`가 추가되며 `null`을 반환）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：컨테이너에서 `click` 이벤트를 프록시하며, 콜백 시그니처는 `(url, same_doc, hash, link)`이고 언마운트 함수를 반환
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：기본적으로 건너뛰는 정적 리소스 접두사 목록（`/static/`、`/ls/`、`/font/` 등）
+@README.md/ku/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Astengkirina bê nûvekirinê ya nav-malperê û vekirina girêdanên derveyî di pencereyeke nû de
+HChG8xd7kjQXbvjjbcPgMg Amûrekî tenê bi JS e ji bo kategorîzekirina girêdanan û astengkirina klîkan li aliyê gerokê; girêdanên HTML ên heman malperê bê nûvekirin ji hêla router an PJAX ve tên girtin, girêdanên derveyî jî bixweber bi hedefa pencereyeke nû tên veqetandin (tenê ji bo aliyê Webê guncaw e).
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Navgînên derxistinê
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Girêdanên HTML ên heman malperê rê li ber derbasbûna standard digire û `[url, same_doc, hash]` vedigerîne (ji bo girêdanên derveyî bixweber `target="_blank"` û `rel="noopener noreferrer"` lê zêde dike û `null` vedigerîne)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Di nav konê de bûyera `click` temsîl dike; îmzeya callbackê `(url, same_doc, hash, link)` e û fonksiyona betalkirinê vedigerîne
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lîsteya pêşgiravên çavkaniyên statîk ên ku bi awayê standard tên derbaskirin (`/static/`, `/ls/`, `/font/` û hwd.)
+@README.md/ky/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Сайт ичинде жаңыланбай турган тосуу жана сырткы шилтемелерди жаңы терезеде ачуу
+HChG8xd7kjQXbvjjbcPgMg Браузер тарабына арналган таза JS шилтемелерин классификациялоо жана басууну тосуу куралы. Бир домендеги HTML шилтемелери маршрутизация же PJAX аркылуу жаңыланбай турган режимде башкарылат, сырткы шилтемелер автоматтык түрдө жаңы терезеде ачылат（тек Web тарабы үчүн）.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттоо интерфейстери
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Бир домендеги HTML шилтемелери үчүн кадимки өтүүнү токтоп, `[url, same_doc, hash]` кайтарат（сырткы шилтемелерге автоматтык түрдө `target="_blank"` жана `rel="noopener noreferrer"` кошулуп, `null` кайтарылат）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Контейнерге `click` окуясын прокси кылат, callback сүнөттөлүшү `(url, same_doc, hash, link)`, ажыратуу функциясын кайтарат
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Демейки түрдө өткөрүлүп кетүүчү статикалык ресурстардын префикстеринин тизмеси（`/static/`、`/ls/`、`/font/` ж.б.）
+@README.md/lo/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ຂັດຈັງຫວະການໂຫຼດໜ້າເວັບໃໝ່ພາຍໃນເວັບໄຊ ແລະ ເປີດລິ້ງພາຍນອກໃນແຖວໜ້າໃໝ່
+HChG8xd7kjQXbvjjbcPgMg ເຄື່ອງມືຈັດປະເພດລິ້ງ ແລະ ຂັດຈັງຫວະການຄລິກດ້ວຍ JS ລ້ວນໆ ສຳລັບໂບຣເຊີ, ລິ້ງ HTML ທີ່ຢູ່ໃນເວັບດຽວກັນຈະຖືກຈັດການໂດຍ router ຫຼື PJAX ໂດຍບໍ່ຕ້ອງໂຫຼດໜ້າເວັບໃໝ່, ສ່ວນລິ້ງພາຍນອກຈະຖືກກຳນົດໃຫ້ເປີດໃນແຖວໜ້າໃໝ່ໂດຍອັດຕະໂນມັດ（ໃຊ້ໄດ້ສຳລັບ Web ເທົ່ານັ້ນ）.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ອິນເຕີເຟສ໌ທີ່ສົ່ງອອກ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：ຂັດຈັງຫວະການໄປຫາໜ້າເດີມສຳລັບລິ້ງ HTML ທີ່ຢູ່ໃນເວັບດຽວກັນ ແລະ ສົ່ງຄືນຄ່າ `[url, same_doc, hash]`（ລິ້ງພາຍນອກຈະຖືກເພີ່ມ `target="_blank"` ແລະ `rel="noopener noreferrer"` ໂດຍອັດຕະໂນມັດ ແລະ ສົ່ງຄືນຄ່າ `null`）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：ຕິດຕັ້ງຕົວແທນເຫດການ `click` ເທິງຄອນເທນເນີ, ແບບຟັງຊັນກັບແມ່ນ `(url, same_doc, hash, link)`, ສົ່ງຄືນຟັງຊັນຍົກເລີກ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ລາຍການຄ່າເລີ່ມຕົ້ນຂອງບູລະພະທີ່ຈະຂ້າມຊັບພະຍາກອນສະຖິດ（`/static/`, `/ls/`, `/font/` ແລະ ອື່ນໆ）
+@README.md/lt/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Vidinės svetainės nuorodų perėmimas be atnaujinimo ir išorinių nuorodų atidarymas naujame lange
+HChG8xd7kjQXbvjjbcPgMg Naršyklės pusėje veikiankis grynojo JS įrankis nuorodų skirstymui ir paspaudimų perėmimui: tų pačių kilmės HTML nuorodas be atnaujinimo perima maršrutizatorius arba PJAX, o išorines nuorodas automatiškai nustato atidarymui naujame lange (skirta tik Web aplinkai).
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojami metodai
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: tų pačių kilmės HTML nuorodom stabdo numatytąjį nukreipimą ir grąžina `[url, same_doc, hash]` (išorinėms nuorodoms automatiškai pridedami `target="_blank"` ir `rel="noopener noreferrer"`, grąžinama `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: konteineryje perima `click` įvykį, atšakos parašas – `(url, same_doc, hash, link)`, grąžinama atjungimo funkcija
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: numatytasis sąrašas statinių išteklių priešdėlių, kuriuos praleidžiama (`/static/`, `/ls/`, `/font/` ir kt.)
+@README.md/lv/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Iekšvietnes pārtveršana bez pārlādēšanas un ārējo saišu atvēršana jaunā logā
+HChG8xd7kjQXbvjjbcPgMg Tīri JS rīks pārlūka pusē saišu klasifikācijai un klikšķu pārtveršanai. Vienās domēna HTML saites nodod maršrutētājam vai PJAX, lai tās apstrādātu bez pārlādēšanas, savukārt ārējām saitēm automātiski iestatīts atvēršana jaunā logā (der tikai tīmekļa platformā).
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemēri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportējamie saskarnes elementi
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)` — bloķē vienās domēna HTML saišu noklusējuma pāreju un atgriež `[url, same_doc, hash]` (ārējām saitēm automātiski pievieno `target="_blank"` un `rel="noopener noreferrer"` un atgriež `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)` — pārstāv `click` notikumu konteinerī; atkllides funkcijas paraksts ir `(url, same_doc, hash, link)`, un tā atgriež atinstalēšanas funkciju
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI` — noklusējuma saraksts ar statisko resursu prefiksiem, kurus izlaiž (piemēram, `/static/`, `/ls/`, `/font/`)
+@README.md/mk/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Внатрешно пресретнување без освежување и отворање надворешни врски во нов прозорец
+HChG8xd7kjQXbvjjbcPgMg Алатка за чист JS насочена кон прелистувачот за категоризација на врски и пресретнување на кликања. Врските кон HTML-страници од ист домени ги преземаат рутирањето или PJAX без освежување, а надворешните врски автоматски се отвораат во нов прозорец (важи само за веб-крајот).
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфејси за извоз
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Ги спречува стандардните пренасочувања кај HTML-врските од ист домени и враќа `[url, same_doc, hash]` (надворешните врски автоматски се дозбират со `target="_blank"` и `rel="noopener noreferrer"` и се враќа `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Проксира настанот `click` на контејнерот, потписот на повратниот повик е `(url, same_doc, hash, link)`, враќа функција за отпремување
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Стандардна листа на префикси на статички ресурси што се прескокнуваат (`/static/`, `/ls/`, `/font/` итн.)
+@README.md/ml/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # സൈറ്റിനുള്ളിൽ റിഫ്രഷ് ഇല്ലാത്ത ഇന്റർസെപ്ഷനും ബാഹ്യ ലിങ്കുകൾ പുതിയ വിൻഡോയിൽ തുറക്കലും
+HChG8xd7kjQXbvjjbcPgMg ബ്രൗസർ-സൈഡിലെ ശുദ്ധമായ JS ലിങ്ക് വർഗീകരണ-ക്ലിക്ക് ഇന്റർസെപ്ഷൻ ടൂളാണിത്; ഒരേ ഡൊമെയ്നിലെ HTML ലിങ്കുകൾ റൂട്ടിങ് അല്ലെങ്കിൽ PJAX ഉപയോഗിച്ച് റിഫ്രഷ് ഇല്ലാതെ കൈകാര്യം ചെയ്യും; ബാഹ്യ ലിങ്കുകൾ സ്വയമേവ പുതിയ വിൻഡോയിൽ തുറക്കും (Web സൈറ്റുകൾക്ക് മാത്രം).
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # എക്സ്പോർട്ട് ഇന്റർഫേസുകൾ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: ഒരേ ഡൊമെയ്നിലെ HTML ലിങ്കുകളുടെ ഡിഫോൾട്ട് ജംപ് തടഞ്ഞ് `[url, same_doc, hash]` തിരികെ നൽകും (ബാഹ്യ ലിങ്കുകൾക്ക് `target="_blank"`-ഉം `rel="noopener noreferrer"`-ഉം സ്വയമേവ ചേർത്ത് `null` തിരികെ നൽകും)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: കണ്ടെയ്നറിൽ `click` ഇവന്റ് പ്രോക്സി ചെയ്യും; കോൾബാക്ക് സിഗ്നേച്ചർ `(url, same_doc, hash, link)`; അൺമൗണ്ട് ഫങ്ഷൻ തിരികെ നൽകും
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: ഡിഫോൾട്ടായി ഒഴിവാക്കുന്ന സ്റ്റാറ്റിക് റിസോഴ്‌സ് പ്രീഫിക്സുകളുടെ പട്ടിക (`/static/`, `/ls/`, `/font/` തുടങ്ങിയവ)
+@README.md/mn/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Талбай дотор шинэчлэлгүй хаалт болон гадаад холбоосоо шинэ цонхонд нээх
+HChG8xd7kjQXbvjjbcPgMg Хөтөч талын цэвэр JS холбоосын ангилал болон товшилтын хаалтын хэрэгсэл. Нэг эхтэй HTML холбоосуудыг маршрутизаци эсвэл PJAX-аар шинэчлэлгүй удирддаг бол гадаад холбоосуудыг автоматаар шинэ цонхонд нээхээр тохируулна (зөвхөн Web талд хамаарна).
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортлогдох интерфейсүүд
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Нэг эхтэй HTML холбоосын анхдагч шилжилтийг хааж, `[url, same_doc, hash]` буцаана (гадаад холбоосын хувьд `target="_blank"` болон `rel="noopener noreferrer"`-ыг автоматаар нөхөж, `null` буцаана)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Контейнер дээр `click` үйлдлийг төлөөлүүлж, буцаан холбох функцийн гарын үсэг нь `(url, same_doc, hash, link)` байна, унтраах функц буцаана
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Анхнаас нь алгасах статик нөөцийн урд нэрсийн жагсаалт (`/static/`, `/ls/`, `/font/` гэх мэт)
+@README.md/mr/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # साइटमधील रिफ्रेश-मुक्त इंटरसेप्शन आणि बाह्य लिंक नवीन विंडोमध्ये उघडणे
+HChG8xd7kjQXbvjjbcPgMg ब्राउझर-साइडसाठीचे शुद्ध JS लिंक वर्गीकरण व क्लिक इंटरसेप्शन साधन; समान-मूळाच्या HTML लिंक्स राऊटिंग किंवा PJAX द्वारे रिफ्रेश-मुक्तपणे हस्तांतरित केल्या जातात, बाह्य लिंक्स स्वयंचलितपणे नवीन विंडोमध्ये उघडतात (फक्त वेब एंडसाठी).
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इंटरफेस
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：समान-मूळाच्या HTML लिंक्सच्या डिफॉल्ट जंप रोखून `[url, same_doc, hash]` परत करते (बाह्य लिंक्ससाठी स्वयंचलितपणे `target="_blank"` आणि `rel="noopener noreferrer"` जोडून `null` परत करते)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：कंटेनरवर `click` इव्हेंटचे प्रॉक्सीकरण करते, कॉलबॅक सिग्नेचर `(url, same_doc, hash, link)` असून अनमॅट फंक्शन परत करते
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：डिफॉल्टने वगळल्या जाणाऱ्या स्थिर संसाधनांच्या प्रीफिक्स यादी (`/static/`, `/ls/`, `/font/` इ.)
+@README.md/ms/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Sekatan Tanpa Segar Semula dalam Tapak dan Pautan Luar dalam Tetingkap Baharu
+HChG8xd7kjQXbvjjbcPgMg Alat JS tulen untuk pelayar bagi mengelaskan pautan dan menyekat klik, pautan HTML sama sumber diserahkan kepada penghalaan atau PJAX untuk pengendalian tanpa segar semula, manakala pautan luar secara automatik ditetapkan untuk dibuka dalam tetingkap baharu (hanya terpakai untuk Web).
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antara Muka Eksport
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Menyekat laluan lalai bagi pautan HTML sama sumber dan mengembalikan `[url, same_doc, hash]` (pautan luar secara automatik ditambah `target="_blank"` dan `rel="noopener noreferrer"` serta mengembalikan `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Mewakili peristiwa `click` pada bekas, dengan tandatangan fungsi balik `(url, same_doc, hash, link)`, dan mengembalikan fungsi nyahpasang
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Senarai awalan sumber statik yang dilangkau secara lalai (`/static/`, `/ls/`, `/font/`, dsb.)
+@README.md/my/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # စာမျက်နှာအတွင်း ရီဖရက်ရှင်းမရှိဘဲ ချိတ်ဆက်မှု ဟန့်တားခြင်းနှင့် အပြင်ချိတ်ဆက်မှုများကို ဝင်းဒိုးအသစ်တွင် ဖွင့်ခြင်း
+HChG8xd7kjQXbvjjbcPgMg ဘရောက်ဇာဘက်အတွက် JS သက်သက်ဖြင့် ချိတ်ဆက်မှုများကို အမျိုးအစားခွဲခြားပြီး နှိပ်ဆက်မှုများကို ဟန့်တားပေးသော ကိရိယာဖြစ်သည်။ တစ်ပင်လက်မှ HTML ချိတ်ဆက်မှုများကို လမ်းကြောင်းစနစ် သို့မဟုတ် PJAX ဖြင့် ရီဖရက်ရှင်းမရှိဘဲ စီမံပေးပြီး အပြင်ချိတ်ဆက်မှုများကို ဝင်းဒိုးအသစ်တွင် အလိုအလျောက် ဖွင့်ပေးသည် (Web ဘက်တွင်သာ အသုံးပြုနိုင်သည်)။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ပြင်ပထုတ်ပေးသည့် အင်တာဖေ့စ်များ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：တစ်ပင်လက်မှ HTML ချိတ်ဆက်မှုများ၏ သဘာဝဝင်ရောက်မှုကို တားဆီးပြီး `[url, same_doc, hash]` ကို ပြန်ပေးသည် (အပြင်ချိတ်ဆက်မှုများအတွက် `target="_blank"` နှင့် `rel="noopener noreferrer"` တို့ကို အလိုအလျောက် ထည့်သွင်းပြီး `null` ကို ပြန်ပေးသည်)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：ကွန်တိန်နာတွင် `click` အီဝင့်ကို ကိုယ်စားပြုပြီး ကြားခံပေးသည်။ ကြားဝင်ခေါ်ဆိုမှု၏ အမှတ်အသားမှာ `(url, same_doc, hash, link)` ဖြစ်ပြီး ဖြုတ်ချရန် ဖန်ရှင်တစ်ခုကို ပြန်ပေးသည်
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：သဘာဝအလျောက် လျစ်လျူရှုမည့် စတေ့တစ်အရင်းအမြစ်များ၏ အရင်းအနှီးစာရင်း (`/static/`၊ `/ls/`၊ `/font/` စသည်)
+@README.md/ne/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # साइटभित्र रिफ्रेसबिनाको लिंक इन्टरसेप्ट र बाहिरी लिंक नयाँ विन्डोमा खुल्ने
+HChG8xd7kjQXbvjjbcPgMg ब्राउजर-पक्षका लागि शुद्ध JS लिंक वर्गीकरण र क्लिक इन्टरसेप्ट टुल; समान-मूल HTML लिंकहरूलाई राउटिङ वा PJAX द्वारा रिफ्रेसबिना सम्हालिन्छ, बाहिरी लिंकहरू स्वतः नयाँ विन्डोमा खुल्छन् (केवल वेब पक्षमा लागू)।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इन्टरफेस
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：समान-मूल HTML लिंकको डिफल्ट नेभिगेसन रोकेर `[url, same_doc, hash]` फर्काउँछ (बाहिरी लिंकमा स्वतः `target="_blank"` र `rel="noopener noreferrer"` थपिन्छ र `null` फर्काइन्छ)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：कन्टेनरमा `click` इभेन्ट प्रोक्सी गर्छ, कलब्याकको सिग्नेचर `(url, same_doc, hash, link)` हुन्छ र अनबाइन्ड फलन फर्काउँछ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：डिफल्ट रूपमा छोडिने स्थिर स्रोत प्रिफिक्स सूची (`/static/`、`/ls/`、`/font/` आदि)
+@README.md/nl/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interceptie zonder verversing op de site en externe links in een nieuw venster
+HChG8xd7kjQXbvjjbcPgMg Een puur JS-gereedschap voor de browser dat links classificeert en klikken onderschept. HTML-links op hetzelfde domein worden zonder verversing afgehandeld door de router of PJAX, terwijl externe links automatisch in een nieuw venster worden geopend (alleen voor webgebruik).
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporteerbare interfaces
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: voorkomt de standaarddoorverwijzing voor HTML-links op hetzelfde domein en geeft `[url, same_doc, hash]` terug (voor externe links worden `target="_blank"` en `rel="noopener noreferrer"` automatisch toegevoegd en wordt `null` teruggegeven)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: onderschept `click`-events in een container. De callback heeft de signatuur `(url, same_doc, hash, link)` en geeft een de-installatiefunctie terug
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lijst met standaardvoorvoegsels voor statische bestanden die worden overgeslagen (`/static/`, `/ls/`, `/font/`, etc.)
+@README.md/nn/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Blokkering utan sideoppdatering for interne lenkjer og opning av eksterne lenkjer i nytt vindauge
+HChG8xd7kjQXbvjjbcPgMg Eit rein JS-verktøy for nettlesarsida som klassifiserer lenkjer og blokkerer klikk. HTML-lenkjer til same domene blir overlate til ruting eller PJAX utan sideoppdatering, medan eksterne lenkjer automatisk setjast opp til opning i nytt vindauge (berre for nettbruk).
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Blokkerer standard vidareføring for HTML-lenkjer til same domene og returnerer `[url, same_doc, hash]` (eksterne lenkjer får automatisk `target="_blank"` og `rel="noopener noreferrer"` og returnerer `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proxyar `click`-hendingar i ein behaldar. Tilbakekallet har signatur `(url, same_doc, hash, link)` og returnerer ein avregistreringsfunksjon
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Standardliste over prefiks for statiske ressursar som hoppast over (`/static/`, `/ls/`, `/font/` m.fl.)
+@README.md/no/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intersepsjon uten sideoppdatering på nettstedet og åpning av eksterne lenker i nytt vindu
+HChG8xd7kjQXbvjjbcPgMg Et ren JS-verktøy for nettleseren for klassifisering av lenker og intersepsjon av klikk. HTML-lenker med samme opphav overtas uten sideoppdatering av routing eller PJAX, mens eksterne lenker automatisk åpnes i et nytt vindu (gjelder bare for nett).
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporteringsgrensesnitt
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Hindrer standardoverslag for HTML-lenker med samme opphav og returnerer `[url, same_doc, hash]` (eksterne lenker får automatisk `target="_blank"` og `rel="noopener noreferrer"` og returnerer `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proxyer `click`-hendelser i en beholder. Callback-signaturen er `(url, same_doc, hash, link)`, og returnerer en avinstallasjonsfunksjon
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste over prefikser for statiske ressurser som standard utelates (`/static/`, `/ls/`, `/font/` osv.)
+@README.md/or/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ସାଇଟ୍ ଭିତରେ ରିଫ୍ରେଶ୍ ବିନା ଅଟକାଇବା ଏବଂ ବାହ୍ୟ ଲିଙ୍କ୍‌କୁ ନୂଆ ୱିଣ୍ଡୋରେ ଖୋଲିବା
+HChG8xd7kjQXbvjjbcPgMg ବ୍ରାଉଜର୍-ସାଇଡ୍ ପାଇଁ ଶୁଦ୍ଧ JS ଲିଙ୍କ୍ ଶ୍ରେଣୀକରଣ ଓ କ୍ଲିକ୍ ଅଟକାଇବା ଉପକରଣ; ସମାନ ଡୋମେନ୍‌ର HTML ଲିଙ୍କ୍‌କୁ ରାଉଟିଂ କିମ୍ବା PJAX ମାଧ୍ୟମରେ ରିଫ୍ରେଶ୍ ବିନା ସମ୍ଭାଳାଯାଏ, ଆଉ ବାହ୍ୟ ଲିଙ୍କ୍‌ଗୁଡ଼ିକୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ନୂଆ ୱିଣ୍ଡୋରେ ଖୋଲିବା ପାଇଁ ସେଟ୍ କରାଯାଏ (କେବଳ Web ସାଇଡ୍ ପାଇଁ ପ୍ରଯୁଜ୍ୟ)।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ଏକ୍ସପୋର୍ଟ ଇଣ୍ଟରଫେସ୍
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：ସମାନ ଡୋମେନ୍‌ର HTML ଲିଙ୍କ୍‌ର ଡିଫଲ୍ଟ ଜମ୍ପ୍‌କୁ ଅଟକାଇ `[url, same_doc, hash]` ଫେରାଏ (ବାହ୍ୟ ଲିଙ୍କ୍‌ରେ ସ୍ୱୟଂଚାଳିତ ଭାବେ `target="_blank"` ଏବଂ `rel="noopener noreferrer"` ଯୋଡ଼ାଯାଇ `null` ଫେରାଏ)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：କଣ୍ଟେନର୍‌ରେ `click` ଇଭେଣ୍ଟକୁ ପ୍ରକ୍ସି କରେ; କଲବ୍ୟାକ୍ ସିଗ୍ନେଚର୍ ହେଉଛି `(url, same_doc, hash, link)` ଏବଂ ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଏ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ଡିଫଲ୍ଟରେ ଛାଡ଼ିଦିଆଯାଉଥିବା ଷ୍ଟାଟିକ୍ ରିସୋର୍ସ ପ୍ରିଫିକ୍ସ ତାଲିକା (`/static/`, `/ls/`, `/font/` ଇତ୍ୟାଦି)
+@README.md/pa/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # ਸਾਈਟ-ਅੰਦਰ ਬਿਨਾਂ ਰਿਫ੍ਰੈਸ਼ ਰੁਕਾਵਟ ਅਤੇ ਬਾਹਰੀ ਲਿੰਕ ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹਣਾ
+HChG8xd7kjQXbvjjbcPgMg ਬ੍ਰਾਊਜ਼ਰ ਸਾਈਡ ਲਈ ਪਿਊਰ JS ਲਿੰਕ ਵੰਡ-ਸ਼੍ਰੇਣੀ ਅਤੇ ਕਲਿੱਕ ਰੁਕਾਵਟ ਟੂਲ, ਹਮ-ਸੋਤ HTML ਲਿੰਕ ਰਾਊਟ ਜਾਂ PJAX ਰਾਹੀਂ ਬਿਨਾਂ ਰਿਫ੍ਰੈਸ਼ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ, ਬਾਹਰੀ ਲਿੰਕ ਸਵੈ-ਚਾਲਕ ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੁੱਲ੍ਹਦੇ ਹਨ (ਕੇਵਲ ਵੈੱਬ ਟਰਮੀਨਲ ਲਈ)।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਬਾਹਰ ਕੱਢੇ ਗਏ ਇੰਟਰਫੇਸ
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：ਹਮ-ਸੋਤ HTML ਲਿੰਕ ਡਿਫਾਲਟ ਜੰਪ ਰੋਕ ਕੇ `[url, same_doc, hash]` ਵਾਪਸ ਕਰਦੇ ਹਨ (ਬਾਹਰੀ ਲਿੰਕ ਲਈ ਆਪ-ਚਾਲਕ `target="_blank"` ਅਤੇ `rel="noopener noreferrer"` ਪੂਰੇ ਕਰ ਕੇ `null` ਵਾਪਸ ਕਰਦੇ ਹਨ)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：ਕੰਟੇਨਰ ਉੱਤੇ `click` ਈਵੈਂਟ ਪ੍ਰਾਕਸੀ ਕਰਦਾ ਹੈ, ਕਾਲਬੈਕ ਸਾਇਨੇਚਰ `(url, same_doc, hash, link)` ਹੈ, ਅਨਇੰਸਟਾਲ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ਡਿਫਾਲਟ ਸਕਿਪ ਸਟੈਟਿਕ ਰਿਸੋਰਸ ਪ੍ਰੀਫਿਕਸ ਸੂਚੀ (`/static/`、`/ls/`、`/font/` ਆਦਿ)
+@README.md/pl/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Blokowanie przeładowania strony w serwisie i otwieranie linków zewnętrznych w nowym oknie
+HChG8xd7kjQXbvjjbcPgMg Narzędzie w czystym JS, działające po stronie przeglądarki, do klasyfikacji linków i blokowania kliknięć. Linki HTML z tego samego domeny są bezprzeładowaniowo obsłużane przez routing lub PJAX, a linki zewnętrzne automatycznie otwierane w nowym oknie (dotyczy tylko strony Web).
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: dla linków HTML z tego samego domeny blokuje domyślne przekierowanie i zwraca `[url, same_doc, hash]` (dla linków zewnętrznych automatycznie dodaje `target="_blank"` oraz `rel="noopener noreferrer"` i zwraca `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: przekazuje zdarzenia `click` w kontenerze; sygnatura funkcji zwrotnej to `(url, same_doc, hash, link)`, zwraca funkcję odinstalowującą
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: domyślna lista prefiksów statycznych zasobów, które są pomijane (`/static/`, `/ls/`, `/font/` itp.)
+@README.md/pt/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interceptação sem recarregar na página e abertura de links externos em nova aba
+HChG8xd7kjQXbvjjbcPgMg Ferramenta em JS puro para o navegador que classifica e intercepta cliques em links: links HTML do mesmo domínio são tratados sem recarregar via roteamento ou PJAX, e links externos são abertos automaticamente em nova aba (somente para a web).
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: impede a navegação padrão de links HTML do mesmo domínio e retorna `[url, same_doc, hash]` (para links externos, adiciona automaticamente `target="_blank"` e `rel="noopener noreferrer"` e retorna `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: faz o proxy do evento `click` em um contêiner; a assinatura do callback é `(url, same_doc, hash, link)` e retorna uma função de desmontagem
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lista de prefixos de recursos estáticos ignorados por padrão (`/static/`, `/ls/`, `/font/` etc.)
+@README.md/ro/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Intercepție fără reîncărcare pentru linkurile interne și deschidere în fereastră nouă pentru linkurile externe
+HChG8xd7kjQXbvjjbcPgMg Instrument pur JS pentru clasificarea linkurilor și interceptarea clicurilor, destinat browserului. Linkurile HTML de pe același domeniu sunt preluate fără reîncărcare de către rutare sau PJAX, iar linkurile externe sunt deschise automat într-o fereastră nouă (disponibil doar pentru Web).
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfețe de export
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Blochează redirecționarea implicită pentru linkurile HTML de pe același domeniu și returnează `[url, same_doc, hash]` (pentru linkurile externe, completează automat `target="_blank"` și `rel="noopener noreferrer"` și returnează `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Intercepțează evenimentul `click` în container; semnătura callback-ului este `(url, same_doc, hash, link)`, returnează funcția de dezinstalare
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listă implicită de prefixe pentru resurse statice care sunt omise (`/static/`, `/ls/`, `/font/` etc.)
+@README.md/ru/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Перехват ссылок без перезагрузки и открытие внешних ссылок в новом окне
+HChG8xd7kjQXbvjjbcPgMg Инструмент на чистом JS для классификации ссылок и перехвата кликов на стороне браузера. Ссылки на HTML того же домена передаются маршрутизатору или PJAX для обработки без перезагрузки, а внешние ссылки автоматически открываются в новом окне (только для Web).
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемые функции
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: для HTML-ссылок того же домена предотвращает стандартное перенаправление и возвращает `[url, same_doc, hash]` (для внешних ссылок автоматически добавляет `target="_blank"` и `rel="noopener noreferrer"` и возвращает `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: делегирует событие `click` в контейнере; сигнатура обратного вызова — `(url, same_doc, hash, link)`, возвращает функцию отписки
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: список префиксов статических ресурсов, которые по умолчанию пропускаются (`/static/`, `/ls/`, `/font/` и т. д.)
+@README.md/si/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # අභ්‍යන්තර සබැඳි අවිරික්තව අත්හරින බව සහ බාහිර සබැඳි නව කවුළුවකින් විවෘත කරන බව
+HChG8xd7kjQXbvjjbcPgMg බ්‍රවුසර පැත්ත සඳහා වූ, සුද්ද JS මඟින් සබැඳි වර්ගීකරණය කර ක්ලික් අත්හරින මෙවලමකි. එකම මූලාශ්‍රයට අයත් HTML සබැඳි මාර්ගගත කිරීම හෝ PJAX මඟින් අවිරික්තව කළමනාකරණය කරන අතර, බාහිර සබැඳි ස්වයංක්‍රීයව නව කවුළුවකින් විවෘත වන පරිදි සකසයි (වෙබ් පැත්තට පමණක් අදාළ වේ).
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අපනයන අතුරුමුහුණත්
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：එකම මූලාශ්‍රයට අයත් HTML සබැඳියක ස්වාභාවික පැනීම වළක්වා `[url, same_doc, hash]` ආපසු ලබා දෙයි (බාහිර සබැඳි සඳහා `target="_blank"` සහ `rel="noopener noreferrer"` ස්වයංක්‍රීයව එක් කර `null` ආපසු ලබා දෙයි)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：කොන්ටේනරයක `click` සිදුවීම ප්‍රොක්සි කරයි; කැල්බැක් අතුරුමුහුණත `(url, same_doc, hash, link)` වන අතර, විනිවිද යාමේ ශ්‍රිතයක් ආපසු ලබා දෙයි
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ස්වාභාවිකව නොසලකා හරින ස්ථිතික සම්පත් පෙරපෙළ ලැයිස්තුවකි (`/static/`、`/ls/`、`/font/` ආදිය)
+@README.md/sk/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Zachytávanie prechádzania bez obnovenia stránky v rámci lokality a otváranie externých odkazov v novom okne
+HChG8xd7kjQXbvjjbcPgMg Čisto JS nástroj pre prehliadače na klasifikáciu odkazov a zachytávanie kliknutí; HTML odkazy s rovnakým pôvodom preberá router alebo PJAX bez obnovenia stránky, externé odkazy sa automaticky nastavia na otvorenie v novom okne (platí len pre web).
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhrania
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: HTML odkaz s rovnakým pôvodom zablokuje predvolené presmerovanie a vráti `[url, same_doc, hash]` (pri externom odkaze sa automaticky doplní `target="_blank"` a `rel="noopener noreferrer"` a vráti sa `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Deleguje udalosť `click` na kontajneri, podpis spätného volania je `(url, same_doc, hash, link)`, vráti funkciu na odpojenie
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Predvolený zoznam prefixov statických zdrojov, ktoré sa preskakujú (`/static/`, `/ls/`, `/font/` atď.)
+@README.md/sl/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Brez osveževanja znotraj strani in odpiranje zunanjih povezav v novem oknu
+HChG8xd7kjQXbvjjbcPgMg Čisto orodje JS za razvrščanje povezav in zajemanje klikov na strani brskalnika. Povezave HTML z iste domene prevzamejo routing ali PJAX brez osveževanja, zunanje povezave pa se samodejno odprejo v novem oknu (velja samo za spletne strani).
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoženi vmesniki
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Prepreči privzeto preusmeritev povezav HTML z iste domene in vrne `[url, same_doc, hash]` (zunanje povezave se samodejno dopolnijo s `target="_blank"` in `rel="noopener noreferrer"` ter vrnejo `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Posreduje dogodek `click` v dani vsebnik; podpis povratne funkcije je `(url, same_doc, hash, link)`, vrne pa funkcijo za razvezavo
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Seznam predpon statičnih virov, ki se privzeto izpustijo (`/static/`, `/ls/`, `/font/` itd.)
+@README.md/sq/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interceptimi pa rifreskim i lidhjeve të brendshme dhe hapja e lidhjeve të jashtme në dritare të re
+HChG8xd7kjQXbvjjbcPgMg Mjet në JS të pastër për shfletues, për klasifikimin e lidhjeve dhe interceptimin e klikimeve. Lidhjet HTML me të njëjtën origjinë i dorëzohen ruterit ose PJAX-it për navigim pa rifreskim, ndërsa lidhjet e jashtme konfigurohen automatikisht të hapen në dritare të re (vetëm për web).
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ndërfaqe eksporti
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Për lidhjet HTML me të njëjtën origjinë, parandalon navigimin e parazgjedhur dhe kthen `[url, same_doc, hash]` (ndërsa për lidhjet e jashtme plotëson automatikisht `target="_blank"` dhe `rel="noopener noreferrer"` dhe kthen `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Delegon ngjarjen `click` në kontejner; firma e funksionit të rikthimit është `(url, same_doc, hash, link)` dhe kthen funksionin për heqjen e delegimit
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lista e parashtesave të burimeve statike që anashkalohen në mënyrë të parazgjedhur (`/static/`, `/ls/`, `/font/` etj.)
+@README.md/sr/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Интерцепција без освежавања на сајту и отварање спољних линкова у новом прозору
+HChG8xd7kjQXbvjjbcPgMg Алатка за класификацију линкова и интерцепцију кликова, израђена искључиво у JS-у за страну корисника. HTML линкови ка истом домену преузимају се рутером или PJAX-ом без освежавања, а спољни линкови се аутоматски отварају у новом прозору (важи само за веб-страну).
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфејси за извоз
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：спречава подразумевано преусмеравање за HTML линкове ка истом домену и враћа `[url, same_doc, hash]` (за спољне линкове аутоматски допуњава `target="_blank"` и `rel="noopener noreferrer"` и враћа `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：у контејнеру проксира догађај `click`, потпис повратног позива је `(url, same_doc, hash, link)`, враћа функцију за одјаву
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：листа префикса статичких ресурса који се подразумевано прескачу (`/static/`, `/ls/`, `/font/` и сл.)
+@README.md/sv/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Interceptering utan uppdatering för inra länkar och öppnande av externa länkar i nytt fönster
+HChG8xd7kjQXbvjjbcPgMg Ett renodlat JS-verktyg för webbläsaren som klassificerar länkar och blockerar klick. Länkar till HTML-sidor på samma domän hanteras utan uppdatering via routing eller PJAX, medan externa länkar automatiskt öppnas i ett nytt fönster (endast för webb).
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterade gränssnitt
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Förhindrar standardomdirigering för länkar till HTML-sidor på samma domän och returnerar `[url, same_doc, hash]` (för externa länkar läggs `target="_blank"` och `rel="noopener noreferrer"` automatiskt till och `null` returneras)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Proxyar `click`-händelser i en behållare. Återkallningens signature är `(url, same_doc, hash, link)` och returnerar en avregistreringsfunktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Standardlista över prefix för statiska resurser som hoppas över (t.ex. `/static/`, `/ls/`, `/font/` m.fl.)
+@README.md/sw/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Kuzuia kuruka bila kusasisha ndani ya tovuti na kufungua viungo vya nje kwenye dirisha jipya
+HChG8xd7kjQXbvjjbcPgMg Zana ya JS tupu ya upande wa kivinjari ya kukikoa viungo na kuzuia mibonyezo; viungo vya HTML vya chanzo kimoja hushughulikiwa na routing au PJAX bila kusasisha, huku viungo vya nje vikifunguliwa kiotomatiki kwenye dirisha jipya (inatumika tu upande wa Web).
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Kifungo cha kutoa nje
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Kwa viungo vya HTML vya chanzo kimoja, huzuia kuruka kwa msingi na hurudisha `[url, same_doc, hash]` (viungo vya nje huongezewa `target="_blank"` na `rel="noopener noreferrer"` kiotomatiki na hurudisha `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Huwakilisha tukio la `click` kwenye chombo, saini ya kazi ya kurudishia ni `(url, same_doc, hash, link)`, hurudisha kazi ya kuondoa
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Orodha ya awali ya viambishi vya rasilimali zisizobadilika zilizopuuzwa (`/static/`, `/ls/`, `/font/` na kadhalika)
+@README.md/ta/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # தளத்திற்குள் புதுப்பிப்பின்றி தடுப்பு மற்றும் வெளிப்புற இணைப்புகளைப் புதிய கண்ணாடியில் திறப்பு
+HChG8xd7kjQXbvjjbcPgMg உலாவி-பக்கத்தை நோக்கிய முழுமையான JS அடிப்படையிலான இணைப்பு வகைப்பாடு மற்றும் கிளிக் தடுப்புக் கருவி, ஒரே தள HTML இணைப்புகளை ரூட்டிங் அல்லது PJAX மூலம் புதுப்பிப்பின்றி கையாள அனுமதிக்கிறது, வெளிப்புற இணைப்புகள் தானாகவே புதிய கண்ணாடியில் திறக்க அமைக்கப்படும் (Web பக்கத்திற்கு மட்டுமே பொருந்தும்).
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ஏற்றுமதி இடைமுகங்கள்
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：ஒரே தள HTML இணைப்புகளின் இயல்புநிலைப் போக்கைத் தடுத்து `[url, same_doc, hash]`-ஐத் திருப்பித் தரும் (வெளிப்புற இணைப்புகளுக்கு `target="_blank"` மற்றும் `rel="noopener noreferrer"` தானாகச் சேர்க்கப்பட்டு `null` திருப்பித் தரப்படும்)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：கண்டெய்னரில் `click` நிகழ்வைப் பிராக்சி செய்து, `(url, same_doc, hash, link)` என்ற கால்பின் கைரேகையைக் கொண்டு அழைக்கும்; அப்லோட் செயலியைத் திருப்பித் தரும்
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：இயல்புநிலையில் புறக்கணிக்கப்படும் நிலையான வள முன்னொடிகளின் பட்டியல் (`/static/`, `/ls/`, `/font/` போன்றவை)
+@README.md/te/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # సైట్-ఇంటర్నల్ రిఫ్రెష్ లేకుండా ఇంటర్‌సెప్ట్‌షన్ మరియు బాహ్య లింక్‌లను కొత్త విండోలో తెరవడం
+HChG8xd7kjQXbvjjbcPgMg బ్రౌజర్-సైడ్ కోసం ప్యూర్ JS లింక్ వర్గీకరణ మరియు క్లిక్ ఇంటర్‌సెప్షన్ టూల్. సేమ్-ఓరిజిన్ HTML లింక్‌లను రౌటింగ్ లేదా PJAX ద్వారా రిఫ్రెష్ లేకుండా తీసుకుంటుంది; బాహ్య లింక్‌లు స్వయంచాలకంగా కొత్త విండోలో తెరుచుకుంటాయి (వెబ్ ఎండ్‌కు మాత్రమే వర్తిస్తుంది).
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఎగుమతి ఇంటర్‌ఫేస్‌లు
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: సేమ్-ఓరిజిన్ HTML లింక్‌కు డిఫాల్ట్ జంప్‌ను అడ్డుకుని `[url, same_doc, hash]`ను తిరిగి ఇస్తుంది (బాహ్య లింక్‌లకు స్వయంచాలకంగా `target="_blank"` మరియు `rel="noopener noreferrer"` జోడించి `null`ను తిరిగి ఇస్తుంది)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: కంటైనర్‌పై `click` ఈవెంట్‌ను ప్రాక్సీ చేస్తుంది, కాల్‌బ్యాక్ సిగ్నేచర్ `(url, same_doc, hash, link)`, అన్‌మౌంట్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: డిఫాల్ట్‌గా స్కిప్ చేయబడే స్థిర వనరుల ప్రీఫిక్స్‌ల జాబితా (`/static/`, `/ls/`, `/font/` మొదలైనవి)
+@README.md/tg/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Боздоштани гузариш бе навсозӣ дар дохили сомона ва кушодани пайвандҳои беруна дар тирезаи нав
+HChG8xd7kjQXbvjjbcPgMg Асбоби холиси JS барои таснифи пайвандҳо ва боздоштани кликҳо дар тарафи браузер: пайвандҳои HTML аз ҳамдомениро роутинг ё PJAX бе навсозӣ қабул мекунад, пайвандҳои беруна ба таври худкор дар тирезаи нав кушода мешаванд (танҳо барои веб дастрас аст).
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсҳои баровардашуда
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：гузариши пешфарзро барои пайвандҳои HTML аз ҳамдомени бозмедорад ва `[url, same_doc, hash]`-ро бармегардонад (барои пайвандҳои беруна `target="_blank"` ва `rel="noopener noreferrer"`-ро ба таври худкор илова карда, `null`-ро бармегардонад)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：дар контейнер воқеаи `click`-ро вакилӣ мекунад, имзои callback `(url, same_doc, hash, link)` аст ва функсияи ғайрифаъолсозиро бармегардонад
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：рӯйхати пешгириҳои пешфарзи захираҳои статикӣ, ки сипарӣ мешаванд (`/static/`, `/ls/`, `/font/` ва ғайра)
+@README.md/th/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # การสกัดกั้นการรีเฟรชภายในไซต์และการเปิดลิงก์ภายนอกในหน้าต่างใหม่
+HChG8xd7kjQXbvjjbcPgMg เครื่องมือจัดหมวดหมู่ลิงก์และสกัดกั้นการคลิกด้วย JS ล้วนสำหรับเบราว์เซอร์ โดยลิงก์ HTML ที่อยู่ในโดเมนเดียวกันจะถูกจัดการแบบไม่รีเฟรชผ่าน routing หรือ PJAX ส่วนลิงก์ภายนอกจะถูกตั้งค่าให้เปิดในหน้าต่างใหม่โดยอัตโนมัติ (ใช้ได้กับเว็บเท่านั้น)
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซที่ส่งออก
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：บล็อกการไปยังหน้าเดิมของลิงก์ HTML ที่อยู่ในโดเมนเดียวกัน และคืนค่า `[url, same_doc, hash]` (สำหรับลิงก์ภายนอก จะเพิ่ม `target="_blank"` และ `rel="noopener noreferrer"` โดยอัตโนมัติ แล้วคืนค่า `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：ทำหน้าที่เป็นตัวแทนเหตุการณ์ `click` บนคอนเทนเนอร์ โดยมีซิกเนเจอร์ของฟังก์ชันเรียกกลับคือ `(url, same_doc, hash, link)` และคืนค่าฟังก์ชันสำหรับยกเลิกการติดตั้ง
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：รายการคำนำหน้าของทรัพยากรคงที่ที่ข้ามโดยค่าเริ่มต้น (`/static/`, `/ls/`, `/font/` เป็นต้น)
+@README.md/tl/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Pag-block ng in-page na walang refresh at pagbubukas ng external link sa bagong window
+HChG8xd7kjQXbvjjbcPgMg Isang purong JS na tool para sa browser na nagkakategorya ng mga link at nagba-block ng mga click. Ang mga HTML link na nasa parehong origin ay ipinapasa sa routing o PJAX para sa paghawak nang walang refresh, habang ang mga external link ay awtomatikong inu-set na buksan sa bagong window (para lamang sa Web).
+TavC9qa-0VxLnyqVAHBTug # Mga halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mga exported interface
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: Pinipigilan ang default na redirect ng mga HTML link na nasa parehong origin at nagbabalik ng `[url, same_doc, hash]` (ang mga external link ay awtomatikong dinadagdagan ng `target="_blank"` at `rel="noopener noreferrer"` at nagbabalik ng `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: Nagde-delegate ng `click` event sa isang container; ang signature ng callback ay `(url, same_doc, hash, link)`, at nagbabalik ito ng unmount function
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listahan ng mga default na pinangbabayang prefix ng static resource (`/static/`, `/ls/`, `/font/`, atbp.)
+@README.md/tr/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Site içi yenilemesiz engelleme ve harici bağlantıları yeni pencerede açma
+HChG8xd7kjQXbvjjbcPgMg Tarayıcı tarafı için saf JS bağlantı sınıflandırma ve tıklama engelleme aracı; aynı kaynak HTML bağlantıları yönlendirme veya PJAX üzerinden yenilemesiz olarak devralınırken, harici bağlantılar otomatik olarak yeni pencerede açılır (yalnızca Web tarafı için geçerlidir).
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Dışa aktarım arayüzleri
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Aynı kaynak HTML bağlantılarında varsayılan yönlendirmeyi engeller ve `[url, same_doc, hash]` döndürür (harici bağlantılar için otomatik olarak `target="_blank"` ve `rel="noopener noreferrer"` eklenir ve `null` döndürülür)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Konteyner üzerinde `click` olayını vekile gönderir; geri çağırma imzası `(url, same_doc, hash, link)` şeklindedir ve bir kaldırma işlevi döndürür
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Varsayılan olarak atlanan statik kaynak önekleri listesi (`/static/`, `/ls/`, `/font/` vb.)
+@README.md/tt/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Сайт эчендәге яңартусыз тоткарлау һәм тышкы сылтамаларны яңа тәрәзәдә ачу
+HChG8xd7kjQXbvjjbcPgMg Браузер өчен саф JS сылтамаларны төркемләү һәм басып ачуга тоткарлау коралы. Бер домендагы HTML сылтамалары маршрутлаштыру яки PJAX аша яңартусыз идарә ителә, тышкы сылтамалар автоматик яңа тәрәзәдә ачыла (бары тик Web өчен).
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорт интерфейслары
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：Бер домендагы HTML сылтамалары өчен стандарт күчешне туктата һәм `[url, same_doc, hash]` кайтара (тышкы сылтамаларга автоматик рәвештә `target="_blank"` һәм `rel="noopener noreferrer"` өстәлә, шулай ук `null` кайтарыла)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：Контейнерда `click` вакыйгасын проксиләштерә, кире элемтә сигнатурасы `(url, same_doc, hash, link)` форматында, иреккә чыгару функциясен кайтара
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Статик ресурслар өчен алдан билгеләнгән префикслар исемлеге (`/static/`, `/ls/`, `/font/` һ.б.)
+@README.md/ug/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # تور ئىچىدىكى يېڭىلاشسىز توسۇش ۋە سىرتقى ئۇلانمىلارنى يېڭى كۆزنەكتە ئېچىش
+HChG8xd7kjQXbvjjbcPgMg تور كۆرگۈچ تەرەپكە يۆنىلىلگەن، ساپ JS ئارقىلىق ئۇلانمىلارنى تۈرگە ئايرىش ۋە چېكىشنى توسۇش قورالى؛ بىر مەنبەلىك HTML ئۇلانمىلىرىنى يوللاش مېخانىزمى ياكى PJAX ئارقىلىق يېڭىلاشسىز باشقۇرۇشقا تاپشۇرىدۇ، سىرتقى ئۇلانمىلارنى بولسا ئاپتوماتىك ھالدا يېڭى كۆزنەكتە ئېچىدۇ (پەقەت تور تەرەپكەلا ماس كېلىدۇ).
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # سىرتقا چىقىرىش ئارىلىقى
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：بىر مەنبەلىك HTML ئۇلانمىلىرىنىڭ كۆڭۈلدىكى سەكرىتىنى توسۇپ، `[url, same_doc, hash]` قايتۇرىدۇ (سىرتقى ئۇلانمىلارغا ئاپتوماتىك ھالدا `target="_blank"` ۋە `rel="noopener noreferrer"` قوشۇپ، `null` قايتۇرىدۇ)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：قاپلىما ئۈستىدە `click` ۋەقەسىنى ۋاكالەت قىلىدۇ، قايتا چاقىرىش ئىمزالىقى `(url, same_doc, hash, link)` بولۇپ، ئىشلىتىشتىن توختىتىش فۇنكسىيەسىنى قايتۇرىدۇ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：كۆڭۈلدىكى ئۆتكۈزۈۋېتىلىدىغان تۇراقلىق بايلىق ئالدى قوشۇمچىلىرى تىزىملىكى (`/static/`، `/ls/`، `/font/` قاتارلىقلار)
+@README.md/uk/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Перехоплення без оновлення сторінки на сайті та відкриття зовнішніх посилань у новому вікні
+HChG8xd7kjQXbvjjbcPgMg Інструмент на чистому JS для класифікації посилань і перехоплення кліків на стороні браузера. Посилання з тієї самої домени в HTML передаються маршрутизатору або PJAX для обробки без оновлення сторінки, а зовнішні посилання автоматично відкриваються в новому вікні (працює лише у вебверсії).
+TavC9qa-0VxLnyqVAHBTug # Приклади використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: для HTML-посилань з тієї самої домени блокує стандартний перехід і повертає `[url, same_doc, hash]` (для зовнішніх посилань автоматично додає `target="_blank"` і `rel="noopener noreferrer"` та повертає `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: делегує подію `click` у контейнері; сигнатура колбеку — `(url, same_doc, hash, link)`, повертає функцію відписки
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: список префіксів статичних ресурсів, які за замовчуванням пропускаються (`/static/`, `/ls/`, `/font/` тощо)
+@README.md/ur/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # سائٹ کے اندر بغیر ریفریش انٹرسیپشن اور بیرونی لنکس کو نئی ونڈو میں کھولنا
+HChG8xd7kjQXbvjjbcPgMg برائوزر اینڈ کے لیے خالص JS لنک درجہ بندی اور کلک انٹرسیپشن ٹول، یک ہی ذرائع کے HTML لنکس کو روٹنگ یا PJAX کے ذریعے بغیر ریفریش کے حوالے کیا جاتا ہے، بیرونی لنکس خودکار طور پر نئی ونڈو میں کھلتے ہیں (صرف ویب اینڈ کے لیے)۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ایکسپورٹ انٹرفیس
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：یک ہی ذرائع کے HTML لنکس کے ڈیفالٹ نیویگیشن کو روکتا ہے اور `[url, same_doc, hash]` واپس کرتا ہے (بیرونی لنکس کے لیے خودکار طور پر `target="_blank"` اور `rel="noopener noreferrer"` شامل کیے جاتے ہیں اور `null` واپس ہوتی ہے)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：کونٹینر پر `click` ایونٹ کو پروکسی کرتا ہے، کال بیک سگنیچر `(url, same_doc, hash, link)` ہے، اور ان‌انسٹال فنکشن واپس کرتا ہے
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ڈیفالٹ طور پر نظرانداز کیے جانے والے اسٹیٹک ریسورسز کے پریفکسز کی فہرست (`/static/`، `/ls/`، `/font/` وغیرہ)
+@README.md/uz/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Sayt ichida yangilanishsiz to‘sib qo‘yish va tashqi havolalarni yangi oynada ochish
+HChG8xd7kjQXbvjjbcPgMg Brauzer tomoniga mo‘ljallangan sof JS havolalarni tasniflash va bosishni to‘sib qo‘yish vositasi; bir xil manbadagi HTML havolalar routing yoki PJAX orqali yangilanishsiz boshqariladi, tashqi havolalar avtomatik ravishda yangi oynada ochiladi (faqat veb-versiya uchun).
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport interfeyslari
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：bir xil manbadagi HTML havolasining standart o‘tishini to‘sib, `[url, same_doc, hash]` ni qaytaradi (tashqi havolalarda `target="_blank"` va `rel="noopener noreferrer"` avtomatik to‘ldirilib, `null` qaytariladi)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：konteynerda `click` hodisasini proksi qiladi; qayta chaqiruv imzosi `(url, same_doc, hash, link)` bo‘lib, bekor qilish funksiyasini qaytaradi
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：sukut bo‘yicha o‘tkazib yuboriladigan statik resurs prefikslari ro‘yxati (`/static/`, `/ls/`, `/font/` va boshqalar)
+@README.md/vi/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # Chặn không làm mới trong site và mở liên kết ngoài trong cửa sổ mới
+HChG8xd7kjQXbvjjbcPgMg Công cụ phân loại và chặn nhấp liên kết bằng JS thuần cho trình duyệt, liên kết HTML cùng nguồn được router hoặc PJAX tiếp quản không làm mới, liên kết ngoài tự động mở trong cửa sổ mới (chỉ áp dụng cho Web).
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`: liên kết HTML cùng nguồn chặn chuyển hướng mặc định và trả về `[url, same_doc, hash]` (liên kết ngoài tự động bổ sung `target="_blank"` và `rel="noopener noreferrer"` rồi trả về `null`)
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`: đại diện sự kiện `click` trên container, chữ ký callback là `(url, same_doc, hash, link)`, trả về hàm gỡ bỏ sự kiện
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: danh sách tiền tố tài nguyên tĩnh mặc định được bỏ qua (`/static/`, `/ls/`, `/font/`, v.v.)
+@README.md/zh-TW/z3jJhxrdOw8u4F9KggIRLg
+UM_PQSPzV8MG6VvUkddoJw # 站內無刷新攔截與外鏈新視窗開啟
+HChG8xd7kjQXbvjjbcPgMg 面向瀏覽器端的純 JS 連結分類與點擊攔截工具，同源 HTML 連結交由路由或 PJAX 無刷新接管，外鏈自動設定新視窗開啟（僅適用於 Web 端）。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+mEG8oNdrRgXtu_wBBolvDA const un_link = linkBind(document, (url, same_doc, hash) => {
+PHmpLm6OXBLyaJ3Amysgxg if (same_doc) return
+k4Utu58sHrEfbcles680Ww pjaxGo(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+xlhwWp88UaSczJ3tKe-TQQ `selfLink(a, e, skip_li)`：同源 HTML 連結阻止預設跳轉並回傳 `[url, same_doc, hash]`（外鏈自動補齊 `target="_blank"` 與 `rel="noopener noreferrer"` 並回傳 `null`）
+G-ym6VXb3X6NQ7FhovFjzA `linkBind(root, onNav, skip_li)`：在容器上代理 `click` 事件，回調簽名為 `(url, same_doc, hash, link)`，回傳解除綁定函式
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：預設跳過的靜態資源前綴清單（`/static/`、`/ls/`、`/font/` 等）

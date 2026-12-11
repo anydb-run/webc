@@ -1,0 +1,20 @@
+# Ufuatiliaji wa Kuangazia Vifungo vya Kusonga
+
+Kikikilizi cha kusonga cha JS safi na kidogo, kinakokotoa kwa wakati halisi index ya vichwa vinavyofikiwa kwa sasa ndani ya viewport au container inayosonga, na kuendesha kuangazia kiotomatiki kwa orodha ya maudhui ya upande; pia hutoa zana ya kutambua vichwa kiotomatiki `spyScan`.
+
+## Mfano wa Matumizi
+
+```js
+import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+
+const heading_li = spyScan(article_el),
+  un = scrollSpy(
+    heading_li.map(([, , , el]) => el),
+    (idx) => setActive(idx)
+  )
+```
+
+## Vigezo na Utoaji
+
+- Utoaji wa chaguo-msingi `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: hufuatilia matukio ya kusonga ya `scroll_view`, inapobadilika index ya elementi iliyogunduliwa hurejesha `onActive(idx, el)`, na kurejesha tumaini ya kusafisha `unmount()`
+- Utoaji lenye jina `spyScan(container, sel = 'h2[id], h3[id]')`: huchunguza elementi za vichwa zenye `id` ndani ya container, na kurejesha `[[id, text, level, el], ...]`

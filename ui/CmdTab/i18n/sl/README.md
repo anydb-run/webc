@@ -1,0 +1,27 @@
+# Panel za preklop med več virov ukazov
+
+Panel za prikaz kombiniranih ukazov, ki združuje `Tab`, `Select`, `Code` in `store`. Podpira vstavljene spustne možnosti v naslovih zavihkov, sinhronizacijo izhodnih podatkov ukazov v realnem času ter trajno shranjevanje lokalnih nastavitev.
+
+## Primer uporabe
+
+```js
+import CmdTab from './ui/CmdTab/_.js'
+
+const [setLabels, refresh, unmount] = CmdTab(
+  host,
+  [
+    ['online', 'Spletno', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
+    ['local', 'Lokalno', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
+  ],
+  'online',
+  'tab_key'
+)
+```
+
+## Parametri in vračane vrednosti
+
+- `dom`: vozlišče gostitelj, na katerega se pripenja komponenta
+- `tab_li`: seznam tuplejev zavihkov `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
+- `active_val`: privzeta ključna vrednost aktiviranega zavihka
+- `store_key`: neobvezno ime ključa za trajno shranjevanje izbranega zavihka
+- Vrača `[setLabels, refresh, unmount]`: funkcije za dinamično posodabljanje naslovov zavihkov, prisilno osvežitev vsebine ukazov ter odstranitev in čiščenje
