@@ -48,8 +48,14 @@ const VIEW_PUG_LI = [
   ],
   jsonScriptSafe = (val) => JSON.stringify(val).replaceAll('<', '\\u003c')
 
-// Tuple indices for pageBuild return: [page_li, side_li, extra_li]
-export const PB_PAGE = 0,
+// Tuple indices for siteRenderer return: [sideBuild, pageBuild, pageHtml, notFoundPageHtml, clearCache]
+export const R_SIDE = 0,
+  R_PAGE = 1,
+  R_HTML = 2,
+  R_404 = 3,
+  R_CLEAR = 4,
+  // Tuple indices for pageBuild return: [page_li, side_li, extra_li]
+  PB_PAGE = 0,
   PB_SIDE = 1,
   PB_EXTRA = 2,
   PE_MD_TITLE = 0,
@@ -493,6 +499,7 @@ export const siteRenderer = async (conf) => {
       ]
     },
     // Render full static HTML document from pre-built page_tuple and side_li
+    // asset_pair: [js_li, css_li]
     pageHtml = async (
       page_tuple,
       side_li,
@@ -504,7 +511,7 @@ export const siteRenderer = async (conf) => {
       lang_li,
       comp_li,
       page_li_all,
-      assets,
+      asset_pair,
       preload_li = [],
       math_font_url = '/font/math.woff2'
     ) => {
@@ -521,7 +528,8 @@ export const siteRenderer = async (conf) => {
         head_math = mathHeadHtml(math_font_url || '/font/math.woff2')
       }
 
-      const href = extra_li[PE_HREF],
+      const [js_li = [], css_li = []] = asset_pair || [[], []],
+        href = extra_li[PE_HREF],
         canonical = absUrl(conf.url, href),
         alt_li = altHrefLi(conf, lang_li, out).map((a) => [a.lang, a.href]),
         rss_li = rssLiBuild(conf, dict, lang, page_li_all),
@@ -548,8 +556,8 @@ export const siteRenderer = async (conf) => {
           faviconHeadHtml(conf),
           head_math,
           preload_li,
-          [...(conf.css_li || []), ...(assets.css_li || [])],
-          assets.js_li || [],
+          [...(conf.css_li || []), ...css_li],
+          js_li,
           false
         ],
         boot_li = [
@@ -573,10 +581,11 @@ export const siteRenderer = async (conf) => {
       lang_li,
       comp_li,
       page_li_all,
-      assets,
+      asset_pair,
       preload_li = []
     ) => {
-      const lang = conf.from,
+      const [js_li = [], css_li = []] = asset_pair || [[], []],
+        lang = conf.from,
         lang_idx = Math.max(0, lang_li.indexOf(lang)),
         dict = await langDict(lang),
         t_li = await langTLi(lang),
@@ -610,8 +619,8 @@ export const siteRenderer = async (conf) => {
           faviconHeadHtml(conf),
           '',
           preload_li,
-          [...(conf.css_li || []), ...(assets.css_li || [])],
-          assets.js_li || [],
+          [...(conf.css_li || []), ...css_li],
+          js_li,
           true
         ],
         boot_li = [lang_idx, -1, VIEW_404, conf.ext, 0, '']
@@ -632,11 +641,5 @@ export const siteRenderer = async (conf) => {
       site_idx_cache.clear()
     }
 
-  return {
-    sideBuild,
-    pageBuild,
-    pageHtml,
-    notFoundPageHtml,
-    clearCache
-  }
+  return [sideBuild, pageBuild, pageHtml, notFoundPageHtml, clearCache]
 }

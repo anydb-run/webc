@@ -6,11 +6,11 @@ import pubCmd from './pub.js'
 import tranCmd from './tran.js'
 
 // Start SSG + Islands showcase site dev server
-export const siteDev = (opts = {}) => siteDevCmd(opts)
+export const siteDev = (opt = {}) => siteDevCmd(opt)
 
 // Build standalone static site via @webc.site/site
-export default (opts = {}) => {
-  const { s3 = false, emit = null, cdn_prefix, ...rest } = opts
+export default (opt = {}) => {
+  const { s3 = false, emit = null, cdn_prefix, ...rest } = opt
   return siteBuild({
     ...rest,
     emit: emit || (s3 ? s3EmitMake() : null),

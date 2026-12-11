@@ -44,7 +44,7 @@ const DEV_PFX_LI = ['/', DEV_DATA_PREFIX, DEV_I18N_PREFIX, '/font/'],
     !seg.includes('..') &&
     !seg.includes('/') &&
     !seg.includes('\\'),
-  parseDevHtmlRoute = (pathname, lang_set, page_li) => {
+  devRouteParse = (pathname, lang_set, page_li) => {
     const clean = pathname.split('?')[0],
       seg_li = clean.split('/').filter(Boolean),
       page_by_out = new Map(page_li.map((p) => [p.out, p]))
@@ -74,7 +74,7 @@ const DEV_PFX_LI = ['/', DEV_DATA_PREFIX, DEV_I18N_PREFIX, '/font/'],
     }
     return null
   },
-  servePublicFile = (conf, pathname, res) => {
+  publicFileServe = (conf, pathname, res) => {
     const pub_rel = pathname.replace(/^\/+/, '')
     if (!pub_rel || pub_rel === '.favicon.hash') return false
     const abs = resolve(conf.public_dir, pub_rel)
@@ -117,7 +117,8 @@ export default async ({
   let { lang_li, comp_li, page_li } = scanInit()
 
   const history_map = await historyRead(conf.history_file),
-    renderer = await siteRenderer(conf),
+    [sideBuild, pageBuild, pageHtml, notFoundPageHtml, cacheClear] =
+      await siteRenderer(conf),
     [catalog_file, meta_file, data_driver, entry_map, pkg_ver] =
       await devEntryPrep(conf, lang_li, comp_li, page_li, abs_cache),
     hub = sseHub(),
@@ -131,11 +132,8 @@ export default async ({
       ls_cache.set(lang, list)
       return list
     },
-    appAssets = () =>
-      entry_asset_map.get('app') || {
-        js_li: ['/static/js/app.js'],
-        css_li: []
-      }
+    appAssetPair = () =>
+      entry_asset_map.get('app') || [['/static/js/app.js'], []]
 
   let prev_catalog = existsSync(catalog_file) ? await read(catalog_file) : '',
     prev_meta = existsSync(meta_file) ? await read(meta_file) : '',
@@ -160,7 +158,7 @@ export default async ({
                 if (url.endsWith('.js')) js_li.push(url)
                 else if (url.endsWith('.css')) css_li.push(url)
               }
-              entry_asset_map.set(name, { js_li, css_li })
+              entry_asset_map.set(name, [js_li, css_li])
             }
           }
           if (resolveFirst) {
@@ -195,7 +193,7 @@ export default async ({
                   if (!ok) return
                   clearTimeout(timer)
                   timer = setTimeout(() => {
-                    renderer.clearCache()
+                    cacheClear()
                     if (is_ui) ls_cache.clear()
                     ;({ lang_li, comp_li, page_li } = scanInit())
                     const next_meta = metaCodeGen(
@@ -298,7 +296,7 @@ export default async ({
               if (sub.startsWith('_')) {
                 const side_id = Number(sub.slice(1)),
                   ls_li = await lsGet(lang),
-                  data = await renderer.sideBuild(
+                  data = await sideBuild(
                     lang,
                     side_id,
                     page_li,
@@ -320,7 +318,7 @@ export default async ({
                 return
               }
               const ls_li = await lsGet(lang),
-                built = await renderer.pageBuild(
+                built = await pageBuild(
                   page,
                   lang,
                   comp_li,
@@ -333,7 +331,7 @@ export default async ({
               return
             }
 
-            if (servePublicFile(conf, pathname, res)) return
+            if (publicFileServe(conf, pathname, res)) return
 
             if (pathname === '/sitemap.xml') {
               res.setHeader('Content-Type', MIME_MAP['.xml'])
@@ -355,7 +353,7 @@ export default async ({
                   const ls_li = await lsGet(lang),
                     item_li = []
                   for (const p of rss_page_li) {
-                    const built = await renderer.pageBuild(
+                    const built = await pageBuild(
                       p,
                       lang,
                       comp_li,
@@ -378,23 +376,23 @@ export default async ({
               }
             }
 
-            const serveNotFound = async () => {
+            const notFoundServe = async () => {
                 await first_ready
                 res.statusCode = 404
                 res.setHeader('Content-Type', MIME_MAP['.html'])
                 res.end(
                   conf.not_found_view
-                    ? await renderer.notFoundPageHtml(
+                    ? await notFoundPageHtml(
                         lang_li,
                         comp_li,
                         page_li,
-                        appAssets()
+                        appAssetPair()
                       )
                     : notFoundHtml({ conf })
                 )
               },
               lang_set = new Set(lang_li),
-              matched = parseDevHtmlRoute(pathname, lang_set, page_li)
+              matched = devRouteParse(pathname, lang_set, page_li)
 
             if (matched?.[1]) {
               const [lang, page] = matched
@@ -407,7 +405,7 @@ export default async ({
               const ls_li = await lsGet(lang),
                 lang_idx = lang_li.indexOf(lang),
                 route_idx = page_li.indexOf(page),
-                built = await renderer.pageBuild(
+                built = await pageBuild(
                   page,
                   lang,
                   comp_li,
@@ -415,7 +413,7 @@ export default async ({
                   history_map,
                   ls_li
                 ),
-                html = await renderer.pageHtml(
+                html = await pageHtml(
                   built[PB_PAGE],
                   built[PB_SIDE],
                   built[PB_EXTRA],
@@ -426,7 +424,7 @@ export default async ({
                   lang_li,
                   comp_li,
                   page_li,
-                  appAssets(),
+                  appAssetPair(),
                   [],
                   conf.math_font || '/font/math.woff2'
                 )
@@ -439,7 +437,7 @@ export default async ({
               matched?.[0] ||
               (!matched && (!extname(pathname) || pathname.endsWith('.html')))
             ) {
-              await serveNotFound()
+              await notFoundServe()
               return
             }
 

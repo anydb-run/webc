@@ -76,7 +76,7 @@ import { robotsEnsure, sitemapBuild } from './sitemap.js'
 import { uiModLoad, uiPathResolve } from './ui.js'
 import { fileOf, stubFileOf } from './url.js'
 
-const copyPublicDir = (public_dir, out_dir) => {
+const publicDirCopy = (public_dir, out_dir) => {
     if (!existsSync(public_dir)) return
     for (const src of walkFiles(public_dir)) {
       const rel = posNorm(relative(public_dir, src))
@@ -84,7 +84,7 @@ const copyPublicDir = (public_dir, out_dir) => {
       fileCopy(src, join(out_dir, rel))
     }
   },
-  collectHistoryInputs = async (page_li, ui_root) => {
+  historyInputCollect = async (page_li, ui_root) => {
     const md_mod = await uiModLoad(ui_root, 'markdown/_.js'),
       out_li = []
     for (const page of page_li) {
@@ -298,7 +298,7 @@ export default async (first = {}, second = []) => {
 
   const { lang_li, comp_li, page_li } = routeScan(conf),
     history_input_li = write_history
-      ? await collectHistoryInputs(page_li, conf.ui_root)
+      ? await historyInputCollect(page_li, conf.ui_root)
       : [],
     history_map = write_history
       ? await historySync(conf.history_file, history_input_li, conf.cwd)
@@ -371,7 +371,8 @@ export default async (first = {}, second = []) => {
   }
 
   // Step 2: Build isomorphic page data + shared sides + per-language hash pack JS (parse MD once)
-  const renderer = await siteRenderer(conf),
+  const [sideBuild, pageBuild, pageHtml, notFoundPageHtml] =
+      await siteRenderer(conf),
     lang_built_li = [],
     lang_hash_li = [],
     stub_title_map = new Map()
@@ -381,22 +382,8 @@ export default async (first = {}, second = []) => {
     const lang = lang_li[l_idx],
       ls_li = await lsBuild(conf.ui_root, lang, conf.from, comp_li),
       [side_doc, side_blog] = await Promise.all([
-        renderer.sideBuild(
-          lang,
-          SIDE_DOC,
-          page_li,
-          comp_li,
-          history_map,
-          ls_li
-        ),
-        renderer.sideBuild(
-          lang,
-          SIDE_BLOG,
-          page_li,
-          comp_li,
-          history_map,
-          ls_li
-        )
+        sideBuild(lang, SIDE_DOC, page_li, comp_li, history_map, ls_li),
+        sideBuild(lang, SIDE_BLOG, page_li, comp_li, history_map, ls_li)
       ]),
       side_hash_li = [
         '',
@@ -406,11 +393,11 @@ export default async (first = {}, second = []) => {
         side_blog ? await emit(JSON.stringify(side_blog), ASSET_JSON) : '',
         await emit(JSON.stringify(ls_li), ASSET_JSON)
       ],
-      built_pages = [],
-      page_hash_tasks = []
+      built_page_li = [],
+      page_hash_task_li = []
 
     for (const page of page_li) {
-      const built = await renderer.pageBuild(
+      const built = await pageBuild(
         page,
         lang,
         comp_li,
@@ -420,17 +407,17 @@ export default async (first = {}, second = []) => {
       )
       if (built[PB_EXTRA][PE_MATH]) any_math = true
       if (lang === conf.from) stub_title_map.set(page.out, built[PB_PAGE][1])
-      built_pages.push(built)
-      page_hash_tasks.push(emit(JSON.stringify(built[PB_PAGE]), ASSET_JSON))
+      built_page_li.push(built)
+      page_hash_task_li.push(emit(JSON.stringify(built[PB_PAGE]), ASSET_JSON))
     }
 
-    const page_hash_li = await Promise.all(page_hash_tasks),
+    const page_hash_li = await Promise.all(page_hash_task_li),
       pack_code =
         'export default ' + JSON.stringify([side_hash_li, page_hash_li]),
       pack_hash = await emit(pack_code, ASSET_JS)
 
     lang_hash_li.push([i18n_hash_li[l_idx], pack_hash])
-    lang_built_li.push(built_pages)
+    lang_built_li.push(built_page_li)
   }
 
   // Emit self-hosted math font if any page uses formulas and no custom math_font URL is set
@@ -498,7 +485,7 @@ export default async (first = {}, second = []) => {
       'app',
       pfx_li[PFX_ASSET]
     ),
-    app_assets = { js_li: app_js_li, css_li: app_css_li }
+    app_asset_pair = [app_js_li, app_css_li]
 
   // Emit standalone CDN component package under dist/site/c when requested
   if (dlCmd && pubCmd) {
@@ -519,7 +506,7 @@ export default async (first = {}, second = []) => {
   // Step 4: Write static HTML pages, RSS feeds, redirect stubs, 404.html, sitemap, and public files
   for (let l_idx = 0; l_idx < lang_li.length; ++l_idx) {
     const lang = lang_li[l_idx],
-      built_pages = lang_built_li[l_idx],
+      built_page_li = lang_built_li[l_idx],
       [i18n_key, pack_key] = lang_hash_li[l_idx],
       preload_li = [
         urlJoin(pfx_li[PFX_I18N], i18n_key),
@@ -529,8 +516,8 @@ export default async (first = {}, second = []) => {
 
     for (let r_idx = 0; r_idx < page_li.length; ++r_idx) {
       const page = page_li[r_idx],
-        built = built_pages[r_idx],
-        html = await renderer.pageHtml(
+        built = built_page_li[r_idx],
+        html = await pageHtml(
           built[PB_PAGE],
           built[PB_SIDE],
           built[PB_EXTRA],
@@ -541,7 +528,7 @@ export default async (first = {}, second = []) => {
           lang_li,
           comp_li,
           page_li,
-          app_assets,
+          app_asset_pair,
           preload_li,
           math_font_url
         )
@@ -590,11 +577,11 @@ export default async (first = {}, second = []) => {
       ? [urlJoin(pfx_li[PFX_I18N], lang_hash_li[from_idx][0])].filter(Boolean)
       : [],
     html_404 = conf.not_found_view
-      ? await renderer.notFoundPageHtml(
+      ? await notFoundPageHtml(
           lang_li,
           comp_li,
           page_li,
-          app_assets,
+          app_asset_pair,
           nf_preload_li
         )
       : notFoundHtml({ conf })
@@ -603,7 +590,7 @@ export default async (first = {}, second = []) => {
     join(conf.out_dir, 'sitemap.xml'),
     sitemapBuild({ conf, lang_li, page_li, history_map })
   )
-  copyPublicDir(conf.public_dir, conf.out_dir)
+  publicDirCopy(conf.public_dir, conf.out_dir)
 
   // Save extensionless MIME lookup for local preview (outside publish dir)
   if (!customEmit && mime_record_li.length > 0) {
