@@ -9,11 +9,10 @@ const mount = (main_el, page_li) => {
 
   const sync = (next_page_li) => {
       const next_body = next_page_li?.[HOME_BODY]
-      if (next_body !== prev_body) {
-        un_md?.()
-        prev_body = next_body
-        un_md = mdHydrate(main_el)
-      }
+      if (next_body === prev_body) return
+      un_md?.()
+      prev_body = next_body
+      un_md = mdHydrate(main_el)
     },
     unmount = $un([() => un_md?.()])
 

@@ -22,7 +22,7 @@ const C_ROOT = 'Bar',
     return [delay, host || $root()]
   },
   // Create or reuse one singleton progress bar controller per host container
-  instGet = (host) => {
+  instByHost = (host) => {
     let inst = INST_MAP.get(host)
     if (inst) return inst
 
@@ -36,7 +36,7 @@ const C_ROOT = 'Bar',
       root_el = null,
       fill_el = null
 
-    const clearTimers = () => {
+    const timerClear = () => {
         if (delay_timer) {
           clearTimeout(delay_timer)
           delay_timer = null
@@ -60,14 +60,14 @@ const C_ROOT = 'Bar',
           $style(fill_el, { transform: 'scaleX(' + val.toFixed(4) + ')' })
         }
       },
-      ensureDom = () => {
+      domEnsure = () => {
         if (root_el) return
         root_el = $div(C_ROOT)
         fill_el = $div(C_FILL)
         $add(root_el, fill_el)
         $add(host, root_el)
       },
-      dropDom = () => {
+      domRm = () => {
         if (!root_el) return
         $rm(host, root_el)
         root_el = null
@@ -78,11 +78,10 @@ const C_ROOT = 'Bar',
       reveal = () => {
         delay_timer = null
         if (count <= 0) return
-        ensureDom()
+        domEnsure()
         visible = true
         $toggle(root_el, C_OUT, false)
         progSet(INIT_PROG)
-        // Force a frame or immediate class toggle so CSS transition runs smoothly
         $toggle(root_el, C_SHOW, true)
         if (!tick_timer) {
           tick_timer = setInterval(() => {
@@ -93,9 +92,9 @@ const C_ROOT = 'Bar',
         }
       },
       finish = () => {
-        clearTimers()
+        timerClear()
         if (!visible || !root_el) {
-          dropDom()
+          domRm()
           return
         }
         progSet(1)
@@ -106,7 +105,7 @@ const C_ROOT = 'Bar',
           hide_timer = setTimeout(() => {
             hide_timer = null
             if (count > 0) return
-            dropDom()
+            domRm()
             INST_MAP.delete(host)
           }, HIDE_MS)
         }, FINISH_MS)
@@ -145,14 +144,14 @@ const C_ROOT = 'Bar',
     return inst
   }
 
-// Config keys and idempotent top progress bar APIs
+// Config key constants and idempotent top progress bar APIs
 export const BAR_DELAY = 1,
   BAR_HOST = 2,
   // Start a tracked loading task (delayed by 200ms by default) and return an idempotent done() handle
   barStart = (opt_li = []) => {
     const [delay_ms, host] = optParse(opt_li)
     if (!host) return () => {}
-    const [inc, dec] = instGet(host)
+    const [inc, dec] = instByHost(host)
     inc(delay_ms)
     let closed = false
     return () => {

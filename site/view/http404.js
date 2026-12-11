@@ -11,7 +11,10 @@ const mount = (main_el, _page_li, _side_li, ctx_li, go) => {
 
   const ext = ctx_li[CTX_EXT] || '',
     curLang = () =>
-      document.documentElement?.getAttribute('lang') || ctx_li[CTX_LANG] || 'zh'
+      document.documentElement?.getAttribute('lang') ||
+      ctx_li[CTX_LANG] ||
+      'zh',
+    navMenuEl = () => document.getElementById('NavMenu')
 
   $clear(host)
 
@@ -23,7 +26,7 @@ const mount = (main_el, _page_li, _side_li, ctx_li, go) => {
     un_lang = onLang((lang) => {
       document.documentElement?.setAttribute('lang', lang)
       setHref(hrefOf(lang, 'index', ext))
-      for (const el of $find(document.getElementById('NavMenu'), 'NavLink')) {
+      for (const el of $find(navMenuEl(), 'NavLink')) {
         const out = $get(el, 'data-out')
         if (out) $attr(el, 'href', hrefOf(lang, out, ext))
       }
@@ -37,7 +40,7 @@ const mount = (main_el, _page_li, _side_li, ctx_li, go) => {
         ['blog', blog],
         ['about', about]
       ]
-      for (const el of $find(document.getElementById('NavMenu'), 'NavLink')) {
+      for (const el of $find(navMenuEl(), 'NavLink')) {
         const key = $get(el, 'data-key'),
           hit = label_li.find(([k]) => k === key)
         if (hit && hit[1]) $txt(el, hit[1])

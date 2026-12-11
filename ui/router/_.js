@@ -3,7 +3,7 @@ import { DEFAULT_SKIP_LI, linkBind, selfLink } from '../link/_.js'
 
 const PREFETCH_DELAY_MS = 60,
   MAX_CACHE_SIZE = 128,
-  scrollToHash = (hash = '') => {
+  hashScroll = (hash = '') => {
     const id = hash.startsWith('#') ? hash.slice(1) : hash
     if (!id) {
       globalThis.scrollTo?.(0, 0)
@@ -19,7 +19,7 @@ const PREFETCH_DELAY_MS = 60,
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   },
-  pushUrl = (next_url, replace = false) => {
+  urlPush = (next_url, replace = false) => {
     const loc = globalThis.location
     if (!loc || loc.pathname + loc.search + loc.hash === next_url) return
     if (replace) globalThis.history?.replaceState?.(null, '', next_url)
@@ -57,7 +57,7 @@ const PREFETCH_DELAY_MS = 60,
     return cfg
   }
 
-// Config keys, load result codes, route tuple indices, and return tuple indices
+// Config key constants, load result codes, route tuple indices, and return tuple indices
 export const RT_MAIN = 1,
   RT_SKIP = 2,
   RT_CACHE = 3,
@@ -114,7 +114,7 @@ export const RT_MAIN = 1,
       cur_path = globalThis.location?.pathname || '/',
       cur_hash = globalThis.location?.hash || ''
 
-    const loadCached = async (lang, out, signal, force = false) => {
+    const pageCachedLoad = async (lang, out, signal, force = false) => {
         const key = lang + ':' + out
         if (cache_on && !force) {
           const hit = page_cache.get(key)
@@ -144,9 +144,9 @@ export const RT_MAIN = 1,
           next_url = next_key + next_hash
 
         if (!force && next_key === cur_key && next_hash) {
-          if (push) pushUrl(next_url)
+          if (push) urlPush(next_url)
           cur_hash = next_hash
-          scrollToHash(next_hash)
+          hashScroll(next_hash)
           return
         }
 
@@ -156,7 +156,7 @@ export const RT_MAIN = 1,
         inflight = ac
 
         try {
-          const res = await loadCached(lang, out, ac.signal, force)
+          const res = await pageCachedLoad(lang, out, ac.signal, force)
           if (ac.signal.aborted) return
 
           const code = res ? res[0] : RT_NET_ERR
@@ -174,8 +174,8 @@ export const RT_MAIN = 1,
           if (cur_key) scroll_map.set(cur_key, globalThis.scrollY || 0)
           $unClear(un_page_li)
 
-          if (push) pushUrl(next_url, false)
-          else if (canon_path !== parsed.pathname) pushUrl(next_url, true)
+          if (push) urlPush(next_url, false)
+          else if (canon_path !== parsed.pathname) urlPush(next_url, true)
 
           cur_key = next_key
           cur_path = canon_path
@@ -196,7 +196,7 @@ export const RT_MAIN = 1,
           if (typeof next_un === 'function') un_page_li.push(next_un)
 
           if (pop) globalThis.scrollTo?.(0, scroll_map.get(next_key) || 0)
-          else scrollToHash(next_hash)
+          else hashScroll(next_hash)
 
           onDone?.(next_url, canon_path, next_hash, is_nf)
         } catch (err) {
@@ -218,9 +218,9 @@ export const RT_MAIN = 1,
         document,
         (url, same_doc, hash) => {
           if (same_doc) {
-            pushUrl(url)
+            urlPush(url)
             cur_hash = hash
-            scrollToHash(hash)
+            hashScroll(hash)
             return
           }
           void visit(url, true, false, hash, false)
@@ -240,7 +240,7 @@ export const RT_MAIN = 1,
               const loc = globalThis.location,
                 parsed = new URL(picked[0], loc?.href || 'http://127.0.0.1/'),
                 r = routeParse(parsed.pathname, picked[2])
-              void loadCached(r[R_LANG], r[R_OUT], undefined, false)
+              void pageCachedLoad(r[R_LANG], r[R_OUT], undefined, false)
             }, PREFETCH_DELAY_MS)
           })
         : () => {},

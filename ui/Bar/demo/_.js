@@ -1,7 +1,7 @@
 import '../../_demo/_.js'
 import '../../Btn/_.js'
-import { $add, $btn, $div, $on, $txt, $un } from '../../dom/_.js'
 import { $i18n } from '@webc.site/i18n'
+import { $add, $btn, $div, $on, $txt, $un } from '../../dom/_.js'
 import { barRun, barStart } from '../_.js'
 
 export default (dom) => {
@@ -10,9 +10,6 @@ export default (dom) => {
     btn_slow = $btn('Btn Main'),
     btn_multi = $btn('Btn'),
     msg = $div('DemoMsg')
-
-  $add(row, btn_fast, btn_slow, btn_multi)
-  $add(dom, row, msg)
 
   let t_done = ''
 
@@ -43,6 +40,9 @@ export default (dom) => {
       $txt(btn_multi, multi)
       t_done = done
     })
+
+  $add(row, btn_fast, btn_slow, btn_multi)
+  $add(dom, row, msg)
 
   return $un([un_fast, un_slow, un_multi, un_i18n])
 }

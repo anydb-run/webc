@@ -24,7 +24,7 @@ const navActive = (nav_item, out) => {
     const base_seg = nav_out.split('/')[0]
     return out === nav_out || out.startsWith(base_seg + '/')
   },
-  groupComps = (comp_li, side_li, doc_comp_li) => {
+  compGroup = (comp_li, side_li, doc_comp_li) => {
     const brief_map = new Map(
         (side_li || []).map((item) => [item[UL_NAME], item[UL_BRIEF]])
       ),
@@ -37,11 +37,11 @@ const navActive = (nav_item, out) => {
     for (const c of comp_li || []) {
       const name = c[COMP_NAME],
         kind = c[COMP_KIND],
-        entry = [name, brief_map.get(name) || '']
-      if (kind === CK_STYLE) style_li.push(entry)
-      else if (kind === CK_JS) js_li.push(entry)
-      else if (doc_comp_set.has(name)) doc_li.push(entry)
-      else ui_li.push(entry)
+        rec = [name, brief_map.get(name) || '']
+      if (kind === CK_STYLE) style_li.push(rec)
+      else if (kind === CK_JS) js_li.push(rec)
+      else if (doc_comp_set.has(name)) doc_li.push(rec)
+      else ui_li.push(rec)
     }
 
     return [
@@ -59,4 +59,4 @@ const navActive = (nav_item, out) => {
   tKeyOf = (idx) => (idx >= 0 ? T_KEY_LI[idx] || '' : '')
 
 // Shared pure helper tuple passed as 4th argument `h` to all isomorphic Pug templates
-export default [hrefOf, navActive, groupComps, blogPostTotal, tKeyOf]
+export default [hrefOf, navActive, compGroup, blogPostTotal, tKeyOf]

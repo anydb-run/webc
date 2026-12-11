@@ -14,21 +14,17 @@ const mount = (main_el, page_li) => {
     un_toc = null,
     un_blog = null
 
-  const bindToc = () => {
+  const tocBind = () => {
       un_toc?.()
       const toc_el = main_el.querySelector('.Menu.Toc')
       un_toc = toc_el ? tocHydrate(toc_el) : null
     },
-    bindBlog = () => {
+    blogBind = () => {
       un_blog?.()
       un_blog = cur_blog_el ? timelineHydrate(cur_blog_el) : null
-    }
-
-  bindToc()
-  bindBlog()
-
-  // Fine-grained post-patch sync: preserve BlogSide state when DOM node is reused
-  const sync = (next_page_li) => {
+    },
+    // Fine-grained post-patch sync: preserve BlogSide state when DOM node is reused
+    sync = (next_page_li) => {
       const next_body = next_page_li?.[DOC_BODY],
         next_toc = next_page_li?.[DOC_TOC],
         next_blog_el = main_el.querySelector('#BlogSide')
@@ -40,14 +36,17 @@ const mount = (main_el, page_li) => {
       }
       if (next_toc !== prev_toc) {
         prev_toc = next_toc
-        bindToc()
+        tocBind()
       }
       if (next_blog_el !== cur_blog_el) {
         cur_blog_el = next_blog_el
-        bindBlog()
+        blogBind()
       }
     },
     unmount = $un([() => un_md?.(), () => un_toc?.(), () => un_blog?.()])
+
+  tocBind()
+  blogBind()
 
   return [sync, unmount]
 }

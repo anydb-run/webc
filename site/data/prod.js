@@ -40,7 +40,7 @@ const SKIP_LI = ['/c/'],
     PACK_CACHE.set(lang_idx, task)
     return task
   },
-  jsonGet = async (hash_key, signal) => {
+  jsonFetch = async (hash_key, signal) => {
     if (!hash_key) return [RT_NOT_FOUND, null]
     const url = urlOf(PFX_LI[PFX_DATA], hash_key),
       res = await globalThis.fetch(url, {
@@ -62,7 +62,7 @@ const SKIP_LI = ['/c/'],
       hash_key = side_hash_li?.[side_id] || ''
     if (!hash_key) return null
     const task = (async () => {
-      const [code, data] = await jsonGet(hash_key, signal)
+      const [code, data] = await jsonFetch(hash_key, signal)
       if (code !== RT_OK) {
         SIDE_CACHE.delete(cache_key)
         return null
@@ -75,14 +75,13 @@ const SKIP_LI = ['/c/'],
   pageLoad = async (lang, out, signal) => {
     const lang_idx = LANG_LI.indexOf(lang),
       route_idx = ROUTE_MAP.get(out)
-    // O(1) zero-network 404 detection against ROUTE_LI
     if (lang_idx < 0 || route_idx === undefined) {
       return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
     }
     const [side_hash_li, page_hash_li] = await packLoad(lang_idx),
       page_hash = page_hash_li?.[route_idx] || ''
     if (!page_hash) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
-    const [code, page_li] = await jsonGet(page_hash, signal)
+    const [code, page_li] = await jsonFetch(page_hash, signal)
     if (code === RT_NOT_FOUND) return [RT_NOT_FOUND, [VIEW_404, '', '', 0, 0]]
     if (code !== RT_OK || !Array.isArray(page_li)) {
       return [RT_NET_ERR, page_li]

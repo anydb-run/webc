@@ -5,7 +5,7 @@ import { P_SIDE, SIDE_NONE, VIEW_404 } from '../proto.js'
 const DEV_DATA_PFX = '/_d/',
   SITE_RELOAD_PATH = '/_site_reload',
   SKIP_LI = ['/_d/', '/_i18n/', '/_site_reload', '/static/', '/c/', '/font/'],
-  fetchJson = async (url, signal) => {
+  jsonFetch = async (url, signal) => {
     const res = await globalThis.fetch(url, {
       signal,
       credentials: 'omit'
@@ -16,14 +16,14 @@ const DEV_DATA_PFX = '/_d/',
   },
   sideLoad = async (lang, side_id, signal) => {
     if (!side_id) return null
-    const [code, data] = await fetchJson(
+    const [code, data] = await jsonFetch(
       DEV_DATA_PFX + encodeURIComponent(lang) + '/_' + side_id,
       signal
     )
     return code === RT_OK ? data : null
   },
   pageLoad = async (lang, out, signal) => {
-    const [code, page_li] = await fetchJson(
+    const [code, page_li] = await jsonFetch(
       DEV_DATA_PFX + encodeURIComponent(lang) + '/' + out,
       signal
     )
@@ -36,7 +36,6 @@ const DEV_DATA_PFX = '/_d/',
     return [RT_OK, page_li, side_li]
   },
   langReady = (lang) => langWait(lang, 'site'),
-  // Subscribe to dev SSE reload stream and refresh active route in place
   onReady = (reloadFn) => {
     if (typeof globalThis.EventSource !== 'function') return () => {}
     const es = new globalThis.EventSource(SITE_RELOAD_PATH),

@@ -135,7 +135,7 @@ if (!globalThis[APP_KEY]) {
     nav_l = document.getElementById('NavL'),
     nav_r = document.getElementById('NavR'),
     t_li = T_KEY_LI.map(() => ''),
-    detect404Lang = () =>
+    lang404Detect = () =>
       langDetect(
         LANG_LI,
         FROM_LANG,
@@ -145,7 +145,7 @@ if (!globalThis[APP_KEY]) {
 
   let cur_lang =
       boot_view === VIEW_404
-        ? detect404Lang()
+        ? lang404Detect()
         : LANG_LI[boot_lang_idx] ||
           document.documentElement?.getAttribute('lang') ||
           FROM_LANG,

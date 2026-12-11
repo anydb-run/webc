@@ -37,76 +37,74 @@ const HOST_LI = [
       prev_body = page_li?.[UI_BODY],
       un_md = mdHydrate(main_el)
 
-    const bindComp = (comp_name) => {
-      $unClear(comp_un_li)
-      prev_comp = comp_name
-      const comp = COMP_LI.find((c) => c[COMP_NAME] === comp_name),
-        use_box = main_el.querySelector('#InstallMount'),
-        demo_box = main_el.querySelector('#DemoMount')
-      if (!comp || !use_box) return
+    const compBind = (comp_name) => {
+        $unClear(comp_un_li)
+        prev_comp = comp_name
+        const comp = COMP_LI.find((c) => c[COMP_NAME] === comp_name),
+          use_box = main_el.querySelector('#InstallMount'),
+          demo_box = main_el.querySelector('#DemoMount')
+        if (!comp || !use_box) return
 
-      const onlineCmd = (host) => {
-          const url =
-            "'https://" +
-            host +
-            '/npm/' +
-            PKG_NAME +
-            '@' +
-            PKG_VER +
-            '/' +
-            comp_name +
-            ".js'"
-          if (comp[COMP_KIND] === CK_STYLE || !comp[COMP_EXPORT]) {
-            return 'import ' + url
+        const onlineCmd = (host) => {
+            const url =
+              "'https://" +
+              host +
+              '/npm/' +
+              PKG_NAME +
+              '@' +
+              PKG_VER +
+              '/' +
+              comp_name +
+              ".js'"
+            if (comp[COMP_KIND] === CK_STYLE || !comp[COMP_EXPORT]) {
+              return 'import ' + url
+            }
+            return (
+              (comp[COMP_DEF]
+                ? 'import ' + comp_name
+                : 'import * as ' + comp_name) +
+              ' from ' +
+              url
+            )
+          },
+          localCmd = (pm) => {
+            const idx = PM_LI.indexOf(pm)
+            return PM_CMD_LI[idx >= 0 ? idx : 0](comp_name)
           }
-          return (
-            (comp[COMP_DEF]
-              ? 'import ' + comp_name
-              : 'import * as ' + comp_name) +
-            ' from ' +
-            url
+
+        let err_text = ''
+
+        const [setLabels, , un_cmd] = CmdTab(
+            use_box,
+            [
+              ['online', '', HOST_LI, onlineCmd, 'js', KEY_CDN],
+              ['local', '', PM_LI, localCmd, 'sh', KEY_PM]
+            ],
+            'online',
+            KEY_TAB
+          ),
+          un_i18n = $i18n((online, local, load_err) => {
+            err_text = load_err
+            setLabels([online, local])
+          })
+
+        comp_un_li.push(un_cmd)
+        if (typeof un_i18n === 'function') comp_un_li.push(un_i18n)
+
+        if (demo_box && comp[COMP_DEMO] && DEMO_MAP[comp_name]) {
+          comp_un_li.push(
+            lazyMount(demo_box, DEMO_MAP[comp_name], null, () => err_text)
           )
-        },
-        localCmd = (pm) => {
-          const idx = PM_LI.indexOf(pm)
-          return PM_CMD_LI[idx >= 0 ? idx : 0](comp_name)
         }
-
-      let err_text = ''
-      const [setLabels, , un_cmd] = CmdTab(
-        use_box,
-        [
-          ['online', '', HOST_LI, onlineCmd, 'js', KEY_CDN],
-          ['local', '', PM_LI, localCmd, 'sh', KEY_PM]
-        ],
-        'online',
-        KEY_TAB
-      )
-      comp_un_li.push(un_cmd)
-
-      const un_i18n = $i18n((online, local, load_err) => {
-        err_text = load_err
-        setLabels([online, local])
-      })
-      if (typeof un_i18n === 'function') comp_un_li.push(un_i18n)
-
-      if (demo_box && comp[COMP_DEMO] && DEMO_MAP[comp_name]) {
-        comp_un_li.push(
-          lazyMount(demo_box, DEMO_MAP[comp_name], null, () => err_text)
-        )
-      }
-    }
-
-    const init_comp =
-      page_li?.[UI_COMP] ||
-      main_el.querySelector('#DemoPage')?.dataset?.comp ||
-      ''
-    bindComp(init_comp)
-
-    const sync = (next_page_li) => {
+      },
+      init_comp =
+        page_li?.[UI_COMP] ||
+        main_el.querySelector('#DemoPage')?.dataset?.comp ||
+        '',
+      sync = (next_page_li) => {
         const next_comp = next_page_li?.[UI_COMP] || '',
           next_body = next_page_li?.[UI_BODY]
-        if (next_comp !== prev_comp) bindComp(next_comp)
+        if (next_comp !== prev_comp) compBind(next_comp)
         if (next_body !== prev_body) {
           un_md?.()
           prev_body = next_body
@@ -115,6 +113,7 @@ const HOST_LI = [
       },
       unmount = $un([() => un_md?.(), () => $unClear(comp_un_li)])
 
+    compBind(init_comp)
     return [sync, unmount]
   }
 
