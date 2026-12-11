@@ -1,6 +1,7 @@
 import MagicString from 'magic-string'
 import { astWalk, jsParse } from './ast.js'
 import { ERR_KEY_MISSING, ERR_MACRO_ARG } from './const.js'
+import { isStr } from './type.js'
 
 const I18N_PKG = '@webc.site/i18n',
   MACRO_NAME = '$i18n',
@@ -315,7 +316,7 @@ export const COMP_DEP_RE = /^\.\.\/([^/]+)\/_\.js$/,
       if (
         node.type === 'ImportExpression' &&
         node.source?.type === 'Literal' &&
-        typeof node.source.value === 'string'
+        isStr(node.source.value)
       ) {
         const next_src = pubSpecRewrite(node.source.value)
         if (next_src) {

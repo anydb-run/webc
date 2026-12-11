@@ -2,6 +2,7 @@ import { relative } from 'node:path'
 import read from '@1-/read'
 import { astWalk, jsParse } from './ast.js'
 import { posNorm } from './fs.js'
+import { isStr } from './type.js'
 import { walkFiles } from './scan.js'
 
 const pkgNameOf = (spec) => {
@@ -25,15 +26,12 @@ export const importScan = (code, file_path = 'input.js') => {
       }
 
     astWalk(program, (node) => {
-      if (
-        node.type === 'ImportDeclaration' &&
-        typeof node.source?.value === 'string'
-      ) {
+      if (node.type === 'ImportDeclaration' && isStr(node.source?.value)) {
         push(node.source.value)
       } else if (
         node.type === 'ImportExpression' &&
         node.source?.type === 'Literal' &&
-        typeof node.source.value === 'string'
+        isStr(node.source.value)
       ) {
         push(node.source.value)
       }

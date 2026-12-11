@@ -85,6 +85,7 @@
 
 - 一个参数只规定一种类型，禁止“字符串或函数”“单项或列表”这类双形态参数；确实需要两种入口时拆成两个函数，共用底层实现
 - 可选参数只表示“没有传”，不表示“另一种类型”；契约明确时直接调用或访问，不做 `typeof`、`Array.isArray` 之类的防御式兜底
+- 确需判断运行时类型时用构造器比较，例如 `val?.constructor === String`、`=== Array`、`=== Buffer`；Node 侧构建代码统一复用 [pkg/compile/src/type.js](../pkg/compile/src/type.js) 的 `isStr`/`isArr`/`isBuf`/`isU8`
 - 数据元素也统一形状，例如下拉选项固定为 `[value, label, meta?]` 元组，不再同时接受裸字符串和元组
 - 可选回调优先写成 `fn?.(...)`；热路径或需要统一调用时用共享空函数作为默认值，不写 `if (typeof fn === 'function') fn()`
 - 可选卸载句柄直接交给 `$unPush` 收集，由 `$un` 统一清理，不在业务代码里逐处判断返回值类型

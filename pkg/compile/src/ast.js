@@ -1,6 +1,6 @@
 import { parseSync } from 'oxc-parser'
 import { ERR_MACRO_ARG } from './const.js'
-import { isArr } from './type.js'
+import { isArr, isStr } from './type.js'
 
 // Parse JS/ESM source with oxc-parser and throw standardized [ERR_MACRO_ARG, file_path, message] on syntax error
 export const jsParse = (code, file_path = 'input.js') => {
@@ -17,7 +17,7 @@ export const jsParse = (code, file_path = 'input.js') => {
       for (const child of node) astWalk(child, enter, leave, parent, prop_key)
       return
     }
-    if (typeof node.type !== 'string') return
+    if (!isStr(node.type)) return
     const skip = enter?.(node, parent, prop_key) === false
     if (!skip) {
       for (const [key, val] of Object.entries(node)) {
