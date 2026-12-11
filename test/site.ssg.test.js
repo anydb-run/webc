@@ -287,7 +287,7 @@ describe('pkg/site SSG modules', () => {
       ls_li: []
     })
 
-    expect(html).toContain('class="DocGrid WideSide NoToc BlogIdx"')
+    expect(html).toContain('class="DocGrid WideSide BlogIdx"')
     expect(html).toContain('class="TagFilter"')
     expect(html).toContain('class="TlCard"')
     expect(html).toContain('class="DocMain"')
