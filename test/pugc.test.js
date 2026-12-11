@@ -183,8 +183,8 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
     '  if show',
     '    p.Note= show',
     '  ul.List',
-    '    each item in list',
-    '      li(key=item[0] class=(item[0] === active ? "Item A" : "Item"))= item[1]',
+    '    each d in list',
+    '      li(key=d[0] class=(d[0] === active ? "Item A" : "Item"))= d[1]',
     '  article.Md!= body'
   ].join('\n')
 

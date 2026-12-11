@@ -1,3 +1,4 @@
+import { langWait } from '@webc.site/i18n'
 import {
   FROM_IDX,
   LANG_HASH_LI,
@@ -10,7 +11,8 @@ import {
 import { RT_NET_ERR, RT_NOT_FOUND, RT_OK } from '../../ui/router/_.js'
 import { P_SIDE, SIDE_NONE, VIEW_404 } from '../proto.js'
 
-const ROUTE_MAP = new Map(ROUTE_LI.map((out, idx) => [out, idx])),
+const SKIP_LI = ['/c/'],
+  ROUTE_MAP = new Map(ROUTE_LI.map((out, idx) => [out, idx])),
   PACK_CACHE = new Map(),
   SIDE_CACHE = new Map(),
   urlOf = (pfx, key) => {
@@ -92,9 +94,7 @@ const ROUTE_MAP = new Map(ROUTE_LI.map((out, idx) => [out, idx])),
           : null
     return [RT_OK, page_li, side_li]
   },
-  cacheClear = () => {
-    SIDE_CACHE.clear()
-  }
+  langReady = (lang) => langWait(lang)
 
-// Prod content-addressed CDN data driver tuple: [pageLoad, sideLoad, cacheClear]
-export default [pageLoad, sideLoad, cacheClear]
+// Prod driver tuple: [pageLoad, sideLoad, langReady, onReady, skip_li]
+export default [pageLoad, sideLoad, langReady, null, SKIP_LI]

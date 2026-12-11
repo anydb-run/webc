@@ -12,7 +12,7 @@ import '../../ui/Back/_.js'
 import { CODE } from '@i18n.site/lang/CODE.js'
 import { COMP_LI } from '@webc.site/catalog'
 import dataDriver from '@webc.site/data'
-import { $i18n, langDetect, langSet, langWait } from '@webc.site/i18n'
+import { $i18n, langDetect, langSet } from '@webc.site/i18n'
 import {
   DOC_COMP_LI,
   FONT_MATH,
@@ -65,8 +65,6 @@ import navLTpl from '../pug/navL.pug'
 import viewLoad from '../view/load.js'
 
 const APP_KEY = Symbol.for('webc.app'),
-  RELOAD_KEY = Symbol.for('webc.reload'),
-  SKIP_LI = ['/_d/', '/_i18n/', '/_site_reload', '/static/', '/c/', '/font/'],
   FROM_LANG = LANG_LI[FROM_IDX] || 'zh',
   LANG_SET = new Set(LANG_LI),
   ROUTE_SET = new Set(ROUTE_LI),
@@ -123,7 +121,7 @@ const APP_KEY = Symbol.for('webc.app'),
 if (!globalThis[APP_KEY]) {
   globalThis[APP_KEY] = true
 
-  const [dataPageLoad, sideLoad, dataCacheClear] = dataDriver,
+  const [dataPageLoad, sideLoad, langReady, onReady, skip_li] = dataDriver,
     boot_li = bootRead(),
     boot_lang_idx = boot_li[W_LANG],
     boot_route_idx = boot_li[W_ROUTE],
@@ -153,11 +151,8 @@ if (!globalThis[APP_KEY]) {
       boot_view === VIEW_404 ? '404' : ROUTE_LI[boot_route_idx] || 'index',
     cur_menu_el = document.getElementById('NavMenu'),
     un_nav_menu = navMenuHydrate(cur_menu_el, document.body),
-    // Compiled navL DOM instance: [patch, unmount] (initialized lazily on first client nav)
     nav_inst = null,
-    // SSR initial mount cleanup (unmounted on first client nav, zero SSR hydration)
     un_ssr = null,
-    // Active compiled view instance: [view_id, domPatch, mountSync, unmount]
     cur_view = null,
     routerGo = (to) => globalThis.location?.assign?.(to)
 
@@ -244,7 +239,7 @@ if (!globalThis[APP_KEY]) {
         cur_lang = lang
         langSet(lang)
       }
-      await langWait(lang, 'site')
+      await langReady(lang)
       await Promise.resolve()
     },
     pageLoad = async (lang, out, signal) => {
@@ -254,7 +249,6 @@ if (!globalThis[APP_KEY]) {
       ])
       return res
     },
-    // Patch #NavL in place via compiled navL.pug DOM module; re-bind menu only if DOM node changes
     navSync = (lang, out, flags) => {
       if (!nav_l) return
       const is_subpage = Boolean(flags & FLAG_SUBPAGE),
@@ -301,7 +295,6 @@ if (!globalThis[APP_KEY]) {
       )
       navSync(next_lang, next_out, flags)
     },
-    // Same view: patch compiled DOM in place; different view or first nav: swap compiled DOM instance
     viewSwap = (el_main, view_mod, page_li, side_li, route_li, is_nf) => {
       const next_view_id = is_nf ? VIEW_404 : page_li[P_VIEW],
         ctx_li = ctxMake(route_li[0], is_nf ? '404' : route_li[1])
@@ -355,7 +348,7 @@ if (!globalThis[APP_KEY]) {
     viewSwap,
     [
       [RT_MAIN, main_el],
-      [RT_SKIP, SKIP_LI],
+      [RT_SKIP, skip_li],
       [RT_ON_START, barStart],
       [RT_ON_SWAP, onSwap],
       [RT_ON_ERR, (next_url) => globalThis.location?.assign?.(next_url)]
@@ -363,14 +356,15 @@ if (!globalThis[APP_KEY]) {
   )
   routerGo = go
 
-  globalThis[RELOAD_KEY] = () => {
-    cacheClear()
-    dataCacheClear()
-    const loc = globalThis.location
-    void go(
-      (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || ''),
-      true
-    )
+  if (typeof onReady === 'function') {
+    onReady(() => {
+      cacheClear()
+      const loc = globalThis.location
+      void go(
+        (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || ''),
+        true
+      )
+    })
   }
 
   if (nav_r) {

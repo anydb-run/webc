@@ -1,7 +1,10 @@
+import { langWait } from '@webc.site/i18n'
 import { RT_NET_ERR, RT_NOT_FOUND, RT_OK } from '../../ui/router/_.js'
 import { P_SIDE, SIDE_NONE, VIEW_404 } from '../proto.js'
 
 const DEV_DATA_PFX = '/_d/',
+  SITE_RELOAD_PATH = '/_site_reload',
+  SKIP_LI = ['/_d/', '/_i18n/', '/_site_reload', '/static/', '/c/', '/font/'],
   fetchJson = async (url, signal) => {
     const res = await globalThis.fetch(url, {
       signal,
@@ -32,7 +35,16 @@ const DEV_DATA_PFX = '/_d/',
       side_li = side_id ? await sideLoad(lang, side_id, signal) : null
     return [RT_OK, page_li, side_li]
   },
-  cacheClear = () => {}
+  langReady = (lang) => langWait(lang, 'site'),
+  // Subscribe to dev SSE reload stream and refresh active route in place
+  onReady = (reloadFn) => {
+    if (typeof globalThis.EventSource !== 'function') return () => {}
+    const es = new globalThis.EventSource(SITE_RELOAD_PATH)
+    es.onmessage = ({ data }) => {
+      if (data === 'reload') reloadFn()
+    }
+    return () => es.close()
+  }
 
-// Dev data driver tuple: [pageLoad, sideLoad, cacheClear]
-export default [pageLoad, sideLoad, cacheClear]
+// Dev driver tuple: [pageLoad, sideLoad, langReady, onReady, skip_li]
+export default [pageLoad, sideLoad, langReady, onReady, SKIP_LI]

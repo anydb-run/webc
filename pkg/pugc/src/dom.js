@@ -19,11 +19,11 @@ const pathExpr = (path, root_name) => {
     }
     return expr
   },
-  // Emit a nested block factory (recursive) returning JS lines and collecting top-level template declarations
+  // Emit a nested block factory using $$ internal identifiers so template vars can never shadow compiler state
   blockEmit = (ir, tpl_li, id_box, param_sig, is_top = false) => {
     const [html, op_li, decl_li, stmt_li, sub_li] = ir,
-      tpl_id = 'T' + tpl_li.length,
-      fn_id = 'B' + id_box[0]++
+      tpl_id = '$$T' + tpl_li.length,
+      fn_id = '$$B' + id_box[0]++
 
     tpl_li.push('const ' + tpl_id + '=$tpl(' + JSON.stringify(html) + ');')
 
@@ -38,9 +38,9 @@ const pathExpr = (path, root_name) => {
       const k = path.join('.')
       let v = path_var_map.get(k)
       if (!v) {
-        v = '_e' + path_var_map.size
+        v = '$$e' + path_var_map.size
         path_var_map.set(k, v)
-        node_decls.push('const ' + v + '=' + pathExpr(path, '_r') + ';')
+        node_decls.push('const ' + v + '=' + pathExpr(path, '$$r') + ';')
       }
       return v
     }
@@ -55,86 +55,86 @@ const pathExpr = (path, root_name) => {
       if (kind === OP_TEXT) {
         const si = slot_idx++
         patch_lines.push(
-          'const _v' +
+          'const $$v' +
             si +
             '=(' +
             op[2] +
-            ');if(_d[' +
+            ');if($$d[' +
             si +
-            ']!==_v' +
+            ']!==$$v' +
             si +
             ')$t(' +
             el_v +
-            ',_d[' +
+            ',$$d[' +
             si +
-            ']=_v' +
+            ']=$$v' +
             si +
             ');'
         )
       } else if (kind === OP_RAW) {
         const si = slot_idx++
         patch_lines.push(
-          'const _v' +
+          'const $$v' +
             si +
             '=(' +
             op[2] +
-            ');if(_d[' +
+            ');if($$d[' +
             si +
-            ']!==_v' +
+            ']!==$$v' +
             si +
             ')$h(' +
             el_v +
-            ',_d[' +
+            ',$$d[' +
             si +
-            ']=_v' +
+            ']=$$v' +
             si +
             ');'
         )
       } else if (kind === OP_ATTR) {
         const si = slot_idx++
         patch_lines.push(
-          'const _v' +
+          'const $$v' +
             si +
             '=(' +
             op[3] +
-            ');if(_d[' +
+            ');if($$d[' +
             si +
-            ']!==_v' +
+            ']!==$$v' +
             si +
             ')$a(' +
             el_v +
             ',' +
             JSON.stringify(op[2]) +
-            ',_d[' +
+            ',$$d[' +
             si +
-            ']=_v' +
+            ']=$$v' +
             si +
             ');'
         )
       } else if (kind === OP_CLS) {
         const si = slot_idx++
         patch_lines.push(
-          'const _v' +
+          'const $$v' +
             si +
             '=$cls(' +
             op[2].join(',') +
-            ');if(_d[' +
+            ');if($$d[' +
             si +
-            ']!==_v' +
+            ']!==$$v' +
             si +
             ')$c(' +
             el_v +
-            ',_d[' +
+            ',$$d[' +
             si +
-            ']=_v' +
+            ']=$$v' +
             si +
             ');'
         )
       } else if (kind === OP_IF) {
         const branch_li = op[2],
           ctrl_i = ctrl_decls.length,
-          up_v = '_if' + ctrl_i,
-          un_v = '_iu' + ctrl_i,
+          up_v = '$$if' + ctrl_i,
+          un_v = '$$iu' + ctrl_i,
           br_names = []
 
         for (let b = 0; b < branch_li.length; ++b) {
@@ -176,8 +176,8 @@ const pathExpr = (path, root_name) => {
       } else if (kind === OP_EACH) {
         const [, , obj_expr, val_name, key_name, key_expr, sub_id] = op,
           ctrl_i = ctrl_decls.length,
-          up_v = '_ea' + ctrl_i,
-          un_v = '_eu' + ctrl_i,
+          up_v = '$$ea' + ctrl_i,
+          un_v = '$$eu' + ctrl_i,
           item_sig = key_name ? val_name + ',' + key_name : val_name,
           [sub_fn_id, sub_code] = blockEmit(
             sub_li[sub_id],
@@ -212,23 +212,23 @@ const pathExpr = (path, root_name) => {
       outer_params = param_sig ? param_sig.split(',').filter(Boolean) : [],
       all_lets = [...new Set([...outer_params, ...uniq_decls])],
       let_line = all_lets.length > 0 ? 'let ' + all_lets.join(',') + ';' : '',
-      patch_params = outer_params.map((n) => '_' + n).join(','),
-      param_assigns = outer_params.map((n) => n + '=_' + n + ';').join(''),
+      patch_params = outer_params.map((_, i) => '$$p' + i).join(','),
+      param_assigns = outer_params.map((n, i) => n + '=$$p' + i + ';').join(''),
       stmt_code = stmt_li.map((s) => s + ';').join('\n'),
-      un_expr = '()=>$rmBlock(_r,[' + un_names.join(',') + '])',
+      un_expr = '()=>$rmBlock($$r,[' + un_names.join(',') + '])',
       body_lines = [
-        'const ' + fn_id + '=()=>{',
-        'const [_f,_r]=' + tpl_id + '(),_d=[];',
+        'const ' + fn_id + '=() => {',
+        'const [$$f,$$r]=' + tpl_id + '(),$$d=[];',
         let_line,
         ...node_decls,
         ...nested_fns,
         ...ctrl_decls,
-        'const _u=(' + patch_params + ')=>{',
+        'const $$u=(' + patch_params + ')=>{',
         param_assigns,
         stmt_code,
         ...patch_lines,
         '};',
-        'return [_f,_r,_u,' + un_expr + '];',
+        'return [$$f,$$r,$$u,' + un_expr + '];',
         '};'
       ]
 
@@ -238,9 +238,9 @@ const pathExpr = (path, root_name) => {
         [
           ...body_lines,
           'export default (' + param_sig + ')=>{',
-          'const [_f,_r,_u,_x]=' + fn_id + '();',
-          '_u(' + param_sig + ');',
-          'return [_f,_r,_u,_x];',
+          'const [$$f,$$r,$$u,$$x]=' + fn_id + '();',
+          '$$u(' + param_sig + ');',
+          'return [$$f,$$r,$$u,$$x];',
           '};'
         ].join('\n')
       ]

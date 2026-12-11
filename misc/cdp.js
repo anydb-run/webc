@@ -1,0 +1,242 @@
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const BIN_CAND_LI = [
+    process.env.CDP_BIN || '',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser'
+  ],
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  browserBinFind = () => {
+    for (const p of BIN_CAND_LI) {
+      if (p && existsSync(p)) return p
+    }
+    throw new Error(
+      'No headless CDP browser binary found. Set CDP_BIN or CDP_WS.'
+    )
+  },
+  // Open WebSocket connection to a CDP endpoint and return [send, onEvent, close]
+  wsConnect = (ws_url) =>
+    new Promise((resolve, reject) => {
+      const ws = new WebSocket(ws_url),
+        pending = new Map(),
+        evt_map = new Map()
+      let seq = 0
+
+      ws.onopen = () => {
+        const send = (method, params = {}, session_id = '') =>
+            new Promise((ok, fail) => {
+              const id = ++seq,
+                msg = session_id
+                  ? { id, method, params, sessionId: session_id }
+                  : { id, method, params }
+              pending.set(id, [ok, fail])
+              ws.send(JSON.stringify(msg))
+            }),
+          onEvent = (method, fn) => {
+            let set = evt_map.get(method)
+            if (!set) {
+              set = new Set()
+              evt_map.set(method, set)
+            }
+            set.add(fn)
+            return () => set.delete(fn)
+          },
+          close = () => {
+            try {
+              ws.close()
+            } catch {}
+          }
+        resolve([send, onEvent, close])
+      }
+      ws.onerror = (err) => reject(err)
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(String(ev.data))
+        if (msg.id) {
+          const hit = pending.get(msg.id)
+          if (hit) {
+            pending.delete(msg.id)
+            if (msg.error) hit[1](new Error(msg.error.message || 'CDP error'))
+            else hit[0](msg.result)
+          }
+          return
+        }
+        if (msg.method) {
+          const set = evt_map.get(msg.method)
+          if (set) {
+            for (const fn of [...set]) fn(msg.params, msg.sessionId || '')
+          }
+        }
+      }
+    }),
+  // Wait for browser stderr to print "DevTools listening on ws://..."
+  wsUrlRead = async (proc, timeout_ms = 10000) => {
+    const reader = proc.stderr.getReader(),
+      dec = new TextDecoder(),
+      deadline = Date.now() + timeout_ms
+    let buf = ''
+    while (Date.now() < deadline) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buf += dec.decode(value, { stream: true })
+      const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/)
+      if (m) {
+        void reader.cancel().catch(() => {})
+        return m[1]
+      }
+    }
+    throw new Error('Timed out waiting for headless CDP WebSocket URL: ' + buf)
+  }
+
+// Launch local headless Chromium (or connect to CDP_WS) and return [openPage, close]
+export const cdpLaunch = async () => {
+  let proc = null,
+    user_dir = '',
+    ws_url = process.env.CDP_WS || ''
+
+  if (!ws_url) {
+    const bin = browserBinFind()
+    user_dir = mkdtempSync(join(tmpdir(), 'webc-cdp-'))
+    proc = Bun.spawn(
+      [
+        bin,
+        '--headless=new',
+        '--remote-debugging-port=0',
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-gpu',
+        '--disable-extensions',
+        '--disable-background-networking',
+        '--user-data-dir=' + user_dir,
+        'about:blank'
+      ],
+      { stdout: 'pipe', stderr: 'pipe' }
+    )
+    ws_url = await wsUrlRead(proc)
+  }
+
+  const [send, onEvent, wsClose] = await wsConnect(ws_url),
+    // Open an isolated page target and return [nav, evalJs, resize, statsGet, statsClear, closePage]
+    openPage = async (w = 1280, h = 800) => {
+      const { targetId } = await send('Target.createTarget', {
+          url: 'about:blank'
+        }),
+        { sessionId } = await send('Target.attachToTarget', {
+          targetId,
+          flatten: true
+        }),
+        psend = (m, p = {}) => send(m, p, sessionId),
+        err_li = [],
+        req_li = [],
+        fail_li = [],
+        req_map = new Map()
+
+      await psend('Page.enable')
+      await psend('Runtime.enable')
+      await psend('Network.enable')
+      await psend('Log.enable')
+      await psend('Emulation.setDeviceMetricsOverride', {
+        width: w,
+        height: h,
+        deviceScaleFactor: 1,
+        mobile: w <= 500
+      })
+
+      const un_li = [
+          onEvent('Runtime.exceptionThrown', (p, sid) => {
+            if (sid !== sessionId) return
+            const d = p.exceptionDetails
+            err_li.push(
+              d?.exception?.description || d?.text || 'Runtime exception'
+            )
+          }),
+          onEvent('Runtime.consoleAPICalled', (p, sid) => {
+            if (sid !== sessionId || p.type !== 'error') return
+            err_li.push(
+              (p.args || [])
+                .map((a) => a.value ?? a.description ?? '')
+                .join(' ')
+            )
+          }),
+          onEvent('Network.requestWillBeSent', (p, sid) => {
+            if (sid !== sessionId) return
+            req_map.set(p.requestId, [p.request.url, p.type || ''])
+          }),
+          onEvent('Network.responseReceived', (p, sid) => {
+            if (sid !== sessionId) return
+            const url = p.response.url,
+              status = p.response.status,
+              mime = p.response.mimeType || '',
+              type = p.type || req_map.get(p.requestId)?.[1] || ''
+            req_li.push([url, status, mime, type])
+          }),
+          onEvent('Network.loadingFailed', (p, sid) => {
+            if (sid !== sessionId || p.canceled) return
+            const info = req_map.get(p.requestId) || ['', '']
+            fail_li.push([info[0], p.errorText || 'failed', info[1]])
+          })
+        ],
+        nav = async (url, wait_ms = 250) => {
+          await new Promise((ok) => {
+            const un = onEvent('Page.loadEventFired', (_p, sid) => {
+              if (sid !== sessionId) return
+              un()
+              ok()
+            })
+            void psend('Page.navigate', { url })
+          })
+          await sleep(wait_ms)
+        },
+        evalJs = async (expr) => {
+          const res = await psend('Runtime.evaluate', {
+            expression: '(async () => { return (' + expr + ') })()',
+            awaitPromise: true,
+            returnByValue: true
+          })
+          if (res.exceptionDetails) {
+            throw new Error(
+              res.exceptionDetails.exception?.description ||
+                res.exceptionDetails.text ||
+                'eval failed'
+            )
+          }
+          return res.result?.value
+        },
+        resize = (nw, nh) =>
+          psend('Emulation.setDeviceMetricsOverride', {
+            width: nw,
+            height: nh,
+            deviceScaleFactor: 1,
+            mobile: nw <= 500
+          }),
+        statsGet = () => [[...err_li], [...req_li], [...fail_li]],
+        statsClear = () => {
+          err_li.length = 0
+          req_li.length = 0
+          fail_li.length = 0
+        },
+        closePage = async () => {
+          for (const un of un_li) un()
+          await send('Target.closeTarget', { targetId }).catch(() => {})
+        }
+
+      return [nav, evalJs, resize, statsGet, statsClear, closePage]
+    },
+    close = async () => {
+      wsClose()
+      if (proc) {
+        try {
+          proc.kill()
+          await proc.exited
+        } catch {}
+      }
+      if (user_dir) rmSync(user_dir, { recursive: true, force: true })
+    }
+
+  return [openPage, close]
+}

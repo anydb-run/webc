@@ -3,7 +3,7 @@ import write from '@3-/write'
 import { pkgVerRead } from '@webc.site/compile/fs.js'
 import { i18nBootCode } from '@webc.site/rsbuild/boot.js'
 import { catalogCodeGen } from './catalog.js'
-import { DEFAULT_PKG_NAME, PFX_I18N, SITE_RELOAD_PATH } from './const.js'
+import { DEFAULT_PKG_NAME, PFX_I18N } from './const.js'
 import { metaCodeGen } from './meta.js'
 
 const sharedFilesWrite = async (
@@ -75,18 +75,7 @@ export const devEntryPrep = async (
         pkg_name
       ),
       boot_name = './dev-boot.js',
-      boot_file = join(cache_dir, 'dev-boot.js'),
-      sse_code =
-        "if (typeof globalThis.EventSource === 'function') {\n" +
-        '  new globalThis.EventSource(' +
-        JSON.stringify(SITE_RELOAD_PATH) +
-        ').onmessage = ({ data }) => {\n' +
-        "    if (data !== 'reload') return\n" +
-        "    const fn = globalThis[Symbol.for('webc.reload')]\n" +
-        '    if (fn) fn()\n' +
-        '    else location.reload()\n' +
-        '  }\n' +
-        '}\n'
+      boot_file = join(cache_dir, 'dev-boot.js')
 
     write(
       boot_file,
@@ -96,7 +85,7 @@ export const devEntryPrep = async (
         lang_expr:
           'document.documentElement.lang || ' + JSON.stringify(conf.from),
         dev_watch: true
-      }) + sse_code
+      })
     )
 
     const app_entry = appWrapWrite(

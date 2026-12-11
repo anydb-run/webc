@@ -504,8 +504,7 @@ export const siteRenderer = async (conf) => {
       page_li_all,
       assets,
       preload_li = [],
-      math_font_url = '/font/math.woff2',
-      dev_reload = ''
+      math_font_url = '/font/math.woff2'
     ) => {
       const dict = await langDict(lang),
         t_li = await langTLi(lang),
@@ -562,7 +561,7 @@ export const siteRenderer = async (conf) => {
 
       return pugFn('_.pug')(
         head_li,
-        [nav_l_html, main_html, jsonScriptSafe(boot_li), dev_reload],
+        [nav_l_html, main_html, jsonScriptSafe(boot_li)],
         ctx_li,
         helper_li
       )
@@ -573,8 +572,7 @@ export const siteRenderer = async (conf) => {
       comp_li,
       page_li_all,
       assets,
-      preload_li = [],
-      dev_reload = ''
+      preload_li = []
     ) => {
       const lang = conf.from,
         lang_idx = Math.max(0, lang_li.indexOf(lang)),
@@ -613,7 +611,7 @@ export const siteRenderer = async (conf) => {
 
       return pugFn('_.pug')(
         head_li,
-        [nav_l_html, main_html, jsonScriptSafe(boot_li), dev_reload],
+        [nav_l_html, main_html, jsonScriptSafe(boot_li)],
         ctx_li,
         helper_li
       )
