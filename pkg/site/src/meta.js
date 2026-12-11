@@ -46,6 +46,9 @@ export const metaCodeGen = (
     '  NAV_LI = ' +
     JSON.stringify(conf.nav_li) +
     ',\n' +
+    '  BACK_LI = ' +
+    JSON.stringify(conf.back_li || [[0, '', -1]]) +
+    ',\n' +
     '  DOC_COMP_LI = ' +
     JSON.stringify(conf.doc_comp) +
     ',\n' +

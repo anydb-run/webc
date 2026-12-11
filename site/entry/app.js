@@ -14,6 +14,7 @@ import { COMP_LI } from '@webc.site/catalog'
 import dataDriver from '@webc.site/data'
 import { $i18n, langDetect, langSet } from '@webc.site/i18n'
 import {
+  BACK_LI,
   DOC_COMP_LI,
   FONT_MATH,
   FROM_IDX,
@@ -44,8 +45,8 @@ import {
 import Search from '../../ui/Search/_.js'
 import helper_li from '../helper.js'
 import {
+  BACK_NONE,
   FLAG_MATH,
-  FLAG_SUBPAGE,
   P_DESC,
   P_FLAGS,
   P_TITLE,
@@ -59,7 +60,8 @@ import {
   W_FLAGS,
   W_LANG,
   W_ROUTE,
-  W_VIEW
+  W_VIEW,
+  backIdOf
 } from '../proto.js'
 import navLTpl from '../pug/navL.pug'
 import viewLoad from '../view/load.js'
@@ -251,23 +253,18 @@ if (!globalThis[APP_KEY]) {
     },
     navSync = (lang, out, flags) => {
       if (!nav_l) return
-      const is_subpage = Boolean(flags & FLAG_SUBPAGE),
+      const back_entry = BACK_LI[backIdOf(flags)] || [BACK_NONE, '', -1],
         ctx_li = ctxMake(lang, out)
       if (!nav_inst) {
         un_nav_menu?.()
         un_nav_menu = null
         cur_menu_el = null
         $clear(nav_l)
-        const [frag, , patch, un] = navLTpl(
-          [is_subpage],
-          null,
-          ctx_li,
-          helper_li
-        )
+        const [frag, , patch, un] = navLTpl(back_entry, null, ctx_li, helper_li)
         nav_l.append(frag)
         nav_inst = [patch, un]
       } else {
-        nav_inst[0]([is_subpage], null, ctx_li, helper_li)
+        nav_inst[0](back_entry, null, ctx_li, helper_li)
       }
       const next_menu_el = document.getElementById('NavMenu')
       if (next_menu_el !== cur_menu_el) {

@@ -1,34 +1,25 @@
-# Bar
+# 延迟显现的顶部刷新进度条（支持单例幂等与并发计数）
 
-顶部延迟刷新进度条组件，用于路由切换与异步加载反馈。
+在视口顶部显示延迟显现的加载进度条，默认延迟 200 毫秒以避开快速请求闪烁，多次并发调用自动合并为同一条进度条。
 
-## 特性
-
-- 默认延迟 `200ms` 才显现，快网速下零闪烁打扰
-- 按宿主容器全局单例管理，并发多次调用自动引用计数，永不出现多条重叠
-- 返回的 `done()` 句柄幂等，重复调用安全
-- 指数渐近推进配合流光微光动画，完成时平滑拉满至 100% 后淡出
-- 仅动画 `transform` 与 `opacity`，零布局回流，兼容 `prefers-reduced-motion`
-
-## 接口
-
-- `BAR_DELAY = 1`：延迟显现毫秒数（默认 `200`）
-- `BAR_HOST = 2`：挂载容器（默认 `document.body`）
-- `barStart(opt_li = []) => done`：启动一次任务并返回幂等结束函数
-- `barRun(fn, opt_li = []) => Promise`：包装异步函数自动启停进度条
-- `barDone(host = null)`：强制完成并清理当前进度条
-
-## 示例
+## 使用示例
 
 ```js
-import { BAR_DELAY, barRun, barStart } from './ui/Bar/_.js'
-
-const done = barStart([[BAR_DELAY, 200]])
+const done = barStart()
 try {
-  await fetch('/data')
+  await loadData()
 } finally {
   done()
 }
 
-await barRun(() => fetch('/data'))
+await barRun(() => loadData(), [[BAR_DELAY, 200]])
 ```
+
+## 参数与导出
+
+- `barStart(opt_li = [])`：启动一次加载计数并返回幂等 `done()` 结束函数，重复调用 `done()` 安全
+- `barRun(fn, opt_li = [])`：包装异步任务自动启停进度条并返回任务结果
+- `barDone(host)`：强制完成并清除指定宿主上的进度条
+- `BAR_DELAY = 1`：配置键，延迟显现毫秒数（默认 `200`）
+- `BAR_HOST = 2`：配置键，挂载容器节点（默认 `document.body`）
+- 默认导出同 `barStart`

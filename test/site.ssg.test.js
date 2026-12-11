@@ -303,7 +303,9 @@ describe('pkg/site SSG modules', () => {
       '<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/18s@0.2.24/_.css">'
     )
     expect(html).toContain('class="DocGrid WideSide BlogPost"')
-    expect(html).toContain('class="BtnC Back BlogBack" href="/zh/blog/"')
+    expect(html).toContain('class="BtnC Back Mob" href="/zh/blog/"')
+    expect(html).toContain('class="NavMenu FoldMob" id="NavMenu"')
+    expect(html).not.toContain('BlogBack')
     expect(html).toContain('class="Timeline" id="BlogSide"')
     expect(html).toContain('class="TlYear"')
     expect(html).toContain('<span class="TlYearTxt">2026</span>')

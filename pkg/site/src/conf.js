@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import read from '@1-/read'
 import ntLoad from '@i18n.site/nt/load.js'
-import { tIdxOf } from '../../../site/proto.js'
+import { BACK_ALL, BACK_MOB, BACK_NONE, tIdxOf } from '../../../site/proto.js'
 import {
   DEFAULT_CDN_OUT,
   DEFAULT_CDN_PREFIX,
@@ -103,6 +103,21 @@ export const confLoad = async ({
         navOutNorm(it.href),
         String(it.match || '')
       ]),
+    // Deduplicated back-slot table indexed by back_id (0 = no back button): [[mode, out, t_idx], ...]
+    back_li = [[BACK_NONE, '', -1]],
+    backIdRegister = (raw_back) => {
+      if (!raw_back || typeof raw_back !== 'object') return 0
+      const mode_str = String(raw_back.mode || 'all').trim(),
+        mode = mode_str === 'mob' ? BACK_MOB : BACK_ALL,
+        out = navOutNorm(raw_back.out || '/'),
+        label_idx = tIdxOf(String(raw_back.label || ''))
+      for (let i = 1; i < back_li.length; ++i) {
+        const b = back_li[i]
+        if (b[0] === mode && b[1] === out && b[2] === label_idx) return i
+      }
+      back_li.push([mode, out, label_idx])
+      return back_li.length - 1
+    },
     route_li = toArr(raw.route)
       .filter((r) => r && typeof r === 'object')
       .map((r) => ({
@@ -111,6 +126,7 @@ export const confLoad = async ({
         out: String(r.out || ''),
         view: String(r.view || 'doc'),
         rss: r.rss === true || r.rss === 'true' ? 'true' : String(r.rss || ''),
+        back_id: backIdRegister(r.back),
         href_base: String(r.href_base || ''),
         dir_base: String(r.dir_base || ''),
         img_base: String(r.img_base || ''),
@@ -162,6 +178,7 @@ export const confLoad = async ({
       theme: String(fav_raw.theme || '#0071e3')
     },
     nav_li,
+    back_li,
     route_li
   }
 }

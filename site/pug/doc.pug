@@ -15,7 +15,6 @@
 - const eff_author = doc_author || def_author || ''
 - const all_tag_txt = t_li[19] || 'All'
 - const rss_txt = t_li[18] || 'RSS'
-- const back_blog_txt = t_li[20] || 'Blog'
 section.DocPage
   div(class=grid_cls)
     if has_blog_side
@@ -58,9 +57,6 @@ section.DocPage
           each d in doc_nav_li
             a(key=d[0] class=(d[0] === out ? 'MenuItem A' : 'MenuItem') href=hrefOf(lang, d[0], ext))= d[1]
     .DocMain
-      if is_blog && !is_blog_idx
-        a.BtnC.Back.BlogBack(href=hrefOf(lang, 'blog/index', ext) aria-label=back_blog_txt title=back_blog_txt)
-          span.Ico
       .H1
         h1= md_title || title
       if doc_date || eff_author

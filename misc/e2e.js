@@ -328,6 +328,54 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
         label + ' expected #BlogSide DOM node to be reused in place'
       )
 
+      // Verify blog post #NavL: desktop keeps full NavList & hides Back.Mob; mobile shows Back.Mob + folded NavMenuBtn
+      const blog_desk_nav = await evalJs(`(() => {
+        const back = document.querySelector('#NavL a.Back.Mob')
+        const list = document.querySelector('#NavMenu .NavList')
+        const btn = document.querySelector('#NavMenu .NavMenuBtn')
+        return [
+          back ? getComputedStyle(back).display : 'missing',
+          list ? getComputedStyle(list).display : 'missing',
+          btn ? getComputedStyle(btn).display : 'missing',
+          Boolean(document.querySelector('.BlogBack'))
+        ]
+      })()`)
+      assert(
+        blog_desk_nav[0] === 'none' &&
+          blog_desk_nav[1] !== 'none' &&
+          blog_desk_nav[2] === 'none' &&
+          blog_desk_nav[3] === false,
+        label +
+          ' blog post desktop #NavL mismatch: ' +
+          JSON.stringify(blog_desk_nav)
+      )
+
+      await resize(390, 844)
+      await sleep(60)
+      const blog_mob_nav = await evalJs(`(() => {
+        const back = document.querySelector('#NavL a.Back.Mob')
+        const list = document.querySelector('#NavMenu .NavList')
+        const btn = document.querySelector('#NavMenu .NavMenuBtn')
+        return [
+          back ? getComputedStyle(back).display : 'missing',
+          list ? getComputedStyle(list).display : 'missing',
+          btn ? getComputedStyle(btn).display : 'missing'
+        ]
+      })()`)
+      assert(
+        blog_mob_nav[0] !== 'none' &&
+          blog_mob_nav[1] === 'none' &&
+          blog_mob_nav[2] !== 'none',
+        label +
+          ' blog post mobile #NavL mismatch: ' +
+          JSON.stringify(blog_mob_nav)
+      )
+      // Clicking mobile #NavL Back returns smoothly to /zh/blog/
+      await clickAndWait(evalJs, '#NavL a.Back.Mob', '/zh/blog/')
+      assertNoHtmlReload('blog/markdown->blog(mob-back)')
+      await resize(1280, 800)
+      await sleep(60)
+
       // Blog -> UI catalog -> UI detail (Copy) -> Back to UI catalog
       await clickAndWait(evalJs, '#NavMenu a[data-key="ui"]', '/zh/ui/')
       assertNoHtmlReload('blog->ui')

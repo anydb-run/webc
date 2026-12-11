@@ -7,11 +7,20 @@ export const SCHEMA_VER = 1,
   VIEW_UI = 4,
   VIEW_404 = 5,
   VIEW_NAME_LI = ['', 'home', 'doc', 'uiLs', 'ui', 'http404'],
-  // Bitmask flags on page tuple
+  // Bitmask flags on page tuple (low 8 bits = page flags, high bits = back_id index into BACK_LI)
   FLAG_MATH = 1,
-  FLAG_SUBPAGE = 2,
   FLAG_BLOG = 4,
   FLAG_BLOG_IDX = 8,
+  // Back button display mode in #NavL
+  BACK_NONE = 0,
+  BACK_ALL = 1,
+  BACK_MOB = 2,
+  // BACK_LI entry tuple: [mode, out, t_idx]
+  B_MODE = 0,
+  B_OUT = 1,
+  B_LABEL = 2,
+  backIdOf = (flags) => (flags || 0) >>> 8,
+  flagsWithBack = (flags, back_id = 0) => (flags & 255) | (back_id << 8),
   // Shared per-language side collection IDs
   SIDE_NONE = 0,
   SIDE_DOC = 1,

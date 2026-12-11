@@ -6,12 +6,12 @@ import { isDir, isPathIn, posNorm } from '@webc.site/compile/fs.js'
 import { ssrCompileFile } from '@webc.site/pugc/ssr.js'
 import helper_li from '../../../site/helper.js'
 import {
+  BACK_NONE,
   BG_POST,
   BP_OUT,
   FLAG_BLOG,
   FLAG_BLOG_IDX,
   FLAG_MATH,
-  FLAG_SUBPAGE,
   P_DESC,
   P_FLAGS,
   P_TITLE,
@@ -26,6 +26,8 @@ import {
   VIEW_HOME,
   VIEW_UI,
   VIEW_UI_LS,
+  backIdOf,
+  flagsWithBack,
   tDictToLi,
   viewIdOf
 } from '../../../site/proto.js'
@@ -339,7 +341,6 @@ export const siteRenderer = async (conf) => {
         view_id = viewIdOf(page.view) || VIEW_DOC,
         is_blog = page.out.startsWith('blog/') || page.rss === 'blog',
         is_blog_idx = page.out === 'blog/index',
-        is_subpage = view_id === VIEW_UI,
         side_id =
           view_id === VIEW_UI_LS
             ? SIDE_UI_LS
@@ -412,11 +413,12 @@ export const siteRenderer = async (conf) => {
           dict.brief ||
           '',
         hist = history_map?.get(page.out) || null,
-        flags =
+        flags = flagsWithBack(
           (md_res.has_math ? FLAG_MATH : 0) |
-          (is_subpage ? FLAG_SUBPAGE : 0) |
-          (is_blog ? FLAG_BLOG : 0) |
-          (is_blog_idx ? FLAG_BLOG_IDX : 0),
+            (is_blog ? FLAG_BLOG : 0) |
+            (is_blog_idx ? FLAG_BLOG_IDX : 0),
+          page.back_id || 0
+        ),
         href = hrefOf(lang, page.out, conf.ext),
         created = hist?.created || String(md_res.meta?.date || '')
 
@@ -523,7 +525,7 @@ export const siteRenderer = async (conf) => {
         canonical = absUrl(conf.url, href),
         alt_li = altHrefLi(conf, lang_li, out).map((a) => [a.lang, a.href]),
         rss_li = rssLiBuild(conf, dict, lang, page_li_all),
-        is_subpage = Boolean(flags & FLAG_SUBPAGE),
+        back_entry = conf.back_li?.[backIdOf(flags)] || [BACK_NONE, '', -1],
         ctx_li = [
           lang,
           out,
@@ -535,7 +537,7 @@ export const siteRenderer = async (conf) => {
           compTuples(comp_li),
           conf.doc_comp
         ],
-        nav_l_html = pugFn('navL.pug')([is_subpage], null, ctx_li, helper_li),
+        nav_l_html = pugFn('navL.pug')(back_entry, null, ctx_li, helper_li),
         main_html = pugFn(view_pug)(page_tuple, side_li, ctx_li, helper_li),
         head_li = [
           page_tuple[P_TITLE],
@@ -592,7 +594,12 @@ export const siteRenderer = async (conf) => {
           conf.doc_comp
         ],
         page_tuple = [VIEW_404, '404 · ' + site_title, '', 0, SIDE_NONE],
-        nav_l_html = pugFn('navL.pug')([false], null, ctx_li, helper_li),
+        nav_l_html = pugFn('navL.pug')(
+          [BACK_NONE, '', -1],
+          null,
+          ctx_li,
+          helper_li
+        ),
         main_html = pugFn('404.pug')(page_tuple, null, ctx_li, helper_li),
         head_li = [
           '404 · ' + site_title,
