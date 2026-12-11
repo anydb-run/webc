@@ -22,8 +22,9 @@ const C_ROOT = 'Select',
   C_MENU = 'SelMenu',
   C_OPT = 'Opt',
   C_OPT_TXT = 'OptTxt',
-  C_OPT_DOT = 'OptDot',
+  C_OPT_META = 'OptMeta',
   C_ACTIVE = 'A',
+  // Option forms: 'v' | [value, label] | [value, label, meta]; meta is a muted trailing hint
   normOpt = (item) => (Array.isArray(item) ? item : [item, item])
 
 // Mount liquid-glass custom dropdown select and return { setVal, getVal, setOpts, unmount }
@@ -77,14 +78,19 @@ export default (dom, opt_li = [], val = '', onChange) => {
       label_map = new Map(pair_li)
       if (!label_map.has(cur_val)) cur_val = pair_li[0]?.[0] ?? ''
 
-      pair_li.forEach(([v, label]) => {
+      pair_li.forEach(([v, label, meta = '']) => {
         const opt = $btn(C_OPT),
-          opt_txt = $span(C_OPT_TXT),
-          opt_dot = $span(C_OPT_DOT)
+          opt_txt = $span(C_OPT_TXT)
 
         $attr(opt, 'role', 'option')
+        $attr(opt, 'data-val', v)
         $txt(opt_txt, label)
-        $add(opt, opt_txt, opt_dot)
+        $add(opt, opt_txt)
+        if (meta !== '') {
+          const opt_meta = $span(C_OPT_META)
+          $txt(opt_meta, String(meta))
+          $add(opt, opt_meta)
+        }
         $add(menu, opt)
         opt_row_li.push([v, opt])
 

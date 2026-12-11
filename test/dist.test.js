@@ -54,7 +54,7 @@ describe('2-step build (dl -> pub) and zero-npm webc add', () => {
       expect(existsSync(join(dl_dir, 'Menu/_.css'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Toc/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Timeline/_.js'))).toBe(true)
-      expect(existsSync(join(dl_dir, 'Timeline/svg/archive.svg'))).toBe(true)
+      expect(existsSync(join(dl_dir, 'TagFilter/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'CmdTab/_.js'))).toBe(true)
       expect(existsSync(join(dl_dir, 'Badge/_.css'))).toBe(true)
       expect(existsSync(join(dl_dir, 'DocGrid/_.css'))).toBe(true)

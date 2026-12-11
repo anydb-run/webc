@@ -23,4 +23,4 @@ const unHydrate = timelineHydrate(document.getElementById('BlogSide'), document.
 
 - 默认导出 `Timeline(dom, title, group_li, pop_dom, onPick, extraRender)`：返回 `{ setGroups, setActive, setTitle, unmount }`
 - 命名导出 `timelineHydrate(root, pop_dom, onPick)`：居中移动端高亮卡片并为触发按钮挂载归档抽屉，返回卸载函数
-- `timelineHydrate` 同时挂载标签筛选（`./tag.js`）：SSR 直出的 `.TlTagSel` 下拉（`.Select` 结构，选项 `.Opt[data-tag]`，空值为全部）水合为 `ui/Select` 实例，选择后按卡片 `data-tag` 隐藏不匹配卡片与空年份，当前打开的文章始终保留
+- `timelineHydrate` 同时挂载标签筛选（`./tag.js`）：SSR 直出的 `.TlTagSel` 下拉（`.Select` 结构，选项 `.Opt[data-tag]`，空值为全部）水合为 `ui/Select` 实例，选择后按卡片 `data-tag` 隐藏不匹配卡片与空年份

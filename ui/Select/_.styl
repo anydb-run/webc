@@ -10,25 +10,25 @@
     align-items center
     height 26px
     line-height 24px
-    padding 0 24px 0 10px
+    gap 8px
+    padding 0 10px
     font-size 14px
     font-weight inherit
     color inherit
-    border 1px solid #00000026
+    border var(--bd-ctl)
     border-radius 8px
     background var(--bg-ctl)
-    box-shadow 0 1px 2px #0000000d
+    backdrop-filter blur(8px) saturate(150%)
+    box-shadow var(--sh-ctl)
     box-sizing border-box
     white-space nowrap
     cursor pointer
     transition border-color 0.2s ease, background 0.2s ease, color 0.2s ease
 
+    // Arrow is a flex item so label and chevron always share one vertical center
     &::after
       content ''
-      position absolute
-      right 7px
-      top 50%
-      transform translateY(-50%)
+      flex-shrink 0
       width 10px
       height 10px
       background url('./svg/arrow.svg') no-repeat center / contain
@@ -89,26 +89,25 @@
       background #0000000a
       color var(--c-ink, #111)
 
-    &>.OptDot
-      width 6px
-      height 6px
-      border-radius 50%
-      background var(--c-main, #0071e3)
-      opacity 0
+    // Optional muted trailing meta (e.g. a count), tabular so numbers line up
+    &>.OptMeta
       flex-shrink 0
-      transition opacity 0.15s ease
+      font-size 12px
+      color var(--c-meta, #86868b)
+      font-variant-numeric tabular-nums
 
     &.A
       color var(--c-main, #0071e3)
       font-weight 500
       background #0071e30f
 
-      &>.OptDot
-        opacity 1
+      &>.OptMeta
+        color inherit
+        opacity 0.7
 
   &.Open
     &>.Val::after
-      transform translateY(-50%) rotate(180deg)
+      transform rotate(180deg)
       opacity 0.85
 
     &>.SelMenu

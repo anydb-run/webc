@@ -9,8 +9,6 @@ import {
   $clear,
   $div,
   $find,
-  $get,
-  $has,
   $new,
   $on,
   $one,
@@ -23,7 +21,7 @@ import {
   $unClear
 } from '../dom/_.js'
 import Side from '../Side/_.js'
-import tagFilter from './tag.js'
+import tagFilter from '../TagFilter/_.js'
 
 const C_ROOT = 'Timeline',
   C_HEAD = 'TlHead',
@@ -32,12 +30,10 @@ const C_ROOT = 'Timeline',
   C_BADGE = 'Badge',
   C_ACT = 'TlAct',
   C_MOB_BTN = 'Btn Pill TlMobBtn',
-  C_ICO = 'Ico',
   C_TRACK = 'TlTrack',
   C_YEAR = 'TlYear',
   C_YEAR_HEAD = 'TlYearHead',
   C_YEAR_TXT = 'TlYearTxt',
-  C_YEAR_LINE = 'TlYearLine',
   C_LIST = 'TlList',
   C_CARD = 'TlCard',
   C_DATE = 'TlDate',
@@ -45,34 +41,8 @@ const C_ROOT = 'Timeline',
   C_DRAWER = 'TlDrawer',
   C_DRAWER_HEAD = 'TlDrawerHead',
   C_ACTIVE = 'A',
-  MOBILE_MAX_W = 860,
   countPosts = (group_li) =>
     group_li.reduce((n, [, item_li]) => n + item_li.length, 0),
-  centerActiveCard = (track_el) => {
-    if (!track_el) return
-    const active_card = $find(track_el, C_CARD).find((el) => $has(el, C_ACTIVE))
-    if (!active_card) return
-    const win_w = globalThis.window?.innerWidth ?? 9999
-    if (win_w > MOBILE_MAX_W) return
-    const left =
-      (active_card.offsetLeft || 0) -
-      ((track_el.clientWidth || 0) - (active_card.clientWidth || 0)) / 2
-    track_el.scrollLeft = Math.max(0, left)
-  },
-  readDomGroups = (track_el) =>
-    $find(track_el, C_YEAR).map((yr_el) => {
-      const year = $one(yr_el, C_YEAR_TXT)?.textContent?.trim() || '',
-        item_li = $find(yr_el, C_CARD).map((card_el) => {
-          const href = $get(card_el, 'href'),
-            date_el = $one(card_el, C_DATE),
-            date_short = date_el?.textContent?.trim() || '',
-            date_iso = $get(date_el, 'datetime') || date_short,
-            name = $one(card_el, C_NAME)?.textContent?.trim() || '',
-            active = $has(card_el, C_ACTIVE)
-          return [name, date_short, href, active, date_iso]
-        })
-      return [year, item_li]
-    }),
   mountGroups = (track_el, group_li, onPick, un_li) => {
     $clear(track_el)
     const card_li = []
@@ -80,10 +50,9 @@ const C_ROOT = 'Timeline',
       const yr_sec = $div(C_YEAR)
       if (year) {
         const yhead = $div(C_YEAR_HEAD),
-          ytxt = $span(C_YEAR_TXT),
-          yline = $div(C_YEAR_LINE)
+          ytxt = $span(C_YEAR_TXT)
         $txt(ytxt, year)
-        $add(yhead, ytxt, yline)
+        $add(yhead, ytxt)
         $add(yr_sec, yhead)
       }
       const list = $div(C_LIST)
@@ -166,34 +135,44 @@ const C_ROOT = 'Timeline',
     return [open, reset]
   }
 
-// Hydrate pre-rendered SSG .Timeline sidebar with mobile snap-centering and Side archive drawer
-export const timelineHydrate = (root, pop_dom = $root(), onPick = null) => {
-  if (!root) return () => {}
-  const track_el = $one(root, C_TRACK),
-    mob_btn = $one(root, 'TlMobBtn')
-  if (!track_el) return () => {}
+// Open a left Side sheet holding clones of the SSR tag dropdown and year list; taps on links close it
+const sheetOpen = (root, pop_dom) => {
+  const side = Side(pop_dom, 'left', (body, close) => {
+    const wrap = $div(C_DRAWER),
+      track = $one(root, C_TRACK).cloneNode(true),
+      tag_el = $one(root, 'TagFilter')?.cloneNode(true)
 
-  centerActiveCard(track_el)
-  const un_tag = tagFilter(root)
+    if (tag_el) $add(wrap, tag_el)
+    $add(wrap, track)
+    $add(body, wrap)
+    return $un(
+      [
+        tagFilter(wrap),
+        ...$find(track, C_CARD).map((a) => $on(a, 'tap', close))
+      ],
+      () => $rm(body, wrap)
+    )
+  })
+  side.open()
+  return side
+}
+
+// Hydrate pre-rendered SSG .Timeline: desktop tag filter plus a mobile archive sheet from the toolbar button
+export const timelineHydrate = (root, pop_dom = $root()) => {
+  if (!root) return () => {}
+  const un_tag = tagFilter(root),
+    mob_btn = $one(root, 'TlMobBtn')
   if (!mob_btn) return un_tag
 
-  const title = $one(root, 'TlMobTxt')?.textContent?.trim() || '',
-    group_li = readDomGroups(track_el),
-    act_el = $one(root, C_ACT),
-    extra_src = [...(act_el?.children || [])].find(
-      (el) => !$has(el, 'TlMobBtn')
-    ),
-    [openDrawer, un_drawer] = mountDrawer(
-      pop_dom,
-      () => title,
-      () => group_li,
-      onPick,
-      extra_src && typeof extra_src.cloneNode === 'function'
-        ? () => extra_src.cloneNode(true)
-        : null
-    )
-
-  return $un([un_tag, $on(mob_btn, 'tap', openDrawer), un_drawer])
+  let side = null
+  return $un([
+    un_tag,
+    $on(mob_btn, 'tap', () => {
+      side ??= sheetOpen(root, pop_dom)
+      side.open()
+    }),
+    () => side?.unmount()
+  ])
 }
 
 // Mount year-grouped frosted-glass Timeline cards and return { setGroups, setActive, setTitle, unmount }
@@ -212,7 +191,6 @@ export default (
     title_cnt = $span(C_BADGE),
     act = $div(C_ACT),
     mob_btn = $btn(C_MOB_BTN),
-    mob_ico = $span(C_ICO),
     mob_txt = $span('TlMobTxt'),
     mob_cnt = $span(C_BADGE),
     track = $div(C_TRACK),
@@ -227,7 +205,7 @@ export default (
   $txt(title_txt, title)
   $txt(mob_txt, title)
   $add(title_box, title_txt, title_cnt)
-  $add(mob_btn, mob_ico, mob_txt, mob_cnt)
+  $add(mob_btn, mob_txt, mob_cnt)
   $add(act, mob_btn)
   if (typeof extraRender === 'function') {
     const res = extraRender(act)
@@ -288,7 +266,6 @@ export default (
         },
         track_un_li
       )
-      centerActiveCard(track)
     }
 
   setGroups(group_li)

@@ -1,18 +1,17 @@
-import { $clear, $find, $get, $has, $one, $toggle } from '../dom/_.js'
+import './_.styl'
+import { $clear, $find, $get, $one, $toggle } from '../dom/_.js'
 import Select from '../Select/_.js'
 
-const C_HOST = 'TlTagSel',
+const C_HOST = 'TagFilter',
   C_OPT = 'Opt',
   C_OPT_TXT = 'OptTxt',
+  C_OPT_META = 'OptMeta',
   C_CARD = 'TlCard',
   C_YEAR = 'TlYear',
-  C_ACTIVE = 'A',
-  C_OFF = 'TlOff',
-  // Card passes when no tag is chosen, it carries the tag, or it is the open post
+  C_OFF = 'TfOff',
+  // Card passes when no tag is chosen or it carries the tag
   cardShow = (card_el, tag) =>
-    !tag ||
-    $has(card_el, C_ACTIVE) ||
-    ($get(card_el, 'data-tag') || '').split(' ').includes(tag),
+    !tag || ($get(card_el, 'data-tag') || '').split(' ').includes(tag),
   // Hide non-matching cards and any year section left without visible cards
   tagApply = (scope, tag) =>
     $find(scope, C_YEAR).forEach((year_el) => {
@@ -24,13 +23,15 @@ const C_HOST = 'TlTagSel',
       $toggle(year_el, C_OFF, !show_li.includes(true))
     })
 
-// Upgrade the SSR tag dropdown (empty data-tag means all) into a live Select that filters cards
+// Upgrade a .TagFilter host (SSR or cloned Select markup, empty data-val means all) into a live
+// Select that filters every .TlCard / .TlYear inside scope; returns unmount
 export default (scope) => {
   const host = $one(scope, C_HOST)
   if (!host) return () => {}
   const opt_li = $find(host, C_OPT).map((el) => [
-    $get(el, 'data-tag') || '',
-    $one(el, C_OPT_TXT)?.textContent || ''
+    $get(el, 'data-val') || '',
+    $one(el, C_OPT_TXT)?.textContent || '',
+    $one(el, C_OPT_META)?.textContent || ''
   ])
   $clear(host)
   return Select(host, opt_li, '', (tag) => tagApply(scope, tag)).unmount

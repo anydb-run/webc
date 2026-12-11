@@ -14,33 +14,27 @@
   .TlTrack
     display flex
     flex-direction column
-    gap 24px
+    gap 22px
     min-width 0
 
   .TlYear
     display flex
     flex-direction column
-    gap 14px
+    gap 10px
 
+  // Year is a quiet caption aligned with card text; the gradient rule now lives in the header
   .TlYearHead
     display flex
     align-items center
-    gap 10px
-    padding 0
+    padding 0 4px
 
   .TlYearTxt
-    font-size 18px
-    font-weight 250
-    font-variation-settings 'wght' 250
-    letter-spacing 1px
-    line-height 1.1
+    font-size 14px
+    font-weight 500
+    letter-spacing 1.5px
+    line-height 1
     color var(--c-meta, #86868b)
     font-variant-numeric tabular-nums
-
-  .TlYearLine
-    flex 1
-    height 1px
-    background linear-gradient(90deg, #00000012 0%, #00000000 100%)
 
   .TlList
     display flex
@@ -63,125 +57,55 @@
 
   &>.TlHead
     display flex
-    align-items flex-start
+    align-items center
     justify-content space-between
-    gap 10px
+    gap 12px
     padding 2px 0
+
+  // Header controls (dropdown + RSS) share one 36px row height
+  .BtnC.Sm
+    width 36px
+    height 36px
+    border-radius 18px
+
+    &>.Ico
+      width 18px
+      height 18px
+
+  // Gradient rule fills the space between the dropdown and the RSS button
+  .TlHeadLine
+    flex 1
+    min-width 12px
+    height 1px
+    background linear-gradient(90deg, #00000012 0%, #00000000 100%)
 
   .TlAct
     display flex
     align-items center
     flex-shrink 0
     gap 8px
-    margin-inline-start auto
-
-  // Tag dropdown: Select restyled as a 36px glass capsule to sit level with the RSS button
-  .TlTagSel
-    min-width 0
-
-    .Select>.Val
-      height 36px
-      line-height 34px
-      padding 0 32px 0 16px
-      border-radius 18px
-      font-size 14px
-
-      &::after
-        right 14px
-
-    .Select>.SelMenu
-      border-radius 16px
-
-  .TlOff
-    display none !important
 
   .TlMobBtn
     display none
     gap 8px
     color var(--c-ink, #111)
 
-    &>.Ico
-      width 15px
-      height 15px
-      flex-shrink 0
-      background var(--c-main, #0071e3)
-      mask-image url('./svg/archive.svg')
-      mask-position center
-      mask-repeat no-repeat
-      mask-size contain
-
+  // Mobile: the page keeps only a toolbar (archive button + RSS); filter and list open in a Side sheet
   @media (max-width 860px)
     position static
     max-height none
     overflow visible
-    gap 10px
     padding 0
 
-    &>.TlHead
-      flex-direction column
-      align-items stretch
-      gap 10px
-
-    &>.TlHead>.TlAct
-      order -1
-      width 100%
-      justify-content space-between
-
+    .TagFilter, .TlHeadLine, .TlTrack
+      display none
 
     .TlMobBtn
       display inline-flex
 
-    .BtnC.Sm
-      width 36px
-      height 36px
-      border-radius 18px
-
-    .TlTrack
-      flex-direction row
-      align-items stretch
-      gap 10px
+    &>.TlHead>.TlAct
       width 100%
-      max-width 100%
-      overflow-x auto
-      scroll-snap-type x mandatory
-      scrollbar-width none
-      padding 4px 2px 8px
-      box-sizing border-box
-
-    .TlYear, .TlList
-      display contents
-
-    .TlYearHead
-      display inline-flex
-      flex-direction column
-      align-items center
-      justify-content center
-      flex-shrink 0
-      padding 0 11px
-      border-radius 12px
-      background #00000008
-      border 1px solid #0000000d
-      scroll-snap-align start
-
-    .TlYearTxt
-      font-size 13px
-      font-weight 500
-      letter-spacing 1px
-      color var(--c-sub, #666)
-
-    .TlYearLine
-      display none
-
-    .TlCard
-      flex 0 0 212px
-      min-width 212px
-      max-width 212px
-      padding 10px 13px
-      scroll-snap-align start
-
-      &.A
-        padding 8px 11px
-
+      justify-content space-between
 .TlCard
   position relative
   display flex

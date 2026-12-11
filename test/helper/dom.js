@@ -92,6 +92,15 @@ export const makeDomShim = () => {
           for (const child of [...el.children]) el.removeChild(child)
           el.append(...child_li)
         },
+        cloneNode: (deep = false) => {
+          const copy = makeNode(tag)
+          copy.className = el.className
+          copy.textContent = el.textContent
+          for (const [k, v] of el.attrs) copy.setAttribute(k, v)
+          if (deep)
+            for (const child of el.children) copy.append(child.cloneNode(true))
+          return copy
+        },
         setAttribute: (k, v) => el.attrs.set(k, v),
         removeAttribute: (k) => el.attrs.delete(k),
         getAttribute: (k) => el.attrs.get(k),

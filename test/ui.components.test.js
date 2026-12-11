@@ -136,6 +136,7 @@ beforeAll(async () => {
     'O',
     'Card',
     'Select',
+    'TagFilter',
     'Code',
     'CmdTab',
     'Md',
@@ -1401,17 +1402,15 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     ssg_act.append(ssg_btn)
     ssg_head.append(ssg_act)
     ssg_tl.append(ssg_head, ssg_track)
-    const ssg_tl_picks = [],
-      un_hyd_tl = timelineHydrate(ssg_tl, dom.body, (href) =>
-        ssg_tl_picks.push(href)
-      )
+    const un_hyd_tl = timelineHydrate(ssg_tl, dom.body)
     await tick()
     ssg_btn.emit('click')
-    findByClass(findByClass(dom.body, 'Side').at(-1), 'TlCard')[0].emit(
-      'click',
-      { preventDefault: () => {} }
-    )
-    expect(ssg_tl_picks).toEqual(['/blog/a'])
+    const hyd_side = findByClass(dom.body, 'Side').at(-1)
+    expect(hyd_side.classList.contains('Open')).toBe(true)
+    findByClass(hyd_side, 'TlCard')[0].emit('click', {
+      preventDefault: () => {}
+    })
+    expect(hyd_side.classList.contains('Open')).toBe(false)
     un_hyd_tl()
 
     // 5. CmdTab tab switch, Select option change, store persistence, setLabels, refresh
@@ -1860,7 +1859,7 @@ describe('ui/Input component and Captcha demo reuse', () => {
         continue
       expect(styl_src).not.toContain('font-family')
     }
-    expect(lg_token_set.size).toBe(22)
+    expect(lg_token_set.size).toBe(24)
     for (const token of lg_token_set) {
       let ref_file_count = 0
       const needle = 'var(' + token
