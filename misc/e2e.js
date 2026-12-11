@@ -258,7 +258,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
 
       // Mark #NavMenu and DocSide to prove in-place DOM reuse across same-view nav
       await evalJs(
-        'window.__navMenu = document.getElementById("NavMenu"); window.__docSide = document.querySelector("aside.DocSide"); true'
+        '(window.__navMenu = document.getElementById("NavMenu"), window.__docSide = document.querySelector("aside.DocSide"), true)'
       )
 
       // Doc (dev) -> Doc (styl)
@@ -285,7 +285,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
 
       // Mark #BlogSide to prove in-place reuse across blog posts
       await evalJs(
-        'window.__blogSide = document.getElementById("BlogSide"); true'
+        '(window.__blogSide = document.getElementById("BlogSide"), true)'
       )
 
       // Blog index -> Blog post (markdown)
@@ -345,7 +345,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..'),
       )
 
       // Pass 3: In-place language switch (zh -> en) via I18n popup
-      await evalJs('document.querySelector("#NavR .I18nBtn")?.click(); true')
+      await evalJs('(document.querySelector("#NavR .I18nBtn")?.click(), true)')
       await sleep(160)
       await clickAndWait(
         evalJs,
