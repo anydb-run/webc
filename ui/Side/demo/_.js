@@ -34,8 +34,8 @@ export default (dom) => {
         else box_l = null
       }
     },
-    side_l = Side(dom, makeContent(false), { side: 'left' }),
-    side_r = Side(dom, makeContent(true), { side: 'right' })
+    side_l = Side(dom, makeContent(false), 'left'),
+    side_r = Side(dom, makeContent(true), 'right')
 
   return $un(
     [

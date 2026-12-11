@@ -29,45 +29,10 @@ const PREFETCH_DELAY_MS = 60,
     if (map.has(key)) map.delete(key)
     map.set(key, val)
     if (map.size > max) map.delete(map.keys().next().value)
-  },
-  optParse = (opt_li) => {
-    // [main, skip_li, cache_on, prefetch_on, onSwap, onDone, onErr, init_unmount, onStart]
-    const cfg = [
-      'main.SiteMain',
-      DEFAULT_SKIP_LI,
-      true,
-      true,
-      null,
-      null,
-      null,
-      null,
-      null
-    ]
-    for (const [k, v] of opt_li) {
-      if (k === RT_MAIN) cfg[0] = v
-      else if (k === RT_SKIP) cfg[1] = v
-      else if (k === RT_CACHE) cfg[2] = v
-      else if (k === RT_PREFETCH) cfg[3] = v
-      else if (k === RT_ON_SWAP) cfg[4] = v
-      else if (k === RT_ON_DONE) cfg[5] = v
-      else if (k === RT_ON_ERR) cfg[6] = v
-      else if (k === RT_INIT_UN) cfg[7] = v
-      else if (k === RT_ON_START) cfg[8] = v
-    }
-    return cfg
   }
 
-// Config key constants, load result codes, route tuple indices, and return tuple indices
-export const RT_MAIN = 1,
-  RT_SKIP = 2,
-  RT_CACHE = 3,
-  RT_PREFETCH = 4,
-  RT_ON_SWAP = 5,
-  RT_ON_DONE = 6,
-  RT_ON_ERR = 7,
-  RT_INIT_UN = 8,
-  RT_ON_START = 9,
-  RT_OK = 0,
+// Load result codes, route tuple indices, and return tuple indices
+export const RT_OK = 0,
   RT_NOT_FOUND = 1,
   RT_NET_ERR = 2,
   R_LANG = 0,
@@ -79,19 +44,25 @@ export const RT_MAIN = 1,
   RT_CLEAR = 2,
   RT_UNMOUNT = 3,
   // Initialize JSON-driven client router returning [go, curState, cacheClear, unmount]
-  routeInit = (routeParse, pageLoad, viewLoad, viewSwap, opt_li = []) => {
-    const [
-        main,
-        skip_li,
-        cache_on,
-        prefetch_on,
-        onSwap,
-        onDone,
-        onErr,
-        init_un,
-        onStart
-      ] = optParse(opt_li),
-      main_el = typeof main === 'string' ? document.querySelector(main) : main
+  routeInit = (
+    routeParse,
+    pageLoad,
+    viewLoad,
+    viewSwap,
+    {
+      main = 'main.SiteMain',
+      skip_li = DEFAULT_SKIP_LI,
+      cache = true,
+      prefetch = true,
+      onSwap = null,
+      onDone = null,
+      onErr = null,
+      initUn = null,
+      onStart = null
+    } = {}
+  ) => {
+    const main_el =
+      typeof main === 'string' ? document.querySelector(main) : main
     if (!main_el) {
       return [
         (to = '/') => globalThis.location?.assign?.(to),
@@ -104,7 +75,7 @@ export const RT_MAIN = 1,
     const page_cache = new Map(),
       scroll_map = new Map(),
       un_page_li = []
-    if (typeof init_un === 'function') un_page_li.push(init_un)
+    if (typeof initUn === 'function') un_page_li.push(initUn)
 
     let inflight = null,
       pref_timer = null,
@@ -116,12 +87,12 @@ export const RT_MAIN = 1,
 
     const pageCachedLoad = async (lang, out, signal, force = false) => {
         const key = lang + ':' + out
-        if (cache_on && !force) {
+        if (cache && !force) {
           const hit = page_cache.get(key)
           if (hit !== undefined) return hit
         }
         const res = await pageLoad(lang, out, signal)
-        if (cache_on && res && res[0] === RT_OK) {
+        if (cache && res && res[0] === RT_OK) {
           cachePut(page_cache, key, res)
         }
         return res
@@ -225,15 +196,15 @@ export const RT_MAIN = 1,
           }
           void visit(url, true, false, hash, false)
         },
-        { skip_li }
+        skip_li
       ),
       un_pop = $on(globalThis, 'popstate', onPop),
-      un_pref = prefetch_on
+      un_pref = prefetch
         ? $hub(document, 'pointerenter', (e) => {
             if (globalThis.navigator?.connection?.saveData) return
             const link = e.target?.closest?.('a')
             if (!link) return
-            const picked = selfLink(link, null, { skip_li })
+            const picked = selfLink(link, null, skip_li)
             if (!picked || picked[1]) return
             clearTimeout(pref_timer)
             pref_timer = setTimeout(() => {

@@ -26,21 +26,19 @@ const DEFAULT_CREATE = 'http://127.0.0.1:8088/captcha?rounds=2',
 export default (dom) => {
   const wrap = $div('CaptchaDemo'),
     cfg_bar = $div('CfgBar'),
-    [in_create, setCreate, un_create] = Input(cfg_bar, {
-      val: DEFAULT_CREATE,
-      type: 'url',
-      cls: 'Sm Mono'
-    }),
-    [in_verify, setVerify, un_verify] = Input(cfg_bar, {
-      val: DEFAULT_VERIFY,
-      type: 'url',
-      cls: 'Sm Mono'
-    }),
-    [in_bid, setBid, un_bid] = Input(cfg_bar, {
-      val: DEFAULT_BID,
-      type: 'text',
-      cls: 'Sm Mono'
-    }),
+    [in_create, setCreate, un_create] = Input(
+      cfg_bar,
+      DEFAULT_CREATE,
+      'url',
+      'Sm Mono'
+    ),
+    [in_verify, setVerify, un_verify] = Input(
+      cfg_bar,
+      DEFAULT_VERIFY,
+      'url',
+      'Sm Mono'
+    ),
+    [in_bid, setBid, un_bid] = Input(cfg_bar, DEFAULT_BID, 'text', 'Sm Mono'),
     btn_apply = $btn('Btn'),
     btn_modal = $btn('Btn Main'),
     slot = $div('CapSlot'),

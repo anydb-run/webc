@@ -50,12 +50,10 @@ export default (dom) => {
           )
         },
         dom,
-        {
-          cls: wide ? 'Wide BoxDemoPop' : 'BoxDemoPop',
-          onClose: () => {
-            active_close = null
-            syncModal = null
-          }
+        wide ? 'Wide BoxDemoPop' : 'BoxDemoPop',
+        () => {
+          active_close = null
+          syncModal = null
         }
       )
     },

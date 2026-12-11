@@ -11,7 +11,7 @@ const AXIS_H = 'h',
   C_SI = 'Si'
 
 // Mount virtual overlay scrollbar container and return [inner, sync, unmount]
-export default (dom, { axis = 'v', cls = '' } = {}) => {
+export default (dom, axis = 'v', cls = '') => {
   const is_h = axis === AXIS_H,
     root = $div((is_h ? CLS_H : CLS_V) + (cls ? ' ' + cls : '')),
     view = $scroll(C_VIEW),

@@ -7,10 +7,9 @@ import Http404 from '../_.js'
 // Standalone demo for interactive liquid-glass 404 ghost component
 export default (dom) => {
   const stage = $div('DemoCol'),
-    [setHref, un_404] = Http404(stage, {
-      home_href: '/zh/',
-      onHome: (href) => toast(tip_fn(href), { timeout_s: 2, dom })
-    })
+    [setHref, un_404] = Http404(stage, '/zh/', (href) =>
+      toast(tip_fn(href), 2, dom)
+    )
   let tip_fn = (href) => href
 
   $add(dom, stage)

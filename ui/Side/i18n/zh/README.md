@@ -7,16 +7,12 @@
 ```js
 import Side from '@webc.site/ui/Side.js'
 
-const side = Side(
-  document.body,
-  (body, close) => {
-    const item = document.createElement('div')
-    item.textContent = '抽屉内容'
-    item.onclick = close
-    body.append(item)
-  },
-  { side: 'left' }
-)
+const side = Side(document.body, (body, close) => {
+  const item = document.createElement('div')
+  item.textContent = '抽屉内容'
+  item.onclick = close
+  body.append(item)
+})
 
 side.open()
 ```
@@ -25,6 +21,7 @@ side.open()
 
 - `dom`：挂载抽屉节点的父容器
 - `render(body, close)`：内容渲染回调，可返回清理函数
-- 可选配置对象 `{ side = 'left', onClose = null }`：滑出方向（`'left'`、`'right'`、`'top'`、`'bottom'`）与关闭回调
+- `side`：滑出方向，可选 `'left'`（默认）、`'right'`、`'top'`、`'bottom'`
+- `onClose`：关闭时触发的回调
 
 返回 `{ open, close, toggle, isOpen, body, sync, unmount }`。

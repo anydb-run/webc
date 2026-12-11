@@ -28,7 +28,7 @@ const C_ROOT = 'Select',
   normOpt = (item) => (Array.isArray(item) ? item : [item, item])
 
 // Mount liquid-glass custom dropdown select and return { setVal, getVal, setOpts, unmount }
-export default (dom, item_li = [], { val = '', onChange = null } = {}) => {
+export default (dom, opt_li = [], val = '', onChange) => {
   const root = $div(C_ROOT),
     trig = $btn(C_VAL),
     trig_txt = $span(C_VAL_TXT),
@@ -112,7 +112,7 @@ export default (dom, item_li = [], { val = '', onChange = null } = {}) => {
     }
 
   cur_val = val
-  setOpts(item_li)
+  setOpts(opt_li)
 
   un_li.push(
     $on(trig, 'tap', (e) => {

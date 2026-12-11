@@ -15,7 +15,7 @@ const C_ROOT = 'CmdTab',
   }
 
 // Mount persistent command-switcher tabs combining Tab, Select, Code, and store
-export default (dom, tab_li = [], { active_val = '', store_key = '' } = {}) => {
+export default (dom, tab_li = [], active_val = '', store_key = '') => {
   const root = $div(C_ROOT),
     slot_li = []
 
@@ -47,31 +47,38 @@ export default (dom, tab_li = [], { active_val = '', store_key = '' } = {}) => {
             $txt(lbl_el, label)
             $add(btn, lbl_el)
             if (!opt_li?.length) return undefined
-            const { unmount: un_sel } = Select(btn, opt_li, {
-              val: cur_opt,
-              onChange: (next_opt) => {
+            const { unmount: un_sel } = Select(
+              btn,
+              opt_li,
+              cur_opt,
+              (next_opt) => {
                 cur_opt = next_opt
                 if (opt_store_key) storeWrite(opt_store_key, next_opt)
                 setCodeFn?.(renderCmd(next_opt))
               }
-            })
+            )
             return un_sel
           },
           (panel) => {
-            const [setCode, un_code] = Code(panel, () => renderCmd(cur_opt), {
-              lang: code_lang,
-              inline: true
-            })
+            const [setCode, un_code] = Code(
+              panel,
+              () => renderCmd(cur_opt),
+              code_lang,
+              true
+            )
             setCodeFn = setCode
             return un_code
           }
         ]
       }
     ),
-    [, , un_tab] = Tab(root, built_li, {
-      active_val: active_val || tab_li[0]?.[0] || '',
+    [, , un_tab] = Tab(
+      root,
+      built_li,
+      active_val || tab_li[0]?.[0] || '',
+      null,
       store_key
-    }),
+    ),
     setLabels = (label_li = []) => {
       if (!label_li.length) return
       if (Array.isArray(label_li[0])) {

@@ -34,14 +34,7 @@ import { $clear, $toggle } from '../../ui/dom/_.js'
 import I18n from '../../ui/I18n/_.js'
 import { navBind, navEmit, onNav } from '../../ui/Nav/_.js'
 import { navMenuHydrate } from '../../ui/NavMenu/_.js'
-import {
-  RT_MAIN,
-  RT_ON_ERR,
-  RT_ON_START,
-  RT_ON_SWAP,
-  RT_SKIP,
-  routeInit
-} from '../../ui/router/_.js'
+import { routeInit } from '../../ui/router/_.js'
 import Search from '../../ui/Search/_.js'
 import helper_li from '../helper.js'
 import {
@@ -117,7 +110,7 @@ const APP_KEY = Symbol.for('webc.app'),
     if (!(flags & FLAG_MATH) || !FONT_MATH) return
     if (document.head?.querySelector('style[data-webc-math]')) return
     const { mathFontEnsure } = await import('../../ui/math/font.js')
-    mathFontEnsure({ font_url: urlOf(PFX_LI[PFX_FONT], FONT_MATH) })
+    mathFontEnsure(urlOf(PFX_LI[PFX_FONT], FONT_MATH))
   }
 
 if (!globalThis[APP_KEY]) {
@@ -152,7 +145,7 @@ if (!globalThis[APP_KEY]) {
     cur_out =
       boot_view === VIEW_404 ? '404' : ROUTE_LI[boot_route_idx] || 'index',
     cur_menu_el = document.getElementById('NavMenu'),
-    un_nav_menu = navMenuHydrate(cur_menu_el, { pop_dom: document.body }),
+    un_nav_menu = navMenuHydrate(cur_menu_el, document.body),
     nav_inst = null,
     un_ssr = null,
     cur_view = null,
@@ -271,7 +264,7 @@ if (!globalThis[APP_KEY]) {
         un_nav_menu?.()
         cur_menu_el = next_menu_el
         un_nav_menu = cur_menu_el
-          ? navMenuHydrate(cur_menu_el, { pop_dom: document.body })
+          ? navMenuHydrate(cur_menu_el, document.body)
           : null
       }
     },
@@ -343,13 +336,13 @@ if (!globalThis[APP_KEY]) {
     pageLoad,
     (page_li, is_nf) => viewLoad(is_nf ? VIEW_404 : page_li[P_VIEW]),
     viewSwap,
-    [
-      [RT_MAIN, main_el],
-      [RT_SKIP, skip_li],
-      [RT_ON_START, barStart],
-      [RT_ON_SWAP, onSwap],
-      [RT_ON_ERR, (next_url) => globalThis.location?.assign?.(next_url)]
-    ]
+    {
+      main: main_el,
+      skip_li,
+      onStart: barStart,
+      onSwap,
+      onErr: (next_url) => globalThis.location?.assign?.(next_url)
+    }
   )
   routerGo = go
 
@@ -373,25 +366,21 @@ if (!globalThis[APP_KEY]) {
           desc,
           hrefOf(lang, 'ui/' + name, ext)
         ]),
-      {
-        pop_dom: document.body,
-        onPick: ([, , href]) => {
-          if (href) go(href)
-        }
+      document.body,
+      ([, , href]) => {
+        if (href) go(href)
       }
     )
 
-    I18n(nav_r, CODE, document.body, {
-      onPick: (next_lang) => {
-        if (cur_out === '404') {
-          cur_lang = next_lang
-          document.documentElement?.setAttribute('lang', next_lang)
-          langSet(next_lang)
-          return
-        }
-        const target = hrefOf(next_lang, cur_out, ext)
-        go(target + location.search + location.hash)
+    I18n(nav_r, CODE, document.body, (next_lang) => {
+      if (cur_out === '404') {
+        cur_lang = next_lang
+        document.documentElement?.setAttribute('lang', next_lang)
+        langSet(next_lang)
+        return
       }
+      const target = hrefOf(next_lang, cur_out, ext)
+      go(target + location.search + location.hash)
     })
   }
 

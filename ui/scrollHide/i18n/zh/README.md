@@ -16,5 +16,6 @@ const un = scrollHide(scroll_view, (hide) => {
 
 - `scroll_view`：滚动监听容器元素
 - `onChange(hide)`：状态变化回调，下滑隐藏传 `true`，上滑显示传 `false`
-- 可选配置对象 `{ offset = 48, delta = 6 }`：顶部安全阈值与防抖步长阈值，过滤微小抖动避免频繁闪烁
+- `offset = 48`：顶部安全阈值，滚动距离不超过该值时始终显示
+- `delta = 6`：防抖步长阈值，过滤微小抖动避免频繁闪烁
 - 返回清理函数 `unmount()`，用于解绑滚动监听

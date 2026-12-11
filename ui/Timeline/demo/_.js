@@ -13,11 +13,9 @@ export default (dom) => {
       setActive,
       setTitle,
       unmount: un_tl
-    } = Timeline(wrap, '', [], {
-      onPick: (href) => {
-        active_href = href
-        setActive(href)
-      }
+    } = Timeline(wrap, '', [], (href) => {
+      active_href = href
+      setActive(href)
     }),
     un_i18n = $i18n((title, p1, p2, p3) => {
       setTitle(title)

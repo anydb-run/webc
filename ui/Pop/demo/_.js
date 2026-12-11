@@ -25,7 +25,7 @@ export default (dom) => {
       (tip_el) => {
         ref.tip_el = tip_el
       },
-      { pos }
+      pos
     )
     un_li.push(un)
   })

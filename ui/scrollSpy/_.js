@@ -14,7 +14,7 @@ const headLevel = (el) => {
       : (el?.offsetTop ?? 0) - (sv?.scrollTop ?? sv?.scrollY ?? 0)
 
 // Scan heading anchors inside container into [[id, text, level, el], ...]
-export const spyScan = (container, { sel = 'h2[id], h3[id]' } = {}) => {
+export const spyScan = (container, sel = 'h2[id], h3[id]') => {
   if (!container?.querySelectorAll) return []
   const out_li = []
   for (const el of container.querySelectorAll(sel)) {
@@ -29,7 +29,8 @@ export const spyScan = (container, { sel = 'h2[id], h3[id]' } = {}) => {
 export default (
   target_li = [],
   onActive,
-  { scroll_view = globalThis.window, offset = 110 } = {}
+  scroll_view = globalThis.window,
+  offset = 110
 ) => {
   if (!scroll_view || typeof onActive !== 'function') return () => {}
   const doc = globalThis.document,

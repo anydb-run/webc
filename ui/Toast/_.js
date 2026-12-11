@@ -32,75 +32,76 @@ const C_STACK = 'ToastStack',
     return rec
   }
 
+// Build one stacked toast; shared by toast and toastErr
+const toastMake = (msg_or_render, timeout_s, dom, cls) => {
+  const parent = dom ?? $root(),
+    stack = stackGet(parent),
+    item = $div(cls ? C_TOAST + ' ' + cls : C_TOAST),
+    body = $div(C_BODY),
+    x_btn = $btn(C_X)
+
+  $add(item, body, x_btn)
+  $add(stack.el, item)
+
+  let closing = false,
+    removed = false,
+    timer = null,
+    out_timer = null,
+    child_un = null
+
+  const un_i18n = $i18n((close) => $label(x_btn, close)),
+    // Remove node and clean up empty stack after exit animation
+    finish = () => {
+      if (removed) return
+      removed = true
+      if (out_timer) clearTimeout(out_timer)
+      if (typeof child_un === 'function') child_un()
+      un_i18n()
+      un_tap()
+      $rm(stack.el, item)
+      --stack.count
+      if (stack.count <= 0) {
+        STACK_MAP.delete(parent)
+        $rm(parent, stack.el)
+      }
+    },
+    // Play slide-out transition before removal, or remove immediately when now is true
+    toastClose = (now = false) => {
+      if (removed) return
+      if (timer) {
+        clearTimeout(timer)
+        timer = null
+      }
+      if (now === true) {
+        finish()
+        return
+      }
+      if (closing) return
+      closing = true
+      un_tap()
+      $toggle(item, C_OUT, true)
+      out_timer = setTimeout(finish, OUT_MS)
+    },
+    un_tap = $on(x_btn, 'tap', () => toastClose())
+
+  if (typeof msg_or_render === 'function') {
+    child_un = msg_or_render(body, toastClose)
+  } else {
+    $txt(body, msg_or_render)
+  }
+
+  if (timeout_s > 0) {
+    timer = setTimeout(() => toastClose(), timeout_s * 1000)
+  }
+
+  return toastClose
+}
+
 // Show stacked toast notification and return idempotent close closure
-export const toast = (
-    msg_or_render,
-    { timeout_s = 5, dom = null, cls = '' } = {}
-  ) => {
-    const parent = dom ?? $root(),
-      stack = stackGet(parent),
-      item = $div(cls ? C_TOAST + ' ' + cls : C_TOAST),
-      body = $div(C_BODY),
-      x_btn = $btn(C_X)
-
-    $add(item, body, x_btn)
-    $add(stack.el, item)
-
-    let closing = false,
-      removed = false,
-      timer = null,
-      out_timer = null,
-      child_un = null
-
-    const un_i18n = $i18n((close) => $label(x_btn, close)),
-      // Remove node and clean up empty stack after exit animation
-      finish = () => {
-        if (removed) return
-        removed = true
-        if (out_timer) clearTimeout(out_timer)
-        if (typeof child_un === 'function') child_un()
-        un_i18n()
-        un_tap()
-        $rm(stack.el, item)
-        --stack.count
-        if (stack.count <= 0) {
-          STACK_MAP.delete(parent)
-          $rm(parent, stack.el)
-        }
-      },
-      // Play slide-out transition before removal, or remove immediately when now is true
-      toastClose = (now = false) => {
-        if (removed) return
-        if (timer) {
-          clearTimeout(timer)
-          timer = null
-        }
-        if (now === true) {
-          finish()
-          return
-        }
-        if (closing) return
-        closing = true
-        un_tap()
-        $toggle(item, C_OUT, true)
-        out_timer = setTimeout(finish, OUT_MS)
-      },
-      un_tap = $on(x_btn, 'tap', () => toastClose())
-
-    if (typeof msg_or_render === 'function') {
-      child_un = msg_or_render(body, toastClose)
-    } else {
-      $txt(body, msg_or_render)
-    }
-
-    if (timeout_s > 0) {
-      timer = setTimeout(() => toastClose(), timeout_s * 1000)
-    }
-
-    return toastClose
-  },
+export const toast = (msg_or_render, timeout_s = 5, dom = null) =>
+    toastMake(msg_or_render, timeout_s, dom, ''),
   // Show error-styled stacked toast notification
-  toastErr = (msg_or_render, { cls = C_ERR, ...opt } = {}) =>
-    toast(msg_or_render, { ...opt, cls })
+  toastErr = (msg_or_render, timeout_s = 5, dom = null) =>
+    toastMake(msg_or_render, timeout_s, dom, C_ERR)
 
 export default toast

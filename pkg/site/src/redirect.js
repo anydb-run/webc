@@ -48,7 +48,7 @@ export const redirectHtml = ({ conf, lang_li, out, title = '' }) => {
     )
   },
   // Generate static 404.html fallback page linking home
-  notFoundHtml = ({ conf }) =>
+  notFoundHtml = (conf) =>
     '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>404 · ' +
     xmlEsc(conf.name) +

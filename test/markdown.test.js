@@ -245,8 +245,6 @@ $$`
     expect(res.html).toContain(
       '<img src="https://atomgit.com/anydb/webc/raw/main/i18n/zh/demo.png" alt="Pic">'
     )
-    expect(resolveHref('#sec', { href_prefix: 'https://example.com/' })).toBe(
-      '#sec'
-    )
+    expect(resolveHref('#sec', 'https://example.com/')).toBe('#sec')
   })
 })

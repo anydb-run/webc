@@ -9,7 +9,7 @@ const ROW_COUNT = 12
 // Standalone demo for transparent sticky Nav with scroll auto-hide
 export default (dom) => {
   const wrap = $div('NavDemo'),
-    [inner, sync, un_scroll] = Scroll(wrap),
+    [inner, sync, un_scroll] = Scroll(wrap, 'v'),
     scroll_view = wrap.children[0]?.children[0],
     [l_slot, r_slot, un_nav] = Nav(inner, scroll_view),
     l_tag = $b('Tag'),

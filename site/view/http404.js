@@ -18,10 +18,11 @@ const mount = (main_el, _page_li, _side_li, ctx_li, go) => {
 
   $clear(host)
 
-  const [setHref, un_404] = Http404(host, {
-      home_href: hrefOf(curLang(), 'index', ext),
-      onHome: (href) => go(href)
-    }),
+  const [setHref, un_404] = Http404(
+      host,
+      hrefOf(curLang(), 'index', ext),
+      (href) => go(href)
+    ),
     un_lang = onLang((lang) => {
       document.documentElement?.setAttribute('lang', lang)
       setHref(hrefOf(lang, 'index', ext))

@@ -128,7 +128,7 @@ const C_ROOT = 'NavMenu',
         resetDrawer()
       },
       openMenu = () => {
-        if (!side_inst) side_inst = Side(host, renderDrawer, { side: 'left' })
+        if (!side_inst) side_inst = Side(host, renderDrawer, 'left')
         side_inst.open()
       }
 
@@ -149,10 +149,7 @@ const C_ROOT = 'NavMenu',
   }
 
 // Hydrate pre-rendered Pug NavMenu element cleanly without rebuilding DOM links
-export const navMenuHydrate = (
-  root,
-  { pop_dom = null, onPick = null } = {}
-) => {
+export const navMenuHydrate = (root, pop_dom = $root(), onPick = null) => {
   if (!root) return () => {}
   const btn = $one(root, 'NavMenuBtn'),
     list_el = $one(root, C_LIST)
@@ -161,7 +158,7 @@ export const navMenuHydrate = (
     root,
     btn,
     list_el,
-    pop_dom || $root(),
+    pop_dom,
     readDomItems(list_el),
     onPick
   )
@@ -169,7 +166,7 @@ export const navMenuHydrate = (
 }
 
 // Mount responsive pill navbar links (>700px) and mobile hamburger drawer (<=700px)
-export default (dom, item_li = [], { pop_dom = null, onPick = null } = {}) => {
+export default (dom, item_li = [], pop_dom = null, onPick = null) => {
   const root = $div(C_ROOT),
     btn = $btn(C_BTN),
     ico = $span(C_ICO),

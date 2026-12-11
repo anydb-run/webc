@@ -583,7 +583,7 @@ export default async (first = {}, second = []) => {
           app_asset_pair,
           nf_preload_li
         )
-      : notFoundHtml({ conf })
+      : notFoundHtml(conf)
   write(join(conf.out_dir, '404.html'), html_404)
   write(
     join(conf.out_dir, 'sitemap.xml'),

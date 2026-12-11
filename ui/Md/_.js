@@ -20,7 +20,7 @@ import Copy from '../Copy/_.js'
 import { mdBrief, parse } from '../markdown/_.js'
 import { slugify } from '../markdown/char.js'
 import { inlinePlain } from '../markdown/html.js'
-import { isExtUrl, mdConf, resolveHref } from '../markdown/url.js'
+import { isExtUrl, mdConf, resolveHref, resolveImg } from '../markdown/url.js'
 import {
   ALIGN_CLASS,
   N_ALERT,
@@ -76,11 +76,7 @@ const C_ROOT = 'Md',
         appendInlines(wrap, n[1], math_slot_li, opt)
         $add(parent, wrap)
       } else if (t === N_LINK) {
-        const href = resolveHref(n[1], {
-          href_prefix: opt.href_prefix,
-          src_prefix: opt.src_prefix,
-          hrefResolve: opt.hrefResolve
-        })
+        const href = resolveHref(n[1], opt.href_prefix, opt.hrefResolve)
         if (href) {
           const link = $a()
           $attr(link, 'href', href)
@@ -98,12 +94,7 @@ const C_ROOT = 'Md',
         $attr(
           img,
           'src',
-          resolveHref(n[1], {
-            href_prefix: opt.href_prefix,
-            src_prefix: opt.src_prefix,
-            hrefResolve: opt.hrefResolve,
-            is_img: true
-          })
+          resolveImg(n[1], opt.href_prefix, opt.src_prefix, opt.hrefResolve)
         )
         $attr(img, 'alt', n[2])
         $add(parent, img)
@@ -280,7 +271,7 @@ export const mdHydrate = (root) => {
     return $un(un_li)
   },
   // Render safe DOM markdown nodes inside host with embedded Code blocks, [[MD_XXX, val]] config, and lazy MathML
-  mdRender = (host, md_text = '', { codeMount = Code, conf_li = [] } = {}) => {
+  mdRender = (host, md_text = '', codeMount = Code, conf_li = []) => {
     const [, body] = mdBrief(md_text),
       un_li = [],
       math_slot_li = [],
@@ -334,15 +325,15 @@ export const mdHydrate = (root) => {
   }
 
 // Mount Markdown viewer component and return [setMd, unmount]
-export default (dom, md_text = '', { codeMount = Code, conf_li = [] } = {}) => {
+export default (dom, md_text = '', codeMount = Code, conf_li = []) => {
   const root = $div(C_ROOT)
   $add(dom, root)
 
-  let un_body = mdRender(root, md_text, { codeMount, conf_li })
+  let un_body = mdRender(root, md_text, codeMount, conf_li)
 
-  const setMd = (next_md, next_opt = { codeMount, conf_li }) => {
+  const setMd = (next_md, next_conf_li = conf_li) => {
     un_body()
-    un_body = mdRender(root, next_md, next_opt)
+    un_body = mdRender(root, next_md, codeMount, next_conf_li)
   }
 
   return [setMd, $un([() => un_body()], () => $rm(dom, root))]

@@ -88,7 +88,7 @@ const C_ROOT = 'Menu',
   }
 
 // Hydrate pre-rendered SSG Menu markup without rebuilding DOM nodes and return [setActive, unmount]
-export const menuHydrate = (root, { onPick = null } = {}) => {
+export const menuHydrate = (root, onPick = null) => {
   if (!root) return [() => {}, () => {}]
   const list_el = $one(root, C_LIST)
   if (!list_el) return [() => {}, () => {}]
@@ -97,12 +97,7 @@ export const menuHydrate = (root, { onPick = null } = {}) => {
 }
 
 // Mount sticky frosted-glass vertical Menu panel and return { setItems, setActive, setTitle, root, unmount }
-export default (
-  dom,
-  title = '',
-  item_li = [],
-  { onPick = null, cls = '' } = {}
-) => {
+export default (dom, title = '', item_li = [], onPick = null, cls = '') => {
   const root = $div(cls ? C_ROOT + ' ' + cls : C_ROOT),
     list_el = $div(C_LIST)
 

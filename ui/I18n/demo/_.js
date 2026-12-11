@@ -27,10 +27,8 @@ export default (dom) => {
     }),
     un_open = $on(open_btn, 'tap', () => {
       active_close?.()
-      active_close = i18nOpen(dom, CODE, {
-        onClose: () => {
-          active_close = null
-        }
+      active_close = i18nOpen(dom, CODE, null, () => {
+        active_close = null
       })
     })
 

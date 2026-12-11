@@ -26,6 +26,16 @@ const hasUrlScheme = (href = '') => {
   return false
 }
 
+// Resolve one raw URL with an optional prefix and custom resolver
+const resolveOne = (raw, prefix, hrefResolve, is_img) => {
+  if (!raw) return ''
+  if (typeof hrefResolve === 'function') {
+    const custom = hrefResolve(raw, is_img)
+    if (typeof custom === 'string' && custom) return custom
+  }
+  return prefix ? urlResolve(prefix, raw) : raw
+}
+
 // Pure character-based URL classification, relative-path resolver, and [[KEY, val]] config parser (zero regex)
 export const isExtUrl = (href = '') =>
     href.startsWith('http://') ||
@@ -89,23 +99,14 @@ export const isExtUrl = (href = '') =>
       norm = trailing && joined === '//' ? '/' : joined
     return head + norm + (tail || base_tail)
   },
-  resolveHref = (
+  resolveHref = (raw = '', href_prefix = '', hrefResolve = null) =>
+    resolveOne(raw, href_prefix, hrefResolve, false),
+  resolveImg = (
     raw = '',
-    {
-      href_prefix = '',
-      src_prefix = '',
-      hrefResolve = null,
-      is_img = false
-    } = {}
-  ) => {
-    if (!raw) return ''
-    if (typeof hrefResolve === 'function') {
-      const custom = hrefResolve(raw, is_img)
-      if (typeof custom === 'string' && custom) return custom
-    }
-    const prefix = is_img ? src_prefix || href_prefix : href_prefix
-    return prefix ? urlResolve(prefix, raw) : raw
-  },
+    href_prefix = '',
+    src_prefix = '',
+    hrefResolve = null
+  ) => resolveOne(raw, src_prefix || href_prefix, hrefResolve, true),
   mdConf = (conf_li = []) => {
     let breaks = true,
       strip_h1 = false,

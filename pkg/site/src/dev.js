@@ -387,7 +387,7 @@ export default async ({
                         page_li,
                         appAssetPair()
                       )
-                    : notFoundHtml({ conf })
+                    : notFoundHtml(conf)
                 )
               },
               lang_set = new Set(lang_li),

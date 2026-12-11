@@ -311,10 +311,8 @@ export const captchaOpen = (
           }
         ),
       pop_dom,
-      {
-        cls: C_MODAL,
-        onClose: resolve.bind(null, undefined)
-      }
+      C_MODAL,
+      resolve.bind(null, undefined)
     )
   })
 }

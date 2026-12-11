@@ -5,14 +5,12 @@
 ## 使用示例
 
 ```js
-const unmount = Back(nav_left, {
-  href: '/',
-  onTap: () => history.back()
-})
+const unmount = Back(nav_left, '/', () => history.back())
 ```
 
 ## 参数与返回值
 
 - `dom`：挂载宿主节点
-- 可选配置对象 `{ href = '/', onTap = null }`：`href` 为跳转地址，传空字符串时渲染为可点击按钮；`onTap(e)` 为点击回调
+- `href`：跳转链接地址，默认 `'/'`；传空字符串时渲染为可点击按钮
+- `onTap(e)`：可选点击回调
 - 返回值：`unmount()` 清理函数，移除节点并释放事件与语言订阅

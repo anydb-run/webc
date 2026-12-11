@@ -21,12 +21,12 @@ const C_ROOT = 'Side',
   }
 
 // Mount slide-out glass drawer with backdrop mask, virtual scroll, Esc and mask close
-export default (dom, render, { side = 'left', onClose = null } = {}) => {
+export default (dom, render, side = 'left', onClose = null) => {
   const dir_cls = SIDE_CLS[side] || '',
     root = $div(dir_cls ? C_ROOT + ' ' + dir_cls : C_ROOT),
     mask = $div(C_MASK),
     panel = $div(C_IN),
-    [body, sync, un_scroll] = Scroll(panel, { axis: 'v', cls: 'SideScroll' }),
+    [body, sync, un_scroll] = Scroll(panel, 'v', 'SideScroll'),
     swipeClose = SWIPE_CLOSE[side] || SWIPE_CLOSE.left
 
   $add(root, mask, panel)

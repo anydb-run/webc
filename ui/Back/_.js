@@ -17,7 +17,7 @@ const C_ROOT = 'Back BtnC',
   C_ICO = 'Ico'
 
 // Mount circular frosted-glass back button and return cleanup callback
-export default (dom, { href = '/', onTap = null } = {}) => {
+export default (dom, href = '/', onTap) => {
   const btn = href ? $a(C_ROOT) : $btn(C_ROOT),
     ico = $span(C_ICO),
     un_li = []

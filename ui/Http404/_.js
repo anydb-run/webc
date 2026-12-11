@@ -72,7 +72,7 @@ const C_ROOT = 'Http404',
   }
 
 // Mount interactive liquid-glass 404 ghost scene and return [setHref, unmount]
-export default (dom, { home_href = '/', onHome = null } = {}) => {
+export default (dom, home_href = '/', onHome = null) => {
   const doc = globalThis.document,
     win = globalThis.window,
     body_host = $root() || dom,

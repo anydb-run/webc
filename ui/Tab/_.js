@@ -11,11 +11,7 @@ const C_TAB = 'Tab',
   C_ACTIVE = 'A'
 
 // Mount cross-platform concave-corner tab switcher and return [setVal, setLabels, unmount]
-export default (
-  dom,
-  item_li,
-  { active_val = '', onChange = null, store_key = '' } = {}
-) => {
+export default (dom, item_li, active_val = '', onChange, store_key = '') => {
   const root = $div(C_TAB),
     nav = $div(C_NAV),
     has_panels = item_li.some((item) => typeof item[2] === 'function'),

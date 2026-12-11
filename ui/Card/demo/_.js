@@ -17,11 +17,9 @@ export default (dom) => {
         status,
         picked_name && selectedFn ? selectedFn(picked_name) : txt_pick
       ),
-    [setList, , un_card] = Card(wrap, [], {
-      onPick: ([name]) => {
-        picked_name = name
-        renderStatus()
-      }
+    [setList, , un_card] = Card(wrap, [], ([name]) => {
+      picked_name = name
+      renderStatus()
     }),
     un_i18n = $i18n((pick, selected, d_box, d_copy, d_tab, d_search) => {
       txt_pick = pick

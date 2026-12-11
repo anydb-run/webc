@@ -12,15 +12,6 @@ const C_ROOT = 'Bar',
   MAX_PROG = 0.92,
   INIT_PROG = 0.18,
   INST_MAP = new WeakMap(),
-  optParse = (opt_li) => {
-    let delay = DEFAULT_DELAY_MS,
-      host = null
-    for (const [k, v] of opt_li) {
-      if (k === BAR_DELAY) delay = Math.max(0, Number(v) || 0)
-      else if (k === BAR_HOST) host = v
-    }
-    return [delay, host || $root()]
-  },
   // Create or reuse one singleton progress bar controller per host container
   instByHost = (host) => {
     let inst = INST_MAP.get(host)
@@ -144,15 +135,12 @@ const C_ROOT = 'Bar',
     return inst
   }
 
-// Config key constants and idempotent top progress bar APIs
-export const BAR_DELAY = 1,
-  BAR_HOST = 2,
-  // Start a tracked loading task (delayed by 200ms by default) and return an idempotent done() handle
-  barStart = (opt_li = []) => {
-    const [delay_ms, host] = optParse(opt_li)
-    if (!host) return () => {}
-    const [inc, dec] = instByHost(host)
-    inc(delay_ms)
+// Start a tracked loading task (delayed by 200ms by default) and return an idempotent done() handle
+export const barStart = (delay_ms = DEFAULT_DELAY_MS, host = null) => {
+    const target = host || $root()
+    if (!target) return () => {}
+    const [inc, dec] = instByHost(target)
+    inc(Math.max(0, Number(delay_ms) || 0))
     let closed = false
     return () => {
       if (closed) return
@@ -161,8 +149,8 @@ export const BAR_DELAY = 1,
     }
   },
   // Wrap an async task with automatic delayed top progress bar
-  barRun = async (fn, opt_li = []) => {
-    const done = barStart(opt_li)
+  barRun = async (fn, delay_ms = DEFAULT_DELAY_MS, host = null) => {
+    const done = barStart(delay_ms, host)
     try {
       return await fn()
     } finally {

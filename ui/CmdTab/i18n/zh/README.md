@@ -13,7 +13,8 @@ const [setLabels, refresh, unmount] = CmdTab(
     ['online', '在线', ['cdn.jsdelivr.net'], (h) => 'import ... ' + h, 'js', 'cdn_key'],
     ['local', '本地', ['bun', 'npx'], (pm) => (pm === 'bun' ? 'bun x' : pm) + ' @webc.site/cli add Box', 'sh', 'pm_key']
   ],
-  { active_val: 'online', store_key: 'tab_key' }
+  'online',
+  'tab_key'
 )
 ```
 
@@ -21,5 +22,6 @@ const [setLabels, refresh, unmount] = CmdTab(
 
 - `dom`：挂载宿主节点
 - `tab_li`：页签元组列表 `[val, label, opt_li, renderCmd, code_lang, opt_store_key]`
-- 可选配置对象 `{ active_val = '', store_key = '' }`：默认激活页签键值与选中的持久化键名
+- `active_val`：默认激活页签键值
+- `store_key`：可选页签选中持久化键名
 - 返回 `[setLabels, refresh, unmount]`：动态更新页签标题、强制刷新命令内容与卸载清理函数

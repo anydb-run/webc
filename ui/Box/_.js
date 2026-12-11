@@ -21,11 +21,7 @@ const C_BOX = 'Box',
   C_ICO = 'Ico'
 
 // Open modal popup with frosted card surface and close controls
-export default (
-  render,
-  dom,
-  { cls = '', onClose = null, closable = true } = {}
-) => {
+export default (render, dom, cls = '', onClose, closable = true) => {
   const parent = dom ?? $root(),
     root = $div(cls ? C_BOX + ' ' + cls : C_BOX),
     mask = $div(C_MASK),

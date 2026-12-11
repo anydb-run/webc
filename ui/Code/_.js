@@ -8,7 +8,7 @@ const C_ROOT = 'Code',
   C_COPY = 'CodeCopy'
 
 // Mount light seamless code block or inline command row with embedded Copy button
-export default (dom, textGet, { lang = '', inline = false } = {}) => {
+export default (dom, textGet, lang = '', inline = false) => {
   let cur_text =
     typeof textGet === 'function' ? (textGet() ?? '') : (textGet ?? '')
 

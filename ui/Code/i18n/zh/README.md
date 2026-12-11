@@ -5,15 +5,13 @@
 ## 使用示例
 
 ```js
-const [setText, unmount] = Code(host, 'bun x @webc.site/cli add Copy', {
-  lang: 'sh',
-  inline: true
-})
+const [setText, unmount] = Code(host, 'bun x @webc.site/cli add Copy', 'sh', true)
 ```
 
 ## 参数与返回值
 
 - `dom`：挂载宿主节点
 - `textGet`：代码字符串或返回字符串的取值函数 `() => string`
-- 可选配置对象 `{ lang = '', inline = false }`：语言标识与是否启用单行紧凑命令模式
+- `lang`：可选语言标识
+- `inline`：是否启用单行紧凑命令模式，默认 `false`
 - 返回 `[setText, unmount]`：内容更新函数与卸载清理函数

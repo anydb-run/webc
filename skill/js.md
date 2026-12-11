@@ -28,38 +28,58 @@
 - 字符串：拼接用 `+`
 - 循环与数组：数组操作优先 `map`、`forEach`、`filter`、`find`；`for` 需要序号时用 `++i`，不用 `i++`
 
-## 3. 接口与数据：数据用数组，配置用对象
+## 3. 接口与数据：顺序数据用数组，配置按需用对象
 
-- 顺序数据、同类项列表、多值返回用数组；可选参数与具名配置用单层对象
-- 禁止“默认数组 + `[[键, 值]]` 合并 + 下标取值”的二次组装，需要默认值的配置直接用对象解构
+- 顺序数据、同类项列表、多值返回用数组；对象只用于真正需要具名的配置，不为单个参数或单个开关套对象
 - 内部拿到外部对象（如 `JSON.parse` 或第三方接口返回）时优先解构，避免在循环或深层逻辑中反复点号访问
 
 ### 3.1 参数
 
 - 必选参数按位置平铺：`fn(a, b, c)`，不写 `fn({ a, b, c })`
-- 可选参数在末尾追加一个配置对象，并尽量直接在参数列表中解构默认值；调用方只传需要的字段，可省略或传 `{}`
+- 可选参数优先直接追加位置默认值；可选参数在 3 个以内且顺序稳定时，不套对象
 
   ```js
-  export const ping = async (url_li, { timeout = 3000, retry = 3 } = {}) => {
-    // ...
-  };
-
-  const boxOpen = (render, dom, { cls = '', closable = true } = {}) => {
+  export const ping = async (url_li, timeout = 3000, retry = 3) => {
     // ...
   };
   ```
 
-- 配置字段多且被多处复用时，导出默认配置常量对象（配置文件），调用方用展开覆盖
+- 可选参数超过 3 个，或字段语义独立、调用方经常只指定其中一两项时，才在末尾使用单层对象，并直接在参数列表中解构默认值；调用方只传需要的字段，可省略或传 `{}`
 
   ```js
-  export const PING_OPT = { timeout: 3000, retry: 3 },
-    ping = async (url_li, { timeout, retry } = PING_OPT) => {
+  export const request = (
+    url,
+    { timeout = 3000, retry = 3, headers = null, redirect = 'follow' } = {}
+  ) => {
+    // ...
+  };
+  ```
+
+- 单个可选值或单个布尔开关禁止写成 `{ flag = true }`；开关会引出明显不同的行为分支时，拆成多个函数并共用底层实现
+
+  ```js
+  const toastMake = (msg, timeout_s, dom, cls) => {
+    // ...
+  };
+
+  export const toast = (msg, timeout_s = 5, dom = null) =>
+      toastMake(msg, timeout_s, dom, ''),
+    toastErr = (msg, timeout_s = 5, dom = null) =>
+      toastMake(msg, timeout_s, dom, 'Err');
+  ```
+
+- 底层函数直接接收上层已解构的标量参数，避免对象层层透传；默认值只在入口解构一次
+- 配置字段多且被多处复用时，导出默认配置常量对象，调用方用展开覆盖
+
+  ```js
+  export const REQUEST_OPT = { timeout: 3000, retry: 3, headers: null },
+    request = (url, { timeout, retry, headers } = REQUEST_OPT) => {
       // ...
     };
-  // ping(url_li, { ...PING_OPT, retry: 1 })
+  // request(url, { ...REQUEST_OPT, retry: 1 })
   ```
 
-- 配置对象保持单层扁平，只在参数列表解构一次，禁止再拆成键值对数组做合并或映射
+- 配置对象保持单层扁平，禁止再拆成键值对数组做合并或映射；已有的 `[[键, 值]]` 协议仅作兼容保留，新接口不再新增
 
 ### 3.2 返回值
 

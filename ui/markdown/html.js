@@ -1,5 +1,5 @@
 import { escHtml, slugify } from './char.js'
-import { isExtUrl, mdConf, resolveHref } from './url.js'
+import { isExtUrl, mdConf, resolveHref, resolveImg } from './url.js'
 import {
   ALIGN_CLASS,
   N_ALERT,
@@ -41,11 +41,7 @@ const renderInlines = (node_li, opt) => {
       } else if (t === N_DEL) {
         out += '<del>' + renderInlines(n[1], opt) + '</del>'
       } else if (t === N_LINK) {
-        const href = resolveHref(n[1], {
-            href_prefix: opt.href_prefix,
-            src_prefix: opt.src_prefix,
-            hrefResolve: opt.hrefResolve
-          }),
+        const href = resolveHref(n[1], opt.href_prefix, opt.hrefResolve),
           inner = renderInlines(n[2], opt),
           title = n[3] ? ' title="' + escHtml(n[3]) + '"' : '',
           ext =
@@ -66,12 +62,12 @@ const renderInlines = (node_li, opt) => {
           out += '<a>' + inner + '</a>'
         }
       } else if (t === N_IMG) {
-        const src = resolveHref(n[1], {
-            href_prefix: opt.href_prefix,
-            src_prefix: opt.src_prefix,
-            hrefResolve: opt.hrefResolve,
-            is_img: true
-          }),
+        const src = resolveImg(
+            n[1],
+            opt.href_prefix,
+            opt.src_prefix,
+            opt.hrefResolve
+          ),
           title = n[3] ? ' title="' + escHtml(n[3]) + '"' : ''
         out +=
           '<img src="' +

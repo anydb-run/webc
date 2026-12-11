@@ -28,7 +28,7 @@ export default (dom) => {
           'sh'
         ]
       ],
-      { active_val: 'online' }
+      'online'
     ),
     un_i18n = $i18n((online, local) => setLabels([online, local]))
 

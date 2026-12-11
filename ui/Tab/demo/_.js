@@ -24,10 +24,9 @@ export default (dom) => {
         ['api', '', renderPanel('api')],
         ['i18n', '', renderPanel('i18n')]
       ],
-      {
-        active_val: 'overview',
-        store_key: 'webc_tab_demo'
-      }
+      'overview',
+      null,
+      'webc_tab_demo'
     ),
     un_i18n = $i18n((t_overview, d_overview, t_api, d_api, t_i18n, d_i18n) => {
       copy_map = {

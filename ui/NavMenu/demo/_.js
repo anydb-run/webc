@@ -8,12 +8,9 @@ export default (dom) => {
   const wrap = $div('NavMenuDemo')
   let active_href = '#home'
 
-  const [renderBar, setActive, un_menu] = NavMenu(wrap, [], {
-      pop_dom: dom,
-      onPick: (href) => {
-        active_href = href
-        setActive(href)
-      }
+  const [renderBar, setActive, un_menu] = NavMenu(wrap, [], dom, (href) => {
+      active_href = href
+      setActive(href)
     }),
     un_i18n = $i18n((home, doc, ui, about) =>
       renderBar([

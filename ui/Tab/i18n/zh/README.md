@@ -11,11 +11,9 @@ const [setVal, setLabels, unmount] = Tab(
     ['bun', 'bun', (panel) => $txt(panel, 'bun x @webc.site/cli add Copy')],
     ['npx', 'npx', (panel) => $txt(panel, 'npx @webc.site/cli add Copy')]
   ],
-  {
-    active_val: 'bun',
-    onChange: (val) => console.log('tab:', val),
-    store_key: 'my_pm_tab'
-  }
+  'bun',
+  (val) => console.log('tab:', val),
+  'my_pm_tab'
 )
 ```
 
@@ -23,5 +21,7 @@ const [setVal, setLabels, unmount] = Tab(
 
 - `dom`：挂载宿主节点
 - `item_li`：标签配置数组 `[[val, label, renderPanel?], ...]`，其中 `label` 支持字符串或函数
-- 可选配置对象 `{ active_val = '', onChange = null, store_key = '' }`：默认选中项值、变化回调与 `localStorage` 持久化键名
+- `active_val`：默认选中项值
+- `onChange(val)`：选中项变化回调
+- `store_key`：可选 `localStorage` 持久化键名
 - 返回 `[setVal, setLabels, unmount]`：主动切换函数、标签文本原地更新函数与清理函数

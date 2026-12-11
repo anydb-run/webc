@@ -37,7 +37,7 @@ export const DEFAULT_SKIP_LI = [
     '/font/',
     '/_site_reload'
   ],
-  selfLink = (link, e, { skip_li = DEFAULT_SKIP_LI } = {}) => {
+  selfLink = (link, e, skip_li = DEFAULT_SKIP_LI) => {
     if (!link) return null
     const raw_href = link.getAttribute?.('href') || ''
     if (!raw_href || link.hasAttribute?.('download')) return null
@@ -75,13 +75,13 @@ export const DEFAULT_SKIP_LI = [
     return [url, same_doc, parsed.hash]
   },
   // Bind delegated click handler for internal navigation and automatic external _blank handling
-  linkBind = (root, onNav, { skip_li = DEFAULT_SKIP_LI } = {}) => {
+  linkBind = (root, onNav, skip_li = DEFAULT_SKIP_LI) => {
     if (!root || typeof onNav !== 'function') return () => {}
     return $hub(root, 'click', (e) => {
       if (hasModKey(e)) return
       const link = e.target?.closest?.('a')
       if (!link) return
-      const picked = selfLink(link, e, { skip_li })
+      const picked = selfLink(link, e, skip_li)
       if (picked) onNav(picked[0], picked[1], picked[2], link)
     })
   }

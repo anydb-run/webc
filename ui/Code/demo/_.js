@@ -5,14 +5,11 @@ import Code from '../_.js'
 // Standalone demo for Code inline command row and multiline block
 export default (dom) => {
   const wrap = $div('CodeDemo'),
-    [, un_inline] = Code(wrap, 'bun x @webc.site/cli add Code', {
-      lang: 'sh',
-      inline: true
-    }),
+    [, un_inline] = Code(wrap, 'bun x @webc.site/cli add Code', 'sh', true),
     [, un_block] = Code(
       wrap,
       "const [setText, unmount] = Code(host, 'hello world', 'js')\nsetText('updated snippet')",
-      { lang: 'js' }
+      'js'
     )
 
   $add(dom, wrap)
