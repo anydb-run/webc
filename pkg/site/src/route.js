@@ -33,12 +33,12 @@ const substVars = (tpl, vars) => {
         if (prefix && !first.startsWith(prefix)) continue
         if (suffix && !last.endsWith(suffix)) continue
         const seg_li = real_li.slice(0, take).map((s, idx) => {
-          let part = s
-          if (idx === 0 && prefix) part = part.slice(prefix.length)
-          if (idx === take - 1 && suffix) part = part.slice(0, -suffix.length)
-          return part
-        })
-        const joined = seg_li.join('/')
+            let part = s
+            if (idx === 0 && prefix) part = part.slice(prefix.length)
+            if (idx === take - 1 && suffix) part = part.slice(0, -suffix.length)
+            return part
+          }),
+          joined = seg_li.join('/')
         if (!joined) continue
         vars.path = joined
         if (matchSegs(pat_li.slice(1), real_li.slice(take), vars)) return true

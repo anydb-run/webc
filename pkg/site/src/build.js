@@ -318,10 +318,9 @@ export default async (first = {}, second = []) => {
   }
 
   const rawEmit = customEmit || diskEmitMake(conf.cdn_out_dir, mime_record_li),
-    [emit, emitStats] = emitPoolMake(rawEmit, suffix, concurrency)
-
-  // Step 1: Compile i18n bundles and emit content-addressed JS arrays
-  const i18n_res = await compileNt({
+    [emit, emitStats] = emitPoolMake(rawEmit, suffix, concurrency),
+    // Step 1: Compile i18n bundles and emit content-addressed JS arrays
+    i18n_res = await compileNt({
       dir_li: [conf.ui_dir, conf.site_dir],
       cwd: conf.cwd,
       from_lang: conf.from,

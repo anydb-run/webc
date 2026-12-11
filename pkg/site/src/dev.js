@@ -139,10 +139,9 @@ export default async ({
     prev_meta = existsSync(meta_file) ? await read(meta_file) : '',
     resolveFirst = null
   const first_ready = new Promise((ok) => {
-    resolveFirst = ok
-  })
-
-  const plugin_site_dev = {
+      resolveFirst = ok
+    }),
+    plugin_site_dev = {
       name: 'webc:site-ssg-dev',
       setup: (api) => {
         api.onDevCompileDone(({ isFirstCompile, stats }) => {
