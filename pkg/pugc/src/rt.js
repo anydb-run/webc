@@ -1,8 +1,8 @@
 // Minimal fine-grained compiled DOM runtime (<1.5KB, zero VDOM, array-first)
-const removeLi = (node_li) => {
+const nodeLiRm = (node_li) => {
     for (let i = 0; i < node_li.length; ++i) node_li[i].remove()
   },
-  insertBeforeLi = (anchor, node_li) => {
+  nodeLiIns = (anchor, node_li) => {
     for (let i = 0; i < node_li.length; ++i) anchor.before(node_li[i])
   }
 
@@ -56,7 +56,6 @@ export const $tpl = (html) => {
     el.innerHTML = html == null ? '' : String(html)
   },
   // Conditional branch controller: patches active branch in place, swaps only when branch index changes
-  // branch_li: [factoryFn, ...], each factoryFn() => [frag, node_li, patch, unmount]
   $if = (anchor, branch_li) => {
     let cur_idx = -1,
       cur_inst = null
@@ -89,9 +88,7 @@ export const $tpl = (html) => {
     return [update, unmount]
   },
   // Keyed list controller: reuses DOM nodes by key and patches items in place
-  // itemMake() => [frag, node_li, patch, unmount]
   $each = (anchor, itemMake, keyFn) => {
-    // Entry tuple: [key, node_li, patch, unmount]
     let cur_li = [],
       cur_map = new Map()
 
@@ -113,26 +110,24 @@ export const $tpl = (html) => {
           } else {
             const [frag, node_li, patch, un] = itemMake()
             patch(item, i, outer_li)
-            const entry = [key, node_li, patch, un, frag]
-            next_li.push(entry)
-            next_map.set(key, entry)
+            const rec = [key, node_li, patch, un, frag]
+            next_li.push(rec)
+            next_map.set(key, rec)
           }
         }
 
-        // Remove stale entries no longer present
-        for (const old of cur_map.values()) old[3]()
+        cur_map.forEach((old) => old[3]())
 
-        // Align DOM order cleanly from tail to head relative to anchor
         let ref = anchor
         for (let i = next_li.length - 1; i >= 0; --i) {
-          const entry = next_li[i],
-            node_li = entry[1],
+          const rec = next_li[i],
+            node_li = rec[1],
             last_node = node_li[node_li.length - 1]
-          if (entry[4]) {
-            ref.before(entry[4])
-            entry[4] = null
+          if (rec[4]) {
+            ref.before(rec[4])
+            rec[4] = null
           } else if (last_node && last_node.nextSibling !== ref) {
-            insertBeforeLi(ref, node_li)
+            nodeLiIns(ref, node_li)
           }
           if (node_li.length > 0) ref = node_li[0]
         }
@@ -148,8 +143,8 @@ export const $tpl = (html) => {
 
     return [update, unmount]
   },
-  // Helper used by compiled blocks to remove their root node list and run nested cleanups
+  // Remove block root node list and invoke nested cleanups
   $rmBlock = (node_li, un_li) => {
     for (let i = 0; i < un_li.length; ++i) un_li[i]()
-    removeLi(node_li)
+    nodeLiRm(node_li)
   }

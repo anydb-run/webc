@@ -19,126 +19,90 @@ const pathExpr = (path, root_name) => {
     }
     return expr
   },
-  // Emit a nested block factory using $$ internal identifiers so template vars can never shadow compiler state
+  slotPatchLine = (si, expr, call_head, el_v, call_mid = '') =>
+    'const $$v' +
+    si +
+    '=' +
+    expr +
+    ';if($$d[' +
+    si +
+    ']!==$$v' +
+    si +
+    ')' +
+    call_head +
+    '(' +
+    el_v +
+    call_mid +
+    ',$$d[' +
+    si +
+    ']=$$v' +
+    si +
+    ');',
+  // Emit a nested block factory using $$ internal identifiers so template vars never shadow compiler state
   blockEmit = (ir, tpl_li, id_box, param_sig, is_top = false) => {
     const [html, op_li, decl_li, stmt_li, sub_li] = ir,
       tpl_id = '$$T' + tpl_li.length,
-      fn_id = '$$B' + id_box[0]++
+      fn_idx = id_box[0]
+    ++id_box[0]
+
+    const fn_id = '$$B' + fn_idx,
+      path_var_map = new Map(),
+      node_decl_li = [],
+      ctrl_decl_li = [],
+      un_name_li = [],
+      patch_line_li = [],
+      nested_fn_li = [],
+      nodeVar = (path) => {
+        const k = path.join('.')
+        let v = path_var_map.get(k)
+        if (!v) {
+          v = '$$e' + path_var_map.size
+          path_var_map.set(k, v)
+          node_decl_li.push('const ' + v + '=' + pathExpr(path, '$$r') + ';')
+        }
+        return v
+      }
 
     tpl_li.push('const ' + tpl_id + '=$tpl(' + JSON.stringify(html) + ');')
 
-    const path_var_map = new Map(),
-      node_decls = [],
-      ctrl_decls = [],
-      un_names = [],
-      patch_lines = [],
-      nested_fns = []
-
-    const nodeVar = (path) => {
-      const k = path.join('.')
-      let v = path_var_map.get(k)
-      if (!v) {
-        v = '$$e' + path_var_map.size
-        path_var_map.set(k, v)
-        node_decls.push('const ' + v + '=' + pathExpr(path, '$$r') + ';')
-      }
-      return v
-    }
-
-    let slot_idx = 0
+    let slot_idx = -1
 
     for (const op of op_li) {
       const kind = op[0],
-        path = op[1],
-        el_v = nodeVar(path)
+        el_v = nodeVar(op[1])
 
       if (kind === OP_TEXT) {
-        const si = slot_idx++
-        patch_lines.push(
-          'const $$v' +
-            si +
-            '=(' +
-            op[2] +
-            ');if($$d[' +
-            si +
-            ']!==$$v' +
-            si +
-            ')$t(' +
-            el_v +
-            ',$$d[' +
-            si +
-            ']=$$v' +
-            si +
-            ');'
+        patch_line_li.push(
+          slotPatchLine(++slot_idx, '(' + op[2] + ')', '$t', el_v)
         )
       } else if (kind === OP_RAW) {
-        const si = slot_idx++
-        patch_lines.push(
-          'const $$v' +
-            si +
-            '=(' +
-            op[2] +
-            ');if($$d[' +
-            si +
-            ']!==$$v' +
-            si +
-            ')$h(' +
-            el_v +
-            ',$$d[' +
-            si +
-            ']=$$v' +
-            si +
-            ');'
+        patch_line_li.push(
+          slotPatchLine(++slot_idx, '(' + op[2] + ')', '$h', el_v)
         )
       } else if (kind === OP_ATTR) {
-        const si = slot_idx++
-        patch_lines.push(
-          'const $$v' +
-            si +
-            '=(' +
-            op[3] +
-            ');if($$d[' +
-            si +
-            ']!==$$v' +
-            si +
-            ')$a(' +
-            el_v +
-            ',' +
-            JSON.stringify(op[2]) +
-            ',$$d[' +
-            si +
-            ']=$$v' +
-            si +
-            ');'
+        patch_line_li.push(
+          slotPatchLine(
+            ++slot_idx,
+            '(' + op[3] + ')',
+            '$a',
+            el_v,
+            ',' + JSON.stringify(op[2])
+          )
         )
       } else if (kind === OP_CLS) {
-        const si = slot_idx++
-        patch_lines.push(
-          'const $$v' +
-            si +
-            '=$cls(' +
-            op[2].join(',') +
-            ');if($$d[' +
-            si +
-            ']!==$$v' +
-            si +
-            ')$c(' +
-            el_v +
-            ',$$d[' +
-            si +
-            ']=$$v' +
-            si +
-            ');'
+        patch_line_li.push(
+          slotPatchLine(++slot_idx, '$cls(' + op[2].join(',') + ')', '$c', el_v)
         )
       } else if (kind === OP_IF) {
         const branch_li = op[2],
-          ctrl_i = ctrl_decls.length,
+          ctrl_i = ctrl_decl_li.length,
           up_v = '$$if' + ctrl_i,
           un_v = '$$iu' + ctrl_i,
-          br_names = []
+          br_name_li = [],
+          cond_part_li = []
 
         for (let b = 0; b < branch_li.length; ++b) {
-          const [, sub_id] = branch_li[b],
+          const [test, sub_id] = branch_li[b],
             [sub_fn_id, sub_code] = blockEmit(
               sub_li[sub_id],
               tpl_li,
@@ -146,11 +110,15 @@ const pathExpr = (path, root_name) => {
               '',
               false
             )
-          nested_fns.push(sub_code)
-          br_names.push(sub_fn_id)
+          nested_fn_li.push(sub_code)
+          br_name_li.push(sub_fn_id)
+          cond_part_li.push(test ? '(' + test + ')?' + b + ':' : String(b))
+        }
+        if (branch_li.length > 0 && branch_li[branch_li.length - 1][0]) {
+          cond_part_li.push('-1')
         }
 
-        ctrl_decls.push(
+        ctrl_decl_li.push(
           'const [' +
             up_v +
             ',' +
@@ -158,24 +126,14 @@ const pathExpr = (path, root_name) => {
             ']=$if(' +
             el_v +
             ',[' +
-            br_names.join(',') +
+            br_name_li.join(',') +
             ']);'
         )
-        un_names.push(un_v)
-
-        const cond_parts = []
-        for (let b = 0; b < branch_li.length; ++b) {
-          const [test] = branch_li[b]
-          if (test) cond_parts.push('(' + test + ')?' + b + ':')
-          else cond_parts.push(String(b))
-        }
-        if (branch_li.length > 0 && branch_li[branch_li.length - 1][0]) {
-          cond_parts.push('-1')
-        }
-        patch_lines.push(up_v + '(' + cond_parts.join('') + ');')
+        un_name_li.push(un_v)
+        patch_line_li.push(up_v + '(' + cond_part_li.join('') + ');')
       } else if (kind === OP_EACH) {
         const [, , obj_expr, val_name, key_name, key_expr, sub_id] = op,
-          ctrl_i = ctrl_decls.length,
+          ctrl_i = ctrl_decl_li.length,
           up_v = '$$ea' + ctrl_i,
           un_v = '$$eu' + ctrl_i,
           item_sig = key_name ? val_name + ',' + key_name : val_name,
@@ -185,12 +143,10 @@ const pathExpr = (path, root_name) => {
             id_box,
             item_sig,
             false
-          )
-        nested_fns.push(sub_code)
-        const key_fn = key_expr
-          ? '(' + item_sig + ')=>(' + key_expr + ')'
-          : 'null'
-        ctrl_decls.push(
+          ),
+          key_fn = key_expr ? '(' + item_sig + ')=>(' + key_expr + ')' : 'null'
+        nested_fn_li.push(sub_code)
+        ctrl_decl_li.push(
           'const [' +
             up_v +
             ',' +
@@ -203,30 +159,33 @@ const pathExpr = (path, root_name) => {
             key_fn +
             ');'
         )
-        un_names.push(un_v)
-        patch_lines.push(up_v + '((' + obj_expr + '));')
+        un_name_li.push(un_v)
+        patch_line_li.push(up_v + '((' + obj_expr + '));')
       }
     }
 
-    const uniq_decls = [...new Set(decl_li)],
-      outer_params = param_sig ? param_sig.split(',').filter(Boolean) : [],
-      all_lets = [...new Set([...outer_params, ...uniq_decls])],
-      let_line = all_lets.length > 0 ? 'let ' + all_lets.join(',') + ';' : '',
-      patch_params = outer_params.map((_, i) => '$$p' + i).join(','),
-      param_assigns = outer_params.map((n, i) => n + '=$$p' + i + ';').join(''),
+    const uniq_decl_li = [...new Set(decl_li)],
+      outer_param_li = param_sig ? param_sig.split(',').filter(Boolean) : [],
+      all_let_li = [...new Set([...outer_param_li, ...uniq_decl_li])],
+      let_line =
+        all_let_li.length > 0 ? 'let ' + all_let_li.join(',') + ';' : '',
+      patch_param_str = outer_param_li.map((_, i) => '$$p' + i).join(','),
+      param_assign_str = outer_param_li
+        .map((n, i) => n + '=$$p' + i + ';')
+        .join(''),
       stmt_code = stmt_li.map((s) => s + ';').join('\n'),
-      un_expr = '()=>$rmBlock($$r,[' + un_names.join(',') + '])',
-      body_lines = [
-        'const ' + fn_id + '=() => {',
+      un_expr = '()=>$rmBlock($$r,[' + un_name_li.join(',') + '])',
+      body_line_li = [
+        'const ' + fn_id + '=()=>{',
         'const [$$f,$$r]=' + tpl_id + '(),$$d=[];',
         let_line,
-        ...node_decls,
-        ...nested_fns,
-        ...ctrl_decls,
-        'const $$u=(' + patch_params + ')=>{',
-        param_assigns,
+        ...node_decl_li,
+        ...nested_fn_li,
+        ...ctrl_decl_li,
+        'const $$u=(' + patch_param_str + ')=>{',
+        param_assign_str,
         stmt_code,
-        ...patch_lines,
+        ...patch_line_li,
         '};',
         'return [$$f,$$r,$$u,' + un_expr + '];',
         '};'
@@ -236,7 +195,7 @@ const pathExpr = (path, root_name) => {
       return [
         fn_id,
         [
-          ...body_lines,
+          ...body_line_li,
           'export default (' + param_sig + ')=>{',
           'const [$$f,$$r,$$u,$$x]=' + fn_id + '();',
           '$$u(' + param_sig + ');',
@@ -245,7 +204,7 @@ const pathExpr = (path, root_name) => {
         ].join('\n')
       ]
     }
-    return [fn_id, body_lines.join('\n')]
+    return [fn_id, body_line_li.join('\n')]
   },
   astToDomCode = (ast, rt_spec = DEFAULT_RT_SPEC, param_sig = 'p,s,c,h') => {
     const ir = blockAnalyze(ast, false),
@@ -259,7 +218,7 @@ const pathExpr = (path, root_name) => {
     return [import_line, ...tpl_li, fn_code].join('\n') + '\n'
   }
 
-// Compile Pug source string into a standalone browser ESM DOM patch module
+// Compile Pug source string or file into a standalone browser ESM DOM patch module
 export const domCompile = (
     src,
     filename = 'tpl.pug',
@@ -267,7 +226,6 @@ export const domCompile = (
     rt_spec = DEFAULT_RT_SPEC,
     param_sig = 'p,s,c,h'
   ) => astToDomCode(pugAstParse(src, filename, basedir), rt_spec, param_sig),
-  // Compile a Pug file on disk into a standalone browser ESM DOM patch module
   domCompileFile = (
     file_path,
     basedir = '',
