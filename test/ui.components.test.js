@@ -1337,7 +1337,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     sv.emit('scroll')
     expect(toc_links[0].classList.contains('A')).toBe(false)
     expect(toc_links[1].classList.contains('A')).toBe(true)
-    setTocSrc([['Custom', 'a', 2, h2_a]])
+    setTocSrc([['a', 'Custom', 2, h2_a]])
     expect(findByClass(toc_host, 'MenuItem').length).toBe(1)
     un_toc()
     expect(toc_host.children.length).toBe(0)

@@ -81,18 +81,31 @@
 
 - 配置对象保持单层扁平，禁止再拆成键值对数组做合并或映射；已有的 `[[键, 值]]` 协议仅作兼容保留，新接口不再新增
 
-### 3.2 类型判断与多态
+### 3.2 类型判断与单一类型契约
 
-- 类型判断只放在边界：值或函数、单项或列表等便利输入，在入口一次归一化成统一契约，内部直接调用，不再层层判断
-- 可选回调优先写成 `fn?.(...)`；热路径或需要统一调用时用共享的空函数作为默认值，不写 `if (typeof fn === 'function') fn()`
+- 一个参数只规定一种类型，禁止“字符串或函数”“单项或列表”这类双形态参数；确实需要两种入口时拆成两个函数，共用底层实现
+- 可选参数只表示“没有传”，不表示“另一种类型”；契约明确时直接调用或访问，不做 `typeof`、`Array.isArray` 之类的防御式兜底
+- 数据元素也统一形状，例如下拉选项固定为 `[value, label, meta?]` 元组，不再同时接受裸字符串和元组
+- 可选回调优先写成 `fn?.(...)`；热路径或需要统一调用时用共享空函数作为默认值，不写 `if (typeof fn === 'function') fn()`
 - 可选卸载句柄直接交给 `$unPush` 收集，由 `$un` 统一清理，不在业务代码里逐处判断返回值类型
+- 归一化只做同类型内的形状转换，且只发生在数据边界；不要写成“多种输入类型都兼容”的适配层
 - 内部多态、节点类型与状态分支使用数字常量标签，配合查表分派，禁止字符串标签和长 `if/else` 链
-- 能力检测（如 `typeof globalThis.requestAnimationFrame === 'function'`）属于环境适配，可以保留；不要为契约之外、实际不可能出现的类型组合兜底
+- 能力检测（如 `typeof globalThis.requestAnimationFrame === 'function'`）属于环境适配，可以保留；业务参数不做类型兼容
 
   ```js
-  // 入口归一化一次，内部只调用 get()
-  const sourceGet = typeof source === 'function' ? source : () => source,
-    load = async () => sourceGet();
+  // 反例：同一参数兼容字符串与函数，内部反复判断
+  const codeMount = (dom, text) => {
+    const get = typeof text === 'function' ? text : () => text;
+    // ...
+  };
+
+  // 正例：按类型拆成两个入口，共用底层
+  const codeMake = (dom, textGet) => {
+    // ...
+  };
+
+  export const code = (dom, text) => codeMake(dom, () => text),
+    codeGet = (dom, textGet) => codeMake(dom, textGet);
 
   // 可选回调与可选清理句柄
   onPick?.(item);

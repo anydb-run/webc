@@ -44,7 +44,7 @@ const C_ROOT = 'Search',
   }
 
 // Open command-palette search modal reactive to language switches and dynamic list updates
-export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
+export const searchOpen = (pop_dom, sourceGet, onPick, onClose, onPushSub) =>
   Box(
     (card, boxClose) => {
       const root = $div(C_ROOT),
@@ -71,7 +71,7 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
       $add(inner, empty_el)
 
       let active = true,
-        cur_source = source,
+        cur_get = sourceGet,
         cur_lang = '',
         seq = 0,
         all_li = [],
@@ -91,7 +91,7 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
         load = async (lang = cur_lang) => {
           cur_lang = lang
           const my_seq = ++seq,
-            raw = await cur_source(lang)
+            raw = await cur_get(lang)
           if (!active || my_seq !== seq) return
           all_li = raw
           render()
@@ -122,8 +122,8 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
           () => {
             active = false
           },
-          onPushSub?.((next_source) => {
-            cur_source = next_source
+          onPushSub?.((next_get) => {
+            cur_get = next_get
             load(cur_lang)
           }),
           onLang(load),
@@ -155,10 +155,10 @@ export const searchOpen = (pop_dom, source, onPick, onClose, onPushSub) =>
   )
 
 // Mount circular Search button with Pop tooltip, / or Cmd+K shortcut, and return [setList, unmount]
-export default (dom, source, pop_dom, onPick) => {
+export default (dom, sourceGet, pop_dom, onPick) => {
   const doc = globalThis.document,
     [onPush, emitPush] = hook()
-  let cur_source = source,
+  let cur_get = sourceGet,
     active_close = null,
     btn = null,
     tip_el = null
@@ -167,7 +167,7 @@ export default (dom, source, pop_dom, onPick) => {
       if (active_close) return
       active_close = searchOpen(
         pop_dom,
-        cur_source,
+        cur_get,
         onPick,
         () => {
           active_close = null
@@ -175,9 +175,9 @@ export default (dom, source, pop_dom, onPick) => {
         onPush
       )
     },
-    setList = (next_source) => {
-      cur_source = next_source
-      emitPush(next_source)
+    setList = (next_get) => {
+      cur_get = next_get
+      emitPush(next_get)
     },
     [, un_pop] = Pop(
       dom,

@@ -24,8 +24,8 @@ const C_ROOT = 'Select',
   C_OPT_TXT = 'OptTxt',
   C_OPT_META = 'OptMeta',
   C_ACTIVE = 'A'
-// Option tuple: [value, label, meta?]; meta is a muted trailing hint
 
+// Option tuple: [value, label, meta?]; meta is a muted trailing hint
 // Mount liquid-glass custom dropdown select and return { setVal, getVal, setOpts, unmount }
 export default (dom, opt_li = [], val = '', onChange) => {
   const root = $div(C_ROOT),
