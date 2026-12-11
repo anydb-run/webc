@@ -4,11 +4,12 @@ block body
   - var has_blog_side = Boolean(is_blog && blog_group_li && blog_group_li.length)
   - var has_doc_side = Boolean(!is_blog && doc_nav_li && doc_nav_li.length)
   - var has_toc = Boolean(toc_li && toc_li.length)
-  - var grid_cls = (has_blog_side ? 'DocGrid WideSide' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc')
+  - var is_blog_idx = out === 'blog/index'
+  - var grid_cls = (has_blog_side ? 'DocGrid WideSide' : has_doc_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc') + (is_blog ? (is_blog_idx ? ' BlogIdx' : ' BlogPost') : '')
   - var post_total = blog_post_li ? blog_post_li.length : 0
   - var doc_date = (meta && meta.date ? String(meta.date) : (history && (history.updated || history.created) ? String(history.updated || history.created) : '')).slice(0, 10)
   - var doc_author = (meta && meta.author) || conf.author || ''
-  section.DocPage
+  section.DocPage(data-blog-idx=(is_blog_idx ? '1' : null))
     div(class=grid_cls)
       if has_blog_side
         aside.Timeline#BlogSide
@@ -19,7 +20,7 @@ block body
                   button.Val(type="button" aria-haspopup="listbox" aria-expanded="false")
                     span.ValTxt #{t.all_tag || 'All'}
                   .SelMenu(role="listbox")
-                    button.Opt.A(type="button" role="option" aria-selected="true" data-tag="")
+                    button.Opt.A(type="button" role="option" aria-selected="true" data-val="")
                       span.OptTxt #{t.all_tag || 'All'}
                       span.OptMeta #{post_total}
                     each tag in blog_tag_li
@@ -28,9 +29,6 @@ block body
                         span.OptMeta #{tag[2]}
             .TlHeadLine
             .TlAct
-              button.Btn.Pill.TlMobBtn#BlogMobBtn(type="button" aria-label=(t.blog || 'Blog'))
-                span.TlMobTxt #{t.blog || 'Blog'}
-                span.Badge #{post_total}
               if blog_rss_href
                 a.BtnC.Sm.BlogRss(href=blog_rss_href title=(t.rss || 'RSS') aria-label=(t.rss || 'RSS'))
                   span.Ico
@@ -52,16 +50,20 @@ block body
           nav.MenuList
             each d in doc_nav_li
               a(class=(d.active ? 'MenuItem A' : 'MenuItem') href=d.href) #{d.label}
-      .DocMain
-        .H1
-          h1 #{md_title || title}
-        if doc_date || doc_author
-          .DocMeta
-            if doc_date
-              time.DocDate(datetime=doc_date) #{doc_date}
-            if doc_author
-              span.DocAuthor #{doc_author}
-        article.Md!= body
+      if !is_blog_idx
+        .DocMain
+          if is_blog
+            a.BtnC.Back.BlogBack(href=blog_index_href aria-label=(t.back_blog || 'Blog') title=(t.back_blog || 'Blog'))
+              span.Ico
+          .H1
+            h1 #{md_title || title}
+          if doc_date || doc_author
+            .DocMeta
+              if doc_date
+                time.DocDate(datetime=doc_date) #{doc_date}
+              if doc_author
+                span.DocAuthor #{doc_author}
+          article.Md!= body
       if has_toc
         aside.Menu.Toc
           .MenuHead #{t.toc || 'TOC'}

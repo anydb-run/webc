@@ -1,4 +1,4 @@
-.Timeline, .TlDrawer
+.Timeline
   .TlTitle
     display flex
     align-items center
@@ -85,27 +85,13 @@
     flex-shrink 0
     gap 8px
 
-  .TlMobBtn
-    display none
-    gap 8px
-    color var(--c-ink, #111)
-
-  // Mobile: the page keeps only a toolbar (archive button + RSS); filter and list open in a Side sheet
+  // Mobile: the sidebar becomes a plain page-width list (no sticky, no inner scroll)
   @media (max-width 860px)
     position static
     max-height none
     overflow visible
     padding 0
 
-    .TagFilter, .TlHeadLine, .TlTrack
-      display none
-
-    .TlMobBtn
-      display inline-flex
-
-    &>.TlHead>.TlAct
-      width 100%
-      justify-content space-between
 .TlCard
   position relative
   display flex
@@ -183,20 +169,3 @@
   -webkit-box-orient vertical
   overflow hidden
   transition color 0.18s ease
-
-.TlDrawer
-  display flex
-  flex-direction column
-  gap 16px
-  padding 20px 16px 32px
-  box-sizing border-box
-
-  &>.TlDrawerHead
-    display flex
-    align-items center
-    justify-content space-between
-    gap 10px
-    padding 2px 4px
-
-  .TlCard
-    width 100%

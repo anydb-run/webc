@@ -270,7 +270,8 @@ export const siteRenderer = async (conf) => {
       t
     ) => {
       const src_li = page_li.filter(
-          (p) => p.out.startsWith('blog/') || p.rss === 'blog'
+          (p) =>
+            p.kind === 'md' && (p.out.startsWith('blog/') || p.rss === 'blog')
         ),
         blog_post_li = await Promise.all(
           src_li.map(async (p) => {
@@ -401,14 +402,17 @@ export const siteRenderer = async (conf) => {
         page_title =
           page.out === 'index'
             ? site_title
-            : page.out === 'ui/index'
-              ? (t.all || 'UI') + ' · ' + site_title
-              : (comp ? comp.name : md_res.title || page.out) +
-                ' · ' +
-                site_title,
+            : page.out === 'blog/index'
+              ? (t.blog || 'Blog') + ' · ' + site_title
+              : page.out === 'ui/index'
+                ? (t.all || 'UI') + ' · ' + site_title
+                : (comp ? comp.name : md_res.title || page.out) +
+                  ' · ' +
+                  site_title,
         page_desc =
           md_res.desc || (comp ? desc_map.get(comp.name) : '') || t.brief || '',
         is_subpage = page.pug === 'ui.pug',
+        blog_index_href = hrefOf(lang, 'blog/index', conf.ext),
         back_href = is_subpage ? hrefOf(lang, 'ui/index', conf.ext) : '',
         hist = history_map?.get(page.out) || null,
         html = pugFn(page.pug)({
@@ -444,6 +448,7 @@ export const siteRenderer = async (conf) => {
           blog_post_li,
           blog_tag_li,
           blog_rss_href,
+          blog_index_href,
           is_subpage,
           back_href,
           history: hist,

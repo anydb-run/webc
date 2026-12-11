@@ -243,7 +243,8 @@ describe('pkg/site SSG modules', () => {
     expect(html).toContain(
       '<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/18s@0.2.24/_.css">'
     )
-    expect(html).toContain('class="DocGrid WideSide"')
+    expect(html).toContain('class="DocGrid WideSide BlogPost"')
+    expect(html).toContain('class="BtnC Back BlogBack" href="/zh/blog/"')
     expect(html).toContain('class="Timeline" id="BlogSide"')
     expect(html).toContain('class="TlYear"')
     expect(html).toContain('<span class="TlYearTxt">2026</span>')
@@ -262,6 +263,36 @@ describe('pkg/site SSG modules', () => {
       '<time class="TlDate" datetime="2026-12-02">12-02</time>'
     )
     expect(html.indexOf('2026-12-06')).toBeLessThan(html.indexOf('2026-12-02'))
+  })
+
+  test('siteRenderer renders the blog index as a list-only page with tag dropdown and no article', async () => {
+    const conf = await confLoad({
+        cwd: join(import.meta.dirname, '..'),
+        site_dir: 'site',
+        ext: '.html'
+      }),
+      { lang_li, comp_li, page_li } = routeScan(conf),
+      renderer = await siteRenderer(conf),
+      page = page_li.find((p) => p.out === 'blog/index')
+
+    expect(page).toBeDefined()
+    const { html } = await renderer.renderPage({
+      page,
+      lang: 'zh',
+      lang_li,
+      comp_li,
+      page_li,
+      history_map: new Map(),
+      assets: { css_li: [], js_li: [] },
+      ls_li: []
+    })
+
+    expect(html).toContain('class="DocGrid WideSide NoToc BlogIdx"')
+    expect(html).toContain('data-blog-idx="1"')
+    expect(html).toContain('class="TagFilter"')
+    expect(html).toContain('class="TlCard"')
+    expect(html).not.toContain('class="DocMain"')
+    expect(html).not.toContain('BlogBack')
   })
 
   test('siteRenderer maps internal relative links to localized routes and repo links to configured remote base with _blank', async () => {

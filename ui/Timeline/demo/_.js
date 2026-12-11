@@ -3,7 +3,7 @@ import { $add, $div, $rm, $un } from '../../dom/_.js'
 import { $i18n } from '@webc.site/i18n'
 import Timeline from '../_.js'
 
-// Demo mounting year-grouped frosted cards with active switching and mobile Side drawer
+// Demo mounting year-grouped frosted cards with active switching
 export default (dom) => {
   const wrap = $div('TimelineDemo')
   let active_href = '#release'
@@ -13,7 +13,7 @@ export default (dom) => {
       setActive,
       setTitle,
       unmount: un_tl
-    } = Timeline(wrap, '', [], dom, (href) => {
+    } = Timeline(wrap, '', [], (href) => {
       active_href = href
       setActive(href)
     }),

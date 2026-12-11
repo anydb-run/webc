@@ -1334,7 +1334,7 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     un_hyd_toc()
     dom.getElementById = prev_get
 
-    // 4. Timeline CSR & timelineHydrate drawer
+    // 4. Timeline CSR list and timelineHydrate tag dropdown
     const tl_host = dom.makeNode('div'),
       tl_picks = [],
       {
@@ -1354,7 +1354,6 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
             ]
           ]
         ],
-        dom.body,
         (href) => tl_picks.push(href)
       )
     await tick()
@@ -1362,16 +1361,10 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(findByClass(tl_host, 'TlTxt')[0].textContent).toBe('Updates')
     expect(findByClass(tl_host, 'Badge')[0].textContent).toBe('2')
     expect(findByClass(tl_host, 'TlCard').length).toBe(2)
-    findByClass(tl_host, 'TlMobBtn')[0].emit('click')
-    const tl_side = findByClass(dom.body, 'Side').at(-1)
-    expect(tl_side.classList.contains('Open')).toBe(true)
-    expect(findByClass(tl_side, 'TlTxt')[0].textContent).toBe('Updates')
-    expect(findByClass(tl_side, 'Badge')[0].textContent).toBe('2')
-    findByClass(tl_side, 'TlCard')[1].emit('click', {
+    findByClass(tl_host, 'TlCard')[1].emit('click', {
       preventDefault: () => {}
     })
     expect(tl_picks).toEqual(['/blog/design'])
-    expect(tl_side.classList.contains('Open')).toBe(false)
     setTlGroups([['2025', [['Init', '11-01', '/blog/init', false]]]])
     setTlActive('/blog/init')
     expect(findByClass(tl_host, 'TlCard')[0].classList.contains('A')).toBe(true)
@@ -1379,38 +1372,50 @@ describe('ui/Box, ui/Scroll, and ui/I18n components', () => {
     expect(tl_host.children.length).toBe(0)
 
     const ssg_tl = dom.makeNode('aside'),
-      ssg_head = dom.makeNode('div'),
-      ssg_act = dom.makeNode('div'),
-      ssg_btn = dom.makeNode('button'),
-      ssg_track = dom.makeNode('nav'),
+      ssg_host = dom.makeNode('div'),
+      ssg_sel = dom.makeNode('div'),
+      ssg_menu = dom.makeNode('div'),
+      ssg_opt_all = dom.makeNode('button'),
+      ssg_opt_tag = dom.makeNode('button'),
       ssg_yr = dom.makeNode('section'),
-      ssg_card = dom.makeNode('a'),
-      ssg_name = dom.makeNode('span')
+      ssg_card_a = dom.makeNode('a'),
+      ssg_card_b = dom.makeNode('a')
     ssg_tl.className = 'Timeline'
-    ssg_head.className = 'TlHead'
-    ssg_act.className = 'TlAct'
-    ssg_btn.className = 'Btn Pill TlMobBtn'
-    ssg_track.className = 'TlTrack'
+    ssg_host.className = 'TagFilter'
+    ssg_sel.className = 'Select'
+    ssg_menu.className = 'SelMenu'
+    ssg_opt_all.className = 'Opt A'
+    ssg_opt_all.setAttribute('data-val', '')
+    ssg_opt_tag.className = 'Opt'
+    ssg_opt_tag.setAttribute('data-val', 'ssg')
+    for (const [opt, label] of [
+      [ssg_opt_all, 'All'],
+      [ssg_opt_tag, 'ssg']
+    ]) {
+      const txt = dom.makeNode('span')
+      txt.className = 'OptTxt'
+      txt.textContent = label
+      opt.append(txt)
+    }
+    ssg_menu.append(ssg_opt_all, ssg_opt_tag)
+    ssg_sel.append(ssg_menu)
+    ssg_host.append(ssg_sel)
     ssg_yr.className = 'TlYear'
-    ssg_card.className = 'TlCard A'
-    ssg_card.setAttribute('href', '/blog/a')
-    ssg_name.className = 'TlName'
-    ssg_name.textContent = 'Post A'
-    ssg_card.append(ssg_name)
-    ssg_yr.append(ssg_card)
-    ssg_track.append(ssg_yr)
-    ssg_act.append(ssg_btn)
-    ssg_head.append(ssg_act)
-    ssg_tl.append(ssg_head, ssg_track)
-    const un_hyd_tl = timelineHydrate(ssg_tl, dom.body)
+    ssg_card_a.className = 'TlCard'
+    ssg_card_a.setAttribute('data-tag', 'ssg')
+    ssg_card_b.className = 'TlCard'
+    ssg_card_b.setAttribute('data-tag', '')
+    ssg_yr.append(ssg_card_a, ssg_card_b)
+    ssg_tl.append(ssg_host, ssg_yr)
+    const un_hyd_tl = timelineHydrate(ssg_tl)
     await tick()
-    ssg_btn.emit('click')
-    const hyd_side = findByClass(dom.body, 'Side').at(-1)
-    expect(hyd_side.classList.contains('Open')).toBe(true)
-    findByClass(hyd_side, 'TlCard')[0].emit('click', {
-      preventDefault: () => {}
-    })
-    expect(hyd_side.classList.contains('Open')).toBe(false)
+    const live_opt_li = findByClass(ssg_tl, 'Opt')
+    expect(live_opt_li.length).toBe(2)
+    live_opt_li[1].emit('click', { stopPropagation: () => {} })
+    expect(ssg_card_a.classList.contains('TfOff')).toBe(false)
+    expect(ssg_card_b.classList.contains('TfOff')).toBe(true)
+    live_opt_li[0].emit('click', { stopPropagation: () => {} })
+    expect(ssg_card_b.classList.contains('TfOff')).toBe(false)
     un_hyd_tl()
 
     // 5. CmdTab tab switch, Select option change, store persistence, setLabels, refresh
@@ -2148,28 +2153,21 @@ describe('ui/Input component and Captcha demo reuse', () => {
     expect(vmat).toContain('<mo>|</mo>')
     expect(vmat).not.toContain('<mo>‖</mo>')
 
-    // 3. Timeline numeric setActive syncs cur_groups for drawer rendering
+    // 3. Timeline numeric setActive toggles the matching card
     const tl_host = dom.makeNode('div'),
-      { setActive: setTlActive, unmount: un_tl } = Timeline(
-        tl_host,
-        'Blog',
+      { setActive: setTlActive, unmount: un_tl } = Timeline(tl_host, 'Blog', [
         [
+          '2026',
           [
-            '2026',
-            [
-              ['First', '12-06', '/a', true, '2026-12-06'],
-              ['Second', '12-02', '/b', false, '2026-12-02']
-            ]
+            ['First', '12-06', '/a', true, '2026-12-06'],
+            ['Second', '12-02', '/b', false, '2026-12-02']
           ]
-        ],
-        dom.body
-      )
+        ]
+      ])
     setTlActive(1)
-    findByClass(tl_host, 'TlMobBtn')[0].emit('click')
-    const tl_side = findByClass(dom.body, 'Side').at(-1),
-      side_cards = findByClass(tl_side, 'TlCard')
-    expect(side_cards[0].classList.contains('A')).toBe(false)
-    expect(side_cards[1].classList.contains('A')).toBe(true)
+    const tl_cards = findByClass(tl_host, 'TlCard')
+    expect(tl_cards[0].classList.contains('A')).toBe(false)
+    expect(tl_cards[1].classList.contains('A')).toBe(true)
     un_tl()
 
     // 4. Code setText updates Copy source even when initialized with a function
