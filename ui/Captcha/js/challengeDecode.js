@@ -19,7 +19,7 @@ const MAX_ROUND = 8,
 
 // Decode binary challenge frame into [token, round_li, width, height] with zero-copy Uint8Array views
 export default (input) => {
-  const buf = input instanceof Uint8Array ? input : new Uint8Array(input)
+  const buf = input
   if (u8Read(buf, 0) !== VER) throw [ERR_VER, 0]
   const width = u16Read(buf, 1),
     height = u16Read(buf, 3),

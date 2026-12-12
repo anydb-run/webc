@@ -6,7 +6,7 @@ const PREFETCH_DELAY_MS = 60,
   hashScroll = (hash = '') => {
     const id = hash.startsWith('#') ? hash.slice(1) : hash
     if (!id) {
-      globalThis.scrollTo?.(0, 0)
+      globalThis.scrollTo(0, 0)
       return
     }
     let decoded = id
@@ -15,15 +15,15 @@ const PREFETCH_DELAY_MS = 60,
     } catch {}
     const target =
       document.getElementById(decoded) || document.getElementById(id)
-    if (target?.scrollIntoView) {
+    if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   },
   urlPush = (next_url, replace = false) => {
     const loc = globalThis.location
-    if (!loc || loc.pathname + loc.search + loc.hash === next_url) return
-    if (replace) globalThis.history?.replaceState?.(null, '', next_url)
-    else globalThis.history?.pushState?.(null, '', next_url)
+    if (loc.pathname + loc.search + loc.hash === next_url) return
+    if (replace) globalThis.history.replaceState(null, '', next_url)
+    else globalThis.history.pushState(null, '', next_url)
   },
   cachePut = (map, key, val, max = MAX_CACHE_SIZE) => {
     if (map.has(key)) map.delete(key)
@@ -65,7 +65,7 @@ export const RT_OK = 0,
       main?.constructor === String ? document.querySelector(main) : main
     if (!main_el) {
       return [
-        (to = '/') => globalThis.location?.assign?.(to),
+        (to = '/') => globalThis.location.assign(to),
         () => ['/', '/', ''],
         () => {},
         () => {}
@@ -79,11 +79,9 @@ export const RT_OK = 0,
 
     let inflight = null,
       pref_timer = null,
-      cur_key =
-        (globalThis.location?.pathname || '/') +
-        (globalThis.location?.search || ''),
-      cur_path = globalThis.location?.pathname || '/',
-      cur_hash = globalThis.location?.hash || ''
+      cur_key = globalThis.location.pathname + globalThis.location.search,
+      cur_path = globalThis.location.pathname,
+      cur_hash = globalThis.location.hash
 
     const pageCachedLoad = async (lang, out, signal, force = false) => {
         const key = lang + ':' + out
@@ -105,7 +103,7 @@ export const RT_OK = 0,
         force = false
       ) => {
         const loc = globalThis.location,
-          parsed = new URL(to, loc?.href || 'http://127.0.0.1/'),
+          parsed = new URL(to, loc.href),
           route_li = routeParse(parsed.pathname, hash || parsed.hash),
           lang = route_li[R_LANG],
           out = route_li[R_OUT],
@@ -164,7 +162,7 @@ export const RT_OK = 0,
           )
           $unPush(un_page_li, next_un)
 
-          if (pop) globalThis.scrollTo?.(0, scroll_map.get(next_key) || 0)
+          if (pop) globalThis.scrollTo(0, scroll_map.get(next_key) || 0)
           else hashScroll(next_hash)
 
           onDone?.(next_url, canon_path, next_hash, is_nf)
@@ -179,8 +177,7 @@ export const RT_OK = 0,
       go = (to = '/', force = false) => visit(to, true, false, '', force),
       onPop = () => {
         const loc = globalThis.location,
-          next_url =
-            (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || '')
+          next_url = loc.pathname + loc.search + loc.hash
         void visit(next_url, false, true, '', false)
       },
       un_link = linkBind(
@@ -199,15 +196,15 @@ export const RT_OK = 0,
       un_pop = $on(globalThis, 'popstate', onPop),
       un_pref = prefetch
         ? $hub(document, 'pointerenter', (e) => {
-            if (globalThis.navigator?.connection?.saveData) return
-            const link = e.target?.closest?.('a')
+            if (globalThis.navigator.connection?.saveData) return
+            const link = e.target.closest('a')
             if (!link) return
             const picked = selfLink(link, null, skip_li)
             if (!picked || picked[1]) return
             clearTimeout(pref_timer)
             pref_timer = setTimeout(() => {
               const loc = globalThis.location,
-                parsed = new URL(picked[0], loc?.href || 'http://127.0.0.1/'),
+                parsed = new URL(picked[0], loc.href),
                 r = routeParse(parsed.pathname, picked[2])
               void pageCachedLoad(r[R_LANG], r[R_OUT], undefined, false)
             }, PREFETCH_DELAY_MS)

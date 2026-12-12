@@ -24,6 +24,7 @@
 
 - 异步：统一 `async/await`，禁用 `.then()` 链
 - 异常：不盲目添加 `try/catch`，由人工按需维护
+- 防御：只对真实可选值做兜底，契约明确的参数直接访问，详见 3.3
 - 标识与状态：状态码、错误码等内部标识统一用数字常量，禁止用字符串；配置对象的字段名按语义命名
 - 字符串：拼接用 `+`
 - 循环与数组：数组操作优先 `map`、`forEach`、`filter`、`find`；`for` 需要序号时用 `++i`，不用 `i++`
@@ -123,7 +124,35 @@
   MOUNT[node[0]]?.(node);
   ```
 
-### 3.3 返回值
+### 3.3 防御式编程边界
+
+- 可选链只用于真实可选值：可选回调、可能为 `null` 的卸载句柄、外部输入字段、环境能力检测
+- 原生事件回调收到的 `e` 一定是完整 `Event`，直接调用 `e.preventDefault()`、`e.stopPropagation()`，直接读取 `e.key`、`e.target`、`e.touches[0]`；禁止写成 `e?.preventDefault?.()` 或 `e?.target?.closest?.('a')`
+- 必选 DOM 节点和 `document` 方法不做可选链：`el.getAttribute()`、`el.classList.contains()`、`el.contains()`、`doc.getElementById()`、`history.pushState()`、`location.assign()` 都按契约直接调用
+- 不为内部契约补第二种形状：如 `el.getAttribute() ?? el.attrs.get()`、`token instanceof Uint8Array ? token : new Uint8Array(token)`；在数据边界统一归一化，或拆成两个入口共用底层
+- 必需参数不做 `if (!el) return () => {}` 这类静默兜底；只有确实允许缺省的状态或句柄才判空
+- 必需回调不写 `typeof fn === 'function'`，可选回调统一 `fn?.()`；`typeof globalThis.requestAnimationFrame === 'function'` 这类环境能力检测可以保留
+- 不兼容不存在的事件字段，例如 `e.detail?.value ?? ipt.value`；`input` 事件直接读 `ipt.value`
+- 测试中的事件载荷要带 `target`、`preventDefault()` 等真实字段，不能为了让测试通过而让产品代码退化
+
+  ```js
+  // 反例：事件字段和 DOM 方法都被当成可能不存在
+  $on(btn, 'tap', (e) => {
+    e?.preventDefault?.()
+    if (root?.contains?.(e?.target)) return
+  })
+
+  // 正例：原生事件与必选节点按契约直接访问
+  $on(btn, 'tap', (e) => {
+    e.preventDefault()
+    if (root.contains(e.target)) return
+  })
+
+  // 允许保留：真正的环境能力检测
+  const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+  ```
+
+### 3.4 返回值
 
 - 单值直接返回标量，无值不返回
 - 多值返回数组 `[值1, 值2, ...]`，并用 `export const` 导出下标常量（从 `0` 起）；调用方可按位置解构，只取单个字段时用下标常量访问，避免硬编码位置

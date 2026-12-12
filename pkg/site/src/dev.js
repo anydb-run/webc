@@ -146,13 +146,13 @@ export default async ({
       name: 'webc:site-ssg-dev',
       setup: (api) => {
         api.onDevCompileDone(({ isFirstCompile, stats }) => {
-          const ep_map = stats?.toJson?.({ entrypoints: true })?.entrypoints
+          const ep_map = stats.toJson({ entrypoints: true }).entrypoints
           if (ep_map) {
             for (const [name, info] of Object.entries(ep_map)) {
               const js_li = [],
                 css_li = []
               for (const asset of info.assets || []) {
-                const rel = isStr(asset) ? asset : asset?.name
+                const rel = isStr(asset) ? asset : asset.name
                 if (!rel) continue
                 const url = rel.startsWith('/') ? rel : '/' + rel
                 if (url.endsWith('.js')) js_li.push(url)
@@ -165,7 +165,7 @@ export default async ({
             resolveFirst()
             resolveFirst = null
           }
-          if (!isFirstCompile && !stats?.hasErrors?.()) hub.broadcast('reload')
+          if (!isFirstCompile && !stats.hasErrors()) hub.broadcast('reload')
         })
 
         const watchDir = (dir, is_ui = false) => {

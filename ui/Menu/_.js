@@ -24,7 +24,7 @@ const C_ROOT = 'Menu',
   C_ITEM = 'MenuItem',
   C_ACTIVE = 'A',
   readDomItems = (list_el) =>
-    [...(list_el?.children || [])].map((child) => [
+    [...list_el.children].map((child) => [
       child.textContent ?? '',
       $get(child, 'href'),
       $has(child, C_ACTIVE),
@@ -51,7 +51,7 @@ const C_ROOT = 'Menu',
           if (!el) return
           un_li.push(
             $on(el, 'tap', (e) => {
-              e?.preventDefault?.()
+              e.preventDefault()
               setActive(idx)
               onPick(href, idx, label)
             })

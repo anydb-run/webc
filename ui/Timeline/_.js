@@ -67,7 +67,7 @@ const C_ROOT = 'Timeline',
           if (onPick) {
             un_li.push(
               $on(a, 'tap', (e) => {
-                e?.preventDefault?.()
+                e.preventDefault()
                 onPick(href, name)
               })
             )

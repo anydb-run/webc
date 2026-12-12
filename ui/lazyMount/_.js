@@ -40,7 +40,7 @@ export default (host, loader, onReady, errTextGet) => {
         const mod = await loader()
         if (!active) return
         $rm(host, loading)
-        child_un = mod?.default?.(host) ?? null
+        child_un = mod.default(host) ?? null
         onReady?.()
       } catch {
         if (!active) return

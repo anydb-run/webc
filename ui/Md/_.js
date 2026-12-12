@@ -238,7 +238,6 @@ export { mdBrief as mdSplit } from '../markdown/_.js'
 
 // Attach floating Copy buttons and hover-only hash anchors onto pre-rendered SSG .Md content
 export const mdHydrate = (root) => {
-    if (!root?.querySelectorAll) return () => {}
     const un_li = []
     for (const pre of root.querySelectorAll('pre.MdCode')) {
       if ($has(pre.parentNode, 'MdCodeWrap')) continue
@@ -264,8 +263,8 @@ export const mdHydrate = (root) => {
         C_ROOT +
         ' h5[id]'
     for (const h of root.querySelectorAll(head_sel)) {
-      const id = h.getAttribute?.('id')
-      if (!id || h.querySelector?.('.' + C_ANCHOR)) continue
+      const id = h.getAttribute('id')
+      if (!id || h.querySelector('.' + C_ANCHOR)) continue
       const a = anchorAdd(h, id, (h.textContent || '').trim())
       un_li.push(() => $rm(h, a))
     }
@@ -276,7 +275,7 @@ export const mdHydrate = (root) => {
     const [, body] = mdBrief(md_text),
       un_li = [],
       math_slot_li = [],
-      prev_len = host.children?.length ?? 0
+      prev_len = host.children.length
 
     if (!body) return () => {}
 
@@ -292,7 +291,7 @@ export const mdHydrate = (root) => {
       new Map()
     )
 
-    const added_li = host.children ? [...host.children].slice(prev_len) : []
+    const added_li = [...host.children].slice(prev_len)
     let active = true
 
     if (

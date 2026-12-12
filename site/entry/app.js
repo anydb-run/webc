@@ -95,10 +95,9 @@ const APP_KEY = Symbol.for('webc.app'),
   metaSync = (title, desc, lang, out, ext, is_nf) => {
     const head = document.head
     if (title) document.title = title
-    document.documentElement?.setAttribute('lang', lang)
-    document.documentElement?.setAttribute('data-out', is_nf ? '404' : out)
-    document.documentElement?.setAttribute('data-ext', ext)
-    if (!head) return
+    document.documentElement.setAttribute('lang', lang)
+    document.documentElement.setAttribute('data-out', is_nf ? '404' : out)
+    document.documentElement.setAttribute('data-ext', ext)
     const desc_el = head.querySelector('meta[name="description"]')
     if (desc_el) desc_el.setAttribute('content', desc || '')
     const canon_el = head.querySelector('link[rel="canonical"]')
@@ -108,7 +107,7 @@ const APP_KEY = Symbol.for('webc.app'),
   },
   mathEnsure = async (flags) => {
     if (!(flags & FLAG_MATH) || !FONT_MATH) return
-    if (document.head?.querySelector('style[data-webc-math]')) return
+    if (document.head.querySelector('style[data-webc-math]')) return
     const { mathFontEnsure } = await import('../../ui/math/font.js')
     mathFontEnsure(urlOf(PFX_LI[PFX_FONT], FONT_MATH))
   }
@@ -132,15 +131,14 @@ if (!globalThis[APP_KEY]) {
       langDetect(
         LANG_LI,
         FROM_LANG,
-        (globalThis.location?.pathname || '/').split('/').filter(Boolean)[0] ||
-          ''
+        globalThis.location.pathname.split('/').filter(Boolean)[0] || ''
       )
 
   let cur_lang =
       boot_view === VIEW_404
         ? lang404Detect()
         : LANG_LI[boot_lang_idx] ||
-          document.documentElement?.getAttribute('lang') ||
+          document.documentElement.getAttribute('lang') ||
           FROM_LANG,
     cur_out =
       boot_view === VIEW_404 ? '404' : ROUTE_LI[boot_route_idx] || 'index',
@@ -149,10 +147,10 @@ if (!globalThis[APP_KEY]) {
     nav_inst = null,
     un_ssr = null,
     cur_view = null,
-    routerGo = (to) => globalThis.location?.assign?.(to)
+    routerGo = (to) => globalThis.location.assign(to)
 
   if (boot_view === VIEW_404) {
-    document.documentElement?.setAttribute('lang', cur_lang)
+    document.documentElement.setAttribute('lang', cur_lang)
   }
 
   $i18n(
@@ -341,7 +339,7 @@ if (!globalThis[APP_KEY]) {
       skip_li,
       onStart: barStart,
       onSwap,
-      onErr: (next_url) => globalThis.location?.assign?.(next_url)
+      onErr: (next_url) => globalThis.location.assign(next_url)
     }
   )
   routerGo = go
@@ -349,10 +347,7 @@ if (!globalThis[APP_KEY]) {
   onReady?.(() => {
     cacheClear()
     const loc = globalThis.location
-    void go(
-      (loc?.pathname || '/') + (loc?.search || '') + (loc?.hash || ''),
-      true
-    )
+    void go(loc.pathname + loc.search + loc.hash, true)
   })
 
   if (nav_r) {
@@ -373,7 +368,7 @@ if (!globalThis[APP_KEY]) {
     I18n(nav_r, CODE, document.body, (next_lang) => {
       if (cur_out === '404') {
         cur_lang = next_lang
-        document.documentElement?.setAttribute('lang', next_lang)
+        document.documentElement.setAttribute('lang', next_lang)
         langSet(next_lang)
         return
       }

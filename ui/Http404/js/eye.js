@@ -9,7 +9,6 @@ export const LOOK_FOCUS = 0,
   polar = (angle, dist) => [Math.cos(angle) * dist, Math.sin(angle) * dist],
   styles = (el, pair_li, cache) => {
     const { style } = el
-    if (!style?.setProperty) return
     for (const [name, val] of pair_li) {
       const rounded = Math.round(val * 100) / 100
       if (cache[name] !== rounded) {
@@ -91,8 +90,8 @@ export const LOOK_FOCUS = 0,
     }
     const mx = 80,
       my = 100,
-      w = globalThis.window?.innerWidth || 800,
-      h = globalThis.window?.innerHeight || 600,
+      w = globalThis.innerWidth || 800,
+      h = globalThis.innerHeight || 600,
       ax = cx + nx,
       ay = cy + ny
     if (ax < mx) nx += (mx - ax) * 0.25 * step

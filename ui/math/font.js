@@ -35,20 +35,13 @@ export const MATH_FONT_FAMILY = 'Latin Modern Math',
   // Idempotently inject Latin Modern Math @font-face and layout rules into current document
   mathFontEnsure = (font_url = '', doc = globalThis.document) => {
     if (!doc || !doc.head || INJECTED_DOCS.has(doc)) return false
-    if (doc.head.children?.some?.((el) => el.attrs?.get?.('data-webc-math'))) {
-      INJECTED_DOCS.add(doc)
-      return false
-    }
-    if (
-      typeof doc.querySelector === 'function' &&
-      doc.querySelector('style[data-webc-math]')
-    ) {
+    if (doc.querySelector('style[data-webc-math]')) {
       INJECTED_DOCS.add(doc)
       return false
     }
     INJECTED_DOCS.add(doc)
     const style = doc.createElement('style')
-    style.setAttribute?.('data-webc-math', '1')
+    style.setAttribute('data-webc-math', '1')
     style.textContent = mathFontCss(font_url || mathFontUrl())
     doc.head.append(style)
     return true

@@ -7,7 +7,7 @@ import Tab from '../Tab/_.js'
 
 const C_ROOT = 'CmdTab',
   findSavedOpt = (opt_li, store_key) => {
-    if (!opt_li?.length) return ''
+    if (!opt_li.length) return ''
     const saved = store_key ? storeRead(store_key) : ''
     if (saved && opt_li.some(([val]) => val === saved)) return saved
     return opt_li[0]?.[0] ?? ''
@@ -56,7 +56,7 @@ export default (dom, tab_li = [], active_val = '', store_key = '') => {
             lbl_el = $span('CmdLbl')
             $txt(lbl_el, label)
             $add(btn, lbl_el)
-            if (!opt_li?.length) return undefined
+            if (!opt_li.length) return undefined
             const { unmount: un_sel } = Select(
               btn,
               opt_li,

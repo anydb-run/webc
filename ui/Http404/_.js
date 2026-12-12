@@ -75,7 +75,6 @@ const C_ROOT = 'Http404',
 // Mount interactive liquid-glass 404 ghost scene and return [setHref, unmount]
 export default (dom, home_href = '/', onHome = null) => {
   const doc = globalThis.document,
-    win = globalThis.window,
     body_host = $root() || dom,
     root = $div(C_ROOT),
     btn = $a(C_HOME),
@@ -89,7 +88,7 @@ export default (dom, home_href = '/', onHome = null) => {
     pupil_l = buildEye(eye_l),
     pupil_r = buildEye(eye_r),
     reduced_motion = Boolean(
-      win?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
     )
 
   let cur_href = home_href
@@ -153,7 +152,7 @@ export default (dom, home_href = '/', onHome = null) => {
     burnt_cursor = null,
     eye_drop = false
 
-  const perfNow = () => globalThis.performance?.now?.() ?? Date.now(),
+  const perfNow = () => globalThis.performance.now(),
     toggleCursor = (cls = '') => {
       for (const el of [body_host, root]) {
         if (!el) continue
@@ -162,8 +161,8 @@ export default (dom, home_href = '/', onHome = null) => {
       }
     },
     resizeCanvas = () => {
-      const w = win?.innerWidth || 0,
-        h = win?.innerHeight || 0
+      const w = globalThis.innerWidth || 0,
+        h = globalThis.innerHeight || 0
       if (canvas_el) {
         canvas_el.width = w
         canvas_el.height = h
@@ -172,7 +171,7 @@ export default (dom, home_href = '/', onHome = null) => {
         laser_lay.svg.setAttribute('width', String(w))
         laser_lay.svg.setAttribute('height', String(h))
       }
-      const rect = eye_box.getBoundingClientRect?.()
+      const rect = eye_box.getBoundingClientRect()
       if (rect) {
         base_cx = rect.left + rect.width / 2 - escape_x
         base_cy = rect.top + rect.height / 2 - escape_y
@@ -484,8 +483,7 @@ export default (dom, home_href = '/', onHome = null) => {
     },
     onGhostTap = (e) => {
       if (is_dead) return
-      if (e?.clientX !== undefined) updateMouse(e.clientX, e.clientY)
-      else wake()
+      updateMouse(e.clientX, e.clientY)
       ++click_count
       if (click_count < 2) {
         eye_drop = false
@@ -518,14 +516,14 @@ export default (dom, home_href = '/', onHome = null) => {
         if (mouse_x === e.clientX && mouse_y === e.clientY) return
         updateMouse(e.clientX, e.clientY)
       }),
-      $on(win, 'resize', resizeCanvas),
+      $on(globalThis, 'resize', resizeCanvas),
       $on(ghost, 'tap', onGhostTap)
     ]
 
   if (onHome) {
     un_li.push(
       $on(btn, 'tap', (e) => {
-        e?.preventDefault?.()
+        e.preventDefault()
         onHome(cur_href, e)
       })
     )

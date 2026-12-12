@@ -187,13 +187,13 @@ export const COLOR_RED = '#ff453a',
   },
   laserMount = (host) => {
     const doc = globalThis.document
-    if (!host || typeof doc?.createElementNS !== 'function') return null
+    if (!host) return null
     const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg')
     svg.setAttribute('class', 'Http404Lasers')
     $style(svg, 'display:none')
     svg.innerHTML = LASER_DEFS
     $add(host, svg)
-    const q = (k) => svg.querySelector?.('[data-l="' + k + '"]') || null
+    const q = (k) => svg.querySelector('[data-l="' + k + '"]')
     return {
       svg,
       lo: q('lo'),
@@ -238,7 +238,7 @@ export const COLOR_RED = '#ff453a',
   canvasMount = (host) => {
     if (!host) return null
     const canvas = $new('canvas', 'Http404Fx'),
-      ctx = canvas?.getContext?.('2d')
+      ctx = canvas.getContext('2d')
     if (!ctx) return null
     $add(host, canvas)
     return [canvas, ctx]

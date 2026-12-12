@@ -80,7 +80,11 @@ describe('ui/math MathML compiler and WOFF2 font helpers', () => {
             textContent: '',
             setAttribute: (k, v) => attrs.set(k, v)
           }
-        }
+        },
+        querySelector: (sel) =>
+          sel === 'style[data-webc-math]'
+            ? head_children.find((el) => el.attrs.has('data-webc-math')) || null
+            : null
       }
 
     expect(mathFontEnsure('/font/math.woff2', doc)).toBe(true)

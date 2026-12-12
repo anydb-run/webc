@@ -32,7 +32,7 @@ export default (dom, href = '/', onTap) => {
   if (onTap) {
     un_li.push(
       $on(btn, 'tap', (e) => {
-        e?.preventDefault?.()
+        e.preventDefault()
         onTap(e)
       })
     )

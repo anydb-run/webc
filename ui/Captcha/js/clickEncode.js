@@ -3,8 +3,7 @@ import { varintLen, varintWrite } from './varint.js'
 
 // Encode challenge token and flat [[x, y], ...] clicks into compact binary uplink frame
 export default (token, click_li) => {
-  const token_u8 = token instanceof Uint8Array ? token : new Uint8Array(token),
-    token_len = token_u8.length,
+  const token_len = token.length,
     click_cnt = click_li.length,
     out = new Uint8Array(
       1 +
@@ -15,7 +14,7 @@ export default (token, click_li) => {
     )
   out[0] = VER
   let pos = varintWrite(out, 1, token_len)
-  out.set(token_u8, pos)
+  out.set(token, pos)
   pos += token_len
   pos = varintWrite(out, pos, click_cnt)
   click_li.forEach(([coord_x, coord_y]) => {

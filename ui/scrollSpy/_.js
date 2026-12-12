@@ -1,17 +1,14 @@
 import { $get, $on } from '../dom/_.js'
 
 const headLevel = (el) => {
-    const n = Number(String(el?.tagName || '').replace(/\D/g, ''))
+    const n = Number(String(el.tagName).replace(/\D/g, ''))
     return n >= 1 && n <= 6 ? n : 2
   },
   baseTop = (sv) =>
     typeof sv?.getBoundingClientRect === 'function'
       ? sv.getBoundingClientRect().top
       : 0,
-  elRelTop = (el, sv) =>
-    typeof el?.getBoundingClientRect === 'function'
-      ? el.getBoundingClientRect().top - baseTop(sv)
-      : (el?.offsetTop ?? 0) - (sv?.scrollTop ?? sv?.scrollY ?? 0)
+  elRelTop = (el, sv) => el.getBoundingClientRect().top - baseTop(sv)
 
 // Scan heading anchors inside container into [[id, text, level, el], ...]
 export const spyScan = (container, sel = 'h2[id], h3[id]') => {

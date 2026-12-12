@@ -46,7 +46,7 @@ const C_ROOT = 'NavMenu',
   activeOf = (key) =>
     typeof key === 'number' ? (_, idx) => idx === key : (href) => href === key,
   readDomItems = (list_el) =>
-    [...(list_el?.children || [])].map((child) => [
+    [...list_el.children].map((child) => [
       child.textContent ?? '',
       $get(child, 'href'),
       $has(child, C_ACTIVE),
@@ -79,7 +79,7 @@ const C_ROOT = 'NavMenu',
             $on(a, 'tap', (e) => {
               close()
               if (onPick) {
-                e?.preventDefault?.()
+                e.preventDefault()
                 pick(idx)
               }
             })
@@ -101,7 +101,7 @@ const C_ROOT = 'NavMenu',
           if (!el) return
           link_un_li.push(
             $on(el, 'tap', (e) => {
-              e?.preventDefault?.()
+              e.preventDefault()
               pick(idx)
             })
           )

@@ -95,7 +95,7 @@ export default (dom, opt_li = [], val = '', onChange) => {
 
         opt_un_li.push(
           $on(opt, 'tap', (e) => {
-            e?.stopPropagation?.()
+            e.stopPropagation()
             setVal(v, true)
             syncOpen(false)
           })
@@ -115,23 +115,23 @@ export default (dom, opt_li = [], val = '', onChange) => {
 
   un_li.push(
     $on(trig, 'tap', (e) => {
-      e?.stopPropagation?.()
+      e.stopPropagation()
       syncOpen(!is_open)
     }),
     $on(trig, 'keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault?.()
+        e.preventDefault()
         syncOpen(!is_open)
         return
       }
       if (e.key === 'ArrowDown') {
-        e.preventDefault?.()
+        e.preventDefault()
         if (!is_open) syncOpen(true)
         else stepVal(1)
         return
       }
       if (e.key === 'ArrowUp') {
-        e.preventDefault?.()
+        e.preventDefault()
         if (!is_open) syncOpen(true)
         else stepVal(-1)
       }

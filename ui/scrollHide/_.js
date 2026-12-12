@@ -1,9 +1,6 @@
 import { $on } from '../dom/_.js'
 
-const topOf = (sv, e) => {
-  if (typeof e?.detail?.scrollTop === 'number') return e.detail.scrollTop
-  return sv.scrollTop ?? sv.scrollY ?? sv.pageYOffset ?? 0
-}
+const topOf = (sv) => sv.scrollTop ?? sv.scrollY ?? 0
 
 // Toggle visibility and float callback on scroll down (hide) and scroll up (show) with anti-jitter delta
 export default (scroll_view, onChange, offset = 48, delta = 6) => {
@@ -12,8 +9,8 @@ export default (scroll_view, onChange, offset = 48, delta = 6) => {
     hidden = false,
     floated = last_top > offset
   if (floated) onChange(hidden, floated)
-  return $on(scroll_view, 'scroll', (e) => {
-    const top = topOf(scroll_view, e),
+  return $on(scroll_view, 'scroll', () => {
+    const top = topOf(scroll_view),
       diff = top - last_top,
       next_floated = top > offset
     let next_hidden = hidden

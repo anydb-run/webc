@@ -2,19 +2,19 @@ import { $on } from '../dom/_.js'
 
 // Check whether target element accepts direct text or form input
 export const isEditable = (el) => {
-    const tag = el?.tagName
+    const tag = el.tagName
     return (
       tag === 'INPUT' ||
       tag === 'TEXTAREA' ||
       tag === 'SELECT' ||
-      Boolean(el?.isContentEditable)
+      Boolean(el.isContentEditable)
     )
   },
   // Bind Enter/Space keyboard activation onto non-native button elements
   onKeyTap = (el, fn) =>
     $on(el, 'keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault?.()
+        e.preventDefault()
         fn(e)
       }
     })

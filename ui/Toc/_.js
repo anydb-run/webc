@@ -38,7 +38,7 @@ export const tocHydrate = (
     const href = $get(a, 'href'),
       id = idFromHref(href),
       target = id
-        ? doc?.getElementById?.(id) || doc?.getElementById?.(href.slice(1))
+        ? doc.getElementById(id) || doc.getElementById(href.slice(1))
         : null
     if (target) pair_li.push([a, target])
   })
@@ -47,7 +47,7 @@ export const tocHydrate = (
   return scrollSpy(
     pair_li.map(([, target]) => target),
     (idx) => {
-      const cur = pair_li[idx]?.[0] || null
+      const cur = pair_li[idx][0]
       pair_li.forEach(([a]) => $toggle(a, C_ACTIVE, a === cur))
     },
     scroll_view,
@@ -78,9 +78,9 @@ export default (
     (_href, idx) => {
       const t = target_li[idx],
         doc = globalThis.document,
-        el = t?.constructor === String ? doc?.getElementById?.(t) : t
+        el = t?.constructor === String ? doc.getElementById(t) : t
       setActive(idx)
-      el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     },
     C_TOC
   )
@@ -90,7 +90,7 @@ export default (
     const entry_li = normalizeItems(next_src),
       doc = globalThis.document
     target_li = entry_li.map(
-      ([id, , , el]) => el || doc?.getElementById?.(id) || null
+      ([id, , , el]) => el || doc.getElementById(id) || null
     )
     setMenuItems(
       entry_li.map(([id, label, level], idx) => [

@@ -70,19 +70,17 @@ export const $new = create,
   },
   $rm = (parent, child) => {
     const target = child ?? parent
-    target?.remove()
+    target.remove()
   },
   $on = (el, evt, fn, opt) => {
-    if (!el?.addEventListener) return () => {}
     const name = EVT_MAP[evt] ?? evt,
       opts = opt ?? (PASSIVE_SET.has(name) ? { passive: true } : undefined)
     el.addEventListener(name, fn, opts)
-    return () => el.removeEventListener?.(name, fn, opts)
+    return () => el.removeEventListener(name, fn, opts)
   },
   $root = () => doc().body,
   // Share one native DOM listener per (target, event) across multiple hook subscribers
   $hub = (target, evt, fn) => {
-    if (!target) return () => {}
     let evt_map = HUB_MAP.get(target)
     if (!evt_map) {
       evt_map = new Map()
@@ -109,24 +107,17 @@ export const $new = create,
     }
   },
   $esc = (fn) =>
-    $hub(doc()?.body, 'keyup', (e) => {
+    $hub(doc().body, 'keyup', (e) => {
       if (e.key !== 'Escape') return
-      const tag = e.target?.tagName
+      const tag = e.target.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA') {
         e.target.blur()
         return
       }
       fn()
     }),
-  $get = (el, key) => el?.getAttribute?.(key) ?? el?.attrs?.get?.(key) ?? '',
-  $has = (el, cls) =>
-    Boolean(
-      el?.classList?.contains
-        ? el.classList.contains(cls)
-        : String(el?.className || '')
-            .split(/\s+/)
-            .includes(cls)
-    ),
+  $get = (el, key) => el.getAttribute(key) ?? '',
+  $has = (el, cls) => el.classList.contains(cls),
   $find = (root, cls) => {
     const out_li = []
     walk(root, (node) => {
@@ -135,12 +126,9 @@ export const $new = create,
     return out_li
   },
   $one = (root, cls) => walk(root, (node) => $has(node, cls)),
-  $clear = (el) => {
-    if (el?.replaceChildren) el.replaceChildren()
-    else while (el?.children?.length) $rm(el, el.children[0])
-  },
+  $clear = (el) => el.replaceChildren(),
   $unClear = (un_li) => {
-    while (un_li.length) un_li.pop()?.()
+    while (un_li.length) un_li.pop()()
   },
   // Push optional render cleanup only when a function is returned
   $unPush = (un_li, un) => {

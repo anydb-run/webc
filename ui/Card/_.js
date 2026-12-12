@@ -72,7 +72,7 @@ export default (dom, item_li = [], onPick) => {
         if (onPick) {
           un_li.push(
             $on(el, 'tap', (e) => {
-              if (href) e?.preventDefault?.()
+              if (href) e.preventDefault()
               setActive(i)
               onPick(item, i)
             })

@@ -61,7 +61,7 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
     dragBind = (e) => {
       if (un_cur_drag) return
       const bd = globalThis.document.body
-      bd.setPointerCapture?.(e.pointerId)
+      bd.setPointerCapture(e.pointerId)
       $toggle(bd, BODY_DRAG, true)
       $toggle(bar, DRAG_CLS, true)
       let pre = e[client_pos]
@@ -97,7 +97,7 @@ export const scrollBind = (root, view, inner, bar, si, is_h = false) => {
       dragBind(e)
     },
     onThumb = (e) => {
-      e.stopPropagation?.()
+      e.stopPropagation()
       dragBind(e)
     },
     ob = globalThis.ResizeObserver

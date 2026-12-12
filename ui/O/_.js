@@ -1,6 +1,6 @@
 import './_.styl'
 import '../Lg/_.js'
-import { $add, $div, $rm, $span, $txt, $un } from '../dom/_.js'
+import { $add, $div, $rm, $span, $txt, $un, $unPush } from '../dom/_.js'
 
 const C_ROOT = 'O',
   C_TEXT = 'Text',
@@ -15,14 +15,14 @@ export default (dom, title = '', rightRender) => {
   setTitle(title)
   $add(root, text_el)
 
-  let un_right = null
+  const un_li = []
   if (rightRender) {
     const extra = $div(C_EXTRA)
     $add(root, extra)
-    un_right = rightRender(extra)
+    $unPush(un_li, rightRender(extra))
   }
 
   $add(dom, root)
 
-  return [setTitle, $un([un_right], () => $rm(dom, root))]
+  return [setTitle, $un(un_li, () => $rm(dom, root))]
 }

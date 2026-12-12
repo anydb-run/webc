@@ -58,13 +58,13 @@ export default (dom, render, side = 'left', onClose = null) => {
       if (is_open) close()
     }),
     $on(panel, 'touchstart', (e) => {
-      const t = e?.touches?.[0]
+      const t = e.touches[0]
       if (!t) return
       sx = t.clientX
       sy = t.clientY
     }),
     $on(panel, 'touchend', (e) => {
-      const t = e?.changedTouches?.[0]
+      const t = e.changedTouches[0]
       if (!t || !is_open) return
       if (swipeClose(t.clientX - sx, t.clientY - sy)) close()
     })

@@ -100,13 +100,13 @@ export const searchOpen = (pop_dom, sourceGet, onPick, onClose, onPushSub) =>
           const n = shown_li.length
           if (n === 0) return
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault?.()
+            e.preventDefault()
             active_idx = (active_idx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n
             setActive(active_idx)
             return
           }
           if (e.key === 'Enter') {
-            e.preventDefault?.()
+            e.preventDefault()
             const picked = shown_li[active_idx >= 0 ? active_idx : 0]
             if (picked) {
               onPick?.(picked)
@@ -116,7 +116,7 @@ export const searchOpen = (pop_dom, sourceGet, onPick, onClose, onPushSub) =>
         },
         focusSoon = async () => {
           await Promise.resolve()
-          ipt.focus?.()
+          ipt.focus()
         },
         un_li = [
           () => {
@@ -132,14 +132,14 @@ export const searchOpen = (pop_dom, sourceGet, onPick, onClose, onPushSub) =>
             $txt(empty_el, empty)
           }),
           $on(ipt, 'input', (e) => {
-            query = e?.detail?.value ?? ipt.value ?? ''
+            query = ipt.value
             render()
           }),
           $on(clr, 'tap', () => {
             query = ''
             ipt.value = ''
             render()
-            ipt.focus?.()
+            ipt.focus()
           }),
           $on(ipt, 'keydown', onKeyNav),
           un_card,
@@ -203,7 +203,7 @@ export default (dom, sourceGet, pop_dom, onPick) => {
         is_slash = key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey,
         is_cmd_k = (e.metaKey || e.ctrlKey) && key.toLowerCase() === 'k'
       if ((is_slash && !isEditable(e.target)) || is_cmd_k) {
-        e.preventDefault?.()
+        e.preventDefault()
         openPop()
       }
     })

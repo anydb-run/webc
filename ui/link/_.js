@@ -39,14 +39,14 @@ export const DEFAULT_SKIP_LI = [
   ],
   selfLink = (link, e, skip_li = DEFAULT_SKIP_LI) => {
     if (!link) return null
-    const raw_href = link.getAttribute?.('href') || ''
-    if (!raw_href || link.hasAttribute?.('download')) return null
+    const raw_href = link.getAttribute('href') || ''
+    if (!raw_href || link.hasAttribute('download')) return null
 
     const loc = globalThis.location,
-      origin = loc?.origin || 'http://local'
+      origin = loc.origin
     let parsed
     try {
-      parsed = new URL(raw_href, loc?.href || origin + '/')
+      parsed = new URL(raw_href, loc.href)
     } catch {
       return null
     }
@@ -54,32 +54,30 @@ export const DEFAULT_SKIP_LI = [
     if (!isHttpProto(parsed.protocol)) return null
 
     if (parsed.origin !== origin) {
-      if (!link.getAttribute?.('target')) {
-        link.setAttribute?.('target', '_blank')
-        if (!link.getAttribute?.('rel')) {
-          link.setAttribute?.('rel', 'noopener noreferrer')
+      if (!link.getAttribute('target')) {
+        link.setAttribute('target', '_blank')
+        if (!link.getAttribute('rel')) {
+          link.setAttribute('rel', 'noopener noreferrer')
         }
       }
       return null
     }
 
-    if (link.getAttribute?.('target')) return null
+    if (link.getAttribute('target')) return null
     if (e && hasModKey(e)) return null
     if (isSkipPath(parsed.pathname, skip_li)) return null
 
     const url = parsed.pathname + parsed.search + parsed.hash,
       same_doc =
-        parsed.pathname === (loc?.pathname || '/') &&
-        parsed.search === (loc?.search || '')
-    if (e?.preventDefault) e.preventDefault()
+        parsed.pathname === loc.pathname && parsed.search === loc.search
+    if (e) e.preventDefault()
     return [url, same_doc, parsed.hash]
   },
   // Bind delegated click handler for internal navigation and automatic external _blank handling
   linkBind = (root, onNav, skip_li = DEFAULT_SKIP_LI) => {
-    if (!root) return () => {}
     return $hub(root, 'click', (e) => {
       if (hasModKey(e)) return
-      const link = e.target?.closest?.('a')
+      const link = e.target.closest('a')
       if (!link) return
       const picked = selfLink(link, e, skip_li)
       if (picked) onNav(picked[0], picked[1], picked[2], link)

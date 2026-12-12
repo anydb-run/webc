@@ -117,7 +117,7 @@ export const promptBind = (visual) => {
         click_li.forEach(([coord_x, coord_y], idx) => {
           const bd = $btn(C_BD),
             un_bd = $on(bd, 'tap', (evt) => {
-              evt.stopPropagation?.()
+              evt.stopPropagation()
               onUndo(idx)
             })
           $txt(bd, String(idx + 1))

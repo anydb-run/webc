@@ -38,7 +38,15 @@ export const makeDomShim = () => {
         },
         removeEventListener: (evt, fn) => listeners.get(evt)?.delete(fn),
         emit: (evt, payload = {}) => {
-          listeners.get(evt)?.forEach((fn) => fn(payload))
+          listeners
+            .get(evt)
+            ?.forEach((fn) =>
+              fn({
+                preventDefault: () => {},
+                stopPropagation: () => {},
+                ...payload
+              })
+            )
         }
       }
     },
@@ -104,14 +112,33 @@ export const makeDomShim = () => {
         setAttribute: (k, v) => el.attrs.set(k, v),
         removeAttribute: (k) => el.attrs.delete(k),
         getAttribute: (k) => el.attrs.get(k),
+        hasAttribute: (k) => el.attrs.has(k),
+        contains: (node) => {
+          while (node) {
+            if (node === el) return true
+            node = node.parentNode
+          }
+          return false
+        },
+        querySelector: () => null,
+        querySelectorAll: () => [],
         ...makeEvents(),
         getBoundingClientRect: () => el.rect,
+        getContext: () => null,
         setPointerCapture: () => {},
+        focus: () => {
+          el.focused = true
+        },
         blur: () => {
           el.blurred = true
         }
       }
       el.classList = makeClassList(el)
+      el.style.setProperty = (key, val) => {
+        el.style[key] = val
+      }
+      const raw_emit = el.emit
+      el.emit = (evt, payload = {}) => raw_emit(evt, { target: el, ...payload })
       return el
     },
     doc = {
@@ -119,6 +146,7 @@ export const makeDomShim = () => {
       body: null,
       ...makeEvents(),
       createElement: (tag) => makeNode(tag),
+      createElementNS: (_ns, tag) => makeNode(tag),
       makeNode
     }
 
