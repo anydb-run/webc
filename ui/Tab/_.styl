@@ -1,0 +1,57 @@
+.Tab
+  min-width 0
+  width 100%
+
+  &>.TabNav
+    gap 6px
+    padding-top 4px
+
+    &>.TabBtn
+      min-height 38px
+      padding-inline clamp(6px, 4%, 20px)
+      font-size 13px
+      border 1px solid transparent
+      border-radius 10px 10px 0 0
+
+      &:hover, &.A
+        color var(--c-ink, #111)
+
+      &.A
+        background #fff
+        border-color #eee #eee #fff
+        margin-bottom -1px
+        z-index 2
+
+        &::before, &::after
+          content ''
+          position absolute
+          bottom -1px
+          width 8px
+          height 8px
+          pointer-events none
+          background radial-gradient(circle at 0 0, transparent 7px, #eee 7px, #eee 8px, #fff 8px)
+
+        &::before
+          inset-inline-start -8px
+          scale var(--ico-forward-x) 1
+
+        &::after
+          inset-inline-end -8px
+          scale var(--ico-back-x) 1
+
+        &:first-child::before
+          display none
+
+  &>.Panels
+    background #fff
+    border 1px solid #eee
+    border-radius 16px
+    padding 18px 20px
+    box-sizing border-box
+    box-shadow 0 4px 16px #00000005
+
+    &:has(>.Panel:first-child.A)
+      border-start-start-radius 0
+
+    &>.Panel:not(.A)
+      display none

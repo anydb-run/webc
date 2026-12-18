@@ -1,0 +1,93 @@
+.UserConf
+  width 100%
+  min-width 0
+
+  .SettingsPage
+    min-width 0
+    outline none
+
+    &>.StepNav
+      margin-bottom 16px
+
+      &:has(>h2:empty)
+        margin-bottom 8px
+
+        &:not(:has(>.StepBack))
+          display none
+
+    &:has(>.SettingsContent>.AvatarRow:first-child)>.StepNav:has(>.StepBack):has(>h2:empty)
+      margin-bottom calc(0px - var(--step-height))
+
+  .SettingsContent
+    &>.EditRow:first-child
+      padding-top 0
+
+    &>.EditRow:last-child
+      padding-bottom 0
+
+    &:has(.InlineForm)>.EditRow:not(.InlineEdit)
+      pointer-events none
+
+      .EditStart
+        visibility hidden
+
+    &>.EditForm>.EditActions
+      margin-top 6px
+
+  .AvatarRow
+    padding-bottom 22px
+
+    &>.EditLine
+      position relative
+      width fit-content
+      margin-inline auto
+
+    .EditInfo
+      display none
+
+    .EditPop
+      position absolute
+      inset-inline-end -5px
+      bottom -3px
+
+      &>.PopTip
+        max-width min(100px, 50vw - 102px)
+        padding-inline 6px
+        white-space normal
+        text-align center
+
+      .EditStart
+        color var(--c-main)
+
+  .AvatarUpload, .SettingsAvatar
+    cursor pointer
+
+  .AvatarRow .SettingsAvatar
+    --avatar-size 82px
+
+    &:empty
+      display grid
+      place-items center
+      width var(--avatar-size)
+      height var(--avatar-size)
+      border-radius 50%
+      background var(--bg-hint)
+
+      &::before
+        content ''
+        width 24px
+        height 24px
+        background-color var(--c-sub)
+        mask url('./svg/avatar.svg') center / contain no-repeat
+
+  .ContactList
+    .EditRow
+      flex 1
+      padding 0
+
+    .ManageItem:first-child
+      padding-top 0
+
+  .ContactAdd
+    margin-top 8px
+    width 100%

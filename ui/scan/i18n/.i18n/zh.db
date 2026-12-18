@@ -1,0 +1,26 @@
+$c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan 字符扫描与转义
+vsU_ee5OYyP3uVoDsd7Uqg Markdown 和数学公式解析器共用的纯 JS 工具。按需导入，不加载解析器、样式或字体。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg 下标按 JavaScript 字符串的 UTF-16 码元计算，可直接传给 `slice`。
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` 从 `i` 开始，返回首个不满足 `match(字符码)` 的位置，扫到末尾时返回字符串长度。
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` 跳过空格和制表符。`runEnd(src, i, cc)` 从已匹配的字符开始，返回连续相同字符的结束位置。
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` 从左括号后一位开始，返回配对右括号的位置。支持嵌套和反斜杠转义，缺少右括号时返回 `-1`。可选的 `skip(src, i, cc)` 返回要跳过的最后一个下标，`stop(cc)` 在最外层允许提前结束，在嵌套中触发则返回 `-1`。
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` 转义 HTML 文本中的特殊字符。
+@README.md/en/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Character scanning and escaping
+vsU_ee5OYyP3uVoDsd7Uqg Pure JS utilities shared by the Markdown and math formula parsers. Import on demand without loading parsers, styles, or fonts.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indices are based on UTF-16 code units in JavaScript strings and can be passed directly to `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` starts at `i` and returns the position of the first character that does not satisfy `match(characterCode)`, or the string length if the end is reached.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` skips spaces and tabs. `runEnd(src, i, cc)` starts at an already matched character and returns the end position of the run of identical characters.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` starts one position after the opening bracket and returns the position of the matching closing bracket. It supports nesting and backslash escapes, and returns `-1` if the closing bracket is missing. The optional `skip(src, i, cc)` returns the last index to skip; `stop(cc)` allows early termination at the outermost level, but if triggered at a nested level, `pairEnd` returns `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapes special characters in HTML text.

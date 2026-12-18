@@ -1,0 +1,50 @@
+$SKM1Fx1VvGfWCRnnbPUFOg
+zNSrkeWrwQZ5aR--qSspmw # 在原行编辑并保存
+Tg6MG_StjvPsrXhsCeyfZQ 左侧显示字段名和当前值，空值只显示字段名。点击铅笔展开表单，按回车保存或按 Esc 取消。字段校验由 [Input](https://webc.site/zh/ui/Input) 处理。提交被拒绝或请求异常时，在操作按钮上方提示，保留草稿以便重试。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+PYFUfePQmzdwVR2HqLq4qQ const editor = (form, value) => {
+UbjCklhRSuVYXiqdSChjnw const [input, label, drop] = Input(form, value)
+D4UPY0nsiW4o7-TqnPJDAQ label('城市')
+Bb90mzWXLF0f45lxGctbfg inputRequired(input)
+XsKbTVStu7ebShjmxSRlaQ return [input, () => input.value.trim() || null, drop]
+7naK3q_-3G5R_VT94hthYg [init, start, unmount] = EditRow(dom, 'Lisbon', editor, onSaved)
+iyDpfcFT7g6Gpuu_RHx9WQ init('所在城市', '请输入城市名')
+j9puHgaNvpb1sY_XsgqlVw ```
+_rCNMN67jdSi1JYTaaBokg `EditRow(dom, value, editor, onSaved?, render?)` 接收当前字符串和编辑器。默认按文本展示，也可通过 `render(dom, value)` 展示头像等内容，返回可选的清理函数。
+AVDd-k2g-aYv6u3VoJlyow `editor(form, value)` 返回 `[首个输入框, submit, unmount]`。提交时调用 `submit()`，成功返回新的展示字符串，拒绝返回 `null`，异常直接抛出。支持异步提交，失败后保留输入。
+6_Gi6h7p7rZcyCWXH1A6uw `init(title, invalid?, action?)` 更新字段名、拒绝提示和图标提示，保留正在编辑的内容。外部按钮也可调用 `start(button)` 开始编辑。
+QrAW9CfmPoHf4JK866X4eg 成功后调用 `onSaved(value)`。调用 `unmount()` 清理表单和展示内容，已提交的保存仍会通知调用方。
+Dr7xbUYoR-JfJ_WoD1m7zA # 单独使用展示行和表单
+_AOSLNZoGX9v_EWKVNs5VA `editLine(dom, onEdit, pos?)` 返回展示行。调用 `init(title, value, action)` 更新文案。左侧的 `leading` 可挂载头像，`current` 显示当前值。铅笔用 [Pop](https://webc.site/zh/ui/Pop) 显示操作提示，位置默认在左侧。点击铅笔调用 `onEdit`，离开页面调用 `unmount()`。
+cxio9i4OY3GNso2rEqVQJg `editForm(dom, editor, value, onSaved, onCancel)` 在指定容器内挂载表单，返回 `[init, unmount]`。调用 `init(invalid)` 设置拒绝提示。编辑器可接收第三个参数保存按钮，在内容就绪前设置 `disabled`。
+kiyhoRx6IZmXIgVOUplLhA 只修改一行短文本时，可直接用 [InlineEdit](https://webc.site/zh/ui/InlineEdit)。
+@README.md/en/SKM1Fx1VvGfWCRnnbPUFOg
+zNSrkeWrwQZ5aR--qSspmw # Edit and save on the original line
+Tg6MG_StjvPsrXhsCeyfZQ The left side displays the field name and current value; for empty values, only the field name is shown. Click the pencil to expand the form, press Enter to save, or press Esc to cancel. Field validation is handled by [Input](https://webc.site/zh/ui/Input). If submission is rejected or an exception occurs, a prompt appears above the action buttons, and the draft is retained for retrying.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+PYFUfePQmzdwVR2HqLq4qQ const editor = (form, value) => {
+UbjCklhRSuVYXiqdSChjnw const [input, label, drop] = Input(form, value)
+D4UPY0nsiW4o7-TqnPJDAQ label('City')
+Bb90mzWXLF0f45lxGctbfg inputRequired(input)
+XsKbTVStu7ebShjmxSRlaQ return [input, () => input.value.trim() || null, drop]
+7naK3q_-3G5R_VT94hthYg [init, start, unmount] = EditRow(dom, 'Lisbon', editor, onSaved)
+iyDpfcFT7g6Gpuu_RHx9WQ init('Current city', 'Please enter a city name')
+j9puHgaNvpb1sY_XsgqlVw ```
+_rCNMN67jdSi1JYTaaBokg `EditRow(dom, value, editor, onSaved?, render?)` accepts the current string and the editor. By default, it displays the content as text, but you can also use `render(dom, value)` to display avatars or other content, returning an optional cleanup function.
+AVDd-k2g-aYv6u3VoJlyow `editor(form, value)` returns `[firstInput, submit, unmount]`. Call `submit()` to submit; on success, it returns a new display string, on rejection it returns `null`, and exceptions are thrown directly. Asynchronous submission is supported, with input retained after failure.
+6_Gi6h7p7rZcyCWXH1A6uw `init(title, invalid?, action?)` updates the field name, rejection prompt, and icon prompt while preserving the content being edited. External buttons can also call `start(button)` to begin editing.
+QrAW9CfmPoHf4JK866X4eg On success, `onSaved(value)` is called. Call `unmount()` to clean up the form and display content; submitted saves will still notify the caller.
+Dr7xbUYoR-JfJ_WoD1m7zA # Use the display row and form independently
+_AOSLNZoGX9v_EWKVNs5VA `editLine(dom, onEdit, pos?)` returns a display row. Call `init(title, value, action)` to update the text. The `leading` on the left can be used to mount an avatar, and `current` displays the current value. The pencil uses [Pop](https://webc.site/zh/ui/Pop) to show action hints, positioned on the left by default. Clicking the pencil calls `onEdit`, and leaving the page calls `unmount()`.
+cxio9i4OY3GNso2rEqVQJg `editForm(dom, editor, value, onSaved, onCancel)` mounts a form within the specified container and returns `[init, unmount]`. Call `init(invalid)` to set the rejection prompt. The editor can accept a third parameter for the save button, which can be set to `disabled` before the content is ready.
+kiyhoRx6IZmXIgVOUplLhA When only a single line of short text needs to be modified, you can directly use [InlineEdit](https://webc.site/zh/ui/InlineEdit).
+$mZolrE7mPWw9XOR_3W3v_g
+Qfc8uDA7qYkmhM6pgTyjbw 编辑$[name]
+G0ry_SE9xyjIq56oPWIxzA 保存
+dVsftAcvf3o_UELgf9aQ5Q 取消
+8xLxv4zq9eLJ7qlTtfvk4w 保存失败，请重试
+@_.nt/en/mZolrE7mPWw9XOR_3W3v_g
+Qfc8uDA7qYkmhM6pgTyjbw Edit $[name]
+G0ry_SE9xyjIq56oPWIxzA Save
+dVsftAcvf3o_UELgf9aQ5Q Cancel
+8xLxv4zq9eLJ7qlTtfvk4w Save failed, please try again

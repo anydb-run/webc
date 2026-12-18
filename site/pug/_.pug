@@ -1,0 +1,44 @@
+- const [title, desc, canonical, alt_li, rss_li, theme, head_math, preload_li, css_li, js_li, noindex, importmap, app] = p
+- const [nav_l_html, main_html, boot_json] = s
+- const [lang, out, ext] = c
+- const [, , , , , langDir] = h
+doctype html
+html(lang=lang dir=langDir(lang) data-out=out data-ext=ext)
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover")
+    title= title
+    if desc
+      meta(name="description" content=desc)
+    if noindex
+      meta(name="robots" content="noindex")
+    else
+      if canonical
+        link(rel="canonical" href=canonical)
+      each alt in alt_li
+        link(rel="alternate" hreflang=alt[0] href=alt[1])
+    each r in rss_li
+      link(rel="alternate" type="application/rss+xml" title=r[0] href=r[1])
+    if !app
+      link(rel="manifest" href="/site.webmanifest")
+      meta(name="theme-color" content=theme)
+    if head_math
+      != head_math
+    if importmap
+      script(type="importmap")!= importmap
+    each pre in preload_li
+      link(rel="modulepreload" href=pre)
+    each css in css_li
+      link(rel="stylesheet" href=css)
+    each js in js_li
+      if app
+        script(defer src=js)
+      else
+        script(type="module" src=js)
+  body
+    header.Nav#Nav
+      .NavL#NavL!= nav_l_html
+      .NavR#NavR
+    main.SiteMain.PageW!= main_html
+    if boot_json
+      script#W(type="application/json")!= boot_json

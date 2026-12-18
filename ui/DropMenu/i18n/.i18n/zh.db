@@ -1,0 +1,38 @@
+$xA4PgCP6HjuoSVjrHeXOaQ
+2T9dRQhs7pLGSNEP6d3LSg # 下拉操作菜单
+3iBtIt_jYszIRiM_kOz-EA 用三角按钮展开操作。菜单显示在浏览器顶层，可放在弹窗或滚动列表内。点击菜单外部或滚动列表时自动收起。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+mxwjbWgBhvNOn7VOkkTl8A const [init, unmount] = DropMenu(dom, [[rename], [duplicate]], 'BtnC')
+tE3OvPVINi3sGTUPDPGaig init('更多操作', ['重命名', '创建副本'])
+j9puHgaNvpb1sY_XsgqlVw ```
+ifbfrlv5n41P5mEvw-kuXw `DropMenu` 适合文字操作。单项的图标与文字一起居中。多项菜单按最长一行确定宽度，文字左对齐。
+vCdqI-uIqm-dqgUF4Y0Xlw 每个菜单项为 `[回调, 图标样式类名?]`。传入类名时，可用 `.类名 > .Ico` 设置图标。
+-9cDQxUco1HifBPHgOgk_Q 第三个参数是触发按钮的样式类名。`DropMenu` 默认用 `BtnIco`。
+PLq9e8xn28Mh63fJYXZbJA 在 `$i18n` 回调中调用 `init(菜单名称, 菜单项文本列表)` 即可切换语言。按钮和菜单共用同一个无障碍名称，悬停时不显示气泡。
+gpEiur8DDr52v-K-FoeONw 按上下方向键打开菜单或移动焦点，按回车执行，按 Esc 收起并返回触发按钮。
+ZhEFsgqMrk2X1mxrSe0Skw 调用 `unmount()` 移除组件和监听器。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+OegqS96dO44BomNIXFnzgg 先提供每项的点击回调，再用 `init(trigger, label_li)` 按同一顺序设置按钮和菜单项名称。只换语言时重设标签即可。卸载时调用 `unmount()`。
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+Q1en8brEq5MJLLGXLIHo8Q 默认导出 `DropMenu(dom, item_li, cls = 'BtnIco')`，返回 `[init, unmount]`。每项为 `[pick, iconClass?]`，`cls` 是触发按钮的样式类名。
+i82GA1nFlKi3hz1_5EiaIA 命名导出 `dropMount(dom, item_li, cls, panel_cls = '', fit, nextRow)`，返回 `[init, buttons, unmount]`。`panel_cls` 追加面板类名，`fit(menu, width, height)` 调整浮层布局，`nextRow(buttons, index, delta)` 处理多行网格的方向键移动。
+DUJakZwvTSjEZJ5vboj13A 图标面板使用 [DropGrid](https://webc.site/zh/ui/DropGrid)，自动收纳按钮使用 [DropBar](https://webc.site/zh/ui/DropBar)，需要标识当前项时使用 [DropChoice](https://webc.site/zh/ui/DropChoice)。
+@README.md/en/xA4PgCP6HjuoSVjrHeXOaQ
+2T9dRQhs7pLGSNEP6d3LSg # Dropdown Action Menu
+3iBtIt_jYszIRiM_kOz-EA Use the triangle button to expand actions. The menu renders at the browser's top level and can be placed inside a dialog or scrollable list. It collapses automatically when you click outside the menu or scroll the surrounding list.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+mxwjbWgBhvNOn7VOkkTl8A const [init, unmount] = DropMenu(dom, [[rename], [duplicate]], 'BtnC')
+tE3OvPVINi3sGTUPDPGaig init('More Actions', ['Rename', 'Create Copy'])
+j9puHgaNvpb1sY_XsgqlVw ```
+ifbfrlv5n41P5mEvw-kuXw `DropMenu` is suited for text-based actions. For a single item, the icon and text are centered together. For multi-item menus, the width is determined by the longest line, and text is left-aligned.
+vCdqI-uIqm-dqgUF4Y0Xlw Each menu item is a `[callback, icon-style-class-name?]` pair. When a class name is provided, you can use `.class-name > .Ico` to set the icon.
+-9cDQxUco1HifBPHgOgk_Q The third parameter is the style class for the trigger button. `DropMenu` uses `BtnIco` by default.
+PLq9e8xn28Mh63fJYXZbJA Call `init(menu name, menu item text list)` in the `$i18n` callback to switch languages. The button and menu share the same accessible name, and no tooltip appears on hover.
+gpEiur8DDr52v-K-FoeONw Press the up or down arrow keys to open the menu or move focus, press Enter to execute, and press Esc to collapse and return to the trigger button.
+ZhEFsgqMrk2X1mxrSe0Skw Call `unmount()` to remove the component and listeners.
+GLXeXqmhCV9wpm0sDhpnQA # Integration Highlights
+OegqS96dO44BomNIXFnzgg First, provide the click callback for each item, then use `init(trigger, label_li)` to set the button and menu item names in the same order. When only the language changes, simply reset the labels. Call `unmount()` on unmount.
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+Q1en8brEq5MJLLGXLIHo8Q The default export is `DropMenu(dom, item_li, cls = 'BtnIco')`, which returns `[init, unmount]`. Each item is `[pick, iconClass?]`, and `cls` is the style class name of the trigger button.
+i82GA1nFlKi3hz1_5EiaIA The named export `dropMount(dom, item_li, cls, panel_cls = '', fit, nextRow)` returns `[init, buttons, unmount]`. `panel_cls` appends a class name to the panel, `fit(menu, width, height)` adjusts the floating-layer layout, and `nextRow(buttons, index, delta)` handles directional-key navigation in multi-row grids.
+DUJakZwvTSjEZJ5vboj13A Use [DropGrid](https://webc.site/zh/ui/DropGrid) for the icon panel, [DropBar](https://webc.site/zh/ui/DropBar) for auto-collapsing buttons, and [DropChoice](https://webc.site/zh/ui/DropChoice) when you need to indicate the current item.

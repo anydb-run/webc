@@ -1,0 +1,37 @@
+import { DEV_I18N_PREFIX } from '@webc.site/rsbuild/const.js'
+
+export const DEFAULT_CONF = 'site/site.nt',
+  DEFAULT_OUT = 'dist/site',
+  DEFAULT_CDN_PREFIX = '/a/',
+  SITE_MODE_LI = ['page', 'app', 's3'],
+  DEFAULT_FROM = 'zh',
+  DEFAULT_UI_DIR = 'ui',
+  DEFAULT_PKG_NAME = '@webc.site/ui',
+  DEFAULT_CACHE_REL = '.cache/webc-site',
+  DEFAULT_DOC_COMP_LI = ['Code', 'H1', 'Md', 'O'],
+  DEFAULT_MATH_FONT = 'https://cdn.jsdmirror.com/npm/18s@0.2.26/m.css',
+  FAVICON_VER = 4,
+  ERR_SITE_CONF = 40,
+  ERR_SITE_VIEW = 42,
+  SITE_RELOAD_PATH = '/_site_reload',
+  DEV_DATA_PREFIX = '/_d/',
+  DEV_PFX_LI = ['/', DEV_DATA_PREFIX, DEV_I18N_PREFIX, '/font/'],
+  // CDN prefix tuple indices
+  PFX_ASSET = 0,
+  PFX_DATA = 1,
+  PFX_I18N = 2,
+  PFX_FONT = 3,
+  MIME_MAP = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.xml': 'application/xml; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.ico': 'image/x-icon',
+    '.woff2': 'font/woff2',
+    '.webmanifest': 'application/manifest+json; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
+    '.md': 'text/markdown; charset=utf-8'
+  }

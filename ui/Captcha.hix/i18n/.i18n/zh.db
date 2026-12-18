@@ -1,0 +1,70 @@
+$hzsKylalJ4cZgoEXFlBfQA
+FXcwi0x_zGaJrVTw58d1Zw # 为 hix 请求接入验证码
+llAKS8fHEO5Dc5VBOLIRGg [hix](https://crates.io/crates/hix) 的 Rust 后端使用 [hix_captcha](https://crates.io/crates/hix_captcha) 处理验证码请求，通过 [captcha_verify](https://crates.io/crates/captcha_verify) 出题和校验。前端运行 `webc add Captcha.hix`，会同时安装验证码组件和网络依赖。
+QooL-GH3L_Tq1xclU8A9zQ # 本地演示
+eA0QO8PDwuRf3wyR-CmyHg 在 Hix 仓库的 `demo` 目录执行 `./build.sh`，再运行 `PORT=18762 ./target/debug/hix_demo`。本页的交互演示通过 `POST /captcha` 获取真实题目，显示题图尺寸和 WebP 大小。点满后调用 `todo.verify`，由 Rust 核验。答错会收到新的题目，待办数据保持不变。
+TjH-_-YT-rj5NowXM60gZQ 只想在浏览器内体验时，打开 [Captcha](https://webc.site/zh/ui/Captcha) 的离线演示。
+hdLR11yQJ9zcButWwqy39A # 全站默认配置
+CSC5HGBZPVNDOaHNnnjL1Q 运行 `webc add api` 后调用 [init(url)](https://webc.site/zh/ui/api)。`ui/Captcha.hix/default.js` 已绑定验证码弹窗。它只负责配置取题函数，答案由适配器交回原 RPC。
+qyWVQuDiqhYi_5wa9f7v8A 需要验证的请求依次排队。轮到当前请求时才打开弹窗并加载验证码组件，期间显示 `Load`。取消请求或注销站点后，不会挂载已失效的验证码。
+-mFv-0-moPfh6qpFge_5pg # 单独启用验证码
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+7PFhB-m5XasZWZUSv7u4uQ import http from './ui/net/default.js'
+lUI3zx-JIiB3b5tA9qdy_A import rpc from './ui/hix/default.js'
+N2r2n-0ldkw0CcSdB1vr6Q import captcha from './ui/Captcha.hix/default.js'
+cceoSeiVhEr_187sCapdIw import { $un } from './ui/dom/_.js'
+e2acGAVfF6fzSPhNhYKNQw const url = 'https://api.example.com/v1',
+kQIyCgOKgUkF9I-F-1Ddyw [send, offHttp] = http(url),
+Yt7CO4ArZCTbvtmmsa7SzA unset = $un([offHttp, rpc(url, send), captcha()])
+j9puHgaNvpb1sY_XsgqlVw ```
+JR0QESklqSfczmiUePiP_A # 自定义取题
+1mqAfiAeTQ8gzyuDDHX0dQ 编辑 `ui/Captcha.hix/default.js`。`init(fetchChallenge)` 注册取题函数，返回注销函数。默认的 `load(signal)` 接收 `AbortSignal`，返回 `Promise<Uint8Array>`。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+71n_CIqSi7EJhzpa8eFShg import { fBin } from '../net/_.js'
+xAEfVdp2O5ekVDzrpjC3BA import { init } from './_.js'
+ei8dvw3QnVtxVHr9OXMXRg const load = (signal) => fBin('/captcha', { method: 'POST', signal })
+vA7MQCrgJuJwcwwO2FUTWA export default () => init(load)
+j9puHgaNvpb1sY_XsgqlVw ```
+oBBV-cQSKG0nO-kCb9Lf0Q # 流光点选
+NyXgKnfeKFGziZxjKiaocQ 默认每题一轮。组件将服务端返回的动画 WebP 直接交给浏览器播放，按顺序展示三个提示图标。用户点满后，适配器将题目标识和原图坐标编码为答案，重试当前调用。更换题目会释放上一张动画和提示图的临时地址。
+MklljnTFwVFOvUkTOnPaIQ # 取题和提交的结果
+hMORV0TyJEE3bsg-HweHcw `POST /captcha` 的响应体是 hix 的二进制题目。适配器将其解码为 `[seed, round_li, width, height]` 交给 [Captcha](https://webc.site/zh/ui/Captcha)。请求失败时抛出错误。
+bX-9FBIlJWjG5OQCe9O4ww `send(answer)` 用编码后的答案重试原 RPC。再次遇到验证码时返回题目字节，空字节数组表示需要重新取题。返回 `true` 表示验证码流程结束，原 RPC 的业务结果或错误仍由原调用方接收。
+8FeqIdnsaCvaJ3OaMUIY5Q 普通请求或流式请求的首帧收到 `STATE_CAPTCHA` 时自动弹窗。已有题目直接展示，缺少题目或点击刷新时才请求 `POST https://api.example.com/v1/captcha`。
+QYYKXeqIF3Vc2yKEa2CyuQ 客户端单独重试原调用，把答案写入请求体的 `extra_li`，类型为 `EXTRA_CAPTCHA_ANSWER`。答案直接使用二进制，其他扩展保持不变。答错后在同一弹窗换题。需要先验证再发送业务请求时调用 `reqCap` 或 `streamCap`。
+X690SLl16MnWc-w3kFDlyQ 多个请求依次弹窗，各自提交答案。关闭弹窗时，对应请求以 `AbortError` 结束。切换站点前调用 `unset()` 关闭弹窗、取消排队并注销配置。
+@README.md/en/hzsKylalJ4cZgoEXFlBfQA
+FXcwi0x_zGaJrVTw58d1Zw # Integrate CAPTCHA for hix Requests
+llAKS8fHEO5Dc5VBOLIRGg The Rust backend of [hix](https://crates.io/crates/hix) handles CAPTCHA requests with [hix_captcha](https://crates.io/crates/hix_captcha), issuing and verifying challenges via [captcha_verify](https://crates.io/crates/captcha_verify). On the frontend, run `webc add Captcha.hix` to install both the CAPTCHA component and its network dependencies.
+QooL-GH3L_Tq1xclU8A9zQ # Local Demo
+eA0QO8PDwuRf3wyR-CmyHg In the `demo` directory of the Hix repository, run `./build.sh`, then execute `PORT=18762 ./target/debug/hix_demo`. The interactive demo on this page fetches real challenges via `POST /captcha` and displays the challenge image dimensions and WebP size. After all points are selected, `todo.verify` is called for Rust-side verification. An incorrect answer yields a new challenge while the todo data remains unchanged.
+TjH-_-YT-rj5NowXM60gZQ To experience it in the browser only, open the offline demo at [Captcha](https://webc.site/zh/ui/Captcha).
+hdLR11yQJ9zcButWwqy39A # Global default configuration
+CSC5HGBZPVNDOaHNnnjL1Q After running `webc add api`, call [init(url)](https://webc.site/zh/ui/api). `ui/Captcha.hix/default.js` already binds the captcha dialog. It only configures the challenge fetch function; the answer is returned to the original RPC by the adapter.
+qyWVQuDiqhYi_5wa9f7v8A Requests requiring verification are queued in order. The pop-up window and CAPTCHA component are only opened and loaded when it's the current request's turn, during which `Load` is displayed. After a request is canceled or the site is logged out, any expired CAPTCHAs will not be mounted.
+-mFv-0-moPfh6qpFge_5pg # Enable captcha separately
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+7PFhB-m5XasZWZUSv7u4uQ import http from './ui/net/default.js'
+lUI3zx-JIiB3b5tA9qdy_A import rpc from './ui/hix/default.js'
+N2r2n-0ldkw0CcSdB1vr6Q import captcha from './ui/Captcha.hix/default.js'
+cceoSeiVhEr_187sCapdIw import { $un } from './ui/dom/_.js'
+e2acGAVfF6fzSPhNhYKNQw const url = 'https://api.example.com/v1',
+kQIyCgOKgUkF9I-F-1Ddyw [send, offHttp] = http(url),
+Yt7CO4ArZCTbvtmmsa7SzA unset = $un([offHttp, rpc(url, send), captcha()])
+j9puHgaNvpb1sY_XsgqlVw ```
+JR0QESklqSfczmiUePiP_A # Custom challenge fetch
+1mqAfiAeTQ8gzyuDDHX0dQ Edit `ui/Captcha.hix/default.js`. `init(fetchChallenge)` registers the challenge retrieval function and returns a deregistration function. The default `load(signal)` accepts an `AbortSignal` and returns a `Promise<Uint8Array>`.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+71n_CIqSi7EJhzpa8eFShg import { fBin } from '../net/_.js'
+xAEfVdp2O5ekVDzrpjC3BA import { init } from './_.js'
+ei8dvw3QnVtxVHr9OXMXRg const load = (signal) => fBin('/captcha', { method: 'POST', signal })
+vA7MQCrgJuJwcwwO2FUTWA export default () => init(load)
+j9puHgaNvpb1sY_XsgqlVw ```
+oBBV-cQSKG0nO-kCb9Lf0Q # Luminous Point Selection
+NyXgKnfeKFGziZxjKiaocQ By default, each challenge runs one round. The component passes the server-returned animated WebP directly to the browser for playback, showing three hint icons in sequence. Once the user completes all selections, the adapter encodes the challenge identifier and original image coordinates as the answer and retries the current call. Switching to a new challenge releases the temporary URLs of the previous animation and hint images.
+MklljnTFwVFOvUkTOnPaIQ # Challenge Retrieval and Submission Results
+hMORV0TyJEE3bsg-HweHcw The response body of `POST /captcha` is a hix binary challenge. The adapter decodes it into `[seed, round_li, width, height]` and passes it to [Captcha](https://webc.site/zh/ui/Captcha). An error is thrown if the request fails.
+bX-9FBIlJWjG5OQCe9O4ww `send(answer)` retries the original RPC with the encoded answer. When a CAPTCHA is encountered again, the challenge bytes are returned; an empty byte array indicates that a new challenge must be fetched. Returning `true` means the CAPTCHA flow is complete, and the business result or error of the original RPC is still received by the original caller.
+8FeqIdnsaCvaJ3OaMUIY5Q A popup is automatically displayed when `STATE_CAPTCHA` is received in the first frame of a regular or streaming request. An existing challenge is shown directly; the request to `POST https://api.example.com/v1/captcha` is only issued when no challenge is available or when the user clicks refresh.
+QYYKXeqIF3Vc2yKEa2CyuQ The client retries the original call independently, writing the answer into the request body's `extra_li` as type `EXTRA_CAPTCHA_ANSWER`. The answer is sent as raw binary; other extensions remain unchanged. After a wrong answer, a new challenge appears in the same popup. Call `reqCap` or `streamCap` when verification is required before sending a business request.
+X690SLl16MnWc-w3kFDlyQ Multiple requests trigger popups sequentially, each submitting its own answer. Closing a popup ends the corresponding request with an `AbortError`. Call `unset()` before switching sites to close popups, cancel queued requests, and unregister the configuration.

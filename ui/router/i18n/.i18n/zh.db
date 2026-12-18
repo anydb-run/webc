@@ -1,0 +1,1768 @@
+$5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # 基于纯数组协议的客户端 JSON 增量路由器
+IGdBCGAkObLJnpVHBGed2Q 拦截同源站内链接，通过加载纯数组数据实现无刷新切页，支持并发取消、内存缓存、悬停预取、滚动位置记忆、404 原地切换与加载进度钩子。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：初始化路由器并返回 `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ 可选配置：`main`（主容器或选择器，默认 `main.SiteMain`）、`skip_li`（跳过前缀）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA 状态码：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q 路由元组下标：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA 返回元组下标：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/af/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Kliënt-gebaseerde JSON-incrementele router volgens die suiwer-array-protokol
+IGdBCGAkObLJnpVHBGed2Q Onderskep skakels binne dieselfde oorsprong en verwissel bladsye sonder vernuwing deur suiwer array-data te laai. Ondersteun gelyktydige kansellasie, geheuekas, vooraflaai by zweef, onthou van rolposisie, 404-omskakeling op die plek en laaivorderingshaakpunte.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoere
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Initialiseer die router en gee `[go, curState, cacheClear, unmount]` terug
+feHvVE_l6HOj2w3sqL76pQ Opsionele konfigurasies: `main` (hoofhouer of selektor, verstek `main.SiteMain`), `skip_li` (voorvoegsel oorslaan), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuskodes: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Router-tuple-indekse: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Teruggegee tuple-indekse: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/am/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # በንጹሕ የአሬይ ፕሮቶኮል ላይ የተመሠረተ የክላይንት JSON ኢንክሪመንታል ራውተር
+IGdBCGAkObLJnpVHBGed2Q ከአንድ ሶርስ የሚመጡ የድር ገጽ ሊንኮችን ይከታተላል፤ ንጹሕ የአሬይ መረጃን በመጫን ያለ ሪሌድ ገጽ መቀየርን ያስፈውሻል፤ ተመሳሳይ ጊዜ መሰረዝ፣ የሜሞሪ ካሽ፣ በሆቨር ጊዜ ቅድመ-መሳብ፣ የስክሮል ቦታ መታወስ፣ 404 በቦታው ላይ መቀየር እና የመጫን ሂደት ሃክስን ይደግፋል።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # መለኪያዎች እና ውጤቶች
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`፦ ራውተሩን ይጀምራል እና `[go, curState, cacheClear, unmount]`ን ይመልሳል
+feHvVE_l6HOj2w3sqL76pQ አማራጭ ኮንፊገሬሽን፦ `main`（ዋናው ኮንቴይነር ወይም ምርጫ፣ በነባሪ `main.SiteMain`）、`skip_li`（ፕሬፊክስን መሰረዝ）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA የሁኔታ ኮዶች፦ `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q የራውት ቱፕል ኢንዴክሶች፦ `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA የመመልሻ ቱፕል ኢንዴክሶች፦ `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/ar/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # مُوجِّه JSON تفاضلي للعميل يعتمد على بروتوكول المصفوفات البحتة
+IGdBCGAkObLJnpVHBGed2Q يعترض الروابط الداخلية ضمن النطاق نفسه، ويُنفِّذ التنقُّل بين الصفحات دون تحديث عبر تحميل بيانات المصفوفة البحتة، مع دعم الإلغاء المتزامن، والتخزين المؤقت في الذاكرة، والاسترداد المسبق عند التحويم، وحفظ موضع التمرير، والتبديل في المكان عند حدوث خطأ 404، وخطافات متابعة تقدُّم التحميل.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # المعلمات والمُصدَّرات
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: تُهيِّئ المُوجِّه وتُرجِع `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ إعدادات اختيارية: `main` (حاوية رئيسية أو محدد، الافتراضي `main.SiteMain`)، `skip_li` (تجاوز البادئة)، `cache`، `prefetch`، `onSwap`، `onDone`، `onErr`، `initUn`، `onStart`
+GpWIOBBigtVhuSg-lfCnoA رموز الحالة: `RT_OK` (`0`)، `RT_NOT_FOUND` (`1`)، `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q فهارس عناصر صف المسار: `R_LANG` (`0`)، `R_OUT` (`1`)، `R_HASH` (`2`)، `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA فهارس عناصر الصف المُرجَع: `RT_GO` (`0`)، `RT_CUR` (`1`)، `RT_CLEAR` (`2`)، `RT_UNMOUNT` (`3`)
+@README.md/as/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # শুদ্ধ এৰে প্ৰটকলৰ ওপৰত আধাৰিত ক্লায়েণ্ট JSON ইনক্ৰিমেণ্টেল ৰাউটাৰ
+IGdBCGAkObLJnpVHBGed2Q একে উৎসৰ সাইট-অন্তৰ্গত লিংক আটকাই ধৰি, শুদ্ধ এৰে ডেটা লোড কৰি ৰিফ্ৰেশ নকৰাকৈ পৃষ্ঠা সলনি কৰা হয়; সমকালীন বাতিল, মেমৰী কেছ, হ'ভাৰ প্ৰিফেচ, স্ক্ৰ'ল পজিছন স্মৃতি, 404 তেই স্থানীয় পৃষ্ঠা সলনি কৰা আৰু লোডিং প্ৰগ্ৰেছ হুক সমৰ্থিত।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ৰাউটাৰ আৰম্ভ কৰি `[go, curState, cacheClear, unmount]` ৰিটাৰ্ন কৰে
+feHvVE_l6HOj2w3sqL76pQ ঐচ্ছনিক কনফিগাৰেচন: `main`（মূল কনটেইনাৰ বা ছেলেক্টৰ, ডিফল্টত `main.SiteMain`）、`skip_li`（প্ৰিফিক্স বাদ দিয়া）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA ষ্টেটাছ কোড: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q ৰাউট টুপলৰ ইণ্ডেক্স: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA ৰিটাৰ্ন টুপলৰ ইণ্ডেক্স: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/az/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Saf massiv protokolu əsasında işləyən müştəri tərəfi JSON artımlı marşrutlayıcısı
+IGdBCGAkObLJnpVHBGed2Q Eyni domen daxilindəki keçidləri bloklayaraq, sadəcə massiv məlumatları yükləməklə səhifəni yeniləmədən keçidi həyata keçirir; paralel ləğv, yaddaş keşişi, siçanüstü əvvəlcədən yükləmə, sürüşdürmə mövqeyinin yadda saxlanması, 404 səhifəsində yerində dəyişiklik və yüklənmə gedişatı hook-larını dəstəkləyir.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: marşrutlayıcını ilkinləşdirir və `[go, curState, cacheClear, unmount]` qaytarır
+feHvVE_l6HOj2w3sqL76pQ İsteğe bağlı konfiqurasiyalar: `main` (əsas konteyner və ya seçici, standart `main.SiteMain`), `skip_li` (sərfiyyatı keç), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Status kodları: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Marşrut demetinin indeksləri: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Qaytarılan demetin indeksləri: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/be/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Кліентскі JSON-інкрементны маршрутызатар на аснове пратаколу чыстых масіваў
+IGdBCGAkObLJnpVHBGed2Q Перахоплівае ўнутрысайтовыя спасылкі з аднаго дамена і забяспечвае пераключэнне старонак без абнаўлення праз загрузку даных у выглядзе чыстага масіву. Падтрымлівае адмену адначасовых запытаў, аператыўную памяць, папярэднюю загрузку пры наваджанні, захаванне пазіцыі пракручвання, пераключэнне на месцы пры 404 і хукі прагрэсу загрузкі.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарты
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: ініцыялізуе маршрутызатар і вяртае `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Даступныя налады: `main` (асноўны кантэйнер або селектар, па змаўчанні `main.SiteMain`), `skip_li` (прапусціць прэфікс), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Коды стану: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Індэксы элементаў маршрутнага картэжа: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Індэксы элементаў вяртальнага картэжа: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/bg/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # JSON инкрементален маршрутизатор за клиент, базиран на протокол с чисти масиви
+IGdBCGAkObLJnpVHBGed2Q Прехваща връзките в рамките на един и същ домейн и осъществява превключване между страници без презареждане чрез зареждане на данни като чисти масиви. Поддържа едновременно отменяне, паметен кеш, предварително зареждане при задържане на курсора, запазване на позицията при превъртане, превключване на място при грешка 404 и хук за напредъка на зареждането.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експортирани елементи
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Инициализира маршрутизатора и връща `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Опционални конфигурации: `main` (основният контейнер или селектор, по подразбиране `main.SiteMain`), `skip_li` (препуска префикса), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Кодове на състоянието: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Индекси на кортежа за маршрутизация: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Индекси на кортежа за връщане: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/bn/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # শুধুমাত্র অ্যারে-প্রোটোকলভিত্তিক ক্লায়েন্ট-সাইড JSON ইনক্রিমেন্টাল রাউটার
+IGdBCGAkObLJnpVHBGed2Q একই ডোমেইনের সাইট-ইনটের্নাল লিংক ইন্টারসেপ্ট করে, শুধুমাত্র অ্যারে ডেটা লোড করে রিফ্রেশ-বিহীন পৃষ্ঠা-সুইচিং সম্ভব; সমান্তরাল ক্যান্সেলেশন, মেমোরি ক্যাশ, হোভার প্রিফেচ, স্ক্রল পজিশন মেমোরি, 404 ইন-প্লেস সুইচ এবং লোডিং প্রগ্রেস হুক সাপোর্ট।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：রাউটার ইনিশিয়ালাইজ করে এবং `[go, curState, cacheClear, unmount]` রিটার্ন করে
+feHvVE_l6HOj2w3sqL76pQ ঐচ্ছিক কনফিগারেশন: `main`（প্রধান কনটেইনার বা সিলেক্টর, ডিফল্ট `main.SiteMain`）、`skip_li`（প্রিফিক্স স্কিপ）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA স্ট্যাটাস কোড: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q রাউট টুপল ইনডেক্স: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA রিটার্ন টুপল ইনডেক্স: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/ca/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Rotejador incremental JSON per a clients basat en un protocol d'arrays purs
+IGdBCGAkObLJnpVHBGed2Q Intercepta enllaços interns del mateix origen i permet canviar de pàgina sense actualització carregant dades en format d'array pur. Admet cancel·lació concurrent, memòria cau, precàrrega en passar-hi el cursor, memorització de la posició de desplaçament, canvi in situ en cas d'error 404 i ganchos de progrés de càrrega.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportacions
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicialitza el rotejador i retorna `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configuració opcional: `main` (contenedor principal o selector; per defecte, `main.SiteMain`), `skip_li` (omet el prefix), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn` i `onStart`
+GpWIOBBigtVhuSg-lfCnoA Codis d'estat: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`) i `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Índexs de la tupla de rutes: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`) i `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Índexs de la tupla retornada: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`) i `RT_UNMOUNT` (`3`)
+@README.md/ckb/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ڕاوتەری زیادەکاری JSONی کلایەنت، پشتبەستوو بە پرۆتۆکۆلی تەنها ئارەزا
+IGdBCGAkObLJnpVHBGed2Q بەستەرە ناوخۆییەکانی هەمان سەرچاوە دەگرێتەوە و بە بارکردنی داتای تەنها ئارەزا، گواستنەوەی پەڕە بەبێ نوێکردنەوە جێبەجێ دەکات؛ هەروەها هەڵوەشاندنەوەی هاوکات، کاشی بیرگە، پێش‌بارکردنی هاورێژە، بیرخستنەوەی شوێنی سکڕۆڵ، گواستنەوەی ناو جێی 404 و هۆکی پێشکەوتنی بارکردن پشتگیری دەکات.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و دەرچوونەکان
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ڕاوتەر دەستپێک دەکات و `[go, curState, cacheClear, unmount]` دەگەڕێنێتەوە
+feHvVE_l6HOj2w3sqL76pQ ڕێکخستنە هەڵبژاردەییەکان: `main`（کۆنتەینەری سەرەکی یان هەڵبژێرەر، بە شێوەی بنەڕەتی `main.SiteMain`）、`skip_li`（پێشگرەکان پشتگوێ بخە）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA کۆدی دۆخ: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q پێوەری تۆماری ڕاوت: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA پێوەری تۆماری گەڕاندنەوە: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/cs/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientský inkrementální router JSON založený na protokolu čistého pole
+IGdBCGAkObLJnpVHBGed2Q Zachycuje odkazy na stejnou doménu a umožňuje přepínání mezi stránkami bez obnovení načtením dat v čistém poli. Podporuje souběžné zrušení, mezipaměť v paměti, přednačítání při najetí, zapamatování polohy posuvu, přepnutí na místě při chybě 404 a háčky pro sledování průběhu načítání.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializuje router a vrací `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Volitelná nastavení: `main` (hlavní kontejner nebo selektor, výchozí `main.SiteMain`), `skip_li` (přeskočit předponu), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kódy stavu: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indexy tupleu směrování: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indexy návratového tupleu: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/cy/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Rhwydrolwr cynnyddol JSON cleient sy'n seiliedig ar fprotocol tabl pur
+IGdBCGAkObLJnpVHBGed2Q Rhwystro doleni mewnol o'r un parth, a chyflawni newid tudalennau heb adnewyddu drwy lwytho data tabl pur; yn cefnogi canslo cyfochrog, storio mewn cof, rhaglawthio wrth orffen, cofio safle sgrolio, newid ar y safle pan fydd 404, a hwgiau cynnydd llwytho.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allforio
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: mewnbynnu'r rhwydrolwr ac yn dychwelyd `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Cyfluniant dewisiol: `main`（prif gynhwysydd neu ddewiswr, yn ddiofyn `main.SiteMain`）、`skip_li`（sgwario rhagflaenwyr）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Codau cyflwr: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Dinodwyr tŵpl y rhwydrolwr: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Dinodwyr y tŵpl a ddychwelir: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/da/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientside JSON-incremental router baseret på ren array-protokol
+IGdBCGAkObLJnpVHBGed2Q Intercerer interne links inden for samme oprindelse og realiserer sideudskiftning uden genindlæsning ved indlæsning af rene arraydata. Understøtter parallel annullering, hukommelsescache, forhåndsindlæsning ved hover, rullepositionshukommelse, 404-udskiftning på stedet samt indlæsningsfremskridts-hooks.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：Initialiserer routeren og returnerer `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valgfri konfiguration：`main`（hovedbeholder eller selektor，standard `main.SiteMain`）、`skip_li`（spring præfikser over）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuskoder：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Indeksnumre for routing-tuplen：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Indeksnumre for returneret tuple：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/de/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # JSON-Inkremental-Router für Clients auf Basis eines reinen Array-Protokolls
+IGdBCGAkObLJnpVHBGed2Q Leitet Links innerhalb derselben Domain ab und ermöglicht seitenaktualisierungsfreie Seitenwechsel durch das Laden reiner Array-Daten. Unterstützt gleichzeitige Abbrüche, In-Memory-Caching, Pre-Fetching bei Mouseover, Speichern der Scrollposition, 404-Wechsel an Ort und Stelle sowie Hooks für den Ladevorgang.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Initialisiert den Router und gibt `[go, curState, cacheClear, unmount]` zurück
+feHvVE_l6HOj2w3sqL76pQ Optionale Konfiguration: `main` (Hauptcontainer oder Selektor, Standard: `main.SiteMain`), `skip_li` (Präfixe überspringen), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuscodes: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indizes des Routing-Tupels: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indizes des Rückgabetupels: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/el/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Δρομολογητής πελάτη JSON για μερικές ενημερώσεις με βάση πρωτόκολλο καθαρού πίνακα
+IGdBCGAkObLJnpVHBGed2Q Παρεμβάλλει συνδέσμους του ίδιου τομέα εντός του δικτυακού τόπου, επιτυγχάνοντας αλλαγή σελίδας χωρίς ανανέωση μέσω φόρτωσης δεδομένων καθαρού πίνακα. Υποστηρίζει παράλληλη ακύρωση, προσωρινή αποθήκευση στη μνήμη, προφόρτωση hover, απομνημόνευση θέσης κύλισης, εναλλαγή 404 επί τόπου και αγκύστρες προόδου φόρτωσης.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Αρχικοποιεί τον δρομολογητή και επιστρέφει `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Προαιρετικές ρυθμίσεις: `main` (κύριο δοχείο ή επιλογέας, προεπιλογή `main.SiteMain`), `skip_li` (παράλειψη προθέματος), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Κωδικές κατάστασης: `RT_OK`(`0`), `RT_NOT_FOUND`(`1`), `RT_NET_ERR`(`2`)
+goJH4JPNBpyChrK-fXcz5Q Δείκτες τούπου διαδρομής: `R_LANG`(`0`), `R_OUT`(`1`), `R_HASH`(`2`), `R_CANON`(`3`)
+QgdeS5SHBR-aNrvHGb7dNA Δείκτες τούπου επιστροφής: `RT_GO`(`0`), `RT_CUR`(`1`), `RT_CLEAR`(`2`), `RT_UNMOUNT`(`3`)
+$0XOZ5cMuO7Eh6mljlxeo1Q
+dJqNxULoM_oXuO5F9yxFUw # 客户端路由与页面切换
+Ktv773KndOpUdfZZ_xQL8g 用四个必需函数初始化路由。配置可选行为后，调用 `mount(main)` 绑定主容器，开始拦截站内链接。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ZC4J7YPPt56xu0i6JNEjvw import { init } from './ui/router/_.js'
+4TSXooAZf2kge3QXu4o4gQ const router = init(routeParse, pageLoad, viewLoad, viewSwap)
+j3Ecc9q3tAbWZEx1mS4Ung .setPrefetch(false)
+hbdByxWOT1aMMVA7XqBnAQ .setOnError((url, err) => console.error(url, err)),
+OeR_I7qAebbD8vLhTqNmuQ main = document.querySelector('main.SiteMain'),
+jQ4AhShWu_Mk4NhWYlhdmg [go, curState, cacheClear, unmount] = router.mount(main)
+j9puHgaNvpb1sY_XsgqlVw ```
+R1CyZZfJx4fgsr2utM8kOg # 四个必需函数
+YNmnemWnbrx2TeVMrIiBpA `routeParse(pathname, hash)` 返回 `[lang, out, hash, canonicalPath?]`，依次为语言、页面标识、锚点和规范路径。
+2UKaXQR-DH4WXJzbNGS1uQ `pageLoad(lang, out, signal)` 获取页面数据，返回 `[RT_OK, page_li, side_li?]`。找不到页面时返回 `[RT_NOT_FOUND, page_li]`，网络失败返回 `[RT_NET_ERR, err]`。
+-VsCu6TzRDgJF5yksHLZJA `viewLoad(page_li, is_nf, signal)` 加载视图模块，`is_nf` 表示是否为 404 页面。
+wsuYiM8AAv6RXzmqc75Z9g `viewSwap(main, view, page_li, side_li, route_li, is_nf)` 挂载视图，可返回本页的卸载函数。
+WJ0XjsoVrvj4UIv0wSpsCA # 可选行为
+5ebcWnkNMmTFNrfPlnP-Zw `setKeepScroll(['ui/index'])` 按页面标识指定要记住滚动位置的列表。离开时按路径和查询参数保存位置，普通链接返回时在视图挂载后立即恢复。带锚点的链接优先定位到目标，浏览器前进和后退仍恢复离开时的位置。
+vJXyt8DXZJho5sAjHzBs0A `setSkip(prefix_li)` 设置跳过的路径前缀。`setHashRoute(true)` 用于离线锚点路由。`setCache(false)`、`setPrefetch(false)` 分别关闭页面缓存和悬停预取。
+8vQL13Z6KnRGRsAl50L2NQ `setOnStart(fn)` 在请求前执行 `fn(url)`，可返回停止加载指示的函数。`setInitialCleanup(fn)` 提供初始页面的卸载逻辑。
+p6GgS7-PR2260FHTMNfj6A `setOnSwap(fn)` 在视图替换前执行 `fn(page_li, side_li, route_li, is_nf, signal)`。`setOnDone(fn)` 在完成后执行 `fn(url, canonicalPath, hash, is_nf)`。`setOnError(fn)` 接收 `fn(url, err)`。
+pTlGLKU8U8c2zrRSBQVXtg # 页面操作
+rQTYj4P8WaSv_2gjaLBFJw `go(url, force?)` 发起导航，`curState()` 读取当前位置，`cacheClear()` 清空缓存。离开应用时调用 `unmount()`，中止在途请求、移除监听并卸载当前页面。
+@README.md/en/0XOZ5cMuO7Eh6mljlxeo1Q
+dJqNxULoM_oXuO5F9yxFUw # Client-Side Routing and Page Switching
+Ktv773KndOpUdfZZ_xQL8g Initialize the router with four required functions. After configuring optional behaviors, call `mount(main)` to bind the main container and start intercepting in-app links.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ZC4J7YPPt56xu0i6JNEjvw import { init } from './ui/router/_.js'
+4TSXooAZf2kge3QXu4o4gQ const router = init(routeParse, pageLoad, viewLoad, viewSwap)
+j3Ecc9q3tAbWZEx1mS4Ung .setPrefetch(false)
+hbdByxWOT1aMMVA7XqBnAQ .setOnError((url, err) => console.error(url, err)),
+OeR_I7qAebbD8vLhTqNmuQ main = document.querySelector('main.SiteMain'),
+jQ4AhShWu_Mk4NhWYlhdmg [go, curState, cacheClear, unmount] = router.mount(main)
+j9puHgaNvpb1sY_XsgqlVw ```
+R1CyZZfJx4fgsr2utM8kOg # Four Required Functions
+YNmnemWnbrx2TeVMrIiBpA `routeParse(pathname, hash)` returns `[lang, out, hash, canonicalPath?]`, representing the language, page identifier, anchor, and canonical path, respectively.
+2UKaXQR-DH4WXJzbNGS1uQ `pageLoad(lang, out, signal)` fetches page data and returns `[RT_OK, page_li, side_li?]`. Returns `[RT_NOT_FOUND, page_li]` if the page is not found, or `[RT_NET_ERR, err]` on network failure.
+-VsCu6TzRDgJF5yksHLZJA `viewLoad(page_li, is_nf, signal)` loads the view module; `is_nf` indicates whether it is a 404 page.
+wsuYiM8AAv6RXzmqc75Z9g `viewSwap(main, view, page_li, side_li, route_li, is_nf)` mounts the view and may return an unmount function for the current page.
+WJ0XjsoVrvj4UIv0wSpsCA # Optional Behaviors
+5ebcWnkNMmTFNrfPlnP-Zw `setKeepScroll(['ui/index'])` specifies a list of page identifiers for which scroll positions should be remembered. On departure, the position is saved by path and query parameters; when returning via a regular link, it is restored immediately after the view mounts. Anchored links take priority to scroll to the target, while browser forward and back still restore the position saved on departure.
+vJXyt8DXZJho5sAjHzBs0A `setSkip(prefix_li)` sets path prefixes to skip. `setHashRoute(true)` enables offline hash-based routing. `setCache(false)` and `setPrefetch(false)` disable page caching and hover prefetching, respectively.
+8vQL13Z6KnRGRsAl50L2NQ `setOnStart(fn)` runs `fn(url)` before a request; it may return a function that signals stopping the load. `setInitialCleanup(fn)` provides unmount logic for the initial page.
+p6GgS7-PR2260FHTMNfj6A `setOnSwap(fn)` runs `fn(page_li, side_li, route_li, is_nf, signal)` before a view is replaced. `setOnDone(fn)` runs `fn(url, canonicalPath, hash, is_nf)` on completion. `setOnError(fn)` receives `fn(url, err)` on error.
+pTlGLKU8U8c2zrRSBQVXtg # Page Operations
+rQTYj4P8WaSv_2gjaLBFJw `go(url, force?)` initiates navigation; `curState()` reads the current location; `cacheClear()` clears the cache. Call `unmount()` when leaving the app to abort in-flight requests, remove listeners, and unmount the current page.
+@README.md/eo/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klienta JSON-incrementa routilo bazita sur pura arara protokolo
+IGdBCGAkObLJnpVHBGed2Q Interceptas samdomajn ligilojn ene de la retejo, efektivigas senrefreŝan paĝŝanĝon per ŝargado de puraj araraj datumoj; subtenas samtempan nuligon, memoran kaŝmemoron, antaŭŝargadon ĉe supermeto, memoron de rulumpozicio, lokan ŝanĝon ĉe 404 kaj hokojn de ŝargoprogreso.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：Inicias la routilon kaj redonas `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Elekteblaj agordoj: `main`（ĉefa ujo aŭ selektanto, defaŭlte `main.SiteMain`）、`skip_li`（preterlasu prefiksojn）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuskodoj: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Subindicoj de la rutaj tuploj: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Subindicoj de la redonitaj tuploj: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/es/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Enrutador incremental JSON para clientes basado en un protocolo de arrays puros
+IGdBCGAkObLJnpVHBGed2Q Intercepta los enlaces internos del mismo origen y permite cambiar de página sin recargar mediante la carga de datos en formato de array puro. Admite cancelación concurrente, caché en memoria, precarga al pasar el cursor, memoria de la posición de desplazamiento, cambio en el mismo lugar para errores 404 y ganchos de progreso de carga.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializa el enrutador y devuelve `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configuración opcional: `main` (contenedor principal o selector; por defecto, `main.SiteMain`), `skip_li` (omite el prefijo), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Códigos de estado: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Índices de la tupla de enrutamiento: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Índices de la tupla devuelta: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/et/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Kliendipoole JSON-i inkrementaalne ruuter puhtalt massiivipõhise protokolli alusel
+IGdBCGAkObLJnpVHBGed2Q Tabab sama päritoluga saidisiseseid linke ning võimaldab puhtalt massiivandmete laadimise kaudu lehti ilma värskenduseta vahetada. Toetab paralleelseid tühistusi, mälupuhvrit, hooverdamisel eelaadimist, kerimisasendi mällujätmist, 404-lehe kohapealset vahetamist ning laadimise edenemise sündmusi.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja ekspordid
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: alustab ruuterit ja tagastab `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valikulised sätted: `main` (peamine konteiner või selektor, vaikimisi `main.SiteMain`), `skip_li` (eesliide, mida vahele jätta), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Seisundikoodid: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Ruuteri tupla indeksid: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Tagastatava tupla indeksid: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/eu/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Array hutseko protokoloan oinarritutako bezero-aldeko JSON bideratzaile inkrementala
+IGdBCGAkObLJnpVHBGed2Q Jatorri bereko webguneko estekak blokeatzen ditu, array hutseko datuak kargatuz orrialdeen arteko trukea berrikarga gabe egiten du; aldi bereko bertan behera uztea, memoria-zekadura, igurtzear aurrekargatzea, irristatze-posizioa gogoratzea, 404-en tokian bertan orrialdea aldatzea eta kargatze-progresioko atxikitze-puntuak onartzen ditu.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: bideratzailea hasi eta `[go, curState, cacheClear, unmount]` itzultzen du
+feHvVE_l6HOj2w3sqL76pQ Konfigurazio aukerakoak: `main` (ontzi nagusia edo hautatzailea, lehenetsita `main.SiteMain`), `skip_li` (prefijoak saltzeko), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Egoera-kodeak: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Bideratze-tuplen indizeak: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Itzulitako tuplen indizeak: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/fa/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # مسیریاب افزایشی JSON سمت کلاینت مبتنی بر پروتکل آرایه‌ای خالص
+IGdBCGAkObLJnpVHBGed2Q لینک‌های داخلی هم‌دامنه را رهگیری می‌کند و با بارگذاری داده‌های آرایه‌ای خالص، جابه‌جایی صفحه بدون رفرش را ممکن می‌سازد؛ از لغو موازی، کش حافظه، پیش‌بارگذاری هنگام مکث نشانگر، به‌یادسپاری موقعیت اسکرول، جابه‌جایی درجا در حالت 404 و قلاب‌های پیشرفت بارگذاری پشتیبانی می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامترها و خروجی‌ها
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: مسیریاب را اولیه‌سازی می‌کند و `[go, curState, cacheClear, unmount]` را برمی‌گرداند
+feHvVE_l6HOj2w3sqL76pQ تنظیمات اختیاری: `main` (کانتینر اصلی یا انتخابگر، پیش‌فرض `main.SiteMain`)، `skip_li` (پیشوند نادیده‌گرفته‌شده)، `cache`، `prefetch`، `onSwap`، `onDone`، `onErr`، `initUn`، `onStart`
+GpWIOBBigtVhuSg-lfCnoA کدهای وضعیت: `RT_OK` (`0`)، `RT_NOT_FOUND` (`1`)، `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q شاخص‌های تاپل مسیریابی: `R_LANG` (`0`)، `R_OUT` (`1`)، `R_HASH` (`2`)، `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA شاخص‌های تاپل بازگشتی: `RT_GO` (`0`)، `RT_CUR` (`1`)، `RT_CLEAR` (`2`)، `RT_UNMOUNT` (`3`)
+@README.md/fi/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Asiakkaan JSON-incrementaali-reititin puhtaan taulukkoprotokollan perusteella
+IGdBCGAkObLJnpVHBGed2Q Kaappaa saman lähteen sisäiset linkit ja toteuttaa sivun vaihtamisen ilman uudelleenlatausta puhtaiden taulukkoaineistojen lataamisella. Tukeaa samanaikaista peruuttamista, työmuistin välimuistia, hover-predellausta, vieritysposition muistia, 404-sivun paikallista vaihtoa ja latausprosessin koukkuja.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrit ja palautukset
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Alustaa reitittimen ja palauttaa `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valinnaiset asetukset: `main` (pääkonteineri tai valitsin, oletuksena `main.SiteMain`), `skip_li` (ohitettavat etuliitteet), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Tilakoodit: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Reitittuplen indeksit: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Palautustuplen indeksit: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/fr/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Routeur JSON incrémental côté client basé sur un protocole de tableau pur
+IGdBCGAkObLJnpVHBGed2Q Intercepte les liens internes de même origine et permet la navigation sans rafraîchissement en chargeant des données sous forme de tableau pur. Prend en charge l'annulation de requêtes simultanées, la mise en cache mémoire, la précharge au survol, la mémorisation de la position de défilement, l'affichage du 404 sur place et les hooks de progression du chargement.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramètres et exports
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})` : initialise le routeur et renvoie `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Options configurables : `main` (conteneur principal ou sélecteur, par défaut `main.SiteMain`), `skip_li` (préfixe à ignorer), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Codes d'état : `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indices du tuple de routage : `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indices du tuple retourné : `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ga/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Ródaire incriminteach JSON do chliaint ar phrótacal glan-earraí
+IGdBCGAkObLJnpVHBGed2Q Idirgheobhann sé naisc aonfhoinsithe laistigh den shuíomh agus cinníonn sé athrae leathanach gan athnuachan trí shonraí glan-earraí a luchtú; tacaíonn sé le cealaí comhuaineach, taisceadán cuimhne, réamhghabháil le linn cónaí, cuimhneamh ar shuíomh scrollaithe, malartú áitiúil 404 agus crocaí dhul chun cinn luchtaithe.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraiméadair agus aschuir
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: tosaíonn sé an ródaire agus tugann sé ar ais `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Socruithe roghnach: `main` (príomhchoimeádán nó roghnóir, `main.SiteMain` mar rogha réamhshocraithe), `skip_li` (tosghrá a sheachaint), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Cóid stádais: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Taiscmeáin phéire ródaíochta: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Taiscmeáin phéire ar ais: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/gd/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Rùtaire meudach JSON air an taobh chliant stèidhichte air pròtacal eararrannan glan
+IGdBCGAkObLJnpVHBGed2Q Gabhaidh e seachad ceanglaichean a-staigh aig an aon thùs, agus nì e eadar-ghluasad duilleag gun ùrachadh tro luchdadh dàta eararrannan glan. Tha e a' toirt taic do chancal co-shìnte, tasgadan cuimhne, ro-luchdadh suathaidh, cuimhne suidheachaidh sgrolaidh, eadar-ghluasad 404 air an àite, agus geugan adhartais luchdachaidh.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramadairean agus às-tharraingean
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Tòisichidh e an rùtaire agus tillidh e `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Rùintean roghnach: `main`（prìomh chonaltradh no taghadair, `main.SiteMain` mar àbhaist）、`skip_li`（seachain ro-ràdh）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Còdan-staid: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Suidsean tùs-rùtaire: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Suidsean tilleadh: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/gl/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Enrutador incremental de JSON para clientes baseado nun protocolo de arrays puros
+IGdBCGAkObLJnpVHBGed2Q Intercepta as ligazóns internas do mesmo dominio e permite cambiar de páxina sen recarga mediante a carga de datos en array puro. Admite cancelación concurrente, caché en memoria, prebúsqueda ao pasar o rato, memorización da posición de desprazamento, cambio no mesmo lugar ante erros 404 e ganchos de progreso de carga.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializa o enrutador e devolve `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configuración opcional: `main` (contedor principal ou selector; por defecto, `main.SiteMain`), `skip_li` (omite o prefixo), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn` e `onStart`
+GpWIOBBigtVhuSg-lfCnoA Códigos de estado: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`) e `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Índices da tupla de enrutamento: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`) e `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Índices da tupla devolta: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`) e `RT_UNMOUNT` (`3`)
+@README.md/gu/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # શુદ્ધ એરે પ્રોટોકોલ પર આધારિત ક્લાયન્ટ JSON ઇન્ક્રિમેન્ટલ રાઉટર
+IGdBCGAkObLJnpVHBGed2Q સમાન-મૂળ સાઇટ-આંતરિક લિંક્સને ઇન્ટરસેપ્ટ કરે છે, શુદ્ધ એરે ડેટા લોડ કરીને રિફ્રેશ વગર પેજ સ્વિચ કરે છે; સમકાલીન રદ, મેમરી કૅશ, હોવર પ્રીફેચ, સ્ક્રોલ સ્થિતિ સ્મૃતિ, 404 ઓન-સ્પોટ સ્વિચ અને લોડિંગ પ્રગતિ હુક્સનું સમર્થન છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # પેરામીટર અને એક્સપોર્ટ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：રાઉટરને ઇનિશિયલાઇઝ કરે છે અને `[go, curState, cacheClear, unmount]` પાછું આપે છે
+feHvVE_l6HOj2w3sqL76pQ વૈકલ્પિક કૉન્ફિગરેશન：`main`（મુખ્ય કન્ટેનર અથવા સિલેક્ટર, ડિફૉલ્ટ `main.SiteMain`）、`skip_li`（પ્રીફિક્સ સ્કિપ કરો）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA સ્ટેટસ કોડ：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q રાઉટ ટુપલ ઇન્ડેક્સ：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA પાછા ફરતા ટુપલ ઇન્ડેક્સ：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/he/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # נתב אינקרמנטלי ל-JSON בצד הלקוח, המבוסס על פרוטוקול מערכים טהורים
+IGdBCGAkObLJnpVHBGed2Q חוסם קישורים פנימיים מאותו מקור ומאפשר מעבר בין דפים ללא רענון באמצעות טעינת נתוני מערכים טהורים. תומך בביטול מקביל, מטמון זיכרון, הטענה מוקדמת בעת ריחוף, שמירת מיקום גלילה, מעבר במקום ל-404 ונקודות צימוד להתקדמות טעינה.
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # פרמטרים וייצואים
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: יוזם את הנתב ומחזיר `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ הגדרות אופציונליות: `main` (המכל הראשי או בורר, ברירת מחדל `main.SiteMain`), `skip_li` (התעלמות מקידומת), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA קודי מצב: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q אינדקסים של משולש נתיב: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA אינדקסים של משולש חזירה: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/hi/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # शुद्ध ऐरे प्रोटोकॉल पर आधारित क्लाइंट JSON इंक्रीमेंटल राउटर
+IGdBCGAkObLJnpVHBGed2Q समान-मूल वाले साइट-आंतरिक लिंक को इंटरसेप्ट करता है, शुद्ध ऐरे डेटा लोड करके बिना रिफ्रेश के पेज बदलना संभव करता है, समवर्ती रद्दीकरण, मेमोरी कैश, होवर प्रीफ़ेच, स्क्रॉल पोज़िशन मेमोरी, 404 स्थानीय स्विच और लोडिंग प्रोग्रेस हुक का समर्थन करता है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और एक्सपोर्ट
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: राउटर को इनिशियलाइज़ करता है और `[go, curState, cacheClear, unmount]` लौटाता है
+feHvVE_l6HOj2w3sqL76pQ वैकल्पिक कॉन्फ़िग: `main` (मुख्य कंटेनर या सिलेक्टर, डिफ़ॉल्ट `main.SiteMain`), `skip_li` (प्रीफ़िक्स स्किप करें), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA स्टेट कोड: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q राउट टपल इंडेक्स: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA लौटाए टपल इंडेक्स: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/hr/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientski JSON-incrementalni usmjerivač temeljen na protokolu čistih nizova
+IGdBCGAkObLJnpVHBGed2Q Preusmjerava poveznice unutar iste domene i omogućuje prebacivanje stranica bez osvježavanja učitavanjem podataka u obliku čistih nizova. Podržava istodobno otkazivanje, predmemoriranje u memoriji, unaprijedno učitavanje pri navođenju, pamćenje položaja pri pomicanju, prebacivanje na mjestu za 404 te čučnjeve za praćenje napretka učitavanja.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicijalizira usmjerivač i vraća `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Opcionalne postavke: `main` (glavni kontejner ili selektor, zadan je `main.SiteMain`), `skip_li` (preskače prefiks), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Šifre stanja: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeksi n-torka usmjeravanja: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeksi povratnog n-torka: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/hu/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Tiszta tömbalapú protokollon működő ügyféloldali JSON-incrementális útválasztó
+IGdBCGAkObLJnpVHBGed2Q Az azonos eredetű, oldalon belüli linkeket átfogja, és tiszta tömbadatok betöltésével frissítés nélküli oldallépést valósít meg. Támogatja a párhuzamos műveletek megszakítását, a memóriapuffot, az egérkurzor-érzékelés alapú előzetes betöltést, a görgetési pozíció megjegyzését, a 404-es hiba esetén történő helybeni váltást, valamint a betöltési előrehaladás figyelőfüggvényeit.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportált elemek
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializálja az útválasztót, és visszaadja `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Opcionális konfigurációk: `main` (fő tartály vagy választó, alapértelmezés: `main.SiteMain`), `skip_li` (előtagok kihagyása), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Állapotkódok: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Útválasztási tuple-indexek: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Visszaadott tuple-indexek: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/hy/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Զուտ զանգվածային արձանագրության վրա հիմնված հաճախորդային JSON-ի ինկրեմենտային երթուղիչ
+IGdBCGAkObLJnpVHBGed2Q Բլոկում է նույն ծագման կայքի ներքին հղումները և զուտ զանգվածային տվյալների բեռնման միջոցով իրականացնում է առանց թարմացման էջերի փոխանցումը։ Աջակցում է՝ համաժամանակյա չեղարկում, հիշողության կաշվածք, օձիքի նախաբեռնում, սահքի դիրքի պահժանկ, 404-ի դեպքում նույն տեղում փոխանցում և բեռնման ընթացքի հուշիչներ։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտահանումներ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`․ նախաձեռնում է երթուղիչը և վերադարձնում է `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Ընտրովի կարգավորումներ՝ `main` (հիմնական կոնտեյներ կամ ընտրիչ, լռելյայն՝ `main.SiteMain`), `skip_li` (անտեսվող նախածանց), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Դրության կոդեր՝ `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Երթուղման տուպլի ինդեքսներ՝ `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Վերադարձվող տուպլի ինդեքսներ՝ `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/id/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Router inkremental JSON klien berbasis protokol array murni
+IGdBCGAkObLJnpVHBGed2Q Mengintersep tautan internal berdomain sama, memungkinkan pergantian halaman tanpa refresh melalui pemuatan data array murni, serta mendukung pembatalan konkuren, cache memori, prapemuatan saat kursor diarahkan, penyimpanan posisi gulir, pergantian 404 di tempat, dan hook progres pemuatan.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan ekspor
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Menginisialisasi router dan mengembalikan `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Konfigurasi opsional: `main` (kontainer utama atau selektor, default `main.SiteMain`), `skip_li` (melewatkan awalan), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kode status: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeks tuple rute: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeks tuple hasil: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/is/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # JSON-aukningaleiðari fyrir viðskiptavin byggður á hreinu fylkjaferli
+IGdBCGAkObLJnpVHBGed2Q Greinir tengla innan sömu upprunavefsíðu, gerir síðuskipti án endurnýjunar með því að hlaða inn hreinu fylkigögnum. Styður samhliða afbókun, minnispottun, forskynjun við yfirferð, varðveisling rúllustöðu, skipti á staðnum við 404-villu og tengihluti fyrir hleðslufarþraut.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Stikar og úttak
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Stillar leiðarann og skilar `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valfrjálsar stillingar: `main` (aðalgeta eða veldari, sjálfgefið `main.SiteMain`), `skip_li` (sleppir forskeyti), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Stöðukóðar: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Vísar í leiðaratriði: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Vísar í skilaatriði: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/it/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Router JSON incrementale per client basato su protocollo a puro array
+IGdBCGAkObLJnpVHBGed2Q Intercetta i link interni allo stesso dominio e realizza il cambio di pagina senza aggiornamento caricando dati in formato array puro. Supporta l'annullamento concorrente, la cache in memoria, il prefetch al passaggio del mouse, la memorizzazione della posizione di scorrimento, il passaggio in loco in caso di errore 404 e hook per il monitoraggio del progresso del caricamento.
+TavC9qa-0VxLnyqVAHBTug # Esempio d'uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inizializza il router e restituisce `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configurazioni opzionali: `main` (contenitore principale o selettore, di default `main.SiteMain`), `skip_li` (omite i prefissi), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Codici di stato: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indici della tupla di routing: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indici della tupla di ritorno: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ja/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # 純粋な配列プロトコルに基づくクライアント側JSONインクリメンタルルーター
+IGdBCGAkObLJnpVHBGed2Q 同一オリジン内のサイト内リンクをインターセプトし、純粋な配列データのロードによるリフレッシュなしのページ切替を実現します。並行キャンセル、メモリキャッシュ、ホバー時プリフェッチ、スクロール位置の記憶、404時のその場での切替、ロード進捗フックに対応しています。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ルーターを初期化し、`[go, curState, cacheClear, unmount]` を返します。
+feHvVE_l6HOj2w3sqL76pQ オプション設定：`main`（メインコンテナまたはセレクタ、デフォルトは `main.SiteMain`）、`skip_li`（プレフィックスをスキップ）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA ステータスコード：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q ルートタプルのインデックス：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA 返却タプルのインデックス：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/ka/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # მხოლოდ მასივის პროტოკოლზე დაფუძნებული კლიენტური JSON-ის ინკრემენტული მარშრუტიზატორი
+IGdBCGAkObLJnpVHBGed2Q იჭერს იმავე წყაროს შიდა ბმულებს, მხოლოდ მასივის მონაცემების ჩატვირთვით ახორციელებს განახლების გარეშე გვერდის გადართვას; მხარს უჭერს პარალელურ გაუქმებას, მეხსიერის ქეშს, ჰოვერით წინასწარ ჩატვირთვას, სქროლის პოზიციის მახსოვარს, 404-ის ადგილზე გადართვას და ჩატვირთვის პროგრესის ჰუკებს。
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტები
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ინიციალიზებს მარშრუტიზატორს და აბრუნებს `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ საოპცილო კონფიგურაცია：`main`（მთავარი კონტეინერი ან სელექტორი，ნაგულისხმევად `main.SiteMain`）、`skip_li`（პრეფიქსის გამოტოვება）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA მდგომარეობის კოდები：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q მარშრუტის მეტუპლურის ინდექსები：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA დაბრუნებული მეტუპლურის ინდექსები：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/kk/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Таза массив протоколы негізіндегі клиенттік JSON инкременттік маршрутизатор
+IGdBCGAkObLJnpVHBGed2Q Бір домендегі сайт ішіндегі сілтемелерді бөгейді, таза массив деректерін жүктеу арқылы жаңартусыз бет ауыстыруды іске асырады; параллель тоқтату, жад кэшілеуі, үстінен өткенде алдын ала жүктеу, орындау позициясын сақтау, 404 қатесінде орын ауыстырмай ауысу және жүктеу прогрессінің хуктарын қолдайды.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер және экспорт
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：маршрутизаторды бастапқы күйге келтіріп, `[go, curState, cacheClear, unmount]` қайтарады
+feHvVE_l6HOj2w3sqL76pQ Қосымша баптаулар: `main`（негізгі контейнер немесе селектор, әдепкі бойынша `main.SiteMain`）、`skip_li`（алғышартты елемеу）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Күй кодтары: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Маршрут кортежінің индексі: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Қайтарылған кортеждің индексі: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/km/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # រ៉ូទ័របង្កើន JSON សម្រាប់ក្លាយ ផ្អែកលើពិធីការអារេសុទ្ធ
+IGdBCGAkObLJnpVHBGed2Q រារាំងតំណភ្ជាប់ក្នុងគេហទំព័រដែលមានដែនដូចគ្នា ហើយសម្រេចការប្តូរទំព័រដោយមិនផ្ទុកវិញតាមរយៈការផ្ទុកទិន្នន័យអារេសុទ្ធ។ គាំទ្រការលុបចោលព្រមគ្នា កាស្សែក្នុងអង្គចងចាំ ការទាញយកជាមុនពេលលើកទ្រាប់ ការចងចាំទីតាំងរមូរ ការប្តូរនៅទីតាំងដដែលពេល 404 និងហុកដំណើរការផ្ទុក។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រ និងការនាំចេញ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`៖ ចាប់ផ្តើមរ៉ូទ័រ និងត្រឡប់មកវិញជា `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ ការកំណត់ជម្រើស៖ `main`（ធាតុមេ ឬឈុតជ្រើសរើស ដែលតាមធម្មតាជា `main.SiteMain`）、`skip_li`（លើសបុព្វបទ）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA កូដស្ថានភាព៖ `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q សន្ទស្សន៍ទ្រីបល់រ៉ូទ័រ៖ `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA សន្ទស្សន៍ទ្រីបល់ត្រឡប់មកវិញ៖ `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/kn/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ಶುದ್ಧ ಅರೆ ಪ್ರೋಟೋಕಾಲ್ ಆಧಾರಿತ ಕ್ಲೈಂಟ್ JSON ಇಂಕ್ರಿಮೆಂಟಲ್ ರೂಟರ್
+IGdBCGAkObLJnpVHBGed2Q ಒಂದೇ ಮೂಲದ ಸೈಟ್‌ನೊಳಗಿನ ಲಿಂಕ್‌ಗಳನ್ನು ತಡೆಹಿಡ್ದು, ಶುದ್ಧ ಅರೆ ದತ್ತಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡುವ ಮೂಲಕ ರಿಫ್ರೆಶ್ ಮಾಡದೆ ಪುಟ ಬದಲಾವಣೆ ಸಾಧಿಸಲಾಗುತ್ತದೆ; ಸಮಕಾಲಿಕ ರದ್ದತಿ, ಮೆಮೊರಿ ಕ್ಯಾಶ್, ಹೋವರ್ ಪ್ರಿಫೆಚ್, ಸ್ಕ್ರೋಲ್ ಸ್ಥಾನ ನೆನಪು, 404 ಇದೇ ಸ್ಥಳದಲ್ಲಿ ಬದಲಾವಣೆ ಮತ್ತು ಲೋಡಿಂಗ್ ಪ್ರಗತಿ ಹುಕ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})` : ರೂಟರ್ ಅನ್ನು ಆರಂಭಿಸಿ `[go, curState, cacheClear, unmount]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+feHvVE_l6HOj2w3sqL76pQ ಐಚ್ಛಿಕ ಕಾನ್ಫಿಗರೇಶನ್‌ಗಳು: `main` (ಮುಖ್ಯ ಕಂಟೇನರ್ ಅಥವಾ ಸೆಲೆಕ್ಟರ್, ಡೀಫಾಲ್ಟ್ `main.SiteMain`), `skip_li` (ಪ್ರೀಫಿಕ್ಸ್ ಹಿಂಟಡುಹಾಕು), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA ಸ್ಥಿತಿ ಕೋಡ್‌ಗಳು: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q ರೂಟಿಂಗ್ ಟಪಲ್ ಸೂಚ್ಯಂಕಗಳು: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA ಹಿಂತಿರುಗುವ ಟಪಲ್ ಸೂಚ್ಯಂಕಗಳು: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ko/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # 순수 배열 프로토콜 기반 클라이언트 JSON 증분 라우터
+IGdBCGAkObLJnpVHBGed2Q 동일 출처 사이트 내 링크를 가로채 순수 배열 데이터를 로드하여 새로고침 없이 페이지를 전환합니다. 동시 요청 취소, 메모리 캐시, 호버 시 미리 로딩, 스크롤 위치 기억, 404 시 현재 화면 유지 전환, 로딩 진행률 훅을 지원합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 매개변수 및 내보내기
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: 라우터를 초기화하고 `[go, curState, cacheClear, unmount]`를 반환합니다
+feHvVE_l6HOj2w3sqL76pQ 선택 설정: `main`(주 컨테이너 또는 선택자, 기본값 `main.SiteMain`), `skip_li`(건너뜀 접두사), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA 상태 코드: `RT_OK`(`0`), `RT_NOT_FOUND`(`1`), `RT_NET_ERR`(`2`)
+goJH4JPNBpyChrK-fXcz5Q 라우트 튜플 인덱스: `R_LANG`(`0`), `R_OUT`(`1`), `R_HASH`(`2`), `R_CANON`(`3`)
+QgdeS5SHBR-aNrvHGb7dNA 반환 튜플 인덱스: `RT_GO`(`0`), `RT_CUR`(`1`), `RT_CLEAR`(`2`), `RT_UNMOUNT`(`3`)
+@README.md/ku/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Routerê zêdekirina JSON a karyarî li ser protokola tenê-arrê
+IGdBCGAkObLJnpVHBGed2Q Girêdanên hundirê malperê yên heman çavkaniyê asteng dike, bi barkirina daneyên tenê-arrê guherandina rûpelê bê nûvekirin pêk tîne; piştgirî dide betalkirina hevdem, depoya bîra navxweyî, pêşbarkirina bi hoverkirinê, bîrkirina cihê skrolê, guherandina li cihê 404 û hookên pêşveçûna barkirinê.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre û derxistin
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Routerê dest pê dike û `[go, curState, cacheClear, unmount]` vedigere
+feHvVE_l6HOj2w3sqL76pQ Vebijarkên vebijêrkî: `main`（konteynera sereke an hilbijêr, bi xwezayî `main.SiteMain`）、`skip_li`（pêşgirê derbas bike）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Kodên rewşê: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Indeksa tuplea rêçê: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Indeksa tuplea vegerandî: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/ky/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Таза массив протоколуна негизделген кардар JSON инкременттик маршрутизатору
+IGdBCGAkObLJnpVHBGed2Q Бир домендеги сайт ичиндеги шилтемелерди кармап, таза массив маалыматтарын жүктөө аркылуу бараканы жаңыртпай алмаштырууну камсыздайт; параллелдүү жок кылуу, эстуткуч кэшилеши, чалкалоодо алдын ала жүктөө, оролгон ордун эстеп калуу, 404 катасында ошол жерде алмашуу жана жүктөлүү прогрессинин хуктарын колдойт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：маршрутизаторду баштап, `[go, curState, cacheClear, unmount]` массивин кайтарат
+feHvVE_l6HOj2w3sqL76pQ Ыктыярдуу конфигурациялар: `main`（негизги контейнер же селектор, демейки `main.SiteMain`）、`skip_li`（префиксти өткөрүп жиберүү）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Статус коддору: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Маршрут кортежинин индекстери: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Кайтаруучу кортежинин индекстери: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/lo/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ໂຣດເດີ JSON ແບບເພີ່ມເຕີມຂ້າງຄລາຍແອນດ໌ ທີ່ອີງໃສ່ໂປຣໂຕຄອລແອຣເຣຍລ້ວນ
+IGdBCGAkObLJnpVHBGed2Q ຕັດຂ້ອນລິ້ງພາຍໃນເວັບໄຊດຽວກັນ, ປ່ຽນໜ້າໂດຍບໍ່ຕ້ອງໂຫຼດໃໝ່ຜ່ານການໂຫຼດຂໍ້ມູນແອຣເຣຍລ້ວນ, ຮອງຮັບການຍົກເລີກການເຮັດວຽກຂະໜານ, ການເກັບຄາຊູໃນໜ່ວຍຄວາມຈຳ, ການດຶງຂໍ້ມູນລ່ວງໜ້າເມື່ອເລື່ອນເມົ້າ, ການຈື່ສະຖານະການເລື່ອນ, ການປ່ຽນໜ້າຢູ່ກັບທີ່ເມື່ອເກີດ 404 ແລະ ຫູກການໂຫຼດຕາມຄວາມຄືບໜ້າ。
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ສິ່ງທີ່ສົ່ງອອກ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ຕັ້ງຄ່າໂຣດເດີ ແລະ ສົ່ງຄືນ `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ ການຕັ້ງຄ່າທີ່ເລືອກໄດ້：`main` (ຖັງຫຼັກ ຫຼື ຕົວເລືອກ, ຄ່າເລີ່ມຕົ້ນ `main.SiteMain`), `skip_li` (ຂ້າມຄຳນຳໜ້າ), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA ລະຫັດສະຖານະ：`RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q ດັດຊະນີຂອງທູເປິນໂຣດເດີ：`R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA ດັດຊະນີຂອງທູເປິນທີ່ສົ່ງຄືນ：`RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/lt/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Kliento JSON inkrementinis maršrutizatorius, grindžiamas grynųjų masyvų protokolu
+IGdBCGAkObLJnpVHBGed2Q Perima tos pačios svetainės nuorodas ir, įkeliant grynųjų masyvų duomenis, įgyvendina puslapių perjungimą be atnaujinimo. Palaiko lygiagretų atšaukimą, atminties talpyklą, išankstinį įkėlimą užvedus pelę, slinkimo padėties išsaugojimą, 404 perjungimą vietoje ir įkėlimo progreso kabliukus.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportai
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicijuoja maršrutizatorių ir grąžina `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Pasirenkami konfigūracijos parametrai: `main`（pagrindinis konteineris arba selektorius, pagal nutylėjimą `main.SiteMain`）, `skip_li`（praleisti priešdėlius）, `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Būsenos kodai: `RT_OK`（`0`）, `RT_NOT_FOUND`（`1`）, `RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Maršruto tuple indeksai: `R_LANG`（`0`）, `R_OUT`（`1`）, `R_HASH`（`2`）, `R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Grąžinamojo tuple indeksai: `RT_GO`（`0`）, `RT_CUR`（`1`）, `RT_CLEAR`（`2`）, `RT_UNMOUNT`（`3`）
+@README.md/lv/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klienta JSON inkrementālais maršrutētājs ar tīra masīva protokolu
+IGdBCGAkObLJnpVHBGed2Q Intercepē šī domēna iekšējās saites un, ielādējot datus tīrā masīva formātā, nodrošina lapas pārslēgšanu bez atsvaidzināšanas; atbalsta paralēlo atcelšanu, atmiņas kešatmiņu, aiztures priekšielādi, ritināšanas pozīcijas atmiņu, 404 vietējo pārslēgšanu un ielādes progresa piesaistes punktus.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri un eksportētie elementi
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializē maršrutētāju un atgriež `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Izvēles konfigurācija: `main` (galvenais konteiners vai selektors, noklusēji `main.SiteMain`), `skip_li` (izlaiž prefiksu), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statusa kodi: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Maršruta kārbiņas indeksi: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Atgrieztās kārbiņas indeksi: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/mk/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Инкрементален JSON-рутер за клиент базиран на протокол со чисти низи
+IGdBCGAkObLJnpVHBGed2Q Ги пресретнува линковите од истата домена и преку вчитување податоци во форма на чисти низи овозможува премин меѓу страници без освежување. Поддржува истовремено откажување, мемориски кеш, еднапред вчитување при задржување на курсорот, зачувување на положбата при скролање, префрлање на место при грешка 404 и закачувања за напредокот на вчитувањето.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извозени вредности
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: го иницијализира рутерот и враќа `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Достапни опции за конфигурација: `main` (главниот контејнер или селектор, стандардно `main.SiteMain`), `skip_li` (прескокнување на префиксот), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Кодови на состојба: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Индекси на рутерскиот кортеж: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Индекси на враќаниот кортеж: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ml/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ശുദ്ധ ആറ്റേ പ്രോട്ടോക്കോൾ അടിസ്ഥാനമാക്കിയുള്ള ക്ലയന്റ് JSON ഇൻക്രിമെന്റൽ റൂട്ടർ
+IGdBCGAkObLJnpVHBGed2Q ഒരേ ഡൊമെയ്‌നിലെ സൈറ്റ് ലിങ്കുകൾ ഇന്റർസെപ്റ്റ് ചെയ്ത്, ശുദ്ധ ആറ്റേ ഡാറ്റ ലോഡ് ചെയ്ത് പേജ് റിഫ്രഷ് ചെയ്യാതെ പേജുകൾ മാറ്റാൻ സാധിക്കുന്നു. കൂട്ടത്തോടെ റദ്ദാക്കൽ, മെമ്മറി കാഷ്, ഹോവർ പ്രീഫെച്ച്, സ്ക്രോൾ സ്ഥാന ഓർമ്മ, 404 സ്ഥലത്തുതന്നെ മാറ്റൽ, ലോഡിങ് പ്രോഗ്രസ് ഹുക്കുകൾ എന്നിവയെ പിന്തുണയ്ക്കുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # പരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：റൂട്ടർ ഇനിഷ്യലൈസ് ചെയ്ത് `[go, curState, cacheClear, unmount]` തിരികെ നൽകുന്നു
+feHvVE_l6HOj2w3sqL76pQ ഐച്ഛിക കോൺഫിഗറേഷൻ：`main`（പ്രധാന കണ്ടെയ്നറോ സെലക്ടറോ, ഡിഫോൾട്ട് `main.SiteMain`）、`skip_li`（പ്രീഫിക്സ് ഒഴിവാക്കുക）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA സ്റ്റേറ്റ് കോഡുകൾ：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q റൂട്ട് ട്യൂപ്പിളിന്റെ ഇൻഡെക്സുകൾ：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA തിരികെ നൽകുന്ന ട്യൂപ്പിളിന്റെ ഇൻഡെക്സുകൾ：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/mn/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Цэвэр массивын протоколд суурилсан клиентийн JSON нэмэлт чиглүүлэгч
+IGdBCGAkObLJnpVHBGed2Q Нэг гаралтай дотоод линкүүдийг хааж, цэвэр массивын өгөгдөл ачаалснаар шинэчлэлгүй хуудас солих боломжийг олгодог. Зэрэгцүүлэн цуцлах, санах ойн кэш, хөндлөн урьдчилан ачаалал, гүйлгэх байрлалыг санах, 404 алдааг тухайн байрныг нь солих, ачааллын явцын хук зэрэг функцийг дэмжинэ.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрүүд болон экспортууд
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：Чиглүүлэгчийг анхдагч байдлаар тохируулж, `[go, curState, cacheClear, unmount]` буцаан өгнө
+feHvVE_l6HOj2w3sqL76pQ Сонголтын тохиргоо：`main`（гол контейнер эсвэл сонгогч, анхдагч нь `main.SiteMain`）、`skip_li`（урд нэрийг алгасах）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Статусын код：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Чиглүүлэлтийн кортежийн индекс：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Буцаах кортежийн индекс：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/mr/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # शुद्ध ऐरे प्रोटोकॉलवर आधारित क्लायंट-साइड JSON इन्क्रीमेंटल राउटर
+IGdBCGAkObLJnpVHBGed2Q समान मूळवरील साइट-अंतर्गत लिंक्स अडवून, शुद्ध ऐरे डेटा लोड करून रिफ्रेशशिवाय पृष्ठस्विचिंग साध्य होते; समकालिक रद्दीकरण, मेमरी कॅशिंग, होव्हर प्रीफेच, स्क्रोल स्थान स्मरण, 404 स्थानिक स्विचिंग आणि लोडिंग प्रगती हुक्स समर्थित आहेत.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर आणि निर्यात
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: राउटर इनिशियलाइझ करून `[go, curState, cacheClear, unmount]` परत करते
+feHvVE_l6HOj2w3sqL76pQ ऐच्छिक कॉन्फिग: `main` (मुख्य कंटेनर किंवा सिलेक्टर, डीफॉल्ट `main.SiteMain`), `skip_li` (प्रीफिक्स वगळा), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA स्थिती कोड: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q रूट टपल इंडेक्स: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA परतीचा टपल इंडेक्स: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ms/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Penghala JSON inkremental klien berasaskan protokol tatasusunan tulen
+IGdBCGAkObLJnpVHBGed2Q Mintas pautan dalam tapak yang sama sumber, dan laksanakan penukaran halaman tanpa segaran dengan memuatkan data tatasusunan tulen. Menyokong pembatalan serentak、cache memori、pra-pemuatan semasa tetikus di atas、ingatan kedudukan tatalan、penukaran setempat 404 serta cangkuk kemajuan pemuatan.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan eksport
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：memulakan penghala dan mengembalikan `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Konfigurasi pilihan：`main`（bekas utama atau pemilih，lalai `main.SiteMain`）、`skip_li`（langkau awalan）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Kod status：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Indeks tupel laluan：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Indeks tupel pulangan：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/my/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # အသားစာရင်းပရိုတိုကောပေါ် အခြေခံသော ကလိုင်းန့် JSON အပိုင်းလိုက်ရိုက်တာ
+IGdBCGAkObLJnpVHBGed2Q အတူတူမူလ origin မှ site အတွင်း link များကို ဟန့်တားပြီး အသားစာရင်းဒေတာများကို ဖွင့်သုံးခြင်းဖြင့် refresh မလိုဘဲ စာမျက်နှာပြောင်းလဲမှုကို အကောင်အထည်ဖော်ပေးသည်။ တစ်ပြိုင်နက်ဖြတ်တောက်ခြင်း၊ memory cache၊ hover prefetch၊ scroll position မှတ်တမ်း၊ 404 မူလနေရာတွင် ပြောင်းလဲခြင်းနှင့် loading progress hooks များကို ပံ့ပိုးသည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် ပြန်ပို့မှုများ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ရိုက်တာကို စတင်တည်ဆောက်ပြီး `[go, curState, cacheClear, unmount]` ကို ပြန်ပို့သည်
+feHvVE_l6HOj2w3sqL76pQ ရွေးချယ်နိုင်သော configuration များ：`main`（အဓိက container သို့မဟုတ် selector၊ default ဟာ `main.SiteMain`）、`skip_li`（prefix ကို လျစ်လျူရှုခြင်း）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Status code များ：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Route tuple index များ：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA ပြန်ပို့သည့် tuple index များ：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/ne/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # शुद्ध ऐरे प्रोटोकलमा आधारित क्लाइएन्ट JSON इनक्रिमेन्टल राउटर
+IGdBCGAkObLJnpVHBGed2Q समान मूलका साइटभित्रका लिङ्कहरू रोकिएर, शुद्ध ऐरे डेटा लोड गरेर बिना रिफ्रेश पृष्ठ परिवर्तन गर्छ। यसले समानान्तर रद्दीकरण, मेमोरी क्यास, होभर प्रिफेच, स्क्रोल स्थिति स्मरण, 404 मा स्थानीय परिवर्तन र लोडिङ प्रगति हुकलाई समर्थन गर्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र एक्सपोर्ट
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: राउटर इनिसियलाइज गरी `[go, curState, cacheClear, unmount]` फिर्ता गर्छ
+feHvVE_l6HOj2w3sqL76pQ वैकल्पिक कन्फिगरेसन: `main` (मुख्य कन्टेनर वा सिलेक्टर, डिफल्ट `main.SiteMain`), `skip_li` (प्रिफिक्स छोड्ने), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA स्टेटस कोड: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q राउट टपल इन्डेक्स: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA फिर्ता टपल इन्डेक्स: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/nl/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Client-JSON-incrementelerouter op basis van een puur arrayprotocol
+IGdBCGAkObLJnpVHBGed2Q Intercepteert interne links binnen dezelfde oorsprong en realiseert paginawisselingen zonder verversing door puur arraygegevens te laden. Ondersteunt gelijktijdige annulering, geheugencache, prefetch bij hover, onthouding van scrollpositie, 404-wissel op dezelfde locatie en laadvoortgangshooks.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: initialiseert de router en retourneert `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Optionele configuratie: `main` (hoofdelement of selector, standaard `main.SiteMain`), `skip_li` (prefix overslaan), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuscodes: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indexen van de routetupel: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indexen van de geretourneerde tupel: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/nn/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientrutere for JSON-incremental basert på rein array-protokoll
+IGdBCGAkObLJnpVHBGed2Q Fanger opp indre lenkjer med same opphav og skiftar side utan oppdatering ved å laste rein array-data. Støttar samtidig avlysing, minnebuffer, førelasting ved hovudstøyt, husking av rulleposisjon, 404-byting på staden og hooks for lastingsframdrift.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksport
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: initialiserer ruteren og returnerer `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valfrie konfigurasjonar: `main` (hovudkontainer eller selektor, standard `main.SiteMain`), `skip_li` (hopp over prefiks), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Tilstandskodar: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeksar for rutetuplar: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeksar for returnerte tuplar: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/no/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klient-JSON-incrementalruter basert på ren array-protokoll
+IGdBCGAkObLJnpVHBGed2Q Intercepter interne linker i samme domene og realiserer sidebytte uten oppdatering ved å laste inn rene array-data. Støtter samtidige avbrytelser, minnekasj, sveip-forhåndsinnhenting, rulleposisjonshukommelse, 404-omskifting på stedet og lastingsfremskrittshooks.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrer og eksport
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Initialiserer ruteren og returnerer `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valgfrie konfigurasjoner: `main` (hovedbeholder eller selektor, standard `main.SiteMain`), `skip_li` (hopp over prefiks), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuskoder: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Rutetupel-indekser: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Returtupel-indekser: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/or/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ଶୁଦ୍ଧ ଆରେ ପ୍ରୋଟୋକଲ୍‌ ଆଧାରିତ କ୍ଲାଏଣ୍ଟ JSON ଇନ୍କ୍ରିମେଣ୍ଟାଲ୍ ରାଉଟର୍
+IGdBCGAkObLJnpVHBGed2Q ସମାନ ମୂଳରୁ ଆସୁଥିବା ସାଇଟ୍‌ ଲିଙ୍କ୍‌ଗୁଡ଼ିକୁ ଅଟକାଇ, ଶୁଦ୍ଧ ଆରେ ଡାଟା ଲୋଡ୍‌ କରି ବିନା ରିଫ୍ରେଶ୍‌ରେ ପୃଷ୍ଠା ବଦଳାଏ, ଏବଂ ସମକାଳୀନ ବାତିଲ, ମେମୋରି କ୍ୟାଶ୍‌, ହୋଭର୍‌ ପ୍ରିଫେଚ୍‌, ସ୍କ୍ରୋଲ୍‌ ସ୍ଥିତି ସ୍ମୃତି, 404 ସ୍ଥାନରେ ପୃଷ୍ଠା ବଦଳ ଏବଂ ଲୋଡ୍‌ ପ୍ରଗତି ହୁକ୍‌କୁ ସମର୍ଥନ କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର୍‌ ଓ ଏକ୍ସପୋର୍ଟ୍
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ରାଉଟର୍‌କୁ ଆରମ୍ଭ କରି `[go, curState, cacheClear, unmount]` ଫେରାଏ
+feHvVE_l6HOj2w3sqL76pQ ବୈକଳ୍ପିକ କନଫିଗରେସନ୍‌: `main`（ମୁଖ୍ୟ କଣ୍ଟେନର୍‌ କିମ୍ବା ସିଲେକ୍ଟର୍‌, ଡିଫଲ୍ଟ `main.SiteMain`）、`skip_li`（ପ୍ରିଫିକ୍ସ୍‌କୁ ଛାଡ଼ିବା）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA ଷ୍ଟେଟସ୍‌ କୋଡ୍‌: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q ରାଉଟ୍‌ ଟୁପଲ୍‌ ଇଣ୍ଡେକ୍ସ୍‌: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA ଫେରାଉଥିବା ଟୁପଲ୍‌ ଇଣ୍ଡେକ୍ସ୍‌: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/pa/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ਸ਼ੁੱਧ ਐਰੇ ਪ੍ਰੋਟੋਕੋਲ 'ਤੇ ਆਧਾਰਿਤ ਕਲਾਇੰਟ JSON ਇੰਕ੍ਰੀਮੈਂਟਲ ਰੂਟਰ
+IGdBCGAkObLJnpVHBGed2Q ਇੱਕੋ ਮੂਲ-ਡੋਮੇਨ ਵਾਲੀਆਂ ਸਾਈਟ-ਅੰਦਰੂਨੀ ਲਿੰਕਾਂ ਨੂੰ ਇੰਟਰਸੈਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਸ਼ੁੱਧ ਐਰੇ ਡਾਟਾ ਲੋਡ ਕਰਕੇ ਬਿਨਾਂ ਸਫ਼ਾ ਰਿਫ੍ਰੈਸ਼ ਕੀਤੇ ਪੰਨਾ ਬਦਲਦਾ ਹੈ। ਇਹ ਸਮਾਂਤਰ ਰੱਦੀਕਰਨ, ਮੈਮੋਰੀ ਕੈਸ਼, ਹੋਵਰ ਪ੍ਰੀਫੈਚ, ਸਕ੍ਰੋਲ ਸਥਿਤੀ ਯਾਦ ਰੱਖਣਾ, 404 ਮੌਕੇ 'ਤੇ ਸਵਿੱਚ ਅਤੇ ਲੋਡਿੰਗ ਪ੍ਰਗਤੀ ਹੁੱਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦਾ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：ਰੂਟਰ ਨੂੰ ਇਨੀਸ਼ੀਅਲਾਈਜ਼ ਕਰਦਾ ਹੈ ਅਤੇ `[go, curState, cacheClear, unmount]` ਵਾਪਸ ਕਰਦਾ ਹੈ
+feHvVE_l6HOj2w3sqL76pQ ਵਿਕਲਪਿਕ ਕੌਨਫ਼ਿਗਰੇਸ਼ਨ：`main`（ਮੁੱਖ ਕੰਟੇਨਰ ਜਾਂ ਸਿਲੈਕਟਰ, ਡਿਫ਼ਾਲਟ `main.SiteMain`）、`skip_li`（ਪ੍ਰੀਫਿਕਸ ਸਕਿਪ ਕਰਨਾ）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA ਸਟੇਟਸ ਕੋਡ：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q ਰੂਟਿੰਗ ਟੁਪਲ ਇੰਡੈਕਸ：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA ਵਾਪਸੀ ਟੁਪਲ ਇੰਡੈਕਸ：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/pl/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientowy router inkrementalny JSON oparty na protokole czystych tablic
+IGdBCGAkObLJnpVHBGed2Q Przechwytuje linki wewnętrzne z tej samej domeny, umożliwiając przełączanie stron bez odświeżania poprzez ładowanie danych w formie czystych tablic. Obsługuje jednoczesne anulowanie, pamięć podręczną w pamięci RAM, wstępne pobieranie przy najechaniu, zapamiętywanie pozycji przewijania, przełączanie w miejscu w przypadku błędu 404 oraz hooki postępu ładowania.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry i eksporty
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicjalizuje router i zwraca `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Dostępne opcje konfiguracji: `main` (główny kontener lub selektor, domyślnie `main.SiteMain`), `skip_li` (pomijany prefiks), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kody stanu: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeksy krotki routingu: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeksy krotki zwracanej: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/pt/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Roteador incremental JSON para cliente baseado em protocolo de array puro
+IGdBCGAkObLJnpVHBGed2Q Intercepta links internos do mesmo domínio, permitindo a troca de páginas sem recarregar através do carregamento de dados em array puro. Suporta cancelamento concorrente, cache em memória, pré-busca ao passar o mouse, memorização da posição de rolagem, troca no local para erros 404 e ganchos de progresso de carregamento.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportações
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializa o roteador e retorna `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configurações opcionais: `main` (contêiner principal ou seletor, padrão `main.SiteMain`), `skip_li` (ignorar prefixos), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Códigos de estado: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Índices da tupla de rota: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Índices da tupla de retorno: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ro/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Router JSON incremental pentru client, bazat pe un protocol pur de tip tablou
+IGdBCGAkObLJnpVHBGed2Q Interceptează linkurile interne din același domeniu și realizează comutarea paginilor fără reîncărcare prin încărcarea datelor sub formă de tablou pur. Suportă anulare concurentă, cache în memorie, preîncărcare la trecerea mouse-ului, memorarea poziției de derulare, comutare pe loc la eroare 404 și hook-uri pentru progresul încărcării.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inițializează routerul și returnează `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Configurații opționale: `main` (containerul principal sau selectorul, implicit `main.SiteMain`), `skip_li` (omite prefixul), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Coduri de stare: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indici în tupla de rutare: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indici în tupla returnată: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ru/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Клиентский JSON-инкрементный маршрутизатор на основе протокола чистых массивов
+IGdBCGAkObLJnpVHBGed2Q Перехватывает внутренние ссылки с того же домена и обеспечивает переключение страниц без перезагрузки за счёт загрузки данных в виде чистых массивов. Поддерживает отмену параллельных запросов, кэширование в памяти, предварительную загрузку при наведении, запоминание позиции прокрутки, замену контента на месте при 404 и хуки для отслеживания прогресса загрузки.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры и экспортируемые функции
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：инициализирует маршрутизатор и возвращает `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Доступные параметры конфигурации: `main`（основной контейнер или селектор, по умолчанию `main.SiteMain`）、`skip_li`（пропуск префикса）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Коды состояния: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Индексы элементов кортежа маршрута: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Индексы элементов возвращаемого кортежа: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/si/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ශුද්ධ ඇරේ ප්‍රොටෝකෝලය මත පදනම් වූ පාරිභෝගික JSON ඉන්ක්‍රිමෙන්ටල් රවුටරය
+IGdBCGAkObLJnpVHBGed2Q එකම මූලාශ්‍රයේ දේශීය සබැඳි අවහිර කර, ශුද්ධ ඇරේ දත්ත ආයාත් කිරීමෙන් නැවුම් නොකර පිටුව මාරු කිරීම සිදු කරයි; සමකාලීන අවලංගු කිරීම, මතක කැෂ්, හෝවර් පූර්ව-ආයාත්, ස්ක්‍රෝල් ස්ථාන මතකය, 404 එම ස්ථානයේම මාරු කිරීම සහ ආයාත් ප්‍රගති හුක් සඳහා සහාය දක්වයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ අපනයන
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：රවුටරය ආරම්භ කර `[go, curState, cacheClear, unmount]` ආපසු ලබා දෙයි
+feHvVE_l6HOj2w3sqL76pQ විකල්ප සැකසුම්：`main`（මූලික කොන්ටේනරය හෝ තෝරන්නා, ඩිෆෝල්ට් `main.SiteMain`）、`skip_li`（පූර්වපදය නොසලකා හැරීම）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA අවස්ථා කේත：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q රවුටින් ටුපල් දර්ශක：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA ආපසු ලැබෙන ටුපල් දර්ශක：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/sk/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klientský inkrementálny JSON smerovač založený na protokole čistých polí
+IGdBCGAkObLJnpVHBGed2Q Odchytáva odkazy v rámci rovnakej domény a umožňuje prechod medzi stránkami bez obnovenia načítaním údajov v tvare čistých polí. Podporuje súbežné zrušenie, pamäťovú vyrovnávaciu pamäť, predbežné načítanie pri najazdení, zapamätovanie polohy posuvu, prepnutie na mieste pri chybe 404 a háčiky pre priebeh načítavania.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre a exporty
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializuje smerovač a vracia `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Povoliteľné nastavenia: `main` (hlavný kontajner alebo selektor, predvolene `main.SiteMain`), `skip_li` (preskočí prefix), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kódy stavu: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indexy zložky smerovania: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indexy vracanej zložky: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/sl/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # JSON-incrementalni odjemalski usmerjevalnik na podlagi protokola čistih polj
+IGdBCGAkObLJnpVHBGed2Q Zasega povezave znotraj iste domene in omogoča preklop strani brez osveževanja z nalaganjem podatkov v obliki čistih polj. Podpira sočasno preklicovanje, pomnilniško predpomnjenje, prednaloževanje ob prehodu s kazalko, zapomnitev položaja pomika, preklop ob napaki 404 na mestu ter vpenjalne točke za napredek nalaganja.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializira usmerjevalnik in vrne `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Neobvezne nastavitve: `main` (glavni vsebnik ali selektor, privzeto `main.SiteMain`), `skip_li` (preskoči predpone), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kodi stanj: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeksi tupleja usmerjanja: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeksi vrnjenega tupleja: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/sq/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Ruteri me shtesë JSON në anën e klientit, bazuar në protokollin e vargut të pastër
+IGdBCGAkObLJnpVHBGed2Q Intercepton lidhjet e brendshme me domen të njëjtë dhe arrin kalimin e faqes pa rifreshim duke ngarkuar të dhëna në formë vargu; mbështet anulimin paralel, memorien e përkohshme, marrjen paraprake me mbajtje treguesi, ruajtjen e pozicionit të rrëshqitjes, kalimin në vend për 404 dhe kthjellësit e përparimit të ngarkimit.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicializon ruterin dhe kthen `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Konfigurime opsionale: `main` (kontejneri kryesor ose zgjedhësi, me vlerën e paracaktuar `main.SiteMain`), `skip_li` (anashkalon parashtesën), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Kodat e gjendjes: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indekset e tuplës së rutës: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indekset e tuplës së kthyer: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/sr/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Klijentski JSON inkrementalni rutera zasnovan na protokolu čistih nizova
+IGdBCGAkObLJnpVHBGed2Q Interceptuje linkove unutar iste domene i omogućava prebacivanje stranica bez osvežavanja učitavanjem podataka u obliku čistih nizova. Podržava istovremeno otkazivanje, memorijski keš, unapred učitavanje pri navođenju, pamćenje položaja skrolovanja, zamenu na licu mesta pri grešci 404 i hookove za praćenje napretka učitavanja.
+TavC9qa-0VxLnyqVAHBTug # Primer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: inicijalizuje rutera i vraća `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Opciona podešavanja: `main` (glavni kontejner ili selektor, podrazumevano `main.SiteMain`), `skip_li` (izostavlja prefiks), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Šifre stanja: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indeksi elemenata rute: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indeksi elemenata povratne vrednosti: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/sv/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # JSON-incremental router för klienter baserad på ett rent arrayprotokoll
+IGdBCGAkObLJnpVHBGed2Q Avlyssnar interna länkar inom samma domän och möjliggör sidbyte utan uppdatering genom att ladda rena arraydata. Stöder samtidig avbrytning, minnescachning, förhandsladdning vid hovring, minnesning av rullningsposition, 404-byte på plats samt hooks för laddningsframsteg.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Initierar routern och returnerar `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Valfria konfigurationer: `main` (huvudcontainer eller selektor, standard `main.SiteMain`), `skip_li` (hoppa över prefix), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Statuskoder: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Index för routningstupler: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Index för returnerade tupler: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/sw/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Routeri ya Inkmrenti ya JSON ya Mtumiaji Kulingana na Mkataba wa Mfululuo Safi
+IGdBCGAkObLJnpVHBGed2Q Huzuia viungo vya ndani vya tovuti ya asili ile ile, kupitia kupakia data ya mfululuo safi hupitisha kubadilisha kurasa bila kupakia upya; huunga mkono kughairi kwa wakati mmoja, hifadhi ya kumbukumbu, kupakia mapema wakati wa kuelekeza, kuhifadhi nafasi ya kuteleza, kubadilisha mahali pa 404 na vinyunyizi vya maendeleo ya kupakia.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Vigezo na Kutolewa
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: huanzisha routeri na kurudisha `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Mipangilio ya hiari: `main` (kiomo kikuu au chaguzi, chaguo-msingi ni `main.SiteMain`), `skip_li` (kupuuza kiambishi cha awali), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Msimbo wa hali: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Indexi ya tuple ya njia: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Indexi ya tuple iliyorudishwa: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ta/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # தூய அரே புரோட்டோகால் அடிப்படையிலான கிளையெண்ட் JSON இன்க்ரிமெண்டல் ரவுட்டர்
+IGdBCGAkObLJnpVHBGed2Q ஒரே தளத்திற்குள்ளான இணைப்புகளைத் தடுத்து, தூய அரே தரவை ஏற்றுவதன் மூலம் புதுப்பிப்பின்றிப் பக்கங்களை மாற்றுகிறது; ஒரே நேரத்தில் ரத்துசெய்தல், நினைவகக் கேஷ், ஹோவர் முன்னேற்றம், ஸ்க்ரோல் நிலை நினைவு, 404 தவறு ஏற்பட்டால் அதே இடத்தில் மாற்றம் மற்றும் ஏற்றுதல் முன்னேற்ற ஹுக்குகளை ஆதரிக்கிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})` : ரவுட்டரைத் தொடக்கநிலைப்படுத்தி `[go, curState, cacheClear, unmount]` ஐத் திருப்பித் தருகிறது
+feHvVE_l6HOj2w3sqL76pQ தேர்வுசார் அமைப்புகள்: `main` (முக்கியக் கொள்கலன் அல்லது தேர்வாளர், இயல்புநிலை `main.SiteMain`), `skip_li` (முன்னொட்டைத் தவிர்த்தல்), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA நிலைக் குறியீடுகள்: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q ரவுட்டு டபிளின் குறியீடுகள்: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA திருப்பித் தரப்படும் டபிளின் குறியீடுகள்: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/te/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # పూర్తిగా అరే ప్రోటోకాల్‌పై ఆధారపడిన క్లయింట్ JSON ఇన్‌క్రిమెంటల్ రౌటర్
+IGdBCGAkObLJnpVHBGed2Q ఒకే డొమైన్‌లోని సైట్ లింక్‌లను ఇంటర్‌సెప్ట్ చేసి, పూర్తి అరే డేటాను లోడ్ చేయడం ద్వారా పేజీని రిఫ్రెష్ చేయకుండా మార్చగలదు; కాంకరెంట్ క్యాన్సల్, మెమరీ క్యాష్, హోవర్ ప్రీఫెచ్, స్క్రోల్ స్థానం మెమరీ, 404 స్థానిక మార్పు మరియు లోడింగ్ ప్రోగ్రెస్ హుక్‌లను మద్దతు ఇస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతి
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：రౌటర్‌ను ప్రారంభించి `[go, curState, cacheClear, unmount]`ను తిరిగి ఇస్తుంది
+feHvVE_l6HOj2w3sqL76pQ ఐచ్ఛిక కాన్ఫిగరేషన్‌లు：`main`（ప్రధాన కంటైనర్ లేదా సెలెక్టర్, డిఫాల్ట్‌గా `main.SiteMain`）、`skip_li`（ప్రీఫిక్స్‌ను వదిలేయడం）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA స్థితి కోడ్‌లు：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q రౌటింగ్ టుపుల్ ఇండెక్స్‌లు：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA తిరిగి ఇచ్చే టుపుల్ ఇండెక్స్‌లు：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/tg/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Роутери инкрементии JSON-и клинӣ дар асоси протоколи софии массивӣ
+IGdBCGAkObLJnpVHBGed2Q Пайвандҳои дохилии ҳамон асосро мебаррад, бо боркунии додаҳои софии массивӣ гузариши саҳифа бе навсозиро амалӣ мекунад; бекоркунии ҳамзамон, кэши хотира, пешборкунии ҳангоми ҳовер, ёдбуди мавқеи скролл, ивазкунии 404 дар ҷой ва ҳукмҳои пешрафти боркунӣ дастгирӣ мешаванд.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва баромадҳо
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: роутерро ибтидоӣ карда, `[go, curState, cacheClear, unmount]`-ро бармегардонад
+feHvVE_l6HOj2w3sqL76pQ Танзимоти ихтиёрӣ: `main` (контейнери асосӣ ё интихобкунанда, пешфарз `main.SiteMain`), `skip_li` (префикси дурнамоиш), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Кодҳои ҳолат: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Индекси кортети роутинг: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Индекси кортети баргашта: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/th/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # เราเตอร์ JSON แบบ_INCREMENTAL สำหรับไคลเอนต์ที่ใช้โปรโตคอลอาร์เรย์ล้วน
+IGdBCGAkObLJnpVHBGed2Q ดักจับลิงก์ภายในไซต์ที่มาจากต้นตอเดียวกัน แล้วสลับหน้าโดยไม่รีเฟรชผ่านการโหลดข้อมูลอาร์เรย์ล้วน รองรับยกเลิกงานพร้อมกัน แคชในหน่วยความจำ การดึงข้อมูลล่วงหน้าเมื่อวางเมาส์ การจดจำตำแหน่งการเลื่อน การสลับหน้า 404 ณ ตำแหน่งปัจจุบัน และฮุคความคืบหน้าการโหลด
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และค่าส่งออก
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: เริ่มต้นใช้งานเราเตอร์และส่งคืน `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ ค่ากำหนดแบบไม่บังคับ: `main` (คอนเทนเนอร์หลักหรือ selector, ค่าเริ่มต้น `main.SiteMain`), `skip_li` (ข้ามคำนำหน้า), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA รหัสสถานะ: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q ดัชนีของทูเพิลเส้นทาง: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA ดัชนีของทูเพิลที่ส่งคืน: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/tl/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Isang client-side JSON incremental router na nakabase sa purong array protocol
+IGdBCGAkObLJnpVHBGed2Q Intercept ang mga link sa loob ng parehong domain, at isagawa ang paglipat ng pahina nang walang refresh sa pamamagitan ng pag-load ng purong array data. Sinusuportahan nito ang sabay-sabay na pagkansela, memory cache, prefetch sa hover, pagmememorya ng posisyon ng scroll, 404 na paglipat sa mismong pahina, at mga hook para sa progreso ng pag-load.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Mga parameter at export
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：Inilalunsad ang router at nagbabalik ng `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Mga opsyonal na configuration：`main`（pangunahing container o selector，default ay `main.SiteMain`）、`skip_li`（laktawan ang prefix）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA Mga status code：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q Mga index ng route tuple：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA Mga index ng ibinalik na tuple：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/tr/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Sadece dizi protokolüne dayalı istemci JSON artımlı yönlendiricisi
+IGdBCGAkObLJnpVHBGed2Q Aynı kök alan içindeki site içi bağlantıları yakalar, yalnızca dizi verileri yükleyerek sayfayı yenilemeden geçiş yapar; eşzamanlı iptal, bellek önbelleği, imleçle ön yükleme, kaydırma konumu hatırlama, 404 durumunda yerinde geçiş ve yükleme ilerleme kancalarını destekler.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametreler ve dışa aktarılanlar
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: Yönlendiriciyi başlatır ve `[go, curState, cacheClear, unmount]` döndürür
+feHvVE_l6HOj2w3sqL76pQ İsteğe bağlı yapılandırma: `main` (ana kapsayıcı veya seçici, varsayılan `main.SiteMain`), `skip_li` (ön ekleri atla), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Durum kodları: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Yönlendirme demeti indisleri: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Dönen demet indisleri: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/tt/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Саф массив протоколы нигезендә эшләүче клиент JSON инкременталь маршрутизаторы
+IGdBCGAkObLJnpVHBGed2Q Бер домендагы сайт эчке сылтамаларын тоткарлый, саф массив мәгълүматларын йөкләү аша яңартусыз бит алыштыруны тәэмин итә; параллель операцияларны батыруны, хәтер кэшын, күрсәткеч өстендә алдан йөкләүне, скролл урынын саклауны, 404 халәтендә шул ук урында алыштыруны һәм йөкләү барышы хукларын хуплый.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспортлар
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: маршрутизаторны башлый һәм `[go, curState, cacheClear, unmount]` кайтара
+feHvVE_l6HOj2w3sqL76pQ Ихтиярый көйләүләр: `main` (төп контейнер яки селектор, стандарт буларак `main.SiteMain`), `skip_li` (префиксны үткәреп җибәрү), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Халәт кодлары: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Маршрут кортежы индекслары: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Кайтарылган кортеж индекслары: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ug/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # ساپ ماسسىۋا پروتوكولىغا ئاساسلانغان خېرىدار تەرەپتىكى JSON ئۆزگەرمە يول ئايرىغۇچي
+IGdBCGAkObLJnpVHBGed2Q ئوخشاش مەنبەلىك تور بېكىت ئىچىدىكى ئۇلانمىلارنى بۆگەپ، ساپ ماسسىۋا سانلىق مەلۇمات يۈكلەش ئارقىلىق بەت يېڭىلىماي بەت ئالماشتۇرۇشنى ئەمەلگە ئاشۇرىدۇ؛ بىرلىكتە ھەرىكەتنى بىكار قىلىش، خاتىرە ساقلىغۇچ، سىيرىپ تۇرغاندا ئالدىن يۈكلەش، سىيرىش ئورنىنى ئەستە ساقلاش، 404 خاتالىقتا شۇ يەردە ئالماشتۇرۇش ۋە يۈكلەش جەريانى دولقۇنىنى قوللايدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە سىرتقا چىقىرىش
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：يول ئايرىغۇچىنى دەسلەپلەشتۈرۈپ، `[go, curState, cacheClear, unmount]` نى قايتۇرىدۇ
+feHvVE_l6HOj2w3sqL76pQ تاللاشلىق تەڭشەكلەر: `main`（ئاساسىي قاپ ياكى تاللىغۇچ، كۆڭۈلدىكى قىممىتى `main.SiteMain`）、`skip_li`（ئالدىقى قوشۇمچىنى تاشلىۋېتىش）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA ھالەت كودلىرى: `RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q يول ماسسىۋىسىنىڭ ئىندېكسلىرى: `R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA قايتۇرۇلغان ماسسىۋىسىنىڭ ئىندېكسلىرى: `RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/uk/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Клієнтський JSON-інкрементний маршрутизатор на основі протоколу чистих масивів
+IGdBCGAkObLJnpVHBGed2Q Перехоплює внутрішні посилання з того самого домену, забезпечуючи перемикання сторінок без перезавантаження шляхом завантаження даних у форматі чистого масиву. Підтримує одночасну відміну запитів, кешування в пам'яті, попереднє отримання даних при наведенні, запам'ятовування положення прокручування, перемикання на місці при помилці 404 та хуки прогресу завантаження.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри та експортовані функції
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})` — ініціалізує маршрутизатор і повертає `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Необов'язкові налаштування: `main` (основний контейнер або селектор, за замовчуванням `main.SiteMain`), `skip_li` (пропуск префікса), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Коди стану: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Індекси елементів кортежу маршруту: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Індекси елементів кортежу результату: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/ur/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # خالص اَری پروٹوکول پر مبنی کلائنٹ JSON انکریمنٹل روٹر
+IGdBCGAkObLJnpVHBGed2Q یک ہی ڈومین کے اندرونی لنکس کو انٹرسیپٹ کرکے، خالص اَری ڈیٹا لوڈ کر کے بغیر ریفریش کیے صفحہ تبدیل کرتا ہے، اور ہم وقت کینسلیشن، میموری کیش، ہوور پر پریفیچ، اسکرول پوزیشن میموری، 404 پر مقامی تبدیلی اور لوڈنگ پروگریس ہکس کی سہولت فراہم کرتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：روٹر کو انیشلائز کرتا ہے اور `[go, curState, cacheClear, unmount]` واپس کرتا ہے
+feHvVE_l6HOj2w3sqL76pQ اختیاری کانسفیگریشن：`main`（مرکزی کنٹینر یا سلیکٹر، ڈیفالٹ `main.SiteMain`）、`skip_li`（پریفکس کو سکیپ کرنا）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA اسٹیٹس کوڈز：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q روٹ ٹیپل کے انڈیکس：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA واپس کیے گئے ٹیپل کے انڈیکس：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）
+@README.md/uz/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Sof massiv protokoli asosidagi mijoz tomonidagi JSON inkremental yo'naltirgich
+IGdBCGAkObLJnpVHBGed2Q O'z domenidagi sayt ichki havolalarini to'sib olib, sof massiv ma'lumotlarini yuklash orqali sahifani yangilamasdan almashtiradi; bir vaqtda bekor qilish, xotira keshi, sira tushirishda oldindan olish, aylantirish pozitsiyasini eslab qolish, 404 holatida o'rnida almashtirish va yuklanish jarayoni ganchlarini qo'llab-quvvatlaydi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksportlar
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: yo'naltirgichni boshlatadi va `[go, curState, cacheClear, unmount]` ni qaytaradi
+feHvVE_l6HOj2w3sqL76pQ Tanlanadigan sozlamalar: `main` (asosiy konteyner yoki tanlovchi, standart `main.SiteMain`), `skip_li` (prefikslarni o'tkazib yuborish), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Holat kodlari: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Yo'nalish demeti indekslari: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Qaytish demeti indekslari: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/vi/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # Bộ định tuyến tăng dần JSON phía client dựa trên giao thức mảng thuần túy
+IGdBCGAkObLJnpVHBGed2Q Chặn các liên kết cùng nguồn trong trang, thực hiện chuyển trang không cần làm mới bằng cách tải dữ liệu mảng thuần túy, hỗ trợ hủy đồng thời, bộ nhớ đệm, tải trước khi di chuột, ghi nhớ vị trí cuộn, chuyển đổi tại chỗ khi gặp 404 và hook tiến trình tải.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Tham số và xuất
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`: khởi tạo bộ định tuyến và trả về `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ Tùy chọn cấu hình: `main` (thùng chứa chính hoặc bộ chọn, mặc định `main.SiteMain`), `skip_li` (bỏ qua tiền tố), `cache`, `prefetch`, `onSwap`, `onDone`, `onErr`, `initUn`, `onStart`
+GpWIOBBigtVhuSg-lfCnoA Mã trạng thái: `RT_OK` (`0`), `RT_NOT_FOUND` (`1`), `RT_NET_ERR` (`2`)
+goJH4JPNBpyChrK-fXcz5Q Chỉ số tuple định tuyến: `R_LANG` (`0`), `R_OUT` (`1`), `R_HASH` (`2`), `R_CANON` (`3`)
+QgdeS5SHBR-aNrvHGb7dNA Chỉ số tuple trả về: `RT_GO` (`0`), `RT_CUR` (`1`), `RT_CLEAR` (`2`), `RT_UNMOUNT` (`3`)
+@README.md/zh-TW/5UGIFUs5pRJUM0VTHsGpAg
+Um3QoQAC6ErBNkTS4KlbLQ # 基於純陣列協議的客戶端 JSON 增量路由器
+IGdBCGAkObLJnpVHBGed2Q 攔截同源站內連結，透過載入純陣列資料實現無刷新切頁，支援並發取消、記憶體快取、懸停預取、捲動位置記憶、404 原地切換與載入進度鉤子。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+e0k6piddFxh3y4mKvJMxog const [go, curState, cacheClear, unmount] = routeInit(
+kF1nvPQNMYrCXxLv8milkA (pathname, hash) => ['zh', pathname.slice(1) || 'index', hash],
+QrYy_2Ey3nwZMNt8B4ZCkg async (lang, out, signal) => {
+cos58hcYee_Vdqb2wa9v0g const res = await fetch('/d/' + lang + '/' + out + '.json', { signal })
+_nHR-RIwmMlWD5jlnKN8Tg if (res.status === 404) return [RT_NOT_FOUND, [5]]
+rML4RGpxXfyamC41YiKWPg return [RT_OK, await res.json()]
+GNvyFjI7AbEJ9u76Ee23sw async (page_li) => viewLoad(page_li[0]),
+N2BH5rH5Kk0GFpQ7KXWH_Q (main_el, [tpl, mount], page_li) => mount(main_el, page_li),
+WYF4MySQGuLmcUqos9Qu9A { main: 'main.SiteMain', prefetch: false }
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 參數與匯出
+U7moImVEoMIjojofghs6gQ `routeInit(routeParse, pageLoad, viewLoad, viewSwap, opt = {})`：初始化路由器並回傳 `[go, curState, cacheClear, unmount]`
+feHvVE_l6HOj2w3sqL76pQ 可選設定：`main`（主容器或選擇器，預設 `main.SiteMain`）、`skip_li`（跳過前綴）、`cache`、`prefetch`、`onSwap`、`onDone`、`onErr`、`initUn`、`onStart`
+GpWIOBBigtVhuSg-lfCnoA 狀態碼：`RT_OK`（`0`）、`RT_NOT_FOUND`（`1`）、`RT_NET_ERR`（`2`）
+goJH4JPNBpyChrK-fXcz5Q 路由元組下標：`R_LANG`（`0`）、`R_OUT`（`1`）、`R_HASH`（`2`）、`R_CANON`（`3`）
+QgdeS5SHBR-aNrvHGb7dNA 回傳元組下標：`RT_GO`（`0`）、`RT_CUR`（`1`）、`RT_CLEAR`（`2`）、`RT_UNMOUNT`（`3`）

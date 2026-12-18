@@ -1,0 +1,44 @@
+$vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # 带优先级和操作菜单的列表
+wEgrjiL8ygMCVD0dtVg3mQ 按优先级从高到低显示，相同优先级保留原顺序。适合将当前账号或主要联系方式放在首行。原始列表不会被修改。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['选择'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` 为每条数据执行一次。把主体挂到 `row`，头像或额外按钮挂到 `tools`。工具区为空时自动省略。
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` 使用 [DropMenu](https://webc.site/zh/ui/DropMenu)，选择后调用 `pick(trigger)`。返回的 `init(title, label_li)` 可原地更新文案。把额外监听和子组件清理函数加入 `un_li`，离开页面调用 `unmount()`。
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` 返回卸载函数。
+yIdhsCuRouZP9GNbM57M-A `dom` 是挂载容器，`item_li` 是原始数据数组，`priority(item)` 返回数字优先级，按从高到低稳定排序，原始数组不会被修改。
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` 为每条数据创建内容，`context` 包含 `row`、`tools`、`menu` 和 `un_li`。`row` 是主行节点，`tools` 是工具区节点，`un_li` 收集监听和子组件清理函数。
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` 创建操作菜单，`action_li` 的每项是 `[pick, iconClass?]`，返回 DropMenu 的初始化函数 `init(title, label_li)`。
+@README.md/en/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # A list with priority levels and an action menu
+wEgrjiL8ygMCVD0dtVg3mQ Displayed from highest to lowest priority; items with the same priority retain their original order. This is ideal for placing the current account or primary contact information on the first line. The original list will not be modified.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Select'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` is executed once per data item. Mount the main content to `row`, and avatars or extra buttons to `tools`. The tools area is automatically omitted when it is empty.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` uses [DropMenu](https://webc.site/zh/ui/DropMenu); after a selection is made, it calls `pick(trigger)`. The returned `init(title, label_li)` can update the text in place. Add extra listeners and child component cleanup functions to `un_li`; when leaving the page, call `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returns an unmount function.
+yIdhsCuRouZP9GNbM57M-A `dom` is the mount container, `item_li` is the original data array, and `priority(item)` returns a numeric priority. Items are sorted stably from high to low, and the original array is not mutated.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` creates content for each data item. `context` contains `row`, `tools`, `menu`, and `un_li`. `row` is the main row node, `tools` is the tools area node, and `un_li` collects listeners and cleanup functions for child components.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` creates an action menu. Each item in `action_li` is `[pick, iconClass?]`, and it returns the DropMenu initialization function `init(title, label_li)`.

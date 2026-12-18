@@ -1,0 +1,20 @@
+- const [, title, , , , md_title, toc_li, body] = p
+- const [lang, out, ext, , , t_li] = c
+- const [hrefOf] = h
+- const doc_nav_li = Array.isArray(s) ? s : []
+- const has_side = Boolean(doc_nav_li.length)
+- const has_toc = Boolean(toc_li && toc_li.length)
+- const grid_cls = (has_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc')
+section.DocPage
+  div(class=grid_cls)
+    if has_side
+      aside.Menu.DocRail.DocSide
+        .MenuHead= t_li[12] || 'Docs'
+        nav.MenuList
+          each d in doc_nav_li
+            a(key=d[0] class=(d[0] === out ? 'MenuItem A' : 'MenuItem') href=hrefOf(lang, d[0], ext))= d[1]
+    .DocMain
+      .H1
+        h1= md_title || title
+      article.Md!= body
+    include _toc.pug

@@ -1,0 +1,46 @@
+$4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # RPC 需要登录时自动打开登录框
+rREa2t0JSrDL6lz04L1FxQ 运行 `webc add Auth.hix` 安装 [Auth](https://webc.site/zh/ui/Auth) 和 RPC 适配器。全站已调用 [api 的 init(url)](https://webc.site/zh/ui/api) 时，只需初始化账号管理并选择登录方式，无须重复绑定弹窗。
+7UkjaxUAbGnhcjAAeJ6MMA # 单独接入
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # 账号接口的返回值
+wPgJhlq0scCx1WlC9gx1xw 适配器直接使用 [Auth 的账号接口](https://webc.site/zh/ui/Auth)。接入生成的 RPC 时，以下是各函数成功后的结果。
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` 返回 `[uid, name, state, method, account?, avatar?]` 组成的数组，空列表返回 `[]`。第三方账号的 `method` 是平台 ID，平台名称由前端翻译。可选的 `avatar` 是头像地址。
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` 和 `switchAccount(uid)` 返回 `[uid, name]`。手机密码、短信和第三方登录也使用这个格式。
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`、`signoutAll()` 和 `forget(uid)` 返回 `ACCEPTED`（1）。操作被拒绝返回 `REJECTED`（0），登录时账号未注册返回 `NOT_REGISTERED`（-1）。请求异常直接抛出。
+gDHabvdgW79ES0O4bByoOA # 登录弹窗与原请求
+SnJD07eQ0pqXd83-1moEEw `authHix()` 将 `authDialog` 绑定到 RPC。自定义弹窗时调用 `init(dialog)`，两种方式都返回注销函数。
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` 返回 `[result, close]`。登录成功时 `await result` 得到 `[uid, name]`，关闭时得到 `false`。`close()` 只关闭界面，已提交的登录继续执行。
+6ICEjRcemZ-CeF-xJm79Eg 收到 `NeedSignin` 时，并发请求共用一个弹窗。每个请求仍以原状态失败，登录成功后由业务决定是否重试。未初始化账号管理时不弹窗。
+cEMCfpQR5GBKTCs7KfUOhw 切换站点时调用 `offDialog()` 关闭弹窗并注销绑定，再调用 `offEmail()`、`offAccounts()` 和 `offRpc()` 释放其他配置。
+@README.md/en/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Auto-Open Login Dialog When RPC Requires Authentication
+rREa2t0JSrDL6lz04L1FxQ Run `webc add Auth.hix` to install [Auth](https://webc.site/zh/ui/Auth) and the RPC adapter. If [api's init(url)](https://webc.site/zh/ui/api) has already been called site-wide, you only need to initialize account management and select a login method; there is no need to bind the dialog again.
+7UkjaxUAbGnhcjAAeJ6MMA # Standalone Integration
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # Return values of the account interface
+wPgJhlq0scCx1WlC9gx1xw The adapter directly uses the [Auth account interface](https://webc.site/zh/ui/Auth). When integrating the generated RPC, the following are the results after each function succeeds.
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` returns an array of the form `[uid, name, state, method, account?, avatar?]`; an empty list returns `[]`. For third-party accounts, `method` is the platform ID; the platform name is translated on the frontend. The optional `avatar` is the avatar URL.
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` and `switchAccount(uid)` return `[uid, name]`. Phone password, SMS, and third-party login also use this format.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()`, and `forget(uid)` return `ACCEPTED` (1). If the operation is rejected, they return `REJECTED` (0); if the account is not registered during login, they return `NOT_REGISTERED` (-1). Request exceptions are thrown directly.
+gDHabvdgW79ES0O4bByoOA # Login dialog and original request
+SnJD07eQ0pqXd83-1moEEw `authHix()` binds `authDialog` to the RPC. To customize the dialog, call `init(dialog)`; both methods return an unregister function.
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` returns `[result, close]`. When login succeeds, `await result` yields `[uid, name]`; when closed, it yields `false`. `close()` only closes the UI; a submitted login continues to execute.
+6ICEjRcemZ-CeF-xJm79Eg When `NeedSignin` is received, concurrent requests share a single dialog. Each request still fails with its original status; after a successful login, the business logic decides whether to retry. No dialog is shown if account management has not been initialized.
+cEMCfpQR5GBKTCs7KfUOhw When switching sites, call `offDialog()` to close the dialog and unregister the binding, then call `offEmail()`, `offAccounts()`, and `offRpc()` to clean up the remaining configuration.

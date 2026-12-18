@@ -1,0 +1,72 @@
+$RT4wA4FzXUOBF4gUoEHrUQ
+ya5W-BJM0GfYVX1V_PE0Kg # 可手输或从日历选择日期、月份和年份
+b6i_Z8EO3QNalDdXvbRRgQ 按需要选择精度。出发日期用 `InputDate`，账单月份用 `InputMonth`，毕业年份用 `InputYear`。月份和年份不补齐虚构的日或月。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+BSMopWubZ5ghllru1RhbeA const departure = InputDate(form)
+GMIxiDTng0rakt2dIMUNVA departure.init('出发日期')
+j9puHgaNvpb1sY_XsgqlVw ```
+Q6bSLwE9rTa1V85AJbmNEw # 输入与选择
+KOG_EIr-QWEdmrDIzhJ9_w 输入 `20280229`、`2028/2/29` 或 `2028-2-29`，按回车或离开输入框后统一显示为 `2028-02-29`。无效日期保留原文并提示，按 Esc 恢复上次有效值。
+zIH6dNXmM87J1hN2Ym9OlA 点击右侧日历或在输入框内按 ↓ 展开。点顶部年份或月份可以跳选，左右按钮翻页。每周从周一开始。
+JFeWj8QrxocyABTUcmNgWw 在日期格内用方向键移动，Page Up 和 Page Down 翻页，回车或空格选定。按 Esc 收起，浏览期间不改变已选值。
+zcBJ626gDyhiSCyxqmeDdA 底部可清空，或按设备本地日期选择今天、本月或今年。
+_uPvV7yCSH6CogXn1pgY7g # 精度与返回值
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qIOvs9H3Fi5aPQXDtbA--w const bill = InputMonth(form, onChange),
+uTbvshaJPM7kzhaM_pz8gg graduation = InputYear(form)
+1NeUNsbDqEilVRllbjtQKQ bill.init('账单月份')
+1ZL7FOncSwljnXQmbXPJHw bill.setVal('2026-06')
+d-zDaBXuD_IBeQCRt2xD5g graduation.init('毕业年份')
+oOmVEd87huVU3sypk3mSCA graduation.setVal('2024')
+j9puHgaNvpb1sY_XsgqlVw ```
+7NTQHMYB2wybohRFFrzWIg 同一模块默认导出 `InputDate`，具名导出 `InputMonth`、`InputYear`。三个入口都接收挂载容器和可选的 `onChange(value)`。
+pur4YbVb6fCah_x6KVTvLg 值依次为 `YYYY-MM-DD`、`YYYY-MM`、`YYYY`，年份范围为 0001 至 9999。清空时为 `''`。仅在用户提交的有效值发生变化时通知。
+WQeU3-C1TtLkpdUC4_nNYg `init(label)` 更新浮动标签。切换语言时可再次调用，保留输入、选择和浏览位置。
+wdaAN5Y_HfTu05TEKLeIPg `setVal(text, notify = false)` 写入并整理格式。成功返回 `true`，无效时返回 `false` 并保持原值。传入 `true` 可在值变化时通知。
+dH8KKGeMeAQ1b0pPA8-MLw `getVal()` 返回上次提交的有效值。`input` 是原生输入框，支持设置 `name`、`required`、`disabled`。读取未提交的原文用 `input.value`。
+nCKBydag1ip7qOapStwzTg `unmount()` 收起日历，移除节点和监听。
+@README.md/en/RT4wA4FzXUOBF4gUoEHrUQ
+ya5W-BJM0GfYVX1V_PE0Kg # Type manually or pick a date, month, or year from the calendar
+b6i_Z8EO3QNalDdXvbRRgQ Choose the precision you need. Use `InputDate` for departure dates, `InputMonth` for billing months, and `InputYear` for graduation years. Months and years never pad with fictional days or months.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+BSMopWubZ5ghllru1RhbeA const departure = InputDate(form)
+GMIxiDTng0rakt2dIMUNVA departure.init('Departure Date')
+j9puHgaNvpb1sY_XsgqlVw ```
+Q6bSLwE9rTa1V85AJbmNEw # Input and Selection
+KOG_EIr-QWEdmrDIzhJ9_w Type `20280229`, `2028/2/29`, or `2028-2-29`; after pressing Enter or losing focus, the display normalizes to `2028-02-29`. Invalid dates keep the original text with a warning; press Esc to restore the last valid value.
+zIH6dNXmM87J1hN2Ym9OlA Click the calendar on the right or press ↓ in the input field to expand. Click the year or month at the top to jump; use the left/right buttons to page through. Each week starts on Monday.
+JFeWj8QrxocyABTUcmNgWw Use arrow keys to move within date cells, Page Up and Page Down to flip months, and Enter or Space to select. Press Esc to collapse; browsing does not alter the selected value.
+zcBJ626gDyhiSCyxqmeDdA The footer lets you clear the value or pick today, this month, or this year based on the device's local date.
+_uPvV7yCSH6CogXn1pgY7g # Precision and Return Values
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qIOvs9H3Fi5aPQXDtbA--w const bill = InputMonth(form, onChange),
+uTbvshaJPM7kzhaM_pz8gg graduation = InputYear(form)
+1NeUNsbDqEilVRllbjtQKQ bill.init('Billing Month')
+1ZL7FOncSwljnXQmbXPJHw bill.setVal('2026-06')
+d-zDaBXuD_IBeQCRt2xD5g graduation.init('Graduation Year')
+oOmVEd87huVU3sypk3mSCA graduation.setVal('2024')
+j9puHgaNvpb1sY_XsgqlVw ```
+7NTQHMYB2wybohRFFrzWIg The module's default export is `InputDate`, with named exports `InputMonth` and `InputYear`. All three entry points accept a mount container and an optional `onChange(value)`.
+pur4YbVb6fCah_x6KVTvLg Values are `YYYY-MM-DD`, `YYYY-MM`, and `YYYY` respectively, with a year range of 0001 to 9999. When cleared, the value is `''`. Notifications fire only when the user's submitted valid value changes.
+WQeU3-C1TtLkpdUC4_nNYg `init(label)` updates the floating label. It can be called again when switching languages, preserving the input, selection, and browsing position.
+wdaAN5Y_HfTu05TEKLeIPg `setVal(text, notify = false)` writes the value and normalizes the format. Returns `true` on success; returns `false` and keeps the original value when invalid. Pass `true` for `notify` to fire a notification on value change.
+dH8KKGeMeAQ1b0pPA8-MLw `getVal()` returns the last submitted valid value. `input` is the native input element, supporting `name`, `required`, and `disabled`. Use `input.value` to read the unsubmitted raw text.
+nCKBydag1ip7qOapStwzTg `unmount()` collapses the calendar and removes the DOM node and event listeners.
+$8olnVshA076kxL6pPyOczA
+dvAiM1QaHYvjgrmUr_eD-w 打开日历
+w1svEayZY8o_4k2igL0aKQ 上一页
+kzi4b1wfEJKHiYrxmy2gjw 下一页
+wFpjeC4OdD5FXUuSoGgWPw 清空
+p436XCdtv13G_VoKseRGBQ 今天
+pNHJE8Dk5YNKm9duFLU9wg 本月
+6Cjs1HIQCXaidEnONfDU7A 今年
+lCFAxmgUxu07-Rb26ETLQQ 请输入有效日期，格式为 $[format]
+@_.nt/en/8olnVshA076kxL6pPyOczA
+dvAiM1QaHYvjgrmUr_eD-w Open Calendar
+w1svEayZY8o_4k2igL0aKQ Previous Page
+kzi4b1wfEJKHiYrxmy2gjw Next Page
+wFpjeC4OdD5FXUuSoGgWPw Clear
+p436XCdtv13G_VoKseRGBQ Today
+pNHJE8Dk5YNKm9duFLU9wg This Month
+6Cjs1HIQCXaidEnONfDU7A This Year
+lCFAxmgUxu07-Rb26ETLQQ Please enter a valid date in the format $[format]

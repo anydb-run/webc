@@ -1,0 +1,271 @@
+body
+  min-height 100dvh
+  display flex
+  flex-direction column
+
+.SiteMain
+  flex 1 0 auto
+  display flex
+  flex-direction column
+  padding-top 12px
+  padding-bottom 108px
+
+  // Account for the space below the navigation before the menu sticks.
+  .Nav:not(.Hide) + & .Menu.DocRail
+    --rail-gap 40px
+
+  @media (max-width 700px)
+    padding-top 8px
+    padding-bottom 76px
+
+.HomePage>.Md
+  --c-main #db0914
+
+  &>p:first-child
+    font-size 16px
+    text-wrap balance
+
+  &>ul
+    gap 12px
+    color #303035
+
+.HomeHero
+  display flex
+  flex-direction row-reverse
+  align-items center
+  justify-content space-between
+  gap 40px
+  margin-block 32px 10px
+  // Match the article's inline padding and 1px border.
+  padding-inline 25px
+
+  .HomeLogo
+    position relative
+    flex-shrink 0
+    // Align the tips with the visible title and the bottom of the buttons.
+    width 207px
+    margin-top 13px
+    aspect-ratio 1
+
+    // Two chords of the 54-unit disc and the folded tip in a 64-unit square.
+    &:not(.Ready)
+      &::before, &::after
+        content ''
+        position absolute
+        inset 0
+
+      &::before
+        inset 4.6875% 4.6875% 10.9375% 10.9375%
+        border-radius 50%
+        background linear-gradient(150deg, #ff3726, #bd001a)
+        mask linear-gradient(125deg, #000 30.45%, transparent 30.45%), linear-gradient(145deg, transparent 69.55%, #000 69.55%)
+
+      &::after
+        clip-path polygon(0 100%, 67.1875% 0, 75% 25%, 100% 32.8125%)
+        background linear-gradient(135deg, #ff513a, #ed0012 50%, #d80012 50%, #97000e)
+
+    // Restore the logo as the percentage reference when the canvas lands.
+    &.Ready:has(>canvas.Flight)
+      position static
+
+    canvas
+      position absolute
+      left -12.5%
+      bottom -12.5%
+      width 0
+      pointer-events none
+      visibility hidden
+      filter drop-shadow(0 10px 9px #82001726)
+
+      &.Flight
+        position fixed
+        inset 0 auto auto 0
+        transform-origin 0 0
+        z-index 101
+
+    &.Ready
+      @media (prefers-reduced-motion no-preference)
+        cursor pointer
+
+      canvas
+        visibility visible
+
+  &>.H1
+    margin 0
+    padding 0
+    text-align start
+    min-width 0
+    user-select none
+
+    &>h1
+      --bg-head linear-gradient(180deg, #050505, #242426)
+      --sh-head 0 3px 3px #ffffff2e
+      font-size 100px
+      font-weight 800
+      line-height 1
+      letter-spacing -5px
+      margin-bottom 16px
+
+    &>.Brief
+      font-size 21px
+      font-weight 500
+      letter-spacing 0
+      line-height 1.5
+
+  .HomeActs
+    --bg-main #ff0912
+    display flex
+    flex-wrap wrap
+    gap 12px
+    margin-top 28px
+    max-width 384px
+
+    &>a
+      flex-grow 1
+
+  @media (max-width 700px)
+    display grid
+    grid-template-columns minmax(0, 1fr) 56px
+    gap 0
+    margin-block 8px 4px
+    padding-inline 15px
+
+    .HomeLogo
+      grid-area 1 / 2
+      width 100%
+      margin-top 8px
+
+      canvas
+        filter drop-shadow(0 4px 3px #82001726)
+
+    &>.H1
+      display contents
+
+      &>h1
+        --sh-head 0 2px 2px #ffffff2b
+        grid-area 1 / 1
+        font-size 68px
+        letter-spacing -3px
+        margin-bottom 0
+
+      &>.Brief
+        grid-column 1 / -1
+        font-size 19px
+        margin 14px 0 0
+
+    .HomeActs
+      grid-column 1 / -1
+      margin-top 20px
+
+.IndexPage
+  .IndexToggle
+    display none
+
+  .MenuHead, .MenuList>.MenuItem
+    display flex
+    align-items center
+    justify-content space-between
+    gap 12px
+
+  .IndexCount
+    font-size 13px
+    font-variant-numeric tabular-nums
+    color var(--c-meta)
+
+  .A>.IndexCount
+    font-weight 600
+
+  .Section
+    scroll-margin-top 92px
+
+  // Leave enough room for the last anchor to reach the scroll spy.
+  .Section:last-child
+    min-height calc(100dvh - 200px)
+
+  @media (min-width 1100px)
+    .CardLi
+      grid-template-columns repeat(3, minmax(0, 1fr))
+
+    .CardLi:has(> :nth-child(4):last-child)
+      grid-template-columns repeat(4, minmax(0, 1fr))
+
+  @media (max-width 760px)
+    &>.PageStack, .IndexToggle
+      grid-area 1 / 1
+
+    .IndexToggle
+      display inline-flex
+      justify-self end
+      position sticky
+      top var(--nav-top)
+      z-index 10
+
+      .Nav.Hide + .SiteMain &
+        top 12px
+
+      &>.Ico
+        mask-image url('./svg/list.svg')
+
+    &:has(:popover-open)
+      .CardLi
+        pointer-events none
+
+    .Menu.DocRail
+      display none
+
+      &:popover-open
+        display flex
+        position fixed
+        inset var(--menu-top) auto auto
+        max-height calc(100dvh - var(--menu-top) - 16px)
+        inset-inline-end var(--pad-x)
+        margin 0
+        width min(248px, 90vw)
+        background var(--bg-glass)
+        box-shadow 0 10px 36px #0002, 0 2px 6px #0001
+        transition none
+
+      &::backdrop
+        background #10182014
+
+      .MenuItem
+        min-height 44px
+        box-sizing border-box
+        font-size 15px
+
+    .Section
+      scroll-margin-top 82px
+
+      &>.O
+        padding-inline-end 56px
+
+      &:first-child>.O
+        min-height 44px
+        margin-bottom 8px
+
+      &.Down
+        scroll-margin-top 22px
+
+.BlogRss>.Ico
+  mask-image url('./svg/rss.svg')
+
+// Blog is master-detail on narrow screens: index shows the list, a post shows the article (back lives in #NavL)
+@media (max-width 860px)
+  .DocGrid.BlogPost>.Timeline, .DocGrid.BlogIdx>.DocMain
+    display none
+
+.BlogMeta
+  display flex
+  align-items center
+  flex-wrap wrap
+  gap 6px 12px
+  color var(--c-meta, #86868b)
+  font-size 13px
+  letter-spacing 0.5px
+
+.BlogDate
+  font-variant-numeric tabular-nums
+
+.UseSec, .DemoSec, .DocSec, .Sandbox
+  width 100%
+  min-width 0

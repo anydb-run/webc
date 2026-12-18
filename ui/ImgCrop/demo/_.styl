@@ -1,0 +1,52 @@
+.ImgCropDemo
+  .CropSamples
+    display grid
+    grid-template-columns repeat(5, minmax(0, 1fr))
+    gap 10px
+
+  .CropSample
+    display grid
+    gap 7px
+    min-width 0
+    padding 4px
+    background none
+    border none
+    border-radius 10px
+    color #555
+    font-size 12px
+    font-variant-numeric tabular-nums
+    cursor pointer
+
+    &:focus-visible
+      outline 2px solid var(--c-ink)
+      outline-offset 2px
+
+    &>.Avatar
+      width 100%
+      height 40px
+      border-radius 7px
+
+      &.Peaks
+        background-image url('./svg/peaks.svg')
+
+      &.Balloon
+        background-image url('./svg/balloon.svg')
+
+      &.Valley
+        background-image url('./svg/valley.svg')
+
+      &.Beacon
+        background-image url('./svg/beacon.svg')
+
+    @media (hover hover)
+      &:hover>.Avatar
+        outline 1px solid #0005
+        outline-offset 2px
+
+    &[aria-pressed="true"]
+      color var(--c-ink)
+      font-weight 600
+
+      &>.Avatar
+        outline 2px solid currentColor
+        outline-offset 2px

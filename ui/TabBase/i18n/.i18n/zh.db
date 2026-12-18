@@ -1,0 +1,36 @@
+$R93fyrynvpwVtieVpYPNVQ
+Y92KrW0-pgTY5x2Gr5x30w # 可自定义外观的标签导航
+U-Z8kCkDUy10sM7B9aQBTw [Tab](https://webc.site/zh/ui/Tab) 和 [TabLine](https://webc.site/zh/ui/TabLine) 共用这套选中状态和键盘操作。只需要标签导航时可以直接使用。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+7k3Ypn6ouaGWUoBX-AbHlg const { nav, setVal, setLabels, unmount } = TabBase(
+uJ6M4amzS2JmUFqU78kvQg host,
+2EXOFTowGT47I_GMu9mRiQ [['day', '日'], ['week', '周']],
+nK9W6iFWU_iuXw5-vX3A1Q 'day',
+YdcWY7fT9uxuksFoSAHgWg (value, keyboard) => show(value)
+j9puHgaNvpb1sY_XsgqlVw ```
+QTvfHt0EA1PnUOpHtGXm6w 每项依次是值、标签和可选的 `render(button, label)`。渲染回调可返回清理函数。
+1GcCykcZgE_bDKrJS7X4Rw 左右方向键循环切换，`Home` 和 `End` 选中首尾。标签按钮使用 `.TabBtn`，选中时增加 `.A`。
+C7XuuHn5nWycKfrXbScn5A `setVal(value, false)` 切换时不触发第四个参数 `onChange(value, keyboard)`。第五个参数 `onSelect(value, index, previous)` 用于同步外部视图，初始化和静默切换时也会执行。首次调用的上一项下标是 -1。
+VuhasX_RIRfp5Qon5sEU1Q 用 `setLabels(labels)` 原地更新标签，卸载时调用 `unmount()`。
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+1ripGNRZDkG1_FWwiBUzNQ `TabBase(dom, item_li, active_val, onChange, onSelect)` 返回 `{ nav, setVal, setLabels, unmount }`。`item_li` 每项是 `[value, label = '', render?]`，`render(button, label)` 可返回清理函数。`active_val` 不存在时选中第一项。
+Y2fxelxoB4Xh3qs9tEoDzA `onChange(value, keyboard)` 在用户切换时触发，`keyboard` 表示通过键盘切换。`onSelect(value, index, previous)` 在初始化、用户切换和静默切换后触发，初始化的上一项下标为 -1。
+H18ZpZw6PxSREJK2_eAKWA `setVal(value, notify = true, keyboard = false)` 更新选中值，`notify` 为假时不调用 `onChange`。`setLabels(label_li)` 按下标更新标签文案，未提供的项保持原样。
+@README.md/en/R93fyrynvpwVtieVpYPNVQ
+Y92KrW0-pgTY5x2Gr5x30w # A label navigation with customizable appearance
+U-Z8kCkDUy10sM7B9aQBTw [Tab](https://webc.site/zh/ui/Tab) and [TabLine](https://webc.site/zh/ui/TabLine) share this set of selection states and keyboard operations. You can use them directly when you only need label navigation.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+7k3Ypn6ouaGWUoBX-AbHlg const { nav, setVal, setLabels, unmount } = TabBase(
+uJ6M4amzS2JmUFqU78kvQg host,
+2EXOFTowGT47I_GMu9mRiQ [['day', 'Day'], ['week', 'Week']],
+nK9W6iFWU_iuXw5-vX3A1Q 'day',
+YdcWY7fT9uxuksFoSAHgWg (value, keyboard) => show(value)
+j9puHgaNvpb1sY_XsgqlVw ```
+QTvfHt0EA1PnUOpHtGXm6w Each item consists of a value, a label, and an optional `render(button, label)`. The render callback can return a cleanup function.
+1GcCykcZgE_bDKrJS7X4Rw The left and right arrow keys cycle through items, while `Home` and `End` select the first and last items. Label buttons use `.TabBtn`, and `.A` is added when selected.
+C7XuuHn5nWycKfrXbScn5A `setVal(value, false)` does not trigger the fourth parameter `onChange(value, keyboard)` when toggling. The fifth parameter `onSelect(value, index, previous)` is used to synchronize the external view and is also called during initialization and silent toggles. The previous index passed on the first call is -1.
+VuhasX_RIRfp5Qon5sEU1Q Use `setLabels(labels)` to update the labels in place, and call `unmount()` when unmounting.
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+1ripGNRZDkG1_FWwiBUzNQ `TabBase(dom, item_li, active_val, onChange, onSelect)` returns `{ nav, setVal, setLabels, unmount }`. Each item in `item_li` is `[value, label = '', render?]`; `render(button, label)` may return a cleanup function. When `active_val` is not found, the first item is selected.
+Y2fxelxoB4Xh3qs9tEoDzA `onChange(value, keyboard)` is triggered when the user switches; `keyboard` indicates whether the switch was made via the keyboard. `onSelect(value, index, previous)` is triggered after initialization, user switching, and silent switching; the previous index is -1 on initialization.
+H18ZpZw6PxSREJK2_eAKWA `setVal(value, notify = true, keyboard = false)` updates the selected value; when `notify` is false, `onChange` is not invoked. `setLabels(label_li)` updates label text by index; items not provided are kept as-is.

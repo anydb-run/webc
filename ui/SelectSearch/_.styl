@@ -1,0 +1,46 @@
+.SelectSearch
+  width 100%
+  min-width 0
+
+  &>.Input
+    --in-end 18px
+
+    &::after
+      content ''
+      position absolute
+      inset-inline-end 10px
+      top 18px
+      width 14px
+      height 14px
+      mask var(--ico-chevron) center / contain no-repeat
+      background currentColor
+      rotate 90deg
+      pointer-events none
+
+    &:has([aria-expanded="true"])::after
+      rotate 270deg
+
+  .SelectSearchList
+    overflow hidden
+
+    &>.Scroll
+      max-height min(36dvh, 286px)
+
+  .SelectSearchOption, .SelectSearchEmpty
+    gap 8px
+    min-height 40px
+    padding-block 8px
+    border-radius 9px
+
+  .SelectSearchEmpty
+    padding-inline 10px
+
+  .SelectSearchOption
+    &>span
+      font-variant-numeric tabular-nums
+      pointer-events none
+
+    &[aria-selected="true"]:not(.Chosen)
+      background color-mix(in srgb, var(--c-main) 7%, transparent)
+      outline 1px solid color-mix(in srgb, var(--c-main) 32%, transparent)
+      outline-offset -1px

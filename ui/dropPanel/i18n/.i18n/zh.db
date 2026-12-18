@@ -1,0 +1,24 @@
+$MMDAY_ycCoX_CZhbHhMTrQ
+brMyGYChdW1bsVnQSBRk_g # 在触发按钮附近展开浮层并管理关闭时机
+p8Otgd0-T8-kjv0JHBXTaQ 供 Select、SelectSearch、DropMenu 和 InputDate 复用。搭配 Lg 的 LgPanel 样式统一边框、圆角、背景与阴影。浮层使用浏览器顶层，避免被滚动容器裁切。调用方负责内容、角色、触发事件和打开后的焦点。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+982488MJA-jPeuYkYYBymA const panel = dropPanel(root, trigger, menu)
+J4h8aOzhO-dqqst5Py_E_A panel.open()
+j9puHgaNvpb1sY_XsgqlVw ```
+dA6scaFa5TyqOcrt1DNseQ `root` 包含触发按钮 `trigger` 和浮层 `menu`。第四个参数可指定定位元素，默认用按钮。
+l-y-KTU0CSnZJh3hIZ4G4w 第五个参数 `fit(menu, width, height)` 可按外层行的宽度和可用高度调整网格大小，优先在上方显示。
+ns-BU_3q2ao3OYgdPCEZtQ `isOpen()` 查询状态。触发元素的 `aria-expanded` 表示展开状态，浮层样式可用 `:popover-open` 选择。`position()` 在内容变化后重新定位。
+HqTvgliSodskxh7WeO3dQw `close()` 收起，`dismiss()` 同时把焦点还给按钮。按 Esc 等同于 `dismiss()`。点击外部、焦点移出、滚动外层或调整窗口大小时收起。
+6zMgF4AzyXl2RdVgKWPqCA `unmount()` 收起并清理监听，节点由调用方移除。
+@README.md/en/MMDAY_ycCoX_CZhbHhMTrQ
+brMyGYChdW1bsVnQSBRk_g # Expand a floating layer near the trigger button and manage its dismiss timing
+p8Otgd0-T8-kjv0JHBXTaQ Reused by Select, SelectSearch, DropMenu, and InputDate. Pairs with Lg's LgPanel style to unify border, corner radius, background, and shadow. The floating layer uses the browser's top layer to avoid being clipped by scroll containers. Callers are responsible for content, role, trigger events, and focus after opening.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+982488MJA-jPeuYkYYBymA const panel = dropPanel(root, trigger, menu)
+J4h8aOzhO-dqqst5Py_E_A panel.open()
+j9puHgaNvpb1sY_XsgqlVw ```
+dA6scaFa5TyqOcrt1DNseQ `root` contains the trigger button `trigger` and the floating layer `menu`. The fourth argument can specify a positioning element; defaults to the button.
+l-y-KTU0CSnZJh3hIZ4G4w The fifth argument `fit(menu, width, height)` adjusts grid size based on the outer row's width and available height, preferring to display above.
+ns-BU_3q2ao3OYgdPCEZtQ `isOpen()` queries the state. The trigger element's `aria-expanded` indicates the expanded state, and popover styles can be targeted with `:popover-open`. `position()` repositions after content changes.
+HqTvgliSodskxh7WeO3dQw `close()` collapses; `dismiss()` also returns focus to the button. Pressing Esc is equivalent to `dismiss()`. Clicking outside, focus leaving, scrolling the outer container, or resizing the window collapse it.
+6zMgF4AzyXl2RdVgKWPqCA `unmount()` collapses and cleans up listeners; the caller removes the node.

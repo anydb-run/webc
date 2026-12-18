@@ -1,0 +1,21 @@
+# Sguab sìos gus falach, sguab suas gus nochdadh
+
+Èist ri stiùir an t-suidheachain-sguaba, agus le criathar dìon-creathaidh, brosnachaidh e staid falaichte no nochdadh na bàra-nàbaidh no na bàra-innealan snàmh.
+
+## Eisimpleir cleachdaidh
+
+```js
+import scrollHide from './ui/scrollHide/_.js'
+
+const un = scrollHide(scroll_view, (hide) => {
+  nav.classList.toggle('Hide', hide)
+})
+```
+
+## Paramadairean agus luachan tilleadh
+
+- `scroll_view`：eileamaid an t-suidheachain airson èisteachd ris an sguabadh
+- `onChange(hide)`：call-aire nuair a dh'atharraicheas an staid; cuir `true` airson falach le sguabadh sìos, agus `false` airson nochdadh le sguabadh suas
+- `offset = 48`：criathar sàbhailteachd aig a' mhullach; ma tha an t-astar-sguaba nas lugha na an luach seo, cumaidh e ri fhaicinn an-còmhnaidh
+- `delta = 6`：criathar ceum-dìon-creathaidh; sgriobas e creathaidhean beaga gus casg a chur air soilleireachadh tric
+- Thilleas e gnìomh glanaidh `unmount()` airson an èisteachd-sguaba a sgrios

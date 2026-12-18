@@ -1,0 +1,26 @@
+$kirINXfBR1lWnbyqpsVSzA
+uCj6C4V_Rcj9jQ9VAgYLNw # 短下划线标签栏
+SWUT-_fPEfgUbdac37t84A 运行 `webc add TabLine`。适合在同一区域切换几种视图，例如「最近阅读」和「我的收藏」。当前标签用深色文字和短下划线标识。需要自带内容面板或保存选择时可使用 [Tab](https://webc.site/zh/ui/Tab)。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+BJErSfowpE2VyJRxoLI7gw import TabLine from './ui/TabLine/_.js'
+OKj--zL3xtM2alNwIfBIsA const [init, setVal, unmount] = TabLine(host, ['recent', 'saved'], 'recent', showList)
+RfEVqYTgzMwbzN7e6fKESg init('阅读记录', ['最近阅读', '我的收藏'])
+j9puHgaNvpb1sY_XsgqlVw ```
+VCMg9evq_zmfc1Kr77ncXg `TabLine(dom, value_li, active_val, onChange)` 按顺序挂载标签，值可用数字或字符串。页面自行渲染初始内容。
+BzUi-HJewKBWuAXxWO0AHQ `init(title, label_li)` 一次设置标签栏的无障碍名称和各项文案。切换语言时再次调用，保留选中项和焦点。
+KYuh8x6sVVvtg650td80TQ 点击或按左右方向键切换标签，`Home` 和 `End` 移至首尾。选中值变化时调用 `onChange(value, keyboard)`，无需返回值。`keyboard` 表示通过方向键或首尾键切换，适合在重建表单后恢复焦点。
+W832nEVCg6W7Z1czL1mYuQ `setVal('saved')` 主动切换，`setVal('saved', false)` 只同步选中状态。离开页面时调用 `unmount()`。
+9tGtajL80BCDsmyzuwVE6A [Auth](https://webc.site/zh/ui/Auth) 组合本组件和 [DropChoice](https://webc.site/zh/ui/DropChoice)。手机密码和短信登录共用一个标签，下拉菜单标记当前方式。
+@README.md/en/kirINXfBR1lWnbyqpsVSzA
+uCj6C4V_Rcj9jQ9VAgYLNw # Short Underscore Tab Bar
+SWUT-_fPEfgUbdac37t84A Run `webc add TabLine`. Ideal for switching between several views in the same area, such as "Recently Read" and "My Favorites". The active tab is marked with dark text and a short underscore. Use [Tab](https://webc.site/zh/ui/Tab) if you need a built-in content panel or need to persist selections.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+BJErSfowpE2VyJRxoLI7gw import TabLine from './ui/TabLine/_.js'
+OKj--zL3xtM2alNwIfBIsA const [init, setVal, unmount] = TabLine(host, ['recent', 'saved'], 'recent', showList)
+RfEVqYTgzMwbzN7e6fKESg init('Reading History', ['Recently Read', 'My Favorites'])
+j9puHgaNvpb1sY_XsgqlVw ```
+VCMg9evq_zmfc1Kr77ncXg `TabLine(dom, value_li, active_val, onChange)` mounts tabs in sequence. Values can be numbers or strings. The page is responsible for rendering the initial content.
+BzUi-HJewKBWuAXxWO0AHQ `init(title, label_li)` sets the accessibility name and all tab labels in one call. Call it again when switching languages to preserve the selected tab and focus.
+KYuh8x6sVVvtg650td80TQ Click or use the left/right arrow keys to switch tabs. `Home` and `End` jump to the first and last tab. When the selected value changes, `onChange(value, keyboard)` is called. No return value is needed. `keyboard` indicates the switch was made via arrow keys or Home/End, which is useful for restoring focus after rebuilding a form.
+W832nEVCg6W7Z1czL1mYuQ `setVal('saved')` actively switches the tab. `setVal('saved', false)` only syncs the selection state. Call `unmount()` when leaving the page.
+9tGtajL80BCDsmyzuwVE6A [Auth](https://webc.site/zh/ui/Auth) combines this component with [DropChoice](https://webc.site/zh/ui/DropChoice). Phone password and SMS login share a single tab, with the dropdown menu marking the current method.

@@ -1,0 +1,77 @@
+.NavMenu
+  display flex
+  align-items center
+
+  &>.NavMenuBtn
+    display var(--menu-trigger, none)
+
+    &>.Ico
+      mask-image url('./svg/menu.svg')
+
+  &>.NavList
+    display var(--menu-links, flex)
+    align-items center
+    gap 10px
+
+  &>.NavList.Expanded
+    display flex
+    flex-wrap wrap
+    position absolute
+    inset-inline 0
+    top 100%
+    padding 12px
+    background var(--bg-glass)
+
+  &.Fold
+    --menu-trigger flex
+    --menu-links none
+
+  @media (max-width 860px)
+    &.FoldMob
+      --menu-trigger flex
+      --menu-links none
+
+  @media (max-width 700px)
+    --menu-trigger flex
+    --menu-links none
+
+.Side > .SideIn:has(.NavDrawer)
+  width 220px
+  max-width calc(100% - 24px)
+
+.NavDrawer
+  position relative
+  display flex
+  flex-direction column
+  align-items center
+  gap 10px
+  margin auto 20px
+  padding 28px 0 40px
+  box-sizing border-box
+
+  &>.NavLink
+    max-width 100%
+    height auto
+    min-height 44px
+    padding-block 8px
+    white-space normal
+    text-align center
+    overflow-wrap anywhere
+    backdrop-filter none
+
+    &:active
+      transform none
+
+    // Extend the centered pill's hit area to the edges of the drawer row.
+    &::after
+      content ''
+      position absolute
+      inset-inline 0
+      height 44px
+
+    &.A
+      padding-block 6px
+
+    &:not(.A):not(:hover):not(:focus-visible)
+      background transparent
+      border-color transparent

@@ -1,0 +1,24 @@
+$v4WWN6PUD_w8QmrIpjoXQQ
+IaN3Ro4J6UDlC6r6u9_dXw # 圆形头像
+PwO0RNpPTlyKJgWYJiA8GA 运行 `webc add Avatar`。在账号列表或个人资料中展示头像，图片按中心裁剪为圆形。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XjTJleLGjHxu3qVGJtuouw import Avatar from './ui/Avatar/_.js'
+o2A3fDq8PWv5-FQiguokdw const unmount = Avatar(host, '/avatars/mira.webp', 'Mira')
+j9puHgaNvpb1sY_XsgqlVw ```
+GlDjemDv3cY_BDyS2ssH2Q `Avatar(dom, url, alt?)` 挂载图片并返回卸载函数。图片旁已有昵称时省略替代文本。
+HU0TQjxUBcwEOhu77vJO6w 没有头像地址时无需挂载。图片加载失败时组件自行移除，不显示首字、占位图或破图。
+8v_8w7xmOAD0mj8xs2JArg 静态头像可用命名导出 `avatarClass(dom, cls, alt?)`。给 `.Avatar.Sunset` 设置 `background-image: url('./svg/sunset.svg')`，调用 `avatarClass(host, 'Sunset', 'Mira')` 即可。返回值同样是卸载函数。
+rBGt7c27RSRV-FbRhX7IoA 默认直径为 40 像素，在容器上设置 `--avatar-size` 可调整大小。离开页面时调用 `unmount()`。
+mG768hTvo3qNO0pyJwZAqw [Auth](https://webc.site/zh/ui/Auth) 使用账号列表的可选头像地址。头像位于账号行尾。已退出账号的头像使用灰度滤镜，其他账号保留原色。
+@README.md/en/v4WWN6PUD_w8QmrIpjoXQQ
+IaN3Ro4J6UDlC6r6u9_dXw # Circular Avatar
+PwO0RNpPTlyKJgWYJiA8GA Run `webc add Avatar`. Displays avatars in the account list or profile, with the image center-cropped into a circle.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XjTJleLGjHxu3qVGJtuouw import Avatar from './ui/Avatar/_.js'
+o2A3fDq8PWv5-FQiguokdw const unmount = Avatar(host, '/avatars/mira.webp', 'Mira')
+j9puHgaNvpb1sY_XsgqlVw ```
+GlDjemDv3cY_BDyS2ssH2Q `Avatar(dom, url, alt?)` mounts the image and returns an unmount function. Omit the alt text when a nickname already appears beside the image.
+HU0TQjxUBcwEOhu77vJO6w No need to mount when there is no avatar URL. If the image fails to load, the component removes itself—no initial letter, placeholder, or broken image is shown.
+8v_8w7xmOAD0mj8xs2JArg For static avatars, use the named export `avatarClass(dom, cls, alt?)`. Set `background-image: url('./svg/sunset.svg')` on `.Avatar.Sunset`, then call `avatarClass(host, 'Sunset', 'Mira')`. The return value is likewise an unmount function.
+rBGt7c27RSRV-FbRhX7IoA The default diameter is 40 pixels; set `--avatar-size` on the container to adjust the size. Call `unmount()` when leaving the page.
+mG768hTvo3qNO0pyJwZAqw [Auth](https://webc.site/zh/ui/Auth) uses the optional avatar URL from the account list. The avatar sits at the end of each account row. Avatars of signed-out accounts are rendered with a grayscale filter; all other accounts retain their original colors.

@@ -1,0 +1,282 @@
+$bg-ok = linear-gradient(135deg, var(--c-ok), #005a41)
+$bg-err-soft = linear-gradient(180deg, #fef2f2, #fee2e2)
+$c-err-bd = #fca5a5
+
+.Captcha
+  align-items stretch
+  box-shadow 0 4px 12px #00000004, 0 1px 2px #00000003, inset 0 1px 0 #fff9
+  box-sizing border-box
+  display flex
+  flex-direction column
+  gap 10px
+  max-width 100%
+  padding 12px
+  user-select none
+  width 344px
+
+  .CapHead, .CapBar, .CapVisual
+    display flex
+    flex-shrink 0
+
+  .CapBar, .CapVisual
+    align-items center
+    width 100%
+
+  .CapHead
+    flex-direction column
+    gap 10px
+    height 88px
+
+  .CapBar
+    gap 8px
+    height 34px
+
+  .CapVisual
+    box-sizing border-box
+    direction ltr
+    gap clamp(8px, calc(50% - 110px), 24px)
+    height 44px
+    justify-content center
+    overflow visible
+    padding 0 4px
+
+  .CapSkel, .CapTipBox
+    align-items center
+    display flex
+    gap 7px
+
+  .CapSkel::before, .CapSkel::after
+    background linear-gradient(135deg, #f1f5f9, #e2e8f0)
+    content ''
+
+  .CapSkel::before, .CapTipNum
+    border-radius 50%
+    flex-shrink 0
+    height 22px
+    width 22px
+
+  .CapTipNum, .CapBd
+    align-content center
+    background linear-gradient(135deg, #10b981, #059669)
+    box-shadow inset 0 1px 3px #004b3636
+    box-sizing border-box
+    color #fff
+    display block
+    font-size 13px
+    font-variant-numeric tabular-nums
+    font-weight 850
+    line-height 1
+    text-align center
+    text-box trim-both cap alphabetic
+    text-shadow 0 1px 1px #00543b40
+
+  .CapRetry
+    align-items center
+    border 1px solid $c-err-bd
+    border-radius 14px
+    display flex
+    flex-shrink 0
+    font-size 12px
+    font-variant-numeric tabular-nums
+    font-weight 600
+    height 28px
+    justify-content center
+    letter-spacing 0.5px
+    line-height 1
+    padding 0 14px
+
+  .CapTitle, .CapRef
+    align-items center
+    background var(--bg-ctl)
+    border 1px solid var(--c-line, #00000014)
+    border-radius 10px
+    box-shadow var(--sh-ctl)
+    box-sizing border-box
+    display flex
+    height 34px
+    justify-content center
+
+  .CapTitle
+    color var(--c-ink, #1e293b)
+    flex 1
+    font-size 13px
+    font-weight 600
+    letter-spacing 0.5px
+    line-height 1
+    min-width 0
+    overflow hidden
+    padding 0 12px
+    transition background 0.2s, border-color 0.2s, color 0.2s
+    white-space nowrap
+
+  .CapRef
+    color var(--c-ink)
+    cursor pointer
+    flex-shrink 0
+    outline none
+    padding 0
+    transition background 0.2s, border-color 0.2s, transform 0.16s
+    width 34px
+
+    &::before
+      background currentColor
+      content ''
+      height 16px
+      mask-image url('./svg/refresh.svg')
+      mask-position center
+      mask-repeat no-repeat
+      mask-size contain
+      transition transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s
+      width 16px
+
+    &:disabled
+      opacity 0.5
+      pointer-events none
+
+    &:hover
+      background var(--bg-main)
+      border-color var(--c-main, #0071e3)
+      color #fff
+
+      &::before
+        transform rotate(180deg)
+
+    &:active
+      transform scale(0.94)
+
+  .CapSkel::after, .CapTipIco
+    border-radius 10px
+    box-sizing border-box
+    flex-shrink 0
+    height 44px
+    width 44px
+
+  .CapTipIco
+    background linear-gradient(135deg, #fffdfa, #fff8f0)
+    border 1px solid #ffedd5
+    box-shadow inset 0 2px 5px #0000000a, inset 0 1px 2px #00000005
+    display grid
+    place-items center
+
+  .CapTipIco::before, .CapMaskIco
+    display block
+    mask-position center
+    mask-repeat no-repeat
+    mask-size contain
+
+  .CapTipIco::before
+    background linear-gradient(135deg, #fbbf24, #ea580c)
+    content ''
+    height 26px
+    mask-image var(--ico)
+    width 26px
+
+  .CapStage
+    aspect-ratio 1 / 1
+    background #0c1427
+    border-radius 12px
+    box-shadow inset 0 1px 3px #00000018
+    cursor crosshair
+    flex-shrink 0
+    overflow hidden
+    position relative
+    width 100%
+
+  .CapImg
+    display block
+    height 100%
+    pointer-events none
+    width 100%
+
+  .CapMask
+    align-items center
+    backdrop-filter blur(8px)
+    background #ffffff66
+    display none
+    inset 0
+    justify-content center
+    position absolute
+    z-index 20
+
+  &.wait, &.suc, &.fail
+    .CapMask
+      display flex
+
+  &.wait .CapTitle
+    color var(--c-sub)
+
+  &.suc, &.fail
+    .CapMask
+      background #fffc
+
+    .CapMaskIco
+      animation cap-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards
+      height 56px
+      width 56px
+
+  &.suc
+    .CapTitle
+      background linear-gradient(180deg, #ecfdf5, #d1fae5)
+      border-color #6ee7b7
+      color var(--c-ok, #047857)
+
+    .CapMaskIco
+      background $bg-ok
+      mask-image var(--ico-check)
+
+  &.fail
+    .CapHead
+      animation cap-shake 0.35s ease
+
+    .CapMaskIco
+      background linear-gradient(135deg, #f87171 0%, #dc2626 100%)
+      mask-image var(--ico-clear)
+      mask-size 82%
+
+  .CapRetry, &.fail .CapTitle
+    background $bg-err-soft
+    border-color $c-err-bd
+    color var(--c-err, #dc2626)
+
+  .CapBd
+    border 2px solid #fff
+    border-radius 50%
+    cursor pointer
+    height 26px
+    margin -13px 0 0 -13px
+    padding 0
+    position absolute
+    transition transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1)
+    width 26px
+    z-index 10
+
+    &:hover
+      transform scale(1.14)
+
+.Box.CapBox
+  & > .Wrap
+    max-width 344px
+
+    & > .BoxCard
+      backdrop-filter none
+      background transparent
+      border none
+      box-shadow none
+      padding 0
+      width auto
+
+@keyframes cap-pop
+  0%
+    opacity 0
+    transform scale(0.6)
+  100%
+    opacity 1
+    transform scale(1)
+
+@keyframes cap-shake
+  0%, 100%
+    transform translateX(0)
+  25%
+    transform translateX(-5px)
+  75%
+    transform translateX(5px)

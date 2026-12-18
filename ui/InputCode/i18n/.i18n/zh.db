@@ -1,0 +1,58 @@
+$EHlEY_or2XXr9LTsoPL_3g
+ajeMUEO4j-QhJX5vYbRRiA # 验证码输入与重发倒计时
+EYhSGWOI67WHzVttw9fVlA 运行 `webc add InputCode`。一个组件挂载账号和验证码两个输入框，一次设置两行文案。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bJHARZeLsbTnCUDPR39IqA const [[email, code], init, unmount] = InputCode(form, sendCode)
+0ljKaY9EATNzHngSCWh8Jw init('邮箱', '验证码', '请输入邮件中的验证码')
+Y-UKUZJE8P7sFcVfsJRmaA code.required = true
+j9puHgaNvpb1sY_XsgqlVw ```
+YjbVKSmB3wN8a9bpuloxCg `InputCode(dom, sendCode, type = 'email')` 默认使用邮箱，账号必填。格式有误时在账号下方提示，并停止发送。短信表单传入 `'tel'`，再调用 `init('手机号', '验证码', '请输入短信中的验证码')`。
+0acnxngwbFhG3V9Gj8eL8g `init(account_label, code_label, hint?)` 原地更新两行标签与验证码提示。省略提示时清除旧提示。切换语言保留输入值、焦点和倒计时。
+Nl5rc8vR8rYR9z8CK2aafg `sendCode(account, signal)` 接收去掉首尾空格的邮箱或手机号字符串和 `AbortSignal`。可直接返回等待秒数，也可返回 `Promise<number>`。演示默认返回 `60`，即 60 秒后允许重发。正式接入时以服务端返回的秒数为准。
+kuJAPSG9Ans_cRqaTnr14Q 只有正数会启动倒计时。返回 `0` 表示未发送，抛出错误时按钮提示重试。发送期间按钮显示 [Load](https://webc.site/zh/ui/Load) 动画，发送成功后显示「已发送」和[圆环倒计时](https://webc.site/zh/ui/Countdown)。悬停、轻触或用键盘聚焦可查看重发提示。发送和倒计时期间不能重复发送。组件卸载会中止发送请求。
+4j6Sc7AQDqloeu2hSzZvPA 发送成功后聚焦验证码输入框。`code.value` 是字符串，保留开头的零。切换账号或发送成功后，旧验证码和对应的错误提示一起清空。切回原账号时恢复剩余时间。
+hvZj7sUFzCmhumw6W-wlBw `unmount()` 卸载两行，取消请求，清理验证码、定时器和监听。
+B9ahFK9FEw7mtyXiLPpOHA # 表单已有账号输入框
+14MeQ5z3-mUJVHRrWm-u4Q 示例中 `initSender` 是本组件导出的 `init`。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+0qifGj3ipJv2gnrrSFB6rw const mount = initSender(sendCode),
+Et9b4zs7KHvUN3zMt7AiRQ [code, init, unmount] = mount(form, account)
+cmLoWJ23_rc-NwWo_q1M6g init('验证码', '请输入邮件中的验证码')
+j9puHgaNvpb1sY_XsgqlVw ```
+RdIZsX7-PeA3Lsm30jdKMw `account` 是已有的原生输入框，由表单管理。复用同一个 `mount` 可跨表单保留倒计时。短信登录、注册和重置密码分别创建发送器，各自独立计时。
+rWF0hcejJH0GTzP19A4UYA 组合 [InputPhone](https://webc.site/zh/ui/InputPhone) 时，使用 `mount(form, phone.input, phone.number)`。可选的第三个参数是读取账号字符串的函数，发送、判断账号变化和倒计时都使用它返回的完整号码。
+@README.md/en/EHlEY_or2XXr9LTsoPL_3g
+ajeMUEO4j-QhJX5vYbRRiA # Captcha input and resend countdown
+EYhSGWOI67WHzVttw9fVlA Run `webc add InputCode`. A single component mounts the account and captcha input fields and sets both lines of text at once.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bJHARZeLsbTnCUDPR39IqA const [[email, code], init, unmount] = InputCode(form, sendCode)
+0ljKaY9EATNzHngSCWh8Jw init('Email', 'Captcha', 'Enter the captcha from the email')
+Y-UKUZJE8P7sFcVfsJRmaA code.required = true
+j9puHgaNvpb1sY_XsgqlVw ```
+YjbVKSmB3wN8a9bpuloxCg `InputCode(dom, sendCode, type = 'email')` defaults to email, and the account field is required. If the format is invalid, display a message below the account field and stop sending. For the SMS form, pass `'tel'`, then call `init('Phone Number', 'Verification Code', 'Please enter the verification code in the SMS')`.
+0acnxngwbFhG3V9Gj8eL8g `init(account_label, code_label, hint?)` updates the two labels and the captcha hint in place. Omitting the hint clears the previous one. Switching languages preserves the input value, focus, and countdown.
+Nl5rc8vR8rYR9z8CK2aafg `sendCode(account, signal)` accepts an email address or phone number string with leading and trailing whitespace trimmed, along with an `AbortSignal`. It can return the wait time in seconds directly, or return a `Promise<number>`. The demo defaults to returning `60`, meaning resend is allowed after 60 seconds. In production, defer to the seconds value returned by the server.
+kuJAPSG9Ans_cRqaTnr14Q Only positive numbers will start the countdown. A return value of `0` indicates that nothing was sent; if an error is thrown, the button will prompt the user to try again. During sending, the button displays the [Load](https://webc.site/zh/ui/Load) animation. After successful sending, it shows "Sent" and a [circular countdown](https://webc.site/zh/ui/Countdown). Hovering, tapping, or focusing with the keyboard will display a resend prompt. Resending is not allowed while sending or during the countdown. Unmounting the component will abort the send request.
+4j6Sc7AQDqloeu2hSzZvPA After a successful send, focus the verification code input field. `code.value` is a string and retains leading zeros. When switching accounts or after a successful send, the old verification code and its corresponding error message are cleared together. Switching back to the original account restores the remaining time.
+hvZj7sUFzCmhumw6W-wlBw `unmount()` unmounts both lines, cancels the request, and cleans up the captcha, timers, and listeners.
+B9ahFK9FEw7mtyXiLPpOHA # When the Form Already Has an Account Input Field
+14MeQ5z3-mUJVHRrWm-u4Q In the example, `initSender` is the `init` exported by this component.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+0qifGj3ipJv2gnrrSFB6rw const mount = initSender(sendCode),
+Et9b4zs7KHvUN3zMt7AiRQ [code, init, unmount] = mount(form, account)
+cmLoWJ23_rc-NwWo_q1M6g init('Captcha', 'Enter the captcha from the email')
+j9puHgaNvpb1sY_XsgqlVw ```
+RdIZsX7-PeA3Lsm30jdKMw `account` is an existing native input field managed by the form. Reusing the same `mount` preserves the countdown across forms. Create a separate sender for SMS login, registration, and password reset, each with its own independent timer.
+rWF0hcejJH0GTzP19A4UYA When combined with [InputPhone](https://webc.site/zh/ui/InputPhone), use `mount(form, phone.input, phone.number)`. The optional third argument is a function that reads the account string; sending, account-change detection, and the countdown all use the full number it returns.
+$1_GpWKBBdhia8aF8BybeQw
+LUbtub-GWgnzb0l9tlszOw 正在处理…
+XGV_nVDhYTTrPEoGlm6CSQ 发送
+nbI6WldIxvU2OhweV0HJSw $[seconds] 秒后可重发
+9EP74jvoHY6Ck6SQ-9WUAQ 已发送
+prTCMxUwuK5-CQPUonYCfQ 发送失败，重试
+@_.nt/en/1_GpWKBBdhia8aF8BybeQw
+LUbtub-GWgnzb0l9tlszOw Processing…
+XGV_nVDhYTTrPEoGlm6CSQ Send
+nbI6WldIxvU2OhweV0HJSw Resend available in $[seconds] seconds
+9EP74jvoHY6Ck6SQ-9WUAQ Sent
+prTCMxUwuK5-CQPUonYCfQ Failed. Retry

@@ -1,0 +1,40 @@
+$oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # 在同一容器内前进和返回
+MQvzuKja5Sf_lw_qbuLb4w 每次打开下一页，先清理上一页的节点和监听。返回时调用指定函数重建页面，不缓存密码、验证码等表单内容。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? '详情' : '列表', '返回列表')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, '查看详情')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` 挂载新页面，返回 `[header, un_li]`。将本页清理函数加入 `un_li`。
+-x5xHqeFoc3rp32prQEbTA 需要标题时调用一次 `header()`。用 `init(title, backLabel)` 更新文案，或将标签栏放入 `head`。调用 `setBack(fn)` 更改返回操作，传入 `undefined` 隐藏返回按钮。
+V6L4C2napA399WrRJ6ofew `nav.back()` 与点击返回按钮作用相同。离开容器调用 `nav.unmount()`。
+@README.md/en/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Navigating forward and backward within the same container
+MQvzuKja5Sf_lw_qbuLb4w Each time you open the next page, first clear the nodes and listeners of the previous page. When returning, call the specified function to rebuild the page without caching form content such as passwords or verification codes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Details' : 'List', 'Back to List')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'View Details')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` mounts a new page and returns `[header, un_li]`. Add the cleanup function for this page to `un_li`.
+-x5xHqeFoc3rp32prQEbTA Call `header()` once when a title is needed. Use `init(title, backLabel)` to update the text, or place the tab bar in `head`. Call `setBack(fn)` to change the back action; pass `undefined` to hide the back button.
+V6L4C2napA399WrRJ6ofew `nav.back()` has the same effect as clicking the back button. Call `nav.unmount()` when leaving the container.

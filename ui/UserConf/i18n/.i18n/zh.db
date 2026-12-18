@@ -1,0 +1,160 @@
+$hi1CwT1Sx210RjEgx-CfZA
+DPqcOBNJFUFDnCWGuZwY2Q # 按需组合账号设置
+fiaGwpsKmWRDOxtGzBrP7Q 用 `init(load)` 创建设置页，按显示顺序 `push` 字段。每个实例独立配置，未加入的字段不显示。最小配置只需一个字段。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+4uqrOdDIgd6vXpvjW-SSLA const settings = init(load).push(nameField(rename))
+j9puHgaNvpb1sY_XsgqlVw ```
+ZUbxCcVM04v98kBTgPi4EA 打开设置页时先显示 `Load`，资料就绪后展示概览。打开联系人列表时才加载菜单和删除确认框，加载中显示 `Load`。进入编辑页时才加载对应的手机号输入、验证码、密码或图片裁剪组件。等待期间可以返回，迟到的结果不会覆盖当前页面。
+KWQ_0WB8ftzTlQehtXOAOw 演示中的「已有头像」开关用于对比上传和裁剪两种入口。关闭后再打开，会恢复上次保存的头像。开关只影响演示，接入时由资料中的头像地址决定显示状态。
+DRz_bbf224p2Rd9TZdB53w # 组合字段
+sUf92hEmv3CMDQ2n9f5Stg `push(...field_li)` 返回同一个挂载函数，支持链式调用。在页面打开期间追加字段，已有输入和验证码倒计时会保留。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+K91r7cmTaJ-AYKmx7qdbuQ const settings = init(load)
+rXuzYXyYePlVRjWIp1Jing .push(avatarField(upload), nameField(rename))
+JP3IIZrbiIPlZNFr6HDb1g .push(emailField(sendEmail, saveEmail, primaryEmail, removeEmail))
+idYx48ABH1G0FDXa-QFtAQ .push(phoneField(sendPhone, savePhone, primaryPhone, removePhone))
+xBHSUwdjemgAm8riFC3Zjg .push(passwordField(changePassword))
+pnj11f1yjVOKotvfKzF2RQ const off = initAuth(accountLi, switchAccount, signout, signoutAll, forget, settings)
+j9puHgaNvpb1sY_XsgqlVw ```
+H4-_H5z7qo74wuT_F4y7xQ `initAuth` 是 [Auth](https://webc.site/zh/ui/Auth) 的 `init`。也可以直接调用 `const unmount = settings(dom, uid, onSaved, onBack)`。传入 `onBack` 时，首页显示返回按钮。保存成功后调用可选的 `onSaved` 通知外部刷新账号列表。离开页面调用 `unmount()`。
+ASysRdAR9kgmg4JW_JxMDA # 编辑方式
+XPAu_o75DeHkNVPogKfKLQ 没有头像时显示「头像」，点文字或铅笔直接选图。已有头像时点图片或铅笔进入 [ImgCrop](https://webc.site/zh/ui/ImgCrop)，可重新裁剪或换图。保存后才更新头像。
+NO5yPQNRlj4GNY41FrYeyA 用户名用 [InlineEdit](https://webc.site/zh/ui/InlineEdit) 原地编辑。回车保存，Esc 取消。
+1k9WpFIG3hYElyVSDveVuw 密码和联系方式在独立页面编辑。返回时丢弃未提交的内容。设置首页只显示主要邮箱和主要手机号。
+JTtKNQywmUeLbyGQm7P7Mw # 读取资料
+i7p76NZJWpuljin7Qth4DQ `load(uid, signal)` 返回 `[用户名, 邮箱列表, 手机号列表, 头像地址, 是否已设密码]`。每条联系方式是 `[值, 是否主要]`。每种联系方式各有一个主要项，空列表用 `[]`，没有头像用空字符串。不要返回密码。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+mCk13PdOAaE24QQwU0VeUA const profile = [
+8a1AYCndAPqALFhjMD-QoA 'Mira',
+7w3sANQS4UypwXl5gDEQoQ [['mira@example.com', true], ['work@example.com', false]],
+p_C1hJYgGs-aX1ltqwoAEw [['+8613900000000', true]],
+qfgTJFjESyDUpcjHhD9AyQ '/avatar/mira.webp',
+JtLSkl93x854fY8uFO98ug true
+j9puHgaNvpb1sY_XsgqlVw ```
+DJgCqUpmF1n9j3HObLh7lg `uid` 是打开设置的那一行的用户 ID，可能与当前账号不同。服务端应按该 ID 检查登录状态和操作权限。加载失败可重试，离开设置页会取消加载并忽略迟到的结果。
+c9TT5h9VI0frpMuw5UFAAQ # 保存资料
+G0XiCOh4ksQEbQ81kAiCEQ 回调可直接返回结果，也可返回 Promise。除上传和发送验证码外，保存成功返回 `1`，拒绝返回 `0`，请求异常直接抛出。失败时保留输入。保存期间禁止重复提交。返回或关闭弹窗后，已提交的操作继续执行，成功后仍通知外部刷新。
+F4eYMTTHfQloq1c6QivM1g `rename(uid, name)` 保存去除首尾空白的用户名，对应账号列表中的显示名。
+yAcKtqJOeFonLMN0YEMv7A `upload(uid, file)` 接收裁剪后的 512 × 512 PNG 文件。成功返回可显示的头像地址，失败返回空字符串。可用 `avatarField(upload, renderAvatar)` 自定义头像显示，`renderAvatar(dom, url)` 返回卸载函数。头像地址需要能被画布读取。若展示值是资源标识，可再传入第三个参数 `source(value, container)` 返回可读取的图片地址。
+wjAZhL2ietTxRQj7feLsXg `avatarField(upload, renderAvatar, source, min_size)` 的第四个参数可指定原图上的最小裁剪边长。默认按 2 倍显示保留 256 像素。使用默认渲染时，可写成 `avatarField(upload, undefined, undefined, 320)`。图片解码失败或尺寸不足时无法保存。
+FEEbUO1KRP23-L0swVeZOA `changePassword(uid, current, next)` 修改密码。首次设密码时 `current` 为空字符串。界面核对两次新密码，服务端校验当前密码和新密码。
+azNdMzlBDqrhssRz3osKRw # 多个邮箱和手机号
+TMeGLmwVf-ej_ECAvmc7-w 两类联系方式共用同一套操作。首次点击铅笔直接添加。已有记录时点击铅笔进入管理列表，底部的加号按钮可以添加更多记录。每条都可编辑。其他项的菜单可以设为主要或确认移除。要移除主要项，先将另一条设为主要。
+EyrZE1OiIUqw_UsGIefkTg `send(uid, value, signal)` 向新邮箱或手机号发送验证码，返回重发等待秒数。发送失败抛出异常。取消编辑时中止发送。手机号含国际区号，例如 `+8613900000000`。
+U5C5aiMbBKPQN9CaPJZ-8w `save(uid, previous, value, code)` 校验并添加或替换联系方式。添加时 `previous` 为空字符串，首条自动成为主要项。替换时保留原来的主要状态。
+7BkswROByg0UfVxcPoFTlg `primary(uid, value)` 将指定值设为该类型唯一的主要项。原主要项保留为普通项。
+QT7jWjbRTFL1aRgL921jhQ `remove(uid, value)` 移除非主要项。
+Ra21_Loywb7V65V8KcF2Aw # 扩展
+TgkDvMUTQ-ybSO4QY3pg1w `settings.push(customField)` 追加自定义组件。`customField(dom, uid, profile, onSaved, open)` 收到挂载节点、用户 ID、当前资料、刷新回调和打开子页的函数。组件可组合 [EditRow](https://webc.site/zh/ui/EditRow)，保存成功后调用 `onSaved?.()`，返回卸载函数释放自己的监听和资源。
+_FOie51OJqbQHVTJWkJlyQ 调用 `open(view)` 进入子页。`view(body, setTitle, back)` 在 `body` 内挂载内容，调用 `setTitle(text)` 更新标题，返回卸载函数。保存成功或取消时调用 `back()`。多层页面可用 `open(view, previous)` 指定如何重建上一页，省略时返回设置首页。
+@README.md/en/hi1CwT1Sx210RjEgx-CfZA
+DPqcOBNJFUFDnCWGuZwY2Q # Combine Account Settings as Needed
+fiaGwpsKmWRDOxtGzBrP7Q Use `init(load)` to create the settings page, then `push` fields in display order. Each instance is configured independently; fields that are not added will not be shown. A minimum of one field is required.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+4uqrOdDIgd6vXpvjW-SSLA const settings = init(load).push(nameField(rename))
+j9puHgaNvpb1sY_XsgqlVw ```
+ZUbxCcVM04v98kBTgPi4EA When the Settings page opens, display `Load` first, then show the overview once the data is ready. The contact list menu and delete confirmation dialog are loaded only when the list is opened; display `Load` while loading. The corresponding phone number input, verification code, password, or image cropping component is loaded only when the edit page is entered. Users may navigate back while waiting; late-arriving results will not overwrite the current page.
+KWQ_0WB8ftzTlQehtXOAOw The "Existing avatar" toggle in the demo is used to compare the two entry points: upload and crop. Turning it off and on again restores the last saved avatar. The toggle affects only the demo; in production, the display state is determined by the avatar URL in the data.
+DRz_bbf224p2Rd9TZdB53w # Combined Fields
+sUf92hEmv3CMDQ2n9f5Stg `push(...field_li)` returns the same mount function, supporting chained calls. Fields added while the page is open retain existing inputs and verification-code countdowns.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+K91r7cmTaJ-AYKmx7qdbuQ const settings = init(load)
+rXuzYXyYePlVRjWIp1Jing .push(avatarField(upload), nameField(rename))
+JP3IIZrbiIPlZNFr6HDb1g .push(emailField(sendEmail, saveEmail, primaryEmail, removeEmail))
+idYx48ABH1G0FDXa-QFtAQ .push(phoneField(sendPhone, savePhone, primaryPhone, removePhone))
+xBHSUwdjemgAm8riFC3Zjg .push(passwordField(changePassword))
+pnj11f1yjVOKotvfKzF2RQ const off = initAuth(accountLi, switchAccount, signout, signoutAll, forget, settings)
+j9puHgaNvpb1sY_XsgqlVw ```
+H4-_H5z7qo74wuT_F4y7xQ `initAuth` is the `init` function for [Auth](https://webc.site/zh/ui/Auth). You can also call `const unmount = settings(dom, uid, onSaved, onBack)` directly. When `onBack` is provided, a back button is shown on the home page. After a successful save, the optional `onSaved` callback is invoked to notify the outside to refresh the account list. Call `unmount()` when leaving the page.
+ASysRdAR9kgmg4JW_JxMDA # Editing Methods
+XPAu_o75DeHkNVPogKfKLQ When no avatar exists, "Avatar" is displayed. Tapping the text or the pencil lets you select an image directly. When an avatar already exists, tapping the image or pencil opens [ImgCrop](https://webc.site/zh/ui/ImgCrop), where you can recrop or replace the image. The avatar is updated only after saving.
+NO5yPQNRlj4GNY41FrYeyA Usernames are edited in place using [InlineEdit](https://webc.site/zh/ui/InlineEdit). Press Enter to save and Esc to cancel.
+1k9WpFIG3hYElyVSDveVuw Passwords and contact information are edited on separate pages. Unsubmitted content is discarded when returning. The settings home page shows only the primary email and primary phone number.
+JTtKNQywmUeLbyGQm7P7Mw # Reading Data
+i7p76NZJWpuljin7Qth4DQ `load(uid, signal)` returns `[username, email list, phone number list, avatar URL, whether a password has been set]`. Each contact entry is `[value, isPrimary]`. Each contact type has exactly one primary entry. An empty list is represented as `[]`, and no avatar is represented by an empty string. Do not return the password.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+mCk13PdOAaE24QQwU0VeUA const profile = [
+8a1AYCndAPqALFhjMD-QoA 'Mira',
+7w3sANQS4UypwXl5gDEQoQ [['mira@example.com', true], ['work@example.com', false]],
+p_C1hJYgGs-aX1ltqwoAEw [['+8613900000000', true]],
+qfgTJFjESyDUpcjHhD9AyQ '/avatar/mira.webp',
+JtLSkl93x854fY8uFO98ug true
+j9puHgaNvpb1sY_XsgqlVw ```
+DJgCqUpmF1n9j3HObLh7lg `uid` is the user ID of the row that opened the settings page, which may differ from the current account. The server should check the login status and operation permissions for this ID. Loading failures can be retried. Leaving the settings page cancels the load and ignores any late results.
+c9TT5h9VI0frpMuw5UFAAQ # Saving Data
+G0XiCOh4ksQEbQ81kAiCEQ The callback can return a result directly or return a Promise. Except for uploads and verification-code sends, a successful save returns `1`, a rejection returns `0`, and request exceptions are thrown directly. On failure, the input is retained. Duplicate submissions are prohibited while saving. After the dialog is closed or the callback returns, already-submitted operations continue to execute; on success, the outside is still notified to refresh.
+F4eYMTTHfQloq1c6QivM1g `rename(uid, name)` saves the username with leading and trailing whitespace trimmed. This corresponds to the display name in the account list.
+yAcKtqJOeFonLMN0YEMv7A `upload(uid, file)` accepts a cropped 512 × 512 PNG file. On success it returns a displayable avatar URL; on failure it returns an empty string. You can customize avatar display with `avatarField(upload, renderAvatar)`, where `renderAvatar(dom, url)` returns an unmount function. The avatar URL must be readable by a canvas. If the displayed value is a resource identifier, you can also pass a third parameter `source(value, container)` to return a readable image URL.
+wjAZhL2ietTxRQj7feLsXg `avatarField(upload, renderAvatar, source, min_size)`'s fourth parameter specifies the minimum crop margin on the original image. By default, it displays at 2x scale while retaining 256 pixels. When using the default rendering, you can write it as `avatarField(upload, undefined, undefined, 320)`. It cannot be saved if image decoding fails or the dimensions are insufficient.
+FEEbUO1KRP23-L0swVeZOA `changePassword(uid, current, next)` changes the password. When setting a password for the first time, `current` is an empty string. The interface verifies the new password twice, and the server validates both the current and new passwords.
+azNdMzlBDqrhssRz3osKRw # Multiple Emails and Phone Numbers
+TMeGLmwVf-ej_ECAvmc7-w Both contact types share the same set of operations. Tapping the pencil for the first time adds a new entry directly. When records already exist, tapping the pencil opens a management list where the plus button at the bottom adds more entries. Each entry can be edited. The menu on other entries lets you set one as primary or confirm removal. To remove a primary entry, first set another entry as primary.
+EyrZE1OiIUqw_UsGIefkTg `send(uid, value, signal)` sends a verification code to a new email or phone number and returns the number of seconds to wait before resending. A sending failure throws an exception. Aborting the edit also aborts the send. Phone numbers include the international dialing code, e.g. `+8613900000000`.
+U5C5aiMbBKPQN9CaPJZ-8w `save(uid, previous, value, code)` validates and adds or replaces a contact entry. When adding, `previous` is an empty string and the first entry automatically becomes primary. When replacing, the original primary status is preserved.
+7BkswROByg0UfVxcPoFTlg `primary(uid, value)` sets the specified value as the sole primary entry for that type. The previous primary entry is retained as a regular entry.
+QT7jWjbRTFL1aRgL921jhQ `remove(uid, value)` removes a non-primary entry.
+Ra21_Loywb7V65V8KcF2Aw # Extensions
+TgkDvMUTQ-ybSO4QY3pg1w `settings.push(customField)` appends a custom component. `customField(dom, uid, profile, onSaved, open)` receives a mount node, user ID, current data, a refresh callback, and a function to open a subpage. The component can compose [EditRow](https://webc.site/zh/ui/EditRow). After a successful save it should call `onSaved?.()` and return an unmount function to release its own listeners and resources.
+_FOie51OJqbQHVTJWkJlyQ Call `open(view)` to enter a subpage. `view(body, setTitle, back)` mounts content inside `body`, calls `setTitle(text)` to update the title, and returns an unmount function. `back()` is called on successful save or cancellation. For multi-level pages, use `open(view, previous)` to specify how to reconstruct the previous page; if omitted, it returns to the settings home page.
+$btV33pj_kXi_7kkOKdScvw
+QEc2DgyL668_sHFAHnhMxQ 资料加载失败，点击重试
+c-NbZ9FCrJpyMWz1_ARK8Q 用户名
+i0XtsKVBge9ur_EC7Fpayg 请换一个用户名再试
+onzx45A62cRaBY14fndhBQ 头像
+nJApmZptU8N00aNGLKdXsw 邮箱
+qAWGOppqADWYe4j_ZQHfyQ 新邮箱
+D1_iUyCtwgPy4pgSRZS3FA 手机号
+xjHEr4uOnfty5sZezv1z_A 新手机号
+Q0eCmMS7-Wwkq4tnEeZwhQ 验证码
+XSU4trsoChM5oCZB6HqLFQ 请核对$[kind]和验证码，或确认该联系方式未被占用
+qqyo6BVdvNPumR1P31B-9g 密码
+rvdEWNe6FHyzbd1vU8JLTQ 当前密码
+y1c6fktlh006Sh_00zcb-w 新密码
+WsnVNRnWUgzdLEvAAn8tog 确认新密码
+U5WYHNZtGBBVOUafdpvDGg 两次输入的新密码不一致
+ppDkhWsCMEHXHzKpfQcQFQ 密码修改失败，请检查后重试
+jVHXDrHmIUFfEyEy3V_8lw 主要邮箱
+zcDmRd3tAlq4WEYYQjf16A 设为主要邮箱
+nEXlS7kXK0c7psKxWs3Pxg 添加邮箱
+i7b3DfMhV_9sloUfkUoh7g 主要手机号
+wUYT4Gan2FoCVO6FWMCzPQ 设为主要手机号
+2xOZxJrl5pz6AqfqrnFKVg 添加手机号
+xf5YPODZVhxO42a3uYCeHQ 移除
+mEHCaqSPhg476NAAP8_hZw 确认移除这条联系方式？
+-rFJKtb2W1taWSxbF_M1eg 操作失败，请重试
+QzBf8c0uGE16DtvQrkVQ-Q 设置
+WZqkFaZhz9bmd5HG5yfXJw 返回
+76vAr3lL8fFOc342ZUvAoQ 裁剪头像
+q4rJ_F4o2vVRSfZAukkT6w 修改$[kind]
+P2dHOS4zwgYbmy6W9_Oraw 上传
+@_.nt/en/btV33pj_kXi_7kkOKdScvw
+QEc2DgyL668_sHFAHnhMxQ Failed to load profile. Tap to retry
+c-NbZ9FCrJpyMWz1_ARK8Q Username
+i0XtsKVBge9ur_EC7Fpayg Please try a different username
+onzx45A62cRaBY14fndhBQ Avatar
+nJApmZptU8N00aNGLKdXsw Email
+qAWGOppqADWYe4j_ZQHfyQ New email
+D1_iUyCtwgPy4pgSRZS3FA Phone number
+xjHEr4uOnfty5sZezv1z_A New phone number
+Q0eCmMS7-Wwkq4tnEeZwhQ Verification code
+XSU4trsoChM5oCZB6HqLFQ Please verify $[kind] and the verification code, or confirm that this contact method is not already in use
+qqyo6BVdvNPumR1P31B-9g Password
+rvdEWNe6FHyzbd1vU8JLTQ Current password
+y1c6fktlh006Sh_00zcb-w New password
+WsnVNRnWUgzdLEvAAn8tog Confirm new password
+U5WYHNZtGBBVOUafdpvDGg New passwords do not match
+ppDkhWsCMEHXHzKpfQcQFQ Failed to update password. Please check and try again
+jVHXDrHmIUFfEyEy3V_8lw Primary email
+zcDmRd3tAlq4WEYYQjf16A Set as primary email
+nEXlS7kXK0c7psKxWs3Pxg Add email
+i7b3DfMhV_9sloUfkUoh7g Primary phone number
+wUYT4Gan2FoCVO6FWMCzPQ Set as primary phone number
+2xOZxJrl5pz6AqfqrnFKVg Add phone number
+xf5YPODZVhxO42a3uYCeHQ Remove
+mEHCaqSPhg476NAAP8_hZw Confirm removal of this contact method?
+-rFJKtb2W1taWSxbF_M1eg Operation failed. Please try again
+QzBf8c0uGE16DtvQrkVQ-Q Settings
+WZqkFaZhz9bmd5HG5yfXJw Back
+76vAr3lL8fFOc342ZUvAoQ Crop avatar
+q4rJ_F4o2vVRSfZAukkT6w Modify $[kind]
+P2dHOS4zwgYbmy6W9_Oraw Upload

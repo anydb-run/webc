@@ -1,0 +1,26 @@
+$ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # 双向绑定本地存储与页面状态
+ajW5uxkfwtr0fu_sCC2RBg 在浏览器中按键名绑定字符串。复用 [store](https://webc.site/zh/ui/store) 读写 localStorage、[rx](https://webc.site/zh/ui/rx) 同步同页实例，以及 [dom](https://webc.site/zh/ui/dom) 共享跨标签页的 storage 监听。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` 传入非空键名和更新函数。首次绑定时立即调用 `apply(value)`。没有记录或存储不可用时传入空字符串。
+xndAa7STfz2PZtlzKEYmwA `save(value)` 写入字符串并通知其他同名绑定，不回写发起方。重复值不通知。跨标签页修改或清除记录时重新读取该键。
+E7tBNVI9FlToNbiwHUhETg 不同字段使用不同键名。存储不可用时仍可同步当前页面的已挂载实例。
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` 解除绑定并停用本次返回的写入函数。可以重复调用。
+@README.md/en/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Two-Way Binding Between Local Storage and Page State
+ajW5uxkfwtr0fu_sCC2RBg Binds strings by key name in the browser. Reuses [store](https://webc.site/zh/ui/store) to read and write localStorage, [rx](https://webc.site/zh/ui/rx) to sync instances on the same page, and [dom](https://webc.site/zh/ui/dom) to share cross-tab storage listeners.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` takes a non-empty key name and an update function. On initial binding, `apply(value)` is called immediately. An empty string is passed when no record exists or storage is unavailable.
+xndAa7STfz2PZtlzKEYmwA `save(value)` writes the string and notifies other bindings with the same key name, without writing back to the caller. Duplicate values are not notified. When a record is modified or cleared in another tab, the key is re-read.
+E7tBNVI9FlToNbiwHUhETg Different fields use different key names. Even when storage is unavailable, mounted instances on the current page can still be synced.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` unbinds and deactivates the write function returned by this call. It can be called repeatedly.

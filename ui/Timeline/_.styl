@@ -1,0 +1,112 @@
+.Timeline
+  gap 14px
+  padding 2px 0 12px
+
+  &>.TlHead, .TlTitle, .TlAct
+    display flex
+    align-items center
+    gap 8px
+
+  &>.TlHead
+    justify-content space-between
+    gap 12px
+    padding 2px 0
+
+  .TlTitle
+    min-width 0
+
+  .TlAct
+    flex-shrink 0
+
+  .TlHeadLine
+    flex 1
+    min-width 12px
+    height 1px
+    background linear-gradient(90deg, #0000001f, transparent)
+
+  .TlTxt
+    font-size 12px
+    font-weight 600
+    letter-spacing 1px
+    color var(--c-meta, #86868b)
+
+  .TlTrack, .TlYear, .TlList
+    display flex
+    flex-direction column
+    gap 10px
+
+  .TlTrack
+    gap 22px
+    min-width 0
+
+  .TlYearHead
+    padding 0 4px
+
+  .TlYearTxt
+    font-size 14px
+    font-weight 500
+    letter-spacing 1px
+    color var(--c-meta, #86868b)
+    font-variant-numeric tabular-nums
+
+  .TlCard
+    display flex
+    flex-direction column
+    gap 5px
+    padding 12px 14px
+    border-radius 14px
+    box-sizing border-box
+    background var(--bg-nav)
+    border 1px solid var(--c-line, #00000014)
+    text-decoration none
+    color var(--c-txt, #333)
+    cursor pointer
+    transition transform 0.16s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.18s ease
+
+    &:hover, &:focus-visible
+      border var(--bd-ctl)
+      color var(--c-ink, #111)
+
+    &:active
+      transform scale(0.985)
+
+  .TlDate
+    font-size 12px
+    line-height 1.25
+    color var(--c-sub, #666)
+    letter-spacing 0.5px
+    font-variant-numeric tabular-nums
+
+  .TlName
+    font-size 14px
+    line-height 1.5
+    overflow-wrap anywhere
+
+  // Only the desktop index displays the first article beside the list.
+  @media (min-width 861px)
+    &.First .TlYear:first-child .TlCard:first-child, .TlCard.A
+      border var(--bd-active)
+      box-shadow var(--sh-ctl)
+      padding 10px 12px
+      color var(--c-ink, #111)
+
+      .TlName
+        font-weight 500
+
+  @media (max-width 860px)
+    position static
+    max-height none
+    overflow visible
+    gap 18px
+    padding 0
+
+    .TlCard
+      padding 14px 16px
+      gap 7px
+
+      &.A
+        border var(--bd-ctl)
+        box-shadow var(--sh-ctl)
+
+    .TlName
+      font-size 15px

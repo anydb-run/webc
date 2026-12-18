@@ -1,0 +1,69 @@
+.Select
+  display inline-flex
+  min-width 0
+  max-width 100%
+  align-items center
+  user-select none
+
+  &>.Val
+    min-width 0
+    display flex
+    align-items center
+    height 26px
+    line-height 24px
+    gap 8px
+    padding 0 10px
+    font-size 14px
+    font-weight inherit
+    color inherit
+    border var(--bd-ctl)
+    border-radius 8px
+    background var(--bg-ctl)
+    backdrop-filter blur(8px) saturate(150%)
+    box-shadow var(--sh-ctl)
+    box-sizing border-box
+    cursor pointer
+    transition border-color 0.2s ease, background 0.2s ease, color 0.2s ease
+
+    // Arrow is a flex item so label and chevron always share one vertical center
+    &::after
+      content ''
+      flex-shrink 0
+      width 12px
+      height 12px
+      background currentColor
+      mask var(--ico-chevron) no-repeat center / contain
+      rotate 90deg
+      transition rotate 0.2s ease
+
+    &[aria-expanded="true"]::after
+      rotate 270deg
+
+    &:hover
+      border-color #0000003d
+      color var(--c-ink, #111)
+
+  &>.SelMenu:popover-open
+    display flex
+    flex-direction column
+    gap 2px
+
+  &>.SelMenu>.Opt
+    flex none
+    gap 12px
+    padding-block 6px
+    border none
+    border-radius 8px
+    line-height 1.4
+    text-align start
+    transition background 0.15s ease, color 0.15s ease
+
+    // Optional muted trailing meta (e.g. a count), tabular so numbers line up
+    &>.OptMeta
+      flex-shrink 0
+      font-size 12px
+      color var(--c-meta, #86868b)
+      font-variant-numeric tabular-nums
+
+    &.A>.OptMeta
+      color inherit

@@ -1,0 +1,58 @@
+$kNz_iMVIbCI92UnZKw-CFw
+JNlgI_8DHrhMG7QyZEG3tg # 等待用户确认后再执行操作
+AiKU2SlUJK1c72AEcfgXTA 适用于刷新令牌、删除记录等需要再次确认的操作。点击确认返回 `true`，取消、按 Esc、点击遮罩或下方关闭按钮都返回 `false`。弹窗关闭并恢复原焦点后，调用方再决定是否发起请求。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+hPD5t2momeuCMubkWIbg4g if (await Confirm('刷新令牌？')) await refresh()
+j9puHgaNvpb1sY_XsgqlVw ```
+DfoBN45f8yBlIHe9OV8kDg # 按操作命名按钮
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XKzhlLrqkdSMqqjYUm2zFw const accepted = await Confirm(
+rAJ59lENijMvx--sc_CgNA '删除令牌？',
+XNl0rWHw8GTgRXz-zmYFLQ '删除后无法恢复，关联应用将失去访问权限。',
+zP_NXaXwgtkNtnWHcvYccQ '删除令牌',
+2Ejf4OaGPB6me4uGcZjmVA '保留'
+X0eQlEYze7l8p1A5sQZZgQ if (accepted) await removeToken()
+j9puHgaNvpb1sY_XsgqlVw ```
+ZdQ3xiB56831T1VNVcamuw `Confirm(title, detail?, accept?, cancel?)` 返回 `Promise<boolean>`。标题必填，说明默认隐藏，按钮默认显示「确认」和「取消」。
+aW2OZLmyU4JGwxHYAOsidA 所有文案按纯文本展示。打开时焦点在取消按钮上，按 Tab 切换按钮，回车或空格执行当前操作。
+LA-Z3VFMmgLOjq55tcxHag 每次调用独立等待。叠加打开时，Esc 只取消最上层。
+YPPfmq0Ks1n_XNJaBTdfTw # 更新文案与提前关闭
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+xKqnYfpMvMVjRC0dX52Amg const [result, init, close] = confirmOpen('删除令牌？')
+n7TX3AXzDuSXszZp9bUHGg init('删除令牌？', '删除后无法恢复。', '删除', '保留')
+j9puHgaNvpb1sY_XsgqlVw ```
+B1V4m7Co4eQhjW3BsI2PpQ 在页面的 `$i18n` 回调中调用 `init(title, detail?, accept?, cancel?)`，原地更新文案并保留焦点。默认按钮文案随语言更新。
+3nWUfMPUvTEiz3HAERQAhw 页面卸载时调用 `close()`，仅取消本次确认，重复调用无影响。`await result` 的返回值与 `await Confirm(...)` 相同。
+4A6D0vy2zmpPTbZR79JjUw 自定义 [Box](https://webc.site/zh/ui/Box) 布局时，`confirmMount(card, done)` 返回 `[init, unmount]`。点击按钮会调用 `done(true)` 或 `done(false)`，由外层管理关闭和卸载。
+@README.md/en/kNz_iMVIbCI92UnZKw-CFw
+JNlgI_8DHrhMG7QyZEG3tg # Wait for user confirmation before executing the action
+AiKU2SlUJK1c72AEcfgXTA Use this for operations that require a second confirmation, such as refreshing tokens or deleting records. Clicking Confirm returns `true`; canceling, pressing Esc, clicking the overlay, or the close button below all return `false`. After the dialog closes and focus is restored, the caller decides whether to send the request.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+hPD5t2momeuCMubkWIbg4g if (await Confirm('Refresh token?')) await refresh()
+j9puHgaNvpb1sY_XsgqlVw ```
+DfoBN45f8yBlIHe9OV8kDg # Name Buttons by Action
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+XKzhlLrqkdSMqqjYUm2zFw const accepted = await Confirm(
+rAJ59lENijMvx--sc_CgNA 'Delete token?',
+XNl0rWHw8GTgRXz-zmYFLQ 'This cannot be undone. The associated app will lose access.',
+zP_NXaXwgtkNtnWHcvYccQ 'Delete token',
+2Ejf4OaGPB6me4uGcZjmVA 'Keep'
+X0eQlEYze7l8p1A5sQZZgQ if (accepted) await removeToken()
+j9puHgaNvpb1sY_XsgqlVw ```
+ZdQ3xiB56831T1VNVcamuw `Confirm(title, detail?, accept?, cancel?)` returns `Promise<boolean>`. Title is required; detail is hidden by default, and buttons show "Confirm" and "Cancel" by default.
+aW2OZLmyU4JGwxHYAOsidA All copy is rendered as plain text. On open, focus lands on the cancel button; Tab moves between buttons, and Enter or Space triggers the focused action.
+LA-Z3VFMmgLOjq55tcxHag Each call waits independently. When dialogs are stacked, Esc only dismisses the topmost one.
+YPPfmq0Ks1n_XNJaBTdfTw # Update Copy and Early Dismissal
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+xKqnYfpMvMVjRC0dX52Amg const [result, init, close] = confirmOpen('Delete token?')
+n7TX3AXzDuSXszZp9bUHGg init('Delete token?', 'This cannot be undone.', 'Delete', 'Keep')
+j9puHgaNvpb1sY_XsgqlVw ```
+B1V4m7Co4eQhjW3BsI2PpQ Call `init(title, detail?, accept?, cancel?)` inside the page's `$i18n` callback to update copy in place while preserving focus. Default button labels update with the locale.
+3nWUfMPUvTEiz3HAERQAhw Call `close()` on page unload to cancel only the current confirmation; calling it repeatedly has no effect. The return value of `await result` matches that of `await Confirm(...)`.
+4A6D0vy2zmpPTbZR79JjUw When customizing the [Box](https://webc.site/zh/ui/Box) layout, `confirmMount(card, done)` returns `[init, unmount]`. Clicking a button calls `done(true)` or `done(false)`; the outer layer manages closing and unmounting.
+$KPwhPbRD-P_wTPCqAoBRJQ
+XiXjKmZm8JyIc72eehJdqQ 确认
+dVsftAcvf3o_UELgf9aQ5Q 取消
+@_.nt/en/KPwhPbRD-P_wTPCqAoBRJQ
+XiXjKmZm8JyIc72eehJdqQ Confirm
+dVsftAcvf3o_UELgf9aQ5Q Cancel

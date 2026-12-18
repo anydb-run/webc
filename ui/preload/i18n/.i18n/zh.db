@@ -1,0 +1,16 @@
+$ADsWL3iAMA1losM5_58YZg
+8jF7GRq7RQl3mn5ywnXCcg # preload 模块预加载
+sOEmaficWYfLpegIWs1avw `preload(loader)` 返回 `[load, peek]`。首次调用 `load()` 才开始加载，同一模块的并发调用共用一个 Promise。失败后下次调用重新加载。`peek()` 同步返回已加载的模块，尚未完成时返回 `undefined`。
+XOiAykkG_9C_hnbza34pBA `onIntent(button, load)` 在指针进入、按下或键盘聚焦时预加载，返回解除监听函数。建议只预加载模块，等用户点击后再请求业务数据，并用 `lazyView` 或 `lazyDialog` 显示等待和重试。
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+B3ENSr7zSeF2Pc7hz-2X5w `loadOnce(loader)` 只返回加载函数，适合不需要同步读取结果的按钮和弹窗。并发调用共用同一个 Promise，失败后可以重试。
+D7fkM0VVKX2c1G6oAg-y7A `preload(loader)`：`loader()` 返回 Promise 或可等待的模块导入结果。`load()` 返回共享的加载 Promise，加载失败会清空缓存供下次重试，`peek()` 返回已完成的模块。
+w1YttG1VcEETKu0w6sj1FA `onIntent(el, load)`：监听 `el` 的 `pointerenter`、`pointerdown` 和 `focus` 事件并调用 `load()`，返回解除监听的函数。事件触发时忽略加载错误，正式加载仍可再次调用 `load()` 并处理错误。
+@README.md/en/ADsWL3iAMA1losM5_58YZg
+8jF7GRq7RQl3mn5ywnXCcg # preload module preloading
+sOEmaficWYfLpegIWs1avw `preload(loader)` returns `[load, peek]`. Loading begins only on the first call to `load()`; concurrent calls for the same module share a single Promise. If loading fails, the next call reloads it. `peek()` synchronously returns the loaded module, or `undefined` if loading has not yet completed.
+XOiAykkG_9C_hnbza34pBA `onIntent(button, load)` preloads on pointer enter, pointer down, or keyboard focus, and returns a function that removes the listeners. It is recommended to preload only the module, then request business data after the user clicks, and use `lazyView` or `lazyDialog` to display waiting and retry states.
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+B3ENSr7zSeF2Pc7hz-2X5w `loadOnce(loader)` only returns the loading function, making it suitable for buttons and modals that don't need to read results synchronously. Concurrent calls share the same Promise; you can retry after a failure.
+D7fkM0VVKX2c1G6oAg-y7A `preload(loader)`: `loader()` returns a Promise or an awaitable module import result. `load()` returns the shared loading Promise; on failure the cache is cleared for the next retry. `peek()` returns the resolved module.
+w1YttG1VcEETKu0w6sj1FA `onIntent(el, load)`: listens for `pointerenter`, `pointerdown`, and `focus` events on `el` and calls `load()`; returns a function to unsubscribe. Event-triggered calls ignore load errors; an explicit load can still call `load()` again and handle errors.

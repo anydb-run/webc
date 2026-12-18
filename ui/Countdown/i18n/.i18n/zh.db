@@ -1,0 +1,22 @@
+$eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # 圆环倒计时
+sfm0DqyNrbiengDfqVBaxQ 黑色圆弧随时间缩短，圆心显示剩余秒数。可放在按钮文字旁，也可独立使用。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` 返回启动函数和卸载函数。启动时立即回调，之后每秒更新一次，结束时回调 `0` 并隐藏圆环。
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` 接收总秒数和可选的截止时间戳（毫秒）。省略截止时间时从现在开始计时。恢复已有倒计时时传入原来的总秒数和截止时间，圆弧保留当前进度。
+0js2j04uPngy2aWa-CgkPQ 再次调用 `init` 会替换上一次计时。`init(0)` 立即结束，`unmount()` 清除计时器并移除圆环。
+@README.md/en/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ring Countdown
+sfm0DqyNrbiengDfqVBaxQ The black arc shrinks over time, with the center displaying the remaining seconds. It can be placed next to button text or used independently.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returns a start function and an unmount function. It fires the callback immediately on start, then updates once per second. On completion, it calls back with `0` and hides the ring.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` accepts the total seconds and an optional end timestamp (in milliseconds). If the end time is omitted, timing starts from now. To resume an existing countdown, pass in the original total seconds and end time; the arc retains its current progress.
+0js2j04uPngy2aWa-CgkPQ Calling `init` again replaces the previous timer. `init(0)` ends immediately. `unmount()` clears the timer and removes the ring.

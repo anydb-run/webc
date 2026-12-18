@@ -1,0 +1,16 @@
+$EMuRhcQF7Uf6dig_bdepeg
+9Sk679SfLvRsoSDFJ96AAA # 国家与地区名称、搜索别名和电话区号
+vIkkxBtLyaURy_BXNWqrVA [SelectCountry](https://webc.site/zh/ui/SelectCountry) 和 [InputPhone](https://webc.site/zh/ui/InputPhone) 共用地区代码与本地化名称。调用时传入 [$i18n](https://webc.site/zh/ui/$i18n) 的当前语言 `LANG`。
+7hcf80cGK5fSqwvjY83aJg `likelyRegion(lang)` 优先取语言标签中的地区，否则用 `Intl.Locale` 推断常用地区。
+lHVZJk0lg_Hj_YYZ4UE2mw `regionNames(lang)` 返回查询函数 `(iso) => [name, alias_li]`。传入两位地区代码，得到本地化名称和搜索别名。别名包括地区代码、当地语言的简称和英文名。
+bKz2fCRuvgYvi3P3gdSkzA `countryOptions(lang)` 生成 [SelectSearch](https://webc.site/zh/ui/SelectSearch) 选项，每项为 `[地区代码, 本地化名称, '', 搜索别名列表]`，按地区去重并按当前语言排序，同一地区的多个区号都可以用于搜索。
+Puu9040YjqNMuZttcUcDOg `localizedOptions(build)` 返回带缓存的语言选项工厂 `(lang) => options`。同一语言复用冻结后的数组和别名列表，适合 `SelectCountry` 或自定义选择器复用构建结果。
+ZPai7__CtBOa85djtTM2Hw `dial.js` 默认导出短信区号列表，每行为地区代码和带加号的区号。列表依据[阿里云电话代码](https://help.aliyun.com/zh/sms/product-overview/dialing-codes)与[短信目的地清单](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland)整理。国家选择列表还包含[联合国统计司地区表](https://unstats.un.org/unsd/methodology/m49/overview/)中没有独立短信条目的地区。
+@README.md/en/EMuRhcQF7Uf6dig_bdepeg
+9Sk679SfLvRsoSDFJ96AAA # Country and Region Names, Search Aliases, and Country Codes
+vIkkxBtLyaURy_BXNWqrVA [SelectCountry](https://webc.site/zh/ui/SelectCountry) and [InputPhone](https://webc.site/zh/ui/InputPhone) share region codes and localized names. Pass the current language `LANG` from [$i18n](https://webc.site/zh/ui/$i18n) when calling.
+7hcf80cGK5fSqwvjY83aJg `likelyRegion(lang)` prefers the region in the language tag; otherwise, it infers the likely region using `Intl.Locale`.
+lHVZJk0lg_Hj_YYZ4UE2mw `regionNames(lang)` returns a query function `(iso) => [name, alias_li]`. Pass a two-character region code to get the localized name and search aliases. Aliases include the region code, the local-language abbreviation, and the English name.
+bKz2fCRuvgYvi3P3gdSkzA `countryOptions(lang)` generates [SelectSearch](https://webc.site/zh/ui/SelectSearch) options, each formatted as `[region_code, localized_name, '', search_alias_list]`. Options are deduplicated by region and sorted by the current language; multiple region codes for the same region can all be used for search.
+Puu9040YjqNMuZttcUcDOg `localizedOptions(build)` returns a cached language options factory `(lang) => options`. The same language reuses the frozen array and alias list, making it suitable for `SelectCountry` or custom selectors that reuse build results.
+ZPai7__CtBOa85djtTM2Hw `dial.js` exports a list of SMS country codes by default, with each line containing a region code and its country code prefixed with a plus sign. The list is compiled from [Alibaba Cloud dialing codes](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) and the [SMS destination list](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). The country selection list also includes regions that do not have their own SMS entries in the [UNSD M.49 regional classification](https://unstats.un.org/unsd/methodology/m49/overview/).

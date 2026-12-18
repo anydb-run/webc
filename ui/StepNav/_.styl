@@ -1,0 +1,35 @@
+.StepNav
+  display flex
+  align-items center
+  position relative
+  justify-content center
+  --step-height 32px
+  min-height var(--step-height)
+
+  &>h2
+    margin 0
+    font-size 18px
+    line-height var(--step-height)
+    font-weight 600
+    position relative
+    top -1px
+    text-align center
+    overflow-wrap anywhere
+
+    &:empty
+      display none
+
+  &>.StepBack
+    --btn-ico-size var(--step-height)
+    position absolute
+    top 50%
+    translate 0 -50%
+    inset-inline-start -10px
+    z-index 3
+
+    &>.Ico
+      mask-image var(--ico-chevron)
+      scale var(--ico-back-x) 1
+
+  &:has(>.StepBack)>:not(.StepBack)
+    margin-inline 24px

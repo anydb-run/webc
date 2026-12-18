@@ -1,0 +1,18 @@
+- const [, , , , , body] = p
+- const [lang, , ext, site_name, , t_li, nav_li] = c
+- const [hrefOf] = h
+- const nav_ui = nav_li.find((n) => n[0] === 13)
+- const nav_doc = nav_li.find((n) => n[0] === 12)
+- const brief = t_li[1] || ''
+section.HomePage.Center.PageStack
+  .HomeHero.Prose
+    .HomeLogo(aria-hidden="true")
+      canvas
+    .H1
+      h1= t_li[0] || site_name
+      if brief
+        .Brief= brief
+      .HomeActs
+        a.Btn.LgBtn.Main(href=hrefOf(lang, nav_ui ? nav_ui[1] : 'ui/index', ext))= t_li[2] || 'UI'
+        a.Btn.LgBtn(href=hrefOf(lang, nav_doc ? nav_doc[1] : 'doc/dev', ext))= t_li[12] || 'Docs'
+  article.Md.Prose!= body

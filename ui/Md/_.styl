@@ -1,0 +1,496 @@
+article.Md:not(:empty)
+  background linear-gradient(90deg, #fff9, #fff0 85%), var(--bg-glass)
+  border 1px solid var(--c-line)
+  border-radius 20px
+  box-shadow inset 0 1px 0 #fff, 0 6px 24px -12px #00000014
+  box-sizing border-box
+  padding 24px
+
+  @media (max-width 700px)
+    border-radius 16px
+    padding 16px 14px
+
+  @media (prefers-reduced-transparency reduce), (prefers-contrast more)
+    background #fff
+
+.Md
+  color var(--c-txt, #333)
+  display block
+  font-size 15px
+  font-variation-settings 'wght' 400
+  font-weight 400
+  line-height 1.875
+  text-autospace normal
+  overflow-wrap anywhere
+
+  &>*
+    margin-block 14px
+
+  @media (max-width 700px)
+    &>*
+      margin-block 12px
+
+  &>:is(h1, h2, h3, h4, h5)
+    background var(--bg-head)
+    background-clip text
+    color transparent
+    display block
+    font-variation-settings 'wght' 600
+    font-weight 600
+    max-width 100%
+    position relative
+    scroll-margin-top calc(var(--nav-top, 82px) + 14px)
+    text-shadow var(--sh-head, 0 1px 1px #ffffff1f)
+    width fit-content
+
+    >.MdA
+      align-items center
+      background transparent
+      background-clip border-box
+      color var(--c-meta, #86868b)
+      display inline-flex
+      height 22px
+      inset-inline-start -22px
+      justify-content center
+      opacity 0
+      position absolute
+      text-decoration none
+      text-shadow none
+      top 0
+      transition opacity 0.18s ease, color 0.18s ease
+      width 22px
+
+      &::before
+        background currentColor
+        content ''
+        display block
+        height 14px
+        mask-image url('./svg/h.svg')
+        mask-position center
+        mask-repeat no-repeat
+        mask-size contain
+        width 14px
+
+      @media (max-width 700px)
+        height 20px
+        margin-inline-start 6px
+        position static
+        vertical-align middle
+        width 20px
+
+    &:hover > .MdA, > .MdA:focus-visible
+      color var(--c-sub, #666)
+      opacity 0.85
+
+    > .MdA:hover, > .MdA:focus-visible
+      color var(--c-main, #0071e3)
+      opacity 1
+
+  >h1
+    font-size 28px
+    line-height 1.3
+    margin-block-start var(--sp-sec, 16px)
+
+    >.MdA
+      height 36px
+
+  >h2
+    font-size 22px
+    line-height 1.3
+    margin-block-start calc(var(--sp-sec, 16px) + 8px)
+
+    >.MdA
+      height 29px
+
+  >h3
+    font-size 18px
+    line-height 1.35
+    margin-block-start var(--sp-sec, 16px)
+
+    >.MdA
+      height 24px
+
+  >h4
+    font-size 16px
+    line-height 1.4
+
+  >h5
+    font-size 15px
+    line-height 1.5
+
+  &>:is(h3, h4, h5)>.MdA::before
+    height 12px
+    width 12px
+
+  b, strong
+    color var(--c-ink)
+    font-variation-settings 'wght' 600
+    font-weight 600
+
+  del
+    text-decoration line-through
+
+  ul, ol
+    box-sizing border-box
+    display flex
+    flex-direction column
+    gap 8px
+    list-style none
+    margin-inline 0
+    padding 0
+    position relative
+    width 100%
+
+    ul, ol
+      margin-block 6px 0
+
+  ul
+    padding-inline-start 20px
+
+  ol
+    counter-reset index
+
+  li>ol
+    padding-inline-start 24px
+
+  li
+    min-width 0
+    position relative
+
+    >p
+      margin 0
+
+      &:not(:last-child)
+        margin-bottom 8px
+
+  ul>li
+    &::before
+      background var(--c-main)
+      content ''
+      height 11px
+      inset-inline-start -19px
+      mask-image var(--ico-chevron)
+      mask-position center
+      mask-repeat no-repeat
+      mask-size contain
+      position absolute
+      scale var(--ico-forward-x) 1
+      top 9px
+      width 11px
+
+  ol>li
+    >p:first-child
+      display inline
+
+      &+p
+        margin-block-start 8px
+
+    &::before
+      align-items center
+      background #00000008
+      border 1px solid #00000014
+      border-radius 10px
+      box-sizing border-box
+      color var(--c-sub)
+      content counters(index, '.')
+      counter-increment index
+      display inline-flex
+      font-size 10px
+      font-weight 600
+      height 18px
+      justify-content center
+      line-height 1
+      margin-inline-end 10px
+      min-width 18px
+      padding 0 5px
+      vertical-align 1px
+      white-space nowrap
+
+  ul>li:has(>input[type='checkbox'], >p:first-child>input[type='checkbox'])::before
+    display none
+
+  ul>li>input[type='checkbox'], ul>li>p:first-child>input[type='checkbox']
+    appearance none
+    background url('./svg/todo.svg') no-repeat center / contain
+    border 0
+    cursor default
+    height 16px
+    inset-inline-start -20px
+    margin 0
+    outline none
+    position absolute
+    top 6px
+    width 16px
+
+    &:checked
+      background url('./svg/done.svg') no-repeat center / contain
+
+  :not(pre)>code
+    background #0000000b
+    border-radius 5px
+    box-decoration-break clone
+    color var(--c-ink, #111)
+    font-size 13px
+    font-variation-settings 'wght' 400
+    font-weight 400
+    margin 0 2px
+    padding 3px 5px
+    text-shadow none
+    vertical-align 0
+
+    &:first-child
+      margin-inline-start 0
+
+  a:not(.MdA)
+    color var(--c-ink)
+    display inline-block
+    font-variation-settings 'wght' 400
+    font-weight 400
+    max-width 100%
+    overflow-wrap anywhere
+    position relative
+    text-decoration none
+    z-index 1
+
+    &::after
+      background currentColor
+      bottom 1px
+      content ''
+      height 1px
+      inset-inline-start 0
+      mask-image url('./svg/line.svg')
+      mask-size 100% 100%
+      position absolute
+      transition height 0.25s ease, background-color 0.25s ease
+      width 100%
+      z-index -1
+
+    &:hover::after, &:focus-visible::after
+      background-color #ffdf0080
+      height calc(50% - 1px)
+
+    @media (prefers-reduced-motion reduce)
+      &::after
+        transition none
+
+  blockquote
+    color var(--c-sub)
+    margin-inline 0
+    padding 4px 0
+    padding-inline-start 32px
+    position relative
+
+    p
+      margin 0
+
+      &:not(:last-child)
+        margin-bottom 8px
+
+    &::before
+      background url('./svg/quote.svg') no-repeat left center / contain
+      content ''
+      height 20px
+      inset-inline-start 0
+      opacity 0.5
+      position absolute
+      top 6px
+      width 20px
+
+    &.q
+      backdrop-filter blur(16px) saturate(160%)
+      border-radius 14px
+      box-shadow inset 0 1px 0 #ffffffcc
+      box-sizing border-box
+      padding 15px 20px
+      padding-inline-start 54px
+      width 100%
+
+      &::before
+        display none
+
+      .qt
+        align-items center
+        backdrop-filter blur(8px)
+        background linear-gradient(180deg, #fffffff8 0, #f5f7faf5 100%)
+        border 1px solid transparent
+        border-radius 50%
+        box-shadow inset 0 1px 0 #fff
+        box-sizing border-box
+        display flex
+        font-size 0
+        height 28px
+        inset-inline-start 14px
+        justify-content center
+        margin 0
+        padding 0
+        position absolute
+        top 14px
+        width 28px
+
+        .qi
+          display block
+          flex none
+          height 15px
+          mask-position center
+          mask-repeat no-repeat
+          mask-size contain
+          width 15px
+
+      &.note
+        background #3b82f60a
+        border 1px solid #3b82f62e
+
+        .qt
+          border-color #3b82f63d
+
+        .qi
+          background #3b82f6
+          mask-image url('./svg/note.svg')
+
+      &.tip
+        background #10b98108
+        border 1px solid #10b9812e
+
+        .qt
+          border-color #10b9813d
+
+        .qi
+          background #10b981
+          mask-image url('./svg/tip.svg')
+
+      &.important
+        background #f59e0b0a
+        border 1px solid #f59e0b33
+
+        .qt
+          border-color #f59e0b42
+
+        .qi
+          background #f59e0b
+          mask-image url('./svg/important.svg')
+
+      &.warning
+        background #ea580c0d
+        border 1px solid #ea580c33
+
+        .qt
+          border-color #ea580c42
+
+        .qi
+          background #ea580c
+          mask-image url('./svg/warning.svg')
+
+      &.caution
+        background #dc26260d
+        border 1px solid #dc262633
+
+        .qt
+          border-color #dc262642
+
+        .qi
+          background #dc2626
+          mask-image url('./svg/caution.svg')
+
+  hr
+    background url('./svg/hline.svg') repeat-x left center / 512px
+    border none
+    height 1px
+    margin-block 20px
+    margin-inline 0
+    opacity 0.5
+    width 100%
+
+  .MdCodeSlot
+    width 100%
+
+  .MdCodeWrap
+    position relative
+
+    &>.Load
+      position absolute
+      top 14px
+      inset-inline-end 14px
+
+  >pre.MdCode, .MdCodeWrap:not(.Code)>pre.MdCode
+    margin 0
+    white-space pre-wrap
+    overflow-wrap anywhere
+    background var(--bg-code)
+    border 1px solid #0000000f
+    border-radius 12px
+    box-shadow 0 4px 20px -5px #00000005, inset 0 1px 2px #fffc
+    box-sizing border-box
+    color var(--c-ink)
+    font-size 13px
+    line-height 1.55
+    overflow-x auto
+    padding 14px 16px
+    padding-inline-end 48px
+    width 100%
+
+  >table
+    backdrop-filter blur(10px)
+    background #fffd
+    border 1px solid #0000000f
+    border-collapse separate
+    border-radius 12px
+    border-spacing 0
+    box-shadow 0 4px 30px #00000008
+    font-size 14px
+    overflow hidden
+    width 100%
+
+    th, td
+      border-bottom 1px solid #eee
+      border-inline-end 1px solid #eee
+      padding 14px 18px
+      text-align start
+      transition background-color 0.2s ease
+
+      &:last-child
+        border-inline-end none
+
+      @media (max-width 600px)
+        font-size 12px
+        padding 10px 12px
+
+    th
+      background-color #00000005
+      color var(--c-ink)
+      font-weight 600
+
+    tbody tr:last-child td
+      border-bottom none
+
+    tbody tr:hover td
+      background-color #00000005
+
+  .left
+    text-align left
+
+  .center
+    text-align center
+
+  .right
+    text-align right
+
+  .MdMathBlock
+    overflow-x auto
+    padding 8px 0
+    width 100%
+
+    >math[display='block']
+      margin 0
+      min-width 100%
+      width max-content
+
+  img
+    display block
+    height auto
+    max-width 100%
+
+  &>:first-child
+    margin-block-start 0
+
+  &>:last-child
+    margin-block-end 0

@@ -1,0 +1,9 @@
+# Country and Region Names, Search Aliases, and Country Codes
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) and [InputPhone](https://webc.site/zh/ui/InputPhone) share region codes and localized names. Pass the current language `LANG` from [$i18n](https://webc.site/zh/ui/$i18n) when calling.
+
+- `likelyRegion(lang)` prefers the region in the language tag; otherwise, it infers the likely region using `Intl.Locale`.
+- `regionNames(lang)` returns a query function `(iso) => [name, alias_li]`. Pass a two-character region code to get the localized name and search aliases. Aliases include the region code, the local-language abbreviation, and the English name.
+- `countryOptions(lang)` generates [SelectSearch](https://webc.site/zh/ui/SelectSearch) options, each formatted as `[region_code, localized_name, '', search_alias_list]`. Options are deduplicated by region and sorted by the current language; multiple region codes for the same region can all be used for search.
+- `localizedOptions(build)` returns a cached language options factory `(lang) => options`. The same language reuses the frozen array and alias list, making it suitable for `SelectCountry` or custom selectors that reuse build results.
+- `dial.js` exports a list of SMS country codes by default, with each line containing a region code and its country code prefixed with a plus sign. The list is compiled from [Alibaba Cloud dialing codes](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) and the [SMS destination list](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). The country selection list also includes regions that do not have their own SMS entries in the [UNSD M.49 regional classification](https://unstats.un.org/unsd/methodology/m49/overview/).

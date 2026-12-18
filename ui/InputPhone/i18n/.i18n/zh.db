@@ -1,0 +1,62 @@
+$tk-FQJbQR_GkzhYVIxkVjw
+RKoCDGU7PKA083ObjrG2rA # 可搜索国家或地区区号的手机号输入框
+PKsteDr0rrEJWinB2mdnSg 使用 [SelectSearch](https://webc.site/zh/ui/SelectSearch) 按区号、当前语言的地区名、英文名或两位地区代码筛选。按上下键选择，回车确认，Esc 取消。也可以在手机号栏粘贴带加号的完整号码。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KV2y_Gso5KMllwtFHtX2TQ const phone = InputPhone(form)
+tle0hPxVxocKxVEes9PTmg phone.init('手机号')
+LBd3z5n3FL2XOQ4xACBxOw phone.setName('checkout')
+j9puHgaNvpb1sY_XsgqlVw ```
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+VRRcW4aNeFsagl2eV1PMkA const { input, init, number, selection, unmount } = InputPhone(
+_qbrmNo3rdniz2bK0qNsLA form, '+14165550123', 'CA+1'
+Fd3tqrQaxoaRD0Zz40eIRQ init('手机号', '4165550123')
+50AevCqSww5YkiLQ53-SXw input.required = true
+59d4fu4uEx_4snvRM1bMnQ // Send number() when the form is submitted.
+j9puHgaNvpb1sY_XsgqlVw ```
+nHPpE8zlUb51bWMgOptUaA `InputPhone(dom, value = '', selected = '')` 的第三个参数指定地区和区号。初始值可填本地号码或以 + 开头的完整号码，完整号码按最长区号拆分。
+5mR_gWHgz3zPZ7KOWfK7Tw `init(label, hint?)` 原地更新手机号标签和提示。切换界面语言时，地区名由浏览器的 `Intl.DisplayNames` 更新。
+2URavSDAmyrd9y9f7KvIiA `input` 是本地号码输入框。切换区号也会触发该输入框的 `input` 事件。
+FA6EKJw-Ceu756yU_LBe4Q `number()` 返回带加号和区号的号码字符串，去掉空格、括号与连字符，保留前导零。区号无效、本地号码为空、含非数字字符或总计超过 15 位数字时返回空字符串。各地号码规则由业务方校验。
+o0DATM1MUxHqeBRa6S-jcA `selection()` 返回地区代码与区号组成的选项标识，例如 `CA+1`。重新挂载时传回该值，可区分共用区号的地区。
+MfdvJW20vFJnuTSvXTToVQ `preference()` 返回已选的地区标识，自动推断时返回空字符串。重新挂载时传回该值，可保留自动匹配行为。
+rEf4tXq8gyY5KbcNoC-32g `unmount()` 关闭下拉框，解除存储绑定，移除节点、监听与语言订阅。
+0eC-_SqA63ObwKtCYrLXew # 默认区号与本地记忆
+rra0l6vu9NvC_0qP62JyVA 未指定初始号码和地区时，优先读取同名记录。没有记录时，使用 [$i18n](https://webc.site/zh/ui/$i18n) 的当前语言 `LANG`，通过 [country](https://webc.site/zh/ui/country) 推断常用地区。例如 `zh` 选 +86，`zh-TW` 选 +886，`ja` 选 +81。地区不在短信列表中时使用 +86。只有未编辑的空输入框会跟随语言切换默认区号。
+UcGkzFzWUZnT5hueCOPJMA 默认不读写本地存储。调用 `setName('checkout')` 后，输入框的 `name` 为 `checkout`，通过 [storeBind](https://webc.site/zh/ui/storeBind) 在 `webc:phone:checkout` 记录最近输入的地区、区号与本地号码。同名实例在同一页面和同源标签页间同步。收件人与联系人等独立字段应使用不同名称。
+G8bM6Nae5NlOwnHT2-FqNg 清空号码会保留区号。调用 `setName('')` 停止同步，保留当前值和已有记录。号码以明文保存在浏览器中，共用设备时应谨慎启用。
+_Vu34_vD3ZiZ0UafDG5OeQ # 区号来源
+bbDFmgeD4Vv6_mqmAQ3krQ 区号依据[阿里云国际电话代码](https://help.aliyun.com/zh/sms/product-overview/dialing-codes)整理，并按[短信目的地清单](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland)补充[荷属加勒比区号 +599](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1190-2020-OAS-PDF-E.pdf#page=26)。列表保存在本地，实际可发送范围以短信服务开通情况为准。
+@README.md/en/tk-FQJbQR_GkzhYVIxkVjw
+RKoCDGU7PKA083ObjrG2rA # Phone Number Input with Searchable Country or Region Dialing Codes
+PKsteDr0rrEJWinB2mdnSg Use [SelectSearch](https://webc.site/zh/ui/SelectSearch) to filter by dialing code, region name in the current language, English name, or two-letter region code. Use arrow keys to select, Enter to confirm, and Esc to cancel. You can also paste a full number with a leading plus sign into the phone number field.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+KV2y_Gso5KMllwtFHtX2TQ const phone = InputPhone(form)
+tle0hPxVxocKxVEes9PTmg phone.init('Phone')
+LBd3z5n3FL2XOQ4xACBxOw phone.setName('checkout')
+j9puHgaNvpb1sY_XsgqlVw ```
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+VRRcW4aNeFsagl2eV1PMkA const { input, init, number, selection, unmount } = InputPhone(
+_qbrmNo3rdniz2bK0qNsLA form, '+14165550123', 'CA+1'
+Fd3tqrQaxoaRD0Zz40eIRQ init('Phone', '4165550123')
+50AevCqSww5YkiLQ53-SXw input.required = true
+59d4fu4uEx_4snvRM1bMnQ // Send number() when the form is submitted.
+j9puHgaNvpb1sY_XsgqlVw ```
+nHPpE8zlUb51bWMgOptUaA `InputPhone(dom, value = '', selected = '')` — the third parameter specifies the region and dialing code. The initial value can be a local number or a full number starting with +; full numbers are split by the longest dialing code.
+5mR_gWHgz3zPZ7KOWfK7Tw `init(label, hint?)` updates the phone number label and hint in place. When the UI language changes, region names are updated via the browser's `Intl.DisplayNames`.
+2URavSDAmyrd9y9f7KvIiA `input` is the local number input field. Switching the dialing code also triggers the `input` event on this field.
+FA6EKJw-Ceu756yU_LBe4Q `number()` returns a number string with the plus sign and dialing code, stripping spaces, parentheses, and hyphens while preserving leading zeros. It returns an empty string if the dialing code is invalid, the local number is empty, contains non-digit characters, or the total exceeds 15 digits. Number rules for each region are validated by the business side.
+o0DATM1MUxHqeBRa6S-jcA `selection()` returns an option identifier composed of the region code and dialing code, e.g. `CA+1`. Pass this value back on remount to distinguish regions that share a dialing code.
+MfdvJW20vFJnuTSvXTToVQ `preference()` returns the selected region identifier, or an empty string when auto-inferred. Pass this value back on remount to preserve the auto-matching behavior.
+rEf4tXq8gyY5KbcNoC-32g `unmount()` closes the dropdown, unbinds storage, and removes the node, listeners, and language subscriptions.
+0eC-_SqA63ObwKtCYrLXew # Default Dialing Code and Local Persistence
+rra0l6vu9NvC_0qP62JyVA When no initial number or region is specified, a record with the same name is read first. If no record exists, the current language `LANG` from [$i18n](https://webc.site/zh/ui/$i18n) is used to infer the common region via [country](https://webc.site/zh/ui/country). For example, `zh` selects +86, `zh-TW` selects +886, and `ja` selects +81. If the region is not in the SMS list, +86 is used. Only unedited empty inputs follow language changes for the default dialing code.
+UcGkzFzWUZnT5hueCOPJMA Local storage is not read or written by default. After calling `setName('checkout')`, the input's `name` is `checkout`, and [storeBind](https://webc.site/zh/ui/storeBind) records the most recently entered region, dialing code, and local number under `webc:phone:checkout`. Instances with the same name sync across the same page and same-origin tabs. Independent fields such as recipient and contact should use different names.
+G8bM6Nae5NlOwnHT2-FqNg Clearing the number retains the dialing code. Calling `setName('')` stops syncing while preserving the current value and existing records. Numbers are stored in plain text in the browser; enable with caution on shared devices.
+_Vu34_vD3ZiZ0UafDG5OeQ # Dialing Code Sources
+bbDFmgeD4Vv6_mqmAQ3krQ Dialing codes are compiled from [Alibaba Cloud international dialing codes](https://help.aliyun.com/zh/sms/product-overview/dialing-codes), with the [Dutch Caribbean dialing code +599](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1190-2020-OAS-PDF-E.pdf#page=26) added per the [SMS destination list](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). The list is stored locally; actual deliverable coverage depends on the SMS service configuration.
+$bSrqqQhHY48X5fWwm7P3ww
+ALF9P5r1fjwLml51AFPgyA 区号
+aB3EWdObO0sjxCK2SkRTyQ 请输入有效的手机号
+@_.nt/en/bSrqqQhHY48X5fWwm7P3ww
+ALF9P5r1fjwLml51AFPgyA Area code
+aB3EWdObO0sjxCK2SkRTyQ Please enter a valid mobile number
