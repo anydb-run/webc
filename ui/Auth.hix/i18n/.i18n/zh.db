@@ -1723,3 +1723,95 @@ SnJD07eQ0pqXd83-1moEEw `authHix()`، `authDialog` کو RPC سے بائنڈ کر�
 2fmOGzQhwLvK2I0I00qH4Q `dialog()`، `[result, close]` واپس کرتا ہے۔ لاگ اِن کامیاب ہونے پر `await result` سے `[uid, name]` ملتا ہے، بند ہونے پر `false` ملتا ہے۔ `close()` صرف انٹرفیس بند کرتا ہے؛ پہلے جمع شدہ لاگ اِن کا عمل جاری رہتا ہے۔
 6ICEjRcemZ-CeF-xJm79Eg `NeedSignin` موصول ہونے پر، متوازی درخواستیں ایک ہی پاپ اَپ شیئر کرتی ہیں۔ ہر درخواست اپنی اصل حالت میں ناکام رہتی ہے؛ لاگ اِن کامیاب ہونے کے بعد بزنس لاجک طے کرتی ہے کہ ری ٹرائی ہوگی یا نہیں۔ اکاؤنٹ مینجمنٹ انیشلائز نہ ہونے پر کوئی پاپ اَپ نہیں دکھایا جاتا۔
 cEMCfpQR5GBKTCs7KfUOhw سائٹ تبدیل کرتے وقت `offDialog()` بلا کر پاپ اَپ بند کریں اور بائنڈنگ ختم کریں، پھر `offEmail()`، `offAccounts()` اور `offRpc()` بلا کر دیگر کنفیگریشنز ریلیز کریں۔
+@README.md/hu/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Automatikusan nyissa meg a bejelentkezőablakot, ha az RPC bejelentkezést igényel.
+rREa2t0JSrDL6lz04L1FxQ Futtassa a `webc add Auth.hix` parancsot az [Auth](https://webc.site/zh/ui/Auth) és az RPC-adapter telepítéséhez. Ha az egész webhely már meghívta az [api init(url)](https://webc.site/zh/ui/api) függvényt, elegendő inicializálni a fiókkezelést, és kiválasztani a bejelentkezési módot; az ablakot nem kell újra megkötni.
+7UkjaxUAbGnhcjAAeJ6MMA # Külön csatlakoztatás
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # A fiók interfész visszatérési értéke
+wPgJhlq0scCx1WlC9gx1xw Az adapter közvetlenül az [Auth fiók interfészét](https://webc.site/zh/ui/Auth) használja. A csatlakoztatás során létrehozott RPC esetén az alábbiak mutatják az egyes függvények sikeres végrehajtás utáni eredményét.
+HmLE4Aled21tD4TFdJi8Vg A `accountLi()` függvény `[uid, name, state, method, account?, avatar?]` elemekből álló tömböt ad vissza; üres lista esetén `[]` kerül visszaadásra. A külső fiókok `method` értéke a platform azonosítója, a platform nevét pedig a frontend fordítja le. Az opcionális `avatar` az avatar képmásának címe.
+y30sbZRgEfQ-3GZOB3hk5Q A `loginEmail(email, password)` és a `switchAccount(uid)` függvény `[uid, name]` értéket ad vissza. A mobilos jelszavas, SMS-es és külső fiókos bejelentkezés is ezt a formátumot használja.
+NBDl5LuiPmbDuULKqp3_zw A `signout(uid)`, a `signoutAll()` és a `forget(uid)` függvény `ACCEPTED` (1) értéket ad vissza. A művelet elutasítása esetén `REJECTED` (0), bejelentkezéskor pedig a nem regisztrált fiók esetén `NOT_REGISTERED` (-1) kerül visszaadásra. Kérés kivétel esetén azonnal kivétel kerül kidobásra.
+gDHabvdgW79ES0O4bByoOA # Bejelentkezőablak és az eredeti kérés
+SnJD07eQ0pqXd83-1moEEw A `authHix()` függvény a `authDialog` függvényt köti az RPC-hez. Egyéablakos megvalósítás esetén hívja meg az `init(dialog)` függvényt; mindkét mód visszaadja a kijelentkeztető függvényt.
+2fmOGzQhwLvK2I0I00qH4Q A `dialog()` függvény `[result, close]` értéket ad vissza. Sikeres bejelentkezés esetén az `await result` értéke `[uid, name]`, bezáráskor pedig `false`. A `close()` csak az ablakot zárja meg; a már benyújtott bejelentkezés továbbra is végrehajtódik.
+6ICEjRcemZ-CeF-xJm79Eg `NeedSignin` fogadásakor az egyidejű kérések egy közös ablakot használnak. Minden kérés továbbra is az eredeti állapot szerint sikertelenül zárul; a sikeres bejelentkezés után az alkalmazás döntheti el, hogy megismétli-e a kérést. A fiókkezelés inicializálása nélkül az ablak nem jelenik meg.
+cEMCfpQR5GBKTCs7KfUOhw Webhelyváltáskor hívja meg az `offDialog()` függvényt az ablak bezárásához és a kötés megszüntetéséhez, majd az `offEmail()`, `offAccounts()` és `offRpc()` függvényekkel szabadítsa fel a többi konfigurációt.
+@README.md/as/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # RPC-ত লগইনৰ প্ৰয়োজন পৰিলে স্বয়ংক্ৰিয়ভাৱে লগইন খণ্ড খোলে
+rREa2t0JSrDL6lz04L1FxQ `webc add Auth.hix` চলোৱাকৈ [Auth](https://webc.site/zh/ui/Auth) আৰু RPC এডাপ্টাৰ স্তাপন কৰক। গোটেই ষ্টাইটত [api ৰ init(url)](https://webc.site/zh/ui/api) ইতিমধ্যে কল কৰা হৈছে বুলি ধৰিলে, কেৱল একাউন্ট প্ৰাচলন উদ্বুদ্ধ কৰি লগইন পদ্ধতি বাছনি কৰিলেই হ'ব, পুনৰ প'পআপ বাইন্ড কৰাৰ প্ৰয়োজন নাই।
+7UkjaxUAbGnhcjAAeJ6MMA # পৃথক ইণ্টিগ্ৰেশ্যন
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # একাউন্ট ইণ্টাৰফেশ্বনৰ ৰিটাৰ্ন ভেল্যু
+wPgJhlq0scCx1WlC9gx1xw এডাপ্টাৰে প্ৰত্যক্ষভাৱে [Auth ৰ একাউন্ট ইণ্টাৰফেশ্বন](https://webc.site/zh/ui/Auth) ব্যৱহাৰ কৰে। জেনেৰেটেড RPC ইণ্টিগ্ৰেট কৰিলে, তলত প্ৰতিটো ফাংকচন সফল হোৱাৰ পিছতৰ ফলাফল দিয়া হ'ল।
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` ৰ পৰা `[uid, name, state, method, account?, avatar?]` ৰে গঠিত এটা এৰেয়া ৰিটাৰ্ন হয়, খালি তালিকাত `[]` ৰিটাৰ্ন হয়। তৃতীয় পক্ষৰ একাউন্টৰ `method` হৈছে প্লেটফৰ্ম ID, প্লেটফৰ্মৰ নাম ফ্ৰণ্টএণ্ডে অনুবাদ কৰে। পছন্দৰ `avatar` হৈছে এৱাটাৰ ঠিকনা।
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` আৰু `switchAccount(uid)` ৰ পৰা `[uid, name]` ৰিটাৰ্ন হয়। ফ'নে পাছৱৰ্ড, এছএমছ আৰু তৃতীয় পক্ষৰ লগইনতো এই ফৰ্মাট ব্যৱহাৰ কৰা হয়।
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` আৰু `forget(uid)` ৰ পৰা `ACCEPTED` (1) ৰিটাৰ্ন হয়। কাৰ্য প্ৰত্যাখ্যা কৰিলে `REJECTED` (0) ৰিটাৰ্ন হয়, লগইন কৰোঁতে একাউন্ট পঞ্জীয়ন নহয় বুলি `NOT_REGISTERED` (-1) ৰিটাৰ্ন হয়। অনুৰোধত ত্ৰুটি হ'লে পোনপটীয়াকৈ ৰে'থ কৰা হয়।
+gDHabvdgW79ES0O4bByoOA # লগইন প'পআপ আৰু মূল অনুৰোধ
+SnJD07eQ0pqXd83-1moEEw `authHix()` ৰে `authDialog` ক RPC-ৰ সৈতে বাইন্ড কৰে। কুছমাছাইজড প'পআপ ব্যৱহাৰ কৰিলে `init(dialog)` কল কৰক, দুয়ো পদ্ধতিলে আনবাওন্ড ফাংকচন ৰিটাৰ্ন কৰে।
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` ৰ পৰা `[result, close]` ৰিটাৰ্ন হয়। লগইন সফল হ'লে `await result` ৰ পৰা `[uid, name]` পোৱা যায়, বন্ধ কৰিলে `false` পোৱা যায়। `close()` কেৱল ইন্টারফেছ বন্ধ কৰে, পূৰ্বে জমা হোৱা লগইন চলাই থাকে।
+6ICEjRcemZ-CeF-xJm79Eg `NeedSignin` পালে, সমান্তৰাল অনুৰোধে এটা প'পআপ শেয়াৰ কৰে। প্ৰতিটো অনুৰোধ ইয়াৰ আগৰ অৱস্থাত বিফল হয়, লগইন সফল হোৱাৰ পিছত বিজনেছ লজিকে পুনৰ্চেষ্টাৰ সিদ্ধান্ত লয়। একাউন্ট প্ৰাচলন উদ্বুদ্ধ নকৰিলে প'পআপ নাহয়।
+cEMCfpQR5GBKTCs7KfUOhw স্থান সলনি কৰোঁতে `offDialog()` কল কৰি প'পআপ বন্ধ কৰি বাইন্ডিং আনবাওন্ড কৰক, তাৰ পিছত `offEmail()`, `offAccounts()` আৰু `offRpc()` কল কৰি বাকী কনফিগুৰেশ্যন মুক্ত কৰক।
+@README.md/nn/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Når RPC krev innlogging, skal innloggingsvindauget opnast automatisk
+rREa2t0JSrDL6lz04L1FxQ Køyr `webc add Auth.hix` for å installere [Auth](https://webc.site/zh/ui/Auth) og RPC-adapteren. Når [api sin init(url)](https://webc.site/zh/ui/api) allereie er kalla på heile nettstaden, treng du berre å initiera kontostyringa og velje innloggingsmåte, utan å binde pop-up-vindauget på nytt.
+7UkjaxUAbGnhcjAAeJ6MMA # Einskild tilkopling
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # Tilbakeverdien frå konto-grensesnittet
+wPgJhlq0scCx1WlC9gx1xw Adapteren nyttar direkte [Auth sitt konto-grensesnitt](https://webc.site/zh/ui/Auth). Når du koplar inn den genererte RPC-en, er resultata etter at kvar funksjon har lukkast, som følgjer.
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` returnerer ei liste med `[uid, name, state, method, account?, avatar?]`. Ei tom liste gjev `[]`. For tredjepartskontoar er `method` plattform-ID-en, medan plattformnamnet blir omsett av frontend. Den valfrie `avatar`-verdien er adressa til profilbiletet.
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` og `switchAccount(uid)` returnerer `[uid, name]`. Passord for mobiltelefon, SMS og tredjepartsinnlogging nyttar òg dette formatet.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` og `forget(uid)` returnerer `ACCEPTED` (1). Dersom operasjonen blir avvist, returnerer dei `REJECTED` (0). Dersom kontoen ikkje er registrert ved innlogging, returnerer dei `NOT_REGISTERED` (-1). Feil i førespurnaden blir kasta direkte.
+gDHabvdgW79ES0O4bByoOA # Innloggingsvindauget og den opphavlege førespurnaden
+SnJD07eQ0pqXd83-1moEEw `authHix()` bindar `authDialog` til RPC. Ved ein tilpassa dialogg kallar ein `init(dialog)`; begge metodane returnerar ein avbindingsfunksjon.
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` returnerar `[result, close]`. Ved vellykka pålogging gjev `await result` `[uid, name]`, ved stenging gjev han `false`. `close()` stengjer berre interfacet; ein allereie innsendt pålogging hal fram.
+6ICEjRcemZ-CeF-xJm79Eg Når ein mottar `NeedSignin`, deler samtidige førespurningar ein felles dialogg. Kvart førespurning feilslår likevel med opphavleg status, og det er forretningslogikken som avgjer om ein skal prøve att etter pålogging. Dialogg vert ikkje vist når kontostyring ikkje er initialisert.
+cEMCfpQR5GBKTCs7KfUOhw Ved stadeskifte kallar ein `offDialog()` for å stengje dialogg og avregistre bindinga, deretter `offEmail()`, `offAccounts()` og `offRpc()` for å frigje dei øvrigaste oppsetjingane.
+@README.md/lv/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # RPC automātiski atver pieteikšanās logu, ja nepieciešama autentifikācija
+rREa2t0JSrDL6lz04L1FxQ Izpildiet `webc add Auth.hix`, lai instalētu [Auth](https://webc.site/zh/ui/Auth) un RPC adaptoru. Ja visā vietnē jau ir izsaukta [api `init(url)`](https://webc.site/zh/ui/api), pietiek ar konta pārvaldības inicializēšanu un pieteikšanās metodes izvēli — nav nepieciešams atkārtoti saistīt dialogu.
+7UkjaxUAbGnhcjAAeJ6MMA # Neatkarīga integrācija
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # Konta interfeisa atgrieztās vērtības
+wPgJhlq0scCx1WlC9gx1xw Adaptors izmanto tieši [Auth konta interfeisu](https://webc.site/zh/ui/Auth). Integrējot ģenerēto RPC, zemāk ir norādīta katra funkcijas atgrieztā vērtība pie veiksmīgas izpildes.
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` atgriež masīvu `[uid, name, state, method, account?, avatar?]`; tukšam sarakstam atgriež `[]`. Trešās puses kontam `method` ir platformas ID, platformas nosaukumu tulko front-end. Neobligais `avatar` ir profila attēla adrese.
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` un `switchAccount(uid)` atgriež `[uid, name]`. Tādu pašu formātu lieto arī telefona numura parole, SMS un trešās puses pieteikšanās.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` un `forget(uid)` atgriež `ACCEPTED` (1). Ja darbība noraidīta, atgriež `REJECTED` (0); pieteikšanās laikā neareģētam kontam — `NOT_REGISTERED` (-1). Pieprasījuma izņēmums tiek tieši izraisīts.
+gDHabvdgW79ES0O4bByoOA # Pieteikšanās dialogs un sākotnējais pieprasījums
+SnJD07eQ0pqXd83-1moEEw `authHix()` saista `authDialog` ar RPC. Pielāgota dialoga gadījumā izsaukiet `init(dialog)`; abas metodes atgriež atreģistrēšanas funkciju.
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` atgriež `[result, close]`. Veiksmīgas pieteikšanās gadījumā `await result` dod `[uid, name]`; aizverot — `false`. `close()` slēdz tikai interfeisu, jau iesniegtā pieteikšanās turpina izpildīties.
+6ICEjRcemZ-CeF-xJm79Eg Saņemot `NeedSignin`, paralēlie pieprasījumi koplieto vienu dialogu. Katrs pieprasījums joprojām beidzas ar sākotnējo statusu; pēc veiksmīgas pieteikšanās biznesas lapa lemt par atkārtotu mēģinājumu. Ja konta pārvaldība nav inicializēta, dialogs netiek rādīts.
+cEMCfpQR5GBKTCs7KfUOhw Pārslēdzot vietni, izsauciet `offDialog()`, lai aizvērtu dialogu un atceltu saisti, tad izsauciet `offEmail()`, `offAccounts()` un `offRpc()`, lai atbrīvotu pārējos iestatījumus.
