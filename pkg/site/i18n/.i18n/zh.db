@@ -11970,3 +11970,149 @@ Hmi3Kfb_cSk1OJug59_8hg `@webc.site/site/route.js`-இன் `routeScan(conf)`: `
 K5dNDUF3ImDEWDjwSchEEQ `@webc.site/site/public.js`-இன் `publicCopy({ public_dir, out_dir, worker_file })` பொதுவுக்கான கோப்புகளை நகலிக்கும்; சேவை வேலைகரை உருவாக்கும். `faviconWatch(conf, cache_dir, reload)` ஐகான் அடிக்கோப்பையைக் கண்காணிக்கிறது.
 5UYrfrsRHgP0o8bRsVJuCQ `@webc.site/site/history.js`-இன் `historyRead(csv_path)` பக்க வரலாறு படிக்கும்; `historySync(csv_path, item_li, cwd, now_iso?)` இணைத்து வரலாறை எழுதும்.
 7Z-G2wpinM1vnJsXli_IoQ [வழிமுறை கட்டளைக் கருவி](https://www.npmjs.com/package/@webc.site/cli) மொழிமாற்று மற்றும் கிளம்பு வெளியீட்டுத் திருப்பிவழிப்புகளுடன் அமைக்கப்பட்டுள்ளது.
+@README.md/lo/U6qltA37hG2eTg2oBoGjPA
+n1VQ_VW_BHnMwynbyWpZEg # ອາພຣີການສ້າງເວັບໄຊັດ
+RoBc9uo0GwNJhC4HqQTENA ນຳເອົາການຕັ້ງຄ່າເວັບໄຊັດ, ຂໍ້ຄວາມ Markdown, ການສະແດງຄືນຄໍໂມເນັງ ແລະ ຊັບພະຍາກອນເສັດ ມາສ້າງເປັນເວັບໄຊັດສະຖາບິດທີ່ສາມາດສົ່ງຕັ້ງໄດ້, ພ້ອມກັນອອກຜົນເຂດພັດທະນາຕາມຄວາມຕ້ອງການ, ແປກຕໍ່ພາສາ, ລາຍການເວັບໄຊັດ ແລະ ສັນຍາລັກ. ເຊື່ອມຕໍ່ກັບ `page`, `app` ແລະ `s3` ສາມໂໝດ.
+05e6uQTfDpLpoY17BI1TwQ ນຳເອົາ `init` ຈາກ `@webc.site/site`, ສົ່ງທາງກໍາເນີດໂປຣເຈັກເປັນພາຣາມິເຕີ. ແຕ່ລະ `init(cwd)` ສ້າງທາສຄວາມພິກ. ຕາມການເອີຍ `setXxx` ຫຼັງຈາກນັ້ນ ເຮັດ `await job.build()`. ໂດດເດັ່ມ ຄຸຍໂຊ `site/site.nt`, ໂໝດສ້າງແມ່ນ `page`. ທຸກວິທີການຕັ້ງຄ່າກັບຄືນທາສປັດຈຸບັນ, ສາມາດເອີຍຕໍ່ເນື່ອງໄດ້.
+BToVobQvOJ2eIicmbQg8UA # ການໃຊ້
+WO4DNZqO0BeoXHTphXxy8w ການສະແດງຄືນຈາກ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/site/examples/basic.js):
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+j-2UE6tDh2xgOExX1THZnQ import { init } from '@webc.site/site'
+u6gfSgWqIC4ewiTVNP7Emw // ສ້າງຜົນອອກຂອງໄຮ່ໄຊສະຖາບິດ, ບໍ່ເຮັດການປ່ອຍເຄາະ ແລະ ການຂຽນປະຫວັດ
+8YBEh9-ro8pPvMPIM_gZ1w const job = init(process.cwd())
+rsVmmJtLSNC7z4E8BXGBrw .setMode('page')
+ziZB04lB0II1Ydzq1pT5TQ .setOut('dist/site')
+Jsvujtg28xlxgioCO1b9ag .setTran(false)
+mxzYoyVDHD90U0ruw45avQ .setWriteHistory(false),
+ilruyZmGsU1YOh0dlB3fWw { out_dir, page_count } = await job.build()
+0bt_6sMxTqJIRYNUho8ewQ console.log(out_dir, page_count)
+j9puHgaNvpb1sY_XsgqlVw ```
+yXIwHtnI1UIQOnVggLv86Q # ວິທີການວຽກ
+tOr0moSBnKp0gWl-tj2YTg # ຂໍ້ມູ້ຂັ້ນເຂົ້າ ແລະ ໂໝດສ້າງ
+qYjrGz6VSy8_6JmJu4IaGA `init(cwd = process.cwd())` ສ້າງທາສສ້າງຢ່ວຍ
+NJAADiNLWnD2iALyfH6Tcw `setConf(path)` ກໍານົດເຟ້ມການຕັ້ງຄ່າເວັບໄຊັດ, ຖ້າບໍ່ຕົກບັງທາຍ ຄຸຍໂຊ `site/site.nt`
+6EMSgZmrzq8GtF9z0oMnQw `setSiteDir(dir)` ກໍານົດຝໍ່ງເວັບໄຊັດ, ໂດດເດັ່ມແມ່ນ `site`
+AG6_F4DanJhmw8tNvhtVqw `setUiDir(dir)` ກໍານົດໂຟ້ງຄໍໂມເນັງ, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າ `ui_dir` ຫຼື `ui` ໃນການຕັ້ງຄ່າ.
+wByBKXTRgkLuKufrST_Ptw `setFromLang(lang)` ກໍານົດພາສາແຫຼ່ງ, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າ `from` ຫຼື `zh` ໃນການຕັ້ງຄ່າ.
+K1AWBmW2qtD6n2UWAWYqrA `setMode(mode)` ເລືອກ `page`, `app` ຫຼື `s3`, ໂດດ້າຍເປັນ `page`.
+ggo2u9lxFfn1d-ysP0w7Hw `setOut(dir)` ກໍານົດໂຟ້ງຫຼັກຂອງທາງອອກ, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າ `out` ໃນການຕັ້ງຄ່າ, ຜົນອອກແທ້ຈິງຢູ່ທີ່ `<out>/<mode>`, `s3` ເພີ່ມຢູ່ໃນ `www` ຕໍ່າ. ການສ້າງຈະລ້າງໂຟ້ງອອກຂອງໂໝດປັດຈຸບັນ.
+k2MRth39gVZbjmp6sI4wrQ `setCacheDir(dir)` ກໍານົດຝໍ່ງຫຼັກຂອງເກຣດ, ໂດດເດັ່ມ `.cache/webc-site`
+0rabcpGtfEaqHtAyaYR_TQ `setExt(ext)` ຕັ້ງຂໍ້ສຸດທ້າຍໄຮທໍ້ໄຊ, ໂດດ້າຍເປັນຂໍ້ຄວາມປົ່າ, ໂໝດ `app` ບໍ່ເພີ່ມຂໍ້ສຸດທ້າຍເລີຍ.
+T7qnfBFUANqWn9dV0b6sXA `setImportmap(enable = true)` ຄວບຄຸມວ່າຈະໃຊ້ການແປທາງເຂົ້າໃນການຕັ້ງຄ່າ ຫຼື ບໍ່, ໂດດ້າຍເປີດ.
+N8hfQ3Urau3GMeFqjmlUXA `setExtensionless(enable)` ຄວບຄຸມວ່າຈະຈຳລອງຂໍ້ສຸດທ້າຍຂອງຊັບພະຍາກອນສະຖາບິດ ຫຼື ບໍ່, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າໃນການຕັ້ງຄ່າ, ໂໝດ `s3` ໂດດ້າຍຈຳລອງ.
+qNwlWzFJIoRirzDd1m2qLw `setTran(enable)` ຄວບຄຸມວ່າຈະເອີ້ນ callback ແປພາສາກ່ອນສ້າງ ຫຼື ບໍ່, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າ `tran` ໃນການຕັ້ງຄ່າ.
+RxZwL7qmAra3Mvj9zDBkfg `setWriteHistory(enable = true)` ຄວບຄຸມວ່າຈະຂຽນປະຫວັດໄຮທໍ້ໄຊ ຫຼື ບໍ່, ຫຼັງປິດ ຈະຄຳມຸ່ງປະຫວັດທີ່ມີຢູ່ແລ້ວເທົ່ານັ້ນ.
+O3S3LdjPGu1XgJXVuTqsew # ຊັບພະຍາກອນສະຖາບິດ
+Zj0K_qQPqVSRLhvLBVpaXw `setCdnOut(dir)` ຕັ້ງໂຟ້ງອອກຂອງຊັບພະຍາກອນ.
+1jsXxeZJz_qN-7_4rhSj0Q `setCdnPrefix(prefix)` ຕັ້ງຂໍ້ສຸດເທື່ອທີ່ຢູ່ຊັບພະຍາກອນ, ຈະຖີ່ມ / ທ້າຍສຸດ.
+xSRvXxzLJNzcT3pGCwb1Ew `setSuffix(suffix)` ກໍານົດຂໍ້ສຸດທ້າຍໜ່ວຍພົດ, `setJsSuffix`, `setCssSuffix`, `setJsonSuffix`, `setWoff2Suffix`, `setSvgSuffix`, `setPngSuffix` ແລະ `setBinSuffix` ຕັ້ງແຍກຕາມປະເພດຊັບພະຍາກອນແຕ່ລະຢ່າງ.
+-qr841ZYZmiSq2nYBsIgMQ `setEmit(emit)` ຕັ້ງການຂຽນຊັບພະຍາກອນດ້ວຍຕົນເອງ. `emit(buf, kind, ext, hash)` ຮັບເນື້ອໃນຊັບພະຍາກອນ, ເລກປະເພດ, ຂໍ້ສຸດທ້າຍ ແລະ hash ເນື້ອໃນ, ກັບຄືນ key ຊັບພະຍາກອນ. ຖ້າບໍ່ລະບຸ ຈະຂຽນເຂົ້າໂຟ້ງຊັບພະຍາກອນ, ໂໝດ `s3` ຈະເອີ້ນ `upload(key, buf, mime)` ດ້ວຍ.
+8jDSnLeMK8fweitIF1_ZPw `setConcurrency(n = 16)` ຕັ້ງຈຳນວນຂຽນຊັບພະຍາກອນພ້ອມກັນ.
+iQbAkSw_vet-ZkVpytatqw # ການສະແດງຄືນ ແລະ ການກູ້ຄືນ
+aRhw56F-_lVKd9i9Jp2Opg `setPreview(enable)` ເປີດເຊີບເວີໂຊເດືອນສຳເລັດທ້ອງຖິ່ນຫຼັງສ້າງ.
+Box3lMIe1lU70C5Ojc7LCA `setHost(host)` ແລະ `setPort(port)` ກໍານົດທີ່ຢູ່ ແລະ ປໍດ໌ຂອງການໂຊເດືອນສຳເລັດ, ຖ້າບໍ່ລະບຸ ໃຊ້ຄ່າ `preview.host` ແລະ `preview.port` ໃນການຕັ້ງຄ່າ.
+7dvZovEo264TyYb8x20tuw `setTranslate(translate)` ລົງທະບຽນຟັງຊັນແປພາສາ. ເມື່ອເປີດການແປພາສາ ຈະເອີ້ນ `translate(conf)` ກ່ອນສ້າງ.
+W_t5Ag1oto6a-8Z-bN3aQg `setPublish(publish)` ລົງທະບຽນຟັງຊັນສົ່ງອອກຄໍໂມເນັງ. ໃນໂໝດ `page` ຈະເອີ້ນ `publish(conf, cacheDir, version)`.
+6D6WobBdQ5qDK1y7IHJXqg # ຜົນຂອງການສ້າງ
+J_enI06XQTg8SVLSWEQMKg `await job.build()` ກັບຄືນສະຫຼຸບການສ້າງຄັ້ງນີ້:
+JmQP-kzpCuTuS-EZGlTKcw `mode`: ໂໝດການສ້າງປັດຈຸບັນ.
+G19dhBiGaaIh3cgaO4k-4Q `out_dir` ແລະ `cdn_out_dir`: ທາງເດດຂອງໂຟ້ງຫຼັກເວັບໄຊັດ ແລະ ໂຟ້ງຊັບພະຍາກອນສະຖາບິດ.
+wMpBvKjEQLRhJ2nzFOEwPg `comp_li`: ລາຍການຄໍ້ດຸ່ມຄໍໂມເນັງທີ່ເຮັດວຽກໃນການສ້າງ.
+5QULNbmUC6fZ2Ox-TPMstg `lang_li`: ລາຍການພາສາທີ່ໃຊ້ໃນການສ້າງ.
+OlS7UVbpECGmmSgGaHOn_w `route_li`: ລາຍການທາງຂອງຜົນອອກໄຮ່ໄຊ, ຕົກບັງທາຍຂໍ້ສົ່ງຕໍ່ຂອງພາສາ.
+JiQV1SvkpCHN1HYnfPqVMw `lang_hash_li`: ລາຍການ `[i18n_hash, data_hash]` ຂອງ hash ຊັບພະຍາກອນແຕ່ລະພາສາ.
+Dr6nVgiwnd1MpMKZQru3Cw `pfx_li`: ຂໍ້ສຸດເທື່ອຂອງຊັບພະຍາກອນ `asset`, `data`, `i18n`, `font` ສີປະເພດ.
+ZT5wP7OLMFF3EDZUyumwLQ `font_math_key`: ທາງຂອງໂຕຖັງມາທະຫາທີ່ໄຮ່ໄຊທີ່ມີສູດໃຊ້, ຖ້າບໍ່ມີສູດ ຈະເປັນສາທຸດສິ່ງ.
+zcnjRJkERReCPzC4RKikog `emit_cnt` ແລະ `dedup_cnt`: ຈຳນວນຊັບພະຍາກອນທີ່ຂຽນ ແລະ ທີ່ຖືກຕັດຊ້ຳ.
+Nhs0CA8LWkgdDgKqcFvVgA `page_count`: ຈຳນວນໄຮ່ໄຊຕາມມາດຕະຖານ, ບໍ່ລວມຕອບຄືນຂອງພາສາ ແລະ ໄຮ່ໄຊສັ່ງຂອບ.
+XqO4w3pWIWsNEsihBxLnMQ `any_math`: ມີໄຮ່ໄຊທີ່ຕ້ອງໄດ້ໂຫຼດໂຕຖັງມາທະຫາ ຫຼື ບໍ່.
+6sXBydPGO4sE-pO7tDCQ6g `favicon_generated`: ການສ້າງສັນຍາລັກເວັບໄຊັດຄັ້ງນີ້ ຖືກສ້າງໃໝ່ ຫຼື ບໍ່.
+uNI8nfZt3XO1wWITEWA0Og ເມື່ອເປີດການໂຊເດືອນສຳເລັດ ຈະກັບຄືນ `url` ແລະ `server` ດ້ວຍ, ໃຊ້ `server.stop()` ເພື່ອປິດເຊີບເວີ.
+kxf65myBWTuQPeioQxQNqA # ການຕັ້ງຄ່າເວັບໄຊັດ
+mJLOEYfgOHNs62rTmPM3tg ການຕັ້ງຄ່າໂດດເດັ່ມມາຈາກ `site/site.nt`. ເຫດກໍ້ມືຢ່ວຍພື້ນ:
+T2Jn8-IYCeAVTkPQ7bEYww ```nt
+pV7IUGzymz6hIHmSNR0AAQ url: https://webc.site
+RUTUrQVb9VWiS2o3-S16iA name: WebC
+zaeB3s-ORuAaHFQQH563Lw author: WebC
+GuBbTVSX0Ii4oiErGMqazA from: zh
+2foQem-Df29AVp-ktgXxXg out: dist/site
+afyeEF-FDdDL2uIN0NHmAg ui_dir: ui
+QQb-TRGswfbOil7MEfGSOA pug: pug
+FP_4grBM7L3SXdevnJ8t1w view: view
+SwhfiPrPybxjD3DS6nTkCg i18n: i18n
+Peyp6Q7ZmbzsZ54DnQ1BrA entry: entry
+VZy9qkjmxrDtiA1XI2HHmQ history: history.csv
+bwVpxOmcGLy-_3wqXJy5vQ public: public
+pafGglXR72LYV1U6Jaj6bA publish: publish.js
+XFcKj1CnYhXzbPDi7-Ec6g tran: false
+1Kan15VBWO0roRaCOmKZdA doc_comp:
+IRAJNQZfpFiXDMoT66zBCA - Code
+dHY4-_xJOkAoIiiLje3cYQ - H1
+NJkEgPNiR-IMWXpaCORNOA - Md
+ixpv-YvG1oLEKhzolHDyaQ - O
+FMmXr0H6KhDPHT5BkFdnSw preview:
+yPJS7q3P2Av4jp_yHRd5Vg host: 127.0.0.1
+47urcdwYAjqWK5z-18GVQw port: 4173
+ZrEAOZl2McV9IBtoJy3b-A not_found:
+aq2Q6gBBqd6NkgRnGclCPQ view: http404
+vEFPtJuta0hOYa7y2RRSAQ css:
+oCqi_26CruE6yY_JrwzIXw - https://cdn.jsdmirror.com/npm/18s@0.2.26/_.css
+TtN2O0wROpv6G4vMOH-YoA math:
+RPnyAIudKgHqp9SrRz_scw font: https://cdn.jsdmirror.com/npm/18s@0.2.26/m.css
+Mz7TgVridRJ47HJNLp0nVw md:
+pkuowXTbtITP26Z-b8fMpA href_base: https://atomgit.com/anydb/webc/blob/main/
+qDZS20uyPVp0P4jdna50xw dir_base: https://atomgit.com/anydb/webc/tree/main/
+W9bgrFVskMJPbI9Nkq4hMg img_base: https://atomgit.com/anydb/webc/raw/main/
+fsCxLkEdUXZFG6QucNzInA ext_blank: true
+s3hH3lDu-KGQeE4AYz7Ihg favicon:
+LsOU_DeMAhzMILgS_5RgFg src: logo.svg
+1gcKp0BRDvcfD1JOle7SWQ bg: #ffffff
+AZGq9KP2u4c9ofXShlm8iQ pad: 12
+RUTUrQVb9VWiS2o3-S16iA name: WebC
+A29ytF8nCwrwAPtubmg24w short_name: WebC
+ieOaahV2UdCfdN6lHjZVMQ theme: #db191f
+j9puHgaNvpb1sY_XsgqlVw ```
+Dl6YWdH7rN0YCSpnoBUrog `url` ແມ່ນທີ່ຢູ່ຫຼັກຂອງເວັບໄຊັດ, `name`, `author` ໃຊ້ສຳລັບຂໍ້ມູ້ເມຕາຂອງໄຮທໍ້ໄຊ.
+b01uLpak-Jf17kJqJb2nng `from`, `out`, `ui_dir`, `ext` ໃຫ້ຄ່າເລີ່ມຕົ້ນຂອງການສ້າງ, ສາມາດຖືກປ່ຽນໂດຍວິທີຂອງ task.
+hB0_IRfHL_PWoW3fly7K8Q `pug`, `view`, `i18n`, `entry`, `history`, `public` ແມ່ນທີ່ຢູ່ສຳພັນຕໍ່ໂຟ້ງເວັບໄຊັດ ຫຼື ໂຟ້ງຫຼັກຂອງໂປຣເຈັກ.
+0OYsqKsjHI0_KWx8x2Gh-g `doc_comp` ກໍານົດຄໍໂມເນັງທີ່ໃຊ້ສຳລັບເອກະສານ Markdown, ໂດດ້າຍເປັນ `Code`, `H1`, `Md`, `O`.
+akxyArSoJFPnz0AQPotfDA `css` ແມ່ນລາຍການ stylesheet ທົ່ວໄປ, ໂໝດ `app` ຈະເອີ້ນ.
+HdbsAHBEZJpwTfaKPe4ehg `math.font` ແມ່ນສະໄຕລ໌ຊີດຟອນທີ່ໂຫຼດໃນໜ້າທີ່ມີສູດ, ສ່ວນ `md` ຄວບຄຸມລິ້ງເອກະສານ, ສາລະບານ, ທີ່ຢູ່ພື້ນຖານຂອງຮູບພາບ ແລະ ພຶດຕິກຳການເປີດລິ້ງພາຍນອກໃນປ່ອງຢ້ຽມໃໝ່.
+xK2gGEQP4Qbh1Ob7-5KTIw `favicon` ຄວບຄຸມໄຟລ໌ຕົ້ນສະບັບຂອງໄອຄອນເວັບໄຊ, ສີພື້ນຫຼັງ, ລະຍະຫ່າງຂອບ, ຊື່ ແລະ ສີຫົວຂໍ້, ສ່ວນໂໝດ `app` ຈະບໍ່ສ້າງໄອຄອນ.
+iRap-jeeky8L2sJGo0TTIw `preview.host` ແລະ `preview.port` ແມ່ນຄ່າເລີ່ມຕົ້ນຂອງບໍລິການສະແດງຕົວຢ່າງ。
+_HBLF600z7gYGwu65XgrEA `not_found.view` ກຳນົດມຸມມອງຂອງໜ້າ 404, ຖ້າບໍ່ໄດ້ລະບຸໄວ້ ຈະກວດສອບວ່າມີ `pug/404.pug` ຢູ່ຫຼືບໍ່。
+maJ75lPAOnFjNBlWjKjueQ # ການຕັ້ງຄ່າເປົ້າໝາຍ ແລະ ການເຜີຍແຜ່
+u6HAbelU7s1sD20OYvQC3w ສ່ວນ `page`, `app`, `s3` ແຕ່ລະສ່ວນຈະທົບທຽມການຕັ້ງຄ່າຂອງໂໝດທີ່ກົງກັນ, ໂມດູນ JS ທີ່ `publish` ຊີ້ໄປຫາ ໂດຍຄ່າເລີ່ມຕົ້ນສົ່ງອອກວັດຖຸ `{ page, app, s3 }`, ແລ້ວລວມເຂົ້າກັບການຕັ້ງຄ່າເປົ້າໝາຍທີ່ກົງກັນ.
+1AsHVI3PUMKxG7XvhUY-8Q `prefix` ກຳນົດຄຳນຳໜ້າທີ່ຢູ່ຂອງຊັບພະຍາກອນສະຖິດ, `page` ຄ່າເລີ່ມຕົ້ນແມ່ນ `/a/`, `s3` ຕ້ອງຕັ້ງເປັນທີ່ຢູ່ທີ່ຕ່າງຕົ້ນກຳເນີດຈາກເວທີ.
+SnrVHrOa7jj8qPFlhdKfKQ `cdn_out` ກຳນົດໄດເຣັກທໍລີສົ່ງອອກຂອງຊັບພະຍາກອນສະຖິດ, `suffix` ກຳນົດຄຳຕໍ່ທ້າຍຂອງຊັບພະຍາກອນ, `ext` ກຳນົດນາມສະກຸນຂອງເສັ້ນທາງໜ້າເວທີ.
+i36Mqa6WRY9PdV6JygdyNQ `extensionless` ຄວບຄຸມວ່າຈະລະເວັ້ນຄຳຕໍ່ທ້າຍຂອງຊັບພະຍາກອນ ຫຼື ບໍ່.
+YugiC3AnxC0jt6ys6Y1Nkg `importmap` ກຳນົດການແຜນທີ່ຂອງການພຶ່ງພາອາໄສພາຍນອກ. ຊື່ ແລະ ທີ່ຢູ່ຕ້ອງລົງທ້າຍດ້ວຍ `/` ທັງສອງ, ຫຼື ບໍ່ລົງທ້າຍດ້ວຍ `/` ທັງສອງ. ໂໝດ `app` ຕ້ອງລວມການພຶ່ງພາອາໄສທັງໝົດລ່ວງໜ້າ, ບໍ່ສາມາດຮັກສາການຈົດທະບຽນການນຳເຂົ້າໄວ້ໄດ້.
+tTwm8aT5n7kl0qjYg1D4TA `s3.upload` ຮັບກຸນແຈຊັບພະຍາກອນ, ເນື້ອຫາ ແລະ ປະເພດ MIME, ໃຊ້ສຳລັບອັບໂຫຼດຊັບພະຍາກອນຄົງທີ່. ເມື່ອລະເວັ້ນ ຈະຂຽນພຽງແຕ່ໄດເລກະທໍລີທ້ອງຖິ່ນ.
+R9agcH7nPabHCepHLNgD_Q # ການນຳທາງ ແລະ ເສັ້ນທາງ
+iIjZdS4rMTq_gtV88BfZRg `nav` ກຳນົດລາຍການນຳທາງ, ແຕ່ລະລາຍການປະກອບດ້ວຍ `key`, `href` ແລະ `match` ທີ່ເປັນທາງເລືອກ. `key` ກົງກັບກຸນແປການແປ, `href` ແມ່ນເສັ້ນທາງຜົນອອກຂອງໜ້າເປົ້າໝາຍ, `match` ໃຊ້ສຳລັບພິຈາລະນາວ່າລາຍການປັດຈຸບັນຖືກໄຮລາຍຫຼືບໍ່.
+50_5H0E5UeKJO9Puyz0Mlg `route` ກຳນົດແຫຼ່ງທີ່ມາ ແລະ ຜົນອອກຂອງໜ້າ, ແຕ່ລະຊ່ອງຂໍ້ມູນດັ່ງນີ້:
+udtwJlBRcgAowTgaSjAK-g `src`：ແມ່ແບບໄຟລ໌ຕົ້ນສະບັບ，ຮອງຮັບ `{lang}`、`{name}` ແລະ `{path}`。ເມື່ອລະເວັ້ນ ຈະຖືວ່າເປັນໜ້າທີ່ມີແຕ່ການສົ່ງອອກເທົ່ານັ້ນ。
+yc_LdgBd0IqX9FEg5hCbww `out`：ແມ່ແບບເສັ້ນທາງສົ່ງອອກ，ສາມາດໃຊ້ຕົວແທນດຽວກັນກັບ `src`。
+jNVXEAbDUuXkw2OcabDGrA `view`：ຊື່ມຸມມອງການສະແດງຜົນ，ຄ່າເລີ່ມຕົ້ນ `doc`。
+OI7jHuTt_dhiO6AK3bf7ag `ignore`：ລາຍຊື່ຊື່ໄຟລ໌ ຫຼື ເສັ້ນທາງສຳພັນທີ່ບໍ່ສົນໃຈ。
+wrx_RVTsx--mzXAHtpbdCQ `rss`：ເມື່ອຕັ້ງເປັນ `true` ຈະເພີ່ມ RSS ເລີ່ມຕົ້ນ，ຫຼື ສາມາດປ້ອນຊື່ຊ່ອງ。
+9eVY6C6UcFWleEOe05wMng `back`: ກັບຄືນຫາເປົ້າໝາຍ, ປະກອບດ້ວຍ `out`, ກຸນແຈແປ `label` ແລະ `mode` (`all` ຫຼື `mob`).
+IIWMnOnFLROrz7QBDiS7hg `href_base`, `dir_base`, `img_base`: ກຳນົດທັບທາງທີ່ຢູ່ພື້ນຖານຂອງລິ້ງເອກະສານ, ສາລະບານ ແລະ ຮູບພາບ.
+J2cd9y27tPzcnfeQk0ltxA `ext_blank`: ກຳນົດທັບທາງວ່າຈະເປີດລິ້ງພາຍນອກໃນໜ້າຕ່າງໃໝ່ ຫຼື ບໍ່.
+ewjy5Tyox_To1dnlP9w9nw ໜ້າ Markdown ທີ່ມີ `publish: false` ໃນ Frontmatter ຈະຖືກຂ້າມໄປ. ໜ້າຕ່າງໆຈະຖືກຈັດລຽງຢ່າງຄົງທີ່ຕາມເສັ້ນທາງຜົນລັບ, ແລະ ໃນຜົນລັບດຽວກັນຈະເກັບໄວ້ພຽງແຕ່ແຫຼ່ງທີ່ກົງກັນທຳອິດເທົ່ານັ້ນ.
+3_iZidF7f9-hiKEdpL2u9A # ເອກະສານສາທາລະນະ
+rv4wvaPLeBQ4jWVYfUt-ug `public/` ໃນຮາກໂຄງການກົງກັບເສັ້ນທາງຮາກຂອງເວັບໄຊ. ເວລາພັດທະນາ Rsbuild ຈະສະໜອງໄຟລ໌ໂດຍກົງ, ເວລາສ້າງ `page` ແລະ `s3` ຈະກັອບປີໄປຍັງຮາກຂອງໄຊ. `app` ແບບອອບລາຍຈະບໍ່ລວມໄຟລ໌ເຫຼົ່ານີ້.
+Wc0QmmVf6gJHBdgg0JLHTQ ໄອຄອນຂອງໄຊໂດຍຄ່າເລີ່ມຕົ້ນຈະອ່ານຈາກ `site/logo.svg`, ສາມາດໃຊ້ `favicon.src` ກຳນົດເສັ້ນທາງທີ່ອ້າງອີງຈາກໄຟລ໌ການຕັ້ງຄ່າຂອງໄຊ. ເວລາສ້າງ ຈະກັອບປີໄຟລ໌ຕົ້ນສະບັບເປັນ `public/favicon.svg` ຕາມເດີມ, ແລະ ສ້າງ `favicon.ico`, PNG ແລະ ແລິສຕ໌ແອັບ. ເບຣົາວເຊີຈະອ່ານໄອຄອນແຖບແທັບຈາກ `/favicon.ico`.
+eGVsDhfliDGHQj18HmmHTQ ເຊີບເວີພັດທະນາຈະເຝົ້າຟັງໄຟລ໌ຕົ້ນສະບັບຂອງໄອຄອນ. ຫຼັງຈາກບັນທຶກ ຈະສ້າງໄອຄອນໃໝ່ອັດຕະໂນມັດ ແລະ ແຈ້ງໃຫ້ໜ້າເວັບໂຫຼດໃໝ່. ຖ້າ SVG ຍັງບໍ່ສາມາດວິເຄາະໄດ້ຊົ່ວຄາວ, ຈະເກັບໄອຄອນສະບັບກ່ອນໄວ້, ແລ້ວຈຶ່ງອັບເດດຕໍ່ໄປເມື່ອແກ້ໄຂແລ້ວ.
+wu5xNM2Vmh4Ee46DTHK0aQ ແລິສຕ໌ແອັບສະໜອງໄອຄອນແບບໂປ່ງໃສ ແລະ ໄອຄອນແບບຕັດແຕ່ງໄດ້ສຳລັບ 192 ແລະ 512 ພິກເຊລຕາມລຳດັບ. ໄອຄອນແບບຕັດແຕ່ງໄດ້ ແລະ ໄອຄອນສຳລັບໜ້າຈໍສຳຜັດ Apple ຈະໃຊ້ `favicon.bg` ເປັນສີພື້ນຫຼັງ. `favicon.pad` ໝາຍເຖິງຂອບຫວ່າງດ້ານດຽວເທິງຜ້າໃບ 64 ໜ່ວຍ, ຄ່າເລີ່ມຕົ້ນ 12. ໄອຄອນແບບຕັດແຕ່ງໄດ້ຕ້ອງເຫຼືອຢ່າງໜ້ອຍ 14 ເພື່ອຮັບປະກັນວ່າມຸມທັງສີ່ຂອງຮູບສີ່ຫຼ່ຽມກໍຢູ່ໃນ[ເຂດປອດໄພຮູບວົງມົນ](https://www.w3.org/TR/appmanifest/#icon-masks)ນຳ.
+g0lKo4QYJToFgjf1N_mWpg ສົ່ງໄຟລ໌ຕົ້ນສະບັບຂອງໄອຄອນ, ການຕັ້ງຄ່າໄຊ ແລະ ເອກະສານສາທາລະນະທີ່ບຳລຸງຮັກສາດ້ວຍມື. ໄອຄອນ ແລະ ແລິສຕ໌ແອັບທີ່ສ້າງອັດຕະໂນມັດພາຍໃຕ້ `public/` ບໍ່ຈຳເປັນຕ້ອງສົ່ງ, ຊື່ໄຟລ໌ເບິ່ງໄດ້ໃນ `.gitignore` ຢູ່ຮາກໂຄງການ.
+i9wAF5EJhAEfRPC6xk9jRg ເມື່ອເປີດໃຊ້ງານຄັ້ງທຳອິດ ລະບົບຈະສ້າງໄຟລ໌ `robots.txt` ທີ່ຍັງບໍ່ມີຂຶ້ນ, ຫຼັງຈາກນັ້ນຈະຮັກສາການແກ້ໄຂດ້ວຍມືໄວ້. ເມື່ອປ່ຽນໄດໂຣເນມ ກະລຸນາອັບເດດທີ່ຢູ່ຂອງໄຟລ໌ໄຊແທັບໃນນັ້ນໃຫ້ສອດຄ່ອງກັນ.
+vs6OqcmC6MK9JP97kqz6xA ສາມາດວາງໄຟລ໌ກວດສອບໄດໂຣເນມໄວ້ໃນ `public/` ໄດ້. ໄຊແທັບ ແລະ RSS ຈະຖືກສ້າງຂຶ້ນຕາມເຣົາທ໌ ຈຶ່ງບໍ່ຈຳເປັນຕ້ອງບຳລຸງຮັກສາດ້ວຍມື.
+LjrD0DIf08ux7VT-z_igIw # ການສົ່ງອອກຊ່ວຍເຫຼືອ
+DypRIZYSEl-4raZTD6xh7A ເມື່ອນຳເຂົ້າຕາມເສັ້ນທາງ ລະບົບຍັງຈະເປີດໃຫ້ໃຊ້ໄອເຕີເຟສຊ່ວຍເຫຼືອການສ້າງຕໍ່ໄປນີ້:
+tuEtbkWADzeefTf9cidbcQ `confLoad(options)` ຂອງ `@webc.site/site/conf.js`: ພາລາມິເຕີປະກອບມີ `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `out`, `ext`, `cdn_out`, `cdn_prefix`, `suffix`, `mode`, `extensionless`, `importmap` ແລະຈະສົ່ງຄືນການຕັ້ງຄ່າໄຊທ໌ທີ່ໄດ້ຮັບການປັບໃຫ້ເປັນມາດຕະຖານ.
+zKElvbB_uhw2qFCeLT5acQ `@webc.site/site/dev.js` ສົ່ງຄືນຟັງຊັນເປີດໃຊ້ເຊີບເວີພັດທະນາເປັນຄ່າເລີ່ມຕົ້ນ, ພາລາມິເຕີປະກອບມີ `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `ext`, `cache_dir`, `port`, `host`.
+Hmi3Kfb_cSk1OJug59_8hg `routeScan(conf)` ຂອງ `@webc.site/site/route.js`: ສົ່ງຄືນ `{ comp_li, lang_li, page_li }`.
+K5dNDUF3ImDEWDjwSchEEQ `publicCopy({ public_dir, out_dir, worker_file })` ຂອງ `@webc.site/site/public.js` ຈະກັອບປີໄຟລ໌ສາທາລະນະ ແລະສ້າງ Service Worker, ສ່ວນ `faviconWatch(conf, cache_dir, reload)` ຈະຕິດຕາມໄຟລ໌ແຫຼ່ງຂອງໄອຄອນ.
+5UYrfrsRHgP0o8bRsVJuCQ `historyRead(csv_path)` ຂອງ `@webc.site/site/history.js` ຈະອ່ານປະຫວັດຂອງໜ້າເວັບ, ສ່ວນ `historySync(csv_path, item_li, cwd, now_iso?)` ຈະລວມ ແລະບັນທຶກປະຫວັດ.
+7Z-G2wpinM1vnJsXli_IoQ [ເຄື່ອງມືແຈກສາຍຄຳສັ່ງ](https://www.npmjs.com/package/@webc.site/cli) ໄດ້ກຳນົດການກັບຄືນເພື່ອແປ ແລະເຜີຍແຜ່ຄອມໂພເນນໄວ້ແລ້ວ.
