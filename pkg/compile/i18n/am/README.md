@@ -1,6 +1,6 @@
 # @webc.site/compile
 
-በ [oxc-parser](https://www.npmjs.com/package/oxc-parser) እና [magic-string](https://www.npmjs.com/package/magic-string) ላይ የተመሠረተ የፊት-ክፍል የማኑፋክቸሪንግ ጊዜ መሣሪያ ላይብረሪ።
+OXCን በመጠቀም JSን ያብራሉ፣ eslint-scopeን በመጠቀም የግቤ ባይንዲንጎችን ይለያሉ፣ MagicStringንም በመጠቀም የመነሻ ኮድን ያስተካክላሉ እና የመነሻ ካርታ ይፈጥራሉ።
 
 ሦስት ዋና ዋና የማከማቸት ተግባራትን ማጠናቀቅ፦ በክፍሉ ውስጥ ያሉትን `$i18n` ጥሪዎች እንደገና መጻፍ፣ የ`.nt` ትርጉም ግብረ መልእክቶችን በመፈተሽና በማሸግ ወደ ቀለል የሆነ የቋንቋ ጥቅል ማዋል፣ እንዲሁም የመነሻ ኮዱን የአንጻራዊና የሦስተኛ ወገን ፓኬጅ ጥገኝነቶች መመርመር።
 
@@ -9,121 +9,131 @@
 ምሳሌው ከ [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/compile/examples/basic.js) የተወሰደ ነው፦
 
 ```js
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempDisposableSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { i18nTransform } from '@webc.site/compile'
+import { i18nFile } from '@webc.site/compile'
 import { importScan } from '@webc.site/compile/deps.js'
 import { checkNt, compileNt } from '@webc.site/compile/nt.js'
 
-const SRC =
-  "import { $i18n } from '@webc.site/i18n'\n" +
-  "import { $txt } from '../dom/_.js'\n" +
-  "import helper from './helper.js'\n\n" +
-  'export default (el, name) =>\n' +
-  '  $i18n((hello) => {\n' +
-  '    $txt(el, hello(name) + helper())\n' +
-  '  })\n'
+using tmp = mkdtempDisposableSync(join(tmpdir(), 'webc-compile-'))
+const cwd = tmp.path,
+  dir = join(cwd, 'ui/Demo'),
+  file = join(dir, '_.js'),
+  src =
+    "import { $i18n } from '../$i18n/_.js'\n" +
+    'export default (el, name) => $i18n(hello => { el.textContent = hello(name) })'
 
-// የ $i18n ካልባክ ፈንክሽንን ወደ የምርት ሁኔታ የአረፊተ ነገር የመለያ ቁጥር መዳረሻነት ወደሚቀይር ማስተላለፊያ ማድረግ እና የ source map መፍጠር
-const transformed = i18nTransform(
-  SRC,
-  'ui/Demo/_.js',
-  'ui/Demo',
-  { hello: 0 },
-  true,
-  0
-)
-console.log('transformed:', transformed.changed)
-
-// ከመነሻ ኮዱ የአንጻራዊ ሞዱል መንገድን እና የሦስተኛ ወገን npm ፓኬጅ ስምን ማውጣት
-const scanned = importScan(SRC, 'ui/Demo/_.js')
-console.log('deps:', scanned)
-
-// Web ESM የቋንቋ ጥቅልን አረጋግጦ ይገንባል
-const work_dir = mkdtempSync(join(tmpdir(), 'webc-compile-ex-'))
-try {
-  mkdirSync(join(work_dir, 'ui/Demo/i18n/zh'), { recursive: true })
-  mkdirSync(join(work_dir, 'ui/Demo/i18n/en'), { recursive: true })
-  writeFileSync(
-    join(work_dir, 'ui/Demo/i18n/zh/_.nt'),
-    'hello: ሰላም፣ $[name]\n'
-  )
-  writeFileSync(
-    join(work_dir, 'ui/Demo/i18n/en/_.nt'),
-    'hello: Hello, $[name]\n'
-  )
-
-  await checkNt({ dir_li: ['ui'], cwd: work_dir, from_lang: 'zh' })
-  const web_res = await compileNt({
-    dir_li: ['ui'],
-    cwd: work_dir,
-    from_lang: 'zh'
-  })
-
-  console.log(
-    'web assets:',
-    web_res.asset_li.map((a) => a.filename)
-  )
-} finally {
-  rmSync(work_dir, { recursive: true, force: true })
+for (const [lang, text] of [
+  ['zh', 'ሰላም፣'],
+  ['en', 'Hello, ']
+]) {
+  const folder = join(dir, 'i18n', lang)
+  mkdirSync(folder, { recursive: true })
+  writeFileSync(join(folder, '_.nt'), 'hello: ' + text + '$[name]\n')
 }
+
+await checkNt(['ui'], cwd)
+const { manifest, asset_li } = await compileNt(['ui'], { cwd }),
+  { code } = await i18nFile(src, file, cwd, 'zh', { mode: 'prod', manifest })
+
+console.log(code, importScan(code, file))
+console.log(asset_li.map(({ filename }) => filename))
 ```
 
 ## መሳሪያ
 
-### i18nTransform
+### i18nFile
 
-ከ `@webc.site/compile` መነሻ ምንጭ በነባሪ ሁኔታ የሚያወጣው፣ ፊርማው `i18nTransform(code, file_path, comp_key, key_map, is_prod = false, comp_id = 0)`፦
+ከ `@webc.site/compile` ይገቡ። ኮምፓይለሩ ከ `$i18n/_.js` በአንጻራዊ ግቤ መንገድ የሚገባውን `$i18n` ይለያል፣ የግቤ አብሪዎችንም ይደግፋል። በውስጣዊ ፈንክሽን ውስጥ ተመሳሳይ ስም ያላቸው ፓራሜትሮች ወይም የአካባቢ ተለዋዋጮች እንደነበሩ ይቆያሉ። ማክሮዎች በቀጥታ ብቻ ሊጠሩ ይችላሉ፣ አንድ አሮስ ፈንክሽንም ይቀበላሉ። ማክሮን ለሌላ ተለዋዋጭ ማስገባት፣ ብዙ እውነተኛ አርጉመንቶችን መላክ ወይም የዲስትራክቸር ቅርጽ መጠቀም `ERR_MACRO_ARG`ን ያስነሳል። የፓራሜትር ስሞች በመነሻው ቃላት መዝገበ ቃላት ውስጥ መኖር አለባቸው።
 
-- ከ `@webc.site/i18n` የሚመጣውን `$i18n` ማስገባትና መጠቀም በ `i18nReg` (የምርት ሁነታ) ወይም በ `i18nDev` (የማዳበሪያ ሁነታ) ይተኩ
-- የማረጋገጫ ካልባክ የረጅም ምልክት ፋንክሽን መሆን አለበት፣ የፓራሜትሮቹም ሁሉ ንጹሕ መለያዎች መሆን አለባቸው፤ በስኮፕ ሰንሰለቱ ውስጥ ሳይደበቁ የተጠቀሱትን ፓራሜትሮች በሰላም ይቀይራል (`{ hello }` -> `{ hello: _l[0] }` እንደ የአካል ምልክት ማጭበርበርን ይደግፋል)
-- `{ code, map, changed }`ን ይመልሳል፤ `$i18n` ሲኖር ባለመሳሰል `changed: false`ን እንደቀድሞ ይመልሳል።
+- `i18nFile(code, file_path, root, from_lang, options)` ውስጥ `code` የሞዱሉ የመነሻ ኮድ ሲሆን፣ `file_path` የሞዱሉ ሙሉ መንገድ፣ `root` የኮምፖነንቱ መሠረታዊ ዳይሬክቶሪ፣ `from_lang` ደግሞ የመነሻ ቋንቋ ነው። `options` `mode`፣ `manifest` እና `demo_manifest`ን ይይዛል፤ `mode` `dev`፣ `prod` ወይም `comp` ሊሆን ይችላል፣ የኋላ ሁለቱም `compileNt` የሚያመነጫቸው ዝርዝሮች ናቸው። ማክሮ ካልተገባ `undefined` ይመልሳል፣ ጠሪውም የመነሻውን ጽሑፍ ይጠብቃል። ማክሮ ከተገኘ በኋላ `{ code, map }` ይመልሳል፤ የነጻ ኮምፖነንት ሁነታ `comp` የመነሻ ካርታ ስለማይፈጥር `map` `null` ነው።
+- ኮምፓይለሩ ከአሁኑ ሞዱል ወደ ላይ ወደ `demo/` ወይም ወደ ፕሮጀክቱ መሠረታዊ ዳይሬክቶሪ ድረስ የመነሻውን ቃላት መዝገበ ቃላት ይፈልጋል። የኮምፖነንት መግቢያዎች እና በቅርንጫፍ ዳይሬክቶሪዎች ውስጥ ያሉ ረዳት ሞዱሎችም ተመሳሳይ ደንብን ይከተላሉ።
+- ማዳበሪያ ሁነታ `dev` የመነሻውን ቃላት መዝገበ ቃላት በቀጥታ ለመፈተሽ ይጠቀማል፣ በቃላት ስሞች መሠረትም ዲስትራክቸር ያደርጋል፤ ከ `$i18n/dev.js` ውስጥ `i18nDev`ን በራሱ ይገባል። ሞቃት ማዘመን የቃላትን ቅደም ተከተል ሊቀይር ይችላል። `devLangCode` የሚያዳብረው የተጠየቀውን ኮምፖነንትና ቋንቋ ብቻ ነው።
+- በምርት ሁነታ የሚጠራው ኮልባክ በመነሻው ቃላት መዝገበ ቃላት ውስጥ ባሉት ቁጥራዊ ኢንዴክሶች መሠረት ዲስትራክቸር ያደርጋል። የ `copy` ኢንዴክስ 0፣ የ `failed` ኢንዴክስ ደግሞ 2 ከሆነ፣ `(failed, copy) => …` የሚለው ኮልባክ `({2:failed,0:copy}) => …` ሆኖ ይዳብራል።
+- ምርት ሁነታ `prod` በ `manifest` መሠረት `i18nReg`ን ይፈጥራል፤ በ `demo_manifest` መሠረትም ለመስመር ላይ ማሳያ `i18nDemo`ን ይፈጥራል። የነጻ ኮምፖነንት ሁነታ `comp` የኮምፖነንቱን የራሱ የቋንቋ ጥቅል ለመለየት `i18nComp(import.meta.url, …)`ን ይጠቀማል።
 
-### የተነጠሉ ክፍሎችን ለመጠቅለልና ለመቀየር
+ከ `@webc.site/compile/intl/compile.js` የሚገቡት የቋንቋ ዳቢሪ ረዳት ፈንክሽኖች፦
 
-እንደዚሁ ከ `@webc.site/compile` መነሻ ምንጭ በነባሪ ሁኔታ ይውጣል፦
+- `devLangCode(comp_dir, from_lang, lang)`፦ የኮምፖነንቱን የመነሻ ቃላት መዝገበ ቃላትና የተወሰነውን ቋንቋ ቃላት ያንብባል፣ የማዳበሪያ ሁነታ የቋንቋ ጥቅል ሞዱል ኮድንም ይመልሳል። የዒላማው ቋንቋ ካልተገኘ የመነሻውን ቋንቋ እንደ ምትክ ይጠቀማል።
+- `compRead(dir, from_lang)`፦ የኮምፖነንቱን ሁሉንም ቋንቋዎች ያንብባል፣ `{ keys, lang_li, fb_li, lang_map }`ንም ይመልሳል፤ የመነሻ ቃላት መዝገበ ቃላት ካልተገኘ `undefined` ይመልሳል። `keys` ከቃላት ስሞች ወደ ቁጥራዊ ኢንዴክሶች የሚያደርግ ማገናኛ ሲሆን፣ `lang_map` ደግሞ ከቋንቋዎች ወደ መዝገበ ቃላት ኦብጀክቶች የሚያደርግ ማገናኛ ነው።
 
-- `i18nTransformComp(code, file_path, key_map, from_lang, lang_li, base_rel = './i18n/')`፦ `$i18n(...)`ን ወደ ነጻ ESM ራንታይም `i18nComp(import.meta.url, ...)` ጥራይ እንዲጠቀም ዳግም ጽፈዋል
-- `pubCompTransform(code, comp, min_css = '', svg_hash_li = [])`፦ በመጀመሪያው ደረጃ ከተፈጠረው ውጤት ውስጥ ያሉትን `cssLoad` እና `../` ተመሳሳይ ገቢዎች ወደ የህትመት ሥርዓት መዋቅር ዳግም ይዘርጋል፤ የተጫነ CSSን እና የተደጋጋሚነት የተሰረዘውን `./svg/<hash>.js` ማጣቀሻ ያስገባል፣ እንዲሁም `./i18n/<comp>/`ን ዳግም ይመራል
+### የነጻ ኮምፖነንት ለቀቂያ
 
-### መሳሪያዎችንና ስሪቶችን መንበብ
+`webc dl` የእያንዳንዱን ኮምፖነንት የራሱ መዝገበ ቃላት በቀጥታ ያንብባል፣ `compAssets`ን እንደገና በመጠቀም የቋንቋ ጥቅሎችን ይፈጥራል፤ ይህም ደራራ ማጥናትንና ከቅርንጫፍ ዳይሬክቶሪዎች ቃላትን ማዋሃድን ይከላከላል።
+
+ከ `@webc.site/compile/pub.js` ውስጥ `pubCompTransform(code, comp = '', min_css = '', svg_hash_li = [])`ን ይገቡ። `code` ለለቀቂያ የሚዘጋጀው የሞዱል የመነሻ ኮድ ሲሆን፣ `comp` የኮምፖነንቱ ስም ነው፤ ካልተጠቀሰ እንደ የጋራ ብሎክ ይቆጠራል፣ `min_css` በ `cssLoad` ጥሪ ውስጥ በቀጥታ የሚካተተው የስታይል ጽሑፍ ሲሆን፣ `svg_hash_li` ደግሞ በሞዱሉ ራስ ላይ መግባት የሚያስፈልጉ የጋራ SVG ሃሽ ዝርዝር ነው። ፈንክሽኑ የተሻሻለውን የመነሻ ኮድ ስትሪንግ ይመልሳል፤ የማውረጃ ስሪቱን አንጻራዊ መንገድ ወደ CDN መንገድ ይቀይራል፣ CSSንና የጋራ SVGዎችን ያስገባል፣ እንዲሁም የተገባውን `i18nComp` ጥሪ ወደ `./i18n/<comp>/` ያመራል።
+
+የኮምፖነንቱ ግሎባል ዲፎልት አቀማመጥ በተመሳሳይ ማጠራቀሪያ ውስጥ ያለው `default.js` ውስጥ ይቆጠባል። `webc dl` ሊጻፍ የሚችል ምንጭ ኮድን ይጠብቃል እና ክፍሎቹን ይሰብስባል፣ `webc pub` ገቢውን ወደ `የኮምፖነንት-ስም.default.js` ይጫኛል፣ ለ `./_.js` እና ለሌሎች ኮምፖነንቶች ያሉ ግምታዊ መግባቶችንም በተመጣጣኝ ይጻፋል።
+
+### የፋይሎችና የገብ መሣሪያዎች
 
 ከ `@webc.site/compile/fs.js` ውስጥ ይግቡ፦
 
-- `posNorm(path_str)`፦ መንገድን ወደ POSIX ቀጥ ያለ ሰሌዳ መንገድ ይቀይረዋል
-- `realDir(path_str)`፦ ምልክታዊ ገጸጭን ካስተካከለ በኋላ የእውነተኛውን የዳይሬክቶሪ መንገድ ያስተካክላል
-- `isDir(path_str)`፦ መንገዱ ሲኖርና ዳይሬክቶሪ ሲሆን ይገነዘባል
-- `sha(input, len = 12, enc = 'base64url')`፦ የተቆረጠ SHA-256 ማጠቃለያን ይሰላል
-- `csvSplit(li)`፦ በኮማ የተከፋፈለ፣ ደጋጭና ባዶ ንግግሮችን ለቀንሰ ዝርዝርን ይከፋፍላል
-- `pkgVerRead(dir, fallback = '0.1.0')`፦ በዒላማው ዳይሬክቶሪ ውስጥ ያለውን የ`package.json` ስሪት ቁጥር ያንብባል
+- `posNorm(path_str)`፡ ሁሉንም መንገዶችን ወደ POSIX ቀጥ-ቀስቶ (forward slash) መንገድ ያስተካክላል፤ ባዶ ሰረወት ሲሆን `'.'` ይመልሳል።
+- `realDir(path_str)`፡ ሲሙብሊክ ሊንኮችን ከተፈቀደ በኋላ ያለውን ትክክለኛ መጠሪያ መንገድ በመስፋፋት ያስተካክላል፤ መንገዱ ከሌለ ከተፈቀደ በኋላ ያለውን ሙሉ (absolute) መንገድ ይመልሳል።
+- `isDir(path_str)`፡ መንገዱ መገኘት እና መጠሪያ መሆን መፈተሽ።
+- `isPathIn(parent, child)`፡ `child` በ `parent` ውስጥ መሆን ወይም ከ `parent` ጋር መጠፋፋት መፈተሽ።
+- `dirClean(dir)`፡ መጠሪያውን በተመጣጣኝ (recursive) ዘዴ ከወገደ በኋላ ባዶ መጠሪያ ይፍጠራል።
+- `fileCopy(src, dst)`፡ ግብ መጠሪያ (parent directory) ይፍጠራል እና ፋይሉን ይቅዳል።
+- `sha(input, len = 12, enc = 'base64url')`፡ ወረፋ-ተካ (truncated) SHA-256 ማረጋገጫ ይሰላል።
+- `csvSplit(li = [])`፡ ኮማ-ተካ ዓይነት ናሙናዎችን በመቅንፋት ድጋፋማ እና ባዶ ነገሮችን ቀሪ በማድረግ ይከፍላል።
+- `pkgVerRead(dir, fallback = '0.1.0')`፡ ግብ መጠሪያ ውስጥ ያለው `package.json` ቨርሽን ቁጥር ያነበባል።
+
+ከ `@webc.site/compile/escape.js` ውስጥ `attrEsc(val)`፣ `htmlEsc(val)` እና `xmlEsc(val)` ይመጣሉ፤ በቅድመ-ዋናነት ገጣጭ ዋጋ፣ HTML ጽሕፈት እና XML ጽሕፈት ለማደመዘር (escaping) ይጠቀማሉ። ሦስቱም `&`፣ `<`፣ `>` እና `"` ያደምዘራሉ፤ የመጨረሻ ሁለቱም ቁልፍ ቅጂን (single quote) በቅድመ-ዋናነት `&#39;` እና `&apos;` ያደምዘራሉ።
+
+ከ `@webc.site/compile/type.js` ውስጥ የገብ ፈተና ፋንክሽኖች `isStr(val)`፣ `isArr(val)`፣ `isBuf(val)`፣ `isU8(val)` እና `isObj(val)` ይመጣሉ። እነዚህ በቅባቢ ፋንክሽን (constructor) ውስጥ ያሉ መሰረታዊ ገቦችን ይፈትሳሉ፣ `typeof` ወይም ክሮስ-ሬልም (cross realm) ፈተና አይጠቀሙም።
+
+### ማጭስና AST መሣሪያዎች
+
+ከ `@webc.site/compile/scan.js` ውስጥ ይመጣሉ፡
+
+- `dirSubList(dir)`：ማጣጫው ውስጥ ያሉ፣ በስም የተደራጁ፣ በነጠላ እጅገታ የሚጀምሩን ንጥረ-ገጽታዎችን የሚገድቡ የንድፈ-ገጽ ማጣጫዎች ስም ዝርዝር ይመልሳል።
+- `walkFiles(dir, skip_name = '')`：በዳግማዊ ዘዴ ማጣጫው ውስጥ ያሉ ሁሉንም የፋይል መጋጠሚያዎችን ይመልሳል፤ በተወሰነ ስም የሚለያዩ የላዕለዋይ ደረጃ ንጥረ-ገጽታዎችን ማለፍ ይቻላል።
+- `compScan(ui_root)`：`_.js` ወይም `_.styl` የሚያካትቱ ውድባዊ ማጣጫዎችን ይቀመጣል፣ `{ name, dir, demo_file, kind, has_demo, has_js, has_styl, has_export, has_default, has_i18n }` ዝርዝር ይመልሳል።
+- `langScan(ui_root, extra_dir_li = [], from_lang = 'zh', comp_li = null)`：የውድባዊ እና ተጨማሪ ማጣጫዎች ውስጥ ያሉ ቋንቋ ኮዶችን ያጣራል፣ የተደራጁና ከቁጥብጥብ የተጫፈፈ ዝርዝር ይመልሳል። `comp_li` ያለውን `compScan` ውጤት ለጭማሪ ማስተላለፍ ይቻላል።
+
+ከ`@webc.site/compile/ast.js` ይመጫል፦
+
+- `jsParse(code, file_path = 'input.js', range = false)`፡ oxcን በመጠቀም ESMን ይተነትናል፣ የፕሮግራሙን AST ይመልሳል፤ የሰዋስው ስህተት ሲኖር `[ERR_MACRO_ARG, file_path, message]`ን ይወረወራል።
+- `astVisit(program, handlers)`፡ የ oxc `Visitor`ን በመጠቀም ASTን ይጎበኛል፣ `handlers` ደግሞ የኖድ ዓይነቶችን እንደ ቁልፎች ይጠቀማል።
 
 ### compileNt
 
-ከ `@webc.site/compile/nt.js` ውስጥ ይግቡ፤ በተገለጸው ዳይሬክቶሪ ውስጥ ያሉትን `i18n/<ቋንቋ>/_.nt` ቃላትን ይዘርጋል፣ እንዲሁም በ [@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) እና [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) አማካኝነት ወደ ቋንቋ ጥቅል ይሰራቸዋል፦
+ከ `@webc.site/compile/nt.js` ውስጥ `compileNt` እና `checkNt`ን ያስገቡ። የዳይሬክቶሪ ዝርዝሩ በመጀመሪያው ፓራሜትር ይተላለፋል። እያንዳንዱ ጥሪ ኮንፊግሬሽኑን በራሱ ያነባል፣ ስለዚህ በቅንጅት ኮምፓይል ማድረግ ይቻላል።
 
-- `{ dir_li, cwd, from_lang = 'zh', mode = 'prod', suffix = '.js', include_demo = false, demo_only = false, allow_empty = false }` የሚለውን አወቃቀር ይቀበላል
-- በነባሪነት ESM አርሬይንና የአሮ ፈንክሽን ሞዱሎችን ያውጣል፤ በፍላጎትም እጅግ ቀላል የHTML ማምለያን ያካትታል፤ እያንዳንዱ የ`manifest` አባል `lang_li`ንም ይመዘግባል
-- በማዳበሪያ ሁኔታ ወይም በ`demo_only` ሁነታ፣ በ`<comp_key>/<lang>.js` ቅርጽ ለየቅድሚያ ኮምፖነንቶችን/የምሳሌ ጥቅሎችን ያውጣል፤ በምርት ሁኔታ ግን በቋንቋ ለመሠረታዊ ኮምፖነንቶች ያጠቃልላል፣ የSHA-256ን የመጀመሪያ 12 ቢቶችን በbase64url ሆኖ እንደ ፋይል ስም ይጠቀማል፤ የሚጎዱትን ግብዓቶች በመገንባት ቋንቋ በራሱ ይሙላልና በ`diag_li` ውስጥ ይመዘግባቸዋል
+`await compileNt(dir_li, options)` በተጠቀሱት ዳይሬክቶሪዎች ስር ያሉትን `i18n/<ቋንቋ>/_.nt` የቃላት ግብዓቶች ይቃኛል፣ እና በ[@i18n.site/nt](https://www.npmjs.com/package/@i18n.site/nt) እና [@i18n.site/bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) አማካኝነት ወደ ቋንቋ ፓኬጅ ያክማቸዋል፡
+
+- `options`ን ማስወገድ ይቻላል። `cwd` በነባሪ የአሁኑን የሥራ ዳይሬክቶሪ ይወስዳል፣ `from_lang` በነባሪ `zh` ሲሆን `mode` በነባሪ `prod`፣ `suffix` ደግሞ በነባሪ `.js` ነው።
+- በነባሪ ምሳሌዎችን ይዘልቃል። ምሳሌዎችን ለማካተት `include_demo: true`ን፣ ወይም ምሳሌዎቹን ብቻ ለማካከል `demo_only: true`ን ይጠቀሙ። ምሳሌዎችን ብቻ ሲካክሉ የምሳሌ ቃላት መኖር አያስፈልግም፤ በዚህ ጊዜ ባዶ ዝርዝር እና ባዶ የሪሶርስ ዝርዝር ይመለሳል። በሌሎች ሁነታዎች የምንጭ ቃላት ሳይገኙ ስህተት ይለቃል።
+- የ ESM ሞዱሎችን ያወጣል፣ እንደ ፍላጎትም የ HTML ማምለጫን ያካትታል። እያንዳንዱ የ `manifest` አባል የክፍል መለያ `id`፣ ከቁልፍ ስም ወደ ኢንዴክስ የሚያዛግድ ካርታ `keys` እና የቋንቋዎች ዝርዝር `lang_li` ይይዛል። ቃላት መዝገቡ የሁሉንም የምንጭ ቋንቋ ቁልፎች በምንጭ ፋይሉ ቅደም ተከተል ይጠብቃል።
+- `dev` በክፍል መሠረት የቁልፍ ስሞችን ኦብጀክት ያወጣል፤ በሙቅ ማዘመን ወቅትም አባላትን በማስገባትና በማደራጀት ይደግፋል። `comp` ለገለልተኛ ክፍሎችና ለመስመር ላይ ማሳያዎች በኢንዴክስ የሚነበቡ አሬዎችን ያወጣል። የሁለቱም የፋይል መንገድ `<comp_key>/<lang>.js` ነው።
+- `prod` የዋና ክፍሎችን አሬዎች በቋንቋ ያጠቃልላል፤ የ SHA-256ን የመጀመሪያ 12 ቁምፊዎችን በ base64url ቅርጸት እንደ ፋይል ስም ይጠቀማል። የጎደሉ አባላት በራስ-ሰር በምንጭ ቋንቋ ተመልሰው ይሞላሉ፣ እንዲሁም በ `diag_li` ውስጥ ይመዘገባሉ
 - `{ manifest, asset_li, diag_li }` ይመልሳል
 
 ### checkNt
 
-ከ `@webc.site/compile/nt.js` ውስጥ ይግቡ፤ የስታቲክ አወቃቀርና የስነ-ቃል ቅድመ ምርመራን ያከናውናል፦
+`await checkNt(dir_li, cwd, from_lang)` የክፍሎችንና የማሳያ ቃላት መዝገቦችን ይመረምራል። የሥራ ማውጫው ከተዘለለ የአሁኑን ማውጫ ይጠቀማል። የምንጭ ቋንቋው ከተዘለለ ሁሉንም ቋንቋዎች ይመረምራል፤ ከተገለጸ ግን ያንን ቋንቋ ብቻ ይመረምራል።
 
-- `{ dir_li = ['ui'], cwd, from_lang = '', include_demo = true }` የሚል አወቃቀርን ይቀበላል
 - በእያንዳንዱ የቋንቋ ዳይሬክቶሪ ውስጥ ከአንድ በላይ `_.nt` ፋይል እንዳይኖር ያስገድዳል፣ የቁልፍ ስሞች የመለያ ደንቦችን እንዲከተሉ፣ እሴቶቹም ገለልተኛ ገረጣዎች ወይም የገረጣዎች አረፊተ ነገሮች ብቻ እንዲሆኑ ያደርጋል፤ እንዲሁም የ [bfmt](https://www.npmjs.com/package/@i18n.site/bfmt) ተለዋዋጭ ቦታዎችን ቅቡልነት ይፈትሻል
 
 ### ጥገኝነቶችን መመርመርና መፈተሽ
 
 ከ`@webc.site/compile/deps.js` ይመጫል፦
 
+- `pkgNameOf(spec)`፦ ከሞዱል መግለጫ ስፔክ የፓኬጅ ስምን ያወጣል፤ ስኮፕ ያላቸው ፓኬጆች `@scope/name` የሚለውን ቅርጸት ይጠብቃሉ።
 - `importScan(code, file_path = 'input.js')`፦ የቋሚ `import` ጥሪዎችንና በሊተራል የሚገለጹትን ዳይናሚክ `import()` ይተነትናል፤ `{ rel_li, pkg_li }`ን ይመልሳል፣ ደጋጭነትንም በራሱ ይሰርዛል፣ የ`node:` እና የ`bun:` ውስጣዊ ፕሮቶኮሎችንም ይገድባል
-- `bareImportFind(out_dir, skip_name = '')`፦ የግንባታውን ውጤት የሆኑትን `.js` ፋይሎች በደረጃ ይመርምራል፤ ገናም ቁጥጥር የለሹን npm ጥገኝነት `import` ያለውን የመጀመሪያ `[rel, pkg_li]` ይመልሳል፤ ሁሉም ከተወገዱ `null` ይመልሳል
+- `bareImportFind(out_dir, skip_name = '', allow_set = null)`፦ የተገነቡትን `.js` ፋይሎች በደጋጋሚ ይቃኛል፤ አሁንም ነጠላ የ npm ፓኬጅ ኢምፖርት ያለበትን የመጀመሪያ `[rel, pkg_li]` ይመልሳል። ሁሉም ከተወገዱ `null` ይመልሳል። `skip_name` የተገለጸለትን ስም ያለው የከፍተኛ ደረጃ አባል ይዘልላል፤ በ `allow_set` ውስጥ ያሉ የፓኬጅ ስሞች እንደ ቀሪ ኢምፖርቶች አይቆጠሩም።
+- `bareImportAssert(out_dir, err_code, skip_name = '', allow_set = null)`፦ `bareImportFind`ን ይጠራል፤ ቀሪ ኢምፖርት ካገኘ `[err_code, message]`ን ይወረውራል።
+
+### የ SVG ሀብት መሣሪያዎች
+
+- `@webc.site/compile/svgDataUrl.js` በነባሪ `svgDataUrl(source)`ን ያወጣል፦ በቀላል SVG ውስጥ ያሉትን ባዶ ቦታዎችና ጥቅሶች ይጨምቃል፤ በ CSS ውስጥ በቀጥታ ሊጻፍ የሚችል `data:image/svg+xml,` አድራሻ ይመልሳል። ጽሑፍ፣ CDATA ወይም የተቀላቀሉ ጥቅሶች ካሉበት የመጀመሪያውን መዋቅር ይጠብቃል።
+- `@webc.site/compile/svgShare.js` በነባሪ `svgShare(css_map, share)`ን ያወጣል፦ `css_map` ከሀብት ቁልፎች ወደ CSS ጽሑፍ የሚያዛግድ ካርታ ሲሆን፣ `share(hash, definition, owner_set)` የተካፈለውን SVG ትርጓሜ ሃሽ፣ የ `--w_<hash>` ተለዋዋጭ ትርጓሜ እና ባለቤት የሚሆኑባቸውን የሀብት ቁልፎች ስብስብ ይቀበላል። ትርጓሜው በአንድ ሀብት ውስጥ በተደጋጋሚ ሲጠቀም በዚያው ሀብት የቅጥ አሠራር ሉህ ውስጥ ይቆያል፤ በብዙ ሀብቶች የሚካፈሉ ትርጓሜዎች ግን ለኮልባክ ይሰጣሉ፤ ፋንክሽኑ `css_map`ን በራሱ ቦታ ይለውጣል።
 
 ### የስህተት ኮዶች እና ቋሚዎች
 
 ከ `@webc.site/compile/const.js` ውስጥ ይግቡ፦
 
 - የቁጥር ስህተት ኮዶች፦ `ERR_NT_NESTED`（1）、`ERR_NT_KEY`（2）、`ERR_NT_VAR`（3）、`ERR_MACRO_ARG`（4）、`ERR_KEY_MISSING`（5）、`ERR_NT_MULTI`（6）、`ERR_NT_EMPTY`（7）
-- የሞድ ቋሚዎች፦ `MODE_DEV`፣ `MODE_PROD`፣ `IDENT_RE`
+- የሁነታ ቋሚዎች፦ `MODE_DEV`፣ `MODE_COMP`፣ `MODE_PROD`
