@@ -1,6 +1,10 @@
 # Vieno paspaudimo piktogramos kopijavimo mygtuko komponentas (su oro pagalve ir automatiniu atstatymu)
 
-Kompaktiškas piktogramos kopijavimo valdiklis, kurio būseną po užlaikymo ar paspaudimo rodo šmėkštanti oro pagalvė, o po dviejų sekundžių jis automatiškai atkuriamas.
+Užvedus pelę rodomas „Kopijuoti". Įrašius į iškarpinę rodomas „Nukopijuota", o naršyklei atsisakius įrašyti – „Nepavyko nukopijuoti". Pranešimas automatiškai atstatomas po dviejų sekundžių.
+
+## Integravimo esmė
+
+Į `Copy(dom, textGet)` perduokite funkciją, gaunančią tekstą. Pavyzdžiui, norint nukopijuoti įvesties lauko turinį, naudokite `Copy(dom, () => input.value)`, kad dabartinė vertė būtų perskaityta tik paspaudus. Tekstui pasikeitus, komponento naujai jungti nereikia. Išėjus iš puslapio, iškvieskite grąžinamą atjungimo funkciją.
 
 ## Naudojimo pavyzdys
 

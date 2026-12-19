@@ -2,6 +2,10 @@
 
 Badge pill mini gwydr arddullig yn unig (`.Badge`), yn rhannu wyneb gwydr (`--bg-ctl`), ffiniau gwallt a chysgodion meddal â `.BtnC`/`.BtnP`, gyda fformatio rhifau cyfartal fel diofyn, ac yn cynnwys amrywiadau semantig arferol, prif-liw, llwyddiant a rhybudd.
 
+## Pwyntiau allweddol cysylltu
+
+Ar ôl mewnforio'r arddull, ychwanegwch `Badge` at y nod cyfrif. Wrth ddiweddaru'r nifer, newidiwch y testun yn uniongyrchol; wrth newid y cyflwr, disodlwch y dosbarthiadau fel `Ok` a `Err`, heb angen cychwyn na thanygrifio. Pan fyddwch yn defnyddio lliwiau i fynegi cyflwr, cadwch y disgrifiad testunol ar yr un pryd.
+
 ## Enghreifftiau Defnydd
 
 ```js

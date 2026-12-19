@@ -1,17 +1,47 @@
-# Captcha de selecció binària multironda
+# Captcha de selecció amb traçats de llum
 
-Componente de verificació per clics basat en el protocol de codificació binària `@i18n.site/icode`, amb integració nativa de la recuperació de reptes mitjançant `POST /captcha`, actualització in situ en cas d'èxit, canvi multilingüe en temps real i cua FIFO serial de finestres emergents; compatible amb el middleware de verificació del servidor del marc `hix` i amb la verificació activa de `reqCap`.
+Seguint l'ordre indicada a dalt, feu clic successivament a les tres figures entre les nebuloses en moviment. Feu clic al número ja marcat per desfer aquest clic i els posteriors; feu clic al botó d'actualització per canviar de pregunta.
 
-- Muntatge: `Captcha(dom, onSubmit, opt_li?)` retorna una funció de desmuntatge. S'obté el marc `Challenge` mitjançant una sol·licitud `POST` a `CAP_PATH` (per defecte `/captcha`); un cop completada la selecció per clics, es codifica `(Seed, Vec<(u16, u16)>)` i es crida `onSubmit(frame, signal)`: si es retorna un `Uint8Array`, es refresca el repte in situ; si es retorna `false`, es recupera un nou repte; si es retorna `true` o `undefined`, es passa a l'estat completat i es desencadena `CAP_DONE`.
-- Finestra emergent: `captchaOpen(onSubmit, opt_li?)` executa el comprovador dins d'una finestra emergent de vidre i retransmet `onSubmit`; en completar-se retorna `true`, i en tancar la finestra o en rebre una interrupció externa de `CAP_SIGNAL` retorna `undefined`.
-- Integració: `captchaSolver(opt_li?)` retorna `[handler, abort]`, un processador FIFO serial de finestres emergents; `captchaSolve` és la instància per defecte i es pot passar directament a `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Quan es disparen diverses sol·licituds de verificació simultàniament, les finestres apareixen una per una segons l'ordre d'arribada; si una crida pendent a la cua és interrompuda per un `AbortSignal`, se n'abandona immediatament sense interrompre la finestra activa; interrompre la crida activa o tancar la finestra passa directament al següent element pendent.
-- Codificació i descodificació: `js/codec.js` reutilitza `@i18n.site/icode` i exporta `challengeDecode` i `clickEncode`; les coordenades es transmeten directament com a arrays de números.
+Executeu `webc add Captcha` per instal·lar el component i proveïu les preguntes i els resultats de verificació mitjançant callbacks. Quan utilitzeu el backend [hix](https://crates.io/crates/hix), executeu directament `webc add Captcha.hix`. Vegeu [Integració del Captcha](https://webc.site/zh/ui/Captcha.hix).
 
-## Constants d'opcions (`[[clau, valor], ...]`)
+## Integració predeterminada
 
-- `CAP_PATH`: ruta o adreça `POST` per obtenir el marc del repte; per defecte, `/captcha`.
-- `CAP_CHALLENGE`: marc binari `Uint8Array` del repte opcional precarregat; si el processament falla, es torna automàticament a `CAP_PATH`.
-- `CAP_DOM`: node opcional del contenidor on muntar la finestra emergent.
-- `CAP_SIGNAL`: `AbortSignal` opcional que, en cas d'interrupció, tanca la finestra emergent i cancel·la les sol·licituds pendents.
-- `CAP_DONE`: crida d'acabament opcional que es desencadena un cop finalitzada la visualització de l'estat de superació.
-- `SOLVER_FN` / `SOLVER_ABORT`: constants d'índex de la tupla retornada per `captchaSolver()`.
+Després d'inicialitzar les sol·licituds de tot el lloc mitjançant [api](https://webc.site/zh/ui/api), `Captcha.hix/default.js` obtindrà automàticament una pregunta, obrirà [Box](https://webc.site/zh/ui/Box) i tornarà a intentar la sol·licitud original amb la resposta. La pàgina ja no necessita crear finestres emergents ni registrar funcions d'enviament.
+
+## Integració independent
+
+L'obtenció de la pregunta i l'enviament són operacions obligatòries; cada verificació s'inicialitza de manera independent.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Valors retornats per l'obtenció i la verificació
+
+Ambdós callbacks poden retornar directament una matriu o retornar-la asincrònicament. Les constants s'importen des de `./ui/Captcha/_.js`.
+
+- `load(signal)` retorna una pregunta `[seed, round_li, width, height]`. `seed` és l'identificador de la pregunta que es torna a transmetre tal qual en l'enviament; l'amplada i l'alçada fan servir els píxels de la imatge original.
+- Cada ronda de `round_li` conté `[kind, hint_li, image]`. El `kind` de la figura seleccionada és `KIND_ICON` (número 1). `hint_li` conté els Blob SVG ordenats segons l'ordre dels clics; el nombre de clics és `hint_li.length`. `image` és el Blob WebP de l'animació.
+- `submit(seed, click_li, signal)` rep les coordenades de la imatge original fusionades per ronda `[[x, y], ...]`. Si és correcte, retorna `[PASS]`. Si és incorrecta, en retornar `[RETRY]` el component torna a cridar `load`; en retornar `[RETRY, next]` mostra directament la pregunta següent. `next` té el mateix format de retorn que `load`.
+- Si es produeix una excepció a la sol·licitud, es llança un error; el component, si encara està muntat, espera 3 segons abans d'obtenir una nova pregunta. Tots dos callbacks reben un `AbortSignal` i interrompen la sol·licitud en curs quan es desmuntan.
+
+## Muntatge i finestres emergents
+
+- `mount(dom, onDone?, challenge?)` retorna una funció de desmuntatge. Un cop superat, crida `onDone()`.
+- `open(signal?, challenge?, dom?)` obre la finestra emergent vinculada; un cop superat, retorna `true`; si es tanca o s'interrump, retorna `false`. Es poden transmetre una pregunta existent i un contenidor de finestra emergent específic.
+- Per a l'integració incrustada, feu servir `const unmount = mount(dom, onDone)` i, en abandonar la pàgina, crida `unmount()`.
+- Si només cal una integració incrustada, també es pot utilitzar l'exportació predeterminada `Captcha(dom, load, submit, onDone?, challenge?)`, passant les funcions d'obtenció i enviament segons la seva posició.
+- Transmetre un `challenge` ja desxifrat permet ometre la primera obtenció de pregunta.
+
+## Demostració local
+
+La demostració carrega fitxers estàtics des del directori `/captcha/` del lloc i executa dins d'un Web Worker el codi Rust compartit amb el servidor. El disseny, el dibuix de les partícules, la codificació WebP de l'animació i la verificació dels clics es fan íntegrament al navegador, sense necessitat d'integrar cap interfície de negoci.
+
+L'integració incrustada i la finestra emergent conserven cadascuna la seva pregunta actual. Actualitzar-la substitueix la pregunta antiga; una resposta incorrecta o l'expiració generen una de nova. Tançar la finestra emergent o desmuntar el component interromp el Worker corresponent.
+
+Per actualitzar la demostració, executeu `./wasm.sh` i `bun tests/wasm.js` al directori `captcha_verify` i copieu `captcha_verify.js` i `captcha_verify_bg.wasm` de `npm/` al directori `public/captcha/` del lloc.
+
+En una integració real, el servidor genera les preguntes i les respostes de verificació, i el navegador reprodueix directament l'animació rebuda. El component només converteix les coordenades de la imatge original segons l'àrea de la figura; l'escalat o el canvi de línia no inclouen la barra d'indicació en la posició del clic.

@@ -2,6 +2,10 @@
 
 Badge de pílula em vidro com estilo puro (`.Badge`), que compartilha a superfície de vidro (`--bg-ctl`), a borda de fio e a sombra suave com `.BtnC`/`.BtnP`; tipografia numérica monoespaçada por padrão, com variantes semânticas embutidas de padrão, principal, sucesso e alerta。
 
+## Pontos-chave de integração
+
+Após importar o estilo, basta adicionar o `Badge` ao nó de contagem. Para atualizar a quantidade, modifique diretamente o texto; para alternar o estado, troque as classes como `Ok`, `Err`, etc., sem necessidade de inicialização ou assinatura. Ao usar cores para indicar o estado, mantenha também a descrição textual.
+
 ## Exemplos de uso
 
 ```js

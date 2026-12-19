@@ -1,6 +1,10 @@
 # Ikono-botoiaren osagaia: bat-bateko kopiatzea (burbuila-ohar eta berreskuratze automatikoarekin)
 
-Trinko den ikono-kopiatzeko kontrola; gainean pasatzean edo klik egitean, burbuila flotante bidez egoera adierazten du eta bi segundoren buruan automatikoki berreskuratzen da.
+Hoverean, «Kopiatu» agertzen da. Arbelan idatzi ondoren, «Kopiatuta» agertzen da; nabigatzaileak idaztea ukatzen badu, «Kopiatzeak huts egin du» agertzen da. Abisua bi segundoren buruan automatikoki hasierako egoerara itzultzen da.
+
+## Konexio-puntuak
+
+Pasatu testua lortzeko funtzioa `Copy(dom, textGet)`-era. Adibidez, sarrera-koadroaren edukia kopiatzeko, erabili `Copy(dom, () => input.value)`, eta balioa klik egitean bakarrik irakurri. Testua aldatzean ez da berriz muntatzeko beharrik. Orria uztean, deitu itzultzen duen desmuntaketa-funtzioari.
 
 ## Erabilera-adibidea
 

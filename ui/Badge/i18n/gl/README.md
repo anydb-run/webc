@@ -2,6 +2,10 @@
 
 Só estilo: insignia de pastilla en miniatura de vidro (`.Badge`), que comparte con `.BtnC`/`.BtnP` a superficie de vidro (`--bg-ctl`), o bordo de filamento e a sombra suave; por defecto emprega tipografía numérica monoespazada e inclúe variantes semánticas estándar, principal, de éxito e de advertencia.
 
+## Puntos clave de integración
+
+Despois de importar os estilos, só hai que engadir `Badge` ao nodo de contaxe. Para actualizar a cantidade, modifica directamente o texto; para cambiar o estado, substitúe as clases como `Ok` ou `Err`, sen necesidade de inicialización nin subscrición. Cando uses cores para expresar o estado, mantén tamén a descrición en texto.
+
 ## Exemplos de uso
 
 ```js

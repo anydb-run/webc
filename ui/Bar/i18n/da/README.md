@@ -2,6 +2,10 @@
 
 Viser en forsinket load-progressbalk øverst i viewporten. Standardforsinkelsen er 200 millisekunder for at undgå blink ved hurtige anmodninger, og flere samtidige anrop slås automatisk sammen til én progressbalk.
 
+## Nøglepunkter for tilslutning
+
+En enkelt asynkron opgave kan overgives direkte til `barRun(fn)`; både ved afslutning og ved fejl standses tidsmålingen. Ved manuel tilslutning skal man hver gang ved `barStart()` gemme sin egen `done`. Hvis man f.eks. overgiver `() => barStart()` til [routerens](https://webc.site/zh/ui/router) `setOnStart`, vil routeren kalde den, når den aktuelle navigation er afsluttet.
+
 ## Brugseksempel
 
 ```js

@@ -2,6 +2,10 @@
 
 Panela nîşandana fermanên pêkhatî ya ku `Tab`, `Select`, `Code` û `store` bi hev ve digire; piştgirî dide vebijartinên rûniştî yên di sernavên taban de, hevahengkirina dema rastîn a derketina fermanan û parastina heyamî ya tercîhên herêmî.
 
+## Xalên girêdanê
+
+Her tabekê divê `renderCmd(value)` peyda bike, ku rêzika fermanê ya li gorî vebijarka heyî vedigere. Dema vebijarkên dropdown tune bin, lîsteyeke vala bişîne. Tab û dropdown her yek mifteyên depokirinê yên serbixwe bikar tîne. Piştî guhertina parametreyên derveyî `refresh()` bixwîne da ku ferman ji nû hesab bike; dema rakirinê jî `unmount()` bixwîne.
+
 ## Mînakên bikaranînê
 
 ```js

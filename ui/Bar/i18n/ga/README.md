@@ -2,6 +2,10 @@
 
 Taispeánann sé barra seolta luchtaithe a thaispeántar go moill ag barr an fhraoigh; is é 200 milliseicind an moill réamhshocraithe chun sciathán ó ghlaoigh tapa a sheachaint, agus comhtháthaítear glaoigh comhthráthacha iolracha go huathoibríoch sa bharra céanna.
 
+## Príomhphointí nascachta
+
+Is féidir tasc aonair asioncronach a thabhairt go díreach do `barRun(fn)`; stopfaidh an ríomh ama nuair a chríochnaíonn an rith nó nuair a chuirtear earráid. Nuair a dhéantar nascadh lámhach, caithfear do `done` féin a shábháil gach uair a thugtar `barStart()`. Mar shampla, má thugtar `() => barStart()` do `setOnStart` an [ródaire](https://webc.site/zh/ui/router), glaochfaidh an ródaire air nuair a chríochnóidh an nascadh seo.
+
 ## Samplaí Úsáide
 
 ```js

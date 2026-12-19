@@ -2,6 +2,10 @@
 
 Apvalus matinis grįžimo mygtukas, atitinkantis globalių įrankių mygtukų specifikaciją, palaikantis nuorodų perėjimą ir pasirinktinius paspaudimo grįžtamuosius skambučius.
 
+## Prieigos pagrindai
+
+Jungiant nuorodą tereikia perduoti `Back(dom, href)`. Prijungiant maršrutą pridėkite dar `onTap(event)` – komponentas užkirs kelią numatytajai nuorodos perkėlai, o kryptį nulems atšakos funkcija. Švariam mygtukui naudokite tuščią adresą. Pašalinant navigaciją, iškvieskite grąžinamą atjungimo funkciją.
+
 ## Naudojimo pavyzdys
 
 ```js

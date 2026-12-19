@@ -2,6 +2,10 @@
 
 Pelkkää tyyliä edustava lasinen mikropillerimerkki (`.Badge`), joka jakaa lasipinnan (`--bg-ctl`), ohuen reunuksen ja pehmeän varjon komponenttien `.BtnC`/`.BtnP` kanssa. Oletuksena tasalevyinen numeroasettelu; sisältää sisäänrakennetut tavanomaisen, päävärin, onnistumisen ja varoituksen semanttiset variantit.
 
+## Integraation keskeiset kohdat
+
+Kun tyylit on tuottu, riittää lisätä `Badge` lukumääräsolmuun. Päivittäessäsi lukumäärää muuta tekstiä suoraan ja vaihtaessasi tilaa korvaa `Ok`-, `Err`-luokat – alustusta tai tilausta ei tarvita. Kun tilaa ilmaistaan värillä, säilytä myös tekstiselostus.
+
 ## Käyttöesimerkki
 
 ```js

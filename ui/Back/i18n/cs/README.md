@@ -2,6 +2,10 @@
 
 Kulaté tlačítko zpět s matným sklem, odpovídající specifikacím globálních nástrojových tlačítek, podporující přesměrování na odkaz i vlastní obslužnou rutinu pro kliknutí.
 
+## Klíčové body integrace
+
+Při použití pouze jako odkaz stačí předat `Back(dom, href)`. Při integraci routování předejte navíc `onTap(event)`; komponenta zabrání výchozímu přesměrování odkazu a cíl určí zpětné volání. Pro čistá tlačítka použijte prázdnou adresu. Při odstraňování navigace zavolete vrácenou odinstalovací funkci.
+
 ## Příklad použití
 
 ```js

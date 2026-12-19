@@ -1346,3 +1346,1371 @@ mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：無左側導覽時的雙欄佈局
 gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：無右側目錄時釋放右列，允許主文區利用剩餘寬度（支援與 `.WideSide`、`.NoSide` 組合）
 PSzBDYyCWTyDXg9r8v5H6g `.DocGrid.WideSide`：加寬左側欄（`--w-side-wide`，適合時間軸卡片目錄），`860px` 以下收攏為單欄
 aIIef8jhomGxxvyKuf-0SQ `.Col2`：雙欄等寬分欄容器（搭配 `.Col` 子欄使用），`900px` 以下收縮為單欄
+@README.md/pt/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Estrutura de alinhamento para layout responsivo de documentos e páginas
+YWMmt5Dd-3Xv1H1A2qS8jA Sistema de grade responsivo puramente estilizado, que reutiliza os tokens de layout `Lg` para fornecer a moldura de alinhamento com largura máxima `.PageW`, além das especificações de layout para documentos de três colunas (`.DocGrid`) e demonstrações de duas colunas (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+SgVwh9sLgzZTMV2xJQgzMQ No ponto de entrada da página, importe os estilos e insira os nós existentes na ordem: barra lateral esquerda, corpo principal e índice. Se não houver índice, adicione `NoToc` ao contêiner; se não houver barra lateral, adicione `NoSide`. A alternância entre breakpoints é tratada pelo CSS, sem necessidade de registrar ouvintes de tamanho de janela na página.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descrição das classes de estilo
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Reutiliza `--w-max` (padrão `1360px`) e `--pad-x`, mantendo o alinhamento pixel a pixel com `.Nav` (conteúdos como a barra lateral não precisam mais de compensação com margem negativa)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` faz com que o corpo principal ocupe a largura restante entre as duas barras laterais. A largura máxima da barra lateral é de `236px`, e a do índice é de `216px`, limitadas a `34%` e `24%` da largura do contêiner, respectivamente. Quando a largura da viewport não ultrapassar `1100px`, a `.Toc` à direita é ocultada; quando não ultrapassar `760px`, o layout é reduzido para uma única coluna.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: layout de duas colunas sem a navegação lateral esquerda
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Na ausência do índice à direita, libera a coluna direita, permitindo que a área de conteúdo principal utilize a largura restante (compatível com combinações de `.WideSide` e `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` aumenta a largura máxima da barra lateral para `252px`, adequado para cartões de linha do tempo. Quando a largura da viewport não ultrapassar `1180px`, o índice é ocultado; quando não ultrapassar `860px`, o layout é reduzido para uma única coluna.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` usa Flex para dividir as duas subcolunas `.Col` em larguras iguais. Quando a largura da viewport não ultrapassar `900px`, as duas colunas são dispostas verticalmente.
+@README.md/fr/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Ossature de mise en page responsive pour l'alignement des documents et des pages
+YWMmt5Dd-3Xv1H1A2qS8jA Système de grille responsive purement stylé, réutilisant les jetons de mise en page `Lg` pour fournir le cadre d'alignement en largeur maximale `.PageW`, ainsi que les règles de disposition pour le document à trois colonnes (`.DocGrid`) et la démonstration à deux colonnes (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+SgVwh9sLgzZTMV2xJQgzMQ Importez les styles à l'entrée de la page et insérez les nœuds existants dans l'ordre : barre latérale gauche, contenu principal, sommaire. En l'absence de sommaire, ajoutez `NoToc` au conteneur ; en l'absence de barre latérale, ajoutez `NoSide`. Le basculement des breakpoints est géré par le CSS, aucun écouteur de taille de fenêtre n'est nécessaire.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Description des classes de style
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：réutilise `--w-max`（valeur par défaut `1360px`）et `--pad-x`，et maintient un alignement pixel à pixel avec `.Nav`（le contenu tel que la barre latérale n'a plus besoin de compensation par marge négative）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` permet au contenu principal d'occuper la largeur restante entre les deux barres latérales. La largeur maximale de la barre latérale est de `236px`, celle du sommaire de `216px`, respectivement limitées à `34 %` et `24 %` de la largeur du conteneur. Lorsque la largeur de la fenêtre ne dépasse pas `1100px`, `.Toc` à droite est masquée ; en dessous de `760px`, la mise en page se réduit à une seule colonne.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide` : mise en page à deux colonnes sans navigation latérale gauche
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc` : en l'absence de sommaire à droite, la colonne droite est libérée et la zone de texte principale peut exploiter la largeur restante (compatible avec les combinaisons `.WideSide` et `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` porte la largeur maximale de la barre latérale à `252px`, adaptée aux cartes de chronologie. Lorsque la largeur de la fenêtre ne dépasse pas `1180px`, le sommaire est masqué ; en dessous de `860px`, la mise en page se réduit à une seule colonne.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` utilise Flex pour égaliser la largeur des deux sous-colonnes `.Col`. Lorsque la largeur de la fenêtre ne dépasse pas `900px`, les deux colonnes s'empilent verticalement.
+@README.md/sw/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Muundo wa msingi wa mpangilio unaolingana na nyaraka na ukurasa wenye kurejea
+YWMmt5Dd-3Xv1H1A2qS8jA Mfumo wa gridi unaojibu kwa mtindo pekee, unaojaribu tena alama za mpangilio za `Lg` ili kutoa fremu ya nje ya upana wa juu kabisa ya `.PageW` iliyo sawa, pamoja na kanuni za mpangilio za nyaraka zenye ngazi tatu (`.DocGrid`) na maonyesho ya ngazi mbili (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Mambo muhimu ya muunganisho
+SgVwh9sLgzZTMV2xJQgzMQ Ingiza mtindo kwenye eneo la kuingilia ukurasa, kisha weka nodi zilizopo kwa mpangilio: safu ya kushoto, maandishi ya kati, orodha. Iwapo hakuna orodha, ongeza `NoToc` kwenye chombo; iwapo hakuna safu ya pembeni, ongeza `NoSide`. Badilisho la breakpoints hudalishwa na CSS; ukurasa haibidi kusajili msikilizaji wa ukubwa wa dirisha.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Maelezo ya Madarasa ya Mitindo
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: inatumia tena `--w-max` (chaguo-msingi `1360px`) na `--pad-x`, na inahakikisha ulinganifu wa pikseli kushoto na kulia na `.Nav` (maudhui kama safu ya pembeni hayahitaji tena fidia ya margin hasi)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` hufanya maandishi ya kati yachukue upana uliosalia kati ya safu mbili za pembeni. Upana wa juu kabisa wa safu ya pembeni ni `236px`, na upana wa juu kabisa wa orodha ni `216px`; kila moja huwekewa kikomo cha ndani ya `34%` na `24%` ya upana wa chombo, mtawalia. Iwapo upana wa viewport haupitii `1100px`, `.Toc` ya kulia hufichwa; iwapo haupitii `760px`, mpangilio hupunguzwa kuwa safu moja.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Muundo wa safu mbili wakati usafirishaji wa upande wa kushoto hautapatikani
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Bila orodha ya maudhui ya kulia, safu ya kulia hupatikana tena, na kuruhusu eneo kuu la maandishi kutumia upana uliosalia (inaweza kuunganishwa na `.WideSide` na `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` huongeza upana wa juu kabisa wa safu ya pembeni hadi `252px`, jambo linalofaa kwa kadi za mstari wa wakati. Iwapo upana wa viewport haupitii `1180px`, orodha hufichwa; iwapo haupitii `860px`, mpangilio hupunguzwa kuwa safu moja.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` hutumia Flex kufanya safu mbili za ndani za `.Col` ziwe na upana sawa. Iwapo upana wa viewport haupitii `900px`, safu hizo mbili hupangwa moja juu ya nyingine.
+@README.md/kk/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Адаптивті құжаттар мен беттерді тізбектеу макетінің қаңқасы
+YWMmt5Dd-3Xv1H1A2qS8jA Таза стильді адаптивті тор жүйесі, `Lg` макет белгісін қайта пайдаланып `.PageW` ең үлкен енімен тізбектелген сыртқы шекараны, үш бағаналы құжатты (`DocGrid`) және екі бағаналы демонстрацияны (`Col2`) орналастыру стандартын ұсынады.
+GLXeXqmhCV9wpm0sDhpnQA # Қосу негіздері
+SgVwh9sLgzZTMV2xJQgzMQ Бет кірісінде стилдерді импорттап, сол жақ панель, негізгі мәтін және мазмұны деген ретпен оларды бар түйіндерге орналастырыңыз. Мазмұны болмаса, контейнерге `NoToc` қосыңыз; сол жақ панель болмаса – `NoSide`. Брейкпоинт ауысуын CSS өзі қамтамасыз етеді, бет терезе өлшемін бақылауды тіркеуді қажет етпейді.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Стильдік кластарға түсіндірме
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (default `1360px`) және `--pad-x` мәндерін қайта пайдаланып, `.Nav` элементімен сол және оң жақ бойынша пиксельдік дәлдікте туралайды (бүйір панель сияқты элементтер үшін енді теріс margin арқылы өтеу қажет емес)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` негізгі мәтіннің екі жақ панель арасындағы қалған енін алуын қамтамасыз етеді. Сол жақ панельдің максималды ені – `236px`, мазмұның максималды ені – `216px`; олар сәйкесінше контейнер енінің `34%` пен `24%`-тан аспауы шартты. Випорт ені `1100px`-тен аспаса, оң жақтағы `.Toc` жасырылады; `760px`-тен аспаса – бір бағанға жинақталады.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: сол жақ навигациясыз екі бағанды макет
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: оң жақта мазмұн тізімі болмаған жағдайда оң бағаны босатып, негізгі мәтін аймағы қалған енді пайдалана алады (`.WideSide`, `.NoSide` белгілерімен бірге қолдануға болады)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` сол жақ панельдің максималды енін `252px`-ке дейін арттырады, хронологиялық карталарға қолайлы. Випорт ені `1180px`-тен аспаса мазмұны жасырылады, `860px`-тен аспаса – бір бағанға жинақталады.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex арқылы екі `.Col` тармақ бағанды тең енді етеді. Випорт ені `900px`-тен аспаса, екі баған бір-бірінің астына орналасады.
+@README.md/bn/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # রেসপনসিভ ডকুমেন্ট ও পেজ অ্যালাইনমেন্ট লেআউটের কাঠামো
+YWMmt5Dd-3Xv1H1A2qS8jA একেবারে স্টাইল-ভিত্তিক রেসপনসিভ গ্রিড সিস্টেম; `Lg` লেআউট টোকেন পুনঃব্যবহার করে `.PageW` সর্বোচ্চ-প্রস্থের অ্যালাইনমেন্ট বাইরের ফ্রেম, তিন-কলামের ডকুমেন্ট (`.DocGrid`) এবং দুই-কলামের ডেমো (`.Col2`) বিন্যাসের বিধান প্রদান করে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+SgVwh9sLgzZTMV2xJQgzMQ পেজের প্রবেশপথে স্টাইল ইম্পোর্ট করুন এবং বাম সাইডবার, মূল বিষয়বস্তু ও বিষয়তালিকার ক্রমে বিদ্যমান নোডগুলো রাখুন। বিষয়তালিকা না থাকলে কনটেইনারে `NoToc` যোগ করুন; সাইডবার না থাকলে `NoSide` যোগ করুন। ব্রেকপয়েন্ট পরিবর্তন CSS দ্বারা পরিচালিত হয়, তাই পেজে উইন্ডোর আকার পর্যবেক্ষণের জন্য কোনো লিসেনার রেজিস্টার করার দরকার নেই।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # স্টাইল ক্লাসের বিবরণ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（ডিফল্ট `1360px`） ও `--pad-x` পুনঃব্যবহার করে `.Nav`-এর সঙ্গে বাম-ডান দিকে পিক্সেল-স্তরের সামঞ্জস্য বজায় রাখে（সাইডবার ইত্যাদির জন্য আর নেতিবাচক মার্জিনের ক্ষতিপূরণ দেওয়ার প্রয়োজন নেই）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` মূল বিষয়বস্তুকে দুই সাইডবারের মধ্যবর্তী অবশিষ্ট প্রস্থ জুড়ে বিন্যস্ত করে। সাইডবারের সর্বাধিক প্রস্থ `236px` এবং বিষয়তালিকার সর্বাধিক প্রস্থ `216px`; এগুলো যথাক্রমে কনটেইনারের প্রস্থের `34%` ও `24%`-এর মধ্যে সীমাবদ্ধ থাকে। ভিউপোর্টের প্রস্থ `1100px`-এর বেশি না হলে ডানদিকের `.Toc` লুকিয়ে যায়, আর `760px`-এর বেশি না হলে এটি সংকুচিত হয়ে একক কলামে রূপ নেয়।
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：বামদিকের নেভিগেশন না থাকলে ব্যবহৃত দুই-কলাম লেআউট
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ডানপাশে কোনো টেবল-অফ-কন্টেন্ট না থাকলে ডান কলামের জায়গা মুক্ত করা হয়, ফলে মূল বিষয়বস্তুর অংশটি অবশিষ্ট প্রস্থ ব্যবহার করতে পারে (`.WideSide`, `.NoSide`-এর সাথে সমন্বয় সমর্থিত)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` সাইডবারের সর্বাধিক প্রস্থ বাড়িয়ে `252px` করে, যা টাইমলাইন কার্ডের জন্য উপযুক্ত। ভিউপোর্টের প্রস্থ `1180px`-এর বেশি না হলে বিষয়তালিকা লুকিয়ে যায়, আর `860px`-এর বেশি না হলে এটি সংকুচিত হয়ে একক কলামে রূপ নেয়।
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ব্যবহার করে দুটি `.Col` উপ-কলামকে সমান প্রস্থের করে। ভিউপোর্টের প্রস্থ `900px`-এর বেশি না হলে দুই কলাম উপর-নিচে সাজানো হয়।
+@README.md/my/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # တုံ့ပြန်နိုင်သော စာရွက်စာတမ်းနှင့် စာမျက်နှာတည်းညှိမှု လေအော့အခြေခံဘောင်
+YWMmt5Dd-3Xv1H1A2qS8jA စတိုင်သက်သက်ဖြင့် တုံ့ပြန်နိုင်သော grid စနစ်ဖြစ်ပြီး `Lg` လေအော့ token များကို ပြန်လည်အသုံးပြုကာ `.PageW` အများဆုံးအကျယ် တည်းညှိမှုအပြင်ဘက်ဘောင်၊ သုံးတန်းစာရွက်စာတမ်း (`.DocGrid`) နှင့် နှစ်တန်းသရုပ်ပြမှု (`.Col2`) အတွက် စီစဉ်ဖွဲ့စည်းမှုစံနှုန်းများကို ပံ့ပိုးပေးသည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်အသုံးပြုရာတွင် အဓိကအချက်များ
+SgVwh9sLgzZTMV2xJQgzMQ စာမျက်နှာဝင်ပေါက်တွင် စတိုင်များကို တင်သွင်းပြီး ဘယ်ဘက်ဘောင်၊ အဓိကအကြောင်းအရာ၊ အကြောင်းအရာစာရင်း အစဉ်အတိုင်း ရှိပြီးသား နိုဒ်များထဲ ထည့်သွင်းပါ။ အကြောင်းအရာစာရင်း မရှိပါက ကွန်တိန်နာတွင် `NoToc` ထည့်ပေးပြီး ဘေးဘောင် မရှိပါက `NoSide` ထည့်ပေးပါ။ Breakpoint ပြောင်းလဲမှုများကို CSS က စီမံပေးသဖြင့် စာမျက်နှာတွင် ဝင်းဒိုးအရွယ်အစားကို စောင့်ကြည့်သည့် listener မှတ်ပုံတင်ရန် မလိုပါ။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # စတိုင်အမျိုးအစား ရှင်းလင်းချက်
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (အလိုအလျောက်တန်ဖိုး `1360px`) နှင့် `--pad-x` တို့ကို ပြန်လည်အသုံးပြုပြီး `.Nav` နှင့် ဘယ်ညာဘက်တွင် ပီက်ဆယ်အတိအကျ တန်းတူညီမျှစေသည် (ဘေးဘက်စာရင်းများ စသည်တို့အတွက် အနုတ်ဘက် margin ဖြင့် ပြန်လည်ညှိနှိုင်းရန် မလိုအပ်တော့ပါ)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` သည် အဓိကအကြောင်းအရာကို ဘေးဘောင်နှစ်ဖက်ကြားရှိ ကျန်အကျယ်တစ်လျှောက် နေရာယူစေပါသည်။ ဘေးဘောင်၏ အကျယ်အများဆုံးမှာ `236px` ဖြစ်ပြီး အကြောင်းအရာစာရင်း၏ အကျယ်အများဆုံးမှာ `216px` ဖြစ်သည်။ ၎င်းတို့ကို ကွန်တိန်နာအကျယ်၏ `34%` နှင့် `24%` အတွင်း အသီးသီး ကန့်သတ်ထားသည်။ Viewport အကျယ်သည် `1100px` ကို မကျော်လွန်ပါက ညာဘက်ရှိ `.Toc` ကို ဖျောက်ထားပြီး `760px` ကို မကျော်လွန်ပါက တစ်ကော်လံအဖြစ် ကျုံ့ထားပါသည်။
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：ဘယ်ဘက် လမ်းညွှန်မှုမပါသော နှစ်တန်းစီစဉ်မှု
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：ညာဘက်အကြောင်းအရာဇယားမရှိသောအခါ ညာဘက်တန်းကို လွှတ်ပေးပြီး အဓိကစာသားဧရိယာက ကျန်အကျယ်ကို အသုံးပြုနိုင်စေသည် (`.WideSide`၊ `.NoSide` တို့နှင့် ပေါင်းစပ်အသုံးပြုနိုင်သည်)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` သည် ဘေးဘောင်၏ အကျယ်အများဆုံးကို `252px` အထိ မြှင့်တင်ပေးသဖြင့် အချိန်ဇယားကတ်များအတွက် သင့်လျော်ပါသည်။ Viewport အကျယ်သည် `1180px` ကို မကျော်လွန်ပါက အကြောင်းအရာစာရင်းကို ဖျောက်ထားပြီး `860px` ကို မကျော်လွန်ပါက တစ်ကော်လံအဖြစ် ကျုံ့ထားပါသည်။
+vrpoICYjzE-w_ZkQwftM4g `.Col2` သည် Flex ကို အသုံးပြု၍ `.Col` အောက်ခွဲကော်လံနှစ်ခုကို အကျယ်တူညီစေပါသည်။ Viewport အကျယ်သည် `900px` ကို မကျော်လွန်ပါက ကော်လံနှစ်ခုကို အပေါ်အောက် စီစဉ်ထားပါသည်။
+@README.md/pa/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ਰਿਸਪਾਂਸਿਵ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਪੰਨਾ ਸੰਰੇਖਿਤ ਲੇਆਉਟ ਢਾਂਚਾ
+YWMmt5Dd-3Xv1H1A2qS8jA ਸ਼ੁੱਧ ਸਟਾਈਲ ਰਿਸਪਾਂਸਿਵ ਗ੍ਰਿਡ ਸਿਸਟਮ, `Lg` ਲੇਆਉਟ ਟੋਕਨ ਦਾ ਮੁੜ-ਉਪਯੋਗ ਕਰਕੇ `.PageW` ਅਧਿਕਤਮ ਚੌੜਾਈ ਸੰਰੇਖਿਤ ਬਾਹਰੀ ਫਰੇਮ, ਤਿੰਨ-ਕਾਲਮ ਦਸਤਾਵੇਜ਼ (`.DocGrid`) ਅਤੇ ਦੋ-ਕਾਲਮ ਡੈਮੋ (`.Col2`) ਦੀਆਂ ਵਿਵਸਥਾ-ਨਿਯਮਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+SgVwh9sLgzZTMV2xJQgzMQ ਪੰਨੇ ਦੇ ਐਂਟਰੀ ਪੁਆਇੰਟ ’ਤੇ ਸਟਾਈਲ ਇੰਪੋਰਟ ਕਰੋ ਅਤੇ ਖੱਬੇ ਸਾਈਡਬਾਰ, ਮੁੱਖ ਸਮੱਗਰੀ, ਵਿਸ਼ਾ-ਸੂਚੀ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਮੌਜੂਦਾ ਨੋਡਾਂ ਵਿੱਚ ਰੱਖੋ। ਵਿਸ਼ਾ-ਸੂਚੀ ਨਾ ਹੋਵੇ ਤਾਂ ਕੰਟੇਨਰ ਵਿੱਚ `NoToc` ਜੋੜੋ, ਸਾਈਡਬਾਰ ਨਾ ਹੋਵੇ ਤਾਂ `NoSide` ਜੋੜੋ। ਬ੍ਰੇਕਪੁਆਇੰਟ ਸਵਿੱਚਿੰਗ CSS ’ਤੇ ਛੱਡੋ, ਪੰਨੇ ਨੂੰ ਵਿੰਡੋ ਆਕਾਰ ਦੀ ਨਿਗਰਾਨੀ ਰਜਿਸਟਰ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀਆਂ ਉਦਾਹਰਨਾਂ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ਸਟਾਈਲ ਕਲਾਸਾਂ ਦਾ ਵੇਰਵਾ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（ਡਿਫਾਲਟ `1360px`） ਅਤੇ `--pad-x` ਨੂੰ ਮੁੜ ਵਰਤੋ, ਅਤੇ `.Nav` ਨਾਲ ਖੱਬੇ-ਸੱਜੇ ਪਿਕਸਲ-ਸਟੈੱਪ ਉੱਤੇ ਸੰਰੇਖਿਤ ਰੱਖੋ（ਸਾਈਡਬਾਰ ਆਦਿ ਲਈ ਹੁਣ ਨੈਗੇਟਿਵ ਮਾਰਜਿਨ ਦੀ ਭਰਪਾਈ ਦੀ ਲੋੜ ਨਹੀਂ）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ਮੁੱਖ ਸਮੱਗਰੀ ਨੂੰ ਦੋਵਾਂ ਸਾਈਡਬਾਰਾਂ ਵਿਚਕਾਰ ਬਚੀ ਚੌੜਾਈ ਲੈਣ ਦਿੰਦਾ ਹੈ। ਸਾਈਡਬਾਰ ਦੀ ਅਧਿਕਤਮ ਚੌੜਾਈ `236px` ਅਤੇ ਵਿਸ਼ਾ-ਸੂਚੀ ਦੀ ਅਧਿਕਤਮ ਚੌੜਾਈ `216px` ਹੈ, ਜੋ ਕ੍ਰਮਵਾਰ ਕੰਟੇਨਰ ਚੌੜਾਈ ਦੇ `34%` ਅਤੇ `24%` ਤੱਚ ਸੀਮਤ ਹੈ। ਵਿਊਪੋਰਟ ਚੌੜਾਈ `1100px` ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਤਾਂ ਸੱਜੇ ਪਾਸੇ ਦਾ `.Toc` ਲੁਕਾਓ, ਅਤੇ `760px` ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਤਾਂ ਇੱਕ ਕਾਲਮ ਵਿੱਚ ਸੰਕੁਚਿਤ ਕਰੋ।
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide` : ਖੱਬੇ ਪਾਸੇ ਦੇ ਨੈਵੀਗੇਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਦੋ-ਕਾਲਮ ਲੇਆਉਟ
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：ਸੱਜੇ ਪਾਸੇ ਦੀ ਸੂਚੀ ਨਾ ਹੋਣ ਤੇ ਸੱਜਾ ਕਾਲਮ ਖਾਲੀ ਕਰਦਾ ਹੈ, ਮੁੱਖ ਪਾਠ ਖੇਤਰ ਬਾਕੀ ਚੌੜਾਈ ਦਾ ਉਪਯੋਗ ਕਰ ਸਕਦਾ ਹੈ (`.WideSide`, `.NoSide` ਨਾਲ ਸੰਯੋਜਨ ਦਾ ਸਮਰਥਨ)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ਸਾਈਡਬਾਰ ਦੀ ਅਧਿਕਤਮ ਚੌੜਾਈ ਵਧਾ ਕੇ `252px` ਕਰ ਦਿੰਦਾ ਹੈ, ਜੋ ਟਾਈਮਲਾਈਨ ਕਾਰਡਾਂ ਲਈ ਢੁਕਵਾਂ ਹੈ। ਵਿਊਪੋਰਟ ਚੌੜਾਈ `1180px` ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਤਾਂ ਵਿਸ਼ਾ-ਸੂਚੀ ਲੁਕਾਓ, ਅਤੇ `860px` ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਤਾਂ ਇੱਕ ਕਾਲਮ ਵਿੱਚ ਸੰਕੁਚਿਤ ਕਰੋ।
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ਰਾਹੀਂ ਦੋਵਾਂ `.Col` ਉਪ-ਕਾਲਮਾਂ ਨੂੰ ਬਰਾਬਰ ਚੌੜਾਈ ਦਿੰਦਾ ਹੈ। ਵਿਊਪੋਰਟ ਚੌੜਾਈ `900px` ਤੋਂ ਵੱਧ ਨਾ ਹੋਵੇ ਤਾਂ ਦੋਵੇਂ ਕਾਲਮ ਉੱਪਰ-ਹੇਠਾਂ ਲੰਬਕਾਰੀ ਢੰਗ ਨਾਲ ਆਉਂਦੇ ਹਨ।
+@README.md/mr/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # प्रतिसादी दस्तऐवज आणि पृष्ठसंरचनेची संरेखित लेआउट रचना
+YWMmt5Dd-3Xv1H1A2qS8jA शुद्ध शैली-आधारित प्रतिसादी ग्रिड प्रणाली, `Lg` लेआउट टोकन पुनःवापरून `.PageW` कमाल-रुंदीची संरेखित बाह्य-चौकट, तीन-स्तंभी दस्तऐवज (`.DocGrid`) आणि दोन-स्तंभी प्रात्यक्षिक (`.Col2`) मांडणीचे नियम प्रदान करते.
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरणाचे मुख्य मुद्दे
+SgVwh9sLgzZTMV2xJQgzMQ पृष्ठाच्या प्रवेशबिंदूवर स्टाइल आयात करा आणि डावीकडील स्तंभ, मुख्य मजकूर व विषयसूची या क्रमाने विद्यमान नोड्समध्ये ठेवा. विषयसूची नसल्यास कंटेनरमध्ये `NoToc` जोडा; डावा स्तंभ नसल्यास `NoSide` जोडा. ब्रेकपॉइंटचे स्विचिंग CSS द्वारे हाताळले जाते, त्यामुळे पृष्ठाला विंडो आकाराचे लिसनर नोंदवण्याची गरज नाही.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # शैलीवर्गांचे स्पष्टीकरण
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (डीफॉल्ट `1360px`) आणि `--pad-x` पुनःवापर करा, तसेच `.Nav` शी डावीकडे-उजवीकडे पिक्सेल-स्तरावर संरेखित ठेवा (साइडबार इत्यादींसाठी आता ऋण मार्जिनद्वारे भरपाई करण्याची आवश्यकता नाही)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` मुळे मुख्य मजकूर दोन्ही स्तंभांमधील उरलेली रुंदी व्यापतो. डाव्या स्तंभाची कमाल रुंदी `236px` आणि विषयसूचीची कमाल रुंदी `216px` असून, त्या अनुक्रमे कंटेनरच्या रुंदीच्या `34%` आणि `24%` च्या आत मर्यादित राहतात. व्ह्यूपोर्टची रुंदी `1100px` पर्यंत असल्यास उजवीकडील `.Toc` लपवा आणि `760px` पर्यंत असल्यास एका स्तंभात संकुचित करा.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: डावीकडील नेव्हिगेशन नसताना वापरला जाणारा दोन-स्तंभ लेआउट
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: उजवीकडील विषयसूची नसल्यास उजवा स्तंभ मुक्त करते, ज्यामुळे मुख्य मजकूर भाग उरलेली रुंदी वापरू शकतो (`.WideSide` आणि `.NoSide` सोबत संयोजनास समर्थन)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` स्तंभाची कमाल रुंदी `252px` पर्यंत वाढवतो, जो टाइमलाइन कार्डसाठी योग्य आहे. व्ह्यूपोर्टची रुंदी `1180px` पर्यंत असल्यास विषयसूची लपवा आणि `860px` पर्यंत असल्यास एका स्तंभात संकुचित करा.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` हे Flex वापरून दोन `.Col` उपस्तंभ समान रुंदीचे बनवते. व्ह्यूपोर्टची रुंदी `900px` पर्यंत असल्यास दोन्ही स्तंभ एकमेकांच्या वर-खाली मांडले जातात.
+@README.md/ta/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # பதிலளிக்கும் ஆவணம் மற்றும் பக்க ஒழுங்கமைப்பு கட்டமைப்பு அமைவு
+YWMmt5Dd-3Xv1H1A2qS8jA தூய பாணி பதிலளிக்கும் கிரிட் அமைப்பு; `Lg` அடுக்குமுறை டோக்கன்களை மறுபயன்படுத்தி `.PageW` அதிகபட்ச அகல ஒழுங்கமைப்பு வெளிச்சட்டகம், மூன்று-நிரல் ஆவணம் (`.DocGrid`) மற்றும் இரு-நிரல் காட்சிப்படுத்தல் (`.Col2`) அமைவு விதிகளை வழங்குகிறது.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய அம்சங்கள்
+SgVwh9sLgzZTMV2xJQgzMQ பக்க நுழைவாயில்ில் பாணிகளை இறக்குமதி செய்து, இடது பக்கப்பட்டி, முக்கிய உள்ளடக்கம், உள்ளடக்கப்பட்டி என்ற வரிசையில் ஏற்கனவே உள்ள நோட்களில் வைக்கவும். உள்ளடக்கப்பட்டி இல்லையெனில் கொள்கலனுக்கு `NoToc`-ஐ, பக்கப்பட்டி இல்லையெனில் `NoSide`-ஐ சேர்க்கவும். பிரேக்‌பாயிண்ட் மாற்றங்களை CSS கையாளும்; பக்கம் ஜன்னல் அளவு கண்காணிப்பைப் பதிவு செய்யத் தேவையில்லை.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # பாணி வகை விளக்கம்
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（இயல்புநிலை `1360px`） மற்றும் `--pad-x` ஆகியவற்றை மீண்டும் பயன்படுத்தி, `.Nav` உடன் இடப்புறம்-வலப்புறம் பிக்சல் அளவில் சீரமைக்கப்படும் (பக்கப்பட்டை உள்ளிட்ட பிற உள்ளடக்கங்களுக்கு இனி எதிர்மறை மார்ஜின் ஈடுசெய்ய தேவையில்லை)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` முக்கிய உள்ளடக்கத்தை இரு பக்கப்பட்டிகளுக்கும் இடையிலான மீதமுள்ள அகலத்தில் அமைக்கிறது. பக்கப்பட்டியின் அதிகபட்ச அகலம் `236px`, உள்ளடக்கப்பட்டியின் அதிகபட்ச அகலம் `216px`; முறையே கொள்கலன் அகலத்தின் `34%` மற்றும் `24%`-க்குள் கட்டுப்படுத்தப்படுகின்றன. காட்சித்துளை அகலம் `1100px`-ஐ விட அதிகமல்லாதபோது வலதுபுற `.Toc` மறைக்கப்படும்; `760px`-ஐ விட அதிகமல்லாதபோது ஒற்றைப் பட்டியாகச் சுருக்கப்படும்.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide` — இடதுபுற வழிசெலுத்தல் இல்லாதபோது இரு-தூண் அமைப்பு
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: வலப்புற தரவரிசை இல்லாதபோது வலது நிரலை விடுவித்து, முக்கிய உள்ளடக்கப் பகுதி மீதமுள்ள அகலத்தைப் பயன்படுத்த அனுமதிக்கிறது (`.WideSide`, `.NoSide` ஆகியவளுடன் இணைப்பதை ஆதரிக்கிறது)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` பக்கப்பட்டியின் அதிகபட்ச அகலத்தை `252px`-க்கு உயர்த்துகிறது; இது காலவரிசை அட்டைகளுக்கு ஏற்றது. காட்சித்துளை அகலம் `1180px`-ஐ விட அதிகமல்லாதபோது உள்ளடக்கப்பட்டி மறைக்கப்படும்; `860px`-ஐ விட அதிகமல்லாதபோது ஒற்றைப் பட்டியாகச் சுருக்கப்படும்.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex-ஐப் பயன்படுத்தி இரண்டு `.Col` துணைப்பட்டிகளைச் சம அகலத்தில் அமைக்கிறது. காட்சித்துளை அகலம் `900px`-ஐ விட அதிகமல்லாதபோது, இரு பட்டிகளும் மேலும் கீழுமாக அமைக்கப்படும்.
+@README.md/te/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ప్రతిస్పందనాత్మక డాక్యుమెంట్‌లు మరియు పేజీ అలైన్‌మెంట్ లేఅవుట్ రూపకల్పన
+YWMmt5Dd-3Xv1H1A2qS8jA పూర్తిగా శైలీకృత ప్రతిస్పందనాత్మక గ్రిడ్ వ్యవస్థ; `Lg` లేఅవుట్ టోకెన్‌లను పునఃఉపయోగించి `.PageW` గరిష్ఠ వెడల్పు అలైన్‌మెంట్ ఫ్రేమ్, మూడు-కాలమ్ డాక్యుమెంట్‌లు (`.DocGrid`) మరియు రెండు-కాలమ్ డెమో (`.Col2`) అమరిక ప్రమాణాలను అందిస్తుంది.
+GLXeXqmhCV9wpm0sDhpnQA # అనుసంధాన ప్రధాన అంశాలు
+SgVwh9sLgzZTMV2xJQgzMQ పేజీ ప్రవేశబిందువులో శైలిని దిగుమతి చేసి, ఎడమ పట్టిక, ప్రధాన విషయం, కంటెంట్ అనే క్రమంలో ఇప్పటికే ఉన్న నోడ్‌లను ఉంచండి. కంటెంట్ లేకపోతే కంటైనర్‌కు `NoToc`‌ను, ఎడమ పట్టిక లేకపోతే `NoSide`‌ను జోడించండి. బ్రేక్‌పాయింట్ మార్పులను CSS నిర్వహిస్తుంది; పేజీలో విండో పరిమాణాన్ని గమనించే లిసెనర్‌ను నమోదు చేయాల్సిన అవసరం లేదు.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణలు
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # శైలి క్లాస్ వివరణలు
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (డిఫాల్ట్‌గా `1360px`) మరియు `--pad-x`‌లను పునఃఉపయోగించి, `.Nav`‌తో ఎడమ-కుడి పిక్సెల్-స్థాయిలో అలైన్‌గా ఉంచుతుంది (సైడ్‌బార్ వంటి అంశాలకు ఇక నెగెటివ్ మార్జిన్ పరిహారం అవసరం లేదు)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ప్రధాన విషయాన్ని రెండు పక్క పట్టికల మధ్య మిగిలిన వెడల్పంతా ఆక్రమించేలా చేస్తుంది. పక్క పట్టిక గరిష్ఠ వెడల్పు `236px`, కంటెంట్ గరిష్ఠ వెడల్పు `216px`; అవి వరుసగా కంటైనర్ వెడల్పులోని `34%`, `24%` పరిమితుల్లో ఉంటాయి. వ్యూపోర్ట్ వెడల్పు `1100px` దాటకపోతే కుడివైపు `.Toc`‌ను దాచి, `760px` దాటకపోతే ఒకే పట్టికగా కుప్పకూలుతుంది.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`ః ఎడమవైపు నెవిగేషన్ లేనప్పుడు డ్యూయల్-కాలమ్ లేఅవుట్
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: కుడివైపు కంటెంట్స్-టేబుల్ లేనప్పుడు కుడి కాలమ్‌ను విడుదల చేసి, ప్రధాన విషయ ప్రాంతం మిగిలిన వెడల్పును ఉపయోగించుకోనివ్వుతుంది (`.WideSide`, `.NoSide`తో కలిపి ఉపయోగించవచ్చు)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` పక్క పట్టిక గరిష్ఠ వెడల్పును `252px`‌కు పెంచుతుంది; ఇది టైమ్‌లైన్ కార్డ్‌లకు అనుకూలంగా ఉంటుంది. వ్యూపోర్ట్ వెడల్పు `1180px` దాటకపోతే కంటెంట్‌ను దాచి, `860px` దాటకపోతే ఒకే పట్టికగా కుప్పకూలుతుంది.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex‌ను ఉపయోగించి రెండు `.Col` ఉప-పట్టికలను సమాన వెడల్పులో అమర్చుతుంది. వ్యూపోర్ట్ వెడల్పు `900px` దాటకపోతే, రెండు పట్టికలు పైకి-కిందికి అమరుతాయి.
+@README.md/gu/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # પ્રતિભાવશીલ દસ્તાવેજ અને પૃષ્ઠ સંરેખિત લેઆઉટનું મૂળાકાર
+YWMmt5Dd-3Xv1H1A2qS8jA શુદ્ધ શૈલીવાળું પ્રતિભાવશીલ ગ્રિડ સિસ્ટમ, `Lg` લેઆઉટ ટોકનનો પુનઃઉપયોગ કરીને `.PageW` મહત્તમ પહોળાઈનું સંરેખિત બાહ્ય ફ્રેમ, ત્રણ-સ્તંભીય દસ્તાવેજ（`.DocGrid`）અને બે-સ્તંભીય ડેમો（`.Col2`）ની ગોઠવણીના ધોરણો પૂરા પાડે છે.
+GLXeXqmhCV9wpm0sDhpnQA # જોડાણના મુખ્ય બિંદુઓ
+SgVwh9sLgzZTMV2xJQgzMQ પેજના એન્ટ્રિ પોઇન્ટ પર સ્ટાઇલ્સ ઇંપોર્ટ કરો અને ડાબી સાઇડબાર, મુખ્ય લખાણ અને વિષયસૂચિના ક્રમમાં અસ્તિત્વમાં રહેલા નોડ્સમાં મૂકો. વિષયસૂચિ ન હોય તો કંટેનરને `NoToc` ઉમેરો, સાઇડબાર ન હોય તો `NoSide` ઉમેરો. બ્રેકપોઇન્ટ સ્વિચિંગ CSS દ્વારા સંચાલિત છે, તેથી પેજે વિન્ડો કદની નિગ્રાણી રજિસ્ટર કરવાની જરૂર નથી.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગના ઉદાહરણો
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # શૈલી ક્લાસનું વર્ણન
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (ડિફૉલ્ટ `1360px`) અને `--pad-x` નો પુનઃઉપયોગ કરો, તથા `.Nav` સાથે ડાબી-જમણી દિશામાં પિક્સેલ-સ્તરે સંરેખિત રાખો (સાઇડબાર વગેરે માટે હવે નેગેટિવ માર્જિનથી ભરપાઈ કરવાની જરૂર નથી)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` મુખ્ય લખાણને બંને સાઇડબાર વચ્ચેની બાકી જગ્યા ભરવા દે છે. સાઇડબારનું મહત્તમ પહોળાઈ `236px`, વિષયસૂચિનું મહત્તમ પહોળાઈ `216px` છે, અને અનુક્રમે કંટેનરની પહોળાઈના `34%` અને `24%` સુધી મર્યાદિત છે. વ્યૂપોર્ટની પહોળાઈ `1100px`થી વધુ ન હોય તો જમણી બાજુનું `.Toc` છુપાય છે, `760px`થી વધુ ન હોય તો એક કોલમમાં સંકોચાય છે.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: ડાબી બાજુની નેવિગેશન વિનાનું બે-સ્તંભ લેઆઉટ
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：જમણી બાજુએ વિષયસૂચિ ન હોય ત્યારે જમણો સ્તંભ મુક્ત કરે છે, જેથી મુખ્ય લેખન ક્ષેત્ર બાકીની પહોળાઈનો ઉપયોગ કરી શકે છે（`.WideSide`, `.NoSide` સાથે સંયોજનને સમર્થન આપે છે）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` સાઇડબારનું મહત્તમ પહોળાઈ `252px` સુધી વધારે છે, જે ટાઇમલાઇન કાર્ડ્સ માટે યોગ્ય છે. વ્યૂપોર્ટની પહોળાઈ `1180px`થી વધુ ન હોય તો વિષયસૂચિ છુપાય છે, `860px`થી વધુ ન હોય તો એક કોલમમાં સંકોચાય છે.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex વાપરીને બે `.Col` ઉપ-કોલમ્સને સમાન પહોળાઈ આપે છે. વ્યૂપોર્ટની પહોળાઈ `900px`થી વધુ ન હોય તો, બે કોલમ્સ ઉપર-નીચે ગોઠવાય છે.
+@README.md/kn/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ದಾಖಲೆ ಮತ್ತು ಪುಟ ಅಲೈನ್‌ಮೆಂಟ್ ಲೇಔಟ್ ರಚನೆ
+YWMmt5Dd-3Xv1H1A2qS8jA ಶುದ್ಧ ಶೈಲಿಯ ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ಗ್ರಿಡ್ ವ್ಯವಸ್ಥೆ; `Lg` ಲೇಔಟ್ ಟೋಕನ್‌ಗಳನ್ನು ಮರುಬಳಸಿ `.PageW` ಗರಿಷ್ಠ ಅಗಲದ ಅಲೈನ್‌ಮೆಂಟ್ ಚೌಕಟ್ಟು, ಮೂರು-ಕಾಲಮ್ ದಾಖಲೆ (`.DocGrid`) ಮತ್ತು ಎರಡು-ಕಾಲಮ್ ಪ್ರದರ್ಶನ (`.Col2`) ವಿನ್ಯಾಸ ಮಾನದಂಡಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಯೋಜನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+SgVwh9sLgzZTMV2xJQgzMQ ಪುಟದ ಪ್ರವೇಶಬಿಂದುವಿನಲ್ಲಿ ಶೈಲಿಯನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳಿ ಮತ್ತು ಎಡ ಪಟ್ಟಿ, ಮುಖ್ಯ ವಿಷಯ, ವಿಷಯಪಟ್ಟಿ ಕ್ರಮದಲ್ಲಿ ಇದ್ದ ನೋಡ್‌ಗಳನ್ನು ಇರಿಸಿ. ವಿಷಯಪಟ್ಟಿ ಇಲ್ಲದಿದ್ದರೆ ಕಂಟೇನರ್‌ಗೆ `NoToc` ಅನ್ನು ಸೇರಿಸಿ; ಎಡ ಪಟ್ಟಿ ಇಲ್ಲದಿದ್ದರೆ `NoSide` ಅನ್ನು ಸೇರಿಸಿ. ಬ್ರೇಕ್‌ಪಾಯಿಂಟ್‌ಗಳ ಬದಲಾವಣೆಯನ್ನು CSS ನಿರ್ವಹಿಸುತ್ತದೆ; ಪುಟವು ವಿಂಡೋದ ಗಾತ್ರದ ಮೇಲೆ ಲಿಸನರ್‌ಗಳನ್ನು ನೋಂದಾಯಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆಗಳು
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ಶೈಲಿ ತರಗತಿ ವಿವರಣೆ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (ಪೂರ್ವನಿಯೋಜಿತ `1360px`) ಮತ್ತು `--pad-x` ಅನ್ನು ಪುನಃಬಳಕೆ ಮಾಡಲಾಗುತ್ತದೆ, `.Nav` ಜೊತೆಗೆ ಎಡ-ಬಲ ಪಿಕ್ಸೆಲ್-ಮಟ್ಟದ ಸಮನೆಯನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ (ಸೈಡ್‌ಬಾರ್ ಮುಂತಾದ ವಿಷಯಗಳಿಗೆ ಋಣಾತ್ಮಕ ಮಾರ್ಜಿನ್ ಪರಿಹಾರ ಅಗತ್ಯವಿಲ್ಲ)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ಮುಖ್ಯ ವಿಷಯವು ಎರಡೂ ಪಕ್ಕದ ಪಟ್ಟಿಗಳ ನಡುವಿನ ಉಳಿದ ಅಗಲವನ್ನು ಆಕ್ರಮಿಸುವಂತೆ ಮಾಡುತ್ತದೆ. ಪಕ್ಕದ ಪಟ್ಟಿಯ ಗರಿಷ್ಠ ಅಗಲ `236px` ಮತ್ತು ವಿಷಯಪಟ್ಟಿಯ ಗರಿಷ್ಠ ಅಗಲ `216px` ಆಗಿದ್ದು, ಅವುಗಳನ್ನು ಕ್ರಮವಾಗಿ ಕಂಟೇನರ್‌ನ ಅಗಲದ `34%` ಮತ್ತು `24%` ಮಿತಿಗಳೊಳಗೆ ನಿಯಂತ್ರಿಸಲಾಗುತ್ತದೆ. ವ್ಯೂಪೋರ್ಟ್‌ನ ಅಗಲ `1100px` ಅನ್ನು ಮೀರದಿದ್ದರೆ ಬಲಭಾಗದ `.Toc` ಅನ್ನು ಮರೆಮಾಚಲಾಗುತ್ತದೆ; `760px` ಅನ್ನು ಮೀರದಿದ್ದರೆ ಏಕ-ಪಟ್ಟಿ ರೂಪಕ್ಕೆ ಸಂಕೋಚಿಸಲಾಗುತ್ತದೆ.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: ಎಡಭಾಗದ ನ್ಯಾವಿಗೇಶನ್ ಇಲ್ಲದ ಸಂದರ್ಭದಲ್ಲಿ ಎರಡು-ಸ್ತಂಭ ವಿನ್ಯಾಸ
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ಬಲಭಾಗದ ವಿಷಯಪಟ್ಟಿ ಇಲ್ಲದಿದ್ದಾಗ ಬಲ ಕಾಲಮ್ ಅನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿ, ಮುಖ್ಯ ವಿಷಯ ವಲಯವು ಉಳಿದ ಅಗಲವನ್ನು ಬಳಸಲು ಅನುವು ಮಾಡಿಕೊಡುತ್ತದೆ (`.WideSide`, `.NoSide` ಜೊತೆ ಸಂಯೋಜಿಸಲು ಬೆಂಬಲಿಸುತ್ತದೆ)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ಪಕ್ಕದ ಪಟ್ಟಿಯ ಗರಿಷ್ಠ ಅಗಲವನ್ನು `252px` ಗೆ ಹೆಚ್ಚಿಸುತ್ತದೆ; ಇದು ಸಮಯರೇಖಾ ಕಾರ್ಡ್‌ಗಳಿಗೆ ಸೂಕ್ತವಾಗಿದೆ. ವ್ಯೂಪೋರ್ಟ್‌ನ ಅಗಲ `1180px` ಅನ್ನು ಮೀರದಿದ್ದರೆ ವಿಷಯಪಟ್ಟಿಯನ್ನು ಮರೆಮಾಚಲಾಗುತ್ತದೆ; `860px` ಅನ್ನು ಮೀರದಿದ್ದರೆ ಏಕ-ಪಟ್ಟಿ ರೂಪಕ್ಕೆ ಸಂಕೋಚಿಸಲಾಗುತ್ತದೆ.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ಬಳಸಿ ಎರಡು `.Col` ಉಪಪಟ್ಟಿಗಳು ಸಮಾನ ಅಗಲವನ್ನು ಹೊಂದುವಂತೆ ಮಾಡುತ್ತದೆ. ವ್ಯೂಪೋರ್ಟ್‌ನ ಅಗಲ `900px` ಅನ್ನು ಮೀರದಿದ್ದರೆ, ಎರಡೂ ಪಟ್ಟಿಗಳು ಮೇಲೆ-ಕೆಳಗೆ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಜೋಡಿಸಲಾಗುತ್ತವೆ.
+@README.md/hi/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # रिस्पॉन्सिव दस्तावेज़ और पेज-अलाइनमेंट लेआउट का ढाँचा
+YWMmt5Dd-3Xv1H1A2qS8jA शुद्ध स्टाइल-आधारित रिस्पॉन्सिव ग्रिड सिस्टम, `Lg` लेआउट टोकन का पुनर्-उपयोग कर `.PageW` अधिकतम-चौड़ाई अलाइनमेंट फ्रेम, तीन-कॉलम दस्तावेज़ (`.DocGrid`) और दो-कॉलम डेमो (`.Col2`) लेआउट मानक प्रदान करता है।
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेस के मुख्य बिंदु
+SgVwh9sLgzZTMV2xJQgzMQ पेज के एंट्री पॉइंट पर स्टाइल इम्पोर्ट करें, और बाएँ कॉलम, मुख्य सामग्री तथा विषय-सूची के क्रम में मौजूदा नोड्स रखें। विषय-सूची न होने पर कंटेनर में `NoToc` जोड़ें, और बाएँ कॉलम न होने पर `NoSide` जोड़ें। ब्रेकपॉइंट स्विचिंग CSS द्वारा संभाली जाती है; पेज को विंडो के आकार की निगरानी के लिए कोई लिसनर रजिस्टर करने की आवश्यकता नहीं है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # स्टाइल क्लास का विवरण
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (डिफ़ॉल्ट `1360px`) और `--pad-x` का पुन:उपयोग करें, और `.Nav` के साथ बाएँ-दाएँ पिक्सेल-स्तर पर संरेखण बनाए रखें (साइडबार जैसी सामग्री के लिए अब नकारात्मक मार्जिन की भरपाई की आवश्यकता नहीं है)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` मुख्य सामग्री को दोनों कॉलमों के बीच की शेष चौड़ाई में रखता है। बाएँ कॉलम की अधिकतम चौड़ाई `236px` और विषय-सूची की अधिकतम चौड़ाई `216px` है; इन्हें क्रमशः कंटेनर की चौड़ाई के `34%` और `24%` तक सीमित रखा गया है। जब व्यूपोर्ट की चौड़ाई `1100px` से अधिक न हो, तो दाएँ की `.Toc` छिपा दी जाती है; जब चौड़ाई `760px` से अधिक न हो, तो यह सिंगल-कॉलम में संकुचित हो जाती है।
+mxfZgWUHNE09fQboBPP89A ``.DocGrid.NoSide``：बाईं ओर नेविगेशन के बिना दो-कॉलम लेआउट
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: जब दाईं ओर की सामग्री-सूची न हो, तो दाएँ कॉलम को मुक्त करता है, जिससे मुख्य सामग्री क्षेत्र शेष चौड़ाई का उपयोग कर सकता है (`.WideSide` और `.NoSide` के साथ संयोजन का समर्थन)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` बाएँ कॉलम की अधिकतम चौड़ाई बढ़ाकर `252px` कर देता है, जो टाइमलाइन कार्ड के लिए उपयुक्त है। जब व्यूपोर्ट की चौड़ाई `1180px` से अधिक न हो, तो विषय-सूची छिपा दी जाती है; जब चौड़ाई `860px` से अधिक न हो, तो यह सिंगल-कॉलम में संकुचित हो जाती है।
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex का उपयोग करके दो `.Col` सब-कॉलमों को समान चौड़ाई देता है। जब व्यूपोर्ट की चौड़ाई `900px` से अधिक न हो, तो दोनों कॉलम ऊपर-नीचे क्रम में व्यवस्थित हो जाते हैं।
+@README.md/ga/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Scafa leagain fhreagracha do dhoiciméid agus comhghleas leathanach
+YWMmt5Dd-3Xv1H1A2qS8jA Córas gréasáin fhreagartha stíleanna amháin, a athúsáideann teicnící leagain `Lg` chun caidéal comhghleasa leithead uasta `.PageW`, doiciméid trí cholún (`.DocGrid`) agus rialacha leagain léirithe dhá cholún (`.Col2`) a sholáthar.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascachta
+SgVwh9sLgzZTMV2xJQgzMQ Ar phointe iontrála an leathanaigh, allmhairigh na stíleanna agus cuir na nóid atá ann cheana isteach i seicheamh an barra cois clé, na príomhábhair agus an chinnfhocail. Mura bhfuil cinnfhocal ann, cuir `NoToc` leis an gcomhthéacs; mura bhfuil barra cois ann, cuir `NoSide` leis. Láimhsíonn CSS na hathruithe idir pointí briste, agus ní gá don leathanach clárú éisteachta méideanna na fuinneoge.
+TavC9qa-0VxLnyqVAHBTug # Samplaí úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Míniú ar na ranganna stíle
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：athúsáid `--w-max` (gnáthluach `1360px`) agus `--pad-x`, agus coinneáil comhchuibheas píksil ar chlé agus ar dheis le `.Nav` (ní gá cúiteamh margaidh dhiúltach a dhéanamh a thuilleadh do ghnéithe ar nós an ghné thaobh)
+lRWGmVgFzPGe0uW6pvQXKg Cuireann `.DocGrid` an príomhábhar i bhfeidhm ar an fairsinge atá fágtha idir an dá bharra cois. Is é `236px` an fairsinge uasta don bharra cois agus `216px` don chinnfhocal, agus sriantaítear iad faoi seach le `34%` agus `24%` de fairsinge an chomhthéacs. Nuair nach sáraíonn fairsinge an fhuinneoga `1100px`, cuirtear an `.Toc` ar dheis i bhfolach; nuair nach sáraíonn sí `760px`, athraíonn sí go colún amháin.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Leagan dhá-cholún nuair nach bhfuil nascleanúint ar chlé ann
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Nuair nach bhfuil clár ábhair ar dheis, saorann an colún deas, agus ligtear don phríomhlimistéar ábhair an leithead atá fágtha a úsáid (comhoiriúnach le `.WideSide` agus `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g Cuireann `.DocGrid.WideSide` an fairsinge uasta don bharra cois suas go `252px`, rud atá oiriúnach do chairteacha líne ama. Nuair nach sáraíonn fairsinge an fhuinneoga `1180px`, cuirtear an cinnfhocal i bhfolach; nuair nach sáraíonn sí `860px`, athraíonn sí go colún amháin.
+vrpoICYjzE-w_ZkQwftM4g Baineann `.Col2` úsáid as Flex chun dhá cholún fho-`.Col` a dhéanamh comhfairsing. Nuair nach sáraíonn fairsinge an fhuinneoga `900px`, cuirtear an dá cholún ar a chéile go ingearach.
+@README.md/th/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # โครงร่างเลย์เอาต์สำหรับจัดแนวเอกสารและหน้าเว็บแบบตอบสนอง
+YWMmt5Dd-3Xv1H1A2qS8jA ระบบกริดแบบตอบสนองที่ใช้สไตล์ล้วน นำโทเคนเลย์เอาต์ `Lg` มาใช้ซ้ำเพื่อให้กรอบนอกที่จัดแนวความกว้างสูงสุด `.PageW` ข้อกำหนดการจัดวางเอกสารสามคอลัมน์ (`.DocGrid`) และการสาธิตสองคอลัมน์ (`.Col2`)。
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+SgVwh9sLgzZTMV2xJQgzMQ นำเข้าสไตล์ที่จุดเริ่มต้นของหน้า แล้ววางโหนดที่มีอยู่ตามลำดับแถบด้านข้างซ้าย เนื้อหาหลัก และสารบัญ หากไม่มีสารบัญ ให้เพิ่ม `NoToc` ให้กับคอนเทนเนอร์ หากไม่มีแถบด้านข้าง ให้เพิ่ม `NoSide` การสลับตาม breakpoint จะถูกจัดการโดย CSS หน้าเว็บจึงไม่จำเป็นต้องลงทะเบียนตัวฟังการเปลี่ยนแปลงขนาดหน้าต่าง
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # คำอธิบายคลาสสไตล์
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：นำ `--w-max` (ค่าเริ่มต้น `1360px`) และ `--pad-x` กลับมาใช้ใหม่ พร้อมจัดให้ชิดกับ `.Nav` ทั้งด้านซ้ายและขวาในระดับพิกเซล (ส่วนอื่นๆ เช่น แถบด้านข้างไม่จำเป็นต้องชดเชยด้วย margin ลบอีกต่อไป)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ทำให้เนื้อหาหลักใช้ความกว้างที่เหลืออยู่ระหว่างแถบด้านข้างทั้งสอง แถบด้านข้างมีความกว้างสูงสุด `236px` ส่วนสารบัญมีความกว้างสูงสุด `216px` และถูกจำกัดให้อยู่ภายใน `34%` และ `24%` ของความกว้างคอนเทนเนอร์ตามลำดับ เมื่อความกว้างหน้าต่างไม่เกิน `1100px` จะซ่อน `.Toc` ด้านขวา และเมื่อไม่เกิน `760px` จะยุบเป็นคอลัมน์เดียว
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：เลย์เอาต์สองคอลัมน์เมื่อไม่มีแถบนำทางด้านซ้าย
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: เมื่อไม่มีสารบัญด้านขวาจะปล่อยคอลัมน์ขวา เพื่อให้พื้นที่เนื้อหาหลักใช้ความกว้างที่เหลือได้ (รองรับการใช้ร่วมกับ `.WideSide` และ `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` จะเพิ่มความกว้างสูงสุดของแถบด้านข้างเป็น `252px` ซึ่งเหมาะสำหรับการ์ดไทม์ไลน์ เมื่อความกว้างหน้าต่างไม่เกิน `1180px` จะซ่อนสารบัญ และเมื่อไม่เกิน `860px` จะยุบเป็นคอลัมน์เดียว
+vrpoICYjzE-w_ZkQwftM4g `.Col2` ใช้ Flex เพื่อให้คอลัมน์ลูก `.Col` ทั้งสองมีความกว้างเท่ากัน เมื่อความกว้างหน้าต่างไม่เกิน `900px` คอลัมน์ทั้งสองจะเรียงซ้อนกันในแนวตั้ง
+@README.md/ur/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ردِعملی دستاویز اور صفحے کی ہم تراز بِنوَے کا ڈھانچا
+YWMmt5Dd-3Xv1H1A2qS8jA خالص اسٹائل پر مبنی ردِعملی گرڈ سسٹم، جو `Lg` بِنوَے ٹوکنز کو دوبارہ استعمال کرتے ہوئے `.PageW` کی زیادہ سے زیادہ چوڑائی والی ہم تراز فریم، تین کالمی دستاویز (`.DocGrid`) اور دو کالمی نمائش (`.Col2`) کی ترتیب کے معیارات فراہم کرتا ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+SgVwh9sLgzZTMV2xJQgzMQ صفحے کے نقطۂ آغاز پر اسٹائلز درآمد کریں اور بائیں سائیڈ بار، مرکزی متن اور فہرست کی ترتیب سے انہیں موجودہ نوڈز میں شامل کریں۔ اگر فہرست موجود نہ ہو تو کنٹینر میں `NoToc` شامل کریں، اور اگر سائیڈ بار موجود نہ ہو تو `NoSide` شامل کریں۔ بریک پوائنٹس کی تبدیلی CSS سنبھالتی ہے، اس لیے صفحے کو ونڈو سائز کی نگرانی رجسٹر کرنے کی ضرورت نہیں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثالیں
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # اسٹائل کلاسز کی وضاحت
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（ڈیفالٹ طور پر `1360px`）اور `--pad-x` کو دوبارہ استعمال کریں، اور `.Nav` کے ساتھ بائیں اور دائیں جانب پکسل لیول پر ہم ترازی برقرار رکھیں (سائیڈ بار وغیرہ کے لیے مزید منفی مارجن کی تلافی کی ضرورت نہیں)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` مرکزی متن کو دونوں سائیڈ بارز کے درمیان بچنے والی پوری چوڑائی استعمال کرنے دیتا ہے۔ سائیڈ بار کی زیادہ سے زیادہ چوڑائی `236px` اور فہرست کی زیادہ سے زیادہ چوڑائی `216px` ہے، اور انہیں بالترتیب کنٹینر کی چوڑائی کے `34%` اور `24%` تک محدود رکھا گیا ہے۔ جب ونڈو کی چوڑائی `1100px` سے زیادہ نہ ہو تو دائیں جانب کا `.Toc` چھپا دیا جاتا ہے، اور جب چوڑائی `760px` سے زیادہ نہ ہو تو اسے سمیٹ کر ایک کالم کر دیا جاتا ہے۔
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：بائیں نیویگیشن کے بغیر دو ستونوں والا بِنا
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: جب دائیں جانب کا فہرستِ مضامین موجود نہ ہو تو دائیں کالم آزاد کر دیتا ہے، جس سے مرکزی متن کا حصہ باقی چوڑائی استعمال کر سکتا ہے (`.WideSide` اور `.NoSide` کے ساتھ ملا کر بھی استعمال ممکن)۔
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` سائیڈ بار کی زیادہ سے زیادہ چوڑائی بڑھا کر `252px` کر دیتا ہے، جو ٹائم لائن کارڈز کے لیے موزوں ہے۔ جب ونڈو کی چوڑائی `1180px` سے زیادہ نہ ہو تو فہرست چھپا دی جاتی ہے، اور جب چوڑائی `860px` سے زیادہ نہ ہو تو اسے سمیٹ کر ایک کالم کر دیا جاتا ہے۔
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex استعمال کرتے ہوئے دونوں `.Col` ذیلی کالمز کو برابر چوڑائی دیتا ہے۔ جب ونڈو کی چوڑائی `900px` سے زیادہ نہ ہو تو دونوں کالمز ایک دوسرے کے نیچے سجا دیے جاتے ہیں۔
+@README.md/ug/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # رېسپونسىۋ ھۆججەت ۋە بەت تىزىملىكىنى ماسلاشتۇرۇش رامكىسى
+YWMmt5Dd-3Xv1H1A2qS8jA پۈتۈنلەي ئۇسلۇبغا ئاساسلانغان رېسپونسىۋ تورچە سىستېمىسى، `Lg` لايىھە بەلگىلىرىنى قايتا ئىشلىتىپ `.PageW` نىڭ ئەڭ چوڭ كەڭلىكتە ماسلاشقان سىرتقى رامكىسى، ئۈچ تۈرلۈك ھۆججەت（`.DocGrid`）ۋە ئىككى تۈرلۈك نامايىش（`.Col2`）تىزىملىق قائىدىلىرىنى تەمىنلەيدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش نۇقتىلىرى
+SgVwh9sLgzZTMV2xJQgzMQ بەت كىرىش نۇقتىسىدا ئۇسلۇبنى كىرگۈزۈپ، سول يان تىزىملىق، ئاساسىي مەزمۇن ۋە مەزمۇن تىزىملىكى تەرتىپىدە مەۋجۇت تۈگۈنلەرنى ئورنىتىڭ. مەزمۇن تىزىملىكى بولمىسا قاپقا `NoToc` قوشۇڭ، يان تىزىملىق بولمىسا `NoSide` قوشۇڭ. ئارلىق نۇقتىسى ئالمىشىنى CSS بېسىپ تۇرىدۇ، بەتتە پەنئىزەك كەڭلىكى كۆزەتچىسىنى تىزىملىتىش شەرت ئەمەس.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ئۇسلۇب سىنىپلىرى چۈشەندۈرۈشى
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（كۆڭۈلدىكى قىممىتى `1360px`） ۋە `--pad-x` نى قايتا ئىشلىتىپ، `.Nav` بىلەن سول-ئوڭ يۆنىلىشتە پىكسېل دەرىجىسىدە توغرىلاشنى ساقلايدۇ（يانباش قاتارلىق مەزمۇنلارغا ئەمدى سەل مەنپىي سىرتقى ئارىلىق تەزىياتى قوشۇشنىڭ ھاجىتى يوق）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ئاساسىي مەزمۇننى ئىككى يان تىزىملىق ئارىسىدىكى قالغان كەڭلىكنى ئىگىلەشكە مايىل قىلىدۇ. يان تىزىملىقنىڭ ئەڭ چوڭ كەڭلىكى `236px`، مەزمۇن تىزىملىكىنىڭ ئەڭ چوڭ كەڭلىكى `216px` بولۇپ، ئۇلار ئايرىم-ئايرىم ھالدا قاپ كەڭلىكىنىڭ `34%` ۋە `24%` دىن ئېشىپ كەتمەيدۇ. كۆرۈش رايونى كەڭلىكى `1100px` دىن ئېشىپ كەتمىسە ئوڭ تەرەپتىكى `.Toc` يوشۇرۇلىدۇ، `760px` دىن ئېشىپ كەتمىسە بىر تىزىملىققا يىغىلىدۇ.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：سول تەرەپ يول كۆرسەتكۈچى بولمىغاندا ئىككى ئارال لايىھە
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：ئوڭ تەرەپتىكى مەزمۇن كۆرسەتكۈچى بولمىغاندا ئوڭ تۈرلۈكنى بوشىتىپ، ئاساسىي مەزمۇن رايونى قالغان كەڭلىكنى تولۇق ئىشلىتەلەيدۇ（`.WideSide`، `.NoSide` بىلەن بىرلەشتۈرۈشكە بولىدۇ）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` يان تىزىملىقنىڭ ئەڭ چوڭ كەڭلىكىنى `252px` قىلىپ ئۆستۈرىدۇ، ۋاقىت لىنىيەسى كارتىلىرىغا ماس كېلىدۇ. كۆرۈش رايونى كەڭلىكى `1180px` دىن ئېشىپ كەتمىسە مەزمۇن تىزىملىكى يوشۇرۇلىدۇ، `860px` دىن ئېشىپ كەتمىسە بىر تىزىملىققا يىغىلىدۇ.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ئارقىلىق ئىككى `.Col` تارماق تىزىملىقىنى
+@README.md/ml/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # പ്രതികരണാത്മക രേഖകളും പേജ് അലൈൻമെന്റ് ലേഔട്ട് സ്കെലിറ്റനും
+YWMmt5Dd-3Xv1H1A2qS8jA വെറും സ്റ്റൈൽ അടിസ്ഥാനമാക്കിയുള്ള പ്രതികരണാത്മക ഗ്രിഡ് സിസ്റ്റം; `Lg` ലേഔട്ട് ടോക്കണുകൾ പുനഃഉപയോഗിച്ച് `.PageW` പരമാവധി വീതിയുള്ള അലൈൻമെന്റ് ഫ്രെയിം, മൂന്ന്-കോളം രേഖാപഠനം (`.DocGrid`), രണ്ട്-കോളം ഡെമോ (`.Col2`) എന്നിവയുടെ അടിസ്ഥാന നിയമങ്ങൾ നൽകുന്നു.
+GLXeXqmhCV9wpm0sDhpnQA # ഇണക്കലിന്റെ പ്രധാന കാര്യങ്ങൾ
+SgVwh9sLgzZTMV2xJQgzMQ പേജിന്റെ പ്രവേശനബിന്ദുവിൽ ശൈലികൾ ഇമ്പോർട്ട് ചെയ്ത്, ഇടത് സൈഡ്‌ബാർ, പ്രധാന ഉള്ളടക്കം, ഉള്ളടക്കപ്പട്ടിക എന്ന ക്രമത്തിൽ നിലവിലുള്ള നോഡുകളിലേക്ക് ചേർക്കുക. ഉള്ളടക്കപ്പട്ടിക ഇല്ലെങ്കിൽ കണ്ടെയ്നറിന് `NoToc` ചേർക്കുക; ഇടത് സൈഡ്‌ബാർ ഇല്ലെങ്കിൽ `NoSide` ചേർക്കുക. ബ്രേക്ക്‌പോയിന്റ് മാറ്റം CSS കൈകാര്യം ചെയ്യുന്നതിനാൽ, പേജിൽ വിൻഡോ വലുപ്പം നിരീക്ഷിക്കുന്ന ലിസണർ രജിസ്റ്റർ ചെയ്യാനാവശ്യമില്ല.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ശൈലി ക്ലാസുകളുടെ വിശദീകരണം
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (ഡിഫോൾട്ട് `1360px`) ഉം `--pad-x` ഉം പുനഃഉപയോഗിക്കുക, `.Nav`-നോട് ഇടത്-വലത് പിക്സൽ-ലെവൽ അലൈൻമെന്റ് നിലനിർത്തുക (സൈഡ്ബാർ ഉൾപ്പെടെയുള്ള ഉള്ളടക്കത്തിന് ഇനി നെഗറ്റീവ് മാർജിൻ കമ്പൻസേഷൻ ആവശ്യമില്ല)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` പ്രധാന ഉള്ളടക്കത്തിന് ഇരു സൈഡ്‌ബാറുകളിടയിലെ ശേഷിക്കുന്ന വീതി നൽകുന്നു. സൈഡ്‌ബാറിന്റെ പരമാവധി വീതം `236px`, ഉള്ളടക്കപ്പട്ടിയുടേത് `216px`; അവ യഥാക്രമം കണ്ടെയ്നർ വീതത്തിന്റെ `34%` ഉം `24%` ഉം എന്ന പരിധിക്ക് ഉൾപ്പെടെ നിയന്ത്രിക്കപ്പെടുന്നു. വ്യൂപോർട്ട് വീതം `1100px`-ൽ കൂടില്ലെങ്കിൽ വലതുവശത്തുള്ള `.Toc` ഒളിപ്പിക്കുക, `760px`-ൽ കൂടില്ലെങ്കിൽ ഒറ്റ കോളമായി ചുരുക്കുക.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: ഇടതുവശത്തു നാവിഗേഷൻ ഇല്ലാത്തപ്പോഴുള്ള രണ്ട്-കോളം ലേഔട്ട്
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: വലതുവശത്തെ ഉള്ളടക്കപ്പട്ടിക ഇല്ലാത്തപ്പോൾ വലത് കോളം മോചിപ്പിക്കുകയും മുഖ്യരേഖാഭാഗത്തിന് ശേഷിക്കുന്ന വീതി ഉപയോഗിക്കാൻ അനുവദിക്കുകയും ചെയ്യുന്നു (`.WideSide`, `.NoSide` എന്നിവയുമായി സംയോജിപ്പിക്കാം).
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` സൈഡ്‌ബാറിന്റെ പരമാവധി വീതം `252px`-മായി ഉയർത്തുന്നു; ടൈംലൈൻ കാർഡുകൾക്ക് അനുയോജ്യമാണ്. വ്യൂപോർട്ട് വീതം `1180px`-ൽ കൂടില്ലെങ്കിൽ ഉള്ളടക്കപ്പട്ടിക ഒളിപ്പിക്കുക, `860px`-ൽ കൂടില്ലെങ്കിൽ ഒറ്റ കോളമായി ചുരുക്കുക.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ഉപയോഗിച്ച് രണ്ട് `.Col` ഉപകോളങ്ങൾക്ക് തുല്യവീതി നൽകുന്നു. വ്യൂപോർട്ട് വീതം `900px`-ൽ കൂടില്ലെങ്കിൽ, രണ്ട് കോളങ്ങളും മുകളിൽ-താഴെയായി ക്രമീകരിക്കും.
+@README.md/pl/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Szkielet responsywnego dokumentu i układu wyrównującego stronę
+YWMmt5Dd-3Xv1H1A2qS8jA Czysty responsywny system siatki, ponownie wykorzystujący tokeny układu `Lg` do zapewnienia ramki wyrównującej o maksymalnej szerokości `.PageW` oraz standardów układu dla dokumentu trójkolumnowego (`.DocGrid`) i prezentacji dwukolumnowej (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+SgVwh9sLgzZTMV2xJQgzMQ W punkcie wejścia strony zaimportuj style, a następnie umieść istniejące węzły w kolejności: pasek boczny po lewej, treść główna, spis treści. Gdy brakuje spisu treści, dodaj do kontenera `NoToc`, a gdy brakuje paska bocznego — `NoSide`. Przełączanie między rozmiarami ekranu jest obsługiwane przez CSS, więc strona nie musi rejestrować nasłuchiwania na zmiany rozmiaru okna.
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Opis klas stylów
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ponownie wykorzystuje `--w-max` (domyślnie `1360px`) oraz `--pad-x`, utrzymując idealne wyrównanie poziome z `.Nav` (dodatkowe kompensacje ujemnym marginesem dla paska bocznego i podobnych elementów nie są już potrzebne)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` sprawia, że treść główna zajmuje dostępną szerokość między dwoma paskami bocznymi. Maksymalna szerokość paska bocznego wynosi `236px`, a spisu treści `216px`; ograniczono je odpowiednio do `34%` i `24%` szerokości kontenera. Gdy szerokość obszaru roboczego nie przekracza `1100px`, prawy `.Toc` jest ukrywany, a gdy nie przekracza `760px`, układ zwija się do jednej kolumny.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: dwukolumnowy układ bez lewej nawigacji
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：Gdy brakuje prawego spisu treści, zwalnia prawą kolumnę, pozwalając obszarowi głównego tekstu wykorzystać pozostałą szerokość (możliwość łączenia z `.WideSide` i `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` zwiększa maksymalną szerokość paska bocznego do `252px`, co jest odpowiednie dla kart z osią czasu. Gdy szerokość obszaru roboczego nie przekracza `1180px`, spis treści jest ukrywany, a gdy nie przekracza `860px`, układ zwija się do jednej kolumny.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` za pomocą Flex sprawia, że dwie podkolumny `.Col` mają taką samą szerokość. Gdy szerokość obszaru roboczego nie przekracza `900px`, obie kolumny układają się pionowo.
+@README.md/sv/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Responsiv layoutstomme för dokument och sidjustering
+YWMmt5Dd-3Xv1H1A2qS8jA Ett responsivt rutnätssystem som enbart bygger på stilar och återanvänder layouttokens från `Lg` för att ge `.PageW` en yttre ram med maximal bredd och konsistent justering, samt layoutregler för tredelade dokument (`.DocGrid`) och tvådelade demonstrationer (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+SgVwh9sLgzZTMV2xJQgzMQ Importera stilen vid sidans ingångspunkt och placera befintliga noder i ordningen vänster kolumn, huvudinnehåll, innehållsförteckning. Om det saknas innehållsförteckning lägger du till `NoToc` på behållaren, och om det saknas sidokolumn lägger du till `NoSide`. Brytpunktsskifte hanteras av CSS; sidan behöver inte registrera någon lyssnare för fönsterstorlek.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Beskrivning av stilklasser
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: återanvänder `--w-max` (standard `1360px`) och `--pad-x` för pixeljustering med `.Nav` (sidoelement kräver ingen negativ margin-kompensation)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` låter huvudinnehållet ta upp den återstående bredden mellan de två sidokolumnerna. Sidokolumnens maximala bredd är `236px` och innehållsförteckningens maximala bredd är `216px`; de är begränsade till högst `34%` respektive `24%` av behållarens bredd. När skärmens bredd är högst `1100px` döljs den högra `.Toc`, och vid bredd högst `760px` dras vyn ihop till en kolumn.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Tvåkolumnslayout utan vänsternavigering
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: när ingen innehållsförteckning finns till höger frigörs högerkolumnen så att huvudtexten kan utnyttja återstående bredd (kan kombineras med `.WideSide` och `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ökar sidokolumnens maximala bredd till `252px`, vilket passar för tidslinjekort. När skärmens bredd är högst `1180px` döljs innehållsförteckningen, och vid bredd högst `860px` dras vyn ihop till en kolumn.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` använder Flex för att ge de två `.Col`-kolumnerna lika bredd. När skärmens bredd är högst `900px` staplas kolumnerna vertikalt.
+@README.md/gd/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Cruth-chluichidh rèiteachaidh do sgrìobhainnean freagairteach agus duilleagan
+YWMmt5Dd-3Xv1H1A2qS8jA Siostam grìd freagairteach stoidhleach a-mhàin, a' ath-chleachdadh shoidhnichean rèiteachaidh `Lg` gus iomall rèiteachaidh le leud as motha `.PageW`, sgrìobhainn trì-earrannach (`.DocGrid`), agus rèiteachadh taisbeanaidh dà-earrannach (`.Col2`) a shònrachadh.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+SgVwh9sLgzZTMV2xJQgzMQ Cuir a-steach stail aig beul na duilleige, agus cuir na nòdan a th’ ann mar-thà a-steach ann an òrdugh: bàr-taobh chlì, teacsa phrìomh, clàr-innse. Mura h-eil clàr-innse ann, cuir `NoToc` ris a’ chonaltraidh; mura h-eil bàr-taobh ann, cuir `NoSide` ris. Tha CSS a’ làimhseachadh gluasad eadar puingean-briste, chan fheum an duilleag an èisteachd air meud na h-uinneige a chlàradh.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir chleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Mìneachadh air clasaidhean stoidhle
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ath-chleachd `--w-max`（`1360px` mar roghainn àbhaisteach）agus `--pad-x`, agus cum e co-thaobhachadh piksel air an taobh chlì is deas ri `.Nav`（chan eil feum air lànachadh le iomall àicheil tuilleadh airson susbaint mar an taobh-bhàr）
+lRWGmVgFzPGe0uW6pvQXKg Leigidh `.DocGrid` le teacsa phrìomh an leud a tha air fhàgail eadar an dà bhàr-taobh a ghabhail. ’S e `236px` an leud as motha aig a’ bhàr-taobh, agus ’s e `216px` an leud as motha aig a’ chlàr-innse; tha gach fear dhiubh cuingichte gu `34%` agus `24%` de leud a’ chonaltraidh fa leth. Nuair nach eil leud na h-uinneige nas motha na `1100px`, thèid `.Toc` air an taobh dheas a fhalach; nuair nach eil e nas motha na `760px`, cruinnichidh e gu aon choloine.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Cruth dà-cholbh nuair nach eil seòladh air an taobh chlì
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Nuair nach eil clàr-innse air an taobh dheas, leigidh e às an earrann dheas agus leigidh e leis an raon-phrìomh-shusbaint leud a tha air fhàgail a chleachdadh (comasach air a chur còmhla ri `.WideSide` agus `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g Thogaidh `.DocGrid.WideSide` an leud as motha aig a’ bhàr-taobh suas gu `252px`, rud a tha freagarrach do chairtean loidhne-ama. Nuair nach eil leud na h-uinneige nas motha na `1180px`, thèid a’ chlàr-innse a fhalach; nuair nach eil e nas motha na `860px`, cruinnichidh e gu aon choloine.
+vrpoICYjzE-w_ZkQwftM4g Bidh `.Col2` a’ cleachd Flex gus an dà fho-choloine `.Col` a dhèanamh co-leudach. Nuair nach eil leud na h-uinneige nas motha na `900px`, rèitichidh iad gu h-inghearach.
+@README.md/tr/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Duyarlı doküman ve sayfa hizalama düzeni iskeleti
+YWMmt5Dd-3Xv1H1A2qS8jA Saf stil tabanlı duyarlı ızgara sistemi, `Lg` düzen jetonlarını yeniden kullanarak `.PageW` maksimum genişlik hizalama çerçevesi, üç sütunlu doküman (`.DocGrid`) ve iki sütunlu demo (`.Col2`) yerleşim kuralları sunar.
+GLXeXqmhCV9wpm0sDhpnQA # Erişim Noktaları
+SgVwh9sLgzZTMV2xJQgzMQ Sayfa giriş noktasında stilleri içe aktarın ve mevcut düğümleri sırasıyla sol kenar çubuğu, gövde, içindekiler olacak şekilde yerleştirin. İçindekiler yoksa kapsayıcıya `NoToc`, kenar çubuğu yoksa `NoSide` ekleyin. Nokta kırılması geçişleri CSS tarafından yönetilir; sayfanın pencere boyutu dinleyicisi kaydetmesine gerek yoktur.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Stil sınıfları açıklaması
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: `--w-max` (varsayılan `1360px`) ve `--pad-x` değerlerini yeniden kullanır, `.Nav` ile yatay olarak piksel düzeyinde hizalı kalır (yan çubuk gibi içerikler için artık negatif dış boşluk telafisi gerekmez)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid`, gövdenin iki kenar çubuğu arasındaki kalan genişliği kaplamasını sağlar. Kenar çubuğunun maksimum genişliği `236px`, içindekiler bölümünün maksimum genişliği `216px` olup, bu değerler sırasıyla kapsayıcı genişliğinin `34%` ve `24%`'i ile sınırlandırılır. Görüntüleme alanı genişliği `1100px`'i geçmediğinde sağdaki `.Toc` gizlenir; `760px`'i geçmediğinde ise tek sütuna daralır.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Sol tarafta navigasyon bulunmadığında iki sütunlu düzen
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Sağ tarafta içindekiler bölümü yokken sağ sütunu serbest bırakır, ana metin alanının kalan genişliği kullanmasına izin verir (`.WideSide` ve `.NoSide` ile birleştirilebilir)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide`, kenar çubuğunun maksimum genişliğini `252px`'e çıkararak zaman çizelgesi kartları için uygun hale getirir. Görüntüleme alanı genişliği `1180px`'i geçmediğinde içindekiler gizlenir; `860px`'i geçmediğinde ise tek sütuna daralır.
+vrpoICYjzE-w_ZkQwftM4g `.Col2`, Flex kullanarak iki `.Col` alt sütunun eşit genişlikte olmasını sağlar. Görüntüleme alanı genişliği `900px`'i geçmediğinde iki sütun dikey olarak üst üste sıralanır.
+@README.md/he/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # שלד פריסה רספונסיבית למסמכים ויישור עם הדף
+YWMmt5Dd-3Xv1H1A2qS8jA מערכת רשת רספונסיבית מבוססת סגנונות בלבד, המשתמשת מחדש באסימוני הפריסה `Lg` לספק מסגרת חיצונית `.PageW` מיושרת למידה מרבית, וכן תקני פריסה למסמך תלת-עמודתי (`DocGrid`) ולהדגמה דו-עמודתית (`Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח להתממשקות
+SgVwh9sLgzZTMV2xJQgzMQ בכניסה לעמוד, ייבאו את העיצוב והציבו את האלמנטים הקיימים בסדר: סרגל צד, תוכן ראשי, פירוט תוכן. כשאין פירוט תוכן, הוסיפו לקונטיינר את `NoToc`; כשאין סרגל צד, הוסיפו `NoSide`. המעבר בין נקודות השבירה מתבצע ב-CSS, ואין צורך לרשום מאזין לשינוי גודל החלון בעמוד.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # תיאור מחלקות הסגנון
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：שימוש חוזר ב-`--w-max` (ברירת מחדל `1360px`) וב-`--pad-x`, תוך שמירה על יישור מלא בפיקסלים עם `.Nav` משמאל ומימין (תוכן כגון סרגל צדד אינו זקוק עוד לפיצוי באמצעות מרווח שלילי)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` גורם לתוכן הראשי לתפוס את כל הרוחב שנותר בין שני סרגלי הצד. הרוחב המרבי של סרגל הצד הוא `236px`, ושל פירוט התוכן `216px`; כל אחד מוגבל ל-`34%` ול-`24%` מרוחב הקונטיינר, בהתאמה. כשרוחב החלון אינו עולה על `1100px`, `.Toc` מימין מוסתר; כשהוא אינו עולה על `760px`, העמוד מצטמצם לעמודה יחידה.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: פריסה דו-עמודית ללא סרגל ניווט בצד שמאל
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: כשאין ספר תוכן ימני, משחררת את העמודה הימנית ומאפשרת לאזור התוכן הראשי לנצל את הרוחב הנותר (תומכת בשילוב עם `.WideSide` ו`-NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` מגדיל את הרוחב המרבי של סרגל הצד ל-`252px`, והוא מתאים לכרטיסי ציר זמן. כשרוחב החלון אינו עולה על `1180px`, פירוט התוכן מוסתר; כשהוא אינו עולה על `860px`, העמוד מצטמצם לעמודה יחידה.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` משתמש ב-Flex כדי לחלק שתי עמודות-משנה מסוג `.Col` באופן שווה. כשרוחב החלון אינו עולה על `900px`, שתי העמודות מסודרות זו מעל זו.
+@README.md/km/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # គ្រោងស្ថាបត្យកម្មសម្រាប់ការតម្រឹមឯកសារ និងទំព័រក្នុងរចនាបថប្រតិកម្ម
+YWMmt5Dd-3Xv1H1A2qS8jA ប្រព័ន្ធក្រឡាចត្រង្គប្រតិកម្មដែលប្រើតែរចនាបថ ដោយយកប្រើវិញនូវតម្លៃកំណត់រចនាបថ `Lg` ដើម្បីផ្តល់ក្របខណ្ឌខាងក្រៅសម្រាប់ការតម្រឹមទទឹងអតិបរមា `.PageW` ព្រមទាំងក្បួនរៀបចំឯកសារបីជួរ（`.DocGrid`）និងការបង្ហាញពីរជួរ（`.Col2`）。
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗនៃការតភ្ជាប់
+SgVwh9sLgzZTMV2xJQgzMQ នៅចំណុចចូលរបស់ទំព័រ សូមនាំចូលរចនាបថ ហើយដាក់ចូលផ្នែកដែលមានស្រាប់តាមលំដាប់ជួរខាងឆ្វេង អត្ថបទចម្បង និងបញ្ជីមាតិកា។ បើគ្មានបញ្ជីមាតិកា សូមបន្ថែម `NoToc` ទៅកាន់ធាតុផ្ទុក ហើយបើគ្មានជួរខាង សូមបន្ថែម `NoSide`។ ការប្ដូរតាមចំណុចបំបែកត្រូវបានដោះស្រាយដោយ CSS ដូច្នេះទំព័រមិនចាំបាច់ចុះបញ្ជីការស្ដាប់ទំហំបង្អួចទេ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ការពន្យល់អំពីថ្នាក់រចនាប័ទ្ម
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`៖ ប្រើឡើងវិញ `--w-max` (តម្លៃលំនាំដើម `1360px`) និង `--pad-x` ដើម្បីរក្សាឱ្យត្រូវគ្នាតាមប៊ីតនៅខាងឆ្វេងនិងខាងស្តាំជាមួយ `.Nav` (មាតិកាដូចជាបញ្ជីខាងចង្កៀងមិនចាំបាច់ធ្វើការសងតម្លៃ margin អវិជ្ជមានទៀតទេ)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ធ្វើឱ្យអត្ថបទចម្បងប្រើទំហំសល់នៅចន្លោះជួរទាំងពីរ។ ទំហំអតិបរមារបស់ជួរខាងគឺ `236px` ហើយទំហំអតិបរមារបស់បញ្ជីមាតិកាគឺ `216px` ព្រមទាំងត្រូវកំណត់ឱ្យមិនលើស `34%` និង `24%` នៃទំហំធាតុផ្ទុករៀងៗខ្លួន។ នៅពេលទំហំបង្អួចមិនលើស `1100px` ធាតុ `.Toc` នៅខាងស្តាំនឹងត្រូវលាក់ ហើយនៅពេលមិនលើស `760px` វានឹងត្រូវបង្រួមទៅជាជួរតែមួយ។
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`៖ រចនាប័ទ្មពីរស្តម្ភនៅពេលគ្មានបញ្ជាផ្លូវខាងឆ្វេង
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`៖ នៅពេលគ្មានបញ្ជីខាងស្តាំ ជួរខាងស្តាំនឹងត្រូវបានដោះលែង ដើម្បីឱ្យតំបន់អត្ថបទចម្បងអាចប្រើប្រាស់ទទឹងដែលនៅសល់（អាចប្រើរួមជាមួយ `.WideSide`、`.NoSide` បាន）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` បង្កើនទំហំអតិបរមារបស់ជួរខាងដល់ `252px` ដែលសមស្របសម្រាប់កាតបណ្ដោយពេលវេលា។ នៅពេលទំហំបង្អួចមិនលើស `1180px` បញ្ជីមាតិកានឹងត្រូវលាក់ ហើយនៅពេលមិនលើស `860px` វានឹងត្រូវបង្រួមទៅជាជួរតែមួយ។
+vrpoICYjzE-w_ZkQwftM4g `.Col2` ប្រើ Flex ដើម្បីធ្វើឱ្យជួររង `.Col` ទាំងពីរមានទំហំស្មើគ្នា។ នៅពេលទំហំបង្អួចមិនលើស `900px` ជួរទាំងពីរនឹងត្រូវរៀបតាមលំដាប់លើ-ក្រោម។
+@README.md/am/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ሪስፖንሲቭ የሰነድና የገጽ ማስተካካያ ስርዓተ አደራደር መሠረት
+YWMmt5Dd-3Xv1H1A2qS8jA ንጹህ ስታይል ላይ የተመሠረተ ሪስፖንሲቭ ግሪድ ስርዓት፤ የ `Lg` ስርዓተ አደራደር መለኪያዎችን በመልቀቅ የ `.PageW` ከፍተኛ ስፋት ማስተካካያ ውጫዊ ማዕቀፍ፣ ሦስት ኮሎም የሰነድ አደራደር (`.DocGrid`) እና ሁለት ኮሎም የማሳያ አደራደር (`.Col2`) መስፈርቶችን ይሰጣል።
+GLXeXqmhCV9wpm0sDhpnQA # የመገናኛ ዋና ነጥቦች
+SgVwh9sLgzZTMV2xJQgzMQ በገጹ መግቢያ ላይ ስታይሉን ያስገቡ፣ ከዚያም ያሉትን ኖዶች በግራ አምድ፣ ዋና ይዘት፣ እና ይዘት ዝርዝር ቅደም ተከተል ያስቀምጡ። የይዘት ዝርዝር ከሌለ ለኮንቴይነሩ `NoToc` ይጨምሩ፤ የጎን አምድ ከሌለ ደግሞ `NoSide` ይጨምሩ። የብሬክፖይንት ለውጥን CSS ይቆጣጠራል፤ ገጹ የመስኮቱን ስፋት የሚከታተል ማስገኚ መመዝገብ አያስፈልገውም።
+TavC9qa-0VxLnyqVAHBTug # መጠቀሚያ ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ስታይል ሙዚዎች ማብራሪያ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（ነባሪ `1360px`）ንና `--pad-x`ን እንደገና በመጠቀም፣ ከ `.Nav` ጋር በግራና በቀኝ በፒክሰል ደረጃ እንዲመሳሰል ያደርጋል（ለጎን ማዕዘን ያሉ ትራንስፖርቶች ከዚህ በኋላ በአሉታዊ ማርጂን መካሰስ አያስፈልጋቸውም）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ዋናውን ይዘት በሁለቱ ጎን አምዶች መካከል ለሚቀር ውጥረት እንዲይዝ ያደርጋል። የጎን አምዱ ከፍተኛ ስፋት `236px`፣ የይዘት ዝርዝሩ ከፍተኛ ስፋት ደግሞ `216px` ሲሆን፣ በቅደም ተከተል ከኮንቴይነሩ ስፋት `34%` እና `24%` ውስጥ ይገደባሉ። የመስኮቱ ስፋት `1100px` ካልበለጠ የቀኝ `.Toc` ይደበቃል፤ `760px` ካልበለጠ ደግሞ ወደ አንድ አምድ ይጠቅላላል።
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`፦ ግራ በኩል አሜን ሲሌት ሁለት አውሩድ አደራዊ ድርድር
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`፦ የቀኝ በኩል ይዘት መዝገበ ሐሳብ ሲኖር አይኖርም የቀኝ ኮሎምን ይለቃል፣ ዋናው የጽሑፍ ክልል የቀረውን ስፋት እንዲጠቀም ያስችላል (ከ `.WideSide`፣ `.NoSide` ጋር ለማጣመር ይስማማል)።
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` የጎን አምዱን ከፍተኛ ስፋት ወደ `252px` ያሳድጋል፤ ይህ ለጊዜ መስመር ካርዶች ተስማሚ ነው። የመስኮቱ ስፋት `1180px` ካልበለጠ የይዘት ዝርዝሩ ይደበቃል፤ `860px` ካልበለጠ ደግሞ ወደ አንድ አምድ ይጠቅላላል።
+vrpoICYjzE-w_ZkQwftM4g `.Col2` በFlex ሁለቱን `.Col` ንዑስ አምዶች እኩል ስፋት እንዲኖራቸው ያደርጋል። የመስኮቱ ስፋት `900px` ካልበለጠ ሁለቱ አምዶች በጥገግ ይደረደራሉ።
+@README.md/ca/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Esquelet de disposició responsiva per a documentació i alineació de pàgines
+YWMmt5Dd-3Xv1H1A2qS8jA Sistema de graella responsiu basat únicament en estils que reutilitza els tokens de disposició `Lg` per oferir el marc d'alineació amb amplada màxima `.PageW`, així com les normes de distribució per a documentació de tres columnes (`.DocGrid`) i demostracions de dues columnes (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Punts claus d'integració
+SgVwh9sLgzZTMV2xJQgzMQ Importeu els estils a l'entrada de la pàgina i introduïu els nodes existents en l'ordre de barra lateral esquerra, cos principal i índex. Si no hi ha índex, afegiu `NoToc` al contenidor; si no hi ha barra lateral, afegiu `NoSide`. El canvi de punts de ruptura el gestiona el CSS; la pàgina no necessita registrar cap escolta de la mida de la finestra.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descripció de les classes d'estil
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：reutilitza `--w-max` (per defecte, `1360px`) i `--pad-x`, i manté l'alineació a nivell de píxel amb `.Nav` (el contingut com la barra lateral ja no necessita compensació mitjançant marges negatius)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` fa que el cos principal ocupi l'amplada restant entre les dues barres laterals. La barra lateral té una amplada màxima de `236px` i l'índex, de `216px`; a més, cadascuna queda limitada al `34%` i al `24%` de l'amplada del contenidor, respectivament. Quan l'amplada de la finestra no superi els `1100px`, s'amaga la `.Toc` dreta; quan no superi els `760px`, es redueix a una sola columna.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：disposició de dues columnes quan no hi ha navegació a l'esquerra
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: quan no hi ha índex a la dreta, s'allibera la columna dreta i es permet que la zona principal aprofiteï l'amplada restant (compatible amb `.WideSide` i `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` augmenta l'amplada màxima de la barra lateral fins als `252px`, cosa que resulta adequada per a targetes de línia temporal. Quan l'amplada de la finestra no superi els `1180px`, s'amaga l'índex; quan no superi els `860px`, es redueix a una sola columna.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` utilitza Flex perquè les dues subcolumnes `.Col` tinguin la mateixa amplada. Quan l'amplada de la finestra no superi els `900px`, les dues columnes s'alineen verticalment.
+@README.md/fa/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # اسکلت چیدمانِ هم‌ترازِ سند واکنش‌گرا و صفحه
+YWMmt5Dd-3Xv1H1A2qS8jA سیستم شبکه‌ای واکنش‌گرای صرفاً استایلی که با استفاده مجدد از توکن‌های چیدمان `Lg`، قاب بیرونیِ هم‌تراز با حداکثر عرض `.PageW` و الگوهای چیدمانِ سه‌ستونیِ سند (`.DocGrid`) و دو‌ستونیِ نمایشی (`.Col2`) را تعریف می‌کند.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+SgVwh9sLgzZTMV2xJQgzMQ در ورودی صفحه، سبک‌ها را وارد کنید و گره‌های موجود را به ترتیب نوار سمت چپ، متن اصلی و فهرست قرار دهید. در صورت نبود فهرست، `NoToc` را به کانتینر اضافه کنید؛ در صورت نبود نوار جانبی نیز `NoSide` را اضافه کنید. تغییر نقاط شکست توسط CSS انجام می‌شود و صفحه نیازی به ثبت گوشه‌گیر تغییر ابعاد پنجره ندارد.
+TavC9qa-0VxLnyqVAHBTug # نمونه‌های کاربرد
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # توضیح کلاس‌های استایل
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：از `--w-max` (مقدار پیش‌فرض `1360px`) و `--pad-x` استفاده مجدد می‌کند و با `.Nav` از نظر افقی به‌طور پیکسلی تراز می‌شود (دیگر نیازی به جبران منفیِ حاشیه برای ستون جانبی و محتوای مشابه نیست)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` باعث می‌شود متن اصلی عرض باقی‌مانده بین دو نوار جانبی را اشغال کند. حداکثر عرض نوار جانبی `236px` و حداکثر عرض فهرست `216px` است و هرکدام به‌ترتیب در محدوده `34%` و `24%` عرض کانتینر محدود می‌شوند. هنگامی که عرض ویوپورت از `1100px` بیشتر نباشد، `.Toc` سمت راست پنهان می‌شود و هنگامی که از `760px` بیشتر نباشد، به حالت تک‌ستونی جمع می‌شود.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: چیدمان دو‌ستونه بدون ناوبری سمت چپ
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: در نبود فهرست سمت راست، ستون راست آزاد می‌شود و ناحیهٔ محتوای اصلی می‌تواند از عرض باقی‌مانده استفاده کند (ترکیب با `.WideSide` و `.NoSide` پشتیبانی می‌شود)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` حداکثر عرض نوار جانبی را به `252px` افزایش می‌دهد و برای کارت‌های خط زمانی مناسب است. هنگامی که عرض ویوپورت از `1180px` بیشتر نباشد، فهرست پنهان می‌شود و هنگامی که از `860px` بیشتر نباشد، به حالت تک‌ستونی جمع می‌شود.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` با استفاده از Flex، دو زیرستون `.Col` را دارای عرض مساوی می‌کند. هنگامی که عرض ویوپورت از `900px` بیشتر نباشد، دو ستون به‌صورت عمودی روی هم قرار می‌گیرند.
+@README.md/el/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Σκελετός διάταξης ευθυγράμμισης αντιδραστικής τεκμηρίωσης και σελίδας
+YWMmt5Dd-3Xv1H1A2qS8jA Αντιδραστικό σύστημα πλεγμάτων αποκλειστικά με στυλ, που επαναχρησιμοποιεί τα tokens διάταξης `Lg` για να παρέχει το πλαίσιο ευθυγράμμισης μέγιστου πλάτους `.PageW`, καθώς και πρότυπα διάταξης για τριθέσια τεκμηρίωση (`.DocGrid`) και διθέσια παρουσίαση (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία σύνδεσης
+SgVwh9sLgzZTMV2xJQgzMQ Εισαγάγετε το στυλ στην είσοδο της σελίδας και τοποθετήστε τους υπάρχοντες κόμβους με τη σειρά: αριστερή στήλη, κύριο περιεχόμενο, ευρετήριο. Αν δεν υπάρχει ευρετήριο, προσθέστε `NoToc` στο περιέκτη· αν δεν υπάρχει πλευρική στήλη, προσθέστε `NoSide`. Η εναλλαγή breakpoints διαχειρίζεται από το CSS, οπότε η σελίδα δεν χρειάζεται να καταχωρίσει παρακολούθηση του μεγέθους παραθύρου.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Περιγραφή ταξεών στυλ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Επαναχρησιμοποιεί τις τιμές `--w-max` (προεπιλεγμένη τιμή `1360px`) και `--pad-x`, διατηρώντας οριζόντια ευθυγράμμιση σε επίπεδο εικονοστοιχείων με το `.Nav` (περιεχόμενο όπως η πλαϊνή μπάρα δεν απαιτεί πλέον αντιστάθμιση με αρνητικό περιθώριο)
+lRWGmVgFzPGe0uW6pvQXKg Το `.DocGrid` κάνει το κύριο περιεχόμενο να καταλαμβάνει το υπόλοιπο πλάτος μεταξύ των δύο πλευρικών στηλών. Το μέγιστο πλάτος της πλευρικής στήλης είναι `236px`, ενώ του ευρετηρίου `216px`· επιπλέον, περιορίζονται αντίστοιχα στο `34%` και στο `24%` του πλάτους του περιέκτη. Όταν το πλάτος του viewport δεν υπερβαίνει τα `1100px`, το δεξί `.Toc` αποκρύπτεται· όταν δεν υπερβαίνει τα `760px`, συρρικνώνεται σε μονή στήλη.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Διάταξη δύο στήλων όταν δεν υπάρχει αριστερό μενού πλοήγησης
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Όταν δεν υπάρχει δεξιός πίνακας περιεχομένων, απελευθερώνει τη δεξιά στήλη, επιτρέποντας στην κύρια περιοχή κειμένου να αξιοποιεί το υπόλοιπο πλάτος (υποστηρίζει συνδυασμό με `.WideSide` και `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g Το `.DocGrid.WideSide` αυξάνει το μέγιστο πλάτος της πλευρικής στήλης στα `252px`, κατάλληλο για κάρτες χρονογραμμής. Όταν το πλάτος του viewport δεν υπερβαίνει τα `1180px`, το ευρετήριο αποκρύπτεται· όταν δεν υπερβαίνει τα `860px`, συρρικνώνεται σε μονή στήλη.
+vrpoICYjzE-w_ZkQwftM4g Το `.Col2` χρησιμοποιεί Flex για να κάνει τις δύο υποστήλες `.Col` ίσου πλάτους. Όταν το πλάτος του viewport δεν υπερβαίνει τα `900px`, οι δύο στήλες στοιβάζονται κατακόρυφα.
+@README.md/ku/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skeleta sêwirana belgeyê û rûpelê ya bi awayê bersûndar
+YWMmt5Dd-3Xv1H1A2qS8jA Sîstema grîda bersûndar a bi tenê şêwe, tokenên sêwiranê yên `Lg` ji nû ve bikar tîne da ku çarçova derve ya rastkirina bi firehiya herî zêde ya `.PageW`, rêzkirina belgeya sê-stûnî (`.DocGrid`) û nîşandina du-stûnî (`.Col2`) peyda bike.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+SgVwh9sLgzZTMV2xJQgzMQ Li destpêka rûpelê şêwazê import bikin û li gorî rêza stûna çepê, naveroka sereke û naverokê wan li nodeyên heyî de bi cih bikin. Dema naverok tune be, li konteynerê `NoToc` zêde bikin; dema stûna kêlekê tune be, `NoSide` zêde bikin. Guherandina di navbera breakpointan de ji aliyê CSS ve tê rêvebirin û rûpel ne hewce ye guhêrbûna pîvana pencereyê bişopîne.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Şîroveya polên şêweyê
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (bixweber `1360px`) û `--pad-x` ji nû ve bi kar bîne, bi `.Nav` re ji aliyê çep û rast ve bi awayekî pikselî hevrêz bimîne (ji bo naverokên wekî stûna kêlekê êdî pêdivî bi telafiya marginê ya neyînî tune ye)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` dihêle naveroka sereke firehiya mayî ya di navbera her du stûnên kêlekê de bigire. Firehiya herî zêde ya stûna kêlekê `236px` e û ya naverokê `216px`; her yek jî bi rêzê di nav sînorê `34%` û `24%` a firehiya konteynerê de tê parastin. Dema firehiya viewportê ji `1100px` zêdetir nebe, `.Toc` ya rastê veşêre; dema ji `760px` zêdetir nebe, ew bide yek stûn.
+mxfZgWUHNE09fQboBPP89A ``.DocGrid.NoSide``: Rêzkirina du-stûnî dema navbanga aliyê çepê tune be
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Dema ku fihrista aliyê rastê tune be, stûna rastber vala dike û dihêle ku herêma naveroka sereke firehiya mayî bi kar bîne (bi `.WideSide` û `.NoSide` ve hevbendî heye)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` firehiya herî zêde ya stûna kêlekê heta `252px` bilind dike û ji bo kartên xeta demê guncaw e. Dema firehiya viewportê ji `1180px` zêdetir nebe, naverokê veşêre; dema ji `860px` zêdetir nebe, ew bide yek stûn.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` bi Flexê dihêle her du bin-stûnên `.Col` bi firehiyek wekhev bin. Dema firehiya viewportê ji `900px` zêdetir nebe, her du stûn li ser hev tên rêzkirin.
+@README.md/de/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skelett für responsives Dokumenten- und Seitenlayout mit Ausrichtung
+YWMmt5Dd-3Xv1H1A2qS8jA Rein stilbasiertes responsives Rastersystem, das die Layout-Tokens von `Lg` wiederverwendet, um eine ausrichtbare Rahmenstruktur mit maximaler Breite (`.PageW`), ein dreispaltiges Dokumentenlayout (`.DocGrid`) sowie ein zweispaltiges Demo-Layout (`.Col2`) zu definieren.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Anbindung
+SgVwh9sLgzZTMV2xJQgzMQ Importieren Sie die Styles am Seiteneinstieg und fügen Sie die vorhandenen Knoten in der Reihenfolge linke Spalte, Hauptinhalt und Inhaltsverzeichnis ein. Fügen Sie dem Container `NoToc` hinzu, wenn kein Inhaltsverzeichnis vorhanden ist, und `NoSide`, wenn keine seitliche Spalte vorhanden ist. Der Breakpoint-Wechsel wird von CSS übernommen; eine Listener-Registrierung für die Fenstergröße auf der Seite ist nicht erforderlich.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiele
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Erläuterung der Stilklassen
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Wiederverwendung von `--w-max` (Standard: `1360px`) und `--pad-x`, um eine pixelgenaue horizontale Ausrichtung mit `.Nav` beizubehalten (für Seitenelemente wie die Seitenleiste ist keine zusätzliche Kompensation durch negative Margins mehr erforderlich)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` lässt den Hauptinhalt die verbleibende Breite zwischen den beiden seitlichen Spalten einnehmen. Die maximale Breite der seitlichen Spalte beträgt `236px`, die des Inhaltsverzeichnisses `216px`; beide sind zudem auf `34%` bzw. `24%` der Containerbreite begrenzt. Bei einer Viewport-Breite von nicht mehr als `1100px` wird die rechte `.Toc` ausgeblendet, bei nicht mehr als `760px` wird die Ansicht auf eine einzige Spalte reduziert.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Zweispalten-Layout ohne linke Navigation
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Ohne rechtsseitiges Inhaltsverzeichnis wird die rechte Spalte freigegeben, sodass der Haupttextbereich die verbleibende Breite nutzen kann (kombinierbar mit `.WideSide` und `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` erhöht die maximale Breite der seitlichen Spalte auf `252px` und eignet sich für Timeline-Karten. Bei einer Viewport-Breite von nicht mehr als `1180px` wird das Inhaltsverzeichnis ausgeblendet, bei nicht mehr als `860px` wird die Ansicht auf eine einzige Spalte reduziert.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` verteilt mithilfe von Flex die beiden untergeordneten `.Col`-Spalten gleichmäßig auf die Breite. Bei einer Viewport-Breite von nicht mehr als `900px` werden die beiden Spalten untereinander angeordnet.
+@README.md/ko/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # 반응형 문서 및 페이지 정렬 레이아웃 골격
+YWMmt5Dd-3Xv1H1A2qS8jA 순수 스타일의 반응형 그리드 시스템으로, `Lg` 레이아웃 토큰을 재사용하여 `.PageW` 최대 너비 정렬 프레임, 3단 문서(`.DocGrid`)와 2단 데모(`.Col2`) 배치 규격을 제공합니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+SgVwh9sLgzZTMV2xJQgzMQ 페이지 진입점에서 스타일을 임포트하고, 왼쪽 사이드바, 본문, 목차 순서로 기존 노드를 배치하세요. 목차가 없는 경우 컨테이너에 `NoToc`를, 사이드바가 없는 경우 `NoSide`를 추가합니다. 브레이크포인트 전환은 CSS에서 처리하므로 페이지에서 창 크기 리스너를 등록할 필요가 없습니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # 스타일 클래스 설명
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`(기본값 `1360px`)와 `--pad-x`를 재사용하고 `.Nav`와 좌우 픽셀 단위로 정렬(사이드바 등 콘텐츠에 더 이상 마이너스 마진 보정이 필요 없음)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid`는 본문이 양쪽 사이드바 사이의 남은 너비를 차지하도록 합니다. 사이드바의 최대 너비는 `236px`, 목차의 최대 너비는 `216px`이며, 각각 컨테이너 너비의 `34%`와 `24%` 이내로 제한됩니다. 뷰포트 너비가 `1100px`를 초과하지 않으면 오른쪽 `.Toc`를 숨기고, `760px`를 초과하지 않으면 단일 열로 축소합니다.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: 왼쪽 내비게이션이 없는 2단 레이아웃
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: 우측 목차가 없을 때 우측 열을 해제하여 본문 영역이 남은 너비를 활용할 수 있도록 합니다(`.WideSide`, `.NoSide`와 조합 지원)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide`는 사이드바의 최대 너비를 `252px`로 늘려 타임라인 카드에 적합합니다. 뷰포트 너비가 `1180px`를 초과하지 않으면 목차를 숨기고, `860px`를 초과하지 않으면 단일 열로 축소합니다.
+vrpoICYjzE-w_ZkQwftM4g `.Col2`는 Flex를 사용하여 두 `.Col` 하위 열의 너비를 동일하게 만듭니다. 뷰포트 너비가 `900px`를 초과하지 않으면 두 열을 상하로 정렬합니다.
+@README.md/no/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skjelett for responsiv dokumentasjon og justert sideoppsett
+YWMmt5Dd-3Xv1H1A2qS8jA Et responsivt rutesystem basert utelukkende på stil, som gjenbruker `Lg`-oppsettstokene for å tilby `.PageW`-rammer med maksimal bredde og justering, samt standarder for tredelt dokumentasjon (`.DocGrid`) og todelt presentasjon (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter for integrering
+SgVwh9sLgzZTMV2xJQgzMQ Importer stilen ved inngangen til siden, og plasser de eksisterende nodene i rekkefølgen venstresidefelt, hovedinnhold og innholdsfortegnelse. Hvis det ikke finnes noen innholdsfortegnelse, legger du til `NoToc` på beholderen; hvis det ikke finnes noe sidefelt, legger du til `NoSide`. Brytepunkter håndteres av CSS, og siden trenger ikke å registrere noen lytter for vindustørrelse.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Beskrivelse av stilklasser
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Gjenbruk `--w-max` (standardverdi `1360px`) og `--pad-x`, og hold den pixelnøyaktig justert med `.Nav` til venstre og høyre (sideninnhold som sidefelt trenger ikke lenger kompenseres med negativ margin)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` sørger for at hovedinnholdet fyller den gjenværende bredden mellom de to sidefeltene. Sidefeltet er på høyt `236px`, innholdsfortegnelsen på høyt `216px`, begrenget til henholdsvis `34%` og `24%` av beholderens bredde. Når vinduets bredde ikke overstiger `1100px`, skjules `.Toc` på høyre side. Når bredden ikke overstiger `760px`, foldes layouten sammen til ett felt.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Tolønnelayout uten navigasjon til venstre.
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Når det ikke finnes noen innholdsfortegnelse til høyre, frigjøres høyre kolonne slik at hovedinnholdet kan bruke den gjenværende bredden (kan kombineres med `.WideSide` og `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` øker sidefeltets maksimale bredde til `252px`, noe som passer for tidslinjekort. Når vinduets bredde ikke overstiger `1180px`, skjules innholdsfortegnelsen. Når bredden ikke overstiger `860px`, foldes layouten sammen til ett felt.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` bruker Flex til å gjøre de to underkolonnene `.Col` like brede. Når vinduets bredde ikke overstiger `900px`, vises kolonnene under hverandre.
+@README.md/da/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skelet til responsiv dokumentation og justeret sideopbygning
+YWMmt5Dd-3Xv1H1A2qS8jA Et ren stilbaseret responsivt gittersystem, der genbruger `Lg`-layouttokens og leverer `.PageW`-rammen med maksimal bredde og justering samt standarder for tredelt dokumentation (`.DocGrid`) og todelt præsentation (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Vigtige punkter ved integrering
+SgVwh9sLgzZTMV2xJQgzMQ Importér stilen ved sidens indgangspunkt, og placer de eksisterende noder i rækkefølgen venstre sidepanel, hovedindhold og indholdsfortegnelse. Hvis der ingen indholdsfortegnelse er, tilføjes `NoToc` til beholderen; hvis der ingen sidepanel er, tilføjes `NoSide`. Skift mellem breakpoints håndteres af CSS, så siden skal ikke registrere en lytter til vinduets størrelse.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Beskrivelse af stilklasser
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：genanvender `--w-max` (standardværdi `1360px`) og `--pad-x` og holder venstre- og højrejustering på pixelniveau med `.Nav` (sidedele og lignende behøver ikke længere kompenseres med negativ margin)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` får hovedindholdet til at fylde den resterende bredde mellem de to sidepaneler. Sidepanelet er som bredst `236px`, og indholdsfortegnelsen er som bredst `216px`; de er henholdsvis begrænset til `34%` og `24%` af beholderens bredde. Når viewport-bredden ikke overstiger `1100px`, skjules den højre `.Toc`; når den ikke overstiger `760px`, samles layoutet i én kolonne.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: To-kolonnelayout uden venstre navigationsbjælke
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Når der ikke er nogen sideindholdsfortegnelse til højre, frigøres den højre kolonne, så hovedindholdet kan udnytte den resterende bredde (kan kombineres med `.WideSide` og `.NoSide`).
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` øger sidepanelets maksimale bredde til `252px`, hvilket er velegnet til tidslinjekort. Når viewport-bredden ikke overstiger `1180px`, skjules indholdsfortegnelsen; når den ikke overstiger `860px`, samles layoutet i én kolonne.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` bruger Flex til at gøre de to `.Col`-underkolonner lige brede. Når viewport-bredden ikke overstiger `900px`, placeres de to kolonner over og under hinanden.
+@README.md/si/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ප්‍රතිචාරශීලී ලේඛන සහ පිටු පෙළගැස්වීමේ ව්‍යුහය
+YWMmt5Dd-3Xv1H1A2qS8jA පිරිසිදු ශෛලී ප්‍රතිචාරශීලී ග්‍රිඩ් පද්ධතියක් වන මෙය, `Lg` සැකසුම් ටෝකන යළි භාවිත කරමින් `.PageW` උපරිම පළල පෙළගැස්වීමේ පිටත රාමුව, තීරු තුනක ලේඛන ව්‍යුහය (`.DocGrid`) සහ තීරු දෙකක ප්‍රදර්ශන ව්‍යුහය (`.Col2`) සඳහා පිරිසැලසුම් ප්‍රමිතීන් සපයයි.
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධ කිරීමේ ප්‍රධාන කරුණු
+SgVwh9sLgzZTMV2xJQgzMQ පිටුවේ ප්‍රවේශ ලක්ෂ්‍යයේදී ශෛලීන් ආයාත කර, වම් පැති තීරුව, ප්‍රධාන අන්තර්ගතය සහ වගය යන අනුපිළිවෙළට දැනටමත් ඇති නෝඩ් ඇතුළත් කරන්න. වගයක් නොමැති විට වැටළියට `NoToc` එක් කරන්න; පැති තීරුවක් නොමැති විට `NoSide` එක් කරන්න. බ්‍රේක්පොයින්ට් මාරුවීම CSS මඟින් කළ හැකි බැවින්, පිටුවට වින්ඩෝ ප්‍රමාණය නිරීක්ෂණය කිරීම සඳහා කිසිවක් ලියාපදිංචි කිරීමට අවශ්‍ය නැත.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ශෛලී පන්ති පැහැදිලි කිරීම්
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (පෙරනිමියෙන් `1360px`) සහ `--pad-x` යළි භාවිත කරමින්, `.Nav` සමඟ වම්-දකුණු පික්සල් මට්ටමින් පෙළගැස්වීම පවත්වා ගනී (පැත්තේ තීරුව වැනි අන්තර්ගත සඳහා තවදුරටත් ඍණ මාජින් වන්දි ගණනය කිරීම අවශ්‍ය නැත)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` මඟින් ප්‍රධාන අන්තර්ගතය දෙපැත්තේ පැති තීරු අතර ඉතිරි වන පළල පුරා විස්තාරණය කරයි. පැති තීරුවේ උපරිම පළල `236px` වන අතර, වගයේ උපරිම පළල `216px` වේ. ඒවා පිළිවෙළින් වැටළියේ පළලේ `34%` සහ `24%` තුළ සීමා කර ඇත. විව් ප්‍රමාණය `1100px` ඉක්මවන්නේ නැති විට දකුණු පැත්තේ `.Toc` සඟවනු ලබන අතර, `760px` ඉක්මවන්නේ නැති විට එක් තීරුවක් ලෙස සංකෝචනය වේ.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: වම් පැත්තේ නැව්ගත කිරීම නොමැති විට ද්වි-ස්තම්භ සැලසුම
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: දකුණු පැත්තේ පටුනක් නොමැති විට දකුණු තීරුව මුදා හරිමින් ප්‍රධාන පෙළ ප්‍රදේශයට ඉතිරි පළල භාවිත කිරීමට ඉඩ දෙයි (`.WideSide`, `.NoSide` සමඟ ඒකාබද්ධ කිරීමට සහාය දක්වයි)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` මඟින් පැති තීරුවේ උපරිම පළල `252px` දක්වා වැඩි කරයි; මෙය කාලරේඛා කාඩ්පත් සඳහා සුදුසුය. විව් ප්‍රමාණය `1180px` ඉක්මවන්නේ නැති විට වගය සඟවනු ලබන අතර, `860px` ඉක්මවන්නේ නැති විට එක් තීරුවක් ලෙස සංකෝචනය වේ.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` මඟින් Flex භාවිතයෙන් `.Col` උප තීරු දෙක සමාන පළලක් ලබා දෙයි. විව් ප්‍රමාණය `900px` ඉක්මවන්නේ නැති විට තීරු දෙක ඉහළින් පහළින් පෙළගස්වේ.
+@README.md/zh-TW/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # 響應式文件與頁面對齊佈局骨架
+YWMmt5Dd-3Xv1H1A2qS8jA 純樣式響應式網格系統，複用 `Lg` 佈局令牌提供 `.PageW` 最大寬度對齊外框、三欄文件（`.DocGrid`）與雙欄示範（`.Col2`）排版規範。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+SgVwh9sLgzZTMV2xJQgzMQ 在頁面入口匯入樣式，並按照左側欄、正文、目錄的順序放入已有節點。沒有目錄時給容器加上 `NoToc`，沒有側欄時加上 `NoSide`。斷點切換由 CSS 處理，頁面無需註冊視窗尺寸監聽。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # 樣式類別說明
+E_dQeA5Y_YmaJd2uSnqVhg 沿用 `--w-max`（預設 `1360px`）與 `--pad-x`，並與 `.Nav` 保持左右像素級對齊（側邊欄等內容無需再進行負外邊距補償）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` 讓正文佔據兩側欄之間剩餘的寬度。側欄最寬 `236px`，目錄最寬 `216px`，並分別限制在容器寬度的 `34%` 和 `24%` 以內。視窗寬度不超過 `1100px` 時隱藏右側的 `.Toc`，不超過 `760px` 時收縮為單欄。
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：無左側導覽時的雙欄佈局
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：無右側目錄時釋放右列，允許主文區利用剩餘寬度（支援與 `.WideSide`、`.NoSide` 組合）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` 將側欄最大寬度提高到 `252px`，適合時間軸卡片。視窗寬度不超過 `1180px` 時隱藏目錄，不超過 `860px` 時收縮為單欄。
+vrpoICYjzE-w_ZkQwftM4g `.Col2` 使用 Flex 讓兩個 `.Col` 子欄等寬。視窗寬度不超過 `900px` 時，兩列上下排列。
+@README.md/lo/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ໂຄງສ້າງພື້ນຖານການຈັດວາງແບບ Responsive ສຳລັບເອກະສານແລະໜ້າເວັບ
+YWMmt5Dd-3Xv1H1A2qS8jA ລະບົບແກນແບບ Responsive ທີ່ໃຊ້ແຕ່ສະໄຕລ໌, ເອົາເລກຄ່າການຈັດວາງ `Lg` ມາໃຊ້ຄືນ ເພື່ອສ້າງຂອບນອກ `.PageW` ທີ່ມີຄວາມກວ້າງສູງສຸດຊ່ວຍຈັດວາງ, ເອກະສານສາມຖັນ (`.DocGrid`) ແລະ ການສະແດງຜົນສອງຖັນ (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+SgVwh9sLgzZTMV2xJQgzMQ ນຳເຂົ້າຮູບແບບຢູ່ຈຸດເຂົ້າຂອງໜ້າ ແລ້ວວາງໂນດທີ່ມີຢູ່ແລ້ວຕາມລຳດັບ ແຖວດ້ານຊ້າຍ, ເນື້ອຫາຫຼັກ, ສານບັນຍາຍ. ຫາກບໍ່ມີສານບັນຍາຍ ໃຫ້ເພີ່ມ `NoToc` ໃຫ້ກັບຄອນເທນເນີ ແລ້ວຫາກບໍ່ມີແຖວດ້ານຂ້າງ ໃຫ້ເພີ່ມ `NoSide`. ການປ່ຽນແປງຕາມຈຸດຕັດຖືກຈັດການໂດຍ CSS ໜ້າບໍ່ຈຳເປັນຕ້ອງລົງທະບຽນການຟັງຂະໜາດໜ້າຕ່າງ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ຄຳອະທິບາຍກຸ່ມສະໄຕລ໌
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ນຳໃຊ້ຄືນ `--w-max` (ຄ່າເລີ່ມຕົ້ນ `1360px`) ແລະ `--pad-x`, ຮັກສາການຈັດແນວຂວາ-ຊ້າຍໃຫ້ສອດຄ່ອງກັນລະດັບພິກເຊວກັບ `.Nav` (ສ່ວນເນື້ອຫາຢ່າງເຊີບບາບໍ່ຈຳເປັນຕ້ອງໃຊ້ margin ຕິດລົບເພື່ອຊົດເຊີຍອີກ)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ຕັ້ງໃຫ້ເນື້ອຫາຫຼັກຄອບຄຸມຄວາມກວ້າງທີ່ເຫຼືອຢູ່ລະຫວ່າງແຖວດ້ານຂ້າງທັງສອງ. ແຖວດ້ານຂ້າງມີຄວາມກວ້າງສູງສຸດ `236px`, ສານບັນຍາຍມີຄວາມກວ້າງສູງສຸດ `216px` ແລະ ຈຳກັດໄວ້ພາຍໃນ `34%` ແລະ `24%` ຂອງຄວາມກວ້າງຄອນເທນເນີຕາມລຳດັບ. ເມື່ອຄວາມກວ້າງຂອງໜ້າຕ່າງບໍ່ເກີນ `1100px` ຈະເຊື່ອມ `.Toc` ດ້ານຂວາ, ເມື່ອບໍ່ເກີນ `760px` ຈະຫຍຸບເປັນແຖວດຽວ.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: ແຜນຈັດວາງສອງສຖຸນເມື່ອບໍ່ມີໂດ້ມນຳທາງຂ້າງຊ້າຍ
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ເມື່ອບໍ່ມີสารບັນດ້ານຂວາ ຈະປ່ອຍໃຫ້ຖັນຂວາຫວ່າງ, ໃຫ້ພື້ນທີ່ເນື້ອຫາຫຼັກໃຊ້ຄວາມກວ້າງທີ່ເຫຼືອ (ໃຊ້ຮ່ວມກັບ `.WideSide`, `.NoSide` ໄດ້)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ເພີ່ມຄວາມກວ້າງສູງສຸດຂອງແຖວດ້ານຂ້າງເປັນ `252px` ເໝາະສົມສຳລັບການ์ດເສັ້ນເວລາ. ເມື່ອຄວາມກວ້າງຂອງໜ້າຕ່າງບໍ່ເກີນ `1180px` ຈະເຊື່ອມສານບັນຍາຍ, ເມື່ອບໍ່ເກີນ `860px` ຈະຫຍຸບເປັນແຖວດຽວ.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` ໃຊ້ Flex ເຮັດໃຫ້ໂຄລມຍ່ອຍ `.Col` ທັງສອງມີຄວາມກວ້າງເທົ່າກັນ. ເມື່ອຄວາມກວ້າງຂອງໜ້າຕ່າງບໍ່ເກີນ `900px`, ໂຄລມທັງສອງຈະຈັດແບບເທິງ-ລຸ່ມ.
+@README.md/id/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Kerangka Tata Letak Perataan Dokumen Responsif dan Halaman
+YWMmt5Dd-3Xv1H1A2qS8jA Sistem kisi responsif berbasis gaya murni, menggunakan kembali token tata letak `Lg` untuk menyediakan kerangka luar perataan lebar maksimum `.PageW`, spesifikasi tata letak dokumen tiga kolom (`.DocGrid`), dan presentasi dua kolom (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin Integrasi
+SgVwh9sLgzZTMV2xJQgzMQ Impor stylesheet di titik masuk halaman, lalu tempatkan node yang sudah ada mengikuti urutan bilah sisi kiri, konten utama, dan daftar isi. Jika tidak ada daftar isi, tambahkan `NoToc` pada kontainer; jika tidak ada bilah sisi, tambahkan `NoSide`. Peralihan breakpoint ditangani CSS, sehingga halaman tidak perlu mendaftarkan listener perubahan ukuran jendela.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Penjelasan Kelas Gaya
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: Gunakan ulang `--w-max` (default `1360px`) dan `--pad-x`, menjaga perataan piksel-level dengan `.Nav` di sisi kiri dan kanan (konten seperti sidebar tidak perlu lagi kompensasi margin negatif)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` membuat konten utama mengisi sisa lebar di antara kedua bilah sisi. Lebar maksimum bilah sisi `236px`, daftar isi `216px`, dan masing-masing dibatasi hingga `34%` dan `24%` dari lebar kontainer. Saat lebar viewport tidak melebihi `1100px`, `.Toc` di sisi kanan disembunyikan; tidak melebihi `760px` maka layout menyatu menjadi satu kolom.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：Tata letak dua kolom saat tidak ada navigasi di sisi kiri
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Saat tidak ada daftar isi di sisi kanan, kolom kanan dilepaskan sehingga area konten utama dapat memanfaatkan sisa lebar (mendukung kombinasi dengan `.WideSide` dan `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` menaikkan lebar maksimum bilah sisi menjadi `252px`, cocok untuk kartu timeline. Saat lebar viewport tidak melebihi `1180px`, daftar isi disembunyikan; tidak melebihi `860px` maka layout menyatu menjadi satu kolom.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` menggunakan Flex agar dua subkolom `.Col` memiliki lebar yang sama. Saat lebar viewport tidak melebihi `900px`, kedua kolom tersusun vertikal.
+@README.md/ro/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Schiță de layout pentru document responsiv și aliniere a paginii
+YWMmt5Dd-3Xv1H1A2qS8jA Sistem de grilă responsiv pur stilistic, care reutilizează token-urile de layout `Lg` pentru a oferi cadrul de aliniere cu lățime maximă `.PageW`, standardele de aranjament pentru document cu trei coloane (`.DocGrid`) și demonstrația cu două coloane (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+SgVwh9sLgzZTMV2xJQgzMQ Importați stilurile la punctul de intrare al paginii și inserați nodurile existente în ordinea: bară laterală stângă, conținut, cuprins. Dacă nu există cuprins, adăugați `NoToc` containerului; dacă nu există bară laterală, adăugați `NoSide`. Comutarea breakpointurilor este gestionată de CSS, iar pagina nu necesită înregistrarea unui ascultător de redimensionare a ferestrei.
+TavC9qa-0VxLnyqVAHBTug # Exemple de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descrierea claselor de stil
+E_dQeA5Y_YmaJd2uSnqVhg `` `.PageW` ``: reutilizează `--w-max` (implicit `1360px`) și `--pad-x`, menținând alinierea stânga-dreapta la nivel de pixeli cu `.Nav` (conținutul din panoul lateral etc. nu mai necesită compensare prin margini negative)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` face ca conținutul principal să ocupe lățimea rămasă între cele două bare laterale. Lățimea maximă a barei laterale este `236px`, a cuprinsului `216px`, fiind limitate, respectiv, la `34%` și `24%` din lățimea containerului. Când lățimea viewportului nu depășește `1100px`, `.Toc` din dreapta este ascunsă; când nu depășește `760px`, layout-ul se restrânge la o singură coloană.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: layout cu două coloane atunci când nu există navigare în stânga
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: în absența cuprinsului din dreapta, eliberează coloana dreaptă, permițând zonei principale de text să utilizeze lățimea rămasă (compatibil cu combinații precum `.WideSide` și `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` mărește lățimea maximă a barei laterale la `252px`, fiind potrivită pentru carduri de cronologie. Când lățimea viewportului nu depășește `1180px`, cuprinsul este ascuns; când nu depășește `860px`, layout-ul se restrânge la o singură coloană.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` folosește Flex pentru a face ca cele două subcoloane `.Col` să aibă aceeași lățime. Când lățimea viewportului nu depășește `900px`, cele două coloane sunt aranjate una sub cealaltă.
+@README.md/or/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # ପ୍ରତିକ୍ରିୟାଶୀଳ ଡକ୍ୟୁମେଣ୍ଟ ଓ ପୃଷ୍ଠା ସଜାଡ଼ିବା ପାଇଁ ଢାଞ୍ଚା
+YWMmt5Dd-3Xv1H1A2qS8jA ପୁରା ଶୈଳୀଭିତ୍ତିକ ପ୍ରତିକ୍ରିୟାଶୀଳ ଗ୍ରିଡ୍ ସିଷ୍ଟମ୍, `Lg` ଲେଆଉଟ୍ ଟୋକେନ୍‌ଗୁଡ଼ିକୁ ପୁନଃବ୍ୟବହାର କରି `.PageW` ସର୍ବାଧିକ ଚଉଡ଼ା ସହ ସଜାଡ଼ିତ ବାହ୍ୟ ଫ୍ରେମ୍, ତିନି-କଲମ୍ ଡକ୍ୟୁମେଣ୍ଟ (`.DocGrid`) ଏବଂ ଦୁଇ-କଲମ୍ ଡେମୋ (`.Col2`)ର ସଜାଡ଼ିବା ମାନଦଣ୍ଡ ପ୍ରଦାନ କରେ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+SgVwh9sLgzZTMV2xJQgzMQ ପୃଷ୍ଠାର ପ୍ରବେଶବିନ୍ଦୁରେ ଶୈଳୀ ଇମ୍ପୋର୍ଟ କରି, ବାମ ସାଇଡ୍‌ବାର, ମୁଖ୍ୟ ବିଷୟବସ୍ତୁ ଏବଂ ସାରାଂଶର କ୍ରମରେ ପୂର୍ବରୁ ଥିବା ନୋଡ୍‌ଗୁଡ଼ିକକୁ ସ୍ଥାପନ କରନ୍ତୁ। ସାରାଂଶ ନାହିଁଲେ କଣ୍ଟେନର୍‌ରେ `NoToc` ଯୋଡ଼ନ୍ତୁ, ସାଇଡ୍‌ବାର ନାହିଁଲେ `NoSide` ଯୋଡ଼ନ୍ତୁ। ବ୍ରେକ୍‌ପଏଣ୍ଟ ସ୍ୱିଚ୍ CSS ଦ୍ୱାରା ସମ୍ଭାଳାଯାଏ; ପୃଷ୍ଠାରେ ୱିଣ୍ଡୋ ଆକାର ଲିସେନର ପଞ୍ଜିକରଣ ଆବଶ୍ୟକ ନାହିଁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ଶୈଳୀ କ୍ଲାସ୍ ବ୍ୟାଖ୍ୟା
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ପୁନଃବ୍ୟବହାର କରେ `--w-max`（ଡିଫଲ୍ଟ `1360px`） ଏବଂ `--pad-x`，`.Nav` ସହ ଡାହାଣ-ବାମରେ ପିକ୍ସେଲ୍-ସ୍ତରରେ ସଜାଡ଼ା ରହେ（ସାଇଡ୍‌ବାର ଇତ୍ୟାଦି ପାଇଁ ଆଉ ଋଣାତ୍ମକ ମାର୍ଜିନ୍ କ୍ଷତିପୂରଣ ଦରକାର ନାହିଁ）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଦୁଇଟି ସାଇଡ୍‌ବାର ମଧ୍ୟରେ ଅବଶିଷ୍ଟ ଚଉଡ଼ାରେ ରଖେ। ସାଇଡ୍‌ବାରର ସର୍ବାଧିକ ଚଉଡ଼ା `236px`, ସାରାଂଶର ସର୍ବାଧିକ ଚଉଡ଼ା `216px`, ଏବଂ ଯଥାକ୍ରମେ କଣ୍ଟେନର୍ ଚଉଡ଼ାର `34%` ଏବଂ `24%` ମଧ୍ୟରେ ସୀମାବଦ୍ଧ। ୱିଉପୌର୍ତ୍ତ୍ୟର ଚଉଡ଼ା `1100px` ରୁ ଅଧିକ ନହେଲେ ଡାହାଣ ପଟର `.Toc` ଲୁଚାଯାଏ, `760px` ରୁ ଅଧିକ ନହେଲେ ଏକକ କଲମ୍‌କୁ ସଂକୁଚିତ କରାଯାଏ।
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：ବାମ ପାର୍ଶ୍ୱ ନେଭିଗେସନ୍ ନଥିବା ସମୟରେ ଦୁଇ-କଲମ୍ ଲେଆଉଟ୍
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ଡାହାଣପଟର ସୂଚୀ ନଥିଲେ ଡାହାଣ କଲମ୍‌ର ସ୍ଥାନ ମୁକ୍ତ କରି ମୁଖ୍ୟ ବିଷୟ ଅଞ୍ଚଳକୁ ଅବଶିଷ୍ଟ ଚଉଡ଼ା ବ୍ୟବହାର କରିବାକୁ ଦିଏ (`.WideSide` ଏବଂ `.NoSide` ସହ ମିଶାଇ ବ୍ୟବହାର କରାଯାଇପାରେ)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ସାଇଡ୍‌ବାରର ସର୍ବାଧିକ ଚଉଡ଼ାକୁ `252px` ପର୍ଯ୍ୟନ୍ତ ବଢ଼ାଏ, ଯାହା ଟାଇମ୍‌ଲାଇନ୍ କାର୍ଡ ପାଇଁ ଉପଯୁକ୍ତ। ୱିଉପୌର୍ତ୍ତ୍ୟର ଚଉଡ଼ା `1180px` ରୁ ଅଧିକ ନହେଲେ ସାରାଂଶ ଲୁଚାଯାଏ, `860px` ରୁ ଅଧିକ ନହେଲେ ଏକକ କଲମ୍‌କୁ ସଂକୁଚିତ କରାଯାଏ।
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ବ୍ୟବହାର କରି ଦୁଇଟି `.Col` ଉପକଲମ୍‌କୁ ସମାନ ଚଉଡ଼ାରେ ରଖେ। ୱିଉପୌର୍ତ୍ତ୍ୟର ଚଉଡ଼ା `900px` ରୁ ଅଧିକ ନହେଲେ, ଦୁଇଟି କଲମ୍ ଉପରୁ ତଳକୁ ବିନ୍ୟାସ ହୁଏ।
+@README.md/vi/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Khung xương bố cục căn chỉnh trang và tài liệu responsive
+YWMmt5Dd-3Xv1H1A2qS8jA Hệ thống lưới responsive thuần style, tái sử dụng token bố cục `Lg` để cung cấp khung viền căn chỉnh theo chiều rộng tối đa `.PageW`, quy ước bố trí tài liệu ba cột (`.DocGrid`) và trình diễn hai cột (`.Col2`)。
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+SgVwh9sLgzZTMV2xJQgzMQ Nhập style tại điểm vào của trang, đồng thời đặt các nút hiện có theo thứ tự thanh bên trái, nội dung chính, mục lục. Khi không có mục lục, thêm `NoToc` cho vùng chứa; khi không có thanh bên, thêm `NoSide`. Việc chuyển đổi breakpoint do CSS xử lý, trang không cần đăng ký lắng nghe thay đổi kích thước cửa sổ.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Giải thích các lớp kiểu dáng
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: Tái sử dụng `--w-max` (mặc định `1360px`) và `--pad-x`, giữ căn chỉnh theo pixel ở lề trái/phải với `.Nav` (các nội dung như thanh bên không cần bù trừ bằng margin âm nữa)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` cho phép nội dung chính chiếm toàn bộ chiều rộng còn lại giữa hai thanh bên. Thanh bên có chiều rộng tối đa `236px`, mục lục có chiều rộng tối đa `216px`, đồng thời được giới hạn tương ứng trong `34%` và `24%` chiều rộng vùng chứa. Khi chiều rộng viewport không vượt quá `1100px`, `.Toc` bên phải sẽ bị ẩn; khi không vượt quá `760px`, bố cục thu gọn thành một cột.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：Bố cục hai cột khi không có thanh điều hướng bên trái
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：Khi không có mục lục bên phải, giải phóng cột phải, cho phép khu nội dung chính tận dụng chiều rộng còn lại (hỗ trợ kết hợp với `.WideSide` và `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` tăng chiều rộng tối đa của thanh bên lên `252px`, phù hợp với các thẻ dòng thời gian. Khi chiều rộng viewport không vượt quá `1180px`, mục lục sẽ bị ẩn; khi không vượt quá `860px`, bố cục thu gọn thành một cột.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` sử dụng Flex để hai cột con `.Col` có chiều rộng bằng nhau. Khi chiều rộng viewport không vượt quá `900px`, hai cột được sắp xếp theo chiều dọc.
+@README.md/as/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # প্ৰতিক্ৰিয়াশীল নথি আৰু পৃষ্ঠাৰ সমৰেখ বিন্যাসৰ কাঠামো
+YWMmt5Dd-3Xv1H1A2qS8jA কেৱল শৈলীভিত্তিক প্ৰতিক্ৰিয়াশীল গ্ৰিড ব্যৱস্থাই `Lg` বিন্যাস টোকেন পুনঃব্যৱহাৰ কৰি `.PageW` সৰ্বাধিক প্ৰস্থৰ সমৰেখ বাহ্যিক ফ্ৰেম, তিনি-স্তম্ভীয় নথি（`.DocGrid`）আৰু দুই-স্তম্ভীয় প্ৰদৰ্শন（`.Col2`）বিন্যাসৰ মানদণ্ড প্ৰদান কৰে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়
+SgVwh9sLgzZTMV2xJQgzMQ পৃষ্ঠাৰ প্ৰৱেশদ্বাৰত শৈলী আমদানি কৰি, বাওঁফালৰ পাৰ্শ্বস্তম্ভ, মূল লেখা আৰু সূচীৰ ক্ৰমত বিদ্যমান ন'ডসমূহ স্থাপন কৰক। সূচী নাথাকিলে কণ্টেইনাৰত `NoToc` যোগ কৰক, পাৰ্শ্বস্তম্ভ নাথাকিলে `NoSide` যোগ কৰক। ব্ৰেকপইণ্ট সলনি CSS-এ পৰিচালনা কৰে; পৃষ্ঠাই উইণ্ডোৰ আকাৰ নিৰীক্ষণ কৰিবলৈ কোনো লিষ্টেনাৰ ৰেজিষ্টাৰ কৰাৰ প্ৰয়োজন নাই।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # শৈলী-শ্ৰেণীৰ ব্যাখ্যা
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（ডিফল্ট `1360px`） আৰু `--pad-x` পুনৰ ব্যৱহাৰ কৰি, `.Nav`-ৰ সৈতে বাওঁ-সোঁ ফালে পিক্সেল-স্তৰৰ সামঞ্জস্য বজাই ৰাখিব (সাইডবাৰ আদিৰ বাবে আৰু নেতিবাচক মাৰ্জিনৰ পৰিশোধনৰ প্ৰয়োজন নাই)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid`-এ মূল লেখাক দুয়ো পাৰ্শ্বস্তম্ভৰ মাজৰ অৱশিষ্ট প্ৰস্থ জুৰি বিস্তাৰ কৰে। পাৰ্শ্বস্তম্ভৰ সৰ্বাধিক প্ৰস্থ `236px` আৰু সূচীৰ সৰ্বাধিক প্ৰস্থ `216px`; ক্ৰমে কণ্টেইনাৰৰ প্ৰস্থৰ `34%` আৰু `24%`-ৰ ভিতৰত সীমাবদ্ধ কৰা হয়। ভিউপ'ৰ্টৰ প্ৰস্থ `1100px`-তকৈ বেছি নহ'লে সোঁফালৰ `.Toc` লুকুৱাই দিয়া হয়, `760px`-তকৈ বেছি নহ'লে একক স্তম্ভলৈ সংকুচিত কৰা হয়।
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: বাওঁফালৰ নেভিগেচন নথকা অৱস্থাৰ দুই-স্তম্ভ বিন্যাস
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：সোঁফালৰ সূচী নথকাৰ ক্ষেত্ৰত সোঁফালৰ স্তম্ভ মুকলি কৰি মূল পাঠ অঞ্চলক অৱশিষ্ট প্ৰস্থ ব্যৱহাৰ কৰিবলৈ অনুমতি দিয়া হয়（`.WideSide`, `.NoSide`-ৰ সৈতে সংযোজন সমৰ্থন কৰে）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide`-এ পাৰ্শ্বস্তম্ভৰ সৰ্বাধিক প্ৰস্থ `252px`-লৈ বৃদ্ধি কৰে, যি সময়ৰেখা কাৰ্ডৰ বাবে উপযুক্ত। ভিউপ'ৰ্টৰ প্ৰস্থ `1180px`-তকৈ বেছি নহ'লে সূচী লুকুৱাই দিয়া হয়, `860px`-তকৈ বেছি নহ'লে একক স্তম্ভলৈ সংকুচিত কৰা হয়।
+vrpoICYjzE-w_ZkQwftM4g `.Col2`-এ Flex ব্যৱহাৰ কৰি দুটা `.Col` উপস্তম্ভক সমান প্ৰস্থৰ কৰে। ভিউপ'ৰ্টৰ প্ৰস্থ `900px`-তকৈ বেছি নহ'লে দুয়োটা স্তম্ভ ওপৰ-তল ক্ৰমত সজোৱা হয়।
+@README.md/fi/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Reaktiivisen dokumentin ja sivun kohdistettu asettelurunko
+YWMmt5Dd-3Xv1H1A2qS8jA Puhtaasti tyylillinen reaktiivinen ruudukkojärjestelmä, joka hyödyntää `Lg`-asettelutunnuksia ja määrittelee `.PageW`-luokan enimmäisleveydellä kohdistetun kehystyksen, kolmikolumnisen dokumentin (`.DocGrid`) ja kaksipylväisen esittelyn (`.Col2`) asetteluohjeet.
+GLXeXqmhCV9wpm0sDhpnQA # Yhdistämisen tärkeimmät kohdat
+SgVwh9sLgzZTMV2xJQgzMQ Importoi tyylit sivun päätepisteessä ja sijoita olemassa olevat solut vasemman palkin, pääsisällön ja sisällysluettelon järjestyksessä. Jos sisällysluetteloa ei ole, lisää säiliöön `NoToc`; jos sivupalkkia ei ole, lisää `NoSide`. Murtospisteiden vaihto hoituu CSS:llä, joten sivun ei tarvitse rekisteröidä ikkunan koon kuuntelijaa.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Tyyli-luokkien kuvaus
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Käytetään uudelleen arvoja `--w-max` (oletusarvo `1360px`) ja `--pad-x`, ja pidetään `.Nav`-elementin kanssa vasen-oikea-pikselitarkka kohdistus (sivupalkin ja muun sisällön negatiivista marginaalikorjausta ei enää tarvita)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` saa pääsisällön täyttämään vasemman ja oikean palkin välisen jäljelle jäävän leveyden. Sivupalkin enimmäisleveys on `236px` ja sisällysluettelon enimmäisleveys `216px`; niiden leveydet rajoitetaan lisäksi säiliön leveyden `34%`:iin ja `24%`:iin. Kun näytön leveys on enintään `1100px`, oikeanpuoleinen `.Toc` piilotetaan, ja kun leveys on enintään `760px`, asettelu supistuu yhdeksi sarakkeeksi.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Kahden sarakkeen asetelma ilman vasenta navigointipalkkia
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Kun oikeanpuoleista sisällysluetteloa ei ole, oikea pylväs vapautetaan, jolloin pääsisältöalue voi käyttää jäljellä olevaa leveyttä (yhteensopiva `.WideSide`- ja `.NoSide`-luokkien kanssa)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` kasvattaa sivupalkin enimmäisleveyden arvoon `252px`, mikä sopii aikajana-kortteihin. Kun näytön leveys on enintään `1180px`, sisällysluettelo piilotetaan, ja kun leveys on enintään `860px`, asettelu supistuu yhdeksi sarakkeeksi.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` jakaa Flexin avulla kaksi `.Col`-alasaraketta yhtä leveiksi. Kun näytön leveys on enintään `900px`, sarakkeet asetetaan pystysuuntaan.
+@README.md/ms/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Rangka kerja susun atur selaras dokumen responsif dan halaman
+YWMmt5Dd-3Xv1H1A2qS8jA Sistem grid responsif gaya tulen, menggunakan semula token susun atur `Lg` untuk menyediakan rangka luar selaras lebar maksimum `.PageW`, serta spesifikasi susun atur dokumen tiga lajur (`.DocGrid`) dan demonstrasi dua lajur (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting untuk Integrasi
+SgVwh9sLgzZTMV2xJQgzMQ Di titik masuk halaman, imporkan gaya, dan letakkan nod sedia ada mengikut susunan bar sisi kiri, kandungan utama, dan direktori. Apabila tiada direktori, tambah `NoToc` pada bekas; apabila tiada bar sisi, tambah `NoSide`. Penukaran titik pemecah dikendalikan oleh CSS, halaman tidak perlu mendaftar pemerhati saiz tetingkap.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Penerangan Kelas Gaya
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: Guna semula `--w-max` (lalai `1360px`) dan `--pad-x`, selari dari segi piksel di kiri dan kanan dengan `.Nav` (kandungan seperti bar sisi tidak lagi memerlukan pampasan margin negatif)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` membolehkan kandungan utama mengisi baki lebar di antara kedua-dua bar sisi. Lebar maksimum bar sisi ialah `236px`, lebar maksimum direktori ialah `216px`, dan kedua-duanya dihadkan masing-masing kepada `34%` dan `24%` daripada lebar bekas. Apabila lebar tetingkap paparan tidak melebihi `1100px`, sembunyikan `.Toc` di sebelah kanan; apabila tidak melebihi `760px`, ringkaskan kepada satu lajur.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Susun atur dua lajur tanpa navigasi di sebelah kiri
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Apabila tiada indeks di sebelah kanan, lajur kanan dibebaskan, membolehkan kawasan teks utama menggunakan lebar yang tinggal (serasi dengan gabungan `.WideSide` dan `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` meningkatkan lebar maksimum bar sisi kepada `252px`, sesuai untuk kad garis masa. Apabila lebar tetingkap paparan tidak melebihi `1180px`, sembunyikan direktori; apabila tidak melebihi `860px`, ringkaskan kepada satu lajur.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` menggunakan Flex untuk menjadikan dua sublajur `.Col` mempunyai lebar yang sama. Apabila lebar tetingkap paparan tidak melebihi `900px`, kedua-dua lajur disusun secara menegak.
+@README.md/ckb/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # چوارچێوەی ڕیسپۆنسڤی بەڵگەنامە و ڕێکخستنی ڕووکار
+YWMmt5Dd-3Xv1H1A2qS8jA سیستەمی تۆڕی ڕیسپۆنسڤی تەنها بە شێوازی ستایل، بە دووبارە بەکارهێنانی تۆکنەکانی ڕێکخستنی `Lg`، چوارچێوەی دەرەوەی ڕێکخستنی پانیی زۆرینەی `.PageW`، ڕێکخستنی سێ-ستوونی بەڵگەنامە (`.DocGrid`) و ڕێکخستنی دوو-ستوونی پیشاندان (`.Col2`) دابین دەکات.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+SgVwh9sLgzZTMV2xJQgzMQ لە خاڵی چوونەژوورەوەی پەڕەکە ستایلی پێویست ئیمپۆرت بکە، و گرێکانی هەبوو بە ڕیزبەندیی ستوونی لای چەپ، ناوەڕۆکی سەرەکی و فهرەستەنگ دابنێ. کاتێک فهرەستەنگ نییە، `NoToc` بە کۆنتەینەرەکە زیاد بکە؛ کاتێک ستوونی لای چەپ نییە، `NoSide` زیاد بکە. گۆڕینی بڕیکەکان بە CSS ئەنجام دەدرێت و پەڕەکە پێویستی بە تۆمارکردنی گوێگرێکی قەبارەی پەنجەرە نییە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # ڕوونکردنەوەی پۆلە ستایلییەکان
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：دووبارە بەکارهێنانی `--w-max` (پێشوەختە `1360px`) و `--pad-x`، و لەگەڵ `.Nav` لە ڕووی پیکسڵییەوە لە لای چەپ و ڕاست هاوتەریب بێت (ناوەڕۆکی وەک شەقامی لاوەکی پێویستی بە قەرەبووکردنەوەی مارجینی نەرێنی نییە)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` وا دەکات ناوەڕۆکی سەرەکی ئەو پانییە ماوەیە داگیر بکات کە لەنێوان دوو ستوونی لاوەکیدایە. زۆرترین پانیی ستوونی لای چەپ `236px` و زۆرترین پانیی فهرەستەنگ `216px` ـە، هەروەها هەرکامیان بە ڕێژەی `34%` و `24%` لە پانیی کۆنتەینەرەکە سنووردار دەکرێت. کاتێک پانیی ڤیو لە `1100px` زیاتر نەبێت، `.Toc`ـی لای ڕاست شاردە دەکرێتەوە؛ کاتێک لە `760px` زیاتر نەبێت، بە ستوونێکی تاک کۆ دەکرێتەوە.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：پێکهاتەی دووستوونی بۆ کاتێک کە ڕێنمایی لای چەپ نییە
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: کاتێک فهرەستەی لای ڕاست نییە، ستوونی ڕاست ئازاد دەکات و ڕێگە بە ناوچەی ناوەڕۆکی سەرەکی دەدات پانیی ماوە بەکاربهێنێت (پشتگیری لە تێکەڵکردنی `.WideSide` و `.NoSide` دەکات)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` زۆرترین پانیی ستوونی لای چەپ بەرز دەکاتەوە بۆ `252px` و بۆ کارتی هێڵی کات گونجاوە. کاتێک پانیی ڤیو لە `1180px` زیاتر نەبێت، فهرەستەنگ شاردە دەکرێتەوە؛ کاتێک لە `860px` زیاتر نەبێت، بە ستوونێکی تاک کۆ دەکرێتەوە.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` بە Flex وا دەکات دوو ژێرستوونی `.Col` پانییەکی یەکسان هەبن. کاتێک پانیی ڤیو لە `900px` زیاتر نەبێت، هەردوو ستوونەکە بە شێوەی سەرەوە و خوارەوە ڕیز دەکرێن.
+@README.md/cs/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Reaktivní kostra rozložení dokumentace a zarovnání stránky
+YWMmt5Dd-3Xv1H1A2qS8jA Čistě stylový reaktivní gridový systém, který znovu využívá layoutové tokeny `Lg` a definuje specifikace rozložení pro obrys maximální šířky `.PageW`, třísloupcovou dokumentaci (`.DocGrid`) i dvousloupcové ukázky (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+SgVwh9sLgzZTMV2xJQgzMQ Na vstupním bodu stránky importujte styly a umístěte existující uzly v pořadí levý boční sloupec, hlavní text, obsah. Pokud obsah chybí, přidejte kontejneru `NoToc`; pokud boční sloupec chybí, přidejte `NoSide`. Přepínání mezi breakpoints řeší CSS, stránka nemusí registrovat odposlech velikosti okna.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Popis stylových tříd
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Používá `--w-max` (výchozí `1360px`) a `--pad-x` a zajišťuje pixelově přesné zarovnání s `.Nav` doleva a doprava (pro boční panel a podobné prvky již není potřeba kompenzace pomocí záporného marginu).
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` nastaví hlavní text na zbývající šířku mezi oběma bočními sloupci. Maximální šířka bočního sloupce je `236px`, maximální šířka obsahu je `216px`; obě jsou omezeny na `34 %` respektive `24 %` šířky kontejneru. Při šířce zobrazení nepřesahující `1100px` se pravý `.Toc` skryje, při šířce nepřesahující `760px` se rozložení sbalí do jednoho sloupce.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Dvousloupcový layout bez levé navigace
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: bez pravého obsahu se uvolní pravý sloupec, takže hlavní textová oblast může využít zbývající šířku (lze kombinovat s `.WideSide` a `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` zvyšuje maximální šířku bočního sloupce na `252px`, což je vhodné pro karty s časovou osou. Při šířce zobrazení nepřesahující `1180px` se obsah skryje, při šířce nepřesahující `860px` se rozložení sbalí do jednoho sloupce.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` pomocí Flexu nastaví dvě podřízené sloupce `.Col` na stejnou šířku. Při šířce zobrazení nepřesahující `900px` se oba sloupce uspořádají vertikálně.
+@README.md/hy/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Ռեսպոնսիվ փաստաթղթերի և էջերի համադրված դասավորության կմախք
+YWMmt5Dd-3Xv1H1A2qS8jA Մաքուր ոճավորմամբ ռեսպոնսիվ ցանցային համակարգ՝ վերօգտագործելով `Lg` դասավորության թոքենները՝ ապահովում է `.PageW` առավելագույն լայնությամբ համադրված արտաքին կադր, եռասյուն փաստաթղթի (`.DocGrid`) և երկասյուն ցուցադրման (`.Col2`) դասավորման ստանդարտներ։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+SgVwh9sLgzZTMV2xJQgzMQ Էջի մուտքի կետում ներմուծեք ոճավորումները և ձախ կողային սյունակի, հիմնական մասի ու բովանդակության հաջորդականությամբ տեղադրեք դրանք առկա հանգույցներում։ Եթե բովանդակություն չկա, պահոցին ավելացրեք `NoToc`, իսկ եթե կողային սյունակ չկա՝ ավելացրեք `NoSide`։ Բեկման կետերի փոխարկումը կատարվում է CSS-ի միջոցով, և էջը չի պահանջում գրանցել պատուհանի չափի լսարան։
+TavC9qa-0VxLnyqVAHBTug # Գործածության օրինակներ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Ձևաչափի դասերի նկարագրություն
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：վերօգտագործում է `--w-max`-ը (ընդունված արժեքը՝ `1360px`) և `--pad-x`-ը՝ `.Nav`-ի հետ ձախ-աջ կողմերով պիքսելային համադրվածություն պահպանելու համար (կողային վահանակի և նմանատիպ բովանդակության համար այլևս պետք չէ օգտագործել բացասական մարժայի փոխհատուցում)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid`-ը թույլ է տալիս, որ հիմնական մասը զբաղեցնի երկու կողային սյունակների միջև մնացած լայնությունը։ Կողային սյունակի առավելագույն լայնությունը `236px` է, բովանդակությանը՝ `216px`․ դրանք համապատասխանաբար սահմանափակվում են պահոցի լայնության `34%`-ով և `24%`-ով։ Եթե դիտադաշտի լայնությունը չի գերազանցում `1100px`-ը, աջ կողմի `.Toc`-ը թաքցվում է, իսկ եթե չի գերազանցում `760px`-ը՝ կծկվում է մինչև մեկ սյունակ։
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`՝ ձախ կողմնակի նավիգացիայի բացակայության դեպքի 2 սյունակային տեղադրում
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`՝ աջ կողմի բովանդակության բացակայության դեպքում ազատում է աջ սյունը՝ հնարավորություն տալով հիմնական բովանդակության գոտուն օգտագործելու մնացած լայնությունը (համատեղելի է `.WideSide`-ի և `.NoSide`-ի հետ)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide`-ը կողային սյունակի առավելագույն լայնությունը բարձրացնում է մինչև `252px`՝ հարմար ժամանակագծային քարտերի համար։ Եթե դիտադաշտի լայնությունը չի գերազանցում `1180px`-ը, բովանդակությունը թաքցվում է, իսկ եթե չի գերազանցում `860px`-ը՝ կծկվում է մինչև մեկ սյունակ։
+vrpoICYjzE-w_ZkQwftM4g `.Col2`-ը Flex-ի միջոցով երկու `.Col` ենթասյունակներին հավասար լայնություն է տալիս։ Եթե դիտադաշտի լայնությունը չի գերազանցում `900px`-ը, երկու սյունակները դասավորվում են վերևից ներքև։
+@README.md/it/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Struttura di base per layout di allineamento di documenti e pagine responsive
+YWMmt5Dd-3Xv1H1A2qS8jA Sistema di griglia responsive basato esclusivamente su stili, che riutilizza i token di layout `Lg` per fornire il contenitore di allineamento a larghezza massima `.PageW`, la struttura a tre colonne per documenti (`.DocGrid`) e le regole di disposizione per le demo a due colonne (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+SgVwh9sLgzZTMV2xJQgzMQ Importare lo stile all'ingresso della pagina e inserire i nodi esistenti nell'ordine: barra laterale sinistra, corpo principale, indice. In assenza di indice, aggiungere `NoToc` al contenitore; in assenza di barra laterale, aggiungere `NoSide`. Il passaggio tra i breakpoint è gestito da CSS, quindi non è necessario registrare un listener per le dimensioni della finestra.
+TavC9qa-0VxLnyqVAHBTug # Esempi di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descrizione delle classi di stile
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：riutilizza `--w-max` (predefinito `1360px`) e `--pad-x`, mantenendo l'allineamento pixel-perfect a destra e sinistra con `.Nav` (il contenuto come la barra laterale non necessita più di compensazioni tramite margini negativi)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` fa sì che il corpo principale occupi lo spazio rimanente tra le due barre laterali. La larghezza massima della barra laterale è `236px`, quella dell'indice è `216px`, e sono limitate rispettivamente al `34%` e al `24%` della larghezza del contenitore. Quando la larghezza della viewport non supera `1100px`, `.Toc` a destra viene nascosta; quando non supera `760px`, il layout si riduce a una singola colonna.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: layout a due colonne in assenza di navigazione a sinistra
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: in assenza dell'indice a destra, la colonna destra viene liberata, consentendo all'area del contenuto principale di sfruttare lo spazio rimanente (compatibile con `.WideSide` e `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` aumenta la larghezza massima della barra laterale a `252px`, adatto per le schede della timeline. Quando la larghezza della viewport non supera `1180px`, l'indice viene nascosto; quando non supera `860px`, il layout si riduce a una singola colonna.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` utilizza Flex per far sì che le due sottocolonne `.Col` abbiano la stessa larghezza. Quando la larghezza della viewport non supera `900px`, le due colonne si dispongono una sopra l'altra.
+@README.md/ne/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # प्रतिक्रियाशील दस्तावेज र पृष्ठ संरेखण लेआउट ढाँचा
+YWMmt5Dd-3Xv1H1A2qS8jA शुद्ध शैलीमा आधारित प्रतिक्रियाशील ग्रिड प्रणाली, `Lg` लेआउट टोकनहरू पुनःप्रयोग गरेर `.PageW` अधिकतम चौडाइ संरेखित बाहिरी फ्रेम, तीन-स्तम्भ दस्तावेज (`.DocGrid`) र दुई-स्तम्भ प्रदर्शन (`.Col2`) को विन्यास मानक प्रदान गर्छ।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरणका मुख्य बुँदाहरू
+SgVwh9sLgzZTMV2xJQgzMQ पृष्ठको प्रवेशबिन्दुमा स्टाइल आयात गरी बायाँ साइडबार, मुख्य लेख, र विषयसूचीको क्रमअनुसार पहिलेदेखि रहेका नोडहरू राख्नुहोस्। विषयसूची नभएको अवस्थामा कन्टेनरमा `NoToc` थप्नुहोस्, साइडबार नभएको अवस्थामा `NoSide` थप्नुहोस्। ब्रेकपोइन्ट रूपान्तरण CSS ले संभाल्छ, त्यसैले पृष्ठले विन्डो आकारको निगरानी गर्ने लिसनर दर्ता गर्नुपर्दैन।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगका उदाहरणहरू
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # शैली क्लासको विवरण
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`： `--w-max` (पूर्वनिर्धारित `1360px`) र `--pad-x` पुनः प्रयोग गर्दै `.Nav` सँग बायाँ–दायाँ पिक्सेल-स्तरमा एकरूपता कायम राख्ने (साइडबार आदि सामग्रीका लागि ऋणात्मक मार्जिन क्षतिपूर्ति गर्नु अब आवश्यक छैन)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ले मुख्य लेखलाई दुवै साइडबारबीचको बाँकी चौडाइ ओगट्न दिन्छ। साइडबारको अधिकतम चौडाइ `236px`, विषयसूचीको अधिकतम चौडाइ `216px` हुन्छ, र क्रमशः कन्टेनर चौडाइको `34%` र `24%` भित्र सीमित गरिन्छ। व्यूपोर्ट चौडाइ `1100px` भन्दा बढी नभए दायाँपट्टिको `.Toc` लुकाइन्छ, र `760px` भन्दा बढी नभए एकल-स्तम्भमा संकुचित हुन्छ।
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：बायाँपट्टिको नेभिगेसन नभएको अवस्थामा दुई-स्तम्भ लेआउट
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: दायाँपट्टिको विषयसूची नभएको अवस्थामा दायाँ स्तम्भको ठाउँ खुला गर्छ, मुख्य लेख क्षेत्रले बाँकी चौडाइ प्रयोग गर्न सक्छ (`.WideSide`, `.NoSide` सँग संयोजन गर्न सकिन्छ)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ले साइडबारको अधिकतम चौडाइ `252px` सम्म बढाउँछ, जुन टाइमलाइन कार्डका लागि उपयुक्त छ। व्यूपोर्ट चौडाइ `1180px` भन्दा बढी नभए विषयसूची लुकाइन्छ, र `860px` भन्दा बढी नभए एकल-स्तम्भमा संकुचित हुन्छ।
+vrpoICYjzE-w_ZkQwftM4g `.Col2` ले Flex प्रयोग गरी दुईवटा `.Col` उप-स्तम्भलाई समान चौडाइमा राख्छ। व्यूपोर्ट चौडाइ `900px` भन्दा बढी नभए दुवै स्तम्भ माथि-तल क्रममा व्यवस्थित हुन्छन्।
+@README.md/ky/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Респонсивдук документ жана беттин дал келүүчү макет скелети
+YWMmt5Dd-3Xv1H1A2qS8jA Таза стилдүү респонсивдук тор система, `Lg` макет белгилерин кайра колдонуп `.PageW` максималдуу туурасы менен дал келген алкагын, үч тилкелүү документ（`.DocGrid`）жана эки тилкелүү демонстрация（`.Col2`）жайгаштыруу стандарттарын берет.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциянын негизги пункттары
+SgVwh9sLgzZTMV2xJQgzMQ Баракчанын кирүү чекитинде стилдерди импорттоңуз жана сол тилке, негизги мазмун, мазмун иретинде бар болгон түйүндөргө жайгаштырыңыз. Мазмун болбосо контейнерге `NoToc` кошуңуз, тилке болбосо `NoSide` кошуңуз. Брейкпойнтторду которууну CSS иштетет, баракча терезе өлчөмүнө мониторинг каттабайт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалдары
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Стиль классдарынын түшүндүрмөсү
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (дефолту `1360px`) жана `--pad-x` баалуулуктарын кайра колдонуу, `.Nav` менен сол-оң тараптан пикселге чейин дал келтирүү (жака тилкеси сыяктуу элементтер үчүн терс margin менен компенсациялоонун кереги жок)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` негизги мазмунга эки тилкенин ортосундагы калган туурасын берет. Тилкенин эң чоң туурасы `236px`, мазмундун эң чоң туурасы `216px` болуп, алар тиешелүүлүгүнө жараша контейнердин туурасынын `34%` жана `24%` чегинде кармалат. Экрандын туурасы `1100px`ден ашпаса оң жактагы `.Toc` жашырылат, `760px`ден ашпаса бир тилкелүү абалга кысылат.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: сол жактагы навигация жок болгондогу эки тилкелүү макет
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：Оң жактагы мазмун жок болгондо оң тилкени бошотулат, негизги текст аймагы калган тураны пайдалана алат（`.WideSide` жана `.NoSide` менен айкалышууга мүмкүн）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` тилкенин максималдуу туурасын `252px`ге чейин жогорулатат, убакыт сызыгынын карточкаларына ылайыктуу. Экрандын туурасы `1180px`ден ашпаса мазмун жашырылат, `860px`ден ашпаса бир тилкелүү абалга кысылат.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex аркылуу эки `.Col` ички тилкесине тең туурасын берет. Экрандын туурасы `900px`ден ашпаса эки тилке бири-биринин үстүнө жайгашат.
+@README.md/tg/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелети ҷойгиркунии саҳифа ва ҳуҷҷати вокунишнок
+YWMmt5Dd-3Xv1H1A2qS8jA Системаи шабакавии вокунишнок, ки танҳо услубӣ аст, бо такрор кардани токени тарҳрезии `Lg` меъёрҳои ҷойгиркунии чорчӯбаи мувофиқ бо паҳнои максималии `.PageW`, ҳуҷҷати сусутунӣ (`DocGrid`) ва намоиши дусутунӣ (`Col2`) фароҳам меорад.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+SgVwh9sLgzZTMV2xJQgzMQ Дар нуқтаи вуруди саҳифа услубро ворид карда, гиреҳҳои мавҷударо ба тартиби панели чап, матни асосӣ ва муҳтаво ҷойгир кунед. Агар муҳтаво набошад, ба контейнер `NoToc` ва агар панели паҳлуӣ набошад, `NoSide` илова кунед. Гузариш байни нуқтаҳои шикастро CSS ба бор мегирад, бинобар ин саҳифа маҷбур нест пайгирии андозаи тирезаро сабт кунад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Шарҳи синфҳои услубӣ
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: аз `--w-max` (дар ҳолати пешфарз `1360px`) ва `--pad-x` истифода мекунад ва бо `.Nav` аз ҷиҳати чап ва рост ба таври пикселӣ ҳамҳамоҳанг мешавад (барои қисматҳои паҳлуӣ ва ғайра дигар зарурати ҷуброни марҷини манфӣ вуҷуд надорад)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ба матни асосӣ имкон медиҳад, ки андозаи боқимондаи байни ду панели паҳлуиро ишғол кунад. Паҳнои максималии панели паҳлуӣ `236px` ва паҳнои максималии муҳтаво `216px` аст, ки мутаносибан ба `34%` ва `24%` аз паҳнои контейнер маҳдуд шудаанд. Агар паҳнои тиреза зиёда аз `1100px` набошад, `.Toc`-и тарафи рост пинҳон мешавад ва агар зиёда аз `760px` набошад, ба як сутун фишурда мешавад.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: тарҳбандии ду сутуна ҳангоми набудани навигатсияи тарафи чап
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ҳангоми набудани рӯйхати тарафи рост сутуни ростро озод карда, ба минтақаи асосии матн имкон медиҳад, ки аз паҳнои боқимонда истифода барад (бо `.WideSide` ва `.NoSide` ҳамроҳ кардан мумкин аст)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` паҳнои максималии панели паҳлуиро то `252px` зиёд мекунад, ки барои кортҳои хатти замон мувофиқ аст. Агар паҳнои тиреза зиёда аз `1180px` набошад, муҳтаво пинҳон мешавад ва агар зиёда аз `860px` набошад, ба як сутун фишурда мешавад.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` бо истифода аз Flex ба ду зербастаи `.Col` паҳнои баробар медиҳад. Агар паҳнои тиреза зиёда аз `900px` набошад, ду сутун ба тартиби болоиву поёнӣ ҷойгир мешаванд.
+@README.md/mn/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Хариу үйлдэлтэй баримт бичиг болон хуудасны тохируулсан хийцийн угсарга
+YWMmt5Dd-3Xv1H1A2qS8jA Цэвэр загварын хариу үйлдэлтэй торон систем нь `Lg` хийцийн тохиргоог дахин ашиглан `.PageW`-ийн хамгийн их өргөнтэй тохируулсан хүрээ, гурван багана бүхий баримт бичиг (`.DocGrid`) болон хоёр багана бүхий үзүүлбэр (`.Col2`) хэвлэлийн дүрмийг хангана.
+GLXeXqmhCV9wpm0sDhpnQA # Холбогдох гол зүйлс
+SgVwh9sLgzZTMV2xJQgzMQ Хуудасны эхлэлд хэв шинжийг импортолж, зүүн багана, гол агуулга, агуулгын жагсаалтын дарааллаар бэлэн нодуудыг байрлуулна. Агуулгын жагсаалт байхгүй бол контейнерт `NoToc`, зүүн багана байхгүй бол `NoSide` нэмнэ. Бүтцийн цэгүүдийн солилцоог CSS-ээр хийдэг тул хуудаснаас цонхны хэмжээг хянах сонсогч бүртгэх шаардлагагүй.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглэх жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Загварын ангиллын тайлбар
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（стандарт `1360px`）болон `--pad-x`-ийг дахин ашиглаж, `.Nav`-тай зүүн-баруун талаараа пикселейн түвшинд зэрэгцүүлнэ (хажуугийн самбар зэрэг агуулгад сөрөг margin-аар нөхөх шаардлагагүй)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` нь гол агуулгыг хоёр баганын хоорондох үлдэгдэл өргөнөөр эзлүүлнэ. Зүүн баганын хамгийн их өргөн `236px`, агуулгын жагсаалтын хамгийн их өргөн `216px` бөгөөд тус бүр контейнерийн өргөний `34%`, `24%`-аас хэтрэхгүй байхаар хязгаарлана. Цонхны өргөн `1100px`-аас хэтрэхгүй бол баруун талын `.Toc`-ыг нууж, `760px`-аас хэтрэхгүй бол нэг багана болгон агшина.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Зүүн талын навигаци байхгүй үеийн хоёр баганад бүтээл
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Баруун талын агуулгын жагсаалт байхгүй үед баруун баганыг суллан, гол агуулгын хэсэг үлдсэн өргөнийг ашиглах боломжтой (`.WideSide`, `.NoSide`-той хослуулах боломжтой)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` нь зүүн баганын хамгийн их өргөнийг `252px`-д хүргэн нэмэгдүүлж, цаг хугацааны картын хувьд тохиромжтой. Цонхны өргөн `1180px`-аас хэтрэхгүй бол агуулгын жагсаалтыг нууж, `860px`-аас хэтрэхгүй бол нэг багана болгон агшина.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` нь Flex ашиглан хоёр `.Col` дэд баганыг ижил өргөнтэй болгоно. Цонхны өргөн `900px`-аас хэтрэхгүй бол хоёр багана дээгүүр доогуур эрэмбэлэгдэнэ.
+@README.md/ar/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # هيكل مستند متجاوب وتخطيط محاذاة للصفحات
+YWMmt5Dd-3Xv1H1A2qS8jA نظام شبكات متجاوب يعتمد على الأنماط فقط، يعيد استخدام رموز تخطيط `Lg` لتوفير إطار محاذاة بعرض أقصى `.PageW`، ومعايير تخطيط وثائق ثلاثية الأعمدة (`.DocGrid`) وعروض ثنائية الأعمدة (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للتكامل
+SgVwh9sLgzZTMV2xJQgzMQ استورد الأنماط عند مدخل الصفحة، وضع العقد الموجودة بالترتيب: الشريط الجانبي الأيسر، ثم النص الرئيسي، ثم الفهرس. عند عدم وجود فهرس أضف `NoToc` إلى الحاوية، وعند عدم وجود شريط جانبي أضف `NoSide`. تتكفل CSS بالتبديل بين نقاط التكسير، ولا تحتاج الصفحة إلى تسجيل مستمع لحجم النافذة.
+TavC9qa-0VxLnyqVAHBTug # أمثلة على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # شرح فئات الأنماط
+E_dQeA5Y_YmaJd2uSnqVhg `` `.PageW`：إعادة استخدام `--w-max` (الافتراضي `1360px`) و`--pad-x`، مع الحفاظ على محاذاة بكسلية مع `.Nav` من اليسار واليمين (لم تعد المحتويات مثل الشريط الجانبي بحاجة إلى تعويضات هامش سالب)
+lRWGmVgFzPGe0uW6pvQXKg تجعل `.DocGrid` النص الرئيسي يشغل العرض المتبقي بين الشريطين الجانبيين. أقصى عرض للشريط الجانبي `236px`، وأقصى عرض للفهرس `216px`، مع تقييدهما ضمن `34%` و`24%` من عرض الحاوية على التوالي. عند عدم تجاوز عرض نافذة العرض `1100px` يُخفى `.Toc` الأيمن، وعند عدم تجاوز `760px` يُطوى إلى عمود واحد.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: تخطيط ثنائي الأعمدة عند عدم وجود شريط تنقل على اليسار
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: عند عدم وجود جدول محتويات أيمن، يُحرَّر العمود الأيمن للسماح لمنطقة المحتوى الرئيسي باستغلال العرض المتبقي (يدعم الدمج مع `.WideSide` و`.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g ترفع `.DocGrid.WideSide` الحد الأقصى لعرض الشريط الجانبي إلى `252px`، وهو مناسب لبطاقات الخط الزمني. عند عدم تجاوز عرض نافذة العرض `1180px` يُخفى الفهرس، وعند عدم تجاوز `860px` يُطوى إلى عمود واحد.
+vrpoICYjzE-w_ZkQwftM4g تستخدم `.Col2` تقنية Flex لجعل عمودَي `.Col` الفرعيين متساويَي العرض. عند عدم تجاوز عرض نافذة العرض `900px`، يُرتَّب العمودان فوق بعضهما.
+@README.md/gl/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Estrutura básica de aliñamento para documentos responsivos e páxinas
+YWMmt5Dd-3Xv1H1A2qS8jA Sistema de grella responsivo baseado só en estilos, que reutiliza as fichas de deseño de `Lg` para ofrecer o contorno exterior aliñado `.PageW` cunha anchura máxima, así como as normas de disposición para documentos de tres columnas (`.DocGrid`) e demostracións de dúas columnas (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+SgVwh9sLgzZTMV2xJQgzMQ Importa os estilos na entrada da páxina e coloca os nodos existentes na orde da barra lateral esquerda, o corpo principal e o índice. Se non hai índice, engade `NoToc` ao contedor; se non hai barra lateral, engade `NoSide`. A alternancia entre puntos de interrupción xéstaa o CSS; a páxina non precisa rexistrar ningún escoitador do tamaño da xanela.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descrición das clases de estilo
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：reutiliza `--w-max` (por defecto `1360px`) e `--pad-x`, mantendo a axustaxe a nivel de píxel coa esquerda e a dereita con `.Nav` (o contido da barra lateral, etc., xa non require compensación mediante marxe negativa)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` fai que o corpo principal ocupe o ancho restante entre as dúas barras laterais. A barra lateral ten un ancho máximo de `236px` e o índice, de `216px`; ademais, limítanse respectivamente ao `34%` e ao `24%` do ancho do contedor. Cando o ancho da xanela non supere os `1100px`, ocúltase a `.Toc` dereita; cando non supere os `760px`, redúcese a unha soa columna.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：disposición de dúas columnas cando non hai navegación á esquerda
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: cando non hai índice á dereita, libérase a columna dereita e permítense que a área de texto principal aproveite a anchura restante (admítese a combinación con `.WideSide` e `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` aumenta o ancho máximo da barra lateral ata os `252px`, o que resulta axeitado para as tarxetas de liña temporal. Cando o ancho da xanela non supere os `1180px`, ocúltase o índice; cando non supere os `860px`, redúcese a unha soa columna.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` emprega Flex para que as dúas subcolumnas `.Col` teñan o mesmo ancho. Cando o ancho da xanela non supere os `900px`, as dúas columnas dispóñense unha enriba da outra.
+@README.md/ka/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # რეაგირებადი დოკუმენტისა და გვერდის გასწორებული განლაგების კარკასი
+YWMmt5Dd-3Xv1H1A2qS8jA სუფთა სტილების რეაგირებადი ბადის სისტემა, რომელიც `Lg` განლაგების ტოკენებს იყენებს და უზრუნველყოფს `.PageW` მაქსიმალური სიგანის გასწორებულ ჩარჩოს, სამსვეტოიან დოკუმენტურ განლაგებას (`.DocGrid`) და ორსვეტოიან დემოს (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # დაკავშირების ძირითადი პუნქტები
+SgVwh9sLgzZTMV2xJQgzMQ გვერდის შესასვლელში იმპორტირეთ სტილები და მარცხენა პანელის, ძირითადი ტექსტისა და TOC-ის თანმიმდევრობით განათავსეთ არსებული კვანძები. TOC-ის არარსებობის შემთხვევაში კონტეინერს დაუმატეთ `NoToc`; მარცხენა პანელის არარსებობის შემთხვევაში — `NoSide`. Breakpoint-ების გადართვას CSS აკონტრულიებს; გვერდს ფანჯრის ზომის ცვლილების listener-ის რეგისტრაცია არ სჭირდება.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # სტილის კლასების აღწერა
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：გამოიყენებს `--w-max`-ს (ნაგულისხმევად `1360px`) და `--pad-x`-ს, და `.Nav`-თან ერთად მარცხნივ-მარჯვნივ პიქსელურ დონეზეა გასწორებული (გვერდითი პანელებისა და სხვა ელემენტებისთვის უარყოფითი მარჟით კომპენსირება აღარ არის საჭირო)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` ძირითად ტექსტს მარცხენა და მარჯვენა პანელების შორის დარჩენილ სიგანეს აძლევს. მარცხენა პანელის მაქსიმალური სიგანეა `236px`, TOC-ისა — `216px`; ისინი შესაბამისად კონტეინერის სიგანის `34%`-სა და `24%`-ზე მეტს ვერ აღემატება. viewport-ის სიგანის `1100px`-ზე ნაკლებობის/ტოლობის შემთხვევაში მარჯვენა `.Toc` იმალება; `760px`-ზე — ერთ სვეტად იკუმშება.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：ორსვეტრიანი განლაგება მარცხენა ნავიგაციის გარეშე
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: მარჯვენა შინაარსის გარეშე მარჯვენა სვეტი თავისუფლდება, რის გამოც მთავარ ზონას დარჩენილი სიგანის გამოყენება შეუძლია (შეიძლება `.WideSide`-სა და `.NoSide`-თან ერთად გამოყენებულ იქნეს).
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` მარცხენა პანელის მაქსიმალურ სიგანეს `252px`-მდე ზრდის; დროის ხაზის ბარათებისთვისაა გათვლილი. viewport-ის სიგანის `1180px`-ზე ნაკლებობის/ტოლობის შემთხვევაში TOC იმალება; `860px`-ზე — ერთ სვეტად იკუმშება.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex-ის გამოყენებით ორ `.Col` ქვესვეტს თანაბარ სიგანეს აძლევს. viewport-ის სიგანის `900px`-ზე ნაკლებობის/ტოლობის შემთხვევაში ორივე სვეტი ერთმანეთის ქვემოთ განლაგდება.
+@README.md/ja/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # レスポンシブドキュメントとページアライメントのレイアウト骨格
+YWMmt5Dd-3Xv1H1A2qS8jA 純粋なスタイルによるレスポンシブグリッドシステム。`Lg` レイアウトトークンを再利用し、`.PageW` の最大幅に揃えた外枠、3カラムドキュメント（`.DocGrid`）と2カラムデモ（`.Col2`）の配置規範を提供します。
+GLXeXqmhCV9wpm0sDhpnQA # 導入の要点
+SgVwh9sLgzZTMV2xJQgzMQ ページの入口でスタイルをインポートし、左サイドバー、本文、目次の順で既存のノードに配置します。目次がない場合はコンテナに `NoToc` を、サイドバーがない場合は `NoSide` を追加してください。ブレークポイントの切り替えは CSS で処理されるため、ページ側でウィンドウサイズのリスナーを登録する必要はありません。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # スタイルクラスの説明
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max`（デフォルト `1360px`）と `--pad-x` を再利用し、`.Nav` と左右でピクセル単位で揃える（サイドバーなどの内容で再度ネガティブマージンによる補正は不要）
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` は本文を両サイドバー間の残り幅に表示します。サイドバーの最大幅は `236px`、目次の最大幅は `216px` であり、それぞれコンテナ幅の `34%` と `24%` 以内に制限されます。ビューポート幅が `1100px` 以下の場合、右側の `.Toc` を非表示にし、`760px` 以下の場合には 1 カラムに折り畳みます。
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：左側ナビゲーションがない場合の2カラムレイアウト
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`：右側の目次がない場合は右カラムを解放し、本文領域が残りの幅を利用できるようにします（`.WideSide`、`.NoSide` との組み合わせに対応）
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` はサイドバーの最大幅を `252px` に拡大し、タイムラインカードに適しています。ビューポート幅が `1180px` 以下の場合、目次を非表示にし、`860px` 以下の場合には 1 カラムに折り畳みます。
+vrpoICYjzE-w_ZkQwftM4g `.Col2` は Flex により、2 つの `.Col` サブカラムを等幅にします。ビューポート幅が `900px` 以下の場合、2 カラムは上下に並べられます。
+@README.md/nl/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skelet voor responsieve documentatie- en pagina-uitlijningslay-out
+YWMmt5Dd-3Xv1H1A2qS8jA Een puur op stijlen gebaseerd responsief gridsysteem dat de `Lg`-lay-outtokens hergebruikt om een uitlijningskader met maximale breedte `.PageW` te bieden, plus indelingsstandaarden voor documentatie in drie kolommen (`.DocGrid`) en demonstraties in twee kolommen (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke integratiepunten
+SgVwh9sLgzZTMV2xJQgzMQ Importeer de stijlen bij de pagina-ingang en plaats de bestaande nodes in de volgorde van linkerzijbalk, hoofdtekst en inhoudsopgave. Voeg `NoToc` toe aan de container als er geen inhoudsopgave is, en `NoSide` als er geen zijbalk is. Het wisselen van breakpoints wordt afgehandeld door CSS; de pagina hoeft geen vensterresizelisting te registreren.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Uitleg van stijlklassen
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：hergebruikt `--w-max` (standaard `1360px`) en `--pad-x`, en blijft links/rechts pixel-perfect uitgelijnd met `.Nav` (zijbalken en dergelijke vereisen geen compensatie via negatieve marges meer)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` zorgt ervoor dat de hoofdtekst de resterende breedte tussen de twee zijbalken inneemt. De zijbalk is maximaal `236px` breed, de inhoudsopgave maximaal `216px`, respectievelijk beperkt tot `34%` en `24%` van de containerbreedte. Is de viewportbreedte niet groter dan `1100px`, dan wordt de rechter `.Toc` verborgen; is ze niet groter dan `760px`, dan wordt de lay-out samengevouwen tot één kolom.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Indeling met twee kolommen zonder navigatie aan de linkerkant
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Zonder rechterinhoudsopgave wordt de rechterkolom vrijgegeven, zodat het hoofdtekstgebied de resterende breedte kan benutten (ondersteunt combinatie met `.WideSide` en `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` verhoogt de maximale zijbalkbreedte naar `252px`, geschikt voor tijdlijnkaarten. Is de viewportbreedte niet groter dan `1180px`, dan wordt de inhoudsopgave verborgen; is ze niet groter dan `860px`, dan wordt de lay-out samengevouwen tot één kolom.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` gebruikt Flex om de twee `.Col`-subkolommen even breed te maken. Is de viewportbreedte niet groter dan `900px`, dan worden de twee kolommen onder elkaar gerangschikt.
+@README.md/ru/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелет адаптивной документации и выравнивания макета страницы
+YWMmt5Dd-3Xv1H1A2qS8jA Чистая стилистическая система адаптивных сеток, повторно использующая токены макета `Lg` для предоставления стандартов расположения с максимальным выравниванием ширины `.PageW`, трёхколоночной документацией (`.DocGrid`) и двухколоночной демонстрацией (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+SgVwh9sLgzZTMV2xJQgzMQ Импортируйте стили в точке входа страницы и размещайте существующие узлы в порядке левой боковой панели, основного контента и оглавления. Если оглавления нет, добавьте контейнеру `NoToc`; если боковой панели нет — `NoSide`. Переключение брейкпоинтов обрабатывается CSS, поэтому на странице не нужно регистрировать обработчик изменения размеров окна.
+TavC9qa-0VxLnyqVAHBTug # Примеры использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Описание стилевых классов
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：повторно использует `--w-max` (по умолчанию `1360px`) и `--pad-x`, сохраняя пиксельное выравнивание по левому и правому краям с `.Nav` (для боковой панели и подобных элементов больше не требуется компенсация отрицательным отступом)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` позволяет основному контенту занимать оставшуюся ширину между боковыми панелями. Максимальная ширина боковой панели — `236px`, оглавления — `216px`; при этом они ограничены `34%` и `24%` ширины контейнера соответственно. При ширине вьюпорта не более `1100px` правая `.Toc` скрывается, а при ширине не более `760px` макет сворачивается в одну колонку.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: двухколоночная вёрстка при отсутствии левой навигации
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: при отсутствии правого оглавления освобождает правую колонку, позволяя основной области текста использовать оставшуюся ширину (поддерживает комбинации с `.WideSide` и `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` увеличивает максимальную ширину боковой панели до `252px`, что подходит для карточек с временной шкалой. При ширине вьюпорта не более `1180px` оглавление скрывается, а при ширине не более `860px` макет сворачивается в одну колонку.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` с помощью Flex выравнивает две дочерние колонки `.Col` по ширине. При ширине вьюпорта не более `900px` колонки располагаются одна под другой.
+@README.md/cy/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Cysgodyn ymatebol ar gyfer dogfennau a chynlluniau tudalennau cyd-alinedig
+YWMmt5Dd-3Xv1H1A2qS8jA System grid ymatebol ar sail arddulliau yn unig, sy'n aildefnyddio tocynnau cynllun `Lg` i ddarparu ffram allanol cyd-alinedig â lled mwyaf `.PageW`, a safonau cynllun ar gyfer dogfennau tri cholofn (`.DocGrid`) a demos dau golofn (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol cysylltu
+SgVwh9sLgzZTMV2xJQgzMQ Ar fynedfa'r dudalen, mewnforiwch y steil a gosodwch y nodau presennol yn y drefn: bar ochr chwith, prif gynnwys, taflen gynnwys. Os nad oes taflen gynnwys, rhoddwch `NoToc` ar y cynhwysydd; os nad oes bar ochr, rhoddwch `NoSide`. Caiff pwyntiau torri eu trin gan CSS; nid oes angen i'r dudalen gofrestru gwrando ar newid maint y ffenestr.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Esboniad o'r dosbarthiadau steil
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Aildefnyddio `--w-max`（rhagosodedig `1360px`）a `--pad-x`, gan gadw cyd-aliniad pixel-yn-llawn â `.Nav` ar y chwith a'r dde（nid oes angen i gynnwys fel y bar ochr wneud iawndad ychwanegol o fewnnewid negyddol bellach）
+lRWGmVgFzPGe0uW6pvQXKg Mae `.DocGrid` yn sicrhau bod y prif gynnwys yn cymryd y gweddill o'r lled rhwng y ddwy golofn ochr. Lled mwyaf y bar ochr yw `236px` a lled mwyaf y taflen gynnwys yw `216px`, gyda chyfyngiadau o `34%` a `24%` o led y cynhwysydd yn y drefn honno. Os nad yw lled y pwrtgolyg yn fwy na `1100px`, cuddiwch `.Toc` ar y dde; os nad yw'n fwy na `760px`, gwasgwch i un colofn.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: cynllun dwy golofn pan nad oes llywio chwith
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Pan nad oes cyfandrefn dde, rhyddhewch y golofn dde i ganiatáu i'r prif ardal destun ddefnyddio'r lled sy'n weddill (yn cefnogi cyfuniadau â `.WideSide` a `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g Mae `.DocGrid.WideSide` yn codi lled mwyaf y bar ochr i `252px`, sy'n addas ar gyfer cardiau amserlinell. Os nad yw lled y pwrtgolyg yn fwy na `1180px`, cuddiwch y taflen gynnwys; os nad yw'n fwy na `860px`, gwasgwch i un colofn.
+vrpoICYjzE-w_ZkQwftM4g Mae `.Col2` yn defnyddio Flex i wneud i'r ddwy isgolofn `.Col` gael yr un lled. Os nad yw lled y pwrtgolyg yn fwy na `900px`, trefnwch y ddwy golofn yn fertigol.
+@README.md/bg/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелет за адаптивно оформление на документацията и подравняване на страницата
+YWMmt5Dd-3Xv1H1A2qS8jA Чисто стилов адаптивен решетъчен систем, който повторно използва токените за оформление `Lg` и предоставя рамка за подравняване с максимална ширина `.PageW`, както и стандарти за подредба на триколонна документация (`.DocGrid`) и двуколонна демонстрация (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти за интеграция
+SgVwh9sLgzZTMV2xJQgzMQ В началото на страницата импортирайте стиловете и поставете съществуващите възли в реда на лявата странична лента, основното съдържание и съдържанието. Ако няма съдържание, добавете `NoToc` към контейнера; ако няма странична лента, добавете `NoSide`. Преключването между резолуции се обработва от CSS и страницата не е необходимо да регистрира слушател за размера на прозореца.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Описание на стилови класове
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`: преизползва `--w-max` (по подразбиране `1360px`) и `--pad-x`, поддържа пикселно точно подравняване по оста X спрямо `.Nav` (страничният панел и подобни елементи вече не се нуждаят от компенсиране с отрицателен маргин)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` кара основното съдържание да заема останалата ширина между двете странични ленти. Максималната ширина на страничната лента е `236px`, а на съдържанието — `216px`; те са ограничени съответно до `34%` и `24%` от ширината на контейнера. При ширина на видимата област до `1100px` десният `.Toc` се скрива, а до `760px` оформлението се свива до една колона.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: двуколонен макет при отсъствие на лява навигация
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: при липса на дясно съдържание освобождава дясната колона и позволява на основната област на текста да използва останалата ширина (поддържа комбиниране с `.WideSide` и `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` увеличава максималната ширина на страничната лента до `252px`, което е подходящо за карти с времева линия. При ширина на видимата област до `1180px` съдържанието се скрива, а до `860px` оформлението се свива до една колона.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` използва Flex, за да направи двете подколона `.Col` с еднаква ширина. При ширина на видимата област до `900px` двете колони се подреждат една под друга.
+@README.md/es/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Esqueleto de documento responsivo y alineación de layout de página
+YWMmt5Dd-3Xv1H1A2qS8jA Sistema de rejilla responsivo basado únicamente en estilos, que reutiliza los tokens de layout `Lg` para proporcionar el marco de alineación con ancho máximo `.PageW`, así como las especificaciones de disposición para documentos de tres columnas (`.DocGrid`) y demostraciones de dos columnas (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+SgVwh9sLgzZTMV2xJQgzMQ Importe los estilos en el punto de entrada de la página y coloque los nodos existentes en el orden de barra lateral izquierda, cuerpo principal e índice. Si no hay índice, añada `NoToc` al contenedor; si no hay barra lateral, añada `NoSide`. El cambio de puntos de interrupción lo gestiona CSS, y la página no necesita registrar un escuchador del tamaño de la ventana.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Descripción de las clases de estilo
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Reutiliza `--w-max` (por defecto `1360px`) y `--pad-x`, y mantiene la alineación pixel a pixel a izquierda y derecha con `.Nav` (el contenido como la barra lateral ya no necesita compensación mediante márgenes negativos).
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` hace que el cuerpo principal ocupe el ancho restante entre las dos barras laterales. La barra lateral tiene un ancho máximo de `236px` y el índice, de `216px`; ambos se limitan al `34%` y al `24%` del ancho del contenedor, respectivamente. Si el ancho de la ventana no supera los `1100px`, se oculta la `.Toc` derecha; si no supera los `760px`, se contrae a una sola columna.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: diseño de dos columnas cuando no hay navegación en el panel izquierdo
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: al no haber índice a la derecha, se libera la columna derecha, permitiendo que el área de contenido principal utilice el ancho restante (compatible con combinaciones de `.WideSide` y `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` aumenta el ancho máximo de la barra lateral a `252px`, adecuado para las tarjetas de línea de tiempo. Si el ancho de la ventana no supera los `1180px`, se oculta el índice; si no supera los `860px`, se contrae a una sola columna.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` usa Flex para que las dos subcolumnas `.Col` tengan el mismo ancho. Si el ancho de la ventana no supera los `900px`, las dos columnas se disponen una debajo de la otra.
+@README.md/eo/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skeleto por respondeca dokumento kaj alineita paĝa aranĝo
+YWMmt5Dd-3Xv1H1A2qS8jA Pure stila respondeca grila sistemo, kiu reuzas la aranĝajn ĵetonojn `Lg` por provizi maksimum-larĝan alinean kadron `.PageW`, tri-kolonan dokumentan (`.DocGrid`) kaj du-kolonan prezentan (`.Col2`) aranĝspecifon.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj por enkonduko
+SgVwh9sLgzZTMV2xJQgzMQ En la enirejo de la paĝo importu la stilojn kaj metu la ekzistantajn nodojn laŭ la sinsekvo: maldekstra flankstrio, ĉefa enhavo, enhavtabelo. Se enhavtabelo mankas, aldonu `NoToc` al la ujo; se flankstrio mankas, aldonu `NoSide`. La ŝanĝo inter rompopunktoj estas traktata de CSS, do la paĝo ne bezonas registri aŭskultilon por fenestra grandeco.
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Klarigoj pri stilaj klasoj
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：reuzas `--w-max` (defaŭlte `1360px`) kaj `--pad-x`, kaj restas kunlinia kun `.Nav` laŭ pikseloj maldekstre kaj dekstre (flankpanelo kaj simila enhavo ne plu bezonas kompenson per negativa ekstera marĝeno)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` igas la ĉefan enhavon okupi la restantan larĝon inter la du flankstrioj. La maksimuma larĝo de la flankstrio estas `236px`, tiu de la enhavtabelo estas `216px`, kaj ili estas limigitaj respektive al `34%` kaj `24%` de la larĝo de la ujo. Kiam la larĝo de la vidkampo ne superas `1100px`, la dekstra `.Toc` estas kaŝita; kiam ĝi ne superas `760px`, la aranĝo kunpremiĝas al unu strio.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: dukolona aranĝo sen la maldekstra navigilo
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Kiam mankas dekstra enhavlisto, la dekstra kolono liberiĝas, permesante al la ĉefa teksta areo uzi la restantan larĝon (subtenas kombinon kun `.WideSide`, `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` pliigas la maksimuman larĝon de la flankstrio al `252px`, kio taŭgas por tempoliniaj kartoj. Kiam la larĝo de la vidkampo ne superas `1180px`, la enhavtabelo estas kaŝita; kiam ĝi ne superas `860px`, la aranĝo kunpremiĝas al unu strio.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` uzas Flex por igi la du subkolumnojn `.Col` egallarĝaj. Kiam la larĝo de la vidkampo ne superas `900px`, la du kolumnoj estas aranĝitaj vertikale.
+@README.md/hr/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Okvir za responsivnu dokumentaciju i poravnanje rasporeda stranice
+YWMmt5Dd-3Xv1H1A2qS8jA Čisto stilizirani responsivni sustav mreže koji ponovno koristi postavke rasporeda `Lg` kako bi pružio okvir za poravnanje maksimalne širine `.PageW`, trokolonski raspored dokumentacije (`.DocGrid`) i dvokolonski prikaz (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+SgVwh9sLgzZTMV2xJQgzMQ Na ulazu u stranicu uvezite stilove, a zatim po redoslijedu – lijeva bočna traka, glavni sadržaj i sadržajnik – umetnite postojeće čvorove. Ako nema sadržajnika, kontejneru dodajte `NoToc`, a ako nema bočne trake, dodajte `NoSide`. Prebacivanje između breakpointova upravlja CSS, pa stranica ne mora registrirati slušatelj promjena veličine prozora.
+TavC9qa-0VxLnyqVAHBTug # Primjeri uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Objašnjenje stilskih klasa
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ponovno koristi `--w-max` (zadano `1360px`) i `--pad-x`, te ostaje piksel-piksel poravnata s `.Nav` lijevo i desno (bočna traka i drugi sadržaj više ne zahtijevaju kompenzaciju negativnim marginama)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` omogućuje glavnom sadržaju da zauzme preostalu širinu između bočnih traka. Maksimalna širina bočne trake iznosi `236px`, a sadržajnika `216px`, pri čemu su ograničene na `34%`, odnosno `24%` širine kontejnera. Ako širina vidika ne prelazi `1100px`, desna `.Toc` se skriva, a ako ne prelazi `760px`, prikaz se svodi na jednu stupicu.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: dvostupčani raspored bez lijeve navigacije
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: kada desni sadržaj nije prisutan, oslobađa desni stupac i omogućuje glavnom području teksta da iskoristi preostalu širinu (podržano u kombinaciji s `.WideSide` i `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` povećava maksimalnu širinu bočne trake na `252px`, što je prikladno za kartice vremenske linije. Ako širina vidika ne prelazi `1180px`, sadržajnik se skriva, a ako ne prelazi `860px`, prikaz se svodi na jednu stupicu.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` pomoću Flexa postavlja dvije podstupce `.Col` na jednaku širinu. Ako širina vidika ne prelazi `900px`, obje stupce poredaju se jedna ispod druge.
+@README.md/et/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Reaktiivse dokumendi ja lehekülje joondatud paigutuse skelett
+YWMmt5Dd-3Xv1H1A2qS8jA Puhtalt stiilipõhine reaktiivne ruudustik, mis taaskasutab `Lg` paigutuse märkepunkte ning pakub `.PageW` maksimaalse laiusega joondusraami, kolmesambalise dokumendi (`.DocGrid`) ja kahesambalise esitluse (`.Col2`) paigutuseeskirju.
+GLXeXqmhCV9wpm0sDhpnQA # Ühendamise põhipunktid
+SgVwh9sLgzZTMV2xJQgzMQ Importi stiilid lehe sissepääsukohas ning paiguta olemasolevad sõlmed järjekorras: vasakpoolne riba, põhitekst, sisukord. Kui sisukorda pole, lisa konteinerile `NoToc`; kui vasakpoolset riba pole, lisa `NoSide`. Murrukohtade vahetamist käsitleb CSS, mistõttu pole lehel vaja akna suuruse muutumise jälgijat registreerida.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Stiiliklasside kirjeldus
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：kasutab uuesti `--w-max` (vaikeväärtus `1360px`) ja `--pad-x` ning hoiab `.Nav`-iga vasakul ja paremal pikslipõhise joonduse (külgriba jms sisu jaoks pole enam vaja negatiivse marginaaliga kompenseerida)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` paneb põhiteksti hõivama külgribade vahelise ülejäänud laiuse. Külgriba maksimaalne laius on `236px`, sisukorra oma `216px`; need on vastavalt piiratud konteineri laiuse `34%` ja `24%` piiresse. Kui vaateakna laius ei ületa `1100px`, peidetakse parempoolne `.Toc`; kui laius ei ületa `760px`, tõmmatakse kokku üheks veeruks.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: kahesambaline paigutus vasakpoolse navigeerimise puudumisel
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: parempoolse sisukorra puudumisel vabastatakse parem veerg, võimaldades põhitekstialal kasutada ülejäänud laiust (toetab kombinatsioone `.WideSide`-ga ja `.NoSide`-ga)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` suurendab vasakpoolse riba maksimaalse laiuse `252px`-ni, mis sobib ajajoonekaartide jaoks. Kui vaateakna laius ei ületa `1180px`, peidetakse sisukord; kui laius ei ületa `860px`, tõmmatakse kokku üheks veeruks.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` kasutab Flexi, et kaks `.Col`-alamsammast oleksid võrdse laiusega. Kui vaateakna laius ei ületa `900px`, asetatakse mõlemad veerud üksteise alla.
+@README.md/is/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Svarvirk beinagrind fyrir jafnaðar skjöl og síður
+YWMmt5Dd-3Xv1H1A2qS8jA Svarvirkt netgripkerfi í hreinu stíl, endurnýtir `Lg`-layout-merki til að veita `.PageW` hámarksbreidd jöfnun ytri ramma, þriggja dálka skjöl (`.DocGrid`) og tví dálka sýningu (`.Col2`) layout reglur.
+GLXeXqmhCV9wpm0sDhpnQA # Aðgangsaðferðir
+SgVwh9sLgzZTMV2xJQgzMQ Fluttið inn snið á inngangssíðunni og setjið fyrirliggjandi hnúta í þessari röð: vinstri dálkur, aðalefni, efnisyfirlit. Ef efnisyfirlit vantar, bætið `NoToc` við innihaldsboxinu; ef hliðardálkur vantar, bætið `NoSide` við. CSS sér um skiptingu á skjástærðum og engin þörf er á að skrá hlustun á stærð gluggans á síðunni.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Lýsing á stílflokkum
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：endurnota `--w-max` (sjálfgefið `1360px`) og `--pad-x` og tryggja að hún sé nákvæmlega stillt í jafnvægi við `.Nav` að vinstra og hægri (ekki þarf lengur að bæta við neikvæðum útjaðri fyrir hliðarstikur og annað innihald)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` lætir aðalefnið taka upp alla lausa breiddina milli hliðardálkanna. Hámarksbreidd hliðardálsins er `236px` og hámarksbreidd efnisyfirlitsins `216px`, en þeir eru jafnframt takmarkaðir við `34%` annars vegar og `24%` hins af breidd innihaldsboxsins. Þegar skjábreiddin er ekki meiri en `1100px` er hægri `.Toc` falið og þegar hún er ekki meiri en `760px` er stillingunni breytt í einn dálk.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Tveggja dálka uppsetning án vinstri leiðsagnar.
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Þegar enginn hægri efnisýfirlit er til staðar er hægri dálkurinn leystur laus, leyfir að aðalefnið nýti afganginn af breiddinni (samhæft með `.WideSide` og `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` eykur hámarksbreidd hliðardálsins í `252px`, sem hentar fyrir tímalínukort. Þegar skjábreiddin er ekki meiri en `1180px` er efnisyfirlitið falið og þegar hún er ekki meiri en `860px` er stillingunni breytt í einn dálk.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` notar Flex til að láta tvo undirdálka af gerðinni `.Col` vera jafnbreidda. Þegar skjábreiddin er ekki meiri en `900px` eru dálkarnir raðaðir ofan á annan.
+@README.md/nn/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Skjelett for responsiv dokumentasjon og justert sideoppsett
+YWMmt5Dd-3Xv1H1A2qS8jA Eit rein-stil responsivt rutesystem som gjenbrukar `Lg`-oppsettsmarkørar og gjev `.PageW`-rammer for justert maksimal breidd, tre-kolonnes dokumentoppsett (`.DocGrid`) og to-kolonnes presentasjon (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved integrering
+SgVwh9sLgzZTMV2xJQgzMQ Importer stilen ved inngangen til sida, og plasser dei eksisterande nodane i rekkjefølgja venstresidefelt, hovudinnhald og innhaldsliste. Dersom det ikkje finst nokon innhaldsliste, legg du `NoToc` til behaldaren; dersom det ikkje finst noko sidefelt, legg du `NoSide` til. Brytarskifte hanterast av CSS, og sida treng ikkje registrere nokon lyttar for vindusstorleik.
+TavC9qa-0VxLnyqVAHBTug # Brukareksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Forklaring av stilklassar
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：gjenbruk `--w-max` (standard `1360px`) og `--pad-x`, og hald pixelnøyaktig justering til høgre og venstre med `.Nav` (sidefelt og anna innhald treng ikkje lenger negativ margin-kompensasjon)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` får hovudinnhaldet til å ta opp den resterande breidda mellom dei to sidefelta. Det breiaste sidefeltet er `236px`, og det breiaste innhaldsfeltet er `216px`; dei er i tillegg avgrensa til høvesvis `34%` og `24%` av breidda på behaldaren. Når skjermbreidda ikkje overstig `1100px`, blir `.Toc` på høgre side skjult, og når ho ikkje overstig `760px`, blir layouten samla til eitt felt.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Topplett oppsett når det ikkje er noko navigeringsfelt til venstre.
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Når det ikkje finst noko innhaldsregister til høgre, blir den høgre kolonnen frigjord slik at hovudteksten kan nytte restebreidda (kan kombinerast med `.WideSide` og `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` aukar den maksimale breidda på sidefeltet til `252px`, noko som eignar seg for tidslinjekort. Når skjermbreidda ikkje overstig `1180px`, blir innhaldslista skjult, og når ho ikkje overstig `860px`, blir layouten samla til eitt felt.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` brukar Flex til å gi dei to underkolonnane `.Col` same breidd. Når skjermbreidda ikkje overstig `900px`, blir kolonnane stilte over og under kvarandre.
+@README.md/sk/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Reaktívna kostra rozloženia s dorovnaním dokumentácie a stránky
+YWMmt5Dd-3Xv1H1A2qS8jA Čisto štýlový reaktívny mriežkový systém, ktorý opätovne využíva layoutové tokeny `Lg` a poskytuje rámec `.PageW` s maximálnou šírkou a dorovnaním, ako aj špecifikácie rozloženia pre trojstĺpcovú dokumentáciu (`.DocGrid`) a dvojstĺpcovú ukážku (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+SgVwh9sLgzZTMV2xJQgzMQ Na vstupnej stránke importujte štýly a vložte existujúce uzly v poradí ľavý bočný panel, hlavný obsah a obsah. Ak chýba obsah, pridajte kontajneru `NoToc`; ak chýba bočný panel, pridajte `NoSide`. Prepínanie medzi rozloženiami zabezpečuje CSS, stránka teda nemusí registrovať odpočúvanie rozmerov okna.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Popis štýlových tried
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：opätovne využíva `--w-max` (predvolene `1360px`) a `--pad-x` a zachováva pixelovo presné zarovnanie s `.Nav` vľavo i vpravo (vedľajšie panely a podobný obsah už nevyžadujú kompenzáciu pomocou záporných medzier)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` zabezpečí, že hlavný obsah zaberie zvyšnú šírku medzi oboma bočnými panelmi. Maximálna šírka bočného panela je `236px`, maximálna šírka obsahu `216px`, pričom ich šírka je obmedzená na `34%`, respektíve `24%` šírky kontajnera. Ak šírka zobrazeného priestoru nepresahuje `1100px`, pravý `.Toc` sa skryje; ak nepresahuje `760px`, rozloženie sa zbalí do jedného stĺpca.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Dvojstĺpcové rozloženie bez ľavého navigačného panela
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: bez pravého obsahu sa pravý stĺpec uvoľní, takže hlavná textová oblasť môže využiť zvyšnú šírku (možno kombinovať s `.WideSide` a `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` zvyšuje maximálnu šírku bočného panela na `252px`, čo je vhodné pre časové karty. Ak šírka zobrazeného priestoru nepresahuje `1180px`, obsah sa skryje; ak nepresahuje `860px`, rozloženie sa zbalí do jedného stĺpca.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` pomocou flexu nastaví dve podkolóny `.Col` na rovnakú šírku. Ak šírka zobrazeného priestoru nepresahuje `900px`, oba stĺpce sa usporiadajú nad sebou.
+@README.md/uk/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелет адаптивних документів та вирівнювання макета сторінки
+YWMmt5Dd-3Xv1H1A2qS8jA Чисто стилізована адаптивна сіткова система, що повторно використовує токени макета `Lg`, щоб надати межу вирівнювання з максимальною шириною `.PageW`, а також стандарти розкладки для триколонного документа (`.DocGrid`) і двоколонної демонстрації (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+SgVwh9sLgzZTMV2xJQgzMQ Імпортуйте стилі у точці входу сторінки та розмістіть наявні вузли в такій послідовності: ліва бічна панель, основний текст, зміст. Якщо змісту немає, додайте контейнеру `NoToc`; якщо бічної панелі немає — `NoSide`. Перемикання брейкпоінтів здійснюється за допомогою CSS, тому на сторінці не потрібно реєструвати прослуховування зміни розміру вікна.
+TavC9qa-0VxLnyqVAHBTug # Приклади використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Опис стилевих класів
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：повторно використовує `--w-max` (за замовчуванням `1360px`) та `--pad-x`, забезпечуючи піксельне вирівнювання з `.Nav` по лівому та правому краях (для бічної панелі та іншого вмісту більше не потрібна компенсація від’ємним відступом)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` забезпечує, щоб основний текст займав усяку доступну ширину між двома бічними панелями. Максимальна ширина бічної панелі — `236px`, змісту — `216px`; відповідно вони обмежені `34%` і `24%` ширини контейнера. Якщо ширина вікна не перевищує `1100px`, праву `.Toc` приховують; якщо не перевищує `760px` — сторінку згортають до однієї колонки.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: двоколонна верстка без лівої навігаційної панелі
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: за відсутності правого змісту вивільняється права колонка, дозволяючи основній текстовій області використовувати залишкову ширину (підтримується поєднання з `.WideSide` та `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` збільшує максимальну ширину бічної панелі до `252px`, що підходить для карток із хронологією. Якщо ширина вікна не перевищує `1180px`, зміст приховують; якщо не перевищує `860px` — сторінку згортають до однієї колонки.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` за допомогою Flex робить дві дочірні колонки `.Col` однакової ширини. Якщо ширина вікна не перевищує `900px`, обидві колонки розташовуються одна під одною.
+@README.md/sr/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелет за адаптивну документацију и поравнати распоред странице
+YWMmt5Dd-3Xv1H1A2qS8jA Чист стилски адаптивни систем на решетка, који поново користи токене за распоред `Lg` да обезбеди рамку за поравнување са максималном ширином `.PageW`, распоред за три колоне документације (`.DocGrid`) и распоред за две колоне демонстрације (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке приступа
+SgVwh9sLgzZTMV2xJQgzMQ На улазној страници увезите стилове и уметните постојеће чворове редом: леви бочни панел, главни садржај, садржај. Ако нема садржаја, додајте контејнеру `NoToc`, а ако нема бочног панела, додајте `NoSide`. Прелазак између преломних тачака обрађује CSS, па страница не мора да региструје слушалицу за промену величине прозора.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Опис стилских класа
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：поново користи `--w-max` (подразумевано `1360px`) и `--pad-x`, уз пикселно поравнање са `.Nav` по левој и десној страни (за бочну траку и сличан садржај више није потребна компензација негативним маргином)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` омогућава главном садржају да заузме преосталу ширину између два бочна панела. Највећа ширина бочног панела је `236px`, а највећа ширина садржаја `216px`, при чему су ограничени на `34%` односно `24%` ширине контејнера. Када ширина екрана не прелази `1100px`, десни `.Toc` се скрива, а када не прелази `760px`, панел се смањује на једну колону.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: двостолбни распоред без леве навигације
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: када не постоји десни садржај, ослобађа десну колону и омогућава главном тексту да користи преосталу ширину (подржава комбиновање са `.WideSide` и `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` повећава максималну ширину бочног панела на `252px`, што је погодно за карте временске линије. Када ширина екрана не прелази `1180px`, садржај се скрива, а када не прелази `860px`, панел се смањује на једну колону.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` помоћу Flex-а поставља две подколоне `.Col` на једнаку ширину. Када ширина екрана не прелази `900px`, две колоне се поређају једна испод друге.
+@README.md/sl/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Odzivni ogrodje za dokumente in poravnana postavitev strani
+YWMmt5Dd-3Xv1H1A2qS8jA Čisto slogovni odzivni mrežni sistem, ki ponovno uporablja postavitvene žetone `Lg` ter zagotavlja pravila za največjo poravnano okvirno širino `.PageW`, tristopenjske dokumente (`.DocGrid`) in dvostopenjske predstavitve (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+SgVwh9sLgzZTMV2xJQgzMQ V vhodno datoteko strani uvozite stile in jih v obstoječa vozlišča uvrstite v vrstnem redu: levi stranski panel, glavna vsebina, kazalo. Če kazala ni, vsebniku dodajte `NoToc`, če stranskega panela ni, pa dodajte `NoSide`. Preklapljanje med odzivnimi točkami obdeluje CSS, zato strani ni treba registrirati poslušalca za spreminjanje velikosti okna.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Opis slogovnih razredov
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：ponovno uporabi `--w-max` (privzeto `1360px`) in `--pad-x` ter ohrani levo-desno pikselsko poravnavo z `.Nav` (za stransko vrstico in podobne elemente ni več potrebna kompenzacija z negativnim razmikom)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` omogoči glavni vsebini, da zavzame preostalo širino med stranskima paneloma. Največja širina stranskega panela je `236px`, največja širina kazala pa `216px`, pri čemer sta omejena na največ `34%` oziroma `24%` širine vsebnika. Ko širina vidnega polja ne presega `1100px`, se desni `.Toc` skrije; ko ne presega `760px`, se zloži v en sam stolpec.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: postavitev z dvema stolpcema brez leve navigacije
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: brez desnega kazala se sprosti desni stolpec, tako da lahko glavno besedilo izkoristi preostalo širino (podpira kombinacije z `.WideSide` in `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` poveča največjo širino stranskega panela na `252px`, kar je primerno za kartice časovnice. Ko širina vidnega polja ne presega `1180px`, se kazalo skrije; ko ne presega `860px`, se zloži v en sam stolpec.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` z uporabo Flexa enakomerno porazdeli širino med dva podstolpca `.Col`. Ko širina vidnega polja ne presega `900px`, se stolpca zvrstita drug nad drugim.
+@README.md/az/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Reaktiv sənəd və səhifə düzənin uyğunlaşması skeleti
+YWMmt5Dd-3Xv1H1A2qS8jA Sırf üsluba əsaslanan reaktiv şəbəkə sistemi, `Lg` düzən nişanlarından istifadə edərək `.PageW` maksimum enli uyğunlaşdırılmış çərçivəni, üç sütunlu sənəd (.DocGrid) və iki sütunlu nümayiş (.Col2) düzən standartlarını təmin edir.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmənin əsas nöqtələri
+SgVwh9sLgzZTMV2xJQgzMQ Səhifənin giriş nöqtəsində üslubları idxal edin və mövcud düyünləri sol panel, əsas mətn, məzmun tərkibi sırası ilə yerləşdirin. Məzmun tərkibi olmadıqda konteynerə `NoToc`, sol panel olmadıqda isə `NoSide` əlavə edin. Kırılma nöqtələrindəki keçid CSS tərəfindən idarə olunur; səhifədə pəncərə ölçüsü dinamiklərini qeydiyyatdan keçirmək tələb olunmur.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunələri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Üslub siniflərinin izahı
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (default `1360px`) və `--pad-x` parametrlərindən yenidən istifadə edir, `.Nav` ilə solda və sağda piksel dəqiqliyində hizalanmanı qoruyur (yan panel və digər elementlər üçün artıq mənfi margin kompensasiyası tələb olunmur)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` əsas mətnin iki panel arasındakı qalan eni tutmasını təmin edir. Sol panelin maksimum eni `236px`, məzmun tərkibinin maksimum eni `216px`-dir və müvafiq olaraq konteyner eninin `34%` və `24%` həddi ilə məhdudlaşdırılır. Baxış sahəsi eni `1100px`-dən çox olmadıqda sağdakı `.Toc` gizlədilir, `760px`-dən çox olmadıqda isə tək sütuna yığılır.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：sol tərəfdə naviqasiya olmadıqda iki sütunlu düzülüş
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Sağ tərəfdəki məzmun yoxdursa sağ sütun boşaldılır və əsas mətn sahəsi qalan eni istifadə edə bilər (.WideSide və .NoSide ilə birləşdirilə bilər)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` sol panelin maksimum enini `252px`-ə qədər artırır; zaman xətti kartları üçün uyğundur. Baxış sahəsi eni `1180px`-dən çox olmadıqda məzmun tərkibi gizlədilir, `860px`-dən çox olmadıqda isə tək sütuna yığılır.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex vasitəsilə iki `.Col` alt sütununun bərabər enli olmasını təmin edir. Baxış sahəsi eni `900px`-dən çox olmadıqda iki sütun şaquli yerləşdirilir.
+@README.md/tl/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Balangkas ng Responsive na Dokumento at Pag-align ng Layout ng Page
+YWMmt5Dd-3Xv1H1A2qS8jA Isang pure-style responsive grid system na muling gumagamit ng mga layout token ng `Lg` upang magbigay ng `.PageW` na max-width aligned outer frame, at mga layout specification para sa three-column na dokumento (`.DocGrid`) at two-column na demonstrasyon (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+SgVwh9sLgzZTMV2xJQgzMQ I-import ang style sa entry point ng pahina, at ilagay ang mga umiiral na node ayon sa pagkakasunod na kaliwang sidebar, pangunahing nilalaman, at talaan ng nilalaman. Kung walang talaan ng nilalaman, idagdag ang `NoToc` sa container; kung walang sidebar, idagdag ang `NoSide`. Ang pagpapalit ng breakpoint ay pinangangasiwaan ng CSS, kaya hindi kailangang magrehistro ang pahina ng window size listener.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Paliwanag ng mga Style Class
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Muling gamitin ang `--w-max` (default na `1360px`) at `--pad-x`, at panatilihin ang pixel-level na pagkakahanay sa kaliwa't kanan kasama ang `.Nav` (hindi na kailangan ng negatibong margin compensation para sa sidebar at iba pang nilalaman)
+lRWGmVgFzPGe0uW6pvQXKg Pinapayagan ng `.DocGrid` ang pangunahing nilalaman na kunin ang natitirang lapad sa pagitan ng dalawang sidebar. Ang pinakamalapad na sukat ng sidebar ay `236px`, habang ang talaan ng nilalaman ay `216px`, at limitado ang mga ito sa loob ng `34%` at `24%` ng lapad ng container, ayon sa pagkakasunod-sunod. Kapag ang lapad ng viewport ay hindi lalampas sa `1100px`, itatago ang kanang `.Toc`; kapag hindi lalampas sa `760px`, isasara ito sa isang column.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: Two-column na layout kapag walang kaliwang navigation
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: Kapag walang kanang TOC, pinalalaya ang kanang column upang magamit ng pangunahing nilalaman ang natitirang lapad (sinusuportahan ang kombinasyon sa `.WideSide` at `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g Itinataas ng `.DocGrid.WideSide` ang maximum na lapad ng sidebar sa `252px`, na angkop para sa mga timeline card. Kapag ang lapad ng viewport ay hindi lalampas sa `1180px`, itatago ang talaan ng nilalaman; kapag hindi lalampas sa `860px`, isasara ito sa isang column.
+vrpoICYjzE-w_ZkQwftM4g Ginagamit ng `.Col2` ang Flex para gawing magkapantay ang lapad ng dalawang `.Col` na subcolumn. Kapag ang lapad ng viewport ay hindi lalampas sa `900px`, magiging magkapatong ang dalawang column.
+@README.md/lt/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Atsakingo dokumento ir puslapio išlyginimo maketo pagrindas
+YWMmt5Dd-3Xv1H1A2qS8jA Grynojo stiliaus atsakinga tinklelio sistema, pernaudojanti `Lg` išdėstymo žetonus ir teikianti `.PageW` maksimalaus pločio išlyginimo rėmą, trijų skilties dokumento (`.DocGrid`) bei dviejų skilties demonstracijos (`.Col2`) išdėstymo standartus.
+GLXeXqmhCV9wpm0sDhpnQA # Prieigos pagrindai
+SgVwh9sLgzZTMV2xJQgzMQ Puslapio įėjimo vietoje importuokite stilius ir esamus mazgus išdėstykite kairės šoninės juostos, pagrindinio turinio bei turinio sąrašo tvarka. Neturint turinio sąrašo, konteineriui priskirkite `NoToc`, neturint šoninės juostos – `NoSide`. Pertraukos taškų perjungimą atlieka CSS, todėl puslapiui nereikia registruoti lango dydžio stebėtojo.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdžiai
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Stiliaus klasių aprašymas
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：naudojamas `--w-max` (numatytoji vertė – `1360px`) ir `--pad-x`, o `.Nav` išlaikomas lygiavimas pagal pikselius kairėje ir dešinėje (šoninės juostos bei kitam turiniui nebereikia kompensacinio neigiamo išstūmos dydžio)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` leidžia pagrindiniam turiniui užimti likusį plotį tarp abiejų šoninių juostų. Šoninės juostos didžiausias plotis – `236px`, turinio sąrašo – `216px`; jie atitinkamai ribojami iki `34 %` ir `24 %` konteinerio pločio. Kai peržiūros langas neviršija `1100px`, dešinėje esanti `.Toc` paslepiama, o neviršijus `760px` – suspaudžiama į vieną stulpelį.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: dviejų stulpelių maketas, kai nėra kairiosios navigacijos
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: kai dešinėje nėra turinio sąrašo, atleidžiama dešinioji skiltis, todėl pagrindinis turinys gali užimti likusį plotį (galima derinti su `.WideSide` ir `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` didina šoninės juostos didžiausią plotį iki `252px`, todėl tinka laiko juostos kortelėms. Kai peržiūros langas neviršija `1180px`, turinio sąrašas paslepiamas, o neviršijus `860px` – suspaudžiamas į vieną stulpelį.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` su Flex padaro du `.Col` postrupinius stulpelius vienodo pločio. Kai peržiūros langas neviršija `900px`, abu stulpeliai išdėstomi vienas po kitu.
+@README.md/tt/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Җавап бирүче документлар һәм битләрне тигезләп урнаштыру каркасы
+YWMmt5Dd-3Xv1H1A2qS8jA Саф стилендәге җавап бирүче челтәр системасы, `Lg` урнаштыру билгеләрен кабат кулланып, `.PageW` максималь киңлектәге тигезләүче кырынын, өч баганалы документларны (`.DocGrid`) һәм ике баганалы күрсәтмәләрне (`.Col2`) урнаштыру кагыйдәләрен тәкъдим итә.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциянең мөһим нокталары
+SgVwh9sLgzZTMV2xJQgzMQ Бит керешендә стильләрне импортлап, сул багана, төп текст һәм эчтәлек тәртибендә барлыкка килгән нодларга урнаштырыгыз. Эчтәлек булмаса, контейнерга `NoToc` өстәгез; багана булмаса, `NoSide` өстәгез. Брейкпоинтларны алыштыруны CSS башкара, шуңа биттә тәрәзә үлчәмен күзәтүче тыңлаучыны теркәргә кирәкми.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Стиль сыйныфларына аңлатма
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：`--w-max` (default `1360px`) һәм `--pad-x` кыйммәтләрен яңадан куллану, шулай ук `.Nav` белән сул-урта яктан пиксель дәрәҗәсендә туры килүен саклау (ян панель кебек элементлар өчен бүтән тискәре margin белән компенсацияләү кирәкми)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` төп текстка ике багана арасында калган киңлекне бирә. Сул багана иң киңе `236px`, эчтәлек иң киңе `216px`, һәм алар контейнер киңлегенең тиешенчә `34%` һәм `24%` чигеннән артмый. Тәрәзә киңлеге `1100px`-тан артмаса, уң яктагы `.Toc` яшерелә; `760px`-тан артмаса, бер баганалы күренешкә җыела.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：сул яктагы навигация булмаганда ике баганалы урнаштыру
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: уң яктагы эчтәлек исемлеге булмаганда уң багана ирекле ителә, төп текст өлеше калган киңлектән файдалана ала (`.WideSide` һәм `.NoSide` белән бергә кулланыла ала)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` сул багананың максималь киңлеген `252px`-ка кадәр арттыра һәм вакыт сызыгы карталары өчен уңай. Тәрәзә киңлеге `1180px`-тан артмаса, эчтәлек яшерелә; `860px`-тан артмаса, бер баганалы күренешкә җыела.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` Flex ярдәмендә ике `.Col` аскотырымына тигез киңлек бирә. Тәрәзә киңлеге `900px`-тан артмаса, ике багана бер-берсе өстенә урнаша.
+@README.md/eu/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Dokumentu erantzuleen eta orrialdeen lerrokatze-diseinuen hezurdura
+YWMmt5Dd-3Xv1H1A2qS8jA Estilo hutseko sare erantzulea; `Lg` diseinu-tokenak berrerabiliz, `.PageW`-k gehieneko zabalera eta lerrokatze-kanpandarea eskaintzen ditu, baita hiru zutabeko dokumentuak (`.DocGrid`) eta bi zutabeko erakusketak (`.Col2`) antolatzeko arauak ere.
+GLXeXqmhCV9wpm0sDhpnQA # Sarbidearen oinarrizko puntuak
+SgVwh9sLgzZTMV2xJQgzMQ Importatu estiloak orriaren sarreran, eta jarri dauden nodoak honako ordenan: ezkerreko alboko barra, testu nagusia, edukitaula. Edukitaulik ez badago, gehitu `NoToc` edukiontzari; alboko barrak ez badago, gehitu `NoSide`. Puntu-iraupenak CSSk kudeatzen ditu; orriak ez du leihoaren tamainaren entzule orokorrik erregistratu behar.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibideak
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Estilo-klasen azalpena
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`k `--w-max` (lehenetsita `1360px`) eta `--pad-x` berrerabiltzen ditu, eta `.Nav`ekin ezkerrean eta eskuinean pixelez pixel lerrokatuta mantentzen da (alboko barrak eta antzeko edukiek ez dute marjina negatibo bidezko konpentsaziorik gehiago behar)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid`-ek testu nagusiari alboko bi barren artean geratzen den zabalera ematen dio. Alboko barraren gehieneko zabalera `236px` da, edukitaularenak `216px`, eta, hurrenez hurren, edukiontzaren zabalera osoaren `34%` eta `24%` baino ez gehiago izan daitezke. Ikus-eremuaren zabalera `1100px` baino txikiagoa edo berdina denean, ezkutu eskuineko `.Toc`a; `760px` baino txikiagoa edo berdina denean, zutabe bakarrera trinkotu.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: ezkerreko nabigaziorik ez dagoenean bi zutabe antolamendua
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: eskuineko edukiontzirik ez dagoenean, eskuineko zutabea askatzen du, edukia zabalera geratzen dena erabil dezan (`.WideSide` eta `.NoSide`-ekin konbinatzeko aukera ematen du).
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide`-k alboko barraren gehieneko zabalera `252px`-ra igo egiten du, kronologia-txartelak erabiltzeko egokia. Ikus-eremuaren zabalera `1180px` baino txikiagoa edo berdina denean, ezkutu edukitaula; `860px` baino txikiagoa edo berdina denean, zutabe bakarrera trinkotu.
+vrpoICYjzE-w_ZkQwftM4g `.Col2`-k Flex erabiltzen du bi `.Col` azpi-zutabe zabalera berekoak izan daitezen. Ikus-eremuaren zabalera `900px` baino txikiagoa edo berdina denean, bi zutabeak bata bestearen gainean antolatzen dira.
+@README.md/lv/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Atsaucīgu dokumentu un lapu līdzināta izkārtojuma skelets
+YWMmt5Dd-3Xv1H1A2qS8jA Tīri stilu atsaucīga režģa sistēma, kas atkārtoti izmanto `Lg` izkārtojuma marķierus, nodrošinot `.PageW` maksimālā platuma līdzinātu rāmi, trīs kolonnu dokumenta (`.DocGrid`) un divu kolonnu demonstrācijas (`.Col2`) izkārtojuma standartus.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatpunkti
+SgVwh9sLgzZTMV2xJQgzMQ At lapas ieejas punktu importējiet stilus un ievietojiet tos esošajos mezglos šādā secībā: kreisā sānjosla, galvenais saturs, satura rādījums. Ja satura rādījuma nav, pievienojiet konteinerim `NoToc`; ja sānjoslas nav, pievienojiet `NoSide`. Pārslēgšanos starp pārtraukuma punktiem pārvalda CSS, tāpēc lapai nav jāreģistrē skatloga izmēra maiņas klausītājs.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemēri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Stila klašu apraksts
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：Atkārtoti izmantot `--w-max` (noklusējuma vērtība `1360px`) un `--pad-x`, nodrošinot precīzu izlīdzināšanu pa labi un pa kreisi ar `.Nav` (sānu panelim un citiem elementiem vairs nav nepieciešama kompensācija ar negatīvu ārējo malu).
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` nodrošina, ka galvenais saturs aizņem atlikušo platumu starp abām sānjoslām. Sānjoslas maksimālais platums ir `236px`, satura rādījuma — `216px`; tie ir ierobežoti attiecīgi līdz `34%` un `24%` no konteinera platuma. Ja skatloga platums nepārsniedz `1100px`, labā sānjosla `.Toc` tiek paslēpta; ja nepārsniedz `760px`, izkārtojums tiek samazināts līdz vienai kolonnai.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`: divu kolonnu izkārtojums bez kreisās navigācijas
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: ja labajā pusē nav satura rādītāja, atbrīvo labo kolonnu, ļaujot galvenajai tekstuālajai daļai izmantot atlikušo platumu (atbalsta kombināciju ar `.WideSide`, `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` palielina sānjoslas maksimālo platumu līdz `252px`, kas atbilst laika līnijas kartītēm. Ja skatloga platums nepārsniedz `1180px`, satura rādījums tiek paslēpts; ja nepārsniedz `860px`, izkārtojums tiek samazināts līdz vienai kolonnai.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` ar Flex liek abām apakškolonnām `.Col` būt vienāda platuma. Ja skatloga platums nepārsniedz `900px`, abas kolonnas tiek izvietotas vertikāli.
+@README.md/mk/pCN2lpB9j8F_kGbgFkO_fA
+h1rvlNJZ9LVSjKgpdo37YQ # Скелет за адаптивен распоред на документи и порамнување на страници
+YWMmt5Dd-3Xv1H1A2qS8jA Чисто стилски адаптивен решеточен систем што ги повторно користи токените за распоред `Lg` за да обезбеди надворешна рамка `.PageW` со порамнување на максималната ширина и правила за распоред на документи со три колумни (`.DocGrid`) и демонстрации со две колумни (`.Col2`).
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+SgVwh9sLgzZTMV2xJQgzMQ На почетокот на страницата увезете ги стилските дефиниции и поставете ги постојните јазли во редоследот: лева страна, главен текст, содржина. Ако нема содржина, додајте `NoToc` на контејнерот; ако нема лева страна, додајте `NoSide`. Префрлањето меѓу преломните точки го обработува CSS, па страницата не мора да регистрира набљудувач за големината на прозорецот.
+TavC9qa-0VxLnyqVAHBTug # Примери за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+w1h0QramPxYslW8T6Ilo8w import './ui/DocGrid/_.js'
+r-RUmnVMuZxtrKmxS_oM3Q const main = $div('PageW'),
+KviPJHzuGPMo-9UsPZBHKQ grid = $div('DocGrid WideSide')
+j9puHgaNvpb1sY_XsgqlVw ```
+5huqxd7nm7UT-KDpbpoWHA # Опис на стилските класи
+E_dQeA5Y_YmaJd2uSnqVhg `.PageW`：повторно ги користи `--w-max` (стандардно `1360px`) и `--pad-x`, и останува во совршено порамнување по пиксели со `.Nav` лево и десно (за страничната лента и слични елементи повеќе не е потребна компензација со негативен маргин)
+lRWGmVgFzPGe0uW6pvQXKg `.DocGrid` го остава главниот текст да ја зазема преостанатата ширина меѓу двете странични панели. Максималната ширина на левиот панел е `236px`, а на содржината `216px`, притоа ограничени на соодветно `34%` и `24%` од ширината на контејнерот. Ако ширината на работниот простор не надминува `1100px`, десниот `.Toc` се скрива; ако не надминува `760px`, распоредот се сведува на еден панел.
+mxfZgWUHNE09fQboBPP89A `.DocGrid.NoSide`：двоколонска поставеност без лева навигација
+gC3QpkA6auJebURx95DXHQ `.DocGrid.NoToc`: кога нема десна содржина, ја ослободува десната колумна и му дозволува на главната текстуална област да ја искористи преостанатата ширина (поддржува комбинација со `.WideSide` и `.NoSide`)
+ZTebJL6l1rl1s44VUCZs_g `.DocGrid.WideSide` ја зголемува максималната ширина на страничниот панел на `252px`, што е погодно за картички со временска линија. Ако ширината на работниот простор не надминува `1180px`, содржината се скрива; ако не надминува `860px`, распоредот се сведува на еден панел.
+vrpoICYjzE-w_ZkQwftM4g `.Col2` со Flex ги поставува двете подколони `.Col` на еднаква ширина. Ако ширината на работниот простор не надминува `900px`, двете колони се поставуваат една над друга.

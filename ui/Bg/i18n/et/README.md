@@ -2,6 +2,10 @@
 
 Tagab kogu saidile ühtlase helehall-valge siidise pehme läikega tausta ja põhivorminduse lähtestamise; `.Bg` kaudu saab seda taaskasutada eraldi lõuendikonteinerites.
 
+## Liitumise põhipunktid
+
+Rakenduse sisenevas punktis impordi üks kord `import './ui/Bg/_.js'` – sellega rakendatakse kogu lehe taust ja fontireeglid. Lokaalsetes konteinerites kasuta `Bg` klassi. Paigaldamise tagasisidefunktsiooni ega unmount-käepidet ei ole.
+
 ## Kasutusnäide
 
 ```js

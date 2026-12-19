@@ -2,6 +2,10 @@
 
 Na vrhu vidnega polja prikaže zakasnjeno vrstico napredka nalaganja; privzeta zakasnitev znaša 200 milisekund, da se izogiba utripanju pri hitrih zahtevah, več hkratnih klicev pa se samodejno združi v eno samo vrstico napredka.
 
+## Ključne točke integracije
+
+Posamezno asinhrono nalogo lahko neposredno predate funkciji `barRun(fn)`. Ko se izvedba konča ali sproži napaka, se merjenje časa ustavi. Pri ročni integraciji morate ob vsakem klicu `barStart()` shraniti lastno funkcijo `done`. Če na primer funkcijo `() => barStart()` predate metodi `setOnStart` [usmerjevalnika](https://webc.site/zh/ui/router), jo bo usmerjevalnik klical ob koncu trenutne navigacije.
+
 ## Primer uporabe
 
 ```js

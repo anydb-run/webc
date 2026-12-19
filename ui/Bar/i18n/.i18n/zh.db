@@ -1598,3 +1598,1704 @@ WAb-fcsP-HunFwL80wH-2A `barDone(host)`：強制完成並清除指定宿主上的
 AH-q1DPGvCiLbrT33mXB7A `delay_ms`：延遲顯現的毫秒數，`0` 表示立即顯現
 1mLc3YfZ3-xV7WpMRtwzvA `host`：掛載的容器節點，預設為 `document.body`
 opb98Lq034CY2mLnJEs_VA 預設匯出同 `barStart`
+@README.md/ja/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # 遅延表示のトップリフレッシュ進捗バー（シングルトンべき等性と並列カウントに対応）
+rg4B3zNjE6Ur3MbEdxKbjA ビューポートの上部に遅延表示のロード進捗バーを表示します。デフォルトでは 200 ミリ秒の遅延を設け、高速リクエストによるちらつきを回避します。複数回の並列呼び出しは自動的に同じ進捗バーに統合されます。
+GLXeXqmhCV9wpm0sDhpnQA # 接続のポイント
+OcWvUpVeiF2B7fTabUvlyA 単一の非同期タスクは `barRun(fn)` に直接渡すだけで、実行が完了してもエラーが発生しても計時は停止します。手動で接続する場合は、各 `barStart()` で自身の `done` を保存してください。例えば `() => barStart()` を [ルーター](https://webc.site/zh/ui/router) の `setOnStart` に渡すと、ルーターは今回のナビゲーション終了時にこれを呼び出します。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ロードカウントを 1 回開始し、べき等的な `done()` 終了関数を返す。`done()` を複数回呼び出しても安全
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：非同期タスクをラップし、進捗バーを自動的に開始・停止してタスクの結果を返す
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：指定したホスト上の進捗バーを強制的に完了させ、クリアする
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：遅延表示のミリ秒数。`0` は即時表示を意味する
+1mLc3YfZ3-xV7WpMRtwzvA `host`：マウントするコンテナノード。デフォルトは `document.body`
+opb98Lq034CY2mLnJEs_VA デフォルトエクスポートは `barStart` と同じ
+@README.md/de/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Verzögert erscheinende obere Fortschrittsleiste zum Aktualisieren (unterstützt Idempotenz für einzelne Instanzen und gleichzeitige Zählung)
+rg4B3zNjE6Ur3MbEdxKbjA Zeigt eine verzögert erscheinende Lade-Fortschrittsleiste am oberen Rand des Viewports an. Standardmäßig beträgt die Verzögerung 200 Millisekunden, um das Flackern bei schnellen Anfragen zu vermeiden. Mehrere gleichzeitige Aufrufe werden automatisch zu einer einzigen Fortschrittsleiste zusammengefasst.
+GLXeXqmhCV9wpm0sDhpnQA # Integration im Überblick
+OcWvUpVeiF2B7fTabUvlyA Einen einzelnen asynchronen Task können Sie direkt an `barRun(fn)` übergeben – wird die Ausführung abgeschlossen oder wird ein Fehler geworfen, wird die Zeitmessung in beiden Fällen gestoppt. Bei manueller Integration müssen Sie bei jedem `barStart()`-Aufruf den eigenen `done`-Wert speichern. Übergeben Sie beispielsweise `() => barStart()` an `setOnStart` des [Routers](https://webc.site/zh/ui/router) – der Router ruft ihn beim Ende der aktuellen Navigation auf.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)` startet eine Ladezählung und gibt eine idempotente `done()`-Funktion zum Beenden zurück. Mehrfaches Aufrufen von `done()` ist sicher
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)` kapselt eine asynchrone Aufgabe, startet und stoppt die Fortschrittsleiste automatisch und gibt das Ergebnis der Aufgabe zurück
+WAb-fcsP-HunFwL80wH-2A `barDone(host)` erzwingt den Abschluss und entfernt die Fortschrittsleiste auf dem angegebenen Host
+AH-q1DPGvCiLbrT33mXB7A `delay_ms` Verzögerung in Millisekunden bis zum Erscheinen, `0` bedeutet sofortiges Erscheinen
+1mLc3YfZ3-xV7WpMRtwzvA `host` Container-Knoten, an dem die Leiste angehängt wird, Standard ist `document.body`
+opb98Lq034CY2mLnJEs_VA Der Standardexport entspricht `barStart`
+@README.md/es/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra de progreso de actualización superior que aparece con retardo (compatible con idempotencia de instancia única y conteo concurrente)
+rg4B3zNjE6Ur3MbEdxKbjA Muestra una barra de progreso de carga que aparece con retardo en la parte superior de la ventana de visualización. El retardo predeterminado es de 200 milisegundos para evitar parpadeos en solicitudes rápidas; múltiples llamadas concurrentes se fusionan automáticamente en una única barra de progreso.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+OcWvUpVeiF2B7fTabUvlyA Una tarea asíncrona individual puede pasarse directamente a `barRun(fn)`, y tanto la finalización de la ejecución como la captura de un error detendrán el cronómetro. Al integrar manualmente, cada llamada a `barStart()` debe guardar su propio `done`. Por ejemplo, pasar `() => barStart()` a `setOnStart` de [rutas](https://webc.site/zh/ui/router), y la ruta lo invocará al final de la navegación actual.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: inicia un contador de carga y devuelve una función `done()` idempotente para finalizarlo. Las llamadas repetidas a `done()` son seguras.
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: envuelve una tarea asíncrona para iniciar y detener automáticamente la barra de progreso, devolviendo el resultado de la tarea.
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: finaliza y elimina forzosamente la barra de progreso en el host especificado.
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: retardo en milisegundos antes de que aparezca la barra. Un valor de `0` indica que se muestre inmediatamente.
+1mLc3YfZ3-xV7WpMRtwzvA `host`: nodo del contenedor donde se ancla la barra. El valor predeterminado es `document.body`.
+opb98Lq034CY2mLnJEs_VA La exportación por defecto es equivalente a `barStart`.
+@README.md/pt/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra de progresso de atualização no topo com exibição adiada (suporta idempotência de instância única e contagem concorrente)
+rg4B3zNjE6Ur3MbEdxKbjA Exibe uma barra de progresso de carregamento com exibição adiada no topo da viewport, com atraso padrão de 200 ms para evitar cintilação em solicitações rápidas; chamadas concorrentes múltiplas são mescladas automaticamente em uma única barra de progresso.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+OcWvUpVeiF2B7fTabUvlyA Uma única tarefa assíncrona pode ser passada diretamente para `barRun(fn)`, e a contagem será interrompida tanto ao final da execução quanto em caso de erro. Ao integrar manualmente, salve o próprio `done` a cada chamada de `barStart()`. Por exemplo, passe `() => barStart()` para o `setOnStart` do [roteador](https://webc.site/zh/ui/router); o roteador o chamará ao final da navegação atual.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportações
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Inicia uma contagem de carregamento e retorna a função `done()` idempotente para encerrar; chamadas repetidas de `done()` são seguras
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Envelopa uma tarefa assíncrona, inicia e para automaticamente a barra de progresso e retorna o resultado da tarefa
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Força a conclusão e remove a barra de progresso no host especificado
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Atraso em milissegundos antes da exibição; `0` indica exibição imediata
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Nó do contêiner de anexação; padrão `document.body`
+opb98Lq034CY2mLnJEs_VA A exportação padrão equivale a `barStart`
+@README.md/id/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Bilah kemajuan penyegaran atas yang muncul dengan penundaan (mendukung idempotensi singleton dan penghitungan konkuren)
+rg4B3zNjE6Ur3MbEdxKbjA Menampilkan bilah kemajuan pemuatan yang muncul dengan penundaan di bagian atas viewport, dengan penundaan default 200 milidetik untuk menghindari kedipan akibat permintaan cepat; beberapa panggilan konkuren secara otomatis digabungkan menjadi satu bilah kemajuan yang sama.
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin Integrasi
+OcWvUpVeiF2B7fTabUvlyA Satu tugas asinkron dapat langsung diserahkan ke `barRun(fn)`; penghitungan waktu akan berhenti saat eksekusi selesai atau terjadi error. Saat integrasi manual, setiap kali `barStart()` dipanggil, Anda perlu menyimpan `done`-nya sendiri. Misalnya, serahkan `() => barStart()` ke `setOnStart` dari [router](https://webc.site/zh/ui/router); router akan memanggilnya saat navigasi ini berakhir.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan ekspor
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Memulai penghitungan pemuatan sekali dan mengembalikan fungsi `done()` idempoten untuk mengakhirinya; memanggil `done()` berulang kali tetap aman
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Membungkus tugas asinkron untuk secara otomatis memulai dan menghentikan bilah kemajuan, lalu mengembalikan hasil tugas
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Memaksa penyelesaian dan menghapus bilah kemajuan pada host yang ditentukan
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Jumlah milidetik penundaan sebelum muncul; `0` berarti muncul segera
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Node kontainer tempat bilah dipasang, defaultnya `document.body`
+opb98Lq034CY2mLnJEs_VA Ekspor default sama dengan `barStart`
+@README.md/eu/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Atzeratuta agertzen den goiko freskatzeko aurrerapen-barra (singleton-identempotentzia eta kontaketa konkurrentea onartzen du)
+rg4B3zNjE6Ur3MbEdxKbjA Leihatilaren goialdean atzeratuta agertzen den kargatzeko aurrerapen-barra erakusten du; lehenespena 200 milisegundoko atzerapena da eskaera azkarren distira saihesteko, eta behin eta berriz egindako deialdi konkurrenteak automatikoki barra berean bateratzen dira.
+GLXeXqmhCV9wpm0sDhpnQA # Konexio-puntu nagusiak
+OcWvUpVeiF2B7fTabUvlyA Zeregin asinkrono bakarra zuzenean eman dakioke `barRun(fn)` funtzioari; exekuzioa amaitzean edo akats bat jaurtita, kronometroa geldituko da. Eskuz konektatzean, `barStart()` deialdi bakoitzean bere `done` adierazlea gordu behar da. Adibidez, `() => barStart()` funtzioa [bideratu](https://webc.site/zh/ui/router) moduluaren `setOnStart` propietateari ematen bada, bideratuak deialdia egingo du nabigazio-aldi hori amaitzean.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)` :kargatzeko kontaketa bat abiarazten du eta `done()` amaiera-funtzio identempotentea itzultzen du; errepikak `done()` deitzea segurua da
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)` :asinkronoaren zeregin bat ontzen du, aurrerapen-barra automatikoki abiarazten eta geldiarazten du, eta zereginaren emaitza itzultzen du
+WAb-fcsP-HunFwL80wH-2A `barDone(host)` :adierazitako ostalariaren aurrerapen-barra behartuz amaitu eta garbitu
+AH-q1DPGvCiLbrT33mXB7A `delay_ms` :agertzeko atzerapenaren milisegundak; `0` balioak berehala agertzea adierazten du
+1mLc3YfZ3-xV7WpMRtwzvA `host` :muntatzeko kontainer-nodoa; lehenespena `document.body` da
+opb98Lq034CY2mLnJEs_VA Lehenespeneko esportazioa `barStart`-ren berdina da
+@README.md/fi/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Viiveellä näkyviin tuleva yläreunan latauspalkki (tukee yksittäistapausta, idempotenssia ja rinnakkaislukua)
+rg4B3zNjE6Ur3MbEdxKbjA Näyttää näkymän yläreunassa viiveellä näkyviin tulevan latauspalkin. Oletusviive on 200 ms, jotta nopeiden pyyntöiden välkkymys vältetään. Useat rinnakkaiset kutsut yhdistetään automaattisesti samaksi latauspalkiksi.
+GLXeXqmhCV9wpm0sDhpnQA # Yhdistämisen avainkohdat
+OcWvUpVeiF2B7fTabUvlyA Yksittäinen epäsynkroninen tehtävä voidaan antaa suoraan `barRun(fn):lle`; ajanlasku pysähtyy, kun suoritus päättyy tai virhe heitetään. Manuaalisessa yhdistämisessä on tallennettava oma `done`-arvo jokaiselle `barStart()`-kutsulle. Esimerkiksi annetaan `() => barStart()` [reitinsoittimen](https://webc.site/zh/ui/router) `setOnStart`-toiminnolle, ja reitinsoitin kutsuu sitä tämän navigoinnin päättyessä.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrit ja exportit
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Käynnistää latauslaskennan ja palauttaa idempotentin `done()`-lopetustoiminnon, jonka toistuva kutsuminen on turvallista
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Pakkaa asynkronisen tehtävän, käynnistää ja lopettaa latauspalkin automaattisesti sekä palauttaa tehtävän tuloksen
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Pakottaa latauspalkin päätymään ja poistaa sen määritetystä isännästä
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Viive näkyviin tulemiseen millisekunteina, `0` tarkoittaa välitöntä näkyviintymistä
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Kiinnityskontainerin solmu, oletuksena `document.body`
+opb98Lq034CY2mLnJEs_VA Oletusexportti on sama kuin `barStart`
+@README.md/te/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ఆలస్యంగా కనిపించే పై భాగ రిఫ్రెష్ ప్రోగ్రెస్ బార్ (సింగిల్టన్ ఐడెంపోటెన్సీ మరియు కాన్కరెంట్ కౌంటింగ్‌కు మద్దతు)
+rg4B3zNjE6Ur3MbEdxKbjA వ్యూపోర్ట్ పై భాగంలో ఆలస్యంగా కనిపించే లోడింగ్ ప్రోగ్రెస్ బార్‌ను ప్రదర్శిస్తుంది; వేగవంతమైన అభ్యర్థనల వల్ల మిమ్మిర్లు నివారించడానికి డిఫాల్ట్‌గా 200 మిల్లీసెకన్ల ఆలస్యం ఉంటుంది. పదేపదే కాన్కరెంట్ పిలుపులు స్వయంచాలకంగా ఒకే ప్రోగ్రెస్ బార్‌లో కలిపివేయబడతాయి.
+GLXeXqmhCV9wpm0sDhpnQA # అనుసంధాన ప్రధాన అంశాలు
+OcWvUpVeiF2B7fTabUvlyA ఒక అసింక్రనస్ కార్యాన్ని నేరుగా `barRun(fn)`కు అప్పగించవచ్చు; అది పూర్తయినప్పుడు లేదా దోషం వెలువడినప్పుడు టైమర్ ఆగిపోతుంది. మాన్యువల్ అనుసంధానంలో, ప్రతిసారీ `barStart()` పిలిచినప్పుడు తన సొంత `done`ను సేవ్ చేసుకోవాలి. ఉదాహరణకు, `() => barStart()`ను [రౌటర్](https://webc.site/zh/ui/router)లోని `setOnStart`కు అప్పగిస్తే, రౌటర్ ప్రస్తుత నావిగేషన్ ముగిసినప్పుడు దాన్ని కాల్ చేస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతులు
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ఒక లోడింగ్ కౌంట్‌ను ప్రారంభించి, ఐడెంపోటెంట్ `done()` ముగింపు ఫంక్షన్‌ను తిరిగి ఇస్తుంది; `done()`‌ను పదేపదే పిలవడం సురక్షితం
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：అసింక్రనస్ టాస్క్‌ను పొతిలి, ప్రోగ్రెస్ బార్‌ను స్వయంచాలకంగా ప్రారంభించి ముగిస్తుంది; టాస్క్ ఫలితాన్ని తిరిగి ఇస్తుంది
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：నిర్దిష్ట హోస్ట్‌పై ప్రోగ్రెస్ బార్‌ను తప్పనిసరిగా పూర్తి చేసి తొలగిస్తుంది
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：కనిపించేందుకు ఉండే ఆలస్యం మిల్లీసెకన్లు; `0` అంటే వెంటనే కనిపించడం
+1mLc3YfZ3-xV7WpMRtwzvA `host`：మౌంట్ చేయాల్సిన కంటైనర్ నోడ్; డిఫాల్ట్‌గా `document.body`
+opb98Lq034CY2mLnJEs_VA డిఫాల్ట్ ఎగుమతి `barStart`‌కు సమానం
+@README.md/ta/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # தாமதமாகத் தோன்றும் மேல்புறப் புதுப்பிப்பு முன்னேற்றப் பட்டை (ஒற்றை நிகழ்வு இச்சைத்தன்மை மற்றும் ஒரே நேர எண்ணிக்கையை ஆதரிக்கிறது)
+rg4B3zNjE6Ur3MbEdxKbjA காட்சிப்புரையின் மேல்புறத்தில் தாமதமாகத் தோன்றும் பதிவேற்ற முன்னேற்றப் பட்டையைக் காட்டுகிறது; விரைவான கோரிக்கைகளால் ஏற்படும் மின்னலைத் தவிர்க்க, இயல்புநிலையில் 200 மில்லிவினாடிகள் தாமதிக்கிறது. ஒரே நேரத்தில் பலமுறை அழைத்தால், அவை தானாகவே ஒரே முன்னேற்றப் பட்டையாக ஒருங்கிணைக்கப்படும்.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய குறிப்புகள்
+OcWvUpVeiF2B7fTabUvlyA ஒரு தனித்தனி அசமநிலை பணியை நேரடியாக `barRun(fn)`-க்கு ஒப்பிடலாம்; நிறைவு அல்லது பிழை ஏற்பட்டால் நேரக்கணக்கு நிறுத்தப்படும். கைமுறையாக இணைக்கும்போது, ஒவ்வொரு `barStart()` அழைப்பிலும் தங்கள் சொந்த `done`-ஐ சேமிக்க வேண்டும். உதாரணமாக, `() => barStart()`-ஐ [ரூட்டிங்](https://webc.site/zh/ui/router) இன் `setOnStart`-க்கு ஒப்பிட்டால், ரூட்டிங் அந்த நேவிகேஷன் முடிவடையும்போது அதை அழைக்கும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ஒரு பதிவேற்ற எண்ணிக்கையைத் தொடங்கி, இச்சைத்தன்மை கொண்ட `done()` முடிவுச் செயலியைத் திருப்பித் தருகிறது; `done()`-ஐ மீண்டும் அழைப்பது பாதுகாப்பானது
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ஒரு சமநேரப் பணியைச் சுற்றிவளைத்து, முன்னேற்றப் பட்டையைத் தானாகத் தொடங்கி நிறுத்தி, பணியின் முடிவைத் திருப்பித் தருகிறது
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：குறிப்பிட்ட தாய்நோட்டிலுள்ள முன்னேற்றப் பட்டையை வற்புறுத்தி முடித்து, அதை அகற்றுகிறது
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：தோன்றுவதற்கான தாமத நேரம் மில்லிவினாடிகளில்; `0` என்றால் உடனடியாகத் தோன்றும்
+1mLc3YfZ3-xV7WpMRtwzvA `host`：இணைக்கப்படும் கண்டெய்னர் நோட்; இயல்புநிலை `document.body`
+opb98Lq034CY2mLnJEs_VA இயல்புநிலை ஏற்றுதல் `barStart`-க்குச் சமமானது
+@README.md/ckb/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # نوارێکی پێشکەوتنی نوێکردنەوەی سەرەوە کە بە دواخستن دەردەکەوێت (پشتگیری لە تاکنموونەیی یەکسان و ژماردنی هاوکات)
+rg4B3zNjE6Ur3MbEdxKbjA لە سەرەوەی بوارە بینراوەکەدا نوارێکی پێشکەوتنی بارکردن بە دەرکەوتنی دواخستوو پیشان بدە؛ بە شێوەی بنەڕەتی 200 میلی‌چرکە دوا دەخەن بۆ ڕاوەستێن لە درەوشانەوەی داواکارییە خێراکان، و چەند بانگکردنی هاوکاتی چەند جارە بە شێوەی خۆکار لە یەک نواردا یەک دەخرێنەوە.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+OcWvUpVeiF2B7fTabUvlyA هەر ئەرکێکی ناهەماهەنگ دەتوانرێت ڕاستەوخۆ بدرێت بە `barRun(fn)`؛ دوای تەواوبوونی جێبەجێکردن یان دەرئەنجامی هەڵە، ژماردنی کات ڕادەگیرێت. لە پەیوەستکردنی دەستیدا، هەر جارێک `barStart()` بانگ دەکرێت، دەبێت `done`ـی خۆت هەڵبگریت. بۆ نموونە، `() => barStart()` بدە بە `setOnStart`ـی [ڕوتینگ](https://webc.site/zh/ui/router)، ڕوتینگ لە کۆتایی ئەم گەشتەدا ئەو بانگ دەکات.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و دەرچوونەکان
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ژماردنی بارکردنی جارێک دەست پێ دەکات و فانکشنی تەواوکردنی یەکسان `done()` دەگەڕێنێتەوە، بانگکردنی دووبارەی `done()` سەلامەتە
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ئەرکی ناهەماهەنگ دەپێچێتەوە و بە شێوەی خۆکار نوارە پێشکەوتنەکە دەست پێ دەکات و وەستا دەکات و ئەنجامی ئەرکەکە دەگەڕێنێتەوە
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：نوارە پێشکەوتنەکەی سەر هۆستێکی دیاریکراو بە زۆر تەواو دەکات و پاک دەکاتەوە
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：ماوەی دواخستنی دەرکەوتن بە میلی‌چرکە، `0` واتە دەستبەجێ دەرکەوێت
+1mLc3YfZ3-xV7WpMRtwzvA `host`：گرێی کۆنتەینەری پەیوەستکردن، بە شێوەی بنەڕەتی `document.body`ـە
+opb98Lq034CY2mLnJEs_VA دەرچوونی بنەڕەتی هەمان `barStart`ـە
+@README.md/ky/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Кечигип көрүнүүчү жогорку жаңылоо прогресс тилкеси (синглтон идиентиптүүлүгү жана параллелдүү эсептөөнү колдойт)
+rg4B3zNjE6Ur3MbEdxKbjA Вьюпорттун жогорку жагында кечигип көрүнүүчү жүктөө прогресс тилкесин көрсөтөт; демейки кечигүү 200 миллисекунда — тез өтүүчү сурамдардан улам жарылып кетүүдөн сактануу үчүн; бир нече параллелдүү чакыруу автоматтык түрдө бир эле прогресс тилкесине бириктирилет.
+GLXeXqmhCV9wpm0sDhpnQA # Кошуу негиздери
+OcWvUpVeiF2B7fTabUvlyA Бир асинхрондук тапшырманы түздөн-түз `barRun(fn)` га өткөрүүгө болот; аткаруу аяктаганда же ката болгондо эсептөө токтолот. Кол менен кошууда ар бир `barStart()` үчүн өз `done` маанисиңизди сактап коюу керек. Мисалы, `() => barStart()` функциясин [маршрут](https://webc.site/zh/ui/router) дун `setOnStart` ыкмасына береңиз, маршрут бул навигация аяктаганда аны чакырат.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Жүктөө эсебин бир жолу баштап, идиентиптүү `done()` аяктоо функциясын кайтарат; `done()` функциясын кайталап чакыруу коопсуз
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Асинхрондуу тапшырманы ороп, прогресс тилкесин автоматтык түрдө иштетип-өчүрөт жана тапшырманын натыйжасын кайтарат
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Белгиленген хосттогу прогресс тилкесин мажбурлап аяктап, тазалайт
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Көрүнүүнүн кечигүүсүнүн миллисекундасы; `0` — дароо көрсөтүүнү билдирет
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Жабыштырылуучу контейнер түйүнү; демейки мааниси `document.body`
+opb98Lq034CY2mLnJEs_VA Демейки экспорт `barStart` менен бирдей
+@README.md/tg/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Тасмаи пешрафти навсозии болоӣ, ки бо таъхир пайдо мешавад (якнамунавии иделатӣ ва шумориши ҳамзамонро дастгирӣ мекунад)
+rg4B3zNjE6Ur3MbEdxKbjA Дар болои тиреза тасмаи пешрафти боркуниро бо таъхир нишон медиҳад; таъхири пешфарз 200 миллисония аст, то аз равшани зудгузар дар ҳолати дархостҳои тез пешгирӣ кунад. Чанд даъвати ҳамзамон худкор ба як тасмаи пешрафт муттаҳид карда мешаванд.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+OcWvUpVeiF2B7fTabUvlyA Як вазифаи асинхрониро мустақиман ба `barRun(fn)` супоридан мумкин аст; охири иҷро ё партобидани хато ҳарду ҳисобкунии вақтро меистонанд. Ҳангоми пайвасткунии дастӣ, ҳар дафъаи `barStart()` бояд `done`-и худро нигоҳ дорад. Масалан, `() => barStart()`-ро ба `setOnStart`-и [роутинг](https://webc.site/zh/ui/router) супоред; роутинг онро дар охири навигатсияи ҷорӣ мехонад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва баромадҳо
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Шумориши як боркуниро оғоз карда, функсияи иделатии анҷоми `done()`-ро бармегардонад; даъвати такрории `done()` бехатар аст
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Кори асинхрониро печонда, тасмаи пешрафтро худкор оғоз ва хатм мекунад ва натиҷаи корро бармегардонад
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Тасмаи пешрафти меҳмондори муайянро маҷбуран ба анҷом расонда, пок мекунад
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Санҷидаи таъхири пайдошавӣ бо миллисония; `0` маънои пайдошавии фавриро дорад
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Гиреҳи контейнери васлкунӣ; пешфарз `document.body` аст
+opb98Lq034CY2mLnJEs_VA Баромади пешфарз бо `barStart` якхела аст
+@README.md/ga/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra seolta ardaithe a thaispeántar go moill (tacaíonn le h-idimpeicteacht aonair agus le comhaireamh comhthráthach)
+rg4B3zNjE6Ur3MbEdxKbjA Taispeánann sé barra seolta luchtaithe a thaispeántar go moill ag barr an fhraoigh; is é 200 milliseicind an moill réamhshocraithe chun sciathán ó ghlaoigh tapa a sheachaint, agus comhtháthaítear glaoigh comhthráthacha iolracha go huathoibríoch sa bharra céanna.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascachta
+OcWvUpVeiF2B7fTabUvlyA Is féidir tasc aonair asioncronach a thabhairt go díreach do `barRun(fn)`; stopfaidh an ríomh ama nuair a chríochnaíonn an rith nó nuair a chuirtear earráid. Nuair a dhéantar nascadh lámhach, caithfear do `done` féin a shábháil gach uair a thugtar `barStart()`. Mar shampla, má thugtar `() => barStart()` do `setOnStart` an [ródaire](https://webc.site/zh/ui/router), glaochfaidh an ródaire air nuair a chríochnóidh an nascadh seo.
+TavC9qa-0VxLnyqVAHBTug # Samplaí Úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraiméadair agus Aschuir
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Tosaíonn sé comhaireamh luchtaithe uair amháin agus filleann sé ar fhheidhim chríochnaithe idimpeictiúil `done()`; tá sé sábháilte `done()` a ghlaodh arís
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Cuimsíonn sé tasc asioncronach, toschaíonn agus stopann sé an barra seolta go huathoibríoch, agus filleann sé ar thoradh an tasc
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Críochnaíonn sé go héigeantach agus glanann sé an barra seolta ón óstach ar aghaidh
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: An moill i milliseicinnidí sula dtaispeántar; ciallaíonn `0` go dtaispeántar láithreach
+1mLc3YfZ3-xV7WpMRtwzvA `host`: An nóid coimeádáin le nascadh; is é `document.body` an réamhshocrú
+opb98Lq034CY2mLnJEs_VA Is ionann an t-aschur réamhshocraithe agus `barStart`
+@README.md/el/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Μπάρα προόδου ενημέρωσης στην κορυφή με καθυστερημένη εμφάνιση (υποστηρίζει ιδεμφορική μοναδικότητα και παράλληλη αριθμοληψία)
+rg4B3zNjE6Ur3MbEdxKbjA Εμφανίζει στην κορυφή του παραθύρου προβολής μια μπάρα προόδου φόρτωσης με καθυστερημένη εμφάνιση. Η προεπιλεγμένη καθυστέρηση είναι 200 χιλιοστά του δευτερολέπτου, ώστε να αποφεύγεται το φλας από γρήγορες αιτήσεις, ενώ πολλαπλές παράλληλες κλήσεις συγχωνεύονται αυτόματα σε μία μπάρα προόδου.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία σύνδεσης
+OcWvUpVeiF2B7fTabUvlyA Μια μεμονωμένη ασύγχρονη εργασία μπορεί να ανατεθεί απευθείας στο `barRun(fn)`· είτε ολοκληρωθεί είτε εκτεθεί σφάλμα, ο χρονομετρητής σταματά. Κατά τη χειροκίνητη σύνδεση, κάθε κλήση του `barStart()` πρέπει να αποθηκεύει το δικό της `done`. Για παράδειγμα, αν παρακατευθείατε το `() => barStart()` στο `setOnStart` του [δρομολογητή](https://webc.site/zh/ui/router), ο δρομολογητής θα το καλέσει όταν ολοκληρωθεί αυτή η πλοήγηση.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Εκκινεί έναν μετρητή φόρτωσης και επιστρέφει την ιδεμφορική συνάρτηση `done()` για λήξη. Η επαναληπτική κλήση του `done()` είναι ασφαλής.
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Περιβάλλει μια ασύγχρονη εργασία, εκκινώντας και διακόπτοντας αυτόματα τη μπάρα προόδου, και επιστρέφει το αποτέλεσμα της εργασίας.
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Ανάγκαστη ολοκλήρωση και διαγραφή της μπάρας προόδου στον καθορισμένο φορέα.
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Καθυστέρηση εμφάνισης σε χιλιοστά του δευτερολέπτου· η τιμή `0` σημαίνει άμεση εμφάνιση.
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Κόμβος-περιέκτης στον οποίο προσαρτάται η μπάρα· προεπιλογή `document.body`.
+opb98Lq034CY2mLnJEs_VA Η προεπιλεγμένη εξαγωγή είναι ίδια με τη `barStart`.
+@README.md/bn/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # বিলম্বিতভাবে প্রদর্শিত শীর্ষ রিফ্রেশ প্রগতি বার (একক ইনস্ট্যান্স পাওয়ার-আইডেম্পোটেন্সি ও সমকালীন গণনা সমর্থিত)
+rg4B3zNjE6Ur3MbEdxKbjA ভিউপোর্টের শীর্ষে বিলম্বিতভাবে প্রদর্শিত লোডিং প্রগতি বার দেখায়, ডিফল্ট বিলম্ব 200 মিলিসেকেন্ড যাতে দ্রুত অনুরোধের ঝলক এড়ানো যায়, একাধিক সমকালীন কল স্বয়ংক্রিয়ভাবে একই প্রগতি বারে একীভূত হয়
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+OcWvUpVeiF2B7fTabUvlyA একটি অসমকালীন কাজ সরাসরি `barRun(fn)`-এর হাতে দেওয়া যায়; কাজ শেষ হলে বা ত্রুটি উঠলে টাইমিং থেমে যাবে। ম্যানুয়ালি সংযোগ করার সময় প্রতিবার `barStart()`-এর নিজস্ব `done` সংরক্ষণ করতে হবে। যেমন, `() => barStart()`-কে [রাউটিং](https://webc.site/zh/ui/router)-এর `setOnStart`-এ দিলে রাউটিং বর্তমান নেভিগেশন শেষে সেটি কল করবে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：একবার লোডিং গণনা শুরু করে এবং পাওয়ার-আইডেম্পোটেন্ট `done()` সমাপ্তি ফাংশন ফেরত দেয়; `done()` বারবার কল করা নিরাপদ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：অ্যাসিঙ্ক্রোনাস টাস্ককে প্যাকেজ করে স্বয়ংক্রিয়ভাবে প্রগতি বার চালু ও বন্ধ করে এবং টাস্কের ফলাফল ফেরত দেয়
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：নির্দিষ্ট হোস্টের প্রগতি বার জোরপূর্বক সমাপ্ত করে পরিষ্কার করে দেয়
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：প্রদর্শন বিলম্বের মিলিসেকেন্ড সংখ্যা; `0` মানে তৎক্ষণাৎ প্রদর্শিত হবে
+1mLc3YfZ3-xV7WpMRtwzvA `host`：সংযোগের কনটেইনার নোড; ডিফল্ট `document.body`
+opb98Lq034CY2mLnJEs_VA ডিফল্ট এক্সপোর্ট `barStart`-এর সমতুল্য
+@README.md/hy/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Կախված ցուցադրվող վերին թարմացման առաջընթացի շերտ (աջակցում է մեկ օրինակի իդեմպոտենտությանը և համաժամանակյա հաշվարկներին)
+rg4B3zNjE6Ur3MbEdxKbjA Պատուհանի վերևում ցուցադրում է կախված ցուցադրվող բեռնման առաջընթացի շերտը։ Ըստ լռելյաց՝ ուշացումը 200 միլիվայրկյան է՝ արագ հարցումների ժամանակ վեգսումներից խուսափելու համար։ Բազմակի համաժամանակյա կանչերն ինքնաբերաբար միավորվում են մեկ առաջընթացի շերտի մեջ։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+OcWvUpVeiF2B7fTabUvlyA Մեկ ասինխրոն առաջադրանք կարելի է անմիջապես հանձնել `barRun(fn)`-ին․ կատարման ավարտի կամ բացառության առաջացման դեպքում հաշվարկը կդադարեցվի։ Ձեռքով միացնելիս ամեն անգամ `barStart()`-ից հետո պետք է պահպանել իր `done`-ը։ Օրինակ՝ եթե `() => barStart()`-ը հանձնեք [ուղղորդիչի](https://webc.site/zh/ui/router) `setOnStart`-ին, ուղղորդիչը այն կկանչի այս նավիգացիայի ավարտի պահին։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտահանումներ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`․ մեկ անգամ մեկնարկում է բեռնման հաշվարկը և վերադարձնում իդեմպոտենտ `done()` ավարտի ֆունկցիան․ `done()`-ի կրկնակի կանչերն անվտանգ են
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`․ փաթեթավորում է ասինխրոն առաջադրանքը՝ ինքնաբերաբար մեկնարկելով և դադարեցնելով առաջընթացի շերտը, և վերադարձնում առաջադրանքի արդյունքը
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`․ հարկադրաբար ավարտում և մաքրում է նշված հյուրընկալողի առաջընթացի շերտը
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`․ ցուցադրման ուշացումը միլիվայրկյաններով․ `0`-ն նշանակում է ցուցադրել անմիջապես
+1mLc3YfZ3-xV7WpMRtwzvA `host`․ կցման կոնտեյների հանգույցը․ ըստ լռելյաց՝ `document.body`
+opb98Lq034CY2mLnJEs_VA Ըստ լռելյաց արտահանումը նույնն է, ինչ `barStart`-ը
+@README.md/gu/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # મોડું દેખાતી ટોચની રિફ્રેશ પ્રગતિ પટ્ટી (એકલ-ઉદાહરણ પાવર-સમાનતા અને સમકાલીન ગણતરીને સમર્થન આપે છે)
+rg4B3zNjE6Ur3MbEdxKbjA વ્યૂપોર્ટની ટોચે મોડું દેખાતી લોડિંગ પ્રગતિ પટ્ટી દર્શાવે છે; ઝડપી અરજીઓના ઝબકારાથી બચવા ડિફૉલ્ટ 200 મિલિસેકન્ડની મોડાશ રાખે છે, અને અનેક સમકાલીન કૉલો સ્વયંસ્વચાલિત રીતે એક જ પ્રગતિ પટ્ટીમાં સંયોજિત થાય છે.
+GLXeXqmhCV9wpm0sDhpnQA # જોડાણના મુખ્ય બિંદુઓ
+OcWvUpVeiF2B7fTabUvlyA એક એસિંક્રોનસ કાર્ય સીધું જ `barRun(fn)`ને સોંપી શકાય છે; કાર્ય પૂર્ણ થાય અથવા ત્રુટિ આવે ત્યારે ટાઇમિંગ બંધ થઈ જાય છે. મેન્યુઅલ રીતે જોડતી વખતે, દરેક વખતે `barStart()` કૉલ કરતી વખતે પોતાનો `done` સાચવવો જરૂરી છે. ઉદાહરણ તરીકે, `() => barStart()`ને [રાઉટર](https://webc.site/zh/ui/router)ના `setOnStart`માં પસાર કરો, તો રાઉટર આ નેવિગેશન પૂર્ણ થતાં જ તેને કૉલ કરશે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # પેરામીટરો અને એક્સપોર્ટ્સ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: લોડિંગ ગણતરી શરૂ કરે છે અને પાવર-સમાન `done()` સમાપ્તિ ફંક્શન પાછું આપે છે; `done()`ને વારંવાર કૉલ કરવું સુરક્ષિત છે
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: એસિંક્રોનસ કાર્યને વ્રાપ કરી પ્રગતિ પટ્ટી સ્વયંસ્વચાલિત રીતે શરૂ અને બંધ કરે છે તથા કાર્યનું પરિણામ પાછું આપે છે
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: નિર્દિષ્ટ હોસ્ટ પરની પ્રગતિ પટ્ટીને જબરદસ્તી પૂર્ણ કરીને સાફ કરે છે
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: દેખાવમાં મોડાશના મિલિસેકન્ડ; `0`નો અર્થ તરત દેખાવ
+1mLc3YfZ3-xV7WpMRtwzvA `host`: માઉન્ટ કરવા માટેનો કન્ટેનર નોડ, ડિફૉલ્ટ `document.body`
+opb98Lq034CY2mLnJEs_VA ડિફૉલ્ટ એક્સપોર્ટ `barStart` જેવું જ છે
+@README.md/pl/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Opóźniony pasek postępu odświeżania na górze (obsługuje pojedyncze wystąpienie, idempotentność i współbieżne liczenie)
+rg4B3zNjE6Ur3MbEdxKbjA Wyświetla na górze widoku opóźniony pasek postępu ładowania. Domyślnie opóźnienie wynosi 200 milisekund, aby uniknąć migotania przy szybkich żądaniach; wielokrotne współbieżne wywołania są automatycznie łączone w jeden pasek postępu.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+OcWvUpVeiF2B7fTabUvlyA Pojedyncze zadanie asynchroniczne można bezpośrednio przekazać do `barRun(fn)` — zarówno po zakończeniu, jak i po błędzie licznik zostanie zatrzymany. Przy ręcznej integracji należy za każdym razem po wywołaniu `barStart()` zapisać własny `done`. Na przykład przekazując `() => barStart()` do `setOnStart` [routera](https://webc.site/zh/ui/router), router wywoła ją po zakończeniu bieżącej nawigacji.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry i eksporty
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: uruchamia liczenie ładowania i zwraca idempotentną funkcję `done()` do jego zakończenia; wielokrotne wywołanie `done()` jest bezpieczne
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: opakowuje zadanie asynchroniczne, automatycznie uruchamiając i zatrzymując pasek postępu, a następnie zwraca wynik zadania
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: wymusza zakończenie i usuwa pasek postępu na określonym hoście
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: opóźnienie wyświetlenia w milisekundach; `0` oznacza natychmiastowe wyświetlenie
+1mLc3YfZ3-xV7WpMRtwzvA `host`: węzeł kontenera, do którego przypinany jest pasek; domyślnie `document.body`
+opb98Lq034CY2mLnJEs_VA Domyślny eksport jest tożsamy z `barStart`
+@README.md/mr/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # विलंबितपणे दिसणारी वरची रिफ्रेश प्रगती पट्टी (सिंगलटन आयडेम्पोटन्स आणि कन्क्रेन्ट काउंटिंग समर्थित)
+rg4B3zNjE6Ur3MbEdxKbjA व्ह्यूपोर्टच्या वरच्या भागात विलंबितपणे दिसणारी लोडिंग प्रगती पट्टी दर्शवते. डीफॉल्टने 200 मिलिसेकंदांचा विलंब असतो, ज्यामुळे द्रुत विनंत्यांमुळे होणारा चमक टाळला जातो; अनेक कन्क्रेन्ट कॉलस् स्वयंचलितपणे एकाच प्रगती पट्टीत एकत्र केले जातात.
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण मुद्दे
+OcWvUpVeiF2B7fTabUvlyA एक असिंक्रोनस कार्य थेट `barRun(fn)` ला सोपवता येते; कार्य संपल्यावर किंवा त्रुटी आल्यास टाइमिंग थांबते. मॅन्युअल एकीकरण करताना, प्रत्येक `barStart()` वेळी स्वतःचा `done` सेव्ह करावा लागतो. उदाहरणार्थ, `() => barStart()` हे [राउटर](https://webc.site/zh/ui/router) च्या `setOnStart` ला दिले असता, राउटर या नेव्हिगेशन संपताना ते कॉल करेल.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर आणि एक्सपोर्ट
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：लोडिंग काउंटिंग सुरू करते आणि आयडेम्पोट `done()` समाप्ती फंक्शन परत करते; `done()` ची पुनरावृत्ती सुरक्षित आहे
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：अ‍ॅसिंक टास्कचा व्रॅप करून प्रगती पट्टी स्वयंचलितपणे सुरू-बंद करते आणि टास्कचा निकाल परत करते
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：निर्दिष्ट होस्टवरील प्रगती पट्टी सक्तीने पूर्ण करून काढून टाकते
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：दिसण्यासाठीचा विलंब (मिलिसेकंदांत); `0` म्हणजे त्वरित दिसणे
+1mLc3YfZ3-xV7WpMRtwzvA `host`：माउंट करण्यासाठीचा कंटेनर नोड; डीफॉल्टने `document.body`
+opb98Lq034CY2mLnJEs_VA डीफॉल्ट एक्सपोर्ट `barStart` सारखाच
+@README.md/tr/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Gecikmeli görünen üst yükleme ilerleme çubuğu (tekil örnek idempotentliği ve eşzamanlı sayımı destekler)
+rg4B3zNjE6Ur3MbEdxKbjA Görüntüleme alanının üst kısmında gecikmeli olarak görünen bir yükleme ilerleme çubuğu gösterir. Varsayılan olarak 200 ms gecikme ile hızlı isteklerden kaynaklanan parlamayı önler; birden fazla eşzamanlı çağrı otomatik olarak tek bir ilerleme çubuğunda birleştirilir.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyon noktaları
+OcWvUpVeiF2B7fTabUvlyA Bir asenkron görevi doğrudan `barRun(fn)`'e verebilirsiniz; görev tamamlandığında veya hata fırlatıldığında zamanlayıcı durur. Manuel entegrasyonda, her `barStart()` çağrısında kendi `done` referansınızı kaydetmelisiniz. Örneğin `() => barStart()` ifadesini [yönlendirici](https://webc.site/zh/ui/router)'nin `setOnStart` özelliğine verirseniz, yönlendirici bu gezinti tamamlandığında onu çağırır.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametreler ve dışa aktarımlar
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Bir yükleme sayımını başlatır ve idempotent `done()` bitiş fonksiyonunu döndürür; `done()` fonksiyonunun tekrar çağrılması güvenlidir
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Asenkron görevi sarmalar, ilerleme çubuğunu otomatik olarak başlatıp durdurur ve görevin sonucunu döndürür
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Belirtilen ana makine üzerindeki ilerleme çubuğunu zorla tamamlar ve temizler
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Gecikme süresi (milisaniye); `0` hemen gösterileceği anlamına gelir
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Bağlanacak kapsayıcı düğüm; varsayılan `document.body`
+opb98Lq034CY2mLnJEs_VA Varsayılan dışa aktarım `barStart` ile aynıdır
+@README.md/mn/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Хойшин харуулалттай дээд шинэчлэлтийн явцын мөр (Нэг тохиолдлын иделпотент чанар болон зэрэгцээ тооллогыг дэмждэг)
+rg4B3zNjE6Ur3MbEdxKbjA Харуулалтын дээд хэсэгт хойшин гарч ирдэг ачааллын явцын мөрийг харуулна. Анхдагч хойшлуулалт нь 200 миллисекунд бөгөөд хурдан хүсэлтээс үүсэх гялалзлыг арилгана. Олон зэрэгцээ дуудлага хийх үед автоматлан нэг ижил явцын мөр болгон нэгтгэнэ.
+GLXeXqmhCV9wpm0sDhpnQA # Холбогдох гол зүйлс
+OcWvUpVeiF2B7fTabUvlyA Нэг асинхрон даалгаврыг шууд `barRun(fn)`-д өгч болно. Гүйцэтгэл дуусах эсвэл алдаа гаргахад хэмжилт зогсоно. Гар аргаар холбохдоо `barStart()`-ыг дуудсан бүрд өөрийн `done`-ыг хадгалах хэрэгтэй. Жишээлбэл, `() => barStart()`-ыг [маршрут](https://webc.site/zh/ui/router)-ын `setOnStart`-д өгвөл маршрут энэ удаагийн навигаци дуусахад түүнийг дуудна.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглэх жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрүүд болон экспортууд
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：Ачааллын тооллогыг нэг удаа эхлүүлж, иделпотент `done()` дуусгах функцийг буцаана. `done()`-ыг давтан дуудах нь аюулгүй
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：Асинхрон даалгаврыг ороолж, явцын мөрийг автоматлан эхлүүлэн зогсоохын зэрэгцээ даалгаврын үр дүнг буцаана
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：Алдаа дуусгаж, тодорхойлсон хост дээрх явцын мөрийг цэвэрлэнэ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：Харуулалтыг хойшлуулах миллисекунд. `0` бол даруй харуулна
+1mLc3YfZ3-xV7WpMRtwzvA `host`：Хавсаргах контейнерийн нод. Анхдагч нь `document.body`
+opb98Lq034CY2mLnJEs_VA Анхдагч экспортууд нь `barStart`-тай ижил
+@README.md/kn/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ವಿಳಂಬಿತವಾಗಿ ಕಾಣಿಸಿಕೊಳ್ಳುವ ಮೇಲ್ಭಾಗದ ರಿಫ್ರೆಶ್ ಪ್ರಗತಿ ಪಟ್ಟಿ (ಏಕ-ಉದಾಹರಣೆ ಪವಿಡ್‌ನೆಂಟ್ ಮತ್ತು ಸಮಕಾಲಿಕ ಎಣಿಕೆ ಬೆಂಬಲಿತ)
+rg4B3zNjE6Ur3MbEdxKbjA ವ್ಯೂಪೋರ್ಟ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿ ವಿಳಂಬಿತವಾಗಿ ಕಾಣಿಸಿಕೊಳ್ಳುವ ಲೋಡಿಂಗ್ ಪ್ರಗತಿ ಪಟ್ಟಿಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ; ಡೀಫಾಲ್ಟ್‌ವಾಗಿ 200 ಮಿಲಿಸೆಕೆಂಡ್ ವಿಳಂಬವಿರಿಸಿ ವೇಗವಾದ ಅನುರೋಧಗಳ ಮಿಂಚು ಪರಿಣಾಮವನ್ನು ತಪ್ಪಿಸಲಾಗುತ್ತದೆ. ಹಲವಾರು ಸಮಕಾಲಿಕ ಕರೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಒಂದೇ ಪ್ರಗತಿ ಪಟ್ಟಿಯಾಗಿ ವಿಲೀನಗೊಳಿಸಲಾಗುತ್ತದೆ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಯೋಜನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+OcWvUpVeiF2B7fTabUvlyA ಒಂದೊಂದು ಅಸಮಕಾಲಿಕ ಕಾರ್ಯವನ್ನು ನೇರವಾಗಿ `barRun(fn)`ಗೆ ವಹಿಸಬಹುದು; ಅದು ಪೂರ್ಣಗೊಂಡಾಗ ಅಥವಾ ದೋಷ ಎದುರಾದಾಗ ಸಮಯಮಾಪನ ನಿಂತುಹೋಗುತ್ತದೆ. ಕೈಯಾರೆ ಸಂಯೋಜಿಸುವಾಗ, ಪ್ರತಿ ಬಾರಿ `barStart()` ಕರೆಯುವಾಗ ಅದರ ಸ್ವಂತ `done` ಅನ್ನು ಸಂಗ್ರಹಿಸಿಕೊಳ್ಳಬೇಕು. ಉದಾಹರಣೆಗೆ, `() => barStart()` ಅನ್ನು [ರೂಟರ್](https://webc.site/zh/ui/router)ನ `setOnStart`ಗೆ ವಹಿಸಿದರೆ, ರೂಟರ್ ಈ ನ್ಯಾವಿಗೇಷನ್ ಮುಗಿದಾಗ ಅದನ್ನು ಕರೆಯುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: ಒಮ್ಮೆ ಲೋಡಿಂಗ್ ಎಣಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ, ಪವಿಡ್‌ನೆಂಟ್ `done()` ಮುಕ್ತಾಯ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; `done()` ಅನ್ನು ಪುನರಾವರ್ತಿಸಿ ಕರೆ ಮಾಡುವುದು ಸುರಕ್ಷಿತ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: ಅಸಿಂಕ್ ಕಾರ್ಯವನ್ನು ಸುತ್ತುವರಿಸಿ, ಪ್ರಗತಿ ಪಟ್ಟಿಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ ನಿಲ್ಲಿಸುತ್ತದೆ ಮತ್ತು ಕಾರ್ಯದ ಫಲಿತಾಂಶವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: ನಿರ್ದಿಷ್ಟ ಹೋಸ್ಟ್‌ನಲ್ಲಿರುವ ಪ್ರಗತಿ ಪಟ್ಟಿಯನ್ನು ಬಲವಂತವಾಗಿ ಪೂರ್ಣಗೊಳಿಸಿ ತೆರವುಗೊಳಿಸುತ್ತದೆ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: ವಿಳಂಬಿತ ಕಾಣಿಸಿಕೊಳ್ಳುವಿಕೆಯ ಮಿಲಿಸೆಕೆಂಡ್ ಸಂಖ್ಯೆ; `0` ಎಂದರೆ ತಕ್ಷಣ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ
+1mLc3YfZ3-xV7WpMRtwzvA `host`: ಅಳವಡಿಸುವ ಕಂಟೇನರ್ ನೋಡ್; ಡೀಫಾಲ್ಟ್‌ವಾಗಿ `document.body`
+opb98Lq034CY2mLnJEs_VA ಡೀಫಾಲ್ಟ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `barStart` ಗೆ ಸಮಾನ
+@README.md/ur/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # تاخیر سے ظاہر ہونے والا اوپری ریفریش پروگریس بار (سنگل ٹوکنِڈ پائڈینٹ اور متوازی شمار کی حمایت)
+rg4B3zNjE6Ur3MbEdxKbjA ویو پورٹ کے اوپری حصے میں تاخیر سے ظاہر ہونے والی لوڈنگ پروگریس بار دکھائیں؛ ڈیفالٹ طور پر 200 ملی سیکنڈ کی تاخیر، تاکہ تیز درخواستوں کی جھلملاہٹ سے بچا جا سکے، متعدد متوازی کالز خودکار طور پر ایک ہی پروگریس بار میں ضم ہو جاتی ہیں۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+OcWvUpVeiF2B7fTabUvlyA اکیلا غیر متزامن ٹاسک براہِ راست `barRun(fn)` کو دیا جا سکتا ہے؛ عمل کے ختم ہونے یا ایرر کی پھینکے جانے، دونوں صورتوں میں ٹائمر رک جائے گا۔ دستی انضمام کے دوران، ہر بار `barStart()` کو اپنے `done` کو محفوظ کرنا ہوگا۔ مثلاً `() => barStart()` کو [راؤٹر](https://webc.site/zh/ui/router) کے `setOnStart` میں دیا جائے، تو راؤٹر اس نیویگیشن کے اختتام پر اسے کال کرے گا۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ایک لوڈنگ کاؤنٹ شروع کریں اور پائیدینٹ `done()` اختتامی فنکشن واپس کریں، `done()` کو بار بار کال کرنا محفوظ ہے
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ایسائنک ٹاسک کو لفٹ کریں، پروگریس بار کو خودکار طور پر شروع اور روکیں اور ٹاسک کا نتیجہ واپس کریں
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：مقررہ میزبان پر پروگریس بار کو مجبوری سے مکمل کریں اور صاف کریں
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：ظاہر ہونے کی تاخیر (ملی سیکنڈ میں)، `0` کا مطلب ہے فوری طور پر ظاہر کریں
+1mLc3YfZ3-xV7WpMRtwzvA `host`：ماؤنٹ کنٹینر نوڈ، ڈیفالٹ `document.body`
+opb98Lq034CY2mLnJEs_VA ڈیفالٹ ایکسپورٹ `barStart` کے مساوی ہے
+@README.md/vi/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Thanh tiến trình làm mới đầu trang hiển thị trễ (hỗ trợ tính đơn thể, lũy đẳng và đếm đồng thời)
+rg4B3zNjE6Ur3MbEdxKbjA Hiển thị thanh tiến trình tải với độ trễ ở đầu viewport, mặc định trễ 200 mili-giây để tránh nhấp nháy do yêu cầu nhanh, nhiều lần gọi đồng thời sẽ tự động hợp nhất thành một thanh tiến trình duy nhất.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+OcWvUpVeiF2B7fTabUvlyA Một tác vụ bất đồng bộ đơn lẻ có thể được giao trực tiếp cho `barRun(fn)`, việc đếm thời gian sẽ dừng lại khi tác vụ hoàn tất hoặc ném ra lỗi. Khi tích hợp thủ công, mỗi lần gọi `barStart()` đều cần lưu lại hàm `done` của riêng nó. Ví dụ, nếu giao `() => barStart()` cho `setOnStart` của [router](https://webc.site/zh/ui/router), router sẽ gọi hàm này khi lần điều hướng hiện tại kết thúc.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Tham số và hàm xuất
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：Khởi tạo một lượt đếm tải và trả về hàm kết thúc `done()` có tính lũy đẳng, việc gọi lại `done()` nhiều lần vẫn an toàn
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：Bọc một tác vụ bất đồng bộ để tự động khởi động và dừng thanh tiến trình, đồng thời trả về kết quả tác vụ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：Buộc hoàn tất và xóa thanh tiến trình trên host được chỉ định
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：Số mili-giây trễ trước khi hiển thị, `0` nghĩa là hiển thị ngay lập tức
+1mLc3YfZ3-xV7WpMRtwzvA `host`：Nút chứa để gắn thanh tiến trình, mặc định là `document.body`
+opb98Lq034CY2mLnJEs_VA Hàm xuất mặc định tương đương với `barStart`
+@README.md/ms/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Bar kemajuan penyegaran atas yang muncul dengan lengah (menyokong idempotensi single dan kiraan serentak)
+rg4B3zNjE6Ur3MbEdxKbjA Memaparkan bar kemajuan pemuatan yang muncul dengan lengah di bahagian atas tetingkap paparan. Lengah lalai ialah 200 milisaat untuk mengelakkan kelipan akibat permintaan pantas; beberapa panggilan serentak akan digabungkan secara automatik menjadi satu bar kemajuan yang sama.
+GLXeXqmhCV9wpm0sDhpnQA # Titik utama penyepaduan
+OcWvUpVeiF2B7fTabUvlyA Tugasan asinkron tunggal boleh diserahkan terus kepada `barRun(fn)`; pengiraan masa akan berhenti sama ada laksanaan berakhir atau ralat dilemparkan. Semasa penyepaduan manual, setiap kali `barStart()` dipanggil, anda perlu menyimpan `done` anda sendiri. Contohnya, serahkan `() => barStart()` kepada `setOnStart` [penyahala](https://webc.site/zh/ui/router); penyahala akan memanggilnya apabila navigasi semasa berakhir.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan eksport
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Memulakan kiraan pemuatan sekali dan mengembalikan fungsi penamat `done()` yang idempoten; panggilan berulang kepada `done()` adalah selamat
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Membungkus tugas asinkron untuk memulakan dan menghentikan bar kemajuan secara automatik serta mengembalikan hasil tugas
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Memaksa penyelesaian dan membersihkan bar kemajuan pada hos yang ditentukan
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Tempoh lengah dalam milisaat sebelum bar muncul; `0` bermaksud paparan serta-merta
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Nod bekas pemasangan; lalai ialah `document.body`
+opb98Lq034CY2mLnJEs_VA Eksport lalai adalah sama dengan `barStart`
+@README.md/nl/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Vertraagd verschijnende verversingsbalk bovenaan (met ondersteuning voor singleton-idempotentie en gelijktijdige telling)
+rg4B3zNjE6Ur3MbEdxKbjA Toont een vertraagd verschijnende laadstatusbalk bovenaan het zichtbare venster. Standaard wordt een vertraging van 200 milliseconden toegepast om flikkering bij snelle verzoeken te voorkomen. Meerdere gelijktijdige aanroepen worden automatisch samengevoegd tot één enkele balk.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke punten voor integratie
+OcWvUpVeiF2B7fTabUvlyA Een enkele asynchrone taak kan rechtstreeks aan `barRun(fn)` worden overgedragen; de timing stopt zodra de uitvoering is voltooid of er een fout wordt gegenereerd. Bij handmatige integratie moet bij elke `barStart()`-aanroep de eigen `done`-functie worden opgeslagen. Als u bijvoorbeeld `() => barStart()` toewijst aan `setOnStart` van de [router](https://webc.site/zh/ui/router), zal de router deze aan het einde van de huidige navigatie aanroepen.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: start een laadtelling en retourneert een idempotente `done()`-functie om de telling te beëindigen, herhaalde aanroepen van `done()` zijn veilig
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: omhult een asynchrone taak, start en stopt automatisch de statusbalk en retourneert het resultaat van de taak
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: dwingt het voltooien en verwijdert de statusbalk op de opgegeven host
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: de vertraging in milliseconden voor weergave, `0` betekent onmiddellijke weergave
+1mLc3YfZ3-xV7WpMRtwzvA `host`: het containerknooppunt waaraan de balk wordt gekoppeld, standaard `document.body`
+opb98Lq034CY2mLnJEs_VA De standaardexport is identiek aan `barStart`
+@README.md/ar/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # شريط تقدم التحديث العلوي الذي يظهر بتأخير (يدعم الحالة الأحادية التكافؤية والعدّ المتزامن)
+rg4B3zNjE6Ur3MbEdxKbjA يُظهر شريط تقدم تحميل في الجزء العلوي من نافذة العرض، يظهر بتأخير افتراضي مدته 200 مللي ثانية لتجنّب وميض الطلبات السريعة، وتمتَزج الاستدعاءات المتزامنة المتعددة تلقائيًا في شريط تقدم واحد.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للربط
+OcWvUpVeiF2B7fTabUvlyA يمكن تمرير مهمة غير متزامنة واحدة مباشرةً إلى `barRun(fn)`، وسيتوقف عداد الوقت عند اكتمال التنفيذ أو عند حدوث خطأ. عند الربط يدويًا، يجب حفظ `done` الخاص بكل استدعاء لـ `barStart()`. على سبيل المثال، عند تمرير `() => barStart()` إلى `setOnStart` الخاص بـ [التوجيه](https://webc.site/zh/ui/router)، سيقوم التوجيه باستدعائها عند انتهاء التنقل الحالي.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # المعامِل والتصدير
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：يبدأ عداد تحميل ويعيد دالة الإنهاء التكافؤية `done()`، والاستدعاء المتكرر لـ `done()` آمن
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：يُغلّف مهمة غير متزامنة لتشغيل وإيقاف شريط التقدم تلقائيًا ويعيد نتيجة المهمة
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：يكمل الشريط قسرًا ويُزيله من العُقد المضيف المحدد
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：مدة التأخير بالمللي ثانية قبل الظهور، وقيمة `0` تعني الظهور الفوري
+1mLc3YfZ3-xV7WpMRtwzvA `host`：عقدة الحاوية التي يُثبَّت فيها الشريط، والقيمة الافتراضية `document.body`
+opb98Lq034CY2mLnJEs_VA التصدير الافتراضي مطابق لـ `barStart`
+@README.md/ko/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # 지연 표시되는 상단 새로고침 진행률 표시줄(단일 인스턴스 멱등성 및 동시 호출 카운트 지원)
+rg4B3zNjE6Ur3MbEdxKbjA 뷰포트 상단에 지연 표시되는 로딩 진행률 표시줄을 표시합니다. 기본 지연 시간은 200밀리초로, 빠른 요청으로 인한 깜박임을 방지하며 여러 번 동시 호출 시 자동으로 동일한 진행률 표시줄로 병합됩니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연결 요점
+OcWvUpVeiF2B7fTabUvlyA 단일 비동기 작업은 `barRun(fn)`에 직접 전달할 수 있으며, 실행이 완료되거나 예외가 발생하면 타이머가 중지됩니다. 수동으로 연결할 때는 매번 `barStart()` 호출 시 자신의 `done`을 저장해야 합니다. 예를 들어 `() => barStart()`를 [라우터](https://webc.site/zh/ui/router)의 `setOnStart`에 전달하면, 라우터는 해당 탐색이 끝날 때 이를 호출합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 매개변수 및 내보내기
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: 로딩 카운트를 한 번 시작하고 멱등성 `done()` 종료 함수를 반환하며, `done()`을 반복 호출해도 안전합니다
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: 비동기 작업을 감싸 자동으로 진행률 표시줄을 시작/중지하고 작업 결과를 반환합니다
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: 지정된 호스트의 진행률 표시줄을 강제로 완료 및 제거합니다
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: 지연 표시 시간(밀리초), `0`은 즉시 표시
+1mLc3YfZ3-xV7WpMRtwzvA `host`: 마운트할 컨테이너 노드, 기본값은 `document.body`
+opb98Lq034CY2mLnJEs_VA 기본 내보내기는 `barStart`와 동일
+@README.md/fr/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barre de progression de rafraîchissement en haut de la page, à affichage différé (idempotence singleton et comptage concurrent)
+rg4B3zNjE6Ur3MbEdxKbjA Affiche en haut de la zone de visualisation une barre de progression de chargement à affichage différé. Le délai par défaut est de 200 ms pour éviter le clignotement dû aux requêtes rapides. Les appels simultanés multiples sont automatiquement fusionnés en une seule barre de progression.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+OcWvUpVeiF2B7fTabUvlyA Une tâche asynchrone unique peut être directement confiée à `barRun(fn)` ; que l'exécution se termine ou qu'une erreur soit levée, le chronométrage est arrêté. En cas d'intégration manuelle, chaque appel à `barStart()` doit conserver son propre `done`. Par exemple, si vous confiez `() => barStart()` à `setOnStart` du [routeur](https://webc.site/zh/ui/router), celui-ci l'appellera à la fin de la navigation en cours.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramètres et exports
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)` : lance un compteur de chargement et renvoie une fonction `done()` idempotente pour le terminer. Les appels répétés à `done()` sont sans danger
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)` : enveloppe une tâche asynchrone pour démarrer et arrêter automatiquement la barre de progression, puis renvoie le résultat de la tâche
+WAb-fcsP-HunFwL80wH-2A `barDone(host)` : force la finalisation et supprime la barre de progression associée à l'hôte spécifié
+AH-q1DPGvCiLbrT33mXB7A `delay_ms` : délai d'affichage en millisecondes, `0` signifie un affichage immédiat
+1mLc3YfZ3-xV7WpMRtwzvA `host` : nœud conteneur d'attachement, par défaut `document.body`
+opb98Lq034CY2mLnJEs_VA L'export par défaut est identique à `barStart`
+@README.md/ru/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Задержанная полоса прогресса обновления вверху (поддерживает единичность, идемпотентность и параллельный подсчёт)
+rg4B3zNjE6Ur3MbEdxKbjA Отображает задержанную полосу прогресса загрузки в верхней части окна просмотра; по умолчанию задержка составляет 200 миллисекунд, чтобы избежать мерцания при быстрых запросах. Многократные параллельные вызовы автоматически объединяются в одну полосу прогресса.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+OcWvUpVeiF2B7fTabUvlyA Одну асинхронную задачу можно напрямую передать в `barRun(fn)`; по завершении или при возникновении ошибки таймер остановится. При ручном подключении после каждого вызова `barStart()` нужно сохранять свой `done`. Например, если передать `() => barStart()` в `setOnStart` [маршрутизатора](https://webc.site/zh/ui/router), маршрутизатор вызовет её по окончании текущей навигации.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры и экспорты
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: запускает подсчёт загрузки и возвращает идемпотентную функцию завершения `done()`; повторные вызовы `done()` безопасны
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: оборачивает асинхронную задачу, автоматически включая и выключая полосу прогресса, и возвращает результат задачи
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: принудительно завершает и удаляет полосу прогресса у указанного хоста
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: время задержки отображения в миллисекундах; значение `0` означает мгновенное отображение
+1mLc3YfZ3-xV7WpMRtwzvA `host`: узел-контейнер для привязки; по умолчанию — `document.body`
+opb98Lq034CY2mLnJEs_VA Экспорт по умолчанию идентичен `barStart`
+@README.md/nn/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Oppdateringsmålestokk øvst som viser seg med forseinking (støttar idempotens for einskildinstansar og samla teljing)
+rg4B3zNjE6Ur3MbEdxKbjA Viser ein lastemålestokk med forseinking øvst i synsfeltet. Standardforseinkinga er 200 millisekund for å unngå blink ved raske førespurnader, og fleire samtidige kallar blir automatisk slått saman til éin og same målestokk.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved tilkopling
+OcWvUpVeiF2B7fTabUvlyA Ei enkelt asynkron oppgåve kan sendast direkte til `barRun(fn)`. Når oppgåva er ferdig eller kastar ein feil, blir tidsmålinga stansa. Ved manuell tilkopling må du lagre din eigen `done` kvar gong du kallar `barStart()`. Dersom du til dømes sender `() => barStart()` til `setOnStart` i [ruting](https://webc.site/zh/ui/router), vil rutinga kalle han når den aktuelle navigeringa er avslutta.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksportar
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Startar ei ny lasteteljing og returnerer den idempotente `done()`-sluttfunksjonen, og det er trygt å kalle `done()` fleire gonger
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Pakkar inn ein asynkron oppgåve og startar/stengjer målestokken automatisk og returnerer resultatet frå oppgåva
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Tvingar fullføring og fjernar målestokken på den oppgjevne vertsnoden
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Forseinkinga i millisekund før målestokken blir synleg. `0` tyder at han blir synleg med ein gong
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Festenoden for målestokken. Standardverdien er `document.body`
+opb98Lq034CY2mLnJEs_VA Standardeksporten er den same som `barStart`
+@README.md/et/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Viivitusega ilmuv ülemine värskendamise edenemisriba (toetab singleton-idempotentsust ja paralleelset lugemist)
+rg4B3zNjE6Ur3MbEdxKbjA Näitab vaateakna ülaosas viivitusega ilmuvat laadimise edenemisriba, vaikeviivitus on 200 millisekundit, et vältida kiirete päringute põhjustatud sähvatust; mitu paralleelset kutset ühendatakse automaatselt üheks edenemisribaks.
+GLXeXqmhCV9wpm0sDhpnQA # Ühenduse võtmepunktid
+OcWvUpVeiF2B7fTabUvlyA Üksiku asünkroonse ülesande saab otse `barRun(fn)`-ile anda; täitmise lõppedes või vea tekke korral ajastus peatub. Manuaalsel ühendamisel tuleb iga `barStart()` korral oma `done` säilitada. Näiteks kui anda `() => barStart()` [marsruudi](https://webc.site/zh/ui/router) `setOnStart`-ile, kutsub marsruut seda selle navigeerimistegemise lõppedes.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja eksport
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: käivitab ühe laadimise loenduse ja tagastab idempotentsed `done()` lõpetamisfunktsiooni, korduv `done()` kutsumine on ohutu
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: ümbritseb asünkroonse ülesande, käivitab ja peatab edenemisriba automaatselt ning tagastab ülesande tulemuse
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: sunnib edenemisriba lõpetamist ja eemaldab selle määratud peremeesobjektist
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: viivitus enne ilmumist millisekundites, `0` tähendab kohest ilmumist
+1mLc3YfZ3-xV7WpMRtwzvA `host`: kinnitamise konteineri sõlm, vaikeväärtus on `document.body`
+opb98Lq034CY2mLnJEs_VA Vaikeeksport on samaväärne `barStart`-iga
+@README.md/lt/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Vėluojančiai pasirodanti viršutinio atnaujinimo progreso juosta (palaiko vienikinių idempotentiškumą ir lygiagretų skaičiavimą)
+rg4B3zNjE6Ur3MbEdxKbjA Vaizdo lauko viršuje rodoma vėluojančiai pasirodanti įkėlimo progreso juosta; numatytasis delsimas – 200 milisekundžių, kad būtų išvengta mirgėjimo dėl greitų užklausų. Kelių lygiagretų iškvietimų atveju jie automatiškai sujungiami į vieną progreso juostą.
+GLXeXqmhCV9wpm0sDhpnQA # Prisijungimo pagrindai
+OcWvUpVeiF2B7fTabUvlyA Atskirą asinchroninę užduotį galima tiesiog perduoti `barRun(fn)` – pasibaigus vykdyjimui arba kilus klaidai, laikmatis sustabdomas. Prisijungiant rankiniu būdu, kiekvieną kartą iškviečius `barStart()` reikia išsaugoti savo `done`. Pavyzdžiui, perduodant `() => barStart()` [maršrutizatoriaus](https://webc.site/zh/ui/router) funkcijai `setOnStart`, maršrutizatorius ją iškviestų pasibaigus navigacijai.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportai
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: paleidžia vieno įkėlimo skaičiavimą ir grąžina idempotentišką `done()` pabaigos funkciją; pakartotinis `done()` iškvietimas yra saugus
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: apgaubia asinchroninę užduotį, automatiškai paleidžia ir sustabdo progreso juostą bei grąžina užduoties rezultatą
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: priverstinai užbaigia ir pašalina progreso juostą nurodytame konteineryje
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: delsimas milisekundėmis iki pasirodymo; `0` reiškia, kad juosta pasirodys iškart
+1mLc3YfZ3-xV7WpMRtwzvA `host`: tvirtinimo konteinerio mazgas; pagal numatytuosius nustatymus – `document.body`
+opb98Lq034CY2mLnJEs_VA Numatytasis eksportas yra tas pats kaip `barStart`
+@README.md/lv/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Aizkavētas parādīšanās augšējā atjaunināšanas progresrinda (atbalsta singletona idempotenci un paralēlo skaitīšanu)
+rg4B3zNjE6Ur3MbEdxKbjA Skatloga augšdaļā parāda aizkavētas parādīšanās ielādes progresrindu; pēc noklusējuma aizkave ir 200 ms, lai izvairītos no ātro pieprasījumu zibspuldzes; vairāki paralēli izsaukumi tiek automātiski apvienoti vienā progresrindā.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatpunkti
+OcWvUpVeiF2B7fTabUvlyA Atsevišķu asinhrono uzdevumu var tieši nodot `barRun(fn)` — pēc pabeigšanas vai kļūdas izmešanas laika mērīšana tiks apturēta. Pievienojoties manuāli, ikreiz, kad izsaukts `barStart()`, jāsaglabā sava `done` funkcija. Piemēram, ja `() => barStart()` nododat [maršrutētāja](https://webc.site/zh/ui/router) `setOnStart`, maršrutētājs to izsauks, kad šī navigācija būs pabeigta.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri un eksporti
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：sāk ielādes skaitīšanu un atgriež idempotentu `done()` pabeigšanas funkciju; atkārtots `done()` izsaukums ir drošs
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：apvieno asinhronu uzdevumu, automātiski aktivizējot un deaktivizējot progresrindu, un atgriež uzdevuma rezultātu
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：piespiedu kārtā pabeidz un noņem progresrindu norādītajā konteinerā
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：aizkaves laits milisekundēs; `0` nozīmē nekavēšanos parādīšanos
+1mLc3YfZ3-xV7WpMRtwzvA `host`：piestiprināšanas konteinera mezgls; pēc noklusējuma `document.body`
+opb98Lq034CY2mLnJEs_VA Noklusētais eksports ir tāds pats kā `barStart`
+@README.md/gl/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra de progreso de actualización superior que aparece con atraso (admite idempotencia de instancia única e contaxe concorrente)
+rg4B3zNjE6Ur3MbEdxKbjA Amosa na parte superior da vista unha barra de progreso de carga que aparece con atraso; por defecto, o atraso é de 200 milisegundos para evitar o parpadeo en solicitudes rápidas, e múltiples chamadas concurrentes combínanse automaticamente na mesma barra de progreso.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave da integración
+OcWvUpVeiF2B7fTabUvlyA Unha única tarefa asíncrona pode pasarse directamente a `barRun(fn)`; cando remate ou lance un erro, detense o temporizador. Ao integrar manualmente, cada chamada a `barStart()` debe gardar o seu propio `done`. Por exemplo, se se pasa `() => barStart()` a `setOnStart` do [enrutador](https://webc.site/zh/ui/router), o enrutador chamarao cando remate a navegación actual.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: inicia unha conta de carga e devolve a función idempotente `done()` para finaliza-la; as chamadas repetidas a `done()` son seguras
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: envuelve unha tarefa asíncrona, activa e desactiva automaticamente a barra de progreso e devolve o resultado da tarefa
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: forza a finalización e elimina a barra de progreso do anfitrión especificado
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: atraso en milisegundos antes de que apareza a barra; `0` indica aparición inmediata
+1mLc3YfZ3-xV7WpMRtwzvA `host`: nodo do contenedor no que se engancha a barra; por defecto, `document.body`
+opb98Lq034CY2mLnJEs_VA O exportado por defecto é equivalente a `barStart`
+@README.md/ku/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Şerîna pêşveçûna nûvekirina jorîn a ku bi derengî xuya dibe (piştgirî dide yekanebûna yekcarî û hejmartina hevdemî)
+rg4B3zNjE6Ur3MbEdxKbjA Li jorê dîmenderê şerîna pêşveçûna barkirinê ya ku bi derengî xuya dibe nîşan dide; bi awayê bingehîn 200 mîlîçirkeyan dereng dixe da ku ji çirpandina daxwazên bilez dûr bikeve; çend bangkirinên hevdem bi xweber di heman şerîna pêşveçunê de tên yekkirin.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+OcWvUpVeiF2B7fTabUvlyA Peydehakeke asînkron a bi tenê dikare rasterast were spartin `barRun(fn)`; piştî bidawîbûna pêkanînê an derketina xeletiyê demjêr raweste. Dema bi destan tê girêdan, her carê ku `barStart()` were gazîkirin divê `done`-ya xwe biparêzî. Mînakî, `() => barStart()` danî `setOnStart`-a [routerê](https://webc.site/zh/ui/router); router dê di dawîbûna vê rêwîtiyê de wê gazî bike.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre û derxistin
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Hejmartina barkirinê carekê dest pê dike û fonksiyona dawîkirinê ya yekcarî `done()` vedigere; bangkirina dubare ya `done()` ewle ye
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Karê asînkron tê çarçovekirin, şerîna pêşveçunê bi xweber dest pê dike û rawestiye, û encama kar vedigere
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Şerîna pêşveçunê li ser hosta diyarkirî bi zorê temam dike û paqij dike
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Hejmara mîlîçirkeyên derengxistinê; `0` tê wateya xuyabûna yekser
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Girêka konteynera veqetandî; bi awayê bingehîn `document.body`
+opb98Lq034CY2mLnJEs_VA Derxistina bingehîn wekî `barStart` e
+@README.md/it/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra di avanzamento per l'aggiornamento in alto che compare con un ritardo (supporta idempotenza singleton e conteggio concorrente)
+rg4B3zNjE6Ur3MbEdxKbjA Mostra in alto nella viewport una barra di avanzamento per il caricamento che compare con un ritardo. Il ritardo predefinito è di 200 millisecondi per evitare il flicker dovuto a richieste rapide; chiamate concorrenti multiple vengono automaticamente fuse nella stessa barra di avanzamento.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+OcWvUpVeiF2B7fTabUvlyA Un singolo task asincrono può essere passato direttamente a `barRun(fn)`; al termine dell'esecuzione o in caso di errore, il timer si arresta. In caso di integrazione manuale, ogni chiamata a `barStart()` richiede di salvare il proprio `done`. Ad esempio, si può passare `() => barStart()` a `setOnStart` del [router](https://webc.site/zh/ui/router): quest'ultimo lo chiamerà al termine della navigazione corrente.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: avvia un conteggio di caricamento e restituisce una funzione `done()` idempotente per terminarlo; chiamate ripetute a `done()` sono sicure
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: incapsula un'operazione asincrona, attivando e disattivando automaticamente la barra di avanzamento e restituendo il risultato dell'operazione
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: completa forzatamente e rimuove la barra di avanzamento per l'host specificato
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: ritardo in millisecondi prima della visualizzazione; `0` indica visualizzazione immediata
+1mLc3YfZ3-xV7WpMRtwzvA `host`: nodo contenitore su cui montare la barra; il valore predefinito è `document.body`
+opb98Lq034CY2mLnJEs_VA L'esportazione predefinita è identica a `barStart`
+@README.md/is/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Efri hleðslustika sem birtist með tafa (styður eintækni, hliðlausa köll og samhliða teljara)
+rg4B3zNjE6Ur3MbEdxKbjA Birtir hleðslustiku efst á sjásviðnum með tafa. Staðlað tafa er 200 millisekúndur til að koma í veg fyrir flimur við hraðar beiðnir. Fjölmörgir samhliðar köll eru sjálfkrafa sameinuð í eina stiku.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við innritun
+OcWvUpVeiF2B7fTabUvlyA Eitt asynkrón verkefni má senda beint til `barRun(fn)`; þegar framkvæmdin líkur eða villa er kastað stoppar tímamælingin. Við handvirka innritun þarf að vista eigin `done` í hvert sinn sem `barStart()` er kallað. Til dæmis má senda `() => barStart()` til `setOnStart` [leiðangreiðslunnar](https://webc.site/zh/ui/router), sem kallar það þegar leiðangreiðslunni er lokið.
+TavC9qa-0VxLnyqVAHBTug # Dæmi um notkun
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Stiklar og útflutningur
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Ræsir hleðslutölu og skilar hliðlausu `done()`-lokafalli; endurkall á `done()` er hliðlaust
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Umlykur ósamhliða verkefni, ræsir og stöðvar hleðslustikuna sjálfkrafa og skilar niðurstöðu verkefnisins
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Lýkur hleðslustikunni með valdi og eyðir henni frá tilteknum gestgjafa
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Töf í millisekúndum áður en stikan birtist; `0` þýðir tafarlaust birtist
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Fестиð í tölvubeini; staðgildi er `document.body`
+opb98Lq034CY2mLnJEs_VA Staðlaður útflutningur samsvarar `barStart`
+@README.md/sl/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Zgornja vrstica napredka osvežitve z zakasnjeno prikazovanjem (podpira enolično idempotentnost in hkratno štetje)
+rg4B3zNjE6Ur3MbEdxKbjA Na vrhu vidnega polja prikaže zakasnjeno vrstico napredka nalaganja; privzeta zakasnitev znaša 200 milisekund, da se izogiba utripanju pri hitrih zahtevah, več hkratnih klicev pa se samodejno združi v eno samo vrstico napredka.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+OcWvUpVeiF2B7fTabUvlyA Posamezno asinhrono nalogo lahko neposredno predate funkciji `barRun(fn)`. Ko se izvedba konča ali sproži napaka, se merjenje časa ustavi. Pri ročni integraciji morate ob vsakem klicu `barStart()` shraniti lastno funkcijo `done`. Če na primer funkcijo `() => barStart()` predate metodi `setOnStart` [usmerjevalnika](https://webc.site/zh/ui/router), jo bo usmerjevalnik klical ob koncu trenutne navigacije.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: zažene eno število nalaganja in vrne idempotentno funkcijo `done()` za zaključek; ponovni klici `done()` so varni
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: ovije asinhrono nalogo, samodejno zažene in ustavi vrstico napredka ter vrne rezultat naloge
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: prisilno konča in odstrani vrstico napredka s navedenega gostitelja
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: število milisekund za zakasnjeno prikazovanje; `0` pomeni takojšnje prikazovanje
+1mLc3YfZ3-xV7WpMRtwzvA `host`: vozlišče vsebnika za pritrditev, privzeto `document.body`
+opb98Lq034CY2mLnJEs_VA Privzeti izvoz je enak `barStart`
+@README.md/da/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Forsinket visning af topplaceret refresh-progressbalk (understøtter single-instance-idempotens og samtidige tællinger)
+rg4B3zNjE6Ur3MbEdxKbjA Viser en forsinket load-progressbalk øverst i viewporten. Standardforsinkelsen er 200 millisekunder for at undgå blink ved hurtige anmodninger, og flere samtidige anrop slås automatisk sammen til én progressbalk.
+GLXeXqmhCV9wpm0sDhpnQA # Nøglepunkter for tilslutning
+OcWvUpVeiF2B7fTabUvlyA En enkelt asynkron opgave kan overgives direkte til `barRun(fn)`; både ved afslutning og ved fejl standses tidsmålingen. Ved manuel tilslutning skal man hver gang ved `barStart()` gemme sin egen `done`. Hvis man f.eks. overgiver `() => barStart()` til [routerens](https://webc.site/zh/ui/router) `setOnStart`, vil routeren kalde den, når den aktuelle navigation er afsluttet.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：starter en loadtælling og returnerer en idempotent `done()`-funktion til afslutning. Gentagne anrop til `done()` er sikre
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：omslutter en asynkron opgave, starter og stopper progressbalken automatisk, og returnerer opgavens resultat
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：afslutter og fjerner progressbalken på den angivne vært
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：forsinkelsen i millisekunder. `0` betyder, at progressbalken vises øjeblikkeligt
+1mLc3YfZ3-xV7WpMRtwzvA `host`：containernoden til montering. Standardværdien er `document.body`
+opb98Lq034CY2mLnJEs_VA Standardexporten svarer til `barStart`
+@README.md/sq/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Shiriti i progresit të rifreskimit në majë me shfaqje të vonuar (mbështet idempotencën e monodetit dhe numërimin konkurrent)
+rg4B3zNjE6Ur3MbEdxKbjA Shfaq shiritin e progresit të ngarkimit me vonesë në majë të dritares; vonesa e paracaktuar është 200 milisekonda për të shmangur shkëlqimin e kërkesave të shkurtra, ndërsa thirrjet e shumta konkurrente bashkohen automatikisht në të njëjtin shirit progresi.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore për integrimin
+OcWvUpVeiF2B7fTabUvlyA Një detyrë e vetme asinkrone mund t'i dorëzohet drejtpërdrejt `barRun(fn)`; pavarësisht nëse përfundon ose hedh një gabim, numërimi i kohës ndalet. Kur integroni manualisht, çherë që thirrni `barStart()` duhet të ruani `done`-in tuaj. Për shembull, i jepni `() => barStart()` metodës `setOnStart` të [ruterit](https://webc.site/zh/ui/router); ruteri do ta thërrajë atë në fund të lundrimit aktual.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: fillon një numërim ngarkimi dhe kthen funksionin idempotent `done()` për përfundimin; thirrjet e përsëritura të `done()` janë të sigurta
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: mbështjell një detyrë asinkrone, aktivizon dhe çaktivizon automatikisht shiritin e progresit dhe kthen rezultatin e detyrës
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: përfundon me forcë dhe heq shiritin e progresit nga hosti i caktuar
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: vonesa në milisekonda para shfaqjes; `0` do të thotë shfaqje e menjëhershme
+1mLc3YfZ3-xV7WpMRtwzvA `host`: nyja e enëzuesit ku mbahet shiriti; vlera e paracaktuar është `document.body`
+opb98Lq034CY2mLnJEs_VA Eksporti i paracaktuar është i njëjtë me `barStart`
+@README.md/be/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Панэль прагрэсу абнаўлення ўверхе са затрымкай паказу (падтрымлівае ідэмпатэнтнасць і паралельны падлік)
+rg4B3zNjE6Ur3MbEdxKbjA У верхняй частцы вобласці прагляду паказваецца панэль прагрэсу загрузкі са затрымкай. Па змаўчанні затрымка складае 200 мс, каб пазбегнуць мігцення пры хуткіх запытах; некалькі паралельных выклікаў аўтаматычна аб'ядноўваюцца ў адну панэль прагрэсу.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+OcWvUpVeiF2B7fTabUvlyA Адна асінхронная задача можа быць непасрэдна перададзена ў `barRun(fn)`, пасля завяршэння выканання або ўзнікнення памылкі адлік часу спыняецца. Пры ручным падключэнні кожны раз пасля `barStart()` неабходна захоўваць уласны `done`. Напрыклад, калі перадаць `() => barStart()` у `setOnStart` [маршрутызатара](https://webc.site/zh/ui/router), маршрутызатар выкліча яго пасля завяршэння бягучай навігацыі.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарты
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: запускае лічальнік загрузкі і вяртае ідэмпатэнтную функцыю `done()` для завяршэння; паўтарнае выкліканне `done()` бяспечнае
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: абгартае асінхронную задачу, аўтаматычна запускае і спыняе панэль прагрэсу і вяртае вынік задачы
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: прымусова завяршае і выдаляе панэль прагрэсу на указаным хазяйстве
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: затрымка з'яўлення ў мілісекундах; `0` азначае імгненнае з'яўленне
+1mLc3YfZ3-xV7WpMRtwzvA `host`: вузел кантэйнера, да якога прымацоўваецца панэль; па змаўчанні — `document.body`
+opb98Lq034CY2mLnJEs_VA Экспарт па змаўчанні супадае з `barStart`
+@README.md/am/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # በዘግይቶ የሚታየው የላይኛው የማሻሻያ የሂደት አሞሌ (የሲንግልተን ፓወርገንት እና የተዋህዶ ጥሪ ቆጠራ ይደግፋል)
+rg4B3zNjE6Ur3MbEdxKbjA በመስኮቱ ላይ በዘግይቶ የሚታየውን የጭነት ሂደት አሞሌ ያሳያል፤ በነባሪ 200 ሚሊሰከንድ ይዘገያል፣ ይህም በፍጥነት ለሚደረጉ ጥሪዎች የሚከሰተውን መብረቅ ይከላከላል፤ በተመሳሳይ ጊዜ የሚደረጉ ብዙ ጥሪዎች በራሳቸው ወደ አንድ የሂደት አሞሌ ይዋሃዳሉ።
+GLXeXqmhCV9wpm0sDhpnQA # የመገናኛ ዋና ነጥቦች
+OcWvUpVeiF2B7fTabUvlyA አንድ አሲንክሮኒስ ሥራ በቀጥታ `barRun(fn)` ሊሰጥ ይችላል፤ ሥራው ሲያበቃ ወይስ ስህተት ሲያስነሳ ሂሳቤኛው ይቆማል። በእጅ በሚገናኙበት ጊዜ፣ በየጊዜው `barStart()` የራሱን `done` መቀመጥ አለበት። ለምሳሌ፣ `() => barStart()`ን [ሮውተር](https://webc.site/zh/ui/router) ላለው `setOnStart` ከሰጡ፣ ሮውተሩ በዚህ የመራመድ ጉዞ መጨረሻ ላይ ይጠራዋል።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # መለኪያዎች እና የሚለቀቁት
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`፦ የጭነት ቆጠራን አንድ ጊዜ ይጀምራል እና ፓወርገንት የሆነውን `done()` የማጠናቀቂያ ፈንክሽን ይመልሳል፤ `done()`ን በተደጋጋሚ መጠቀም ደህና ነው
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`፦ አሲንክሮኒስ ተግባርን በመክበብ የሂደት አሞሌውን በራሱ ይጀምራል እና ይዘጋል፣ የተግባሩን ውጤትም ይመልሳል።
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`፦ በተወሰነው አስተናጋጅ ላይ ያለውን የሂደት አሞሌ በግድ ያጠናቅቃል እና ያስወግዳል።
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`፦ ለመታየት የሚወሰደው የዘግይቶ ጊዜ በሚሊሰከንድ፤ `0` ማለት ወዲያውኑ መታየት ነው።
+1mLc3YfZ3-xV7WpMRtwzvA `host`፦ የሚጣለበት የኮንቴይነር ኖድ፤ በነባሪ `document.body` ነው።
+opb98Lq034CY2mLnJEs_VA በነባሪ የሚለቀቀው `barStart` ነው።
+@README.md/tt/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Кичектереп күренә башлаучы өске яңарту прогресс-бары (бер генә инстанс, идэмпотентлык һәм параллель санауны хуплый)
+rg4B3zNjE6Ur3MbEdxKbjA Күренеш кырының өстендә кичектереп күренә башлаучы йөкләү прогресс-барын күрсәтә; тиз соравлар китереп чыгара торган ялтыравыкны булдырмау өчен, кичектерү вакыты стандарт рәвештә 200 миллисекунд. Берничә параллель чакыру шул ук прогресс-барга автоматик рәвештә берләштерелә.
+GLXeXqmhCV9wpm0sDhpnQA # Җелкеләү нокталары
+OcWvUpVeiF2B7fTabUvlyA Бер асинхрон биремне турыдан-туры `barRun(fn)`-га тапшырырга мөмкин; башкару тәмамланганда яки хата килеп чыкканда вакыт исәпләү туктатыла. Кулдан көйләгәндә, һәр `barStart()` чакыруында үз `done`-ыгызны сакларга кирәк. Мәсәлән, `() => barStart()`-ны [маршрутлау](https://webc.site/zh/ui/router) ның `setOnStart`-ына тапшыргач, маршрутлау бу навигация тәмамлангач аны чакыра.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспортлар
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：Йөкләү санагын бер тапкыр башлый һәм идэмпотент `done()` тәмамлау функциясен кайтара; `done()` функциясен кабат чакыру имин
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：Асинхрон биремне прогресс-барны автоматик рәвештә башлап-туктатача уратып ала һәм бирем нәтиҗәсен кайтара
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：Күрсәтелгән хуҗа өстендәге прогресс-барны мәҗбүри рәвештә тәмамлый һәм юк итә
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：Күренә башлау кичектерүенең миллисекундлары; `0` шунда ук күрсәтүне аңлата
+1mLc3YfZ3-xV7WpMRtwzvA `host`：Ябештырыла торган контейнер төене; стандарт рәвештә `document.body`
+opb98Lq034CY2mLnJEs_VA Стандарт экспорт `barStart` белән бер үк
+@README.md/zh-TW/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # 延遲顯現的頂部重新整理進度條（支援單例冪等與並行計數）
+rg4B3zNjE6Ur3MbEdxKbjA 在可視區域頂端顯示延遲顯現的載入進度條，預設延遲 200 毫秒以避免快速請求造成閃爍，多次並行呼叫會自動合併為同一條進度條。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+OcWvUpVeiF2B7fTabUvlyA 單個異步任務可以直接交給 `barRun(fn)`，執行結束或拋錯都會停止計時。手動接入時，每次 `barStart()` 都要儲存自己的 `done`。例如把 `() => barStart()` 交給 [路由](https://webc.site/zh/ui/router) 的 `setOnStart`，路由會在本次導航結束時呼叫它。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 參數與匯出
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：啟動一次載入計數並回傳冪等的 `done()` 結束函式，重複呼叫 `done()` 亦安全
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：包裝非同步任務，自動啟停進度條並回傳任務結果
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：強制完成並清除指定宿主上的進度條
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：延遲顯現的毫秒數，`0` 表示立即顯現
+1mLc3YfZ3-xV7WpMRtwzvA `host`：掛載的容器節點，預設為 `document.body`
+opb98Lq034CY2mLnJEs_VA 預設匯出同 `barStart`
+@README.md/ne/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ढिलो गरी देखिने शीर्ष रिफ्रेश प्रगति पट्टी (एकल उदाहरण समानता र समवर्ती गणना समर्थित)
+rg4B3zNjE6Ur3MbEdxKbjA भ्युपोर्टको शीर्षमा ढिलो गरी देखिने लोडिङ प्रगति पट्टी देखाउँछ, डिफल्ट रूपमा 200 मिलिसेकेन्डको ढिलाइ छ जसले छिटो अनुरोधका कारणको चमकबाट जोगाउँछ, धेरैपटक समवर्ती कलहरू स्वतः एउटै प्रगति पट्टीमा मिल्तीछन्।
+GLXeXqmhCV9wpm0sDhpnQA # जोड्ने मुख्य बुँदाहरू
+OcWvUpVeiF2B7fTabUvlyA एउटा एशिन्क कार्य सिधै `barRun(fn)` लाई सुम्पन सकिन्छ; निष्पादन सकिएपछि वा त्रुटि सुरु भएपछि टाइमिङ रोकिन्छ। म्यानुअल रूपमा जोड्दा, हरेक `barStart()` पुकारमा आफ्नो `done` सुरक्षित राख्नुपर्छ। उदाहरणका लागि, `() => barStart()` लाई [राउटर](https://webc.site/zh/ui/router) को `setOnStart` मा सुम्पिएमा, राउटरले यस पटकको नेभिगेसन सकिएपछि त्यसलाई कल गर्नेछ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगको उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र निर्यात
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: एउटा लोडिङ गणना सुरु गरी समानतासहितको `done()` समापन फलन फिर्ता गर्छ, `done()` पुनः कल गर्दा सुरक्षित रहन्छ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: असिन्क्रोनस कार्यलाई र्याप गरी प्रगति पट्टी स्वतः सुरु र बन्द गरी कार्यको परिणाम फिर्ता गर्छ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: निर्दिष्ट होस्टमा रहेको प्रगति पट्टीलाई बलपूर्वक समाप्त गरी हटाउँछ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: देखिने ढिलाइको मिलिसेकेन्ड सङ्ख्या, `0` ले तुरुन्तै देखाउने संकेत गर्छ
+1mLc3YfZ3-xV7WpMRtwzvA `host`: जडान गरिने कन्टेनर नोड, डिफल्ट `document.body`
+opb98Lq034CY2mLnJEs_VA डिफल्ट निर्यात `barStart` को समान छ
+@README.md/ka/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # დაყოვნებით გამოჩენილი ზედა განახლების პროგრესის ზოლი (მხარდაჭერა ერთეულობის იდენტურობისა და პარალელური დათვლისა)
+rg4B3zNjE6Ur3MbEdxKbjA ვიუპორტის ზედა ნაწილში აჩვენებს დაყოვნებით გამოჩენილ ჩატვირთვის პროგრესის ზოლს; სტანდარტული დაყოვნება 200 მს-ია, რათა თავიდან აიცილდეს სწრაფი მოთხოვნების გამო წარმოქმნილი ბზინვა; არაერთი პარალელური გამოძახება ავტომატურად იერთება ერთი და იგივე პროგრესის ზოლად.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრაციის მთავარი პუნქტები
+OcWvUpVeiF2B7fTabUvlyA ცალკეული ასინქრონული დავალება შეგიძლიათ პირდაპირ `barRun(fn)`-ს გადასცეთ; შესრულების დასრულების ან შეცდომის გამოვლენის შემთხვევაში დროის გათვლა შეწყდება. ხელნაწერი ინტეგრაციის დროს, ყოველი `barStart()`-ის შემთხვევაში საკუთარი `done` უნდა შეინახოთ. მაგალითად, `() => barStart()` [რუტერის](https://webc.site/zh/ui/router) `setOnStart`-ს გადასცემთ, რუტერი კი ამ ნავიგაციის დასრულებისას მას გამოიძახებს.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტები
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：იწყებს ჩატვირთვის ერთჯერად დათვლას და აბრუნებს იდენტურ `done()` დასრულების ფუნქციას; `done()`-ის განმეორებითი გამოძახება უსაფრთხოა
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：აფუძნებს ასინქრონულ დავალებას, ავტომატურად აწყებს და ათიშავს პროგრესის ზოლს და აბრუნებს დავალების შედეგს
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：სავალდებულოდ ასრულებს და აშორებს პროგრესის ზოლს მითითებულ მასპინძელ კონტეინერზე
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：გამოჩენის დაყოვნება მილიწამებში; `0` ნიშნავს დაუყოვნებლივ გამოჩენას
+1mLc3YfZ3-xV7WpMRtwzvA `host`：მონტაჟის კონტეინერის კვანძი; სტანდარტული მნიშვნელობაა `document.body`
+opb98Lq034CY2mLnJEs_VA სტანდარტული ექსპორტი იგივეა, რაც `barStart`
+@README.md/az/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Gecikmə ilə görünən yuxarı yeniləmə proqres çubuğu (tək nüsxə idempotentliyi və paralel saymanı dəstəkləyir)
+rg4B3zNjE6Ur3MbEdxKbjA Ekranın yuxarı kənarında gecikmə ilə görünən yükləmə proqres çubuğu göstərir; sürətli sorğuların yanıp-sönməsindən qaçmaq üçün gecikmə standart olaraq 200 millisekunddur, bir neçə paralel çağırış avtomatik şəkildə eyni proqres çubuğunda birləşdirilir.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmənin əsas nöqtələri
+OcWvUpVeiF2B7fTabUvlyA Tək bir asinxron tapşırığı birbaşa `barRun(fn)`-ə təhvil vermək olar; icra başa çatdıqda və ya xəta yarandıqda sayğac dayanacaq. Əl ilə birləşdirərkən hər `barStart()` çağırışında öz `done` funksiyanızı qeyd etməlisiniz. Məsələn, `() => barStart()` funksiyasını [marşrutlaşdırma](https://webc.site/zh/ui/router) sisteminin `setOnStart` metoduna təhvil versəniz, marşrutlaşdırma cari naviqasiya başa çatdıqda onu çağıracaq.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：Bir yükləmə sayımını başladır və idempotent `done()` bitirmə funksiyasını qaytarır; `done()`-in təkrar çağırılması təhlükəsizdir
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：Asinkron tapşırığı sarıyır, proqres çubuğunu avtomatik başladır və dayandırır, tapşırığın nəticəsini qaytarır
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：Göstərilən host üzərində proqres çubuğunu məcburi şəkildə tamamlayır və təmizləyir
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：Gecikmə ilə görünmə müddəti (millisekundla); `0` dərhal görünmə deməkdir
+1mLc3YfZ3-xV7WpMRtwzvA `host`：Yerləşdiriləcək konteyner düyünü; standart olaraq `document.body`
+opb98Lq034CY2mLnJEs_VA Standart ixrac `barStart` ilə eynidir
+@README.md/mk/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Горна лента за напредок што се појавува со доцнење (поддржува единечна инстанца, идемпотентност и паралелно броење)
+rg4B3zNjE6Ur3MbEdxKbjA Прикажува лента за напредок на вчитување што се појавува со доцнење на горниот дел од видливата област. Стандардно доцнење од 200 милисекунди за да се избегне треперење при брзи барања; повеќекратни паралелни повици се автоматски спојуваат во иста лента за напредок.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за поврзување
+OcWvUpVeiF2B7fTabUvlyA Една асинхрона задача може директно да се предаде на `barRun(fn)`; и по завршувањето на извршувањето, и при фрлање грешка, мерењето на времето ќе спре. При рачно поврзување, при секој повик на `barStart()` мора да се зачува сопствениот `done`. На пример, `() => barStart()` може да се предаде на `setOnStart` на [рутерот](https://webc.site/zh/ui/router), при што рутерот ќе ја повика таа функција по завршувањето на тековната навигација.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извози
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Покрева броење на вчитување и враќа идемпотентна завршна функција `done()`; повторните повици на `done()` се безбедни
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Го обвиткува асинхроното задание и автоматски ја активира/деактивира лентата за напредок, враќајќи го резултатот од заданието
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Присилно ја завршува и ја брише лентата за напредок на наведениот хост
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Број на милисекунди за доцнење пред појавувањето; `0` значи појавување веднаш
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Контејнерски јазол на кој се прикачува лентата; стандардно е `document.body`
+opb98Lq034CY2mLnJEs_VA Стандардниот извоз е ист како `barStart`
+@README.md/as/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # বিলম্বিতভাৱে দৃশ্যমান হোৱা ওপৰৰ ৰিফ্ৰেছ প্ৰগতি-বাৰ (একক-উদাহৰণ পাৱাৰ-সমতা আৰু সমকালীন গণনা সমৰ্থিত)
+rg4B3zNjE6Ur3MbEdxKbjA ভিউপ'ৰ্টৰ ওপৰত বিলম্বিতভাৱে দৃশ্যমান হোৱা ল'ডিং প্ৰগতি-বাৰ এটা দেখুৱায়; স্বাভাৱিকতে দ্ৰুত অনুৰোধৰ ফ্লিকাৰ এৰাই চলিবলৈ 200 মিলিছেকেণ্ডৰ বিলম্ব থাকে, আৰু একাধিক সমকালীন কলক স্বয়ংক্ৰিয়ভাৱে একেটা প্ৰগতি-বাৰত একত্ৰিত কৰে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়বোৰ
+OcWvUpVeiF2B7fTabUvlyA এটা একক অসমকালীন কাৰ্য প্ৰত্যক্ষেই `barRun(fn)`-লৈ দিয়া যায়, চলা শেষ হ'লে বা ত্ৰুটি ওলালে সময় গণনা বন্ধ হ'ব। হস্তচালিতভাৱে সংযোগ কৰোঁতে প্ৰতিবাৰ `barStart()`-ৰ সময়ত নিজৰ `done` সংৰক্ষণ কৰিব লাগে। উদাহৰণস্বৰূপে `() => barStart()`-ক [ৰাউটিং](https://webc.site/zh/ui/router)-ৰ `setOnStart`-লৈ দিলে, ৰাউটে বৰ্তমানৰ নেভিগেচন শেষ হ'লে ইয়াক কল কৰিব।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：এবাৰ ল'ডিং গণনা আৰম্ভ কৰি পাৱাৰ-সম `done()` সমাপ্তি ফাংচন এটা ঘূৰাই দিয়ে, `done()` বাৰম্বাৰ কল কৰিলেও সুৰক্ষিত
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：এছিনক্ৰনাছ কাৰ্য এটাক আৱৰণ কৰি প্ৰগতি-বাৰ স্বয়ংক্ৰিয়ভাৱে আৰম্ভ-বন্ধ কৰে আৰু কাৰ্যৰ ফলাফল ঘূৰাই দিয়ে
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：নিৰ্দিষ্ট হোষ্টৰ প্ৰগতি-বাৰটো বাধ্যতামূলকভাৱে সম্পূৰ্ণ কৰি সাফ কৰে
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：দৃশ্যমান হোৱাৰ বিলম্বৰ মিলিছেকেণ্ড, `0` অৰ্থাৎ তৎক্ষণাৎ দৃশ্যমান
+1mLc3YfZ3-xV7WpMRtwzvA `host`：মাউণ্ট কৰিবলগীয়া কণ্টেইনাৰ ন'ড, ডিফ'ল্টত `document.body`
+opb98Lq034CY2mLnJEs_VA ডিফ'ল্ট এক্সপ'ৰ্ট `barStart`-ৰ সমান
+@README.md/hi/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # देरी से प्रकट होने वाली शीर्ष रिफ़्रेश प्रगति पट्टी (सिंगलटन इडेम्पोटेंसी और समांतर गिनती का समर्थन)
+rg4B3zNjE6Ur3MbEdxKbjA व्यूपोर्ट के शीर्ष पर देरी से प्रकट होने वाली लोडिंग प्रगति पट्टी प्रदर्शित की जाती है; डिफ़ॉल्ट रूप से 200 मिलीसेकंड की देरी तेज़ अनुरोधों की चमक से बचाती है, और कई समांतर कॉल स्वतः एक ही प्रगति पट्टी में विलीन हो जाते हैं।
+GLXeXqmhCV9wpm0sDhpnQA # मुख्य एकीकरण बिंदु
+OcWvUpVeiF2B7fTabUvlyA एकल एसिंक्रोनस टास्क को सीधे `barRun(fn)` को सौंपा जा सकता है; निष्पादन समाप्त होने या त्रुटि उत्पन्न होने पर टाइमिंग रुक जाएगी। मैन्युअल एकीकरण के समय, हर बार `barStart()` में अपना `done` सेव करना होगा। उदाहरण के लिए, `() => barStart()` को [राउटर](https://webc.site/zh/ui/router) के `setOnStart` को सौंपें, राउटर इस नेविगेशन के समाप्ति पर इसे कॉल करेगा।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और एक्सपोर्ट
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)` : एक लोडिंग गिनती शुरू करता है और इडेम्पोटेंट `done()` समापन फ़ंक्शन लौटाता है; `done()` का पुनः-कॉल करना सुरक्षित है
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)` : एसिंक टास्क को लपेटकर प्रगति पट्टी को स्वतः शुरू/रोकता है और टास्क का परिणाम लौटाता है
+WAb-fcsP-HunFwL80wH-2A `barDone(host)` : निर्दिष्ट होस्ट पर प्रगति पट्टी को ज़बरदस्ती पूर्ण करता है और हटा देता है
+AH-q1DPGvCiLbrT33mXB7A `delay_ms` : देरी से प्रकट होने का समय (मिलीसेकंड में), `0` का अर्थ है तुरंत प्रकट करें
+1mLc3YfZ3-xV7WpMRtwzvA `host` : माउंट करने का कंटेनर नोड, डिफ़ॉल्ट `document.body`
+opb98Lq034CY2mLnJEs_VA डिफ़ॉल्ट एक्सपोर्ट `barStart` के समान
+@README.md/hr/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Gornja traka napretka osvježavanja s odgođenim prikazom (podržava idempotentnost singletona i konkurentno brojanje)
+rg4B3zNjE6Ur3MbEdxKbjA Prikazuje traku napretka učitavanja na vrhu posmatrane površine s odgođenim prikazom; zadano kašnjenje iznosi 200 milisekundi kako bi se izbjeglo treperenje pri brzim zahtjevima, a višestruki konkurentni pozivi automatski se spajaju u jednu traku napretka.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+OcWvUpVeiF2B7fTabUvlyA Jedan asinkroni zadatak može se izravno predati funkciji `barRun(fn)`; završetak izvršavanja ili izbacivanje pogreške zaustavit će mjerenje vremena. Pri ručnoj integraciji, pri svakom pozivu `barStart()` potrebno je spremiti vlastiti `done`. Primjerice, ako se `() => barStart()` preda opciji `setOnStart` [rutera](https://webc.site/zh/ui/router), ruter će ga pozvati na kraju trenutačne navigacije.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: pokreće jedno brojanje učitavanja i vraća idempotentnu funkciju `done()` za završetak; ponovljeni pozivi funkcije `done()` sigurni su
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: obuhvaća asinkroni zadatak, automatski pokreće i zaustavlja traku napretka te vraća rezultat zadatka
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: prisilno završava i briše traku napretka na navedenom nositelju
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: vrijeme kašnjenja u milisekundama prije prikazivanja; `0` znači trenutačno prikazivanje
+1mLc3YfZ3-xV7WpMRtwzvA `host`: čvor kontejnera za pričvršćivanje; zadano je `document.body`
+opb98Lq034CY2mLnJEs_VA Zadani izvoz jednak je funkciji `barStart`
+@README.md/af/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Vertraag verskynende bo-aan-opdateringsvoortgangsbalk (ondersteun enkelvoudige idempotensie en gelyktydige telling)
+rg4B3zNjE6Ur3MbEdxKbjA Vertoon 'n vertraag verskynende laaivoortgangsbalk bo-aan die sigbare gebied; die verstekvertraging is 200 millisekondes om flitsing weens vinnige versoeke te voorkom. Verskeie gelyktydige aanroepe word outomaties saamgevoeg tot dieselfde voortgangsbalk.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+OcWvUpVeiF2B7fTabUvlyA 'n Enkele asynchrone taak kan direk aan `barRun(fn)` oorgedra word; of wanneer 'n fout veroorsaak word, sal die tydmeting stop. Wanneer dit handmatig geïntegreer word, moet u elke keer wat `barStart()` aanroep, u eie `done` stoor. As u byvoorbeeld `() => barStart()` aan die `setOnStart` van die [roeteerder](https://webc.site/zh/ui/router) oordra, sal die roeteerder dit aan die einde van die huidige navigasie aanroep.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeelde
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoere
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：Begin 'n laaitem telling en gee 'n idempotente `done()`-eindigingsfunksie terug; herhaalde aanroepe van `done()` is veilig
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：Pak 'n asinchrone taak in, skakel die voortgangsbalk outomaties aan en af, en gee die taakresultaat terug
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：Dwing voltooiing af en verwyder die voortgangsbalk op die gespesifiseerde gasheerknoop
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：Vertragingstyd in millisekondes voor die balk verskyn; `0` beteken onmiddellike vertoning
+1mLc3YfZ3-xV7WpMRtwzvA `host`：Die containerknoop waaraan die balk geheg word; verstek is `document.body`
+opb98Lq034CY2mLnJEs_VA Die verstekuitvoer is dieselfde as `barStart`
+@README.md/eo/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Supra ŝarĝa progresbaro, prokrastite aperanta (subtenante unuecan idempotentecon kaj konkurencan nombradon)
+rg4B3zNjE6Ur3MbEdxKbjA Montras prokrastite aperantan ŝarĝan progresbaron ĉe la supro de la vidkampo; la defaŭlta prokrasto estas 200 ms por eviti ekbrilon pro rapidaj petoj, kaj pluraj samtempaj alvokoj estas aŭtomate kunigitaj en unu progresbaron.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj por konekto
+OcWvUpVeiF2B7fTabUvlyA Unuopa asinkrona tasko povas rekte transdoni al `barRun(fn)`; ĉe la fino de la ekzekuto aŭ ĉe eraro la tempomezurado ĉesos. Dum mana konekto, ĉiufoje kiam oni vokas `barStart()`, neceszas konservi sian propran `done`. Ekzemple, transdonu `() => barStart()` al la `setOnStart` de [rutilo](https://webc.site/zh/ui/router); la rutilo vokos ĝin ĉe la fino de la nuna navigado.
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：komencas unu ŝarĝan nombradon kaj redonas idempotentan finfunkcion `done()`; ripetata alvoko de `done()` estas sekura
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：envolvas asinkronan taskon, aŭtomate komencas kaj haltigas la progresbaron, kaj redonas la taskrezulton
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：devige finas kaj forigas la progresbaron ĉe la specifita gastiganto
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：la prokrasta daŭro en milisekundoj ĝis apero; `0` signifas tujan aperon
+1mLc3YfZ3-xV7WpMRtwzvA `host`：la nodon de la gastiga ujo, defaŭlte `document.body`
+opb98Lq034CY2mLnJEs_VA La defaŭlta eksportado estas sama kiel `barStart`
+@README.md/bg/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Забавено показване на горната лента за прогрес при обновяване (поддържа единичен екземпляр, идемпотентност и съвместно броене)
+rg4B3zNjE6Ur3MbEdxKbjA Показва забавено появяваща се лента за прогрес на зареждане в горната част на видимата област. По подразбиране забавянето е 200 милисекунди, за да се избегне мигане при бързи заявки; множество съвместни извиквания се обединяват автоматично в една и съща лента за прогрес.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти при интеграцията
+OcWvUpVeiF2B7fTabUvlyA Една асинхронна задача може директно да бъде поверена на `barRun(fn)` — при завършване или при възникване на грешка отброяването спира. При ръчна интеграция при всяко извикване на `barStart()` трябва да запазите собствения си `done`. Например, ако предадете `() => barStart()` на `setOnStart` на [маршрутизатора](https://webc.site/zh/ui/router), той ще я извика в края на текущото преминаване.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експорт
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Стартира броене на зареждане и връща идемпотентна функция `done()` за завършване; повторното извикване на `done()` е безопасно
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Обвива асинхронна задача, автоматично стартира и спира лентата за прогрес и връща резултата от задачата
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Принудително завършва и изчиства лентата за прогрес върху посочения хост
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Забавяне до показване в милисекунди; `0` означава незабавно показване
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Възел на контейнера за монтиране; по подразбиране е `document.body`
+opb98Lq034CY2mLnJEs_VA Експорт по подразбиране същото като `barStart`
+@README.md/sk/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Horná lišta postupu obnovenia s oneskoreným zobrazením (podporuje idempotentnosť jediného inštancu a súbežné sčítanie)
+rg4B3zNjE6Ur3MbEdxKbjA V hornej časti výseku sa zobrazí lišta postupu načítania s oneskoreným zobrazením. Predvolené oneskorenie 200 ms slúži na vyhnutie sa blikaniu pri rýchlych požiadavkách; viacero súbežných volaní sa automaticky zlúči do jednej lišty postupu.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+OcWvUpVeiF2B7fTabUvlyA Jednu asynchrónnu úlohu možno priamo odovzdať do `barRun(fn)`; po dokončení alebo po vyvolaní chyby sa meranie času zastaví. Pri manuálnej integrácii si treba pri každom volaní `barStart()` uložiť vlastný `done`. Napríklad odovzdajte `() => barStart()` do `setOnStart` komponentu [router](https://webc.site/zh/ui/router) – router ho zavolá po skončení aktuálnej navigácie.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre a exportované funkcie
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：spustí jedno počítanie načítania a vráti idempotentnú koncovú funkciu `done()`; opakované volanie `done()` je bezpečné
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：obalí asynchrónnu úlohu, automaticky spustí a zastaví lištu postupu a vráti výsledok úlohy
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：nútene dokončí a odstráni lištu postupu na určenom hostiteľskom uzle
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：oneskorenie pred zobrazením v ms; `0` znamená okamžité zobrazenie
+1mLc3YfZ3-xV7WpMRtwzvA `host`：uzel kontajnera, na ktorý sa lišta pripojí; predvolene `document.body`
+opb98Lq034CY2mLnJEs_VA Predvolený export je rovnaký ako `barStart`
+@README.md/uk/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Затримана верхня панель прогресу оновлення (підтримує ідентичність для єдиного екземпляра та облік паралельних викликів)
+rg4B3zNjE6Ur3MbEdxKbjA Показує затриману панель прогресу завантаження у верхній частині вікна перегляду. За замовчуванням затримка становить 200 мілісекунд, щоб уникнути мерехтіння під час швидких запитів; кілька паралельних викликів автоматично об'єднуються в одну панель прогресу.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+OcWvUpVeiF2B7fTabUvlyA Одну асинхронну задачу можна просто передати `barRun(fn)` — після завершення виконання або виникнення помилки відлік часу зупиниться. При ручному підключенні після кожного `barStart()` потрібно зберігати власний `done`. Наприклад, передайте `() => barStart()` у `setOnStart` [маршрутизатора](https://webc.site/zh/ui/router) — маршрутизатор викликатиме його наприкінці поточної навігації.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри та експортовані функції
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: ініціює підрахунок завантаження та повертає ідентичну функцію `done()` для завершення; повторне викликання `done()` є безпечним
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: обгортає асинхронну задачу, автоматично запускаючи та зупиняючи панель прогресу, і повертає результат задачі
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: примусово завершує та очищає панель прогресу на вказаному хості
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: тривалість затримки відображення в мілісекундах; `0` означає негайне відображення
+1mLc3YfZ3-xV7WpMRtwzvA `host`: вузол контейнера для кріплення; за замовчуванням `document.body`
+opb98Lq034CY2mLnJEs_VA Експорт за замовчуванням збігається з `barStart`
+@README.md/km/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ខ្សែប្រមូលផ្តុមបច្ចុប្បន្នភាពខាងលើដែលបង្ហាញយឺតៗ (គាំទ្រកាតាល់ខ្នាតតែមួយអស្មានិយម និងការរាប់ពហុដំណើរការ)
+rg4B3zNjE6Ur3MbEdxKbjA បង្ហាញខ្សែប្រមូលផ្តុមដែលបង្ហាញយឺតៗនៅខាងលើផ្ទៃមើល ដោយសន្មតថាពន្យារពេល 200 មីលីវិនាទី ដើម្បីជៀសវាងការភ្លឹបភ្លែតពីការស្នើសុំរហ័ស ហើយការហៅពហុដំណើរការជាច្រើនដងនឹងត្រូវបានរួមបញ្ចូលជាខ្សែប្រមូលផ្តុមតែមួយដោយស្វ័យប្រវត្តិ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗក្នុងការភ្ជាប់
+OcWvUpVeiF2B7fTabUvlyA កិច្ចការអសមកាលមួយអាចប្រគល់ដោយផ្ទាល់ទៅ `barRun(fn)` ដោយការរាប់ពេលនឹងឈប់ទាំងនៅពេលដំណើរការបញ្ចប់ ឬនៅពេលមានកំហុសកើតឡើង។ នៅពេលភ្ជាប់ដោយដៃ រាល់ពេលហៅ `barStart()` ត្រូវរក្សាទុក `done` របស់ខ្លួនផង។ ឧទាហរណ៍ ប្រសិនបើប្រគល់ `() => barStart()` ទៅ `setOnStart` របស់ [រ៉ូទ័រ](https://webc.site/zh/ui/router) រ៉ូទ័រនឹងហៅវានៅពេលរុករកលើកនេះបញ្ចប់។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រ និងការនាំចេញ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`៖ ចាប់ផ្តើមការរាប់ការផ្ទុកម្តងមួយ ហើយប្រគល់អនុគមន៍បញ្ចប់ `done()` ដែលមានលក្ខណៈដូចគ្នា ហើយការហៅ `done()` ដដែលៗគឺមានសុវត្ថិភាព
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`៖ វេជ្ជកម្មកិច្ចការអស៊ីនគ្រោង ដើម្បីចាប់ផ្តើម និងបញ្ឈប់ខ្សែប្រមូលផ្តុំដោយស្វ័យប្រវត្តិ ហើយប្រគល់លទ្ធផលនៃកិច្ចការត្រឡប់មកវិញ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`៖ បង្ខំឱ្យបញ្ចប់ និងលុបខ្សែប្រមូលផ្តុំនៅលើម៉ាស៊ីនមេដែលបានកំណត់
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`៖ រយៈពេលពន្យារពេលមុនបង្ហាញជាមីលីវិនាទី ដោយ `0` មានន័យថាបង្ហាញភ្លាមៗ
+1mLc3YfZ3-xV7WpMRtwzvA `host`៖ ថ្នាំងផ្ទុកសម្រាប់ភ្ជាប់ ដោយសន្មតថាជា `document.body`
+opb98Lq034CY2mLnJEs_VA ការនាំចេញសន្មតមានដូចគ្នានឹង `barStart`
+@README.md/sr/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Горња трака напредка освежавања са кашњењем приказивања (подржава идијемпотентност јединог примерка и конкурентно броење)
+rg4B3zNjE6Ur3MbEdxKbjA Приказује трак напредка учитавања са кашњењем на врху видљивог подручја; подразумевано кашњење износи 200 милисекунди да би се избегао трептај при брзим захтевима, више истовремених позива се аутоматски спојају у исту траку напредка.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке за интеграцију
+OcWvUpVeiF2B7fTabUvlyA Један асинхрони задатак може се директно предати `barRun(fn)`; по завршетку извршавања или при бацању грешке мерење времена се зауставља. При ручној интеграцији, при сваком позиву `barStart()` треба сачувати сопствени `done`. На пример, ако се `() => barStart()` преда функцији `setOnStart` [рутирања](https://webc.site/zh/ui/router), рутир ће је позвати по завршетку навигације.
+TavC9qa-0VxLnyqVAHBTug # Пример коришћења
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извоз
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：покреће један циклус бројања учитавања и враћа идијемпотентну завршну функцију `done()`; поновни позиви `done()` су безбедни
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：омотава асинхрони задатак, аутоматски покренуће и зауставиће траку напредка и вратиће резултат задатка
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：принудно завршава и уклања траку напредка са наведеног домаћина
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：кашњење приказивања у милисекундама; `0` означаје одмах прикажи
+1mLc3YfZ3-xV7WpMRtwzvA `host`：чвор контејнера за причвршћење; подразумевано `document.body`
+opb98Lq034CY2mLnJEs_VA Подразумеван извоз је исти као `barStart`
+@README.md/cy/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Bar cynnydd adnewyddu ar y brig sy’n ymddangos ar ôl oedi (yn cefnogi un enghraifft idempotent a chyfrif galwadau cydamserol)
+rg4B3zNjE6Ur3MbEdxKbjA Yn dangos bar cynnydd llwytho sy’n ymddangos ar ôl oedi ar frig y porthladd, gydag oedi rhagosodedig o 200 milieiliad i osgoi fflachio gan geisiadau cyflym, ac mae galwadau cydamserol lluosog yn cael eu cyfuno’n awtomatig i’r un bar cynnydd.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau integreiddio
+OcWvUpVeiF2B7fTabUvlyA Mae tasg asincronol sengl yn gallu cael ei rhoi'n uniongyrchol i `barRun(fn)`; pan fydd y gweithredu'n gorffen neu'n daflu gwall, bydd y timer yn stopio. Wrth integreiddio â llaw, rhaid cadw `done` eich hun bob tro y galwir `barStart()`. Er enghraifft, rhodir `() => barStart()` i `setOnStart` [router](https://webc.site/zh/ui/router), a bydd y router yn ei alw pan fydd y navigiad presennol yn dod i ben.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allforion
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Yn cychwyn un cyfrif llwytho ac yn dychwelyd ffwythiant gorffen `done()` idempotent; mae galw `done()` dro ar ôl tro yn ddiogel
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Yn lapio tasg anghydamserol i gychwyn a stopio’r bar cynnydd yn awtomatig ac i ddychwelyd canlyniad y dasg
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Yn gorfodi’r bar cynnydd ar y gwesteiwr penodedig i orffen ac yn ei glirio
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Yr oedi mewn milieiliadau cyn ymddangos; mae `0` yn golygu ymddangos ar unwaith
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Nod y cynhwysydd i fowntio’r bar ynddo; `document.body` yw’r rhagosodedd
+opb98Lq034CY2mLnJEs_VA Mae’r allforiad rhagosodedig yr un fath â `barStart`
+@README.md/uz/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Kechiktirib ko'rsatiladigan yuqori tomondagi yangilash progress-bar'i (yagona instans idempotenti va konkurrent hisobni qo'llab-quvvatlaydi)
+rg4B3zNjE6Ur3MbEdxKbjA Ekran yuqori qismida kechiktirib ko'rsatiladigan yuklanish progress-bar'ini namoyish etadi; standart kechikish 200 millisekund bo'lib, tez so'rovlarda yuz beradigan miltillashning oldini oladi. Bir nechta konkurrent chaqiruv avtomatik ravishda bitta progress-bar'da birlashtiriladi.
+GLXeXqmhCV9wpm0sDhpnQA # Ulanish asoslari
+OcWvUpVeiF2B7fTabUvlyA Bitta asinxron vazifani bevosita `barRun(fn)` ga topshirish mumkin, bajarish tugaganda yoki xato yuz berganda taymer to‘xtaydi. Qo‘lda ulashda har bir `barStart()` chaqirishida o‘z `done` holatini saqlab olish kerak. Masalan, `() => barStart()` ni [yo‘nalish](https://webc.site/zh/ui/router) modulining `setOnStart` ga topshirsangiz, yo‘nalish ushbu navigatsiya tugaganda uni chaqiradi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksportlar
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Yuklanish hisobini bir marta boshlaydi va idempotent `done()` tugatish funksiyasini qaytaradi; `done()` funksiyasini takroran chaqirish xavfsizdir
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Asinxron vazifani o'rab, progress-bar'ni avtomatik ishga tushiradi va to'xtatadi, shuningdek vazifa natijasini qaytaradi
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Belgilangan hostdagi progress-bar'ni majburiy tugatadi va tozalaydi
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Progress-bar' ko'rsatilishi kechiktiriladigan millisekundlar soni; `0` darhol ko'rsatilishini anglatadi
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Progress-bar' ulanadigan konteyner tuguni; standart qiymat — `document.body`
+opb98Lq034CY2mLnJEs_VA Standart eksport `barStart` bilan bir xil
+@README.md/ca/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Barra de progressió de refresc superior amb aparició retardada (compatible amb idempotència d'una sola instància i recompte concurrent)
+rg4B3zNjE6Ur3MbEdxKbjA Mostra una barra de progressió de càrrega amb aparició retardada a la part superior de la finestra de vista; el retard per defecte és de 200 mil·lisegons per evitar el parpelleig en sol·licituds ràpides, i diverses crides simultànies es combinen automàticament en una única barra.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+OcWvUpVeiF2B7fTabUvlyA Una única tasca asíncrona es pot passar directament a `barRun(fn)`; quan finalitzi o llanci un error, s'aturarà el recompte de temps. En una integració manual, cada crida a `barStart()` requereix desar el seu propi `done`. Per exemple, si es passa `() => barStart()` a `setOnStart` de l'[encaminador](https://webc.site/zh/ui/router), aquest el cridarà quan finalitzi la navegació actual.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportacions
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: inicia un recompte de càrrega i retorna una funció idempotent `done()` per finalitzar-lo; les crides repetides a `done()` són segures
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: envolta una tasca asíncrona, activa i desactiva automàticament la barra de progressió i retorna el resultat de la tasca
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: força la finalització i elimina la barra de progressió de l'host especificat
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: retard d'aparició en mil·lisegons; `0` indica aparició immediata
+1mLc3YfZ3-xV7WpMRtwzvA `host`: node del contenidor on s'hi adjunta; per defecte, `document.body`
+opb98Lq034CY2mLnJEs_VA L'exportació per defecte és equivalent a `barStart`
+@README.md/my/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # နှောင့်နှေးပေါ်လာသော အပေါ်ဘက် အပ်ဒိတ်တိုးတက်မှုဘား (တစ်ခုတည်းအကြိမ်ရေမဲ့နှင့် တစ်ပြိုင်နက်ခေါ်ဆိုမှုအရေအတွက်ကို ထောက်ပံ့သည်)
+rg4B3zNjE6Ur3MbEdxKbjA မြင်ကွင်းအပေါ်ဘက်တွင် နှောင့်နှေးပေါ်လာသော လုပ်ဆောင်နေသည့် တိုးတက်မှုဘားကို ပြသသည်။ မူလက 200 မီလီစက္ကန့် နှောင့်နှေးထားပြီး လျင်မြန်သော တောင်းဆိုမှုများကြောင့် တောက်ပပျောက်ကွယ်မှုကို ရှောင်ရှားသည်။ တစ်ပြိုင်နက် အကြိမ်ကြိမ်ခေါ်ဆိုပါက တူညီသော တိုးတက်မှုဘားတစ်ခုအဖြစ် အလိုအလျောက် ပေါင်းစပ်သည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်အသုံးပြုရာ အဓိကအချက်များ
+OcWvUpVeiF2B7fTabUvlyA async တာဝန်တစ်ခုကို `barRun(fn)` သို့ တိုက်ရိုက်ပေးအပ်နိုင်ပြီး၊ အကောင်အထည်ဖော်ပြီးဆုံးသွားခြင်း သို့မဟုတ် အမှားထွက်ပေါ်ခြင်းတို့တွင် အချိန်တိုင်းတာမှုကို ရပ်တန့်ပေးမည်။ လက်ဖြင့်ချိတ်ဆက်အသုံးပြုသည့်အခါ `barStart()` ကို အကြိမ်တိုင်းခေါ်သည့်အခါ မိမိ၏ `done` ကို သိမ်းဆည်းထားရမည်။ ဥပမာအားဖြင့် `() => barStart()` ကို [ရူတ်](https://webc.site/zh/ui/router) ၏ `setOnStart` သို့ ပေးအပ်ထားပါက၊ ရူတ်သည် ယခုခရီးစဉ်ပြီးဆုံးသည့်အခါ ယင်းကို ခေါ်ဆိုပေးမည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် ပြန်ပို့ထားသော ဖန်ရှင်များ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：လုပ်ဆောင်နေသည့်အရေအတွက်ကို တစ်ကြိမ်စတင်ပြီး အကြိမ်ရေမဲ့ `done()` အဆုံးသတ်ဖန်ရှင်ကို ပြန်ပို့သည်၊ `done()` ကို ထပ်ခါထပ်ခါခေါ်ဆိုခြင်းသည် ဘေးကင်းသည်
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：အဆက်ပြတ်လုပ်ငန်းကို ဖုံးကွယ်ပေးပြီး တိုးတက်မှုဘားကို အလိုအလျောက် စတင်/ရပ်ဆိုင်းကာ လုပ်ငန်းရလဒ်ကို ပြန်ပို့သည်
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：အတင်းအကျပ်ပြီးစီးစေပြီး သတ်မှတ်ထားသော အိမ်ရှင်ပေါ်ရှိ တိုးတက်မှုဘားကို ဖယ်ရှားသည်
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：နှောင့်နှေးပေါ်လာမည့် မီလီစက္ကန့်အရေအတွက်၊ `0` ဖြစ်ပါက ချက်ချင်းပေါ်လာမည်
+1mLc3YfZ3-xV7WpMRtwzvA `host`：တပ်ဆင်မည့် ကွန်တိန်နာနိုဒ်၊ မူလက `document.body` ဖြစ်သည်
+opb98Lq034CY2mLnJEs_VA မူလပြန်ပို့ထားသော ဖန်ရှင်သည် `barStart` နှင့် တူညီသည်
+@README.md/gd/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Bàr adhartais ùrachaidh àrd a nochdas le dàil (a' toirt taic do shingilteachd idempotent agus cunntas co-shìnte)
+rg4B3zNjE6Ur3MbEdxKbjA Seall bàr adhartais luchdachaidh a nochdas le dàil aig mullach na h-uinneige-seallaidh; 's e 200 millicheanan an dàil àbhaisteach gus glichtadh bho ghairmean luath a sheachnadh, agus thèid gairmean co-shìnte ioma-thuras a ghluasad gu fèin-obrachail anns an aon bhàr adhartais.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+OcWvUpVeiF2B7fTabUvlyA Faodar obair asioncronach fa leth a thoirt gu dìreach do `barRun(fn)`; nuair a thèid an obair a chrìochnachadh no nuair a thilgear mearachd, stadaidh an t-àm-riamh. Nuair a thathar ga cheangal le làimh, feumar an `done` fhèin a shàbhaladh gach turas a thèid `barStart()` a ghairm. Mar eisimpleir, ma thèid `() => barStart()` a thoirt do `setOnStart` an [rùitair](https://webc.site/zh/ui/router), gairmidh an rùitar e nuair a thèid an t-siubhal seo a chrìochnachadh.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramadairean is às-tharraingean
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Tòisich cunntas luchdachaidh aon uair agus till gnìomh-dhùnaidh idempotent `done()`; tha gairm a-rithist air `done()` sàbhailte
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Còmhaich gnìomh asioncronach gus am bàr adhartais a thòiseachadh is a chur dheth gu fèin-obrachail, agus till toradh a' ghnìomha
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Cuir crìoch fhrèamhach air a' bhàr adhartais is glan e bho an t-seilbh sònraichte
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: An t-ùine dàil ann am millicheanan mus nochd am bàr; `0` a' ciallachadh gu bheil e a' nochdadh sa bhad
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Nod a' chùis airson a' bhàr a cheangal ri; `document.body` mar àbhaist
+opb98Lq034CY2mLnJEs_VA Tha an t-às-tharraing àbhaisteach co-ionann ri `barStart`
+@README.md/tl/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Itaas na refresh progress bar na may delayed na pagpapakita (sumusuporta sa singleton idempotency at concurrent na pagbilang)
+rg4B3zNjE6Ur3MbEdxKbjA Ipakita sa itaas ng viewport ang isang progress bar sa pag-load na may delayed na pagpapakita; ang default na delay ay 200 millisecond upang maiwasan ang pag-flash dulot ng mabilis na mga request. Ang maraming sabay-sabay na tawag ay awtomatikong pagsasamahin sa iisang progress bar.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+OcWvUpVeiF2B7fTabUvlyA Ang isang asynchronous task ay maaaring direktang ipasa sa `barRun(fn)`. Titigil ang timer kapag natapos na ang execution o may nag-throw na error. Kapag manual ang pag-integrate, kailangang i-save ang sarili mong `done` sa bawat `barStart()`. Halimbawa, ipasa ang `() => barStart()` sa `setOnStart` ng [router](https://webc.site/zh/ui/router), at tatawagin ito ng router kapag natapos na ang kasalukuyang navigation.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Mga parameter at export
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：simulan ang isang pagbilang sa pag-load at ibalik ang idempotent na `done()` function upang tapusin ito; ligtas na ulitin ang tawag sa `done()`
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：i-wrap ang isang asynchronous na gawain upang awtomatikong simulan at itigil ang progress bar at ibalik ang resulta ng gawain
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：piliting tapusin at alisin ang progress bar sa tinukoy na host
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：bilang ng millisecond para sa delayed na pagpapakita; ang `0` ay nangangahulugang agad na ipapakita
+1mLc3YfZ3-xV7WpMRtwzvA `host`：container node kung saan ikakabit; ang default ay `document.body`
+opb98Lq034CY2mLnJEs_VA Ang default export ay katulad ng `barStart`
+@README.md/ug/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # كېچىكتۈرۈپ كۆرۈنىدىغان ئۈستى يېڭىلاش ئىلگىرىلەش سىزىقى (يەككە مىساللىق ئىدېمپوتېنتلىق ۋە قوشۇمچە ساناقنى قوللايدۇ)
+rg4B3zNjE6Ur3MbEdxKbjA كۆرۈش دائىرىسىنىڭ ئۈستىدە كېچىكتۈرۈپ كۆرۈنىدىغان يۈكلەش ئىلگىرىلەش سىزىقىنى كۆرسىتىدۇ؛ سۈرئەتلىك سوراشلارنىڭ چاقناپ كېتىشىدىن ساقلىنىش ئۈچۈن سۈكۈتەن 200 مىللىسېكۇنت كېچىكتۈرۈلىدۇ، بىر قېتىمدىن كۆپ قوشۇمچە چاقىرىشلار ئاپتوماتىك ھالدا بىرلا ئىلگىرىلەش سىزىقىغا بىرلەشتۈرۈلىدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش نۇقتىلىرى
+OcWvUpVeiF2B7fTabUvlyA بىر دانە ئاسىنخرون ۋەزىپىنى بىۋاسىتە `barRun(fn)` غا تاپشۇرۇشقا بولىدۇ، ئىجرا پۈتكەندە ياكى خاتالىق چىقارغاندا ۋاقىت ھېسابلاش توختايدۇ. قولدا قوشقاندا، ھەر قېتىم `barStart()` ئىجرا قىلىنغاندا ئۆزىڭىزنىڭ `done` ىنى ساقلاش كېرەك. مەسىلەن، `() => barStart()` نى [يوللانما](https://webc.site/zh/ui/router) نىڭ `setOnStart` ىگە تاپشۇرسىڭىز، يوللانما بۇ قېتىملىق يۆنىلىش پۈتكەندە ئۇنى چاقىرىدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە چىقىرىش
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：بىر قېتىملىق يۈكلەش سانىنى باشلاپ، ئىدېمپوتېنت `done()` ئاخىرلاشتۇرۇش فۇنكسىيەسىنى قايتۇرىدۇ، `done()` نى تەكرار چاقىرىش بىخەتەر
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ئاسىنخرون ۋەزىپىنى ئوراپ، ئىلگىرىلەش سىزىقىنى ئاپتوماتىك باشلاپ-توختىتىدۇ ھەمدە ۋەزىپە نەتىجىسىنى قايتۇرىدۇ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：كۆرسىتىلگەن مېزباندىكى ئىلگىرىلەش سىزىقىنى مەجبۇرىي تۈگىتىپ تازىلايدۇ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：كۆرۈنۈشنى كېچىكتۈرۈش مىللىسېكۇنتى، `0` بولسا دەرھال كۆرۈنىدىغانلىقىنى بىلدۈرىدۇ
+1mLc3YfZ3-xV7WpMRtwzvA `host`：ئورنىتىلىدىغان قاپلاش تۈگۈنى، سۈكۈتەن `document.body`
+opb98Lq034CY2mLnJEs_VA سۈكۈتەن چىقىرىلىشى `barStart` بىلەن ئوخشاش
+@README.md/or/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ବିଳମ୍ବରେ ଦୃଶ୍ୟମାନ ହେଉଥିବା ଉପର ରିଫ୍ରେଶ୍ ପ୍ରଗତି ବାର୍ (ଏକକ-ଉଦାହରଣ ଶକ୍ତିଶାଳୀତା ଏବଂ ସମକାଳୀନ ଗଣନା ସମର୍ଥିତ)
+rg4B3zNjE6Ur3MbEdxKbjA ଭିଉପୋର୍ଟର ଉପର ଭାଗରେ ବିଳମ୍ବରେ ଦୃଶ୍ୟମାନ ହେଉଥିବା ଲୋଡିଂ ପ୍ରଗତି ବାର୍ ଦେଖାଏ, ଡିଫଲ୍ଟ ବିଳମ୍ବ 200 ମିଲିସେକେଣ୍ଡ ଯାହା ଦ୍ୱାରା ଦ୍ରୁତ ଅନୁରୋଧର ଝଲକ ଏଡ଼ାଯାଏ, ଏକାଧିକ ସମକାଳୀନ କଲ୍ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଗୋଟିଏ ପ୍ରଗତି ବାର୍‌ରେ ମିଶିଯାଏ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+OcWvUpVeiF2B7fTabUvlyA ଗୋଟିଏ ଏସିଙ୍କ୍ରୋନସ୍ କାର୍ଯ୍ୟକୁ ସିଧାସଳଖ `barRun(fn)`କୁ ଦିଆଯାଇପାରେ; କାର୍ଯ୍ୟ ସମାପ୍ତ ହେଲେ କିମ୍ବା ତ୍ରୁଟି ଉତ୍ପନ୍ନ ହେଲେ ଟାଇମିଂ ବନ୍ଦ ହୋଇଯିବ। ହାତରେ ସଂଯୋଗ କରିବାବେଳେ, ପ୍ରତ୍ୟେକ `barStart()` ସମୟରେ ନିଜର `done`କୁ ସଂରକ୍ଷଣ କରିବାକୁ ପଡ଼ିବ। ଉଦାହରଣସ୍ୱରୂପ, `() => barStart()`କୁ [ରାଉଟର୍](https://webc.site/zh/ui/router)ର `setOnStart`କୁ ଦେଲେ, ରାଉଟର୍ ଏହି ନେଭିଗେସନ୍ ସମାପ୍ତ ହେବାବେଳେ ଏହାକୁ କଲ୍ କରିବ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର ଓ ଏକ୍ସପୋର୍ଟ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ଗୋଟିଏ ଲୋଡିଂ ଗଣନା ଆରମ୍ଭ କରେ ଏବଂ ଶକ୍ତିଶାଳୀ `done()` ଶେଷ ଫଙ୍କସନ୍ ଫେରାଏ, `done()` ପୁନଃ କଲ୍ କରିବା ସୁରକ୍ଷିତ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ଅସିଙ୍କ୍ରୋନସ୍ କାର୍ଯ୍ୟକୁ ଘେରି ପ୍ରଗତି ବାର୍‌କୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଆରମ୍ଭ ଓ ବନ୍ଦ କରେ ଏବଂ କାର୍ଯ୍ୟର ଫଳାଫଳ ଫେରାଏ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：ନିର୍ଦ୍ଦିଷ୍ଟ ହୋଷ୍ଟରେ ଥିବା ପ୍ରଗତି ବାର୍‌କୁ ବାଧ୍ୟତାମୂଳକ ଭାବେ ସମ୍ପୂର୍ଣ୍ଣ କରି ସଫା କରେ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：ଦୃଶ୍ୟମାନ ହେବାର ବିଳମ୍ବ ସମୟ (ମିଲିସେକେଣ୍ଡରେ), `0` ଅର୍ଥ ତୁରନ୍ତ ଦୃଶ୍ୟମାନ
+1mLc3YfZ3-xV7WpMRtwzvA `host`：ମାଉଣ୍ଟ କରାଯିବା କଣ୍ଟେନର୍ ନୋଡ୍, ଡିଫଲ୍ଟ `document.body`
+opb98Lq034CY2mLnJEs_VA ଡିଫଲ୍ଟ ଏକ୍ସପୋର୍ଟ `barStart` ସହ ସମାନ
+@README.md/pa/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ਦੇਰੀ ਨਾਲ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਉੱਪਰਲਾ ਰਿਫ੍ਰੈਸ਼ ਪ੍ਰੋਗਰੈਸ ਬਾਰ (ਇੱਕਲੀ-ਉਦਾਹਰਣ ਪਾਵਰ-ਸਮਾਨਤਾ ਅਤੇ ਸਮਕਾਲੀ ਗਿਣਤੀ ਦਾ ਸਮਰਥਨ)
+rg4B3zNjE6Ur3MbEdxKbjA ਵਿਊਪੋਰਟ ਦੇ ਉੱਪਰਲੇ ਹਿੱਸੇ ਵਿੱਚ ਦੇਰੀ ਨਾਲ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਲੋਡਿੰਗ ਪ੍ਰੋਗਰੈਸ ਬਾਰ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ; ਡਿਫੌਲਟ ਵਜੋਂ 200 ਮਿਲੀਸਕਿੰਟ ਦੇਰੀ ਰੱਖੀ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ ਤੇਜ਼ ਰਿਕਵੈਸਟਾਂ ਕਾਰਨ ਹੋਣ ਵਾਲੀ ਝਿਲਮਿਲਾਹਟ ਤੋਂ ਬਚਿਆ ਜਾ ਸਕੇ, ਅਤੇ ਕਈ ਸਮਕਾਲੀ ਕਾਲਾਂ ਨੂੰ ਸਵੈਚਾਲਿਤ ਤੌਰ 'ਤੇ ਇੱਕੋ ਪ੍ਰੋਗਰੈਸ ਬਾਰ ਵਿੱਚ ਮਿਲਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਐਕਸੈਸ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+OcWvUpVeiF2B7fTabUvlyA ਕਿਸੇ ਇੱਕ ਅਸਿੰਕਰੋਨਸ ਕਾਰਜ ਨੂੰ ਸਿੱਧਾ `barRun(fn)` ਨੂੰ ਸੌਂਪਿਆ ਜਾ ਸਕਦਾ ਹੈ; ਚਲਾਈ ਪੂਰੀ ਹੋਣ ਜਾਂ ਕੋਈ ਗਲਤੀ ਆਉਣ 'ਤੇ ਟਾਈਮਿੰਗ ਰੁਕ ਜਾਵੇਗੀ। ਹੱਥੀਂ ਐਕਸੈਸ ਕਰਦੇ ਸਮੇਂ, ਹਰ `barStart()` ਵਾਰ ਆਪਣਾ `done` ਸੰਭਾਲਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਉਦਾਹਰਨ ਵਜੋਂ, `() => barStart()` ਨੂੰ [ਰਾਊਟਿੰਗ](https://webc.site/zh/ui/router) ਦੇ `setOnStart` ਨੂੰ ਸੌਂਪੋ; ਰਾਊਟ ਇਸ ਨੈਵੀਗੇਸ਼ਨ ਦੇ ਅੰਤ ਵਿੱਚ ਇਸਨੂੰ ਕਾਲ ਕਰੇਗੀ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: ਇੱਕ ਲੋਡਿੰਗ ਗਿਣਤੀ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ ਅਤੇ ਪਾਵਰ-ਸਮਾਨ `done()` ਖ਼ਤਮ ਕਰਨ ਵਾਲਾ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ; `done()` ਨੂੰ ਵਾਰ-ਵਾਰ ਕਾਲ ਕਰਨਾ ਸੁਰੱਖਿਅਤ ਹੈ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: ਅਸਿੰਕ੍ਰਨ ਕਾਰਜ ਨੂੰ ਵ੍ਰੈਪ ਕਰਕੇ ਪ੍ਰੋਗਰੈਸ ਬਾਰ ਨੂੰ ਸਵੈਚਾਲਿਤ ਤੌਰ 'ਤੇ ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰਦਾ ਹੈ ਅਤੇ ਕਾਰਜ ਦਾ ਨਤੀਜਾ ਵਾਪਸ ਕਰਦਾ ਹੈ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: ਨਿਰਧਾਰਤ ਹੋਸਟ ਉੱਤੇ ਪ੍ਰੋਗਰੈਸ ਬਾਰ ਨੂੰ ਜ਼ਬਰਦਸਤੀ ਪੂਰਾ ਕਰਕੇ ਹਟਾ ਦਿੰਦਾ ਹੈ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: ਦੇਰੀ ਨਾਲ ਦਿਖਾਈ ਦੇਣ ਦੇ ਮਿਲੀਸਕਿੰਟ; `0` ਦਾ ਅਰਥ ਹੈ ਤੁਰੰਤ ਦਿਖਾਓ
+1mLc3YfZ3-xV7WpMRtwzvA `host`: ਮਾਊਂਟ ਕਰਨ ਲਈ ਕੰਟੇਨਰ ਨੋਡ; ਡਿਫੌਲਟ `document.body`
+opb98Lq034CY2mLnJEs_VA ਡਿਫੌਲਟ ਐਕਸਪੋਰਟ `barStart` ਦੇ ਸਮਾਨ ਹੈ
+@README.md/th/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # แถบความคืบหน้าการรีเฟรชที่ด้านบนแบบแสดงหน่วงเวลา (รองรับ singleton แบบ idempotent และการนับจำนวนเรียกใช้พร้อมกัน)
+rg4B3zNjE6Ur3MbEdxKbjA แสดงแถบความคืบหน้าการโหลดแบบหน่วงเวลาที่ด้านบนของ viewport ค่าเริ่มต้นหน่วงเวลา 200 มิลลิวินาทีเพื่อหลีกเลี่ยงการกะพริบจากการร้องขอที่รวดเร็ว การเรียกใช้พร้อมกันหลายครั้งจะถูกรวมเป็นแถบความคืบหน้าเดียวกันโดยอัตโนมัติ
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+OcWvUpVeiF2B7fTabUvlyA งานแบบอะซิงโครนัสแต่ละงานสามารถส่งให้ `barRun(fn)` จัดการได้โดยตรง เมื่อทำงานเสร็จหรือเกิด exception การนับเวลาจะหยุด เมื่อเชื่อมต่อด้วยตนเอง ทุกครั้งที่เรียก `barStart()` จะต้องบันทึก `done` ของตัวเองไว้ด้วย เช่น ส่ง `() => barStart()` ไปให้ `setOnStart` ของ [รูทเตอร์](https://webc.site/zh/ui/router) รูทเตอร์จะเรียกใช้เมื่อการนำทางรอบนี้สิ้นสุดลง
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และการส่งออก
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：เริ่มต้นการนับโหลดหนึ่งครั้งและคืนค่าฟังก์ชันสิ้นสุด `done()` แบบ idempotent การเรียก `done()` ซ้ำกันได้อย่างปลอดภัย
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ห่อหุ้มงานอะซิงโครนัสเพื่อเปิดและปิดแถบความคืบหน้าโดยอัตโนมัติพร้อมคืนค่าผลลัพธ์ของงาน
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：บังคับให้เสร็จสมบูรณ์และล้างแถบความคืบหน้าบนโฮสต์ที่ระบุ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：ระยะเวลาหน่วงก่อนแสดงเป็นมิลลิวินาที ค่า `0` หมายถึงแสดงทันที
+1mLc3YfZ3-xV7WpMRtwzvA `host`：โหนดคอนเทนเนอร์ที่จะแนบแถบความคืบหน้า ค่าเริ่มต้นเป็น `document.body`
+opb98Lq034CY2mLnJEs_VA ส่งออกโดยค่าเริ่มต้นเหมือน `barStart`
+@README.md/hu/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Késleltetetten megjelenő felső frissítési progresszióna (támogatja az idempotens singleton-t és a párhuzamos számlálást)
+rg4B3zNjE6Ur3MbEdxKbjA A nézetablak tetején késleltetetten megjelenő betöltési progresszióna; alapértelmezés szerint 200 ms késleltetéssel, hogy elkerülje a gyors kérések villanását. Több párhuzamos hívás automatikusan egyetlen progressziónává egyesül.
+GLXeXqmhCV9wpm0sDhpnQA # A csatlakozás főbb pontjai
+OcWvUpVeiF2B7fTabUvlyA Egyetlen aszinkron feladatot közvetlenül átadhat a `barRun(fn)`-nek; a végrehajtás befejezése vagy egy kivétel eldobása esetén az időmérés leáll. Kézi csatlakoztatás esetén minden `barStart()` híváskor el kell menteni a saját `done` értékét. Például ha a `() => barStart()`-t átadja a [útválasztó](https://webc.site/zh/ui/router) `setOnStart`-jába, az útválasztó az aktuális navigáció végén meghívja azt.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportok
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: elindít egy betöltési számlálást, és visszaadja az idempotens `done()` befejező függvényt; a `done()` ismételt meghívása biztonságos
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: aszinkron feladatot csomagol, automatikusan elindítja és leállítja a progressziónát, majd visszaadja a feladat eredményét
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: kényszeresen lezárja és eltávolítja a megadott gazdagépen lévő progressziónát
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: a megjelenés késleltetése ms-ben; `0` az azonnali megjelenést jelenti
+1mLc3YfZ3-xV7WpMRtwzvA `host`: a csatoláshoz használt tartálycsomópont; alapértelmezés szerint `document.body`
+opb98Lq034CY2mLnJEs_VA az alapértelmezett export megegyezik a `barStart` függvénnyel
+@README.md/fa/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # نوار پیشرفت بارگذاری در بالای صفحه با نمایش تأخیری (پشتیبانی از تک‌نمونهٔ تکرارپذیر و شمارش هم‌زمان)
+rg4B3zNjE6Ur3MbEdxKbjA نوار پیشرفت بارگذاری با نمایش تأخیری را در بالای ناحیهٔ دید نشان می‌دهد. تأخیر پیش‌فرض ۲۰۰ میلی‌ثانیه است تا از چشمک‌زدن ناشی از درخواست‌های سریع جلوگیری شود؛ فراخوانی‌های هم‌زمان متعدد به‌طور خودکار در یک نوار پیشرفت ادغام می‌شوند.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+OcWvUpVeiF2B7fTabUvlyA وظیفهٔ ناهمگامِ تکی را می‌توان مستقیماً به `barRun(fn)` سپرد؛ چه با پایان اجرا و چه با بروز خطا، شمارش‌زمان متوقف خواهد شد. در اتصال دستی، در هر بار فراخوانی `barStart()` باید `done` مربوط به آن را ذخیره کنید. برای نمونه، `() => barStart()` را به `setOnStart`ِ [مسیریاب](https://webc.site/zh/ui/router) بسپارید؛ مسیریاب هنگام پایان این ناوبری آن را فراخوانی می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامترها و توابع صادرشده
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: شمارش بارگذاری را یک‌بار آغاز می‌کند و تابع پایانی تکرارپذیر `done()` را برمی‌گرداند؛ فراخوانی مکرر `done()` بی‌خطر است
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: یک وظیفهٔ ناهم‌زمان را در بر می‌گیرد، نوار پیشرفت را به‌طور خودکار آغاز و متوقف می‌کند و نتیجهٔ وظیفه را برمی‌گرداند
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: نوار پیشرفتِ میزبان مشخص‌شده را به‌اجبار تکمیل و پاک می‌کند
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: مدت تأخیر نمایش به میلی‌ثانیه؛ مقدار `0` به معنای نمایش فوری است
+1mLc3YfZ3-xV7WpMRtwzvA `host`: گرهٔ کانتینر اتصال‌دهنده؛ پیش‌فرض `document.body` است
+opb98Lq034CY2mLnJEs_VA صادرشدهٔ پیش‌فرض همان `barStart` است
+@README.md/lo/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ແຖບຄວາມຄືບໜ້າການອັບເດດດ້ານເທິງທີ່ປາກົດຊ້າ (ຮອງຮັບ Singleton ຜົນເທົ່າເກົ່າ ແລະ ການນັບຄັ້ງທີ່ເກີດພ້ອມກັນ)
+rg4B3zNjE6Ur3MbEdxKbjA ສະແດງແຖບຄວາມຄືບໜ້າການໂຫຼດທີ່ປາກົດຊ້າຢູ່ດ້ານເທິງຂອງ viewport, ໂດຍຄ່າເລີ່ມຕົ້ນຈະຊ້າ 200 ມິນິວິນາທີເພື່ອຫຼີກລ່ຽງການກະພິບຈາກການຮ້ອງຂໍທີ່ໄວ, ການເອີ້ນໃຊ້ຫຼາຍຄັ້ງພ້ອມກັນຈະຖືກລວມເຂົ້າເປັນແຖບດຽວໂດຍອັດຕະໂນມັດ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+OcWvUpVeiF2B7fTabUvlyA ໜ້າວຽກແບບອະສິນຄຣົນແຕ່ລະໜ້າວຽກສາມາດສົ່ງໂດຍກົງໃຫ້ `barRun(fn)` ໄດ້ ເມື່ອການດຳເນີນການສຳເລັດ ຫຼື ເກີດຂໍ້ຜິດພາດ ການນັບເວລາຈະຢຸດ. ເມື່ອເຊື່ອມຕໍ່ດ້ວຍຕົນເອງ ທຸກຄັ້ງທີ່ເອີ້ນ `barStart()` ຈະຕ້ອງບັນທຶກ `done` ຂອງຕົນເອງໄວ້. ຕົວຢ່າງ ການສົ່ງ `() => barStart()` ໃຫ້ກັບ `setOnStart` ຂອງ [ໂຣດເດີ](https://webc.site/zh/ui/router) ໂຣດເດີຈະເອີ້ນມັນເມື່ອການນຳທາງໃນຄັ້ງນີ້ສຳເລັດ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ສິ່ງທີ່ export
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：ເລີ່ມການນັບຄັ້ງໂຫຼດໜຶ່ງຄັ້ງ ແລະ ສົ່ງຄືນຟັງຊັນ `done()` ທີ່ຜົນເທົ່າເກົ່າເພື່ອສິ້ນສຸດການໂຫຼດ, ການເອີ້ນໃຊ້ `done()` ຊ້ຳອີກຈະປອດໄພ
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：ຫໍ່ຫຸ້ມໂຕງານ async ເພື່ອເລີ່ມ ແລະ ຢຸດແຖບຄວາມຄືບໜ້າໂດຍອັດຕະໂນມັດ ແລະ ສົ່ງຄືນຜົນຂອງໂຕງານ
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：ບັງຄັບໃຫ້ສຳເລັດ ແລະ ລຶບແຖບຄວາມຄືບໜ້າເທິງ host ທີ່ກຳນົດ
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：ໄລຍະເວລາທີ່ຊ້າກ່ອນປາກົດແບບມິນິວິນາທີ, `0` ໝາຍຄວາມວ່າປາກົດທັນທີ
+1mLc3YfZ3-xV7WpMRtwzvA `host`：ໂນດໂຄງສ້າງທີ່ຈະຕິດຕັ້ງ, ຄ່າເລີ່ມຕົ້ນແມ່ນ `document.body`
+opb98Lq034CY2mLnJEs_VA ສິ່ງທີ່ export ເປັນຄ່າເລີ່ມຕົ້ນຄືກັນກັບ `barStart`
+@README.md/ml/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # വൈകി പ്രത്യക്ഷപ്പെടുന്ന ടോപ്പ് റിഫ്രഷ് പ്രോഗ്രസ് ബാർ (സിംഗിൾടൺ ഇഡെംപോട്ടൻസിയും കോൺക്കറന്റ് കൗണ്ടിങ്ങും പിന്തുണയ്ക്കുന്നു)
+rg4B3zNjE6Ur3MbEdxKbjA വ്യൂപോർട്ടിന്റെ മുകളിൽ വൈകി പ്രത്യക്ഷപ്പെടുന്ന ലോഡിങ് പ്രോഗ്രസ് ബാർ പ്രദർശിപ്പിക്കുന്നു; ഡിഫോൾട്ടായി 200 മില്ലിസെക്കൻഡ് വൈകിപ്പിക്കുന്നത് വേഗതയുള്ള റിക്കുയസ്റ്റുകളിലെ മിന്നലുകൾ ഒഴിവാക്കുന്നതിലാണ്; ഒരേസമയം നടത്തുന്ന പല കോളുകളും സ്വയം ഒരേ പ്രോഗ്രസ് ബാറിലേക്ക് ലയിപ്പിക്കപ്പെടുന്നു.
+GLXeXqmhCV9wpm0sDhpnQA # ആക്‌സസ് പ്രധാന കാര്യങ്ങൾ
+OcWvUpVeiF2B7fTabUvlyA ഒരൊറ്റ അസിങ്ക്രോണസ് ടാസ്ക് നേരിട്ട് `barRun(fn)`-ന് കൈമാറാം; അത് പൂർത്തിയായാലോ പിശക് ഉണ്ടായാലോ ടൈമർ നിർത്തും. കൈകൊണ്ട് ഇന്റഗ്രേറ്റ് ചെയ്യുമ്പോൾ, ഓരോ `barStart()`-നും അതിന്റെ സ്വന്തം `done` സംരക്ഷിക്കണം. ഉദാഹരണത്തിന് `() => barStart()` എന്നത് [റൂട്ടർ](https://webc.site/zh/ui/router)-ന്റെ `setOnStart`-ന് കൈമാർച്ച്, ആ നാവിഗേഷൻ അവസാനിക്കുമ്പോൾ റൂട്ടർ അത് വിളിക്കും.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # പാരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: ഒരു ലോഡിങ് കൗണ്ട് ആരംഭിച്ച് ഇഡെംപോട്ടന്റായ `done()` എൻഡ് ഫങ്ഷൻ തിരികെ നൽകുന്നു; `done()` ആവർത്തിച്ച് വിളിക്കുന്നത് സുരക്ഷിതമാണ്
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: അസിങ്ക്രോണസ് ടാസ്ക് പൊതിഞ്ഞ് പ്രോഗ്രസ് ബാർ സ്വയം ആരംഭിച്ച് നിർത്തുകയും ടാസ്കിന്റെ ഫലം തിരികെ നൽകുകയും ചെയ്യുന്നു
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: നിർദിഷ്ട ഹോസ്റ്റിലെ പ്രോഗ്രസ് ബാർ നിർബന്ധമായി പൂർത്തിയാക്കി നീക്കം ചെയ്യുന്നു
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: പ്രത്യക്ഷപ്പെടുന്നതിന് മുൻപുള്ള വൈകൽയം മില്ലിസെക്കൻഡുകളിൽ; `0` ഉടൻ പ്രത്യക്ഷപ്പെടുന്നതിനാണ്
+1mLc3YfZ3-xV7WpMRtwzvA `host`: മൗണ്ട് ചെയ്യേണ്ട കണ്ടെയ്നർ നോഡ്; ഡിഫോൾട്ട് `document.body`
+opb98Lq034CY2mLnJEs_VA ഡിഫോൾട്ട് എക്സ്പോർട്ട് `barStart`-ന് തുല്യമാണ്
+@README.md/kk/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Кешіктіріліп пайда болатын жоғарғы жаңарту прогресс-бары (біртұсынді идімпотентті және параллель санақ қолдауымен)
+rg4B3zNjE6Ur3MbEdxKbjA Панорама терезесінің жоғарғы жағында кешіктіріліп пайда болатын жүктеу прогресс-барын көрсетеді; стандартты кешіктіру — 200 миллисекунд, бұл жылдам сұраулардан туындайтын жарқылды болдырмайды. Бірнеше параллель шақыру автоматты түрде бір прогресс-барға біріктіріледі.
+GLXeXqmhCV9wpm0sDhpnQA # Қосылу нүктелері
+OcWvUpVeiF2B7fTabUvlyA Бір асинхронды тапсырманы тікелей `barRun(fn)` функциясына тапсыруға болады; оның орындалуы аяқталғанда немесе қате тасталғанда уақыт есебі тоқтайды. Қолмен қосқанда, әрбір `barStart()` шақыруында өзіңіздің `done` мәніңізді сақтау керек. Мысалы, `() => barStart()` функциясын [бағыттауыштың](https://webc.site/zh/ui/router) `setOnStart` әдісіне берсеңіз, бағыттауыш осы навигация аяқталған кезде оны шақырады.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер және экспорттар
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：жүктеу санағын бір рет бастап, оны аяқтауға арналған идімпотентті `done()` функциясын қайтарады; `done()` функциясын қайталап шақыру қауіпсіз
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：асинхронды тапсырманы орап, прогресс-барды автоматты түрде бастап-тоқтатып, тапсырма нәтижесін қайтарады
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：көрсетілген хосттағы прогресс-барды міндетті түрде аяқтап, тазартады
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：пайда болуды кешіктіру уақыты, миллисекундпен; `0` — дереу көрсету
+1mLc3YfZ3-xV7WpMRtwzvA `host`：орналастырылатын контейнер түйіні; стандартты мән — `document.body`
+opb98Lq034CY2mLnJEs_VA Стандартты экспорт `barStart` функциясымен бірдей
+@README.md/he/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # סרגל התקדמות עדכון עליון המופיע באיחור (תומך באיפוטנטיות של מקרה יחיד ובספירה מקבילית)
+rg4B3zNjE6Ur3MbEdxKbjA מציג סרגל התקדמות טעינה המופיע באיחור בחלקו העליון של מסגרת התצוגה. ברירת המחדל היא איחור של 200 מילישנייה כדי למנוע הבזק בעת בקשות מהירות; קריאות מקביליות מרובות משולבות אוטומטית לסרגל התקדמות אחד.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח לחיבור
+OcWvUpVeiF2B7fTabUvlyA משימה אסינכרונית בודדת ניתן להעביר ישירות ל־`barRun(fn)`; סיום הביצוע או השלכת שגיאה ישביתו את המד. בחיבור ידני, יש לשמור את ה־`done` של כל `barStart()`. למשל, להעביר את `() => barStart()` ל־`setOnStart` של [המַנְתֵּב](https://webc.site/zh/ui/router) – המנתיב יקרא אליו בסיום הניווט הנוכחי.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # פרמטרים ויציאות
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：מתחיל ספירת טעינה ומחזיר פונקציית סיום איפוטנטית `done()`; קריאות חוזרות ל-`done()` בטוחות
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：עוטף משימה אסינכרונית ומפעיל ומשבית אוטומטית את סרגל ההתקדמות, תוך החזרת תוצאת המשימה
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：מסיים באופן כפייתי ומנקה את סרגל ההתקדמות במתאם המצוין
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：משך האיחור להופעה במילישניות; `0` משמעו הופעה מידית
+1mLc3YfZ3-xV7WpMRtwzvA `host`：צומת המיכל שאליו מחברים את הסרגל; ברירת המחדל היא `document.body`
+opb98Lq034CY2mLnJEs_VA היציאה המובנית זהה ל-`barStart`
+@README.md/sv/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Övre uppdateringsförloppsindikator som visas med fördröjning (stödjer idempotens för enskilda instanser och samtidiga räkningar)
+rg4B3zNjE6Ur3MbEdxKbjA Visar en laddningsförloppsindikator med fördröjd visning högst upp i vyfältet. Standardfördröjningen är 200 ms för att undvika blinkning vid snabba anrop; flera samtidiga anrop slås automatiskt samman till en enda indikator.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga anslutningspunkter
+OcWvUpVeiF2B7fTabUvlyA En enskild asynkron uppgift kan lämnas direkt till `barRun(fn)`; oavsett om exekveringen avslutas eller ett fel kastas stoppas tidtagningen. Vid manuell anslutning måste varje anrop av `barStart()` spara sin egen `done`. Till exempel kan `() => barStart()` lämnas till [ruterns](https://webc.site/zh/ui/router) `setOnStart`; rutern anropar den när den aktuella navigeringen är klar.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Startar en laddningsräkning och returnerar en idempotent avslutningsfunktion `done()`, upprepade anrop av `done()` är säkra
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Inkapslar en asynkron uppgift, startar och stoppar automatiskt förloppsindikatorn och returnerar uppgiftens resultat
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Tvingar fram slutförande och rensar förloppsindikatorn på den angivna värdenoden
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Fördröjningstid i ms innan visning, `0` innebär omedelbar visning
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Noden där indikatorn monteras, standard är `document.body`
+opb98Lq034CY2mLnJEs_VA Standardexporten är identisk med `barStart`
+@README.md/no/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Forsinket lasteindikator øverst (støtter idempotent enkeltinstans og samtidige tellinger)
+rg4B3zNjE6Ur3MbEdxKbjA Viser en forsinket lasteindikator øverst i visningsvinduet. Standardforsinkelsen er 200 ms for å unngå blink ved raske forespørsler. Flere samtidige anrop slås automatisk sammen til én felles indikator.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter for integrasjon
+OcWvUpVeiF2B7fTabUvlyA En enkelt asynkron oppgave kan leveres direkte til `barRun(fn)`. Når eksekveringen er ferdig eller kaster en feil, stoppes tidsmålingen. Ved manuell integrasjon må du lagre din egen `done` hver gang du kaller `barStart()`. For eksempel kan du sende `() => barStart()` til `setOnStart` i [routeren](https://webc.site/zh/ui/router); routeren kaller den når den aktuelle navigeringen avsluttes.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametere og eksport
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Starter en lastetelling og returnerer en idempotent `done()`-avsluttningsfunksjon. Gjentatte anrop av `done()` er trygge.
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Pakker inn en asynkron oppgave, starter og stopper indikatoreren automatisk og returnerer oppgavens resultat.
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Tvinger fullføring og fjerner indikatoreren fra den angitte verten.
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Forsinkelse i millisekunder før indikatoreren vises. `0` betyr umiddelbar visning.
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Festenoden for konteinen. Standardverdi er `document.body`.
+opb98Lq034CY2mLnJEs_VA Standardeksporten tilsvarer `barStart`
+@README.md/ro/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Bară de progres de reîmprospătare din partea de sus, cu apariție întârziată (acceptă idempotență de tip singleton și numărare concurentă)
+rg4B3zNjE6Ur3MbEdxKbjA Afișează în partea de sus a zonei vizuale o bară de progres de încărcare cu apariție întârziată; întârzierea implicită este de 200 de milisecunde pentru a evita clipirea cauzată de cererile rapide, iar apelurile concurente multiple sunt fuzionate automat într-o singură bară de progres.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie pentru integrare
+OcWvUpVeiF2B7fTabUvlyA O singură sarcină asincronă poate fi preluată direct de `barRun(fn)`, iar la finalizarea execuției sau la aruncarea unei erori, cronometrarea se oprește. La integrarea manuală, fiecare apel al `barStart()` trebuie să își păstreze propriul `done`. De exemplu, poți transmite `() => barStart()` către `setOnStart` din [rută](https://webc.site/zh/ui/router), iar ruta îl va invoca la finalizarea navigării curente.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: pornește o numărătoare de încărcare și returnează funcția idempotentă de finalizare `done()`; apelurile repetate ale lui `done()` sunt sigure
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: învelește o sarcină asincronă, pornind și oprind automat bara de progres și returnând rezultatul sarcinii
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: finalizează forțat și elimină bara de progres de pe gazda specificată
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: durata de întârziere în milisecunde pentru afișare; `0` înseamnă afișare imediată
+1mLc3YfZ3-xV7WpMRtwzvA `host`: nodul container de atașare; implicit `document.body`
+opb98Lq034CY2mLnJEs_VA Exportul implicit este identic cu `barStart`
+@README.md/sw/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Ukanda wa maendeleo wa kupakia wenye uonekano wa kuchelewa kwenye juu (unaunga mkono utendaji wa idempotent wa singleton na kuhesabu mikakati)
+rg4B3zNjE6Ur3MbEdxKbjA Onyesha ukanda wa maendeleo wa kupakia wenye uonekano wa kuchelewa kwenye juu ya dirisha la kuangalia; kwa chaguo-msingi unachelewa kwa milisecundo 200 ili kuepuka kung'aa kutoka kwa maombi ya haraka, na miito mingi ya mikakati hujumuishwa kiotomatiki kuwa ukanda mmoja wa maendeleo.
+GLXeXqmhCV9wpm0sDhpnQA # Mambo muhimu ya kuunganisha
+OcWvUpVeiF2B7fTabUvlyA Kazi moja ya asenka inaweza kutoewa moja kwa moja `barRun(fn)`; kutimiza uhalishaji au kutoa kosa vitasimamisha usomaji wa muda. Wakati wa kuunganisha kwa mkono, kila mara `barStart()` inahitaji kuhifadhi `done` yake. Kwa mfano, toa `() => barStart()` kwa `setOnStart` ya [router](https://webc.site/zh/ui/router); router itaita ukifika mwishoni mwa usafiri huu.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Vigezo na kutoa nje
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Huanzisha hesabu ya kupakia na kurejesha utendaji wa `done()` wa idempotent wa kumaliza; kuita `done()` mara kwa mara ni salama
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Hufunga kazi ya asynchronous kiotomatiki kuwasha na kuzima ukanda wa maendeleo na kurejesha matokeo ya kazi
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Himazia ukamilisho na kufuta ukanda wa maendeleo kwenye mwenyeji ulioainishwa
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Idadi ya milisecundo za kuchelewa uonekano; `0` inamaanisha kuonekana mara moja
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Nodi ya chombo cha kumfungia; chaguo-msingi ni `document.body`
+opb98Lq034CY2mLnJEs_VA Kutoa nje kwa chaguo-msingi ni sawa na `barStart`
+@README.md/si/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # ප්‍රමාදයෙන් පෙන්වන ඉහළ යාවත්කාලීන ප්‍රගති තීරුව (එකම උදාහරණයේ පුනරාවර්තන-ස්ථිරතාව සහ සමකාලීන ගණනය සඳහා සහාය)
+rg4B3zNjE6Ur3MbEdxKbjA දෘශ්‍ය ක්ෂේත්‍රයේ ඉහළින් ප්‍රමාදයෙන් පෙනෙන බාගත වන ප්‍රගති තීරුවක් පෙන්වයි. ඉක්මන් ඉල්ලීම් නිසා ඇතිවන දිලිසීම වැළැක්වීමට, ඩිෆෝල්ට්ව මිලිතත්පර 200ක ප්‍රමාදයක් යොදයි; වාර කිහිපයක සමකාලීන කැඳවීම් ස්වයංක්‍රීයව එකම ප්‍රගති තීරුවක් ලෙස ඒකාබද්ධ වේ.
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධ කිරීමේ ප්‍රධාන කරුණු
+OcWvUpVeiF2B7fTabUvlyA එක් අසමකාලීන කාර්යයක් කෙළින්ම `barRun(fn)` වෙත පැවරිය හැකි අතර, එය ක්‍රියාත්මක වී අවසන් වූ විට හෝ දෝෂයක් නිකුත් වූ විට කාල ගණනය නතර වේ. අතෙන් සම්බන්ධ කරන විට, සෑම `barStart()` කැඳවීමකදීම තමන්ගේම `done` අගය සුරකින්න. උදාහරණයක් ලෙස, `() => barStart()` [රවුටරය](https://webc.site/zh/ui/router) හි `setOnStart` වෙත පැවරුවහොත්, රවුටරය මෙම නැව්ගමන අවසන් වන විට එය කැඳවයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ අපනයනය
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`：බාගත ගණනයක් එක් වරක් ආරම්භ කර, පුනරාවර්තන-ස්ථිර `done()` අවසන් ක්‍රියාවලියක් ආපසු ලබා දෙයි; `done()` නැවත කැඳවීම ආරක්ෂිතයි
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`：අසමකාලීන කාර්යයක් වටා ගෙන, ප්‍රගති තීරුව ස්වයංක්‍රීයව ආරම්භ කර අවසන් කර, කාර්යයේ ප්‍රතිඵලය ආපසු ලබා දෙයි
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`：නියමිත සතක මත ප්‍රගති තීරුව බලහත්කාරයෙන් අවසන් කර ඉවත් කරයි
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`：පෙන්වීමට පෙර ප්‍රමාදය මිලිතත්පර වලින්; `0` යනු වහාම පෙන්වන බවයි
+1mLc3YfZ3-xV7WpMRtwzvA `host`：සවි කරන කොන්ටේනර් නෝඩය; ඩිෆෝල්ට්ව `document.body`
+opb98Lq034CY2mLnJEs_VA ඩිෆෝල්ට් අපනයනය `barStart` සමඟ එකමයි
+@README.md/cs/kulw0tCgWeW-jYS2yi25Lg
+ks6kUzABhLE_jIk953VEPQ # Horní ukazatel průběhu načítání se zpožděným zobrazením (podporuje idempotentní singleton i souběžné sčítání)
+rg4B3zNjE6Ur3MbEdxKbjA Zobrazí ukazatel průběhu načítání nahoře ve viewportu se zpožděným zobrazením. Výchozí zpoždění 200 ms zamezuje záblesku při rychlých požadavcích; víceré souběžné volání se automaticky sloučí do jednoho ukazatele.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+OcWvUpVeiF2B7fTabUvlyA Jednotlivý asynchronní úkol lze přímo předat do `barRun(fn)`; po dokončení nebo vyhození chyby se měření času zastaví. Při ruční integraci je třeba při každém volání `barStart()` uložit vlastní `done`. Například pokud předáte `() => barStart()` do `setOnStart` [routeru](https://webc.site/zh/ui/router), router jej zavolá po skončení aktuální navigace.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+znWq5UMer1zGTPB6D77CTQ const done = barStart()
+4o0QiHoloUtC_B_SAO0f5g try {
+fBvHl5EFRdgKq0um5bwiHA await loadData()
+1rYuDMxglhLzOH4xpykp1w } finally {
+AlCndlTipMHJvHDPKBih9g done()
+XatptUfBiJOSFQ0dSXh64A await barRun(() => loadData(), 200)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+f3G8fmhfJLodnAp6xYDpkw `barStart(delay_ms = 200, host = null)`: Spustí počítadlo načítání a vrátí idempotentní ukončovací funkci `done()`; opakované volání `done()` je bezpečné.
+U7kAVkerIvx0sGJ5y0hcEQ `barRun(fn, delay_ms = 200, host = null)`: Obalí asynchronní úlohu, automaticky spustí i zastaví ukazatel průběhu a vrátí výsledek úlohy.
+WAb-fcsP-HunFwL80wH-2A `barDone(host)`: Naléhavě dokončí a odstraní ukazatel průběhu u zadaného hostitele.
+AH-q1DPGvCiLbrT33mXB7A `delay_ms`: Zpoždění zobrazení v milisekundách; `0` znamená okamžité zobrazení.
+1mLc3YfZ3-xV7WpMRtwzvA `host`: Uzel kontejneru, do kterého se ukazatel připojí; výchozí hodnota je `document.body`.
+opb98Lq034CY2mLnJEs_VA Výchozí export je totožný s `barStart`.

@@ -2,17 +2,18 @@
 
 Pool-läbipaistva klaasiefektiga lingi- ja toimingukaardid ning adaptiivne ruudustikuloend; hiirega üle sõites ilmub paremal õhuke nool ja toetakse aktiivse oleku esiletõstmist.
 
+## Ühenduse võtmepunktid
+
+Kinnitage komponent, kutsudes välja `Card(dom)`, ja kuvage tavapärased lingid `init(item_li, index?)` abil — brauser vastutab ümbersuunamise eest. Kui edastate `onPick(item, index)`, lülitab klõps esmalt valitud elemendi, seejärel annab algse kirje ja indeksi tagasisidele, et rakendus navigeerimist käsitleks. Eemaldage esiletõstmine `setActive(-1)` abil ja kutsuge lehel lahkudes välja `unmount()`.
+
 ## Kasutusnäide
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Komponenti üheklõpsuga kopeerimine', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Üheklõpsuga kopeerimise komponent', '/Copy']], 0)
 ```
 
 ## Parameetrid ja eksport
 
-- Vaikeeksport `Card(dom, item_li, onPick)`: kinnitab kaardivõre, iga element on `[name, brief, href?]`, tagastab `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` tagastab `[init, setActive, unmount]`. Iga element on vormis `[name, brief, href?]`. Kui `init`-i indeksit ei esitata, säilitatakse kehtiv valitud positsioon.
 - Nimetatud eksport `cardOne(dom, name, brief, href, onTap)`: kinnitab ühe kaardi ja tagastab `unmount()`

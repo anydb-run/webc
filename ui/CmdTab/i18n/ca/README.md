@@ -2,6 +2,10 @@
 
 Panell de comandaments compostos que combina `Tab`, `Select`, `Code` i `store`, amb suport per incrustar opcions desplegables als títols de les pestanyes, vinculació en temps real de la sortida dels comandaments i persistència de les preferències locals.
 
+## Punts clau d'integració
+
+Cada pestanya ha de proporcionar `renderCmd(value)`, que retorna la cadena de comandes corresponent a l'opció actual. Si no hi ha opcions al desplegable, passeu una llista buida. Les pestanyes i els desplegables utilitzen claus d'emmagatzematge independents. Quan canvien els paràmetres externs, crideu `refresh()` per recalcular les comandes; en desmuntar, crideu `unmount()`.
+
 ## Exemple d'ús
 
 ```js

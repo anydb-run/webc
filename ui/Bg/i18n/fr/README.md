@@ -2,6 +2,10 @@
 
 Fournit un fond unifié de soie à lumière douce en gris-blanc clair et une réinitialisation de base de la typographie pour tout le site, réutilisable via `.Bg` pour des conteneurs de toile autonomes.
 
+## Points clés d'intégration
+
+Il suffit d'importer `import './ui/Bg/_.js'` une seule fois dans le point d'entrée de l'application pour appliquer l'arrière-plan et les règles de police à l'ensemble de la page. Utilisez la classe `Bg` pour les conteneurs locaux. Aucun rappel de montage ni gestionnaire de désinstallation n'est prévu.
+
 ## Exemple d'utilisation
 
 ```js

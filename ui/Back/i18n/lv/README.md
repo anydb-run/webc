@@ -2,6 +2,10 @@
 
 Apaļā matētā stikla atpakaļpoga, kas atbilst vispārējo rīku pogu specifikācijai, atbalsta pāreju pēc saites un pielāgotu klikšķa atgriezenisko saiti.
 
+## Piekļuves galvenie punkti
+
+Tikai atsaucei pāriet `Back(dom, href)`. Pievienojot maršrutizāciju, pāriet arī `onTap(event)` — komponents bloķē atsauces noklusējuma pārvirzījumu, un atpakaļsauce nosaka galamērķi. Tīrai pogai izmanto tukšu adresi. Noņemot navigāciju, izsauces atgriezto atvienošanas funkciju.
+
 ## Lietošanas piemērs
 
 ```js

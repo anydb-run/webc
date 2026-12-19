@@ -2,6 +2,10 @@
 
 Zobrazí ukazatel průběhu načítání nahoře ve viewportu se zpožděným zobrazením. Výchozí zpoždění 200 ms zamezuje záblesku při rychlých požadavcích; víceré souběžné volání se automaticky sloučí do jednoho ukazatele.
 
+## Klíčové body integrace
+
+Jednotlivý asynchronní úkol lze přímo předat do `barRun(fn)`; po dokončení nebo vyhození chyby se měření času zastaví. Při ruční integraci je třeba při každém volání `barStart()` uložit vlastní `done`. Například pokud předáte `() => barStart()` do `setOnStart` [routeru](https://webc.site/zh/ui/router), router jej zavolá po skončení aktuální navigace.
+
 ## Příklady použití
 
 ```js

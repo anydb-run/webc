@@ -2,6 +2,10 @@
 
 Složeni panel za prikaz zapova koji kombinira `Tab`, `Select`, `Code` i `store`. Podržava ugrađene padajuće izbornike u naslovima kartica, sinkronizaciju izlaza zapova u realnom vremenu i trajno spremanje lokalnih postavki.
 
+## Ključne točke integracije
+
+Svaka kartica mora osigurati `renderCmd(value)` koji vraća niz komande odgovarajući trenutno odabranoj opciji. Ako padajući izbornik nema opcija, proslijedi se prazan popis. Kartica i padajući izbornik koriste zasebne ključeve za pohranu. Nakon promjene vanjskih parametara pozovi `refresh()` za ponovno izračunavanje komande, a pri uklanjanju pozovi `unmount()`.
+
 ## Primjer korištenja
 
 ```js

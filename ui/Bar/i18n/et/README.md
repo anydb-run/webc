@@ -2,6 +2,10 @@
 
 Näitab vaateakna ülaosas viivitusega ilmuvat laadimise edenemisriba, vaikeviivitus on 200 millisekundit, et vältida kiirete päringute põhjustatud sähvatust; mitu paralleelset kutset ühendatakse automaatselt üheks edenemisribaks.
 
+## Ühenduse võtmepunktid
+
+Üksiku asünkroonse ülesande saab otse `barRun(fn)`-ile anda; täitmise lõppedes või vea tekke korral ajastus peatub. Manuaalsel ühendamisel tuleb iga `barStart()` korral oma `done` säilitada. Näiteks kui anda `() => barStart()` [marsruudi](https://webc.site/zh/ui/router) `setOnStart`-ile, kutsub marsruut seda selle navigeerimistegemise lõppedes.
+
 ## Kasutusnäide
 
 ```js

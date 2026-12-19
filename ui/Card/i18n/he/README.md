@@ -2,17 +2,18 @@
 
 כרטיסי קישור/פעולה בעלי מרקם זכוכית שקוף חלקית ורשימות ברשת אדפטיבית; בעת מעבר הסמן מופיע בחלק הימני חץ דק ותומך בהדגשת מצב פעיל.
 
+## נקודות מפתח לחיבור
+
+קראו ל-`Card(dom)` להתקנה, ואז ל-`init(item_li, index?)` להצגת קישור רגיל – הדפדפן אחראי לדילוג. לאחר העברת `onPick(item, index)`, הלחיצה תחילה מחליפה את הפריט הנבחר, ואז מעבירה את הפריט המקורי ואת האינדקס לפונקציית המשוב, והאפליקציה מטפלת בניווט. להסרת ההדגשה השתמשו ב-`setActive(-1)`; בעזיבת הדף קראו ל-`unmount()`.
+
 ## דוגמאות שימוש
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'העתקת הרכיב בלחיצה אחת', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'רכיב העתקה בלחיצה', '/Copy']], 0)
 ```
 
 ## פרמטרים וייצוא
 
-- יצוא ברירת מחדל של `Card(dom, item_li, onPick)`: מחבר רשת קלפים, כאשר כל פריט הוא `[name, brief, href?]`, ומחזיר `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` מחזיר `[init, setActive, unmount]`. כל פריט הוא `[name, brief, href?]`. כאשר האינדקס מושמט ב-`init`, המיקום הנבחר שעדיין תקף נשמר.
 - ייצוא בשם `cardOne(dom, name, brief, href, onTap)`: הרכבת כרטיס יחיד וחזרה של `unmount()`

@@ -2,6 +2,10 @@
 
 Gjev heile nettstaden ein samla, svakt gråkvit silkebakgrunn med mjukt lys og grunnleggjande typografisk tilbakestilling, og kan gjenbrukast i uavhengige lerretskonteinarar via `.Bg`.
 
+## Legg inn `import './ui/Bg/_.js'` éin gong i inngangen til applikasjonen, så blir bakgrunns- og skriftreglane for heile sida brukte. For lokale behaldarar nyttar du klassen `Bg`. Det finst ingen monteringsreturkall eller avmonteringshandterarar.
+
+Legg inn `import './ui/Bg/_.js'` éin gong i inngangen til applikasjonen, så blir bakgrunns- og skriftreglane for heile sida brukte. For lokale behaldarar nyttar du klassen `Bg`. Det finst ingen monteringsreturkall eller avmonteringshandterarar.
+
 ## Bruksempel
 
 ```js

@@ -2,17 +2,18 @@
 
 የግልጽነት ያለው የመስታወት ባህሪ ያላቸው ሊንክ/አሠራር ካርዶች እና ለአካባቢው የሚስማማ የግሪድ ዝርዝር፤ ማውራራት ሲደረግ በቀኝ በኩል ቀጭን ቀስት ይታያል፣ የተጠቃለለ ሁኔታንም ይደግፋል።
 
+## የመገናኛ ዋና ነጥቦች
+
+የ`Card(dom)`ን በመጠየቅ ሲያስገባ፣ ከዚያም ለመደበኛ ሊንኮችን ለማሳየት `init(item_li, index?)`ን ሲጠቀሙ፣ አሳሹ የማጓጓዣ ሥራ ያከናወናል። `onPick(item, index)`ን ሲያስገቡ፣ ሲጫኑ መጀመሪያ የተመረጠውን ይቀይራል፣ ከዚያም መጀመሪያውን አባልና ኢንዴክስ ለኮልባክ ይላካል፤ ይካ ደግሞ የማጓጓዣ ሥራ ለአፕሊኬሽኑ ይተዋል። ለማጽጃ `setActive(-1)`ን ይጠቀሙ፣ ከገጹ ሲወጡ `unmount()`ን ይጠይቁ።
+
 ## የአጠቃቀም ምሳሌ
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'በአንድ ጠቅ ማቅዳት ክፍል', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'በአንድ ጊዜ የመቅዳት ክፍል', '/Copy']], 0)
 ```
 
 ## መለኪያዎች እና ማውጫዎች
 
-- በነባሪ `Card(dom, item_li, onPick)`ን ያውጣል፦ የካርድ ግሪድን ያስገጥማል፣ እያንዳንዱ አባል `[name, brief, href?]` ነው፣ `[setList, setActive, unmount]`ን ይመልሳል
+- `Card(dom, onPick?)` `[init, setActive, unmount]`ን ይመልሳል። እያንዳንዱ አባል `[name, brief, href?]` ነው። `init` ኢንዴክስን ሲያስቀር፣ አሁንም ተግባራዊ የሆነውን የመረጃ ቦታ ይጠብቃል።
 - በስም ማውጫ `cardOne(dom, name, brief, href, onTap)` ነው፤ አንድ ካርድ ያስገጥማል እና `unmount()`ን ይመልሳል

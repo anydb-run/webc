@@ -2,17 +2,18 @@
 
 Yarı saydam cam dokulu bağlantı/işlem kartları ve uyarlanabilir ızgara listeler; üzerine gelindiğinde sağ tarafta ince bir ok belirir ve aktif durum vurgusunu destekler.
 
+## Erişim noktaları
+
+`Card(dom)` çağrılarak bağlama yapılır. `init(item_li, index?)` ile normal bağlantılar gösterildiğinde yönlendirmeyi tarayıcı yönetir. `onPick(item, index)` aktarıldıktan sonra tıklama önce seçili öğeyi değiştirir, ardından orijinal öğeyi ve dizini geri çağrıma iletir; navigasyon uygulamada yönetilir. `setActive(-1)` ile vurgu temizlenir, sayfadan ayrılırken `unmount()` çağrılır.
+
 ## Kullanım örnekleri
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Bileşeni tek tıkla kopyala', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Tek tıkla kopyalama bileşeni', '/Copy']], 0)
 ```
 
 ## Parametreler ve dışa aktarımlar
 
-- Varsayılan olarak `Card(dom, item_li, onPick)` fonksiyonunu dışa aktarır: kart ızgarasını bağlar, her bir öğe `[name, brief, href?]` formatındadır ve `[setList, setActive, unmount]` döndürür
+- `Card(dom, onPick?)` fonksiyonu `[init, setActive, unmount]` döndürür. Her öğe `[name, brief, href?]` biçimindeydir. `init` içinde dizin belirtilmezse hâlâ geçerli olan seçili konum korunur.
 - Adlandırılmış olarak `cardOne(dom, name, brief, href, onTap)` dışa aktarılır: Tek bir kartı bağlar ve `unmount()` döndürür.

@@ -2,6 +2,10 @@
 
 Panel de visualización de comandos compostos que combina `Tab`, `Select`, `Code` e `store`, compatible con opcións desplegables incorporadas nos títulos das pestanas, sincronización en tempo real da saída dos comandos e persistencia das preferencias locais.
 
+## Puntos clave de integración
+
+Cada pestana debe proporcionar `renderCmd(value)`, que devolva a cadea de comandos correspondente á opción actual. Se non hai opcións de menú despregable, pásase unha lista baleira. As pestanas e os menús despregables usan claves de almacenamento independentes. Cando cambian os parámetros externos, chámase a `refresh()` para recalcular os comandos; ao desmontar, chámase a `unmount()`.
+
 ## Exemplo de uso
 
 ```js

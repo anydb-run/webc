@@ -2,6 +2,10 @@
 
 Zapewnia jednolite dla całej witryny jasnoszare jedwabne tło z miękkim połyskiem oraz podstawowy reset typografii; można je ponownie wykorzystać w osobnych kontenerach płótna za pomocą klasy `.Bg`.
 
+## Kluczowe punkty integracji
+
+W punkcie wejściowym aplikacji wystarczy jednokrotnie zaimportować `import './ui/Bg/_.js'`, aby zastosować reguły tła i czcionek na całej stronie. Do lokalnych kontenerów użyj klasy `Bg`. Brak callbacków montowania ani uchwytów odinstalowania.
+
 ## Przykład użycia
 
 ```js

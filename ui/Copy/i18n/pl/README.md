@@ -1,6 +1,10 @@
 # Komponent przycisku kopiowania ikony jednym kliknięciem (z podpowiedzią dymkową i automatycznym resetowaniem)
 
-Kompaktowy element sterujący kopiowaniem ikony; po najechaniu lub kliknięciu wyświetla stan w postaci unoszącego się dymka i automatycznie resetuje się po dwóch sekundach.
+Po najechaniu wyświetlany jest napis 「Kopiuj」. Po zapisaniu do schowka wyświetlane jest 「Skopiowano」, a gdy przeglądarka odrzuci zapis, pojawia się 「Kopiowanie nie powiodło się」. Komunikat automatycznie wraca do stanu początkowego po dwóch sekundach.
+
+## Kluczowe punkty integracji
+
+Przekaż funkcję pobierającą tekst do `Copy(dom, textGet)`. Na przykład, aby skopiować zawartość pola tekstowego, użyj `Copy(dom, () => input.value)` — bieżąca wartość jest odczytywana dopiero po kliknięciu. Przy zmianie tekstu nie ma potrzeby ponownego montowania. Po opuszczeniu strony wywołaj zwróconą funkcję odinstalowującą.
 
 ## Użyj poniższego przykładu, aby zapoznać się z podstawową składnią.
 

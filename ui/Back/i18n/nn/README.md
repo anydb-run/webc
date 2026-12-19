@@ -2,6 +2,10 @@
 
 Rund tilbakeknapp i matt glass, i samsvar med spesifikasjonane til dei globale verktøyknappane. Støttar lenkjesprang og tilpassa klikktilbakekall.
 
+## Viktige punkt ved integrering
+
+Du treng berre å sende `Back(dom, href)` ved lenking. Ved integrering med ruting sender du òg `onTap(event)` – då hindrar komponenten standardlenkinga, og tilbakekallet avgjer kvar brukaren skal. For reine knappar nyttar du ei tom adresse. Når du fjernar navigeringa, kallar du avinstalleringsfunksjonen som blir returnert.
+
 ## Bruksempel
 
 ```js

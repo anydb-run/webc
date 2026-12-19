@@ -2,6 +2,10 @@
 
 Plena-stila vitroforma mikro-pilola emblemo (`.Badge`), kunhavas la vitran surfacon (`--bg-ctl`), harfinan randon kaj mildajn ombrojn kun `.BtnC`/`.BtnP`; defaŭlte monospacigita cifera aranĝo; internaj semantikaj variantoj por norma, ĉefkolora, sukcesa kaj averta.
 
+## Ĉefaj punktoj de aliro
+
+Post enkonduko de la stilo, aldonu `Badge` al la nombrada nodo. Por ĝisdatigi la nombron, rekte ŝanĝu la tekston; por ŝanĝi la staton, anstataŭigu per klasoj kiel `Ok`, `Err` kaj aliaj, sen bezono de inicialigo aŭ abonado. Kiam koloro estas uzata por esprimi staton, samtempe konservu ankaŭ tekstan klarigon.
+
 ## Ekzemploj de uzo
 
 ```js

@@ -1,17 +1,47 @@
-# Meerronde binêre klik-verifikasiekode
+# Liggaam-puntkies-verifikasiekode
 
-’n Klies-verifikasiekomponent gebaseer op die `@i18n.site/icode`-binêre-koderingsprotokol, met ingeboude `POST /captcha`-uitdagingverkryging, op-die-plak-herverversing by mislukking, werklike-taalskakeling tussen verskeie tale en ’n FIFO-opeenvolgende pop-up-wagry, wat aanpas by die `hix`-raamwerk se kantbediener-verifikasie-middelware en aktiewe `reqCap`-verifikasie.
+Klik volgens die instruksies hierbo in die volgorde aangedui op drie vorme binne die vloeiende sterrestelsel. Klik op ’n gemerkte nommer om dié en alle daaropvolgende klikke te kanselleer, en klik op die vernuwingsknoppie om ’n nuwe vraag te kry.
 
-- Montering: `Captcha(dom, onSubmit, opt_li?)` gee die de-monteringsfunksie terug. Verkry die `Challenge`-raam deur ’n `POST`-versoek na `CAP_PATH` (standaard `/captcha`); nadat die klik voltooi is, kodeer dit `(Seed, Vec<(u16, u16)>)` en roep `onSubmit(frame, signal)` aan: wanneer `Uint8Array` teruggegee word, word die uitdaging op die plek herverfris; wanneer `false` teruggegee word, word die uitdaging weer verkry; wanneer `true` of `undefined` teruggegee word, gaan dit na die voltooidetoestand en aktiveer dit `CAP_DONE`
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` voer die verifikasie binne ’n glaspop-up uit en stuur `onSubmit` deur; by voltooiing gee dit `true` terug; by sluiting van die pop-up of buitena `CAP_SIGNAL`-beëindiging gee dit `undefined` terug
-- Integrasie: `captchaSolver(opt_li?)` gee `[handler, abort]` terug, ’n FIFO-opeenvolgende pop-upverwerker; `captchaSolve` is die standaardgeval en kan direk aan `netConf([[NET_ON_CAPTCHA, captchaSolve]])` oorgedra word. Wanneer verskeie verifikasieverzoekies gelyktydig geaktiveer word, word pop-ups een vir een volgens die FIFO-volgorde vertoon; wanneer ’n oproep wat in die wagry wag deur `AbortSignal` beëindig word, verlaat dit onmiddellik sonder om die huidige pop-up te onderbreek; die beëindiging van die huidige aktiewe oproep of die sluiting van die pop-up skakel oor na die volgende wagende item
-- Kodering en ontkodering: `js/codec.js` hergebruik `@i18n.site/icode` se `challengeDecode`- en `clickEncode`-eksporte; koördinate word direk as ’n getalarray oorgedra
+Voer `webc add Captcha` uit om die komponent te installeer en verskaf die vraag en verifikasieresultate deur middel van terugroepe. Wanneer die [hix](https://crates.io/crates/hix)-agtergrondstelsel gebruik word, voer eenvoudig `webc add Captcha.hix` uit. Sien [Verifikasiekode-integrasie](https://webc.site/zh/ui/Captcha.hix).
 
-## Opsiekonstantes (`[[sleutel, waarde], ...]`)
+## Standaardintegrasie
 
-- `CAP_PATH`: Die `POST`-pad of adres om die uitdagingraam te verkry, standaard `/captcha`
-- `CAP_CHALLENGE`: ’n Opsionele voorafgelaaide binêre uitdagingraam as `Uint8Array`; indien ontleding misluk, val dit outomaties terug na `CAP_PATH`
-- `CAP_DOM`: ’n Opsionele houer-knooppunt waarvoor die pop-up gemonteer word
-- `CAP_SIGNAL`: ’n Opsionele `AbortSignal`; wanneer dit beëindig word, sluit dit die pop-up en kanselleer dit enige onderweg-versoek
-- `CAP_DONE`: ’n Opsionele voltooiingsaanroep wat geaktiveer word nadat die suksesstatus vertoon is
-- `SOLVER_FN` / `SOLVER_ABORT`: Konstantes vir die indekse van die tuple wat deur `captchaSolver()` teruggegee word
+Nadat u [api](https://webc.site/zh/ui/api) gebruik het om versoekings vir die hele webwerf te initialiseer, sal `Captcha.hix/default.js` outomaties ’n vraag laai, [Box](https://webc.site/zh/ui/Box) oopmaak en die oorspronklike versoek met die antwoord probeer. Die bladsy hoef nie meer ’n pop-up te skep of ’n indieningsfunksie te registreer nie.
+
+## Onafhanklike integrasie
+
+Sowel die laai as die indiening van ’n vraag is verpligtend, en elke verifikasie word onafhanklik geïnisialiseer.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Terugwaardes van die laai- en verifikasieproses
+
+Albei terugroepe kan direk ’n array teruggee of asynkron dieselfde array teruggee. Konstantes word vanuit `./ui/Captcha/_.js` ingevoer.
+
+- `load(signal)` gee ’n vraag as `[seed, round_li, width, height]` terug. `seed` is die vraagidentifiseerder wat tydens indiening ongewysig terugbesorg word, terwyl die breedte en hoogte die oorspronklike beeld se piksels gebruik.
+- Elke ronde in `round_li` is `[kind, hint_li, image]`. Die `kind` van die puntkiesvraag is `KIND_ICON` (nommer 1). `hint_li` bevat SVG-Blobs in die volgorde waarin hulle geklik is, en die aantal klikke is `hint_li.length`. `image` is die geanimeerde WebP-Blob.
+- `submit(seed, click_li, signal)` ontvang die oorspronklike beeldkoördinate, saamgevoeg per ronde, as `[[x, y], ...]`. Gee `[PASS]` terug wanneer die verifikasie slaag. Wanneer `[RETRY]` na ’n verkeerde antwoord teruggegee word, roep die komponent `load` weer aan. Wanneer `[RETRY, next]` teruggegee word, word die volgende vraag direk vertoon. `next` het dieselfde formaat as die terugwaarde van `load`.
+- Wanneer ’n versoek misluk, word ’n fout gegenereer. ’n Komponent wat steeds gemonteer is, wag 3 sekondes voordat dit ’n nuwe vraag laai. Albei terugroepe ontvang ’n `AbortSignal` en kanselleer die huidige versoek wanneer die komponent ontmonteer word.
+
+## Montering en pop-ups
+
+- `mount(dom, onDone?, challenge?)` gee ’n ontmonteerfunksie terug. Nadat die operasie voltooi is, word `onDone()` aangeroep.
+- `open(signal?, challenge?, dom?)` maak die gekoppelde pop-up oop. Dit gee `true` terug nadat dit suksesvol oopgemaak is, en `false` nadat dit gesluit of gekanselleer is. U kan reeds beskikbare vrae en ’n spesifieke pop-uphouer deurgee.
+- Vir ingebedde gebruik, gebruik `const unmount = mount(dom, onDone)` en roep `unmount()` aan wanneer die bladsy verlaat word.
+- Vir slegs ingebedde gebruik kan u ook die standaarduitvoer `Captcha(dom, load, submit, onDone?, challenge?)` gebruik, waar die laai- en indieningsfunksies steeds volgens hul posisie deurgegee word.
+- Deur ’n reeds ontsleutelde `challenge` deur te gee, kan die eerste laai van ’n vraag oorgeslaan word.
+
+## Plaaslike demonstrasie
+
+Die demonstrasie laai statiese lêers vanaf die webwerf se `/captcha/`-gids en voer die Rust-kode wat met die bediener gedeel word, binne ’n Web Worker uit. Die uitleg, deeltjieteken, enkodering van die geanimeerde WebP en die klikverifikasie word alles in die blaaier uitgevoer, sonder dat enige integrasie met die besigheids-API nodig is.
+
+Die ingebedde weergawe en die pop-up hou elk hul eie huidige vraag. ’n Verversing vervang die ou vraag, terwyl ’n verkeerde of vervalde antwoord ’n nuwe vraag genereer. Wanneer die pop-up gesluit of die komponent ontmonteer word, word die ooreenstemmende Worker beëindig.
+
+Om die demonstrasie by te werk, voer `./wasm.sh` en `bun tests/wasm.js` in die `captcha_verify`-gids uit, en kopieer sowel `captcha_verify.js` as `captcha_verify_bg.wasm` uit `npm/` na die webwerf se `public/captcha/`-gids.
+
+Wanneer dit amptelik geïntegreer word, genereer die bediener die vraag en die verifikasie-antwoord, en speel die blaaier die ontvangsgeanimeerde beeld direk af. Die komponent bereken slegs die oorspronklike beeldkoördinate op grond van die vraagbeeld se gebied; opskeiling of reëlomskakeling sluit nie die aanduiingsbalk by die klikposisie in nie.

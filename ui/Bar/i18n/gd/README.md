@@ -2,6 +2,10 @@
 
 Seall bàr adhartais luchdachaidh a nochdas le dàil aig mullach na h-uinneige-seallaidh; 's e 200 millicheanan an dàil àbhaisteach gus glichtadh bho ghairmean luath a sheachnadh, agus thèid gairmean co-shìnte ioma-thuras a ghluasad gu fèin-obrachail anns an aon bhàr adhartais.
 
+## Prìomh phuingean ceangail
+
+Faodar obair asioncronach fa leth a thoirt gu dìreach do `barRun(fn)`; nuair a thèid an obair a chrìochnachadh no nuair a thilgear mearachd, stadaidh an t-àm-riamh. Nuair a thathar ga cheangal le làimh, feumar an `done` fhèin a shàbhaladh gach turas a thèid `barStart()` a ghairm. Mar eisimpleir, ma thèid `() => barStart()` a thoirt do `setOnStart` an [rùitair](https://webc.site/zh/ui/router), gairmidh an rùitar e nuair a thèid an t-siubhal seo a chrìochnachadh.
+
 ## Eisimpleir cleachdaidh
 
 ```js

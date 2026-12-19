@@ -2,6 +2,10 @@
 
 Leihatilaren goialdean atzeratuta agertzen den kargatzeko aurrerapen-barra erakusten du; lehenespena 200 milisegundoko atzerapena da eskaera azkarren distira saihesteko, eta behin eta berriz egindako deialdi konkurrenteak automatikoki barra berean bateratzen dira.
 
+## Konexio-puntu nagusiak
+
+Zeregin asinkrono bakarra zuzenean eman dakioke `barRun(fn)` funtzioari; exekuzioa amaitzean edo akats bat jaurtita, kronometroa geldituko da. Eskuz konektatzean, `barStart()` deialdi bakoitzean bere `done` adierazlea gordu behar da. Adibidez, `() => barStart()` funtzioa [bideratu](https://webc.site/zh/ui/router) moduluaren `setOnStart` propietateari ematen bada, bideratuak deialdia egingo du nabigazio-aldi hori amaitzean.
+
 ## Erabilera-adibidea
 
 ```js

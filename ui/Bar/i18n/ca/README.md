@@ -2,6 +2,10 @@
 
 Mostra una barra de progressió de càrrega amb aparició retardada a la part superior de la finestra de vista; el retard per defecte és de 200 mil·lisegons per evitar el parpelleig en sol·licituds ràpides, i diverses crides simultànies es combinen automàticament en una única barra.
 
+## Punts clau d'integració
+
+Una única tasca asíncrona es pot passar directament a `barRun(fn)`; quan finalitzi o llanci un error, s'aturarà el recompte de temps. En una integració manual, cada crida a `barStart()` requereix desar el seu propi `done`. Per exemple, si es passa `() => barStart()` a `setOnStart` de l'[encaminador](https://webc.site/zh/ui/router), aquest el cridarà quan finalitzi la navegació actual.
+
 ## Exemples d'ús
 
 ```js

@@ -1,6 +1,10 @@
 # Compoñente de botón de icona para copiar cun só clic (con aviso en burbulla e restablecemento automático)
 
-Control compacto de copia de iconas que, ao pasar o cursor por riba ou facer clic, mostra o estado mediante unha burbulla flotante e se restablece automaticamente ao cabo de dous segundos.
+Ao pasar o rato por riba, móstrase «Copiar». Despois de escribir no portapapeis, móstrase «Copiado»; se o navegador rexeita a escritura, móstrase «Erro ao copiar». O aviso restablece automaticamente ao cabo de dous segundos.
+
+## Puntos clave da integración
+
+Pásalle a función que obtén o texto a `Copy(dom, textGet)`. Por exemplo, para copiar o contido dun campo de entrada, úsase `Copy(dom, () => input.value)`, de modo que o valor actual só se lea ao facer clic. Non é necesario volver montar cando cambie o texto. Ao abandonar a páxina, chama á función de desmontaxe que se devolve.
 
 ## Exemplo de uso
 

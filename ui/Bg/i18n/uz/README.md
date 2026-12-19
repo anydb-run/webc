@@ -2,6 +2,10 @@
 
 Butun sayt uchun yagona och kulrang ipak yumshoq yaltirashli fon va asosiy maketni qayta sozlashni taqdim etadi; uni `.Bg` orqali alohida tuval konteynerlarida qayta ishlatish mumkin.
 
+## Интеграллаш нуқталари
+
+Илова кириш нуқтасида `import './ui/Bg/_.js'` ни бир марта импорт қилиш орқали бутун саҳифа учун фон ва шрифт қоидалари илловланади. Алоҳида контейнерлар учун `Bg` синфидан фойдаланинг. Mount callback ёки unmount handle мавжуд эмас.
+
 ## Ishlatish misoli
 
 ```js

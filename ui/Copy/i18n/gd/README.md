@@ -1,6 +1,10 @@
 # Co-phàirt putan-ìomhaigh airson copachadh le aon bhriogadh (le boilgeag-mholaidh agus ath-shuidheachadh fèin-obrachail)
 
-Smachd copachaidh ìomhaigh theann; às dèidh a chursor a chur os a cionn no a bhriogadh, seallaidh boilgeag-mholaidh fleòdraich an staid agus ath-shuidhichidh i i fhèin an dèidh dà diog.
+Nuair a thèid an cèidse thairis air, nochd「D
+
+## Prìomh phuingean ceangail
+
+Thoir an gnìomh a ghlacas teacsa do `Copy(dom, textGet)`. Mar eisimpleir, gus susbaint a' bhogsa-inntrigidh a chopaigeadh, cleachd `Copy(dom, () => input.value)`; cha tèid an luach làithreach a leughadh ach nuair a thèid briogadh. Chan eil feum air ath-cheangal nuair a dh'atharraicheas an teacsa. Nuair a dh'fhàgas tu an duilleag, glaodh an gnìomh-dhìonstalladh a chaidh a thoirt air ais.
 
 ## Eisimpleir cleachdaidh
 

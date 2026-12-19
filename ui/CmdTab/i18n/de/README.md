@@ -2,6 +2,10 @@
 
 Ein Panel zur Anzeige zusammengesetzter Befehle, das `Tab`, `Select`, `Code` und `store` kombiniert. Es unterstützt eingebettete Dropdown-Optionen in den Tab-Titeln, eine Echtzeit-Synchronisation der Befehlsausgabe sowie die persistente Speicherung lokaler Einstellungen.
 
+## Wichtige Punkte zur Anbindung
+
+Jeder Tab muss `renderCmd(value)` bereitstellen, das den Befehlsstring zur aktuellen Option zurückgibt. Wenn keine Dropdown-Optionen vorhanden sind, wird eine leere Liste übergeben. Tabs und Dropdown-Felder verwenden jeweils eigene Speicher-Schlüssel. Nach Änderungen externer Parameter wird `refresh()` aufgerufen, um den Befehl neu zu berechnen; beim Entfernen wird `unmount()` aufgerufen.
+
 ## Anwendungsbeispiel
 
 ```js

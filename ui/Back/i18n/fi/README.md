@@ -2,6 +2,10 @@
 
 Pyöreä sumeilasin palautuspainike, joka vastaa globaalien työkalupainikkeiden määrittelyjä ja tukee linkkisiirtymiä sekä mukautettuja napsautuskutsuja.
 
+## Liittämisen avainkohdat
+
+Vain linkin kohdalla riittää välittää `Back(dom, href)`. Kun yhdistetään reititykseen, välitä lisäksi `onTap(event)` – komponentti estää linkin oletussiirtymän ja takaisinkutsu määrää, mihin siirrytään. Pelkälle painikkeelle annetaan tyhjä osoite. Kun navigaatio poistetaan, kutsu palautettua purkufunktiota.
+
 ## Käyttöesimerkki
 
 ```js

@@ -2,6 +2,10 @@
 
 Hringlaga frostgler afturhnappur sem samræmist útfærslu almennta verkfærahnappa, með stuðningi við hlekkjafærslu og sérsniðna smellviðbrögð.
 
+## Aðgangspunktar
+
+Það nægir að senda `Back(dom, href)` við hlekk. Þegar tengt er við leiðakerfið, sendu einnig `onTap(event)`; þá kemur íhluturinn í veg fyrir sjálfgefna hlekkjastýringu og afturkallið ákvarðar áfangastaðinn. Fyrir hreinan hnapp er notuð autt slóð. Þegar fjarlægt er úr leiðakerfinu, kallaðu aflögnsfallið sem skilað var.
+
 ## Notkunardæmi
 
 ```js

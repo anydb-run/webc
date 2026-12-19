@@ -2,6 +2,10 @@
 
 Czysto stylizowana szklana mikroodznaka w kształcie pigułki (`.Badge`), współdzieląca szklany panel (`--bg-ctl`), włoskowatą ramkę i delikatny cień z komponentami `.BtnC`/`.BtnP`, domyślnie z monospacowanymi cyframi, z wbudowanymi wariantami semantycznymi: standardowym, głównym, pomyślnym i ostrzegawczym.
 
+## Kluczowe punkty integracji
+
+Po zaimportowaniu stylów wystarczy dodać `Badge` do węzła licznikowego. Podczas aktualizacji liczby należy bezpośrednio zmienić tekst, a przy zmianie stanu – zamienić klasy, takie jak `Ok` czy `Err`; nie jest wymagana inicjalizacja ani subskrypcja. Wyrażając stan za pomocą koloru, należy jednocześnie zachować opis tekstowy.
+
 ## Przykłady użycia
 
 ```js

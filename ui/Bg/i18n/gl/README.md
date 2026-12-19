@@ -2,6 +2,10 @@
 
 Ofrece un fondo de luz suave de seda en ton gris-blanco claro uniforme en todo o sitio e un reinicio básico da maquetación; pode reutilizarse mediante `.Bg` en contedores de lona independentes.
 
+## Puntos clave de integración
+
+Na entrada da aplicación, importa unha vez `import './ui/Bg/_.js'` para aplicar o fondo e as regras de tipo de letra a toda a páxina. Para contedores locais, usa a clase `Bg`. Non hai callbacks de montaxe nin manexadores de desmontaxe.
+
 ## Exemplo de uso
 
 ```js

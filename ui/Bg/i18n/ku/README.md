@@ -2,6 +2,10 @@
 
 Paşxaneyeke hevrîşimî ya nerm û spî-xwêçî ya li seranserê malperê yekgirtî, bi sazkirina bingehîn a rêzkirinê pêşkêş dike; bi `.Bg` dikare ji bo konteynerên canvasê yên serbixwe were bikaranîn.
 
+## Xalên girêdanê
+
+Di cihê destpêka sepanê de tenê carekê `import './ui/Bg/_.js'` împor bikin da ku paşxaneya tevahiya rûpelê û rêzikên tîpê bên sepandin. Ji bo konteynerên herêmî pola `Bg` bi kar bînin. Ne fonksiyonek paşveçûna montajê heye, ne jî bisekirtina rakirinê.
+
 ## Mînaka Bikaranînê
 
 ```js

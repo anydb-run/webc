@@ -1,6 +1,10 @@
 # Tek tıkla simge kopyalama düğmesi bileşeni (balon ipucu ve otomatik sıfırlama ile)
 
-Simge kopyalama için kompakt bir kontrol; üzerine gelindiğinde veya tıklandığında kayan bir balon ipucuyla durumu gösterir ve iki saniye sonra otomatik olarak sıfırlanır.
+Üzerine gelindiğinde「Kopyala」gösterilir. Panoya yazıldıktan sonra「Kopyalandı」gösterilir; tarayıcı yazmayı reddederse「Kopyalama başarısız」gösterilir. İpucu iki saniye sonra otomatik olarak sıfırlanır.
+
+## Entegrasyon noktaları
+
+Metni alan fonksiyonu `Copy(dom, textGet)` fonksiyonuna aktarın. Örneğin, bir giriş kutusunun içeriğini kopyalamak için `Copy(dom, () => input.value)` kullanın; değer yalnızca tıklanma anında okunur. Metin değiştiğinde yeniden bağlama gerekmez. Sayfadan ayrılırken döndürülen temizlik fonksiyonunu çağırın.
 
 ## Kullanım örneği
 

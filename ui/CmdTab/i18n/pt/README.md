@@ -2,6 +2,10 @@
 
 Painel de exibição de comandos compostos que combinam `Tab`, `Select`, `Code` e `store`, com suporte a opções suspensas incorporadas nos títulos das abas, sincronização em tempo real da saída dos comandos e persistência das preferências locais.
 
+## Pontos-chave de integração
+
+Cada aba deve fornecer `renderCmd(value)`, que retorna a string de comando correspondente à opção atual. Se não houver opções no menu suspenso, passe uma lista vazia. As abas e os menus suspensos usam chaves de armazenamento independentes. Após alterações nos parâmetros externos, chame `refresh()` para recalcular o comando; ao desmontar, chame `unmount()`.
+
 ## Exemplo de uso
 
 ```js

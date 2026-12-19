@@ -1,17 +1,47 @@
-# Cerdyn hawliad dewis pwyntiau binara aml-gylch
+# Gwiriadur dewis pwyntiau â golau llifol
 
-Cydran dilysu clicio sy'n seiliedig ar protocol codio binwrol `@i18n.site/icode`, gyda chymorth mewnol ar gyfer tynnu her trwy `POST /captcha`, adnewyddu ar y safle os methu, newid iaith mewn amser real, a phori ffenestri ffynhonnell FIFO, yn gydnaws â chanolrwydd dilysu gwasanaeth fframwaith `hix` a dilysu gweithredol `reqCap`.
+Dilynwch y drefn a dangosir uchod, a chliciwch y tri siâp yn olynol ymhlith y cymylau sêr sy'n llifo. Gallwch ddileu'r clic hwnnw a'r holl gliciau dilynol drwy glicio'r rhif a farciwyd; gallwch newid y cwestiwn drwy glicio'r botwm adnewyddu.
 
-- Gosod: `Captcha(dom, onSubmit, opt_li?)` sy'n dychwelyd ffwythiant dadgosod. Drwy gais `POST` i `CAP_PATH` (yn ddiofyn `/captcha`), caiff ffrâm `Challenge` ei chael; ar ôl cwblhau clicio, codir `(Seed, Vec<(u16, u16)>)` ac mae'n galw `onSubmit(frame, signal)`: os yw'n dychwelyd `Uint8Array`, mae'r her yn cael ei hadnewyddu ar y safle; os yw'n dychwelyd `false`, mae'r her yn cael ei thynnu eto; os yw'n dychwelyd `true` neu `undefined`, mae'n mynd i'r cyflwr cwblhau ac yn sbarduno `CAP_DONE`
-- Ffenestri pop-up: `captchaOpen(onSubmit, opt_li?)` sy'n rhedeg y dilysiad mewn ffenestri pop-up gwydr ac yn trosglwyddo `onSubmit` trwyddyn; pan fydd yn cwblhau, mae'n dychwelyd `true`, ac os caiff y ffenestri ei chau neu gais `CAP_SIGNAL` allanol yn ei atal, mae'n dychwelyd `undefined`
-- Integreiddio: `captchaSolver(opt_li?)` sy'n dychwelyd `[handler, abort]`, sef prosesydd ffenestri pop-up FIFO; `captchaSolve` yw'r enghraifft ddiofyn, a gellir ei phasio'n uniongyrchol i `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Pan fydd sawl cais dilysu'n cael eu sbarduno ar yr un pryd, caiff y ffenestri eu harddangos un wrth un yn ôl trefn y cyntaf i ddod; os caiff galw sy'n aros yn y pori ei atal gan `AbortSignal`, mae'n gadael ar unwaith heb rwystro'r ffenestri presennol; os caiff y galw gweithredol presennol ei atal neu caiff y ffenestri ei chau, mae'n symud i'r eitem nesaf sy'n aros
-- Codio a dadgodio: mae `js/codec.js` yn ailgymeru `@i18n.site/icode` ac yn allforio `challengeDecode` a `clickEncode`; mae'r cyfesurynnau yn cael eu pasio'n uniongyrchol fel trefniant o rifau
+Rhowch `webc add Captcha` i osod y gydran, gan ddarparu'r cwestiwn a'r canlyniad gwirio drwy galw'n ôl. Pan fyddwch yn defnyddio'r cefndir [hix](https://crates.io/crates/hix), rhowch `webc add Captcha.hix` yn uniongyrchol; gweler [cysylltu'r gwiriadur](https://webc.site/zh/ui/Captcha.hix).
 
-## Cysonion dewis (`[[allwedd, gwerth], ...]`)
+## Cysylltu rhagosodedig
 
-- `CAP_PATH`: llwybr neu gyfeiriad `POST` ar gyfer cael ffrâm her, yn ddiofyn `/captcha`
-- `CAP_CHALLENGE`: ffrâm her binwrol `Uint8Array` y gellir ei rhaglwytho'n ddewisol; os methu dadansoddi, mae'n dychwelyd yn awtomatig i `CAP_PATH`
-- `CAP_DOM`: nod cynhwysydd dewisol ar gyfer gosod y ffenestri pop-up
-- `CAP_SIGNAL`: `AbortSignal` dewisol; pan fydd yn cael ei atal, mae'n cau'r ffenestri ac yn canslo ceisiadau sydd ar y ffordd
-- `CAP_DONE`: galwad ôl-gyflawni dewisol, a sbardunir ar ôl i'r cyflwr llwyddiant ddod i ben
-- `SOLVER_FN` / `SOLVER_ABORT`: cysonion mynegai'r tŵl a ddychwelir gan `captchaSolver()`
+Ar ôl cychwyn cais ar draws y wefan gyfan gyda [api](https://webc.site/zh/ui/api), bydd `Captcha.hix/default.js` yn tynnu cwestiwn yn awtomatig, yn agor [Box](https://webc.site/zh/ui/Box), ac yn ailgeisio'r cais gwreiddiol gyda'r ateb. Nid oes angen i'r dudalen greu ffenestr bop-up na chofrestru ffwythiant anfon mwyach.
+
+## Cysylltu annibynnol
+
+Mae tynnu cwestiwn a'i anfon yn ddau weithred hanfodol; mae pob gwiriad yn cael ei gychwyn yn annibynnol.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Gwerthoedd dychwelyd tynnu a gwirio
+
+Gall y ddau alw'n ôl ddychwelyd trefn yn uniongyrchol, neu ddychwelyd yr un trefn yn anghydfeithredol. Mewnforiwch y cysonion o `./ui/Captcha/_.js`.
+
+- Dychwelir cwestiwn gan `load(signal)` fel `[seed, round_li, width, height]`. Y `seed` yw adnabyddiad y cwestiwn a anfonir yn ôl fel y mae wrth anfon; defnyddir pixelau gwreiddiol y ddelwedd ar gyfer y lled a'r uchder.
+- Mae pob rownd yn `round_li` yn `[kind, hint_li, image]`. Ar gyfer cwestiwn dewis, mae'r `kind` yn `KIND_ICON` (rhif 1). Mae `hint_li` yn rhestr o SVG Blobau yn drefn y cliciau, a nifer y cliciau yw `hint_li.length`. Mae `image` yn WebP Blob animeiddiedig.
+- Mae `submit(seed, click_li, signal)` yn derbyn `[[x, y], ...]` o gyfesurynnau'r ddelwedd wreiddiol wedi'u cyfuno fesul rownd. Dychwelwch `[PASS]` i lwyddo. Os yw'r ateb yn anghywir, dychwelwch `[RETRY]` i'r cydran alw `load` eto; os ydych yn dychwelyd `[RETRY, next]`, dangosir y cwestiwn nesaf yn syth. Mae fformat `next` yr un fath â fformat `load`.
+- Pan fydd cais yn methu, caiff gwall ei ysgwyd; os yw'r gydran yn dal wedi'i mowntio, bydd yn disgwyl 3 eiliad cyn tynnu cwestiwn newydd. Mae'r ddau alw'n ôl yn derbyn `AbortSignal`, ac mae torri'r cais cyfredol ar daith dadmowntio.
+
+## Mowntio a ffenestri pop-up
+
+- Dychwelir ffwythiant dadmowntio gan `mount(dom, onDone?, challenge?)`. Galwch `onDone()` ar ôl cwblhau'n llwyddiannus.
+- Mae `open(signal?, challenge?, dom?)` yn agor y ffenestr bop-up sydd wedi'i pherthyn; dychwelir `true` os llwyddir, a `false` os caiff ei chau neu ei thorrï. Gallwch ddanfon cwestiwn presennol a chynhwysydd penodol ar gyfer y ffenestr bop-up.
+- Wrth fewnosod, defnyddiwch `const unmount = mount(dom, onDone)`; wrth adael y dudalen, galwch `unmount()`.
+- Os mai dim ond mewnbynnu sydd ei angen, gallwch hefyd ddefnyddio'r allforio rhagosodedig `Captcha(dom, load, submit, onDone?, challenge?)`, gan ddanfon y ffwythiant tynnu cwestiwn a'r ffwythiant anfon yn ôl safle.
+- Os ydych yn danfon `challenge` wedi'i ddaichodi, gellir gwneud i'r cwestiwn cyntaf gael ei orchymyn.
+
+## Dangosydd lleol
+
+Mae'r dangosydd yn llwytho ffeiliau statig o ddosbarth `/captcha/` y safle, ac yn rhedeg y cod Rust a rannir â'r gweinydd o fewn Web Worker. Mae'r drefn, lluniadu gronynnau, codio WebP animeiddiedig a gwirio cliciau i gyd yn cael eu cwblhau yn y porwr, heb angen cysylltu â rhyngwyneb busnes.
+
+Mae pob un o'r moddau mewnbynnu a ffenestr bop-up yn cadw'r cwestiwn cyfredol. Bydd adnewyddu'n disodli'r hen gwestiwn, a bydd ateb anghywir neu gwestiwn wedi'i gymeradwyo'n creu cwestiwn newydd. Bydd cau'r ffenestr bop-up neu dadmowntio'r gydran yn torri'r Worker cyfatebol.
+
+Wrth ddiweddaru'r dangosydd, rhowch `./wasm.sh` a `bun tests/wasm.js` yn y dosbarth `captcha_verify`, a chopiwch `captcha_verify.js` a `captcha_verify_bg.wasm` o `npm/` i `public/captcha/` y safle.
+
+Wrth gysylltu'n swyddogol, y gweinydd sy'n cynhyrchu'r cwestiwn a'r ateb gwirio, ac mae'r porwr yn chwarae'r animeiddiad a dderbyniwyd yn uniongyrchol. Dim ond cyfrif cyfesurynnau'r ddelwedd wreiddiol yn ôl ardal y ddelwedd cwestiwn y mae'r gydran yn ei wneud; ni fydd graddio na newid llinellau'n ychwanegu'r bar cyfarwyddiadau at safle'r clic.

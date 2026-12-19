@@ -2,6 +2,10 @@
 
 Samsett skipanasýnborð sem sameinar `Tab`, `Select`, `Code` og `store`, styður fellival innbyrjuð í flipatitla, rauntíms tengingu við skipanaúttak og varanlega geymslu staðbundinna stillinga.
 
+## Lykilatriði við innleiðingu
+
+Á hverjum flipi þarf að útvega `renderCmd(value)` sem skilar skipunarstrengnum sem samsvarar núverandi vali. Ef engin val í fellival eru til staðar skal senda inn tóm lista. Flipinn og fellivalið nota hvort sínum eigin geymslulykil. Þegar ytri stikar breytast skal kalla `refresh()` til að endurreikna skipanirnar, og við afritun skal kalla `unmount()`.
+
 ## Dæmi um notkun
 
 ```js

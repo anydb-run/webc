@@ -2,6 +2,10 @@
 
 Panel tampilan perintah komposit yang menggabungkan `Tab`, `Select`, `Code`, dan `store`, mendukung opsi dropdown tertanam di dalam judul tab, sinkronisasi output perintah secara real-time, serta persistensi preferensi lokal.
 
+## Poin-poin Integrasi
+
+Setiap tab harus menyediakan `renderCmd(value)`, yang mengembalikan string perintah sesuai opsi saat ini. Jika tidak ada opsi dropdown, gunakan daftar kosong. Tab dan dropdown masing-masing menggunakan kunci penyimpanan yang terpisah. Setelah parameter eksternal berubah, panggil `refresh()` untuk menghitung ulang perintah; saat unmount, panggil `unmount()`.
+
 ## Contoh Penggunaan
 
 ```js

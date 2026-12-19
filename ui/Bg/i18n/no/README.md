@@ -2,6 +2,10 @@
 
 Gir hele nettstedet en enhetlig, lys gråhvit silkeaktig bakgrunn med myk glans og en grunnleggende typografi-tilbakestilling. Kan gjenbrukes i separate lerretskontainere via `.Bg`.
 
+## Viktige punkter for integrering
+
+Importer `import './ui/Bg/_.js'` én gang i applikasjonsinngangen for å anvende bakgrunns- og skriftregler for hele siden. Bruk klassen `Bg` for lokale beholdere. Det finnes ingen monteringsreturkall eller avmonteringshåndtak.
+
 ## Brukseksempel
 
 ```js

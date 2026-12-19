@@ -2,6 +2,10 @@
 
 Panneau d'affichage des commandes composites combinant `Tab`, `Select`, `Code` et `store`, prenant en charge l'intégration d'options déroulantes dans les titres d'onglets, la synchronisation en temps réel des sorties de commandes et la persistance des préférences locales.
 
+## Points clés d'intégration
+
+Chaque onglet doit fournir `renderCmd(value)`, qui renvoie la chaîne de commande de l'option courante. S'il n'y a pas d'option dans le menu déroulant, passer une liste vide. Les onglets et les menus déroulants utilisent chacun leur propre clé de stockage. Après un changement de paramètre externe, appeler `refresh()` pour recalculer la commande ; au démontage, appeler `unmount()`.
+
 ## Exemple d'utilisation
 
 ```js

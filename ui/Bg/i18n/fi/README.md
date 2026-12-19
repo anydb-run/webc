@@ -2,6 +2,10 @@
 
 Tarjoaa koko sivustolle yhtenäisen vaaleanharmaan silkkinen pehmeävalon kangastaustan ja perustyyliasetusten nollauksen. Luokan `.Bg` avulla sitä voi käyttää uudelleen erillisissä kangasastioissa.
 
+## Liittäminen – keskeiset kohdat
+
+Sovelluksen käynnistyspisteessä importoi kerran `import './ui/Bg/_.js'`, jolloin koko sivun taustat ja fontit asettuvat. Paikallisissa säiliöissä käytetään luokkaa `Bg`. Kiinnityskutsuja tai irtisanaisuuskahvoja ei ole.
+
 ## Käyttöesimerkki
 
 ```js

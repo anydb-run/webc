@@ -2,6 +2,10 @@
 
 'n Ronde matglas-terugknoppie wat ooreenstem met die spesifikasies van globale werkbalkknoppies, met ondersteuning vir skakeloorgange en pasgemaakte klikterugroeie.
 
+## Sleutelpunte vir inskakeling
+
+Jy hoef slegs `Back(dom, href)` oor te dra wanneer jy skakel. Wanneer jy by die roete inskakel, dra `onTap(event)` ook oor; die komponent sal die versteknavigasie van die skakel keer, en die terugroepfunksie bepaal die bestemming. Gebruik 'n leë adres vir suiwer knoppies. Roep die teruggegee ontkoppelingsfunksie aan wanneer jy navigasie verwyder.
+
 ## Gebruiksvoorbeeld
 
 ```js

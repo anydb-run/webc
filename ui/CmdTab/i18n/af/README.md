@@ -2,6 +2,10 @@
 
 'n Samestel-kommandopaneel wat `Tab`, `Select`, `Code` en `store` kombineer, met ondersteuning vir ingeboude vervolgkeuelyste in oortjie-koppe, werkstyd-koppel van kommandoutset en volhouding van plaaslike voorkeure.
 
+## Toegangspunte
+
+Elke oortjie moet `renderCmd(value)` verskaf wat die opdragstring vir die huidige opsie teruggee. As daar geen uittreklysopsies is nie, stuur 'n leë lys. Oortjies en uittreklysies gebruik elk 'n afsonderlike storsleutel. Wanneer eksterne parameters verander, roep `refresh()` aan om die opdragte te herbereken; wanneer dit ontkoppel word, roep `unmount()` aan.
+
 ## Gebruiksvoorbeeld
 
 ```js

@@ -2,17 +2,18 @@
 
 Prolučne steklene kartice za povezave/ukrepe in prilagodljiv mrežni seznam; ob postavitvi kazalnika se na desni pokaže tanka puščica in podprt je poudarek aktivnega stanja.
 
+## Ključne točke za povezavo
+
+Za priklop komponente pokličite `Card(dom)`, nato pa s `init(item_li, index?)` prikažite običajne povezave – za preusmeritev skrbi brskalnik. Ko predate `onPick(item, index)`, ob kliku najprej zamenja izbrani element, nato pa izvorni zapis in indeks posreduje povratnemu klicu, ki ga obdela aplikacija. Poudarek odstranite s `setActive(-1)`, ob zapustitvi strani pa pokličite `unmount()`.
+
 ## Primer uporabe
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Komponenta za kopiranje z enim klikom', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Komponenta za kopiranje z enim klikom', '/Copy']], 0)
 ```
 
 ## Parametri in izvozi
 
-- Privzeto izvaža `Card(dom, item_li, onPick)`: pripenja mrežo kartic, kjer je vsak element `[name, brief, href?]`, in vrača `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` vrne `[init, setActive, unmount]`. Vsak element ima obliko `[name, brief, href?]`. Če pri `init` manjka indeks, se ohrani še veljavno izbrano mesto.
 - Imenovan izvoz `cardOne(dom, name, brief, href, onTap)`: namesti eno kartico in vrne `unmount()`

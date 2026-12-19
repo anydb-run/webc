@@ -1090,3 +1090,1056 @@ j9puHgaNvpb1sY_XsgqlVw ```
 uUES30ptMMLDNq-6boxfgA # 參數與匯出
 bicwCTAqLLnA6E1sytIvyQ 預設匯出 `Card(dom, item_li, onPick)`：掛載卡片網格，每個項目為 `[name, brief, href?]`，回傳 `[setList, setActive, unmount]`
 O-qaHT6VFfLTFP8naoiy_w 命名匯出 `cardOne(dom, name, brief, href, onTap)`：掛載單張卡片並回傳 `unmount()`
+@README.md/hu/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Zökkenőmentes, matt üvegkártyák és listák
+6DT3RtWWUB540MAt76fZ_g Félig áttetsző, üveghatású hivatkozási/műveleti kártyák és adaptív rácsos listák; egérmutató áthelyezéskor jobb oldalon vékony nyíl jelenik meg, és aktív állapot kiemelést is támogatnak.
+GLXeXqmhCV9wpm0sDhpnQA # Integrációs alapok
+14GZ6DfxaCKpjE2SZUS2dw A `Card(dom)` hívásával kerül beágyazásra, majd az `init(item_li, index?)` megjeleníti a rendszeres linkeket, az átirányítást pedig a böngésző kezeli. Ha `onPick(item, index)` kerül átadásra, a kattintás először a kijelölt elemet váltja, majd az eredeti bejegyzést és a sorszámot átadja a visszahívásnak, a navigációt pedig az alkalmazás intézi. A kiemelést a `setActive(-1)` törli, a lap elhagyásakor pedig a `unmount()`-ot kell meghívni.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Egykattintásos komponens-másolás', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportálás
+UHB9vTJUl6zP2VSZtx3YcA A `Card(dom, onPick?)` az `[init, setActive, unmount]` értéköt adja vissza. Minden elem `[name, brief, href?]` formátumú. Ha az `init` elhagyja a sorszámot, a még érvényes kiválasztási pozíció fenntartásra kerül.
+O-qaHT6VFfLTFP8naoiy_w Név szerinti export: `cardOne(dom, name, brief, href, onTap)` – felszerel egyetlen kártyát, és visszaadja az `unmount()` függvényt.
+@README.md/fr/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Cartes et listes en verre dépoli sans couture
+6DT3RtWWUB540MAt76fZ_g Cartes de liens/opérations au rendu vitré semi-transparent et listes en grille adaptative ; au survol, une fine flèche apparaît à droite, avec mise en évidence de l'état actif.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+14GZ6DfxaCKpjE2SZUS2dw Appelez `Card(dom)` pour monter le composant, puis utilisez `init(item_li, index?)` pour afficher un lien ordinaire — le navigateur gère la redirection. Si vous transmettez `onPick(item, index)`, le clic sélectionne d'abord l'élément, puis passe l'entrée d'origine et son index au rappel pour que l'application gère la navigation. Utilisez `setActive(-1)` pour effacer la mise en surbrillance, et appelez `unmount()` en quittant la page.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Composant de copie en un clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramètres et exports
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` renvoie `[init, setActive, unmount]`. Chaque élément est de la forme `[name, brief, href?]`. Si `init` omet l'index, la position de sélection encore valide est conservée.
+O-qaHT6VFfLTFP8naoiy_w Export nommé `cardOne(dom, name, brief, href, onTap)` : monte une carte unique et renvoie `unmount()`
+@README.md/uk/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Безшовні картки з матового скла та списки
+6DT3RtWWUB540MAt76fZ_g Напівпрозорі картки для посилань/дій зі скляним ефектом і адаптивні списки у вигляді сітки: під час наведення справа з'являється тонка стрілка, а активовані елементи підсвічуються.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти інтеграції
+14GZ6DfxaCKpjE2SZUS2dw Компонент кріпиться за допомогою `Card(dom)`; коли `init(item_li, index?)` відображає звичайні посилання, перехід виконує браузер. Після передачі `onPick(item, index)` натискання спершу перемикає позначений елемент, а потім передає початковий запис і індекс у колібек, і навігацію обробляє застосунок. Використовуйте `setActive(-1)`, щоб прибрати підсвічування; при виході зі сторінки викличте `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонент копіювання в один клік', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри та експорт
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` повертає `[init, setActive, unmount]`. Кожен запис — це `[name, brief, href?]`. Якщо в `init` пропущено індекс, зберігається позначене місце за умови, що воно лишилося дійсним.
+O-qaHT6VFfLTFP8naoiy_w Іменовано експортується `cardOne(dom, name, brief, href, onTap)`: монтує одну картку та повертає `unmount()`
+@README.md/bg/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Бесшовни матирани стъклени карти и списъци
+6DT3RtWWUB540MAt76fZ_g Полупрозрачни стъклени карти за връзки/действия и адаптивни мрежести списъци, които при задържане показват тънка стрелка вдясно и поддържат подчертаване при активиране.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти за интеграция
+14GZ6DfxaCKpjE2SZUS2dw При извикване на `Card(dom)` за монтиране, а при използване на `init(item_li, index?)` за показване на обикновени връзки, браузърът отговаря за прехвърлянето. Когато се предаде `onPick(item, index)`, при кликване първо се превключва избраният елемент, а после оригиналният елемент и неговият индекс се подават на обратното извикване – навигацията се обработва от приложението. Използвайте `setActive(-1)` за премахване на подчертаването, а `unmount()` – при напускане на страницата.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонент за копиране с един клик', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експорт
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` връща `[init, setActive, unmount]`. Всеки елемент е от вида `[name, brief, href?]`. При пропуснат индекс в `init` се запазва валидната избрана позиция.
+O-qaHT6VFfLTFP8naoiy_w Именуван експорт `cardOne(dom, name, brief, href, onTap)`: монтира една карта и връща `unmount()`
+@README.md/sl/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Breševne matirane steklene kartice in seznami
+6DT3RtWWUB540MAt76fZ_g Prolučne steklene kartice za povezave/ukrepe in prilagodljiv mrežni seznam; ob postavitvi kazalnika se na desni pokaže tanka puščica in podprt je poudarek aktivnega stanja.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke za povezavo
+14GZ6DfxaCKpjE2SZUS2dw Za priklop komponente pokličite `Card(dom)`, nato pa s `init(item_li, index?)` prikažite običajne povezave – za preusmeritev skrbi brskalnik. Ko predate `onPick(item, index)`, ob kliku najprej zamenja izbrani element, nato pa izvorni zapis in indeks posreduje povratnemu klicu, ki ga obdela aplikacija. Poudarek odstranite s `setActive(-1)`, ob zapustitvi strani pa pokličite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponenta za kopiranje z enim klikom', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` vrne `[init, setActive, unmount]`. Vsak element ima obliko `[name, brief, href?]`. Če pri `init` manjka indeks, se ohrani še veljavno izbrano mesto.
+O-qaHT6VFfLTFP8naoiy_w Imenovan izvoz `cardOne(dom, name, brief, href, onTap)`: namesti eno kartico in vrne `unmount()`
+@README.md/uz/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Uzluksiz xiralashtirilgan shisha kartalar va roʻyxatlar
+6DT3RtWWUB540MAt76fZ_g Yarim shaffof shisha teksturali havola/amaliyot kartalari hamda moslashuvchan toʻr roʻyxatlari; sichqoncha ustiga keltirilganda oʻng tomonda ingichka strelka paydo boʻladi va faol holat yorqinlashtirishni qoʻllab-quvvatlaydi.
+GLXeXqmhCV9wpm0sDhpnQA # Integratsiya boʻyicha asosiy nuqtalar
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` chaqirilib oʻrnatiladi, keyin `init(item_li, index?)` orqali oddiy havolalar koʻrsatilganda yoʻnaltirishni brauzer bajaradi. `onPick(item, index)` uzatilgach, bosish avval tanlangan elementni almashtiradi, soʻngra asl element va indeks qaytariish funksiyasiga oʻtkaziladi, navigatsiyani ilova amalga oshiradi. `setActive(-1)` orqali ajratishni tozalash, sahifadan chiqqanda `unmount()` chaqiriladi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish namunasi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg `init([['Copy', 'Bir bosishda komponentni nusxalash', '/Copy']], 0)`
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` qaytishda `[init, setActive, unmount]` beradi. Har bir element `[name, brief, href?]` koʻrinishida. `init` da indeks koʻrsatilmagan taqdorda, hali ham yaroqli tanlangan oʻrin saqlanib qoladi.
+O-qaHT6VFfLTFP8naoiy_w Nomli eksport `cardOne(dom, name, brief, href, onTap)`: bitta kartani joylashtiradi va `unmount()` ni qaytaradi.
+@README.md/vi/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Thẻ và danh sách kính mờ liền mạch
+6DT3RtWWUB540MAt76fZ_g Thẻ liên kết/thao tác có hiệu ứng kính mờ bán trong suốt và danh sách lưới tự thích ứng; khi di chuột sẽ hiện mũi tên nhỏ bên phải và hỗ trợ làm nổi bật trạng thái được kích hoạt.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+14GZ6DfxaCKpjE2SZUS2dw Khi gọi `Card(dom)` để gắn thẻ, sau đó dùng `init(item_li, index?)` để hiển thị liên kết thông thường, trình duyệt sẽ chịu trách nhiệm chuyển hướng. Sau khi truyền `onPick(item, index)`, việc nhấp chuột sẽ chuyển đổi mục được chọn trước, sau đó chuyển mục gốc và chỉ số cho hàm callback để ứng dụng xử lý điều hướng. Dùng `setActive(-1)` để xóa bỏ trạng thái nổi bật, và khi rời khỏi trang thì gọi `unmount()`。
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Sao chép thành phần với một cú nhấp', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Tham số và xuất
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` trả về `[init, setActive, unmount]`. Mỗi mục có dạng `[name, brief, href?]`. Khi `init` không có chỉ số, vị trí được chọn vẫn hợp lệ sẽ được giữ nguyên.
+O-qaHT6VFfLTFP8naoiy_w Xuất có tên `cardOne(dom, name, brief, href, onTap)`: gắn một thẻ duy nhất và trả về `unmount()`
+@README.md/ms/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Kad dan Senarai Kaca Kabur Tanpa Sambungan
+6DT3RtWWUB540MAt76fZ_g Kad pautan/operasi bertekstur kaca lut sinar serta senarai grid adaptif; anak panah halus muncul di sebelah kanan semasa dihalatkan dan menyokong penyorotan keadaan aktif。
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting untuk Akses
+14GZ6DfxaCKpjE2SZUS2dw Apabila memanggil `Card(dom)` untuk memasang komponen, kemudian menggunakan `init(item_li, index?)` untuk memaparkan pautan biasa, pelayar akan mengendalikan laluan. Selepas menghantar `onPick(item, index)`, klikan akan menukar item terpilih terlebih dahulu, kemudian menghantar item asal dan indeksnya kepada fungsi balik untuk aplikasi mengendalikan navigasi. Gunakan `setActive(-1)` untuk menyahaktifkan sorotan, dan panggil `unmount()` apabila meninggalkan halaman.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponen Salin Satu Klik', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan Eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` mengembalikan `[init, setActive, unmount]`. Setiap item berbentuk `[name, brief, href?]`. Apabila indeks diabaikan dalam `init`, kedudukan pilihan yang masih sah akan dikekalkan.
+O-qaHT6VFfLTFP8naoiy_w Eksport bernama `cardOne(dom, name, brief, href, onTap)`: memasang satu kad dan mengembalikan `unmount()`
+@README.md/tl/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Walang-hangganang frosted glass na card at listahan
+6DT3RtWWUB540MAt76fZ_g Mga link/operation card na may translucent na glass-like texture at adaptive grid listahan; kapag i-hover, lilitaw ang manipis na arrow sa kanan at sinusuportahan ang highlight sa active state.
+GLXeXqmhCV9wpm0sDhpnQA # Mga pangunahing punto sa pag-integrate
+14GZ6DfxaCKpjE2SZUS2dw Kapag tinawag ang `Card(dom)` para i-mount, at pagkatapos ginamit ang `init(item_li, index?)` para ipakita ang ordinaryong link, ang browser ang responsable sa pag-jump. Kapag ipinasa ang `onPick(item, index)`, ang click ay unang paliparin ang napiling item, at pagkatapos ay ipinapasa ang orihinal na entry at index sa callback para ang application ang humawak sa nabigasyon. Gamitin ang `setActive(-1)` para alisin ang highlight, at kapag aalis na sa page, tawagin ang `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'I-copy ang component sa isang pag-click', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Mga parameter at export
+UHB9vTJUl6zP2VSZtx3YcA Ang `Card(dom, onPick?)` ay nagbabalik ng `[init, setActive, unmount]`. Bawat item ay nasa format na `[name, brief, href?]`. Kapag hindi isinama ang index sa `init`, mananatili ang valid na napiling posisyon.
+O-qaHT6VFfLTFP8naoiy_w Named export na `cardOne(dom, name, brief, href, onTap)`: i-mount ang isang card at ibalik ang `unmount()`
+@README.md/pl/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Płynne karty i listy z matowego szkła
+6DT3RtWWUB540MAt76fZ_g Półprzezroczyste, szklane karty z linkami/operacjami oraz adaptacyjne listy siatkowe; po najechaniu myszą po prawej stronie pojawia się cienka strzałka, a aktywne elementy są podświetlane.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+14GZ6DfxaCKpjE2SZUS2dw Wywołanie `Card(dom)` montuje komponent, a użycie `init(item_li, index?)` do wyświetlania zwykłego linku oznacza, że to przeglądarka obsługuje przekierowanie. Po przekazaniu `onPick(item, index)` kliknięcie najpierw zmienia zaznaczony element, a następnie przekazuje oryginalny wpis i indeks do funkcji zwrotnej, w której aplikacja obsługuje nawigację. `setActive(-1)` usuwa podświetlenie, a przed opuszczeniem strony wywołuje się `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponent do kopiowania jednym kliknięciem', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry i eksporty
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` zwraca `[init, setActive, unmount]`. Każdy element ma postać `[name, brief, href?]`. Gdy w `init` pominięto indeks, zachowywana jest nadal aktualna pozycja zaznaczenia.
+O-qaHT6VFfLTFP8naoiy_w Eksport nazwany `cardOne(dom, name, brief, href, onTap)`: montuje pojedynczą kartę i zwraca `unmount()`
+@README.md/gd/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Cairtean glainne mì-shoilleir agus liostaichean gun chrios
+6DT3RtWWUB540MAt76fZ_g Cairtean ceangail/obraichte le coltas glainne leth-shoilleir agus liostaichean grìd atharrachail; nuair a thathar a' suirgeadh orra, nochdaidh saighead bheag air an taobh dheas agus tha iad a' toirt taic do shoilleachadh ann an staid ghnìomhach.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+14GZ6DfxaCKpjE2SZUS2dw Can `Card(dom)` gus a cheangal, agus an uair sin, nuair a sheallaidh tu `init(item_li, index?)` ceanglaichean àbhaisteach, bidh a' bhrabhsair an urra ris an t-seòladh. Nuair a chuireas tu `onPick(item, index)` a-steach, bidh briogadh an toiseach ag atharrachadh an eileamaid a chaidh taghadh, agus an uair sin a' toirt an eileamaid thùsail agus an clàr-amais dhan ath-gluth gus an làimhseach an aplacaid air a' seòladh. Cleachd `setActive(-1)` gus an soilleireachadh a ghlanadh, agus can `unmount()` nuair a dh'fhàgas tu an duilleag.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Co-phàirt lethbhreac le aon bhriogadh', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramadairean agus às-tharraingean
+UHB9vTJUl6zP2VSZtx3YcA Tha `Card(dom, onPick?)` a' tilleadh `[init, setActive, unmount]`. Tha gach eileamaid na `[name, brief, href?]`. Nuair a leigidh `init` an clàr-amais seachad, cumaidh e an suidheachadh taghaidh a tha fhathast dligheach.
+O-qaHT6VFfLTFP8naoiy_w Tha `cardOne(dom, name, brief, href, onTap)` air a às-tharraing le ainm: ceangail cairt aon agus till `unmount()`
+@README.md/nl/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Naadloze matglazen kaarten en lijsten
+6DT3RtWWUB540MAt76fZ_g Transparante, glasachtige link-/actiekaarten en een adaptieve rasterlijst; bij het zweven verschijnt rechts een dunne pijl en wordt actieve highlight ondersteund.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke punten voor integratie
+14GZ6DfxaCKpjE2SZUS2dw Roep `Card(dom)` aan om te mounten, en gebruik vervolgens `init(item_li, index?)` om een gewone link weer te geven; de browser is dan verantwoordelijk voor de doorverwijzing. Wanneer `onPick(item, index)` wordt meegegeven, wordt bij een klik eerst het geselecteerde item gewijzigd, waarna het oorspronkelijke item en de index aan de callback worden doorgegeven zodat de applicatie de navigatie kan afhandelen. Gebruik `setActive(-1)` om de highlight te wissen, en roep `unmount()` aan bij het verlaten van de pagina.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Component voor kopiëren met één klik', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` geeft `[init, setActive, unmount]` terug. Elk item heeft de vorm `[name, brief, href?]`. Wanneer bij `init` de index wordt weggelaten, blijft de nog geldende selectie behouden.
+O-qaHT6VFfLTFP8naoiy_w Genaamde export `cardOne(dom, name, brief, href, onTap)`: monteert een enkele kaart en retourneert `unmount()`
+@README.md/or/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ସୁଗମ ମାଟ୍ ଗ୍ଲାସ୍ କାର୍ଡ ଓ ତାଲିକା
+6DT3RtWWUB540MAt76fZ_g ଅର୍ଦ୍ଧ-ପାରଦର୍ଶୀ ଗ୍ଲାସ୍ ଟେକ୍ସଚର୍‌ର ଲିଙ୍କ୍/ଅପରେସନ୍ କାର୍ଡ ଏବଂ ଅନୁକୂଳନଶୀଳ ଗ୍ରିଡ୍ ତାଲିକା; ହୋଭର୍ କଲେ ଡାହାଣ ପଟେ ସୂକ୍ଷ୍ମ ତୀର ଦେଖାଯାଏ ଏବଂ ଏକ୍ଟିଭେଟ୍ ଅବସ୍ଥାରେ ହାଇଲାଇଟ୍ ସମର୍ଥନ କରେ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` କଲ୍ କରି ମାଉଣ୍ଟ କରନ୍ତୁ, ତା'ପରେ `init(item_li, index?)` ଦ୍ୱାରା ସାଧାରଣ ଲିଙ୍କ୍ ପ୍ରଦର୍ଶନ କରିବାବେଳେ ବ୍ରାଉଜର୍ ନିଜେ ଜମ୍ପ୍ କରିବ। `onPick(item, index)` ପାଠାଇଲେ, କ୍ଲିକ୍‌ରେ ପ୍ରଥମେ ଚୟିତ ଆଇଟମ୍ ବଦଳିବ, ତା'ପରେ ମୂଳ ଏଣ୍ଟ୍ରି ଓ ଇଣ୍ଡେକ୍ସ କଲ୍‌ବ୍ୟାକ୍‌କୁ ଦିଆଯିବ, ନେଭିଗେସନ୍ ଆପ୍ଲିକେସନ୍ ହ୍ୟାଣ୍ଡଲ୍ କରିବ। `setActive(-1)` ଦ୍ୱାରା ହାଇଲାଇଟ୍ ହଟାଯିବ, ପୃଷ୍ଠା ଛାଡ଼ିବାବେଳେ `unmount()` କଲ୍ କରନ୍ତୁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['କପି', 'ଏକ-କ୍ଲିକ୍ କପି କମ୍ପୋନେଣ୍ଟ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର୍ ଓ ଏକ୍ସପୋର୍ଟ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` ପରିଣତ କରେ। ପ୍ରତ୍ୟେକ ଆଇଟମ୍ `[name, brief, href?]` ଗଠନରେ ଥାଏ। `init` ରେ ଇଣ୍ଡେକ୍ସ ବାଦ୍ ଦେଲେ, ଆଉ ମଧ୍ୟ ବୈଧ ଚୟିତ ଅବସ୍ଥା ବଜାୟ ରହେ।
+O-qaHT6VFfLTFP8naoiy_w ନାମିତ ଏକ୍ସପୋର୍ଟ `cardOne(dom, name, brief, href, onTap)`: ଏକକ କାର୍ଡକୁ ମାଉଣ୍ଟ କରେ ଏବଂ `unmount()` ଫେରାଏ
+@README.md/ta/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # தடையற்ற மாட் கண்ணாடி அட்டைகள் மற்றும் பட்டியல்கள்
+6DT3RtWWUB540MAt76fZ_g பாதி வெளிப்படையான கண்ணாடி தோற்றமுள்ள இணைப்பு/செயல்பாட்டு அட்டைகள் மற்றும் தன்னிச்சையாக அமையும் கிரிட் பட்டியல்கள்; மவுஸ் வைத்தால் வலப்புறத்தில் மெல்லிய அம்பு தோன்றி, செயல்படும் நிலையில் விளக்குதல் ஆதரவு உள்ளது.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய அம்சங்கள்
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)`-ஐ அழைத்து மவுண்ட் செய்யவும்; பின்னர் `init(item_li, index?)` மூலம் சாதாரண இணைப்புகளைக் காட்டும்போது, உலாவியே இணைப்புகளுக்குச் செல்வதைக் கையாளும். `onPick(item, index)`-ஐ நுழைவுப் பொருளாகக் கொடுத்த பிறகு, கிளிக் செய்யும்போது முதலில் தேர்ந்தெடுக்கப்பட்ட பொருள் மாற்றப்படும்; பின்னர் அசல் பொருளும் வரிசை எண்ணும் முழுவீச்சுக்கு அனுப்பப்பட்டு, பயன்பாடு இணைப்புகளைக் கையாளும். `setActive(-1)` மூலம் மேலெழுத்தாக்கத்தை அழித்து, பக்கத்திலிருந்து வெளியேறும்போது `unmount()`-ஐ அழைக்கவும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ஒரு கிளிக்கில் நகலெடுக்கும் கூறு', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` என்பது `[init, setActive, unmount]`-ஐத் திருப்பித் தரும். ஒவ்வொரு பொருளும் `[name, brief, href?]` வடிவில் இருக்கும். `init`-ல் வரிசை எண் விடப்பட்டால், முன்பு தேர்ந்தெடுக்கப்பட்ட செல்லுபடியாகும் நிலை தக்கவைக்கப்படும்.
+O-qaHT6VFfLTFP8naoiy_w பெயரிடப்பட்ட ஏற்றுதல் `cardOne(dom, name, brief, href, onTap)`: ஒரு தனி அட்டையை மவுன்ட் செய்து `unmount()` திருப்பி அளிக்கிறது.
+@README.md/te/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # అనుబంధ ఫ్రాస్టెడ్ గ్లాస్ కార్డ్‌లు మరియు జాబితాలు
+6DT3RtWWUB540MAt76fZ_g అర్ధపారదర్శక గ్లాస్-తత్వం గల లింక్/ఆపరేషన్ కార్డ్‌లు మరియు అనుకూల గ్రిడ్ జాబితాలు; హోవర్ చేసినప్పుడు కుడివైపున సన్నని బాణం కనిపించి యాక్టివ్ స్థితి హైలైట్‌కు మద్దతు ఉంటుంది.
+GLXeXqmhCV9wpm0sDhpnQA # ఇంటిగ్రేషన్ పాయింట్లు
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` ను కాల్ చేసి మౌంట్ చేసిన తర్వాత, `init(item_li, index?)` ద్వారా సాధారణ లింక్‌లను ప్రదర్శించేటప్పుడు బ్రౌజర్ జంప్‌ను నిర్వహిస్తుంది. `onPick(item, index)` ను పంపిన తర్వాత, క్లిక్ చేసినప్పుడు ముందుగా ఎంచుకున్న ఐటెమ్‌ను మార్చి, ఆపై అసలు ఎంట్రీ మరియు ఇండెక్స్‌ను కాల్‌బ్యాక్‌కు అందజేస్తుంది; నావిగేషన్‌ను అప్లికేషన్ నిర్వహిస్తుంది. `setActive(-1)` ద్వారా హైలైట్‌ను తొలగించండి; పేజీ నుంచి బయటపడేటప్పుడు `unmount()` ను కాల్ చేయండి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ఒక్క క్లికలో కాపీ కాంపోనెంట్', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతులు
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` ను తిరిగి ఇస్తుంది. ప్రతి ఐటెమ్ `[name, brief, href?]` రూపంలో ఉంటుంది. `init` లో ఇండెక్స్‌ను విడిచిపెట్తే, ఇంకా చెల్లుబాటు అయ్యే ఎంపికను కొనసాగిస్తుంది.
+O-qaHT6VFfLTFP8naoiy_w నామిత ఎగుమతి `cardOne(dom, name, brief, href, onTap)`: ఒకే కార్డ్‌ను మౌంట్ చేసి `unmount()` తిరిగి ఇస్తుంది
+@README.md/es/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Tarjetas y listas de vidrio esmerilado sin costuras
+6DT3RtWWUB540MAt76fZ_g Tarjetas de enlace/acción con textura de vidrio translúcido y listas de cuadrícula adaptativas; al pasar el cursor, aparece una flecha fina a la derecha y se admite el resaltado en estado activo.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+14GZ6DfxaCKpjE2SZUS2dw Al llamar `Card(dom)` para montar el componente y después usar `init(item_li, index?)` para mostrar enlaces normales, el navegador se encarga de la redirección. Si se pasa `onPick(item, index)`, al hacer clic primero se cambia el elemento seleccionado y luego se entregan el elemento original y su índice a la función de devolución para que la aplicación gestione la navegación. Usa `setActive(-1)` para eliminar el resaltado y, al salir de la página, llama a `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Copiar componente con un clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` devuelve `[init, setActive, unmount]`. Cada elemento tiene el formato `[name, brief, href?]`. Si en `init` se omite el índice, se conserva la posición seleccionada siempre que siga siendo válida.
+O-qaHT6VFfLTFP8naoiy_w Exportación nombrada `cardOne(dom, name, brief, href, onTap)`: monta una única tarjeta y devuelve `unmount()`
+@README.md/de/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Nahtlose Karten und Listen mit matter Glasoptik
+6DT3RtWWUB540MAt76fZ_g Karten für Links/Aktionen in transluzenter Glasoptik sowie ein adaptives Grid-Listenlayout; beim Drüberfahren erscheint rechts ein feiner Pfeil und der aktive Zustand wird hervorgehoben.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Anbindung
+14GZ6DfxaCKpjE2SZUS2dw Rufen Sie `Card(dom)` zum Mounten auf. Bei der Anzeige von normalen Links mit `init(item_li, index?)` übernimmt der Browser die Weiterleitung. Wenn Sie `onPick(item, index)` übergeben, wechselt der Klick zunächst die ausgewählte Position und übergibt anschließend das ursprüngliche Element sowie den Index an den Callback, damit die Anwendung die Navigation selbst steuert. Mit `setActive(-1)` wird die Hervorhebung entfernt; beim Verlassen der Seite rufen Sie `unmount()` auf.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Ein-Klick-Kopierkomponente', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` gibt `[init, setActive, unmount]` zurück. Jedes Element hat die Form `[name, brief, href?]`. Wenn bei `init` der Index weggelassen wird, bleibt die noch gültige Auswahlposition erhalten.
+O-qaHT6VFfLTFP8naoiy_w Benannter Export `cardOne(dom, name, brief, href, onTap)`: Mountet eine einzelne Karte und gibt `unmount()` zurück
+@README.md/pa/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ਸਿਲਿੱਸਲੇਸ ਫਰੌਸਟਿਡ ਗਲਾਸ ਕਾਰਡ ਅਤੇ ਲਿਸਟ
+6DT3RtWWUB540MAt76fZ_g ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਕੱਚ ਟੈਕਸਚਰ ਵਾਲੇ ਲਿੰਕ/ਓਪਰੇਸ਼ਨ ਕਾਰਡ ਅਤੇ ਅਨੁਕੂਲ ਗਰਿੱਡ ਲਿਸਟ; ਹੋਵਰ ਕਰਦੇ ਸੱਜੇ ਪਾਸੇ ਇੱਕ ਪਤਲਾ ਤੀਰ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ ਅਤੇ ਐਕਟਿਵ ਸਟੇਟ ਹਾਈਲਾਈਟ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਕਨੈਕਸ਼ਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` ਕਾਲ ਕਰਕੇ ਮਾਊਂਟ ਕਰੋ, ਫਿਰ `init(item_li, index?)` ਰਾਹੀਂ ਸਧਾਰਨ ਲਿੰਕ ਦਿਖਾਉਣ 'ਤੇ ਬ੍ਰਾਊਜ਼ਰ ਆਪ ਡਾਈਰੈਕਟ ਕਰਦਾ ਹੈ। `onPick(item, index)` ਪਾਸ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਕਲਿੱਕ ਕਰਨ 'ਤੇ ਪਹਿਲਾਂ ਚੁਣਿਆ ਆਈਟਮ ਬਦਲਦਾ ਹੈ, ਫਿਰ ਮੂਲ ਆਈਟਮ ਅਤੇ ਇੰਡੈਕਸ ਕਾਲਬੈਕ ਨੂੰ ਮਿਲਦੇ ਹਨ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ ਐਪਲੀਕੇਸ਼ਨ ਦੁਆਰਾ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ। `setActive(-1)` ਨਾਲ ਹਾਈਲਾਈਟ ਹਟਾਓ ਅਤੇ ਪੇਜ ਛੱਡਣ 'ਤੇ `unmount()` ਕਾਲ ਕਰੋ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ਇੱਕ-ਕਲਿੱਕ ਕਾਪੀ ਕੰਪੋਨੈਂਟ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` ਤੋਂ `[init, setActive, unmount]` ਮਿਲਦਾ ਹੈ। ਹਰ ਆਈਟਮ `[name, brief, href?]` ਰੂਪ ਵਿੱਚ ਹੁੰਦੀ ਹੈ। ਜੇ `init` ਵਿੱਚ ਇੰਡੈਕਸ ਨਾ ਦਿੱਤਾ ਜਾਵੇ ਤਾਂ ਵੈਧ ਚੁਣਿਆ ਹੋਇਆ ਸਥਾਨ ਕਾਇਮ ਰਹਿੰਦਾ ਹੈ।
+O-qaHT6VFfLTFP8naoiy_w ਨਾਮਿਤ ਐਕਸਪੋਰਟ `cardOne(dom, name, brief, href, onTap)`：ਇੱਕ ਕਾਰਡ ਮਾਊਂਟ ਕਰਦਾ ਹੈ ਅਤੇ `unmount()` ਵਾਪਸ ਕਰਦਾ ਹੈ
+@README.md/kn/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ನಿರ್ಬಾಧ ಮ್ಯಾಟ್ ಗ್ಲಾಸ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಪಟ್ಟಿಗಳು
+6DT3RtWWUB540MAt76fZ_g ಅರೆಪಾರದರ್ಶಕ ಗ್ಲಾಸ್ ಮೇಲ್ಮೈಯಿರುವ ಲಿಂಕ್/ಕ್ರಿಯಾ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಗ್ರಿಡ್ ಪಟ್ಟಿಗಳು; ಹೋವರ್ ಮಾಡಿದಾಗ ಬಲಭಾಗದಲ್ಲಿ ಸೂಕ್ಷ್ಮ ಬಾಣ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ ಮತ್ತು ಸಕ್ರಿಯ ಸ್ಥಿತಿಯ ಹೈಲೈಟ್ ಬೆಂಬಲಿಸುತ್ತದೆ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಪರ್ಕದ ಮುಖ್ಯ ಅಂಶಗಳು
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` ಅನ್ನು ಕರೆದು ಅಳವಡಿಸಿ, ನಂತರ `init(item_li, index?)` ಮೂಲಕ ಸಾಮಾನ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿದಾಗ ಬ್ರೌಸರ್ ಜಂಪ್‌ಗೆ ಹೊಣೆಗಾರವಾಗಿರುತ್ತದೆ. `onPick(item, index)` ಅನ್ನು ಪಾಸ್ ಮಾಡಿದ ನಂತರ, ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮೊದಲು ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂ ಬದಲಾಯಿಸಲ್ಪಡುತ್ತದೆ, ನಂತರ ಮೂಲ ಐಟಂ ಮತ್ತು ಸೂಚ್ಯಂಕವನ್ನು ಕಾಲ್‌ಬ್ಯಾಕ್‌ಗೆ ಹಸ್ತಾಂತರಿಸಲಾಗುತ್ತದೆ; ನ್ಯಾವಿಗೇಷನ್ ಅನ್ನು ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಿಸುತ್ತದೆ. `setActive(-1)` ಮೂಲಕ ಹೈಲೈಟ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿ, ಪುಟದಿಂದ ಹೊರಡುವಾಗ `unmount()` ಅನ್ನು ಕರೆಯಿರಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ ಕಾಪಿ ಮಾಡುವ ಕಂಪೋನೆಂಟ್', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಪ್ರತಿ ಐಟಂ `[name, brief, href?]` ರೂಪದಲ್ಲಿರುತ್ತದೆ. `init` ನಲ್ಲಿ ಸೂಚ್ಯಂಕವನ್ನು ಬಿಟ್ಟುಹಾಕಿದಾಗ, ಇನ್ನೂ ಮಾನ್ಯವಾಗಿರುವ ಆಯ್ಕೆ ಸ್ಥಾನವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.
+O-qaHT6VFfLTFP8naoiy_w ನಾಮಿತ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `cardOne(dom, name, brief, href, onTap)`: ಒಂದು ಕಾರ್ಡ್ ಅನ್ನು ಮೌಂಟ್ ಮಾಡಿ `unmount()` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+@README.md/hi/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # सहज मैट ग्लास कार्ड और सूची
+6DT3RtWWUB540MAt76fZ_g अर्ध-पारदर्शी ग्लास-टैक्स्चर वाले लिंक/ऑपरेशन कार्ड और रिस्पॉन्सिव ग्रिड सूची, होवर पर दाईं ओर पतला तीर प्रकट होता है और सक्रिय स्थिति में हाइलाइटिंग का समर्थन करता है।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` कॉल करके माउंट करें, फिर सामान्य लिंक प्रदर्शित करने हेतु `init(item_li, index?)` का उपयोग करें, तब ब्राउज़र नेविगेशन संभालेगा। `onPick(item, index)` पास करने पर, क्लिक करने से पहले चयनित आइटम बदलता है, फिर मूल प्रविष्टि और इंडेक्स को कॉलबैक को सौंपा जाता है, जिससे एप्लिकेशन नेविगेशन संभालता है। हाइलाइट हटाने हेतु `setActive(-1)` उपयोग करें, पेज छोड़ते समय `unmount()` कॉल करें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'एक-क्लिक कॉपी कंपोनेंट', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और निर्यात
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` लौटाता है। प्रत्येक आइटम `[name, brief, href?]` के रूप में होता है। `init` में इंडेक्स छोड़ा जाने पर, अभी भी वैध चयनित स्थिति बनी रहती है।
+O-qaHT6VFfLTFP8naoiy_w नामित निर्यात `cardOne(dom, name, brief, href, onTap)`: एकल कार्ड माउंट करता है और `unmount()` लौटाता है
+@README.md/ko/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # 시ーム리스 무광 유리 카드 및 목록
+6DT3RtWWUB540MAt76fZ_g 반투명 유리 질감의 링크/작업 카드와 반응형 그리드 목록으로, 호버 시 우측에 가는 화살표가 나타나며 활성화 상태 하이라이트를 지원합니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)`을 호출하여 마운트한 후, `init(item_li, index?)`로 일반 링크를 표시하면 브라우저가 전환을 담당합니다. `onPick(item, index)`를 전달하면 클릭 시 먼저 선택 항목을 전환한 다음, 원본 항목과 인덱스를 콜백에 전달하여 애플리케이션이 탐색을 처리합니다. `setActive(-1)`로 하이라이트를 지우고, 페이지를 나갈 때 `unmount()`를 호출합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', '원클릭 복사 컴포넌트', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 파라미터 및 내보내기
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)`는 `[init, setActive, unmount]`를 반환합니다. 각 항목은 `[name, brief, href?]` 형식입니다. `init`에서 인덱스를 생략하면 유효한 선택 위치가 유지됩니다.
+O-qaHT6VFfLTFP8naoiy_w 명명 내보내기 `cardOne(dom, name, brief, href, onTap)`: 단일 카드를 마운트하고 `unmount()` 반환
+@README.md/he/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # כרטיסים ורשימות מזכוכית מטטת ללא תפרים
+6DT3RtWWUB540MAt76fZ_g כרטיסי קישור/פעולה בעלי מרקם זכוכית שקוף חלקית ורשימות ברשת אדפטיבית; בעת מעבר הסמן מופיע בחלק הימני חץ דק ותומך בהדגשת מצב פעיל.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח לחיבור
+14GZ6DfxaCKpjE2SZUS2dw קראו ל-`Card(dom)` להתקנה, ואז ל-`init(item_li, index?)` להצגת קישור רגיל – הדפדפן אחראי לדילוג. לאחר העברת `onPick(item, index)`, הלחיצה תחילה מחליפה את הפריט הנבחר, ואז מעבירה את הפריט המקורי ואת האינדקס לפונקציית המשוב, והאפליקציה מטפלת בניווט. להסרת ההדגשה השתמשו ב-`setActive(-1)`; בעזיבת הדף קראו ל-`unmount()`.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'רכיב העתקה בלחיצה', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # פרמטרים וייצוא
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` מחזיר `[init, setActive, unmount]`. כל פריט הוא `[name, brief, href?]`. כאשר האינדקס מושמט ב-`init`, המיקום הנבחר שעדיין תקף נשמר.
+O-qaHT6VFfLTFP8naoiy_w ייצוא בשם `cardOne(dom, name, brief, href, onTap)`: הרכבת כרטיס יחיד וחזרה של `unmount()`
+@README.md/it/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Schede e liste in vetro smerigliato senza interruzioni
+6DT3RtWWUB540MAt76fZ_g Schede per link/azioni con effetto vetro semitrasparente e liste a griglia adattive; al passaggio del mouse compare una freccia sottile a destra e supporta l'evidenziazione dello stato attivo.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+14GZ6DfxaCKpjE2SZUS2dw Per montare il componente, chiama `Card(dom)`; quando usi `init(item_li, index?)` per visualizzare un link normale, il browser gestisce il reindirizzamento. Se viene fornito `onPick(item, index)`, al clic viene prima aggiornata la voce selezionata e quindi l'elemento originale con il suo indice vengono passati alla callback, che si occupa della navigazione. Per rimuovere l'evidenziazione usa `setActive(-1)`; al momento di uscire dalla pagina chiama `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Copia componente con un clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` restituisce `[init, setActive, unmount]`. Ogni voce è strutturata come `[name, brief, href?]`. Se in `init` l'indice viene omesso, viene mantenuta la posizione di selezione ancora valida.
+O-qaHT6VFfLTFP8naoiy_w Esportazione nominata `cardOne(dom, name, brief, href, onTap)`: monta una singola scheda e restituisce `unmount()`
+@README.md/pt/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Cartões e listas de vidro fosco contínuos
+6DT3RtWWUB540MAt76fZ_g Cartões de links/ações com textura de vidro translúcido e listas em grade adaptáveis; ao passar o mouse, uma seta fina aparece à direita e o estado ativo é destacado.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+14GZ6DfxaCKpjE2SZUS2dw Chame `Card(dom)` para montar e, em seguida, use `init(item_li, index?)` para exibir um link comum, com o navegador responsável pela redireção. Ao passar `onPick(item, index)`, o clique primeiro alterna o item selecionado e, em seguida, envia o item original e seu índice para o callback, permitindo que a aplicação trate a navegação. Use `setActive(-1)` para remover o destaque e, ao sair da página, chame `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Componente de cópia com um clique', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportações
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` retorna `[init, setActive, unmount]`. Cada item é um array no formato `[name, brief, href?]`. Quando `init` é chamado sem um índice, a posição selecionada ainda válida é mantida.
+O-qaHT6VFfLTFP8naoiy_w Exportação nomeada `cardOne(dom, name, brief, href, onTap)`: monta um único cartão e retorna `unmount()`
+@README.md/mr/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # सहज मॅट ग्लास कार्ड आणि याद्या
+6DT3RtWWUB540MAt76fZ_g अर्धपारदर्शक ग्लास-टेक्स्चरची लिंक/ऑपरेशन कार्डे व अनुकूली ग्रिड याद्या; होव्हर केल्यास उजवीकडे बारीक बाण दिसतो व सक्रिय अवस्थेतील हायलाइटलाही समर्थन मिळते.
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेसचे मुख्य मुद्दे
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` कॉल करून माउंट केल्यावर, सामान्य लिंक दाखवण्यासाठी `init(item_li, index?)` वापरल्यास ब्राउझरच स्वतः जंप करते. `onPick(item, index)` पास केल्यानंतर, क्लिक केल्यावर प्रथम निवडलेला आइटम बदलला जातो आणि मग मूळ एंट्री व इंडेक्स कॉलबॅककडे पाठवले जातात; नेव्हिगेशन अॅप स्वतः हाताळते. `setActive(-1)` वापरून हायलाइटिंग साफ करा आणि पेज सोडताना `unmount()` कॉल करा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'एका क्लिकने घटक कॉपी करा', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर व एक्सपोर्ट
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` हे `[init, setActive, unmount]` परत देते. प्रत्येक एंट्री `[name, brief, href?]` स्वरूपात असते. `init` मध्ये इंडेक्स दिला नसल्यास, अजूनही वैध असलेली निवडलेली स्थिती कायम राहते.
+O-qaHT6VFfLTFP8naoiy_w नामित एक्सपोर्ट `cardOne(dom, name, brief, href, onTap)`: एक कार्ड माउंट करून `unmount()` परत करते
+@README.md/tr/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Sorunsuz mat cam kartlar ve listeler
+6DT3RtWWUB540MAt76fZ_g Yarı saydam cam dokulu bağlantı/işlem kartları ve uyarlanabilir ızgara listeler; üzerine gelindiğinde sağ tarafta ince bir ok belirir ve aktif durum vurgusunu destekler.
+GLXeXqmhCV9wpm0sDhpnQA # Erişim noktaları
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` çağrılarak bağlama yapılır. `init(item_li, index?)` ile normal bağlantılar gösterildiğinde yönlendirmeyi tarayıcı yönetir. `onPick(item, index)` aktarıldıktan sonra tıklama önce seçili öğeyi değiştirir, ardından orijinal öğeyi ve dizini geri çağrıma iletir; navigasyon uygulamada yönetilir. `setActive(-1)` ile vurgu temizlenir, sayfadan ayrılırken `unmount()` çağrılır.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Tek tıkla kopyalama bileşeni', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametreler ve dışa aktarımlar
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` fonksiyonu `[init, setActive, unmount]` döndürür. Her öğe `[name, brief, href?]` biçimindeydir. `init` içinde dizin belirtilmezse hâlâ geçerli olan seçili konum korunur.
+O-qaHT6VFfLTFP8naoiy_w Adlandırılmış olarak `cardOne(dom, name, brief, href, onTap)` dışa aktarılır: Tek bir kartı bağlar ve `unmount()` döndürür.
+@README.md/gu/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # સરળ મેટ ગ્લાસ કાર્ડ અને યાદી
+6DT3RtWWUB540MAt76fZ_g અર્ધપારદર્શક ગ્લાસ જેવા દેખાવવાળા લિંક/ઓપરેશન કાર્ડ તથા અનુકૂલનશીલ ગ્રિડ યાદી; હોવર કરતાં જમણી બાજુએ પાતળી તીરની નિશાની દેખાય છે અને એક્ટિવેટ થયેલી સ્થિતિમાં હાઇલાઇટ પણ થાય છે.
+GLXeXqmhCV9wpm0sDhpnQA # એક્સેસના મુખ્ય મુદ્દાઓ
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` કૉલ કરીને માઉન્ટ કરો, ત્યારબાદ સામાન્ય લિંક દેખાડવા માટે `init(item_li, index?)` નો ઉપયોગ કરો ત્યારે બ્રાઉઝર જાતે જ નેવિગેશન સંભાળે છે. `onPick(item, index)` પાસ કરવામાં આવે ત્યારે, ક્લિક કરવાથી પહેલાં પસંદ કરેલ વસ્તુ સ્વિચ થાય છે અને ત્યારબાદ મૂળ એન્ટ્રી તથા ઇન્ડેક્સ કૉલબૅકને સોંપવામાં આવે છે; નેવિગેશન એપ્લિકેશન દ્વારા સંભાળવામાં આવે છે. `setActive(-1)` વડે હાઇલાઇટ સાફ કરો અને પેજ છોડતો વખતે `unmount()` કૉલ કરો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'એક ક્લિક કૉપી કમ્પોનન્ટ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # પેરામીટર અને એક્સપોર્ટ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` નો પરિણામ `[init, setActive, unmount]` છે. દરેક એન્ટ્રી `[name, brief, href?]` સ્વરૂપની હોય છે. `init` માં ઇન્ડેક્સ છોડી દેવામાં આવે ત્યારે અત્યારે પણ માન્ય પસંદગીનું સ્થાન જાળવી રાખવામાં આવે છે.
+O-qaHT6VFfLTFP8naoiy_w નામિત એક્સપોર્ટ `cardOne(dom, name, brief, href, onTap)`: એક કાર્ડ માઉન્ટ કરે છે અને `unmount()` પાછું આપે છે
+@README.md/id/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Kartu dan Daftar Kaca Buram Mulus
+6DT3RtWWUB540MAt76fZ_g Kartu tautan/operasi bertekstur kaca semi-transparan serta daftar grid adaptif; saat di-hover, panah tipis muncul di sisi kanan dan mendukung penyorotan status aktif.
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin integrasi
+14GZ6DfxaCKpjE2SZUS2dw Gunakan `Card(dom)` untuk memasang, lalu gunakan `init(item_li, index?)` untuk menampilkan tautan biasa; browser akan menangani pengalihan. Setelah meneruskan `onPick(item, index)`, klik akan terlebih dahulu mengubah item yang dipilih, kemudian meneruskan entri asli dan indeksnya ke callback untuk ditangani oleh aplikasi. Gunakan `setActive(-1)` untuk menghapus sorotan, dan panggil `unmount()` saat meninggalkan halaman.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponen salin sekali klik', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan Ekspor
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` mengembalikan `[init, setActive, unmount]`. Setiap item berbentuk `[name, brief, href?]`. Jika indeks tidak disertakan saat memanggil `init`, posisi pilihan yang masih valid akan tetap dipertahankan.
+O-qaHT6VFfLTFP8naoiy_w Ekspor bernama `cardOne(dom, name, brief, href, onTap)`: memasang satu kartu dan mengembalikan `unmount()`
+@README.md/bn/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # নির্বিঘ্ন ম্যাট গ্লাস কার্ড ও তালিকা
+6DT3RtWWUB540MAt76fZ_g অর্ধ-স্বচ্ছ গ্লাস-টেক্সচারের লিংক/অপারেশন কার্ড এবং অ্যাডাপ্টিভ গ্রিড তালিকা; হোভার করলে ডানদিকে একটি সরু তীর দেখা যায় এবং অ্যাক্টিভেটেড অবস্থায় হাইলাইট সমর্থন করে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` কল করে মাউন্ট করুন, সাধারণ লিংক প্রদর্শনের জন্য `init(item_li, index?)` ব্যবহার করলে ব্রাউজার নিজেই জাম্প করবে। `onPick(item, index)` পাঠালে, ক্লিকের সময় প্রথমে নির্বাচিত আইটেম পরিবর্তন হবে, তারপর মূল আইটেম ও ইনডেক্স কলব্যাকে হস্তান্তরিত হবে এবং নেভিগেশন অ্যাপ্লিকেশন করবে। `setActive(-1)` দিয়ে হাইলাইট মুছুন এবং পেজ ছাড়ার সময় `unmount()` কল করুন।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'এক ক্লিকে কপি করার কম্পোনেন্ট', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` রিটার্ন করে। প্রতিটি আইটেম `[name, brief, href?]` আকারের। `init`-এ ইনডেক্স বাদ দিলে বৈধ নির্বাচিত অবস্থানটি বজায় থাকে।
+O-qaHT6VFfLTFP8naoiy_w নামযুক্ত এক্সপোর্ট `cardOne(dom, name, brief, href, onTap)`: একটি কার্ড মাউন্ট করে এবং `unmount()` ফেরত দেয়
+@README.md/ru/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Бесшовные карточки и списки с матовым стеклом
+6DT3RtWWUB540MAt76fZ_g Карточки со ссылками/операциями в полупрозрачном стеклянном стиле и адаптивные сеточные списки; при наведении справа появляется тонкая стрелка, поддерживается подсветка активного состояния.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+14GZ6DfxaCKpjE2SZUS2dw Вызов `Card(dom)` выполняет привязку, а при отображении обычной ссылки через `init(item_li, index?)` браузер отвечает за переход. Если указан `onPick(item, index)`, при клике сначала меняется выделенный элемент, а затем исходная запись и её индекс передаются в обратный вызов для обработки навигации приложением. Для сброса выделения используйте `setActive(-1)`, а при уходе со страницы — `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонент для копирования в один клик', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры и экспорт
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` возвращает `[init, setActive, unmount]`. Каждый элемент имеет формат `[name, brief, href?]`. Если в `init` опустить индекс, сохраняется действующее выделение.
+O-qaHT6VFfLTFP8naoiy_w Именованный экспорт `cardOne(dom, name, brief, href, onTap)`: монтирует одну карточку и возвращает `unmount()`
+@README.md/kk/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Біртұтас матталған шыны карточкалар мен тізімдер
+6DT3RtWWUB540MAt76fZ_g Жартылай мөлдір шыны текстураны бар сілтеме/әрекет карточкалары мен адаптивті торлы тізімдер; курсорды үстіне алып барғанда оң жақтан жіңішке жебе пайда болып, белсенді күйдегі жарықтандыруды қолдайды.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграция негіздері
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` арқылы компонентті орнатыңыз. `init(item_li, index?)` арқылы қарапайым сілтемені көрсеткенде, бағыттауды браузер атқарады. `onPick(item, index)` берілгенде, басу кезінде алдымен таңдалған элемент ауысады, содан кейін бастапқы жазба мен индексті колбэк функциясына береді, ал навигацияны қолданба өзі өңдейді. Жарықтандыруды алып тастау үшін `setActive(-1)` қолданыңыз, беттен шыққанда `unmount()` функциясын шақырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонентті бір басумен көшіру', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер және экспорттар
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` функциясы `[init, setActive, unmount]` массивін қайтарады. Әр элемент `[name, brief, href?]` нысаны болады. `init` функциясында индекс көрсетілмесе, әлі жарамды таңдалған позиция сақталады.
+O-qaHT6VFfLTFP8naoiy_w Атаулы экспорт `cardOne(dom, name, brief, href, onTap)`: бір карточканы орнатып, `unmount()` қайтарады
+@README.md/as/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # নিৰ্বিঘ্ন মেট গ্লাছ কাৰ্ড আৰু তালিকা
+6DT3RtWWUB540MAt76fZ_g অৰ্ধ-পাৰদৰ্শী গ্লাছ-টেক্সচাৰৰ লিংক/অপাৰেশ্যন কাৰ্ড আৰু আত্ম-সমষ্টিত গ্ৰিড তালিকা; হোভাৰ কৰিলে সোঁফালে পাতল তীৰ দেখা যায় আৰু সক্ৰিয় অৱস্থাৰ হাইলাইট সমৰ্থন কৰে।
+GLXeXqmhCV9wpm0sDhpnQA # জাডাই কৰাৰ প্ৰধান বিন্দু
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` কল কৰি মাউণ্ট কৰক, তাৰ পিছত সাধাৰণ লিংক প্ৰদৰ্শন কৰিবলৈ `init(item_li, index?)` ব্যৱহাৰ কৰিলে ব্ৰাউজাৰে নিজেই জাম্প কৰায়। `onPick(item, index)` পাৰ কৰিলে, ক্লিক কৰিলে প্ৰথমে নিৰ্বাচিত আইটেম সলনি হয়, তাৰ পিছত মূল এণ্ট্ৰি আৰু ইণ্ডেক্স কলবেকলৈ সুঁটিয়া হয়, আৰু নেভিগেচন এপ্লিকেচনে পৰিচালনা কৰে। `setActive(-1)` ব্যৱহাৰ কৰি হাইলাইট আঁতৰায়, আৰু পৃষ্ঠা এৰি যাওঁতে `unmount()` কল কৰক।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'এক ক্লিকত কপি কৰা কম্পোনেণ্ট', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)`-এ `[init, setActive, unmount]` ৰিটাৰ্ন কৰে। প্ৰতিটো এণ্ট্ৰি হৈছে `[name, brief, href?]`। `init`-ত ইণ্ডেক্স বাদ দিলে, বৰ্তমান বৈধ নিৰ্বাচিত স্থানটো ৰখা হয়।
+O-qaHT6VFfLTFP8naoiy_w নামযুক্ত এক্সপ'ৰ্ট `cardOne(dom, name, brief, href, onTap)`: এটা কাৰ্ড মাউণ্ট কৰে আৰু `unmount()` ৰিটাৰ্ন কৰে
+@README.md/ga/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Cártaí gloine mhuaill gan uilleach agus liostaí
+6DT3RtWWUB540MAt76fZ_g Cártaí naisc/nghníomhaíochta le teaglama gloine leaththréshoilseach agus liostaí gréasáin intomhaiste; ar fhorleabaithe nochtar saighead bheag ar dheis agus tacaítear le soilsiú staid ghníomhaithe.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascailte
+14GZ6DfxaCKpjE2SZUS2dw Agus `Card(dom)` á ghlaoch chun é a nascadh, agus ansin `init(item_li, index?)` á úsáid chun nasc gnáth a thaispeáint, is é an brabhsálaí a dhéanann an t-aistriú. Nuair a sheoltar `onPick(item, index)`, athraítear an mír roghnaithe ar dtús agus seoltar an bhunchomhad agus an t-innéacs chuig an gcúlghlao, ionas gur féidir leis an aip an nascleanúint a láimhseáil. Úsáid `setActive(-1)` chun an soilsiú a ghlanadh, agus glaoigh ar `unmount()` sula n-imbheirtear an leathanach.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Comhpháirt chóipeála le clice amháin', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraiméadair agus aschur
+UHB9vTJUl6zP2VSZtx3YcA Tugann `Card(dom, onPick?)` ar ais `[init, setActive, unmount]`. Is é `[name, brief, href?]` é gach mír. Nuair a bhíonn an t-innéacs toskaithe ag `init`, coinnítear an suíomh roghnaithe atá fós bailí.
+O-qaHT6VFfLTFP8naoiy_w Aschur ainmnithe `cardOne(dom, name, brief, href, onTap)`: nas cáirt aonair agus tugann sé ar ais `unmount()`
+@README.md/th/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # การ์ดและรายการแบบกระจกฝ้าไร้รอยต่อ
+6DT3RtWWUB540MAt76fZ_g การ์ดสำหรับลิงก์/การดำเนินการที่มีลักษณะเป็นกระจกโปร่งแสง และรายการแบบกริดที่ปรับขนาดได้ เมื่อวางเมาส์เหนือจะเห็นลูกศรขนาดเล็กปรากฏขึ้นทางด้านขวา และรองรับการไฮไลต์สถานะที่ถูกเลือก。
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+14GZ6DfxaCKpjE2SZUS2dw เรียกใช้ `Card(dom)` เพื่อ mount จากนั้นใช้ `init(item_li, index?)` แสดงลิงก์ทั่วไป โดยเบราว์เซอร์จะจัดการการเปลี่ยนหน้าให้ เมื่อส่ง `onPick(item, index)` เข้าไป การคลิกจะสลับรายการที่เลือกก่อน แล้วส่งรายการต้นฉบับและดัชนีไปยัง callback ให้แอปพลิเคชันจัดการการนำทาง ใช้ `setActive(-1)` เพื่อล้างการไฮไลต์ และเรียก `unmount()` เมื่อออกจากหน้า
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ส่วนประกอบสำหรับคัดลอกด้วยคลิกเดียว', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และการส่งออก
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` คืนค่า `[init, setActive, unmount]` แต่ละรายการอยู่ในรูป `[name, brief, href?]` เมื่อ `init` ไม่ระบุดัชนี จะยังคงรักษาทิศตำแหน่งที่เลือกไว้ซึ่งยังใช้งานได้
+O-qaHT6VFfLTFP8naoiy_w ส่งออกแบบระบุชื่อ `cardOne(dom, name, brief, href, onTap)`：ติดตั้งการ์ดเดียวและคืนค่า `unmount()`
+@README.md/ja/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # シームレスなすりガラス風カードとリスト
+6DT3RtWWUB540MAt76fZ_g 半透明のガラス質感を持つリンク/操作カードと適応型グリッドリスト。ホバー時に右側に細い矢印が現れ、アクティブ時のハイライトにも対応します。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` を呼び出してマウントし、`init(item_li, index?)` で通常リンクを表示する際は、ブラウザが遷移を担当します。`onPick(item, index)` を渡すと、クリック時にまず選択項目が切り替わり、元の項目とインデックスがコールバックに渡されて、アプリケーションがナビゲーションを処理します。`setActive(-1)` でハイライトを解除し、ページを離れる際には `unmount()` を呼び出してください。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ワンクリックでコンポーネントをコピー', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` は `[init, setActive, unmount]` を返します。各項目は `[name, brief, href?]` の形式です。`init` でインデックスが省略された場合、有効な選択位置が保持されます。
+O-qaHT6VFfLTFP8naoiy_w 名前付きエクスポート `cardOne(dom, name, brief, href, onTap)`：単一のカードをマウントし、`unmount()` を返します。
+@README.md/zh-TW/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # 無縫霧面玻璃卡片與清單
+6DT3RtWWUB540MAt76fZ_g 半透明玻璃質感的連結/操作卡片及自適應網格清單，懸停時右側會浮現細箭頭並支援啟動狀態高亮。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+14GZ6DfxaCKpjE2SZUS2dw 呼叫 `Card(dom)` 掛載，再用 `init(item_li, index?)` 展示一般連結時，由瀏覽器負責跳轉。傳入 `onPick(item, index)` 後，點擊會先切換選中項目，再將原始條目與索引交給回調，由應用程式處理導航。使用 `setActive(-1)` 清除高亮，離開頁面時呼叫 `unmount()`。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', '一鍵複製元件', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 參數與匯出
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` 回傳 `[init, setActive, unmount]`。每個項目為 `[name, brief, href?]`。`init` 省略索引時，保留仍有效的選中位置。
+O-qaHT6VFfLTFP8naoiy_w 命名匯出 `cardOne(dom, name, brief, href, onTap)`：掛載單張卡片並回傳 `unmount()`
+@README.md/my/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ဆက်ဆဲ မှုန်ပြားဂလာစ်ကတ်များနှင့် စာရင်းများ
+6DT3RtWWUB540MAt76fZ_g တစ်ဝက်မြှုပ် ဂလာစ်အသွင်ရှိသော လင့်ခ်/လုပ်ဆောင်ချက်ကတ်များနှင့် အလိုအလျောက်ချိန်ညှိ grid စာရင်းများဖြစ်ပြီး၊ hover လုပ်သည့်အခါ ညာဘက်တွင် လက်ပြတံသေးသေးလေး ပေါ်လာကာ active state highlight ကိုလည်း ပံ့ပိုးပေးသည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်မှု၏ အဓိကအချက်များ
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` ကို ခေါ်ဆို၍ mount လုပ်ပြီးနောက် `init(item_li, index?)` ဖြင့် သာမန် link များကို ဖော်ပြသည့်အခါ browser သည် ချိတ်ဆက်မှုကို ကိုင်တွယ်ပေးသည်။ `onPick(item, index)` ကို ပို့ဆောင်လိုက်လျှင် click ချိန်တွင် ပထမဆုံး selected item ကို ပြောင်းလဲပြီး မူရင်း item နှင့် index ကို callback သို့ hand off ပြီး app က navigation ကို ချိန်တွယ်သည်။ `setActive(-1)` ဖြင့် highlight ကို ဖယ်ရှားပြီး page မှ ထွက်သွားချိန်တွင် `unmount()` ကို ခေါ်ဆိုရမည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'တစ်ချက်နှိပ်၍ component ကူးယူရန်', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် export များ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` က `[init, setActive, unmount]` ကို return လုပ်သည်။ item တစ်ခုချင်းစီသည် `[name, brief, href?]` ပုံစံဖြစ်သည်။ `init` တွင် index ကို မဖော်ပြပါက မြှောက်သုံးနိုင်ဆဲ selected position ကို ထိန်းသိမ်းထားမည်။
+O-qaHT6VFfLTFP8naoiy_w named export `cardOne(dom, name, brief, href, onTap)` က ကတ်တစ်ခုကို mount လုပ်ပေးပြီး `unmount()` ကို ပြန်ပေးသည်။
+@README.md/ar/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # بطاقات وقوائم زجاجية مُصنّرة بسلاسة
+6DT3RtWWUB540MAt76fZ_g بطاقات روابط/عمليات ذات ملمس زجاجي شبه شفاف وقوائم شبكية متكيفة، تظهر عند التمرير فوقها سهام رفيعة على اليمين وتدعم التمييز عند التنشيط.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للتكامل
+14GZ6DfxaCKpjE2SZUS2dw عند استدعاء `Card(dom)` للتركيب، ثم استخدام `init(item_li, index?)` لعرض روابط عادية، يتولى المتصفح عملية التوجيه. بعد تمرير `onPick(item, index)`، يؤدي النقر أولًا إلى تبديل العنصر المحدد، ثم تمرير العنصر الأصلي والفهرس إلى دالة الاستدعاء ليتولى التطبيق معالجة التنقل. استخدم `setActive(-1)` لإزالة التمييز، وعند مغادرة الصفحة استدعِ `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'مكوّن النسخ بنقرة واحدة', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # المعلمات والتصدير
+UHB9vTJUl6zP2VSZtx3YcA تُرجع `Card(dom, onPick?)` المصفوفة `[init, setActive, unmount]`. كل عنصر على شكل `[name, brief, href?]`. عند إغفال الفهرس في `init`، يُحتفظ بموضع التحديد ما دام لا يزال صالحًا.
+O-qaHT6VFfLTFP8naoiy_w التصدير المسمّى `cardOne(dom, name, brief, href, onTap)`: يثبّت بطاقة واحدة ويعيد `unmount()`
+@README.md/sv/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Sömlösa mattglas-kort och listor
+6DT3RtWWUB540MAt76fZ_g Halvtransparenta länkar/åtgärdskort med glasliknande textur samt adaptiva rutnätslistor. Vid hovring visas en tunn pil till höger och aktiverat läge markeras.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+14GZ6DfxaCKpjE2SZUS2dw Anropa `Card(dom)` för att montera komponenten. När `init(item_li, index?)` används för att visa vanliga länkar sköter webbläsaren omdirigeringen. Om `onPick(item, index)` skickas med växlar klicket först till den markerade posten och skickar sedan den ursprungliga posten och indexet till callback-funktionen; applikationen hanterar navigeringen. Använd `setActive(-1)` för att ta bort markeringen och anropa `unmount()` när du lämnar sidan.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponent för enkel kopiering', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` returnerar `[init, setActive, unmount]`. Varje post har formatet `[name, brief, href?]`. När index utelämnas i `init` behålls en fortfarande giltig vald position.
+O-qaHT6VFfLTFP8naoiy_w Namngiven export `cardOne(dom, name, brief, href, onTap)`: Monterar ett enskilt kort och returnerar `unmount()`
+@README.md/el/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Αδιάκοπες κάρτες ανθρακωτού γυαλιού και λίστες
+6DT3RtWWUB540MAt76fZ_g Διαφανείς κάρτες συνδέσμων/εντολών με υφή γυαλιού και προσαρμοζόμενες πλέγματος λίστες· κατά το πέρασμα του δείκτη εμφανίζεται δεξιά ένα λεπτό βέλος και υποστηρίζεται η ένδειξη ενεργοποιημένης κατάστασης.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ενσωμάτωσης
+14GZ6DfxaCKpjE2SZUS2dw Καλέστε το `Card(dom)` για τη σύνδεση και, όταν χρησιμοποιείτε το `init(item_li, index?)` για την εμφάνιση συνηθισμένων συνδέσμων, το πρόγραμμα περιήγησης αναλαμβάνει τη μετάβαση. Όταν περαστεί το `onPick(item, index)`, το κλικ αλλάζει πρώτα το επιλεγμένο στοιχείο και στη συνέχεια παραδίδει το αρχικό στοιχείο και τον δείκτη στο callback, ώστε η εφαρμογή να χειριστεί την πλοήγηση. Χρησιμοποιήστε το `setActive(-1)` για την κατάργηση της επισήμανσης και, κατά την αποχώρηση από τη σελίδα, καλέστε το `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Αντιγραφή', 'Αντιγραφή με ένα κλικ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+UHB9vTJUl6zP2VSZtx3YcA Το `Card(dom, onPick?)` επιστρέφει `[init, setActive, unmount]`. Κάθε στοιχείο έχει τη μορφή `[name, brief, href?]`. Όταν παραλείπεται ο δείκτης στο `init`, διατηρείται η θέση επιλογής εφόσον παραμένει έγκυρη.
+O-qaHT6VFfLTFP8naoiy_w Η ονομασμένη εξαγωγή είναι η `cardOne(dom, name, brief, href, onTap)`: προσαρμόζει μία μεμονωμένη κάρτα και επιστρέφει την `unmount()`
+@README.md/cs/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Plynulé matované skleněné karty a seznamy
+6DT3RtWWUB540MAt76fZ_g Poloprůhledné skleněné odkazové a akční karty a adaptivní mřížkové seznamy; po najetí se vpravo objeví tenká šipka a podpora zvýraznění aktivního stavu.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+14GZ6DfxaCKpjE2SZUS2dw Při volání `Card(dom)` se komponenta připojí. Pokud `init(item_li, index?)` zobrazí běžný odkaz, o přesměrování se stará prohlížeč. Po předání `onPick(item, index)` se při kliknutí nejprve přepne vybraná položka a poté se původní položka spolu s indexem předají zpětnému volání, které zajistí navigaci. Zvýraznění lze odstranit pomocí `setActive(-1)`; před opuštěním stránky zavolejte `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponenta pro kopírování jedním kliknutím', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` vrací `[init, setActive, unmount]`. Každá položka má tvar `[name, brief, href?]`. Pokud se u `init` vynechá index, zachová se dosud platná pozice výběru.
+O-qaHT6VFfLTFP8naoiy_w Namenoovaný export `cardOne(dom, name, brief, href, onTap)`: namontuje jednu kartu a vrátí `unmount()`
+@README.md/lo/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ກາດແກ້ວຝ້າ ແລະ ລິສຕ໌ແບບລຽບລື່ນ
+6DT3RtWWUB540MAt76fZ_g ກາດລິ້ງ/ການດຳເນີນການທີ່ມີເນື້ອເຊື້ອແກ້ວເຄິ່ງທະລຸ ແລະ ລິສຕ໌ແກຣດປັບຕົວໄດ້, ເມື່ອເລື່ອນເມົ້າຈະມີລູກສອນບາງໆປາກົດຂຶ້ນທາງຂວາ ແລະ ສະໜັ້ງແສງເນັ້ນສະຖານະເປີດໃຊ້.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+14GZ6DfxaCKpjE2SZUS2dw ເມື່ອເອີ້ນ `Card(dom)` ເພື່ອຕິດຕັ້ງ, ແລ້ວໃຊ້ `init(item_li, index?)` ເພື່ອສະແດງລິ້ງທຳມະດາ, ເບຣາວເຊີຈະເປັນຜູ້ດຳເນີນການໄປໜ້າໃໝ່. ເມື່ອສົ່ງ `onPick(item, index)` ເຂົ້າໄປ, ການກົດຈະປ່ຽນໂຕທີ່ເລືອກກ່ອນ, ຈາກນັ້ນສົ່ງຂໍ້ມູນຕົ້ນສະບັບ ແລະ ຕົວຊີ້ດັດຊະນີໃຫ້ຟັງຊັນຕອບກັບ, ແລະ ໃຫ້ແອັບພລິເຄຊັນເປັນຜູ້ຈັດການການນຳທາງ. ໃຊ້ `setActive(-1)` ເພື່ອລຶບການເນັ້ນ, ແລະ ເມື່ອອອກຈາກໜ້າ ໃຫ້ເອີ້ນ `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ສ່ວນປະກອບເອົາສຳເນາໄດ້ດ້ວຍການກົດດຽວ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ການສົ່ງອອກ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` ສົ່ງຄືນ `[init, setActive, unmount]`. ແຕ່ລະຢ່າງເປັນ `[name, brief, href?]`. ເມື່ອ `init` ບໍ່ລະບຸຕົວຊີ້ດັດຊະນີ, ຈະຮັກສາຕຳແໜ່ງທີ່ເລືອກໄວ້ໃຫ້ຍັງເຊື່ອຜ່ອນໄດ້.
+O-qaHT6VFfLTFP8naoiy_w ສົ່ງອອກແບບມີຊື່ `cardOne(dom, name, brief, href, onTap)`：ຕິດຕັ້ງກາດດຽວ ແລະ ສົ່ງຄືນ `unmount()`
+@README.md/da/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Problemfri matglas-kort og -lister
+6DT3RtWWUB540MAt76fZ_g Halvtransparente kort med glaseffekt til links/aktioner samt en responsiv gitterliste, der viser en tynd pil i højre side ved hover og understøtter fremhævelse i aktiveret tilstand.
+GLXeXqmhCV9wpm0sDhpnQA # Adgangspunkter
+14GZ6DfxaCKpjE2SZUS2dw Kald `Card(dom)` for at montere komponenten. Når du viser almindelige links med `init(item_li, index?)`, er det browseren, der håndterer omdirigeringen. Når du overfører `onPick(item, index)`, skiftes den valgte post først ved klik, hvorefter den oprindelige post og indeks sendes til callback-funktionen, så applikationen kan håndtere navigationen. Brug `setActive(-1)` til at fjerne markeringen, og kald `unmount()`, når du forlader siden.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponent til kopiering med ét klik', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` returnerer `[init, setActive, unmount]`. Hvert element er på formatet `[name, brief, href?]`. Når indeks udelades i `init`, bevares en stadig gyldig valgt position.
+O-qaHT6VFfLTFP8naoiy_w Navngivet eksport `cardOne(dom, name, brief, href, onTap)`: Monterer et enkelt kort og returnerer `unmount()`
+@README.md/be/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Бяшвовыя матованыя шкляныя карткі і спісы
+6DT3RtWWUB540MAt76fZ_g Паўпразрыстыя шкляныя карткі са спасылкамі/дзеяннямі і адаптыўныя сеткавыя спісы: пры наваджанні справа з'яўляецца тонкая стрэлка, а актыўны стан падкрэсліваецца.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+14GZ6DfxaCKpjE2SZUS2dw Выклікайце `Card(dom)` для мантавання, а потым `init(item_li, index?)` для адлюстравання звычайных спаслак — у такім выпадку пераходам кіруе браўзер. Калі перададзены `onPick(item, index)`, націск спачатку мяняе выбраны элемент, а затым перадае зыходны запіс і яго індэкс у зваротны выклік, і навігацыяй кіруе прыклад. `setActive(-1)` сцірае вылучэнне; перад пакіданнем старонкі выклікайце `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Кампанент аднаклавішнявага капіравання', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарт
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` вяртае `[init, setActive, unmount]`. Кожны элемент мае выгляд `[name, brief, href?]`. Калі ў `init` не пазначаны індэкс, захавоўваецца яшчэ дзейнае пазіцыя выбару.
+O-qaHT6VFfLTFP8naoiy_w Іменны экспарт `cardOne(dom, name, brief, href, onTap)`: мантажуе адну картку і вяртае `unmount()`
+@README.md/km/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # កាតកែវម៉ាត់ដែលភ្ជាប់គ្នាដោយរលូន និងបញ្ជី
+6DT3RtWWUB540MAt76fZ_g កាតតំណ/ប្រតិបត្តិការដែលមានរូបរាងកែវពាក់កណ្តាលថ្លា និងបញ្ជីជាបណ្តាញដែលអាចសម្របខ្លួនបាន ដោយនៅពេលលើកកណ្តុរទៅលើ ព្រួញស្តើងនឹងបង្ហាញនៅខាងស្តាំ និងគាំទ្រការសម្គាល់ស្ថានភាពសកម្ម។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗនៃការតភ្ជាប់
+14GZ6DfxaCKpjE2SZUS2dw ហៅ `Card(dom)` ដើម្បីផ្ទំត បន្ទាប់មកប្រើ `init(item_li, index?)` ពេលបង្ហាញតំណធម្មតា កម្មវិធីរុករកទទួលបន្ទុកការបញ្ជូនទៅទំព័រផ្សេង។ បន្ទាប់ពីបញ្ជូន `onPick(item, index)` ចុចនឹងប្ដូរទៅធាតុដែលបានជ្រើសរើសសិន រួចបញ្ជូនធាតុដើម និងលេខលំដាប់ទៅកូលប៉ាក់ ដោយកម្មវិធីចាត់គ្រប់ការរុករក។ ប្រើ `setActive(-1)` ដើម្បីលុបសម្គាល់ប្រភេទ ពេលចាកចេញពីទំព័រហៅ `unmount()`។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'សមាសភាគចម្លងដោយចុចមួយដង', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រ និងការនាំចេញ
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` ត្រឡប់ `[init, setActive, unmount]`។ ធាតុនីមួយៗមានទម្រង់ `[name, brief, href?]`។ ប្រសិនបើលេខលំដាប់ត្រូវបានលុបចោលពេលហៅ `init` ទីតាំងជ្រើសរើសដែលនៅតែសុពលភាពនឹងត្រូវរក្សាទុក។
+O-qaHT6VFfLTFP8naoiy_w នាំចេញតាមឈ្មោះ `cardOne(dom, name, brief, href, onTap)`៖ ភ្ជាប់កាតតែមួយ និងប្រគល់ត្រឡប់ `unmount()`
+@README.md/et/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Sujuvad mattklaasist kaardid ja loendid
+6DT3RtWWUB540MAt76fZ_g Pool-läbipaistva klaasiefektiga lingi- ja toimingukaardid ning adaptiivne ruudustikuloend; hiirega üle sõites ilmub paremal õhuke nool ja toetakse aktiivse oleku esiletõstmist.
+GLXeXqmhCV9wpm0sDhpnQA # Ühenduse võtmepunktid
+14GZ6DfxaCKpjE2SZUS2dw Kinnitage komponent, kutsudes välja `Card(dom)`, ja kuvage tavapärased lingid `init(item_li, index?)` abil — brauser vastutab ümbersuunamise eest. Kui edastate `onPick(item, index)`, lülitab klõps esmalt valitud elemendi, seejärel annab algse kirje ja indeksi tagasisidele, et rakendus navigeerimist käsitleks. Eemaldage esiletõstmine `setActive(-1)` abil ja kutsuge lehel lahkudes välja `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Üheklõpsuga kopeerimise komponent', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` tagastab `[init, setActive, unmount]`. Iga element on vormis `[name, brief, href?]`. Kui `init`-i indeksit ei esitata, säilitatakse kehtiv valitud positsioon.
+O-qaHT6VFfLTFP8naoiy_w Nimetatud eksport `cardOne(dom, name, brief, href, onTap)`: kinnitab ühe kaardi ja tagastab `unmount()`
+@README.md/sk/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Plynulé matované sklenené karty a zoznamy
+6DT3RtWWUB540MAt76fZ_g Priesvitné karty so skleneným efektom pre odkazy/akcie a adaptívne mriežkové zoznamy; pri najazdení sa vpravo zobrazí tenká šípka a podporuje sa zvýraznenie aktívneho stavu.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+14GZ6DfxaCKpjE2SZUS2dw Zavolajte `Card(dom)` na pripevnenie, potom `init(item_li, index?)` na zobrazenie bežného odkazu — prechod zabezpečí prehliadač. Ak odovzdáte `onPick(item, index)`, kliknutie najprv prepnú zvýraznenie a následne odovzdá pôvodnú položku aj index spätnému volaniu; navigáciu potom spracuje aplikácia. Zvýraznenie odstráňte pomocou `setActive(-1)` a pred opustením stránky zavolajte `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponent na kopírovanie jedným kliknutím', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre a exporty
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` vráti `[init, setActive, unmount]`. Každá položka má tvar `[name, brief, href?]`. Ak sa pri `init` vynechá index, zostáva zachovaná aktuálne platná vybraná pozícia.
+O-qaHT6VFfLTFP8naoiy_w Názvový export `cardOne(dom, name, brief, href, onTap)`: namontuje jednu kartu a vracia `unmount()`
+@README.md/hr/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Besprijekorne kartice i popisi od matiranog stakla
+6DT3RtWWUB540MAt76fZ_g Poluprozirne kartice za poveznice i akcije sa staklenim izgledom te prilagodljivi mrežasti popisi; pri prelijetanju mišem s desne strane pojavljuje se tanka strelica, a podržano je i istaknuto stanje aktivacije.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+14GZ6DfxaCKpjE2SZUS2dw Pozovite `Card(dom)` za montiranje, a zatim `init(item_li, index?)` za prikaz običnih poveznica – preglednik je zadužen za prijelaz. Nakon što se proslijedi `onPick(item, index)`, klikom se najprije mijenja odabrani stavak, a zatim se izvorni stavak i indeks predaju povratnoj funkciji koju aplikacija koristi za navigaciju. Upotrijebite `setActive(-1)` za uklanjanje isticanja, a pri napuštanju stranice pozovite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Komponenta za kopiranje jednim klikom', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` vraća `[init, setActive, unmount]`. Svaki stavak ima oblik `[name, brief, href?]`. Kada se kod `init` izostavi indeks, zadržava se još važeće odabrano mjesto.
+O-qaHT6VFfLTFP8naoiy_w Imenovani izvoz `cardOne(dom, name, brief, href, onTap)`: montira jednu karticu i vraća `unmount()`
+@README.md/eo/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Senŝvitaj nebrilvitraj kartoj kaj listoj
+6DT3RtWWUB540MAt76fZ_g Duontravideblaj vitro-aspektaj ligilo-/agaj kartoj kaj adaptiĝa retrala listo; dum supermeto maldika sago aperas dekstre, kaj aktiva elstara stato estas subtenata.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj de aliro
+14GZ6DfxaCKpjE2SZUS2dw Voku `Card(dom)` por monti; kiam oni montras ordinaran ligilon per `init(item_li, index?)`, la retumilo mem respondecas pri la transiro. Kiam oni transdonas `onPick(item, index)`, klako unue ŝanĝas la elektitan elementon, poste transdonas la originalan elementon kaj ĝian indekson al la revenkampo, por ke la aplikaĵo traktu la navigadon. Per `setActive(-1)` oni forigas la emfazadon; antaŭ forlasi la paĝon, voku `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Kopii', 'Kopii per unu klako', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` redonas `[init, setActive, unmount]`. Ĉiu elemento estas `[name, brief, href?]`. Kiam oni omisas la indekson en `init`, la ankoraŭ valida elektita pozicio konserviĝas.
+O-qaHT6VFfLTFP8naoiy_w Nomita eksporto `cardOne(dom, name, brief, href, onTap)`：montras unu karton kaj redonas `unmount()`
+@README.md/af/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Naatlose matglas-kaarte en -lyste
+6DT3RtWWUB540MAt76fZ_g Deurlopende glasagtige skakel-/bedieningskaarte en ’n selfpassende roosterlys; by muisbeweging verskyn ’n dun pyl aan die regterkant, met aktiewe-toestand-uitligting.
+GLXeXqmhCV9wpm0sDhpnQA # Integrasiepunte
+14GZ6DfxaCKpjE2SZUS2dw Roep `Card(dom)` aan om te koppel, en gebruik `init(item_li, index?)` om gewone skakelaars te vertoon; die blaaier hanteer dan die oorskakeling. Wanneer `onPick(item, index)` oorgedra word, skakel 'n klik eers die geselekteerde item, en gee dan die oorspronklike item en indeks aan die terugroepfunksie; die toepassing hanteer dan die navigasie. Gebruik `setActive(-1)` om die beklemtoning uit te vee en roep `unmount()` aan wanneer jy die bladsy verlaat.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Een-kliks-kopieerkomponent', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoer
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` gee `[init, setActive, unmount]` terug. Elke item is van die vorm `[name, brief, href?]`. Wanneer `init` die indeks weglaat, word 'n steeds geldige seleksie behou.
+O-qaHT6VFfLTFP8naoiy_w Naamgevoerde uitvoer `cardOne(dom, name, brief, href, onTap)`: koppel ’n enkele kaart en gee `unmount()` terug.
+@README.md/nn/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Problemfrie kort og lister med matt glas
+6DT3RtWWUB540MAt76fZ_g Kort for lenkjer/operasjonar med gjennomskinleg glasutforming og eit responsivt rutenett av lister. Ved sveving kjem ei tynn pil fram på høgre side, og aktivert tilstand blir framheva.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved integrering
+14GZ6DfxaCKpjE2SZUS2dw Kall `Card(dom)` for å montere, og bruk deretter `init(item_li, index?)` for å vise vanlege lenkjer – då står nettlesaren for overføringa. Dersom du sender med `onPick(item, index)`, byter klikket først ut vald element, og det opphavlege elementet og indeksen blir overleverte til tilbakekallet, slik at applikasjonen handterer navigeringa. Bruk `setActive(-1)` for å fjerne framhevinga, og kall `unmount()` når du forlèt sida.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Kopier komponenten med éin klikk', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` returnerer `[init, setActive, unmount]`. Kvart element er på forma `[name, brief, href?]`. Dersom indeksen blir utelaten i `init`, bevarast den framleis gyldige valde posisjonen.
+O-qaHT6VFfLTFP8naoiy_w Namn eksport `cardOne(dom, name, brief, href, onTap)`: Monterer eitt enkelt kort og returnerer `unmount()`
+@README.md/mk/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Глатки матирани стаклени картички и списоци
+6DT3RtWWUB540MAt76fZ_g Полупроѕирни стаклени картички за врски/операции и адаптивни мрежести списоци, при кои при задржување на курсорот од десната страна се појавува тенка стрелка и се поддржува истакнување во активирана состојба.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за поврзување
+14GZ6DfxaCKpjE2SZUS2dw Повикете `Card(dom)` за монтирање, а потоа `init(item_li, index?)` за прикажување обична врска — прелистувањето го презема прелистувачот. Кога ќе се пр проследи `onPick(item, index)`, при кликнување прво се менува избраната ставка, а потоа оригиналната ставка и индексот се предаваат на повратниот повик, каде апликацијата ја обработува навигацијата. Со `setActive(-1)` се избришува истакнатоста, а при напуштање на страницата се повикнува `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонента за копирање со еден клик', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извоз
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` враќа `[init, setActive, unmount]`. Секоја ставка е во облик `[name, brief, href?]`. Кога кај `init` се изоставува индексот, се зачувува сè уште важечката избрана позиција.
+O-qaHT6VFfLTFP8naoiy_w Именуван извоз `cardOne(dom, name, brief, href, onTap)`: монтира една картичка и враќа `unmount()`
+@README.md/tt/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Беркетелмәс матланган пыяла карточкалары һәм исемлекләре
+6DT3RtWWUB540MAt76fZ_g Ярымүтә пыяла текстуралы сылтама/гамәл карточкалары һәм үз-үзен җайлаштыручы челтәр исемлек; күрсәткеч өстенә килгәндә уң якта нечкә ук пәйда була, актив халәт ялтыравыгын хуплый.
+GLXeXqmhCV9wpm0sDhpnQA # Тоташу нокталары
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` чакырып элементны бәйләгәннән соң, гадәти сылтаманы `init(item_li, index?)` аша күрсәткәндә, күчешне браузер үзе башкара. `onPick(item, index)` тапшырылса, басып кергәндә башта сайланган элемент алыштырыла, аннары төп элемент белән аның индексы колбэкка тапшырыла һәм навигацияне кушымта идарә итә. `setActive(-1)` ярдәмендә аерып күрсәтелгән элемент бетерелә, биттән чыкканда `unmount()` чакырыла.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Бер төймә белән күчереп алу компоненты', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспорт
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` исемлеген кайтара. Һәр элемент `[name, brief, href?]` форматында. `init` функциясендә индекс кертелмәсә, әле дә гамәлдә булган сайланган позиция саклана.
+O-qaHT6VFfLTFP8naoiy_w Исемләнгән экспорт `cardOne(dom, name, brief, href, onTap)`: бер карточканы урнаштыра һәм `unmount()` кайтара
+@README.md/eu/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Beira matxurako karta eta zerrenda leunak
+6DT3RtWWUB540MAt76fZ_g Beira itxurako karta gardenak/eragiketak eta sare moldagarriko zerrenda; gainean pasatzean, eskuinean gezi fin bat agertzen da, eta aktibazio-egoeraren nabarmentzea onartzen du.
+GLXeXqmhCV9wpm0sDhpnQA # Sarbidearen puntu nagusiak
+14GZ6DfxaCKpjE2SZUS2dw Deitu `Card(dom)` muntatzeko; ondoren, `init(item_li, index?)` bidez esteka arruntak erakustean, nabigatzaileak bideratzea kudeatzen du. `onPick(item, index)` pasatuz gero, klikak lehenik aukeratutako elementua aldatzen du, eta gero jatorrizko elementua eta indizea callback-ari ematen dizkio, aplikazioak nabigazioa kudea dezan. `setActive(-1)` erabiliz argitzea garbitzen da, eta orria uztean `unmount()` deitu behar da.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Bat-klik kopia osagaia', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` funtzioak `[init, setActive, unmount]` itzultzen du. Elementu bakoitza `[name, brief, href?]` da. `init`-ek indizea baztertzen badu, oraindik baliozkoa den aukeratutako posizioa mantentzen du.
+O-qaHT6VFfLTFP8naoiy_w Esportazio izendatua: `cardOne(dom, name, brief, href, onTap)`: karta bakarra atxikitzen du, eta `unmount()` itzultzen du
+@README.md/sq/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Kartat dhe listat me xham mat pa kufi
+6DT3RtWWUB540MAt76fZ_g Karta lidhjesh/veprimeve me teksturë xhami gjysmëtransparente dhe lista me rrjetë të përshtatshme; gjatë mbajtjes së treguesit mbi to, në anën e djathtë shfaqet një shigjetë e hollë dhe mbështetet dallimi i gjendjes së aktivizuar。
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimit
+14GZ6DfxaCKpjE2SZUS2dw Kur thërrullni `Card(dom)` për ta montuar dhe më pas përdorni `init(item_li, index?)` për të shfaqur lidhje të zakonshme, shfletuesi merret me kalimin. Pas kalimit të `onPick(item, index)`, klikimi fillimisht ndërron elementin e përzgjedhur, pastaj i përcjell elementin origjinal dhe indeksin funksionit të kthimit, ku aplikacioni trajton navigimin. Përdorni `setActive(-1)` për të hequr theksimin; kur largoheni nga faqja, thërrullni `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Kopjim me një klikim', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` kthen `[init, setActive, unmount]`. Çdo element është `[name, brief, href?]`. Kur `init` lë jashtë indeksin, ruhet pozicioni i përzgjedhur që mbetet i vlefshëm.
+O-qaHT6VFfLTFP8naoiy_w Eksporti me emërtim `cardOne(dom, name, brief, href, onTap)`: ngarkon një kartë të vetme dhe kthen `unmount()`
+@README.md/ky/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Үзгүлтүксүз маталышкан айнек карточкалар жана тизмелер
+6DT3RtWWUB540MAt76fZ_g Жарым тунук айнек сымал шилтеме/аракет карточкалары жана адаптивдүү тор тизмеси; чычкан үстүнө алынганда оң жакта ичке жебе пайда болуп, активдештирилген абалда баса белгиленет.
+GLXeXqmhCV9wpm0sDhpnQA # Кошуу боюнча негизги пункттар
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` функциясын чакырып орнотуңуз, андан соң `init(item_li, index?)` аркылуу кадимки шилтемелерди көрсөткөндө, браузер өтүүнү өзү камсыздайт. `onPick(item, index)` берилгенден кийин, басканда адегенде тандалган элемент алмаштырылып, түпнуска элемент менен индекси колбэкке берилип, навигацияны колдонмо иштетет. `setActive(-1)` аркылуу белгиленгенди тазалаңыз, беттен чыкканда `unmount()` функциясын чакырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Бир баскыч менен көчүрүү компоненти', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` массивин кайтарат. Ар бир элемент `[name, brief, href?]` форматында болот. `init` функциясында индекс көрсөтүлбөсө, дагы эле жарактуу болгон тандалган позиция сакталат.
+O-qaHT6VFfLTFP8naoiy_w Аталган экспорт `cardOne(dom, name, brief, href, onTap)`: бир карточканы орнотуп, `unmount()` маанисин кайтарат
+@README.md/lv/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Bezšuvju matēta stikla kartītes un saraksti
+6DT3RtWWUB540MAt76fZ_g Daļēji caurspīdīgas stikla tekstūras saites/darbības kartītes un adaptīvs režģa saraksts; novietojot kursoru, labajā pusē parādās smalka bultiņa, un tiek atbalstīts aktivizētā stāvokļa izcelšana.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatprincipi
+14GZ6DfxaCKpjE2SZUS2dw Izsaucot `Card(dom)` piesaistīšanai, bet, izmantojot `init(item_li, index?)` parastu saites parādīšanai, pārlūkprogramma veic pāreju. Pēc `onPick(item, index)` nodošanas noklikšķināšana vispirms maina atlasīto elementu, pēc tam izsaukumam tiek nodoti sākotnējais ieraksts un indekss, un navigāciju apstrādā lietojumprogramma. Lai noņemtu izcelšanu, izmantojiet `setActive(-1)`, un, atstājot lapu, izsauciet `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Viena klikšķa kopēšanas komponents', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri un eksports
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` atgriež `[init, setActive, unmount]`. Katrs elements ir formātā `[name, brief, href?]`. Ja `init` indekss tiek izlaists, joprojām derīgā atlasītā pozīcija tiek saglabāta.
+O-qaHT6VFfLTFP8naoiy_w Nosaukts eksports `cardOne(dom, name, brief, href, onTap)`：pievieno vienu kartīti un atgriež `unmount()`
+@README.md/mn/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Тасралтгүй матов шилэн карт ба жагсаалт
+6DT3RtWWUB540MAt76fZ_g Хагас тунгалаг шилэн гялгаруулалттай холбоос/үйлдлийн карт болон өөрөө тохируулагч торон жагсаалт; хулганаар дээгүүр нь зогсоход баруун талд нарийн сум гарч ирж, идэвхжсэн төлөвийн тодотгол дэмжинэ.
+GLXeXqmhCV9wpm0sDhpnQA # Холбогдох гол зүйлс
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)`-ыг дуудаж холбохын дараа `init(item_li, index?)`-ээр энгийн холбоосыг харуулбал хөтөч шилжилтийг хариуцна. `onPick(item, index)`-ыг дамжуулснаас хойш даралт эхлээд сонгосон зүйлийг солиод, дараа нь анхны элемент ба индексийг утга буцаагчдад өгч, навигацийг аппликэйшн хариуцна. `setActive(-1)`-ээр тодруулалтыг арилгаж, хуудаснаас гарах үед `unmount()`-ыг дуудна.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Нэг даралтаар хуулдаг компонент', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметр ба экспортууд
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` нь `[init, setActive, unmount]` буцаана. Өгөгдлийн элемент бүр `[name, brief, href?]` хэлбэртэй. `init`-д индексийг оруулаагүй бол хүчинтэй хэвээр байгаа сонголт хадгалагдана.
+O-qaHT6VFfLTFP8naoiy_w Нэртэй экспортоор `cardOne(dom, name, brief, href, onTap)` экспортолно: нэг картыг холбож, `unmount()` буцаана
+@README.md/lt/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Sklandžiai matiniai stiklo kortelės ir sąrašai
+6DT3RtWWUB540MAt76fZ_g Permatomos stiklo tekstūros nuorodų/veiksmų kortelės ir prisitaikantis tinklelinis sąrašas; užvedus pelę dešinėje pasirodo plonas rodyklės galiukas, o aktyvioje būsenoje kortelė išryškinama.
+GLXeXqmhCV9wpm0sDhpnQA # Prijungimo pagrindai
+14GZ6DfxaCKpjE2SZUS2dw Iššaukite `Card(dom)` pritvirtinimui, o `init(item_li, index?)` – paprastos nuorodos parodymui; perėjimą atlieka naršyklė. Pateikus `onPick(item, index)`, spustelėjimas pirmiausia pakeičia pažymėtą elementą, o tada originalus įrašas ir indeksas perduodami atgaliniam skambiniui, kuris tvarko navigaciją. Kad pašalintumėte pabrėžimą, naudokite `setActive(-1)`, o paliekant puslapį iššaukite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Vieno paspaudimo kopijavimo komponentas', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportas
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` grąžina `[init, setActive, unmount]`. Kiekvienas įrašas – `[name, brief, href?]`. Kai `init` indekas praleidžiamas, išlieka dar galiojanti pažymėto elemento pozicija.
+O-qaHT6VFfLTFP8naoiy_w Vardinis eksportas `cardOne(dom, name, brief, href, onTap)`: prijungia vieną kortelę ir grąžina `unmount()`
+@README.md/is/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Samfellt matt glerkort og listi
+6DT3RtWWUB540MAt76fZ_g Hálfgegnsæu glerútlits tengla- og aðgerðakort ásamt sjálfvirkum nettlista; við yfirferð birtist fínn örvumálsmerki hægra megin og virkt ástand er framhaldslega framhelgt.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við inntengingu
+14GZ6DfxaCKpjE2SZUS2dw Kallaðu á `Card(dom)` til að festa, og notaðu `init(item_li, index?)` til að sýna venjulega hlekk; vafri sér þá um að fara áfram. Þegar `onPick(item, index)` er sent inn skiptir smellur fyrst um valinn lið og sendir upprunalega liðinn og vísitöluna til afturkallsins, og forritið sér um leiðsluna. Notaðu `setActive(-1)` til að fjarlægja áherslu og kallaðu `unmount()` þegar farið er af síðu.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Efnahlutur til að afrita með einum smelli', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Stikar og útflutningur
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` skilar `[init, setActive, unmount]`. Hver liður er á formi `[name, brief, href?]`. Þegar vísitola er sleppt í `init` varðveitist gildur valstaður.
+O-qaHT6VFfLTFP8naoiy_w Nafngreindur útflutningur `cardOne(dom, name, brief, href, onTap)`: festir eitt kort og skilar `unmount()`
+@README.md/fa/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # کارت‌ها و فهرست‌های شیشه‌ای مات و یکپارچه
+6DT3RtWWUB540MAt76fZ_g کارت‌های لینک/عملیات با بافت شیشه‌ای نیمه‌شفاف و فهرست‌های شبکه‌ای تطبیقی؛ هنگام هاور، پیکان باریکی از سمت راست ظاهر می‌شود و حالت فعال با برجسته‌سازی پشتیبانی می‌شود.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+14GZ6DfxaCKpjE2SZUS2dw با فراخوانی `Card(dom)` آن را متصل کنید و سپس با استفاده از `init(item_li, index?)` لینک‌های معمولی را نمایش دهید؛ در این حالت مرورگر مسئول هدایت کاربر است. اگر `onPick(item, index)` را پاس دهید، ابتدا با کلیک روی آیتم، آیتم انتخاب‌شده تغییر می‌کند و سپس آیتم اصلی و شاخص آن به تابع بازگشتی داده می‌شوند تا برنامه مسیریابی را انجام دهد. با `setActive(-1)` حالت برجسته را پاک کنید و پیش از ترک صفحه، `unmount()` را فراخوانی کنید.
+TavC9qa-0VxLnyqVAHBTug # مثال استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'اجزای کپی با یک کلیک', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامترها و خروجی‌ها
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` مقادیر `[init, setActive, unmount]` را برمی‌گرداند. هر آیتم به‌شکل `[name, brief, href?]` است. اگر در `init` شاخص حذف شود، موقعیت انتخاب‌شده‌ای که همچنان معتبر است حفظ می‌شود.
+O-qaHT6VFfLTFP8naoiy_w خروجی با نام `cardOne(dom, name, brief, href, onTap)`: یک کارت منفرد را نصب می‌کند و `unmount()` را برمی‌گرداند
+@README.md/az/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Səlis mat şüşə kartları və siyahılar
+6DT3RtWWUB540MAt76fZ_g Yarımsəlis şüşə teksturalı keçid/əməliyyat kartları və uyğunlaşan qəfəs siyahıları; siçan üzərinə gətirildikdə sağ tərəfdə nazik ox görünür və aktiv vəziyyətdə vurğulama dəstəklənir.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmənin əsas nöqtələri
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` çağıraraq elementləri bağlayın; `init(item_li, index?)` ilə adi keçidləri göstərkən brauzer yönləndirməni özü həyata keçirir. `onPick(item, index)` ötürüldükdə, klik əvvəlcə seçili elementi dəyişir, sonra ilkin element və indeksi geri çağırma funksiyasına təhvil verir, naviqasiyanı isə tətbiq idarə edir. `setActive(-1)` ilə vurğulamanı silin, səhifədən çıxarkən `unmount()` çağırın.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Bir kliklə kopyalayan komponent', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` aralığını qaytarır. Hər bir element `[name, brief, href?]` formatındadır. `init` üçün indeks qeyd olunmadıqda, hələ də etibarlı olan seçilmiş mövqe saxlanılır.
+O-qaHT6VFfLTFP8naoiy_w Adlandırılmış ixrac `cardOne(dom, name, brief, href, onTap)`: tək kartı yerləşdirir və `unmount()` qaytarır.
+@README.md/ku/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Kartên şûşeyî mat û lîstikên bê-dûr
+6DT3RtWWUB540MAt76fZ_g Kartên girêdanê/çalakiyê bi hesta şûşeyî nîv-zelal û lîstikên torê xwe-guncav; dema hilgirtinê tîrêkeke tenik li aliyê rastê xuya dibe û ronahiya rewşa çalak jî piştgirî dike.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+14GZ6DfxaCKpjE2SZUS2dw Bi gazîkirina `Card(dom)` ew tê montekirin, û dema ku `init(item_li, index?)` ji bo nîşandana girêdanên asayî tê bikaranîn, gerîbar berpirsiyariya derbasbûnê digire. Piştî ku `onPick(item, index)` tê derbas kirin, klîk pêşî hêmanê hilbijartî diguherîne, paşê hêmanê orîjînal û indeksê didile callbackê, û sepandin rêberiyê pêk tîne. Bi `setActive(-1)` ronahiya bilindkirî tê paqijkirin, û dema ji rûpelê derkevin `unmount()` tê gazî kirin.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Pêkhateya kopîkirina bi yek klîkê', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre û derxistin
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` vedigere. Her hêman ji `[name, brief, href?]` pêk tê. Dema ku indeks di `init`ê de nayê diyarkirin, cihê hilbijartinê yê hîn jî derbasdar tê parastin.
+O-qaHT6VFfLTFP8naoiy_w Derxistina bi nav `cardOne(dom, name, brief, href, onTap)`: karteke tenê girêdide û `unmount()` vedigere
+@README.md/ur/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # بے درز دھندلا شیشہ کارڈز اور فہرستیں
+6DT3RtWWUB540MAt76fZ_g نیم شفاف شیشہ نما لنک/عملی کارڈز اور خودکار طریقے سے ایڈجسٹ ہونے والی گرڈ فہرستیں؛ ہور پر دائیں جانب باریک تیر ظاہر ہوتا ہے اور فعال حالت میں نمایاں ہائلائٹنگ کی سہولت بھی ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # رسائی کے اہم نکات
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` کال کرکے ماؤنٹ کریں، پھر عام لنک دکھانے کے لیے `init(item_li, index?)` استعمال کریں؛ اس صورت میں براؤزر خود منتقلی سنبھالے گا۔ `onPick(item, index)` دینے کے بعد، کلک پر پہلے منتخب آئٹم بدل جائے گا، پھر اصل اندراج اور اس کا انڈیکس کال بیک کو منتقل ہوگا، اور نیویگیشن ایپلیکیشن خود سنبھالے گی۔ `setActive(-1)` سے ہائی لائٹنگ ہٹائیں، صفحہ چھوڑتے وقت `unmount()` کال کریں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ایک کلک میں کاپی کرنے والا کمپوننٹ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` سے `[init, setActive, unmount]` واپس ملتا ہے۔ ہر اندراج `[name, brief, href?]` کی شکل میں ہوتا ہے۔ اگر `init` میں انڈیکس نہ دیا جائے تو موجودہ مؤثر منتخب پوزیشن برقرار رہتی ہے۔
+O-qaHT6VFfLTFP8naoiy_w نامزد ایکسپورٹ `cardOne(dom, name, brief, href, onTap)`: ایک واحد کارڈ منسلک کرتا ہے اور `unmount()` واپس کرتا ہے
+@README.md/cy/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Cerdiau a rhestrau gwydr matte di-dor
+6DT3RtWWUB540MAt76fZ_g Cerdiau cysylltiadau/gweithrediadau â phriodwedd gwydr hanner tryloyw a rhestr grid addasol; pan fydd y llygoden dros y rhain, mae saeth denau yn ymddangos ar y dde ac maent yn cefnogi goleuo cyflwr gweithredol.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol cysylltu
+14GZ6DfxaCKpjE2SZUS2dw Galwch `Card(dom)` i'w osod. Pan ddefnyddir `init(item_li, index?)` i ddangos dolenni arferol, mae'r porwr yn trin y llywio. Ar dderbyniad `onPick(item, index)`, mae clicio'n newid y ddewisyn yn gyntaf, yna'n pasio'r cofnod gwreiddiol a'r dindis i'r galwad ôl, i'r cymhwysiad drin y llywio. Defnyddiwch `setActive(-1)` i glirio'r arwyddo, a galwch `unmount()` wrth adael y dudalen.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Cydran copïo â un clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allforion
+UHB9vTJUl6zP2VSZtx3YcA Mae `Card(dom, onPick?)` yn dychwelyd `[init, setActive, unmount]`. Mae pob cofnod yn fformat `[name, brief, href?]`. Pan fydd `init` yn hepgor y dindis, mae'n cadw'r safle dewis sy'n dal yn ddilys.
+O-qaHT6VFfLTFP8naoiy_w Allforio enwedig `cardOne(dom, name, brief, href, onTap)`: mae'n gosod cerdyn sengl ac yn dychwelyd `unmount()`
+@README.md/ka/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # უწყვეტი მატისებული მინის ბარათები და სიები
+6DT3RtWWUB540MAt76fZ_g ნახევრად გამჭვირვალე მინის ტექსტურის მქონე ბმულების/ოპერაციების ბარათები და ადაპტიური ბადისებრი სიები; ჰოვერისას მარჯვნივ ჩნდება თხელი ისარი და მხარდაჭერილია აქტიური მდგომარეობის გამოსაკვეთი.
+GLXeXqmhCV9wpm0sDhpnQA # შერთვის ძირითადი პუნქტები
+14GZ6DfxaCKpjE2SZUS2dw გამოიძახეთ `Card(dom)` მონტაჟისთვის, შემდეგ `init(item_li, index?)` ჩვეულებრივი ბმულების ჩვენებისას ბრაუზერი გადასვლას თავად აკონტროლებს. `onPick(item, index)`-ის გადმოცემის შემდეგ, დაწკაპუნებისას ჯერ მონიშნული ელემენტი იცვლება, შემდეგ საწყისი ჩანაწერი და ინდექსი კოლბაკს გადაეცემა, ნავიგაციას კი აპლიკაცია აკეთებს. `setActive(-1)`-ით გამორკვეული მონიშვნა იწვეთება, გვერდის დატოვებისას კი `unmount()` გამოიძახება.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ერთი დაჭერით კოპირების კომპონენტი', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტი
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` აბრუნებს `[init, setActive, unmount]`-ს. თითოეული ელემენტი: `[name, brief, href?]`. `init`-ში ინდექსის გამოტოვებისას ძალაში მყოფი მონიშვნის პოზიცია ინახება.
+O-qaHT6VFfLTFP8naoiy_w დასახელებული ექსპორტი `cardOne(dom, name, brief, href, onTap)`: ამაგრებს ერთ ბარათს და ბრუნებს `unmount()`
+@README.md/sw/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Kadi na Orodha za Kioo Kisavu
+6DT3RtWWUB540MAt76fZ_g Kadi za viungo/operesheni zenye muonekano wa kioo cha nusu-thabiti pamoja na orodha ya gridi inayozoea; wakati wa kupaza kipanya, mshale mwembamba hujitokeza upande wa kulia na hali iliyochaguliwa inaonyeshwa kwa uwepo.
+GLXeXqmhCV9wpm0sDhpnQA # Mambo muhimu ya kuunganisha
+14GZ6DfxaCKpjE2SZUS2dw Ita `Card(dom)` ili kuweka, kisha unapotumia `init(item_li, index?)` kuonyesha viungo vya kawaida, kivinjari ndicho kinahamisha. Baada ya kupitisha `onPick(item, index)`, kubofya kwanza hubadilisha kipengele kilichochaguliwa, kisha kitoa kipengele cha asili na index yake kwenye callback ili programu ifanye navigasi. Tumia `setActive(-1)` kuondoa uainishaji, na unapotoka ukurasa ita `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Kipengele cha kunakili kwa mbofyo mmoja', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Vigezo na Utoaji
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` hurudisha `[init, setActive, unmount]`. Kila kipengele ni `[name, brief, href?]`. Ikiwa `init` haileti index, inahifadhi nafasi iliyochaguliwa ambayo bado ni halali.
+O-qaHT6VFfLTFP8naoiy_w Utoaji ulioitwa `cardOne(dom, name, brief, href, onTap)`: huunganisha kadi moja na kurudisha `unmount()`
+@README.md/gl/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Tarxetas e listas de vidro esmerilado sen costuras
+6DT3RtWWUB540MAt76fZ_g Tarxetas de enlace/acción con textura de vidro translúcida e listas de malla adaptativa; ao pasar o rato, aparece unha frecha fina á dereita e admiten resaltado no estado activo.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+14GZ6DfxaCKpjE2SZUS2dw Chama a `Card(dom)` para montar e, a continuación, usa `init(item_li, index?)` para mostrar ligazóns normais; nese caso, o navegador encargarase da redirección. Se se pasa `onPick(item, index)`, ao facer clic primeiro cámbiase o elemento seleccionado e despois pásanse o elemento orixinal e o índice á función de retorno, para que a aplicación xestione a navegación. Usa `setActive(-1)` para eliminar a resaltadura e, ao abandonar a páxina, chama a `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Componte de copia cun só clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` devolve `[init, setActive, unmount]`. Cada elemento é `[name, brief, href?]`. Se `init` omite o índice, mantense a posición seleccionada que aínda sexa válida.
+O-qaHT6VFfLTFP8naoiy_w Exportación nomeada `cardOne(dom, name, brief, href, onTap)`: monta unha única tarxeta e devolve `unmount()`
+@README.md/ckb/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # کارت و لیستی شووشەی مات و بێ‌درز
+6DT3RtWWUB540MAt76fZ_g کارتەکانی بەستەر/کردار بە هەستی شووشەیی نیوەڕوون و لیستی تۆڕیی خۆگونجاو؛ کاتێک مۆوس لەسەریان دەبڕدرێت، تیرێکی باریک لە لای ڕاست دەردەکەوێت و ڕووناککردنەوەی دۆخی چالاکیش پشتگیری دەکات.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+14GZ6DfxaCKpjE2SZUS2dw بە بانگکردنی `Card(dom)` پێوەی دەبەستیت، پاشان کاتێک بە `init(item_li, index?)` لینکی ئاسایی پیشان دەدرێت، پەڕەگەڕ بەرپرسیارە لە گواستنەوە. دوای ناردنی `onPick(item, index)`، کاتێک کلیل دەکرێت سەرەتا هەڵبژێردراو دەگۆڕێت، پاشان توخمی سەرەتایی و ئیندێکس دەداتە کۆڵبەکەوە بۆ ئەوەی ئەپەکە ڕێنیشاندانەکە بەڕێوە ببەێت. بە `setActive(-1)` ڕووناکییەکە پاک دەکرێتەوە، و کاتێک لە پەڕەکە دەچیت `unmount()` بانگ دەکەیت.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'پێکهاتەی کۆپیکردن بە یەک کلیل', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و هەناردەکردن
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` ئەمە دەگەڕێنێتەوە: `[init, setActive, unmount]`. هەر توخمێک بە شێوەی `[name, brief, href?]`ە. کاتێک ئیندێکس لە `init`دا پشتگوێ دەخرێت، شوێنی هەڵبژێردراوی هێشتا دروست هەڵدەگیرێت.
+O-qaHT6VFfLTFP8naoiy_w هەناردەی ناوی `cardOne(dom, name, brief, href, onTap)`: کارتێکی تاک دێنێتە ئاراوە و `unmount()` دەگەڕێنێتەوە
+@README.md/sr/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Глатке матиране стаклене картице и листе
+6DT3RtWWUB540MAt76fZ_g Полупрозиране стаклене картице за линкове/радње и адаптивне мрежасте листе; приликом задржавања курсора са десне стране појављује се танка стрелица, подржано је и истакнуто активацијско стање.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке прикључивања
+14GZ6DfxaCKpjE2SZUS2dw Позовите `Card(dom)` за монтирање, а затим `init(item_li, index?)` за приказ обичних веза — тада прегледач сам обавља прелазак. Када се проследи `onPick(item, index)`, кликом се најпре мења означени елемент, а затим се изворни елемент и индекс предају повратној функцији; навигацију тада обрађује апликација. Користите `setActive(-1)` за уклањање истакнућа, а при напуштању странице позовите `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компонента за копирање једним кликом', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извоз
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` враћа `[init, setActive, unmount]`. Сваки елемент има облик `[name, brief, href?]`. Када се код `init` изостави индекс, задржава се тренутно важећа позиција избора.
+O-qaHT6VFfLTFP8naoiy_w Именовано се извози `cardOne(dom, name, brief, href, onTap)`: монтира једну картицу и враћа `unmount()`
+@README.md/hy/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Անխափան շիմ ապակե քարտեր և ցանկեր
+6DT3RtWWUB540MAt76fZ_g Կիսաթափանց ապակե տեսքի հղումների/գործողությունների քարտեր և հարմարվողական ցանցային ցանկեր․ շոռչելիս աջ կողմում հայտնվում է նուրբ նետ, և աջակցվում է ակտիվ վիճակի ընդգծումը։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+14GZ6DfxaCKpjE2SZUS2dw Կանչել `Card(dom)`-ը՝ կապակցելու համար, ապա `init(item_li, index?)`-ով սովորական հղումներ ցուցադրելիս բրաուզերն ինքն է կատարում անցումը։ `onPick(item, index)` փոխանցելուց հետո սեղմելիս նախ փոխվում է ընտրված տարրը, ապա սկզբնական տարրն ու ինդեքսը փոխանցվում են հետկանչին, և նավիգացիան կատարում է հավելվածը։ `setActive(-1)`-ով հեռացվում է ընդգծումը, իսկ էջից դուրս գալիս կանչվում է `unmount()`-ը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Մեկ սեղմումով պատճենման բաղադրիչ', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտահանում
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)`-ը վերադարձնում է `[init, setActive, unmount]`։ Յուրաքանչյուր տարր ունի `[name, brief, href?]` տեսքը։ Երբ `init`-ի դեպքում ինդեքսը բաց է թողնվում, պահպանվում է դեռ գործող ընտրված դիրքը։
+O-qaHT6VFfLTFP8naoiy_w Անվանակոչված արտահանում `cardOne(dom, name, brief, href, onTap)`․ կցում է մեկ քարտ և վերադարձնում `unmount()`
+@README.md/fi/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Saumattomat mattilasilikortit ja -luettelot
+6DT3RtWWUB540MAt76fZ_g Puoliläpinäkyjä lasimaisia linkki-/toimintokortteja ja mukautuva ruudukkoluettelo, joissa hiiren kohdatessa oikealle ilmestyy ohut nuoli ja aktiivinen tila korostuu.
+GLXeXqmhCV9wpm0sDhpnQA # Yhdistämisen avainkohdat
+14GZ6DfxaCKpjE2SZUS2dw Kun kutsutaan `Card(dom)` komponentin liittämiseksi ja `init(item_li, index?)` tavallisen linkin näyttämiseen, selain hoitaa siirtymisen. Kun välitetään `onPick(item, index)`, napsautus vaihtaa ensin valitun kohdan ja luovuttaa alkuperäisen kohdan ja indeksin takaisinsoittokäsittelijälle, joka hoitaa navigoinnin. `setActive(-1)` poistaa korostuksen, ja sivulta poistuessa kutsutaan `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Yhden napsautuksen kopiointikomponentti', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrit ja viennit
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` palauttaa `[init, setActive, unmount]`. Jokainen kohta on muotoa `[name, brief, href?]`. Jos `init`-funktion indeksistä ei ilmoiteta, edelleen voimassa oleva valittu sijainti säilytetään.
+O-qaHT6VFfLTFP8naoiy_w Nimetty vienti `cardOne(dom, name, brief, href, onTap)`: liittää yhden kortin ja palauttaa `unmount()`
+@README.md/ne/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # सुचारु म्याट ग्लास कार्ड र सूची
+6DT3RtWWUB540MAt76fZ_g आधा-पारदर्शी ग्लास जस्तो देखिने लिङ्क/कार्य कार्डहरू र अनुकूली ग्रिड सूची; होभर गर्दा दायाँपट्टि पातलो तीर देखिन्छ र सक्रिय अवस्थामा हाइलाइट समर्थन गर्छ।
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेस गर्ने मुख्य बुँदाहरू
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` कल गरेर माउन्ट गर्नुहोस्, र साधारण लिङ्क प्रदर्शन गर्न `init(item_li, index?)` प्रयोग गर्दा ब्राउजरले नै नेभिगेट गर्छ। `onPick(item, index)` पास गर्दा, क्लिक गर्दा पहिले चयनित आइटम स्विच हुन्छ र मूल आइटम तथा इन्डेक्स कलब्याकलाई दिइन्छ, जसपछि एप्लिकेसनले नेभिगेसन सम्हाल्छ। `setActive(-1)` प्रयोग गरेर हाइलाइट हटाउनुहोस्, र पृष्ठ छोड्दा `unmount()` कल गर्नुहोस्।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगको उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'एक क्लिकमा कपी गर्ने कम्पोनेन्ट', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र एक्सपोर्ट
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` ले `[init, setActive, unmount]` फर्काउँछ। प्रत्येक आइटम `[name, brief, href?]` को रूपमा हुन्छ। `init` मा इन्डेक्स छोडिदिँदा अझै वैध चयनित स्थान कायम रहन्छ।
+O-qaHT6VFfLTFP8naoiy_w नामित एक्सपोर्ट `cardOne(dom, name, brief, href, onTap)`: एउटा कार्ड माउन्ट गर्छ र `unmount()` फिर्ता गर्छ।
+@README.md/si/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # අඛණ්ඩ මැට් කාච කාඩ්පත් සහ ලැයිස්තු
+6DT3RtWWUB540MAt76fZ_g අර්ධ-පාරදෘශ්‍ය කාච ගතියක් සහිත සබැඳි/ක්‍රියා කාඩ්පත් සහ ස්වයං-ගැළපෙන ජාල ලැයිස්තු; මූසිකය පිහිටුවූ විට දකුණු පැත්තෙන් සිහින් තීරුවක් පෙනී සිටින අතර සක්‍රිය තත්ත්ව ඉස්මතු කිරීම ද සහාය දක්වයි.
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධ කිරීමේ ප්‍රධාන කරුණු
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` ක්‍රියා කරවා සවි කර, `init(item_li, index?)` මඟින් සාමාන්‍ය සබැඳි පෙන්වන විට, බ්‍රවුසරය මඟින් පරිවර්තනය සිදු කරයි. `onPick(item, index)` යවනු ලැබුවහොත්, ක්ලික් කිරීමකදී පළමුව තෝරාගත් අයත්නය වෙනස් කර, මුල් අයත්නය සහ දර්ශකය කල්බැක් ක්‍රියාවට භාර දී නැවුම් නැවගේෂන කළමනාකරණය කරන්නේ යෙදුමයි. `setActive(-1)` භාවිතයෙන් ඉස්මතු කිරීම අවලංගු කර, පිටුවෙන් පිටවන විට `unmount()` ක්‍රියා කරවන්න.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'එක් ක්ලික් එකකින් පිටපත් කිරීමේ සංරචකය', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ අපනයනය
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` මඟින් `[init, setActive, unmount]` ආපසු ලබා දේ. සෑම අයත්නයක්ම `[name, brief, href?]` ආකාරයෙන් වේ. `init` හි දර්ශකය නොදුන්නහොත්, තවමත් වලංගු වන තෝරාගත් ස්ථානය රඳවා ගනී.
+O-qaHT6VFfLTFP8naoiy_w නම් කළ අපනයනය `cardOne(dom, name, brief, href, onTap)`: එක් කාඩ්පතක් සවි කර `unmount()` ආපසු ලබා දෙයි.
+@README.md/tg/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Кордҳо ва рӯйхатҳои шишагии мати бе дарз
+6DT3RtWWUB540MAt76fZ_g Кордҳои пайваст/амал бо намуди шишагии нимшаффоф ва рӯйхати шабакавии мутобиқшаванда; ҳангоми ҳовер дар тарафи рост тирчаи борик пайдо мешавад ва равшанкунии ҳолати фаъолро дастгирӣ мекунад.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+14GZ6DfxaCKpjE2SZUS2dw Барои насб кардан `Card(dom)`-ро фармоиш диҳед, сипас ҳангоми намоиши пайванди одӣ `init(item_li, index?)`-ро истифода баред — браузер гузаришро анҷом медиҳад. Агар `onPick(item, index)`-ро интиқол диҳед, пас аз пахш аввал моддаи интихобшуда иваз карда мешавад ва сипас моддаи аслӣ бо индекс ба callback дода шуда, навигатсияро барнома идора мекунад. Барои нест кардани ҷилокунӣ `setActive(-1)`-ро истифода баред ва ҳангоми тарки саҳифа `unmount()`-ро фармоиш диҳед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Компоненти нусхабардорӣ бо як клик', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва содирот
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` қимати `[init, setActive, unmount]`-ро бармегардонад. Ҳар як модда дар шакли `[name, brief, href?]` аст. Агар дар `init` индекс гузошта нашавад, мавқеи интихобшудаи ҳанӯз эътибордор нигоҳ дошта мешавад.
+O-qaHT6VFfLTFP8naoiy_w Содироти номгузорӣ `cardOne(dom, name, brief, href, onTap)`: як корд меканонад ва `unmount()`-ро бармегардонад
+@README.md/am/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # ልዩነት የሌላቸው ጠርተት ያላቸው የመስታወት ካርዶች እና ዝርዝሮች
+6DT3RtWWUB540MAt76fZ_g የግልጽነት ያለው የመስታወት ባህሪ ያላቸው ሊንክ/አሠራር ካርዶች እና ለአካባቢው የሚስማማ የግሪድ ዝርዝር፤ ማውራራት ሲደረግ በቀኝ በኩል ቀጭን ቀስት ይታያል፣ የተጠቃለለ ሁኔታንም ይደግፋል።
+GLXeXqmhCV9wpm0sDhpnQA # የመገናኛ ዋና ነጥቦች
+14GZ6DfxaCKpjE2SZUS2dw የ`Card(dom)`ን በመጠየቅ ሲያስገባ፣ ከዚያም ለመደበኛ ሊንኮችን ለማሳየት `init(item_li, index?)`ን ሲጠቀሙ፣ አሳሹ የማጓጓዣ ሥራ ያከናወናል። `onPick(item, index)`ን ሲያስገቡ፣ ሲጫኑ መጀመሪያ የተመረጠውን ይቀይራል፣ ከዚያም መጀመሪያውን አባልና ኢንዴክስ ለኮልባክ ይላካል፤ ይካ ደግሞ የማጓጓዣ ሥራ ለአፕሊኬሽኑ ይተዋል። ለማጽጃ `setActive(-1)`ን ይጠቀሙ፣ ከገጹ ሲወጡ `unmount()`ን ይጠይቁ።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'በአንድ ጊዜ የመቅዳት ክፍል', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # መለኪያዎች እና ማውጫዎች
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]`ን ይመልሳል። እያንዳንዱ አባል `[name, brief, href?]` ነው። `init` ኢንዴክስን ሲያስቀር፣ አሁንም ተግባራዊ የሆነውን የመረጃ ቦታ ይጠብቃል።
+O-qaHT6VFfLTFP8naoiy_w በስም ማውጫ `cardOne(dom, name, brief, href, onTap)` ነው፤ አንድ ካርድ ያስገጥማል እና `unmount()`ን ይመልሳል
+@README.md/ca/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Targetes i llistes de vidre esmerilat sense costures
+6DT3RtWWUB540MAt76fZ_g Targetes de vincles/operacions amb aspecte de vidre semitransparent i llistes de graella adaptatives; en passar-hi el cursor, apareix una fletxa fina a la dreta i admeten un estat actiu ressaltat.
+GLXeXqmhCV9wpm0sDhpnQA # Punts claus d'integració
+14GZ6DfxaCKpjE2SZUS2dw Munta el component cridant `Card(dom)` i mostra enllaços normals amb `init(item_li, index?)`; en aquest cas, el navegador gestiona la navegació. Si passes `onPick(item, index)`, en fer clic es canvia primer l'element seleccionat i després es lliuren l'element original i l'índex a la callback perquè l'aplicació gestionin la navegació. Utilitza `setActive(-1)` per eliminar el ressaltat i crida `unmount()` en sortir de la pàgina.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Copiar el component amb un clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportacions
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` retorna `[init, setActive, unmount]`. Cada entrada té el format `[name, brief, href?]`. Si `init` omet l'índex, es manté la posició seleccionada sempre que continuï sent vàlida.
+O-qaHT6VFfLTFP8naoiy_w Exportació anomenada `cardOne(dom, name, brief, href, onTap)`：munta una única targeta i retorna `unmount()`
+@README.md/no/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Sømløse kort og lister i mattglass
+6DT3RtWWUB540MAt76fZ_g Halvgjennomsiktige kort med glassfølelse for lenker/operasjoner og en responsiv rutenettliste; ved hover vises en tynn pil på høyre side, og aktiv tilstand utheves.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter for tilkobling
+14GZ6DfxaCKpjE2SZUS2dw Kall `Card(dom)` for å montere, og bruk `init(item_li, index?)` for å vise vanlige lenker; da håndterer nettleseren navigeringen. Når `onPick(item, index)` sendes med, byttes først det valgte elementet ved klikk, og deretter sendes det opprinnelige elementet og indeksen til tilbakekallet, slik at applikasjonen håndterer navigeringen. Bruk `setActive(-1)` for å fjerne markeringen, og kall `unmount()` når du forlater siden.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Kopier', 'Komponent for kopiering med ett klikk', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametere og eksport
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` returnerer `[init, setActive, unmount]`. Hvert element er `[name, brief, href?]`. Hvis indeksen utelates i `init`, beholdes en fortsatt gyldig valgt posisjon.
+O-qaHT6VFfLTFP8naoiy_w Navngitt eksport `cardOne(dom, name, brief, href, onTap)`: Monterer ett enkelt kort og returnerer `unmount()`.
+@README.md/ro/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # Carduri și liste cu sticlă mată fără cusur
+6DT3RtWWUB540MAt76fZ_g Carduri translucide cu aspect de sticlă pentru linkuri/operațiuni și liste cu grilă adaptivă; la trecerea cursorului, în partea dreaptă apare o săgeată subțire, iar starea activă este evidențiată.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+14GZ6DfxaCKpjE2SZUS2dw Apelați `Card(dom)` pentru montare, apoi folosiți `init(item_li, index?)` pentru a afișa linkuri obișnuite, browserul ocupându-se de redirecționare. După ce transmiteți `onPick(item, index)`, la clic se schimbă mai întâi elementul selectat, iar elementul original și indexul sunt transmise funcției de callback pentru ca aplicația să gestioneze navigarea. Folosiți `setActive(-1)` pentru a șterge evidențierea și apelați `unmount()` la părăsirea paginii.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'Componentă de copiere cu un singur clic', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` returnează `[init, setActive, unmount]`. Fiecare element este de forma `[name, brief, href?]`. Când `init` omite indexul, se păstrează poziția selectată care este încă validă.
+O-qaHT6VFfLTFP8naoiy_w Exportul numit `cardOne(dom, name, brief, href, onTap)`: montează un singur card și returnează `unmount()`
+@README.md/ml/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # തടസ്സമില്ലാത്ത മാറ്റ് ഗ്ലാസ് കാർഡുകളും ലിസ്റ്റുകളും
+6DT3RtWWUB540MAt76fZ_g അർധപാരദർശക ഗ്ലാസ് ഫിനിഷുള്ള ലിങ്ക്/ഓപ്പറേഷൻ കാർഡുകളും അഡാപ്റ്റീവ് ഗ്രിഡ് ലിസ്റ്റുകളും; ഹോവർ ചെയ്യുമ്പോൾ വലതുവശത്ത് നേർത്ത അമ്പുദിശ പ്രത്യക്ഷപ്പെടുകയും ആക്ടീവ് സ്റ്റേറ്റിൽ ഹൈലൈറ്റ് ചെയ്യുകയും ചെയ്യും.
+GLXeXqmhCV9wpm0sDhpnQA # കണക്ട് ചെയ്യുന്നതിന്റെ പ്രധാന കാര്യങ്ങൾ
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` മൗണ്ട് ചെയ്യാൻ കോൾ ചെയ്ത ശേഷം, സാധാരണ ലിങ്കുകൾ പ്രദർശിപ്പിക്കാൻ `init(item_li, index?)` ഉപയോഗിക്കുമ്പോൾ ബ്രൗസറാണ് നാവിഗേഷൻ കൈകാര്യം ചെയ്യുന്നത്. `onPick(item, index)` കൈമാറിയ ശേഷം, ക്ലിക്ക് ചെയ്യുമ്പോൾ ആദ്യം തിരഞ്ഞെടുത്ത ഐറ്റം മാറ്റുകയും, തുടർന്ന് യഥാർത്ഥ എൻട്രിയും ഇൻഡെക്സും കോൾബാക്കിന് കൈമാറുകയും ചെയ്യും; നാവിഗേഷൻ ആപ്ലിക്കേഷൻ കൈകാര്യം ചെയ്യും. `setActive(-1)` ഉപയോഗിച്ച് ഹൈലൈറ്റ് നീക്കുകയും, പേജ് വിടുമ്പോൾ `unmount()` കോൾ ചെയ്യുകയും ചെയ്യുക.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['Copy', 'ഒറ്റ ക്ലിക്കിൽ കോപ്പി ചെയ്യുന്ന കമ്പോണന്റ്', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # പാരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` തിരികെ നൽകുന്നത് `[init, setActive, unmount]` ആണ്. ഓരോ ഐറ്റവും `[name, brief, href?]` രൂപത്തിലായിരിക്കും. `init`-ൽ ഇൻഡെക്സ് ഒഴിവാക്കിയാൽ, ഇപ്പോഴും സാധുവായ തിരഞ്ഞെടുത്ത സ്ഥാനം നിലനിർത്തും.
+O-qaHT6VFfLTFP8naoiy_w നാമനിർദേശിത എക്സ്പോർട്ട് `cardOne(dom, name, brief, href, onTap)`: ഒരൊറ്റ കാർഡ് മൗണ്ട് ചെയ്ത് `unmount()` തിരിച്ചുനൽകുന്നു
+@README.md/ug/mhUT3Lt_g69DL8srm1h8gg
+ec5xzLsg2vqS3cxE02j-Sg # بىۋاسىتە مات سېلىكا كارتا ۋە تىزىملىكلەر
+6DT3RtWWUB540MAt76fZ_g يېرىم شەپەپ سېلىكا سۈپەتلىك ئۇلانما/ئامېل كارتىلىرى ۋە ئۆز-ئالدىدىن ماسلىشىدىغان تور تىزىملىك؛ كۆرسەتكۈچ ئۈستىگە قويۇلغاندا ئوڭ تەرەپتە نېپىز ئوق پەيدا بولىدۇ ھەمدە ئاكتىپ ھالەت يورۇتۇلۇشىنى قوللايدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش نۇقتىلىرى
+14GZ6DfxaCKpjE2SZUS2dw `Card(dom)` نى چاقىرىپ ئورۇنلاشتۇرۇڭ، ئاندىن `init(item_li, index?)` ئارقىلىق ئادەتتىكى ئۇلانمىلارنى كۆرسىتىپ تۇرغاندا كۆرگۈچى ئۆزى يۆتكىلىشنى مەسئۇلىيەت تۈگىدى. `onPick(item, index)` يوللانغاندا، چېكىش ئالدى بىلەن تاللانغان تۈرنى ئالماشتۇرىدۇ، ئاندىن ئەسلى تۈر بىلەن ئىندېكسنى callback غا تاپشۇرىدۇ، نەقلەندۈرۈشنى قوللىنىش پروگراممىسى بىر تەرەپ قىلىدۇ. `setActive(-1)` ئارقىلىق يورۇقلۇقنى تازىلاڭ، بەتتىن چىققاندا `unmount()` نى چاقىرىڭ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+ErKD2IlKCGIyqc7RYcxf7w const [init, setActive, unmount] = Card(host, openCard)
+5gO7s5D0X2cFj2dL_SuUzg init([['كۆچۈرۈش', 'بىر چېكىشتە كۆچۈرۈش كومپونېنتى', '/Copy']], 0)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە ئېكسپورت
+UHB9vTJUl6zP2VSZtx3YcA `Card(dom, onPick?)` `[init, setActive, unmount]` نى قايتۇرىدۇ. ھەر بىر تۈر `[name, brief, href?]` شەكلىدە. `init` تە ئىندېكس يوللانمىغاندا يەنە كۈچكە ئىگە بولغان تاللاش ئورنى ساقلىنىپ قالىدۇ.
+O-qaHT6VFfLTFP8naoiy_w ئات بېرىلگەن ئېكسپورت `cardOne(dom, name, brief, href, onTap)`: بىر دانە كارتىنى ئورنىتىدۇ ھەمدە `unmount()` نى قايتۇرىدۇ

@@ -2,6 +2,10 @@
 
 Zeigt eine verzögert erscheinende Lade-Fortschrittsleiste am oberen Rand des Viewports an. Standardmäßig beträgt die Verzögerung 200 Millisekunden, um das Flackern bei schnellen Anfragen zu vermeiden. Mehrere gleichzeitige Aufrufe werden automatisch zu einer einzigen Fortschrittsleiste zusammengefasst.
 
+## Integration im Überblick
+
+Einen einzelnen asynchronen Task können Sie direkt an `barRun(fn)` übergeben – wird die Ausführung abgeschlossen oder wird ein Fehler geworfen, wird die Zeitmessung in beiden Fällen gestoppt. Bei manueller Integration müssen Sie bei jedem `barStart()`-Aufruf den eigenen `done`-Wert speichern. Übergeben Sie beispielsweise `() => barStart()` an `setOnStart` des [Routers](https://webc.site/zh/ui/router) – der Router ruft ihn beim Ende der aktuellen Navigation auf.
+
 ## Anwendungsbeispiel
 
 ```js

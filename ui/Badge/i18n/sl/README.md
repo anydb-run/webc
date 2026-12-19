@@ -2,6 +2,10 @@
 
 Čisto stilovalna steklena mini tableta-značka (`.Badge`), ki skupaj z `.BtnC`/`.BtnP` deli stekleno površino (`--bg-ctl`), izjemno tanki obrob in mehke sence; privzeta postavitev z enakomernimi številkami, vgrajene različice za običajno, glavno, uspešno in opozorilno semantiko.
 
+## Ključne točke integracije
+
+Po uvozu slogov preprosto dodate `Badge` na vozlišče za števanje. Ob posodabljanju števila preprosto spremenite besedilo, ob menjavi stanja pa zamenjajte razrede, kot sta `Ok`, `Err` itd. Inicializacije ali naročanja ni treba. Če stanje izražate z barvo, hkrati ohranite tudi besedilno pojasnilo.
+
 ## Primer uporabe
 
 ```js

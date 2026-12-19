@@ -2,6 +2,10 @@
 
 Biedt een uniforme, lichtgrijs-witte zijden zachtglans-achtergrond en een basisreset voor typografie op de hele site. Kan via `.Bg` worden hergebruikt in afzonderlijke canvascontainers.
 
+## Toegangspunten
+
+Importeer één keer `import './ui/Bg/_.js'` in de entry van de applicatie om de achtergrond- en lettertype-regels voor de hele pagina toe te passen. Gebruik de `Bg`-klasse voor lokale containers. Er zijn geen mount-callbacks of unmount-handels.
+
 ## Gebruiksvoorbeeld
 
 ```js

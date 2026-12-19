@@ -1,17 +1,47 @@
-# Sertîfîka piştrastkirina hilbijartina pîntan a pir-pêşangeyî ya bînearî
+# Vêrîfîkasyona Hilbijartina Xalên Ronahiyê
 
-Pêkhateya reCAPTCHA ya klîkê li ser bingeha protokola kodkirina bînarî ya `@i18n.site/icode`; bi awayê hundirîn: kişandina challenge bi `POST /captcha`, nûvekirina di cih de piştî têkçûnê, guhertina zimanî ya di dema rast de û rêza pop-up a FIFO ya serial; bi middlewareya reCAPTCHA ya aliyê serverê ya çarçoveya `hix` û piştgiriya çalak a `reqCap` re lihevhatî ye
+Li gorî rêza nîşanan li jor, di nav stêrkbarana herikbar de sê şêwe bi rêzê bipijînin. Bi pêlkirina hejmarên nîşankirî vê pêlkirin û hemû pêlînên piştre têne betal kirin; bi pêlkirina bişkoka nûkirinê pirsê tê guhertin.
 
-- Girêdan: `Captcha(dom, onSubmit, opt_li?)` fonksiyoneke derxistinê vedigire. Bi daxwaza `POST` li `CAP_PATH` (bi awayê bingehîn `/captcha`) framea `Challenge` tê kişandin; piştî temamkirina klîkê `(Seed, Vec<(u16, u16)>)` tê kodkirin û `onSubmit(frame, signal)` tê gazîkirin: heke `Uint8Array` vegerîne, challenge di cih de tê nûvekirin, heke `false` vegerîne, challenge ji nû ve tê kişandin, heke `true` an `undefined` vegerîne, rewşa temamkirinê tê ketin û `CAP_DONE` tê tetîkkirin
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` reCAPTCHA di pop-upa şûşeyî de dixebitîne û `onSubmit` rasterast derbas dike; dema temam bibe `true` vedigire, dema pop-up were girtin an `CAP_SIGNAL` ya derve were rawestandin `undefined` vedigire
-- Entegrekirin: `captchaSolver(opt_li?)` `[handler, abort]` ya pêvajokarê pop-up a FIFO ya serial vedigire; `captchaSolve` mînakeke bingehîn e û rasterast dikare were derbas kirina `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Dema gelek daxwazên reCAPTCHA bi hev re tên tetîkkirin, pop-up bi rêza «pêşî tê, pêşî tê xizmetkirin» yek bi yek tên vekirin; heke gazîkirineke di rêza bendê de bi `AbortSignal` were rawestandin, yekser tê devberdan bêyî astengkirina pop-upa heyî; rawestandina gazîkirina heyî an girtina pop-upê rasterast derbasî benda din dibe
-- Kodkirin û vekodkirin: `js/codec.js` ji `@i18n.site/icode` `challengeDecode` û `clickEncode` ji nû ve bi kar tîne; koordînat rasterast wekî rêzehejmar tên derbas kirin
+Ji bo sazkirina pêkhateyê `webc add Captcha` bimeşînin û bi rêya callbackê pirs û encama lêkolînê peyda bikin. Dema ku backendê [hix](https://crates.io/crates/hix) bikar tînin, rasterast `webc add Captcha.hix` bimeşînin; ji bo zêdetir agahî binêre [Girêdana Vêrîfîkasyonê](https://webc.site/zh/ui/Captcha.hix).
 
-## Sabîteyên vebijarkan (`[[gî, nirx], ...]`)
+## Girêdana Standard
 
-- `CAP_PATH`: Rê an navnîşana `POST` ji bo kişandina framea challenge, bi awayê bingehîn `/captcha`
-- `CAP_CHALLENGE`: Framea challenge ya bînarî ya `Uint8Array` ku dikare pêşwext were barkirin; heke vekodkirin têk biçe, xweber vedigere `CAP_PATH`
-- `CAP_DOM`: Nodeya konteynerê pop-upê ya vebijarkî
-- `CAP_SIGNAL`: `AbortSignal` ya vebijarkî; dema were rawestandin pop-up digire û daxwazên di rê de betal dike
-- `CAP_DONE`: Fonksiyona paşvevedana temamkirinê ya vebijarkî; piştî nîşandana rewşa derbasbûyî tê tetîkkirin
-- `SOLVER_FN` / `SOLVER_ABORT`: Sabîteyên indeksê yên tupleya ku `captchaSolver()` vedigire
+Pîştî ku bi [api](https://webc.site/zh/ui/api) daxwazên tevahiya malperê dest pê dikin, `Captcha.hix/default.js` bixweber pirsê distîne, [Box](https://webc.site/zh/ui/Box) vedike û bi bersivê daxwaza berê ji nû ve dimeşîne. Rûpel êdî hewce nake dergehê biafirîne an fonksiyona şandinê tomar bike.
+
+## Girêdana Serbixwe
+
+Hem bistîna pirsê hem jî şandina wê pêdiviya bingehîn e; her vêrîfîkasyon bi awayekî serbixwe tê destpêkirin.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Nirxên Vegerandî yên Bistîna Pirsê û Lêkolînê
+
+Her du callback jî dikarin rasterast rêzek vegerînin an jî bi awayekî asînkron heman rêzê vegerînin. Sabîtan ji `./ui/Captcha/_.js` tên importkirin.
+
+- `load(signal)` pirsêk wekî `[seed, round_li, width, height]` vegerîne. `seed` nîşanderê pirsê ye ku dema şandinê bêyî guhertinê tê vegerandin; firehî û bilindahî li gorî pikselên wêneya orîjînal tên diyarkirin.
+- Di `round_li` de her dor wekî `[kind, hint_li, image]` e. `kind` ya pirsên hilbijartina bi klîkê `KIND_ICON` e (hejmar 1). `hint_li` li gorî rêza klîkan SVG Blob rêz dike, û hejmara klîkan `hint_li.length` e. `image` Blob-a WebP ya anîmasyonê ye.
+- `submit(seed, click_li, signal)` koordînatên wêneya orîjînal ên li gorî doran yekxistî `[[x, y], ...]` werdigire. Dema serkeftî `[PASS]` vedigere. Dema ku bersiv şaş be û `[RETRY]` were vegerandin, pêkhate dîsa `load` bang dike; dema ku `[RETRY, next]` were vegerandin, pirsa din rasterast tê nîşandan. `next` heman formata vegerandinê ya `load` heye.
+- Dema ku daxwaz bi xeletiyê re rû bi rû dibe, xeletî tê avêtin; pêkhateya ku hîn jî hatiye girêdan piştî demjimêreke 3 saniyeyî pirsa din distîne. Her du callback jî `AbortSignal` werdigirin û dema ku tê rakirin, daxwaza heyî tê rawestandin.
+
+## Girêdan û pencereya pop-up
+
+- `mount(dom, onDone?, challenge?)` fonksiyona rakirinê vedigere. Piştî serkeftinê `onDone()` tê bangkirin.
+- `open(signal?, challenge?, dom?)` pencereya pop-up a girêdayî vedike. Piştî serkeftinê `true` vedigere; piştî girtin an rawestandina daxwazê `false` vedigere. Dikare pirsa heyî û konteynereke diyarkirî ya pop-up were şandin.
+- Dema ku tê embedkirin, `const unmount = mount(dom, onDone)` bi kar bînin; dema ku ji rûpelê derdikevin, `unmount()` bang bikin.
+- Dema ku tenê embedkirin pêwîst e, dikare exporta standard `Captcha(dom, load, submit, onDone?, challenge?)` jî were bikaranîn; fonksiyonên standina pirsê û şandina bersivê jî li gorî cihê wan tên şandin.
+- Heke `challenge` ya dekodekirî were şandin, dikare gava yekem a standina pirsê were derbas kirin.
+
+## Nîşandana herêmî
+
+Nîşandan pelên statîk ji peldanka `/captcha/` ya malperê bar dike û di hundirê Web Worker de koda Rust a ku bi server re tê parvekirin dixebitîne. Sazkirina rûpelê, xêzkirina parçikan, kodkirina WebP ya anîmasyonê û piştrastkirina hilbijartinê hemû di hundirê gerokê de tên kirin; tu pêwîstî bi girêdana bi API-ya karûbarê re tune ye.
+
+Embedkirin û pencereya pop-up her yek pirsa heyî diparêzin. Nûkirina rûpelê pirsa kevn diguherîne; bersiva şaş an pirsa kevnbûyî pirseke nû diafirîne. Girtina pencereya pop-up an rakirina pêkhateyê Worker-a têkildar rawestîne.
+
+Dema ku nîşandan tê nûkirin, di peldanka `captcha_verify` de `./wasm.sh` û `bun tests/wasm.js` bimeşînin; paşê `captcha_verify.js` û `captcha_verify_bg.wasm` ji `npm/` bi hev re kopî bikin bo `public/captcha/` ya vê malperê.
+
+Dema ku tê girêdana fermî, server pirsên û bersivên piştrastkirinê diafirîne, gerok jî anîmasyona wergirtî rasterast pêşkêş dike. Pêkhate tenê li gorî herêma wêneya pirsê koordînatên wêneya orîjînal hesab dike; mezinanîn an veguhastina rêzê rêza nîşanan nav cihê klîkan naxînin.

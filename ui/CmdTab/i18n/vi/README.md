@@ -2,6 +2,10 @@
 
 Bảng hiển thị lệnh phức hợp kết hợp `Tab`, `Select`, `Code` và `store`, hỗ trợ nhúng tùy chọn thả xuống vào tiêu đề tab, liên kết thời gian thực với đầu ra lệnh và lưu trữ bền vững tùy chọn cục bộ.
 
+## Các điểm chính khi tích hợp
+
+Mỗi tab phải cung cấp `renderCmd(value)`, trả về chuỗi lệnh tương ứng với tùy chọn hiện tại. Khi không có tùy chọn thả xuống, truyền danh sách rỗng. Tab và hộp thả xuống mỗi bên dùng một khóa lưu trữ độc lập. Sau khi tham số bên ngoài thay đổi, gọi `refresh()` để tính lại lệnh; khi gỡ bỏ, gọi `unmount()`.
+
 ## Ví dụ sử dụng
 
 ```js

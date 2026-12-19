@@ -2,6 +2,10 @@
 
 Oferă un fundal uniform de mătase alb-cenușiu cu lumină difuză pentru întregul site, împreună cu o resetare de bază a tipografiei. Poate fi reutilizat prin `.Bg` în containere de pânză independente.
 
+## Puncte cheie de integrare
+
+În punctul de intrare al aplicației, importați o singură dată `import './ui/Bg/_.js'` pentru a aplica fundalul și regulile de font pentru întreaga pagină. Pentru containere locale, utilizați clasa `Bg`. Nu există callback-uri de montare sau handle-uri de dezinstalare.
+
 ## Exemplu de utilizare
 
 ```js

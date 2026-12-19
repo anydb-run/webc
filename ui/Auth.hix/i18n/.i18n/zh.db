@@ -1815,3 +1815,72 @@ SnJD07eQ0pqXd83-1moEEw `authHix()` saista `authDialog` ar RPC. Pielāgota dialog
 2fmOGzQhwLvK2I0I00qH4Q `dialog()` atgriež `[result, close]`. Veiksmīgas pieteikšanās gadījumā `await result` dod `[uid, name]`; aizverot — `false`. `close()` slēdz tikai interfeisu, jau iesniegtā pieteikšanās turpina izpildīties.
 6ICEjRcemZ-CeF-xJm79Eg Saņemot `NeedSignin`, paralēlie pieprasījumi koplieto vienu dialogu. Katrs pieprasījums joprojām beidzas ar sākotnējo statusu; pēc veiksmīgas pieteikšanās biznesas lapa lemt par atkārtotu mēģinājumu. Ja konta pārvaldība nav inicializēta, dialogs netiek rādīts.
 cEMCfpQR5GBKTCs7KfUOhw Pārslēdzot vietni, izsauciet `offDialog()`, lai aizvērtu dialogu un atceltu saisti, tad izsauciet `offEmail()`, `offAccounts()` un `offRpc()`, lai atbrīvotu pārējos iestatījumus.
+@README.md/eo/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Kiam RPC postulas ensaluton, aŭtomate malfermu la ensalutfenestron
+rREa2t0JSrDL6lz04L1FxQ Rulu `webc add Auth.hix` por instali [Auth](https://webc.site/zh/ui/Auth) kaj la RPC-adaptilon. Kiam la tuta retejo jam alvokis [api init(url)](https://webc.site/zh/ui/api), sufiĉas inicialigi la kontadministradon kaj elekti la ensalutmanieron; ne necesas plurfoje ligi per ŝprucfenestro.
+7UkjaxUAbGnhcjAAeJ6MMA # Individua konekto
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # La revenvaloroj de la konto-interfaco
+wPgJhlq0scCx1WlC9gx1xw La adaptilo rekte uzas [la konto-interfacon de Auth](https://webc.site/zh/ui/Auth). Kiam oni konektas al la generita RPC, jen la rezultoj de ĉiu funkcio post sukceso.
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` revenas kiel vektoro konsistanta el `[uid, name, state, method, account?, avatar?]`; malplena listo revenas kiel `[]`. Ĉe triapartaj kontoj, `method` estas la platforma identigilo, kaj la platformnomo estas tradukata de la frontfino. La opcia `avatar` estas la adreso de la profilbildo.
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` kaj `switchAccount(uid)` returnas `[uid, name]`. Telefonaj pasvortoj, SMS-oj kaj aliancaj ensalutoj ankaŭ uzas ĉi tiun formaton.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` kaj `forget(uid)` returnas `ACCEPTED` (1). Se la operacio estas rifuzita, oni returnas `REJECTED` (0); se dum ensaluto la konto ne estas registrita, oni returnas `NOT_REGISTERED` (-1). Petaj esceptoj estas rekte ĵetitaj.
+gDHabvdgW79ES0O4bByoOA # Ensaluta popa fenestro kaj originala peto
+SnJD07eQ0pqXd83-1moEEw `authHix()` ligas `authDialog` al RPC. Por uzi adaptan popan fenestron, alvoku `init(dialog)`; ambaŭ metodoj returnas rezigan funkcion.
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` returnas `[result, close]`. Post sukcesa ensaluto, `await result` donas `[uid, name]`; post fermo, ĝi donas `false`. `close()` nur fermas la interfacon; jam sendita ensaluto plu plenumiĝas.
+6ICEjRcemZ-CeF-xJm79Eg Kiam oni ricevas `NeedSignin`, samtempaj petoj kune uzas unu popan fenestron. Ĉiu peto ankoraŭ malsukcesas laŭ sia originala stato; post sukcesa ensaluto, la komerca logiko decidas, ĉu oni ripetu la peton. Se la konta administrado ne estas inicialigita, neniu popa fenestro aperas.
+cEMCfpQR5GBKTCs7KfUOhw Kiam oni ŝanĝas retejon, alvoku `offDialog()` por fermi la popan fenestron kaj rezigi la ligon, poste alvoku `offEmail()`, `offAccounts()` kaj `offRpc()` por liberigi la aliajn agordojn.
+@README.md/ga/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Nuair a theastaíonn logáil isteach le haghaidh an RPC, oscailtear an bhosca logála isteach go huathoibríoch
+rREa2t0JSrDL6lz04L1FxQ Rith `webc add Auth.hix` chun [Auth](https://webc.site/zh/ui/Auth) agus oiriúnaitheoir RPC a chuiteáil. Nuair atá an suíomh ar fad ag glair ar [init(url) den API](https://webc.site/zh/ui/api), ní gá ach an bainistiú cuntas a thosú agus modh logála isteach a roghnú, gan an fhuinneog pop-up a cheangal arís.
+7UkjaxUAbGnhcjAAeJ6MMA # Cúpláil aonair
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # An luach a fhilltear ón interfíse cuntas
+wPgJhlq0scCx1WlC9gx1xw Úsáideann an t-oiriúnaitheoir [interfíse cuntas Auth](https://webc.site/zh/ui/Auth) go díreach. Ag ceangal an RPC a rinneadh, seo thíos torthaí gach feidhmis tar éis rath.
+HmLE4Aled21tD4TFdJi8Vg Filleann `accountLi()` aruitheach comhdhéanta de `[uid, name, state, method, account?, avatar?]`; ar `[]` a fhaigheann nuair atá an liosta folamh. Is é ID an phláta é `method` do chuntais treise, a aistrítear ag an mBord. Is é seoladh na híomhá phearsanta é `avatar` (roghnach).
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` agus `switchAccount(uid)` iníonn `[uid, name]`. Úsáideann logáil isteach le pasfhocal fón, le teachtaireacht ghearr agus céitiú páirtí an formáid chéanna freisin.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` agus `forget(uid)` iníonn `ACCEPTED` (1). Má ghearrtar an t-oirbhíocht, iníonn `REJECTED` (0); má níl an cuntas cláraithe ag logáil isteach, iníonn `NOT_REGISTERED` (-1). Tugtar earráid iarratais ar an gcustaim ar feadh díreach.
+gDHabvdgW79ES0O4bByoOA # Bosca logála isteach agus an t-iarratas bunaidh
+SnJD07eQ0pqXd83-1moEEw `authHix()` ceanglaíonn `authDialog` le RPC. Nuair a fhoirgnítear fuinneog saincheaptha, glaoitear ar `init(dialog)`; tugann an dá bhealach ar ais feidhm dheimhniúcháin.
+2fmOGzQhwLvK2I0I00qH4Q Tugann `dialog()` `[result, close]` ar ais. Nuair a rathaíonn an logáil isteach, faightear `[uid, name]` ó `await result`; faightear `false` nuair a dhúnfar í. Ní dhúnann `close()` ach an comhéadan; leanann an logáil a cuireadh isteach ar aghaidh a rith.
+6ICEjRcemZ-CeF-xJm79Eg Nuair a fhaightear `NeedSignin`, roinneann iarratais chomhthrátha fuinneog amháin. Fágann gach iarratas fós i staid bhainte amach; tar éis logáil rathúil, cinneann an gnó an ndéanfar iarracht arís. Mura bhfuil bainistiú cuntas tionscanta, ní thaispeántar aon fhuinneog.
+cEMCfpQR5GBKTCs7KfUOhw Nuair a athraítear suíomh, glaoitear ar `offDialog()` chun an fhuinneog a dhúnadh agus an ceangal a chealú, ansin glaoitear ar `offEmail()`, `offAccounts()` agus `offRpc()` chun na socruithe eile a scaoileadh.
+@README.md/gd/4yItMNkj9OsSyITH8LD5lg
+i0IyhzjiPW3Aos7NH7BAqA # Nuair a bhios RPC a' feumachd logadh a-steach, fosgail am bogsa-logaidh a-steach gu fèin-obrachail
+rREa2t0JSrDL6lz04L1FxQ Rith `webc add Auth.hix` gus [Auth](https://webc.site/zh/ui/Auth) agus an t-eadar-aghaidh RPC a stàladh. Nuair a tha [init(url) à api](https://webc.site/zh/ui/api) air a ghairm air feadh an làraich, chan eil ach ri riaghladh cunntais a thòiseachadh agus modh logaidh a-steach a thaghadh; chan eil feum air am pop-up a cheangal a-rithist.
+7UkjaxUAbGnhcjAAeJ6MMA # Ceangal fa leth
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+F4lFwSADXqkmgWglIufKhQ import { init as initRpc } from './ui/hix/_.js'
+BcBxTp10QKO2v2QVfaMsGQ import { init as initAuth, setEmail } from './ui/Auth/_.js'
+jj4dYnMIBc4cZY79AYizTA import authHix from './ui/Auth.hix/default.js'
+2UU5LLg3dTqB6Vv35M2Peg const offRpc = initRpc('https://api.example.com'),
+m74u-crEo34RswT_PHmNgw offAccounts = initAuth(accountLi, switchAccount, signout, signoutAll, forget),
+BTcmn1u8OZJuCvoJ02h__g offEmail = setEmail(loginEmail),
+XHZP3tonUthyhnYEXHywPQ offDialog = authHix()
+j9puHgaNvpb1sY_XsgqlVw ```
+vrAsJhP2NNZmntnaCCyrZQ # Luach air ais bho eadar-aghaidh a' chunntais
+wPgJhlq0scCx1WlC9gx1xw Cleachdaidh an t-eadar-aghaidh [eadar-aghaidh cunntais Auth](https://webc.site/zh/ui/Auth) gu dìreach. Nuair a thèid RPC a cheangal, seo na toraidhean a gheibhear às dèidh gach gnìomh soirbheachail.
+HmLE4Aled21tD4TFdJi8Vg `accountLi()` a' tilleadh array air a dhèanamh de `[uid, name, state, method, account?, avatar?]`; ma tha an liosta falamh, tilleadh `[]`. Airson cunntasan treas-phàrtaidh, 's e ID na h-àrd-ùrlair a th' ann an `method`, agus thionndaidhear ainm na h-àrd-ùrlair leis an t-eadar-aghaidh roimhe. 'S e seòladh avatar a th' ann an `avatar` roghnach.
+y30sbZRgEfQ-3GZOB3hk5Q `loginEmail(email, password)` agus `switchAccount(uid)` a' tilleadh `[uid, name]`. Cleachdar an cruth seo cuideachd airson facal-faire fòn-làimhe, teachdaireachdan teacsa agus logadh a-steach treas-phàrtaidh.
+NBDl5LuiPmbDuULKqp3_zw `signout(uid)`, `signoutAll()` agus `forget(uid)` a' tilleadh `ACCEPTED`（1）。Ma thèid an gnìomh a dhiùltadh, thèid `REJECTED`（0）a thilheadh; aig àm logadh a-steach, ma tha cunntas gun chlàradh, thèid `NOT_REGISTERED`（-1）a thilheadh. Ma thachras mearachd ann an iarrtas, thèid a reubadh sa bhad.
+gDHabvdgW79ES0O4bByoOA # Uinneag-phop-up logaidh a-steach agus an t-iarrtas tùsail
+SnJD07eQ0pqXd83-1moEEw `authHix()` ceanglaicheas `authDialog` ri RPC. Airson pasgan-ealain gnàthaichte, gluais `init(dialog)`; thugaidh an dà dhòigh air ais gnìomh-sgaraidh.
+2fmOGzQhwLvK2I0I00qH4Q `dialog()` a' tilleadh `[result, close]`. Air logadh-a-steach soirbheachail, gheibhear `[uid, name]` le `await result`; nuair a thèid a dhùnadh, gheibhear `false`. Chan eil `close()` ach a' dùnadh an eadar-aghaidh; cumaidh an logadh a-steach a chaidh a chur a-steach air adhart.
+6ICEjRcemZ-CeF-xJm79Eg Nuair a gheibhear `NeedSignin`, roinneaidh iarrtasan co-shìnte aon phasgan-ealain. Cumaidh gach iarrtas a' theip ann an a staid thùsail; às dèidh logadh-a-steach soirbheachail, bidh an lòg-gnìomhachais a' co-dhùnadh an tèid feuchainn a-rithist. Mura h-eil manaidseadh cunntasan air a thòiseachadh, chan eil pasgan-ealain a nochd.
+cEMCfpQR5GBKTCs7KfUOhw Nuair a thèil làrach atharrachadh, gluais `offDialog()` gus am pasgan-ealain a dhùnadh agus an ceangal a sgaradh; an uair sin gluais `offEmail()`, `offAccounts()` agus `offRpc()` gus na rèiteachaidhean eile a sgaoileadh.

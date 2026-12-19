@@ -2,6 +2,10 @@
 
 Zagotavlja enotno svetlo sivo-bele svilnato ozadje z mehkim sijajem in osnovno ponastavitev postavitev za celotno spletno mesto; razred `.Bg` omogoča ponovno uporabo v samostojnih vsebnikih platna.
 
+## Ključne točke priključitve
+
+Na vhodni točki aplikacije enkrat uvozite `import './ui/Bg/_.js'`, da se uporabijo pravila za ozadje in pisave celotne strani. Za lokalne vsebnike uporabite razred `Bg`. Ni povratnih klicev za montažo niti ročajev za razpogon.
+
 ## Primer uporabe
 
 ```js

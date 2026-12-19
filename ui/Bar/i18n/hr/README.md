@@ -2,6 +2,10 @@
 
 Prikazuje traku napretka učitavanja na vrhu posmatrane površine s odgođenim prikazom; zadano kašnjenje iznosi 200 milisekundi kako bi se izbjeglo treperenje pri brzim zahtjevima, a višestruki konkurentni pozivi automatski se spajaju u jednu traku napretka.
 
+## Ključne točke integracije
+
+Jedan asinkroni zadatak može se izravno predati funkciji `barRun(fn)`; završetak izvršavanja ili izbacivanje pogreške zaustavit će mjerenje vremena. Pri ručnoj integraciji, pri svakom pozivu `barStart()` potrebno je spremiti vlastiti `done`. Primjerice, ako se `() => barStart()` preda opciji `setOnStart` [rutera](https://webc.site/zh/ui/router), ruter će ga pozvati na kraju trenutačne navigacije.
+
 ## Primjer upotrebe
 
 ```js

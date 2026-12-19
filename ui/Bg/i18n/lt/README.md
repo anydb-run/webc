@@ -2,6 +2,10 @@
 
 Visai svetainei teikiamas vienodas šviesiai pilkšvai baltas šilko minkštosios šviesos fonas ir pagrindinis maketo atstatymas; jį galima pakartotinai panaudoti atskiruose drobės konteineriuose per `.Bg`.
 
+## Prijungimo pagrindai
+
+Programos įėjimo taške pakanka vieną kartą įvesti `import './ui/Bg/_.js'`, kad pritaikytumėte viso puslapio fono ir šrifto taisykles. Atskiriems konteineriams naudokite `Bg` klasę. Montavimo atgalinio kvietimo ar atjungimo tvarkiklio nėra.
+
 ## Naudojimo pavyzdys
 
 ```js

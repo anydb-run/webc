@@ -2,6 +2,10 @@
 
 Kioo cha kuonyesha amri changamano zinazounganisha `Tab`, `Select`, `Code` na `store`, kinachounga mkono uwekaji wa chaguo za drop-down ndani ya kichwa cha tab, uendeshaji wa amri unaobadilika kwa wakati halisi na kuhifadhi mipangilio ya ndani.
 
+## Mada muhimu za uunganishaji
+
+Kila tabu lazima itoe `renderCmd(value)` inayorudisha mstari wa amri unaolingana na chaguo cha sasa. Iwapo hakuna chaguo cha orodha inayoanguka, pitisha orodha tupu. Tabu na orodha inayoanguka hutumia ufunguo tofauti wa uhifadhi. Baada ya vigezo vya nje kubadilika, ita `refresh()` ili kukokotoa amri upya; wakati wa kuondoa, ita `unmount()`.
+
 ## Mfano wa matumizi
 
 ```js

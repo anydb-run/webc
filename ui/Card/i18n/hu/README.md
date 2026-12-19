@@ -2,17 +2,18 @@
 
 Félig áttetsző, üveghatású hivatkozási/műveleti kártyák és adaptív rácsos listák; egérmutató áthelyezéskor jobb oldalon vékony nyíl jelenik meg, és aktív állapot kiemelést is támogatnak.
 
+## Integrációs alapok
+
+A `Card(dom)` hívásával kerül beágyazásra, majd az `init(item_li, index?)` megjeleníti a rendszeres linkeket, az átirányítást pedig a böngésző kezeli. Ha `onPick(item, index)` kerül átadásra, a kattintás először a kijelölt elemet váltja, majd az eredeti bejegyzést és a sorszámot átadja a visszahívásnak, a navigációt pedig az alkalmazás intézi. A kiemelést a `setActive(-1)` törli, a lap elhagyásakor pedig a `unmount()`-ot kell meghívni.
+
 ## Használati példa
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Komponens másolása egy kattintással', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Egykattintásos komponens-másolás', '/Copy']], 0)
 ```
 
 ## Paraméterek és exportálás
 
-- Alapértelmezés szerint exportálja a `Card(dom, item_li, onPick)` függvényt: csatolja a kártyarácsot, ahol minden elem `[name, brief, href?]` formátumú, és `[setList, setActive, unmount]` értéket ad vissza.
+- A `Card(dom, onPick?)` az `[init, setActive, unmount]` értéköt adja vissza. Minden elem `[name, brief, href?]` formátumú. Ha az `init` elhagyja a sorszámot, a még érvényes kiválasztási pozíció fenntartásra kerül.
 - Név szerinti export: `cardOne(dom, name, brief, href, onTap)` – felszerel egyetlen kártyát, és visszaadja az `unmount()` függvényt.

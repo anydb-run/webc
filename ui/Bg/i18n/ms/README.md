@@ -2,6 +2,10 @@
 
 Menyediakan latar belakang sutera licin berwarna putih kelabu muda yang seragam untuk seluruh tapak serta tetapan semula susun atur asas, yang boleh diguna semula untuk bekas kanvas bebas melalui `.Bg`.
 
+## Nukhirat Akses
+
+Di titik masuk aplikasi, import sekali sahaja `import './ui/Bg/_.js'` untuk menggunakan latar belakang dan peraturan fon bagi keseluruhan halaman. Untuk bekas setempat, gunakan kelas `Bg`. Tiada pemanggil balik pemasangan atau pengendalian nyahpasang.
+
 ## Contoh Penggunaan
 
 ```js

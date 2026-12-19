@@ -2,17 +2,18 @@
 
 Kartu tautan/operasi bertekstur kaca semi-transparan serta daftar grid adaptif; saat di-hover, panah tipis muncul di sisi kanan dan mendukung penyorotan status aktif.
 
+## Poin-poin integrasi
+
+Gunakan `Card(dom)` untuk memasang, lalu gunakan `init(item_li, index?)` untuk menampilkan tautan biasa; browser akan menangani pengalihan. Setelah meneruskan `onPick(item, index)`, klik akan terlebih dahulu mengubah item yang dipilih, kemudian meneruskan entri asli dan indeksnya ke callback untuk ditangani oleh aplikasi. Gunakan `setActive(-1)` untuk menghapus sorotan, dan panggil `unmount()` saat meninggalkan halaman.
+
 ## Contoh Penggunaan
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Salin komponen dengan satu klik', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Komponen salin sekali klik', '/Copy']], 0)
 ```
 
 ## Parameter dan Ekspor
 
-- Secara default mengekspor `Card(dom, item_li, onPick)`: memasang kisi kartu, setiap item berupa `[name, brief, href?]`, mengembalikan `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` mengembalikan `[init, setActive, unmount]`. Setiap item berbentuk `[name, brief, href?]`. Jika indeks tidak disertakan saat memanggil `init`, posisi pilihan yang masih valid akan tetap dipertahankan.
 - Ekspor bernama `cardOne(dom, name, brief, href, onTap)`: memasang satu kartu dan mengembalikan `unmount()`

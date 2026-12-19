@@ -2,6 +2,10 @@
 
 Siguron një sfond të unifikuar në të gjithë faqen, mëndafshi me gri të zbehtë dhe ndriçim të butë, si dhe rivendosjen bazë të formatimit; mund të ripërdoret përmes `.Bg` për kontejnerë të pavarur kanavace.
 
+## Pika kryesore të integrimit
+
+Në pikën hyrëse të aplikacionit, importoni një herë `import './ui/Bg/_.js'` për të zbatuar sfondin e faqes së plotë dhe rregullat e shkronjave. Për kontejnerët lokalë, përdorni klasën `Bg`. Nuk ka thirrje kthimi për montim as grykë për çmontim.
+
 ## Shembull përdorimi
 
 ```js

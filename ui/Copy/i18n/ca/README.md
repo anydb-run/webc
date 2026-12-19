@@ -1,6 +1,10 @@
 # Componente de botó d'icó per copiar amb un sol clic (amb avís en burbuixa i reinici automàtic)
 
-Control compacte d'icó per copiar; en passar-hi el cursor o fer-hi clic, mostra l'estat mitjançant una burbuixa emergent i es reinicia automàticament al cap de dos segons.
+En passar-hi el cursor, es mostra「Copiar」。Un cop escrit al portaretalls, es mostra「Copiat」; si el navegador rebutja l'escriptura, es mostra「Error en copiar」。L'avis es reinicia automàticament al cap de dos segons.
+
+## Punts clau de la integració
+
+Passa la funció que obté el text a `Copy(dom, textGet)`. Per exemple, per copiar el contingut d'un camp d'entrada, utilitza `Copy(dom, () => input.value)`; així només es llegeix el valor actual quan es fa clic. No cal tornar a muntar-lo quan el text canviï. En sortir de la pàgina, crida la funció de desmuntatge retornada.
 
 ## Exemple d’ús
 

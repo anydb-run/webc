@@ -1,6 +1,10 @@
 # Eén-klik-kopieerknopcomponent (met speech-bubble-hint en automatische reset)
 
-Compacte icon-knop voor kopiëren; na het zweven of klikken toont een zwevende speech-bubble de status en reset deze automatisch na twee seconden.
+Bij het eroverheen bewegen verschijnt "Kopiëren". Na het schrijven naar het klembord verschijnt "Gekopieerd"; als de browser het schrijven weigert, verschijnt "Kopiëren mislukt". De melding keert na twee seconden automatisch terug naar de oorspronkelijke staat.
+
+## Belangrijke integratiepunten
+
+Geef de functie die de tekst ophaalt door aan `Copy(dom, textGet)`. Gebruik bijvoorbeeld `Copy(dom, () => input.value)` om de inhoud van een invoerveld te kopiëren; de huidige waarde wordt pas bij een klik gelezen. Bij wijzigingen in de tekst is opnieuw monteren niet nodig. Roep bij het verlaten van de pagina de geretourneerde deinitialisatiefunctie aan.
 
 ## Gebruiksvoorbeeld
 

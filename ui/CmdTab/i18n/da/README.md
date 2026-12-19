@@ -2,6 +2,10 @@
 
 Et kommandovisepanel, der kombinerer `Tab`, `Select`, `Code` og `store`, med understøttelse af indlejrede rullemenuer i faneoverskrifter, realtidssynkronisering af kommandoudskrifter og vedvarende gemning af lokale præferencer.
 
+## Nøglepunkter for integration
+
+Hvert faneblad skal levere `renderCmd(value)`, som returnerer kommandostrengen for det aktuelle valg. Hvis der ikke er nogen rullemenuvalgmuligheder, sendes en tom liste. Faneblade og rullemenuer bruger hver deres separate lagernøgler. Når eksterne parametre ændres, kaldes `refresh()` for at genberegne kommandoen, og ved afinstallation kaldes `unmount()`.
+
 ## Brugseksempel
 
 ```js

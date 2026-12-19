@@ -2,6 +2,10 @@
 
 Exibe uma barra de progresso de carregamento com exibição adiada no topo da viewport, com atraso padrão de 200 ms para evitar cintilação em solicitações rápidas; chamadas concorrentes múltiplas são mescladas automaticamente em uma única barra de progresso.
 
+## Pontos-chave de integração
+
+Uma única tarefa assíncrona pode ser passada diretamente para `barRun(fn)`, e a contagem será interrompida tanto ao final da execução quanto em caso de erro. Ao integrar manualmente, salve o próprio `done` a cada chamada de `barStart()`. Por exemplo, passe `() => barStart()` para o `setOnStart` do [roteador](https://webc.site/zh/ui/router); o roteador o chamará ao final da navegação atual.
+
 ## Exemplos de uso
 
 ```js

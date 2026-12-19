@@ -2,6 +2,10 @@
 
 Affiche en haut de la zone de visualisation une barre de progression de chargement à affichage différé. Le délai par défaut est de 200 ms pour éviter le clignotement dû aux requêtes rapides. Les appels simultanés multiples sont automatiquement fusionnés en une seule barre de progression.
 
+## Points clés d'intégration
+
+Une tâche asynchrone unique peut être directement confiée à `barRun(fn)` ; que l'exécution se termine ou qu'une erreur soit levée, le chronométrage est arrêté. En cas d'intégration manuelle, chaque appel à `barStart()` doit conserver son propre `done`. Par exemple, si vous confiez `() => barStart()` à `setOnStart` du [routeur](https://webc.site/zh/ui/router), celui-ci l'appellera à la fin de la navigation en cours.
+
 ## Exemples d'utilisation
 
 ```js

@@ -2,6 +2,10 @@
 
 Webgune osoari gris-argiko zeta-oihalaren distira leuneko oihartzun-ondo bat egiten dio, diseinu-berregituratze oinarriarekin; `.Bg` klasearen bidez oihartzun-ontzi independenteetan berrerabil daiteke.
 
+## Konexio-puntu nagusiak
+
+Aplikazioaren sarrerako puntuan behin `import './ui/Bg/_.js'` inportatze nahikoa da orrialde osoaren atzealdearen eta letra-tipoaren arauak aplikatzeko. Toki-koontainerentzat, `Bg` klasea erabili. Ez dago muntatzeko kalerik edo deskargatzeko atzaparririk.
+
 ## Erabilera-adibidea
 
 ```js

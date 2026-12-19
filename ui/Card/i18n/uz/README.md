@@ -2,17 +2,18 @@
 
 Yarim shaffof shisha teksturali havola/amaliyot kartalari hamda moslashuvchan toʻr roʻyxatlari; sichqoncha ustiga keltirilganda oʻng tomonda ingichka strelka paydo boʻladi va faol holat yorqinlashtirishni qoʻllab-quvvatlaydi.
 
+## Integratsiya boʻyicha asosiy nuqtalar
+
+`Card(dom)` chaqirilib oʻrnatiladi, keyin `init(item_li, index?)` orqali oddiy havolalar koʻrsatilganda yoʻnaltirishni brauzer bajaradi. `onPick(item, index)` uzatilgach, bosish avval tanlangan elementni almashtiradi, soʻngra asl element va indeks qaytariish funksiyasiga oʻtkaziladi, navigatsiyani ilova amalga oshiradi. `setActive(-1)` orqali ajratishni tozalash, sahifadan chiqqanda `unmount()` chaqiriladi.
+
 ## Ishlatish namunasi
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Komponentni bir bosishda nusxalash', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+`init([['Copy', 'Bir bosishda komponentni nusxalash', '/Copy']], 0)`
 ```
 
 ## Parametrlar va eksport
 
-- Илгари `Card(dom, item_li, onPick)` функцияси кўрсатилган: карточкалар тармоғини жойлаштириш, ҳар бир элемент `[name, brief, href?]` шаклида, қайтариладиган қиймат `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` qaytishda `[init, setActive, unmount]` beradi. Har bir element `[name, brief, href?]` koʻrinishida. `init` da indeks koʻrsatilmagan taqdorda, hali ham yaroqli tanlangan oʻrin saqlanib qoladi.
 - Nomli eksport `cardOne(dom, name, brief, href, onTap)`: bitta kartani joylashtiradi va `unmount()` ni qaytaradi.

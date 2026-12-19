@@ -2,6 +2,10 @@
 
 Toont een vertraagd verschijnende laadstatusbalk bovenaan het zichtbare venster. Standaard wordt een vertraging van 200 milliseconden toegepast om flikkering bij snelle verzoeken te voorkomen. Meerdere gelijktijdige aanroepen worden automatisch samengevoegd tot één enkele balk.
 
+## Belangrijke punten voor integratie
+
+Een enkele asynchrone taak kan rechtstreeks aan `barRun(fn)` worden overgedragen; de timing stopt zodra de uitvoering is voltooid of er een fout wordt gegenereerd. Bij handmatige integratie moet bij elke `barStart()`-aanroep de eigen `done`-functie worden opgeslagen. Als u bijvoorbeeld `() => barStart()` toewijst aan `setOnStart` van de [router](https://webc.site/zh/ui/router), zal de router deze aan het einde van de huidige navigatie aanroepen.
+
 ## Gebruiksvoorbeeld
 
 ```js

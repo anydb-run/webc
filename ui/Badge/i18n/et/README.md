@@ -2,6 +2,10 @@
 
 Puhtalt stiilitud klaasist mini pillimärgid (`Badge`), mis jagavad `.BtnC`/`.BtnP`-ga klaaspinda (`--bg-ctl`), juuksesäärse piirjoone ja pehmed varjud; vaikimisi võrdlaiet arvutähistus, sisseehitatud tavapärased, põhivärvilised, edukad ja hoiatavad semantilised variandid.
 
+## Liitmise põhipunktid
+
+Pärast stiilide importimist lisage `Badge` lihtsalt loendussõlmele. Arvu uuendamisel muutke lihtsalt teksti, oleku vahetamisel vahetage klassid, näiteks `Ok`, `Err` jne – algatamist ega tellimust pole vaja. Kui oleku väljendamiseks kasutate värve, jätke ka tekstiline selgitus alles.
+
 ## Kasutusnäide
 
 ```js

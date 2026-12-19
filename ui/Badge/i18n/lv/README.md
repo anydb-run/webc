@@ -2,6 +2,10 @@
 
 Tīra stila stikla mikro tablešu nozīmīte (`.Badge`), kas koplieto stikla virsmu (`--bg-ctl`), matu biezuma apmales un maigus ēnas efektus ar `.BtnC`/`.BtnP`; pēc noklusējuma izmanto vienāda platuma ciparu rakstību un ietver standarta, galvenās krāsas, veiksmes un brīdinājuma semantiskās variācijas.
 
+## Pievienošanas galvenie punkti
+
+Pēc stilu importēšanas vienkārši pievienojiet `Badge` skaitītāja mezglam. Atjauninot skaitli, tieši mainiet tekstu, pārslēdzot stāvokli nomainiet šādas klases kā `Ok`, `Err` u.c., inicializācija vai prenumerācija nav nepieciešama. Izmantojot krāsas stāvokļa attēlošanai, vienlaikus saglabājiet arī tekstuālo norādi.
+
 ## Lietošanas piemēri
 
 ```js

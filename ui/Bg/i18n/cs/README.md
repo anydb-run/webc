@@ -2,6 +2,10 @@
 
 Poskytuje jednotné světle šedobílé hedvábné pozadí s jemným leskem a základní reset typografie pro celý web. Třídu `.Bg` lze znovu použít pro samostatné kontejnery plátna.
 
+## Klíčové body integrace
+
+V vstupním bodu aplikace stačí jednou importovat `import './ui/Bg/_.js'`, čímž se aplikují pravidla pozadí a písma pro celou stránku. Pro lokální kontejnery použijte třídu `Bg`. Neexistuje žádný mount callback ani unmount handle.
+
 ## Příklad použití
 
 ```js

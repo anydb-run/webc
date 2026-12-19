@@ -2,6 +2,10 @@
 
 Proporsiona un fons de seda suau i lluminosa de color blanc grisenc uniforme per a tot el lloc, juntament amb un restabliment bàsic de la maquetació; es pot reutilitzar en contenidors de tela independents mitjançant `.Bg`.
 
+## Punts claus de la integració
+
+Només cal importar `import './ui/Bg/_.js'` una vegada al punt d'entrada de l'aplicació per aplicar el fons de pàgina completa i les regles de tipografia. Per a contenidors locals, utilitza la classe `Bg`. No hi ha cap callback de muntatge ni cap gestor de desmuntatge.
+
 ## Exemple d'ús
 
 ```js

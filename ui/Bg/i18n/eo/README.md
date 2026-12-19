@@ -2,6 +2,10 @@
 
 Provizas tutrete unuforman helgrizblankan silkajn mildluman fonon kaj bazan tipografian repozicion, reuzebla per `.Bg` por sendependaj tela-konteniloj.
 
+## Ĉefaj punktoj de integrado
+
+En la enira punkto de la aplikaĵo, sufiĉas unufoje importi `import './ui/Bg/_.js'` por apliki la fonon kaj tipografiajn regulojn al la tuta paĝo. Por lokaj ujoj, uzu la klason `Bg`. Ne ekzistas montadaj revenvokoj aŭ demontadaj traktantoj.
+
 ## Ekzemplo de uzo
 
 ```js

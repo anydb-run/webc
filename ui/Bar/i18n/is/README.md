@@ -2,6 +2,10 @@
 
 Birtir hleðslustiku efst á sjásviðnum með tafa. Staðlað tafa er 200 millisekúndur til að koma í veg fyrir flimur við hraðar beiðnir. Fjölmörgir samhliðar köll eru sjálfkrafa sameinuð í eina stiku.
 
+## Lykilatriði við innritun
+
+Eitt asynkrón verkefni má senda beint til `barRun(fn)`; þegar framkvæmdin líkur eða villa er kastað stoppar tímamælingin. Við handvirka innritun þarf að vista eigin `done` í hvert sinn sem `barStart()` er kallað. Til dæmis má senda `() => barStart()` til `setOnStart` [leiðangreiðslunnar](https://webc.site/zh/ui/router), sem kallar það þegar leiðangreiðslunni er lokið.
+
 ## Dæmi um notkun
 
 ```js

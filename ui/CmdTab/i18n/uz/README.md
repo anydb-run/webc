@@ -2,6 +2,10 @@
 
 `Tab`, `Select`, `Code` va `store` elementlarini birlashtirgan murakkab buyruqlarni ko'rsatish paneli; vkladka sarlavhasiga tusiruvchi ro'yxat variantlarini joylashtirish, buyruq chiqarilmalari bilan real vaqt rejimida o'zaro bog'lashni va mahalliy afzalliklarni saqlab qolishni qo'llab-quvvatlaydi.
 
+## Ulashish bo'yicha asosiy jihatlar
+
+Har bir yorliq `renderCmd(value)` funksiyasini taqdim etishi kerak, ya'ni joriy tanlovga mos buyruq satrini qaytaradi. Tushirib ochiladigan tanlovlar bo'lmasa, bo'sh ro'yxat uzatiladi. Yorliq va tushirib ochiladigan ro'yxat alohida saqlash kalitlaridan foydalanadi. Tashqi parametrlar o'zgargach, buyruqlarni qayta hisoblash uchun `refresh()` chaqiriladi, yukdan olinganda esa `unmount()` chaqiriladi.
+
 ## Ishlatish misoli
 
 ```js

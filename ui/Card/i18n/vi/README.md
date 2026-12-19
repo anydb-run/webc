@@ -2,17 +2,18 @@
 
 Thẻ liên kết/thao tác có hiệu ứng kính mờ bán trong suốt và danh sách lưới tự thích ứng; khi di chuột sẽ hiện mũi tên nhỏ bên phải và hỗ trợ làm nổi bật trạng thái được kích hoạt.
 
+## Các điểm chính khi tích hợp
+
+Khi gọi `Card(dom)` để gắn thẻ, sau đó dùng `init(item_li, index?)` để hiển thị liên kết thông thường, trình duyệt sẽ chịu trách nhiệm chuyển hướng. Sau khi truyền `onPick(item, index)`, việc nhấp chuột sẽ chuyển đổi mục được chọn trước, sau đó chuyển mục gốc và chỉ số cho hàm callback để ứng dụng xử lý điều hướng. Dùng `setActive(-1)` để xóa bỏ trạng thái nổi bật, và khi rời khỏi trang thì gọi `unmount()`。
+
 ## Ví dụ sử dụng
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Sao chép thành phần bằng một cú nhấp', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Sao chép thành phần với một cú nhấp', '/Copy']], 0)
 ```
 
 ## Tham số và xuất
 
-- Mặc định xuất `Card(dom, item_li, onPick)`: gắn lưới thẻ, mỗi mục là `[name, brief, href?]`, trả về `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` trả về `[init, setActive, unmount]`. Mỗi mục có dạng `[name, brief, href?]`. Khi `init` không có chỉ số, vị trí được chọn vẫn hợp lệ sẽ được giữ nguyên.
 - Xuất có tên `cardOne(dom, name, brief, href, onTap)`: gắn một thẻ duy nhất và trả về `unmount()`

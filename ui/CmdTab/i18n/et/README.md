@@ -2,6 +2,10 @@
 
 Kombineerib `Tab`, `Select`, `Code` ja `store` komposiitkäskude kuvamise paneeliks, mis toetab rippmenüüde sisseehitamist vahekaartide pealkirjadesse, käskude väljundi reaalajas seotud uuendamist ning kohalike eelistuste püsivat salvestamist.
 
+## Ühenduse põhipunktid
+
+Iga vahekaart peab pakkuma `renderCmd(value)`-funktsiooni, mis tagastab senise valikuga seotud käsurea. Kui rippmenüü valikuid pole, edastage tühi loend. Vahekaart ja rippmenüü kasutavad igaüks eraldiseisvat salvestusvõtit. Pärast väliste parameetrite muutumist kutsuge `refresh()`, et käsk uuesti arvutada, desinstallimisel kutsuge `unmount()`.
+
 ## Kasutusnäide
 
 ```js

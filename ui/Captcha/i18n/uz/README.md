@@ -1,17 +1,47 @@
-# Ko‘p bosqichli ikkilik tizimdagi nuqtani tanlash kaptchasi
+# Oqimli yorug'likda bosib tanlash CAPTCHA
 
-`@i18n.site/icode` ikkilik kodlash protokoliga asoslangan belgilash orqali tasdiqlash komponenti; ichida `POST /captcha` orqali sinov olish, muvaffaqiyatsizlikda joyida yangilash, ko'p tilli real vaqtda almashish va FIFO ketma-ket pop-up navbatchasi mavjud. `hix` ramkasining server tomonidagi tasdiqlash middleware'iga hamda `reqCap` faol tasdiqlashiga mos.
+Yuqoridagi ko'rsatmalarda ko'rsatilgan ketma-ketlikda oqimlanayotgan yulduz tumanida uchta shaklga o'z navbatida bosing. Belgilangan raqamga bosish shu va undan keyingi bosishlarni bekor qiladi, yangilash tugmasiga bosish esa yangi savolga o'tadi.
 
-- Ulash: `Captcha(dom, onSubmit, opt_li?)` ochirib qo'yish funksiyasini qaytaradi. `POST` so'rovi orqali `CAP_PATH` (standart: `/captcha`) manzildan `Challenge` kadr olinadi; belgilash tugagach `(Seed, Vec<(u16, u16)>)` kodlanib `onSubmit(frame, signal)` chaqiriladi: `Uint8Array` qaytarilsa sinov joyida yangilanadi, `false` qaytarilsa sinov qayta olinadi, `true` yoki `undefined` qaytarilsa tugallangan holatga o'tiladi va `CAP_DONE` ishga tushiriladi
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` shisha pop-upda tasdiqlashni ishga tushiradi va `onSubmit` ni uzatadi; tugallanganda `true`, pop-up yopilganda yoki tashqi `CAP_SIGNAL` to'xtatganda `undefined` qaytaradi
-- Integratsiya: `captchaSolver(opt_li?)` `[handler, abort]` FIFO ketma-ket pop-up ishlovchisini qaytaradi; `captchaSolve` standart instans bo'lib, to'g'ridan-to'g'ri `netConf([[NET_ON_CAPTCHA, captchaSolve]])` ga uzatish mumkin. Bir nechta tasdiqlash so'rovi bir vaqtda ishga tushirilganda ular kelish tartibida birma-bir pop-upda ochiladi; navbatchada kutayotgan chaqiruv `AbortSignal` orqali to'xtatilganda joriy pop-upga xalaqit bermasdan darhol chiqadi, joriy faol chaqiruvni to'xtatish yoki pop-upni yopish esa navbatchadagi keyingi elementga o'tadi
-- Kodlash-dekodlash: `js/codec.js` `@i18n.site/icode` eksporti `challengeDecode` va `clickEncode` dan qayta foydalanadi; koordinatalar to'g'ridan-to'g'ri raqamli massiv sifatida uzatiladi
+Komponentni o'rnatish uchun `webc add Captcha` buyrug'ini ishga tushiring; savollar va tekshiruv natijalari callback orqali taqdim etiladi. [hix](https://crates.io/crates/hix) backend dan foydalanilganda to'g'ridan-to'g'ri `webc add Captcha.hix`ni ishga tushiring, [CAPTCHA integratsiyasi](https://webc.site/zh/ui/Captcha.hix)ga qarang.
 
-## Parametr doimiy qiymatlari (`[[kalit, qiymat], ...]`)
+## Standart integratsiya
 
-- `CAP_PATH`: sinov kadrini olish uchun `POST` yo'li yoki manzili, standartda `/captcha`
-- `CAP_CHALLENGE`: ixtiyoriy oldindan yuklanadigan ikkilik sinov kadrining `Uint8Array` qiymati; tahlil muvaffaqiyatsiz bo'lsa avtomatik `CAP_PATH` ga qaytiladi
-- `CAP_DOM`: ixtiyoriy pop-up ulanadigan konteyner tuguni
-- `CAP_SIGNAL`: ixtiyoriy `AbortSignal`; to'xtatilganda pop-up yopiladi va bajarilayotgan so'rov bekor qilinadi
-- `CAP_DONE`: ixtiyoriy tugallanish callback'isi; muvaffaqiyat holati ko'rsatilgach ishga tushiriladi
-- `SOLVER_FN` / `SOLVER_ABORT`: `captchaSolver()` qaytaradigan demak indeks doimiy qiymatlari
+[api](https://webc.site/zh/ui/api) orqali butun sayt so'rovlarini tashkilagach, `Captcha.hix/default.js` savolni avtomatik oladi, [Box](https://webc.site/zh/ui/Box) ni ochadi va javob bilan asl so'rovni qayta urinish qildiradi. Sayt sahifasida modal oyna yaratish yoki yuborish funksiyasini ro'yxatga olish shart emas.
+
+## Mustaqil integratsiya
+
+Savol olish va yuborish ikkalasi ham majburiy amallardir; har tekshiruv mustaqil tashkil etiladi.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Savol olish va tekshiruvning qaytariladigan qiymatlari
+
+Ikkala callback ham to'g'ridan-to'g'ri massiv yoki asinxron ravishda shu massivni qaytara oladi. Doimiy qiymatlar `./ui/Captcha/_.js` dan import qilinadi.
+
+- `load(signal)` bir savolni `[seed, round_li, width, height]` shaklida qaytaradi. `seed` — yuborilganda o'zgarishsiz qaytariladigan savol identifikatori; eni va balandligi asl rasm piksellarida ifodalanadi.
+- `round_li` da har bor `[kind, hint_li, image]` shaklida bo'ladi. Bosib tanlash savollari uchun `kind` qiymati `KIND_ICON` (raqam 1). `hint_li` bosish tartibida joylashtirilgan SVG Bloblardan iborat; bosishlar soni `hint_li.length` ga teng. `image` — animatsiyali WebP Blob.
+- `submit(seed, click_li, signal)` har bor bo'yicha birlashtirilgan asl rasm koordinatalarini `[[x, y], ...]` qabul qiladi. Muvaffaqiyatli bo'lganda `[PASS]` qaytariladi. Xato javobda `[RETRY]` qaytarilganda komponent `load` ni qayta chaqiradi; `[RETRY, next]` qaytarilganda keyingi savol to'g'ridan-to'g'ri ko'rsatiladi. `next` `load` qaytariladigan formatga o'xshaydi.
+- So'rovda xatolik yuzaga kelganda exception tashlanadi; hali joylashtirilgan komponent 3 soniya hisoblab o'tgach yangi savol olishga o'tadi. Ikkala callback ham `AbortSignal` qabul qiladi; ochirilganda joriy so'rov to'xtatiladi.
+
+## Joylashtirish va modal oyna
+
+- `mount(dom, onDone?, challenge?)` ochirish funksiyasini qaytaradi. Tekshiruvdan o'tgach `onDone()` chaqiriladi.
+- `open(signal?, challenge?, dom?)` ulangan modal oynani ochadi; muvaffaqiyatdan keyin `true`, yopish yoki to'xtatishdan keyin `false` qaytaradi. Mavjud savol va belgilangan modal konteyner uzatish mumkin.
+- Ichkaridan joylash uchun `const unmount = mount(dom, onDone)` dan foydalaning; sahifadan chiqishda `unmount()` ni chaqiring.
+- Faqat ichkaridan joylash uchun default eksport `Captcha(dom, load, submit, onDone?, challenge?)` dan ham foydalanish mumkin; savol olish va yuborish funksiyalari shunday joy bo'yicha uzatiladi.
+- Kodlari ochilgan `challenge` uzatilsa, birinchi savol olish bosqichi o'tkazib yuboriladi.
+
+## Lokal demo
+
+Demo saytning `/captcha/` katalogidan statik fayllarni yuklaydi va Web Worker ichida server bilan umumiy Rust kodini ishga tushiradi. Layout, zarra chizish, animatsiyali WebP kodlash va bosib tanlash tekshiruvi butunlay brauzerda amalga oshiriladi; biznes API ga ulanish talab qilinmaydi.
+
+Ichkaridan joylashgan va modal oyna har biri o'z joriy savolini saqlaydi. Yangilash eski savolni almashtiradi, xato javob yoki muddati tugashi esa yangi savol hosil qiladi. Modal oynani yopish yoki komponentni ochirish mos Worker to'xtatiladi.
+
+Demo yangilash uchun `captcha_verify` katalogida `./wasm.sh` va `bun tests/wasm.js` ni ishga tushiring, so'ng `npm/` dagi `captcha_verify.js` va `captcha_verify_bg.wasm` ni birga saytning `public/captcha/` ga nusxalang.
+
+Ishga tushirilgan rejimda savollarni generatsiya qilish va javoblarni tekshirish server tomonida amalga oshiriladi; brauzer qabul qilingan animatsiyani to'g'ridan-to'g'ri ijro etadi. Komponent faqat savol rasmidagi maydon asosida asl rasm koordinatalarini hisoblaydi; masshtablash yoki qator almashtirish ko'rsatma panelni bosish joylariga kiritmaydi.

@@ -2,6 +2,10 @@
 
 V hornej časti výseku sa zobrazí lišta postupu načítania s oneskoreným zobrazením. Predvolené oneskorenie 200 ms slúži na vyhnutie sa blikaniu pri rýchlych požiadavkách; viacero súbežných volaní sa automaticky zlúči do jednej lišty postupu.
 
+## Kľúčové body integrácie
+
+Jednu asynchrónnu úlohu možno priamo odovzdať do `barRun(fn)`; po dokončení alebo po vyvolaní chyby sa meranie času zastaví. Pri manuálnej integrácii si treba pri každom volaní `barStart()` uložiť vlastný `done`. Napríklad odovzdajte `() => barStart()` do `setOnStart` komponentu [router](https://webc.site/zh/ui/router) – router ho zavolá po skončení aktuálnej navigácie.
+
 ## Príklad použitia
 
 ```js

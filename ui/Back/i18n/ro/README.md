@@ -2,6 +2,10 @@
 
 Buton circular de întoarcere cu sticlă mată, conform specificațiilor butoanelor globale de instrumente, care suportă redirecționarea prin link și callback-uri personalizate la clic.
 
+## Puncte cheie pentru integrare
+
+La momentul legării, este suficient să transmiteți `Back(dom, href)`. La integrarea rutării, transmiteți și `onTap(event)`; componenta va bloca redirecționarea implicită a linkului, iar funcția de callback va decide destinația. Pentru butoane simple, folosiți o adresă goală. Pentru a elimina navigarea, apelați funcția de dezinstalare returnată.
+
 ## Exemplu de utilizare
 
 ```js

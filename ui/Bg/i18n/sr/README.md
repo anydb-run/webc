@@ -2,6 +2,10 @@
 
 Pruža ujednačenu svetlo sivo-belu svilenastu pozadinu s mekom svetlošću i osnovno resetovanje tipografije za ceo sajt; klasu `.Bg` možete ponovo koristiti u nezavisnim platno kontejnerima.
 
+## Кључне тачке за интеграцију
+
+У улазној тачки апликације довољно је једном увести `import './ui/Bg/_.js'` и правила за позадину и фонт се примењују на целој страници. За локалне контејнере користите класу `Bg`. Не постоје нити колбек за качење нити хендлер за уклањање.
+
 ## Primer korišćenja
 
 ```js

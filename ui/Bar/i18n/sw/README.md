@@ -2,6 +2,10 @@
 
 Onyesha ukanda wa maendeleo wa kupakia wenye uonekano wa kuchelewa kwenye juu ya dirisha la kuangalia; kwa chaguo-msingi unachelewa kwa milisecundo 200 ili kuepuka kung'aa kutoka kwa maombi ya haraka, na miito mingi ya mikakati hujumuishwa kiotomatiki kuwa ukanda mmoja wa maendeleo.
 
+## Mambo muhimu ya kuunganisha
+
+Kazi moja ya asenka inaweza kutoewa moja kwa moja `barRun(fn)`; kutimiza uhalishaji au kutoa kosa vitasimamisha usomaji wa muda. Wakati wa kuunganisha kwa mkono, kila mara `barStart()` inahitaji kuhifadhi `done` yake. Kwa mfano, toa `() => barStart()` kwa `setOnStart` ya [router](https://webc.site/zh/ui/router); router itaita ukifika mwishoni mwa usafiri huu.
+
 ## Mfano wa matumizi
 
 ```js

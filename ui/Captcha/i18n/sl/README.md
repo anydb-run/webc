@@ -1,17 +1,47 @@
-# Večkorakova binarna CAPTCHA z izbiro točk
+# Kapča za izbiro točk z tekočo svetlobo
 
-Komponenta za CAPTCHA z izbiro točk, zasnovana na protokolu binarnega kodiranja `@i18n.site/icode`, z vgrajenim pridobivanjem izziva prek `POST /captcha`, osveževanjem na mestu ob neuspehu, preklopom med jeziki v realnem času in zaporedno čakalno vrsto pojavnih oken FIFO, združljiva s posredniškim programom za CAPTCHA na strežniku okvira `hix` in aktivnim preverjanjem `reqCap`.
+Po navodilih zgoraj zaporedoma kliknite tri oblike v tekoči meglici. S klikom na označeno številko prekličete ta in vse nadaljnje klikke, s klikom na gumb za osvežitev pa zamenjate nalogo.
 
-- Vpenjanje: `Captcha(dom, onSubmit, opt_li?)` vrne funkcijo za odvpenjanje. Z zahtevo `POST` na `CAP_PATH` (privzeto `/captcha`) se pridobi sličica `Challenge`; po končanem kliku se kodirana vrednost `(Seed, Vec<(u16, u16)>)` pošlje v `onSubmit(frame, signal)`: ob povratu `Uint8Array` se izziv osveži na mestu, ob povratu `false` se izziv znova pridobi, ob povratu `true` ali `undefined` se preide v končno stanje in sproži `CAP_DONE`.
-- Pojavno okno: `captchaOpen(onSubmit, opt_li?)` zažene CAPTCHA v steklenem pojavnem oknu in posreduje `onSubmit`; ob koncu vrne `true`, ob zaprtju pojavnega okna ali prekinitvi z zunanjim `CAP_SIGNAL` pa `undefined`.
-- Integracija: `captchaSolver(opt_li?)` vrne `[handler, abort]`, procesor pojavnih oken FIFO; `captchaSolve` je privzeti primer, ki ga je mogoče neposredno vključiti v `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Ob sočasnem sproženju več zahtev CAPTCHA se pojavnih oken odpre eno za drugim po načelu FIFO; če klic, ki čaka v vrsti, prekine `AbortSignal`, se takoj konča, ne da bi prekinil trenutno pojavno okno; prekinitev trenutno dejavnega klica ali zaprtje pojavnega okna pa preusmeri na naslednji čakajoči klic.
-- Kodiranje in dekodiranje: `js/codec.js` ponovno uporablja izvoženi `challengeDecode` in `clickEncode` iz `@i18n.site/icode`, koordinate pa se neposredno prenašajo kot polja števil.
+Izvedite `webc add Captcha` za namestitev komponente in prek povratnih klicev posredujte naloge ter rezultate preverjanja. Če uporabljate zaledje [hix](https://crates.io/crates/hix), neposredno izvedite `webc add Captcha.hix`; oglejte si [vključitev CAPTCHA-ja](https://webc.site/zh/ui/Captcha.hix).
 
-## Konstante možnosti (`[[ključ, vrednost], ...]`)
+## Privzeto vključevanje
 
-- `CAP_PATH`: pot ali naslov za zahtevo `POST` za pridobitev sličice izziva, privzeto `/captcha`
-- `CAP_CHALLENGE`: neobvezna vnaprej naložena binarna sličica izziva `Uint8Array`; ob neuspešni razčlenitvi se samodejno preklopi na `CAP_PATH`
-- `CAP_DOM`: neobvezno vozlišče vsebnika za vpenjanje pojavnega okna
-- `CAP_SIGNAL`: neobvezen `AbortSignal`; ob prekinitvi zapre pojavno okno in prekine zahteve v teku
-- `CAP_DONE`: neobvezna povratna funkcija ob koncu, ki se sproži po končanem prikazu uspešnega stanja
-- `SOLVER_FN` / `SOLVER_ABORT`: konstanti indeksov v tuplu, ki ga vrne `captchaSolver()`
+Ko z [api](https://webc.site/zh/ui/api) inicializirate zahteve za celotno spletno mesto, bo `Captcha.hix/default.js` samodejno pridobil nalogo, odprl [Box](https://webc.site/zh/ui/Box) in z odgovorom znova poskusil izvesti prvotno zahtevo. Strani ni več treba ustvarjati pojavnega okna ali registrirati funkcije za oddajo.
+
+## Samostojno vključevanje
+
+Pridobitev naloge in oddaja odgovora sta obvezni; vsako preverjanje se inicializira neodvisno.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Vračljane vrednosti pridobitve naloge in preverjanja
+
+Oba povratna klica lahko neposredno vrnejo polje ali pa asinhrono vrnejo isto polje. Konstante uvozite iz `./ui/Captcha/_.js`.
+
+- `load(signal)` vrne nalogo v obliki `[seed, round_li, width, height]`. `seed` je identifikator naloge, ki se ob oddaji vrne nespremenjen; širina in višina sta podani v izvirnih slikovnih pikslih.
+- Vsaka runda v `round_li` je oblike `[kind, hint_li, image]`. Vrednost `kind` za izbiro s klikom je `KIND_ICON` (številka 1). `hint_li` vsebuje SVG Blob-e, razporejene po vrstnem redu klikov; število klikov je enako `hint_li.length`. `image` je animirani WebP Blob.
+- `submit(seed, click_li, signal)` sprejme združene koordinate izvirne slike po rundah `[[x, y], ...]`. Ob uspehu vr
+- Ob napaki zahteve se vrže napaka; še vedno priklopljene komponente po odštetju 3 sekund ponovno poiščejo vprašanje. Oba povratna klica sprejemata `AbortSignal`, ob odklopu pa se trenutna zahteva prekliče.
+
+## Priklop in pojavno okno
+
+- `mount(dom, onDone?, challenge?)` vrne funkcijo za odklop. Po uspehu se pokliče `onDone()`.
+- `open(signal?, challenge?, dom?)` odpre povezano pojavno okno; po uspehu vrne `true`, ob zaprtju ali preklicu pa `false`. Prenesti lahko obstoječe vprašanje in določeno vsebnik pojavnega okna.
+- Ob vgrajeni rabi uporabite `const unmount = mount(dom, onDone)` in ob zapustitvi strani pokličite `unmount()`.
+- Če potrebujete le vgrajeno rabo, lahko uporabite tudi privzeti izvoz `Captcha(dom, load, submit, onDone?, challenge?)`, pri čemer funkciji za pridobitev vprašanja in oddajo odgovora prav tako prenesete glede na položaj.
+- Če prenesete že dekodiran `challenge`, lahko preskočite prvo pridobitev vprašanja.
+
+## Lokalna demonstracija
+
+Demonstracija naloži statične datoteke iz imenika `/captcha/` na spletnem mestu in v delovnem procesu Web Worker zažene Rust kodo, ki jo deli s strežnikom. Postavitev, risanje delcev, kodiranje animiranih slik WebP in preverjanje klikov potekajo v brskalniku, zato ni treba povezati s poslovnim vmesnikom.
+
+Vgrajena različica in pojavno okno vsaka hranita svoje trenutno vprašanje. Osvežitev nadomesti staro vprašanje; napačen odgovor ali potek roka ustvari novo. Zaprtje pojavnega okna ali odklop komponente prekine ustreznega delovnega procesa.
+
+Med posodabljanjem demonstracije v imeniku `captcha_verify` zaženite `./wasm.sh` in `bun tests/wasm.js`, nato pa datoteki `captcha_verify.js` in `captcha_verify_bg.wasm` iz `npm/` skupaj kopirajte v `public/captcha/` tega spletnega mesta.
+
+Ob uradni integraciji strežnik ustvari vprašanja in preveri odgovore, brskalnik pa neposredno predvaja prejeto animacijo. Komponenta le preslika koordinate izvorne slike glede na območje slike vprašanja; povečava ali prelom vrstice ne upošteva vrstice namigov pri določanju mesta klika.

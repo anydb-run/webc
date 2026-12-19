@@ -2,6 +2,10 @@
 
 Runder Milchglas-Rückgängig-Button, der den Spezifikationen der globalen Werkzeug-Buttons entspricht und sowohl Link-Weiterleitungen als auch benutzerdefinierte Klick-Callbacks unterstützt.
 
+## Wichtige Punkte zur Anbindung
+
+Nur bei Verlinkung `Back(dom, href)` übergeben. Bei Routenanbindung zusätzlich `onTap(event)` übergeben – die Komponente unterdrückt die Standard-Weiterleitung des Links und der Callback bestimmt die Zieladresse. Für reine Buttons leere Adresse. Beim Entfernen der Navigation die zurückgegebene Cleanup-Funktion aufrufen.
+
 ## Anwendungsbeispiel
 
 ```js

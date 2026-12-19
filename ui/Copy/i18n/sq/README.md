@@ -1,6 +1,10 @@
 # Komponenti i butonit të ikonës për kopjim me një klik (me këshillë flluske dhe rikthim automatik)
 
-Kontroll kompakt i kopjimit me ikonë; pas mbajtjes së kursorit mbi të ose klikimit, shfaq statusin përmes një flluske lundruese dhe rikthehet automatikisht pas dy sekondash.
+Kur kaloni mbi elementin, shfaqet «Kopjo». Pas shkruarjes në clipboard, shfaqet «U kopjua»; kur shfletuesi e refuzon shkruarjen, shfaqet «Kopjimi dështoi». Njoftimi rikthehet automatikisht pas dy sekondash.
+
+## Pika kryesore të integrimit
+
+Transmetojeni funksionin që merr tekstin te `Copy(dom, textGet)`. Për shembull, për të kopjuar përmbajtjen e kutisë së hyrjes, përdorni `Copy(dom, () => input.value)`, kështu që vlera aktuale lexohet vetëm në klikim. Nuk ka nevojë për rimontim kur teksti ndryshon. Kur largoheni nga faqja, thirrni funksionin e çinstalimit që kthen.
 
 ## Shembull përdorimi
 

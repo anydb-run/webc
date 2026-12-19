@@ -1,6 +1,10 @@
 # Komponen tombol salin ikon sekali klik (dengan tooltip gelembung dan reset otomatis)
 
-Kontrol salin ikon yang ringkas; saat di-hover atau diklik, statusnya ditampilkan melalui tooltip gelembung dan otomatis direset setelah dua detik.
+Saat diarahkan, tampilkan「Salin」. Setelah ditulis ke papan klip, tampilkan「Tersalin」; bila browser menolak menulis, tampilkan「Gagal menyalin」. Notifikasi akan kembali normal secara otomatis setelah dua detik.
+
+## Poin integrasi
+
+Teruskan fungsi pengambilan teks ke `Copy(dom, textGet)`. Misalnya, untuk menyalin isi kotak input gunakan `Copy(dom, () => input.value)`, sehingga nilai saat ini baru dibaca saat diklik. Tidak perlu mount ulang jika teks berubah. Panggil fungsi unmount yang dikembalikan saat meninggalkan halaman.
 
 ## Contoh penggunaan
 

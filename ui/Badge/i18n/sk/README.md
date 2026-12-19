@@ -2,6 +2,10 @@
 
 Čisto štýlová sklenená miniatúrna odznaková kapsula (`.Badge`), ktorá zdieľa sklenený povrch (`--bg-ctl`), vlasové okraje a jemné tiene s `.BtnC`/`.BtnP`; predvolená typografia s číslicami v rovnakej šírke, zabudované sémantické varianty pre bežný, hlavný, úspešný a varovný stav.
 
+## Kľúčové body napojenia
+
+Po doimportovaní štýlov stačí k uzlu počítadla pridať `Badge`. Pri aktualizácii počtu text jednoducho upravte, pri prepínaní stavu vymieňajte triedy ako `Ok`, `Err` a pod. Nie je potrebná inicializácia ani odber. Ak stav vyjadrujete farbou, súčasne ponechajte textové vysvetlenie.
+
 ## Príklad použitia
 
 ```js

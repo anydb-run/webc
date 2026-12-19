@@ -2,6 +2,10 @@
 
 Nagbibigay ng isang uniform na light grayish-white na silk soft-light background at basic typography reset para sa buong site, na maaaring gamitin muli sa mga hiwalay na canvas container sa pamamagitan ng `.Bg`.
 
+## Mga pangunahing punto sa pag-integrate
+
+Sa entry point ng application, i-import nang isang beses ang `import './ui/Bg/_.js'` para mailapat ang background at mga panuntunan sa font sa buong page. Para sa lokal na container, gamitin ang `Bg` class. Walang mounting callback o unmount handle.
+
 ## Halimbawa ng paggamit
 
 ```js

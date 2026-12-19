@@ -2,6 +2,10 @@
 
 En panel som kombinerar kommandon från `Tab`, `Select`, `Code` och `store`, med stöd för rullgardinsmenyer i flikrubriker, realtidskoppling av kommandoutdata och persistent lagring av lokala inställningar.
 
+## Viktiga punkter för anslutning
+
+Varje flik ska tillhandahålla `renderCmd(value)`, som returnerar kommandosträngen för det aktuella alternativet. Skicka en tom lista om det saknas rullgardinsalternativ. Flikar och rullgardinsmenyer använder var sin egen lagringsnyckel. Anropa `refresh()` för att beräkna om kommandot när externa parametrar ändras. Anropa `unmount()` vid avmontering.
+
 ## Användningsexempel
 
 ```js

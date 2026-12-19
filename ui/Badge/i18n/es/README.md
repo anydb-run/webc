@@ -2,6 +2,10 @@
 
 Insignia tipo pastilla de vidrio con estilo puro (`.Badge`) que comparte la superficie de vidrio (`--bg-ctl`), el borde de filigrana y la sombra suave con `.BtnC`/`.BtnP`; por defecto usa tipografía numérica monoespaciada e incluye variantes semánticas estándar, de color principal, de éxito y de advertencia.
 
+## Puntos clave de integración
+
+Tras importar los estilos, añade `Badge` al nodo de recuento. Para actualizar la cantidad, modifica directamente el texto; para cambiar el estado, alterna entre clases como `Ok` o `Err`, sin necesidad de inicializar ni suscribirse. Si usas colores para indicar el estado, conserva también la descripción textual.
+
 ## Ejemplos de uso
 
 ```js

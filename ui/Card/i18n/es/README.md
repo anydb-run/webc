@@ -2,17 +2,18 @@
 
 Tarjetas de enlace/acción con textura de vidrio translúcido y listas de cuadrícula adaptativas; al pasar el cursor, aparece una flecha fina a la derecha y se admite el resaltado en estado activo.
 
+## Puntos clave de integración
+
+Al llamar `Card(dom)` para montar el componente y después usar `init(item_li, index?)` para mostrar enlaces normales, el navegador se encarga de la redirección. Si se pasa `onPick(item, index)`, al hacer clic primero se cambia el elemento seleccionado y luego se entregan el elemento original y su índice a la función de devolución para que la aplicación gestione la navegación. Usa `setActive(-1)` para eliminar el resaltado y, al salir de la página, llama a `unmount()`.
+
 ## Ejemplos de uso
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Copiar componente con un solo clic', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Copiar componente con un clic', '/Copy']], 0)
 ```
 
 ## Parámetros y exportaciones
 
-- Por defecto, se exporta `Card(dom, item_li, onPick)`: monta una cuadrícula de tarjetas, donde cada elemento es `[name, brief, href?]`, y devuelve `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` devuelve `[init, setActive, unmount]`. Cada elemento tiene el formato `[name, brief, href?]`. Si en `init` se omite el índice, se conserva la posición seleccionada siempre que siga siendo válida.
 - Exportación nombrada `cardOne(dom, name, brief, href, onTap)`: monta una única tarjeta y devuelve `unmount()`

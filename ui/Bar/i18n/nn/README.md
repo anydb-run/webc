@@ -2,6 +2,10 @@
 
 Viser ein lastemålestokk med forseinking øvst i synsfeltet. Standardforseinkinga er 200 millisekund for å unngå blink ved raske førespurnader, og fleire samtidige kallar blir automatisk slått saman til éin og same målestokk.
 
+## Viktige punkt ved tilkopling
+
+Ei enkelt asynkron oppgåve kan sendast direkte til `barRun(fn)`. Når oppgåva er ferdig eller kastar ein feil, blir tidsmålinga stansa. Ved manuell tilkopling må du lagre din eigen `done` kvar gong du kallar `barStart()`. Dersom du til dømes sender `() => barStart()` til `setOnStart` i [ruting](https://webc.site/zh/ui/router), vil rutinga kalle han når den aktuelle navigeringa er avslutta.
+
 ## Bruksempel
 
 ```js

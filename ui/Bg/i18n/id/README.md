@@ -2,6 +2,10 @@
 
 Menyediakan latar belakang sutra lembut berwarna abu-abu keputihan yang seragam di seluruh situs serta pengatur ulang tata letak dasar, dapat digunakan kembali untuk wadah kanvas independen melalui `.Bg`.
 
+## Poin utama integrasi
+
+Di titik masuk aplikasi, cukup impor sekali `import './ui/Bg/_.js'` untuk menerapkan aturan latar belakang dan font ke seluruh halaman. Untuk kontainer lokal, gunakan kelas `Bg`. Tidak ada callback mount maupun handle unmount.
+
 ## Contoh Penggunaan
 
 ```js

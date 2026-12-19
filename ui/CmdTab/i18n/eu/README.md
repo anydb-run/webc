@@ -2,6 +2,10 @@
 
 `Tab`, `Select`, `Code` eta `store` konbinatzen dituen komando konposatuen erakusketa-panela; fitxaren izenburuetan beherako aukerak integratzea, komandoen irteerarekin errealitatean lotutako koordinazioa eta tokiko hobespenen iraunkortasuna ahalbidetzen ditu.
 
+## Konexio-puntu nagusiak
+
+Fitxa bakoitzak `renderCmd(value)` funtzioa eskaini behar du, aukera unekoari dagokion agindu-katea itzultzeko. Aukera erorkorrik ez dagoenean, zerrenda hutsa igorri. Fitxek eta zerrenda erorkorrek biltegiratze-giltza independenteak erabiltzen dituzte. Kanpoko parametroak aldatu ondoren, `refresh()` deitu agindua berriz kalkulatzeko; desmuntatzean, `unmount()` deitu.
+
 ## Erabilera-adibidea
 
 ```js

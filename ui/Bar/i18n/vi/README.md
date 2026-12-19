@@ -2,6 +2,10 @@
 
 Hiển thị thanh tiến trình tải với độ trễ ở đầu viewport, mặc định trễ 200 mili-giây để tránh nhấp nháy do yêu cầu nhanh, nhiều lần gọi đồng thời sẽ tự động hợp nhất thành một thanh tiến trình duy nhất.
 
+## Các điểm chính khi tích hợp
+
+Một tác vụ bất đồng bộ đơn lẻ có thể được giao trực tiếp cho `barRun(fn)`, việc đếm thời gian sẽ dừng lại khi tác vụ hoàn tất hoặc ném ra lỗi. Khi tích hợp thủ công, mỗi lần gọi `barStart()` đều cần lưu lại hàm `done` của riêng nó. Ví dụ, nếu giao `() => barStart()` cho `setOnStart` của [router](https://webc.site/zh/ui/router), router sẽ gọi hàm này khi lần điều hướng hiện tại kết thúc.
+
 ## Ví dụ sử dụng
 
 ```js

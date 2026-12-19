@@ -2,6 +2,10 @@
 
 Veitir vefsíðunni í heild samræmdan ljósgráhvítan silkitraktan mjúkan ljósbakgrunn og endurstillingu á grunnuppsetningu; hægt er að endurnýta `.Bg` í sjálfstæðum duka-rúmum.
 
+## Aðgangsráðstefnur
+
+Í aðgangspunkti forritsins er nóg að innflytja `import './ui/Bg/_.js'` einu sinni til að beita bakgrunni og letreglum á allri síðunni. Fyrir staðbundna íhluti er flokkurinn `Bg` notaður. Engin festingarafturköll né afburðarhandföng eru til staðar.
+
 ## Dæmi um notkun
 
 ```js

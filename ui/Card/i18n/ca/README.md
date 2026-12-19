@@ -2,17 +2,18 @@
 
 Targetes de vincles/operacions amb aspecte de vidre semitransparent i llistes de graella adaptatives; en passar-hi el cursor, apareix una fletxa fina a la dreta i admeten un estat actiu ressaltat.
 
+## Punts claus d'integració
+
+Munta el component cridant `Card(dom)` i mostra enllaços normals amb `init(item_li, index?)`; en aquest cas, el navegador gestiona la navegació. Si passes `onPick(item, index)`, en fer clic es canvia primer l'element seleccionat i després es lliuren l'element original i l'índex a la callback perquè l'aplicació gestionin la navegació. Utilitza `setActive(-1)` per eliminar el ressaltat i crida `unmount()` en sortir de la pàgina.
+
 ## Exemples d'ús
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Copia el component amb un sol clic', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Copiar el component amb un clic', '/Copy']], 0)
 ```
 
 ## Paràmetres i exportacions
 
-- Per defecte, s'exporta `Card(dom, item_li, onPick)`: munta una graella de targetes, on cada element és `[name, brief, href?]`, i retorna `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` retorna `[init, setActive, unmount]`. Cada entrada té el format `[name, brief, href?]`. Si `init` omet l'índex, es manté la posició seleccionada sempre que continuï sent vàlida.
 - Exportació anomenada `cardOne(dom, name, brief, href, onTap)`：munta una única targeta i retorna `unmount()`

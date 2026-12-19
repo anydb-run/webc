@@ -2,6 +2,10 @@
 
 Lencana pil mikro kaca bergaya murni (`.Badge`), berbagi permukaan kaca (`--bg-ctl`), batas sehalus rambut, dan bayangan lembut dengan `.BtnC`/`.BtnP`. Secara default menggunakan tata letak angka monospasi, serta menyertakan varian semantik standar, warna utama, berhasil, dan peringatan.
 
+## Poin Integrasi
+
+Setelah mengimpor gaya, cukup tambahkan `Badge` ke node penghitung. Saat memperbarui jumlah, langsung ubah teksnya. Saat mengganti status, ganti kelas seperti `Ok`, `Err`, dan sebagainya. Tidak perlu inisialisasi maupun langganan. Saat menggunakan warna untuk menunjukkan status, tetap sertakan juga deskripsi teks.
+
 ## Contoh penggunaan
 
 ```js

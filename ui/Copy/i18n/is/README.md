@@ -1,6 +1,10 @@
 # Einn-smellur afritunartáknaflögnuþáttur (með sprettiglugga og sjálfvirkri endurstillingu)
 
-Þjappað stýri til að afrita tákn; þegar farið er yfir eða smellt á birtist sprettigluggi með stöðu og endurstillist sjálfkrafa eftir tvær sekúndur.
+Þegar bent er á það birtist „Afrita“. Eftir að texti hefur verið skrifaður í úrklippuborðið birtist „Afritað“, en ef vafrinn neitar að skrifa birtist „Afritun tókst ekki“. Tilkynningin endurstillist sjálfkrafa eftir tvær sekúndur.
+
+## Lykilatriði við aðgang
+
+Geifið fallið sem sækir textann í `Copy(dom, textGet)`. Til dæmis má afrita efni úr inntaksreiti með `Copy(dom, () => input.value)` þannig að gildið sé lesið aðeins við smella. Þegar texti breytist þarf ekki að festa aftur. Þegar farið er af síðunni skal kalla losunarfallið sem skilað er.
 
 ## Dæmi um notkun
 

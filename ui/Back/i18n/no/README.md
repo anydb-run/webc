@@ -2,6 +2,10 @@
 
 Rund knapp for tilbake med frosted glass som er i tråd med spesifikasjonene for globale verktøyknapper. Støtter lenkeoverspring og tilpassede klikk-tilbakerøp.
 
+## Viktige punkter for integrasjon
+
+Det er nok å sende `Back(dom, href)` ved lenking. Integrerer du ruting, sender du i tillegg `onTap(event)`. Komponenten forhindrer lenkens standardoppførsel, og tilbakesendingen avgjør destinasjon. For ren knapp bruker du tom adresse. Fjerner du navigasjon, kaller du den returnerte avregistreringsfunksjonen.
+
 ## Brukseksempel
 
 ```js

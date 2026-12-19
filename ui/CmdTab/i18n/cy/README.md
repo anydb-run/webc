@@ -2,6 +2,10 @@
 
 Panel arddangos cyfarwyddiadau cymhleth sy'n cyfuno `Tab`, `Select`, `Code` a `store`, sy'n gefnogi dewisiadau disgyn wedi'u hwynebu o fewn teitlau tabiau, allbwn cyfarwyddiadau'n gysylltiedig mewn amser real, a pharhad dewisiadau lleol.
 
+## Pwyntiau allweddol cysylltu
+
+Dylai pob tab ddarparu `renderCmd(value)`, sy'n dychwelyd y tairnoriad gorchymyn sy'n cyfateb i'r opsiwn cyfredol. Os nad oes opsiynau rhestr disgynnol, pasioch restr wag. Dylai pob tab a phob blwch rhestr disgynnol ddefnyddio allweddi storio annibynnol. Pan fydd paramedrau allanol yn newid, galwch `refresh()` i ailgyfrifo'r gorchmynion; wrth ddadgosod, galwch `unmount()`.
+
 ## Enghraifft defnydd
 
 ```js

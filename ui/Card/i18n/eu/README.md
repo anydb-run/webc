@@ -2,17 +2,18 @@
 
 Beira itxurako karta gardenak/eragiketak eta sare moldagarriko zerrenda; gainean pasatzean, eskuinean gezi fin bat agertzen da, eta aktibazio-egoeraren nabarmentzea onartzen du.
 
+## Sarbidearen puntu nagusiak
+
+Deitu `Card(dom)` muntatzeko; ondoren, `init(item_li, index?)` bidez esteka arruntak erakustean, nabigatzaileak bideratzea kudeatzen du. `onPick(item, index)` pasatuz gero, klikak lehenik aukeratutako elementua aldatzen du, eta gero jatorrizko elementua eta indizea callback-ari ematen dizkio, aplikazioak nabigazioa kudea dezan. `setActive(-1)` erabiliz argitzea garbitzen da, eta orria uztean `unmount()` deitu behar da.
+
 ## Erabilera-adibidea
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Osagai bat klik batez kopiatu', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Bat-klik kopia osagaia', '/Copy']], 0)
 ```
 
 ## Parametroak eta esportazioak
 
-- Lehenetsiz esportatzen du `Card(dom, item_li, onPick)`: karta-sarea muntatzen du; elementu bakoitza `[name, brief, href?]` da, eta `[setList, setActive, unmount]` itzultzen du
+- `Card(dom, onPick?)` funtzioak `[init, setActive, unmount]` itzultzen du. Elementu bakoitza `[name, brief, href?]` da. `init`-ek indizea baztertzen badu, oraindik baliozkoa den aukeratutako posizioa mantentzen du.
 - Esportazio izendatua: `cardOne(dom, name, brief, href, onTap)`: karta bakarra atxikitzen du, eta `unmount()` itzultzen du

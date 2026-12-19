@@ -2,6 +2,10 @@
 
 A nézetablak tetején késleltetetten megjelenő betöltési progresszióna; alapértelmezés szerint 200 ms késleltetéssel, hogy elkerülje a gyors kérések villanását. Több párhuzamos hívás automatikusan egyetlen progressziónává egyesül.
 
+## A csatlakozás főbb pontjai
+
+Egyetlen aszinkron feladatot közvetlenül átadhat a `barRun(fn)`-nek; a végrehajtás befejezése vagy egy kivétel eldobása esetén az időmérés leáll. Kézi csatlakoztatás esetén minden `barStart()` híváskor el kell menteni a saját `done` értékét. Például ha a `() => barStart()`-t átadja a [útválasztó](https://webc.site/zh/ui/router) `setOnStart`-jába, az útválasztó az aktuális navigáció végén meghívja azt.
+
 ## Használati példa
 
 ```js

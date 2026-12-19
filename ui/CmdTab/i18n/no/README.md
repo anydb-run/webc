@@ -2,6 +2,10 @@
 
 Et komposittpanel for kommandovisning som kombinerer `Tab`, `Select`, `Code` og `store`. Støtter innebygd nedtrekksmeny i fanetittelen, sanntidskobling av kommandoresultater og varig lagring av lokale preferanser.
 
+## Viktige punkter for tilkobling
+
+Hvert faneblad må tilby `renderCmd(value)`, som returnerer kommandostrengen som svarer til det aktuelle alternativet. Hvis det ikke finnes nedtrekksalternativer, sendes en tom liste. Faneblad og nedtrekksfelt bruker hver sin uavhengige lagringsnøkkel. Når eksterne parametere endres, kalles `refresh()` for å beregne kommandoen på nytt. Ved avmontering kalles `unmount()`.
+
 ## Brukseksempel
 
 ```js

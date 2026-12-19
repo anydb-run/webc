@@ -2,6 +2,10 @@
 
 Paneeli, joka yhdistää `Tab`-, `Select`-, `Code`- ja `store`-komennot. Tukeaa laskevien vaihtoehtojen upottamista välilehtien otsikoihin, komentojen tulosteen reaaliaikaista synkronointia sekä paikallisten asetusten pysyvää tallennusta.
 
+## Yhdistämisen avainkohdat
+
+Jokaiselle välilehdelle on määritettävä `renderCmd(value)`, joka palauttaa valitun vaihtoehdon mukaisen komentostrengin. Jos alasvetovalikossa ei ole vaihtoehtoja, välitä tyhjä luettelo. Välilehdet ja alasvetovalikot käyttävät kukin omaa erillistä tallennusavaintaan. Kun ulkoiset parametrit muuttuvat, kutsu `refresh()`-metodia laskemaan komennot uudelleen, ja poiston yhteydessä kutsu `unmount()`-metodia.
+
 ## Käyttöesimerkki
 
 ```js

@@ -2,6 +2,10 @@
 
 Liefert einen einheitlichen, hellgrau-weißen Seiden-Hintergrund mit sanftem Glanz sowie eine grundlegende Layout-Reset für die gesamte Website. Über `.Bg` wiederverwendbar für eigenständige Canvas-Container.
 
+## Wichtige Integrationsschritte
+
+Am Einstiegspunkt der Anwendung `import './ui/Bg/_.js'` einmal importieren, um die Hintergrund- und Schriftregeln für die gesamte Seite anzuwenden. Für lokale Container die Klasse `Bg` verwenden. Keine Mount-Callbacks oder Unmount-Handles.
+
 ## Anwendungsbeispiel
 
 ```js

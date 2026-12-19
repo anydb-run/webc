@@ -2,6 +2,10 @@
 
 Painéal taispeána ordaithe comhcheangailte a chomhcheanglaíonn `Tab`, `Select`, `Code` agus `store`, ag tacú le roghanna anuasacha a chur isteach i dteidil na ngluaisíní, nascadh fíor-ama le heisean ordaithe agus coinneáil bhuan socrúcháin áitiúla.
 
+## Príomhphointí nascadh
+
+Caithfidh gach cluaisín `renderCmd(value)` a sholáthar, agus sreang ordaithe an rogha reatha a thabhairt ar ais. Mura bhfuil roghanna anuasacha ann, cuir liosta folamh isteach. Úsáideann an cluaisín agus an bosca anuasacha eochair stórála ar leith acu. Tar éis athrú ar pharaiméadair sheachtracha, glaoigh ar `refresh()` chun an t-ordú a ríomh arís; agus é á dhíshuiteáil, glaoigh ar `unmount()`.
+
 ## Samplaí úsáide
 
 ```js

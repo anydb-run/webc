@@ -2,6 +2,10 @@
 
 Sistema de grade responsivo puramente estilizado, que reutiliza os tokens de layout `Lg` para fornecer a moldura de alinhamento com largura máxima `.PageW`, além das especificações de layout para documentos de três colunas (`.DocGrid`) e demonstrações de duas colunas (`.Col2`).
 
+## Pontos-chave de integração
+
+No ponto de entrada da página, importe os estilos e insira os nós existentes na ordem: barra lateral esquerda, corpo principal e índice. Se não houver índice, adicione `NoToc` ao contêiner; se não houver barra lateral, adicione `NoSide`. A alternância entre breakpoints é tratada pelo CSS, sem necessidade de registrar ouvintes de tamanho de janela na página.
+
 ## Exemplos de uso
 
 ```js
@@ -14,8 +18,8 @@ const main = $div('PageW'),
 ## Descrição das classes de estilo
 
 - `.PageW`：Reutiliza `--w-max` (padrão `1360px`) e `--pad-x`, mantendo o alinhamento pixel a pixel com `.Nav` (conteúdos como a barra lateral não precisam mais de compensação com margem negativa)
-- `.DocGrid`: As três colunas preenchem toda a `.PageW` (`--w-side` + `minmax(0, 1fr)` + `--w-toc`); em telas estreitas, a `.Toc` do lado direito é automaticamente recolhida em uma única coluna
+- `.DocGrid` faz com que o corpo principal ocupe a largura restante entre as duas barras laterais. A largura máxima da barra lateral é de `236px`, e a do índice é de `216px`, limitadas a `34%` e `24%` da largura do contêiner, respectivamente. Quando a largura da viewport não ultrapassar `1100px`, a `.Toc` à direita é ocultada; quando não ultrapassar `760px`, o layout é reduzido para uma única coluna.
 - `.DocGrid.NoSide`: layout de duas colunas sem a navegação lateral esquerda
 - `.DocGrid.NoToc`: Na ausência do índice à direita, libera a coluna direita, permitindo que a área de conteúdo principal utilize a largura restante (compatível com combinações de `.WideSide` e `.NoSide`)
-- `.DocGrid.WideSide`: Alarga a coluna esquerda (com `--w-side-wide`, adequado para índices de cartões de linha do tempo); abaixo de `860px`, é recolhida em uma única coluna
-- `.Col2`: contêiner de duas colunas de largura igual (usado em conjunto com as subcolunas `.Col`); em telas abaixo de `900px`, é recolhido em uma única coluna
+- `.DocGrid.WideSide` aumenta a largura máxima da barra lateral para `252px`, adequado para cartões de linha do tempo. Quando a largura da viewport não ultrapassar `1180px`, o índice é ocultado; quando não ultrapassar `860px`, o layout é reduzido para uma única coluna.
+- `.Col2` usa Flex para dividir as duas subcolunas `.Col` em larguras iguais. Quando a largura da viewport não ultrapassar `900px`, as duas colunas são dispostas verticalmente.

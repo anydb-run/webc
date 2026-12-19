@@ -2,6 +2,10 @@
 
 `Tab`, `Select`, `Code` ve `store`'ı birleştiren bileşik komut gösterim paneli; sekme başlıklarına açılır menü seçenekleri yerleştirmeyi, komut çıktılarının gerçek zamanlı senkronizasyonunu ve yerel tercihlerin kalıcı olarak saklanmasını destekler.
 
+## Erişim noktaları
+
+Her sekme, mevcut seçeneğe karşılık gelen komut dizgisini döndüren `renderCmd(value)` fonksiyonunu sağlamalıdır. Açılır listede seçenek yoksa boş bir liste iletin. Sekmeler ve açılır kutular kendi bağımsız depolama anahtarlarını kullanır. Harici parametreler değiştiğinde komutları yeniden hesaplamak için `refresh()` fonksiyonunu, kaldırma işlemi sırasında ise `unmount()` fonksiyonunu çağırın.
+
 ## Kullanım örneği
 
 ```js

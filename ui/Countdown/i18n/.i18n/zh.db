@@ -20,3 +20,894 @@ j9puHgaNvpb1sY_XsgqlVw ```
 FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returns a start function and an unmount function. It fires the callback immediately on start, then updates once per second. On completion, it calls back with `0` and hides the ring.
 IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` accepts the total seconds and an optional end timestamp (in milliseconds). If the end time is omitted, timing starts from now. To resume an existing countdown, pass in the original total seconds and end time; the arc retains its current progress.
 0js2j04uPngy2aWa-CgkPQ Calling `init` again replaces the previous timer. `init(0)` ends immediately. `unmount()` clears the timer and removes the ring.
+@README.md/te/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # వృత్త వలయ కౌంట్‌డౌన్
+sfm0DqyNrbiengDfqVBaxQ నల్ల వృత్త ఖండం సమయానికి అనుగుణంగా తక్కువగా అవుతుంది, వృత్త కేంద్రంలో మిగిలిన సెకన్లు కనిపిస్తాయి. బటన్ వచనం పక్కన ఉంచవచ్చు, లేదా స్వతంత్రంగా ఉపయోగించవచ్చు.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ప్రారంభ ఫంక్షన్‌ను మరియు అన్మౌంట్ ఫంక్షన్‌ను ఇస్తుంది. ప్రారంభించిన వెంటనే కాల్‌బ్యాక్ జరుగుతుంది, అనంతరం ప్రతి సెకన్‌కు ఒకసారి నవీకరిస్తూ ఉంటుంది, ముగిసినప్పుడు `0` కాల్‌బ్యాక్ అవుతుంది మరియు వృత్త వలయం దాచబడుతుంది.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` మొత్తం సెకన్లను మరియు ఎంపిక చేసుకోగలిగే ముగింపు సమయ ముద్రను (మిల్లీసెకన్లలో) స్వీకరిస్తుంది. ముగింపు సమయం వదిలేస్తే ప్రస్తుత సమయం నుండి కౌంట్‌డౌన్ ప్రారంభమవుతుంది. ముందుగా ఉన్న కౌంట్‌డౌన్‌ను పునరుద్ధరించడానికి మునుపటి మొత్తం సెకన్లు మరియు ముగింపు సమయాన్ని ఇవ్వండి, వృత్త ఖండం ప్రస్తుత ప్రోగ్రెస్‌ను నిలుపుకుంటుంది.
+0js2j04uPngy2aWa-CgkPQ `init`‌ను మళ్లీ పిలవడం వల్ల మునుపటి టైమర్ మారుతుంది. `init(0)` వెంటనే ముగిస్తుంది, `unmount()` టైమర్‌ను తొలగించి వృత్త వలయం‌ను తీసివేస్తుంది.
+@README.md/is/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Aftalning í hringi
+sfm0DqyNrbiengDfqVBaxQ Svartur hringbogur minnkar með tímanum, og í miðju hningjar sýnast eftirstandandi sekúndur. Hægt er að staðsetja við texta hnapps eða nota sjálfstæð.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` Returnar starfsfall og upplausnarfall. Köllun á sér stað strax við upphaf, uppfærsla á sekúndu, og við lok köllun með `0` en feldur hringurinn.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` Tekur við heildar sekúndum og valfrjálsum loksstimpli (ms). Þegar loksstimpli er útvistað, ræst frá núnu. Við endurheimt á núverandi aftalningu sendir frumlegri heildar sekúndur og loksstimpli, og hringbogur heldur áfram á núverandi stöðu.
+0js2j04uPngy2aWa-CgkPQ Afturköllun á `init` skiptir út fyrir síðasta tíma. `init(0)` endar strax, `unmount()` hreinsar tímatölu og fjarlægir hringinn.
+@README.md/ug/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # دائىرىلىك تەتۈر ۋاقىت ھېسابلاش
+sfm0DqyNrbiengDfqVBaxQ قارا دائىرىلىك چىزىق ۋاقىت ئۆتۈشكە ئەگىشىپ قىسقايدۇ، دائىرى مەركىزىدە قالغان سېكۇنت سانى كۆرسىتىلىدۇ. كۇنۇپكا تېكىستى يېنىغا ئورۇنلاشتۇرۇش ياكى مۇستەقىل ھالدا ئىشلىتىشكە بولىدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` باشلىغۇچ ۋە يېيىش فۇنكسىيىلىرىنى قايتۇرىدۇ. باشلانغاندا دەرھال قايتا يوللانما كېلىدۇ، ئاندىن ھەر سېكۇنتلىق يېڭىلىنىدۇ، تاماملانغاندا `0` قايتۇرۇپ دائىرىنى يوشۇرىدۇ.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ئومۇمىي سېكۇنت سانى ۋە ئىختىيارىي تاماملىنىش ۋاقتى بەلگىسى (مىللىسېكۇنت بىلەن) نى قوبۇل قىلىدۇ. تاماملىنىش ۋاقتى كۆرسىتىلمىگەن بولسا، ھازىر دىن باشلاپ ۋاقىت ھېسابلاش باشلىنىدۇ. مەۋجۇت تەتۈر ۋاقىت ھېسابلاشنى ئەسلىگە كەلتۈرگەندە، ئىلگىرىكى ئومۇمىي سېكۇنت سانى ۋە تاماملىنىش ۋاقتىنى كىرگۈزۈڭ، دائىرىلىك چىزىق ھازىرقى ئىلگىرىلەشنى ساقلاپ قاليدۇ.
+0js2j04uPngy2aWa-CgkPQ `init` نى قايتا چاقىرغاندا، ئالدىنقى ۋاقىت ھېسابلاش ئورنىغا يېڭىسى ئالماشتۇرۇلىدۇ. `init(0)` دەرھال تاماملايدۇ، `unmount()` ۋاقىت ھېسابلىغۇچنى ئۆچۈرۈپ دائىرىنى يوقىتىدۇ.
+@README.md/ta/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # வளைய எதிர்க் கணக்கு
+sfm0DqyNrbiengDfqVBaxQ கருமை வளை நேரத்துடன் சுருங்கும்; மையத்தில் மீதமுள்ள வினாடிகள் காட்டப்படும். பட்டன் உரைக்கு அருகிலோ தனியாகவோ பயன்படுத்தலாம்.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` தொடக்கச் செயல்பாட்டையும் நீக்குதல் செயல்பாட்டையும் திருப்பி வழங்கும். தொடங்கியவுடன் உடனடியாக அழைப்புச் செயல்படும்; பின் ஒவ்வொரு வினாடியும் புதுப்பிக்கப்படும். முடிவில் `0` மதிப்புடன் அழைப்புச் செய்து வளையம் மறைக்கப்படும்.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` மொத்த வினாடிகளையும் விருப்பமான இறுதி நேரக்குறியையும் (மில்லிவினாடிகளில்) ஏற்கும். இறுதி நேரக்குறி விடுக்கப்பட்டால், தற்போதைய நேரத்திலிருந்து கணக்கு தொடங்கும். ஏற்கனவே நடைபெறும் எதிர்க் கணக்கை மீட்டெடுக்க, உரை மொத்த வினாடிகளையும் இறுதி நேரக்கூறியையும் வழங்கவும்; வளை தற்போதைய முன்னேற்றத்தை வைத்திருக்கும்.
+0js2j04uPngy2aWa-CgkPQ `init`-ஐ மீண்டும் அழைத்தால் முந்தைய கணக்கு மாற்றப்படும். `init(0)` உடனடியாக முடிக்கும்; `unmount()` நேரக்குறிப்பை நீக்கி, வளையத்தையும் அகற்றும்.
+@README.md/ga/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Cuntas siar ciorclach
+sfm0DqyNrbiengDfqVBaxQ Gearrann an t-arc dubh de réir mar a théann an t-am thart, agus taispeántar líon na soicindí atá fágtha i lár an chiorcail. Is féidir é a chur in aice le téacs cnaipe nó é a úsáid ina aonar.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ Aiseolaíonn `Countdown(dom, onTick?)` feidhm tosaithe agus feidhm díshuiteála. Gairtear an cúlghairm láithreach nuair a thosaítear í, agus nuashonraítear í gach soicind ina dhiaidh sin; nuair a chríochnaíonn sí, gairtear `0` agus cuirtear an ciorcal i bhfolach.
+IbzNWhlF4nn2j_GnjjYYHw Glacann `init(seconds, end?)` leis an líon iomlán soicindí agus le stampáil ama roghnach don sprioc-am (i míleasoicindí). Mura soláthraítear an sprioc-am, tosaíonn an cuntas siar ón nóiméad reatha. Nuair a athbhunaítear cuntas siar atá ann cheana, cuir isteach an líon iomlán soicindí bunaidh agus an sprioc-am; coinneoidh an t-arc a dhul chun cinn reatha.
+0js2j04uPngy2aWa-CgkPQ Nuair a ghlaontar `init` arís, cuirtear an t-uaireadóir roimhe seo ina áit. Críochnaíonn `init(0)` láithreach; díscríobhann `unmount()` an t-uaireadóir agus baineann sé an ciorcal de.
+@README.md/hi/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # रिंग काउंटडाउन
+sfm0DqyNrbiengDfqVBaxQ काला चाप समय के साथ छोटा होता जाता है, और केंद्र में शेष सेकंड दिखाए जाते हैं। इसे बटन के टेक्स्ट के बगल में रखा जा सकता है या अकेले भी उपयोग किया जा सकता है।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` एक स्टार्ट फ़ंक्शन और एक अनमाउंट फ़ंक्शन लौटाता है। स्टार्ट होते ही तुरंत कॉलबैक होता है, फिर हर सेकंड एक बार अपडेट होता है, और समाप्त होने पर `0` के साथ कॉलबैक होता है और रिंग छिपा दी जाती है।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` कुल सेकंड और वैकल्पिक समाप्ति टाइमस्टैम्प (मिलीसेकंड) लेता है। समाप्ति समय नहीं दिए जाने पर गिनता वर्तमान समय से शुरू होती है। मौजूदा काउंटडाउन फिर से शुरू करने के लिए प्रारंभिक कुल सेकंड और समाप्ति समय पास करें; चाप अपनी वर्तमान प्रगति बनाए रखेगा।
+0js2j04uPngy2aWa-CgkPQ `init` को फिर से कॉल करने पर पिछली गिनती बदल जाती है। `init(0)` तुरंत समाप्त कर देता है, और `unmount()` टाइमर साफ़ करके रिंग हटा देता है।
+@README.md/pa/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # ਗੋਲਾਕਾਰ ਉਲਟੀ ਗਿਣਤੀ
+sfm0DqyNrbiengDfqVBaxQ ਸਮੇਂ ਦੇ ਨਾਲ ਕਾਲਾ ਚਾਪ ਛੋਟਾ ਹੁੰਦਾ ਹੈ, ਕੇਂਦਰ ਵਿੱਚ ਬਾਕੀ ਸਕਿੰਟ ਦਿਖਾਏ ਜਾਂਦੇ ਹਨ। ਇਸਨੂੰ ਬਟਨ ਦੇ ਟੈਕਸਟ ਦੇ ਨਾਲ ਰੱਖਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਾਂ ਸੁਤੰਤਰ ਤੌਰ 'ਤੇ ਵੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ਸ਼ੁਰੂ ਕਰਨ ਵਾਲਾ ਫੰਕਸ਼ਨ ਅਤੇ ਅਨਮਾਊਂਟ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਸ਼ੁਰੂ ਹੁੰਦੇ ਹੀ ਤੁਰੰਤ ਕਾਲਬੈਕ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਫਿਰ ਹਰ ਸਕਿੰਟ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਸਮਾਪਤ ਹੋਣ 'ਤੇ `0` ਕਾਲਬੈਕ ਕਰਕੇ ਗੋਲਾਕਾਰ ਚਾਪ ਲੁਕਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ਕੁੱਲ ਸਕਿੰਟ ਅਤੇ ਵਿਕਲਪਿਕ ਸਮਾਪਤੀ ਟਾਈਮਸਟੈਂਪ (ਮਿਲੀਸਕਿੰਟ) ਲੈਂਦਾ ਹੈ। ਜੇ ਸਮਾਪਤੀ ਸਮਾਂ ਨਾ ਦਿੱਤਾ ਜਾਵੇ ਤਾਂ ਹੁਣ ਤੋਂ ਗਿਣਤੀ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਮੌਜੂਦਾ ਉਲਟੀ ਗਿਣਤੀ ਬਹਾਲ ਕਰਨ ਲਈ ਪਿਛਲੇ ਕੁੱਲ ਸਕਿੰਟ ਅਤੇ ਸਮਾਪਤੀ ਸਮਾਂ ਪਾਸ ਕਰੋ, ਚਾਪ ਆਪਣੀ ਮੌਜੂਦਾ ਪ੍ਰਗਤੀ ਬਣਾਈ ਰੱਖੇਗਾ।
+0js2j04uPngy2aWa-CgkPQ `init` ਨੂੰ ਮੁੜ ਕਾਲ ਕਰਨ ਨਾਲ ਪਿਛਲੀ ਗਿਣਤੀ ਬਦਲ ਜਾਂਦੀ ਹੈ। `init(0)` ਤੁਰੰਤ ਸਮਾਪਤ ਕਰ ਦਿੰਦਾ ਹੈ, `unmount()` ਟਾਈਮਰ ਸਾਫ਼ ਕਰਕੇ ਗੋਲਾਕਾਰ ਚਾਪ ਹਟਾ ਦਿੰਦਾ ਹੈ।
+@README.md/bn/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # বৃত্তাকার কাউন্টডাউন
+sfm0DqyNrbiengDfqVBaxQ কালো বৃত্তচাপটি সময়ের সাথে সাথে ছোট হয়ে যায়, কেন্দ্রে অবশিষ্ট সেকেন্ড দেখানো হয়। এটি বোতামের লেখার পাশে রাখা যায়, স্বাধীনভাবেও ব্যবহার করা যায়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` একটি স্টার্ট ফাংশন এবং একটি আনমাউন্ট ফাংশন ফেরত দেয়। স্টার্টের সময় সঙ্গে সঙ্গেই কলব্যাক হয়, এরপর প্রতি সেকেন্ডে একটি আপডেট হয়, শেষ হলে `0` কলব্যাক করে বৃত্তচাপটি লুকিয়ে দেয়।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` মোট সেকেন্ড এবং একটি অপশনাল শেষ সময়ের টাইমস্ট্যাম্প (মিলিসেকেন্ডে) গ্রহণ করে। শেষ সময় বাদ দিলে বর্তমান সময় থেকে গণনা শুরু হয়। বিদ্যমান কাউন্টডাউন পুনরায় চালু করতে, আগের মোট সেকেন্ড এবং শেষ সময় পাঠান, বৃত্তচাপটি বর্তমান অগ্রগতি বজায় রাখে।
+0js2j04uPngy2aWa-CgkPQ `init` আবার ডাকলে আগের গণনাকে প্রতিস্থাপন করে। `init(0)` সঙ্গে সঙ্গে শেষ করে দেয়, `unmount()` টাইমার মুছে দেয় এবং বৃত্তচাপটি সরিয়ে দেয়।
+@README.md/mr/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # वर्तुळाकार काउंटडाउन
+sfm0DqyNrbiengDfqVBaxQ काळा वक्रभाग वेळेनुसार लहान होत जातो आणि वर्तुळाच्या केंद्रात उरलेले सेकंद दिसतात. हे बटणाच्या मजकुराच्या बाजूला किंवा स्वतंत्रपणे वापरता येते.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` सुरू करण्याचे फंक्शन आणि हटवण्याचे फंक्शन परत करते. सुरुवात होताच लगेच कॉलबॅक केले जाते; त्यानंतर दर सेकंदाला अद्ययावत केले जाते. समाप्त झाल्यावर `0` सह कॉलबॅक केले जाते आणि वर्तुळ लपवले जाते.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` एकूण सेकंद आणि ऐच्छिक समाप्तीचा टाइमस्टॅम्प (मिलिसेकंद) स्वीकारते. समाप्तीचा टाइमस्टॅम्प दिला नसल्यास सध्याच्या वेळापासून मोजपूर्ण सुरू होते. आधीच सुरू असलेले काउंटडाउन पुन्हा सुरू करताना मागील एकूण सेकंद आणि समाप्तीचा टाइमस्टॅम्प पास करा; त्यामुळे वक्रभागाची सध्याची प्रगती कायम राहते.
+0js2j04uPngy2aWa-CgkPQ `init` पुन्हा कॉल केल्यास मागील मोजपूर्ण जागी नवीन मोजपूर्ण येते. `init(0)` लगेच समाप्त करते, तर `unmount()` टाइमर साफ करून वर्तुळ हटवते.
+@README.md/km/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # រាងការរាប់ថយក្រោយ
+sfm0DqyNrbiengDfqVBaxQ ខ្សែកោងពណ៌ខ្មៅនឹងខ្លីចុះតាមពេលវេលា ចំណុចកណ្ដាលបង្ហាញវិនាទីដែលនៅសល់។ អាចដាក់នៅក្បែរអត្ថបទប៊ូតុង ឬប្រើដោយឯកឯងក៏បាន។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ប្រគល់ត្រឡប់អនុគមន៍ចាប់ផ្ដើម និងអនុគមន៍ដកចេញ។ នៅពេលចាប់ផ្ដើម ហៅក្លាយត្រឡប់ភ្លាមៗ បន្ទាប់មកធ្វើបច្ចុប្បន្នភាពម្ដងក្នុងមួយវិនាទី ពេលបញ្ចប់ហៅក្លាយត្រឡប់ `0` និងលាក់រាងកោង។
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ទទួលវិនាទីសរុប និងសម័យសេកន្តាបញ្ចប់ដែលអា
+0js2j04uPngy2aWa-CgkPQ ការហៅ `init` ម្តងទៀតនឹងជំនួសការរាប់ពេលវេលាលើកមុន។ `init(0)` បញ្ចប់ភ្លាមៗ ហើយ `unmount()` លុបតាយមឺរ និងដករង្វង់ចេញ។
+@README.md/th/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # การนับถอยหลังแบบวงแหวน
+sfm0DqyNrbiengDfqVBaxQ ส่วนโค้งสีดำจะสั้นลงตามเวลาที่ผ่านไป และจะแสดงจำนวนวินาทีที่เหลืออยู่ที่จุดศูนย์กลาง สามารถนำไปวางไว้ข้างข้อความของปุ่มหรือใช้งานแบบอิสระก็ได้
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` คืนค่าฟังก์ชันสำหรับเริ่มทำงานและฟังก์ชันสำหรับยกเลิก เมื่อเริ่มทำงานจะเรียกฟังก์ชันกลับทันที หลังจากนั้นจะอัปเดตทุกวินาที และเมื่อหมดเวลาจะเรียกฟังก์ชันกลับด้วยค่า `0` พร้อมซ่อนวงแหวน
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` รับค่าจำนวนวินาทีทั้งหมดและค่าสแตมป์เวลาสิ้นสุดที่เลือกใส่ได้ (หน่วยมิลลิวินาที) หากไม่ระบุค่าสแตมป์เวลาสิ้นสุด จะเริ่มนับจากเวลาปัจจุบัน สำหรับการกลับมานับถอยหลังที่ค้างไว้ ให้ส่งค่าจำนวนวินาทีทั้งหมดและค่าสแตมป์เวลาสิ้นสุดเดิมเข้าไป วงแหวนจะยังคงรักษาระดับความคืบหน้าปัจจุบันไว้
+0js2j04uPngy2aWa-CgkPQ การเรียกใช้ `init` อีกครั้งจะแทนที่การนับเวลาครั้งก่อนหน้า `init(0)` จะทำให้การนับสิ้นสุดทันที ส่วน `unmount()` จะล้างตัวจับเวลาและลบวงแหวนออก
+@README.md/my/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # စက်ဝိုင်းပုံ အချိန်အရေတွက်ပြန်ဆုတ်ခြင်း
+sfm0DqyNrbiengDfqVBaxQ အနက်ရောင်စက်ဝိုင်းအစင်းသည် အချိန်နှင့်အမျှ တိုသွားပြီး အလယ်တွင် ကျန်ရှိသေးသော စက္ကန့်အရေအတွက်ကို ပြသသည်။ ခလုတ်စာသားဘေးတွင် ထားရှိနိုင်သကဲ့သို့ သီးခြားလည်း အသုံးပြုနိုင်သည်။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` သည် စတင်ဖန်ရှင်နှင့် ဖယ်ရှားဖန်ရှင်တို့ကို ပြန်ပေးသည်။ စတင်သည့်အခါ ချက်ချင်း callback ပေးပြီး၊ နောက်ပိုင်းတွင် တစ်စက္ကန့်တစ်ကြိမ် အပ်ဒိတ်လုပ်သည်။ ပြီးဆုံးသည့်အခါ `0` ကို callback ပေးကာ စက်ဝိုင်းကို ဖျောက်ပစ်သည်။
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` သည် စုစုပေါင်းစက္ကန့်အရေအတွက်နှင့် ရွေးချယ်နိုင်သော ပိတ်သိမ်းချိန် timestamp (မီလီစက္ကန့်) တို့ကို လက်ခံသည်။ ပိတ်သိမ်းချိန် မဖော်ပြပါက လက်ရှိအချိန်မှစ၍ အရေတွက်မည်။ ရှိပြီးသား အရေတွက်ပြန်ဆုတ်မှုကို ပြန်လည်စတင်ရန် ယခင်စုစုပေါင်းစက္ကန့်နှင့် ပိတ်သိမ်းချိန်ကို ပေးသွင်းပါက စက်ဝိုင်းအစင်းသည် လက်ရှိတိုးတက်မှုအတိုင်း ဆက်သွားမည်။
+0js2j04uPngy2aWa-CgkPQ `init` ကို ထပ်မံခေါ်ဆိုပါက ယခင်အရေတွက်မှုကို အစားထိုးမည်။ `init(0)` သည် ချက်ချင်း ပြီးဆုံးစေပြီး၊ `unmount()` သည် timer ကို ဖယ်ရှားကာ စက်ဝိုင်းကို ဖျက်ပစ်မည်။
+@README.md/tr/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Dairesel Geri Sayım
+sfm0DqyNrbiengDfqVBaxQ Siyah dairesel yay zamanla kısalır, merkezde kalan saniye sayısı gösterilir. Düğme metninin yanına yerleştirilebilir veya bağımsız olarak kullanılabilir.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` bir başlatma işlevi ve bir kaldırma işlevi döndürür. Başlatıldığında anında bir geri çağırma yapılır, ardından her saniye bir kez güncellenir; sonlandığında `0` değerini geri çağırır ve dairesel yayı gizler.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` toplam saniye sayısını ve isteğe bağlı bitiş zaman damgasını (milisaniye) alır. Bitiş zaman damgası belirtilmezse sayım o andan itibaren başlar. Mevcut bir geri sayımı devam ettirmek için önceki toplam saniye sayısını ve bitiş zaman damgasını iletin; dairesel yay mevcut ilerlemesini korur.
+0js2j04uPngy2aWa-CgkPQ `init` fonksiyonunun tekrar çağrılması önceki sayımı değiştirir. `init(0)` anında sonlandırır, `unmount()` zamanlayıcıyı temizler ve dairesel yayı kaldırır.
+@README.md/ja/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # 円形カウントダウン
+sfm0DqyNrbiengDfqVBaxQ 黒い円弧が時間とともに短縮され、円の中心に残りの秒数が表示されます。ボタンのテキストの隣に配置したり、単独で使用したりできます。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` は、開始関数とアンマウント関数を返します。開始時に即座にコールバックされ、その後は1秒ごとに更新されます。終了時には `0` をコールバックし、円弧を非表示にします。
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` は、合計秒数とオプションの終了時刻（ミリ秒）を受け取ります。終了時刻が省略された場合、現在時刻からカウントダウンを開始します。既存のカウントダウンを再開する場合は、元の合計秒数と終了時刻を渡すと、円弧は現在の進行状況を維持します。
+0js2j04uPngy2aWa-CgkPQ `init` を再度呼び出すと、前回の計測が上書きされます。`init(0)` で即座に終了し、`unmount()` でタイマーをクリアして円弧を削除します。
+@README.md/es/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Cuenta regresiva circular
+sfm0DqyNrbiengDfqVBaxQ El arco negro se acorta con el tiempo y en el centro se muestra el número de segundos restantes. Puede colocarse junto al texto de un botón o usarse de forma independiente.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` devuelve una función de inicio y una función de desmontaje. Al iniciarse, llama inmediatamente a la función de devolución de llamada y, a partir de entonces, actualiza una vez por segundo. Al finalizar, llama a `0` y oculta el círculo.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` recibe el número total de segundos y una marca de tiempo opcional de finalización (en milisegundos). Si se omite la marca de tiempo, la cuenta comienza desde el momento actual. Para reanudar una cuenta regresiva existente, se pasan el número total de segundos y la marca de tiempo de finalización originales, y el arco conserva su progreso actual.
+0js2j04uPngy2aWa-CgkPQ Volver a llamar a `init` reemplaza la cuenta anterior. `init(0)` finaliza de inmediato, y `unmount()` elimina el temporizador y el círculo.
+@README.md/ru/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Круговой обратный отсчёт
+sfm0DqyNrbiengDfqVBaxQ Чёрная дуга постепенно уменьшается, а в центре отображается оставшееся число секунд. Элемент можно разместить рядом с текстом кнопки или использовать автономно.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` возвращает функцию запуска и функцию демонтажа. При запуске обратный вызов срабатывает немедленно, далее обновление происходит каждую секунду. По завершении вызывается обратный вызов с `0`, и круг скрывается.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` принимает общее число секунд и необязательную метку времени завершения (мс). Если метка не указана, отсчёт начинается с текущего момента. При восстановлении существующего обратного отсчёта передайте исходное общее число секунд и метку времени завершения — дуга сохранит текущий прогресс.
+0js2j04uPngy2aWa-CgkPQ Повторный вызов `init` заменяет предыдущий отсчёт. `init(0)` завершает отсчёт немедленно, `unmount()` очищает таймер и удаляет круг.
+@README.md/kn/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # ವೃತ್ತಾಕಾರದ ಕೌಂಟ್‌ಡೌನ್
+sfm0DqyNrbiengDfqVBaxQ ಕಪ್ಪು ವೃತ್ತಾಕಾರದ ಖಾಳಿ ಸಮಯದೊಂದಿಗೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ; ಅದರ ಕೇಂದ್ರದಲ್ಲಿ ಉಳಿದಿರುವ ಸೆಕೆಂಡ್‌ಗಳ ಸಂಖ್ಯೆ ಪ್ರದರ್ಶಿತವಾಗುತ್ತದೆ. ಇದನ್ನು ಬಟನ್ ಪಠ್ಯದ ಪಕ್ಕದಲ್ಲಿ ಇಡಬಹುದು ಅಥವಾ ಸ್ವತಂತ್ರವಾಗಿ ಬಳಸಬಹುದು.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ಪ್ರಾರಂಭಿಸುವ ಫಂಕ್ಷನ್ ಮತ್ತು ಅನ್‌ಮೌಂಟ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಪ್ರಾರಂಭಿಸಿದ ತಕ್ಷಣವೇ ಕಾಲ್‌ಬ್ಯಾಕ್ ಆಗುತ್ತದೆ; ನಂತರ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಒಮ್ಮೆ ನವೀಕರಿಸುತ್ತದೆ. ಮುಗಿದಾಗ `0` ಅನ್ನು ಕಾಲ್‌ಬ್ಯಾಕ್ ಮಾಡಿ ವೃತ್ತವನ್ನು ಮರೆಮಾಚುತ್ತದೆ.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ಒಟ್ಟು ಸೆಕೆಂಡ್‌ಗಳು ಮತ್ತು ಐಚ್ಛಿಕ ಅಂತಿಮ ಸಮಯದ ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್ (ಮಿಲಿಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ) ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ. ಅಂತಿಮ ಸಮಯವನ್ನು ನೀಡದಿದ್ದರೆ, ಈಗಿನಿಂದಲೇ ಸಮಯ ಎಣಿಸಲು ಆರಂಭಿಸುತ್ತದೆ. ಈಗಾಗಲೇ ನಡೆಯುತ್ತಿರುವ ಕೌಂಟ್‌ಡೌನ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸುವಾಗ, ಹಿಂದಿನ ಒಟ್ಟು ಸೆಕೆಂಡ್‌ಗಳು ಮತ್ತು ಅಂತಿಮ ಸಮಯವನ್ನು ನೀಡಿ; ಆಗ ವೃತ್ತದ ಪ್ರಗತಿ ಅದೇ ರೀತಿ ಉಳಿಯುತ್ತದೆ.
+0js2j04uPngy2aWa-CgkPQ `init` ಅನ್ನು ಮತ್ತೆ ಕರೆ ಮಾಡಿದರೆ ಹಿಂದಿನ ಸಮಯ ಎಣಿಕೆಯನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ. `init(0)` ತಕ್ಷಣವೇ ಕೌಂಟ್‌ಡೌನ್ ಅನ್ನು ಮುಗಿಸುತ್ತದೆ; `unmount()` ಟೈಮರ್ ಅನ್ನು ರದ್ದುಪಡಿಸಿ ವೃತ್ತವನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.
+@README.md/lo/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # ການນັບຖອຍຫຼັງແບບວົງແຫວນ
+sfm0DqyNrbiengDfqVBaxQ ເສັ້ນໂຄ້ງສີດຳຈະຫຍຸບລົງຕາມເວລາ, ກາງວົງສະແດງຈຳນວນວິນາທີທີ່ເຫຼືອ. ສາມາດວາງໄວ້ຂ້າງຂໍ້ຄວາມໃນປຸ່ມ ຫຼື ໃຊ້ດ້ວຍຕົນເອງກໍໄດ້.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ສົ່ງຄືນຟັງຊັນເລີ່ມຕົ້ນ ແລະ ຟັງຊັນ unmount. ເມື່ອເລີ່ມຕົ້ນຈະ callback ທັນທີ, ຫຼັງຈາກນັ້ນອັບເດດທຸກໆວິນາທີ, ເມື່ອສິ້ນສຸດຈະ callback ຄ່າ `0` ແລະ ເຊື່ອມວົງແຫວນ.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ຮັບຈຳນວນວິນາທີທັງໝົດ ແລະ ຕອນເວລາສິ້ນສຸດທີ່ເລືອກໄດ້ (millisecond). ຖ້າບໍ່ລະບຸຕອນເວລາສິ້ນສຸດ ຈະເລີ່ມນັບແຕ່ຕອນນີ້. ເມື່ອຈະກູ້ຄືນການນັບຖອຍຫຼັງທີ່ມີຢູ່ແລ້ວ ໃຫ້ສົ່ງຈຳນວນວິນາທີທັງໝົດເດີມ ແລະ ຕອນເວລາສິ້ນສຸດເດີມ, ເສັ້ນໂຄ້ງຈະຮັກສາຄວາມຄືບໜ້າປັດຈຸບັນໄວ້.
+0js2j04uPngy2aWa-CgkPQ ການເອີ້ນ `init` ອີກຄັ້ງຈະແທນທີ່ການນັບເທື່ອກ່ອນ. `init(0)` ຈະສິ້ນສຸດທັນທີ, `unmount()` ຈະລຶບ timer ແລະ ເອົາວົງແຫວນອອກ.
+@README.md/ro/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Numărătoare inversă circulară
+sfm0DqyNrbiengDfqVBaxQ Arca neagră se scurtează în timp, iar în centrul cercului se afișează secundele rămase. Poate fi plasată lângă textul unui buton sau utilizată independent.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returnează funcția de pornire și funcția de dezinstalare. La pornire se apelează imediat callback-ul, apoi actualizarea se face o dată pe secundă; la final se apelează callback-ul cu `0` și se ascunde cercul.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` primește numărul total de secunde și, opțional, un timestamp de limită (în milisecunde). Dacă nu se specifică termenul limită, numărătoarea pornește de acum. Pentru a relua o numărătoare existentă, se transmit numărul total inițial de secunde și termenul limită; arcul păstrează progresul curent.
+0js2j04uPngy2aWa-CgkPQ Un nou apel al `init` înlocuiește numărătoarea anterioară. `init(0)` termină imediat numărătoarea, iar `unmount()` anulează cronometrul și elimină cercul.
+@README.md/pt/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Contagem regressiva em anel
+sfm0DqyNrbiengDfqVBaxQ O arco preto encurta com o tempo, e o centro do círculo exibe os segundos restantes. Pode ser colocado ao lado do texto de um botão ou usado de forma independente.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` retorna a função de inicialização e a função de desmontagem. A callback é acionada imediatamente na inicialização, atualizada a cada segundo, e ao final aciona `0` e oculta o anel.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` recebe o total de segundos e um timestamp de término opcional (em milissegundos). Se o término for omitido, a contagem começa a partir do momento atual. Para retomar uma contagem existente, passe o total original de segundos e o timestamp de término; o arco mantém o progresso atual.
+0js2j04uPngy2aWa-CgkPQ Chamar `init` novamente substitui a contagem anterior. `init(0)` encerra imediatamente, e `unmount()` limpa o temporizador e remove o anel.
+@README.md/id/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Hitung Mundur Lingkaran
+sfm0DqyNrbiengDfqVBaxQ Busur hitam memendek seiring waktu, dengan detik tersisa ditampilkan di pusat lingkaran. Dapat ditempatkan di samping teks tombol atau digunakan secara mandiri.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` mengembalikan fungsi untuk memulai dan unmount. Saat memulai, callback dipanggil segera, lalu diperbarui setiap detik. Saat berakhir, callback `0` dipanggil dan lingkaran disembunyikan.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` menerima total detik dan stempel waktu batas akhir opsional (milidetik). Jika batas akhir diabaikan, penghitungan dimulai dari saat ini. Untuk melanjutkan hitung mundur yang sudah ada, masukkan total detik semula dan batas akhir; busur akan mempertahankan progresnya.
+0js2j04uPngy2aWa-CgkPQ Memanggil `init` lagi akan menggantikan penghitungan sebelumnya. `init(0)` mengakhiri segera, `unmount()` membersihkan timer dan menghapus lingkaran.
+@README.md/am/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # የክብ ዙር ዳውንታውን
+sfm0DqyNrbiengDfqVBaxQ ጥቁሩ የክብ ዙር ከጊዜ ጋር እየቀጠነ ሲሄድ፣ በማዕከሉ የቀሩትን ሰከንዶች ያሳያል። በቁልፍ ጽሑፍ አጠገብ ሊቀመጥ ወይም በተናጠል ሊጠቀም ይችላል።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` የማስጀመሪያ ፈንክሽንንና የማስወገጃ ፈንክሽንን ይመልሳል። ሲጀምር ወዲያውኑ ሪካል ይደረጋል፣ ከዚያም በየሰከንዱ ይዘምናል፤ ሲያበቃም `0`ን በማስተላለፍ ሪካል ይደረጋል፣ የክብ ዙሩም ይደበቃል።
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ጠቅላላ ሰከንዶችንና አማራጭ የመጨረሻ ጊዜ ታምፕስን (ሚሊሰከንድ) ይቀበላል። የመጨረሻ ጊዜው ከተዘለለ ከአሁኑ ጀምሮ ዳውንታውን ይደረጋል። ከቀደመ ዳውንታውን ለመቀጠል የቀድሞውን ጠቅላላ ሰከንዶችና የመጨረሻ ጊዜ ታምፕስን ላክ፤ የክብ ዙሩም የአሁኑን እድገት ይጠብቃል።
+0js2j04uPngy2aWa-CgkPQ `init`ን እንደገና መጠቀም ቀደምትኛውን ስሌት ይተካል። `init(0)` ወዲያውኑ ያበቃል፣ `unmount()` ደግሞ ታይመሩን ያጠፋልና የክብ ዙሩን ያስወግዳል።
+@README.md/gl/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Conta atrás circular
+sfm0DqyNrbiengDfqVBaxQ O arco negro acúrta co paso do tempo, e no centro móstranse os segundos restantes. Pódese colocar xunto ao texto dun botón ou usalo de forma independente.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` devolve a función de inicio e a función de desmontaxe. Ao iniciar, execútase a retrochamada inmediatamente; despois, actualízase unha vez por segundo. Ao rematar, execútase a retrochamada con `0` e ocúltaa o anel.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` recibe o total de segundos e unha marca de tempo de finalización opcional (en milisegundos). Se se omite a marca de tempo, a conta atrás comeza desde agora. Para reanudar unha conta atrás existente, pásanse o total orixinal de segundos e a marca de tempo de finalización; o arco conserva o progreso actual.
+0js2j04uPngy2aWa-CgkPQ Volver chamar a `init` substitúe a conta anterior. `init(0)` remata de inmediato; `unmount()` elimina o temporizador e remove o anel.
+@README.md/hr/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Odbrojavanje u obliku prstena
+sfm0DqyNrbiengDfqVBaxQ Crni kružni luk skraćuje se s vremenom, a u središtu se prikazuje preostali broj sekundi. Može se postaviti uz tekst gumba ili koristiti zasebno.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` vraća funkciju za pokretanje i funkciju za uklanjanje. Pri pokretanju odmah se poziva povratna funkcija, a zatim se ažurira jednom u sekundi. Kada se odbrojavanje završi, poziva se `0` i prsten se skriva.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` prima ukupan broj sekundi i opcionalni vremenski žig završetka (u milisekundama). Ako se vremenski žig ne navede, odbrojavanje počinje od trenutka poziva. Za nastavak postojećeg odbrojavanja proslijedite prethodni ukupan broj sekundi i vremenski žig završetka; kružni luk zadržava trenutačni napredak.
+0js2j04uPngy2aWa-CgkPQ Ponovni poziv funkcije `init` zamjenjuje prethodno odbrojavanje. `init(0)` odmah ga završava, a `unmount()` briše tajmer i uklanja prsten.
+@README.md/et/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ringikujuline tagasilugemine
+sfm0DqyNrbiengDfqVBaxQ Must ringikaar lüheneb aja möödudes ning ringi keskel kuvatakse järelejäänud sekundite arv. Seda saab kasutada nii nupu teksti kõrval kui ka iseseisvalt.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` tagastab käivitamis- ja desinstallimisfunktsiooni. Käivitamisel kutsutakse funktsiooni kohe tagasi, seejärel uuendatakse seda iga sekundi järel. Lõpetamisel kutsutakse tagasi väärtusega `0` ja ring peidetakse.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` võtab vastu sekundite koguarvu ja valikulise lõppaja ajatempli millisekundites. Kui lõppaja välja jäetakse, algab lugemine praegusest hetkest. Juba käimasoleva tagasilugemise jätkamiseks edastage varasem sekundite koguarv ja lõppaja; ringikaar säilitab oma praeguse edenemise.
+0js2j04uPngy2aWa-CgkPQ Uuesti `init`-i kutsumine asendab eelmise tagasilugemise. `init(0)` lõpetab tagasilugemise kohe ning `unmount()` kustutab taimerit ja eemaldab ringi.
+@README.md/sw/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Kuzonga kiufu kwa duara
+sfm0DqyNrbiengDfqVBaxQ Kengele nyeusi ya duara inapungua kadiri wakati unavyopita, na katikati ya duara inaonyesha sekunde zilizobaki. Inaweza kuwekwa karibu na maandishi ya kitufe, au kutumika kwa upate.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` inarudisha chaguo la kuanzisha na chaguo la kuondoa. Kuanzia, inagonga mara moja; kisha inasasisha kila sekunde; na mwisho, inagonga `0` na kuficha duara.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` inapokea sekunde zote na tambari ya muda ya mwisho (milisekunde) ambayo ni chaguo. Ikiwa imeachwa, inasemia wakati tangu sasa. Kurudisha kuzonga kiufu uliopo, ingiza sekunde zote asili na tambari ya muda ya mwisho, kengele ya duara inahifadhi maendeleo ya sasa.
+0js2j04uPngy2aWa-CgkPQ Kuita tena `init` kinabadili kuzonga kiufu la mara ya mwanzo. `init(0)` inamaliza pap, `unmount()` inafuta taima na kuondoa duara.
+@README.md/de/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Kreisförmiger Countdown
+sfm0DqyNrbiengDfqVBaxQ Ein schwarzer Kreisbogen verkürzt sich mit der Zeit, während in der Mitte die verbleibenden Sekunden angezeigt werden. Er kann neben Button-Text platziert oder auch eigenständig verwendet werden.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` gibt eine Startfunktion und eine Deinstallationsfunktion zurück. Beim Start wird sofort ein Callback ausgelöst, danach erfolgt eine Aktualisierung pro Sekunde. Am Ende wird `0` als Callback übergeben und der Kreis ausgeblendet.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` akzeptiert die Gesamtsekundenzahl sowie einen optionalen Endzeitstempel (in Millisekunden). Wird der Endzeitstempel weggelassen, beginnt der Countdown ab dem aktuellen Zeitpunkt. Beim Fortsetzen eines bestehenden Countdowns werden die ursprüngliche Gesamtsekundenzahl und der Endzeitstempel übergeben, sodass der Kreisbogen seinen aktuellen Fortschritt beibehält.
+0js2j04uPngy2aWa-CgkPQ Ein erneuter Aufruf von `init` ersetzt den vorherigen Countdown. `init(0)` beendet den Countdown sofort, während `unmount()` den Timer löscht und den Kreis entfernt.
+@README.md/as/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # বৃত্তাকাৰ কাউণ্টডাউন
+sfm0DqyNrbiengDfqVBaxQ ক'লা বৃত্তাংশে সময়ৰ লগে লগে সংকুচিত হয়, কেন্দ্ৰত বাকী থকা ছেকেণ্ডৰ সংখ্যা দেখুওৱা হয়। ইয়াক বুটামৰ লেখাৰ কাষত ৰাখিব পাৰি, আক স্বতন্ত্ৰভাৱেও ব্যৱহাৰ কৰিব পাৰি।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)`-এ চালু কৰা ফাংচন আৰু আঁতৰোৱা ফাংচন ঘূৰাই দিয়ে। চালু হোৱাৰ লগে লগেই কলবেক কৰা হয়, তাৰ পিছত প্ৰতি ছেকেণ্ডত এবাৰ হালনাগাদ কৰা হয়, শেষ হোৱাৰ সময়ত `0` কলবেক কৰি বৃত্তটো লুকুৱাই দিয়ে।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)`-এ মুঠ ছেকেণ্ডৰ সংখ্যা আৰু বৈকল্পিক শেষ সময়ৰ টাইমষ্টেম্প (মিলিছেকেণ্ড) গ্ৰহণ কৰে। শেষ সময় নিদিয়া হ'লে বৰ্তমান সময়ৰ পৰা গণনা আৰম্ভ হয়। আগৰ কাউণ্টডাউন পুনৰুদ্ধাৰ কৰাৰ সময়ত আগৰ মুঠ ছেকেণ্ডৰ সংখ্যা আৰু শেষ সময় পাঠালে বৃত্তাংশে বৰ্তমানৰ অগ্ৰগতি বজাই ৰাখে।
+0js2j04uPngy2aWa-CgkPQ `init` পুনৰ ডাকিলে আগৰ গণনাটোৰ ঠাইত নতুন গণনা লয়। `init(0)`-এ তৎক্ষণাৎ গণনা শেষ কৰে, `unmount()`-এ টাইমাৰটো মচি বৃত্তটো আঁতৰাই দিয়ে।
+@README.md/nl/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ringvormige afteller
+sfm0DqyNrbiengDfqVBaxQ De zwarte boog wordt naarmate de tijd verstrijkt korter; in het midden wordt het resterende aantal seconden weergegeven. Kan naast knoptekst worden geplaatst of zelfstandig worden gebruikt.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` retourneert een startfunctie en een unmountfunctie. Bij start wordt de callback onmiddellijk aangeroepen; daarna wordt de weergave elke seconde bijgewerkt. Bij het einde wordt de callback met `0` aangeroepen en wordt de ring verborgen.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` accepteert het totale aantal seconden en een optionele eindtijdstempel (in milliseconden). Als de eindtijd wordt weggelaten, begint de telling vanaf nu. Om een lopende aftelling te herstellen, geef je het oorspronkelijke aantal seconden en de eindtijd door; de boog behoudt dan de huidige voortgang.
+0js2j04uPngy2aWa-CgkPQ Een nieuwe aanroep van `init` vervangt de vorige telling. `init(0)` beëindigt de aftelling onmiddellijk; `unmount()` verwijdert de timer en de ring.
+@README.md/si/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # වළල්ල ප්‍රතිගණනය
+sfm0DqyNrbiengDfqVBaxQ කළු චාපය කාලයත් සමඟ කෙටි වන අතර, කේන්ද්‍රයේ ඉතිරි තත්පර ප්‍රදර්ශනය කෙරේ. මෙය බොත්තමේ පෙළ අසල තබාගත හැකි අතර, ස්වාධීනවද භාවිතා කළ හැකිය.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ආරම්භක ශ්‍රිතය සහ ඉවත් කිරීමේ ශ්‍රිතය ආපසු ලබා දෙයි. ආරම්භ වූ විගස ක්‍රියාකාරී කැලවීමක් සිදු වන අතර, ඉන්පසු තත්පරයකට වරක් යාවත්කාලීන වේ. අවසන් වන විට `0` ලෙස ක්‍රියාකාරී කැලවීමක් සිදු කර වළල්ල සඟවයි.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` සමස්ත තත්පර සංඛ්‍යාව සහ විකල්ප අවසන් කාල ඉලක්කයක් (මිලිතත්පර) පිළිගනී. අවසන් කාලය නොදැක්වුවහොත් වර්තමාන කාලයේ සිට ගණනය ආරම්භ වේ. ප්‍රතිගණනයක් යළි ආරම්භ කිරීමට පෙර සමස්ත තත්පර සංඛ්‍යාව සහ අවසන් කාලය යවන්න; චාපයේ වත්මන් ප්‍රගතිය රැක තබයි.
+0js2j04uPngy2aWa-CgkPQ `init` යළි ක්‍රියාත්මක කිරීමෙන් පෙර ගණනය ආදේශ වේ. `init(0)` වහාම අවසන් කරන අතර, `unmount()` ටයිමරය ඉවත් කර වළල්ල ඉවත් කරයි.
+@README.md/pl/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Odliczanie w pierścieniu
+sfm0DqyNrbiengDfqVBaxQ Czarny łuk skraca się w miarę upływu czasu, a w jego środku wyświetlane są pozostałe sekundy. Można go umieścić obok tekstu przycisku lub używać samodzielnie.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` zwraca funkcję uruchamiającą oraz funkcję odinstalowującą. Wywołanie zwrotne jest uruchamiane natychmiast po starcie, a następnie aktualizowane co sekundę. Po zakończeniu wywoływane jest z wartością `0`, a pierścień jest ukrywany.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` przyjmuje całkowitą liczbę sekund oraz opcjonalny znacznik czasu zakończenia (w milisekundach). Jeśli znacznik czasu zakończenia zostanie pominięty, odliczanie rozpoczyna się od bieżącej chwili. Aby wznowić istniejące odliczanie, należy przekazać poprzednią całkowitą liczbę sekund oraz znacznik czasu zakończenia; łuk zachowa swój aktualny postęp.
+0js2j04uPngy2aWa-CgkPQ Ponowne wywołanie `init` zastępuje poprzednie odliczanie. `init(0)` natychmiast kończy odliczanie, a `unmount()` usuwa timer i pierścień.
+@README.md/ar/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # العد التنازلي الدائري
+sfm0DqyNrbiengDfqVBaxQ يُقلَّص القوس الأسود مع مرور الوقت، ويُظهر مركز الدائرة عدد الثواني المتبقية. يمكن وضعه بجانب نص الزر أو استخدامه بشكل مستقل.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ تُرجع `Countdown(dom, onTick?)` دالة بدء التشغيل ودالة إلغاء التثبيت. تُستدعى الدالة فورًا عند البدء، ثم تُحدَّث مرة كل ثانية، وعند الانتهاء تُستدعى بـ `0` ويُخفى القوس.
+IbzNWhlF4nn2j_GnjjYYHw تستقبل `init(seconds, end?)` إجمالي الثواني وطابع زمني اختياري للنهاية (بالميلي ثانية). عند إغفال طابع النهاية، يبدأ العد من الوقت الحالي. لاستئناف عد تنازلي قائم، يُمرَّر إجمالي الثواني وطابع النهاية السابقان، مع الحفاظ على التقدم الحالي للقوس.
+0js2j04uPngy2aWa-CgkPQ يؤدي استدعاء `init` مرة أخرى إلى استبدال العد السابق. `init(0)` ينهي العد فورًا، بينما تقوم `unmount()` بإزالة المؤقت وإزالة القوس.
+@README.md/ur/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # حلقوی کاونٹ ڈاؤن
+sfm0DqyNrbiengDfqVBaxQ سیاہ قوس وقت کے ساتھ مختصر ہوتی ہے، مرکز پر باقی سیکنڈز دکھائے جاتے ہیں۔ اسے بٹن کے متن کے ساتھ رکھا جا سکتا ہے یا الگ سے بھی استعمال کیا جا سکتا ہے۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ایک اسٹارٹ فنکشن اور ایک اُن ماؤنٹ فنکشن واپس کرتا ہے۔ شروع ہوتے ہی فوراً کال بیک کیا جاتا ہے، اس کے بعد ہر سیکنڈ میں اپ ڈیٹ ہوتا ہے، اختتام پر `0` کال بیک ہوتا ہے اور حلقہ چھپا دیا جاتا ہے۔
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` کل سیکنڈز اور اختیاری اختتامی ٹائم اسٹیمپ (ملی سیکنڈز) قبول کرتا ہے۔ اختتامی وقت چھوڑنے پر گنتی موجودہ وقت سے شروع ہوتی ہے۔ موجودہ کاونٹ ڈاؤن بحال کرنے کے لیے اصل کل سیکنڈز اور اختتامی وقت دیں؛ قوس اپنی موجودہ پیش رفت برقرار رکھے گی۔
+0js2j04uPngy2aWa-CgkPQ `init` کو دوبارہ کال کرنے سے پچھلی گنتی تبدیل ہو جاتی ہے۔ `init(0)` فوری طور پر ختم کر دیتا ہے، `unmount()` ٹائمر صاف کر کے حلقہ ہٹا دیتا ہے۔
+@README.md/gu/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # વલય કાઉન્ટડાઉન
+sfm0DqyNrbiengDfqVBaxQ કાળો વલયાકાર ચાપ સમય સાથે ટૂંકો થાય છે અને કેન્દ્રમાં બાકીના સેકન્ડ દર્શાય છે. તેને બટનના ટેક્સ્ટની બાજુમાં મૂકી શકાય છે અથવા સ્વતંત્ર રીતે વપરાઈ શકે છે.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` શરૂ કરવાનું ફંક્શન અને અનમાઉન્ટ કરવાનું ફંક્શન પાછું આપે છે. શરૂ થતાં જ તરત કૉલબૅક થાય છે, ત્યારેદર સેકન્ડે અપડેટ થાય છે અને પૂર્ણ થતાં `0` પર કૉલબૅક કરીને વલય છુપાવી દે છે.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` કુલ સેકન્ડ અને વૈકલ્પિક સમાપ્તિ ટાઇમસ્ટેમ્પ (મિલિસેકન્ડ) સ્વીકારે છે. સમાપ્તિ ટાઇમસ્ટેમ્પ ન આપ્યું ન હોય તો હાલના સમયથી ગણતરી શરૂ થાય છે. પહેલેથી ચાલતું કાઉન્ટડાઉન ફરી ચાલુ કરતાં, મૂળ કુલ સેકન્ડ અને સમાપ્તિ ટાઇમસ્ટેમ્પ પસંદ કરો; વલયાકાર ચાપ પોતાની હાલની પ્રગતિ જાળવી રાખશે.
+0js2j04uPngy2aWa-CgkPQ `init` ને ફરીથી કૉલ કરવાથી અગાઉની ગણતરી બદલાઈ જાય છે. `init(0)` તરત જ ગણતરી પૂર્ણ કરે છે, અને `unmount()` ટાઇમર સાફ કરીને વલય દૂર કરે છે.
+@README.md/ml/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # വൃത്താകൃതിയിലുള്ള കൗണ്ട്ഡൗൺ
+sfm0DqyNrbiengDfqVBaxQ കറുത്ത വൃത്താകൃതിയിലുള്ള ആർക്ക് സമയത്തോടെ ചുരുങ്ങുന്നു; കേന്ദ്രത്തിൽ ശേഷിക്കുന്ന സെക്കൻഡുകൾ പ്രദർശിപ്പിക്കുന്നു. ഇത് ബട്ടൺ ടെക്സ്റ്റിന്റെ അടുത്ത് വയ്ക്കുകയോ സ്വതന്ത്രമായി ഉപയോഗിക്കുകയോ ചെയ്യാം.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ആരംഭിക്കൽ ഫംഗ്ഷനും അൺമൗണ്ട് ഫംഗ്ഷനും തിരികെ നൽകുന്നു. ആരംഭിക്കുമ്പോൾ ഉടൻ കാൾബാക്ക് നടത്തുകയും തുടർന്ന് ഓരോ സെക്കൻഡിലും അപ്ഡേറ്റ് ചെയ്യുകയും ചെയ്യും. അവസാനിക്കുമ്പോൾ `0` എന്ന മൂല്യത്തോടെ കാൾബാക്ക് നടത്തി വൃത്തം ഒളിപ്പിക്കും.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ആകെ സെക്കൻഡുകളും ഐച്ഛികമായ അവസാന സമയത്തെ ടൈംസ്റ്റാമ്പും (മില്ലിസെക്കൻഡ്) സ്വീകരിക്കുന്നു. അവസാന സമയം നൽകിയിട്ടില്ലെങ്കിൽ ഇപ്പോഴത്തെ സമയം മുതൽ കൗണ്ട്ഡൗൺ തുടങ്ങും. നിലവിലുള്ള കൗണ്ട്ഡൗൺ പുനരാരംഭിക്കുമ്പോൾ മുൻകാല ആകെ സെക്കൻഡുകളും അവസാന സമയവും നൽകുക; അപ്പോൾ ആർക്കിന്റെ നിലവിലെ പുരോഗതി നിലനിർത്തും.
+0js2j04uPngy2aWa-CgkPQ വീണ്ടും `init` വിളിക്കുമ്പോൾ മുൻകാല ടൈമർ പകരംവയ്ക്കപ്പെടും. `init(0)` ഉടൻ തന്നെ അവസാനിപ്പിക്കും; `unmount()` ടൈമർ റദ്ദാക്കി വൃത്തം നീക്കം ചെയ്യും.
+@README.md/it/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Countdown ad anello
+sfm0DqyNrbiengDfqVBaxQ Un arco nero si accorcia nel tempo, mentre al centro viene visualizzato il numero di secondi rimanenti. Può essere posizionato accanto al testo di un pulsante o utilizzato in modo indipendente.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` restituisce una funzione di avvio e una di rimozione. Al momento dell'avvio, la callback viene eseguita immediatamente; successivamente, l'aggiornamento avviene una volta al secondo. Al termine, la callback viene chiamata con `0` e l'anello viene nascosto.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` accetta il numero totale di secondi e un timestamp opzionale di scadenza (in millisecondi). Se la scadenza non viene specificata, il conto alla rovescia parte dal momento corrente. Per riprendere un conto alla rovescia esistente, fornire il numero originale di secondi e la scadenza; l'arco manterrà il progresso attuale.
+0js2j04uPngy2aWa-CgkPQ Una nuova chiamata a `init` sostituisce il conto alla rovescia precedente. `init(0)` lo termina immediatamente, mentre `unmount()` interrompe il timer e rimuove l'anello.
+@README.md/he/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # ספירה לאחור טבעתית
+sfm0DqyNrbiengDfqVBaxQ קשת שחורה מתקצרת ככל שהזמן חולף, ובמרכז המעגל מוצג מספר השניות הנותרות. ניתן למקם אותה לצד טקסט כפתור או להשתמש בה כרכיב עצמאי.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` מחזיר פונקציית הפעלה ופונקציית הסרה. עם ההפעלה, `onTick` נקרא מיד; לאחר מכן העדכון מתבצע פעם בשנייה. בסיום, `onTick` נקרא עם `0` והטבעת נסתרת.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` מקבל את מספר השניות הכולל וחותם זמן סיום אפשרי (במילישניות). כאשר חותם הסיום מוסר, הספירה מתחילה מהרגע הנוכחי. כדי לשחזר ספירה לאחור קיימת, מעבירים את מספר השניות המקורי וחותם הסיום; הקשת שומרת על ההתקדמות הנוכחית.
+0js2j04uPngy2aWa-CgkPQ קריאה חוזרת ל־`init` תחליף את הספירה הקודמת. `init(0)` מסיים מיד, ו־`unmount()` מאפס את הטיימר ומסיר את הטבעת.
+@README.md/hy/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Կլորական հետհաշվարկ
+sfm0DqyNrbiengDfqVBaxQ Երանգույն կլորական աղեղը ժամանակի ընթացքում կրճատվում է, իսկ կենտրոնում ցուցադրվում է մնացած վայրկյանների քանակը։ Այն կարելի է տեղադրել կոճակի տեքստի կողքին կամ օգտագործել առանձին։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)`-ը վերադարձնում է գործարկման և ապագործման ֆունկցիաները։ Գործարկման պահին անմիջապես կանչվում է հետկանչը, այնուհետև թարմացվում է յուրաքանչյուր վայրկյանը, իսկ ավարտի պահին հետկանչում է `0` արժեքով և թաքցնում կլորական աղեղը։
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)`-ն ընդունում է ընդհանուր վայրկյանների քանակը և ընտրովի ավարտի ժամանակահաշվարկը (միլիվայրկյաններ)։ Եթե ավարտի ժամանակը բաց թողնվում է, հաշվարկը սկսվում է ներկա պահից։ Վերականգնելու համար արդեն գոյություն ունեցող հետհաշվարկը փոխանցեք նախորդ ընդհանուր վայրկյանների քանակը և ավարտի ժամանակը, և կլորական աղեղը կպահպանի ընթացիկ առաջընթացը։
+0js2j04uPngy2aWa-CgkPQ Նորից կանչելով `init`-ը՝ փոխարինվում է նախորդ հաշվարկը։ `init(0)`-ն անմիջապես ավարտում է, իսկ `unmount()`-ը մաքրում է ժամանակահաշվիչը և հեռացնում կլորական աղեղը։
+@README.md/or/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # ବଳୟ କାଉଣ୍ଟଡାଉନ୍
+sfm0DqyNrbiengDfqVBaxQ କଳା ଚାପ ସମୟ ସହିତ ସଂକୁଚିତ ହୁଏ, ମଧ୍ୟବିନ୍ଦୁରେ ଅବଶିଷ୍ଟ ସେକେଣ୍ଡ ଦେଖାଯାଏ। ବଟନ୍‌ର ଲେଖା ପାଖରେ ରଖିପାରିବ, ସ୍ୱତନ୍ତ୍ର ଭାବେ ବ୍ୟବହାର ମଧ୍ୟ କରାଯାଇପାରିବ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ଷ୍ଟାର୍ଟ ଫଙ୍କସନ୍ ଏବଂ ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଏ। ଷ୍ଟାର୍ଟ ହେବା ସମୟରେ ତୁରନ୍ତ କଲ୍‌ବ୍ୟାକ୍ ହୁଏ, ତା'ପରେ ପ୍ରତି ସେକେଣ୍ଡରେ ଥରେ ଅପଡେଟ୍ ହୁଏ; ଶେଷ ହେଲେ `0` କଲ୍‌ବ୍ୟାକ୍ କରି ବଳୟକୁ ଲୁଚାଇଦିଏ।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ମୋଟ ସେକେଣ୍ଡ ଏବଂ ବୈକଳ୍ପିକ ଶେଷ ସମୟର ଟାଇମ୍‌ଷ୍ଟାମ୍ପ (ମିଲିସେକେଣ୍ଡ) ଗ୍ରହଣ କରେ। ଶେଷ ସମୟ ଛାଡ଼ିଦେଲେ ବର୍ତ୍ତମାନରୁ ଗଣନା ଆରମ୍ଭ ହୁଏ। ପୂର୍ବରୁ ଚାଲୁଥିବା କାଉଣ୍ଟଡାଉନ୍ ପୁନରୁଦ୍ଧାର କରିବା ପାଇଁ ପୂର୍ବର ମୋଟ ସେକେଣ୍ଡ ଏବଂ ଶେଷ ସମୟ ଦିଅନ୍ତୁ; ଚାପଟି ବର୍ତ୍ତମାନର ପ୍ରଗତି ବଜାୟ ରଖିବ।
+0js2j04uPngy2aWa-CgkPQ ପୁନର୍ବାର `init` କଲ୍ କଲେ ପୂର୍ବ ଗଣନାକୁ ପ୍ରତିସ୍ଥାପିତ କରାଯିବ। `init(0)` ତୁରନ୍ତ ଶେଷ କରିଦେବ, ଏବଂ `unmount()` ଟାଇମର୍‌କୁ ବନ୍ଦ କରି ବଳୟକୁ ହଟାଇଦେବ।
+@README.md/ko/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # 원형 카운트다운
+sfm0DqyNrbiengDfqVBaxQ 검은색 원호가 시간이 지남에 따라 짧아지며, 원 중심에는 남은 초수가 표시됩니다. 버튼 텍스트 옆에 배치하거나 단독으로 사용할 수 있습니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)`는 시작 함수와 언마운트 함수를 반환합니다. 시작 시 즉시 콜백이 호출되고, 이후 매초 업데이트되며, 종료 시 `0`으로 콜백하고 원형을 숨깁니다.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)`는 총 초수와 선택적인 종료 시간 스탬프(밀리초)를 받습니다. 종료 시간을 생략하면 현재 시점부터 카운트다운을 시작합니다. 기존 카운트다운을 복원할 때는 이전의 총 초수와 종료 시간을 전달하면 원호는 현재 진행률을 유지합니다.
+0js2j04uPngy2aWa-CgkPQ `init`을 다시 호출하면 이전 카운트다운이 대체됩니다. `init(0)`은 즉시 종료되며, `unmount()`는 타이머를 제거하고 원형을 삭제합니다.
+@README.md/sv/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Nedräkning i cirkelform
+sfm0DqyNrbiengDfqVBaxQ En svart cirkelbåge blir kortare med tiden, och antalet återstående sekunder visas i mitten. Den kan placeras bredvid en knapptext eller användas fristående.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returnerar en startfunktion och en avmonteringsfunktion. Vid start anropas en callback omedelbart, därefter uppdateras den en gång per sekund. När nedräkningen avslutas anropas `0` och cirkeln döljs.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` tar emot det totala antalet sekunder och en valfri tidsstämpel för slutet (i millisekunder). Om sluttiden utelämnas börjar nedräkningen från nuvarande tidpunkt. För att återuppta en befintlig nedräkning skickas det ursprungliga antalet sekunder och sluttiden med, så att cirkelbågen behåller sin nuvarande status.
+0js2j04uPngy2aWa-CgkPQ Att anropa `init` igen ersätter den föregående nedräkningen. `init(0)` avslutar den omedelbart, och `unmount()` rensar timern och tar bort cirkeln.
+@README.md/no/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Nedtelling i ringform
+sfm0DqyNrbiengDfqVBaxQ Den svarte buen blir kortere etter hvert som tiden går, og antallet gjenværende sekunder vises i senteret. Den kan plasseres ved siden av knappetekst eller brukes selvstendig.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returnerer en startfunksjon og en avinstallasjonsfunksjon. Ved start kalles tilbakekallet umiddelbart, deretter oppdateres det én gang per sekund. Når nedtellingen er ferdig, kalles tilbakekallet med `0` og ringen skjules.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` mottar det totale antallet sekunder og et valgfritt sluttidsstempel (i millisekunder). Hvis sluttiden utelates, starter nedtellingen fra nåværende tidspunkt. Når en eksisterende nedtelling gjenopptas, sendes det opprinnelige antallet sekunder og sluttiden, slik at buen beholder sin nåværende fremdrift.
+0js2j04uPngy2aWa-CgkPQ Et nytt anrop av `init` erstatter den forrige nedtellingen. `init(0)` avslutter den umiddelbart, og `unmount()` sletter timeutløperen og fjerner ringen.
+@README.md/ku/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Demjimêra paşve ya xelekî
+sfm0DqyNrbiengDfqVBaxQ Kevana reş bi derbasbûna demê kurt dibe û di navenda xelekê de hejmara saniyeyên mayî tê nîşandan. Dikare li kêleka nivîsa bişkokê were danîn an jî bi serê xwe were bikaranîn.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` fonksiyona destpêkirinê û fonksiyona rakirinê vedigere. Dema destpêkirinê yekser paşve-tevbigerîn tê gazîkirin, paşê her saniyeyekê tê nûkirin; di dawiyê de `0` tê gazîkirin û xelek veşêr dibe.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` hejmara giştî ya saniyeyan û, heke were diyarkirin, demjimêra dawiyê (bi mîlîçirkeyan) werdigire. Heke demjimêra dawiyê neyê diyarkirin, demjimêr ji niha ve dest pê dike. Ji bo bidomandina demjimêreke heyî, hejmara giştî ya berê ya saniyeyan û demjimêra dawiyê derbas bikin; kevan dê pêşveçûna xwe ya heyî biparêze.
+0js2j04uPngy2aWa-CgkPQ Gazîkirina din a `init` demjimêra berê diguherîne. `init(0)` yekser dawî lê tîne, `unmount()` jî demjimêrê paqij dike û xelekê radike.
+@README.md/vi/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Đếm ngược dạng vòng tròn
+sfm0DqyNrbiengDfqVBaxQ Cung tròn màu đen thu ngắn dần theo thời gian, tâm vòng hiển thị số giây còn lại. Có thể đặt cạnh văn bản nút hoặc sử dụng độc lập.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` trả về hàm khởi chạy và hàm hủy bỏ. Khi khởi chạy, callback được gọi ngay lập tức, sau đó cập nhật mỗi giây một lần; khi kết thúc, callback được gọi với `0` và vòng tròn được ẩn.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` nhận tổng số giây và dấu thời gian kết thúc tùy chọn (mili giây). Nếu bỏ qua dấu thời gian kết thúc, đếm bắt đầu từ hiện tại. Khi khôi phục một bộ đếm ngược đã có, truyền vào tổng số giây và dấu thời gian kết thúc ban đầu, cung tròn giữ nguyên tiến trình hiện tại.
+0js2j04uPngy2aWa-CgkPQ Gọi lại `init` sẽ thay thế bộ đếm trước đó. `init(0)` kết thúc ngay lập tức, `unmount()` xóa bộ hẹn giờ và loại bỏ vòng tròn.
+@README.md/cy/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Cownt i lawr cylch
+sfm0DqyNrbiengDfqVBaxQ Mae bwa du yn byrrhau dros amser, ac mae canol y cylch yn dangos nifer yr eiliadau sydd weddill. Gellir ei roi wrth ymyl testun botwm, neu ei ddefnyddio ar ei ben ei hun.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ Mae `Countdown(dom, onTick?)` yn dychwelyd ffwythiant cychwyn a ffwythiant dadsefydlu. Ar gychwyn, gelwir y ffwythiant yn syth, ac yna mae'n diweddaru unwaith yr eiliad. Pan fydd yn dod i ben, gelwir y ffwythiant gyda `0` a chuddir y cylch.
+IbzNWhlF4nn2j_GnjjYYHw Mae `init(seconds, end?)` yn derbyn cyfanswm yr eiliadau ac amserstamp terfynol dewisol (mili-eiliadau). Os na roddir amserstamp terfynol, mae'n dechrau cyfrif o'r foment honno ymlaen. Wrth adfer cownt i lawr sydd eisoes yn bodoli, rhowch y cyfanswm eiliadau gwreiddiol a'r amserstamp terfynol, a chadwir cynnydd cyfredol y bwa.
+0js2j04uPngy2aWa-CgkPQ Bydd galw `init` eto yn disodli'r cyfrif blaenorol. Mae `init(0)` yn ei orffen ar unwaith, ac mae `unmount()` yn clirio'r timer ac yn tynnu'r cylch.
+@README.md/cs/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Odpočítávání v kruhovém oblouku
+sfm0DqyNrbiengDfqVBaxQ Černý kruhový oblouk se s postupem času zkracuje, ve středu se zobrazuje zbývající počet sekund. Lze jej umístit vedle popisku tlačítka nebo používat samostatně.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` vrací funkci pro spuštění a funkci pro odinstalaci. Při spuštění se zpětné volání vyvolá okamžitě, poté se hodnota aktualizuje jednou za sekundu. Po skončení se vyvolá zpětné volání s hodnotou `0` a kruh se skryje.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` přijímá celkový počet sekund a volitelné časové razítko konce v milisekundách. Pokud je časové razítko konce vynecháno, odpočítávání začíná od aktuálního okamžiku. Při obnovení stávajícího odpočítávání předávejte původní celkový počet sekund a časové razítko konce; oblouk si zachová aktuální postup.
+0js2j04uPngy2aWa-CgkPQ Opětovné volání `init` nahradí předchozí odpočítávání. `init(0)` odpočítávání okamžitě ukončí a `unmount()` odstraří časovač i kruh.
+@README.md/da/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Cirkulær nedtælling
+sfm0DqyNrbiengDfqVBaxQ Den sorte cirkelbue krymper med tiden, mens centrum viser de resterende sekunder. Den kan placeres ved siden af en knaps tekst eller bruges selvstændigt.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returnerer en startfunktion og en afinstallationsfunktion. Ved start udføres callbacken med det samme, herefter opdateres den én gang per sekund, og ved afslutning udføres callbacken med `0`, hvorefter ringen skjules.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` tager det samlede antal sekunder og et valgfrit afslutningstidstempel (i millisekunder). Hvis afslutningstidspunktet udelades, starter nedtællingen med det samme. Ved genoptagelse af en eksisterende nedtælling angives det oprindelige antal sekunder og afslutningstidspunktet, så cirkelbuen bevarer sin nuværende fremdrift.
+0js2j04uPngy2aWa-CgkPQ En ny kaldning af `init` erstatter den foregående nedtælling. `init(0)` afslutter med det samme, og `unmount()` rydder timeren og fjerner ringen.
+@README.md/zh-TW/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # 圓環倒數計時
+sfm0DqyNrbiengDfqVBaxQ 黑色圓弧隨時間縮短，圓心顯示剩餘秒數。可放在按鈕文字旁，也可獨立使用。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` 傳回啟動函數與解除安裝函數。啟動時立即回調，之後每秒更新一次，結束時回調 `0` 並隱藏圓環。
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` 接收總秒數與可選的截止時間戳（毫秒）。省略截止時間時從現在開始計時。恢復已有倒數計時時傳入原來的總秒數與截止時間，圓弧保留目前進度。
+0js2j04uPngy2aWa-CgkPQ 再次呼叫 `init` 會取代上一次計時。`init(0)` 立即結束，`unmount()` 清除計時器並移除圓環。
+@README.md/gd/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Cunntadh sìos cearcallach
+sfm0DqyNrbiengDfqVBaxQ Gabhaidh an t-arc dubh giorrachadh le ùine, agus nochdaidh an àireamh de dh'ìogan a tha air fhàgail aig meadhan a' chearcall. Faodar a chur ri taobh teacsa putain, no a chleachdadh leis fhèin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` a' tilleadh gnìomh tòiseachaidh agus gnìomh dì-cheangail. Nuair a thèid a thòiseachadh, thèid an t-ais-thilleadh a chur às a' bhad, agus an uair sin thèid ùrachadh a dhèanamh a h-uile diog; nuair a bheir e crìoch, thèid `0` a chur mar ais-thilleadh agus thèid am cearcall a falach.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` a' gabhail an àireamh iomlan de dh'ìogan agus, ma thèid a thaghadh, prìomh-lorg ùine (ann am millidhiogan) airson crìoch. Mura tèid prìomh-lorg ùine a thoirt seachad, tòisichidh a' chunntadh bho làthair an ùine. Nuair a thèid cunntadh sìos a bha ann mar-thà ath-thòiseachadh, thoir seachad an àireamh iomlan de dh'ìogan agus am prìomh-lorg ùine a bh' ann roimhe; cumaidh an t-arc air adhart bhon adhartas làithreach.
+0js2j04uPngy2aWa-CgkPQ Ma thèid `init` a ghairm a-rithist, cuiridh e às don chunntadh a bh' ann roimhe. `init(0)` a' crìochnachadh sa bhad, agus `unmount()` a' glanadh an t-ùineadair agus a' toirt air falbh am cearcall.
+@README.md/sr/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Одбројавање у кружном облику
+sfm0DqyNrbiengDfqVBaxQ Црни кружни лук се скраћује са временом, а у средишту се приказује преостали број секунди. Може се поставити поред текста дугмета или користити самостално.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` враћа функцију за покретање и функцију за уклањање. При покретању одмах се позива повратна функција, а затим се вредност ажурира једном у секунди. При крају се позива повратна функција са вредношћу `0` и кружни облик се скрива.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` прима укупан број секунди и опционални временски печат крајњег рока (у милисекундама). Ако крајњи рок није наведен, одбројавање почиње од тренутка позива. При обнављању постојећег одбројавања преносе се првобитни укупан број секунди и крајњи рок, при чему кружни лук задржава тренутни напредак.
+0js2j04uPngy2aWa-CgkPQ Повољен позив `init` замењује претходно одбројавање. `init(0)` одмах завршава одбројавање, `unmount()` брише тајмер и уклања кружни облик.
+@README.md/tl/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Countdown sa anyong singsing
+sfm0DqyNrbiengDfqVBaxQ Umiikli ang itim na arko habang lumilipas ang oras, at ipinapakita sa gitna nito ang natitirang segundo. Puwede itong ilagay sa tabi ng teksto ng button o gamitin nang mag-isa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` Nagbabalik ng function para simulan ang countdown at function para alisin ito. Agad na tinatawag ang callback sa pagsisimula, pagkatapos ay nag-a-update kada segundo. Kapag natapos na, tinatawag ang callback na may `0` at itinatago ang singsing.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` Tumatanggap ng kabuuang bilang ng segundo at ng opsyonal na timestamp ng deadline (sa millisecond). Kung hindi ilagay ang deadline, magsisimulang magbilang mula sa kasalukuyang oras. Para ipagpatuloy ang isang countdown na dati nang umiiral, ipasa ang orihinal na kabuuang segundo at deadline; mananatili ang kasalukuyang progreso ng arko.
+0js2j04uPngy2aWa-CgkPQ Ang muling pagtawag sa `init` ay papalitan ang nakaraang countdown. Ang `init(0)` ay agad na magtatapos, habang ang `unmount()` ay magpapalinis ng timer at tatanggalin ang singsing.
+@README.md/ka/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # წრიული უკუთვლა
+sfm0DqyNrbiengDfqVBaxQ შავი წრიული რკალი დროსთან ერთად მცირდება, ცენტრში კი ნაჩვენებია დარჩენილი წამები. შეიძლება განთავსდეს ღილაკის ტექსტის გვერდით ან დამოუკიდებლად გამოყენებულ იქნეს.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` აბრუნებს გაშვებისა და გაუქმების ფუნქციებს. გაშვებისას მყისიერად ირეკლება, შემდეგ განახლება ხდება ყოველ წამში; დასრულებისას ირეკლება `0` და წრიული რკალი იმალება.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` იღებს მთლიან წამებსა და არჩევით დასრულების დროის თანმხაზულს (მილიწამებში). თუ დასრულების დროა გამოტოვებული, უკუთვლა იწყება ახლა. არსებული უკუთვლის აღსადგენად გადაეცით მთლიანი წამები და დასრულების დრო; წრიული რკალი შეინარჩუნებს მიმდინარე პროგრესს.
+0js2j04uPngy2aWa-CgkPQ `init`-ის ხელახლა გამოძახება წინა უკუთვლას ჩაანაცვლებს. `init(0)` მყისიერად ასრულებს, `unmount()` კი ტაიმერს გააუქმებს და წრიულ რკალს მოხსნის.
+@README.md/ky/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Тегерек таймердин кері санагы
+sfm0DqyNrbiengDfqVBaxQ Кара тегерек ийри сызык убакыт өткөн сайын кыскарып, борборунда калган секунддар көрсөтүлөт. Аны баскычтын текстинин жанына жайгаштырууга же өзүнчө колдонууга болот.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` иштетүү функциясын жана өчүрүү функциясын кайтарат. Иштетилгенде дароо колбэк чакырылат, андан кийин ар бир секунд сайын жаңыртылат; аяктаганда `0` мааниси менен колбэк чакырылып, тегерек жашырылат.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` жалпы секунддардын санын жана опциялуу аяктоо убактысынын таймстамптын (миллисекунда) кабыл алат. Аяктоо убактысы көрсөтүлбөсө, эсептөө азыркы учурдан башталат. Мурдагы таймерди калыбына келтиргенде, мурунку жалпы секунддардын санын жана аяктоо убактысын өткөрүңүз — тегерек азыркы прогрессин сактайт.
+0js2j04uPngy2aWa-CgkPQ `init` функциясын кайра чакыруу мурунку эсептөөнү алмаштырат. `init(0)` эсептөөнү дароо аяктайт, ал эми `unmount()` таймерди өчүрүп, тегеректи алып салат.
+@README.md/fr/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Compte à rebours circulaire
+sfm0DqyNrbiengDfqVBaxQ L'arc noir se raccourcit au fil du temps, tandis que le nombre de secondes restantes s'affiche au centre. Il peut être placé à côté du texte d'un bouton ou utilisé de manière autonome.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` renvoie une fonction de démarrage et une fonction de désinstallation. Le rappel est appelé immédiatement au démarrage, puis mis à jour chaque seconde. À la fin, il rappelle `0` et masque le cercle.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` prend en entrée le nombre total de secondes et un horodatage optionnel de fin (en millisecondes). Si l'horodatage de fin est omis, le compte à rebours démarre immédiatement. Pour reprendre un compte à rebours existant, transmettez le nombre total de secondes et l'horodatage de fin d'origine ; l'arc conserve sa progression actuelle.
+0js2j04uPngy2aWa-CgkPQ Un nouvel appel à `init` remplace le compte à rebours précédent. `init(0)` le termine immédiatement, tandis que `unmount()` supprime le minuteur et retire le cercle.
+@README.md/ms/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Kiraan detik lingkaran
+sfm0DqyNrbiengDfqVBaxQ Lengkung bulatan hitam akan memendek mengikut masa, manakala nombor saat yang tinggal dipaparkan di tengah. Ia boleh diletakkan di sebelah teks butang atau digunakan secara berasingan.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` mengembalikan fungsi permulaan dan fungsi nyahpasang. Fungsi ini akan memanggil balik serta-merta semasa dimulakan, kemudian dikemas kini setiap saat, dan apabila tamat, ia memanggil balik `0` serta menyembunyikan lingkaran.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` menerima jumlah saat dan cap masa tamat pilihan (dalam milisaat). Jika cap masa tamat tidak dinyatakan, kiraan detik bermula dari masa sekarang. Untuk menyambung semula kiraan detik sedia ada, hantar jumlah saat dan cap masa tamat yang asal; lengkung bulatan akan mengekalkan kemajuan semasa.
+0js2j04uPngy2aWa-CgkPQ Memanggil `init` sekali lagi akan menggantikan kiraan detik sebelumnya. `init(0)` akan menamatkan kiraan detik serta-merta, manakala `unmount()` akan memadamkan pemasa dan membuang lingkaran.
+@README.md/uk/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Круговий зворотний відлік
+sfm0DqyNrbiengDfqVBaxQ Чорна дуга поступово вкорочується з плином часу, а в центрі кола відображається кількість секунд, що залишилися. Її можна розмістити поруч із текстом кнопки або використовувати окремо.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` повертає функцію запуску та функцію вилучення. Під час запуску одразу викликається колбек, після цього оновлення відбуваються щосекунди, а завершення зворотного відліку супроводжується викликом колбека з аргументом `0` і приховуванням кола.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` приймає загальну кількість секунд і необов'язковий часовий штамп кінцевого моменту (у мілісекундах). Якщо кінцевий момент не вказано, відлік починається з поточного часу. Для відновлення вже запущеного зворотного відліку передайте початкову загальну кількість секунд і кінцевий момент — дуга збереже поточний прогрес.
+0js2j04uPngy2aWa-CgkPQ Наступний виклик `init` замінить попередній відлік. `init(0)` негайно завершує відлік, а `unmount()` очищає таймер і видаляє коло.
+@README.md/nn/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Nedteljing i ringform
+sfm0DqyNrbiengDfqVBaxQ Den svarte bogen blir kortare i takt med at tida går, og attverande sekund blir vist i midtpunktet. Kan plasserast ved sida av knappetekst eller brukast på eiga hand.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` returnerer ein startfunksjon og ein avinstallasjonsfunksjon. Startfunksjonen kallar tilbakegåinga med ein gong, og etterfølgjande blir verdien oppdatert éin gong i sekundet. Når nedteljinga er slutt, blir `0` send til tilbakegåinga og ringen blir skjult.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` tek imot det totale talet på sekund og eit valfritt sluttidstempel (millisekund). Dersom sluttida blir utelaten, byrjar nedteljinga no. For å gjenopptake ein eksisterande nedteljing sender ein med det opphavlege talet på sekund og sluttida, og bogen held fram frå den noverande framdrifta.
+0js2j04uPngy2aWa-CgkPQ Når `init` blir kalla på nytt, erstattar han den førre nedteljinga. `init(0)` avsluttar med ein gong, medan `unmount()` fjernar tidtakeren og tek bort ringen.
+@README.md/az/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Dairəvi geri sayım
+sfm0DqyNrbiengDfqVBaxQ Qara dairəvi qövs zaman keçdikcə qısalır, mərkəzdə isə qalan saniyələr göstərilir. Düymə mətninin yanında yerləşdirilə və ya ayrıca istifadə oluna bilər.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` işəsalma funksiyasını və silmə funksiyasını qaytarır. İşəsalma zamanı dərhal geri zəng edilir, bundan sonra hər saniyə yenilənir, başa çatdıqda isə `0` qiyməti ilə geri zəng edilir və dairə gizlədilir.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ümumi saniyə sayını və isteğe bağlı bitiş zamanı markasını (millisaniyədə) qəbul edir. Bitiş zamanı göstərilmədikdə sayım hazırkı andan başlayır. Mövcud geri sayımı bərpa etmək üçün əvvəlki ümumi saniyə sayı və bitiş zamanı ötürülür, qövs isə cari irəliləyişini saxlayır.
+0js2j04uPngy2aWa-CgkPQ `init` funksiyasının təkrar çağırılması əvvəlki sayımı əvəz edir. `init(0)` sayımı dərhal başa çatdırır, `unmount()` isə zamanlayıcını silir və dairəni çıxarır.
+@README.md/ca/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Compte enrere circular
+sfm0DqyNrbiengDfqVBaxQ Un arc negre s'escurça amb el temps, mentre que al centre es mostra el nombre de segons restants. Es pot col·locar al costat del text d'un botó o utilitzar de manera independent.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` retorna una funció d'inici i una funció de desmuntatge. En iniciar-se, crida immediatament la funció de retorn; després, actualitza cada segon i, en finalitzar, crida `0` i amaga el cercle.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` rep el nombre total de segons i, opcionalment, una marca de temps de finalització (en mil·lisegons). Si no s'especifica cap marca de temps, el recompte comença des del moment actual. Per reprendre un compte enrere existent, proporcioneu el nombre total de segons i la marca de temps anteriors; l'arc mantindrà el progrés actual.
+0js2j04uPngy2aWa-CgkPQ Una nova crida a `init` substitueix el recompte anterior. `init(0)` finalitza immediatament, i `unmount()` elimina el temporitzador i el cercle.
+@README.md/af/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ring-aftelklok
+sfm0DqyNrbiengDfqVBaxQ Die swart boog word mettertyd korter, terwyl die middelpunt die oorblywende sekondes vertoon. Dit kan langs die knoppie-tekst geplaas word of afsonderlik gebruik word.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` gee 'n startfunksie en 'n onkoppelingsfunksie terug. By die start word die terugroeper onmiddellik aangeroep, daarna elke sekonde opgedateer, en by voltooiing word `0` teruggeroep en die ring versteek.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` aanvaar die totale aantal sekondes en 'n opsionele eindtydstempel (millisekondes). As die eindtydstempel weggelaat word, begin die aftelling nou. Om 'n bestaande aftelling te herstel, verskaf die oorspronklike totale sekondes en eindtydstempel; die boog behou sy huidige vordering.
+0js2j04uPngy2aWa-CgkPQ 'n Verdere aanroep van `init` vervang die vorige aftelling. `init(0)` beëindig dit onmiddellik, en `unmount()` skakel die tydhouer uit en verwyder die ring.
+@README.md/sk/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Kruhový odpočet
+sfm0DqyNrbiengDfqVBaxQ Čierny kruhový oblúk sa s časom skracuje a v strede sa zobrazuje zostávajúci počet sekúnd. Možno ho umiestniť vedľa textu tlačidla alebo ho používať samostatne.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` vráti funkciu na spustenie a funkciu na odmontovanie. Pri spustení sa volá okamžite, potom sa aktualizuje raz za sekundu a po skončení sa volá s hodnotou `0` a kruh sa skryje.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` prijíma celkový počet sekúnd a voliteľný časový razník ukončenia (v milisekundách). Ak sa časový razník neuvádza, odpočet sa spúšťa od aktuálneho okamihu. Pri obnovení existujúceho odpočtu sa odovzdá pôvodný celkový počet sekúnd a časový razník ukončenia, pričom oblúk si zachová aktuálny postup.
+0js2j04uPngy2aWa-CgkPQ Ďalšie volanie `init` nahradí predchádzajúci odpočet. `init(0)` ho ukončí okamžite a `unmount()` vymaže časovač a odstráni kruh.
+@README.md/fi/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Renkaan takaisinlaskenta
+sfm0DqyNrbiengDfqVBaxQ Musta kaari lyhenee ajan kulumisen myötä, ja sen keskellä näytetään jäljellä olevat sekunnit. Sen voi sijoittaa painikkeen tekstin viereen tai käyttää erillisenä elementtinä.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` palauttaa käynnistysfunktion ja purkufunktion. Käynnistyksessä palautuskutsu kutsutaan välittömästi, minkä jälkeen sitä päivitetään kerran sekunnissa. Loppuvaiheessa palautuskutsu kutsutaan arvolla `0` ja rengas piilotetaan.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ottaa vastaan kokonaissekuntimäärän ja valinnaisen päättymisajan aikaleimana millisekunnina. Jos päättymisaika jätetään pois, laskenta alkaa nykyhetkestä. Jo käynnissä olevan takaisinlaskennan palauttamiseen anna alkuperäinen kokonaissekuntimäärä ja päättymisaika; kaari säilyttää nykyisen etenemistason.
+0js2j04uPngy2aWa-CgkPQ Uusi `init`-kutsu korvaa aiemman laskennan. `init(0)` lopettaa laskennan välittömästi, ja `unmount()` poistaa aikastimen sekä renkaan.
+@README.md/kk/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Сақиналы кері есептеу
+sfm0DqyNrbiengDfqVBaxQ Қара доға уақыт өте келе қысқарады, ал ортада қалған секундтар көрсетіледі. Оны батырма мәтінінің жанына қоюға немесе дербес пайдалануға болады.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` іске қосу және босату функцияларын қайтарады. Іске қосылған кезде коллбек бірден орындалады, содан кейін әр секунд сайын жаңартылады; аяқталғанда `0` мәнімен коллбек орындалып, сақина жасырылады.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` жалпы секунд санын және опциялық аяқталу мерзімінің штабын (миллисекунда) қабылдайды. Мерзім көрсетілмесе, есептеу қазіргі уақыттан басталады. Бұрынғы кері есептеуді қалпына келтіру үшін бастапқы жалпы секунд саны мен аяқталу мерзімін енгізіңіз — доға қазіргі прогресін сақтайды.
+0js2j04uPngy2aWa-CgkPQ `init`-ті қайта шақыру алдыңғы есептеуді ауыстырады. `init(0)` есептеуді бірден аяқтайды, `unmount()` таймерді босатып, сақинаны алып тастайды.
+@README.md/lt/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Žiedinis atgalinis skaičiavimas
+sfm0DqyNrbiengDfqVBaxQ Juodas lankas trumpėja laikui bėgant, o jo centre rodomas likusių sekundžių skaičius. Jį galima pateikti šalia mygtuko teksto arba naudoti savarankiškai.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` grąžina paleidimo ir pašalinimo funkcijas. Paleidus atšaukiojinė funkcija iškviečiama iškart, toliau atnaujinama kas sekundę, o skaičiavimui pasibaigus iškviečiama su `0` ir žiedas paslepiamas.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` priima bendrą sekundžių skaičių ir neprivalomą pabaigos žymą (milisekundėmis). Jei pabaigos žyma nenurodyta, skaičiavimas pradedamas nuo dabartinio laiko momento. Atkuriant esamą atgalinį skaičiavimą perduodami iš pradžių nurodytas bendras sekundžių skaičius ir pabaigos žyma, o lankas išlaiko dabartinę pažangą.
+0js2j04uPngy2aWa-CgkPQ Pakartotinis `init` iškvietimas pakeičia ankstesnį skaičiavimą. `init(0)` nedelsiant baigia skaičiavimą, o `unmount()` išvalo laikmatį ir pašalina žiedą.
+@README.md/bg/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Кръгов обратен отсмет
+sfm0DqyNrbiengDfqVBaxQ Черният дъгов сегмент се скъсява с течение на времето, а в центъра се показват оставащите секунди. Може да се постави до текста на бутон или да се използва самостоятелно.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` връща функция за стартиране и функция за деактивиране. При стартиране веднага се извиква обратната връзка, след което обновяването се извършва веднъж в секунда. При завършване се извиква обратната връзка с `0` и кръгът се скрива.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` приема общия брой секунди и опционален маркер на крайното време (в милисекунди). Ако крайното време не е посочено, отброяването започва от момента на извикване. При възобновяване на вече стартирало отброяване се подават предишният общ брой секунди и маркерът на крайното време, като дъговият сегмент запазва текущия си напредък.
+0js2j04uPngy2aWa-CgkPQ Повторното извикване на `init` заменя предишното отброяване. `init(0)` го прекратява незабавно, а `unmount()` изчиства таймера и премахва кръга.
+@README.md/eu/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Biribilkiko atzerako kontaketa
+sfm0DqyNrbiengDfqVBaxQ Arku beltza denborarekin laburtzen da, eta zentroan gainerako segundoak erakusten dira. Boton baten testuaren ondoan jar daiteke, edo bereizita erabil daiteke.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` funtzioak abiarazteko funtzioa eta desinstalatzeko funtzioa itzultzen ditu. Abiaraztean berehala deitzen da; ondoren, segundoz segundu eguneratzen da, eta amaitzean `0` balioarekin deitzen da eta biribilkua ezkutatzen da.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` funtzioak segundo guztiak eta, aukeran, amaierako uneko markatzailea (milisegundotan) hartzen ditu. Amaierako markatzailea utzita badago, kontaketa une honetatik hasten da. Dagoeneko abiarazitako kontaketa berreskuratzeko, eman aurreko segundo kopurua eta amaierako markatzailea; arkuak uneko aurrerapena mantenduko du.
+0js2j04uPngy2aWa-CgkPQ `init` berriro deiteak aurreko kontaketa ordezten du. `init(0)` deitek berehala amaitzen du kontaketa, eta `unmount()` funtzioak denboragailua garbitzen du eta biribilkua kentzen du.
+@README.md/fa/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # شمارش معکوس حلقه‌ای
+sfm0DqyNrbiengDfqVBaxQ قوس دایره‌ای سیاه با گذشت زمان کوتاه‌تر می‌شود و عدد ثانیه‌های باقی‌مانده در مرکز دایره نمایش داده می‌شود. می‌توان آن را در کنار متن دکمه قرار داد یا به‌صورت مستقل استفاده کرد.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` یک تابع راه‌اندازی و یک تابع برهم‌زننده برمی‌گرداند. هنگام راه‌اندازی، بلافاصله فراخوانی می‌شود و سپس هر ثانیه یک‌بار به‌روزرسانی می‌گردد. هنگام پایان، با مقدار `0` فراخوانی شده و قوس پنهان می‌شود.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` تعداد کل ثانیه‌ها و نشانگر زمانی اختیاری برای پایان (برحسب میلی‌ثانیه) را دریافت می‌کند. اگر زمان پایان ذکر نشود، شمارش از لحظهٔ فعلی آغاز می‌شود. برای بازیابی یک شمارش معکوس موجود، تعداد کل ثانیه‌ها و زمان پایان قبلی را وارد کنید تا قوس پیشرفت فعلی خود را حفظ کند.
+0js2j04uPngy2aWa-CgkPQ فراخوانی مجدد `init` شمارش قبلی را جایگزین می‌کند. `init(0)` شمارش را فوراً پایان می‌دهد و `unmount()` تایمر را پاک کرده و قوس را حذف می‌کند.
+@README.md/hu/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Gyűrűs visszaszámlálás
+sfm0DqyNrbiengDfqVBaxQ A fekete ív az idő múlásával rövidül, középpontjában pedig a hátralévő másodpercek száma jelenik meg. Elhelyezhető a gomb szövege mellett, de önállóan is használható.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` visszaadja az indító és az eltávolító függvényt. Indításkor azonnal meghívja a visszahívó függvényt, majd másodpercenként frissít; a végén `0` értékkel meghívja a visszahívó függvényt, és elrejti a gyűrűt.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` a teljes másodpercek számát és egy opcionális, millimásodpercben megadott végső időbélyeget fogad el. Ha a végső időbélyeg elmarad, a visszaszámlálás az aktuális időponttól kezdődik. Egy már futó visszaszámlálás folytatásához adjuk meg az eredeti másodpercek számát és a végső időbélyeget; az ív ekkor megőrzi aktuális előrehaladását.
+0js2j04uPngy2aWa-CgkPQ Az `init` ismételt meghívása felülírja az előző visszaszámlálást. Az `init(0)` azonnal befejezi a visszaszámlálást, míg az `unmount()` törli az időzítőt, és eltávolítja a gyűrűt.
+@README.md/sl/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Odštevanje v krogu
+sfm0DqyNrbiengDfqVBaxQ Črni lok se sčasoma krajša, v središču pa se prikazuje preostalo število sekund. Lahko se postavi ob besedilo gumba ali uporablja samostojno.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` vrne funkcijo za zagon in funkcijo za odstranitev. Ob zagonu se takoj izkliče povratni klic, nato se vrednost posodablja enkrat na sekundo; ob koncu se izkliče povratni klic z vrednostjo `0` in krog se skrije.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` sprejme skupno število sekund in neobvezni časovni žig konca (v milisekundah). Če časovni žig ni naveden, se odštevanje začne takoj. Za nadaljevanje že začetega odštevanja prenesite prejšnje skupno število sekund in časovni žig konca; lok bo ohranil trenutni napredek.
+0js2j04uPngy2aWa-CgkPQ Ponovni klic `init` nadomesti prejšnje odštevanje. `init(0)` ga takoj konča, `unmount()` pa počisti časovnik in odstrani krog.
+@README.md/uz/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Halqa teskari hisob
+sfm0DqyNrbiengDfqVBaxQ Qora doirachek vaqt o'tishi bilan qisqarib boradi, uning markazida qolgan soniyalar ko'rsatiladi. Uni tugma matni yonida yoki mustaqil ravishda ishlatish mumkin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ishga tushirish funksiyasi va uni bekor qilish funksiyasini qaytaradi. Ishga tushirilganda darhol callback bajariladi, keyin har soniyada yangilanadi; tugaganda `0` qiymati bilan callback bajarilib, doirachek yashiriladi.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` umumiy soniya soni va ixtiyoriy tugash vaqti tamgasini (millisoniyada) qabul qiladi. Tugash vaqti ko'rsatilmaganda, hisob hozirgi paytdan boshlanadi. Mavjud teskari hisobni davom ettirish uchun avvalgi umumiy soniya soni va tugash vaqti yuboriladi, bunda doirachek joriy progressini saqlab qoladi.
+0js2j04uPngy2aWa-CgkPQ `init` ni qayta chaqirish oldingi hisobni almashtiradi. `init(0)` hisobni darhol tugatadi, `unmount()` esa taymerni tozalab, doirachekni olib tashlaydi.
+@README.md/sq/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Numërues rrethor zbritës
+sfm0DqyNrbiengDfqVBaxQ Harku i zi shkurtohet me kalimin e kohës, ndërsa në qendër shfaqet numri i sekondave të mbetura. Mund të vendoset pranë tekstit të një butoni ose të përdoret veçmas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` kthen funksionin e nisjes dhe atë të çinstalimit. Te fillimi thërrlet menjëherë `onTick`, pastaj e përditëson një herë në sekondë; te fundi thërrret `0` dhe fshihet harku.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` merr numrin total të sekondave dhe opsionalisht vulën kohore të fundit (në milisekonda). Nëse koha përfundim lëhet bosh, numërimi fillon nga koha aktuale. Për të rikthyer një numërim ekzistues, përcaktoni numrin total origjinal të sekondave dhe vulën kohore të fundit, ndërsa harku ruaj përparimin aktual.
+0js2j04uPngy2aWa-CgkPQ Thirrja e përsëritur e `init` e zëvendëson numërimin e mëparshëm. `init(0)` përfundon menjëherë, `unmount()` pastron timerin dhe heq harkun.
+@README.md/mn/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Бөгжөн дээрх тооллоо хойшлуулах
+sfm0DqyNrbiengDfqVBaxQ Хар бөгжөн хугацаа өнгөрөхөд богиносон хэвээр байх бөгөөд төвд нь үлдсэн секундүүдийг харуулна. Үүнийг товчлуурын бичвэрийн хажууд байрлуулах эсвэл тусад нь ашиглах боломжтой.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` нь ажиллуулах функц болон унтраах функцийг буцаан өгнө. Ажиллуулахад шууд нэг удаа дуудлага хийж, дараа нь секунд тутам шинэчлэгдэнэ. Дуусах үед `0` утгыг дуудаж, бөгжөн нуугдана.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` нь нийт секунд болон сонгох боломжтой дуусах хугацааны тамга (миллисекунд) хүлээн авна. Дуусах хугацааг заагаагүй бол одоогийн цагаас тоолох эхэлнэ. Өмнөх тооллоо хойшлуулахыг сэргээхдээ өмнөх нийт секунд болон дуусах хугацааг дамжуулбал бөгжөн одоогийн явцаа хадгална.
+0js2j04uPngy2aWa-CgkPQ `init`-ийг дахин дуудвал өмнөх тооллыг орлуулна. `init(0)` нь тооллыг шууд дуусгана, харин `unmount()` нь тооллын цагийг цэвэрлэж, бөгжөн хасна.
+@README.md/tg/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Шумораи баръакси ҳалқавӣ
+sfm0DqyNrbiengDfqVBaxQ Қавси сиёҳ бо гузашти вақт кӯтоҳ мешавад, дар маркази ҳалқа шумораи сонияҳои боқимонда нишон дода мешавад. Онро метавон дар паҳлуи матни тугма ҷойгир кард ё мустақилона истифода бурд.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` функсияи оғоз ва функсияи хатарро бармегардонад. Ҳангоми оғоз фавран callback иҷро мешавад, баъдан ҳар сония навсозӣ мегардад, дар анҷом ба `0` callback дода шуда, ҳалқа пинҳон карда мешавад.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` шумораи умумии сонияҳо ва тамғаи вақти ниҳоии ихтиёриро (бо миллисония) қабул мекунад. Агар тамғаи вақти ниҳоӣ гуфта нашавад, шумора аз ҳозир оғоз мешавад. Барои барқарор кардани шумораи баръакси мавҷуда, шумораи умумии сонияҳо ва тамғаи вақти ниҳоии пештарро ворид кунед; қавс пешрафти кунуниро нигоҳ медорад.
+0js2j04uPngy2aWa-CgkPQ Тартиби дубораи `init` шумораи баръакси қаблӣро иваз мекунад. `init(0)` фавран анҷом медиҳад, `unmount()` таймерро нест карда, ҳалқаро хориҷ мекунад.
+@README.md/lv/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Aplis ar atpakaļskaitīšanu
+sfm0DqyNrbiengDfqVBaxQ Melnais loka segments saīsinās laika gaitā, un apla centrā tiek parādītas atlikušās sekundes. To var izmantot blakus pogas tekstam vai arī patstāvīgi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` atgriež startēšanas funkciju un atinstalēšanas funkciju. Startēšanas brīdī tiek nekavējoties izsaukta atpakaļsaite, pēc tam tā tiek atjaunināta reizi sekundē, bet beigās tiek izsaukta ar `0`, un aplis tiek paslēpts.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` pieņem kopējo sekunžu skaitu un opcionālu beigu laika atzīmi milisekundēs. Ja beigu laiks nav norādīts, atpakaļskaitīšana sākas no pašreizējā brīža. Atjaunojot jau sāktu atpakaļskaitīšanu, norādiet sākotnējo kopējo sekunžu skaitu un beigu laiku — loka pašreizējais progress tiks saglabāts.
+0js2j04uPngy2aWa-CgkPQ Atkārtota `init` izsaukšana aizstāj iepriekšējo atpakaļskaitīšanu. `init(0)` nekavējoties pabeidz atpakaļskaitīšanu, bet `unmount()` notīra taimeri un noņem apli.
+@README.md/mk/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Одбројување во прстен
+sfm0DqyNrbiengDfqVBaxQ Црниот лак се скратува со текот на времето, а во центарот се прикажуваат преостанатите секунди. Може да се постави покрај текстот на копчето или да се користи самостојно.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` враќа функција за стартување и функција за отстранување. При стартувањето веднаш се повикува повратната функција, а потоа се ажурира еднаш во секунда. При завршувањето се повикува повратната функција со вредност `0` и прстенот се скрива.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` прима вкупен број секунди и опционален временски печат на крајот (во милисекунди). Ако временскиот печат не е наведен, одбројувањето започнува од сега. За продолжување на постојно одбројување, пренесете го претходниот вкупен број секунди и временскиот печат, а лакот ќе го зачува тековниот напредок.
+0js2j04uPngy2aWa-CgkPQ Ново повикување на `init` го заменува претходното одбројување. `init(0)` веднаш го завршува одбројувањето, а `unmount()` го брише тајмерот и го отстранува прстенот.
+@README.md/eo/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ringa kontraŭtempigo
+sfm0DqyNrbiengDfqVBaxQ Nigra arko mallongiĝas laŭ la tempo, kaj en la centro montriĝas la restantaj sekundoj. Ĝi povas esti metita apud butona teksto aŭ uzata sendepende.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` redonas la startan funkcion kaj la muntforan funkcion. Ĉe starto ĝi tuj invokas la retrovokon, poste ĉiusekunde ĝisdatigas, kaj ĉe fino invokas la retrovokon kun `0` kaj kaŝas la ringon.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ricevas la tutan sekondonomburon kaj opcan finan tempomontrilon (en milisekundoj). Se la fina tempomontrilo estas preterlasita, la kontraŭtempigo komenciĝas de la nuna momento. Por daŭrigi ekzistantan kontraŭtempigon, transdonu la originan tutan sekondonomburon kaj la finan tempomontrilon; la arko konservos sian nunan progreson.
+0js2j04uPngy2aWa-CgkPQ Denova alvoko de `init` anstataŭigos la antaŭan kontraŭtempigon. `init(0)` tuj finas ĝin, kaj `unmount()` forigas la tempigilon kaj la ringon.
+@README.md/ne/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # वृत्ताकार उल्टो गणना
+sfm0DqyNrbiengDfqVBaxQ कालो वृत्ताकार चापले समयसँगै छोटिँदै जान्छ, केन्द्रमा बाँकी सेकेन्ड देखाइन्छ। यसलाई बटनको टेक्स्टको छेउमा राख्न सकिन्छ वा स्वतन्त्र रूपमा पनि प्रयोग गर्न सकिन्छ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` ले सुरु गर्ने फलन र हटाउने फलन फर्काउँछ। सुरु हुँदा तुरुन्तै कलब्याक हुन्छ, त्यसपछि हरेक सेकेन्डमा अपडेट हुन्छ, र समापनमा `0` कलब्याक गरेर वृत्त लुकाइन्छ।
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` ले कुल सेकेन्ड र वैकल्पिक समाप्ति समयको टाइमस्ट्याम्प (मिलिसेकेन्ड) लिन्छ। समाप्ति समय नदिइएमा अहिलेदेखि गणना सुरु हुन्छ। पहिलेदेखि चलिरहेको उल्टो गणना पुनः सुरु गर्दा मूल कुल सेकेन्ड र समाप्ति समय दिनुपर्छ, चापले वर्तमान प्रगति कायम राख्छ।
+0js2j04uPngy2aWa-CgkPQ पुनः `init` कल गर्दा अघिल्लो गणना प्रतिस्थापित हुन्छ। `init(0)` ले तुरुन्तै गणना सक्छ, `unmount()` ले टाइमर हटाएर वृत्त पनि निकाल्छ।
+@README.md/tt/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Боҗра кире санау
+sfm0DqyNrbiengDfqVBaxQ Вакыт узган саен кара сыяк кыскара, үзәк ноктада калган секундлар күрсәтелә. Аны төймә тексты янына урнаштырырга яки аерым кулланырга мөмкин.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` эшләтеп җибәрү һәм бетерү функцияләрен кайтара. Эшләткәндә мизгелендә үк кире чакыру эшли, аннары һәр секунд саен яңартыла; тәмамланганда `0` белән кире чакырылып, боҗра яшерелә.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` гомуми секундлар санын һәм теләсә нинди тәмамлану вакыты тамгасын (миллисекундларда) кабул итә. Тәмамлану вакыты күрсәтелмәсә, санау хәзерге укыннан башлана. Элекке кире санауны дәвам иттерү өчен элекке гомуми секундлар санын һәм тәмамлану вакытын тапшырыгыз — сыяк хәзерге барышын саклап калачак.
+0js2j04uPngy2aWa-CgkPQ `init` функциясен яңадан чакыру алдагы санауны алыштыра. `init(0)` санауны шунда ук тәмамлый, ә `unmount()` таймерны юкка чыгара һәм боҗраны бетерә.
+@README.md/be/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Кругавы адлік часу
+sfm0DqyNrbiengDfqVBaxQ Чорная дуга з цягам часу скарачаецца, а ў цэнтры паказваецца колькасць застаткавых секунд. Яе можна размясціць побач з тэкстам кнопкі або выкарыстоўваць асобна.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` вяртае функцыю запуску і функцыю ад'яднання. Пры запуску неадкладна выклікаецца зваротная функцыя, затым абнаўленне адбываецца раз у секунду, а пасля завяршэння выклікаецца зваротная функцыя з значэннем `0` і круг схаваецца.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` прымае агульную колькасць секунд і апцыянальны часавы штамп завяршэння (у мілісекундах). Калі часавы штамп не пазначаны, адлік пачынаецца з цяперашняга моманту. Пры аднаўленні існуючага адліку перадайце папярэднюю агульную колькасць секунд і часавы штамп завэршэння — дуга захавае бягучы прагрэс.
+0js2j04uPngy2aWa-CgkPQ Паўторны выклік `init` заменіць папярэдні адлік. `init(0)` неадкладна завяршае адлік, а `unmount()` выдаляе таймер і круг.
+@README.md/el/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # Ανάστροφη μέτρηση σε σχήμα δακτυλίου
+sfm0DqyNrbiengDfqVBaxQ Το μαύρο τόξο μικραίνει καθώς περνά ο χρόνος, ενώ στο κέντρο εμφανίζονται τα υπόλοιπα δευτερόλεπτα. Μπορεί να τοποθετηθεί δίπλα στο κείμενο ενός κουμπιού ή να χρησιμοποιηθεί αυτόνομα.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` επιστρέφει τη συνάρτηση εκκίνησης και τη συνάρτηση αποσυναρμολόγησης. Κατά την εκκίνηση, η συνάρτηση ανάκλησης κλήταινται αμέσως, στη συνέχεια ενημερώνεται κάθε δευτερόλεπτο, και όταν ολοκληρωθεί, γίνεται κλήση με `0` και το δαχτυλίο αποκρύπτεται.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` δέχεται τα συνολικά δευτερόλεπτα και ένα προαιρετικό χρονικό σήμα λήξης (σε χιλιοστά του δευτερολέπτου). Όταν παραλείπεται η ώρα λήξης, η μέτρηση ξεκινά από το παρόν χρονικό σημείο. Για την επαναφορά υπάρχουσας αναστροφής, μεταδίδονται τα αρχικά συνολικά δευτερόλεπτα και η ώρα λήξης, ενώ το τόξο διατηρεί την τρέχουσα πρόοδο.
+0js2j04uPngy2aWa-CgkPQ Μια επόμενη κλήση του `init` αντικαθιστά την προηγούμενη μέτρηση. Το `init(0)` ολοκληρώνει αμέσως, ενώ το `unmount()` διαγράφει το χρονομετρητή και αφαιρεί το δαχτυλίο.
+@README.md/ckb/eOgjp_ArAwPrVy5ZDzel-A
+_KpY4-ovZhMgr0RhFNpWBw # کۆتایی‌ژماردنی بازنەیی
+sfm0DqyNrbiengDfqVBaxQ کەوتەی ڕەش بە تێپەڕبوونی کات کورتتر دەبێتەوە و ژمارەی چرکەکانی ماوە لە ناوەندی بازنەکە پیشان دەدرێت. دەتوانرێت لە تەنیشت دەقی دوگمە دابنرێت یان بە سەربەخۆ بەکاربهێنرێت.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+c0Mvbs2A1IxBmqfyVCSEWg const [init, unmount] = Countdown(button, (remaining) => {
+DFMUGD7snVc9IWQdSWgavw button.disabled = remaining > 0
+C3rpTg_6cbEnIO-S0tvsEQ init(60)
+j9puHgaNvpb1sY_XsgqlVw ```
+FiEZ3311MkuXIu9g1gdsEQ `Countdown(dom, onTick?)` فەنکشنی دەستپێکردن و فەنکشنی لابردن دەگەڕێنێتەوە. لە کاتی دەستپێکردندا دەستبەجێ کۆڵبەک دەدرێت، پاشان هەر چرکەیەک نوێ دەکرێتەوە. لە کۆتایی کاتدا کۆڵبەک بە `0` دەدرێت و بازنەکە شاردەوە دەکرێت.
+IbzNWhlF4nn2j_GnjjYYHw `init(seconds, end?)` کۆی چرکەکان و تۆمارێکی کاتی کۆتایی‌پێبەخشراو (بە میلی‌چرکە) وەردەگرێت. ئەگەر کاتی کۆتایی نەدرێت، ژماردن لە ئێستاوە دەست پێ دەکات. بۆ بەردەوامکردنی کۆتایی‌ژماردنێکی هەبوو، کۆی چرکەکان و کاتی کۆتایی پێشووتر بنێرە؛ کەوتەکە پێشکەوتنی ئێستای خۆی دەپارێزێت.
+0js2j04uPngy2aWa-CgkPQ بانگکردنەوەی دووبارەی `init` ژماردنی پێشووتر جێگرەوە دەکات. `init(0)` دەستبەجێ کۆتایی پێ دەهێنێت، `unmount()` کات‌سازەکە پاک دەکاتەوە و بازنەکە لابەدەبات.

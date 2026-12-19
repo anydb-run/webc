@@ -2,6 +2,10 @@
 
 Görüntüleme alanının üst kısmında gecikmeli olarak görünen bir yükleme ilerleme çubuğu gösterir. Varsayılan olarak 200 ms gecikme ile hızlı isteklerden kaynaklanan parlamayı önler; birden fazla eşzamanlı çağrı otomatik olarak tek bir ilerleme çubuğunda birleştirilir.
 
+## Entegrasyon noktaları
+
+Bir asenkron görevi doğrudan `barRun(fn)`'e verebilirsiniz; görev tamamlandığında veya hata fırlatıldığında zamanlayıcı durur. Manuel entegrasyonda, her `barStart()` çağrısında kendi `done` referansınızı kaydetmelisiniz. Örneğin `() => barStart()` ifadesini [yönlendirici](https://webc.site/zh/ui/router)'nin `setOnStart` özelliğine verirseniz, yönlendirici bu gezinti tamamlandığında onu çağırır.
+
 ## Kullanım örnekleri
 
 ```js

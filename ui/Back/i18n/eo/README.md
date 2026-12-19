@@ -2,6 +2,10 @@
 
 Cirkla nebulvitra retrobutono kun la sama specifo kiel la ĝeneralaj ilbutonoj, subtenanta transiron per ligilo kaj personigeblan klak-revenfunkcion.
 
+## Ĉefaj punktoj de enkonduko
+
+Sufiĉas dum ligado transdoni `Back(dom, href)`. Kiam enkondukas al la rutado, transdonu ankaŭ `onTap(event)`; la komponanto malhelpos la defaŭltan saltadon de la ligilo, kaj la revenaĵo decidos la celon. Por simplaj butonoj uzu malplenan adreson. Kiam oni forigas la navigadon, alvoku la revenigitan malmuntan funkcion.
+
 ## Ekzemplo de uzo
 
 ```js

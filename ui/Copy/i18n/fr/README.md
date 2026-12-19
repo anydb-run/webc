@@ -1,6 +1,10 @@
 # Composant de bouton de copie d'icône en un clic (avec infobulle et réinitialisation automatique)
 
-Contrôle compact de copie d'icône qui affiche une infobulle flottante après survol ou clic, puis se réinitialise automatiquement après deux secondes.
+Affiche « Copier » au survol. Affiche « Copié » après écriture dans le presse-papiers, et « Échec de la copie » si le navigateur refuse l'écriture. L'indication se réinitialise automatiquement après deux secondes.
+
+## Points clés d'intégration
+
+Transmettez la fonction permettant d'obtenir le texte à `Copy(dom, textGet)`. Par exemple, pour copier le contenu d'un champ de saisie, utilisez `Copy(dom, () => input.value)` afin de lire la valeur actuelle uniquement au moment du clic. Aucun remontage n'est nécessaire lorsque le texte change. Appelez la fonction de désinstallation retournée lors de la sortie de la page.
 
 ## Exemple d'utilisation
 

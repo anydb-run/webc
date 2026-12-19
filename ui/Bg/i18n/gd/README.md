@@ -2,6 +2,10 @@
 
 Tha e a’ toirt seachad cùl-raon sìlkind liath-geal bog aon-ruigsinneachd don làrach gu lèir, còmhla ri ath-shuidheachadh taisbeanaidh bunaiteach; faodar a ath-chleachdadh tro `.Bg` ann am comharran-còmhnaidh canvas fa leth.
 
+## Prìomh phuingean ceangail
+
+Thoir a-steach `import './ui/Bg/_.js'` aon uair aig àite-tòiseachaidh an aplacaid gus riaghailtean cùl-raoin agus clò an duilleig gu lèir a chur an sàs. Cleachd an clas `Bg` airson comharran pàirteach. Chan eil call-back ceangail no làimhseachan dì-cheangail ann.
+
 ## Eisimpleir cleachdaidh
 
 ```js

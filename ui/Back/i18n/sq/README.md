@@ -2,6 +2,10 @@
 
 Buton rrumbullakët me xham të mjegullt për kthim, i përputhur me specifikimet e butonave globalë të mjetëve, me mbështetje për navigim lidhjesh dhe kthime të përshtatshme për klikim.
 
+## Pika kryesore të integrimi
+
+Mjafton të kaloni `Back(dom, href)` kur lidheni. Kur integroni me rrugëtim, kaloni edhe `onTap(event)`; komponenti do të ndalojë udhëzimin e parazgjedhur të lidhjes dhe kthimi do të përcaktojë destinacionin. Për buton të thjeshtë, përdorni adresë bosh. Kur hiqni navigimin, thirrni funksionin e shkëputjes që kthehet.
+
 ## Shembull përdorimi
 
 ```js

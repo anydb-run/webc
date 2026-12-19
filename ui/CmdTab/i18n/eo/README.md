@@ -2,6 +2,10 @@
 
 Panelo por prezenti kombinitajn komandojn de `Tab`, `Select`, `Code` kaj `store`, kiu subtenas enmetitajn falmenujn en la titoloj de paĝfolioj, realtempan kunligon de komandaj eligoj kaj daŭrigon de lokaj preferoj.
 
+## Ĉefaj punktoj pri integriĝo
+
+Ĉiu linguleto devas provizi `renderCmd(value)`, kiu redonas la komandlinion asociitan al la nuna elekto. Se ne ekzistas subenfalaj elektoj, transdonu malplenan liston. La linguletoj kaj subenfalaj menuoj uzas apartajn konservajn ŝlosilojn. Post ŝanĝo de eksteraj parametroj, vokiu `refresh()` por rekalkuli la komandon; ĉe malmuntado, vokiu `unmount()`.
+
 ## Ekzemplo de uzo
 
 ```js

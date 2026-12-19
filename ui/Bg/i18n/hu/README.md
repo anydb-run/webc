@@ -2,6 +2,10 @@
 
 Az egész webhelyre egységes, világosszürke-fehér selyemfényű hátteret és alapvető tördelési visszaállítást biztosít, amely a `.Bg` segítségével önálló vászontartályokban is újra felhasználható.
 
+## Csatlakoztatási szempontok
+
+Az alkalmazás belépési pontjában egyszer importálja az `import './ui/Bg/_.js'` utasítást, és máris alkalmazásra kerül az oldal teljes háttérképe és betűtípus-szabályzata. Helyi konténerekhez a `Bg` osztályt használja. Nincs bekötési visszahívás vagy elbontási fogantyú.
+
 ## Használati példa
 
 ```js

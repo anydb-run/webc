@@ -2,17 +2,18 @@
 
 Kort for lenkjer/operasjonar med gjennomskinleg glasutforming og eit responsivt rutenett av lister. Ved sveving kjem ei tynn pil fram på høgre side, og aktivert tilstand blir framheva.
 
+## Viktige punkt ved integrering
+
+Kall `Card(dom)` for å montere, og bruk deretter `init(item_li, index?)` for å vise vanlege lenkjer – då står nettlesaren for overføringa. Dersom du sender med `onPick(item, index)`, byter klikket først ut vald element, og det opphavlege elementet og indeksen blir overleverte til tilbakekallet, slik at applikasjonen handterer navigeringa. Bruk `setActive(-1)` for å fjerne framhevinga, og kall `unmount()` når du forlèt sida.
+
 ## Bruksempel
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Kopier komponenten med eitt klikk', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Kopier komponenten med éin klikk', '/Copy']], 0)
 ```
 
 ## Parametrar og eksport
 
-- Standardeksporterer `Card(dom, item_li, onPick)`: festar kortgitteret, kvar post er `[name, brief, href?]`, og returnerer `[setList, setActive, unmount]`
+- `Card(dom, onPick?)` returnerer `[init, setActive, unmount]`. Kvart element er på forma `[name, brief, href?]`. Dersom indeksen blir utelaten i `init`, bevarast den framleis gyldige valde posisjonen.
 - Namn eksport `cardOne(dom, name, brief, href, onTap)`: Monterer eitt enkelt kort og returnerer `unmount()`

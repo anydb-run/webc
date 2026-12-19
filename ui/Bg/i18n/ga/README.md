@@ -2,6 +2,10 @@
 
 Cuirtear cúlra sileamhach, solas réidh, liath-bán aonfhoirmeach ar fáil don láithreán iomlán, chomh maith le hathshocrú bunleaganaithe; is féidir é a athúsáid trí `.Bg` i gcoimeádáin chainbhéise neamhspleácha.
 
+## Príomhphointí nascachta
+
+Ag bunsuíomh an aip, iompórtáil `import './ui/Bg/_.js'` uair amháin chun cúlra agus rialacha cló an leathanaigh iomláin a chur i bhfeidhm. Úsáid an rang `Bg` do chomhthéacsanna áitiúla. Níl aon chúlghairm nascachta ná láimhseála dí-nascachta ann.
+
 ## Samplaí úsáide
 
 ```js

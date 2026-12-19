@@ -2,6 +2,10 @@
 
 Yn dangos bar cynnydd llwytho sy’n ymddangos ar ôl oedi ar frig y porthladd, gydag oedi rhagosodedig o 200 milieiliad i osgoi fflachio gan geisiadau cyflym, ac mae galwadau cydamserol lluosog yn cael eu cyfuno’n awtomatig i’r un bar cynnydd.
 
+## Pwyntiau integreiddio
+
+Mae tasg asincronol sengl yn gallu cael ei rhoi'n uniongyrchol i `barRun(fn)`; pan fydd y gweithredu'n gorffen neu'n daflu gwall, bydd y timer yn stopio. Wrth integreiddio â llaw, rhaid cadw `done` eich hun bob tro y galwir `barStart()`. Er enghraifft, rhodir `() => barStart()` i `setOnStart` [router](https://webc.site/zh/ui/router), a bydd y router yn ei alw pan fydd y navigiad presennol yn dod i ben.
+
 ## Enghraifft o ddefnydd
 
 ```js

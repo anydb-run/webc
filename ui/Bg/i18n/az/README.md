@@ -2,6 +2,10 @@
 
 Bütün sayt üçün vahid açıq boz-ağ ipək yumşaq işıqlı fon və əsas tipqrafika sıfırlanmasını təmin edir; `.Bg` vasitəsilə müstəqil kətan konteynerlərində təkrar istifadə oluna bilər.
 
+## Birləşdirmənin əsas nöqtələri
+
+Tətbiqin giriş nöqtəsində `import './ui/Bg/_.js'` ifadəsini bir dəfə idxal etmək bütün səhifənin fonu və şrift qaydalarını tətbiq etmək üçün kifayətdir. Yerli konteynerlər üçün `Bg` sinfindən istifadə edin. Qoşma geri çağırması və ya söndürmə desriptoru yoxdur.
+
 ## İstifadə nümunəsi
 
 ```js

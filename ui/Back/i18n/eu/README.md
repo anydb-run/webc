@@ -2,6 +2,10 @@
 
 Beira motel biribilaren itzuli-botoia, globalko tresna-botoien espezifikazioarekin bat datorrena; esteka-jauziak eta klik-erantzun pertsonalizatuak onartzen ditu.
 
+## Konexio-puntu nagusiak
+
+Estekaren kasuan, `Back(dom, href)` igorri besterik ez da behar. Bide-orratzan konexioan, `onTap(event)` ere igorri; osagaiak estekaren lehenbizi-igorera blokeatuko du, eta itzulketa-funtzioak erabakiko du nondik joan. Boton pururako, erabili helbide hutsa. Nabigazioa kentzean, deitu itzuli den desinstalazio-funtzioari.
+
 ## Erabilera-adibidea
 
 ```js

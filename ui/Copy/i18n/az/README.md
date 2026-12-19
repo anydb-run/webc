@@ -1,6 +1,10 @@
 # Bir kliklə ikon köçürmə düyməsi komponenti (baloncuk ipucu və avtomatik sıfırlama ilə)
 
-İkonla kompakt köçürmə elementi; siçan üstünə gətirildikdə və ya klikləndikdə üzən baloncuk vasitəsilə vəziyyəti göstərir, iki saniyə sonra isə avtomatik olaraq əvvəlki halına qayıdır.
+Üstə gələndə 「Kopyala」 göstərilir. Sanımətnə yazıldıqdan sonra 「Kopyalandı」, brauzer yazmağı rədd etdikdə 「Kopyalama uğursuz oldu」 göstərilir. Bildiriş iki saniyədən sonra avtomatik əvvəlki vəziyyətinə qayıdır.
+
+## Birləşdirmə qeydləri
+
+Mətni əldə edən funksiyanı `Copy(dom, textGet)` funksiyasına ötürün. Məsələn, giriş sahəsinin məzmununu kopyalamaq üçün `Copy(dom, () => input.value)` istifadə edin; cari dəyər yalnız klikləndikdə oxunur. Mətn dəyişdikdə yenidən bağlamağa ehtiyac yoxdur. Səhifədən çıxarkən qaytarılan sökülmə funksiyasını çağırın.
 
 ## İstifadə nümunəsi
 

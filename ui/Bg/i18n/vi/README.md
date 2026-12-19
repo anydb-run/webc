@@ -2,6 +2,10 @@
 
 Cung cấp nền lụa mềm mại màu trắng xám nhạt đồng nhất toàn trang cùng thiết lập lại bố cục cơ bản, có thể tái sử dụng cho các vùng chứa canvas độc lập thông qua `.Bg`.
 
+## Các điểm chính khi tích hợp
+
+Chỉ cần nhập `import './ui/Bg/_.js'` một lần tại điểm vào của ứng dụng là có thể áp dụng nền và quy tắc phông chữ cho toàn trang. Các vùng chứa cục bộ sử dụng lớp `Bg`. Không có hàm gọi lại khi gắn kết hay trình xử lý gỡ bỏ.
+
 ## Ví dụ sử dụng
 
 ```js

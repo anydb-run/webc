@@ -1,6 +1,10 @@
 # Thành phần nút sao chép biểu tượng một cú nhấp (kèm thông báo bong bóng và tự động đặt lại)
 
-Điều khiển sao chép biểu tượng nhỏ gọn, sau khi di chuột qua hoặc nhấp sẽ hiển thị trạng thái qua bong bóng nổi và tự động đặt lại sau hai giây.
+Khi di chuột sẽ hiển thị "Sao chép". Sau khi ghi vào clipboard sẽ hiển thị "Đã sao chép", nếu trình duyệt từ chối ghi sẽ hiển thị "Sao chép thất bại". Thông báo tự động trở lại trạng thái ban đầu sau hai giây.
+
+## Các điểm chính khi tích hợp
+
+Truyền hàm lấy văn bản vào `Copy(dom, textGet)`. Ví dụ, để sao chép nội dung ô nhập liệu dùng `Copy(dom, () => input.value)`, giá trị hiện tại chỉ được đọc khi nhấp chuột. Khi văn bản thay đổi không cần gắn lại. Khi rời trang, gọi hàm unmount được trả về.
 
 ## Ví dụ sử dụng
 

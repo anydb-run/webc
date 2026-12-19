@@ -1,17 +1,47 @@
-# Mehrstufiges binäres Auswahl-Captcha
+# Lichtpunkt-Selektions-Captcha
 
-Ein auf dem binären Kodierungsprotokoll von `@i18n.site/icode` basierender Click-Captcha-Baustein, mit eingebautem Herausforderungsabruf über `POST /captcha`, Auffrischung am selben Ort bei Fehlschlag, Echtzeit-Sprachwechsel und FIFO-Serial-Queue für Pop-up-Fenster, kompatibel mit der serverseitigen Captcha-Middleware des `hix`-Frameworks und der aktiven Verifikation über `reqCap`.
+Klicken Sie gemäß der obigen Anweisung nacheinander drei Formen in der fließenden Sternennebel-Oberfläche an. Durch Klicken auf bereits markierte Zahlen können der aktuelle und alle nachfolgenden Klicks rückgängig gemacht werden. Mit dem Aktualisieren-Symbol können Sie eine neue Aufgabe aufrufen.
 
-- Einbindung: `Captcha(dom, onSubmit, opt_li?)` gibt eine Deinstallationsfunktion zurück. Über eine `POST`-Anfrage an `CAP_PATH` (Standard: `/captcha`) wird der `Challenge`-Frame abgerufen; nach Abschluss der Klickauswahl werden `(Seed, Vec<(u16, u16)>)` kodiert und `onSubmit(frame, signal)` aufgerufen: Bei Rückgabe eines `Uint8Array` wird die Herausforderung am selben Ort aufgefrischt, bei Rückgabe von `false` wird die Herausforderung erneut abgerufen, bei Rückgabe von `true` oder `undefined` wird der Abschlusszustand erreicht und `CAP_DONE` ausgelöst
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` führt das Captcha in einem Glas-Modal aus und leitet `onSubmit` weiter; nach Abschluss wird `true` zurückgegeben, beim Schließen des Pop-ups oder bei Abbruch durch ein externes `CAP_SIGNAL` wird `undefined` zurückgegeben
-- Integration: `captchaSolver(opt_li?)` gibt einen FIFO-Serial-Queue-Processor für Pop-up-Fenster als `[handler, abort]` zurück; `captchaSolve` ist die Standardinstanz und kann direkt in `netConf([[NET_ON_CAPTCHA, captchaSolve]])` übergeben werden. Werden mehrere Captcha-Anfragen parallel ausgelöst, werden die Pop-up-Fenster in FIFO-Reihenfolge nacheinander geöffnet; wird eine in der Warteschlange stehende Anfrage durch ein `AbortSignal` abgebrochen, wird sie sofort verlassen, ohne das aktuelle Pop-up zu unterbrechen; wird der aktive Aufruf abgebrochen oder das Pop-up geschlossen, wird umgehend zum nächsten wartenden Element gewechselt
-- Kodierung und Dekodierung: `js/codec.js` verwendet die von `@i18n.site/icode` exportierten Funktionen `challengeDecode` und `clickEncode`; Koordinaten werden direkt als Zahlenarray übergeben
+Führen Sie `webc add Captcha` aus, um die Komponente zu installieren. Über Callbacks werden Aufgaben und Überprüfungsergebnisse bereitgestellt. Bei Verwendung des [hix](https://crates.io/crates/hix)-Backends führen Sie direkt `webc add Captcha.hix` aus. Siehe [Captcha-Anbindung](https://webc.site/zh/ui/Captcha.hix).
 
-## Optionskonstanten (`[[Schlüssel, Wert], ...]`)
+## Standardanbindung
 
-- `CAP_PATH`: `POST`-Pfad oder Adresse zum Abrufen des Herausforderungs-Frames, Standard: `/captcha`
-- `CAP_CHALLENGE`: Optionaler vorab geladener binärer Herausforderungs-Frame als `Uint8Array`; bei einer fehlerhaften Analyse wird automatisch auf `CAP_PATH` zurückgegriffen
-- `CAP_DOM`: Optionaler Container-Knoten für die Einbindung des Pop-ups
-- `CAP_SIGNAL`: Optionaler `AbortSignal`; beim Abbruch wird das Pop-up geschlossen und die laufende Anfrage storniert
-- `CAP_DONE`: Optionaler Abschluss-Callback, der nach Ende der Erfolgsanzeige ausgelöst wird
-- `SOLVER_FN` / `SOLVER_ABORT`: Konstanten für die Tupel-Indizes, die `captchaSolver()` zurückgibt
+Nachdem Sie mit [api](https://webc.site/zh/ui/api) die globalen Anfragen initialisiert haben, lädt `Captcha.hix/default.js` automatisch eine Aufgabe, öffnet [Box](https://webc.site/zh/ui/Box) und wiederholt die ursprüngliche Anfrage mit der Antwort. Die Seite muss keine Popups mehr erstellen oder Absendefunktionen registrieren.
+
+## Unabhängige Anbindung
+
+Sowohl das Laden der Aufgabe als auch das Absenden sind zwingend erforderlich. Jede Überprüfung wird unabhängig initialisiert.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Rückgabewerte von Aufgabenabruf und Überprüfung
+
+Beide Callbacks können direkt ein Array zurückgeben oder asynchron dasselbe Array liefern. Konstanten werden aus `./ui/Captcha/_.js` importiert.
+
+- `load(signal)` gibt eine Aufgabe als `[seed, round_li, width, height]` zurück. `seed` ist die Aufgabenkennung, die beim Absenden unverändert zurückgesendet wird; Breite und Höhe entsprechen den Pixeln des Originalbildes.
+- In `round_li` besteht jede Runde aus `[kind, hint_li, image]`. Der `kind`-Wert der Selektionsaufgabe ist `KIND_ICON` (Nummer 1). `hint_li` enthält die SVG-Blobs in Klickreihenfolge; die Anzahl der Klicks entspricht `hint_li.length`. `image` ist der animierte WebP-Blob.
+- `submit(seed, click_li, signal)` empfängt die nach Runden zusammengefassten Koordinaten des Originalbildes `[[x, y], ...]`. Bei Erfolg wird `[PASS]` zurückgegeben. Bei einer falschen Antwort wird `[RETRY]` zurückgegeben, woraufhin die Komponente `load` erneut aufruft. Wird `[RETRY, next]` zurückgegeben, wird direkt die nächste Aufgabe angezeigt. `next` hat dasselbe Format wie die Rückgabe von `load`.
+- Bei Anfragefehlern wird ein Fehler ausgelöst. Eine noch eingehängte Komponente wartet 3 Sekunden, bevor sie eine neue Aufgabe lädt. Beide Callbacks erhalten ein `AbortSignal`; beim Entfernen wird die laufende Anfrage abgebrochen.
+
+## Einhängen und Popups
+
+- `mount(dom, onDone?, challenge?)` gibt eine Funktion zum Entfernen zurück. Nach erfolgreicher Überprüfung wird `onDone()` aufgerufen.
+- `open(signal?, challenge?, dom?)` öffnet das gebundene Popup. Nach erfolgreicher Überprüfung wird `true` zurückgegeben, bei Schließen oder Abbruch `false`. Es können bereits vorhandene Aufgaben und ein bestimmter Popup-Container übergeben werden.
+- Für die Einbettung verwenden Sie `const unmount = mount(dom, onDone)` und rufen beim Verlassen der Seite `unmount()` auf.
+- Für reine Einbettung kann auch der Standardexport `Captcha(dom, load, submit, onDone?, challenge?)` verwendet werden; Aufgabenabruf- und Absendefunktionen werden ebenfalls nach Position übergeben.
+- Durch Übergeben eines bereits dekodierten `challenge` kann der erste Aufgabenabruf übersprungen werden.
+
+## Lokale Demonstration
+
+Die Demonstration lädt statische Dateien aus dem Verzeichnis `/captcha/` der Website und führt im Web Worker denselben Rust-Code wie der Server aus. Layout, Partikelzeichnung, Kodierung der animierten WebP-Dateien und Überprüfung der Klicks erfolgen vollständig im Browser, ohne Anbindung an eine Geschäfts-API.
+
+Die Einbettung und das Popup verwalten jeweils ihre eigene aktuelle Aufgabe. Ein Aktualisieren ersetzt die alte Aufgabe; bei falscher Antwort oder Ablauf wird eine neue Aufgabe generiert. Das Schließen des Popups oder das Entfernen der Komponente beendet den zugehörigen Worker.
+
+Beim Aktualisieren der Demonstration führen Sie im Verzeichnis `captcha_verify` `./wasm.sh` und `bun tests/wasm.js` aus und kopieren `captcha_verify.js` sowie `captcha_verify_bg.wasm` aus `npm/` zusammen in das Verzeichnis `public/captcha/` Ihrer Website.
+
+Bei der produktiven Anbindung generiert der Server die Aufgaben und Überprüfungsergebnisse. Der Browser spielt die empfangene Animation direkt ab. Die Komponente rechnet lediglich die Koordinaten des Aufgabenbereichs in die des Originalbildes um; Skalierung oder Zeilenumbrüche werden bei der Berechnung der Klickpositionen nicht berücksichtigt.

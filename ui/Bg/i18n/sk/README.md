@@ -2,6 +2,10 @@
 
 Poskytuje jednotné svetlošedobiele hodvábne pozadie s jemným leskom a základné vynulovanie typografie pre celý web; triedu `.Bg` možno opätovne použiť v samostatných kontajneroch plátna.
 
+## Body napojenia
+
+Na vstupe do aplikácie raz importujte `import './ui/Bg/_.js'`, čím sa aplikujú pravidlá pozadia a písma pre celú stránku. Pre lokálne kontajnery použite triedu `Bg`. Neexistujú žiadne kallbacky pri pripojení ani ovládače pri odpojení.
+
 ## Príklad použitia
 
 ```js

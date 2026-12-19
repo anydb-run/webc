@@ -2,6 +2,10 @@
 
 Panel zobrazujúci kombinované príkazy `Tab`, `Select`, `Code` a `store`, ktorý podporuje vložené rozbaľovacie možnosti v názvoch záložiek, prepojenie výstupu príkazov v reálnom čase a trvalé uchovávanie lokálnych predvolieb.
 
+## Kľúčové body napojenia
+
+Každá karta musí poskytovať `renderCmd(value)`, ktorá vráti reťazec príkazu zodpovedajúci aktuálnej možnosti. Ak nie sú k dispozícii možnosti rozbaľovacej ponuky, odovzdajte prázdny zoznam. Karty a rozbaľovacie ponuky používajú nezávislé kľúče úložiska. Po zmene externých parametrov zavolajte `refresh()` na prepočítanie príkazu a pri odpojení zavolajte `unmount()`.
+
 ## Príklad použitia
 
 ```js

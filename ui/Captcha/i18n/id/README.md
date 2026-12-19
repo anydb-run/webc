@@ -1,17 +1,47 @@
-# Captcha Pilihan Biner Multi-Putar
+# Captcha Klik Alur Cahaya
 
-Komponen verifikasi captcha berbasis klik yang menggunakan protokol pengodean biner `@i18n.site/icode`, dengan fitur bawaan pengambilan tantangan `POST /captcha`, penyegaran di tempat saat gagal, peralihan multibahasa real-time, dan antrean pop-up serial FIFO. Kompatibel dengan middleware verifikasi captcha sisi server kerangka kerja `hix` dan verifikasi aktif `reqCap`.
+Sesuai urutan petunjuk di atas, klik tiga bentuk secara berurutan di dalam nebula yang bergerak. Klik angka yang sudah ditandai untuk membatalkan klik tersebut beserta klik setelahnya; klik tombol segarkan untuk mengganti soal.
 
-- Pemasangan: `Captcha(dom, onSubmit, opt_li?)` mengembalikan fungsi pelepasan. Melalui permintaan `POST` ke `CAP_PATH` (default `/captcha`), frame `Challenge` diperoleh; setelah klik selesai, `(Seed, Vec<(u16, u16)>)` dikodekan dan memanggil `onSubmit(frame, signal)`: mengembalikan `Uint8Array` berarti menyegarkan tantangan di tempat, mengembalikan `false` berarti mengambil tantangan kembali, mengembalikan `true` atau `undefined` berarti masuk ke status selesai dan memicu `CAP_DONE`
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` menjalankan verifikasi captcha di dalam pop-up kaca dan meneruskan `onSubmit` secara langsung, berhasil mengembalikan `true`, pop-up ditutup atau `CAP_SIGNAL` eksternal membatalkan mengembalikan `undefined`
-- Integrasi: `captchaSolver(opt_li?)` mengembalikan `[handler, abort]` sebagai pemroses pop-up serial FIFO; `captchaSolve` adalah instans default yang dapat langsung dimasukkan ke `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Saat beberapa permintaan verifikasi captcha dipicu secara bersamaan, pop-up ditampilkan satu per satu sesuai urutan FIFO; pemanggilan yang menunggu dalam antrean yang dibatalkan oleh `AbortSignal` akan segera keluar tanpa mengganggu pop-up saat ini, pembatalan pemanggilan aktif atau penutupan pop-up akan langsung beralih ke item berikutnya yang menunggu
-- Pengodean dan penguraian: `js/codec.js` menggunakan kembali ekspor `challengeDecode` dan `clickEncode` dari `@i18n.site/icode`, koordinat diteruskan langsung sebagai larik angka
+Jalankan `webc add Captcha` untuk menginstal komponen, lalu sediakan soal dan hasil verifikasi melalui callback. Saat menggunakan backend [hix](https://crates.io/crates/hix), langsung jalankan `webc add Captcha.hix`. Lihat [Integrasi Captcha](https://webc.site/zh/ui/Captcha.hix).
 
-## Konstanta opsi (`[[kunci, nilai], ...]`)
+## Integrasi Bawaan
 
-- `CAP_PATH`: jalur atau alamat `POST` untuk mengambil frame tantangan, default `/captcha`
-- `CAP_CHALLENGE`: frame tantangan biner `Uint8Array` opsional yang dimuat terlebih dahulu, jika gagal diurai secara otomatis beralih ke `CAP_PATH`
-- `CAP_DOM`: node kontainer opsional untuk pemasangan pop-up
-- `CAP_SIGNAL`: `AbortSignal` opsional; saat dibatalkan, pop-up ditutup dan permintaan yang sedang berlangsung dibatalkan
-- `CAP_DONE`: callback selesai opsional, dipicu setelah tampilan status berhasil berakhir
-- `SOLVER_FN` / `SOLVER_ABORT`: konstanta indeks tuple yang dikembalikan oleh `captchaSolver()`
+Setelah menginisialisasi permintaan seluruh situs menggunakan [api](https://webc.site/zh/ui/api), `Captcha.hix/default.js` akan otomatis mengambil soal, membuka [Box](https://webc.site/zh/ui/Box), dan mencoba ulang permintaan asli dengan jawaban. Halaman tidak perlu lagi membuat pop-up atau mendaftarkan fungsi pengiriman.
+
+## Integrasi Mandiri
+
+Mengambil soal dan mengirim jawaban adalah operasi yang wajib. Setiap verifikasi diinisialisasi secara terpisah.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Nilai Kembalian Pengambilan Soal dan Verifikasi
+
+Kedua callback dapat langsung mengembalikan array atau mengembalikan array yang sama secara asinkron. Konstanta diimpor dari `./ui/Captcha/_.js`.
+
+- `load(signal)` mengembalikan satu soal dalam bentuk `[seed, round_li, width, height]`. `seed` adalah pengenal soal yang dikirim kembali apa adanya saat pengiriman; lebar dan tinggi menggunakan piksel gambar asli.
+- Setiap ronde dalam `round_li` berbentuk `[kind, hint_li, image]`. Nilai `kind` untuk soal pilih-klik adalah `KIND_ICON` (nomor 1). `hint_li` berisi Blob SVG yang diurutkan sesuai urutan klik; jumlah klik sebesar `hint_li.length`. `image` adalah Blob WebP animasi.
+- `submit(seed, click_li, signal)` menerima koordinat gambar asli yang telah digabungkan per ronde, yaitu `[[x, y], ...]`. Jika berhasil, kembalikan `[PASS]`. Jika salah, kembalikan `[RETRY]` agar komponen memanggil `load` ulang; jika mengembalikan `[RETRY, next]`, soal berikutnya langsung ditampilkan. Format `next` sama dengan nilai kembalian `load`.
+- Saat terjadi kesalahan pada permintaan, error akan dilemparkan. Komponen yang masih terpasang akan menghitung mundur 3 detik sebelum mengambil soal baru. Kedua callback menerima `AbortSignal`; saat unmount, permintaan yang sedang berjalan dibatalkan.
+
+## Pemasangan dan Pop-up
+
+- `mount(dom, onDone?, challenge?)` mengembalikan fungsi pelepasan. Setelah verifikasi berhasil, panggil `onDone()`.
+- `open(signal?, challenge?, dom?)` membuka pop-up yang sudah terikat. Jika berhasil, mengembalikan `true`; jika ditutup atau dibatalkan, mengembalikan `false`. Anda dapat mengirimkan soal yang sudah ada serta kontainer pop-up yang ditentukan.
+- Untuk penyematan, gunakan `const unmount = mount(dom, onDone)`; saat meninggalkan halaman, panggil `unmount()`.
+- Jika hanya perlu penyemtan, Anda juga dapat menggunakan ekspor default `Captcha(dom, load, submit, onDone?, challenge?)`, dan tetap memasukkan fungsi pengambilan soal serta pengiriman sesuai urutan posisi.
+- Mengirimkan `challenge` yang sudah didekodekan dapat melewati pengambilan soal pertama.
+
+## Demonstrasi Lokal
+
+Demo memuat file statis dari direktori `/captcha/` situs dan menjalankan kode Rust yang digunakan bersama server di dalam Web Worker. Tata letak, penggambaran partikel, pengodean WebP animasi, dan verifikasi klik semuanya selesai di browser, tanpa perlu mengintegrasikan antarmuka bisnis.
+
+Mode embedded dan pop-up masing-masing menyimpan soal saat ini. Menyegarkan akan mengganti soal lama; jawaban salah atau kedaluwarsa akan membuat soal baru. Menutup pop-up atau unmount komponen akan menghentikan Worker terkait.
+
+Saat memperbarui demo, jalankan `./wasm.sh` dan `bun tests/wasm.js` di direktori `captcha_verify`, lalu salin `captcha_verify.js` dan `captcha_verify_bg.wasm` dari `npm/` ke `public/captcha/` situs ini.
+
+Pada integrasi produksi, server menghasilkan soal dan memverifikasi jawaban; browser langsung memutar animasi yang diterima. Komponen hanya mengonversi koordinat berdasarkan area gambar soal menjadi koordinat gambar asli; penskalaan atau pergantian baris tidak memasukkan bilah petunjuk ke posisi klik.

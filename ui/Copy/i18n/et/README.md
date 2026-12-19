@@ -1,6 +1,10 @@
 # Ühe klõpsuga kopeeritava ikooninupu komponent (mullivihje ja automaatse lähtestamisega)
 
-Kompaktne ikooni kopeerimise juhtelement, mis näitab hõljutamisel või klõpsamisel olekut hõljuva mulli kaudu ja lähtestub kahe sekundi pärast automaatselt.
+Hiirega üle viimisel kuvatakse „Kopeeri". Lõikelaudale kirjutamise järel kuvatakse „Kopeeritud", brauseri keeldumisel „Kopeerimine ebaõnnestus". Teade lähtestub automaatselt kahe sekundi pärast.
+
+## Liitmise põhipunktid
+
+Edasta `Copy(dom, textGet)`-ile teksti hankiva funktsiooni. Näiteks sisestusvälja sisu kopeerimiseks kasuta `Copy(dom, () => input.value)`, et väärtus loetakse alles klõpsamisel. Teksti muutumisel pole uuesti kinnitamist vaja. Lehelt lahkumisel kutsu tagastatud lahkumise funktsiooni.
 
 ## Kasutusnäide
 

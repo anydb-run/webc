@@ -2,6 +2,10 @@
 
 Afișează în partea de sus a zonei vizuale o bară de progres de încărcare cu apariție întârziată; întârzierea implicită este de 200 de milisecunde pentru a evita clipirea cauzată de cererile rapide, iar apelurile concurente multiple sunt fuzionate automat într-o singură bară de progres.
 
+## Puncte cheie pentru integrare
+
+O singură sarcină asincronă poate fi preluată direct de `barRun(fn)`, iar la finalizarea execuției sau la aruncarea unei erori, cronometrarea se oprește. La integrarea manuală, fiecare apel al `barStart()` trebuie să își păstreze propriul `done`. De exemplu, poți transmite `() => barStart()` către `setOnStart` din [rută](https://webc.site/zh/ui/router), iar ruta îl va invoca la finalizarea navigării curente.
+
 ## Exemplu de utilizare
 
 ```js

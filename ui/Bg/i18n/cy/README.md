@@ -2,6 +2,10 @@
 
 Darparia cefndir silw, golau meddal mewn gwyn-lwyd ysgafn unffurf ar draws y wefan gyfan, ynghyd â gwrthosod fformatio sylfaenol; gellir ei aildefnyddio ar gynhwysyddion canvas annibynnol drwy `.Bg`.
 
+## Pwyntiau Cysylltu Allweddol
+
+Mewnforiwch `import './ui/Bg/_.js'` unwaith yn unig ar bwynt mynediad yr ap i gymhwyso cefndir a rheolau ffont y dudalen gyfan. Defnyddiwch y dosbarth `Bg` ar gyfer cynhwysyddion rhannol. Nid oes unrhyw galwadau yn ôl gosod na thrin dadsefydlu.
+
 ## Enghraifft o ddefnydd
 
 ```js

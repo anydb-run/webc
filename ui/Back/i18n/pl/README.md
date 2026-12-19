@@ -2,6 +2,10 @@
 
 Okrągły przycisk powrotu z efektem matowego szkła, zgodny ze specyfikacją globalnych przycisków narzędzi; obsługuje przekierowania do linków oraz niestandardowe funkcje zwrotne po kliknięciu.
 
+## Kluczowe punkty integracji
+
+Wystarczy przekazać `Back(dom, href)` podczas linkowania. Podczas integracji z routem przekaż również `onTap(event)` – komponent zablokuje domyślne przekierowanie linku, a funkcja zwrotna zdecyduje o kierunku. W przypadku zwykłego przycisku użyj pustego adresu. Po usunięciu nawigacji wywołaj zwróconą funkcję odinstalowującą.
+
 ## Przykład użycia
 
 ```js

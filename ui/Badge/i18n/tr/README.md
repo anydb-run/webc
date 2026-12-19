@@ -2,6 +2,10 @@
 
 Saf stilli cam mikro hap rozeti (`.Badge`), `.BtnC`/`.BtnP` ile cam yüzeyi (`--bg-ctl`), ince kenarlık ve yumuşak gölgeyi paylaşır; varsayılan eş genişlikli sayısal dizilim, dahili standart, ana renk, başarı ve uyarı anlamsal varyantları içerir.
 
+## Entegrasyon temel noktaları
+
+Stilleri içe aktardıktan sonra `Badge` bileşenini sayaç düğümüne eklemeniz yeterlidir. Miktarı güncellerken metni doğrudan değiştirin, durumu değiştirirken `Ok`, `Err` gibi sınıfları değiştirin; başlatma veya abonelik gerekmez. Durumu renkle ifade ederken metinsel açıklamayı da koruyun.
+
 ## Kullanım Örnekleri
 
 ```js

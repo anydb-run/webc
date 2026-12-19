@@ -2,6 +2,10 @@
 
 Čisto slogovni odzivni mrežni sistem, ki ponovno uporablja postavitvene žetone `Lg` ter zagotavlja pravila za največjo poravnano okvirno širino `.PageW`, tristopenjske dokumente (`.DocGrid`) in dvostopenjske predstavitve (`.Col2`).
 
+## Ključne točke integracije
+
+V vhodno datoteko strani uvozite stile in jih v obstoječa vozlišča uvrstite v vrstnem redu: levi stranski panel, glavna vsebina, kazalo. Če kazala ni, vsebniku dodajte `NoToc`, če stranskega panela ni, pa dodajte `NoSide`. Preklapljanje med odzivnimi točkami obdeluje CSS, zato strani ni treba registrirati poslušalca za spreminjanje velikosti okna.
+
 ## Primer uporabe
 
 ```js
@@ -14,8 +18,8 @@ const main = $div('PageW'),
 ## Opis slogovnih razredov
 
 - `.PageW`：ponovno uporabi `--w-max` (privzeto `1360px`) in `--pad-x` ter ohrani levo-desno pikselsko poravnavo z `.Nav` (za stransko vrstico in podobne elemente ni več potrebna kompenzacija z negativnim razmikom)
-- `.DocGrid`: tri stebri zapolnijo `.PageW` (`--w-side` + `minmax(0, 1fr)` + `--w-toc`), na ozkih zaslonih se desni `.Toc` samodejno zloži in zloži v en stolpec
+- `.DocGrid` omogoči glavni vsebini, da zavzame preostalo širino med stranskima paneloma. Največja širina stranskega panela je `236px`, največja širina kazala pa `216px`, pri čemer sta omejena na največ `34%` oziroma `24%` širine vsebnika. Ko širina vidnega polja ne presega `1100px`, se desni `.Toc` skrije; ko ne presega `760px`, se zloži v en sam stolpec.
 - `.DocGrid.NoSide`: postavitev z dvema stolpcema brez leve navigacije
 - `.DocGrid.NoToc`: brez desnega kazala se sprosti desni stolpec, tako da lahko glavno besedilo izkoristi preostalo širino (podpira kombinacije z `.WideSide` in `.NoSide`)
-- `.DocGrid.WideSide`: razširi levi stolpec (`--w-side-wide`, primeren za kazalo s karticami časovnice), pod `860px` se zloži v en stolpec
-- `.Col2`: vsebnik z dvema enako širokima stolpcema (uporablja se s podstolpcema `.Col`), pod `900px` pa se zloži v en stolpec
+- `.DocGrid.WideSide` poveča največjo širino stranskega panela na `252px`, kar je primerno za kartice časovnice. Ko širina vidnega polja ne presega `1180px`, se kazalo skrije; ko ne presega `860px`, se zloži v en sam stolpec.
+- `.Col2` z uporabo Flexa enakomerno porazdeli širino med dva podstolpca `.Col`. Ko širina vidnega polja ne presega `900px`, se stolpca zvrstita drug nad drugim.

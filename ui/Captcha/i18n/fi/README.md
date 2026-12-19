@@ -1,17 +1,47 @@
-# Monivaiheinen binäärisen napsautusvalintakoodi
+# Liikkuvan valon valintaturvakoodi
 
-Pisteklikkaukseen perustuva captcha-komponentti `@i18n.site/icode`-binäärikoodausprotokollan pohjalta, jossa on sisäänrakennettu `POST /captcha`-haku, paikallinen uudelleenpäätys epäonnistuessa, reaaliaikainen monikielinen vaihto ja FIFO-sarjaikkunajono; yhteensopiva `hix`-kehyksen palvelimen captcha-välilaitteen ja `reqCap`-aktivoidun vahvistuksen kanssa.
+Noudata yllä olevien ohjeiden järjestyksessä liikkuvaan tähtipilveeseen napsautettavia kolmea muotoa. Jo merkinnän saaneen numeron napsautus peruuttaa kyseisen napsautuksen ja kaikki sen jälkeiset. Napsauta uudistuspainiketta vaihtaaksesi tehtävän.
 
-- Asennus: `Captcha(dom, onSubmit, opt_li?)` palauttaa purkufunktion. `Challenge`-kehys haetaan `POST`-pyynnöstä `CAP_PATH`:sta (oletus `/captcha`); klikkauksen jälkeen koodataan `(Seed, Vec<(u16, u16)>)` ja kutsutaan `onSubmit(frame, signal)`: jos palautetaan `Uint8Array`, haaste uusitaan paikallaan; jos palautetaan `false`, haaste haetaan uudelleen; jos palautetaan `true` tai `undefined`, siirrytään valmiustilaan ja `CAP_DONE` laukaistaan
-- Ikkuna: `captchaOpen(onSubmit, opt_li?)` suorittaa captchan lasiikkunassa ja läpäisee `onSubmit`-kutsun; valmiiksi palauttaa `true`, ikkunan sulkeminen tai ulkoisen `CAP_SIGNAL`-keskeytys palauttaa `undefined`
-- Integraatio: `captchaSolver(opt_li?)` palauttaa `[handler, abort]` FIFO-sarjaikkunankäsittelijän; `captchaSolve` on oletusinstanssi, joka voi syöttää suoraan `netConf([[NET_ON_CAPTCHA, captchaSolve]])`:iin. Useiden samanaikaisten captcha-pyyntöjen kohdalla ikkunat avautuvat tullaan-palvelutaan-järjestyksessä peräkkäin; jonossa odottava kutsu, jonka `AbortSignal` keskeytetään, poistuu välittömästi keskeyttämättä nykyistä ikkunaa; nykyisen aktiivisen kutsun keskeyttäminen tai ikkunan sulkeminen siirtää seuraavaan odottavaan
-- Koodaus/Decoding: `js/codec.js` käyttää uudelleen `@i18n.site/icode`-paketin vientejä `challengeDecode` ja `clickEncode`; koordinaatit siirretään suoraan numeerisena taulukkona
+Suorita `webc add Captcha` asentaaksesi komponentin, joka tarjoaa tehtävän ja tarkistustuloksen takaisinkutsun kautta. Käytettäessä [hix](https://crates.io/crates/hix) -taustapalvelinta, suorita `webc add Captcha.hix` suoraan. Katso [turvakoodin liittäminen](https://webc.site/zh/ui/Captcha.hix).
 
-## Valintavakiot (`[[avain, arvo], ...]`)
+## Oletusliitäntä
 
-- `CAP_PATH`: `POST`-polku tai osoite, josta haastekehykset haetaan, oletus `/captcha`
-- `CAP_CHALLENGE`: valinnainen esilataus binääriselle haastekehys `Uint8Array`:lle; jäsennysvirheessä palaututaan automaattisesti `CAP_PATH`:hin
-- `CAP_DOM`: valinnainen ikkunan asennussolmu
-- `CAP_SIGNAL`: valinnainen `AbortSignal`; keskeytyksessä ikkuna suljetaan ja käynnissä olevat pyynnöt perutaan
-- `CAP_DONE`: valinnainen valmiuskallback, joka laukaistaan hyväksymistilan esittämisen päätyttyä
-- `SOLVER_FN` / `SOLVER_ABORT`: `captchaSolver()`-tupleen indeksi-vakiot
+Kun koko sivuston pyynnöt on alustettu [api](https://webc.site/zh/ui/api) -rajapinnan avulla, `Captcha.hix/default.js` hakee tehtävän automaattisesti, avaa [Box](https://webc.site/zh/ui/Box) -ikkunan ja yrittää alkuperäisen pyynnön uudelleen vastauksen avulla. Sivulle ei enää tarvitse luoda ponnahdusikkunaa eikä rekisteröidä lähetystoimintoa.
+
+## Erillinen liitäntä
+
+Tehtävän hakeminen ja lähettäminen ovat molemmat pakollisia toimintoja, ja jokainen tarkistus alustetaan itsenäisesti.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Tehtävän haku- ja tarkistusfunktioiden palautusarvot
+
+Molemmat takaisinkutsut voivat palauttaa taulukon joko suoraan tai asynkronisesti. Vakiot tuodaan moduulista `./ui/Captcha/_.js`.
+
+- `load(signal)` palauttaa tehtävän muodossa `[seed, round_li, width, height]`. `seed` on tehtävän tunniste, joka lähetetään takaisin muuttumattomana lähetysvaiheessa. Leveys ja korkeus perustuvat alkuperäisen kuvan pikselimittoihin.
+- `round_li` sisältää kussakin kierroksessa arvon `[kind, hint_li, image]`. Valintatehtävän `kind` on `KIND_ICON` (numero 1). `hint_li` sisältää SVG Blob -arvot napsautusjärjestyksessä, ja napsautusten lukumäärä on `hint_li.length`. `image` on animaation WebP Blob -arvo.
+- `submit(seed, click_li, signal)` vastaanottaa kierroksittain yhdistetyt alkuperäisen kuvan koordinaatit `[[x, y], ...]`. Onnistuneessa tarkistuksessa palautetaan `[PASS]`. Väärä vastaus palauttaa `[RETRY]`, jolloin komponentti kutsuu `load`-funktiota uudelleen. Palautettaessa `[RETRY, next]` seuraava tehtävä näytetään suoraan. `next`-arvon muoto on sama kuin `load`-funktion palautusarvo.
+- Pyynnön poikkeustilanteessa virhe heitetään, ja yhä kiinnitetyn komponentin kolmen sekunnin odotuksen jälkeen haetaan uusi tehtävä. Molemmat takaisinkutsut vastaanottavat `AbortSignal`-objektin, joka keskeyttää käynnissä olevan pyynnön komponentin irrotettaessa.
+
+## Kiinnittäminen ja ponnahdusikkuna
+
+- `mount(dom, onDone?, challenge?)` palauttaa irroitusfonction. Onnistumisen jälkeen kutsutaan `onDone()`.
+- `open(signal?, challenge?, dom?)` avaa liitetyn ponnahdusikkunan ja palauttaa `true` onnistumisen jälkeen. Suljettaessa tai keskeyttäessä palautetaan `false`. Mukana voidaan välittää jo olemassa oleva tehtävä ja määritetty ponnahdusikkunan sisältöelementti.
+- Sisäänrakennetussa käytössä käytetään muotoa `const unmount = mount(dom, onDone)` ja sivulta poistuttaessa kutsutaan `unmount()`.
+- Jos tarvitaan vain sisäänrakennettu käyttö, voidaan käyttää myös oletusvientia `Captcha(dom, load, submit, onDone?, challenge?)`, jossa tehtävän haku- ja lähetystoiminnot välitetään sijainnin mukaan.
+- Kun välitetään jo dekoodattu `challenge`, ensimmäinen tehtävän haku voidaan ohittaa.
+
+## Paikallinen esittely
+
+Esittely lataa staattiset tiedostot sivuston `/captcha/`-hakemistosta ja suorittaa palvelimen kanssa yhteisesti käytettävän Rust-koodin Web Workerissa. Asettelu, hiukkasten piirtäminen, animaation WebP-koodaus ja valintatarkistus toteutetaan kokonaan selaimessa ilman yhteyttä liiketoimintaratkaisun rajapintoihin.
+
+Sisäänrakennettu versio ja ponnahdusikkuna säilyttävät kumpikin oman nykyisen tehtävänsä. Uudistaminen korvaa vanhan tehtävän, ja virheellinen vastaus tai vanhentunut tehtävä synnyttää uuden. Ponnahdusikkunan sulkeminen tai komponentin irrottaminen lopettaa siihen liittyvän Workerin.
+
+Päivitäessä esittelyä suoritetaan `captcha_verify`-hakemistossa `./wasm.sh` ja `bun tests/wasm.js`, ja kopioidaan `npm/`-hakemiston `captcha_verify.js` sekä `captcha_verify_bg.wasm` yhdessä sivuston `public/captcha/`-hakemistoon.
+
+Varsinaisessa käyttöönotossa palvelin generoi tehtävän ja tarkistusvastauksen, ja selain toistaa vastaanotetun animaation suoraan. Komponentti muuntaa tehtäväkuvan alueen perusteella alkuperäisen kuvan koordinaatit; skaalaus tai rivinvaihto ei huomioi ohjearkkoa napsautuskohtien laskennassa.

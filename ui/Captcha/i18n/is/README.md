@@ -1,17 +1,47 @@
-# Fjölumferðar tvíundar-smellauðkenningar
+# Ljóspunktsvalstaðfesting
 
-Smella-vottunarhluti byggður á tvíundarkóðunarsamningnum `@i18n.site/icode`, með innbyggðri `POST /captcha`-áskorunarhleðslu, endurnýjun á staðnum við mistök, rauntímaskipti á milli tungumála og FIFO-röð poppglugga í röð. Hún styður vottunarmillibitahugbúnað `hix`-rammans á netþjóni og virka vottun með `reqCap`.
+Fylgdu röð leiðbeininganna að ofan og smelltu í röð á þrír mynstur í fljótandi stjörnuþokunni. Smellur á taldan tölustaf hleypur því svari og öllum þeim sem fylgja, og smellur á endurnýjunartakk skiptir um spurningu.
 
-- Festing: `Captcha(dom, onSubmit, opt_li?)` skilar afritunarfalli. Með `POST`-beiðni er `Challenge`-rammi sóttur frá `CAP_PATH` (sjálfgefið `/captcha`); eftir að smelli lýkur er `(Seed, Vec<(u16, u16)>)` kóðað og sent til `onSubmit(frame, signal)`: ef `Uint8Array` skilar aftur er áskorunin endurnýjuð á staðnum, ef `false` skilar aftur er áskorunin sótt að nýju, og ef `true` eða `undefined` skilar aftur fer staðan yfir í lokið ástand og `CAP_DONE` virkjast.
-- Poppgluggi: `captchaOpen(onSubmit, opt_li?)` keyrir vottunina í glerpoppglugga og miðlar `onSubmit` áfram; við lok skilar hún `true`, en ef glugginn er lokaður eða `CAP_SIGNAL` úti stöðvar hana skilar hún `undefined`.
-- Samþætting: `captchaSolver(opt_li?)` skilar `[handler, abort]` FIFO-röð poppgluggameðhöndlurum; `captchaSolve` er sjálfgefið dæmi og má færa beint inn í `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Þegar fleiri vottunarbeiðnir eru ræstar samtímis eru poppgluggarnir opnaðir einn af öðrum í þeirri röð sem þær bárust; ef beiðni í röðinni er stöðvuð með `AbortSignal` hættir hún þegar í stað án þess að trufla núverandi poppglugga. Ef núverandi virk beiðni er stöðvuð eða glugginn lokað er farið strax yfir í næstu beiðni.
-- Kóðun og afkóðun: `js/codec.js` endurnýtir `challengeDecode` og `clickEncode` sem `@i18n.site/icode` útflýtur, og hnitin eru send beint sem töluröð.
+Keyrðu `webc add Captcha` til að setja upp viðbótina og láttu hana senda spurningar og staðfestingu með afturkalli. Við [hix](https://crates.io/crates/hix) bakenda keyrðu beint `webc add Captcha.hix`; sjá [Aðlögun staðfestingar](https://webc.site/zh/ui/Captcha.hix).
 
-## Fastar fyrir valkosti (`[[lykill, gildi], ...]`)
+## Sjálfgefin aðlögun
 
-- `CAP_PATH`: `POST`-slóð eða -heimild til að sækja áskorunarramma, sjálfgefið `/captcha`.
-- `CAP_CHALLENGE`: Valfrjálsur, fyrirfram hlaðinn tvíundar-`Uint8Array`-áskorunarrammi; ef greining tekst ekki er sjálfkrafa farið aftur til `CAP_PATH`.
-- `CAP_DOM`: Valfrjálsur hnútur sem poppglugginn er festur við.
-- `CAP_SIGNAL`: Valfrjáls `AbortSignal`; þegar stöðvun berst er poppglugginn lokaður og beiðnir sem eru í vinnslu aflýstar.
-- `CAP_DONE`: Valfrjáls lokaáheyrn sem virkjast þegar lofunarstaðan er sýnd og sýningin er lokið.
-- `SOLVER_FN` / `SOLVER_ABORT`: Fastar fyrir vísitölur í pörunni sem `captchaSolver()` skilar.
+Eftir að hafa upphafstillt allar beiðnir vefsins með [api](https://webc.site/zh/ui/api) sækir `Captcha.hix/default.js` sjálfkrafa spurningu, opnar [Box](https://webc.site/zh/ui/Box) og endurtekur upprunalegu beiðnuna með svarið. Eftir síðuna þarf ekki lengur að búa til sprettiglugga né skrá inn sendingarfall.
+
+## Sjálfstæð aðlögun
+
+Sækja spurningu og senda svar eru báðar nauðsynlegar aðgerðir; hver staðfesting er upphafstillt sjálfstætt.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Afturkallsgildi fyrir sækingu og staðfestingu
+
+Bæði afturköllin geta skilað fylki beint eða ósamstundis skilað sama fylki. Innstóðan gildi eru innflutt úr `./ui/Captcha/_.js`.
+
+- `load(signal)` skilar einni spurningu `[seed, round_li, width, height]`. `seed` er auðkenni spurningarinnar sem sendast óbreytt aftur við sendingu; breidd og hæð eru miðað við hnefan upprunalegu myndarinnar.
+- Hver umferð í `round_li` er `[kind, hint_li, image]`. `kind` í smeltspurningu er `KIND_ICON` (númer 1). `hint_li` inniheldur SVG Blob í smeltrað, og fjöldi smella er `hint_li.length`. `image` er hreyfimynd í WebP Blob.
+- `submit(seed, click_li, signal)` tekur við upprunalegum myndhnitum sameinuðum eftir umferðum `[[x, y], ...]`. Skila má `[PASS]` við rétta niðurstöðu. Við rangt svar, ef skilað er `[RETRY]`, endurkallar viðbótin `load`; ef skilað er `[RETRY, next]` er næsta spurning sýnd beint. `next` er á sama formi og gildi `load`.
+- Við villu í beiðni er villa kastað; fest viðbót bíður 3 sekúndur áður en hún sækir nýja spurningu. Bæði afturköllin taka við `AbortSignal` og núverandi beiðni er stöðvuð þegar viðbót er aflýst.
+
+## Festing og sprettigluggi
+
+- `mount(dom, onDone?, challenge?)` skilar aflýsingarfalli. Þegar staðfesting hefur gengið í gegn er `onDone()` kallað.
+- `open(signal?, challenge?, dom?)` opnar bundinn sprettiglugga; skilar `true` eftir að staðfesting tókst en `false` ef glugginn var lokaður eða beiðnin stöðvuð. Hægt er að senda inn fyrirfram tilbúna spurningu og tiltekinn ílát.
+- Við innfellingu skaltu nota `const unmount = mount(dom, onDone)` og kalla `unmount()` þegar farið er af síðunni.
+- Ef aðeins innfelling er nauðsynleg má einnig nota sjálfgefinn útflutning `Captcha(dom, load, submit, onDone?, challenge?)`, þar sem sækifallið og sendingarfallið eru send inn samkvæmt staðsetningu.
+- Ef fyrirfram afkóðuð `challenge` er send er hægt að sleppa fyrstu sækningu spurningar.
+
+## Staðbundin sýning
+
+Sýningin hleður kyrrstæðum skrám úr `/captcha/`-möppu vefsíðunnar og keyrir Rust-kóða, sem er sameiginlegur þjóninum, innan Web Worker. Uppbygging, teiknun agna, kóðun hreyfimynda í WebP og staðfesting með smelli eru öll framkvæmd í vafranum, án þess að þurfa að tengjast viðskiptaflötum.
+
+Innfelldi hluturinn og sprettiglugginn halda hvor um síðan sinni núverandi spurningu. Endurnýjun skiptir gömlu spurningunni út; rangt svar eða útrun býr til nýja spurningu. Þegar sprettigluggi er lokaður eða íhlutur er fjarlægður hættir samsvarandi Worker.
+
+Þegar sýning er uppfærð skaltu keyra `./wasm.sh` og `bun tests/wasm.js` í `captcha_verify`-möppunni og afrita bæði `captcha_verify.js` og `captcha_verify_bg.wasm` úr `npm/` yfir í `public/captcha/` á vefsíðunni.
+
+Við formlega innleiðingu býr þjónninn til spurningar og staðfestir svör, en vafrinn spilar hreyfimyndirnar sem hann fær beint. Íhluturinn reiknar aðeins út upprunaleg hnit út frá svæði spurningarmyndarinnar; stækkun né línubrot telja tilkynningarstik inn í smellaðstaðsetningu.

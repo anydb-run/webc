@@ -2,6 +2,10 @@
 
 Fornece um fundo de seda suave em cinza-claro com redefinição básica de tipografia, unificado para todo o site, reutilizável em contêineres de tela independentes via `.Bg`.
 
+## Pontos-chave de integração
+
+No ponto de entrada do aplicativo, importe uma vez `import './ui/Bg/_.js'` para aplicar o plano de fundo e as regras de fonte à página inteira. Para contêineres locais, use a classe `Bg`. Não há callbacks de montagem nem manipuladores de desmontagem.
+
 ## Exemplo de uso
 
 ```js

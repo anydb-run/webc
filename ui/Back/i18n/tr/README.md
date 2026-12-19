@@ -2,6 +2,10 @@
 
 Genel araç düğmesi spesifikasyonlarıyla aynı olan yuvarlak buzlu cam geri düğmesi; bağlantı yönlendirmesini ve özel tıklama geri çağrılarını destekler.
 
+## Entegrasyonun temel noktaları
+
+Yalnızca bağlantı kullanıldığında `Back(dom, href)` iletmeniz yeterlidir. Yönlendirme entegrasyonu yapıldığında ek olarak `onTap(event)` de iletin; bileşen bağlantının varsayılan yönlendirmesini engelleyecek ve varış noktası geri çağrı tarafından belirlenecektir. Sadece düğme olarak kullanıyorsanız boş adres verin. Navigasyonu kaldırmak için döndürülen unmount işlevini çağırın.
+
 ## Kullanım örneği
 
 ```js

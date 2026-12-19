@@ -2,6 +2,10 @@
 
 Ett responsivt rutnätssystem som enbart bygger på stilar och återanvänder layouttokens från `Lg` för att ge `.PageW` en yttre ram med maximal bredd och konsistent justering, samt layoutregler för tredelade dokument (`.DocGrid`) och tvådelade demonstrationer (`.Col2`).
 
+## Viktiga punkter för anslutning
+
+Importera stilen vid sidans ingångspunkt och placera befintliga noder i ordningen vänster kolumn, huvudinnehåll, innehållsförteckning. Om det saknas innehållsförteckning lägger du till `NoToc` på behållaren, och om det saknas sidokolumn lägger du till `NoSide`. Brytpunktsskifte hanteras av CSS; sidan behöver inte registrera någon lyssnare för fönsterstorlek.
+
 ## Användningsexempel
 
 ```js
@@ -14,8 +18,8 @@ const main = $div('PageW'),
 ## Beskrivning av stilklasser
 
 - `.PageW`: återanvänder `--w-max` (standard `1360px`) och `--pad-x` för pixeljustering med `.Nav` (sidoelement kräver ingen negativ margin-kompensation)
-- `.DocGrid`: tre kolumner som fyller hela `.PageW` (`--w-side` + `minmax(0, 1fr)` + `--w-toc`); på smala skärmar fälls `.Toc` till höger automatiskt in och layouten slås samman till en kolumn
+- `.DocGrid` låter huvudinnehållet ta upp den återstående bredden mellan de två sidokolumnerna. Sidokolumnens maximala bredd är `236px` och innehållsförteckningens maximala bredd är `216px`; de är begränsade till högst `34%` respektive `24%` av behållarens bredd. När skärmens bredd är högst `1100px` döljs den högra `.Toc`, och vid bredd högst `760px` dras vyn ihop till en kolumn.
 - `.DocGrid.NoSide`: Tvåkolumnslayout utan vänsternavigering
 - `.DocGrid.NoToc`: när ingen innehållsförteckning finns till höger frigörs högerkolumnen så att huvudtexten kan utnyttja återstående bredd (kan kombineras med `.WideSide` och `.NoSide`)
-- `.DocGrid.WideSide`: breddar vänsterkolumnen (`--w-side-wide`, lämpligt för innehållsförteckningar med tidslinjekort); under `860px` slås layouten samman till en kolumn
-- `.Col2`: Behållare för två lika breda kolumner (används tillsammans med underkolumnerna `.Col`), under `900px` kollapsas till en kolumn
+- `.DocGrid.WideSide` ökar sidokolumnens maximala bredd till `252px`, vilket passar för tidslinjekort. När skärmens bredd är högst `1180px` döljs innehållsförteckningen, och vid bredd högst `860px` dras vyn ihop till en kolumn.
+- `.Col2` använder Flex för att ge de två `.Col`-kolumnerna lika bredd. När skärmens bredd är högst `900px` staplas kolumnerna vertikalt.

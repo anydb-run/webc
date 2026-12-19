@@ -2,6 +2,10 @@
 
 En rund knap med frosted glas-effekt, der er i overensstemmelse med specifikationerne for globale værktøjsknapper, og understøtter linknavigation samt brugerdefinerede klikhåndlinger.
 
+## Nøglepunkter for integration
+
+Ved linkning skal du blot angive `Back(dom, href)`. Ved routerintegration skal du desuden angive `onTap(event)`; komponenten forhindrer linkets standardnavigation, så callbacken afgør destinationen. Brug en tom adresse til rene knapper. Kal den returnerede afmontéringsfunktion ved fjernelse af navigation.
+
 ## Brugseksempel
 
 ```js

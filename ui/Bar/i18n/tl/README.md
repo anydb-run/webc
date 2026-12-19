@@ -2,6 +2,10 @@
 
 Ipakita sa itaas ng viewport ang isang progress bar sa pag-load na may delayed na pagpapakita; ang default na delay ay 200 millisecond upang maiwasan ang pag-flash dulot ng mabilis na mga request. Ang maraming sabay-sabay na tawag ay awtomatikong pagsasamahin sa iisang progress bar.
 
+## Mga Pangunahing Punto sa Pag-integrate
+
+Ang isang asynchronous task ay maaaring direktang ipasa sa `barRun(fn)`. Titigil ang timer kapag natapos na ang execution o may nag-throw na error. Kapag manual ang pag-integrate, kailangang i-save ang sarili mong `done` sa bawat `barStart()`. Halimbawa, ipasa ang `() => barStart()` sa `setOnStart` ng [router](https://webc.site/zh/ui/router), at tatawagin ito ng router kapag natapos na ang kasalukuyang navigation.
+
 ## Halimbawa ng paggamit
 
 ```js

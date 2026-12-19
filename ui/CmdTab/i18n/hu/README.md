@@ -2,6 +2,10 @@
 
 A `Tab`, `Select`, `Code` és `store` komponensből álló összetett parancsmegjelenítő panel, amely támogatja a legördöző opciók beágyazását a lapfülek címébe, a parancskimenet valós idejű összekapcsolását és a helyi beállítások tartós mentését.
 
+## Integrációs szempontok
+
+Minden fülnek rendelkeznie kell a `renderCmd(value)` függvénnyel, amely az aktuális opcióhoz tartozó parancssztringet adja vissza. Ha nincs legördöző opció, üres listát kell átadni. A fülek és a legördöző mezők mindegyike egyedi tárolási kulcsot használ. Külső paraméterek változásakor a `refresh()` függvény hívásával számítsa újra a parancsot, eltávolításkor pedig a `unmount()` függvényt hívja meg.
+
 ## Használati példa
 
 ```js

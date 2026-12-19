@@ -2,6 +2,10 @@
 
 Stilreines, gläsernes Mini-Pillen-Badge (`.Badge`), teilt Glasfläche (`--bg-ctl`), Haarlinienrahmen und sanfte Schatten mit `.BtnC`/`.BtnP`; standardmäßig monospace-Ziffernformatierung, mit integrierten Varianten für Standard-, Primär-, Erfolgs- und Warnsemantik.
 
+## Anbindung – Wichtige Punkte
+
+Nach dem Import der Stile einfach `Badge` auf den Zählknoten setzen. Zur Aktualisierung der Menge den Text direkt ändern, beim Umschalten des Status die Klassen `Ok`, `Err` usw. austauschen – ohne Initialisierung oder Abonnement. Wenn der Status über Farben ausgedrückt wird, die Textbeschreibung beibehalten.
+
 ## Anwendungsbeispiele
 
 ```js

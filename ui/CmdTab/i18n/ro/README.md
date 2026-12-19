@@ -2,6 +2,10 @@
 
 Panou de afișare a comenzilor compuse care combină `Tab`, `Select`, `Code` și `store`, cu suport pentru opțiuni derulante integrate în titlurile tab-urilor, sincronizare în timp real a ieșirilor comandelor și persistența preferințelor locale.
 
+## Puncte cheie de integrare
+
+Fiecare filă trebuie să ofere `renderCmd(value)`, care returnează șirul de comenzi corespunzător opțiunii curente. În absența opțiunilor din lista derulantă, se transmite o listă goală. Fila și caseta derulantă folosesc chei de stocare separate. După modificarea parametrilor externi, se apelează `refresh()` pentru a recalcula comanda; la eliminarea componentei, se apelează `unmount()`.
+
 ## Exemplu de utilizare
 
 ```js

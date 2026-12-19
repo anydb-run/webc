@@ -1,6 +1,10 @@
 # Ein-Klick-Icon-Schaltflächenkomponente (mit Tooltip und automatischer Rückstellung)
 
-Kompakte Icon-Kopiersteuerung, die nach Hover oder Klick den Status über einen schwebenden Tooltip anzeigt und sich nach zwei Sekunden automatisch zurücksetzt.
+Beim Drüberfahren wird 「Kopieren」 angezeigt. Nach dem Schreiben in die Zwischenablage wird 「Kopiert」 angezeigt; wenn der Browser das Schreiben verweigert, wird 「Kopieren fehlgeschlagen」 angezeigt. Die Meldung setzt sich nach zwei Sekunden automatisch zurück.
+
+## Wichtige Punkte zur Integration
+
+Übergeben Sie die Funktion zum Abrufen des Textes an `Copy(dom, textGet)`. Um beispielsweise den Inhalt eines Eingabefeldes zu kopieren, verwenden Sie `Copy(dom, () => input.value)`, sodass der aktuelle Wert erst beim Klick gelesen wird. Bei Textänderungen ist ein erneutes Anbinden nicht erforderlich. Rufen Sie beim Verlassen der Seite die zurückgegebene Deinitialisierungsfunktion auf.
 
 ## Anwendungsbeispiel
 

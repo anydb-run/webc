@@ -2,6 +2,10 @@
 
 Muestra una barra de progreso de carga que aparece con retardo en la parte superior de la ventana de visualización. El retardo predeterminado es de 200 milisegundos para evitar parpadeos en solicitudes rápidas; múltiples llamadas concurrentes se fusionan automáticamente en una única barra de progreso.
 
+## Puntos clave de integración
+
+Una tarea asíncrona individual puede pasarse directamente a `barRun(fn)`, y tanto la finalización de la ejecución como la captura de un error detendrán el cronómetro. Al integrar manualmente, cada llamada a `barStart()` debe guardar su propio `done`. Por ejemplo, pasar `() => barStart()` a `setOnStart` de [rutas](https://webc.site/zh/ui/router), y la ruta lo invocará al final de la navegación actual.
+
 ## Ejemplos de uso
 
 ```js

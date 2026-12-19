@@ -2,6 +2,10 @@
 
 Ekran yuqori qismida kechiktirib ko'rsatiladigan yuklanish progress-bar'ini namoyish etadi; standart kechikish 200 millisekund bo'lib, tez so'rovlarda yuz beradigan miltillashning oldini oladi. Bir nechta konkurrent chaqiruv avtomatik ravishda bitta progress-bar'da birlashtiriladi.
 
+## Ulanish asoslari
+
+Bitta asinxron vazifani bevosita `barRun(fn)` ga topshirish mumkin, bajarish tugaganda yoki xato yuz berganda taymer to‘xtaydi. Qo‘lda ulashda har bir `barStart()` chaqirishida o‘z `done` holatini saqlab olish kerak. Masalan, `() => barStart()` ni [yo‘nalish](https://webc.site/zh/ui/router) modulining `setOnStart` ga topshirsangiz, yo‘nalish ushbu navigatsiya tugaganda uni chaqiradi.
+
 ## Ishlatish misoli
 
 ```js

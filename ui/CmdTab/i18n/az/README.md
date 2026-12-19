@@ -2,6 +2,10 @@
 
 `Tab`、`Select`、`Code` və `store` elementlərindən ibarət birləşmiş əmr göstərmə paneli; səhifə başlıqlarına daxili endirimli seçimlər əlavə etmək, real vaxtda əmr çıxışını sinxronizasiya etmək və yerli tərcihləri qorumaq mümkündür.
 
+## Giriş nöqtələri
+
+Hər bir tab `renderCmd(value)` funksiyasını təmin etməli və cari seçimə uyğun əmr sətrini qaytarmalıdır. Açılan siyahı seçimi olmadıqda boş siyahı ötürülməlidir. Tablar və açılan siyahılar ayrı yaddaş açarlarından istifadə edir. Xarici parametrlər dəyişdikdə əmrləri yenidən hesablamaq üçün `refresh()`, yükləmə ləğv edildikdə isə `unmount()` çağırılmalıdır.
+
 ## İstifadə nümunəsi
 
 ```js

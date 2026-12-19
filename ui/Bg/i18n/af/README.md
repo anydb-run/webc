@@ -2,6 +2,10 @@
 
 Verskaf 'n eenvormige lig-grys-wit sydelike sagte-lig-agtergrond en basiese opmaakherstel vir die hele webwerf; kan deur middel van `.Bg` hergebruik word in onafhanklike doekhouers.
 
+## Toegangspunte
+
+Voer `import './ui/Bg/_.js'` een keer in die toepassingseingang in om die agtergrond- en lettertipe-reëls vir die hele bladsy toe te pas. Gebruik die `Bg`-klas vir lokale houers. Daar is geen montering-ronthale of ontkoppelings-handvatsels nie.
+
 ## Gebruiksvoorbeeld
 
 ```js

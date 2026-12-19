@@ -2,6 +2,10 @@
 
 Panel ng composite command na nagpupugay ng `Tab`, `Select`, `Code`, at `store`. Sinusuportahan ang pag-embed ng mga dropdown option sa pamagat ng tab, real-time na pag-uugnay sa command output, at pagpapanatili ng mga lokal na preference.
 
+## Mga pangunahing punto sa pag-integrate
+
+Kailangang magbigay ang bawat tab ng `renderCmd(value)` na magbabalik ng command string na tumutugma sa kasalukuyang opsyon. Kung walang opsyon sa dropdown, magpasa ng walang-lamang na listahan. Ang tab at dropdown ay gumagamit ng magkakaibang storage key. Kapag nagbago ang mga external na parameter, tawagin ang `refresh()` para i-recompute ang command; kapag ina-unmount, tawagin ang `unmount()`.
+
 ## Mga Halimbawa ng Paggamit
 
 ```js

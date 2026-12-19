@@ -2,6 +2,10 @@
 
 Potpuno stilizovana staklena mikro značka u obliku pilule (`.Badge`), deli staklenu podlogu (`--bg-ctl`), tanki okvir i blage senke sa `.BtnC`/`.BtnP`, podrazumevana monospacirana tipografija brojeva, sa ugrađenim varijantama za standardno, glavno, uspešno i upozoravajuće značenje.
 
+## Кључне тачке за интеграцију
+
+Након увоза стилова, додајте `Badge` на чвор бројања. При ажурирању броја директно мењајте текст, а при промени стања мењајте класе попут `Ok`, `Err` — без иницијализације и претплате. Када стање изражавате бојом, истовремено задржите и текстуални опис.
+
 ## Primeri korišćenja
 
 ```js

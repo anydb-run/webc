@@ -1,6 +1,10 @@
 # Yhden napsautuksen kopiointikuvakepainikekomponentti (kuplavihjeellä ja automaattisella nollauksella)
 
-Kompakti kuvakekopiointiohjain, joka näyttää tilan kelluvassa kuplavihjeessä hiiren osoituksen tai napsautuksen jälkeen ja nollautuu automaattisesti kahden sekunnin kuluttua.
+Kohdistettaessa näytetään »Kopioi«. Kun leikepöytään on kopioitu, näytetään »Kopioitu«, ja jos selain estää kirjoituksen, näytetään »Kopiointi epäonnistui«. Vihje palautuu automaattisesti kahden sekunnin kuluttua.
+
+## Integroinnin keskeiset kohdat
+
+Välitä tekstin hakufunktio `Copy(dom, textGet)`-kutsuun. Esimerkiksi syöttökentän sisällön kopioimiseen käytetään `Copy(dom, () => input.value)`, jolloin arvo luetaan vasta napsautuksen yhteydessä. Tekstin muuttuessa komponenttia ei tarvitse liittää uudelleen. Poistuttaessa sivulta kutsu palautettua purkufunktiota.
 
 ## Käyttöesimerkki
 

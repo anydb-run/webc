@@ -2,6 +2,10 @@
 
 Näyttää näkymän yläreunassa viiveellä näkyviin tulevan latauspalkin. Oletusviive on 200 ms, jotta nopeiden pyyntöiden välkkymys vältetään. Useat rinnakkaiset kutsut yhdistetään automaattisesti samaksi latauspalkiksi.
 
+## Yhdistämisen avainkohdat
+
+Yksittäinen epäsynkroninen tehtävä voidaan antaa suoraan `barRun(fn):lle`; ajanlasku pysähtyy, kun suoritus päättyy tai virhe heitetään. Manuaalisessa yhdistämisessä on tallennettava oma `done`-arvo jokaiselle `barStart()`-kutsulle. Esimerkiksi annetaan `() => barStart()` [reitinsoittimen](https://webc.site/zh/ui/router) `setOnStart`-toiminnolle, ja reitinsoitin kutsuu sitä tämän navigoinnin päättyessä.
+
 ## Käyttöesimerkki
 
 ```js

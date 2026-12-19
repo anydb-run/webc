@@ -2,6 +2,10 @@
 
 Tillhandahåller en enhetlig, ljusgråvit sidenbakgrund med mjukt sken samt en grundläggande typografisk återställning för hela webbplatsen. Kan återanvändas i fristående canvas-containrar via `.Bg`.
 
+## Viktiga anslutningspunkter
+
+Importera `import './ui/Bg/_.js'` en gång i applikationens ingångspunkt för att tillämpa bakgrund och teckensnittsregler för hela sidan. Använd klassen `Bg` för lokala behållare. Inga monteringsanrop eller avmonteringshanterare finns.
+
 ## Användningsexempel
 
 ```js

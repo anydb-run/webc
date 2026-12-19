@@ -2,6 +2,10 @@
 
 Osigurava ujednačenu svijetlosivobijelu svileni mekosvjetlosnu pozadinu i osnovni tipografski reset za cijelo mjesto; ponovno upotrebljiva putem `.Bg` za samostalne kontejnere platna.
 
+## Ključne točke integracije
+
+U ulaznoj točki aplikacije uvezite `import './ui/Bg/_.js'` jednom kako biste primijenili pravila pozadine i fonta za cijelu stranicu. Za lokalne kontejnere upotrijebite klasu `Bg`. Ne postoji povratni poziv za montažu niti rukohvat za demontažu.
+
 ## Primjer uporabe
 
 ```js

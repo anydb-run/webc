@@ -2,6 +2,10 @@
 
 Panelis, kas apvieno `Tab`, `Select`, `Code` un `store` komandas, atbalsta izvēles saraksta ievietošanu cilnes nosaukumā, komandu izvades sinhronizāciju reāllaikā un vietējo iestatījumu saglabāšanu.
 
+## Pievienošanas pamatprincipi
+
+Katram cilnei jānodrošina `renderCmd(value)`, kas atgriež pašreizējai opcijai atbilstošu komandu virkni. Ja nav nolaižamo opciju, jāpārsniedz tukšs saraksts. Cilnes un nolaižamie saraksti izmanto atsevišķas glabāšanas atslēgas. Pēc ārējo parametru izmaiņām izsauciet `refresh()`, lai no jauna aprēķinātu komandu, un atinstalācijas laikā — `unmount()`.
+
 ## Lietošanas piemērs
 
 ```js

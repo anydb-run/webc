@@ -2,17 +2,18 @@
 
 Mga link/operation card na may translucent na glass-like texture at adaptive grid listahan; kapag i-hover, lilitaw ang manipis na arrow sa kanan at sinusuportahan ang highlight sa active state.
 
+## Mga pangunahing punto sa pag-integrate
+
+Kapag tinawag ang `Card(dom)` para i-mount, at pagkatapos ginamit ang `init(item_li, index?)` para ipakita ang ordinaryong link, ang browser ang responsable sa pag-jump. Kapag ipinasa ang `onPick(item, index)`, ang click ay unang paliparin ang napiling item, at pagkatapos ay ipinapasa ang orihinal na entry at index sa callback para ang application ang humawak sa nabigasyon. Gamitin ang `setActive(-1)` para alisin ang highlight, at kapag aalis na sa page, tawagin ang `unmount()`.
+
 ## Halimbawa ng paggamit
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'I-copy ang component sa isang click', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'I-copy ang component sa isang pag-click', '/Copy']], 0)
 ```
 
 ## Mga parameter at export
 
-- Default export `Card(dom, item_li, onPick)`: I-mount ang card grid, kung saan ang bawat item ay `[name, brief, href?]`, at magbabalik ng `[setList, setActive, unmount]`
+- Ang `Card(dom, onPick?)` ay nagbabalik ng `[init, setActive, unmount]`. Bawat item ay nasa format na `[name, brief, href?]`. Kapag hindi isinama ang index sa `init`, mananatili ang valid na napiling posisyon.
 - Named export na `cardOne(dom, name, brief, href, onTap)`: i-mount ang isang card at ibalik ang `unmount()`

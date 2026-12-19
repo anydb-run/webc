@@ -2,6 +2,10 @@
 
 Eit panel som viser kombinerte kommandoar baserte på `Tab`, `Select`, `Code` og `store`. Støttar nedtrekksval i faneoverskriftar, sanntidskopling av kommandoutskrifter og varig lagring av lokale preferansar.
 
+## Viktige integrasjonspunkt
+
+Kvar fane må tilby `renderCmd(value)`, som returnerer kommandostrengen som svarar til det gjeldande alternativet. Dersom det ikkje finst nokre alternativ i nedtrekksfeltet, skal ei tom liste sendast inn. Fana og nedtrekksfeltet skal kvar bruke sin eigen lagringsnøkkel. Når eksterne parametrar endrar seg, skal `refresh()` kallast for å rekne ut kommandoen på nytt. Ved avmontering skal `unmount()` kallast.
+
 ## Brukardøme
 
 ```js

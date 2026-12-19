@@ -2,6 +2,10 @@
 
 Pannello di visualizzazione per comandi composti che combinano `Tab`, `Select`, `Code` e `store`, con supporto per opzioni a discesa integrate nei titoli delle schede, aggiornamento in tempo reale dell'output dei comandi e persistenza delle preferenze locali.
 
+## Punti chiave per l'integrazione
+
+Ogni scheda deve fornire `renderCmd(value)`, che restituisce la stringa di comando corrispondente all'opzione corrente. In assenza di opzioni nel menu a discesa, passare una lista vuota. Le schede e il menu a discesa utilizzano ciascuno chiavi di archiviazione indipendenti. Al variare dei parametri esterni, chiamare `refresh()` per ricalcolare i comandi; allo smontaggio, chiamare `unmount()`.
+
 ## Esempio di utilizzo
 
 ```js

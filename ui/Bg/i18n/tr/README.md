@@ -2,6 +2,10 @@
 
 Tüm site için standartlaştırılmış açık gri-beyaz ipek yumuşaklıkta arka planı ve temel düzen sıfırlamasını sağlar; `.Bg` sınıfı ile bağımsız kanvas kapsayıcılarında yeniden kullanılabilir.
 
+## Temel entegrasyon noktaları
+
+Uygulama giriş noktasında bir kez `import './ui/Bg/_.js'` içe aktarmanız, tüm sayfa arka planı ve yazı tipi kurallarını uygulamak için yeterlidir. Yerel kapsayıcılar için `Bg` sınıfını kullanın. Bağlama geri çağrısı veya kaldırma sapı yoktur.
+
 ## Kullanım örneği
 
 ```js

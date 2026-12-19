@@ -2,6 +2,10 @@
 
 Wyświetla na górze widoku opóźniony pasek postępu ładowania. Domyślnie opóźnienie wynosi 200 milisekund, aby uniknąć migotania przy szybkich żądaniach; wielokrotne współbieżne wywołania są automatycznie łączone w jeden pasek postępu.
 
+## Kluczowe punkty integracji
+
+Pojedyncze zadanie asynchroniczne można bezpośrednio przekazać do `barRun(fn)` — zarówno po zakończeniu, jak i po błędzie licznik zostanie zatrzymany. Przy ręcznej integracji należy za każdym razem po wywołaniu `barStart()` zapisać własny `done`. Na przykład przekazując `() => barStart()` do `setOnStart` [routera](https://webc.site/zh/ui/router), router wywoła ją po zakończeniu bieżącej nawigacji.
+
 ## Przykład użycia
 
 ```js

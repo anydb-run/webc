@@ -1,17 +1,47 @@
-# Deimhneoir Cliceáil Binéir Ilbhealaigh
+# Comhaontaithe: cliceáil ar phointí solais
 
-Comhpháirt fíoraithe cliceáilte bunaithe ar phrótacal códaithe dhénártha `@i18n.site/icode`, lena bhfuil ionsú `POST /captcha` chun dúshláin a mhealladh, athnuachán áitiúil ar theip, malartú ilteangaíochta in am réadach agus cnuasach pop-up shraithe FIFO; comhoiriúnach le meánbhreisim fíoraithe ar thaobh an fhreastalaí san fhream `hix` agus le fíorú gníomhach `reqCap`.
+De réir na hord a mhínítear thuas, cliceáil ar na trí fhoirm i gceannas laistigh den neaimb shreabhánach. Cliceáil ar uimhir a marcáiltear cheana chun an chliceáil sin agus cliceálacha ina dhiaidh a aisghairm; cliceáil ar an gcnaipe athnuachana chun cheist eile a fháil.
 
-- Ceangal: `Captcha(dom, onSubmit, opt_li?)` a thugann fúnctún dícheangail ar ais. Mealltar fráma `Challenge` trí iarratas `POST` ar `CAP_PATH` (réamhshocraithe `/captcha`); tar éis an cliceáil a chríochnú, déantar `(Seed, Vec<(u16, u16)>)` a chódú agus `onSubmit(frame, signal)` a thionól: má thugtar `Uint8Array` ar ais, athnuachanaítear an dúshlán áitiúil; má thugtar `false` ar ais, mealltar an dúshlán arís; má thugtar `true` nó `undefined` ar ais, téitear isteach i staid chríochnaithe agus spreagtar `CAP_DONE`
-- Pop-up: `captchaOpen(onSubmit, opt_li?)` a riteann an fíorú i bpop-up gloine agus a tharchuireann `onSubmit` isteach; má chríochnaítear é, tugtar `true` ar ais; má dhúnfar an pop-up nó má chuireann `CAP_SIGNAL` seachtrach stop leis, tugtar `undefined` ar ais
-- Comhtháthú: `captchaSolver(opt_li?)` a thugann `[handler, abort]` ar ais, próiseálaí pop-up shraithe FIFO; is é `captchaSolve` an sampla réamhshocraithe, agus féadfar é a thabhairt isteach go díreach mar `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Nuair a spreagtar iarratais fíoraithe iomaíocha, osclaítear na pop-ups ceann ar cheann de réir ord "céad tag, céad seirbhís"; má chuireann `AbortSignal` stop le glaoch atá ag fanacht sa chnuasach, téitear amach láithreach gan an pop-up reatha a bhriseadh; má chuireann stop le glaoch gníomhach reatha nó má dhúnfar an pop-up, aistrítear chuig an gcéad eilimint eile atá ag fanacht
-- Códú/díchódú: Athúsáideann `js/codec.js` `@i18n.site/icode` chun `challengeDecode` agus `clickEncode` a sheoladh amach; cuirtear na comhordanáidí isteach go díreach mar thábla uimhreacha
+Rith `webc add Captcha` chun an chomhpháirt a shuiteáil; soláthraítear na ceisteanna agus toradh an fhíoraithigh trí chúlghairm. Nuair a úsáidtear an taobh thiar [hix](https://crates.io/crates/hix), rith `webc add Captcha.hix` go díreach; féach [Integráil an chomhaontaithe](https://webc.site/zh/ui/Captcha.hix).
 
-## Tairisigh roghanna (`[[eochair, luach], ...]`)
+## Integráil réamhshocraithe
 
-- `CAP_PATH`: An bealach nó seoladh `POST` chun fráma dúshláin a fháil, réamhshocraithe ar `/captcha`
-- `CAP_CHALLENGE`: `Uint8Array` roghnach le fráma dúshláin dhénártha a luchtú roimh ré; má theipeann ar an díchódú, filltear go huathoibríoch ar `CAP_PATH`
-- `CAP_DOM`: Nóda roghnach coimeádáin chun an pop-up a cheangal
-- `CAP_SIGNAL`: `AbortSignal` roghnach; nuair a chuirtear stop leis, dúnfar an pop-up agus cuirfear stop leis na hiarratais atá ar siúl
-- `CAP_DONE`: Fúnctún cúlchuir roghnach a spreagtar tar éis staid an chomhlíonta a bheith taispeáinte
-- `SOLVER_FN` / `SOLVER_ABORT`: Tairisigh innéacs don phéire a thugann `captchaSolver()` ar ais
+Tar éis iarratas don láithreán iomlán a thionscnamh le [api](https://webc.site/zh/ui/api), glacfaidh `Captcha.hix/default.js` ceist go huathoibríoch, oscailfidh sé [Box](https://webc.site/zh/ui/Box) agus déanfaidh sé an t-iarratas bunaidh a athdhéanamh leis an bhfreagra. Ní gá don leathanach fuinneog pop-up a chruthú ná feidhm seolta a chlárú a thuilleadh.
+
+## Integráil neamhspleách
+
+Is gníomhaíochtaí riachtanacha iad ceist a fháil agus í a chur isteach; tionscnaítear gach fíorú go neamhspleách.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Luachanna ar ais ó fháil cheisteanna agus ó fhíoriú
+
+Is féidir leis an dá chúlghairm t-earraí a thabhairt ar ais go díreach nó, go neamhshioncronach, an t-earraí céanna a thabhairt ar ais. Importáiltear na tairisigh ó `./ui/Captcha/_.js`.
+
+- Tugann `load(signal)` ceist ar ais `[seed, round_li, width, height]`. Is é `seed` an t-aitheantas ceiste a thugtar ar ais gan athrú nuair a chuirtear isteach; úsáidtear piocsail bhuníomha don leithead agus don airde.
+- I `round_li`, tá gach babhta mar `[kind, hint_li, image]`. I gcás ceist chliceála, is é `KIND_ICON` (uimhir 1) an `kind`. Tá `hint_li` eagraithe de réir ord na gcliceálacha agus áiríonn sé blobanna SVG; is é `hint_li.length` líon na gcliceálacha. Is blob WebP beochana é `image`.
+- Glacann `submit(seed, click_li, signal)` le comhordanáidí buníomha comhcheangailte de réir bhabhta `[[x, y], ...]`. Má fhreagraítear ceart, tugtar `[PASS]` ar ais. Má thugtar `[RETRY]` ar ais mar gheall ar fhreagra mícheart, glaochainn an chomhpháirt ar `load` arís; má thugtar `[RETRY, next]` ar ais, taispeánfar an cheist eile seo chéile go díreach. Tá formáid `next` mar an gcéanna le formáid `load`.
+- Má tharlaíonn eisceacht le hiarratas, scaoiltear earráid; má tá an chomhpháirt fós nasctha, fanfaidh sí trí shoicind sula nglacfaidh sí ceist nua. Glacann an dá chúlghairm `AbortSignal`; nuair a dhíshuiteáiltear an chomhpháirt, cuirtear deireadh leis an iarratas reatha.
+
+## Nasctha agus fuinneoga pop-up
+
+- Tugann `mount(dom, onDone?, challenge?)` feidhm dhíshuiteála ar ais. Tar éis don fhíoriú críochnú, glaoitear ar `onDone()`.
+- Oscailleann `open(signal?, challenge?, dom?)` an fhuinneog pop-up nasctha; má éiríonn leis an bhfíoriú, tugtar `true` ar ais, agus má dhúnann nó má chuireann deireadh leis, tugtar `false` ar ais. Is féidir ceist atá ann cheana agus comhchóras sonraithe don fhuinneog a thabhairt isteach.
+- I gcás leibhe, úsáid `const unmount = mount(dom, onDone)`; agus tú ag fágáil an leathanaigh, glaoigh ar `unmount()`.
+- Mura bhfuil gá ach le leibhiú, is féidir an aschur réamhshocraithe `Captcha(dom, load, submit, onDone?, challenge?)` a úsáid freisin; tabhair na feidhmeanna fála agus seolta isteach de réir suímh.
+- Le `challenge` atá déchódaithe cheana a thabhairt isteach, is féidir an chéad fháil cheiste a scipeáil.
+
+## Léiriú áitiúil
+
+Glacann an léiriú comhaid statacha ó chomhadar `/captcha/` an láithreáin agus rithíonn sé an chód Rust a roinntear leis an bhfreastalaí laistigh de Web Worker. Déantar an leagan amach, an tsiúbal cáithníní, an códú WebP beochana agus an fíorú cliceála go léir sa bhrabhsálaí, gan gá le comhéadan gnó a nascadh.
+
+Tá an cheist reatha ag gach ceann de an leibhiú agus an pop-up. Nuair a athnuachanfar, cuirtear ceist nua in áit na seancheiste; má thugtar freagra mícheart nó má théann an cheist in éag, gineann sé ceist nua. Má dhúnann tú an pop-up nó má dhíshuiteáiltear an chomhpháirt, cuirtear deireadh leis an gComhoibrí comhfhreagrach.
+
+Agus an léiriú á nuashonrú, rith `./wasm.sh` agus `bun tests/wasm.js` sa chomhadar `captcha_verify`, agus cóipeáil `captcha_verify.js` agus `captcha_verify_bg.wasm` ó `npm/` go `public/captcha/` an láithreáin i gcéile.
+
+I n-teacht foirmiúil, gineann an taobh thiar na ceisteanna agus an fhreagra fíoraithe, agus seinnfidh an brabhsálaí an bheochana a fhaigheann sé go díreach. Ní dhéanann an chomhpháirt ach na comhordanáidí buníomha a ríomh bunaithe ar réigiún íomhá na ceiste; ní áirítear an barra leideanna i suíomh na gcliceálacha nuair a athraítear an scála nó nuair a athraíonn líne.

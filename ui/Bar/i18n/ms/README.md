@@ -2,6 +2,10 @@
 
 Memaparkan bar kemajuan pemuatan yang muncul dengan lengah di bahagian atas tetingkap paparan. Lengah lalai ialah 200 milisaat untuk mengelakkan kelipan akibat permintaan pantas; beberapa panggilan serentak akan digabungkan secara automatik menjadi satu bar kemajuan yang sama.
 
+## Titik utama penyepaduan
+
+Tugasan asinkron tunggal boleh diserahkan terus kepada `barRun(fn)`; pengiraan masa akan berhenti sama ada laksanaan berakhir atau ralat dilemparkan. Semasa penyepaduan manual, setiap kali `barStart()` dipanggil, anda perlu menyimpan `done` anda sendiri. Contohnya, serahkan `() => barStart()` kepada `setOnStart` [penyahala](https://webc.site/zh/ui/router); penyahala akan memanggilnya apabila navigasi semasa berakhir.
+
 ## Contoh penggunaan
 
 ```js

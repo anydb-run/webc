@@ -2,6 +2,10 @@
 
 Hutoa mandharinyo ya hariri yenye mng'ao laini ya kijivu-kahawia hafifu kwa tovuti nzima pamoja na urekebishaji wa msingi wa mpangilio wa hati; inaweza kutumika tena kwa vyombo huru vya kanvasi kupitia `.Bg`.
 
+## Vipa muhimu vya uingizaji
+
+Ingiza mara moja `import './ui/Bg/_.js'` katika eneo la kuanzisha programu ili kutumia mandhari ya ukurasa wote na kanuni za herufi. Kwa vyombo maalum, tumia darasa la `Bg`. Hakuna kumbukumbu ya kuunganisha wala kina cha kufunga.
+
 ## Mfano wa matumizi
 
 ```js

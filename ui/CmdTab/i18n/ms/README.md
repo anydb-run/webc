@@ -2,6 +2,10 @@
 
 Panel paparan perintah komposit yang menggabungkan `Tab`, `Select`, `Code` dan `store`, menyokong pilihan juntai bawah terbenam dalam tajuk tab, penyelarasan output perintah masa nyata serta simpanan berterusan keutamaan tempatan.
 
+## Perkara Penting Integrasi
+
+Setiap tab mesti menyediakan `renderCmd(value)` yang mengembalikan rentetan arahan sepadan dengan pilihan semasa. Apabila tiada pilihan juntai bawah, hantar senarai kosong. Tab dan kotak juntai bawah masing-masing menggunakan kunci storan berasingan. Apabila parameter luaran berubah, panggil `refresh()` untuk mengira semula arahan; apabila dinyahpasang, panggil `unmount()`.
+
 ## Contoh Penggunaan
 
 ```js

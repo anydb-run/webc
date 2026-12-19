@@ -2,6 +2,10 @@
 
 Gryno stiliaus stiklinis mikro apvalus ženklelis (`.Badge`), dalijantis stiklinį paviršių (`--bg-ctl`), plonytį apvadą ir švelnų šešėlį su `.BtnC`/`.BtnP`; pagal numatymą – proporcingo pločio skaitmenų išdėstymas, įmontuoti įprasto, pagrindinės spalvos, sėkmės ir įspėjimo semantiniai variantai.
 
+## Prieigos pagrindai
+
+Importavus stilius, tiesiog pridėkite `Badge` prie skaičiavimo elemento. Atnaujindami kiekį tiesiog pakeiskite tekstą, o keisdami būseną pakeiskite klases, pvz., `Ok`, `Err` – inicijuoti ar prenumeruoti nereikia. Naudodami spalvas būsenai žymėti, kartu išlaikykite ir tekstinį paaiškinimą.
+
 ## Naudojimo pavyzdys
 
 ```js

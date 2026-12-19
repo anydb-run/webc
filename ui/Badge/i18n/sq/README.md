@@ -2,6 +2,10 @@
 
 Shenjë mikroskopike qelqi me formë pilule, vetëm me stil (`.Badge`), e cila ndan me `.BtnC`/`.BtnP` sipërfaqen e qelqit (`--bg-ctl`), kornizën e hollë si flok dhe hijen e butë; si parazgjedhje përdor shifra me gjerësi të barabartë dhe përfshin variante semantike të integruara: standarde, kryesore, suksesi dhe paralajmërimi.
 
+## Pika kryesore të integrimi
+
+Pasi të importoni stilet, thjesht shtoni `Badge` te nyja e numërimit. Kur përditësoni sasinë, ndryshoni tekstin drejtpërdrejt; kur ndërroni gjendjen, zëvendësoni klasat si `Ok`, `Err` etj., pa nevojë për inicializim ose abonim. Kur përdorni ngjyrat për të shprehur gjendjen, ruani njëkohësisht shpjegimin me tekst.
+
 ## Shembuj përdorimi
 
 ```js

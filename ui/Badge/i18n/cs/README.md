@@ -2,6 +2,10 @@
 
 Čistě stylový skleněný mikro odznak ve tvaru pilulky (`.Badge`), sdílející s `.BtnC`/`.BtnP` skleněný povrch (`--bg-ctl`), tenký rámeček a jemný stín; výchozí monospacované číslice, vestavěné sémantické varianty pro běžné, hlavní, úspěšné a varovné stavy.
 
+## Klíčové body integrace
+
+Po importu stylu stačí přidat `Badge` k uzlu počítadla. Při aktualizaci počtu jednoduše upravte text; při přepínání stavů vyměňte třídy jako `Ok`, `Err` atd. bez nutnosti inicializace ani odběru. Při vyjadřování stavu barvou současně ponechte i textový popis.
+
 ## Příklady použití
 
 ```js

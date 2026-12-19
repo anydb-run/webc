@@ -2,6 +2,10 @@
 
 Nodrošina visā vietnē vienotu gaiši pelēkbaltu zīda maigās gaismas fonu un pamatlaišanas pārveidi; to var atkārtoti izmantot neatkarīgos audekla konteineros ar klasi `.Bg`.
 
+## Pievienošanas galvenie punkti
+
+Lietotnes sākumpunktā vienu reizi importējiet `import './ui/Bg/_.js'`, lai piemērotu visas lapas fona un tipogrāfijas noteikumus. Atsevišķiem konteineriem izmantojiet klasi `Bg`. Nav pievienošanas atgriezeniskā zvana vai atinstalēšanas rokturis.
+
 ## Lietošanas piemērs
 
 ```js

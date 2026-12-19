@@ -1,17 +1,47 @@
-# Captcha de selecție binară pe mai multe runde
+# Captcha de selecție cu urme de lumină
 
-Componentă de verificare prin selectare cu clic, bazată pe protocolul de codificare binară `@i18n.site/icode`, cu preluare integrată a provocării prin `POST /captcha`, reîncărcare pe loc la eșec, comutare în timp real între limbi și coadă FIFO serială de ferestre pop-up, compatibilă cu middleware-ul de verificare a codurilor de pe server al framework-ului `hix` și cu verificarea activă `reqCap`.
+În ordinea indicată de mai sus, faceți clic, pe rând, pe cele trei forme din nebuloasa în mișcare. Apăsarea pe un număr deja marcat anulează clicul curent și pe cele ulterioare; apăsarea pe butonul de reîncărcare schimbă întrebarea.
 
-- Montare: `Captcha(dom, onSubmit, opt_li?)` returnează o funcție de dezmontare. Prin cererea `POST` către `CAP_PATH` (implicit `/captcha`) se obține cadrul `Challenge`; după finalizarea clicurilor, se codifică `(Seed, Vec<(u16, u16)>)` și se apelează `onSubmit(frame, signal)`: la returnarea unui `Uint8Array`, provocarea se reîncarcă pe loc; la returnarea lui `false`, provocarea se preia din nou; la returnarea lui `true` sau `undefined`, se intră în starea de finalizare și se declanșează `CAP_DONE`
-- Fereastră pop-up: `captchaOpen(onSubmit, opt_li?)` rulează verificarea într-o fereastră pop-up de tip glass și transmite `onSubmit` mai departe; la finalizare returnează `true`, iar la închiderea ferestrei pop-up sau la întreruperea prin `CAP_SIGNAL` extern returnează `undefined`
-- Integrare: `captchaSolver(opt_li?)` returnează `[handler, abort]`, un procesor FIFO serial pentru ferestre pop-up; `captchaSolve` este instanța implicită și poate fi transmisă direct prin `netConf([[NET_ON_CAPTCHA, captchaSolve]])`. Când sunt declanșate simultan mai multe cereri de verificare, ferestrele pop-up apar una câte una, în ordinea sosirii; dacă o apelare aflată în așteptare în coadă este întreruptă de un `AbortSignal`, se închide imediat fără a perturba fereastra pop-up curentă; întreruperea apelării active sau închiderea ferestrei pop-up comută imediat la următorul element din așteptare
-- Codificare/decodificare: `js/codec.js` reutilizează `challengeDecode` și `clickEncode` exportate de `@i18n.site/icode`, coordonatele fiind transmise direct ca tablouri de numere
+Executați `webc add Captcha` pentru a instala componenta; întrebarea și rezultatul verificării se furnizează prin callback. În cazul backend-ului [hix](https://crates.io/crates/hix), executați direct `webc add Captcha.hix`; consultați [Integrarea Captcha](https://webc.site/zh/ui/Captcha.hix).
 
-## Constante de opțiuni (`[[cheie, valoare], ...]`)
+## Integrare implicită
 
-- `CAP_PATH`: calea sau adresa `POST` pentru preluarea cadrului de provocare, implicit `/captcha`
-- `CAP_CHALLENGE`: cadru binar de provocare `Uint8Array` opțional, preîncărcat; în caz de eșec la parsare, se revine automat la `CAP_PATH`
-- `CAP_DOM`: nod opțional al containerului pentru montarea ferestrei pop-up
-- `CAP_SIGNAL`: `AbortSignal` opțional; la întrerupere, închide fereastra pop-up și anulează cererile în curs
-- `CAP_DONE`: funcție de completare opțională, declanșată după încheierea afișării stării de succes
-- `SOLVER_FN` / `SOLVER_ABORT`: constante pentru indicii tuplului returnat de `captchaSolver()`
+După inițializarea cererilor site-ului cu [api](https://webc.site/zh/ui/api), `Captcha.hix/default.js` preia automat întrebarea, deschide [Box](https://webc.site/zh/ui/Box) și reîncearcă cererea originală cu răspunsul. Pagina nu mai trebuie să creeze ferestre pop-up sau să înregistreze funcții de trimitere.
+
+## Integrare independentă
+
+Atât preluarea întrebării, cât și trimiterea răspunsului sunt operațiuni obligatorii; fiecare verificare se inițializează independent.
+
+```js
+import { init } from './ui/Captcha/_.js'
+
+const [mount, open] = init(load, submit),
+  passed = await open()
+```
+
+## Valorile returnate de preluarea și verificarea întrebării
+
+Ambele callback-uri pot returna direct un tablou sau pot returna asincron același tablou. Constantele se importă din `./ui/Captcha/_.js`.
+
+- `load(signal)` returnează o întrebare sub forma `[seed, round_li, width, height]`. `seed` este identificatorul întrebării, transmis intact la trimitere; lățimea și înălțimea corespund pixelilor imaginii originale.
+- Fiecare rundă din `round_li` are forma `[kind, hint_li, image]`. Pentru întrebarea de tip selectare, `kind` este `KIND_ICON` (numărul 1). `hint_li` conține, în ordinea clicurilor, blob-uri SVG; numărul de clicuri este `hint_li.length`. `image` este un blob WebP al animației.
+- `submit(seed, click_li, signal)` primește coordonatele din imaginea originală, consolidate pe runde, sub forma `[[x, y], ...]`. Succesul se indică prin `[PASS]`. În caz de răspuns greșit, `[RETRY]` determină componenta să apeleze din nou `load`; `[RETRY, next]` afișează direct întrebarea următoare. `next` are același format de returnare ca `load`.
+- În caz de eroare a cererii, se aruncă o excepție; componenta încă montată preia o nouă întrebare după o numărătoare inversă de 3 secunde. Ambele callback-uri primesc un `AbortSignal` și cererea curentă este anulată la dezmontare.
+
+## Montare și ferestre pop-up
+
+- `mount(dom, onDone?, challenge?)` returnează o funcție de dezmontare. După finalizare, se apelează `onDone()`.
+- `open(signal?, challenge?, dom?)` deschide fereastra pop-up asociată; returnează `true` în caz de succes și `false` dacă este închisă sau anulată. Se pot transmite o întrebare existentă și un container specificat pentru fereastra pop-up.
+- Pentru încorporare, folosiți `const unmount = mount(dom, onDone)` și apelați `unmount()` la părăsirea paginii.
+- Dacă este necesară doar încorporarea, se poate utiliza și exportul implicit `Captcha(dom, load, submit, onDone?, challenge?)`, transmițând funcțiile de preluare și trimitere în ordinea corespunzătoare.
+- Transmiterea unui `challenge` deja decodat permite omiterea primei preluări a întrebării.
+
+## Demonstrație locală
+
+Demonstrația încarcă fișiere statice din directorul `/captcha/` al site-ului și execută în interiorul unui Web Worker codul Rust partajat cu serverul. Aranjamentul, desenarea particulelor, codificarea animației WebP și verificarea selecției se realizează integral în browser, fără a necesita integrarea cu interfețele de business.
+
+Fie instanța încorporată, fie cea din fereastra pop-up deține întrebarea curentă. Reîncărcarea înlocuiește întrebarea veche; un răspuns greșit sau expirarea generează o întrebare nouă. Închiderea ferestrei pop-up sau dezmontarea componentei oprește Worker-ul corespunzător.
+
+Pentru a actualiza demonstrația, executați `./wasm.sh` și `bun tests/wasm.js` în directorul `captcha_verify`, apoi copiați `captcha_verify.js` și `captcha_verify_bg.wasm` din `npm/` în `public/captcha/` al site-ului.
+
+În integrarea finală, serverul generează întrebarea și răspunsul de verificare, iar browserul redă direct animația primită. Componenta calculează doar coordonatele din imaginea originală pe baza zonei întrebării; redimensionarea sau trecerea la o nouă linie nu includ bara de indicii în pozițiile clicurilor.

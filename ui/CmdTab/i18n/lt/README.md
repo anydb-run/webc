@@ -2,6 +2,10 @@
 
 Derinius, apimančius `Tab`, `Select`, `Code` ir `store`, rodymo skydelis, palaikantis išskleidžiamuosius pasirinkimus skirtukų antraštėse, realaus laiko komandų išvesties sinchronizavimą ir vietinių nustatymų išsaugojimą.
 
+## Prieigos pagrindai
+
+Kiekvienas skirtukas turi pateikti `renderCmd(value)`, kuris grąžina dabartiniam pasirinkimui atitinkančią komandos eilutę. Jei išskleidžiamojo langelio parinkčių nėra, perduodamas tuščias sąrašas. Skirtukams ir išskleidžiamiems langeliams naudojami atskiri saugojimo raktai. Pasikeitus išoriniams parametrams, iškviečiama `refresh()`, kad komandos būtų perskaičiuotos; pašalinant komponentą – `unmount()`.
+
 ## Naudojimo pavyzdys
 
 ```js

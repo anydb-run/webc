@@ -2,6 +2,10 @@
 
 Stiller en ensartet lysegråhvid silkeagtig blødglans-baggrund og en grundlæggende typografisk nulstilling til rådighed på tværs af hele sitet. Kan genbruges i uafhængige lærredskonti via `.Bg`.
 
+## Integrationspunkter
+
+Importér `import './ui/Bg/_.js'` én gang i applikationens indgangspunkt for at anvende baggrunds- og skrifttyperegler for hele siden. Brug klassen `Bg` til lokale beholdere. Der er ingen monteringstilbagekald eller afmonteringshåndtag.
+
 ## Brugseksempel
 
 ```js

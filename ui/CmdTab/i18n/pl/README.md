@@ -2,6 +2,10 @@
 
 Panel do wyświetlania złożonych poleceń łączących `Tab`, `Select`, `Code` i `store`, obsługujący osadzanie rozwijanych opcji w nagłówkach kart, powiązanie z wyjściem poleceń w czasie rzeczywistym oraz trwałe przechowywanie lokalnych preferencji.
 
+## Kluczowe punkty integracji
+
+Każda zakładka musi udostępniać funkcję `renderCmd(value)`, zwracającą ciąg znaków z poleceniem odpowiadającym bieżącej opcji. W przypadku braku opcji rozwijanej należy przekazać pustą listę. Zakładki i listy rozwijane używają niezależnych kluczy do przechowywania danych. Po zmianie parametrów zewnętrznych należy wywołać `refresh()`, aby ponownie obliczyć polecenia, a podczas odinstalowywania wywołać `unmount()`.
+
 ## Przykład użycia
 
 ```js

@@ -1,6 +1,10 @@
 # Komponenta gumba za kopiranje ikone z enim klikom (z zračnim namigom in samodejno ponastavitvijo)
 
-Kompaktni kontrolnik za kopiranje ikone, ki ob lebdenju kazalca ali kliku prek lebdečega oblačka prikaže stanje in se po dveh sekundah samodejno ponastavi.
+Ob postavitvi kazalnika se prikaže »Kopiraj«. Po zapisu v odložišče se prikaže »Kopirano«, če pa brskalnik zavrže zapis, se prikaže »Kopiranje ni uspelo«. Obvestilo se po dveh sekundah samodejno ponastavi.
+
+## Ključne točke vključitve
+
+Funkciji `Copy(dom, textGet)` predajte funkcijo za pridobivanje besedila. Na primer, za kopiranje vsebine polja za vnos uporabite `Copy(dom, () => input.value)`, da se trenutna vrednost prebere šele ob kliku. Ob spremembi besedila ni treba ponovno namestiti. Pred zapuščanjem strani pokličite vrnjeno funkcijo za odstranitev.
 
 ## Primer uporabe
 

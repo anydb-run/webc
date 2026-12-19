@@ -2,6 +2,10 @@
 
 Amosa na parte superior da vista unha barra de progreso de carga que aparece con atraso; por defecto, o atraso é de 200 milisegundos para evitar o parpadeo en solicitudes rápidas, e múltiples chamadas concurrentes combínanse automaticamente na mesma barra de progreso.
 
+## Puntos clave da integración
+
+Unha única tarefa asíncrona pode pasarse directamente a `barRun(fn)`; cando remate ou lance un erro, detense o temporizador. Ao integrar manualmente, cada chamada a `barStart()` debe gardar o seu propio `done`. Por exemplo, se se pasa `() => barStart()` a `setOnStart` do [enrutador](https://webc.site/zh/ui/router), o enrutador chamarao cando remate a navegación actual.
+
 ## Exemplos de uso
 
 ```js

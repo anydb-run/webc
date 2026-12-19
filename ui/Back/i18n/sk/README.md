@@ -2,6 +2,10 @@
 
 Kruhové tlačidlo späť s matným sklom, ktoré zodpovedá špecifikáciám globálnych nástrojových tlačidiel; podporuje preskakovanie na odkaz aj vlastné spätné volania pri kliknutí.
 
+## Kľúčové body integrácie
+
+Ak ide len o odkaz, stačí odovzdať `Back(dom, href)`. Pri napojení na router odovzdajte navyše `onTap(event)`; komponent zablokuje predvolené presmerovanie odkazu a smer určuje spätné volanie. Pre čisté tlačidlo použite prázdnu adresu. Pri odstránení navigácie zavolajte vrátenú funkciu odinštalovania.
+
 ## Príklad použitia
 
 ```js

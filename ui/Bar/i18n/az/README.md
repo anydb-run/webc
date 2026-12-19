@@ -2,6 +2,10 @@
 
 Ekranın yuxarı kənarında gecikmə ilə görünən yükləmə proqres çubuğu göstərir; sürətli sorğuların yanıp-sönməsindən qaçmaq üçün gecikmə standart olaraq 200 millisekunddur, bir neçə paralel çağırış avtomatik şəkildə eyni proqres çubuğunda birləşdirilir.
 
+## Birləşdirmənin əsas nöqtələri
+
+Tək bir asinxron tapşırığı birbaşa `barRun(fn)`-ə təhvil vermək olar; icra başa çatdıqda və ya xəta yarandıqda sayğac dayanacaq. Əl ilə birləşdirərkən hər `barStart()` çağırışında öz `done` funksiyanızı qeyd etməlisiniz. Məsələn, `() => barStart()` funksiyasını [marşrutlaşdırma](https://webc.site/zh/ui/router) sisteminin `setOnStart` metoduna təhvil versəniz, marşrutlaşdırma cari naviqasiya başa çatdıqda onu çağıracaq.
+
 ## İstifadə nümunəsi
 
 ```js

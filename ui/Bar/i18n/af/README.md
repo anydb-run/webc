@@ -2,6 +2,10 @@
 
 Vertoon 'n vertraag verskynende laaivoortgangsbalk bo-aan die sigbare gebied; die verstekvertraging is 200 millisekondes om flitsing weens vinnige versoeke te voorkom. Verskeie gelyktydige aanroepe word outomaties saamgevoeg tot dieselfde voortgangsbalk.
 
+## Toegangspunte
+
+'n Enkele asynchrone taak kan direk aan `barRun(fn)` oorgedra word; of wanneer 'n fout veroorsaak word, sal die tydmeting stop. Wanneer dit handmatig geïntegreer word, moet u elke keer wat `barStart()` aanroep, u eie `done` stoor. As u byvoorbeeld `() => barStart()` aan die `setOnStart` van die [roeteerder](https://webc.site/zh/ui/router) oordra, sal die roeteerder dit aan die einde van die huidige navigasie aanroep.
+
 ## Gebruikvoorbeelde
 
 ```js

@@ -2,6 +2,10 @@
 
 Toont een samengesteld commandopaneel dat `Tab`, `Select`, `Code` en `store` combineert, met ondersteuning voor ingebouwde vervolgkeuzemenu's in tabbladtitels, realtime koppeling van commando-output en persistent opslaan van lokale voorkeuren.
 
+## Belangrijkste integratiepunten
+
+Elk tabblad moet `renderCmd(value)` bieden, die de commandostring voor de huidige optie retourneert. Bij afwezigheid van vervolgkeuzemenu-opties een lege lijst doorgeven. Tabbladen en vervolgkeuzemenu's gebruiken elk een onafhankelijke opslagsleutel. Na verandering van externe parameters `refresh()` aanroepen om het commando opnieuw te berekenen; bij ontkoppeling `unmount()` aanroepen.
+
 ## Gebruiksvoorbeeld
 
 ```js

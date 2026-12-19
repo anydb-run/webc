@@ -2,6 +2,10 @@
 
 Fornisce uno sfondo uniforme per l'intero sito, in seta con luce morbida e color bianco-grigiastro chiaro, insieme a un ripristino base della tipografia; riutilizzabile tramite `.Bg` in contenitori canvas indipendenti.
 
+## Punti chiave per l'integrazione
+
+Basta importare una sola volta `import './ui/Bg/_.js'` nel punto di ingresso dell'applicazione per applicare lo sfondo e le regole tipografiche a tutta la pagina. Per i contenitori locali, usare la classe `Bg`. Non sono presenti callback di montaggio né gestori di smontaggio.
+
 ## Esempio di utilizzo
 
 ```js

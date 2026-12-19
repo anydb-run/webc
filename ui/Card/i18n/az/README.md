@@ -2,17 +2,18 @@
 
 Yarımsəlis şüşə teksturalı keçid/əməliyyat kartları və uyğunlaşan qəfəs siyahıları; siçan üzərinə gətirildikdə sağ tərəfdə nazik ox görünür və aktiv vəziyyətdə vurğulama dəstəklənir.
 
+## Birləşdirmənin əsas nöqtələri
+
+`Card(dom)` çağıraraq elementləri bağlayın; `init(item_li, index?)` ilə adi keçidləri göstərkən brauzer yönləndirməni özü həyata keçirir. `onPick(item, index)` ötürüldükdə, klik əvvəlcə seçili elementi dəyişir, sonra ilkin element və indeksi geri çağırma funksiyasına təhvil verir, naviqasiyanı isə tətbiq idarə edir. `setActive(-1)` ilə vurğulamanı silin, səhifədən çıxarkən `unmount()` çağırın.
+
 ## İstifadə nümunəsi
 
 ```js
-const [setList, setActive, unmount] = Card(
-  host,
-  [['Copy', 'Komponenti bir kliklə kopyala', '/Copy']],
-  ([name]) => console.log(name)
-)
+const [init, setActive, unmount] = Card(host, openCard)
+init([['Copy', 'Bir kliklə kopyalayan komponent', '/Copy']], 0)
 ```
 
 ## Parametrlər və ixraclar
 
-- `Card(dom, item_li, onPick)` funksiyasını standart olaraq ixrac edir: kart şəbəkəsini yerləşdirir, hər bir element `[name, brief, href?]` formatındadır və `[setList, setActive, unmount]` qaytarır
+- `Card(dom, onPick?)` `[init, setActive, unmount]` aralığını qaytarır. Hər bir element `[name, brief, href?]` formatındadır. `init` üçün indeks qeyd olunmadıqda, hələ də etibarlı olan seçilmiş mövqe saxlanılır.
 - Adlandırılmış ixrac `cardOne(dom, name, brief, href, onTap)`: tək kartı yerləşdirir və `unmount()` qaytarır.

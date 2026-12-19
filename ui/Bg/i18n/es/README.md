@@ -2,6 +2,10 @@
 
 Proporciona un fondo de seda suave y brillante en gris claro unificado para todo el sitio, junto con un restablecimiento básico del diseño, que se puede reutilizar en contenedores de lienzo independientes mediante `.Bg`.
 
+## Puntos clave de integración
+
+En el punto de entrada de la aplicación, importe `import './ui/Bg/_.js'` una vez para aplicar las reglas de fondo y tipografía de página completa. Use la clase `Bg` para contenedores locales. No hay callbacks de montaje ni manejadores de desmontaje.
+
 ## Ejemplo de uso
 
 ```js

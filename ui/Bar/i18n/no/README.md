@@ -2,6 +2,10 @@
 
 Viser en forsinket lasteindikator øverst i visningsvinduet. Standardforsinkelsen er 200 ms for å unngå blink ved raske forespørsler. Flere samtidige anrop slås automatisk sammen til én felles indikator.
 
+## Viktige punkter for integrasjon
+
+En enkelt asynkron oppgave kan leveres direkte til `barRun(fn)`. Når eksekveringen er ferdig eller kaster en feil, stoppes tidsmålingen. Ved manuell integrasjon må du lagre din egen `done` hver gang du kaller `barStart()`. For eksempel kan du sende `() => barStart()` til `setOnStart` i [routeren](https://webc.site/zh/ui/router); routeren kaller den når den aktuelle navigeringen avsluttes.
+
 ## Brukseksempel
 
 ```js

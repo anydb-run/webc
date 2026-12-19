@@ -2,6 +2,10 @@
 
 Panel paraqitjeje i komandave të ndërparuara që kombinojnë `Tab`, `Select`, `Code` dhe `store`, me mbështetje për opsione rrëzuese të çmontuara brenda titujve të tabave, lidhje në kohë reale me daljen e komandave dhe ruajtje të përhershme të parapëlqimeve lokale.
 
+## Pika kryesore të integrimit
+
+Çdo tab duhet të ofrojë `renderCmd(value)`, e cila kthen vargun e komandës për opsionin aktual. Kur nuk ka opsione rënëse, përcjell një listë bosh. Tab-i dhe lista rënëse përdorin secili çelës të pavarur ruajtjeje. Pas ndryshimit të parametrave të jashtëm, thirr `refresh()` për të rillogaritur komandën; gjatë çmontimit, thirr `unmount()`.
+
 ## Shembull përdorimi
 
 ```js

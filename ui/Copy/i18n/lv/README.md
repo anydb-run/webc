@@ -1,6 +1,10 @@
 # Vienas klikšķa ikonu pogas kopēšanas komponents (ar uzpeldošu informācijas paneli un automātisku atiestatīšanu)
 
-Kompakts ikonu kopēšanas kontroles elements, kurš pēc kursora novietošanas vai klikšķa rāda statusu ar uzpeldošu informācijas paneli un pēc divām sekundēm automātiski atgriežas sākotnējā stāvoklī.
+Virsuzvedot, tiek parādīts „Kopēt". Pēc ierakstīšanas starpliktuvē tiek parādīts „Nokopēts", bet, ja pārlūkprogramma atteicas ierakstīt, tiek parādīts „Kopēšana neizdevās". Paziņojums automātiski atiestatās pēc divām sekundēm.
+
+## Pievienošanas pamatprincipi
+
+Pārnesiet funkciju, kas iegūst tekstu, uz `Copy(dom, textGet)`. Piemēram, lai nokopētu ievades lauka saturu, izmantojiet `Copy(dom, () => input.value)`, lai pašreizējo vērtību nolasītu tikai klikšķa laikā. Ja teksts mainās, atkārtota montēšana nav nepieciešama. Atstājot lapu, izsauciet atgriezto atvienošanas funkciju.
 
 ## Lietošanas piemērs
 

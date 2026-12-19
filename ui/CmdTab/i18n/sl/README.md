@@ -2,6 +2,10 @@
 
 Panel za prikaz kombiniranih ukazov, ki združuje `Tab`, `Select`, `Code` in `store`. Podpira vstavljene spustne možnosti v naslovih zavihkov, sinhronizacijo izhodnih podatkov ukazov v realnem času ter trajno shranjevanje lokalnih nastavitev.
 
+## Ključne točke povezave
+
+Vsak zavihek mora zagotavljati `renderCmd(value)`, ki vrne niz ukaza, ki ustreza trenutni izbrani možnosti. Če spustni seznam nima možnosti, se preda prazen seznam. Zavihki in spustni seznami uporabljajo ločene ključe shranjevanja. Po spremembi zunanjih parametrov pokličite `refresh()` za ponovni izračun ukazov, ob odstranitvi pa pokličite `unmount()`.
+
 ## Primer uporabe
 
 ```js

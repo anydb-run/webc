@@ -1,6 +1,10 @@
 # Een-klik-ikoonknoppiekomponent vir kopiëring (met pop-upwenk en outomatiese herstel)
 
-Kompakte ikoonkoppelvlak vir kopiëring; ná hoefouer of klik word die status deur 'n zwevende pop-upwenk aangedui en herstel dit outomaties ná twee sekondes.
+Wanneer daar oorgebeweg word, word 「Kopieer」 vertoon. Nadat dit na die klembord geskryf is, word 「Gekopieer」 vertoon; wanneer die blaier weier om te skryf, word 「Kopieer het misluk」 vertoon. Die wenk stel na twee sekondes outomaties terug.
+
+## Belangrike integrasiepunte
+
+Teken die funksie wat die teks ophaal na `Copy(dom, textGet)`. Byvoorbeeld, om die inhoud van 'n invoerveld te kopieer, gebruik `Copy(dom, () => input.value)`; die huidige waarde word slegs gelees wanneer daar geklik word. Wanneer die teks verander, hoef dit nie weer gekoppel te word nie. Roep die teruggegee dekoppelfunksie aan wanneer jy die bladsy verlaat.
 
 ## Voorbeeldgebruik
 
