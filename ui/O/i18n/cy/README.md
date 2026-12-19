@@ -2,6 +2,10 @@
 
 Pennawd adran ysgafn â marcwr cylch glas gwag `#0071e3`, sy'n cefnodi atodi slotiau rheolyddion ychwanegol ar y dde.
 
+## Pwyntiau cysylltu allweddol
+
+Dim ond `O(dom, title)` sydd angen i gynhyrchu teitl is-adran. Pan fo angen botymau gweithredu ar y dde, darparwch `rightRender(extra)` a rhoddwch y ffwythiant dadgysylltu digwyddiadau fel gwerth dychwelyd i gydran y teitl ei glirio. Pan ddefnyddir `setTitle(text)` i ddiweddaru'r teitl, caiff y cynnwys ar y dde ei gadw.
+
 ## Enghraifft defnydd
 
 ```js

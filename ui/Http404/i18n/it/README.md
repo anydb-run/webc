@@ -2,6 +2,10 @@
 
 Un componente interattivo con un messaggio 404 centrato e un piccolo fantasma in vetro liquido, che include il tracciamento oculare, il lancio di laser furiosi e un easter egg di esplosione e rigenerazione al clic. Supporta il cambio in loco dell'indirizzo di destinazione e della lingua tramite `setHref` e `$i18n`.
 
+## Punti chiave dell'integrazione
+
+Per un sito statico è sufficiente passare l'URL della home page. Se un'app a pagina singola deve intercettare l'operazione di ritorno, fornire `onHome(href, event)`. Dopo il cambio lingua chiamare `setHref(next)`; il callback riceverà il nuovo indirizzo. Quando si lascia la pagina di errore, chiamare `unmount()`.
+
 ## Esempio di utilizzo
 
 ```js

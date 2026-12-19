@@ -2,10 +2,15 @@
 
 Muunganisho wa kichwa kikuu na kichwa kidogo vilivyo katikati juu ya ukurasa, unaoleta mwonekano wazi wa uchekeshaji kupitia `background-clip: text` na kivuli cha ndani cha Crisp.
 
+## Pointi muhimu za uunganishaji
+
+Baada ya kuunganisha, ita `init(title, brief?)` ili kuweka kichwa na kichwa cha pili mara moja. Ikiwa sehemu ya pili haijatajwa, kichwa cha pili kitafutwa. Unapobadilisha lugha, uhifadhi nodi ya awali; ukurasa unapofutwa, ita `unmount()`.
+
 ## Mfano wa Matumizi
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Kituo cha Vipengele vya Pande Nyingi')
+const [init, unmount] = H1(host)
+init('WebC', 'Mkusanyiko wa vipengele vya pande nyingi wa rahisi')
 ```
 
 ## Vigezo na Thamani Zinazorudishwa
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Kituo cha Vipengele vya 
 - `dom`: nodi ya mwenyeji ya kuunganisha
 - `title`: maandishi ya kichwa kikuu
 - `brief`: maandishi ya kichwa kidogo
-- Inarudisha `[setTitle, setBrief, unmount]`: vitendaji vya kuboresha kichwa, kuboresha ufafanuzi na kufuta na kutosha
+- Inarudisha `[init, unmount]`, inayotumika kusasisha maudhui na kuondoa kipengele

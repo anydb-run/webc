@@ -1,6 +1,10 @@
 # Kijenzi nururi cha vidokezo vya mabonge yanayoelea katika hali ya kioo
 
-Huunganisha mabonge ya vidokezo yanayoelea katika mwelekeo wanne—juu, chini, kushoto na kulia—kuzunguka kipengele kinachozindua, yakionekana taratibu wakati wa kutulia juu yake, kufokuswa, au kufunguliwa kwa kudhibitiwa.
+Buruburu ya taarifa inaweza kuwekwa juu, chini, kushoto, au kulia ya kipengele kichoingiza. Inaonekana kipanya kinapopitishwa juu yake au kipengele kinapopata utulizi wa kibodi; inafichwa kipanya kibonyeze na kushuka tu. Ili kudumisha buruburu kuonekana au kuingiliana na maudhai yake, chama `setOpen(true)`; baada ya matumizi, chama `setOpen(false)` ili kuondoa ulazimishaji.
+
+## Nukta za muunganiko
+
+Huhitaji vitendaji viwili vya urendishaji, kimoja kutengeneza eneo la kuanzisha na kingine kutengeneza maudhui ya buruburu. Vyote vinaweza kurudisha kitendaji cha usafishaji. Unapotumia udhibiti wa mkono, tumia `setOpen(true, cls)` kufungua na kuambatisha mitindo ya hali, `setOpen(false)` kufunga, na `unmount()` kutoa maeneo mawili.
 
 ## Mfano wa matumizi
 
@@ -18,6 +22,6 @@ const [setOpen, unmount] = Pop(
 - `dom`: nodi mwenyeji ya kuunganisha kijenzi
 - `triggerRender(trig)`: huunganisha maudhui ya eneo la kuzindua na inaweza kurudisha utendaji wa sifisho
 - `popRender(tip)`: huunganisha maudhui ya bonge na inaweza kurudisha utendaji wa sifisho
-- `pos`: mwelekeo wa kutokea, unasaidia `'top'`, `'bottom'`, `'left'`, `'right'`; thamani chaguo-msingi ni `'top'`
+- `pos`: Mwelekeo wa kutokea, unashikilia `'top'`, `'bottom'`, `'left'`, `'right'`, na chaguo-msingi ni `'top'`. Unapotumia `'start'` au `'end'`, buruburu hubadilisha upande kiotomatiki kulingana na mwelekeo wa uandishi wa ukurasa.
 - `cls`: jina la ziada la kategoria linaloongezwa kwenye nodi mkuu
 - Hurudisha `[setOpen, unmount]`: `setOpen(open, extra_cls)` hutumiwa kufungua au kufunga kwa kudhibitiwa na kuongeza kategoria za hali (kama `'Done'`), huku `unmount()` ikitumiwa kuondoa na kufanya sifisho

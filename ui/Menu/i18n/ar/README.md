@@ -2,20 +2,20 @@
 
 لوحة تنقل علقية جانبية من الزجاج السائل السلس (بدون ظلال خارجية)، ترتبط بسلاسة بشريط التنقل العلوي وتُحدِّد ارتفاع منطقة العرض عند طيه/إظهاره عبر `var(--nav-top, 68px)`، وتضم خطًا فاصلًا للعناوين، وتدرجًا متعدد المستويات (`.L3`)، وشريطًا أزرقًا إرشاديًا على اليسار للحالة الحالية، كما تدعم العرض الديناميكي عبر CSR والترطيب التدريجي عبر SSG.
 
+## نقاط التكامل الأساسية
+
+مرّر قائمة `[label, href, active, level]` لتُحفظ السلوك الأصلي للروابط. عند الحاجة إلى تنقّل داخلي مرّر `onPick(href, index, label)`، وسيُحدَّث العنصر المحدَّد أولاً. القائمة الثابتة الموجودة مسبقاً يمكن ربطها مباشرةً عبر `menuHydrate`. عند إلغاء التركيب، استُدعِ دالة التنظيف المقابلة.
+
 ## أمثلة الاستخدام
 
 ```js
 import Menu, { menuHydrate } from './ui/Menu/_.js'
 
-const { setItems, setActive, setTitle, unmount } = Menu(
-  host,
-  'الوثائق',
-  [
-    ['البدء السريع', '#start', true],
-    ['هيكل الدليل', '#tree', false, 3]
-  ],
-  (href, idx) => {}
-)
+const { init, setActive, unmount } = Menu(host, navigate)
+init('التوثيق', [
+  ['البدء السريع', '#start', true],
+  ['هيكل الدليل', '#tree', false, 3]
+])
 
 // ترطيب تدريجي لعرض DOM الثابت
 const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
@@ -23,5 +23,8 @@ const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
 
 ## المعلمات والمصدّرات
 
-- المصدّر الافتراضي `Menu(dom, title, item_li, onPick)`: عناصر القائمة على شكل `[label, href, active, level]`، ويُرجع `{ setItems, setActive, setTitle, unmount }`
-- المصدّر المسمّى `menuHydrate(root, onPick)`: يتولّى مباشرةً عقدة `.Menu` المُعدّة سلفًا، ويُرجع `[setActive, unmount]`
+- `Menu(dom, onPick = null, cls = '')` يركّب الشريط الجانبي ويُعيد `{ root, init, setActive, unmount }`. يُضاف `cls` إلى اسم صنف العقدة الجذرية.
+- `init(title, item_li)` يحدّث العنوان وقائمة الروابط بشكل متزامن. كل عنصر على هيئة `[label, href, active?, level?]`، عند كون `level` أكبر من 2 يُستخدم صنف التبعيد `.L3` وما شابه، وعند حذفه يُعامَل كعنصر من المستوى الأول. عند كونه العنوان سلسلة فارغة يُخفى شريط العنوان.
+- `setActive(indexOrHref)` يحدّث العنصر الحالي وينتقل إلى موقع مرئي وفقاً لمؤشر يبدأ من الصفر أو عنوان الرابط.
+- عند تمرير `onPick(href, index, label)`، يتم تحديث العنصر الحالي قبل النقر على الرابط، ومنع الانتقال الأصلي، ثم استدعاء الدالة الوسيطة، وبعد إرجاعها يحدد التطبيق اتجاه التنقل.
+- التصدير المسمّى `menuHydrate(root, onPick = null)`：يتولى مباشرة العقدة `.Menu` المُصيَّرة مسبقاً ويُعيد `[setActive, unmount]`. عند غياب `.MenuList` في العقدة يُعيد دالة خاملة.

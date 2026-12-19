@@ -2,10 +2,15 @@
 
 Combinazione di titolo principale e sottotitolo centrati nella parte superiore della pagina, che tramite `background-clip: text` e l'ombra interna Crisp ottiene una nitida texture incisa.
 
+## Punti chiave per l'integrazione
+
+Dopo il montaggio, chiamare `init(title, brief?)` per impostare in modo sincrono il titolo e il sottotitolo. Omettendo il secondo parametro, il sottotitolo viene svuotato. Durante il cambio di lingua, il nodo originale viene mantenuto; alla distruzione della pagina, chiamare `unmount()`.
+
 ## Esempio d'uso
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Libreria di componenti minimalista cross-platform')
+const [init, unmount] = H1(host)
+init('WebC', 'Biblioteca di componenti cross-platform minimal')
 ```
 
 ## Parametri e valore restituito
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Libreria di componenti m
 - `dom`: nodo host di montaggio
 - `title`: testo del titolo principale
 - `brief`: testo del sottotitolo
-- Restituisce `[setTitle, setBrief, unmount]`: funzioni di aggiornamento del titolo, aggiornamento della descrizione e pulizia allo smontaggio
+- Restituisce `[init, unmount]`, utilizzato per aggiornare il contenuto e smontare il componente

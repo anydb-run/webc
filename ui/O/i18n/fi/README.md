@@ -2,6 +2,10 @@
 
 Kevyt luvun otsikko, jossa on `#0071e3`-sininen ontto rengasmerkki. Oikealle puolelle voi liittää lisäelementtipaikan.
 
+## Liittämisen keskeiset kohdat
+
+Käytä vain `O(dom, title)` luodaksesi luvun otsikon. Jos oikealle puolelle haluat lisätä toimintopainikkeet, anna `rightRender(extra)`, ja palauta tapahtumien irrotusfunktio otsikkokomponentille siivousta varten. `setTitle(text)` säilyttää oikeanpuoleisen sisällön otsikkoa päivitettäessä.
+
 ## Käyttöesimerkki
 
 ```js

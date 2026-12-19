@@ -2,6 +2,10 @@
 
 Centrēts 404 paziņojums un interaktīvs šķidra stikla mazā spoka komponents, kas ietver acu sekošanu, dusmīgu lāzera šaušanu un noklikšķināšanas eksplozijas atdzimšanas Easter egg; atbalsta mērķa adreses un valodas maiņu vietā, izmantojot `setHref` un `$i18n`.
 
+## Pievienošanas pamatpunkti
+
+Stacionārai vietnei pietiek nodot sākumlapas adresi. Ja vienlapu lietotnei ir jāpārņem atgriešanās darbība, nodrošiniet `onHome(href, event)`. Pēc valodas maiņas izsaucesiet `setHref(next)`; atgriezeniskajā izsaukumā tiks saņemta jaunā adrese. Pamainot kļūdas lapu, izsaucesiet `unmount()`.
+
 ## Lietošanas piemērs
 
 ```js

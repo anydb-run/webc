@@ -2,6 +2,10 @@
 
 `#0071e3` mavi içi boş halqa işarəsi ilə yüngül bölmə başlığı; sağ tərəfdə əlavə idarəetmə elementləri yuvalarının yerləşdirilməsini dəstəkləyir.
 
+## Birləşmə nöqtələri
+
+Yalnız `O(dom, title)` ötürmək kifayətdir ki, alt bölmə başlığı yaradılsın. Sağ tərəfdə əməliyyat düymələri yerləşdirmək lazım olduqda `rightRender(extra)` təqdim edin və hadisəni bağlayan funksiyanı qaytarma dəyəri kimi başlıq komponentinə təmizləmə üçün ötürün. `setTitle(text)` ilə başlığı yeniləyərkən sağ tərəfdəki məzmun qorunur.
+
 ## İstifadə nümunəsi
 
 ```js

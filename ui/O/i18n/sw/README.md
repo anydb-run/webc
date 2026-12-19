@@ -2,6 +2,10 @@
 
 Kichwa cha sura nyepesi chenye alama ya pete ya buluu tupu ya `#0071e3`, kinachounga mkono kuweka vichanja vya ziada vya vidhibiti upande wa kulia.
 
+## Nukta muhimu za integrasi
+
+`O(dom, title)` tu inatosha kutengeneza kichwa cha sehemu. Unapohitaji kuweka kitufe cha vitendo upande wa kulia, toa `rightRender(extra)` na weke fungsi ya kutenga tukio kama thamani inayorudishwa ili kijenzi cha kichwa kuitaa. `setTitle(text)` inaposasisha kichwa, huhifadhi maudhui ya upande wa kulia.
+
 ## Mfano wa matumizi
 
 ```js

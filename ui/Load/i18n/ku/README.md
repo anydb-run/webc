@@ -1,6 +1,10 @@
 # Animasyona barkirinê ya tenê bi CSS
 
-Pêkhateyeke sivik a animasyona barkirinê ya goşeyî, ku tenê bi şêwazê hatiye çêkirin û li ser bingeha tokenên sêwiranê yên `Lg` ava bûye. Bi awayê bingehîn rengên gewr ên bêalî tê bikaranîn (dikare bi `--c-load` were guhertin), bi awayekî xweber bi mîhengên kêmkirina tevgerê re lihevhatî ye û tu derxistina dema pêkanînê ya JS nahêle.
+Tenê `Load` bi cih bîne da ku anîmasyona barkirinê ya govorî were nîşandan. Heke `Lg` di rûpelê de hate bicihkirin, pîlana reng û paşxaneya camî ya wê tê bikaranîn; bi `--c-load` jî rengê govorê tê sazkirin. Pêkhate xweber li sazûmana pergala "kêmbûna bandorên dînamîk" adapte dibe û bêyî ajotina JS tê derxistin.
+
+## Xalên girêdanê
+
+Girêka `Load` têxe nav herêya li bendê; dema daxwaz dest pê dike, `aria-busy`-a konteynerê saz bike, piştî qedînê nîşanderê rake û rewşa wê vegerîne. Di hundirê bişkokê de `Load Sm` bi kar bîne û bi hember `disabled`-a xwezayî saz bike; dema vegerîna alîkarê gazî kontrol dike.
 
 ## Mînakên bikaranînê
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: nîşanderê barkirinê yê goşeyî yê bingehîn bi pîvana `24x24px`
 - `.Load.Sm`: nîşanderê kompakt bi pîvana `16x16px` ji bo bikaranîna di nav rêzê an bi pîvana bişkojkan
 - `.Load.Big`: nîşanderê barkirinê yê berbiçav bi pîvana `36x36px`
-- `.LoadBox`: konteynerek cihgir a navendkirî (bilindahiya herî kêm a bingehîn `120px` e), ku bi gelemperî ji bo cihgirtina naveroka asînkron berî ku were girêdan tê bikaranîn
+- `.LoadBox` anîmasyona barkirinê di nav herêya naverê de di navendê de nîşan dide; bilindahiya herî kêm a standard `120px` e.
+- `.LoadBox.LoadFloat` anîmasyona barkirinê di navenda vîstportê de nîşan dide; ji qonaxa ku koda pencereya pop-up hîn nehatiye daxistin û di rûpelê de hîn konteynera pencereya pop-up tune ye guncaw e. Ew klîkan asteng nake.

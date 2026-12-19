@@ -2,6 +2,10 @@
 
 Markazlashgan 404 ogohlantirishi va suyuq shisha kichkina arvoq bilan o'zaro ta'sirlashuv komponenti; ko'z qorachiq izlashi, g'azabli lazer otish hamda bosilganda portlab qayta paydo bo'lish «pasxalkasi»ni o'z ichiga oladi. `setHref` va `$i18n` orqali maqsadli manzil hamda tildan o'z joyida almashtirish mumkin.
 
+## Ulanish bo'yicha asosiy nuqtalar
+
+Statik saytlar uchun bosh sahifa manzilini kiritish kifoya. Bir sahifali ilovalar orqaga navigatsiyasini o'ziga olishi kerak bo'lsa, `onHome(href, event)` funksiyasini taqdim eting. Til almashtirilgach `setHref(next)` chaqiriladi, qaytarish funksiyasi yangi manzilni qabul qiladi. Xato sahifasidan chiqilganda `unmount()` chaqiriladi.
+
 ## Ishlatish misoli
 
 ```js

@@ -2,6 +2,10 @@
 
 Průhledný navigační pruh bez rámečku se sloty na obou stranách. Sdílí layoutové tokeny `Lg` – `--w-max` a `--pad-x`, které ho zleva i zprava zarovnají s obsahem pod ním. Podporuje automatické skrytí při posouvání kontejneru dolů a zobrazení při posouvání nahoru. Exportuje `[onNav, navEmit]` založené na `rx.hook(true)` pro stránkovou koordinaci s externími stavy, jako je `--nav-top`.
 
+## Klíčové body připojení
+
+`dom` slouží k umístění navigace, `scroll_view` je kontejner, ve kterém skutečně dochází ke skrolování. Obsah na levé a pravé straně přidejte do dvou vrácených uzlů. Volitelná funkce `onState(hidden, floated)` přijímá stavy skrytí a plování. Při odinstalaci stránky proveďte čištění podkomponentů, externích odběrů a navigace.
+
 ## Příklad použití
 
 ```js

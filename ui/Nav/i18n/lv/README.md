@@ -2,6 +2,10 @@
 
 Caurspīdīga, bezapmales divpusēju spraugu navigācijas josla, kas koplieto `Lg` izkārtojuma parametrus `--w-max` un `--pad-x`, lai izlīdzinātu ar apakšējo saturu pa kreisi un pa labi; atbalsta automātisku paslēpšanos, ritnot konteineru uz leju, un parādīšanos, ritnot uz augšu, kā arī eksportē uz `rx.hook(true)` balstītos `[onNav, navEmit]`, lai visa lappuse varētu sasaistīties ar ārējiem stāvokļiem, piemēram, `--nav-top`.
 
+## Galvenie pievienošanas punkti
+
+`dom` tiek izmantots navigācijas izvietošanai, `scroll_view` ir konteiners, kurā faktiski notiek ritināšana. Kreisās un labās puses saturu pievienojiet atbilstoši diviem atgūtajiem mezgliem. Pēc izvēles `onState(hidden, floated)` saņem redzamības un peldošā stāvokļa informāciju. Lappuses atinstalēšanas laikā atsevišķi atbrīvojiet apakškomponentes, ārējās abonēšanas un navigāciju.
+
 ## Lietošanas piemērs
 
 ```js

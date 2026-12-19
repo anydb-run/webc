@@ -2,6 +2,10 @@
 
 Läpinäkyvä, reunukseton kaksipuolisilla pistorasioilla varustettu navigointipalkki, joka jakaa `Lg`-asettelutunnisteet `--w-max` ja `--pad-x` ja kohdistuu alapuolisen sisällön kanssa vasemmalta ja oikealta; tukee automaattista piiloutumista vierityssäiliön vierittyessä alaspäin ja palautumista näkyviin ylöspäin vieritettäessä, ja tuottaa `rx.hook(true)`-pohjaisen `[onNav, navEmit]`-parin koko sivun yhteistoimintaan `--nav-top`- ja muiden ulkoisten tilojen kanssa.
 
+## Yhdistämisen avainkohdat
+
+`dom` varataan navigoinnille, `scroll_view` on säiliö, jossa vieritys varsinaisesti tapahtuu. Kiinnitä vasen ja oikea sisältö erikseen palautettuihin kahteen solmuun. Valinnainen `onState(hidden, floated)` vastaanottaa näkyvyyden ja kellunnan tilat. Sivun purkamisessa siivoa alikomponentit, ulkoiset tilaukset ja navigointi erikseen.
+
 ## Käyttöesimerkki
 
 ```js

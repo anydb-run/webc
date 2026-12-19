@@ -2,6 +2,10 @@
 
 Compoñente interactivo cun aviso 404 centrado e un pequeno fantasma de vidro líquido, que inclúe o seguimento dos ollos, o disparo de lásers de rabia e unha sorpresa de explosión e rexeneración ao facer clic; permítese cambiar no mesmo sitio o enderezo de destino e o idioma mediante `setHref` e `$i18n`.
 
+## Puntos clave de integración
+
+Para sitios estáticos, abonda con pasar a dirección da páxina de inicio. Cando unha aplicación de páxina única deba asumir o control das operacións de retorno, proporcione `onHome(href, event)`. Ao cambiar de idioma, chame a `setHref(next)`; a función de retorno recibirá a nova dirección. Ao saír da páxina de erro, chame a `unmount()`.
+
 ## Exemplo de uso
 
 ```js

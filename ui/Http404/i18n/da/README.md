@@ -2,6 +2,10 @@
 
 En centralt placeret 404-besked med en interaktiv lille spøgelse i flydende glas, der kan følge med med øjnene, affyre vredeslaser og eksplodere samt genopstå ved klik. Understøtter skift af måladresse og sprog på stedet via `setHref` og `$i18n`.
 
+## Adgangspunkter
+
+For statiske websteder skal du blot angive startsidens adresse. Hvis en single-page-app skal overtage returhåndteringen, skal du angive `onHome(href, event)`. Når sproget skiftes, kaldes `setHref(next)`, og callback'en modtager den nye adresse. Ved forladelse af en fejlside kaldes `unmount()`.
+
 ## Brugseksempel
 
 ```js

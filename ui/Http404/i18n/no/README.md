@@ -2,6 +2,10 @@
 
 En sentrert 404-melding med interaktiv komponent for en liten flytende glass-ånd, inkludert øyefølgning, sinte laserstråler og påskeegg med eksplosjon og gjenfødelse ved klikk. Støtter skifte av måladresse og språk på stedet via `setHref` og `$i18n`.
 
+## Viktige punkter ved integrasjon
+
+For statiske nettsteder er det nok å angi adressen til startsiden. Når en single-page-app skal ta over returhandlingen, leveres `onHome(href, event)`. Etter språkskifte kalles `setHref(next)`, og callback mottar den nye adressen. Når du forlater feilsiden, kalles `unmount()`.
+
 ## Brukseksempel
 
 ```js

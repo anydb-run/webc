@@ -2,25 +2,34 @@
 
 Kruhové matné sklenené vyhľadávacie tlačidlo s vyskakovacím panelom filtrovania, podporuje klávesové skratky `/` a `Cmd+K`, automatickú aktualizáciu zdroja vyhľadávacích údajov bez obnovenia stránky pri prepnutí jazyka, výber pomocou šípok nahor a nadol na klávesnici aj adaptívne rozloženie softvérovej klávesnice na mobilných zariadeniach.
 
+## Kľúčové body nasadenia
+
+Otvorením panelu môžete začať písať. Komponent súčasne načíta modul zoznamu hľadania aj dáta. Počas čakania sa zobrazuje `Load`, po zlyhaní môžete znovuskúsiť. Pri výbere výsledku `onPick(item)` prijme celý záznam, navigáciu určuje aplikácia. Ak chcete panel otvoriť iba raz, volajte `searchOpen` a uložte vrátenú funkciu na uzavretie.
+
 ## Príklad použitia
 
 ```js
-// Spôsob 1: Odovzdajte (lang) => načítavač zoznamu, pri prepnutí jazyka sa údaje automaticky aktualizujú bez obnovenia stránky
-const [setList, unmount] = Search(
+const [init, unmount] = Search(
   nav_right,
-  (lang) => fetchCatalog(lang),
   modal_host,
   ([name, , href]) => go(href || '/' + name)
 )
+init(fetchCatalog)
+```
 
-// Druhý spôsob: so $i18n aktívne posielať najnovšiu načítaciu funkciu (okamžite platí počas otvoreného panela)
+Ak dáta pochádzajú zo slovníka komponentu, inicializáciu môžete vykonať priamo v kallbacku slovníka. Pri zmene jazyka opätovo vyvolajte `init`; už otvorený panel obnoví výsledky podľa nového zoznamu a zachová vyhľadávací dotaz.
+
+```js
 const un_i18n = $i18n((copy_title, copy_brief) => {
-  setList(() => [[copy_title, copy_brief, '/Copy']])
+  init(() => [[copy_title, copy_brief, '/Copy']])
 })
 ```
 
+Pri zatváraní stránky najprv vyvolajte `un_i18n()` na zrušenie externého odberu a potom `unmount()` na uzavretie panelu a uvoľnenie skratiek.
+
 ## Parametre a exporty
 
-- Predvolený export `Search(dom, source, pop_dom, onPick)`: namontuje tlačidlo vyhľadávania a globálne klávesové skratky, vráti `[setList, unmount]`, `setList(nextSource)` rovnako prijíma načítaciu funkciu
-- Názvový export `searchOpen(pop_dom, source, onPick, onClose, onPushSub)`: priamo otvorí panel vyhľadávania a vráti funkciu na zatvorenie
-- `source(lang)`: načítacia funkcia, ktorá vracia zoznam `[name, brief, href?]` alebo Promise; pri prepnutí jazyka sa automaticky znova zavolá
+- Volanie `Search(dom, pop_dom, onPick?)` pripojí vyhľadávacie tlačidlo a klávesovú skratku a vráti `[init, unmount]`. Pomocou `init(sourceGet)` nastavíte alebo vymeníte funkciu na načítavanie.
+- Menovaný export `searchOpen(pop_dom, sourceGet, onPick, onClose, onPushSub)`: priamo zobrazí panel vyhľadávania a vráti funkciu na zatvorenie.
+- `sourceGet(lang, signal)` prijíma kód jazyka a nepovinný signál zrušenia a vráti pole položiek alebo Promise, ktoré sa vyrieši do tohto poľa. Každá položka má tvar `[name, brief, href?]` – názov, stručný popis a nepovinný odkaz. Pri neprítomnosti výsledkov vráti `[]`. Pri prepnutí jazyka, zmene zdroja údajov alebo zatvorení panela sa zruší starý signál; oneskorené výsledky novo zoznam nezakryjú.
+- `onPick(item)` prijíma kompletnú vybranú položku, vrátená hodnota nie je potrebná. Komponent ihneď po vyvolaní zavrie panel.

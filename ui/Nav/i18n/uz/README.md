@@ -2,6 +2,10 @@
 
 Shaffof, chetlarisiz, ikki tomonlama uyali navigatsiya paneli `Lg` joylashuv tokenlari `--w-max` va `--pad-x` ni umumiy ishlatib, quyidagi kontent bilan chap va o‘ngdan tekislanadi; aylantirish konteyneri bilan pastga sürilganda avtomatik yig‘ilib, yuqoriga sürilganda suzib chiqishni qo‘llab-quvvatlaydi hamda butun sahifa bo‘ylab `--nav-top` kabi tashqi holatlarni bog‘lash uchun `rx.hook(true)` asosidagi `[onNav, navEmit]` ni eksport qiladi.
 
+## Ulash nuqtalari
+
+`dom` navigatsiyani joylashtirish uchun ishlatiladi, `scroll_view` esa rostdan ham aylantirish sodir bo‘ladigan konteynerdir. Chap va o‘ng tomondagi kontentni qaytarilgan ikkita tugun mos ravishda ulang. Ixtiyoriy `onState(hidden, floated)` ko‘rinadigan/yashirinadigan va suzib turuvchi holatlarni qabul qiladi. Sahifa yopilganda farzand komponentlar, tashqi obunalar va navigatsiya alohida tozalanadi.
+
 ## Ishlatish misoli
 
 ```js

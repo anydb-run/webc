@@ -1,6 +1,10 @@
 # Animasi Pemuatan CSS Tulen
 
-Komponen animasi pemuatan gelang ringan bergaya tulen yang dibina berdasarkan token reka bentuk `Lg`, secara lalai menggunakan tona skala kelabu neutral yang terkawal (boleh ditindih melalui `--c-load`), menyesuaikan diri secara automatik dengan tetapan animasi pengurangan sensitiviti, tanpa sebarang eksport masa jalan JS.
+Hanya perlu import `Load` secara berasingan untuk memaparkan animasi pemuatan bulatan. Jika halaman telah mengimport `Lg`, ia akan menggunakan skema warna dan latar belakang kaca daripadanya; anda juga boleh menetapkan warna bulatan menggunakan `--c-load`. Komponen ini menyesuaikan diri secara automatik dengan tetapan sistem "kurangkan kesan dinamik", dan tiada export pada masa jalan JS.
+
+## Perkara penting pengintegrasian
+
+Letakkan nod `Load` di kawasan yang sedang menunggu. Apabila permintaan bermula, tetapkan `aria-busy` pada bekas; selepas selesai, buang penunjuk dan pulihkan status tersebut. Gunakan `Load Sm` di dalam butang dan tetapkan `disabled` asli, dengan pihak yang memanggil mengawal bila ia dipulihkan.
 
 ## Contoh Penggunaan
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Penunjuk pemuatan gelang lalai `24x24px`
 - `.Load.Sm`: Penunjuk padat `16x16px` untuk saiz dalam baris atau butang
 - `.Load.Big`: Penunjuk pemuatan menonjol `36x36px`
-- `.LoadBox`: Bekas pemegang tempat berpusat (ketinggian minimum lalai `120px`), sering digunakan sebagai pemegang tempat sebelum kandungan tak segerak dipasang
+- `.LoadBox` memaparkan animasi pemuatan di tengah kawasan kandungan, dengan ketinggian minimum lalai sebanyak `120px`.
+- `.LoadBox.LoadFloat` memaparkan animasi pemuatan di tengah viewport, sesuai untuk peringkat apabila kod tetingkap timbul belum selesai dimuat turun dan bekas tetingkap belum wujud dalam halaman. Ia tidak menyekat klik.

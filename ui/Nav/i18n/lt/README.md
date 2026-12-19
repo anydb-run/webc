@@ -2,6 +2,10 @@
 
 Skaidri, be rėmelių, abiejų pusių lizdų navigacijos juosta, bendrinanti `Lg` išdėstymo žetonus `--w-max` ir `--pad-x`, kad būtų išlyginta kairėn ir dešinėn su apačioje esančiu turiniu; palaiko automatinį suskleidimą slenkant konteineriui žemyn ir pasirodymą slenkant aukštyn, ir eksportuoja `[onNav, navEmit]`, sukurtus remiantis `rx.hook(true)`, visa puslapio sinchronizacijai su išorine būsena, pvz., `--nav-top`.
 
+## Pagrindiniai integravimo punktai
+
+`dom` naudojamas navigacijai, o `scroll_view` yra konteineris, kuriame vyksta faktinis slinkimas. Kairiojo ir dešiniojo turinio elementai atitinkamai priskiriami dviem grąžinamiems mazgams. Pasirenkama `onState(hidden, floated)` priima matomumo ir plaukiojimo būsenas. Atleidžiant puslapį atskirai valomos dukterinės komponentės, išorinės prenumeratos ir navigacija.
+
 ## Naudojimo pavyzdys
 
 ```js

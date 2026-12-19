@@ -1,6 +1,10 @@
 # Sof CSS yuklanish animatsiyasi
 
-`Lg` dizayn tokenlari asosida yaratilgan, faqat uslublarga asoslangan yengil halqasimon yuklanish animatsiyasi komponenti bo‘lib, standart ravishda nozik neytral kulrang shkala tonlaridan foydalanadi (`--c-load` orqali qayta yozish mumkin), kamaytirilgan animatsiya sozlamalariga avtomatik moslashadi va hech qanday JS runtime eksportiga ega emas.
+`Load`ni alohida ulash orqali halqasimon yuklanish animatsiyasini ko‘rsatish mumkin. Sahifada `Lg` allaqachon ulangan bo‘lsa, uning rang sxemasi va shisha fonidan foydalaniladi; halqaning rangini `--c-load` orqali ham sozlash mumkin. Komponent dinamik effektlarni kamaytirishga oid tizim sozlamalariga avtomatik moslashadi va JS runtime talab qilmaydi.
+
+## Integratsiya bo‘yicha asosiy nuqtalar
+
+`Load` tugunini kutish maydoniga joylashtiring. So‘rov boshlanganda konteynerga `aria-busy` holatini qo‘shing, tugagach esa indikatorni olib tashlab, ushbu holatni tiklang. Tugma ichida `Load Sm`dan foydalaning va bir vaqtning o‘zida tabiiy `disabled`ni belgilang; uni qachon tiklashni chaqiruvchi tomon nazorat qiladi.
 
 ## Foydalanish misoli
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: standart `24x24px` halqasimon yuklanish indikatori
 - `.Load.Sm`: ixcham `16x16px` qator ichi yoki tugma o‘lchamidagi indikator
 - `.Load.Big`: `36x36px` ko‘zga tashlanadigan yuklanish indikatori
-- `.LoadBox`: markazga joylashtirilgan joy egallovchi konteyner (standart minimal balandligi `120px`), odatda asinxron kontent o‘rnatilishidan oldin joy egallash uchun ishlatiladi
+- `.LoadBox` yuklanish animatsiyasini kontent maydonining markazida ko‘rsatadi; uning standart minimal balandligi `120px`ni tashkil etadi.
+- `.LoadBox.LoadFloat` yuklanish animatsiyasini ko‘rish maydonining o‘rtasida ko‘rsatadi; bu usul pop-up kod hali to‘liq yuklanmagan va sahifada pop-up konteyneri mavjud bo‘lmagan bosqichda qo‘llanadi. U bosinganlarni to‘sib qo‘ymaydi.

@@ -2,6 +2,10 @@
 
 Osredotočeno obvestilo o napaki 404 in interaktivna komponenta z duhcom iz tekočega stekla, ki vključuje spremljanje z očmi, izstreljevanje jeznega laserja ter skrito funkcijo ponovnega rojstva ob eksploziji klikom. Omogoča takojšni preklop ciljne povezave in jezika prek `setHref` in `$i18n`.
 
+## Ključne točke povezave
+
+Za statična spletna mesta je dovolj posredovati naslov domače strani. Če mora enostranska aplikacija prevzeti nadzor nad operacijo vračanja, zagotovite `onHome(href, event)`. Po preklopu jezika pokličite `setHref(next)`; povratni klic prejme nov naslov. Ob zapustitvi strani z napako pokličite `unmount()`.
+
 ## Primer uporabe
 
 ```js

@@ -2,6 +2,10 @@
 
 Composant interactif avec un fantôme en verre liquide et un message 404 centré, incluant le suivi oculaire, le tir de lasers de colère et un easter egg de renaissance par explosion au clic. Permet de changer en place l'adresse cible et la langue via `setHref` et `$i18n`.
 
+## Points clés d'intégration
+
+Pour un site statique, il suffit de transmettre l'adresse de la page d'accueil. Si une application monopage doit prendre le contrôle des opérations de retour, fournissez `onHome(href, event)`. Après un changement de langue, appelez `setHref(next)` ; le rappel recevra la nouvelle adresse. Lors de la sortie d'une page d'erreur, appelez `unmount()`.
+
 ## Exemple d'utilisation
 
 ```js

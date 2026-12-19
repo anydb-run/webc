@@ -2,19 +2,19 @@
 
 Controle de seletor suspenso flutuante com efeito de vidro fosco, personalizado por função pura, que suporta atualização dinâmica do texto das opções em tempo de execução, alternância pelas teclas de direção do teclado e fechamento por clique externo.
 
+## Pontos-chave de integração
+
+Use `[value, label, meta?]` para representar um item. Após a seleção do usuário, `onChange(value)` é acionado. A chamada `setVal(value)` atualiza silenciosamente por padrão; para notificação síncrona, passe `setVal(value, true)`. `init(opt_li, val?)` atualiza as opções e o valor selecionado de forma síncrona; se o valor for omitido, a seleção ainda válida é mantida, caso contrário, o primeiro item é selecionado. Ao desmontar, chame `unmount()`.
+
 ## Exemplo de uso
 
 ```js
-const { setVal, getVal, setOpts, unmount } = Select(
-  host,
-  [
-    ['bun', 'bun'],
-    ['npx', 'npx'],
-    ['deno', 'deno']
-  ],
-  'bun',
-  (val) => console.log(val)
-)
+const { init, setVal, getVal, unmount } = Select(host, onChange)
+init([
+  ['bun', 'bun'],
+  ['npx', 'npx'],
+  ['deno', 'deno']
+], 'bun')
 ```
 
 ## Parâmetros e valores de retorno
@@ -24,4 +24,4 @@ const { setVal, getVal, setOpts, unmount } = Select(
 - `val`: valor selecionado padrão
 - os nós de opção trazem `data-val` (valor), `.OptTxt` (rótulo) e a opcional `.OptMeta` (texto auxiliar), facilitando a reidratação pela DOM após clonagem
 - `onChange(val)`: callback de alteração da opção
-- Retorna `{ setVal, getVal, setOpts, unmount }`: funções para definir valor, obter valor, atualizar dinamicamente as opções e desmontar/limpar recursos
+- `Select(dom, onChange?)` retorna `{ init, setVal, getVal, unmount }`. `getVal()` lê o valor atual; `init` não aciona `onChange`.

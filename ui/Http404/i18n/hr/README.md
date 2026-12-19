@@ -2,6 +2,10 @@
 
 Centrirani prikaz pogreške 404 i interaktivna komponenta malog duha od tekućeg stakla, koja uključuje praćenje očima, ispaljivanje bijesnog lasera te easter egg eksplozije i ponovnog rođenja pri kliku. Podržava promjenu ciljne adrese i jezika na mjestu putem `setHref` i `$i18n`.
 
+## Ključne točke integracije
+
+Za statičke stranice dovoljno je proslijediti adresu početne stranice. Ako aplikacija s jednom stranicom treba preuzeti upravljanje radnjom povratka, pružite `onHome(href, event)`. Nakon promjene jezika pozovite `setHref(next)`; povratna funkcija primat će novu adresu. Pri napuštanju stranice s pogreškom pozovite `unmount()`.
+
 ## Primjer uporabe
 
 ```js

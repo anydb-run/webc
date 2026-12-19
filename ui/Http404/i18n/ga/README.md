@@ -2,6 +2,10 @@
 
 Comhpháirt idirghníomhach lárnaithe le spioradín gloine leachtach a thaispeánann 404, lena n-áirítear súile a leanann an t-úsáideoir, léasair feargach a scaoileadh, agus clúishín pléascadh-athbheoú nuair a chliceáiltear air; is féidir an seoladh sprioc agus an teanga a athrú in áit trí `setHref` agus `$i18n`.
 
+## Príomhphointí nascailte
+
+Ní gá ach seoladh na leathanaigh baile a sheoladh do shuíomh statach. Má theastaíonn ó fheidhmchlár aon-leatháin an cur fillte a ghlacadh, soláthraigh `onHome(href, event)`. Glaoigh ar `setHref(next)` tar éis teanga a athrú; gheobhaidh an cúlghlaoch an seoladh nua. Glaoigh ar `unmount()` nuair a fhágfar an leathanach earráide.
+
 ## Sampla úsáide
 
 ```js

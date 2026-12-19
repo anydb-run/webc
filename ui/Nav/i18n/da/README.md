@@ -2,6 +2,10 @@
 
 Gennemsigtig kantløs navigationsbjælke med slots på begge sider, som deler `Lg`-layouttokens `--w-max` og `--pad-x` og er venstre- og højrestillet med indholdet nedenunder, understøtter automatisk sammenklapning ved scroll nedad og fremtoning ved scroll opad samt eksporterer `[onNav, navEmit]` baseret på `rx.hook(true)` til samkøring på hele siden af ekstern tilstand som `--nav-top`.
 
+## Vigtige integrationspunkter
+
+`dom` bruges til at rumme navigationen, `scroll_view` er den container, hvor selve rullningen finder sted. Indhold på venstre og højre side knyttes hver især til de to returnerede noder. Den valgfrie `onState(hidden, floated)` modtager status for synlighed og svævning. Ved afinstallation af siden ryddes underkomponenter, eksterne abonnementer og navigation hver især.
+
 ## Brugseksempel
 
 ```js

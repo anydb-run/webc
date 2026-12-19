@@ -2,6 +2,10 @@
 
 Komponen interaktif hantu kaca cair kecil dengan pesan 404 di tengah, mencakup fitur mata mengikuti kursor, peluncuran laser kemarahan, dan easter egg ledakan serta kemunculan kembali saat diklik, mendukung pengalihan alamat tujuan dan bahasa secara langsung melalui `setHref` dan `$i18n`.
 
+## Poin-poin integrasi
+
+Untuk situs statis, cukup teruskan alamat halaman beranda. Jika aplikasi satu halaman perlu mengambil alih operasi pengembalian, sediakan `onHome(href, event)`. Setelah beralih bahasa, panggil `setHref(next)`; callback akan menerima alamat baru. Saat meninggalkan halaman kesalahan, panggil `unmount()`.
+
 ## Contoh penggunaan
 
 ```js

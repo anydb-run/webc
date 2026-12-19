@@ -2,6 +2,10 @@
 
 Barra de navegació de ranures laterals transparent i sense vora, que comparteix els tokens de disseny `Lg` `--w-max` i `--pad-x` per alinear-se a esquerra i dreta amb el contingut inferior; admet ocultar-se automàticament en desplaçar-se cap avall amb el contenidor de desplaçament i reaparèixer en desplaçar-se cap amunt, i exporta `[onNav, navEmit]` basats en `rx.hook(true)` perquè tota la pàgina es pugui sincronitzar amb estats externs com `--nav-top`.
 
+## Punts clau de la integració
+
+`dom` s'utilitza per allotjar la navegació, i `scroll_view` és el contenidor on es produeix el desplaçament. El contingut esquerre i dret s'assigna respectivament als dos nodes retornats. L'opció `onState(hidden, floated)` rep els estats de visibilitat i flotació. Quan es descarrega la pàgina, es netejen els components fills, les subscripcions externes i la navegació.
+
 ## Exemple d'ús
 
 ```js

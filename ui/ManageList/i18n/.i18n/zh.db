@@ -42,3 +42,1785 @@ jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returns an u
 yIdhsCuRouZP9GNbM57M-A `dom` is the mount container, `item_li` is the original data array, and `priority(item)` returns a numeric priority. Items are sorted stably from high to low, and the original array is not mutated.
 62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` creates content for each data item. `context` contains `row`, `tools`, `menu`, and `un_li`. `row` is the main row node, `tools` is the tools area node, and `un_li` collects listeners and cleanup functions for child components.
 68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` creates an action menu. Each item in `action_li` is `[pick, iconClass?]`, and it returns the DropMenu initialization function `init(title, label_li)`.
+@README.md/uk/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Список із пріоритетами та меню дій
+wEgrjiL8ygMCVD0dtVg3mQ Показується за пріоритетом від вищого до нижчого, однакові пріоритети зберігають початковий порядок. Підходить для розміщення поточного облікового запису або основного контакту в першому рядку. Початковий список не змінюється.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Вибрати'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` виконується один раз для кожного запису даних. Основний вміст додається до `row`, аватар або додаткові кнопки — до `tools`. Якщо область інструментів порожня, вона автоматично пропускається.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` використовує [DropMenu](https://webc.site/zh/ui/DropMenu), після вибору викликає `pick(trigger)`. Повернений `init(title, label_li)` дозволяє оновлювати текст на місці. Додаткові слухачі та функції очищення дочірніх компонентів додаються до `un_li`, при виході зі сторінки викликається `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Параметри та експорт
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` повертає функцію розмонтування.
+yIdhsCuRouZP9GNbM57M-A `dom` — контейнер для монтування, `item_li` — початковий масив даних, `priority(item)` повертає числовий пріоритет, стійка сортування від вищого до нижчого, початковий масив не змінюється.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` створює вміст для кожного запису даних, `context` містить `row`, `tools`, `menu` та `un_li`. `row` — вузол основного рядка, `tools` — вузол області інструментів, `un_li` збирає слухачі та функції очищення дочірніх компонентів.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` створює меню дій, кожен елемент `action_li` має вигляд `[pick, iconClass?]`, повертає функцію ініціалізації DropMenu `init(title, label_li)`.
+@README.md/pl/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista z priorytetami i menu operacji
+wEgrjiL8ygMCVD0dtVg3mQ Elementy są wyświetlane w kolejności od najwyższego do najniższego priorytetu; elementy o tym samym priorytecie zachowują pierwotną kolejność. Nadaje się do umieszczenia bieżącego konta lub głównego kontaktu w pierwszym wierszu. Pierwotna lista nie zostaje zmodyfikowana.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Wybierz'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` jest wykonywana raz dla każdego elementu danych. Treść główna jest przypinana do `row`, a awatar lub dodatkowe przyciski do `tools`. Gdy obszar narzędzi jest pusty, zostaje automatycznie pominięty.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` wykorzystuje [DropMenu](https://webc.site/zh/ui/DropMenu); po dokonaniu wyboru wywoływana jest funkcja `pick(trigger)`. Zwrócona funkcja `init(title, label_li)` umożliwia aktualizację treści w miejscu. Dodatkowe nasłuchiwacze i funkcje czyszczenia podskładników należy dodać do `un_li`; przy opuszczaniu strony wywołuje się `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametry i eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` zwraca funkcję odmontowania.
+yIdhsCuRouZP9GNbM57M-A `dom` to kontener montowania, `item_li` to pierwotna tablica danych, `priority(item)` zwraca priorytet liczbowy; elementy są stabilnie sortowane od najwyższego do najniższego, pierwotna tablica nie zostaje zmodyfikowana.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` tworzy treść dla każdego elementu danych; `context` zawiera `row`, `tools`, `menu` oraz `un_li`. `row` to węzeł wiersza głównego, `tools` to węzeł obszaru narzędzi, `un_li` zbiera nasłuchiwacze i funkcje czyszczenia podskładników.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` tworzy menu operacji; każdy element `action_li` ma postać `[pick, iconClass?]`, zwracana jest funkcja inicjalizacji DropMenu: `init(title, label_li)`.
+@README.md/ms/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Senarai dengan keutamaan dan menu operasi
+wEgrjiL8ygMCVD0dtVg3mQ Memaparkan mengikut keutamaan dari tinggi ke rendah; keutamaan yang sama mengekalkan susunan asal. Sesuai untuk meletakkan akaun semasa atau maklumat hubungan utama pada baris pertama. Senarai asal tidak akan diubah.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Pilih'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` dilaksanakan sekali untuk setiap data. Gantung kandungan utama pada `row`, manakala avatar atau butang tambahan pada `tools`. Kawasan alat akan dipadamkan secara automatik apabila kosong.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` menggunakan [DropMenu](https://webc.site/zh/ui/DropMenu); selepas dipilih, ia memanggil `pick(trigger)`. `init(title, label_li)` yang dikembalikan boleh mengemas kini teks di tempat. Tambah fungsi pendengar tambahan dan pembersihan subkomponen ke dalam `un_li`; apabila meninggalkan halaman, panggil `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parameter dan eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` mengembalikan fungsi nyahpasang.
+yIdhsCuRouZP9GNbM57M-A `dom` ialah bekas gantungan, `item_li` ialah tatasusunan data asal, `priority(item)` mengembalikan keutamaan berangka; data disusun secara stabil dari tinggi ke rendah, dan tatasusunan asal tidak akan diubah.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` mencipta kandungan untuk setiap data; `context` mengandungi `row`, `tools`, `menu`, dan `un_li`. `row` ialah nod baris utama, `tools` ialah nod kawasan alat, dan `un_li` mengumpul fungsi pendengar serta pembersihan subkomponen.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` mencipta menu operasi; setiap item dalam `action_li` ialah `[pick, iconClass?]`, dan ia mengembalikan fungsi pemula DropMenu `init(title, label_li)`.
+@README.md/lt/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Prioriteto ir veiksmų meniu turintis sąrašas
+wEgrjiL8ygMCVD0dtVg3mQ Elementai rodomi nuo didesniojo prioritetu iki mažesniojo, o vienodo prioritetu elementai išlaiko pradinę tvarką. Tinka, kai dabartinę paskyrą arba pagrindinį kontaktinį duomenį reikia pateikti pirmoje eilutėje. Pradinis sąrašas nėra keičiamas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Pasirinkti'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` vykdomas kiekvienam elementui. Pagrindinį turinį pridėkite prie `row`, o avatarą arba papildomus mygtukus – prie `tools`. Jei įrankių sritis tuščia, ji automatiškai praleidžiama.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` naudoja [DropMenu](https://webc.site/zh/ui/DropMenu); pasirinkus iškviečiamas `pick(trigger)`. Grąžinamas `init(title, label_li)` leidžia vietoje atnaujinti tekstą. Papildomus stebėtojus ir subkomponentų valymo funkcijas pridėkite prie `un_li`; išėjus iš puslapio iškvieskite `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportai
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` grąžina išmontavimo funkciją.
+yIdhsCuRouZP9GNbM57M-A `dom` yra tvirtinimo konteineris, `item_li` – pradinis duomenų masyvas, o `priority(item)` grąžina skaitinį prioritetą. Elementai stabiliai surūšiuojami nuo didesniojo prioritetu iki mažesniojo, tačiau pradinis masyvas nėra keičiamas.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` sukuria kiekvieno elemento turinį. `context` apima `row`, `tools`, `menu` ir `un_li`. `row` yra pagrindinės eilutės mazgas, `tools` – įrankių srities mazgas, o `un_li` renka stebėtojus ir subkomponentų valymo funkcijas.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` sukuria veiksmų meniu. Kiekvienas `action_li` elementas turi formatą `[pick, iconClass?]`, o funkcija grąžina DropMenu inicializavimo funkciją `init(title, label_li)`.
+@README.md/ga/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liosta le tosaíocht agus méini oibríochta
+wEgrjiL8ygMCVD0dtVg3mQ Taispeáintítear ó thosaíocht ard go íseal, agus coimeádta an t-ord bunaidh do thosaíochtaí comhionanna. Oiriúnach le cuntas an úsáideora reatha nó an príomhtheagmháil a chur sa chéad rón. Ní athrófar an liosta bhunaidh.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Roghnaigh'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` Ríuntar uair amháin in aghaidh gach eilimint sonraí. Cuingítear an chorp phríomha ar `row`, agus íomhá phróifíl nó cnaipeanna breise ar `tools`. Nuair atá an limistéar uirlisí folamh, caitear leis go huathoibríoch.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` Úsáidtear [DropMenu](https://webc.site/zh/ui/DropMenu), agus glaochta `pick(trigger)` i ndiaidh an roghnú. Is féidir leis an `init(title, label_li)` a fhillítear an téacs a nuashonrú in áit. Cuir cluasaithe breise agus feidhmeanna glantacháin chomhpháirteacha leana le `un_li`, agus glaoch ar `unmount()` nuair a shiostar an leathanach.
+uUES30ptMMLDNq-6boxfgA # Paraiméid agus Easportálacha
+jWO-sqB5lcOGEdcNNYVsyg Filleann `ManageList(dom, item_li, priority, render)` feidhm dhíghabhála.
+yIdhsCuRouZP9GNbM57M-A Is é `dom` an chomhraí ghabhála, is é `item_li` an t-aisean sonraí bunaidh, filleann `priority(item)` tosaíocht uimhriúil, agus déantar ordú seasta ó ard go íseal, gan an t-aisean bunaidh a athrú.
+62UVBV_JpnKm6gx8ZyH2Ww Cruthaíonn `render(item, context)` ábhar in aghaidh gach eilimint sonraí. Áiríonn `context` `row`, `tools`, `menu` agus `un_li`. Is é `row` an nód róna phríomha, is é `tools` nód an limistéir uirlisí, agus bailíonn `un_li` cluasaithe agus feidhmeanna glantacháin chomhpháirteacha leana.
+68EbrEKvR6QNBVk5kIrKxg Cruthaíonn `menu(action_li)` mhéini oibríochta, is é gach eilimint in `action_li` `[pick, iconClass?]`, agus filleann sé feidhm thosaithe DropMenu, `init(title, label_li)`.
+@README.md/ca/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Llista amb prioritat i menú d'operacions
+wEgrjiL8ygMCVD0dtVg3mQ Es mostra per ordre de prioritat, de més alta a més baixa; les prioritats iguals conserven l'ordre original. És adequat per col·locar el compte actual o les dades de contacte principals a la primera fila. La llista original no es modifica.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Selecciona'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` s'executa una vegada per cada element. Penja el contingut principal a `row` i l'avatar o botons addicionals a `tools`. Si l'àrea d'eines està buida, s'omet automàticament.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utilitza [DropMenu](https://webc.site/zh/ui/DropMenu) i, després de seleccionar, crida `pick(trigger)`. El valor retornat per `init(title, label_li)` pot actualitzar el text al mateix lloc. Afegeix els escoltes addicionals i les funcions de neteja dels subcomponents a `un_li`; en sortir de la pàgina, crida `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportació
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` retorna una funció de desmuntatge.
+yIdhsCuRouZP9GNbM57M-A `dom` és el contenidor de muntatge, `item_li` és l'array de dades original i `priority(item)` retorna una prioritat numèrica. L'ordenació estable es fa de més alta a més baixa, i l'array original no es modifica.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` crea el contingut per a cada element. `context` conté `row`, `tools`, `menu` i `un_li`. `row` és el node de la fila principal, `tools` és el node de l'àrea d'eines i `un_li` recull els escoltes i les funcions de neteja dels subcomponents.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` crea un menú d'operacions. Cada element d'`action_li` és `[pick, iconClass?]` i retorna la funció d'inicialització de DropMenu `init(title, label_li)`.
+@README.md/tg/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Рӯйхат бо дараҷаи афзалият ва менюи амалҳо
+wEgrjiL8ygMCVD0dtVg3mQ Дараҷаҳои афзалият аз баландтарин то пасттарин нишон дода мешаванд; барои дараҷаҳои яксон тартиби аслӣ нигоҳ дошта мешавад. Барои гузоштани ҳисоби кунунӣ ё маълумоти асосии тамос дар сатри аввал мувофиқ аст. Рӯйхати аслӣ тағйир дода намешавад.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Интихоб'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` барои ҳар як воҳиди маълумот як бор иҷро мешавад. Қисми асосиро ба `row` ва аватар ё тугмаҳои иловагиро ба `tools` пайваст кунед. Агар минтақаи абзор холӣ бошад, он худ аз худ нест карда мешавад.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` аз [DropMenu](https://webc.site/zh/ui/DropMenu) истифода мебарад; пас аз интихоб `pick(trigger)` иҷро мешавад. `init(title, label_li)`, ки бармегардонад, метавонад матнро дар ҷойи худ навсозӣ кунад. Гӯшкунандаҳои иловагӣ ва функсияҳои поксозии ҷузъҳои зериро ба `un_li` илова кунед; ҳангоми тарк кардани саҳифа `unmount()`-ро иҷро намоед.
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва содирот
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` функсияи ғайрифаъолсозиро бармегардонад.
+yIdhsCuRouZP9GNbM57M-A `dom` контейнери пайвасткунӣ, `item_li` массиви аслии маълумот аст; `priority(item)` дараҷаи афзалиятро ба шакли ададӣ бармегардонад ва маълумотро аз дараҷаи баландтарин то пасттарин ба таври устувор тартиб медиҳад. Массиви аслӣ тағйир дода намешавад.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` барои ҳар як воҳиди маълумот муҳтаво месозад; `context` дорои `row`, `tools`, `menu` ва `un_li` мебошад. `row` унсури сатри асосӣ, `tools` унсури минтақаи абзор ва `un_li` функсияҳои поксозии гӯшкунандаҳо ва ҷузъҳои зериро ҷамъ мекунад.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` менюи амалҳоро месозад; ҳар як унсури `action_li` шакли `[pick, iconClass?]` дорад. Функсияи ибтидогузории DropMenu-и `init(title, label_li)` бармегардонад.
+@README.md/ku/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lîsteya bi pêşengî û menûya operasyonan
+wEgrjiL8ygMCVD0dtVg3mQ Li gorî pêşengiyê ji bilind ber bi nizm ve tê nîşandan; di heman pêşengiyê de rêza orîjînal tê parastin. Ji bo danîna hesabê heyî an agahiyên têkiliyê yên sereke di rêza yekem de guncaw e. Lîsteya orîjînal nayê guhertin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Hilbijêre'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ji bo her daneyekê carekê tê xebitandin. Naveroka sereke bi `row` ve girêdin, wêneyê profîlê an bişkojên zêde bi `tools` ve girêdin. Dema beşa amûran vala be, ew xweber nayê nîşandan.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) bi kar tîne; piştî hilbijartinê `pick(trigger)` tê gazîkirin. `init(title, label_li)` ya vegerandî dikare nivîsê li cihê xwe nûve bike. Dengvedanên zêde û fonksiyonên paqijkirina pêkhateyên bindest bi `un_li` re zêde bikin; dema ji rûpelê derdikevin, `unmount()` gazî bikin.
+uUES30ptMMLDNq-6boxfgA # Parametre û derxistin
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` fonksiyoneke rakirinê vedigerîne.
+yIdhsCuRouZP9GNbM57M-A `dom` konteynira veqetandinê ye, `item_li` rêzika daneyên orîjînal e, `priority(item)` pêşengiyek hejmarî vedigerîne; daneyan li gorî pêşengiyê ji bilind ber bi nizm ve bi awayekî stabîl rêz dike, û rêzika orîjînal nayê guhertin.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ji bo her daneyê naverê diafirîne; `context` `row`, `tools`, `menu` û `un_li` dihewîne. `row` girêka rêza sereke ye, `tools` girêka beşa amûran e, û `un_li` dengvedan û fonksiyonên paqijkirina pêkhateyên bindest berhev dike.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` menûyeke operasyonan diafirîne; her hêmanek di `action_li` de bi şêwaza `[pick, iconClass?]` e, û fonksiyona destpêkirinê ya DropMenu, ango `init(title, label_li)`, vedigerîne.
+@README.md/zh-TW/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # 具有優先順序與操作選單的清單
+wEgrjiL8ygMCVD0dtVg3mQ 依照優先順序由高至低顯示，優先順序相同時則維持原本的排列順序。適合將目前帳號或主要聯絡方式置於第一行。原始清單不會被修改。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['選擇'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` 會對每個資料執行一次。將主內容掛載到 `row`，頭像或額外按鈕則掛載到 `tools`。當工具區為空時會自動省略。
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` 使用 [DropMenu](https://webc.site/zh/ui/DropMenu)，選擇後會呼叫 `pick(trigger)`。回傳的 `init(title, label_li)` 可原地更新文字內容。將額外的監聽器與子元件清理函式加入 `un_li`，離開頁面時會呼叫 `unmount()`。
+uUES30ptMMLDNq-6boxfgA # 參數與匯出
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` 會回傳一個解除掛載的函式。
+yIdhsCuRouZP9GNbM57M-A `dom` 是掛載容器，`item_li` 是原始資料陣列，`priority(item)` 回傳數字優先順序，並按照由高至低的穩定排序方式排列，原始陣列不會被修改。
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` 會針對每個資料建立內容，`context` 包含 `row`、`tools`、`menu` 和 `un_li`。`row` 是主行節點，`tools` 是工具區節點，`un_li` 則用於彙集監聽器與子元件清理函式。
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` 會建立操作選單，`action_li` 中的每個項目都是 `[pick, iconClass?]`，並回傳 DropMenu 的初始化函式 `init(title, label_li)`。
+@README.md/ar/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # قائمة مع أولويات وقائمة عمليات
+wEgrjiL8ygMCVD0dtVg3mQ تُعرض العناصر مرتبةً من أعلى أولوية إلى أدنى. تحافظ العناصر المتساوية في الأولوية على ترتيبها الأصلي. مناسبة لوضع الحساب الحالي أو وسيلة التواصل الرئيسية في السطر الأول. لا يتم تعديل القائمة الأصلية.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['اختيار'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ تُنفَّذ `render(item, { row, tools, menu, un_li })` مرة واحدة لكل عنصر بيانات. يُربط المحتوى الرئيسي بـ `row`، بينما تُربط الصورة الرمزية أو الأزرار الإضافية بـ `tools`. تُستبعد منطقة الأدوات تلقائيًا عندما تكون فارغة.
+zCi3YzHsKC5pCLDqfCXvdw تستخدم `menu([[pick, iconClass?], ...])` مكوّن [DropMenu](https://webc.site/zh/ui/DropMenu)، وعند الاختيار تُستدعى `pick(trigger)`. تتيح الدالة المُرجَعة `init(title, label_li)` تحديث النص في مكانه. أضِف المستمعين الإضافيين ودوال تنظيف المكونات الفرعية إلى `un_li`، وعند مغادرة الصفحة استدعِ `unmount()`.
+uUES30ptMMLDNq-6boxfgA # المعلمات والتصدير
+jWO-sqB5lcOGEdcNNYVsyg تُرجع `ManageList(dom, item_li, priority, render)` دالة إلغاء التثبيت.
+yIdhsCuRouZP9GNbM57M-A `dom` هي حاوية التثبيت، و`item_li` هي مصفوفة البيانات الأصلية، و`priority(item)` تُرجع أولوية عددية، ويتم الفرز بشكل مستقر من الأعلى إلى الأدنى، ولا يتم تعديل المصفوفة الأصلية.
+62UVBV_JpnKm6gx8ZyH2Ww تنشئ `render(item, context)` محتوى لكل عنصر بيانات، ويحتوي `context` على `row` و`tools` و`menu` و`un_li`. `row` هي عقدة السطر الرئيسي، و`tools` هي عقدة منطقة الأدوات، و`un_li` تجمع دوال تنظيف المستمعين والمكونات الفرعية.
+68EbrEKvR6QNBVk5kIrKxg تنشئ `menu(action_li)` قائمة عمليات، حيث يكون كل عنصر في `action_li` على هيئة `[pick, iconClass?]`، وتُرجع دالة تهيئة DropMenu وهي `init(title, label_li)`.
+@README.md/te/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ప్రాధాన్యత మరియు ఆపరేషన్ మెనూతో కూడిన జాబితా
+wEgrjiL8ygMCVD0dtVg3mQ ప్రాధాన్యత అధికం నుండి తక్కువ వరకు ప్రదర్శించబడుతుంది; ఒకే ప్రాధాన్యత ఉన్నవి మూల క్రమంలోనే ఉంటాయి. ప్రస్తుత ఖాతా లేదా ప్రధాన సంప్రదింపు వివరాలను మొదటి వరుసలో ఉంచడానికి సరిపోతుంది. మూల జాబితా మారదు.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ఎంచుకో'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ప్రతి డేటాకు ఒకసారి నిర్వహించబడుతుంది. ప్రధాన భాగాన్ని `row`లో, అవతార్ లేదా అదనపు బటన్‌లను `tools`లో చేర్చండి. టూల్స్ ప్రాంతం ఖాళీగా ఉంటే స్వయంచాలకంగా దాన్ని వదిలేస్తుంది.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu)ను ఉపయోగిస్తుంది; ఎంచుకున్న తర్వాత `pick(trigger)`ను పిలుస్తుంది. తిరిగి వచ్చే `init(title, label_li)` స్థానంలోనే టెక్స్ట్‌ను నవీకరించగలదు. అదనపు లిస్నర్‌లు మరియు సబ్‌కంపోనెంట్‌ల శుభ్రపరచే ఫంక్షన్‌లను `un_li`లో చేర్చండి; పేజీ విడిచిపోయినప్పుడు `unmount()`ను పిలవండి.
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతి
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` డీమౌంట్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది.
+yIdhsCuRouZP9GNbM57M-A `dom` అనేది మౌంట్ చేసే కంటైనర్, `item_li` అనేది మూల డేటా అరే, `priority(item)` సంఖ్యాత్మక ప్రాధాన్యతను తిరిగి ఇస్తుంది; అధికం నుండి తక్కువ వరకు స్థిర క్రమంలో సార్ట్ చేయబడుతుంది, మూల అరే మారదు.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ప్రతి డేటాకు కంటెంట్‌ను సృష్టిస్తుంది; `context`లో `row`, `tools`, `menu` మరియు `un_li` ఉంటాయి. `row` ప్రధాన వరుస నోడ్, `tools` టూల్స్ ప్రాంత నోడ్, `un_li` లిస్నర్‌లు మరియు సబ్‌కంపోనెంట్‌ల శుభ్రపరచే ఫంక్షన్‌లను సేకరిస్తుంది.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ఆపరేషన్ మెనూను సృష్టిస్తుంది; `action_li`లోని ప్రతి ఎంట్రీ `[pick, iconClass?]` రూపంలో ఉంటుంది. ఇది DropMenu యొక్క ఇనిషియలైజేషన్ ఫంక్షన్ `init(title, label_li)`ను తిరిగి ఇస్తుంది.
+@README.md/gu/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # પ્રાથમિકતા અને ઓપરેશન મેનૂ ધરાવતી યાદી
+wEgrjiL8ygMCVD0dtVg3mQ પ્રાથમિકતાના ઊંચાથી નીચા ક્રમ મુજબ દર્શાવે છે; સમાન પ્રાથમિકતા ધરાવતા આઇટમ્સનો મૂળ ક્રમ જાળવે છે. વર્તમાન ખાતું અથવા મુખ્ય સંપર્ક માહિતીને પહેલી હરોળમાં મૂકવા માટે યોગ્ય છે. મૂળ યાદીમાં કોઈ ફેરફાર થતો નથી.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ચૂંટો'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` દરેક ડેટા આઇટમ માટે એક વાર અમલમાં મૂકાય છે. મુખ્ય સામગ્રી `row` સાથે જોડો અને એવટાર અથવા વધારાના બટનો `tools` સાથે જોડો. ટૂલ્સ વિભાગ ખાલી હોય તો તે સ્વચાલિત રીતે છૂપાવી દેવામાં આવે છે.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) નો ઉપયોગ કરે છે; પસંદગી પછી `pick(trigger)` કૉલ કરે છે. પાછું મળતું `init(title, label_li)` સ્થળ પર જ ટેક્સ્ટ અપડેટ કરી શકે છે. વધારાના લિસનર્સ અને સબકમ્પોનેન્ટ્સની સફાઈ ફંક્શનો `un_li` માં ઉમેરો; પૃષ્ઠ છોડતાં `unmount()` કૉલ કરો.
+uUES30ptMMLDNq-6boxfgA # પેરામીટર્સ અને એક્સપોર્ટ્સ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` એક અનમાઉન્ટ ફંક્શન પાછું આપે છે.
+yIdhsCuRouZP9GNbM57M-A `dom` માઉન્ટિંગ કન્ટેનર છે, `item_li` મૂળ ડેટા એરે છે, અને `priority(item)` સંખ્યાત્મક પ્રાથમિકતા પાછી આપે છે. આઇટમ્સ ઊંચીથી નીચી પ્રાથમિકતા અનુસાર સ્થિર રીતે ક્રમબદ્ધ થાય છે; મૂળ એરેમાં કોઈ ફેરફાર થતો નથી.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` દરેક ડેટા આઇટમ માટે સામગ્રી બનાવે છે. `context` માં `row`, `tools`, `menu` અને `un_li` સામેલ છે. `row` મુખ્ય હરોળનો નોડ છે, `tools` ટૂલ્સ વિભાગનો નોડ છે, અને `un_li` લિસનર્સ તથા સબકમ્પોનેન્ટ્સની સફાઈ ફંક્શનો એકત્ર કરે છે.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ઓપરેશન મેનૂ બનાવે છે. `action_li` ના દરેક આઇટમ `[pick, iconClass?]` હોય છે અને તે DropMenu નું ઇનિશિયલાઇઝેશન ફંક્શન `init(title, label_li)` પાછું આપે છે.
+@README.md/as/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # অগ্ৰাধিকাৰ আৰু অপাৰেচন মেনুযুক্ত তালিকা
+wEgrjiL8ygMCVD0dtVg3mQ অগ্ৰাধিকাৰ উচ্চৰ পৰা নিম্ন ক্ৰমে প্ৰদৰ্শন কৰা হয়; একে অগ্ৰাধিকাৰৰবোৰৰ মূল ক্ৰম অক্ষুণ্ণ ৰখা হয়। বৰ্তমানৰ একাউণ্ট বা মুখ্য যোগাযোগ তথ্য প্ৰথম শাৰীত ৰাখিবলৈ উপযুক্ত। মূল তালিকাটো সলনি কৰা নহয়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['চয়ন'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` প্ৰতিটো ডেটাৰ বাবে এবাৰ কাৰ্যকৰী হয়। মূল অংশটো `row`-ত আৰু এভাটাৰ বা অতিৰিক্ত বুটামবোৰ `tools`-ত সংযুক্ত কৰক। টুল অঞ্চলটো খালী থাকিলে স্বয়ংক্ৰিয়ভাৱে বাদ দিয়া হয়।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])`-এ [DropMenu](https://webc.site/zh/ui/DropMenu) ব্যৱহাৰ কৰে; চয়ন কৰাৰ পিছত `pick(trigger)` কল কৰা হয়। ঘূৰাই পোৱা `init(title, label_li)`-এ একে ঠাইতে পাঠ্য আপডেট কৰিব পাৰে। অতিৰিক্ত লিছেনাৰ আৰু ছাব-কম্পোনেণ্টবোৰ ক্লিনআপ ফাংচন `un_li`-ত যোগ কৰক; পৃষ্ঠা এৰি যাওঁতে `unmount()` কল কৰা হয়।
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)`-এ আনমাউণ্ট ফাংচন ঘূৰাই দিয়ে।
+yIdhsCuRouZP9GNbM57M-A `dom` হৈছে মাউণ্ট কৰা কণ্টেইনাৰ, `item_li` হৈছে মূল ডেটাৰ এৰে, আৰু `priority(item)`-এ সংখ্যাগত অগ্ৰাধিকাৰ ঘূৰাই দিয়ে। ডেটাবোৰ উচ্চৰ পৰা নিম্ন ক্ৰমে স্থিৰভাৱে সৰ্ট কৰা হয়; মূল এৰেটো সলনি কৰা নহয়।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)`-এ প্ৰতিটো ডেটাৰ বাবে বিষয়বস্তু সৃষ্টি কৰে; `context`-ত `row`, `tools`, `menu` আৰু `un_li` থাকে। `row` হৈছে মূল শাৰীৰ ন'ড, `tools` হৈছে টুল অঞ্চলৰ ন'ড, আৰু `un_li`-ত লিছেনাৰ তথা ছাব-কম্পোনেণ্টবোৰৰ ক্লিনআপ ফাংচন সংগ্ৰহ কৰা হয়।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)`-এ অপাৰেচন মেনু সৃষ্টি কৰে; `action_li`-ৰ প্ৰতিটো আইটেম হৈছে `[pick, iconClass?]`। ই DropMenu-ৰ ইনিচিয়েলাইজেচন ফাংচন `init(title, label_li)` ঘূৰাই দিয়ে।
+@README.md/hi/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # प्राथमिकता और ऑपरेशन मेनू वाली सूची
+wEgrjiL8ygMCVD0dtVg3mQ प्राथमिकता के अनुसार उच्च से निम्न क्रम में प्रदर्शित करें, समान प्राथमिकता वाले आइटम मूल क्रम में रहते हैं। यह वर्तमान खाते या मुख्य संपर्क जानकारी को पहली पंक्ति में रखने के लिए उपयुक्त है। मूल सूची में कोई बदलाव नहीं किया जाता है।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['चुनें'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` प्रत्येक डेटा आइटम के लिए एक बार निष्पादित होता है। मुख्य सामग्री को `row` में और अवतार या अतिरिक्त बटन को `tools` में जोड़ें। टूल क्षेत्र खाली होने पर इसे स्वतः छोड़ दिया जाता है।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) का उपयोग करता है, चयन के बाद `pick(trigger)` को कॉल किया जाता है। लौटाए गए `init(title, label_li)` से टेक्स्ट को स्थानीय रूप से अपडेट किया जा सकता है। अतिरिक्त लिसनर और सब-कंपोनेंट क्लीनअप फ़ंक्शन को `un_li` में जोड़ें, पेज छोड़ने पर `unmount()` को कॉल करें।
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और एक्सपोर्ट
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` एक अनमाउंट फ़ंक्शन लौटाता है।
+yIdhsCuRouZP9GNbM57M-A `dom` माउंटिंग कंटेनर है, `item_li` मूल डेटा ऐरे है, `priority(item)` एक संख्यात्मक प्राथमिकता लौटाता है, जिसे उच्च से निम्न क्रम में स्थिर रूप से सॉर्ट किया जाता है, और मूल ऐरे में कोई बदलाव नहीं किया जाता है।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` प्रत्येक डेटा आइटम के लिए सामग्री बनाता है, `context` में `row`, `tools`, `menu` और `un_li` शामिल हैं। `row` मुख्य पंक्ति नोड है, `tools` टूल क्षेत्र नोड है, और `un_li` लिसनर और सब-कंपोनेंट क्लीनअप फ़ंक्शन को इकट्ठा करता है।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` एक ऑपरेशन मेनू बनाता है, `action_li` का प्रत्येक आइटम `[pick, iconClass?]` है, और यह DropMenu का इनिशियलाइज़ेशन फ़ंक्शन `init(title, label_li)` लौटाता है।
+@README.md/km/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # បញ្ជីដែលមានអាទិភាព និងម៉ឺនុយប្រតិបត្តិការ
+wEgrjiL8ygMCVD0dtVg3mQ បង្ហាញតាមលំដាប់អាទិភាពពីខ្ពស់ទៅទាប ហើយរក្សាលំដាប់ដើមសម្រាប់អាទិភាពដូចគ្នា។ ស័ក្តិសមសម្រាប់ដាក់គណនីបច្ចុប្បន្ន ឬព័ត៌មានទាក់ទងសំខាន់ៗនៅជួរដំបូង។ បញ្ជីដើមមិនត្រូវបានកែប្រែទេ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ជ្រើសរើស'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ត្រូវបានអនុវត្តម្តងសម្រាប់ទិន្នន័យនីមួយៗ។ ភ្ជាប់ផ្នែកសំខាន់ទៅ `row` ហើយរូបតំណាង ឬប៊ូតុងបន្ថែមទៅ `tools`។ នៅពេលផ្នែកឧបករណ៍ទទេ វានឹងត្រូវលុបចោលដោយស្វ័យប្រវត្តិ។
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` ប្រើ [DropMenu](https://webc.site/zh/ui/DropMenu) ហើ�ក្រោយពេលជ្រើសរើស វាហៅ `pick(trigger)`។ `init(title, label_li)` ដែលត្រូវបានត្រឡប់មកវិញអាចធ្វើបច្ចុប្បន្នភាពអត្ថបទនៅកន្លែងបាន។ បន្ថែមអនុគមន៍ស្តាប់បន្ថែម និងអនុគមន៍សម្អាតសមាសភាគរងទៅ `un_li` ហើយហៅ `unmount()` នៅពេលចាកចេញពីទំព័រ។
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រ និងការនាំចេញ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ត្រឡប់អនុគមន៍ដោះដែរ។
+yIdhsCuRouZP9GNbM57M-A `dom` គឺជាធាតុផ្ទុកសម្រាប់ភ្ជាប់ `item_li` គឺជាអារេទិន្នន័យដើម `priority(item)` ត្រឡប់តម្លៃអាទិភាពជាលេខ ហើយធ្វើការចាត់ថ្នាក់ដោយស្ថិរភាពតាមលំដាប់ពីខ្ពស់ទៅទាប ដោយមិនកែប្រែអារេដើមឡើយ។
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` បង្កើតមាតិកាសម្រាប់ទិន្នន័យនីមួយៗ ដោយ `context` រួមមាន `row`、`tools`、`menu` និង `un_li`។ `row` គឺជាធាតុជួរឈរសំខាន់ `tools` គឺជាធាតុផ្នែកឧបករណ៍ ហើយ `un_li` ប្រមូលអនុគមន៍ស្តាប់ និងអនុគមន៍សម្អាតសមាសភាគរង។
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` បង្កើតម៉ឺនុយប្រតិបត្តិការ ដោយធាតុនីមួយៗក្នុង `action_li` មានទម្រង់ `[pick, iconClass?]` ហើយវាត្រឡប់អនុគមន៍ចាប់ផ្តើមរបស់ DropMenu ដែលមានទម្រង់ `init(title, label_li)`។
+@README.md/nl/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Een lijst met prioriteit en actiemenu
+wEgrjiL8ygMCVD0dtVg3mQ Wordt weergegeven van hoog naar lage prioriteit; bij gelijke prioriteit blijft de oorspronkelijke volgorde behouden. Geschikt om het huidige account of de belangrijkste contactgegevens op de eerste regel te plaatsen. De oorspronkelijke lijst wordt niet gewijzigd.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Kiezen'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` wordt één keer per item uitgevoerd. Koppel de hoofdinhoud aan `row` en de profielfoto of extra knoppen aan `tools`. Als het toolgebied leeg is, wordt het automatisch weggelaten.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` maakt gebruik van [DropMenu](https://webc.site/zh/ui/DropMenu). Na selectie wordt `pick(trigger)` aangeroepen. De geretourneerde `init(title, label_li)` kan de tekst ter plekke bijwerken. Voeg extra event listeners en opruimfuncties voor subcomponenten toe aan `un_li`; bij het verlaten van de pagina wordt `unmount()` aangeroepen.
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` retourneert een ontkoppelingsfunctie.
+yIdhsCuRouZP9GNbM57M-A `dom` is de container waaraan de lijst wordt gekoppeld, `item_li` is de oorspronkelijke data-array, en `priority(item)` retourneert een numerieke prioriteit. De lijst wordt stabiel gesorteerd van hoog naar lage prioriteit; de oorspronkelijke array wordt niet gewijzigd.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` creëert de inhoud voor elk item. `context` bevat `row`, `tools`, `menu` en `un_li`. `row` is het knooppunt van de hoofdregel, `tools` is het knooppunt van het toolgebied, en `un_li` verzamelt event listeners en opruimfuncties voor subcomponenten.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` creëert een actiemenu. Elk item in `action_li` is een `[pick, iconClass?]`. De functie retourneert de initialisatiefunctie `init(title, label_li)` voor DropMenu.
+@README.md/or/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ପ୍ରାଥମିକତା ଓ କାର୍ଯ୍ୟ ମେନୁ ସହ ଥିବା ତାଲିକା
+wEgrjiL8ygMCVD0dtVg3mQ ଉଚ୍ଚରୁ ନିମ୍ନ ପ୍ରାଥମିକତା ଅନୁଯାୟୀ ଦେଖାଯାଏ, ସମାନ ପ୍ରାଥମିକତାରେ ମୂଳ କ୍ରମ ବଜାୟ ରହେ। ବର୍ତ୍ତମାନର ଖାତା କିମ୍ବା ମୁଖ୍ୟ ଯୋଗାଯୋଗ ମାଧ୍ୟମକୁ ପ୍ରଥମ ଧାଡ଼ିରେ ରଖିବା ପାଇଁ ଉପଯୁକ୍ତ। ମୂଳ ତାଲିକା ପରିବର୍ତ୍ତିତ ହେବ ନାହିଁ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ଛାୟନ'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ପ୍ରତ୍ୟେକ ଡାଟା ପାଇଁ ଥରେ ଚାଳିତ ହୁଏ। ମୂଳ ଅଂଶକୁ `row`ରେ, ଅଭାତ କିମ୍ବା ଅତିରିକ୍ତ ବଟନ୍‌କୁ `tools`ରେ ସଂଯୋଜିତ କରନ୍ତୁ। ଟୁଲ୍ ଅଂଶ ଖାଲି ଥିଲେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ବାଦ୍ ଦିଆଯାଏ।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) ବ୍ୟବହାର କରେ, ଛାୟନ ପରେ `pick(trigger)` କୁ କଲ୍ କରାଯାଏ। ଫେରାଇଥିବା `init(title, label_li)` ସ୍ଥାନୀୟ ଭାବେ ପାଠ୍ୟ ଅଦ୍ୟତନ କରିପାରେ। ଅତିରିକ୍ତ ଶ୍ରୋତା ଓ ଉପ-ଉପାଦାନର ଶୁଦ୍ଧିକରଣ ଫଙ୍କସନ୍‌ଗୁଡ଼ିକୁ `un_li`ରେ ଯୋଡ଼ନ୍ତୁ, ପୃଷ୍ଠା ଛାଡ଼ିବାବେଳେ `unmount()` କୁ କଲ୍ କରାଯାଏ।
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର ଓ ଏକ୍ସପୋର୍ଟ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଏ।
+yIdhsCuRouZP9GNbM57M-A `dom` ହେଉଛି ମାଉଣ୍ଟିଂ କଣ୍ଟେନର, `item_li` ହେଉଛି ମୂଳ ଡାଟା ଆରେ, `priority(item)` ସଂଖ୍ୟାତ୍ମକ ପ୍ରାଥମିକତା ଫେରାଏ, ଉଚ୍ଚରୁ ନିମ୍ନ କ୍ରମରେ ସ୍ଥିର ଭାବେ ସୋର୍ଟ କରାଯାଏ, ମୂଳ ଆରେ ପରିବର୍ତ୍ତିତ ହେବ ନାହିଁ।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ପ୍ରତ୍ୟେକ ଡାଟା ପାଇଁ ବିଷୟବସ୍ତୁ ସୃଷ୍ଟି କରେ, `context`ରେ `row`, `tools`, `menu` ଏବଂ `un_li` ରହିଛି। `row` ହେଉଛି ମୁଖ୍ୟ ଧାଡ଼ି ନୋଡ୍, `tools` ହେଉଛି ଟୁଲ୍ ଅଂଶର ନୋଡ୍, `un_li` ଶ୍ରୋତା ଓ ଉପ-ଉପାଦାନର ଶୁଦ୍ଧିକରଣ ଫଙ୍କସନ୍‌ଗୁଡ଼ିକୁ ସଂଗ୍ରହ କରେ।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` କାର୍ଯ୍ୟ ମେନୁ ସୃଷ୍ଟି କରେ, `action_li`ର ପ୍ରତ୍ୟେକ ଆଇଟମ୍ ହେଉଛି `[pick, iconClass?]`, DropMenuର ଇନିସିଆଲାଇଜେସନ୍ ଫଙ୍କସନ୍ `init(title, label_li)` ଫେରାଏ।
+@README.md/my/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ဦးစားပေးမှုနှင့် လုပ်ဆောင်ချက်မီနူးပါ စာရင်း
+wEgrjiL8ygMCVD0dtVg3mQ ဦးစားပေးမှု အမြင့်ဆုံးမှ အနိမ့်ဆုံးအလိုက် ပြသပြီး ဦးစားပေးမှုတူညီပါက မူလအစဉ်အတိုင်း ထိန်းသိမ်းထားသည်။ လက်ရှိအကောင့် သို့မဟုတ် အဓိကဆက်သွယ်ရေးအချက်အလက်ကို ပထမတန်းတွင် ထားရန် သင့်တော်သည်။ မူလစာရင်းကို မပြောင်းလဲပေ။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ရွေးချယ်'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` သည် ဒေတာတစ်ခုစီအတွက် တစ်ကြိမ်စီ အကောင်အထည်ဖော်သည်။ အဓိကအပိုင်းကို `row` တွင် ချိတ်ဆက်ပြီး ပုံသွင်းပုံ သို့မဟုတ် အပိုဘတ်န်များကို `tools` တွင် ချိတ်ဆက်နိုင်သည်။ ကိရိယာဧရိယာ ချန်လှပ်ပါက အလိုအလျောက် ဖယ်ရှားပေးသည်။
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` သည် [DropMenu](https://webc.site/zh/ui/DropMenu) ကို အသုံးပြုပြီး ရွေးချယ်ပြီးနောက် `pick(trigger)` ကို ခေါ်ဆိုသည်။ ပြန်လည်ရရှိသော `init(title, label_li)` ဖြင့် စာသားကို နေရာတင် အပ်ဒိတ်လုပ်နိုင်သည်။ အပိုစောင့်ကြည့်မှုများနှင့် အစိတ်အပိုင်းခွဲများကို ဖယ်ရှားရန် လုပ်ဆောင်ချက်များကို `un_li` တွင် ထည့်သွင်းထားပြီး စာမျက်နှာမှ ထွက်ခွာသည့်အခါ `unmount()` ကို ခေါ်ဆိုသည်။
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် ပြန်လည်တင်ပြချက်များ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` သည် ဖယ်ရှားရန် လုပ်ဆောင်ချက်တစ်ခုကို ပြန်လည်ပေးသည်။
+yIdhsCuRouZP9GNbM57M-A `dom` သည် ချိတ်ဆက်ရန် အမြှေးပင်ဖြစ်ပြီး `item_li` သည် မူလဒေတာအမ်းမှုဖြစ်သည်။ `priority(item)` သည် ကိန်းပြည့်ဦးစားပေးမှုတစ်ခုကို ပြန်လည်ပေးပြီး အမြင့်ဆုံးမှ အနိမ့်ဆုံးအလိုက် တည်ငြိမ်စွာ စီစဉ်သည်။ မူလအမ်းမှုကို မပြောင်းလဲပေ။
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` သည် ဒေတာတစ်ခုစီအတွက် အကြောင်းအရာကို ဖန်တီးပြီး `context` တွင် `row`၊ `tools`၊ `menu` နှင့် `un_li` တို့ ပါဝင်သည်။ `row` သည် အဓိကတန်းနိုဒ်ဖြစ်ပြီး `tools` သည် ကိရိယာဧရိယာနိုဒ်ဖြစ်သည်။ `un_li` တွင် စောင့်ကြည့်မှုများနှင့် အစိတ်အပိုင်းခွဲများကို ဖယ်ရှားရန် လုပ်ဆောင်ချက်များကို စုဆောင်းထားသည်။
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` သည် လုပ်ဆောင်ချက်မီနူးတစ်ခုကို ဖန်တီးပြီး `action_li` ရှိ အစိတ်အပိုင်းတစ်ခုစီသည် `[pick, iconClass?]` ဖြစ်သည်။ DropMenu ၏ အစပြုလုပ်ဆောင်ချက် `init(title, label_li)` ကို ပြန်လည်ပေးသည်။
+@README.md/mr/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # प्राधान्य आणि क्रिया-मेनू असलेली यादी
+wEgrjiL8ygMCVD0dtVg3mQ प्राधान्यानुसार उच्चतम ते निम्नतम क्रमाने दर्शविते; समान प्राधान्य असल्यास मूळ क्रम कायम राहतो. सध्याचे खाते किंवा प्रमुख संपर्कमामले पहिल्या ओळीत ठेवण्यासाठी हे योग्य आहे. मूळ यादीमध्ये कोणताही बदल होत नाही.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['निवड'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` प्रत्येक डेटा-आइटमसाठी एकदा कार्यान्वित होते. मुख्य सामग्री `row` मध्ये आणि अवतार किंवा अतिरिक्त बटणे `tools` मध्ये जोडा. साधन-विभाग रिक्त असल्यास तो स्वयंचलितपणे वगळला जातो.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` हे [DropMenu](https://webc.site/zh/ui/DropMenu) वापरते; निवड केल्यानंतर `pick(trigger)` कार्यान्वित होते. परत मिळणारे `init(title, label_li)` मध्ये मजकूर थेट अद्ययावत करता येतो. अतिरिक्त लिसनर आणि उपघटकांच्या निराकरण-फंक्शन्स `un_li` मध्ये जोडा; पृष्ठ सोडताना `unmount()` कार्यान्वित केले जाते.
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर आणि एक्सपोर्ट
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` हे अनमाउंट-फंक्शन परत करते.
+yIdhsCuRouZP9GNbM57M-A `dom` हा माउंटिंग कंटेनर आहे, `item_li` ही मूळ डेटा-अॅरे आहे, आणि `priority(item)` हे संख्यात्मक प्राधान्य परत करते; डेटा उच्चतम ते निम्नतम प्राधान्यानुसार स्थिरपणे क्रमबद्ध केला जातो, मूळ अॅरेमध्ये कोणताही बदल होत नाही.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` प्रत्येक डेटा-आइटमसाठी सामग्री तयार करते. `context` मध्ये `row`, `tools`, `menu` आणि `un_li` यांचा समावेश असतो. `row` हा मुख्य ओळीचा नोड आहे, `tools` हा साधन-विभागाचा नोड आहे, आणि `un_li` मध्ये लिसनर व उपघटकांच्या निराकरण-फंक्शन्स संकलित केले जातात.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` हे क्रिया-मेनू तयार करते. `action_li` मधील प्रत्येक घटक `[pick, iconClass?]` असतो आणि ते DropMenu चे इनिशियलायझेशन-फंक्शन `init(title, label_li)` परत करते.
+@README.md/am/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # የቅድሚያ ስሪትና የአሠራር ምናባዊ ዝርዝር
+wEgrjiL8ygMCVD0dtVg3mQ በቅድሚያ ከፍተኛ ከዝቅተኛ ወደ ታች ያሳያል፤ ተመሳሳይ ቅድሚያ ያላቸው ደግሞ የመጀመሪያውን ቅደም ተከተል ይጠብቃሉ። የአሁኑን መለያ ወይም ዋና የመገናኛ መረጃዎችን በመጀመሪያው ረድፍ ለማስቀመጥ ተስማሚ ነው። የመጀመሪያው ዝርዝር አይለወጥም።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['መርጥ'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ለእያንዳንዱ መረጃ አንድ ጊዜ ይሠራል። ዋናውን ክፍል በ `row` ላይ፣ ምስል ወይም ተጨማሪ ቁልፍን ደግሞ በ `tools` ላይ ያስገቡ። የመሳሪያዎቹ ክፍል ባዶ ከሆነ በራሱ ይዘልቃል።
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu)ን ይጠቀማል፤ ከመረጡ በኋላ `pick(trigger)`ን ይጠራል። የሚመለሰው `init(title, label_li)` ደግሳ ጽሑፉን በቦታው ላይ ማዘመን ይችላል። ተጨማሪ ተከታይ ማስተላለፎችንና የንዑስ ክፍሎችን የማጽዳት ተግባራትን ወደ `un_li` ያክሉ፤ ገጹን ሲወጡ `unmount()`ን ይጠሩ።
+uUES30ptMMLDNq-6boxfgA # መለኪያዎችና የሚያወጡት
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` የማጽዳት ተግባርን ይመልሳል።
+yIdhsCuRouZP9GNbM57M-A `dom` የሚገጠምበት መያዣ ነው፣ `item_li` የመጀመሪያው የመረጃ ሰንጠረዥ ነው፣ `priority(item)` ደግሞ የቁጥር ቅድሚያን ይመልሳል፤ ከፍተኛ ከዝቅተኛ ወደ ታች በተረጋጋ ሁኔታ ይመደባል፣ የመጀመሪያው ሰንጠረዥ አይለወጥም።
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ለእያንዳንዱ መረጃ ይዘትን ይፈጥራል፤ `context` ደግሞ `row`፣ `tools`፣ `menu` እና `un_li`ን ይይዛል። `row` ዋናው የረድፍ ኖድ ነው፣ `tools` የመሳሪያዎቹ ክፍል ኖድ ነው፣ `un_li` ደግሞ ተከታይ ማስተላለፎችንና የንዑስ ክፍሎችን የማጽዳት ተግባራትን ይሰበስባል።
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` የአሠራር ምናባዊ ዝርዝርን ይፈጥራል፤ በ `action_li` ውስጥ ያለው እያንዳንዱ አባል `[pick, iconClass?]` ነው፣ የሚመለሰው ደግሞ የDropMenu የመጀመሪያ ማስጀመሪያ ተግባር `init(title, label_li)` ነው።
+@README.md/ta/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # முன்னுரிமை மற்றும் செயல்பாட்டு மெனுவுடன் கூடிய பட்டியல்
+wEgrjiL8ygMCVD0dtVg3mQ அதிக முன்னுரிமை முதல் குறைந்த முன்னுரிமை வரை காட்டப்படும்; ஒரே முன்னுரிமை கொண்டவை அசல் வரிசையிலேயே இருக்கும். தற்போதைய கணக்கு அல்லது முக்கிய தொடர்புத் தகவல்களை முதல் வரியில் வைக்க இது பொருத்தமானது. அசல் பட்டியல் மாற்றமடையாது.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['தேர்ந்தெடுக்க'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ஒவ்வொரு தரவுப் பதிவுக்கும் ஒருமுறை செயல்படும். முக்கிய உள்ளடக்கத்தை `row`-இலும், ஐகான் அல்லது கூடுதல் பட்டிகளை `tools`-இலும் இணைக்கவும். கருவிப் பகுதி காலியாக இருந்தால் அது தானாக மறைக்கப்படும்.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu)-ஐ பயன்படுத்துகிறது; தேர்ந்தெடுத்த பிறகு `pick(trigger)` அழைக்கப்படும். திரும்பப் பெறப்படும் `init(title, label_li)` மூலம் உள்ளடக்கத்தை அந்த இடத்திலேயே புதுப்பிக்கலாம். கூடுதல் கேட்பான்கள் மற்றும் துணைக் கூறுகளை நீக்கும் செயல்பாடுகளை `un_li`-இல் சேர்க்கவும்; பக்கத்தை விட்டு வெளியேறும்போது `unmount()`-ஐ அழைக்கவும்.
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` நீக்கும் செயல்பாட்டைத் திரும்பப் பெறும்.
+yIdhsCuRouZP9GNbM57M-A `dom` என்பது இணைக்கும் கொள்கலன்; `item_li` என்பது அசல் தரவுத் தொகுப்பு; `priority(item)` ஒரு எண்ணைத் திரும்பப் பெறும். தரவுகள் அதிக முன்னுரிமை முதல் குறைந்த முன்னுரிமை வரை நிலையான வரிசையில் அமைக்கப்படும்; அசல் தொகுப்பு மாற்றமடையாது.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ஒவ்வொரு தரவுப் பதிவுக்கும் உள்ளடக்கத்தை உருவாக்கும்; `context`-இல் `row`, `tools`, `menu` மற்றும் `un_li` ஆகியவை அடங்கும். `row` முக்கிய வரி நோட்டாகவும், `tools` கருவிப் பகுதி நோட்டாகவும், `un_li` கேட்பான்கள் மற்றும் துணைக் கூறுகளை நீக்கும் செயல்பாடுகளைச் சேகரிக்கும் இடமாகவும் செயல்படும்.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` செயல்பாட்டு மெனுவை உருவாக்கும்; `action_li`-இன் ஒவ்வொரு பதிவும் `[pick, iconClass?]` வடிவில் இருக்கும். இது DropMenu-வின் தொடக்கச் செயல்பாடான `init(title, label_li)`-ஐத் திரும்பப் பெறும்.
+@README.md/lo/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ລິສຕ໌ທີ່ມີລະດັບຄວາມສຳຄັນ ແລະ ໜ້າຕ່າງຄ່າມື
+wEgrjiL8ygMCVD0dtVg3mQ ສະແດງຕາມລະດັບຄວາມສຳຄັນຈາກສູງຫາຕ່ຳ, ຫາກມີລະດັບຄວາມສຳຄັນເທົ່າກັນຈະຮັກສາລຳດັບເດີມໄວ້. ເໝາະສົມສຳລັບການວາງບັນຊີປັດຈຸບັນ ຫຼື ຂໍ້ມູນຕິດຕໍ່ຫຼັກໄວ້ທີ່ແຖວທຳອິດ. ລິສຕ໌ເດີມຈະບໍ່ຖືກແກ້ໄຂ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ເລືອກ'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ຈະຖືກເຮັດຄັ້ງໜຶ່ງສຳລັບແຕ່ລະຂໍ້ມູນ. ໃຫ້ເຊື່ອມຕໍ່ສ່ວນຫຼັກກັບ `row`, ສ່ວນຮູບໂປຣໄຟລ໌ ຫຼື ປຸ່ມເພີ່ມເຕີມໃຫ້ເຊື່ອມຕໍ່ກັບ `tools`. ຫາກພື້ນທີ່ເຄື່ອງມືເປັນໄວ້ວ່າງຈະຖືກລີບອັດໂດຍອັດຕະໂນມັດ.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` ໃຊ້ [DropMenu](https://webc.site/zh/ui/DropMenu), ຫຼັງຈາກເລືອກແລ້ວຈະເອີ້ນໃຊ້ `pick(trigger)`. `init(title, label_li)` ທີ່ສົ່ງຄືນສາມາດອັບເດດຂໍ້ຄວາມໄດ້ທັນທີ. ໃຫ້ເພີ່ມຟັງຊັນຕິດຕາມເພີ່ມເຕີມ ແລະ ຟັງຊັນລ້າງສ່ວນປະກອບຍ່ອຍໄປໄວ້ໃນ `un_li`, ເມື່ອອອກຈາກໜ້າຈະເອີ້ນໃຊ້ `unmount()`.
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ການສົ່ງອອກ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ສົ່ງຄືນຟັງຊັນລ້າງ.
+yIdhsCuRouZP9GNbM57M-A `dom` ແມ່ນຖັງທີ່ໃຊ້ຕິດຕັ້ງ, `item_li` ແມ່ນອາເຣ ຂໍ້ມູນເດີມ, `priority(item)` ສົ່ງຄືນຄ່າລະດັບຄວາມສຳຄັນເປັນຕົວເລກ, ແລ້ວຈັດລຽງຢ່າງໝັ້ນຄົງຈາກສູງຫາຕ່ຳ, ອາເຣເດີມຈະບໍ່ຖືກແກ້ໄຂ.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ສ້າງເນື້ອຫາສຳລັບແຕ່ລະຂໍ້ມູນ, `context` ລວມມີ `row`, `tools`, `menu` ແລະ `un_li`. `row` ແມ່ນໂນດຂອງແຖວຫຼັກ, `tools` ແມ່ນໂນດຂອງພື້ນທີ່ເຄື່ອງມື, `un_li` ໃຊ້ເກັບຟັງຊັນຕິດຕາມ ແລະ ຟັງຊັນລ້າງສ່ວນປະກອບຍ່ອຍ.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ສ້າງໜ້າຕ່າງຄ່າມື, ແຕ່ລະໂຕໃນ `action_li` ແມ່ນ `[pick, iconClass?]`, ແລະ ສົ່ງຄືນຟັງຊັນເລີ່ມຕົ້ນຂອງ DropMenu ຄື `init(title, label_li)`.
+@README.md/ml/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # പ്രാധാന്യവും ഓപ്പറേഷൻ മെനുവുമുള്ള ലിസ്റ്റ്
+wEgrjiL8ygMCVD0dtVg3mQ പ്രാധാന്യം ഉയർന്നതിൽനിന്ന് താഴ്ന്നതിലേക്ക് പ്രദർശിപ്പിക്കും; ഒരേ പ്രാധാന്യമുള്ളവയുടെ യഥാർത്ഥ ക്രമം നിലനിർത്തും. നിലവിലെ അക്കൗണ്ടോ പ്രധാന ബന്ധപ്പെടൽ വിവരങ്ങളോ ആദ്യ വരിയിൽ വെക്കാൻ ഇത് അനുയോജ്യമാണ്. യഥാർത്ഥ ലിസ്റ്റ് മാറ്റമില്ലാതെ നിലനിർത്തും.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['തിരഞ്ഞെടുക്കുക'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ഓരോ ഡാറ്റയ്ക്കും ഒരിക്കൽ പ്രവർത്തിക്കും. പ്രധാന ഉള്ളടക്കം `row`-ൽ ചേർക്കുക; അവതാരമോ അധിക ബട്ടണുകളോ `tools`-ൽ ചേർക്കുക. ടൂൾ വിഭാഗം ശൂന്യമാണെങ്കിൽ അത് സ്വയം ഒഴിവാക്കും.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) ഉപയോഗിക്കുന്നു; തിരഞ്ഞെടുത്തുകഴിഞ്ഞാൽ `pick(trigger)` കോൾ ചെയ്യും. തിരിച്ചുവരുന്ന `init(title, label_li)` ഉപയോഗിച്ച് ടെക്സ്റ്റ് അതേ സ്ഥാനത്തുതന്നെ അപ്ഡേറ്റ് ചെയ്യാം. അധിക ലിസ്റ്റണറുകളും സബ്‌കമ്പോണന്റുകൾ ക്ലീൻ ചെയ്യുന്ന ഫങ്ഷനുകളും `un_li`-യിൽ ചേർക്കുക; പേജ് വിടുമ്പോൾ `unmount()` കോൾ ചെയ്യുക.
+uUES30ptMMLDNq-6boxfgA # പാരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ഒരു അൺമൗണ്ട് ഫങ്ഷൻ തിരിച്ചുനൽകും.
+yIdhsCuRouZP9GNbM57M-A `dom` മൗണ്ട് ചെയ്യാനുള്ള കണ്ടെയ്നറാണ്; `item_li` യഥാർത്ഥ ഡാറ്റ അറേയാണ്; `priority(item)` ഒരു സംഖ്യാത്മക പ്രാധാന്യം തിരിച്ചുനൽകും. ഉയർന്നതിൽനിന്ന് താഴ്ന്നതിലേക്ക് സ്ഥിരമായി സോർട്ട് ചെയ്യുമ്പോൾ യഥാർത്ഥ അറേ മാറ്റമില്ലാതെ നിലനിർത്തും.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ഓരോ ഡാറ്റയ്ക്കും ഉള്ളടക്കം സൃഷ്ടിക്കും; `context`-ൽ `row`, `tools`, `menu`, `un_li` എന്നിവ ഉൾപ്പെടും. `row` പ്രധാന വരി നോഡാണ്; `tools` ടൂൾ വിഭാഗത്തിന്റെ നോഡാണ്; `un_li` ലിസ്റ്റണറുകളും സബ്‌കമ്പോണന്റുകൾ ക്ലീൻ ചെയ്യുന്ന ഫങ്ഷനുകളും ശേഖരിക്കുന്നു.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ഒരു ഓപ്പറേഷൻ മെനു സൃഷ്ടിക്കും; `action_li`-യിലെ ഓരോ എന്ട്രിയും `[pick, iconClass?]` ആണ്. ഇത് DropMenu-യുടെ ഇനിഷ്യലൈസേഷൻ ഫങ്ഷനായ `init(title, label_li)` തിരിച്ചുനൽകും.
+@README.md/si/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ප්‍රමුඛතාව සහ ක්‍රියා මෙනුවක් සහිත ලැයිස්තුවක්
+wEgrjiL8ygMCVD0dtVg3mQ ප්‍රමුඛතාව ඉහළ සිට පහළ දක්වා පෙන්වයි; එකම ප්‍රමුඛතාවක් ඇති අයගේ මුල් පෙළ නොවෙනස්ව තබයි. වර්තමාන ගිණුම හෝ ප්‍රධාන සන්නිවේදන තොරතුරු මුල් පේළියේ තැබීමට සුදුසුය. මුල් ලැයිස්තුව වෙනස් නොකෙරේ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['තෝරන්න'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` සෑම දත්තයක් සඳහාම එක් වරක් ක්‍රියාත්මක වේ. ප්‍රධාන අංගය `row` වෙත ද, ඡායාරූපය හෝ අමතර බොත්තම් `tools` වෙත ද සම්බන්ධ කරන්න. මෙවලම් කොටස හිස් නම් එය ස්වයංක්‍රීයව නොපෙන්වයි.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) භාවිත කරයි; තෝරාගැනීමෙන් පසු `pick(trigger)` ක්‍රියාත්මක වේ. ආපසු ලැබෙන `init(title, label_li)` මඟින් පෙළ ස්ථානීයව යාවත්කාලීන කළ හැක. අමතර සවන් සහ උප සංරචකවල පිරිසිදු කිරීමේ ශ්‍රිත `un_li` වෙත එක් කරන්න; පිටුවෙන් ඉවත් වන විට `unmount()` ක්‍රියාත්මක වේ.
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ අපනයන
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ඉවත් කිරීමේ ශ්‍රිතයක් ආපසු ලබා දෙයි.
+yIdhsCuRouZP9GNbM57M-A `dom` යනු සම්බන්ධ කිරීමේ පාත්‍රයයි, `item_li` යනු මුල් දත්ත ඇරේ එකකි, `priority(item)` සංඛ්‍යාත්මක ප්‍රමුඛතාවක් ආපසු ලබා දෙයි; දත්ත ඉහළ සිට පහළ දක්වා ස්ථාවර ලෙස පෙළගස්වන අතර මුල් ඇරේ එක වෙනස් නොකෙරේ.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` සෑම දත්තයක් සඳහාම අන්තර්ගතය නිර්මාණය කරයි; `context` තුළ `row`, `tools`, `menu` සහ `un_li` ඇතුළත් වේ. `row` යනු ප්‍රධාන පේළි නෝඩයයි, `tools` යනු මෙවලම් කොටසේ නෝඩයයි, `un_li` යනු සවන් සහ උප සංරචක පිරිසිදු කිරීමේ ශ්‍රිත එකතු කරන්නාය.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ක්‍රියා මෙනුවක් නිර්මාණය කරයි; `action_li` හි සෑම අයක්ම `[pick, iconClass?]` වේ. එය DropMenu හි ආරම්භක ශ්‍රිතය වන `init(title, label_li)` ආපසු ලබා දෙයි.
+@README.md/hy/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Առաջնահերթությամբ և գործողությունների ընտրացանկով ցանկ
+wEgrjiL8ygMCVD0dtVg3mQ Ցուցադրվում է առաջնահերթության նվազման կարգով, իսկ նույն առաջնահերթությամբ տարրերը պահպանում են իրենց սկզբնական հերթականությունը։ Հարմար է ներկայիս հաշիվը կամ հիմնական կապի միջոցը առաջին տողում տեղադրելու համար։ Սկզբնական ցանկը չի փոփոխվում։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Ընտրել'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })`-ը կատարվում է յուրաքանչյուր տվյալի համար մեկ անգամ։ Հիմնական բովանդակությունը կապեք `row`-ին, իսկ ավատարը կամ լրացուցիչ կոճակները՝ `tools`-ին։ Եթե գործիքների հատվածը դատարկ է, այն ինքնաբերաբար չի ցուցադրվի։
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])`-ը օգտագործում է [DropMenu](https://webc.site/zh/ui/DropMenu)-ն, իսկ ընտրելուց հետո կանչում է `pick(trigger)`-ը։ Վերադարձվող `init(title, label_li)`-ը թույլ է տալիս տեղում թարմացնել տեքստը։ Լրացուցիչ դիտարկիչներն ու ենթաբաղադրիչների մաքրման ֆունկցիաները ավելացրեք `un_li`-ին, իսկ էջից դուրս գալիս կանչեք `unmount()`-ը։
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտահանումներ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)`-ը վերադարձնում է ապաբեռնման ֆունկցիա։
+yIdhsCuRouZP9GNbM57M-A `dom`-ը կապման կոնտեյներն է, `item_li`-ն՝ սկզբնական տվյալների զանգվածը, իսկ `priority(item)`-ը վերադարձնում է թվային առաջնահերթությունը։ Զանգվածը կարգավորվում է առաջնահերթության նվազման կարգով՝ ապահովելով կայունություն, իսկ սկզբնական զանգվածը չի փոփոխվում։
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)`-ը ստեղծում է յուրաքանչյուր տվյալի բովանդակությունը։ `context`-ը ներառում է `row`, `tools`, `menu` և `un_li`։ `row`-ը հիմնական տողի հանգույցն է, `tools`-ը՝ գործիքների հատվածի հանգույցը, իսկ `un_li`-ում հավաքվում են դիտարկիչներն ու ենթաբաղադրիչների մաքրման ֆունկցիաները։
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)`-ը ստեղծում է գործողությունների ընտրացանկ։ `action_li`-ի յուրաքանչյուր տարրը ունի `[pick, iconClass?]` տեսքը, իսկ ֆունկցիան վերադարձնում է DropMenu-ի սկզբնականացման `init(title, label_li)` ֆունկցիան։
+@README.md/bn/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # অগ্রাধিকার ও অপারেশন মেনুসহ তালিকা
+wEgrjiL8ygMCVD0dtVg3mQ অগ্রাধিকার অনুযায়ী উচ্চ থেকে নিম্ন ক্রমে প্রদর্শন করা হয়; একই অগ্রাধিকারের আইটেমগুলোর মূল ক্রম অপরিবর্তিত থাকে। বর্তমান অ্যাকাউন্ট বা প্রধান যোগাযোগের তথ্য প্রথম সারিতে রাখার জন্য উপযুক্ত। মূল তালিকা পরিবর্তিত হবে না।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['নির্বাচন'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` প্রতিটি ডেটার জন্য একবার নির্বাহিত হয়। মূল বিষয়টি `row`-এ এবং অ্যাভাটার বা অতিরিক্ত বোতাম `tools`-এ সংযুক্ত করুন। টুল অঞ্চল খালি থাকলে স্বয়ংক্রিয়ভাবে বাদ দেওয়া হবে।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) ব্যবহার করে; নির্বাচনের পর `pick(trigger)` কল করা হয়। ফেরত পাওয়া `init(title, label_li)` দিয়ে স্থানীয়ভাবে লেখা আপডেট করা যায়। অতিরিক্ত লিসেনার এবং সাব-কম্পোনেন্ট পরিষ্কারকরণ ফাংশন `un_li`-তে যোগ করুন; পৃষ্ঠা ছাড়লে `unmount()` কল করা হয়।
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` একটি আনমাউন্ট ফাংশন ফেরত দেয়।
+yIdhsCuRouZP9GNbM57M-A `dom` হলো মাউন্টিং কনটেইনার, `item_li` হলো মূল ডেটা অ্যারে, আর `priority(item)` একটি সংখ্যাগত অগ্রাধিকার ফেরত দেয়; আইটেমগুলো উচ্চ থেকে নিম্ন ক্রমে স্থিতিশীলভাবে সাজানো হয়, মূল অ্যারে পরিবর্তিত হবে না।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` প্রতিটি ডেটার জন্য বিষয়বস্তু তৈরি করে; `context`-এ `row`, `tools`, `menu` এবং `un_li` থাকে। `row` হলো মূল সারির নোড, `tools` হলো টুল অঞ্চলের নোড, আর `un_li` লিসেনার ও সাব-কম্পোনেন্টের পরিষ্কারকরণ ফাংশন সংগ্রহ করে।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` একটি অপারেশন মেনু তৈরি করে; `action_li`-এর প্রতিটি আইটেম `[pick, iconClass?]` আকারের, এটি DropMenu-এর ইনিশিয়ালাইজেশন ফাংশন `init(title, label_li)` ফেরত দেয়।
+@README.md/kn/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ಆದ್ಯತೆ ಮತ್ತು ಕಾರ್ಯಾಚರಣೆ ಮೆನುಗಳನ್ನು ಹೊಂದಿರುವ ಪಟ್ಟಿ
+wEgrjiL8ygMCVD0dtVg3mQ ಆದ್ಯತೆಯನ್ನು ಅಧಿಕದಿಂದ ಕಡಿಮೆಗೆ ಅನುಸರಿಸಿ ಪ್ರದರ್ಶಿಸುತ್ತದೆ; ಒಂದೇ ಆದ್ಯತೆಯಿದ್ದರೆ ಮೂಲ ಕ್ರಮವನ್ನು ಉಳಿಸುತ್ತದೆ. ಪ್ರಸ್ತುತ ಖಾತೆ ಅಥವಾ ಮುಖ್ಯ ಸಂಪರ್ಕ ಮಾಹಿತಿಯನ್ನು ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಇಡಲು ಸೂಕ್ತವಾಗಿದೆ. ಮೂಲ ಪಟ್ಟಿಯನ್ನು ಬದಲಾಯಿಸುವುದಿಲ್ಲ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ಆಯ್ಕೆ'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ಪ್ರತಿಯೊಂದು ದತ್ತಾಂಶಕ್ಕೂ ಒಮ್ಮೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಮುಖ್ಯ ವಿಷಯವನ್ನು `row`ಗೆ, ಆವತಾರ ಅಥವಾ ಹೆಚ್ಚುವರಿ ಬಟನ್‌ಗಳನ್ನು `tools`ಗೆ ಜೋಡಿಸಿ. ಉಪಕರಣ ವಿಭಾಗ ಖಾಲಿಯಾಗಿದ್ದರೆ ಅದನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) ಅನ್ನು ಬಳಸುತ್ತದೆ; ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ `pick(trigger)` ಕರೆಯಲಾಗುತ್ತದೆ. ಹಿಂದಿರುಗುವ `init(title, label_li)` ಮೂಲಕ ಪಠ್ಯವನ್ನು ಅದೇ ಸ್ಥಳದಲ್ಲಿ ನವೀಕರಿಸಬಹುದು. ಹೆಚ್ಚುವರಿ ಲಿಸನರ್‌ಗಳು ಮತ್ತು ಉಪಘಟಕಗಳನ್ನು ತೆರವುಗೊಳಿಸುವ ಕಾರ್ಯವಿಧಾನಗಳನ್ನು `un_li`ಗೆ ಸೇರಿಸಿ; ಪುಟದಿಂದ ಹೊರಹೋದಾಗ `unmount()` ಕರೆಯಿರಿ.
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ರಫ್ತುಗಳು
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ಅನ್‌ಮೌಂಟ್ ಕಾರ್ಯವಿಧಾನವನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ.
+yIdhsCuRouZP9GNbM57M-A `dom` ಜೋಡಣೆಗಾಗಿ ಬಳಸುವ ಕಂಟೇನರ್, `item_li` ಮೂಲ ದತ್ತಾಂಶ ಅರೆ, `priority(item)` ಸಂಖ್ಯಾತ್ಮಕ ಆದ್ಯತೆಯನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ; ಅದನ್ನು ಅಧಿಕದಿಂದ ಕಡಿಮೆಗೆ ಸ್ಥಿರವಾಗಿ ಕ್ರಮೀಕರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮೂಲ ಅರೆಯನ್ನು ಬದಲಾಯಿಸುವುದಿಲ್ಲ.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ಪ್ರತಿಯೊಂದು ದತ್ತಾಂಶಕ್ಕೂ ವಿಷಯವನ್ನು ರಚಿಸುತ್ತದೆ; `context`ನಲ್ಲಿ `row`, `tools`, `menu` ಮತ್ತು `un_li` ಸೇರಿವೆ. `row` ಮುಖ್ಯ ಸಾಲಿನ ನೋಡ್, `tools` ಉಪಕರಣ ವಿಭಾಗದ ನೋಡ್, `un_li` ಲಿಸನರ್‌ಗಳು ಮತ್ತು ಉಪಘಟಕಗಳ ತೆರವುಗೊಳಿಸುವ ಕಾರ್ಯವಿಧಾನಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ಕಾರ್ಯಾಚರಣೆ ಮೆನುವನ್ನು ರಚಿಸುತ್ತದೆ; `action_li`ಯ ಪ್ರತಿಯೊಂದು ಐಟಂ್ `[pick, iconClass?]` ಆಗಿರುತ್ತದೆ. ಇದು DropMenuನ ಆರಂಭೀಕರಣ ಕಾರ್ಯವಿಧಾನವಾದ `init(title, label_li)` ಅನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ.
+@README.md/pa/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ਪ੍ਰਾਥਮਿਕਤਾ ਅਤੇ ਕਾਰਜ ਮੀਨੂ ਵਾਲੀ ਸੂਚੀ
+wEgrjiL8ygMCVD0dtVg3mQ ਪ੍ਰਾਥਮਿਕਤਾ ਉੱਚ ਤੋਂ ਨੀਵੇਂ ਕ੍ਰਮ ਮੁਤਾਬਕ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ; ਇੱਕੋ ਪ੍ਰਾਥਮਿਕਤਾ ਵਾਲੇ ਆਈਟਮਾਂ ਦਾ ਮੂਲ ਕ੍ਰਮ ਕਾਇਮ ਰਹਿੰਦਾ ਹੈ। ਮੌਜੂਦਾ ਖਾਤੇ ਜਾਂ ਮੁੱਖ ਸੰਪਰਕ ਨੂੰ ਪਹਿਲੀ ਕਤਾਰ ਵਿੱਚ ਰੱਖਣ ਲਈ ਢੁਕਵਾਂ ਹੈ। ਮੂਲ ਸੂਚੀ ਨੂੰ ਨਹੀਂ ਬਦਲਿਆ ਜਾਂਦਾ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['ਚੁਣੋ'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ਹਰ ਡਾਟਾ ਆਈਟਮ ਲਈ ਇੱਕ ਵਾਰ ਚੱਲਦਾ ਹੈ। ਮੁੱਖ ਸਮੱਗਰੀ ਨੂੰ `row` ਉੱਤੇ ਅਤੇ ਐਵਾਟਾਰ ਜਾਂ ਵਾਧੂ ਬਟਨ ਨੂੰ `tools` ਉੱਤੇ ਲੱਗਾਓ। ਜਦੋਂ ਟੂਲ ਖੇਤਰ ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਇਹ ਆਪਣੇ ਆਪ ਹਟਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ, ਚੋਣ ਕਰਨ ਤੋਂ ਬਾਅਦ `pick(trigger)` ਕਾਲ ਹੁੰਦਾ ਹੈ। ਵਾਪਸ ਮਿਲਦਾ `init(title, label_li)` ਮੂਲ ਥਾਂ ਉੱਤੇ ਹੀ ਟੈਕਸਟ ਅੱਪਡੇਟ ਕਰ ਸਕਦਾ ਹੈ। ਵਾਧੂ ਲਿਸਨਰਾਂ ਅਤੇ ਸਬ-ਕੰਪੋਨੈਂਟ ਸਾਫ਼-ਕਰਨ ਵਾਲੇ ਫੰਕਸ਼ਨਾਂ ਨੂੰ `un_li` ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ; ਪੰਨਾ ਛੱਡਦੇ ਵੇਲੇ `unmount()` ਕਾਲ ਕਰੋ।
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ਅਨਮਾਊਂਟ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ।
+yIdhsCuRouZP9GNbM57M-A `dom` ਮਾਊਂਟ ਕੰਟੇਨਰ ਹੈ, `item_li` ਮੂਲ ਡਾਟਾ ਐਰੇ ਹੈ, `priority(item)` ਇੱਕ ਨੰਬਰਿਕ ਪ੍ਰਾਥਮਿਕਤਾ ਵਾਪਸ ਕਰਦਾ ਹੈ; ਉੱਚ ਤੋਂ ਨੀਵੇਂ ਸਥਿਰ ਕ੍ਰਮ ਵਿੱਚ ਸੋਰਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਮੂਲ ਐਰੇ ਨੂੰ ਨਹੀਂ ਬਦਲਿਆ ਜਾਂਦਾ।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ਹਰ ਡਾਟਾ ਆਈਟਮ ਲਈ ਸਮੱਗਰੀ ਬਣਾਉਂਦਾ ਹੈ, `context` ਵਿੱਚ `row`, `tools`, `menu` ਅਤੇ `un_li` ਸ਼ਾਮਲ ਹਨ। `row` ਮੁੱਖ ਕਤਾਰ ਦਾ ਨੋਡ ਹੈ, `tools` ਟੂਲ ਖੇਤਰ ਦਾ ਨੋਡ ਹੈ, ਅਤੇ `un_li` ਲਿਸਨਰਾਂ ਅਤੇ ਸਬ-ਕੰਪੋਨੈਂਟ ਸਾਫ਼-ਕਰਨ ਵਾਲੇ ਫੰਕਸ਼ਨਾਂ ਨੂੰ ਇਕੱਠਾ ਕਰਦਾ ਹੈ।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ਕਾਰਜ ਮੀਨੂ ਬਣਾਉਂਦਾ ਹੈ, `action_li` ਦਾ ਹਰ ਆਈਟਮ `[pick, iconClass?]` ਹੁੰਦਾ ਹੈ, ਅਤੇ ਇਹ DropMenu ਦਾ ਇਨੀਸ਼ੀਅਲਾਈਜ਼ ਫੰਕਸ਼ਨ `init(title, label_li)` ਵਾਪਸ ਕਰਦਾ ਹੈ।
+@README.md/ja/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # 優先度と操作メニュー付きのリスト
+wEgrjiL8ygMCVD0dtVg3mQ 優先度が高い順に表示し、同じ優先度の場合は元の順序を維持します。現在のアカウントや主要な連絡先を最上行に表示するのに適しています。元のリストは変更されません。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['選択'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` は各データに対して1回実行されます。本体は `row` に、アバターや追加ボタンは `tools` に割り当てます。ツールエリアが空の場合は自動的に省略されます。
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` は [DropMenu](https://webc.site/zh/ui/DropMenu) を使用し、選択後に `pick(trigger)` を呼び出します。返される `init(title, label_li)` でテキストをその場で更新できます。追加のリスナーや子コンポーネントのクリーンアップ関数を `un_li` に追加し、ページを離れる際に `unmount()` を呼び出します。
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` はアンマウント関数を返します。
+yIdhsCuRouZP9GNbM57M-A `dom` はマウントコンテナ、`item_li` は元のデータ配列、`priority(item)` は数値の優先度を返し、高い順に安定ソートが行われます。元の配列は変更されません。
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` は各データの内容を作成し、`context` には `row`、`tools`、`menu`、`un_li` が含まれます。`row` はメイン行のノード、`tools` はツールエリアのノード、`un_li` はリスナーや子コンポーネントのクリーンアップ関数を収集します。
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` は操作メニューを作成し、`action_li` の各要素は `[pick, iconClass?]` 形式です。DropMenu の初期化関数 `init(title, label_li)` を返します。
+@README.md/es/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista con prioridad y menú de acciones
+wEgrjiL8ygMCVD0dtVg3mQ Se muestra en orden de prioridad, de mayor a menor. Para prioridades iguales se conserva el orden original. Es ideal para colocar la cuenta actual o el contacto principal en la primera fila. La lista original no se modifica.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Seleccionar'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` se ejecuta una vez por cada elemento de datos. El contenido principal se monta en `row` y el avatar o botones adicionales en `tools`. Si el área de herramientas está vacía, se omite automáticamente.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utiliza [DropMenu](https://webc.site/zh/ui/DropMenu); tras la selección se llama a `pick(trigger)`. La función `init(title, label_li)` devuelta permite actualizar el texto en el mismo lugar. Añade los listeners adicionales y las funciones de limpieza de subcomponentes a `un_li`; al salir de la página, llama a `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` devuelve una función de desmontaje.
+yIdhsCuRouZP9GNbM57M-A `dom` es el contenedor de montaje, `item_li` es el array de datos original y `priority(item)` devuelve una prioridad numérica. Los elementos se ordenan de forma estable, de mayor a menor; el array original no se modifica.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` crea el contenido para cada elemento de datos. `context` incluye `row`, `tools`, `menu` y `un_li`. `row` es el nodo de la fila principal, `tools` es el nodo del área de herramientas y `un_li` recopila los listeners y las funciones de limpieza de subcomponentes.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` crea un menú de acciones. Cada elemento de `action_li` es un par `[pick, iconClass?]` y devuelve la función de inicialización `init(title, label_li)` de DropMenu.
+@README.md/it/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Elenco con priorità e menu operativo
+wEgrjiL8ygMCVD0dtVg3mQ Vengono visualizzati in ordine decrescente di priorità; le voci con la stessa priorità mantengono l'ordine originale. Ideale per posizionare l'account corrente o i contatti principali nella prima riga. L'elenco originale non viene modificato.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Seleziona'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` viene eseguito una volta per ogni elemento. Assegna il contenuto principale a `row` e l'avatar o i pulsanti aggiuntivi a `tools`. L'area degli strumenti viene omessa automaticamente se vuota.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utilizza [DropMenu](https://webc.site/zh/ui/DropMenu); al momento della selezione chiama `pick(trigger)`. La funzione `init(title, label_li)` restituita permette di aggiornare il testo in loco. Aggiungi i listener aggiuntivi e le funzioni di pulizia dei sottocomponenti a `un_li`; al momento dell'uscita dalla pagina, chiama `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` restituisce una funzione di disinstallazione.
+yIdhsCuRouZP9GNbM57M-A `dom` è il contenitore di montaggio, `item_li` è l'array di dati originale, `priority(item)` restituisce una priorità numerica. L'ordinamento stabile avviene in ordine decrescente e l'array originale non viene modificato.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` crea il contenuto per ogni elemento; `context` include `row`, `tools`, `menu` e `un_li`. `row` è il nodo della riga principale, `tools` è il nodo dell'area degli strumenti, `un_li` raccoglie i listener e le funzioni di pulizia dei sottocomponenti.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` crea un menu operativo; ogni elemento di `action_li` è `[pick, iconClass?]`. Restituisce la funzione di inizializzazione di DropMenu `init(title, label_li)`.
+@README.md/ka/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # პრიორიტეტებითა და ოპერაციების მენიუთი სია
+wEgrjiL8ygMCVD0dtVg3mQ ნაჩვენებია პრიორიტეტის მაღალიდან დაბალზე; ერთნაირი პრიორიტეტის შემთხვევაში ინარჩუნებს თავდაპირველ თანმიმდევრობას. შესაფერისია მიმდინარე ანგარიშის ან მთავარი საკონტაქტო ინფორმაციის პირველ სტრიქონში განთავსებისთვის. თავდაპირველი სია არ იცვლება.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['არჩევა'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ყოველი მონაცემისთვის ერთხელ შესრულდება. ძირითადი შინაარსი მიამაგრეთ `row`-ს, ხოლო ავატარი ან დამატებითი ღილაკები — `tools`-ს. ინსტრუმენტების ზონა ცარიელის შემთხვევაში ავტომატურად გამოტოვდება.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` იყენებს [DropMenu](https://webc.site/zh/ui/DropMenu)-ს; არჩევის შემდეგ გამოიძახება `pick(trigger)`. დაბრუნებული `init(title, label_li)` შეუძლია ტექსტის ადგილზე განახლება. დამატებითი მონიტორინგები და ქვეკომპონენტების გასუფთავებელი ფუნქციები დაამატეთ `un_li`-ში; გვერდის დატოვებისას გამოიძახეთ `unmount()`.
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტები
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` აბრუნებს გასამორთავ ფუნქციას.
+yIdhsCuRouZP9GNbM57M-A `dom` არის მიმაგრების კონტეინერი, `item_li` — თავდაპირველი მონაცემების მასივი, ხოლო `priority(item)` აბრუნებს რიცხვით პრიორიტეტს; მონაცემები მდგრადი დალაგებით პრიორიტეტის მაღალიდან დაბალზე მოხდება, ხოლო თავდაპირველი მასივი არ შეიცვლება.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ყოველი მონაცემისთვის ქმნის შინაარსს; `context` მოიცავს `row`-ს, `tools`-ს, `menu`-სა და `un_li`-ს. `row` არის ძირითადი სტრიქონის კვანძი, `tools` — ინსტრუმენტების ზონის კვანძი, ხოლო `un_li` აგროვებს მონიტორინგებსა და ქვეკომპონენტების გასუფთავებელ ფუნქციებს.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ქმნის ოპერაციების მენიუს; `action_li`-ის თითოეული ელემენტია `[pick, iconClass?]`, ხოლო დაბრუნებულია DropMenu-ს ინიციალიზაციის ფუნქცია `init(title, label_li)`.
+@README.md/pt/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista com prioridade e menu de ações
+wEgrjiL8ygMCVD0dtVg3mQ Exibe os itens em ordem decrescente de prioridade, mantendo a ordem original para itens com a mesma prioridade. Adequado para colocar a conta atual ou o principal contato na primeira linha. A lista original não é modificada.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Selecionar'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` é executado uma vez para cada item. Vincule o conteúdo principal a `row` e o avatar ou botões extras a `tools`. A área de ferramentas é omitida automaticamente quando estiver vazia.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utiliza o [DropMenu](https://webc.site/zh/ui/DropMenu). Após a seleção, chama `pick(trigger)`. A função retornada `init(title, label_li)` permite atualizar o texto no local. Adicione ouvintes extras e funções de limpeza de subcomponentes a `un_li`; ao sair da página, chame `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportação
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` retorna uma função de desmontagem.
+yIdhsCuRouZP9GNbM57M-A `dom` é o contêiner de montagem, `item_li` é o array de dados original e `priority(item)` retorna uma prioridade numérica. A ordenação estável é do maior para o menor, e o array original não é modificado.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` cria o conteúdo para cada item. `context` inclui `row`, `tools`, `menu` e `un_li`. `row` é o nó da linha principal, `tools` é o nó da área de ferramentas e `un_li` coleta ouvintes e funções de limpeza de subcomponentes.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` cria um menu de ações. Cada item em `action_li` é `[pick, iconClass?]`. Retorna a função de inicialização do DropMenu, `init(title, label_li)`.
+@README.md/ru/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Список с приоритетами и меню действий
+wEgrjiL8ygMCVD0dtVg3mQ Отображается в порядке убывания приоритета; элементы с одинаковым приоритетом сохраняют исходный порядок. Подходит для размещения текущего аккаунта или основной контактной информации в первой строке. Исходный список не изменяется.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Выбрать'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` вызывается один раз для каждой записи. Основной контент привязывается к `row`, а аватар или дополнительные кнопки — к `tools`. Если область инструментов пуста, она автоматически скрывается.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` использует [DropMenu](https://webc.site/zh/ui/DropMenu). После выбора вызывается `pick(trigger)`. Возвращаемая функция `init(title, label_li)` позволяет обновить текст на месте. Дополнительные обработчики событий и функции очистки подкомпонентов добавляются в `un_li`; при уходе со страницы вызывается `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Параметры и экспорт
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` возвращает функцию размонтирования.
+yIdhsCuRouZP9GNbM57M-A `dom` — контейнер для монтирования, `item_li` — исходный массив данных, `priority(item)` возвращает числовой приоритет. Элементы стабильно сортируются по убыванию приоритета, исходный массив не изменяется.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` создаёт содержимое для каждой записи. `context` содержит `row`, `tools`, `menu` и `un_li`. `row` — узел основной строки, `tools` — узел области инструментов, `un_li` собирает обработчики событий и функции очистки подкомпонентов.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` создаёт меню действий. Каждый элемент в `action_li` имеет вид `[pick, iconClass?]`. Возвращается функция инициализации DropMenu `init(title, label_li)`.
+@README.md/id/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Daftar dengan Prioritas dan Menu Operasi
+wEgrjiL8ygMCVD0dtVg3mQ Ditampilkan dari prioritas tertinggi ke terendah. Item dengan prioritas yang sama tetap mempertahankan urutan aslinya. Cocok untuk menempatkan akun saat ini atau kontak utama di baris pertama. Daftar asli tidak akan diubah.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Pilih'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` dieksekusi sekali untuk setiap data. Lampirkan konten utama ke `row`, dan avatar atau tombol tambahan ke `tools`. Area alat akan dihilangkan secara otomatis jika kosong.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` menggunakan [DropMenu](https://webc.site/zh/ui/DropMenu). Setelah dipilih, panggil `pick(trigger)`. `init(title, label_li)` yang dikembalikan dapat memperbarui teks secara langsung. Tambahkan listener tambahan dan fungsi pembersihan komponen anak ke `un_li`, lalu panggil `unmount()` saat meninggalkan halaman.
+uUES30ptMMLDNq-6boxfgA # Parameter dan Ekspor
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` mengembalikan fungsi unmount.
+yIdhsCuRouZP9GNbM57M-A `dom` adalah kontainer pemasangan, `item_li` adalah array data asli, `priority(item)` mengembalikan nilai prioritas numerik. Data diurutkan secara stabil dari tertinggi ke terendah, dan array asli tidak akan diubah.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` membuat konten untuk setiap data. `context` berisi `row`, `tools`, `menu`, dan `un_li`. `row` adalah node baris utama, `tools` adalah node area alat, dan `un_li` mengumpulkan listener dan fungsi pembersihan komponen anak.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` membuat menu operasi. Setiap item dalam `action_li` berbentuk `[pick, iconClass?]`. Fungsi ini mengembalikan fungsi inisialisasi DropMenu `init(title, label_li)`.
+@README.md/ko/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # 우선순위와 작업 메뉴가 있는 목록
+wEgrjiL8ygMCVD0dtVg3mQ 우선순위가 높은 순서대로 표시하며, 우선순위가 같은 경우 원래 순서를 유지합니다. 현재 계정 또는 주요 연락처를 첫 행에 배치하는 데 적합합니다. 원본 목록은 수정되지 않습니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['선택'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })`는 각 데이터에 대해 한 번씩 실행됩니다. 본문은 `row`에, 아바타 또는 추가 버튼은 `tools`에 연결합니다. 도구 영역이 비어 있으면 자동으로 생략됩니다.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])`는 [DropMenu](https://webc.site/zh/ui/DropMenu)를 사용하며, 선택 후 `pick(trigger)`를 호출합니다. 반환된 `init(title, label_li)`는 해당 위치의 텍스트를 즉시 업데이트할 수 있습니다. 추가 리스너 및 하위 컴포넌트 정리 함수는 `un_li`에 추가하고, 페이지를 떠날 때 `unmount()`를 호출합니다.
+uUES30ptMMLDNq-6boxfgA # 매개변수 및 내보내기
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)`는 언마운트 함수를 반환합니다.
+yIdhsCuRouZP9GNbM57M-A `dom`은 마운트 컨테이너, `item_li`는 원본 데이터 배열, `priority(item)`은 숫자 우선순위를 반환하며, 높은 순서대로 안정적으로 정렬됩니다. 원본 배열은 수정되지 않습니다.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)`는 각 데이터에 대한 콘텐츠를 생성하며, `context`에는 `row`, `tools`, `menu`, `un_li`가 포함됩니다. `row`는 메인 행 노드, `tools`는 도구 영역 노드, `un_li`는 리스너 및 하위 컴포넌트 정리 함수를 수집합니다.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)`는 작업 메뉴를 생성하며, `action_li`의 각 항목은 `[pick, iconClass?]` 형식입니다. DropMenu의 초기화 함수 `init(title, label_li)`를 반환합니다.
+@README.md/ne/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # प्राथमिकता र कार्य मेनुसहितको सूची
+wEgrjiL8ygMCVD0dtVg3mQ प्राथमिकता उच्चदेखि न्यूनतर क्रममा प्रदर्शन गरिन्छ, समान प्राथमिकता भएका तत्त्वहरूको मूल क्रम कायम रहन्छ। हालको खाता वा मुख्य सम्पर्कलाई पहिलो पङ्क्तिमा राख्न उपयुक्त। मूल सूचीमा कुनै परिवर्तन हुँदैन।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['छान्नु'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` हरेक डेटा एन्ट्रीका लागि एकपटक कार्यान्वयन हुन्छ। मुख्य सामग्रीलाई `row` मा र अवतार वा अतिरिक्त बटनहरूलाई `tools` मा राख्नुहोस्। टुल्स क्षेत्र खाली भए स्वतः हटाइन्छ।
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` ले [DropMenu](https://webc.site/zh/ui/DropMenu) प्रयोग गर्छ; छानेपछि `pick(trigger)` कल गरिन्छ। फिर्ता गरिएको `init(title, label_li)` ले स्थानैमा पाठ अपडेट गर्न सक्छ। अतिरिक्त लिसनर र सब-कम्पोनेन्ट सफाइ फलनहरूलाई `un_li` मा थप्नुहोस्; पृष्ठ छोड्दा `unmount()` कल गरिन्छ।
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र एक्सपोर्ट
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ले अनमाउन्ट फलन फिर्ता गर्छ।
+yIdhsCuRouZP9GNbM57M-A `dom` माउन्ट गर्ने कन्टेनर हो, `item_li` मूल डेटा ऐरे हो, र `priority(item)` ले सङ्ख्यात्मक प्राथमिकता फिर्ता गर्छ; उच्चदेखि न्यूनतर क्रममा स्थिर रूपमा क्रमबद्ध गरिन्छ, मूल ऐरेमा कुनै परिवर्तन हुँदैन।
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ले हरेक डेटा एन्ट्रीका लागि सामग्री सिर्जना गर्छ; `context` मा `row`, `tools`, `menu` र `un_li` समावेश छन्। `row` मुख्य पङ्क्ति नोड हो, `tools` टुल्स क्षेत्रको नोड हो, र `un_li` ले लिसनर तथा सब-कम्पोनेन्ट सफाइ फलनहरू सङ्कलन गर्छ।
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ले कार्य मेनु सिर्जना गर्छ; `action_li` को प्रत्येक तत्त्व `[pick, iconClass?]` हुन्छ, र यसले DropMenu को इनिसियलाइजेसन फलन `init(title, label_li)` फिर्ता गर्छ।
+@README.md/be/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Спіс з прыярытэтам і меню дзеянняў
+wEgrjiL8ygMCVD0dtVg3mQ Адлюстроўвае элементы ў парадку ад вышэйшага да ніжэйшага прыярытэту; элементы з аднолькавым прыярытэтам захоўваюць першапачатковы парадак. Падыходзіць для размяшчэння бягучага акаўнта або асноўнага кантактнага спосабу ў першым радку. Першапачатковы спіс не змяняецца.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Выбраць'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` выконваецца адзін раз для кожнага элемента даных. Асноўны змест далучайце да `row`, а аватарку або дадатковыя кнопкі — да `tools`. Калі вобласць інструментаў пустая, яна аўтаматычна сакрэтуецца.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` выкарыстоўвае [DropMenu](https://webc.site/zh/ui/DropMenu); пасля выбару выклікаецца `pick(trigger)`. Функцыя `init(title, label_li)`, якая вяртаецца, можа абнаўляць тэкст на месцы. Дадавайце дадатковыя слухачы і функцыі выдалення падкампанентаў у `un_li`; пры пакіданні старонкі выклікайце `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарты
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` вяртае функцыю дэмантажу.
+yIdhsCuRouZP9GNbM57M-A `dom` — кантэйнер мацавання, `item_li` — першапачатковы масіў даных, `priority(item)` вяртае лікавы прыярытэт. Элементы стабільна сартуюцца ад вышэйшага да ніжэйшага прыярытэту, а першапачатковы масіў не змяняецца.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` стварае змест для кожнага элемента даных. `context` утрымлівае `row`, `tools`, `menu` і `un_li`. `row` — вузел асноўнага радка, `tools` — вузел вобласці інструментаў, а `un_li` збірае слухачы і функцыі выдалення падкампанентаў.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` стварае меню дзеянняў. Кожны элемент `action_li` мае выгляд `[pick, iconClass?]`; вяртаецца функцыя ініцыялізацыі DropMenu `init(title, label_li)`.
+@README.md/tr/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Öncelik ve işlem menüsü içeren liste
+wEgrjiL8ygMCVD0dtVg3mQ Öncelik yüksekten düşüğe sıralanarak görüntülenir; aynı önceliğe sahip öğeler orijinal sırasını korur. Mevcut hesabı veya ana iletişim bilgilerini ilk satıra yerleştirmek için uygundur. Orijinal liste değiştirilmez.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Seç'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` her veri öğesi için bir kez çalıştırılır. Ana içeriği `row`a, avatarı veya ek düğmeleri `tools`a ekleyin. Araçlar alanı boş olduğunda otomatik olarak gizlenir.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) bileşenini kullanır; seçim yapıldığında `pick(trigger)` çağrılır. Dönen `init(title, label_li)` metni yerinde güncelleyebilir. Ek dinleyicileri ve alt bileşen temizleme işlevlerini `un_li`ye ekleyin; sayfadan ayrıldığında `unmount()` çağrılır.
+uUES30ptMMLDNq-6boxfgA # Parametreler ve dışa aktarımlar
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` bir kaldırma işlevi döndürür.
+yIdhsCuRouZP9GNbM57M-A `dom` bağlanacak kapsayıcı, `item_li` orijinal veri dizisidir; `priority(item)` sayısal bir öncelik döndürür, öğeler yüksekten düşüğe kararlı şekilde sıralanır ve orijinal dizi değiştirilmez.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` her veri öğesi için içerik oluşturur; `context` içinde `row`, `tools`, `menu` ve `un_li` bulunur. `row` ana satır düğümü, `tools` araçlar alanı düğümü, `un_li` dinleyicileri ve alt bileşen temizleme işlevlerini toplar.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` bir işlem menüsü oluşturur; `action_li`deki her öğe `[pick, iconClass?]` biçimindedir ve DropMenu'nun `init(title, label_li)` başlatma işlevini döndürür.
+@README.md/th/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # รายการที่มีลำดับความสำคัญและเมนูคำสั่ง
+wEgrjiL8ygMCVD0dtVg3mQ แสดงตามลำดับความสำคัญจากสูงไปต่ำ สำหรับรายการที่มีลำดับความสำคัญเท่ากันจะยังคงรักษาลำดับเดิมไว้ เหมาะสำหรับการนำบัญชีปัจจุบันหรือช่องทางการติดต่อหลักไปไว้ที่แถวแรก รายการดั้งเดิมจะไม่ถูกแก้ไข
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['เลือก'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` จะทำงานหนึ่งครั้งสำหรับแต่ละข้อมูล นำเนื้อหาหลักไปยึดกับ `row` และนำรูปโปรไฟล์หรือปุ่มเพิ่มเติมไปยึดกับ `tools` หากพื้นที่เครื่องมือว่างเปล่าจะถูกซ่อนโดยอัตโนมัติ
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` ใช้ [DropMenu](https://webc.site/zh/ui/DropMenu) เมื่อเลือกแล้วจะเรียกใช้ `pick(trigger)` ฟังก์ชัน `init(title, label_li)` ที่ส่งคืนกลับมาสามารถอัปเดตข้อความได้ในที่เดิม เพิ่มฟังก์ชันจัดการ event listener และฟังก์ชันทำความสะอาดคอมโพเนนต์ย่อยเข้าไปใน `un_li` และเรียกใช้ `unmount()` เมื่อออกจากหน้า
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และการส่งออก
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ส่งคืนฟังก์ชันสำหรับยกเลิกการใช้งาน
+yIdhsCuRouZP9GNbM57M-A `dom` คือคอนเทนเนอร์ที่จะยึดรายการ `item_li` คืออาร์เรย์ข้อมูลดั้งเดิม `priority(item)` ส่งคืนค่าลำดับความสำคัญที่เป็นตัวเลข โดยจะจัดเรียงอย่างเสถียรจากสูงไปต่ำ และอาร์เรย์ดั้งเดิมจะไม่ถูกแก้ไข
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` สร้างเนื้อหาสำหรับแต่ละข้อมูล โดย `context` ประกอบด้วย `row` `tools` `menu` และ `un_li` `row` คือโหนดของแถวหลัก `tools` คือโหนดของพื้นที่เครื่องมือ และ `un_li` ทำหน้าที่รวบรวมฟังก์ชันจัดการ event listener และฟังก์ชันทำความสะอาดคอมโพเนนต์ย่อย
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` สร้างเมนูคำสั่ง โดยแต่ละรายการใน `action_li` คือ `[pick, iconClass?]` และจะส่งคืนฟังก์ชันเริ่มต้นของ DropMenu `init(title, label_li)`
+@README.md/ckb/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # لیستێک بە پێوەری گرنگی و مێنیوکرداری
+wEgrjiL8ygMCVD0dtVg3mQ بەپێی پێوەری گرنگی لە بەرزەوە بۆ نزم پیشان دەدرێت؛ ئەگەر پێوەرەکان یەکسان بن، ڕیزبەندیی سەرەتایی دەپارێزێت. گونجاوە بۆ ئەوەی هەژماری ئێستا یان ڕێگای سەرەکیی پەیوەندی لە ڕیزی یەکەمدا دابنرێت. لیستی سەرەتایی دەستکاری ناکرێت.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['هەڵبژاردن'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` بۆ هەر داتایەک جارێک جێبەجێ دەکرێت. ناوەڕۆکی سەرەکی بە `row` و وێنەی پڕۆفایل یان دوگمەی زیادە بە `tools` پەیوەست بکە. کاتێک ناوچەی ئامرازەکان بەتاڵ بێت، بە شێوەی خۆکار لادەبرێت.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) بەکاردەهێنێت؛ دوای هەڵبژاردن، `pick(trigger)` بانگ دەکرێت. ئەو `init(title, label_li)`ـەی کە دەگەڕێتەوە دەتوانێت دەقی ناوەڕۆک لە جێی خۆی نوێ بکاتەوە. گوێگرە زیادەکان و فانکشنەکانی پاککردنەوەی پێکهاتە فرەڕەگەزەکان بخەرە ناو `un_li`؛ کاتێک لە پەڕەکە دەچیت، `unmount()` بانگ بکە.
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و هەناردەکردن
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` فانکشنی لاهێنان دەگەڕێنێتەوە.
+yIdhsCuRouZP9GNbM57M-A `dom` کۆنتەینەری پەیوەستکردنە، `item_li` ئارایەی داتای سەرەتاییە، `priority(item)` ژمارەیەکی پێوەری گرنگی دەگەڕێنێتەوە؛ داتاکان بە شێوەی جێگیر لە بەرزەوە بۆ نزم ڕیز دەکرێن و ئارایەی سەرەتایی دەستکاری ناکرێت.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` بۆ هەر داتایەک ناوەڕۆک دروست دەکات؛ `context` بریتییە لە `row`، `tools`، `menu` و `un_li`. `row` گرێی ڕیزی سەرەکییە، `tools` گرێی ناوچەی ئامرازەکانە، `un_li` گوێگرەکان و فانکشنەکانی پاککردنەوەی پێکهاتە فرەڕەگەزەکان کۆدەکاتەوە.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` مێنیوکرداری دروست دەکات؛ هەر توخمێکی `action_li` بە شێوەی `[pick, iconClass?]`ـە، و فانکشنی دەستپێکردنی DropMenu بە ناوی `init(title, label_li)` دەگەڕێنێتەوە.
+@README.md/gd/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liosta le prìomhachas agus clàr-obrach
+wEgrjiL8ygMCVD0dtVg3mQ Tha e air a shealltainn a rèir prìomhachais, bhon as àirde chun an as ìsle; airson prìomhachas co-ionann, cumar an t-sreath thùsail. Tha e freagarrach airson cunntas làithreach no fiosrachadh-conaltraidh prìomhach a chur san chiad loidhne. Cha tèid am liosta thùsail atharrachadh.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Tagh'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` a’ ruith aon uair airson gach nì de dhàta. Cuir am prìomh-chuid ri `row`, agus an dealbh-phròifil no putanan a bharrachd ri `tools`. Ma tha an raon-innealan falamh, thèid a fhàgail às gu fèin-obrachail.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` a’ cleachdadh [DropMenu](https://webc.site/zh/ui/DropMenu); às dèidh taghaidh thèid `pick(trigger)` a ghairm. Faodaidh `init(title, label_li)` a thilleas an teacsa ùrachadh san àite. Cuir foincseanan èisteachd a bharrachd agus glanadh co-phàirtean fo-sgriosach ris an `un_li`; nuair a dh’fhàgas tu an duilleag, thèid `unmount()` a ghairm.
+uUES30ptMMLDNq-6boxfgA # Paramadairean agus às-mhalairt
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` a’ tilleadh foincsean dì-cheangail.
+yIdhsCuRouZP9GNbM57M-A `dom` ’s e an t-ùghdar ceangail, `item_li` ’s e an t-sreath thùsail de dhàta, agus `priority(item)` a’ tilleadh prìomhachas àireamhach. Thèid an dàta a shònrachadh gu seasmhach bhon as àirde chun an as ìsle, agus cha tèid an t-sreath thùsail atharrachadh.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` a’ cruthachadh susbaint airson gach nì de dhàta; tha `context` a’ gabhail a-steach `row`, `tools`, `menu` agus `un_li`. `row` ’s e nód a’ phrìomh-loidhne, `tools` ’s e nód an raoin-innealan, agus `un_li` a’ cruinneachadh foincseanan èisteachd agus glanadh co-phàirtean fo-sgriosach.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` a’ cruthachadh clàr-obrach; tha gach nì ann an `action_li` na `[pick, iconClass?]`, agus thèil foincsean tùsachaidh DropMenu `init(title, label_li)` a thilleadh.
+@README.md/mn/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Дараалалын эрэмбэ болон үйлдлийн цэвтэй жагсаалт
+wEgrjiL8ygMCVD0dtVg3mQ Дараалалын эрэмбээр өндөрөөс нам руу харуулна. Ижил эрэмбэтэй элементүүдийн анхны дарааллыг хадгална. Өнөөгийн хэрэглэгчийн данс эсвэл гол холбоо барих мэдээллийг эхний мөрөнд тавихад тохиромжтой. Анхны жагсаалт өөрчлөгдөхгүй.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Сонгох'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` нь өгөгдлийн тус бүрд нэг удаа гүйцэтгэгдэнэ. Үндсэн агуулгыг `row`-д, аватар эсвэл нэмэлт товчийг `tools`-д холбон оруулна. Хэрэгслийн хэсэг хоосон бол автоматаар хасна.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` нь [DropMenu](https://webc.site/zh/ui/DropMenu)-г ашиглана. Сонгосны дараа `pick(trigger)`-ийг дуудна. Буцаасан `init(title, label_li)` нь тухайн газрын текстийг шинэчилж чадна. Нэмэлт сонсгогч болон дэд бүрэлдэхүүнийг цэвэрлэх функцийг `un_li`-д нэмж, хуудаснаас гарахад `unmount()`-г дуудна.
+uUES30ptMMLDNq-6boxfgA # Параметр болон экспорт
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` нь унтраах функцийг буцаана.
+yIdhsCuRouZP9GNbM57M-A `dom` нь холбох контейнер, `item_li` нь анхны өгөгдлийн массив, `priority(item)` нь тоон эрэмбэгийг буцаана. Өндөр эрэмбээс нам руу тогтвортой эрэмбэлнэ. Анхны массив өөрчлөгдөхгүй.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` нь өгөгдлийн тус бүрийн агуулгыг үүсгэнэ. `context` нь `row`, `tools`, `menu` болон `un_li`-г агуулна. `row` нь үндсэн мөрийн элемент, `tools` нь хэрэгслийн хэсгийн элемент, `un_li` нь сонсгогч болон дэд бүрэлдэхүүнийг цэвэрлэх функцийг цуглуулна.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` нь үйлдлийн цэс үүсгэнэ. `action_li`-ийн тус бүр нь `[pick, iconClass?]` хэлбэртэй бөгөөд буцаахад DropMenu-ийн анхдагч `init(title, label_li)` функцийг өгнө.
+@README.md/kk/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Басымдылығы мен әрекеттер мәзірі бар тізім
+wEgrjiL8ygMCVD0dtVg3mQ Басымдылығы жоғарыдан төменге қарай көрсетіледі, бірдей басымдықтағы элементтердің бастапқы реті сақталады. Қазіргі аккаунтты немесе негізгі байланыс деректерін бірінші жолға қоюға қолайлы. Бастапқы тізім өзгертілмейді.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Таңдау'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` әр дерек үшін бір рет орындалады. Негізгі мазмұнды `row`-қа, аватарды немесе қосымша батырмаларды `tools`-қа орналастырыңыз. Құралдар аймағы бос болса, ол автоматты түрде жойылады.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) компонентін пайдаланады, таңдау жасалғаннан кейін `pick(trigger)` шақырылады. Қайтарылған `init(title, label_li)` мәтінді сол жерінде жаңарта алады. Қосымша тыңдаушылар мен ішкі компоненттерді тазарту функцияларын `un_li`-ге қосыңыз, беттен шыққанда `unmount()` шақырылады.
+uUES30ptMMLDNq-6boxfgA # Параметрлер және экспорттар
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ажырату функциясын қайтарады.
+yIdhsCuRouZP9GNbM57M-A `dom` — орнату контейнері, `item_li` — бастапқы деректер массиві, `priority(item)` сандық басымдықты қайтарады; элементтер жоғарыдан төменге қарай тұрақты түрде реттеледі, ал бастапқы массив өзгертілмейді.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` әр дерек үшін мазмұн құрайды, `context` құрамына `row`, `tools`, `menu` және `un_li` кіреді. `row` — негізгі жол түйіні, `tools` — құралдар аймағының түйіні, `un_li` — тыңдаушылар мен ішкі компоненттерді тазарту функцияларын жинайтын массив.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` әрекеттер мәзірін құрайды, `action_li` массивінің әр элементі `[pick, iconClass?]` нысаны болады; DropMenu компонентін бастау функциясы — `init(title, label_li)` қайтарылады.
+@README.md/ky/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Өтүнмөлүүлүгү жана операциялар менюсү бар тизме
+wEgrjiL8ygMCVD0dtVg3mQ Өтүнмөлүүлүгү жогорудан төмөн карай көрсөтүлөт, бирдей өтүнмөлүүлүктөгүлөр баштапкы иретин сактайт. Азыркы аккаунтту же негизги байланыш маалыматын биринчи сапка коюуга ылайыктуу. Баштапкы тизме өзгөртүлбөйт.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Тандоо'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ар бир маалымат үчүн бир жолу аткарылат. Негизги мазмунду `row`'го, аватарды же кошумча баскычтарды `tools`'го жайгаштырыңыз. Куралдар аймагы бош болсо, автоматтык түрдө көрсөтүлбөйт.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) компонентин колдонот, тандоодон кийин `pick(trigger)` чакырылат. Кайтарылган `init(title, label_li)` текстти ошол жеринде жаңырта алат. Кошумча угуп турууларды жана ички компоненттерди тазалоо функцияларын `un_li`'ге кошуңуз; баракчадан чыкканда `unmount()` чакырылат.
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ажыратуу функциясын кайтарат.
+yIdhsCuRouZP9GNbM57M-A `dom` — жайгаштыруучу контейнер, `item_li` — баштапкы маалымат массиви, `priority(item)` сандык өтүнмөлүүлүктү кайтарат; маалыматтар жогорудан төмөн карай туруктуу ирет менен тизилет, ал эми баштапкы массив өзгөртүлбөйт.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ар бир маалымат үчүн мазмунду түзөт, `context` курамына `row`, `tools`, `menu` жана `un_li` кирет. `row` — негизги сап түйүнү, `tools` — куралдар аймагынын түйүнү, `un_li` — угуп турууларды жана ички компоненттерди тазалоо функцияларын чогултуучу массив.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` операциялар менюсүн түзөт, `action_li`'дин ар бир элементинин форматы `[pick, iconClass?]`, кайтарылганы — DropMenu'ну инициализациялоочу `init(title, label_li)` функциясы.
+@README.md/ur/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ترجیح اور آپریشن مینیو والا لسٹ
+wEgrjiL8ygMCVD0dtVg3mQ ترجیح کے لحاظ سے بلند سے کم کے مطابق دکھایا جاتا ہے، یکساں ترجیح رکھنے والے عناصر کی اصل ترتیب برقرار رہتی ہے۔ یہ موجودہ اکاؤنٹ یا اہم رابطہ معلومات کو سب سے اوپر رکھنے کے لیے موزوں ہے۔ اصل لسٹ میں کوئی تبدیلی نہیں کی جاتی۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['چنیں'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ہر ڈیٹا آئٹم کے لیے ایک بار چلتا ہے۔ مرکزی حصہ `row` میں اور ایوٹار یا اضافی بٹن `tools` میں لگائیں۔ اگر ٹولز کا حصہ خالی ہو تو اسے خودکار طور پر نظرانداز کر دیا جاتا ہے۔
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) استعمال کرتا ہے، انتخاب کے بعد `pick(trigger)` کو کال کیا جاتا ہے۔ واپس آنے والی `init(title, label_li)` متن کو اسی مقام پر اپ ڈیٹ کر سکتی ہے۔ اضافی لسنرز اور سب کمپوننٹس کو صاف کرنے والی فنکشنز `un_li` میں شامل کریں؛ صفحہ چھوڑنے پر `unmount()` کو کال کیا جاتا ہے۔
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ایک اَن ماؤنٹ فنکشن واپس کرتا ہے۔
+yIdhsCuRouZP9GNbM57M-A `dom` ماؤنٹنگ کنٹینر ہے، `item_li` اصل ڈیٹا کا ایری ہے، اور `priority(item)` ایک عددی ترجیح واپس کرتا ہے۔ عناصر کو بلند سے کم کے مطابق مستحکم انداز میں ترتیب دیا جاتا ہے، جبکہ اصل ایری میں کوئی تبدیلی نہیں کی جاتی۔
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ہر ڈیٹا آئٹم کے لیے مواد بناتا ہے۔ `context` میں `row`، `tools`، `menu` اور `un_li` شامل ہیں۔ `row` مرکزی قطار کا نوڈ ہے، `tools` ٹولز کے حصے کا نوڈ ہے، اور `un_li` لسنرز اور سب کمپوننٹس کو صاف کرنے والی فنکشنز جمع کرتا ہے۔
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` آپریشن مینیو بناتا ہے۔ `action_li` کا ہر عنصر `[pick, iconClass?]` ہوتا ہے، اور یہ DropMenu کے انیشلائزیشن فنکشن `init(title, label_li)` کو واپس کرتا ہے۔
+@README.md/ug/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # ئالدىنلىق تەرتىپ ۋە مەشغۇلات مېنىسى بار تىزىملىك
+wEgrjiL8ygMCVD0dtVg3mQ ئالدىنلىق تەرتىپ بويىچە يۇقىرىدىن تۆۋەنگە قاراپ كۆرسىتىلىدۇ، ئوخشاش ئالدىنلىق تەرتىپتەكلىرنىڭ ئەسلى تەرتىپى ساقلىنىدۇ. نۆۋەتتىكى ھېسابات ياكى ئاساسلىق ئالاقە ئۇسۇلىنى تۇنجى قۇرغا قويۇشقا ماس كېلىدۇ. ئەسلى تىزىملىك ئۆزگەرتىلمەيدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['تاللاش'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ھەر بىر سانلىق مەلۇمات ئۈچۈن بىر قېتىم ئىجرا قىلىنىدۇ. ئاساسىي قىسمىنى `row` غا، باش سۈرى ياكى قوشۇمچە كۇنۇپكىلارنى `tools` غا ئاسىڭىز بولىدۇ. قورال رايونى بوش بولسا ئاپتوماتىك ھالدا كۆرسىتىلمەيدۇ.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` ئارقىلىق [DropMenu](https://webc.site/zh/ui/DropMenu) ئىشلىتىلىدۇ، تاللانغاندىن كېيىن `pick(trigger)` چاقىرىلىدۇ. قايتۇرۇلغان `init(title, label_li)` مەزمۇننى شۇ يەردىلا يېڭىلىيالايدۇ. قوشۇمچە كۆزىتىش ۋە قوشۇمچە تەركىبلەرنى تازىلاش فۇنكسىيەلىرىنى `un_li` غا قوشۇڭ، بەتتىن چىققاندا `unmount()` نى چاقىرىڭ.
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە ئېكسپورت
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` ئېلىۋېتىش فۇنكسىيەسىنى قايتۇرىدۇ.
+yIdhsCuRouZP9GNbM57M-A `dom` ئاسىلىدىغان قاپ، `item_li` ئەسلى سانلىق مەلۇمات ماسسىۋى، `priority(item)` بولسا سانلىق ئالدىنلىق تەرتىپنى قايتۇرىدۇ؛ يۇقىرىدىن تۆۋەنگە قاراپ مۇقىم تەرتىپلەيدۇ، ئەسلى ماسسىۋ ئۆزگەرتىلمەيدۇ.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ھەر بىر سانلىق مەلۇماتقا مەزمۇن يارىتىدۇ، `context` ئىچىدە `row`، `tools`، `menu` ۋە `un_li` بار. `row` ئاساسىي قۇر تۈگۈنى، `tools` قورال رايونى تۈگۈنى، `un_li` بولسا كۆزىتىش ۋە قوشۇمچە تەركىبلەرنى تازىلاش فۇنكسىيەلىرىنى توپلايدۇ.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` مەشغۇلات مېنىسى يارىتىدۇ، `action_li` دىكى ھەر بىر ئېلېمېنت `[pick, iconClass?]` شەكلىدە بولىدۇ، DropMenu نىڭ دەسلەپلەشتۈرۈش فۇنكسىيەسى `init(title, label_li)` نى قايتۇرىدۇ.
+@README.md/uz/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Ustuvorlik va amallar menyusiga ega ro‘yxat
+wEgrjiL8ygMCVD0dtVg3mQ Ustuvorlik yuqoridan pastga qarab ko‘rsatiladi, bir xil ustuvorlikdagi elementlarning asl tartibi saqlanadi. Joriy hisob yoki asosiy aloqa ma’lumotlarini birinchi satrga qo‘yish uchun mos. Asl ro‘yxat o‘zgartirilmaydi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Tanlash'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` har bir ma’lumot uchun bir marta bajariladi. Asosiy qismni `row` ga, avatar yoki qo‘shimcha tugmalarni `tools` ga joylang. Asboblar bloki bo‘sh bo‘lsa, u avtomatik chiqarib tashlanadi.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) dan foydalanadi, tanlangandan so‘ng `pick(trigger)` chaqiriladi. Qaytarilgan `init(title, label_li)` matnni joyida yangilash imkonini beradi. Qo‘shimcha tinglovchilar va ichki komponentlarni tozalash funksiyalarini `un_li` ga qo‘shing; sahifadan chiqilganda `unmount()` chaqiriladi.
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksportlar
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` tozalash funksiyasini qaytaradi.
+yIdhsCuRouZP9GNbM57M-A `dom` — ulash konteyneri, `item_li` — asl ma’lumotlar massivi, `priority(item)` sonli ustuvorlikni qaytaradi; elementlar yuqoridan pastga qarab barqaror tartibda saralanadi, asl massiv o‘zgartirilmaydi.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` har bir ma’lumot uchun kontent yaratadi; `context` tarkibiga `row`, `tools`, `menu` va `un_li` kiradi. `row` — asosiy satr tuguni, `tools` — asboblar bloki tuguni, `un_li` esa tinglovchilar va ichki komponentlarni tozalash funksiyalarini to‘playdi.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` amallar menyusini yaratadi; `action_li` dagi har bir element `[pick, iconClass?]` ko‘rinishida bo‘ladi, DropMenu uchun `init(title, label_li)` boshlang‘ich funksiyasini qaytaradi.
+@README.md/is/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Listi með forgangi og aðgerðavalmynd
+wEgrjiL8ygMCVD0dtVg3mQ Sýnir atriðin í lækkandi forgangsröð; atriði með sama forgangi varðveita upprunalega röð. Hentar til að setja núverandi reikning eða aðal samskiptaupplýsingar efst. Upprunalegi listinn er ekki breyttur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Velja'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` er keyrt einu sinni fyrir hverja gögn. Festu aðalefnið við `row` og fletti eða viðbótarhnappa við `tools`. Ef verkfærasvæðið er autt er því sleppt sjálfkrafa.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` notar [DropMenu](https://webc.site/zh/ui/DropMenu) og kallar `pick(trigger)` eftir vali. `init(title, label_li)` sem skilað er getur uppfært textann á staðnum. Bættu viðbótarhlustunum og fallum til að hreinsa undirþætti við `un_li`; þegar farið er af síðunni er `unmount()` kallað.
+uUES30ptMMLDNq-6boxfgA # Stiklar og útflutningur
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` skilar afritunarfalli.
+yIdhsCuRouZP9GNbM57M-A `dom` er festingartangi, `item_li` er upprunalega gagnafylkið og `priority(item)` skilar töluformlegu forgangi. Gögnin eru stöðugt raðuð í lækkandi forgangsröð án þess að upprunalega fylkið sé breytt.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` býr til efni fyrir hvert gagn. `context` inniheldur `row`, `tools`, `menu` og `un_li`. `row` er hnútur aðalraðarinnar, `tools` er hnútur verkfærasvæðisins og `un_li` safnar hlustunum og föllum til að hreinsa undirþætti.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` býr til aðgerðavalmynd. Hvert atriði í `action_li` er `[pick, iconClass?]` og fallið skilar upphafsstillingarfalli DropMenu, `init(title, label_li)`.
+@README.md/tl/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Listang may priyoridad at menu ng operasyon
+wEgrjiL8ygMCVD0dtVg3mQ Ipapakita ayon sa priyoridad mula sa pinakamataas hanggang sa pinakamababa; para sa magkakaparehong priyoridad, pananatilihin ang orihinal na pagkakasunod-sunod. Angkop ito para ilagay ang kasalukuyang account o pangunahing contact sa unang linya. Hindi babaguhin ang orihinal na listahan.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Pumili'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ Ang `render(item, { row, tools, menu, un_li })` ay isinasagawa nang isang beses para sa bawat data. Ilagay ang pangunahing nilalaman sa `row`, at ang avatar o karagdagang button sa `tools`. Awtomatikong hindi ipapakita ang tools area kung walang laman ito.
+zCi3YzHsKC5pCLDqfCXvdw Ang `menu([[pick, iconClass?], ...])` ay gumagamit ng [DropMenu](https://webc.site/zh/ui/DropMenu); pagkatapos pumili, tatawagin ang `pick(trigger)`. Ang ibabalik na `init(title, label_li)` ay maaaring direktang mag-update ng teksto sa lugar. Idagdag ang mga karagdagang listener at cleanup function para sa mga subcomponent sa `un_li`; kapag umalis na sa page, tatawagin ang `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Mga parameter at export
+jWO-sqB5lcOGEdcNNYVsyg Ang `ManageList(dom, item_li, priority, render)` ay nagbabalik ng unmount function.
+yIdhsCuRouZP9GNbM57M-A Ang `dom` ay ang mounting container, ang `item_li` ay ang orihinal na data array, at ang `priority(item)` ay nagbabalik ng numeric na priyoridad. Ang pag-sort ay stable at mula sa pinakamataas hanggang sa pinakamababa; hindi babaguhin ang orihinal na array.
+62UVBV_JpnKm6gx8ZyH2Ww Ang `render(item, context)` ay lumilikha ng nilalaman para sa bawat data. Kasama sa `context` ang `row`, `tools`, `menu`, at `un_li`. Ang `row` ay ang pangunahing row node, ang `tools` ay ang tools area node, at ang `un_li` ay kumokolekta ng mga listener at cleanup function para sa mga subcomponent.
+68EbrEKvR6QNBVk5kIrKxg Ang `menu(action_li)` ay lumilikha ng menu ng operasyon. Ang bawat item sa `action_li` ay `[pick, iconClass?]`, at ibinabalik nito ang init function `init(title, label_li)` ng DropMenu.
+@README.md/tt/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Өстенлекле һәм гамәлләр менюлы исемлек
+wEgrjiL8ygMCVD0dtVg3mQ Өстенлек югарыдан түбәнгә карай күрсәтелә, бер үк өстенлекле элементлар элекке тәртибен саклый. Бу хәзерге аккаунтны яки төп элемтә мәгълүматын беренче юлга урнаштыру өчен кулай. Башлангыч исемлек үзгәртелми.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Сайлау'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` һәр мәгълүмат өчен бер тапкыр башкарыла. Төп эчтәлекне `row`-ка, ә аватарны яки өстәмә төймәләрне `tools`-ка урнаштырыгыз. Кораллар өлеше буш булса, ул автоматик рәвештә бетерелә.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) компонентын куллана; сайлаганнан соң `pick(trigger)` чакырыла. `init(title, label_li)` кайтарган функция текстны урынында яңарта ала. Өстәмә тыңлауларны һәм эчке компонентларны юю функцияләрен `un_li`-гә өстәгез; биттән чыкканда `unmount()` чакырыла.
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспортлар
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` юю функциясен кайтара.
+yIdhsCuRouZP9GNbM57M-A `dom` — урнаштыру контейнеры, `item_li` — башлангыч мәгълүмат массивы, ә `priority(item)` санлы өстенлек кайтара. Элементлар югарыдан түбәнгә карый тотрыклы рәвештә тәртипкә салына, ә башлангыч массив үзгәртелми.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` һәр мәгълүмат өчен эчтәлек булдыра; `context` составына `row`, `tools`, `menu` һәм `un_li` керә. `row` — төп юл төене, `tools` — кораллар өлеше төене, ә `un_li` тыңлауларны һәм эчке компонентларны юю функцияләрен җыя.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` гамәлләр менюсын булдыра; `action_li`-нең һәр элементы `[pick, iconClass?]` форматында була, ә функция DropMenu-ны башлау өчен `init(title, label_li)` функциясен кайтара.
+@README.md/cy/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Rhestr â blaenoriaeth a menu gweithrediadau
+wEgrjiL8ygMCVD0dtVg3mQ Dangosir yn ôl blaenoriaeth o'r uchaf i'r isaf, a chadwir drefn wreiddiol elfennau â'r un blaenoriaeth. Addas i roi'r cyfrif cyfredol neu'r prif gyswllt yn y rhes gyntaf. Ni chaiff y rhestr wreiddiol ei haddasu.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Dewis'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ Caiff `render(item, { row, tools, menu, un_li })` ei weithredu unwaith ar gyfer pob elfen data. Rhowch y prif gynnwys ar `row`, a'r llun proffil neu botymau ychwanegol ar `tools`. Pan fydd yr ardal offer yn wag, caiff ei hepgor yn awtomatig.
+zCi3YzHsKC5pCLDqfCXvdw Mae `menu([[pick, iconClass?], ...])` yn defnyddio [DropMenu](https://webc.site/zh/ui/DropMenu), ac ar ôl dewis, gelwir `pick(trigger)`. Gall `init(title, label_li)` a ddychwelir ddiweddaru'r testun yn lleol. Ychwanegwch wrandawyr ychwanegol a ffwythiannau clirio cydrannau is i `un_li`, a gelwir `unmount()` pan fyddwch yn gadael y dudalen.
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allforiadau
+jWO-sqB5lcOGEdcNNYVsyg Mae `ManageList(dom, item_li, priority, render)` yn dychwelyd ffwythiant dadsefydlu.
+yIdhsCuRouZP9GNbM57M-A `dom` yw'r cynhwysydd i'w gysylltu, `item_li` yw'r trefniant data gwreiddiol, mae `priority(item)` yn dychwelyd blaenoriaeth rifol wedi'i threfnu'n sefydlog o'r uchaf i'r isaf, a ni chaiff y trefniant gwreiddiol ei haddasu.
+62UVBV_JpnKm6gx8ZyH2Ww Mae `render(item, context)` yn creu cynnwys ar gyfer pob elfen data; mae `context` yn cynnwys `row`, `tools`, `menu` a `un_li`. `row` yw nod y rhes brif, `tools` yw nod yr ardal offer, ac mae `un_li` yn casglu gwrandawyr a ffwythiannau clirio cydrannau is.
+68EbrEKvR6QNBVk5kIrKxg Mae `menu(action_li)` yn creu menu gweithrediadau; mae pob elfen yn `action_li` yn `[pick, iconClass?]`, ac mae'n dychwelyd ffwythiant sefydlu DropMenu, `init(title, label_li)`.
+@README.md/el/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Κατάλογος με προτεραιότητες και μενού ενεργειών
+wEgrjiL8ygMCVD0dtVg3mQ Παρουσιάζεται με φθίνουσα προτεραιότητα, ενώ στοιχεία ίδιας προτεραιότητας διατηρούν την αρχική τους σειρά. Κατάλληλο για την τοποθέτηση του τρέχοντος λογαριασμού ή των κύριων στοιχείων επικοινωνίας στην πρώτη γραμμή. Ο αρχικός κατάλογος δεν τροποποιείται.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Επιλογή'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` εκτελείται μία φορά για κάθε στοιχείο δεδομένων. Το κύριο περιεχόμενο προσάπτεται στο `row`, ενώ η εικόνα προφίλ ή πρόσθετα κουμπιά στο `tools`. Όταν η περιοχή εργαλείων είναι κενή, παραλείπεται αυτόματα.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` χρησιμοποιεί το [DropMenu](https://webc.site/zh/ui/DropMenu)· μετά την επιλογή καλεί το `pick(trigger)`. Το επιστρεφόμενο `init(title, label_li)` επιτρέπει ενημέρωση του κειμένου επιτόπου. Προσθέστε επιπλέον παρατηρητές και συναρτήσεις καθαρισμού υποσυσταμάτων στο `un_li`· κατά την έξοδο από τη σελίδα καλέστε το `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` επιστρέφει τη συνάρτηση απεγκατάστασης.
+yIdhsCuRouZP9GNbM57M-A `dom` είναι το στοιχείο-δοχείο προσάρτησης, `item_li` είναι ο αρχικός πίνακας δεδομένων, `priority(item)` επιστρέφει αριθμητικό βαθμό προτεραιότητας· τα στοιχεία ταξινομούνται σταθερά φθίνοντα, χωρίς να τροποποιείται ο αρχικός πίνακας.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` δημιουργεί περιεχόμενο για κάθε στοιχείο δεδομένων. Το `context` περιλαμβάνει `row`, `tools`, `menu` και `un_li`. Το `row` είναι το κύριο στοιχείο γραμμής, το `tools` είναι το στοιχείο της περιοχής εργαλείων, και το `un_li` συγκεντρώνει παρατηρητές και συναρτήσεις καθαρισμού υποσυσταμάτων.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` δημιουργεί μενού ενεργειών. Κάθε στοιχείο του `action_li` έχει τη μορφή `[pick, iconClass?]`· επιστρέφει τη συνάρτηση αρχικοποίησης του DropMenu, `init(title, label_li)`.
+@README.md/sq/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Listë me përparësi dhe meniu veprimesh
+wEgrjiL8ygMCVD0dtVg3mQ Shfaq sipas përparësisë, nga më e larta te më e ulëta; për përparësi të njëjta ruhet rendi fillestar. Është e përshtatshme për të vendosur llogarinë aktuale ose kontaktin kryesor në rreshtin e parë. Lista origjinale nuk ndryshon.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Zgjidh'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` ekzekutohet një herë për secilën hyrje. Pjesa kryesore lidhet me `row`, ndërsa fotoja e profilit ose butonat shtesë me `tools`. Kur zona e veglave është bosh, ajo hiqet automatikisht.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` përdor [DropMenu](https://webc.site/zh/ui/DropMenu); pas zgjedhjes thirret `pick(trigger)`. Vlera e kthyer nga `init(title, label_li)` mund të përditësojë drejtpërdrejt tekstin në vend. Shtoni dëgjuesit shtesë dhe funksionet e pastrimit për nënpërbërësit në `un_li`; kur largoheni nga faqja, thirrni `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` kthen një funksion çmontimi.
+yIdhsCuRouZP9GNbM57M-A `dom` është ena e montimit, `item_li` është vija fillestare e të dhënave, ndërsa `priority(item)` kthen një numër përparësie. Elementet renditen në mënyrë të qëndrueshme nga përparësia më e larta te më e ulëta, pa ndryshuar vija origjinale.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` krijon përmbajtjen për secilën hyrje; `context` përmban `row`, `tools`, `menu` dhe `un_li`. `row` është nyja e rreshtit kryesor, `tools` është nyja e zonës së veglave, ndërsa `un_li` mbledh dëgjuesit dhe funksionet e pastrimit për nënpërbërësit.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` krijon një meniu veprimesh; çdo element i `action_li` është `[pick, iconClass?]`. Kthen funksionin e inicializimit `init(title, label_li)` të DropMenu-së.
+@README.md/he/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # רשימה עם סדר עדיפויות ותפריט פעולות
+wEgrjiL8ygMCVD0dtVg3mQ מוצגת לפי סדר עדיפויות מן הגבוה לנמוך; פריטים בעלי אותו סדר עדיפות נשמרים בסדר המקורי. מתאים להצבת החשבון הנוכחי או פרטי הקשר העיקריים בשורה הראשונה. הרשימה המקורית אינה משתנה.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['בחירה'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` מתבצע פעם אחת לכל פריט נתונים. יש להציב את התוכן הראשי ב-`row` ואת התמונה הפרופילית או כפתורים נוספים ב-`tools`. אזור הכלים יושמט אוטומטית כאשר הוא ריק.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` משתמש ב-[DropMenu](https://webc.site/zh/ui/DropMenu), ולאחר הבחירה קורא ל-`pick(trigger)`. הפונקציה `init(title, label_li)` המוחזרת מאפשרת לעדכן את הטקסט במקום. יש להוסיף את המאזינים הנוספים ואת פונקציות ניקוי הרכיבים המשניים ל-`un_li`; בעזיבת הדף יש לקרוא ל-`unmount()`.
+uUES30ptMMLDNq-6boxfgA # פרמטרים וייצוא
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` מחזירה פונקציית פירוק.
+yIdhsCuRouZP9GNbM57M-A `dom` הוא מכל ההצמדה, `item_li` הוא מערך הנתונים המקורי, ו-`priority(item)` מחזיר מספר המציין את סדר העדיפות. המיון יציב מן הגבוה לנמוך, והמערך המקורי אינו משתנה.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` יוצר תוכן לכל פריט נתונים. `context` כולל את `row`, `tools`, `menu` ו-`un_li`. `row` הוא צומת השורה הראשית, `tools` הוא צומת אזור הכלים, ו-`un_li` אוסף את המאזינים ואת פונקציות ניקוי הרכיבים המשניים.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` יוצר תפריט פעולות. כל פריט ב-`action_li` הוא `[pick, iconClass?]`, והפונקציה מחזירה את פונקציית ההתחלה של DropMenu: `init(title, label_li)`.
+@README.md/fa/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # فهرستی با اولویت و منوی عملیات
+wEgrjiL8ygMCVD0dtVg3mQ بر اساس اولویت از بالا به پایین نمایش داده می‌شود و ترتیب اصلی برای موارد دارای اولویت یکسان حفظ می‌شود. مناسب برای قرار دادن حساب فعلی یا اطلاعات تماس اصلی در ردیف اول. فهرست اصلی تغییر نخواهد کرد.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['انتخاب'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` برای هر داده یک‌بار اجرا می‌شود. محتوای اصلی را به `row` و آواتار یا دکمه‌های اضافی را به `tools` اختصاص دهید. هنگامی که بخش ابزار خالی باشد، به‌طور خودکار حذف می‌شود.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` از [DropMenu](https://webc.site/zh/ui/DropMenu) استفاده می‌کند و پس از انتخاب، `pick(trigger)` را فراخوانی می‌نماید. تابع برگشتی `init(title, label_li)` می‌تواند متن را در‌جا به‌روزرسانی کند. شنونده‌های اضافی و تابع پاک‌سازی مؤلفه‌های فرعی را به `un_li` اضافه کنید؛ هنگام خروج از صفحه، `unmount()` فراخوانی خواهد شد.
+uUES30ptMMLDNq-6boxfgA # پارامترها و خروجی‌ها
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` تابع unmount را برمی‌گرداند.
+yIdhsCuRouZP9GNbM57M-A `dom` نگهدار نصب است، `item_li` آرایه داده‌های اصلی است و `priority(item)` عدد اولویت را برمی‌گرداند؛ مرتب‌سازی پایدار از بالا به پایین انجام می‌شود و آرایه اصلی تغییر نخواهد کرد.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` برای هر داده محتوا ایجاد می‌کند؛ `context` شامل `row`، `tools`، `menu` و `un_li` است. `row` گره ردیف اصلی، `tools` گره بخش ابزار و `un_li` برای جمع‌آوری شنونده‌ها و تابع پاک‌سازی مؤلفه‌های فرعی استفاده می‌شود.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` منوی عملیات را ایجاد می‌کند؛ هر مورد در `action_li` به‌شکل `[pick, iconClass?]` است و تابع اولیه‌سازی DropMenu با نام `init(title, label_li)` را برمی‌گرداند.
+@README.md/eu/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lehentasuna eta eragiketa-menua dituen zerrenda
+wEgrjiL8ygMCVD0dtVg3mQ Lehentasun handienetik txikienara erakusten da; lehentasun bera dutenek jatorrizko ordena mantentzen dute. Egokia da uneko kontua edo harremanetarako bide nagusia lehen lerroan jartzeko. Jatorrizko zerrenda ez da aldatzen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Aukeratu'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` funtzioa datu bakoitzerako behin exekutatzen da. Eduki nagusia `row`-ri lotu, eta argazkia edo botoi gehigarriak `tools`-ri. Tresna-eremua hutsik badago, automatikoki baztertzen da.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` funtzioak [DropMenu](https://webc.site/zh/ui/DropMenu) erabiltzen du; aukeratu ondoren, `pick(trigger)` deitzen du. Itzultzen duen `init(title, label_li)` funtzioak testua bere tokian eguneratu dezake. Gehitu entzule gehigarriak eta azpielementuen garbiketa-funtzioak `un_li`-ra; orria utzita, deitu `unmount()`-i.
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` funtzioak deskargatzeko funtzio bat itzultzen du.
+yIdhsCuRouZP9GNbM57M-A `dom` muntatzeko edukiontzia da, `item_li` jatorrizko datu-arraya, eta `priority(item)` zenbaki bat itzultzen du; lehentasunaren arabera, ordena egonkorrean sailkatzen da handienetik txikienera, eta jatorrizko arraya ez da aldatzen.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` funtzioak datu bakoitzerako edukia sortzen du; `context`-ek `row`, `tools`, `menu` eta `un_li` barne hartzen ditu. `row` lerro nagusiaren nodoa da, `tools` tresna-eremuko nodoa, eta `un_li`-k entzuleak eta azpielementuen garbiketa-funtzioak biltzen ditu.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` funtzioak eragiketa-menu bat sortzen du; `action_li`-ko elementu bakoitza `[pick, iconClass?]` da, eta DropMenu-ren hasieratzeko `init(title, label_li)` funtzioa itzultzen du.
+@README.md/mk/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Список со приоритет и мени за операции
+wEgrjiL8ygMCVD0dtVg3mQ Прикажува по приоритет од висок кон нисок, а кај ист приоритет се зачувува првобитниот редослед. Погодно е текушниот профил или главниот контакт да се стави на прв ред. Првобитниот список не се менува.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Избор'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` се извршува еднаш за секој елемент податоци. Главната содржина прикачете ја во `row`, а аватарот или дополнителни копчиња во `tools`. Ако областа за алатки е празна, автоматски се премолчува.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` користи [DropMenu](https://webc.site/zh/ui/DropMenu), а по изборот се повика `pick(trigger)`. Вратената `init(title, label_li)` овозможува ажурирање на содржината на иста позиција. Дополнителните набљудувачи и функциите за чистење на подкомпонентите додајте ги во `un_li`, а при напуштање на страницата повикајте `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Параметри и извози
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` враќа функција за деинсталирање.
+yIdhsCuRouZP9GNbM57M-A `dom` е контејнерот за прикажување, `item_li` е првобитниот низ на податоци, а `priority(item)` враќа бројчен приоритет. Елементите се стабилно сортираат од висок кон нисок, без да се промени првобитниот низ.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` создава содржина за секој елемент податоци, а `context` ги содржи `row`, `tools`, `menu` и `un_li`. `row` е главниот јазол на редот, `tools` е јазолот за алатки, а `un_li` собира набљудувачи и функции за чистење на подкомпонентите.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` создава мени за операции. Секој елемент во `action_li` е `[pick, iconClass?]`, а се враќа иницијализациската функција `init(title, label_li)` за DropMenu.
+@README.md/eo/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Listo kun prioritato kaj operacia menuo
+wEgrjiL8ygMCVD0dtVg3mQ Montrata laŭ prioritato de la plej alta al la plej malalta; elementoj kun sama prioritato konservas sian originan sinsekvon. Taŭgas meti la aktualan konton aŭ ĉefan kontaktmetodon en la unuan vicon. La origina listo ne estas modifata.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Elekti'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` plenumatas unufoje por ĉiu datumero. Metu la ĉefan enhavon al `row`, kaj profilbildon aŭ kromajn butonojn al `tools`. Se la ilareo estas malplena, ĝi estas aŭtomate preterlasata.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` uzas [DropMenu](https://webc.site/zh/ui/DropMenu); post elekto oni vokas `pick(trigger)`. La redonita `init(title, label_li)` povas ĝisdatigi la tekston surloke. Aldonu kromajn aŭskultantojn kaj funkciojn por forigi subkomponantojn al `un_li`; forlasinte la paĝon, voku `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj eksportoj
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` redonas funkcion por malŝargi.
+yIdhsCuRouZP9GNbM57M-A `dom` estas la montada ujo, `item_li` estas la origina datumaro, kaj `priority(item)` redonas numeran prioritaton. Elementoj estas stabile ordigitaj de la plej alta al la plej malalta prioritato, kaj la origina datumaro ne estas modifata.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` kreas enhavon por ĉiu datumero; `context` enhavas `row`, `tools`, `menu` kaj `un_li`. `row` estas la nodo de la ĉefa vico, `tools` estas la nodo de la ilareo, kaj `un_li` kolektas aŭskultantojn kaj funkciojn por forigi subkomponantojn.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` kreas operacian menuon; ĉiu elemento de `action_li` estas `[pick, iconClass?]`, kaj la funkcio redonas la komencajnigan funkcion `init(title, label_li)` de DropMenu.
+@README.md/sw/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Orodha yenye vipaumbele na menyu ya vitendo
+wEgrjiL8ygMCVD0dtVg3mQ Inaonyesha kwa mpangilio kuanzia kipaumbele cha juu hadi cha chini; vipaumbele vinavyofanana hudumisha mpangilio wa awali. Inafaa kuweka akaunti ya sasa au mawasiliano makuu katika mstari wa kwanza. Orodha ya asili haibadilishwi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Chagua'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` hutekelezwa mara moja kwa kila kipande cha data. Weka sehemu kuu kwenye `row`, picha ya wasifu au vitufe vya ziada kwenye `tools`. Sehemu ya zana inapokuwa tupu, hufutwa kiotomatiki.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` hutumia [DropMenu](https://webc.site/zh/ui/DropMenu), na baada ya kuchagua huita `pick(trigger)`. `init(title, label_li)` inayorudishwa inaweza kusasisha maandishi mahali pake. Ongeza masikilizi ya ziada na vitendaji vya kuondoa vipengele vya ndani kwenye `un_li`; ukiondoka kwenye ukurasa, ita `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Vigezo na Utoaji
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` hurudisha kitendaji cha kuondoa.
+yIdhsCuRouZP9GNbM57M-A `dom` ni chombo cha kuunganisha, `item_li` ni orodha ya awali ya data, na `priority(item)` hurudisha namba ya kipaumbele; data hupangwa kwa uthabiti kuanzia kipaumbele cha juu hadi cha chini, na orodha ya asili haibadilishwi.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` hujenga maudhui kwa kila kipande cha data; `context` inajumuisha `row`, `tools`, `menu` na `un_li`. `row` ni nodi ya mstari mkuu, `tools` ni nodi ya sehemu ya zana, na `un_li` hukusanya masikilizi na vitendaji vya kuondoa vipengele vya ndani.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` hujenga menyu ya vitendo; kila kipande cha `action_li` ni `[pick, iconClass?]`, na hurudisha kitendaji cha uanzishaji cha DropMenu, `init(title, label_li)`.
+@README.md/hu/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Elsőbbségi sorrendet és műveleti menüt tartalmazó lista
+wEgrjiL8ygMCVD0dtVg3mQ Az elemek csökkenő elsőbbségi sorrendben jelennek meg; az azonos elsőbbségű elemek eredeti sorrendjét megőrzi. Ideális arra, hogy az aktuális fiókot vagy a fő elérhetőséget az első sorba helyezze. Az eredeti lista nem módosul.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Választás'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ A `render(item, { row, tools, menu, un_li })` függvényt minden adatelemre egyszer hívja meg. A fő tartalmat a `row`-hoz, az avatarokat vagy további gombokat pedig a `tools`-hoz kell rögzíteni. Ha az eszköztartomány üres, automatikusan elmarad.
+zCi3YzHsKC5pCLDqfCXvdw A `menu([[pick, iconClass?], ...])` a [DropMenu](https://webc.site/zh/ui/DropMenu) komponenset használja; a kiválasztás után a `pick(trigger)` függvényt hívja meg. Az `init(title, label_li)` által visszaadott érték helyben frissítheti a szöveget. A további figyelőket és az alkomponensek eltávolítási függvényeit az `un_li`-hez kell hozzáadni; az oldal elhagyásakor meghívják az `unmount()` függvényt.
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportok
+jWO-sqB5lcOGEdcNNYVsyg A `ManageList(dom, item_li, priority, render)` függvény eltávolítási függvényt ad vissza.
+yIdhsCuRouZP9GNbM57M-A A `dom` a csatolási tartály, az `item_li` az eredeti adattömb, a `priority(item)` pedig számértéket ad vissza; az elemek csökkenő sorrendben, stabilan rendeződnek, az eredeti tömb pedig nem módosul.
+62UVBV_JpnKm6gx8ZyH2Ww A `render(item, context)` függvény minden adatelemhez létrehozza a tartalmat; a `context` a `row`-t, a `tools`-t, a `menu`-t és az `un_li`-t tartalmazza. A `row` a fő sormező, a `tools` az eszköztartomány, az `un_li` pedig összegyűjti a figyelőket és az alkomponensek eltávolítási függvényeit.
+68EbrEKvR6QNBVk5kIrKxg A `menu(action_li)` műveleti menüt hoz létre; az `action_li` minden eleme `[pick, iconClass?]` formátumú, a függvény pedig a DropMenu `init(title, label_li)` inicializáló függvényét adja vissza.
+@README.md/az/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Prioritetli və əməliyyat menyusu olan siyahı
+wEgrjiL8ygMCVD0dtVg3mQ Yüksək prioritetdən aşağıya doğru göstərilir, eyni prioritetə malik elementlərin ilkin ardıcıllığı qorunur. Cari hesabı və ya əsas əlaqə vasitəsini ilk sətirdə yerləşdirmək üçün uyğundur. İlkin siyahı dəyişdirilmir.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Seç'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` hər bir məlumat elementinə görə bir dəfə icra olunur. Əsas məzmunu `row`-a, avatarı və ya əlavə düymələri isə `tools`-a yerləşdirin. Alət bölməsi boş olduqda avtomatik gizlədilir.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` [DropMenu](https://webc.site/zh/ui/DropMenu) komponentindən istifadə edir, seçim edildikdən sonra `pick(trigger)` çağırılır. Qaytarılan `init(title, label_li)` mətni olduğu yerdə yeniləyə bilər. Əlavə dinləmələri və alt komponentlərin təmizləmə funksiyalarını `un_li`-yə əlavə edin; səhifədən çıxarkən `unmount()` çağırın.
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` söndürmə funksiyasını qaytarır.
+yIdhsCuRouZP9GNbM57M-A `dom` yerləşdirmə konteyneridir, `item_li` ilkin məlumat massividir, `priority(item)` ədədi prioritet qaytarır; elementlər yüksək prioritetdən aşağıya doğru sabit şəkildə sıralanır, ilkin massiv dəyişdirilmir.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` hər bir məlumat elementi üçün məzmun yaradır; `context` tərkibinə `row`, `tools`, `menu` və `un_li` daxildir. `row` əsas sətr düyünü, `tools` alət bölməsi düyünü, `un_li` isə dinləmələri və alt komponentlərin təmizləmə funksiyalarını toplayır.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` əməliyyat menyusu yaradır; `action_li`-nin hər bir elementi `[pick, iconClass?]` formatındadır. DropMenu-nun başlanğıc funksiyası `init(title, label_li)` qaytarılır.
+@README.md/af/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # 'n Lys met prioriteite en 'n bedieningskieslys
+wEgrjiL8ygMCVD0dtVg3mQ Items word in dalende prioriteitsvolgorde gewys; items met dieselfde prioriteit behou hul oorspronklike volgorde. Dit is geskik om die huidige rekening of hoofkontakbesonderhede in die eerste reël te plaas. Die oorspronklike lys word nie gewysig nie.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Kies'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` word een keer vir elke data-item uitgevoer. Koppel die hoofinhoud aan `row`, en die profielfoto of bykomende knoppies aan `tools`. Die werktuiggedeelte word outomaties weggelaat wanneer dit leeg is.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` gebruik [DropMenu](https://webc.site/zh/ui/DropMenu) en roep `pick(trigger)` aan nadat 'n item gekies is. Die teruggegee `init(title, label_li)` kan die teks ter plekke opdateer. Voeg bykomende lysteuners en skoonmaakfunksies vir subkomponente by `un_li`; wanneer die bladsy verlaat word, word `unmount()` aangeroep.
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoere
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` gee 'n dekonstruksiefunksie terug.
+yIdhsCuRouZP9GNbM57M-A `dom` is die monteringskontainer, `item_li` is die oorspronklike data-reeks, en `priority(item)` gee 'n numeriese prioriteit terug. Items word stabiel in dalende volgorde gesorteer, en die oorspronklike reeks word nie gewysig nie.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` skep inhoud vir elke data-item; `context` bevat `row`, `tools`, `menu` en `un_li`. `row` is die hoofreëlknooppunt, `tools` is die werktuiggedeelteknooppunt, en `un_li` versamel lysteuners en skoonmaakfunksies vir subkomponente.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` skep 'n bedieningskieslys. Elke item in `action_li` is `[pick, iconClass?]`, en die funksie gee die DropMenu-inisialiseringsfunksie `init(title, label_li)` terug.
+@README.md/lv/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Saraksts ar prioritātēm un darbību izvēlni
+wEgrjiL8ygMCVD0dtVg3mQ Elementi tiek rādīti prioritātes dilpošā secībā; elementiem ar vienādu prioritāti saglabā sākotnējo secību. Piemērots, lai pašreizējo kontu vai galveno kontaktinformāciju izvietotu pirmajā rindā. Sākotnējais saraksts netiek mainīts.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Izvēlēties'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` tiek izpildīts reizi katram datu elementam. Galveno saturu pievienojiet `row`, avatāru vai papildu pogas — `tools`. Ja rīku apgabals ir tukšs, tas tiek automātiski izlaists.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` izmanto [DropMenu](https://webc.site/zh/ui/DropMenu); pēc izvēles tiek izsaukts `pick(trigger)`. Atgrieztā funkcija `init(title, label_li)` ļauj vietā atjaunināt tekstu. Papildu klausītājus un apakškomponentu tīrīšanas funkcijas pievienojiet `un_li`; pamežot lapu, izsauciet `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri un eksportēšana
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` atgriež atinstalēšanas funkciju.
+yIdhsCuRouZP9GNbM57M-A `dom` ir pieslēgšanas konteiners, `item_li` — sākotnējo datu masīvs, `priority(item)` atgriež skaitlisku prioritāti; elementi tiek stabili sakārtoti prioritātes dilpošā secībā, un sākotnējais masīvs netiek mainīts.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` izveido saturu katram datu elementam; `context` satur `row`, `tools`, `menu` un `un_li`. `row` ir galvenās rindas mezgls, `tools` — rīku apgabala mezgls, bet `un_li` apkopo klausītājus un apakškomponentu tīrīšanas funkcijas.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` izveido darbību izvēlni; katrs `action_li` elements ir `[pick, iconClass?]`, un funkcija atgriež DropMenu inicializēšanas funkciju `init(title, label_li)`.
+@README.md/sk/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Zoznam s prioritou a ponukou akcií
+wEgrjiL8ygMCVD0dtVg3mQ Zobrazuje položky od najvyššej po najnižšiu prioritu; položky s rovnakou prioritou zostávajú v pôvodnom poradí. Vhodné na umiestnenie aktuálneho účtu alebo hlavných kontaktných údajov do prvého riadka. Pôvodný zoznam sa nezmení.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Vybrať'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` sa vykoná raz pre každú položku. Hlavný obsah priraďte do `row`, avatar alebo ďalšie tlačidlá do `tools`. Ak je oblasť nástrojov prázdna, automaticky sa vynechá.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` používa [DropMenu](https://webc.site/zh/ui/DropMenu); po výbere sa zavolá `pick(trigger)`. Vrátená funkcia `init(title, label_li)` môže na mieste aktualizovať text. Ďalšie odpočúvače a funkcie na vyčistenie podkomponentov pridajte do `un_li`; pri opustení stránky zavolajte `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametre a exporty
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` vracia funkciu na odmontovanie.
+yIdhsCuRouZP9GNbM57M-A `dom` je koreňový kontajner, `item_li` je pôvodné pole s údajmi, `priority(item)` vracia číselnú prioritu. Položky sa stabilne zoradia od najvyššej po najnižšiu prioritu; pôvodné pole sa nezmení.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` vytvára obsah pre každú položku. `context` obsahuje `row`, `tools`, `menu` a `un_li`. `row` je uzol hlavného riadka, `tools` je uzol oblasti nástrojov a `un_li` zhromažďuje odpočúvače a funkcie na vyčistenie podkomponentov.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` vytvára ponuku akcií. Každá položka v `action_li` má tvar `[pick, iconClass?]` a vracia inicializačnú funkciu DropMenu `init(title, label_li)`.
+@README.md/fi/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Luettelo, jossa on prioriteetit ja toimintovalikko
+wEgrjiL8ygMCVD0dtVg3mQ Näytetään prioriteetin mukaan korkeimmasta alimpaan, ja saman prioriteetin kohteiden alkuperäinen järjestys säilyy. Soveltuu hyvin esimerkiksi nykyisen tilin tai pääyhteystiedon sijoittamiseen ensimmäiselle riville. Alkuperäistä luetteloa ei muuteta.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Valitse'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` suoritetaan kerran kunkin tietueen osalta. Liitä pääsisältö kohteeseen `row` ja profiilikuva tai lisänapit kohteeseen `tools`. Tyhjä työkalualue jätetään automaattisesti pois.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` käyttää komponenttia [DropMenu](https://webc.site/zh/ui/DropMenu). Valinnan jälkeen kutsutaan funktiota `pick(trigger)`. Palautettu `init(title, label_li)` voi päivittää tekstin paikan päällä. Lisää ylimääräiset kuuntelijat ja alikomponenttien siivousfunctiot kohteeseen `un_li`, ja sivulta poistuessa kutsutaan `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametrit ja vienti
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` palauttaa purkufunktion.
+yIdhsCuRouZP9GNbM57M-A `dom` on kiinnityssäiliö, `item_li` on alkuperäinen tietueiden taulukko, ja `priority(item)` palauttaa numeerisen prioriteetin. Kohteet järjestetään vakaasti korkeimmasta alimpaan, eikä alkuperäistä taulukkoa muokata.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` luo sisällön kullekin tietueelle. `context` sisältää kohteet `row`, `tools`, `menu` ja `un_li`. `row` on päärivin solmu, `tools` on työkalualueen solmu, ja `un_li` kerää kuuntelijat sekä alikomponenttien siivousfunctiot.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` luo toimintavalikon. Jokainen `action_li`-alkio on muotoa `[pick, iconClass?]`, ja funktio palauttaa DropMenu-komponentin alustusfunktion `init(title, label_li)`.
+@README.md/hr/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista s prioritetom i izbornikom radnji
+wEgrjiL8ygMCVD0dtVg3mQ Prikazuje stavke od najvišeg prema najnižem prioritetu, a stavke s istim prioritetom zadržavaju izvorni redoslijed. Prikladno za postavljanje trenutačnog računa ili glavnog kontaktnog podatka na prvu stavku. Izvorna lista neće se izmijeniti.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Odabir'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` izvršava se jednom za svaku stavku podataka. Glavni sadržaj dodajte u `row`, a avatar ili dodatne tipke u `tools`. Ako je područje alata prazno, automatski se izostavlja.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` koristi [DropMenu](https://webc.site/zh/ui/DropMenu), a nakon odabira poziva `pick(trigger)`. Vraćena funkcija `init(title, label_li)` omogućuje ažuriranje teksta na mjestu. Dodatne pretplatnike i funkcije za čišćenje podkomponenti dodajte u `un_li`; pri napuštanju stranice pozovite `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` vraća funkciju za deinstalaciju.
+yIdhsCuRouZP9GNbM57M-A `dom` je kontejner za pričvršćivanje, `item_li` je izvorni niz podataka, a `priority(item)` vraća numerički prioritet. Stavke se stabilno sortiraju od najvišeg prema najnižem prioritetu, a izvorni niz neće se izmijeniti.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` stvara sadržaj za svaku stavku podataka, a `context` sadržava `row`, `tools`, `menu` i `un_li`. `row` je čvor glavne stavke, `tools` je čvor područja alata, a `un_li` prikuplja pretplatnike i funkcije za čišćenje podkomponenti.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` stvara izbornik radnji. Svaka stavka u `action_li` ima oblik `[pick, iconClass?]`, a funkcija vraća funkciju za inicijalizaciju DropMenua `init(title, label_li)`.
+@README.md/sl/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Seznam s prednostmi in menijem ukrepov
+wEgrjiL8ygMCVD0dtVg3mQ Elementi se prikažejo po padajočem vrstnem redu glede na prednostnost; elementi z enako prednostnostjo ohranijo prvotno zaporedje. Primerno za postavitev trenutnega računa ali glavnih kontaktnih podatkov v prvo vrstico. Prvotni seznam se ne spremeni.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Izberi'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` se izvede enkrat za vsak element podatkov. Glavno vsebino pripišite v `row`, avatar ali dodatne gumbe pa v `tools`. Če je območje orodij prazno, se samodejno izpusti.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` uporablja [DropMenu](https://webc.site/zh/ui/DropMenu); po izbiri se pokliče `pick(trigger)`. Vrnjena funkcija `init(title, label_li)` omogoča posodobitev besedila na mestu. Dodatne poslušalce in funkcije za odstranjevanje podkomponent dodajte v `un_li`; ob zapustitvi strani pokličite `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` vrne funkcijo za odstranitev.
+yIdhsCuRouZP9GNbM57M-A `dom` je gostitelj, `item_li` je prvotna poljubna matrika podatkov, `priority(item)` pa vrne številsko prednostnost. Elementi se stabilno razvrstijo po padajočem vrstnem redu, prvotna poljubna matrika pa se ne spremeni.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` ustvari vsebino za vsak element podatkov; `context` vsebuje `row`, `tools`, `menu` in `un_li`. `row` je vozlišče glavne vrstice, `tools` vozlišče območja orodij, `un_li` pa zbira poslušalce in funkcije za odstranjevanje podkomponent.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` ustvari meni ukrepov; vsak element v `action_li` je oblike `[pick, iconClass?]`. Vrne inicializacijsko funkcijo DropMenu `init(title, label_li)`.
+@README.md/bg/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Списък с приоритети и меню за действия
+wEgrjiL8ygMCVD0dtVg3mQ Показва елементите по ред на приоритета от най-висок към най-нисък, като при еднакъв приоритет се запазва първоначалният им ред. Подходящо е първият ред да съдържа текущия акаунт или основния начин за контакт. Оригиналният списък не се променя.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Избор'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` се изпълнява веднъж за всеки елемент данни. Основното съдържание се добавя към `row`, а аватарът или допълнителните бутони — към `tools`. Ако зоната за инструменти е празна, тя автоматично се пропуска.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` използва [DropMenu](https://webc.site/zh/ui/DropMenu) и след избор извиква `pick(trigger)`. Върнатата функция `init(title, label_li)` може да актуализира текста на място. Добавяйте допълнителни обработчици и функции за почистване на подкомпонентите към `un_li`; при напускане на страницата извиквайте `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Параметри и експортирани функции
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` връща функция за деинсталиране.
+yIdhsCuRouZP9GNbM57M-A `dom` е контейнерът за монтиране, `item_li` е оригиналният масив с данни, а `priority(item)` връща числов приоритет. Елементите се сортират стабилно по ред от най-висок към най-нисък, без да се променя оригиналният масив.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` създава съдържанието за всеки елемент данни. `context` съдържа `row`, `tools`, `menu` и `un_li`. `row` е възелът на основния ред, `tools` е възелът на зоната за инструменти, а `un_li` събира обработчиците и функциите за почистване на подкомпонентите.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` създава меню за действия. Всеки елемент в `action_li` е `[pick, iconClass?]`, а функцията връща инициализиращата функция на DropMenu — `init(title, label_li)`.
+@README.md/gl/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista con prioridade e menú de operacións
+wEgrjiL8ygMCVD0dtVg3mQ Amósase por prioridade, de maior a menor; dentro da mesma prioridade mantense a orde orixinal. É axeitado colocar a conta actual ou a principal forma de contacto na primeira liña. A lista orixinal non se modifica.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Seleccionar'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` execútase unha vez para cada elemento de datos. Engádese o contido principal a `row` e o retrato ou botóns adicionais a `tools`. Se a zona de ferramentas está baleira, omítese automaticamente.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utiliza [DropMenu](https://webc.site/zh/ui/DropMenu) e, ao seleccionarse un elemento, chama a `pick(trigger)`. A función `init(title, label_li)` devolta permite actualizar o texto no mesmo lugar. Engádense os escoitadores adicionais e as funcións de limpeza dos subcompoñentes a `un_li`; ao saír da páxina, chámase a `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` devolve unha función de desmontaxe.
+yIdhsCuRouZP9GNbM57M-A `dom` é o contedor de montaxe, `item_li` é o array de datos orixinal e `priority(item)` devolve unha prioridade numérica. Os elementos ordénanse de maneira estable de maior a menor, e o array orixinal non se modifica.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` crea o contido para cada elemento de datos; `context` inclúe `row`, `tools`, `menu` e `un_li`. `row` é o nodo da liña principal, `tools` é o nodo da zona de ferramentas e `un_li` recolle os escoitadores e as funcións de limpeza dos subcompoñentes.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` crea un menú de operacións. Cada elemento de `action_li` é un par `[pick, iconClass?]` e a función devolta é a función de inicialización de DropMenu, `init(title, label_li)`.
+@README.md/sv/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # En lista med prioritering och åtgärdsmeny
+wEgrjiL8ygMCVD0dtVg3mQ Visas i fallande prioriteringsordning, och objekt med samma prioritet behåller sin ursprungliga ordning. Lämpligt för att placera det aktuella kontot eller huvudkontaktuppgifterna på första raden. Den ursprungliga listan ändras inte.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Välj'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` anropas en gång för varje post. Placera huvudinnehållet i `row` och avataren eller extra knappar i `tools`. Om verktygsområdet är tomt utelämnas det automatiskt.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` använder [DropMenu](https://webc.site/zh/ui/DropMenu) och anropar `pick(trigger)` efter val. Det returnerade `init(title, label_li)` kan uppdatera texten på plats. Lägg till extra lyssnare och rensningsfunktioner för underkomponenter i `un_li`; anropas `unmount()` när sidan lämnas.
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returnerar en avmonteringsfunktion.
+yIdhsCuRouZP9GNbM57M-A `dom` är monteringsbehållaren, `item_li` är den ursprungliga dataarrayen, och `priority(item)` returnerar ett numeriskt prioriteringsvärde. Sorteringen är stabil och sker i fallande ordning; den ursprungliga arrayen ändras inte.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` skapar innehållet för varje post. `context` innehåller `row`, `tools`, `menu` och `un_li`. `row` är huvudradens nod, `tools` är verktygsområdets nod, och `un_li` samlar lyssnare och rensningsfunktioner för underkomponenter.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` skapar en åtgärdsmeny. Varje element i `action_li` är `[pick, iconClass?]`, och funktionen returnerar DropMenus initialiseringsfunktion `init(title, label_li)`.
+@README.md/de/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Eine Liste mit Prioritäten und einem Aktionsmenü
+wEgrjiL8ygMCVD0dtVg3mQ Wird nach Priorität von hoch nach niedrig angezeigt; bei gleicher Priorität bleibt die ursprüngliche Reihenfolge erhalten. Geeignet, um das aktuelle Konto oder die wichtigsten Kontaktdaten in die erste Zeile zu setzen. Die ursprüngliche Liste wird nicht verändert.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Auswählen'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` wird für jedes Datenelement einmal ausgeführt. Der Hauptinhalt wird an `row` angehängt, das Profilbild oder zusätzliche Schaltflächen an `tools`. Ist der Werkzeugbereich leer, wird er automatisch weggelassen.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` verwendet [DropMenu](https://webc.site/zh/ui/DropMenu). Nach der Auswahl wird `pick(trigger)` aufgerufen. Das zurückgegebene `init(title, label_li)` kann den Text direkt aktualisieren. Zusätzliche Event-Listener und Bereinigungsfunktionen für Unterbausteine werden in `un_li` gesammelt; beim Verlassen der Seite wird `unmount()` aufgerufen.
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` gibt eine Deinitialisierungsfunktion zurück.
+yIdhsCuRouZP9GNbM57M-A `dom` ist der Ankercontainer, `item_li` das ursprüngliche Datenarray, und `priority(item)` gibt eine numerische Priorität zurück. Die Sortierung erfolgt stabil von hoch nach niedrig; das ursprüngliche Array wird nicht verändert.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` erstellt den Inhalt für jedes Datenelement. `context` enthält `row`, `tools`, `menu` und `un_li`. `row` ist der Knoten der Hauptzeile, `tools` der Knoten des Werkzeugbereichs, und `un_li` sammelt Event-Listener sowie Bereinigungsfunktionen für Unterbausteine.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` erstellt ein Aktionsmenü. Jedes Element von `action_li` hat die Form `[pick, iconClass?]`. Es wird die Initialisierungsfunktion `init(title, label_li)` von DropMenu zurückgegeben.
+@README.md/fr/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liste avec priorité et menu d'actions
+wEgrjiL8ygMCVD0dtVg3mQ Affiche les éléments par ordre de priorité décroissant, tout en conservant l'ordre d'origine pour les éléments de même priorité. Idéal pour placer le compte actuel ou les coordonnées principales en première ligne. La liste d'origine n'est pas modifiée.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Sélectionner'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` est exécuté une fois pour chaque élément. Attachez le contenu principal à `row`, et l'avatar ou des boutons supplémentaires à `tools`. La zone d'outils est automatiquement masquée si elle est vide.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utilise [DropMenu](https://webc.site/zh/ui/DropMenu). Après sélection, `pick(trigger)` est appelé. La fonction `init(title, label_li)` retournée permet de mettre à jour le texte sur place. Ajoutez les écouteurs supplémentaires et les fonctions de nettoyage des sous-composants à `un_li` ; lors de la sortie de la page, appelez `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Paramètres et exportations
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` retourne une fonction de démontage.
+yIdhsCuRouZP9GNbM57M-A `dom` est le conteneur de montage, `item_li` est le tableau de données d'origine, et `priority(item)` retourne une priorité numérique. Le tri stable s'effectue par ordre décroissant, sans modifier le tableau d'origine.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` crée le contenu pour chaque élément. `context` contient `row`, `tools`, `menu` et `un_li`. `row` est le nœud de la ligne principale, `tools` est le nœud de la zone d'outils, et `un_li` collecte les écouteurs et les fonctions de nettoyage des sous-composants.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` crée un menu d'actions. Chaque élément de `action_li` est de la forme `[pick, iconClass?]`. La fonction retournée est la fonction d'initialisation `init(title, label_li)` de DropMenu.
+@README.md/da/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liste med prioritet og handlingsmenu
+wEgrjiL8ygMCVD0dtVg3mQ Vises efter prioritet fra høj til lav. Elementer med samme prioritet bevarer deres oprindelige rækkefølge. Velegnet til at placere den aktuelle konto eller primære kontakt op i første linje. Den oprindelige liste ændres ikke.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Vælg'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` udføres én gang for hvert dataelement. Bind hovedindholdet til `row`, og avatarer eller yderligere knapper til `tools`. Hvis værktøjsområdet er tomt, udelades det automatisk.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` bruger [DropMenu](https://webc.site/zh/ui/DropMenu). Efter valg kaldes `pick(trigger)`. Den returnerede `init(title, label_li)` kan opdatere teksten på stedet. Føj yderligere lyttere og oprydningsfunktioner for underkomponenter til `un_li`; når siden forlades, kaldes `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returnerer en afinstallationsfunktion.
+yIdhsCuRouZP9GNbM57M-A `dom` er monteringsbeholderen, `item_li` er den oprindelige dataarray, og `priority(item)` returnerer en numerisk prioritet. Sorteres stabilt fra høj til lav, og den oprindelige array ændres ikke.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` opretter indhold for hvert dataelement. `context` indeholder `row`, `tools`, `menu` og `un_li`. `row` er hovedrækkenoden, `tools` er værktøjsområdets node, og `un_li` samler lyttere og oprydningsfunktioner for underkomponenter.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` opretter en handlingsmenu. Hvert element i `action_li` er `[pick, iconClass?]`, og funktionen returnerer DropMenus initialiseringsfunktion `init(title, label_li)`.
+@README.md/no/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liste med prioritering og handlingsmeny
+wEgrjiL8ygMCVD0dtVg3mQ Vises i synkende prioritetsrekkefølge; elementer med samme prioritet beholder sin opprinnelige rekkefølge. Egner seg til å plassere den aktive kontoen eller hovedkontakten øverst. Den opprinnelige listen endres ikke.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Velg'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` kjøres én gang per datapost. Fest hovedinnholdet til `row`, og avatarer eller ekstra knapper til `tools`. Verktøyområdet utelates automatisk om det er tomt.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` bruker [DropMenu](https://webc.site/zh/ui/DropMenu). Når et valg er foretatt, kalles `pick(trigger)`. Den returnerte `init(title, label_li)` kan oppdatere teksten på plass. Legg ekstra lyttere og oppryddingsfunksjoner for underkomponenter i `un_li`; kall `unmount()` ved å forlate siden.
+uUES30ptMMLDNq-6boxfgA # Parametere og eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returnerer en avmonteringsfunksjon.
+yIdhsCuRouZP9GNbM57M-A `dom` er monteringsbeholderen, `item_li` er den opprinnelige dataarrayen. `priority(item)` returnerer en numerisk prioritet. Elementene sorteres stabilt fra høy til lav prioritet, og den opprinnelige arrayen endres ikke.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` oppretter innhold for hver datapost. `context` inneholder `row`, `tools`, `menu` og `un_li`. `row` er node for hovedlinjen, `tools` er node for verktøyområdet, og `un_li` samler opp lyttere og oppryddingsfunksjoner for underkomponenter.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` oppretter en handlingsmeny. Hvert element i `action_li` er `[pick, iconClass?]`, og den returnerte DropMenu-initialiseringsfunksjonen er `init(title, label_li)`.
+@README.md/ro/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Listă cu prioritate și meniu de operațiuni
+wEgrjiL8ygMCVD0dtVg3mQ Afișează elementele în ordine descrescătoare a priorității; la priorități egale se păstrează ordinea inițială. Potrivit pentru a plasa contul curent sau datele de contact principale pe primul rând. Lista originală nu este modificată.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Selectare'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` se execută o dată pentru fiecare element. Atașați conținutul principal la `row`, iar avatarul sau butoanele suplimentare la `tools`. Zona de instrumente este omisă automat când este goală.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` utilizează [DropMenu](https://webc.site/zh/ui/DropMenu); după selectare se apelează `pick(trigger)`. Funcția returnată `init(title, label_li)` poate actualiza textul direct la fața locului. Adăugați ascultătorii suplimentari și funcțiile de curățare ale subcomponentelor în `un_li`; la părăsirea paginii apelați `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returnează o funcție de dezinstalare.
+yIdhsCuRouZP9GNbM57M-A `dom` este containerul de montare, `item_li` este tabloul original de date, iar `priority(item)` returnează o prioritate numerică. Elementele sunt sortate stabil în ordine descrescătoare, iar tabloul original nu este modificat.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` creează conținutul pentru fiecare element; `context` conține `row`, `tools`, `menu` și `un_li`. `row` este nodul rândului principal, `tools` este nodul zonei de instrumente, iar `un_li` colectează ascultătorii și funcțiile de curățare ale subcomponentelor.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` creează un meniu de operațiuni; fiecare element din `action_li` are forma `[pick, iconClass?]`. Returnează funcția de inițializare a DropMenu, `init(title, label_li)`.
+@README.md/cs/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Seznam s prioritami a nabídkou akcí
+wEgrjiL8ygMCVD0dtVg3mQ Položky se zobrazují od nejvyšší po nejnižší prioritu; položky se stejnou prioritou si zachovávají původní pořadí. Vhodné pro umístění aktuálního účtu nebo hlavního kontaktního údaje do prvního řádku. Původní seznam se nemění.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Výběr'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` se provede jednou pro každou položku. Hlavní obsah přidejte do `row`, avatar nebo další tlačítka do `tools`. Pokud je oblast nástrojů prázdná, automaticky se vynechá.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` používá [DropMenu](https://webc.site/zh/ui/DropMenu); po výběru se zavolá `pick(trigger)`. Vracená inicializační funkce `init(title, label_li)` umožňuje přímo aktualizovat text. Další posluchače a funkce pro vyčištění podkomponent přidejte do `un_li`; při opuštění stránky zavolejte `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` vrací funkci pro odmontování.
+yIdhsCuRouZP9GNbM57M-A `dom` je kontejner pro připojení, `item_li` je původní pole dat a `priority(item)` vrací číselnou prioritu. Položky se stabilně seřadí od nejvyšší po nejnižší prioritu, přičemž původní pole se nemění.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` vytváří obsah pro každou položku; `context` obsahuje `row`, `tools`, `menu` a `un_li`. `row` je uzel hlavního řádku, `tools` je uzel oblasti nástrojů a `un_li` shromažďuje posluchače a funkce pro vyčištění podkomponent.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` vytváří nabídku akcí; každá položka v `action_li` má tvar `[pick, iconClass?]`. Vrací inicializační funkci DropMenu `init(title, label_li)`.
+@README.md/nn/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Liste med prioritet og handlingsmeny
+wEgrjiL8ygMCVD0dtVg3mQ Viser elementa i fallande prioritet, og element med same prioritet held den opphavlege rekkjefølgja. Passar for å plassere den gjeldande kontoen eller hovudkontakten på første rad. Den opphavlege lista blir ikkje endra.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Vel'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` blir køyrt éin gong for kvar datapost. Fest hovudinnhaldet til `row` og profilbilete eller ekstra knappar til `tools`. Når verktøyområdet er tomt, blir det automatisk utelatt.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` nyttar [DropMenu](https://webc.site/zh/ui/DropMenu), og etter val blir `pick(trigger)` kalla. `init(title, label_li)` som blir returnert, kan oppdatere teksten på staden. Legg ekstra lyttarar og oppryddingsfunksjonar for underkomponentar til `un_li`; når sida forlètast, blir `unmount()` kalla.
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` returnerer ein oppryddingsfunksjon.
+yIdhsCuRouZP9GNbM57M-A `dom` er monteringsbeholderen, `item_li` er den opphavlege dataarrayen, `priority(item)` returnerer ein numerisk prioritet, elementa blir stabilt sorterte i fallande prioritet, og den opphavlege arrayen blir ikkje endra.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` opprettar innhald for kvar datapost. `context` inneheld `row`, `tools`, `menu` og `un_li`. `row` er hovudradnoden, `tools` er verktøynoden, og `un_li` samlar lyttarar og oppryddingsfunksjonar for underkomponentar.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` opprettar ein handlingsmeny. Kvar element i `action_li` er `[pick, iconClass?]`, og funksjonen returnerer initieringsfunksjonen `init(title, label_li)` for DropMenu.
+@README.md/sr/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Lista sa prioritetom i menijem radnji
+wEgrjiL8ygMCVD0dtVg3mQ Prikazuje stavke od najvišeg ka najnižem prioritetu, a stavke istog prioriteta zadržavaju prvobitni redosled. Pogodno za postavljanje trenutnog naloga ili glavnog kontaktnog podataka u prvu stavku. Prvobitna lista se ne menja.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Izaberi'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` izvršava se jednom za svaku stavku. Glavni sadržaj se veže za `row`, a avatar ili dodatna dugmad za `tools`. Kada je oblast alata prazna, automatski se izostavlja.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` koristi [DropMenu](https://webc.site/zh/ui/DropMenu), a nakon izbora poziva se `pick(trigger)`. Vraćena funkcija `init(title, label_li)` omogućava ažuriranje teksta na licu mesta. Dodatne slušače i funkcije za čišćenje podkomponenti dodajte u `un_li`; pri napuštanju stranice pozovite `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` vraća funkciju za ukidanje.
+yIdhsCuRouZP9GNbM57M-A `dom` je kontejner za montiranje, `item_li` je prvobitni niz podataka, a `priority(item)` vraća numerički prioritet. Stavke se stabilno sortiraju od najvišeg ka najnižem prioritetu, pri čemu se prvobitni niz ne menja.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` stvara sadržaj za svaku stavku, a `context` sadrži `row`, `tools`, `menu` i `un_li`. `row` je čvor glavne stavke, `tools` je čvor oblasti alata, a `un_li` prikuplja slušače i funkcije za čišćenje podkomponenti.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` stvara meni radnji. Svaka stavka u `action_li` ima oblik `[pick, iconClass?]`, a funkcija vraća inicijalizacionu funkciju DropMenu-a `init(title, label_li)`.
+@README.md/vi/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Danh sách có độ ưu tiên và menu thao tác
+wEgrjiL8ygMCVD0dtVg3mQ Hiển thị theo độ ưu tiên từ cao đến thấp, các mục cùng độ ưu tiên giữ nguyên thứ tự ban đầu. Phù hợp để đặt tài khoản hiện tại hoặc liên hệ chính ở hàng đầu. Danh sách gốc sẽ không bị thay đổi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Chọn'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` được thực thi một lần cho mỗi mục dữ liệu. Gắn nội dung chính vào `row`, gắn avatar hoặc nút bổ sung vào `tools`. Khu vực công cụ sẽ tự động bị lược bỏ nếu trống.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` sử dụng [DropMenu](https://webc.site/zh/ui/DropMenu), sau khi chọn sẽ gọi `pick(trigger)`. Hàm `init(title, label_li)` được trả về cho phép cập nhật văn bản tại chỗ. Thêm các hàm lắng nghe bổ sung và hàm dọn dẹp component con vào `un_li`, khi rời trang sẽ gọi `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Tham số và xuất
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` trả về hàm hủy gắn kết.
+yIdhsCuRouZP9GNbM57M-A `dom` là vùng chứa để gắn kết, `item_li` là mảng dữ liệu gốc, `priority(item)` trả về độ ưu tiên dạng số, sắp xếp ổn định theo thứ tự từ cao đến thấp, mảng gốc sẽ không bị thay đổi.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` tạo nội dung cho mỗi mục dữ liệu, `context` bao gồm `row`, `tools`, `menu` và `un_li`. `row` là nút hàng chính, `tools` là nút khu vực công cụ, `un_li` thu thập các hàm lắng nghe và hàm dọn dẹp component con.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` tạo menu thao tác, mỗi mục trong `action_li` là `[pick, iconClass?]`, trả về hàm khởi tạo của DropMenu `init(title, label_li)`.
+@README.md/et/vVbIb2dTozl-y0UZYsYG7A
+KWHHNJbHjZbgJlzeD9NJag # Eelistusjärgu ja tegevusmenüüga nimekiri
+wEgrjiL8ygMCVD0dtVg3mQ Kuvatakse eelistusjärgi alusel kõrgemast madalamani; sama järgu korral säilitatakse algne järjestus. Sobib praeguse konto või peamise kontaktandme esimesele reale asetamiseks. Algne nimekiri ei muudeta.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+dy5hTstVgFmJLhVhKH0FVQ const unmount = ManageList(
+S8Q4fQaOCRpjUbJ3qtvP3A dom,
+UWmD468Ylffs9Ynaq7BQpg [['Mira', 2], ['Kai', 1]],
+81mMrfH_qYsGjogpvIziMw ([, state]) => state,
+-b7hnB2QOpa04r0FMCkSoA ([name], { row, menu }) => {
+AqZwnyY41ta-v2eFlZF94Q const label = $span(),
+jT3UD7S5twNyNWfon6eRMg init = menu([[() => select(name)]])
+YxF4_8t-g1AF0C-IJMANMw $txt(label, name)
+po7ETaWMEv6pbT9RsRl1Mg $add(row, label)
+bHw6PcBPrUQ9kFpx6QdVOA init(name, ['Vali'])
+j9puHgaNvpb1sY_XsgqlVw ```
+_Zuel7FfZdRvKo7EoxVUxQ `render(item, { row, tools, menu, un_li })` täidetakse iga andmepunkti kohta üks kord. Põhisisu lisatakse `row`-le, avatari või lisanuppe lisatakse `tools`-le. Tööriistade ala jäetakse tühiolukorras automaatselt välja.
+zCi3YzHsKC5pCLDqfCXvdw `menu([[pick, iconClass?], ...])` kasutab [DropMenu](https://webc.site/zh/ui/DropMenu) komponenti; pärast valimist kutsutakse `pick(trigger)`. Tagastatud `init(title, label_li)` võimaldab teksti kohapeal uuendada. Lisage täiendavad kuulajad ja alamkomponentide puhastusfunktsioonid `un_li`-le; lehel lahkudes kutsuge `unmount()`.
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja eksport
+jWO-sqB5lcOGEdcNNYVsyg `ManageList(dom, item_li, priority, render)` tagastab eemaldamisfunktsiooni.
+yIdhsCuRouZP9GNbM57M-A `dom` on kinnitamise konteiner, `item_li` on algne andmemassiiv, `priority(item)` tagastab numbrilise eelistusjärku. Andmed sorteeritakse stabiilselt kõrgemast madalamani; algset massiivi ei muudeta.
+62UVBV_JpnKm6gx8ZyH2Ww `render(item, context)` loob iga andmepunkti jaoks sisu; `context` sisaldab `row`, `tools`, `menu` ja `un_li`. `row` on põhirea sõlm, `tools` on tööriistade ala sõlm ning `un_li` kogub kuulajaid ja alamkomponentide puhastusfunktsioonid.
+68EbrEKvR6QNBVk5kIrKxg `menu(action_li)` loob tegevusmenüü; iga `action_li` element on vormis `[pick, iconClass?]`. Tagastatakse DropMenu algustamisfunktsioon `init(title, label_li)`.

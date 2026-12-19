@@ -1,6 +1,10 @@
 # Animación de carga en CSS puro
 
-Componente de animación de carga circular, ligero y de estilo puro, implementado con los tokens de diseño `Lg`; por defecto emplea una escala de grises neutra y contenida (sobrescribible mediante `--c-load`), se adapta automáticamente a la configuración de animaciones reducidas y no exporta ningún tiempo de ejecución de JS.
+Basta con importar `Load` por separado para mostrar la animación de carga circular. Si la página ya ha importado `Lg`, se utilizarán sus colores y su fondo de cristal; también se puede usar `--c-load` para definir el color del anillo. El componente se adapta automáticamente a la configuración del sistema que reduce los efectos dinámicos y no genera dependencias de JS en tiempo de ejecución.
+
+## Puntos clave de integración
+
+Coloca el nodo `Load` en el área que está esperando. Cuando comience la solicitud, establece `aria-busy` en el contenedor; al finalizar, elimina el indicador y restaura dicho estado. Dentro del botón, utiliza `Load Sm` y establece al mismo tiempo el atributo nativo `disabled`; es el llamador quien controla cuándo volver a habilitarlo.
 
 ## Ejemplos de uso
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: indicador de carga circular predeterminado de `24x24px`
 - `.Load.Sm`: indicador compacto de `16x16px` para uso en línea o en botones
 - `.Load.Big`: indicador de carga llamativo de `36x36px`
-- `.LoadBox`: contenedor de marcador de posición centrado (altura mínima predeterminada de `120px`), que suele usarse como marcador de posición antes de montar contenido asíncrono
+- `.LoadBox` muestra la animación de carga centrada dentro del área de contenido, con una altura mínima predeterminada de `120px`.
+- `.LoadBox.LoadFloat` muestra la animación de carga en el centro de la ventana; es adecuada para la fase en la que el código de la ventana emergente aún no se ha descargado y la página todavía no dispone de un contenedor para ella. No bloquea los clics.

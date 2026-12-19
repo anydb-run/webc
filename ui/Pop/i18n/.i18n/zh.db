@@ -1514,3 +1514,1603 @@ _bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：掛載氣泡內容並可返回清理�
 i4SzZc9PgaJ6sTX_hU6Mww `pos`：彈出方向，支援 `'top'`、`'bottom'`、`'left'`、`'right'`，預設 `'top'`
 SBgKxrJVGu8OYGAQTaeNQA `cls`：附加至根節點的額外類別名
 v9UfQlGjU5IsokXYXQ7zDA 返回 `[setOpen, unmount]`：`setOpen(open, extra_cls)` 用於受控開關及附加狀態類別（如 `'Done'`），`unmount()` 用於卸載清理
+@README.md/de/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Leichte glasartige schwebende Blasen-Hinweiskomponente
+kjog5GKxAlk9QzfSZ_yW7w Der Tooltip kann oberhalb, unterhalb, links oder rechts des auslösenden Elements positioniert werden. Beim Hovern mit der Maus oder beim Tastaturfokus wird er eingeblendet; verlässt der Zeiger das Element oder wird anderweitig geklickt, wird er ausgeblendet. Möchten Sie den Tooltip sichtbar halten oder mit dessen Inhalt interagieren, rufen Sie `setOpen(true)` auf. Nach Abschluss rufen Sie `setOpen(false)` auf, um die Fixierung aufzuheben.
+GLXeXqmhCV9wpm0sDhpnQA # Integrationshinweise
+R78SaQYwrnO4cdkBqKRl0A Zwei Render-Funktionen sind erforderlich: eine für die Trigger-Zone und eine für den Tooltip-Inhalt. Beide können eine Bereinigungsfunktion zurückgeben. Für die manuelle Steuerung wird `setOpen(true, cls)` zum Öffnen mit zusätzlichem Zustandsstil verwendet, `setOpen(false)` zum Schließen und `unmount()` zur Freigabe beider Bereiche.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter und Rückgabewerte
+-WARnfh-oyLenk6infwkBw `dom`: Anhangsknoten (Host-Element)
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Rendert den Inhalt des Auslöserbereichs und kann optional eine Bereinigungsfunktion zurückgeben
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Rendert den Inhalt der Hinweistasche und kann optional eine Bereinigungsfunktion zurückgeben
+bBcKrnbNxNz8akREX44tGw `pos`: Öffnungsrichtung, unterstützt `'top'`, `'bottom'`, `'left'`, `'right'`; Standardwert ist `'top'`. Bei `'start'` oder `'end'` folgt der Tooltip automatisch der Schreibrichtung der Seite und wechselt entsprechend die Ausrichtung.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Zusätzliche Klassenbezeichnung, die dem Wurzelknoten hinzugefügt wird
+v9UfQlGjU5IsokXYXQ7zDA Gibt `[setOpen, unmount]` zurück: `setOpen(open, extra_cls)` dient dem gesteuerten Ein-/Ausblenden und dem Hinzufügen von Zustandsklassen (z. B. `'Done'`), `unmount()` dient zum Deinstallieren und Bereinigen
+@README.md/mn/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Хөнгөн, шилэн хэлбэрийн хөвөгч хөөсөн сэрэмжлүүлгийн компонент
+kjog5GKxAlk9QzfSZ_yW7w Тайлбар цонхыг үйлдлэгч элементийн дээр, доор, зүүн, баруун талд байрлуулах боломжтой. Хулсний гүйлгэлт эсвэл таглааны фокус үед харагдана, хулс дараад гүйлгэлтээс гадна гаргавал нуулагдана. Цонхыг үргэлж харагдах эсвэл агуулгаар хэрэглэх шаардлагатай үед `setOpen(true)` дуудах, ашиглаж дууссаны дараа `setOpen(false)` дуудаж тогтмол байдлаас чөлөөлнө.
+GLXeXqmhCV9wpm0sDhpnQA # Нэвтрүүлэх гол зүйлс
+R78SaQYwrnO4cdkBqKRl0A Хоёр дүрслэх функц шаардлагатай, тус бүр нь үйлдлэгч хэсэг болон тайлбар цонхны агуулгыг бүтүүлдэг. Хоёулаа цэвэрлэх функц буцааж болно. Гараар удирдах үед `setOpen(true, cls)`-ээр нээж төлөвийн хэв маягийг хамрах, `setOpen(false)`-ээр хаах, `unmount()`-ээр хоёр хэсгийг чөлөөлнө.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглэх жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрүүд ба буцаах утга
+-WARnfh-oyLenk6infwkBw `dom`: холбох эзэн зангилаа
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: идэвхжүүлэх хэсгийн агуулгыг холбож, цэвэрлэх функцийг буцааж болно
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: хөөсний агуулгыг холбож, цэвэрлэх функцийг буцааж болно
+bBcKrnbNxNz8akREX44tGw `pos`: цонхны чиглэл, `'top'`, `'bottom'`, `'left'`, `'right'`-ийг дэмждэг, суурь нь `'top'`. `'start'` эсвэл `'end'`-ийг хэрэглэх үед тайлбар цонх хуудасны бичлэтийн чиглэлээс хамааран автоматаар тал солино.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: язгуур зангилаанд нэмэх нэмэлт классын нэр
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` буцаана: `setOpen(open, extra_cls)` нь удирдлагатай асааж унтраах болон нэмэлт төлөвийн класс (жишээлбэл `'Done'`) нэмэхэд ашиглана; `unmount()` нь устгаж цэвэрлэхэд ашиглана
+@README.md/sr/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Лака компонента лебдећег обавештења у облику мехурића са стакленим ефектом
+kjog5GKxAlk9QzfSZ_yW7w Подсказка се може поставити изнад, испод, лево или десно од елемента који је покреће. Приказује се када се миш задржи над њим или када се фокус постави преко њега тастатуром, а може се сакрити тако што се миш кликне и помери. Када је потребно да подсказка остане видљива или да се корисник може интераговати с њом, позовите `setOpen(true)`, а након завршетка позовите `setOpen(false)` да уклоните фиксирање.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+R78SaQYwrnO4cdkBqKRl0A Потребне су две функције за рендеровање, које засебно креирају покретачку област и садржај подсказке. Обе могу да враћају функцију за чишћење. При ручном управљању користите `setOpen(true, cls)` да бисте отворили подсказку и додали стил стања, `setOpen(false)` да бисте је затворили и `unmount()` да бисте ослободили обе области.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратне вредности
+-WARnfh-oyLenk6infwkBw `dom`: чвор-домаћин за прикачињање
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: прикачује садржај области за активирање и може да врати функцију за чишћење
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: прикачује садржај мехурића и може да врати функцију за чишћење
+bBcKrnbNxNz8akREX44tGw `pos`: правац приказивања подржава вредности `'top'`, `'bottom'`, `'left'`, `'right'`, а подразумевана је `'top'`. Када се користе `'start'` или `'end'`, подсказка се аутоматски пребацује на другу страну у складу са смером писања странице.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: додатно име класе које се додаје коренском чвору
+v9UfQlGjU5IsokXYXQ7zDA враћа `[setOpen, unmount]`: `setOpen(open, extra_cls)` служи за контролисано укључивање/искључивање и додавање класа стања (нпр. `'Done'`), а `unmount()` за уклањање и чишћење
+@README.md/ca/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Component lleuger de bombolles flotants d'estat vitri per a indicacions
+kjog5GKxAlk9QzfSZ_yW7w El globus de text es pot col·locar a sobre, a sota, a l'esquerra o a la dreta de l'element que el desencadena. Es mostra en passar-hi el punter o en tenir-lo enfocat amb el teclat, i es pot amagar en retirar el punter. Per mantenir el globus visible o interactuar-ne amb el contingut, crida `setOpen(true)`; en acabar, crida `setOpen(false)` per desfer-ne la fixació.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau de la integració
+R78SaQYwrnO4cdkBqKRl0A Calen dues funcions de renderització, una per crear la zona desencadenant i una altra per al contingut del globus. Totes dues poden retornar una funció de neteja. Per al control manual, crida `setOpen(true, cls)` per obrir-lo i aplicar-hi l'estil d'estat; crida `setOpen(false)` per tancar-lo, i `unmount()` per alliberar les dues zones.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paràmetres i valors retornats
+-WARnfh-oyLenk6infwkBw `dom`: node host on es fa el muntatge
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: munta el contingut de l'àrea desencadenant i pot retornar una funció de neteja
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: munta el contingut de la bombolla i pot retornar una funció de neteja
+bBcKrnbNxNz8akREX44tGw `pos`: direcció d'aparició; admet `'top'`, `'bottom'`, `'left'` i `'right'`; el valor per defecte és `'top'`. Quan s'utilitza `'start'` o `'end'`, el globus canvia automàticament de costat segons la direcció d'escriptura de la pàgina.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: classe addicional que s'afegeix al node arrel
+v9UfQlGjU5IsokXYXQ7zDA retorna `[setOpen, unmount]`: `setOpen(open, extra_cls)` serveix per activar o desactivar de manera controlada i afegir classes d'estat (com ara `'Done'`), mentre que `unmount()` serveix per desmuntar i netejar
+@README.md/hi/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # हल्का-फुल्का ग्लासमॉर्फिज़म फ्लोटिंग बबल टूलटिप कंपोनेंट
+kjog5GKxAlk9QzfSZ_yW7w टिप बबल को ट्रिगर एलिमेंट के ऊपर, नीचे, बाएँ या दाएँ रखा जा सकता है। माउस होवर या कीबोर्ड फ़ोकस होने पर दिखाया जाता है; माउस क्लिक के बाद हटाने पर छिप जाता है। बबल को दृश्यमान रखना हो या कंटेंट के साथ इंटरैक्ट करना हो, तो `setOpen(true)` कॉल करें; उपयोग के बाद फ़िक्सिंग हटाने के लिए `setOpen(false)` कॉल करें।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+R78SaQYwrnO4cdkBqKRl0A दो रेंडर फ़ंक्शन की आवश्यकता होती है, जो क्रमशः ट्रिगर एरिया और बबल कंटेंट बनाते हैं। दोनों ही क्लीनअप फ़ंक्शन लौटा सकते हैं। मैन्युअल नियंत्रण में, खोलने और स्टेटस स्टाइल जोड़ने के लिए `setOpen(true, cls)` का उपयोग करें, बंद करने के लिए `setOpen(false)` का उपयोग करें, और दोनों एरिया रिलीज़ करने के लिए `unmount()` का उपयोग करें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पैरामीटर और रिटर्न वैल्यू
+-WARnfh-oyLenk6infwkBw `dom`: माउंट करने हेतु होस्ट नोड
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ट्रिगर एरिया का कंटेंट माउंट करता है और क्लीन-अप फ़ंक्शन लौटा सकता है
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: बबल का कंटेंट माउंट करता है और क्लीन-अप फ़ंक्शन लौटा सकता है
+bBcKrnbNxNz8akREX44tGw `pos`: पॉप-अप की दिशा; `'top'`, `'bottom'`, `'left'`, `'right'` सपोर्ट होती है, डिफ़ॉल्ट `'top'` है। `'start'` या `'end'` उपयोग करने पर, बबल पेज की लिखने की दिशा के अनुसार अपने आप विपरीत साइड पर चला जाता है।
+SBgKxrJVGu8OYGAQTaeNQA `cls`: रूट नोड में जोड़ा जाने वाला अतिरिक्त क्लास नाम
+v9UfQlGjU5IsokXYXQ7zDA रिटर्न `[setOpen, unmount]`: `setOpen(open, extra_cls)` कंट्रोल्ड ओपन/क्लोज़ और अतिरिक्त स्टेट क्लास (जैसे `'Done'`) के लिए है, `unmount()` अनमाउंट क्लीन-अप के लिए है
+@README.md/he/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # רכיב קל לטפטופי התרעה צפים בסגנון זכוכית
+kjog5GKxAlk9QzfSZ_yW7w ניתן למקם את בועת ההודעה מעל, מתחת, משמאל או מימין לרכיב המפעיל. היא מוצגת בעת מעבר הסמן או מיקוד המקלדת, ומוסתרת לאחר לחיצה עליה ומעבר הסמן. כדי לשמור על הבועה גלויה או לאפשר אינטראקציה עם תוכנה, יש לקרוא ל־`setOpen(true)`, ולאחר השימוש לקרוא ל־`setOpen(false)` כדי לבטל את הקיבוע.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח להתממשקות
+R78SaQYwrnO4cdkBqKRl0A נדרשות שתי פונקציות רינדור, ליצירת אזור ההפעלה ותוכן הבועה בהתאמה. שתיהן יכולות להחזיר פונקציית ניקוי. בשליטה ידנית, יש להשתמש ב־`setOpen(true, cls)` כדי לפתוח ולצרף סגנון מצב, ב־`setOpen(false)` כדי לסגור, וב־`unmount()` כדי לשחרר את שני האזורים.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # פרמטרים וערכי החזרה
+-WARnfh-oyLenk6infwkBw `dom`: צומת האב שאליו יוצמד הרכיב
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: מצמיד את תוכן אזור ההפעלה ומחזיר פונקציית ניקוי
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: מצמיד את תוכן הטיפול ומחזיר פונקציית ניקוי
+bBcKrnbNxNz8akREX44tGw `pos`: כיוון ההופעה. נתמכים הערכים `'top'`、`'bottom'`、`'left'`、`'right'`, והערך המוגדר כברירת מחדל הוא `'top'`. כאשר משתמשים ב־`'start'` או ב־`'end'`, הבועה תחליף צד אוטומטית בהתאם לכיוון כתיבת הדף.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: שם מחלקה נוסף הניתן להוספה לצומת השורש
+v9UfQlGjU5IsokXYXQ7zDA מחזיר `[setOpen, unmount]`: `setOpen(open, extra_cls)` משמש להפעלה ולכבירה מבוקרות ולהוספת מחלקות מצב (כגון `'Done'`), ו-`unmount()` משמש לפרוק ולניקוי
+@README.md/ta/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # எளிய கண்ணாடி-நிலை மிதக்கும் குமிழ்-குறிப்பு கூறு
+kjog5GKxAlk9QzfSZ_yW7w சுட்டுரை வளையத்தைத் தூண்டும் உறுப்பின் மேல், கீழ், இடப்புறம், வலப்புறம் ஆகிய திசைகளில் ஒன்றில் வைக்கலாம். எலும்புக்குள்ளி வைத்தபோது அல்லது கீப்போர்டு மூலம் கவனம் செலுத்தியபோது அது காட்டப்படும்; எலும்பைக் கிளிக் செய்து அகற்றினால் மறைந்துவிடும். வளையத்தைத் தொடர்ந்து காண்பிக்க வேண்டும் அல்லது உள்ளடக்கத்துடன் இடைவினைபுரிய வேண்டும் என்றால், `setOpen(true)` அழைத்து, பயன்பாடு முடிந்ததும் நிலையாக்கத்தை நீக்குவதற்கு `setOpen(false)` அழைக்கவும்.
+GLXeXqmhCV9wpm0sDhpnQA # ஒருங்கிணைப்பு முக்கிய அம்சங்கள்
+R78SaQYwrnO4cdkBqKRl0A தூண்டும் பகுதியையும் சுட்டுரை வளைய உள்ளடக்கத்தையும் உருவாக்க இரண்டு வரைதல் சார்புகள் தேவை. இரண்டிலும் சுத்திகரிப்பு சார்பைத் திருப்பி அளிக்கலாம். கைமுறையாகக் கட்டுப்படுத்தும்போது, `setOpen(true, cls)` மூலம் திறந்து நிலைப் பாணியை இணைக்கவும்; `setOpen(false)` மூலம் மூடவும்; `unmount()` மூலம் இரண்டு பகுதிகளையும் விடுவிக்கவும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # அளவுருக்கள் மற்றும் திரும்பும் மதிப்புகள்
+-WARnfh-oyLenk6infwkBw `dom`: பொருத்தும் தாய் நோடு
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: தூண்டுதல் பகுதியின் உள்ளடக்கத்தைப் பொருத்துகிறது; சுத்திகரிப்புச் செயலியையும் திருப்பித் தரலாம்
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: குமிழின் உள்ளடக்கத்தைப் பொருத்துகிறது; சுத்திகரிப்புச் செயலியையும் திருப்பித் தரலாம்
+bBcKrnbNxNz8akREX44tGw `pos`: திறக்கும் திசை; `'top'`, `'bottom'`, `'left'`, `'right'` ஆகியவற்றை ஆதரிக்கிறது, இயல்புநிலை `'top'` ஆகும். `'start'` அல்லது `'end'` பயன்படுத்தும்போது, பக்கத்தின் எழுது திசையைப் பின்தொடர்ந்து வளையம் தானாகவே மறுபுறம் மாறும்.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: மூல நோட்டில் சேர்க்கப்படும் கூடுதல் வகைப்பெயர்
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` என்பதைத் திருப்பித் தரும்: `setOpen(open, extra_cls)` கட்டுப்படுத்தப்பட்ட திறப்பு/மூடல் மற்றும் கூடுதல் நிலை வகைப்பெயர்களுக்கு (எ.கா., `'Done'`) பயன்படுகிறது, `unmount()` நீக்குதல் மற்றும் சுத்திகரிப்புக்கு பயன்படுகிறது
+@README.md/lo/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ອົງປະກອບແຈ້ງເຕືອນຟອງອາກາດລອຍຕົວແບບແກ້ວເບົາບາງ
+kjog5GKxAlk9QzfSZ_yW7w ຟົດແຈ້ງສາມາດວາງໄວ້ດ້ານເທິງ, ດ້ານລຸ່ມ, ດ້ານຊ້າຍ ຫຼື ດ້ານຂວາຂອງອົງປະກອບທີ່ກະຕຸ້ນ. ມັນຈະສະແດງຂຶ້ນເມື່ອເລື່ອນເມົ້າຢູ່ ຫຼື ເມື່ອຕັ້ງໜ້າຈຸດໃສ່ດ້ວຍຄີບອດ, ແລະ ຈະເຊື່ອມເມື່ອກົດເມົ້າແລ້ວເລື່ອນອອກ. ຫາກຕ້ອງການໃຫ້ຟົດຄົງສະແດງຢູ່ ຫຼື ປະຕິບັດການກັບເນື້ອຫາ, ໃຫ້ເອີ້ນ `setOpen(true)`; ເມື່ອໃຊ້ງານສຳເລັດແລ້ວ ໃຫ້ເອີ້ນ `setOpen(false)` ເພື່ອຍົກເລີກການຕິດແທງ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+R78SaQYwrnO4cdkBqKRl0A ຕ້ອງການຟັງຊັນແຕ້ມສອງໂຕ ເພື່ອສ້າງພື້ນທີ່ກະຕຸ້ນ ແລະ ເນື້ອຫາຂອງຟົດຕາມລຳດັບ. ທັງສອງສາມາດສົ່ງຄືນຟັງຊັນສຳລັບລ້າງພາບໄດ້. ເມື່ອຄວບຄຸມດ້ວຍຕົນເອງ ໃຫ້ໃຊ້ `setOpen(true, cls)` ເພື່ອເປີດ ແລະ ຕິດພັນສະໄຕລ໌ສະຖານະ, ໃຊ້ `setOpen(false)` ເພື່ອປິດ, ແລະ ໃຊ້ `unmount()` ເພື່ອປົດປ່ອຍພື້ນທີ່ທັງສອງ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ພາລາມິເຕີ ແລະ ຄ່າສົ່ງຄືນ
+-WARnfh-oyLenk6infwkBw `dom`：ເນັດໂດໄຖ່າຍ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ຕິດຕັ້ງເນື້ອຫາພື້ນທີ່ກະຕຸ້ນ ແລະ ສາມາດສົ່ງຄືນຟັງຊັນລ້າງຂໍ້ມູນ
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ຕິດຕັ້ງເນື້ອຫາຟອງອາກາດ ແລະ ສາມາດສົ່ງຄືນຟັງຊັນລ້າງຂໍ້ມູນ
+bBcKrnbNxNz8akREX44tGw `pos`: ທິດທາງການເປີດຂອງຟົດ, ຮອງຮັບ `'top'`, `'bottom'`, `'left'`, `'right'`, ຄ່າເລີ່ມຕົ້ນແມ່ນ `'top'`. ເມື່ອໃຊ້ `'start'` ຫຼື `'end'`, ຟົດຈະປ່ຽນດ້ານໂດຍອັດຕະໂນມັດຕາມທິດທາງການຂຽນຂອງໜ້າເວັບ.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ຊື່ຄລາສເພີ່ມເຕີມທີ່ຕິດກັບເນັດໂດຮາກ
+v9UfQlGjU5IsokXYXQ7zDA ສົ່ງຄືນ `[setOpen, unmount]`：`setOpen(open, extra_cls)` ໃຊ້ສຳລັບເປີດ/ປິດແບບຄວບຄຸມ ແລະ ຕິດຄລາສສະຖານະເພີ່ມເຕີມ (ເຊັ່ນ `'Done'`), `unmount()` ໃຊ້ສຳລັບຖອນຕິດຕັ້ງ ແລະ ລ້າງຂໍ້ມູນ
+@README.md/gu/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # હળવું ગ્લાસમોર્ફિક ફ્લોટિંગ બબલ ટિપ કોમ્પોનંટ
+kjog5GKxAlk9QzfSZ_yW7w ટૂલટિપ બબલને ટ્રિગર એલિમેન્ટની ઉપર, નીચે, ડાબી અથવા જમણી બાજુએ રાખી શકાય છે. માઉસ હોવર કરવામાં આવે અથવા કીબોર્ડ ફોકસ મળે ત્યારે તે દેખાય છે; માઉસ ક્લિક કરીને બહાર જવામાં આવે તો તે છુપાઈ જાય છે. બબલને દૃશ્યમાન રાખવા અથવા સામગ્રી સાથે ઇન્ટરેક્ટ કરવાની જરૂર હોય ત્યારે `setOpen(true)` કૉલ કરો, અને કામ પૂરું થયા પછી `setOpen(false)` કૉલ કરીને ફિક્સેશન દૂર કરો.
+GLXeXqmhCV9wpm0sDhpnQA # સંકલનના મુખ્ય બિંદુઓ
+R78SaQYwrnO4cdkBqKRl0A બે રેન્ડરિંગ ફંક્શનની જરૂર છે, જે અલગ અલગ ટ્રિગર વિસ્તાર અને બબલની સામગ્રી બનાવે છે. બંને ફંક્શન ક્લીનઅપ ફંક્શન પાછું આપી શકે છે. મેન્યુઅલ નિયંત્રણમાં `setOpen(true, cls)` વડે ખોલીને સ્ટેટસ સ્ટાઇલ જોડો, `setOpen(false)` વડે બંધ કરો અને `unmount()` વડે બંને વિસ્તારોને મુક્ત કરો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # પેરામીટર અને રિટર્ન મૂલ્યો
+-WARnfh-oyLenk6infwkBw `dom`: માઉન્ટિંગનું હોસ્ટ નોડ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ટ્રિગર વિસ્તારની સામગ્રી માઉન્ટ કરે છે અને ક્લીનઅપ ફંક્શન રિટર્ન કરી શકે છે
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: બબલની સામગ્રી માઉન્ટ કરે છે અને ક્લીનઅપ ફંક્શન રિટર્ન કરી શકે છે
+bBcKrnbNxNz8akREX44tGw `pos`: પોપ-અપની દિશા; `'top'`, `'bottom'`, `'left'`, `'right'` સમર્થિત છે અને ડિફૉલ્ટ રીતે `'top'` રહે છે. `'start'` અથવા `'end'` વાપરતી વખતે બબલ પૃષ્ઠની લેખનદિશા અનુસાર સ્વચાલિત રીતે બાજુ બદલે છે.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: રૂટ નોડમાં ઉમેરવાનો વધારાનો ક્લાસ નામ
+v9UfQlGjU5IsokXYXQ7zDA રિટર્ન કરે છે `[setOpen, unmount]`: `setOpen(open, extra_cls)` નિયંત્રિત ચાલુ/બંધ અને સ્થિતિના વધારાના ક્લાસ (જેમ કે `'Done'`) માટે છે, `unmount()` અનમાઉન્ટિંગ અને ક્લીનઅપ માટે છે
+@README.md/kn/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ಹಗುರವಾದ ಗ್ಲಾಸ್-ಟೈಪ್ ತೇಲುವ ಬಬಲ್ ಸೂಚನಾ ಘಟಕ
+kjog5GKxAlk9QzfSZ_yW7w ಟಿಪ್ ಬಬಲ್ ಅನ್ನು ಟ್ರಿಗರ್ ಅಂಶದ ಮೇಲೆ, ಕೆಳಗೆ, ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಇಡಬಹುದು. ಮೌಸ್ ಹೋವರ್ ಅಥವಾ ಕೀಬೋರ್ಡ್ ಫೋಕಸ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ; ಮೌಸ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಪಾಯಿಂಟರ್ ಅನ್ನು ಹೊರಗೆ ಸರಿಸಿದರೆ ಅದು ಮರೆಮಾಡಿಕೊಳ್ಳುತ್ತದೆ. ಬಬಲ್ ಅನ್ನು ದೃಶ್ಯವಾಗಿ ಇರಿಸಿಕೊಳ್ಳಬೇಕಾದ ಅಥವಾ ಅದರ ವಿಷಯದೊಂದಿಗೆ ಸಂವಹನ ಮಾಡಬೇಕಾದಾಗ, `setOpen(true)` ಅನ್ನು ಕರೆಯಿರಿ; ಬಳಕೆ ಮುಗಿದ ನಂತರ ಸ್ಥಿರೀಕರಣ ತೆಗೆದುಹಾಕಲು `setOpen(false)` ಅನ್ನು ಕರೆಯಿರಿ.
+GLXeXqmhCV9wpm0sDhpnQA # ಅಳವಡಿಕೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+R78SaQYwrnO4cdkBqKRl0A ಎರಡು ರೆಂಡರಿಂಗ್ ಫಂಕ್ಷನ್‌ಗಳು ಅಗತ್ಯವಿದ್ದು, ಅವು ಪ್ರತ್ಯೇಕವಾಗಿ ಟ್ರಿಗರ್ ಪ್ರದೇಶ ಮತ್ತು ಬಬಲ್ ವಿಷಯವನ್ನು ಸೃಷ್ಟಿಸುತ್ತವೆ. ಎರಡೂ ಫಂಕ್ಷನ್‌ಗಳು ಕ್ಲೀನಪ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಬಹುದು. ಕೈಯಾರೆ ನಿಯಂತ್ರಿಸುವಾಗ, `setOpen(true, cls)` ಅನ್ನು ಬಳಸಿ ತೆರೆದು ಸ್ಥಿತಿ ಶೈಲಿಯನ್ನು ಜೋಡಿಸಿ; `setOpen(false)` ಅನ್ನು ಬಳಸಿ ಮುಚ್ಚಿ; `unmount()` ಅನ್ನು ಬಳಸಿ ಎರಡೂ ಪ್ರದೇಶಗಳನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಮರುಪಾವತಿ ಮೌಲ್ಯಗಳು
+-WARnfh-oyLenk6infwkBw `dom`: ಅಳವಡಿಕೆ ಮಾಡುವ ಹೋಸ್ಟ್ ನೋಡ್
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ಟ್ರಿಗರ್ ಪ್ರದೇಶದ ವಿಷಯವನ್ನು ಅಳವಡಿಸುತ್ತದೆ ಮತ್ತು ಸ್ವಚ್ಛಗೊಳಿಸುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಮರುಪಾವತಿಸಬಹುದು
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ಬಬಲ್‌ನ ವಿಷಯವನ್ನು ಅಳವಡಿಸುತ್ತದೆ ಮತ್ತು ಸ್ವಚ್ಛಗೊಳಿಸುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಮರುಪಾವತಿಸಬಹುದು
+bBcKrnbNxNz8akREX44tGw `pos`: ಪಾಪ್‌ಅಪ್ ದಿಕ್ಕು; `'top'`, `'bottom'`, `'left'`, `'right'` ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ, ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯ `'top'`. `'start'` ಅಥವಾ `'end'` ಅನ್ನು ಬಳಸಿದಾಗ, ಬಬಲ್ ಪುಟದ ಬರವಣಿಗೆ ದಿಕ್ಕಿಗೆ ಅನುಗುಣವಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪಕ್ಷ ಬದಲಾಯಿಸುತ್ತದೆ.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: ರೂಟ್ ನೋಡ್‌ಗೆ ಸೇರಿಸುವ ಹೆಚ್ಚುವರಿ ಕ್ಲಾಸ್ ಹೆಸರು
+v9UfQlGjU5IsokXYXQ7zDA ಮರುಪಾವತಿ ಮೌಲ್ಯ `[setOpen, unmount]`: `setOpen(open, extra_cls)` ನಿಯಂತ್ರಿತ ಆನ್/ಆಫ್ ಮತ್ತು ಹೆಚ್ಚುವರಿ ಸ್ಥಿತಿ ಕ್ಲಾಸ್‌ಗಳನ್ನು (ಉದಾಹರಣೆಗೆ `'Done'`) ನಿರ್ವಹಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ; `unmount()` ಅನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮತ್ತು ಸ್ವಚ್ಛಗೊಳಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ
+@README.md/te/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # తేలికపాటి గ్లాస్-స్టైల్ ఫ్లోటింగ్ బబుల్ టూల్‌టిప్ కంపోనెంట్
+kjog5GKxAlk9QzfSZ_yW7w టోల్‌టిప్ బబుల్‌ను ట్రిగ్గర్ ఎలిమెంట్‌కు పైగా, కిందగా, ఎడమగా లేదా కుడిగా ఉంచవచ్చు. మౌస్ హోవర్ చేసినప్పుడు లేదా కీబోర్డ్ ఫోకస్ వచ్చినప్పుడు అది కనిపిస్తుంది; మౌస్‌తో క్లిక్ చేసి బయటకు వెళ్లిన వెంటనే దాన్ని దాచవచ్చు. బబుల్‌ను కనిపించేలా ఉంచాల్సినప్పుడు లేదా కంటెంట్‌తో ఇంటరాక్ట్ అవ్వాలనుకున్నప్పుడు `setOpen(true)`ను కాల్ చేయండి; పని పూర్తయిన తర్వాత స్థిరీకరణను తొలగించడానికి `setOpen(false)`ను కాల్ చేయండి.
+GLXeXqmhCV9wpm0sDhpnQA # అమలుకు సంబంధించిన ముఖ్య అంశాలు
+R78SaQYwrnO4cdkBqKRl0A రెండు రెండరింగ్ ఫంక్షన్లు అవసరం; ఒకటి ట్రిగ్గర్ ప్రాంతాన్ని, మరొకటి బబుల్ కంటెంట్‌ను సృష్టిస్తుంది. రెండింటిలోనూ క్లీనప్ ఫంక్షన్‌ను తిరిగి ఇవ్వవచ్చు. మాన్యువల్‌గా నియంత్రించేటప్పుడు `setOpen(true, cls)` ద్వారా తెరిచి స్థితి స్టైల్‌ను అనుబంధించండి; `setOpen(false)` ద్వారా మూయండి; `unmount()` ద్వారా రెండు ప్రాంతాలను విడుదల చేయండి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # పారామీటర్లు మరియు తిరిగి ఇవ్వబడే విలువలు
+-WARnfh-oyLenk6infwkBw `dom`：అమర్చాల్సిన హోస్ట్ నోడ్
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ట్రిగ్గర్ ప్రాంతంలోని కంటెంట్‌ను అమర్చి, క్లీనప్ ఫంక్షన్‌ను తిరిగి ఇవ్వగలదు
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：బబుల్ కంటెంట్‌ను అమర్చి, క్లీనప్ ఫంక్షన్‌ను తిరిగి ఇవ్వగలదు
+bBcKrnbNxNz8akREX44tGw `pos`: పాప్-అప్ దిశ; `'top'`, `'bottom'`, `'left'`, `'right'` మద్దతు ఇస్తుంది, డిఫాల్ట్‌గా `'top'`. `'start'` లేదా `'end'`ను ఉపయోగించినప్పుడు, బబుల్ పేజీ రచన దిశకు అనుగుణంగా స్వయంచాలకంగా మరో వైపుకు మారుతుంది.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：రూట్ నోడ్‌కు జోడించే అదనపు క్లాస్ పేరు
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` తిరిగి ఇస్తుంది: `setOpen(open, extra_cls)` నియంత్రిత ఆన్/ఆఫ్ మరియు అదనపు స్టేట్ క్లాస్‌ల కోసం (ఉదా. `'Done'`) ఉపయోగిస్తారు, `unmount()` అన్‌మౌంట్ క్లీనప్ కోసం ఉపయోగిస్తారు
+@README.md/pa/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ਹਲਕਾ ਗਲਾਸਮੋਰਫਿਕ ਫਲੋਟਿੰਗ ਬਬਲ ਸੂਚਨਾ ਕੰਪੋਨੈਂਟ
+kjog5GKxAlk9QzfSZ_yW7w ਟੂਲਟਿੱਪ ਬਬਲ ਨੂੰ ਟ੍ਰਿਗਰ ਤੱਤ ਦੇ ਉੱਪਰ, ਹੇਠਾਂ, ਖੱਬੇ ਜਾਂ ਸੱਜੇ ਪਾਸੇ ਰੱਖਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਮਾਊਸ ਹੋਵਰ ਜਾਂ ਕੀਬੋਰਡ ਫੋਕਸ ਲੱਗਣ ’ਤੇ ਇਹ ਦਿਖਦਾ ਹੈ; ਮਾਊਸ ਕਲਿੱਕ ਕਰਕੇ ਬਾਹਰ ਲਿਜਾਣ ’ਤੇ ਇਹ ਲੁਕ ਜਾਂਦਾ ਹੈ। ਜੇ ਬਬਲ ਨੂੰ ਦਿਖਾਈ ਰੱਖਣਾ ਜਾਂ ਸਮੱਗਰੀ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰਨਾ ਹੋਵੇ, ਤਾਂ `setOpen(true)` ਕਾਲ ਕਰੋ; ਵਰਤੋਂ ਪੂਰੀ ਹੋਣ ’ਤੇ `setOpen(false)` ਕਾਲ ਕਰਕੇ ਫਿਕਸਿੰਗ ਹਟਾਓ।
+GLXeXqmhCV9wpm0sDhpnQA # ਜੋੜਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+R78SaQYwrnO4cdkBqKRl0A ਦੋ ਰੈਂਡਰਿੰਗ ਫੰਕਸ਼ਨਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ, ਜੋ ਕ੍ਰਮਵਾਰ ਟ੍ਰਿਗਰ ਖੇਤਰ ਅਤੇ ਬਬਲ ਸਮੱਗਰੀ ਬਣਾਉਂਦੇ ਹਨ। ਦੋਵੇਂ ਕਲੀਨਅੱਪ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰ ਸਕਦੇ ਹਨ। ਹੱਥੀਂ ਨਿਯੰਤਰਣ ਕਰਦੇ ਸਮੇਂ `setOpen(true, cls)` ਨਾਲ ਖੋਲ੍ਹੋ ਅਤੇ ਸਟੇਟਸ ਸਟਾਈਲ ਜੋੜੋ; `setOpen(false)` ਨਾਲ ਬੰਦ ਕਰੋ ਅਤੇ `unmount()` ਨਾਲ ਦੋਵੇਂ ਖੇਤਰਾਂ ਨੂੰ ਰਿਲੀਜ਼ ਕਰੋ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਰਿਟਰਨ ਮੁੱਲ
+-WARnfh-oyLenk6infwkBw `dom`：ਲਗਾਉਣ ਵਾਲਾ ਹੋਸਟ ਨੋਡ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ਟ੍ਰਿਗਰ ਖੇਤਰ ਦੀ ਸਮੱਗਰੀ ਲਗਾਉਂਦਾ ਹੈ ਅਤੇ ਸਫ਼ਾਈ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰ ਸਕਦਾ ਹੈ
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ਬਬਲ ਦੀ ਸਮੱਗਰੀ ਲਗਾਉਂਦਾ ਹੈ ਅਤੇ ਸਫ਼ਾਈ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰ ਸਕਦਾ ਹੈ
+bBcKrnbNxNz8akREX44tGw `pos`: ਪੁੱਪ-ਅੱਪ ਦੀ ਦਿਸ਼ਾ; `'top'`, `'bottom'`, `'left'`, `'right'` ਸਮਰਥਿਤ ਹਨ, ਡਿਫਾਲਟ `'top'` ਹੈ। `'start'` ਜਾਂ `'end'` ਵਰਤਣ ’ਤੇ ਬਬਲ ਪੰਨੇ ਦੀ ਲਿਖਣ ਦੀ ਦਿਸ਼ਾ ਅਨੁਸਾਰ ਆਪਣੇ ਆਪ ਪਾਸਾ ਬਦਲ ਲੈਂਦਾ ਹੈ।
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ਰੂਟ ਨੋਡ ਨਾਲ ਜੋੜੀ ਜਾਣ ਵਾਲੀ ਵਾਧੂ ਕਲਾਸ ਨਾਮ
+v9UfQlGjU5IsokXYXQ7zDA ਵਾਪਸ `[setOpen, unmount]`：`setOpen(open, extra_cls)` ਨਿਯੰਤਰਿਤ ਚਾਲੂ/ਬੰਦ ਕਰਨ ਅਤੇ ਵਾਧੂ ਸਥਿਤੀ ਕਲਾਸਾਂ (ਜਿਵੇਂ `'Done'`) ਜੋੜਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, `unmount()` ਅਨਮਾਊਂਟ ਅਤੇ ਸਫ਼ਾਈ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ
+@README.md/ml/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ഭാരം കുറഞ്ഞ ഗ്ലാസ്മോർഫിസം ഫ്ലോട്ടിംഗ് ബബിൾ ടൂൾടിപ്പ് ഘടകം
+kjog5GKxAlk9QzfSZ_yW7w ടിപ്പ് ബബിളിനെ ട്രിഗർ എലിമെന്റിന്റെ മുകളിലോ താഴെയോ ഇടത്തോ വലത്തോ സ്ഥാപിക്കാം. മൗസ് ഹോവർ ചെയ്യുമ്പോഴോ കീബോർഡ് ഫോക്കസ് ലഭിക്കുമ്പോഴോ അത് പ്രകടമാകുന്നു; മൗസ് ക്ലിക്ക് ചെയ്ത് നീക്കിയാൽ മറയ്ക്കാനാകും. ബബിൾ കാണാനാകുന്ന നിലയിൽ നിലനിർത്തുകയോ ഉള്ളടക്കവുമായി ഇടപെടുകയോ വേണമെങ്കിൽ `setOpen(true)` കോൾ ചെയ്യുക, പ്രവർത്തനം പൂർത്തിയായ ശേഷം `setOpen(false)` കോൾ ചെയ്ത് ഫിക്സ് നീക്കുക.
+GLXeXqmhCV9wpm0sDhpnQA # ഏകീകരണ പ്രധാന കാര്യങ്ങൾ
+R78SaQYwrnO4cdkBqKRl0A ട്രിഗർ പ്രദേശവും ബബിൾ ഉള്ളടക്കവും സൃഷ്ടിക്കാൻ രണ്ട് റെൻഡർ ഫങ്ഷനുകൾ ആവശ്യമാണ്. രണ്ടും ക്ലീൻ-അപ്പ് ഫങ്ഷൻ തിരികെ നൽകാം. മാനുവൽ നിയന്ത്രണം ഉപയോഗിക്കുമ്പോൾ `setOpen(true, cls)` ഉപയോഗിച്ച് തുറന്ന് സ്റ്റേറ്റ് ക്ലാസ് ചേർക്കുക, `setOpen(false)` ഉപയോഗിച്ച് അടയ്ക്കുക, `unmount()` ഉപയോഗിച്ച് രണ്ട് പ്രദേശങ്ങളും റിലീസ് ചെയ്യുക.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # പരാമീറ്ററുകളും റിട്ടേൺ മൂല്യങ്ങളും
+-WARnfh-oyLenk6infwkBw `dom`: ഹോസ്റ്റ് നോഡ് മൗണ്ട് ചെയ്യുന്നു
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ട്രിഗർ പ്രദേശത്തിന്റെ ഉള്ളടക്കം മൗണ്ട് ചെയ്യുന്നു, കൂടാതെ ക്ലീനപ്പ് ഫങ്ക്ഷൻ റിട്ടേൺ ചെയ്യാനും കഴിയും
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ബബിൾ ഉള്ളടക്കം മൗണ്ട് ചെയ്യുന്നു, കൂടാതെ ക്ലീനപ്പ് ഫങ്ക്ഷൻ റിട്ടേൺ ചെയ്യാനും കഴിയും
+bBcKrnbNxNz8akREX44tGw `pos`: പോപ്പ്-അപ്പ് ദിശ, `'top'`, `'bottom'`, `'left'`, `'right'` എന്നിവ പിന്തുണയ്ക്കുന്നു, ഡിഫോൾട്ട് `'top'`. `'start'` അല്ലെങ്കിൽ `'end'` ഉപയോഗിക്കുമ്പോൾ, ബബിൾ പേജിന്റെ എഴുത്ത് ദിശ അനുസരിച്ച് സ്വയം മറുവശത്തേക്ക് മാറും.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: റൂട്ട് നോഡിലേക്ക് ചേർക്കുന്ന അധിക ക്ലാസ് നാമം
+v9UfQlGjU5IsokXYXQ7zDA റിട്ടേൺ ചെയ്യുന്നത് `[setOpen, unmount]`: `setOpen(open, extra_cls)` നിയന്ത്രിത ഓൺ/ഓഫിനും അധിക സ്റ്റേറ്റ് ക്ലാസുകൾ (ഉദാ. `'Done'`) ചേർക്കാനും ഉപയോഗിക്കുന്നു, `unmount()` അൺമൗണ്ട് ചെയ്ത് ക്ലീനപ്പ് ചെയ്യാനും ഉപയോഗിക്കുന്നു
+@README.md/si/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # සැහැල්ලු වීදුරු-ස්වරූපී පාවෙන බුබුළු ඉඟි සංරචකය
+kjog5GKxAlk9QzfSZ_yW7w ටිප් බබලය ත්‍රිගර් මූලද්‍රව්‍යයේ ඉහළ, පහළ, වම් හෝ දකුණු පැත්තේ තැබිය හැකිය. මවුස් මතින් ගමන් කිරීමේදී හෝ කීබෝඩ් ශෝධනාවේදී එය පෙන්වන අතර, මවුස් ක්ලික් කළ පසු එයින් ඉවත් වීමෙන් සඟවිය හැකිය. බබලය දෘශ්‍යමානව තබාගැනීමට හෝ අන්තර්ගතය සමඟ අන්තර්ක්‍රියා කිරීමට අවශ්‍ය විට, `setOpen(true)` කැඳවන්න; භාවිතය අවසන් වූ පසු ස්ථිරකරණය ඉවත් කිරීමට `setOpen(false)` කැඳවන්න.
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධකරණයේ ප්‍රධාන කරුණු
+R78SaQYwrnO4cdkBqKRl0A උත්තේජක කලාපය සහ බබල අන්තර්ගතය පිහිටුවීම සඳහා වෙන් වෙන්ව රෙන්ඩර් ශ්‍රිත දෙකක් අවශ්‍ය වේ. දෙකම පිරිසිදුකිරීමේ ශ්‍රිතයක් ආපසු දිය හැකිය. අතින් පාලනය කිරීමේදී `setOpen(true, cls)` මගින් විවෘත කර ස්ථිති සෛලි අලංකාර කරයි; `setOpen(false)` මගින් වසයි; `unmount()` මගින් කලාප දෙකම ඉවත් කරයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # පරාමිති සහ ආපසු ලබාදෙන අගයන්
+-WARnfh-oyLenk6infwkBw `dom`：සවි කිරීමේ මූල නෝඩය
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：සක්‍රියකරණ කලාපයේ අන්තර්ගතය සවි කරන අතර පිරිසිදු කිරීමේ ශ්‍රිතයක් ආපසු ලබාදිය හැකිය
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：බුබුළු අන්තර්ගතය සවි කරන අතර පිරිසිදු කිරීමේ ශ්‍රිතයක් ආපසු ලබාදිය හැකිය
+bBcKrnbNxNz8akREX44tGw `pos`: පිපිරෙන දිශාව; `'top'`, `'bottom'`, `'left'`, `'right'` සඳහා සපත්තු දක්වයි, නියමිතය `'top'`. `'start'` හෝ `'end'` භාවිතා කළ විට, බබලය පිටුවේ ලේඛන දිශාව අනුව ස්වයංක්‍රීයව පැති මාරු කරයි.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：මූල නෝඩයට එක් කරන අමතර පන්ති නාමය
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` ආපසු ලබාදෙයි: `setOpen(open, extra_cls)` පාලිතව සක්‍රිය/අක්‍රිය කිරීමට සහ අතිරේක තත්ත්ව පන්ති (උදා. `'Done'`) සඳහා; `unmount()` පිරිසිදු කිරීම සඳහා
+@README.md/my/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # အလေးချိန်ပေါ့ပါးသော ဖန်သားပုံစံ အပေါ်လွင့် ဘေဘီး အသိပေးချက် ကော့ပွန်နင့်
+kjog5GKxAlk9QzfSZ_yW7w အသိပေးပြောင်းပြန်ဘောင်ကို လှုံ့ဆော်ပစ္စည်း၏ အပေါ်၊ အောက်၊ ဘယ်၊ ညာဘက်တွင် ထားနိုင်သည်။ မောက်စ်ဖြင့် ဖြတ်သန်းနေစဉ် သို့မဟုတ် ကီးဘုတ်ဖြင့် အာရုံစိုက်ထားချိန် ပြသပြီး မောက်စ်ဖြင့် နှိပ်ကာ ရွှေ့သွားလျှင် ဖျောက်သွားမည်။ အသိပေးပြောင်းပြန်ဘောင်ကို မြင်နေအောင် ထားလိုသကဲ့သို့ သို့မဟုတ် အကြောင်းအရာနှင့် အပြန်အလှန်လုပ်ဆောင်လိုပါက `setOpen(true)` ကို ခေါ်ဆိုရန်။ အသုံးပြုပြီးနောက် `setOpen(false)` ဖြင့် ပုံသေထားမှုကို ဖျက်သိမ်းရမည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်အသုံးပြုရာတွင် အဓိကအချက်များ
+R78SaQYwrnO4cdkBqKRl0A rendering function နှစ်ခု လိုအပ်ပြီး လှုံ့ဆော်နယ်ပယ်နှင့် အသိပေးပြောင်းပြန်ဘောင်အကြောင်းအရာတို့ကို သီးခြားဖန်တီးရမည်။ နှစ်ခုစလုံးတွင် cleanup function ကို ပြန်ပေးနိုင်သည်။ လက်ဖြင့် ထိန်းချုပ်သည့်အခါ `setOpen(true, cls)` ဖြင့် ဖွင့်ပြီး state style ကို ချိတ်ဆက်နိုင်သည်၊ `setOpen(false)` ဖြင့် ပိတ်နိုင်သည်၊ `unmount()` ဖြင့် နယ်ပယ်နှစ်ခုလုံးကို လွှတ်ပေးနိုင်သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုနည်း နမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ပါရာမီတာများနှင့် ပြန်လည်ပေးသည့်တန်ဖိုးများ
+-WARnfh-oyLenk6infwkBw `dom`：တပ်ဆင်မည့် အဓိက နိုဒ်
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：လှုံ့ဆော်ရာနေရာ၏ အကြောင်းအရာကို တပ်ဆင်ပြီး သန့်စင်ဖန်ရှင်ကို ပြန်ပေးနိုင်သည်
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ဘေဘီးအကြောင်းအရာကို တပ်ဆင်ပြီး သန့်စင်ဖန်ရှင်ကို ပြန်ပေးနိုင်သည်
+bBcKrnbNxNz8akREX44tGw `pos`：ထွက်ပေါ်လာမည့်ဦးတည်ချက်ဖြစ်ပြီး `'top'`၊ `'bottom'`၊ `'left'`၊ `'right'` တို့ကို ထောက်ပံ့သည်။ default မှာ `'top'` ဖြစ်သည်။ `'start'` သို့မဟုတ် `'end'` ကို အသုံးပြုပါက အသိပေးပြောင်းပြန်ဘောင်သည် စာမျက်နှာ၏ ရေးသားရာဦးတည်ချက်နှင့်အညီ အလိုအလျောက် ဘက်ပြောင်းမည်။
+SBgKxrJVGu8OYGAQTaeNQA `cls`：အမြစ်နိုဒ်သို့ ထပ်ဆောင်းထည့်သွင်းမည့် class နာမည်
+v9UfQlGjU5IsokXYXQ7zDA ပြန်လည်ပေးသည်မှာ `[setOpen, unmount]` ဖြစ်သည်။ `setOpen(open, extra_cls)` ကို ထိန်းချုပ်၍ ဖွင့်/ပိတ်ခြင်းနှင့် ထပ်ဆောင်းအခြေအနေ class (ဥပမာ `'Done'`) ထည့်သွင်းခြင်းအတွက် အသုံးပြုပြီး၊ `unmount()` ကို ဖယ်ရှားသန့်စင်ခြင်းအတွက် အသုံးပြုသည်
+@README.md/ur/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ہلکا پھلکا گلاس نما فلوٹنگ ببل ٹول ٹپ کمپوننٹ
+kjog5GKxAlk9QzfSZ_yW7w ٹولٹِپ بالون کو ٹرگر عنصر کے اوپر، نیچے، بائیں یا دائیں جانب رکھا جا سکتا ہے۔ ماؤس ہوور کرنے یا کی بورڈ فوکس ملنے پر یہ ظاہر ہوتا ہے، ماؤس کلک کے بعد پوائنٹر باہر نکالتے ہی چھپ جاتا ہے۔ اگر بالون کو دیدگی میں رکھنا ہو یا اس کے مواد کے ساتھ تعامل کرنا ہو تو `setOpen(true)` کال کریں، اور استعمال کے بعد `setOpen(false)` کال کرکے اس کی مستقل ظاہری حالت ختم کریں۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+R78SaQYwrnO4cdkBqKRl0A دو رینڈرنگ فنکشنز درکار ہیں، جو بالترتیب ٹرگر ایریا اور بالون کے مواد بناتے ہیں۔ دونوں میں سے ہر ایک کلیئرنس فنکشن واپس کر سکتا ہے۔ دستی کنٹرول کے لیے `setOpen(true, cls)` سے کھولیں اور اس کے ساتھ اسٹیٹ اسٹائلز منسلک کریں، `setOpen(false)` سے بند کریں، اور `unmount()` سے دونوں ایریاز کو ریلیز کریں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پیرامیٹرز اور ریٹرن ویلیوز
+-WARnfh-oyLenk6infwkBw `dom`: ہوسٹ نوڈ منسلک کریں
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ٹرگر ایریا کا مواد منسلک کرتا ہے اور اختیاری طور پر کلین اپ فنکشن واپس کر سکتا ہے
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ببل کا مواد منسلک کرتا ہے اور اختیاری طور پر کلین اپ فنکشن واپس کر سکتا ہے
+bBcKrnbNxNz8akREX44tGw `pos`: پاپ اپ کی سمت، `'top'`، `'bottom'`، `'left'`، `'right'` کی حمایت کرتا ہے، ڈیفالٹ `'top'` ہے۔ `'start'` یا `'end'` استعمال کرنے پر بالون صفحے کی تحریری سمت کے مطابق خودکار طور پر اپنی جگہ بدل لیتا ہے۔
+SBgKxrJVGu8OYGAQTaeNQA `cls`: روٹ نوڈ میں شامل کی جانے والی اضافی کلاس کا نام
+v9UfQlGjU5IsokXYXQ7zDA واپس `[setOpen, unmount]` کرتا ہے: `setOpen(open, extra_cls)` کنٹرول شدہ آن/آف اور اضافی اسٹیٹ کلاسز (مثلاً `'Done'`) کے لیے استعمال ہوتا ہے، `unmount()` ان ماؤنٹنگ اور کلین اپ کے لیے استعمال ہوتا ہے
+@README.md/bn/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # হালকা গ্লাস-স্টাইল সাসপেন্ডেড বাবল টিপস কম্পোনেন্ট
+kjog5GKxAlk9QzfSZ_yW7w টিপ বেলুনটি ট্রিগার এলিমেন্টের উপরে, নিচে, বামে বা ডানে রাখা যায়। মাউস হোভার বা কিবোর্ড ফোকাসে এটি দেখায়; মাউসে ক্লিক করে সরিয়ে দিলে লুকিয়ে যায়। বেলুনটি দৃশ্যমান রাখতে বা কনটেন্টের সঙ্গে ইন্টারঅ্যাকশন করতে হলে `setOpen(true)` কল করুন, কাজ শেষে `setOpen(false)` কল করে ফিক্সড অবস্থা থেকে মুক্তি দিন।
+GLXeXqmhCV9wpm0sDhpnQA # ইন্টিগ্রেশনের মূল বিষয়
+R78SaQYwrnO4cdkBqKRl0A দুটি রেন্ডার ফাংশন প্রয়োজন—একটি ট্রিগার এলাকা, অন্যটি বেলুনের কনটেন্ট তৈরি করবে। দুটিই ক্লিনআপ ফাংশন রিটার্ন করতে পারে। ম্যানুয়াল কন্ট্রোলে `setOpen(true, cls)` দিয়ে খুলুন এবং স্টেট স্টাইল যুক্ত করুন, `setOpen(false)` দিয়ে বন্ধ করুন, `unmount()` দিয়ে দুটি এলাকা মুক্ত করুন।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # প্যারামিটার ও রিটার্ন মান
+-WARnfh-oyLenk6infwkBw `dom`: মাউন্টিংয়ের হোস্ট নোড
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ট্রিগার এলাকার কনটেন্ট মাউন্ট করে এবং ক্লিনআপ ফাংশন ফেরত দিতে পারে
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: বাবলের কনটেন্ট মাউন্ট করে এবং ক্লিনআপ ফাংশন ফেরত দিতে পারে
+bBcKrnbNxNz8akREX44tGw `pos`: পপআপের দিক; `'top'`, `'bottom'`, `'left'`, `'right'` সাপোর্টেড, ডিফল্ট `'top'`। `'start'` বা `'end'` ব্যবহার করলে বেলুনটি পেজের লেখার দিক অনুসারে স্বয়ংক্রিয়ভাবে বিপরীত পাশে চলে যায়।
+SBgKxrJVGu8OYGAQTaeNQA `cls`: রুট নোডে সংযুক্ত অতিরিক্ত ক্লাস নাম
+v9UfQlGjU5IsokXYXQ7zDA রিটার্ন করে `[setOpen, unmount]`: `setOpen(open, extra_cls)` নিয়ন্ত্রিত সুইচ এবং অতিরিক্ত স্টেট ক্লাস (যেমন `'Done'`) যোগ করতে ব্যবহৃত হয়, `unmount()` আনমাউন্ট ও ক্লিনআপের জন্য ব্যবহৃত হয়
+@README.md/mr/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # हलके वजनाचा ग्लास-स्टाइल फ्लोटिंग बबल टिप घटक
+kjog5GKxAlk9QzfSZ_yW7w टिप्स बबल ट्रिगरिंग घटकाला वर, खाली, डावीकडे किंवा उजवीकडे ठेवता येते. माउस हॉव्हर किंवा कीबोर्ड फोकस असताना ते दिसते, आणि माउस क्लिक केल्यानंतर दूर केल्यास ते लपते. बबल दृश्यमान ठेवले जावे किंवा मजकुराशी संवाद साधायचा असेल तर `setOpen(true)` कॉल करा, आणि वापर झाल्यावर स्थिरावन रद्द करण्यासाठी `setOpen(false)` कॉल करा.
+GLXeXqmhCV9wpm0sDhpnQA # एकत्रीकरणाचे मुद्दे
+R78SaQYwrnO4cdkBqKRl0A दोन रेंडरिंग फंक्शन्सची आवश्यकता असते—एक ट्रिगर क्षेत्र आणि दुसरा बबल मजकूर तयार करण्यासाठी. दोन्ही फंक्शन्समधून क्लीनअप फंक्शन परत मिळू शकते. हस्तनियंत्रण करताना `setOpen(true, cls)` वापरून बबल उघडा आणि स्थितीशी संबंधित स्टाइल जोडा; `setOpen(false)` वापरून ते बंद करा आणि `unmount()` वापरून दोन्ही क्षेत्रे मुक्त करा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पॅरामीटर्स आणि रिटर्न मूल्य
+-WARnfh-oyLenk6infwkBw `dom`: लावण्यासाठीचा होस्ट नोड
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ट्रिगर क्षेत्राचा मजकूर लावतो आणि स्वच्छता फंक्शन परत देऊ शकतो
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: बबलचा मजकूर लावतो आणि स्वच्छता फंक्शन परत देऊ शकतो
+bBcKrnbNxNz8akREX44tGw `pos`: पॉपअपची दिशा; `'top'`, `'bottom'`, `'left'`, `'right'` समर्थित आहेत, डीफॉल्ट `'top'`. `'start'` किंवा `'end'` वापरल्यास, बबल पृष्ठाच्या लेखनदिशेनुसार स्वयंचलितपणे दुसऱ्या बाजूला बदलते.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: मूळ नोडला जोडण्याचे अतिरिक्त क्लास नाव
+v9UfQlGjU5IsokXYXQ7zDA परत देते `[setOpen, unmount]`: `setOpen(open, extra_cls)` नियंत्रित चालू/बंद करण्यासाठी आणि अतिरिक्त स्थिती क्लास (उदा. `'Done'`) जोडण्यासाठी वापरले जाते, `unmount()` अनमाउंट आणि स्वच्छतेसाठी वापरले जाते
+@README.md/am/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ቀላል፣ በመስታወት ያለ ሁኔታ የሚንሳፈፍ የማሳያ ከረጢት ክፍል
+kjog5GKxAlk9QzfSZ_yW7w የማሳያ ፓፕአፕን በሚያነቃቃው ነገር ላይ፣ ከታች፣ ከግራ ወይም ከቀኝ ማስቀመጥ ይቻላል። ማውስን በላዩ ላይ ሲያዝ ወይም በኪቦርድ ሲተኮር ይታያል፤ ማውስን ከጠቀሱ በኋላ ማውስን ማራቅ ብቻ ለመደበቅ ይበቃል። ፓፕአፑን ለማታየት ወይም ከይዘቱ ጋር ለመስራት ሲያስፈልግ `setOpen(true)`ን ይጠቀሙ፤ ከተጠቀሙ በኋላም ቋሚ ሁኔታውን ለማስወገድ `setOpen(false)`ን ይጠቀሙ።
+GLXeXqmhCV9wpm0sDhpnQA # የመግባት ዋና ነጥቦች
+R78SaQYwrnO4cdkBqKRl0A ሁለት የማሳያ ፋንክሽኖች ያስፈልጋሉ፤ እያንዳንዳቸው የማንቃት ክልሉንና የፓፕአፑን ይዘት ይፈጥራሉ። ሁለቱም የማጽዳት ፋንክሽን ሊመልሱ ይችላሉ። በእጅ ለመቆጣጠር `setOpen(true, cls)`ን በመጠቀም ክፍት አድርገው የሁኔታ ስታይሉን ያያይዙ፤ `setOpen(false)`ን በመጠቀም ይዘጉ፣ `unmount()`ንም ለሁለቱም ክልሎች ለመለቀቅ ይጠቀሙ።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # መለኪያዎች እና የመመለሻ እሴቶች
+-WARnfh-oyLenk6infwkBw `dom`፦ ላኪኝ ኖድ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`፦ የማንቀሳቀሻ ክልል ይዘት ይጫኛል፤ የማጽዳት ፋንክሽንን ሊመልስ ይችላል
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`፦ የከረጢት ይዘት ይጫኛል፤ የማጽዳት ፋንክሽንን ሊመልስ ይችላል
+bBcKrnbNxNz8akREX44tGw `pos`፦ የመውጣት አቅጣጫ፤ `'top'`፣ `'bottom'`፣ `'left'` እና `'right'`ን ይደግፋል፣ መነሻ እሴቱም `'top'` ነው። `'start'` ወይም `'end'` ሲጠቀሙ፣ ፓፕአፑ በገጹ የጽሑፍ አቅጣጫ መሠረት በራሱ ጎን ይቀይራል።
+SBgKxrJVGu8OYGAQTaeNQA `cls`፦ ወደ ሥር ኖድ የሚጨመር ተጨማሪ ክላስ ስም
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` ይመልሳል፦ `setOpen(open, extra_cls)` ለቁጥጥር በሚደረግ መክፈትና መዝጋት እንዲሁም ለተጨማሪ የሁኔታ ክላሶች (ለምሳሌ `'Done'`) ጥቅም ላይ ይውላል፣ `unmount()` ደግሞ ለማስወገድና ለማጽዳት ጥቅም ላይ ይውላል
+@README.md/ga/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Comhpháirt leideanna bolgán snámhach éadrom le stíl ghloine
+kjog5GKxAlk9QzfSZ_yW7w Is féidir an builgean fógra a chur os cionn, faoi, ar chlé nó ar dheis den eilimint spreagtha. Taispeántar é nuair a bhíonn an luch os a chionn nó nuair a bhíonn fócas méarchláir air; cliceáil leis an luch agus bain amach chun é a chur i bhfolach. Nuair is gá an builgean a choinneáil le feiceáil nó chun idirghníomhú leis an ábhar, glaonnaigh `setOpen(true)`; nuair a bhíonn tú déanta, glaonnaigh `setOpen(false)` chun an pipecáil a bhaint.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí comhtháthaithe
+R78SaQYwrnO4cdkBqKRl0A Teastaíonn dhá fheidhm renderáilte, ceann amháin chun an limistéar spreagtha a chruthú agus an ceann eile chun ábhar an bhuilgein a chruthú. Is féidir leis an dá fheidhm feidhm glantacháin a thabhairt ar ais. Nuair a rialaítear go láimh, úsáid `setOpen(true, cls)` chun é a oscailt agus stíleanna stádais a chur leis, `setOpen(false)` chun é a dhúnadh, agus `unmount()` chun an dá limistéar a scaoileadh.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraiméadair agus luachanna ar ais
+-WARnfh-oyLenk6infwkBw `dom`: nód óstach don cheangal
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ceanglaíonn sé ábhar an limistéir spreagtha agus is féidir leis feidhm ghlantacháin a thabhairt ar ais
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ceanglaíonn sé ábhar an bholgáin agus is féidir leis feidhm ghlantacháin a thabhairt ar ais
+bBcKrnbNxNz8akREX44tGw `pos`: an treo a bpléascann amach; tacaíonn sé le `'top'`, `'bottom'`, `'left'`, `'right'`, agus is é `'top'` an réamhshocrú. Nuair a úsáidtear `'start'` nó `'end'`, athraíonn an builgean a thaobh go huathoibríoch de réir treo scríbhneoireachta an leathanaigh.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: ainm aicme breise a chuirtear leis an nód fréimhe
+v9UfQlGjU5IsokXYXQ7zDA Filleann sé `[setOpen, unmount]`: úsáidtear `setOpen(open, extra_cls)` chun an comhla a rialú agus chun aicme stáit bhreise a chur leis (m.sh. `'Done'`), agus úsáidtear `unmount()` chun díshuiteáil agus glanadh a dhéanamh
+@README.md/sk/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Ľahká komponenta so sklenenými visiacimi bublinovými upozorneniami
+kjog5GKxAlk9QzfSZ_yW7w Vyskakovacie bubliny možno umiestniť nad, pod, vľavo alebo vpravo od spúšťacieho prvku. Zobrazia sa po najazdení kurzorom myši alebo po získaní zamerania klávesnicou; po kliknutí myšou a odobratí kurzora sa skryjú. Ak potrebujete bublinu nechať viditeľnú alebo s ňou interagovať, zavolajte `setOpen(true)`; po skončení použitia zavolajte `setOpen(false)`, aby ste ju odpevnili.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+R78SaQYwrnO4cdkBqKRl0A Potrebujete dve vykresľovacie funkcie, ktoré vytvoria spúšťaciu oblasť a obsah bubliny. Obe môžu vrátiť funkciu na čistenie. Pri manuálnom ovládaní použite `setOpen(true, cls)` na otvorenie a pripojenie stavového štýlu, `setOpen(false)` na zatvorenie a `unmount()` na uvoľnenie oboch oblastí.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+-WARnfh-oyLenk6infwkBw `dom`: hostiteľský uzol, do ktorého sa komponent namontuje
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: namontuje obsah spúšťacej oblasti a môže vrátiť funkciu na vyčistenie
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: namontuje obsah bubliny a môže vrátiť funkciu na vyčistenie
+bBcKrnbNxNz8akREX44tGw `pos`: smer vyskakovania, podporované hodnoty sú `'top'`, `'bottom'`, `'left'` a `'right'`, predvolená hodnota je `'top'`. Pri použití `'start'` alebo `'end'` sa bublina automaticky presunie na opačnú stranu podľa smeru písania stránky.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: dodatočný názov triedy pridaný ku koreňovému uzlu
+v9UfQlGjU5IsokXYXQ7zDA Vracia `[setOpen, unmount]`: `setOpen(open, extra_cls)` slúži na riadené zapínanie a vypínanie a na pridanie stavových tried (napríklad `'Done'`), `unmount()` slúži na odmontovanie a vyčistenie
+@README.md/ky/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Жеңил стекло формасындагы асма көбүк эскертүү компоненту
+kjog5GKxAlk9QzfSZ_yW7w Эскертүүчү баллончону иштетүүчү элементтин үстүнө, астына, сол жагына же оң жагына жайгаштырууга болот. Чычканды үстүнө алып келгенде же клавиатура аркылуу фокус коюлганда көрсөтүлөт, чычкан менен басып, алыстаганда жашырылат. Баллончону көрүнүп турушун же мазмун менен өз ара аракеттенүүнү сактап калуу керек болсо, `setOpen(true)` функциясын чакырыңыз; колдонуу бүткөндөн кийин бекитүүнү жоюу үчүн `setOpen(false)` функциясын чакырыңыз.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциялоонун негизги жоболору
+R78SaQYwrnO4cdkBqKRl0A Эки рендерлөө функциясы талап кылынат: биринчиси иштетүүчү аймакты, экинчиси баллончонун мазмунун түзөт. Экөө тең тазалоо функциясын кайтара алат. Кол менен башкарууда `setOpen(true, cls)` функциясы менен ачып, абалды көрсөтүүчү стилди кошуп коюңуз; жабуу үчүн `setOpen(false)` функциясын чакырыңыз; эки аймакты бошотуу үчүн `unmount()` функциясын колдонуңуз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер жана кайтаруу маанилери
+-WARnfh-oyLenk6infwkBw `dom`: орнотуу үчүн ата-эне түйүнү
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: иштетүүчү аймактын мазмунун орнотот жана тазалоо функциясын кайтара алат
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: көбүктүн мазмунун орнотот жана тазалоо функциясын кайтара алат
+bBcKrnbNxNz8akREX44tGw `pos`: ачылуучу багыт; `'top'`, `'bottom'`, `'left'`, `'right'` маанилерин колдойт, демейки мааниси — `'top'`. `'start'` же `'end'` колдонулганда, баллончо баракчанын жазуу багытына жараша автоматтык түрдө башка тарапка өтөт.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: түп түйүнүнө кошула турган кошумча класс аты
+v9UfQlGjU5IsokXYXQ7zDA Кайтара турганы `[setOpen, unmount]`: `setOpen(open, extra_cls)` башкарылуучу ачуу-жабуу жана кошумча абал классын (мисалы `'Done'`) кошуу үчүн колдонулат, `unmount()` жүктөөнү алып салуу жана тазалоо үчүн колдонулат
+@README.md/tt/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Җиңел пыяла күренешле асылма пузырек белдерү компоненты
+kjog5GKxAlk9QzfSZ_yW7w Искәрмә пузырчеген активлаштыручы элементның өстенә, астына, сулы яки уң ягына урнаштырырга мөмкин. Сычкан курсоры өстенә китергәндә яки клавиатура белән фокус алганда ул күренә, ә сычкан белән басып, аннан читкә күчкәч — юкка чыга. Пузырчикны күренерлек калдырырга яки аның эчтәлеге белән эш итәргә кирәк булса, `setOpen(true)` функциясен чакырыгыз, эш беткәч исә `setOpen(false)` ярдәмендә фикселәүне бетерегез.
+GLXeXqmhCV9wpm0sDhpnQA # Тоташтыруның төп алымнары
+R78SaQYwrnO4cdkBqKRl0A Ике рендерлау функциясен кулланырга кирәк: алар бәйле рәвештә активлаштыру өлкәсен һәм пузырчек эчтәлеген булдыра. Икесе дә чистарту функциясен кайтара ала. Кул белән идарә иткәндә, ачу өчен `setOpen(true, cls)` функциясен кулланып халәт стилен дә өстәгез, ябу өчен `setOpen(false)` функциясен, ә ике өлкәне дә азат итү өчен `unmount()` функциясен кулланыгыз.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлар һәм кайтарылган кыйммәтләр
+-WARnfh-oyLenk6infwkBw `dom`: урнаштыру өчен төп төен
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: экспонат өлкәсе эчтәлеген урнаштыра һәм чистарту функциясен кайтара ала
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: пузырек эчтәлеген урнаштыра һәм чистарту функциясен кайтара ала
+bBcKrnbNxNz8akREX44tGw `pos`: ачылып чыгу юнәлеше; `'top'`, `'bottom'`, `'left'`, `'right'` кыйммәтләре кабул ителә, стандарт кыйммәт — `'top'`. `'start'` яки `'end'` кулланылганда, пузырчик бит язу юнәлешенә карап автоматик рәвештә ягын алыштыра.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: тамыр төененә өстәлә торган өстәмә класс исеме
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` кыйммәтен кайтара: `setOpen(open, extra_cls)` — идарәле ачу-ябу һәм өстәмә халәт класслары (мәсәлән, `'Done'`) өчен, ә `unmount()` — урнаштыруны бетереп чистарту өчен
+@README.md/th/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # คอมโพเนนต์ฟองอากาศคำแนะนำแบบกระจกน้ำหนักเบาแบบลอยตัว
+kjog5GKxAlk9QzfSZ_yW7w ป๊อปอัปสามารถวางไว้ด้านบน ด้านล่าง ด้านซ้าย หรือด้านขวาขององค์ประกอบที่ใช้งาน เมื่อวางเมาส์หรือโฟกัสผ่านคีย์บอร์ดจะแสดง และซ่อนเมื่อคลิกแล้วเลื่อนเมาส์ออก หากต้องการให้ป๊อปอัปยังคงมองเห็นได้หรือโต้ตอบกับเนื้อหา ให้เรียก `setOpen(true)` และเมื่อเสร็จแล้วให้เรียก `setOpen(false)` เพื่อยกเลิกการตรึง
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+R78SaQYwrnO4cdkBqKRl0A ต้องใช้ฟังก์ชันเรนเดอร์สองตัว สำหรับสร้างพื้นที่เปิดใช้งานและเนื้อหาในป๊อปอัปตามลำดับ ทั้งสองตัวสามารถคืนฟังก์ชันทำความสะอาดได้ เมื่อควบคุมด้วยตนเอง ให้ใช้ `setOpen(true, cls)` เปิดและแนบสไตล์สถานะ ใช้ `setOpen(false)` ปิด และ `unmount()` ปลดปล่อยทั้งสองพื้นที่
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่ส่งคืน
+-WARnfh-oyLenk6infwkBw `dom`: โหนดโฮสต์สำหรับติดตั้ง
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ติดตั้งเนื้อหาของพื้นที่เปิดใช้งาน และสามารถส่งคืนฟังก์ชันล้างข้อมูลได้
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ติดตั้งเนื้อหาของฟองอากาศ และสามารถส่งคืนฟังก์ชันล้างข้อมูลได้
+bBcKrnbNxNz8akREX44tGw `pos`：ทิศทางการแสดงป๊อปอัป รองรับค่า `'top'`、`'bottom'`、`'left'`、`'right'` ค่าเริ่มต้นคือ `'top'` เมื่อใช้ `'start'` หรือ `'end'` ป๊อปอัปจะสลับด้านอัตโนมัติตามทิศทางการเขียนของหน้า
+SBgKxrJVGu8OYGAQTaeNQA `cls`: คลาสเพิ่มเติมที่จะเพิ่มเข้าไปในโหนดราก
+v9UfQlGjU5IsokXYXQ7zDA ส่งคืน `[setOpen, unmount]`: `setOpen(open, extra_cls)` ใช้สำหรับเปิด/ปิดแบบควบคุมและเพิ่มคลาสสถานะ (เช่น `'Done'`), `unmount()` ใช้สำหรับถอนการติดตั้งและล้างข้อมูล
+@README.md/be/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Лёгкі кампанент паўсюдных паведамленняў у выглядзе шкляных бульбашак
+kjog5GKxAlk9QzfSZ_yW7w Падказку можна размясціць зверху, знізу, злева або справа ад элемента, які яе актывуе. Яна з'яўляецца пры наваджанні курсора або фокусе з клавіятуры; клік мышшу і адвядзенне хітуе яе. Калі трэба захаваць падказку бачнай або ўзаемадзейнічаць з яе зместам, выклікайце `setOpen(true)`, а пасля выкарыстання — `setOpen(false)`, каб зняць фіксацыю.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+R78SaQYwrnO4cdkBqKRl0A Неабходныя дзве функцыі рэндэрынгу: адна стварае вобласць актывацыі, другая — змест падказкі. Кожная з іх можа вяртаць функцыю ачысткі. Пры ручным кіраванні выкарыстоўвайце `setOpen(true, cls)`, каб адкрыць падказку і дадаць стылі стану, `setOpen(false)` — для закрыцця, `unmount()` — для вызвалення абедзвюх вобласцей.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры і вяртаныя значэнні
+-WARnfh-oyLenk6infwkBw `dom`: вузел-кантэйнер для прымацоўвання
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: прымацоўвае змест зоны спускавальніка і можа вяртаць функцыю ачысткі
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: прымацоўвае змест бульбашкі і можа вяртаць функцыю ачысткі
+bBcKrnbNxNz8akREX44tGw `pos`: напрамак паказу падказкі; падтрымліваюцца `'top'`, `'bottom'`, `'left'`, `'right'`, па змаўчанні — `'top'`. Пры выкарыстанні `'start'` або `'end'` падказка аўтаматычна перамяшчаецца на процілеглы бок у адпаведнасці з напрамкам пісьма на старонцы.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: дадатковае імя класа, якое дадаецца да корневага вузла
+v9UfQlGjU5IsokXYXQ7zDA Вяртае `[setOpen, unmount]`: `setOpen(open, extra_cls)` выкарыстоўваецца для кіраванага ўключэння/выключэння і дадання дадатковага класа стану (напрыклад, `'Done'`), `unmount()` — для размонціравання і ачысткі
+@README.md/kk/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Жеңіл шыны тәрізді қалқып жүрген көпіршік ескерту компоненті
+kjog5GKxAlk9QzfSZ_yW7w Ескерту баллонын іске қосатын элементтің жоғары, төмен, сол немесе оң жағына орналастыруға болады. Тінтуірді элемент үстіне әкелгенде немесе пернетақта арқылы фокус берілгенде көрсетіледі, ал тінтуірді басып алып кеткенде жойылады. Баллонды көрініс күйінде сақтау немесе оның мазмұнымен өзара әрекеттесу қажет болса, `setOpen(true)` функциясын шақырыңыз; қажеттілік аяқталған соң бекітуді алып тастау үшін `setOpen(false)` функциясын шақырыңыз.
+GLXeXqmhCV9wpm0sDhpnQA # Біріктіру нүктелері
+R78SaQYwrnO4cdkBqKRl0A Екі рендерлеу функциясы қажет: бірі іске қосатын аймақты, екіншісі баллон мазмұнын жасайды. Екеуі де тазалау функциясын қайтара алады. Қолмен басқару кезінде ашу және күй стилін қосу үшін `setOpen(true, cls)` функциясын, жабу үшін `setOpen(false)` функциясын, ал екі аймақты босату үшін `unmount()` функциясын пайдаланыңыз.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер мен қайтаратын мәндер
+-WARnfh-oyLenk6infwkBw `dom`: орнатуға арналған бастапқы түйін
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: іске қосу аймағының мазмұнын орнатады және тазарту функциясын қайтара алады
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: көпіршіктің мазмұнын орнатады және тазарту функциясын қайтара алады
+bBcKrnbNxNz8akREX44tGw `pos` — ашылмалы элементтің бағыты; `'top'`, `'bottom'`, `'left'`, `'right'` мәндерін қолдайды, әдепкі мәні — `'top'`. `'start'` немесе `'end'` мәндері пайдаланылғанда, баллон беттің жазу бағытына сәйкес автоматты түрде жағын ауыстырады.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: түбір түйінге қосылатын қосымша класс атауы
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` мәнін қайтарады: `setOpen(open, extra_cls)` басқарылатын ашу-жабу және қосымша күй класын (мысалы, `'Done'`) қолдануға арналған, ал `unmount()` орнатуды алып тастап, тазартуға арналған
+@README.md/pl/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lekki komponent podpowiedzi w postaci unoszącej się bańki w stylu „szklanym”
+kjog5GKxAlk9QzfSZ_yW7w Podpowiedź można umieścić nad, pod, po lewej lub po prawej stronie elementu wyzwalającego. Domyślnie pojawia się po najechaniu kursorem lub uzyskaniu fokusa klawiaturą, a po oddaleniu kursora znika. Aby utrzymać podpowiedź widoczną lub umożliwić interakcję z jej treścią, wywołaj `setOpen(true)`; po zakończeniu użyj `setOpen(false)`, aby znieść przypięcie.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+R78SaQYwrnO4cdkBqKRl0A Potrzebne są dwie funkcje renderujące – jedna tworzy obszar wyzwalający, druga treść podpowiedzi. Każda z nich może zwracać funkcję sprzątającą. W trybie ręcznego sterowania użyj `setOpen(true, cls)`, aby otworzyć podpowiedź i zastosować style stanu, `setOpen(false)`, aby ją zamknąć, oraz `unmount()`, aby zwolnić oba obszary.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i wartość zwracana
+-WARnfh-oyLenk6infwkBw `dom`: węzeł nadrzędny do montowania
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: montuje zawartość strefy wyzwalającej i może zwrócić funkcję czyszczącą
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: montuje zawartość bańki i może zwrócić funkcję czyszczącą
+bBcKrnbNxNz8akREX44tGw `pos`: kierunek wyświetlania; obsługiwane wartości to `'top'`, `'bottom'`, `'left'` i `'right'`, domyślnie `'top'`. Przy użyciu `'start'` lub `'end'` podpowiedź automatycznie zmienia stronę w zależności od kierunku pisania na stronie.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: dodatkowa klasa CSS dołączana do węzła głównego
+v9UfQlGjU5IsokXYXQ7zDA Zwraca `[setOpen, unmount]`: `setOpen(open, extra_cls)` służy do programowego włączania/wyłączania oraz dodawania klas stanu (np. `'Done'`), a `unmount()` do odinstalowania i czyszczenia zasobów
+@README.md/as/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # হালকা গ্লাছ-অৱস্থাৰ ভাংৰণীয় বাবল টুলটিপ কম্পোনেণ্ট
+kjog5GKxAlk9QzfSZ_yW7w টিপ বেলুনটো ট্ৰিগাৰ উপাদানটোৰ ওপৰত, তলত, বাওঁফালে বা সোঁফালে ৰাখিব পাৰি। মাউছ হেভাৰ কৰিলে বা কীবৰ্ড ফক্স থিলে ই দেখা দিয়ে; মাউছ ক্লিক কৰি আঁতৰালেই লুকাই যায়। বেলুনটো দৃশ্যমান ৰাখিব লাগিলে বা ইয়াৰ কনটেন্টৰ সৈতে ইণ্টাৰেক্ট কৰিব লাগিলে `setOpen(true)` কল কৰক, শেষ হ'লে `setOpen(false)` কল কৰি পিন আঁতৰাওক।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল কথা
+R78SaQYwrnO4cdkBqKRl0A দুটা ৰেন্ডাৰ ফাংচনৰ প্ৰয়োজন, যিয়ে পৃথকে ট্ৰিগাৰ এৰিয়া আৰু বেলুন কনটেন্ট সৃষ্টি কৰে। দুয়োটা ক্লিনআপ ফাংচন ঘূৰাই দিব পাৰে। হস্তচালিত নিয়ন্ত্ৰণত `setOpen(true, cls)` কৰি খোলা আৰু ষ্টেট ষ্টাইল যোগ কৰক, `setOpen(false)` কৰি বন্ধ কৰক, আৰু `unmount()` কৰি দুয়োটা এৰিয়া মুক্ত কৰক।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # পৰামিতি আৰু ঘূৰাই দিয়া মান
+-WARnfh-oyLenk6infwkBw `dom`：সংযুক্ত কৰিবলগীয়া হ'ষ্ট ন'ড
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ট্ৰিগাৰ অঞ্চলৰ বিষয়বস্তু সংযুক্ত কৰে আৰু পৰিষ্কাৰণ ফাংচন ঘূৰাই দিব পাৰে
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：বাবলৰ বিষয়বস্তু সংযুক্ত কৰে আৰু পৰিষ্কাৰণ ফাংচন ঘূৰাই দিব পাৰে
+bBcKrnbNxNz8akREX44tGw `pos`: পপ-আপৰ দিশ, `'top'`, `'bottom'`, `'left'`, `'right'` সমৰ্থিত, ডিফল্ট `'top'`। `'start'` বা `'end'` ব্যৱহাৰ কৰিলে বেলুনটোৱে পৃষ্ঠাৰ লিখন-দিশ অনুসৰি স্বয়ংক্ৰিয়ভাৱে ফাল সলনি কৰে।
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ৰুট ন'ডত যোগ কৰিবলগীয়া অতিৰিক্ত ক্লাছনাম
+v9UfQlGjU5IsokXYXQ7zDA ঘূৰাই দিয়ে `[setOpen, unmount]`：`setOpen(open, extra_cls)` নিয়ন্ত্ৰিত অন-অফ আৰু অতিৰিক্ত অৱস্থা-ক্লাছ (যেনে `'Done'`)ৰ বাবে, `unmount()` আনম'উন্ট পৰিষ্কাৰণৰ বাবে
+@README.md/ug/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # يېنىك سىشا ھالەتلىك ئۇچۇپ يۈزلىنىدىغان ئۇقتۇرۇش كومپونېنتى
+kjog5GKxAlk9QzfSZ_yW7w ئۇقتۇرۇش بۇلاقچىسى قوزغىتىش ئېلېمېنتىنىڭ ئۈستى، ئاستى، سول ۋە ئوڭ تەرەپلىرىگە قويغىلى بولىدۇ. چاشقان كۆرسەتكۈچىنى ئۈستىگە قويغاندا ياكى كۇنۇپكا تاختىسىدا فوكۇس قويۇلغاندا كۆرۈلىدۇ؛ چاشقاننى چېكىپ ئاندىن يىراقلاشتۇرغاندا يوشۇرۇلىدۇ. بۇلاقچىنى كۆرۈنەرلىك ھالدا ساقلاش ياكى مەزمۇن بىلەن ئالاقە قىلىش كېرەك بولسا، `setOpen(true)` نى چاقىرىڭ؛ ئىش پۈتكەندىن كېيىن `setOpen(false)` نى چاقىرىپ مۇقىملاشتۇرۇشنى بېسىۋېتىڭ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇش نۇقتىلىرى
+R78SaQYwrnO4cdkBqKRl0A ئىككى رەسىملەش فۇنكسىيەسى كېرەك، ئۇلار ئايرىم-ئايرىم ھالدا قوزغىتىش رايونى ۋە بۇلاقچا مەزمۇنىنى يارىتىدۇ. ھەر ئىككىسى تازىلاش فۇنكسىيەسىنى قايتۇرالايدۇ. قولدا كونترول قىلغاندا `setOpen(true, cls)` ئارقىلىق ئېچىپ ھالەت ئۇسلۇبىنى قوشۇڭ، `setOpen(false)` ئارقىلىق تۇتقۇزۇڭ، `unmount()` ئارقىلىق ئىككى رايوننى قويۇپ بېرىڭ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېتىر ۋە قايتۇرما قىممەت
+-WARnfh-oyLenk6infwkBw `dom`：ئورنىتىلىدىغان ئانا تۈگۈن
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：قوزغىتىش رايونىنىڭ مەزمۇنىنى ئورنىتىدۇ ۋە تازىلاش فۇنكسىيەسىنى قايتۇرالايدۇ
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ئۇقتۇرۇش فقۇرۇقىنىڭ مەزمۇنىنى ئورنىتىدۇ ۋە تازىلاش فۇنكسىيەسىنى قايتۇرالايدۇ
+bBcKrnbNxNz8akREX44tGw `pos`: سېلىپ چىقىرىش يۆنىلىشى، `'top'`، `'bottom'`، `'left'`، `'right'` نى قوللايدۇ؛ سۈكۈتەن `'top'` بولىدۇ. `'start'` ياكى `'end'` ئىشلىتىلگەندە، بۇلاقچا بەتنىڭ يېزىش يۆنىلىشىگە ئەگىشىپ ئاپتوماتىك تەرەپ ئالماشتۇرىدۇ.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：يىلتىز تۈگۈنگە قوشۇلىدىغان قوشۇمچە سىنىپ ئىسمى
+v9UfQlGjU5IsokXYXQ7zDA قايتۇرما قىممەت `[setOpen, unmount]`：`setOpen(open, extra_cls)` كونترول قىلىنىپ ئېچىش-يېپىش ۋە قوشۇمچە ھالەت سىنىپىنى (مەسىلەن `'Done'`) قوشۇشقا ئىشلىتىلىدۇ، `unmount()` بولسا ئورنىتىشنى بىكار قىلىپ تازىلاشقا ئىشلىتىلىدۇ
+@README.md/km/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # សមាសភាគប្រែព័ត៌មានប្រផេះអណ្តែតប្រភេទកែវស្រាល
+kjog5GKxAlk9QzfSZ_yW7w ពពុះសារអាចដាក់នៅខាងលើ ខាងក្រោម ខាងឆ្វេង ឬខាងស្តាំនៃធាតុដែលជំរុញ។ វាបង្ហាញនៅពេលយកកណ្តុរទៅលើ ឬពេលផ្តោតដោយក្តារចុច ហើយអាចលាក់បានដោយគ្រាន់តែចុចកណ្តុររួចផ្លាស់ចេញ។ នៅពេលត្រូវរក្សាពពុះឱ្យបង្ហាញ ឬអន្តរកម្មជាមួយមាតិកា ត្រូវហៅ `setOpen(true)` ហើយក្រោយបញ្ចប់ ត្រូវហៅ `setOpen(false)` ដើម្បីដោះការជិះ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗសម្រាប់តភ្ជាប់
+R78SaQYwrnO4cdkBqKRl0A ត្រូវការអនុគមន៍រ៉េនឌឺរពីរ ដែលបង្កើតតំបន់ជំរុញ និងមាតិកាពពុះសាររៀងៗខ្លួន។ ទាំងពីរអាចត្រឡប់អនុគមន៍សម្អាតបាន។ នៅពេលគ្រប់គ្រងដោយដៃ ត្រូវប្រើ `setOpen(true, cls)` ដើម្បីបើក និងភ្ជាប់រចនាបថស្ថានភាព ប្រើ `setOpen(false)` ដើម្បីបិទ ហើយប្រើ `unmount()` ដើម្បីដោះតំបន់ទាំងពីរចេញ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ប៉ារ៉ាម៉ែត្រ និងតម្លៃត្រឡប់
+-WARnfh-oyLenk6infwkBw `dom`៖ ថ្នាំងផ្ទះសម្រាប់ផ្គុំ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`៖ ផ្គុំមាតិកាតំបន់ជំរុញ អាចត្រឡប់អនុគមន៍សម្អាត
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`៖ ផ្គុំមាតិកាប្រផេះ អាចត្រឡប់អនុគមន៍សម្អាត
+bBcKrnbNxNz8akREX44tGw `pos`៖ ទិសដៅបង្ហាញពពុះ គាំទ្រ `'top'` `'bottom'` `'left'` `'right'` ហើយតម្លៃលេខមួយគឺ `'top'`។ នៅពេលប្រើ `'start'` ឬ `'end'` ពពុះនឹងប្តូរខាងដោយស្វ័យប្រវត្តិដើម្បីតាមទិសសរសេររបស់ទំព័រ។
+SBgKxrJVGu8OYGAQTaeNQA `cls`៖ ឈ្មោះថ្នាក់បន្ថែមសម្រាប់ផ្គុំទៅថ្នាំងឫស
+v9UfQlGjU5IsokXYXQ7zDA ត្រឡប់ `[setOpen, unmount]`៖ `setOpen(open, extra_cls)` សម្រាប់បើក/បិទដោយការគ្រប់គ្រង និងថ្នាក់ស្ថានភាពបន្ថែម (ដូចជា `'Done'`) រីឯ `unmount()` សម្រាប់ដោះចេញ និងសម្អាត
+@README.md/hy/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Թեթև ապակե տեսքով լողացող պատուհանի հուշումների բաղադրիչ
+kjog5GKxAlk9QzfSZ_yW7w Հուշագիրը կարելի է տեղադրել գործարկող տարրի վերևում, ներքևում, ձախ կամ աջ կողմում։ Այն ցուցադրվում է մկնիկը վրան տեղափոխելիս կամ ստեղնաշարով կենտրոնացնելիս, իսկ մկնիկով սեղմելուց հետո մկնիկը հեռացնելիս կարելի է այն թաքցնել։ Երբ հարկավոր է պահել հուշագիրը տեսանելի կամ փոխազդել դրա բովանդակության հետ, կանչեք `setOpen(true)`-ը, իսկ օգտագործելուց հետո՝ `setOpen(false)`-ը՝ ֆիքսումը հանելու համար։
+GLXeXqmhCV9wpm0sDhpnQA # Ինտեգրման հիմնական կետեր
+R78SaQYwrnO4cdkBqKRl0A Պետք են երկու վերարտադրման ֆունկցիա՝ համապատասխանաբար գործարկելու գոտին և հուշագրի բովանդակությունը ստեղծելու համար։ Երկուսն էլ կարող են վերադարձնել մաքրման ֆունկցիա։ Ձեռքով կառավարման դեպքում՝ բացելու և վիճակային ոճեր կցելու համար օգտագործեք `setOpen(true, cls)`-ը, փակելու համար՝ `setOpen(false)`-ը, իսկ երկու գոտիները ազատելու համար՝ `unmount()`-ը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Պարամետրեր և վերադարձվող արժեքներ
+-WARnfh-oyLenk6infwkBw `dom`՝ տեղադրման տիրույթային հանգույցը
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`՝ տեղադրում է գործարկող հատվածի բովանդակությունը և կարող է վերադարձնել մաքրման ֆունկցիա
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`՝ տեղադրում է պատուհանի բովանդակությունը և կարող է վերադարձնել մաքրման ֆունկցիա
+bBcKrnbNxNz8akREX44tGw `pos`․ բացման ուղղությունը․ աջակցում է `'top'`-ին, `'bottom'`-ին, `'left'`-ին և `'right'`-ին, լռելյայն արժեքը՝ `'top'`։ `'start'` կամ `'end'` օգտագործելիս հուշագիրը ինքնաբերաբար փոխում է կողմը՝ համապատասխանելով էջի գրառման ուղղությանը։
+SBgKxrJVGu8OYGAQTaeNQA `cls`՝ արմատական հանգույցին ավելացվող լրացուցիչ դասի անունը
+v9UfQlGjU5IsokXYXQ7zDA Վերադարձնում է `[setOpen, unmount]`՝ `setOpen(open, extra_cls)`-ն օգտագործվում է կառավարվող կերպով բացելու/փակելու և վիճակի լրացուցիչ դասեր (օրինակ՝ `'Done'`) ավելացնելու համար, իսկ `unmount()`-ը՝ տեղադրումը հանելու և մաքրման աշխատանքներ կատարելու համար
+@README.md/no/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lysvekta komponent for glassaktig svevende boblevarsel
+kjog5GKxAlk9QzfSZ_yW7w Tipsboblen kan plasseres over, under, til venstre for eller til høyre for utløsende element. Den vises ved hviling med musepekeren eller ved tastaturfokus og skjules ved å klikke med musen og flytte pekeren vekk. For å holde boblen synlig eller for å interagere med innholdet, kaller du `setOpen(true)`. Når du er ferdig, kaller du `setOpen(false)` for å oppheve festingen.
+GLXeXqmhCV9wpm0sDhpnQA # Integreringspunkter
+R78SaQYwrnO4cdkBqKRl0A Det kreves to renderingsfunksjoner som henholdsvis oppretter utløserområdet og bobleinnholdet. Begge kan returnere en oppryddingsfunksjon. Ved manuell styring bruker du `setOpen(true, cls)` for å åpne boblen og knytte en tilstandsstil, `setOpen(false)` for å lukke den, og `unmount()` for å frigjøre begge områdene.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametere og returverdier
+-WARnfh-oyLenk6infwkBw `dom`: Vertsnoden for montering
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Monterer innholdet i utløserområdet og kan returnere en oppryddingsfunksjon
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Monterer innholdet i boblen og kan returnere en oppryddingsfunksjon
+bBcKrnbNxNz8akREX44tGw `pos`: Retningen boblen vises i. Understøtter `'top'`, `'bottom'`, `'left'` og `'right'`, med `'top'` som standard. Når `'start'` eller `'end'` brukes, bytter boblen automatisk side i samsvar med sidens skriftretning.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Ekstra klassenavn som legges til rotknuten
+v9UfQlGjU5IsokXYXQ7zDA Returnerer `[setOpen, unmount]`: `setOpen(open, extra_cls)` brukes til styrt aktivering/deaktivering og tilleggsstatusklasser (f.eks. `'Done'`). `unmount()` brukes til avmontering og opprydding
+@README.md/ne/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # हल्का ग्लास-जातिसँग सस्पेन्डेड बबल सूचना कम्पोनेन्ट
+kjog5GKxAlk9QzfSZ_yW7w सूचना बबललाई ट्रिगर तत्त्वको माथि, तल, बायाँ वा दायाँ राख्न सकिन्छ। माउस हेभर वा किबोर्ड फोकसमा यो देखिन्छ, र माउस क्लिक गरेर हटाएपछि लुक्छ। बबल दृश्यमान राख्नु वा सामग्रीसँग अन्तरक्रिया गर्नुपर्ने अवस्थामा `setOpen(true)` कल गर्नुहोस्, र प्रयोग पछि `setOpen(false)` कल गरेर फिक्स हटाउनुहोस्।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरणका मुख्य बुँदाहरू
+R78SaQYwrnO4cdkBqKRl0A दुईवटा रेन्डरिङ फलन आवश्यक पर्छन्, जुन क्रमशः ट्रिगर क्षेत्र र बबलको सामग्री सिर्जना गर्छन्। दुवैले सफाइ फलन फिर्ता गर्न सक्छन्। म्यानुअल नियन्त्रणमा `setOpen(true, cls)` ले खोल्छ र अवस्था स्टाइल जोड्छ, `setOpen(false)` ले बन्द गर्छ, र `unmount()` ले दुवै क्षेत्र खाली गर्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # प्यारामिटर र फिर्ता मान
+-WARnfh-oyLenk6infwkBw `dom`: माउन्ट हुने होस्ट नोड
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ट्रिगर क्षेत्रको सामग्री माउन्ट गर्छ र क्लिनअप फलन फिर्ता गर्न सक्छ
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: बबलको सामग्री माउन्ट गर्छ र क्लिनअप फलन फिर्ता गर्न सक्छ
+bBcKrnbNxNz8akREX44tGw `pos`: पप-अप दिशा, जसले `'top'`, `'bottom'`, `'left'`, `'right'` समर्थन गर्छ; डिफोल्ट `'top'`। `'start'` वा `'end'` प्रयोग गर्दा बबलले पृष्ठको लेखन दिशाअनुसार आफैँ तर्फ सारिन्छ।
+SBgKxrJVGu8OYGAQTaeNQA `cls`: रूट नोडमा थपिने अतिरिक्त क्लास नाम
+v9UfQlGjU5IsokXYXQ7zDA फिर्ता `[setOpen, unmount]`: `setOpen(open, extra_cls)` नियन्त्रित खोल्ने/बन्द गर्ने र अतिरिक्त अवस्था क्लास (जस्तै `'Done'`) थप्न प्रयोग हुन्छ, `unmount()` अनइन्स्टल र क्लिनअपका लागि प्रयोग हुन्छ
+@README.md/tg/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Ҷузъи сабукбардори пайкараи шишагӣ бо ҳубоби шинокунанда
+kjog5GKxAlk9QzfSZ_yW7w Пуфаки ишора метавонад дар боло, поён, чап ё рости унсури ангезанда ҷойгир шавад. Ҳангоми болои унсур гузоштани курсори муш ё бо клавиатура ба унсур фокус додан, пуфак пайдо мешавад; пас аз пахш кардан ва дур кардани муш, он нопадид мегардад. Ҳангоми зарур будани нигоҳ доштани пуфак дида шавад ё бо муҳтавои он таъсир расонда шавад, `setOpen(true)`-ро истифода баред ва баъди анҷом додани кор `setOpen(false)`-ро фаро гиред, то устуворшавӣ бекор карда шавад.
+GLXeXqmhCV9wpm0sDhpnQA # Нуктаҳои асосии пайвасткунӣ
+R78SaQYwrnO4cdkBqKRl0A Ду функсияи рендеринг лозиманд, ки ҳар кадоме ҷудогона минтақаи ангезанда ва муҳтавои пуфакро месозанд. Ҳар ду функсия метавонанд функсияи тозакунӣ баргардонанд. Ҳангоми идоракунии дастӣ бо `setOpen(true, cls)` пуфакро кушоед ва услуби ҳолатро ҳамроҳ кунед, бо `setOpen(false)` онро бандед ва бо `unmount()` ҳар ду минтақаро озод кунед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардондашуда
+-WARnfh-oyLenk6infwkBw `dom`：гиреҳи мизбони насбкунӣ
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：муҳтавои минтақаи ангезандаро насб мекунад ва метавонад функсияи поксозиро баргардонад
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：муҳтавои ҳубобро насб мекунад ва метавонад функсияи поксозиро баргардонад
+bBcKrnbNxNz8akREX44tGw `pos`: самти пайдо шудани пуфак; қиматҳои `'top'`、`'bottom'`、`'left'`、`'right'` дастгирӣ мешаванд, қимати пешфарз `'top'` аст. Ҳангоми истифодаи `'start'` ё `'end'`, пуфак мутобиқи самти навиштани саҳифа худ аз худ ҷой иваз мекунад.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：номи классҳои иловагӣ, ки ба гиреҳи реша пайваст карда мешаванд
+v9UfQlGjU5IsokXYXQ7zDA Қимати баргардондашуда `[setOpen, unmount]`：`setOpen(open, extra_cls)` барои кушодану бастани идорашаванда ва илова кардани классҳои ҳолат (масалан `'Done'`) истифода мешавад, `unmount()` барои хатм ва поксозӣ истифода мешавад
+@README.md/sv/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lättviktskomponent för flytande bubbeltips i glasstil
+kjog5GKxAlk9QzfSZ_yW7w Tipsbubblan kan placeras ovanför, under, till vänster eller till höger om utlösarelementet. Den visas vid svävning med muspekaren eller tangentbordsfokus och döljs när muspekaren klickas och sedan flyttas bort. Använd `setOpen(true)` för att hålla bubblen synlig eller interagera med innehållet, och `setOpen(false)` efter användning för att frigöra fastläget.
+GLXeXqmhCV9wpm0sDhpnQA # Integrationspunkter
+R78SaQYwrnO4cdkBqKRl0A Två renderingsfunktioner krävs för att skapa respektive utlösarområde och bubbelinnehåll. Båda kan returnera en städningsfunktion. Vid manuell styrning används `setOpen(true, cls)` för att öppna och bifoga statusstilar, `setOpen(false)` för att stänga och `unmount()` för att frigöra båda områdena.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärden
+-WARnfh-oyLenk6infwkBw `dom`: värdnod för montering
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monterar innehåll i utlösarområdet och kan returnera en städfunktion
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monterar bubblans innehåll och kan returnera en städfunktion
+bBcKrnbNxNz8akREX44tGw `pos`: Poppriktning. Stödjer `'top'`, `'bottom'`, `'left'` och `'right'`, med `'top'` som standard. När `'start'` eller `'end'` används byter bubblen automatiskt sida baserat på sidans skrivriktning.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: extra klassnamn som läggs till rotnoden
+v9UfQlGjU5IsokXYXQ7zDA Returnerar `[setOpen, unmount]`: `setOpen(open, extra_cls)` används för styrd växling och tillägg av statusklasser (t.ex. `'Done'`), `unmount()` används för avmontering och städning
+@README.md/ku/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Pêkhateya nîşandana balonên sivik ên şûşeyî yên avjenî
+kjog5GKxAlk9QzfSZ_yW7w Balona agahdarî dikare li jor, bin, çep an rastê hêmana çalakker were danîn. Dema ku mişk lê tê sepandin an bi klavyeyê fokus tê kirin, xuya dibe; piştî klîk kirin û mişk jê tên rakirin, veşartî dibe. Dema ku hewce be ku balon xuya bimîne an bi naverokê re têkilî dayîn, `setOpen(true)` bang bikin; piştî bikaranînê jî `setOpen(false)` bang bikin da ku sabîtkirin were rakirin.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+R78SaQYwrnO4cdkBqKRl0A Du fonksiyonên renderkirinê hewce ne, ku bi rêzê herêma çalakker û naveroka balonê diafirînin. Her du jî dikarin fonksiyonek paqijkirinê vegerandin. Di kontrolkirina destî de, ji bo vekirinê û zêdekirina şêwaza rewşê `setOpen(true, cls)` bang bikin, bi `setOpen(false)` bigirin û bi `unmount()` her du herêman berdin.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre û nirxên vegerandî
+-WARnfh-oyLenk6infwkBw `dom`：girêdana mêvandar a ku pêkhate lê tê veqetandin
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：naveroka herêma çalakker veqetîne û dikare fonksiyona paqijkirinê vegerîne
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：naveroka balona nîşandanê veqetîne û dikare fonksiyona paqijkirinê vegerîne
+bBcKrnbNxNz8akREX44tGw `pos`：Aliyê derketinê, `'top'`、`'bottom'`、`'left'`、`'right'` piştgirî dike, nirxa bingehîn `'top'` e. Dema `'start'` an `'end'` tê bikaranîn, balon bi awayekî xweber li gorî aliyê nivîsandina rûpelê aliyê xwe diguherîne.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：polên zêde ku li girêdana kokê têne zêdekirin
+v9UfQlGjU5IsokXYXQ7zDA Nirxê vegerandî `[setOpen, unmount]` e：`setOpen(open, extra_cls)` ji bo vekirin-girtina kontrolkirî û zêdekirina polên rewşê (wek `'Done'`) tê bikaranîn, `unmount()` jî ji bo rakirin û paqijkirinê tê bikaranîn
+@README.md/cy/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Cydran hysbysiad bwbel arnofiol ysgafn mewn ffurf wydr
+kjog5GKxAlk9QzfSZ_yW7w Gellir gosod y blwch hysbysu uwchben, isod, i'r chwith neu i'r dde o'r elfen ysgogi. Mae'n cael ei ddangos pan fo'r llygodyn yn gorffwys arno neu pan fo'r bysellfwrdd yn ffocysu arno; gellir ei chuddio drwy glicio'r llygodyn ac yna symud ymlaen. Pan fydd angen cadw'r blwch hysbysu i'w weld neu ryngweithio â'i gynnwys, galwch `setOpen(true)`; ar ôl gorffen, galwch `setOpen(false)` i ryddhau'r gosodiad.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau integreiddio
+R78SaQYwrnO4cdkBqKRl0A Mae angen ddwy ffwythiant darlun, un i greu'r ardal ysgogi a'r llall i greu cynnwys y blwch hysbysu. Gall y ddwy ffwythiant ddychwelyd ffwythiant glanhau. Wrth reoli'n ddwylo, defnyddiwch `setOpen(true, cls)` i agor a ychwanegu arddulliau cyflwr, `setOpen(false)` i'w gau, ac `unmount()` i ryddhau'r ddwy ardal.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a gwerthoedd dychwelyd
+-WARnfh-oyLenk6infwkBw `dom`: y nod hos i'w gysylltu arno
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: yn gosod cynnwys yr ardal sbarduno, yn gallu dychwelyd ffwythiant glanhau
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: yn gosod cynnwys y bwbel, yn gallu dychwelyd ffwythiant glanhau
+bBcKrnbNxNz8akREX44tGw `pos`: cyfeiriad y blwch hysbysu; mae'n cefnogi `'top', 'bottom', 'left', 'right'`, gyda `'top'` fel rhagosodiad. Pan ddefnyddir `'start'` neu `'end'`, mae'r blwch hysbysu'n newid ochr yn awtomatig yn dilyn cyfeiriad ysgrifennu'r dudalen.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: enw dosbarth ychwanegol i'w ychwanegu at y nod craidd
+v9UfQlGjU5IsokXYXQ7zDA Dychwelir `[setOpen, unmount]`: mae `setOpen(open, extra_cls)` yn cael ei ddefnyddio i agor neu gau'n rheoledig ac i ychwanegu dosbarthiadau cyflwr ychwanegol (fel `'Done'`), tra bod `unmount()` yn cael ei ddefnyddio i ddadgosod a glanhau
+@README.md/da/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Letvægtskomponent til flydende boblemeddelelser i glasstil
+kjog5GKxAlk9QzfSZ_yW7w Tip-boblen kan placeres over, under, til venstre for eller til højre for det udløsende element. Den vises ved mouse-hover eller tastaturfokusering og skjules ved at klikke med musen og flytte markøren væk. Hvis boblen skal holdes synlig eller det er nødvendigt at interagere med indholdet, kaldes `setOpen(true)`, og når den ikke længere skal fastholdes, kaldes `setOpen(false)` for at frigive den.
+GLXeXqmhCV9wpm0sDhpnQA # Vigtige implementeringspunkter
+R78SaQYwrnO4cdkBqKRl0A Der kræves to renderingsfunktioner, som henholdsvis opretter udløserområdet og boblens indhold. Begge kan returnere en oprydningsfunktion. Ved manuel styring bruges `setOpen(true, cls)` til at åbne boblen og tilknytte statusstilen, `setOpen(false)` til at lukke den og `unmount()` til at frigive begge områder.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+-WARnfh-oyLenk6infwkBw `dom`: Værtnoden, hvor komponenten monteres
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Monterer indholdet i udløserområdet og kan returnere en oprydningsfunktion
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Monterer indholdet i boblen og kan returnere en oprydningsfunktion
+bBcKrnbNxNz8akREX44tGw `pos`: Pop-op-retning; understøtter `'top'`, `'bottom'`, `'left'` og `'right'` med `'top'` som standard. Når `'start'` eller `'end'` bruges, skifter boblen automatisk side i overensstemmelse med sidens skriftretning.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Yderligere klassenavn, der føjes til rodnoden
+v9UfQlGjU5IsokXYXQ7zDA Returnerer `[setOpen, unmount]`: `setOpen(open, extra_cls)` bruges til styret aktivering/deaktivering og til at føje statusklasser til (f.eks. `'Done'`), mens `unmount()` bruges til afinstallation og oprydning
+@README.md/sq/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Komponent i lehtë me flluskë të pezulluar në stil xhami për njoftime
+kjog5GKxAlk9QzfSZ_yW7w Flluskëza e këshillave mund të vendoset sipër, poshtë, majtas ose djathtas nga elementi aktivizues. Shfaqet kur miu kalon mbi të ose kur ajo merr fokus nga tastiera; fshihet kur klikohet me miun dhe ai largohet. Kur duhet të mbahet flluskëza e dukshme ose të ndërveprohet me përmbajtjen, thirrni `setOpen(true)`; pasi të keni mbaruar, thirrni `setOpen(false)` për të hequr fiksimin.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimit
+R78SaQYwrnO4cdkBqKRl0A Janë të nevojshme dy funksione renderimi, përkatësisht për të krijuar zonën e aktivizimit dhe përmbajtjen e flluskëzës. Të dyja mund të kthejnë një funksion pastrimi. Kur kontrolli është manual, përdorni `setOpen(true, cls)` për ta hapur dhe për t'i shtuar stilet e gjendjes, `setOpen(false)` për ta mbyllur dhe `unmount()` për të çliruar të dyja zonat.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrat dhe vlerat e kthyera
+-WARnfh-oyLenk6infwkBw `dom`: nyja pritëse për montim
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ngarkon përmbajtjen e zonës nxitëse dhe mund të kthejë një funksion pastrimi
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ngarkon përmbajtjen e flluskës dhe mund të kthejë një funksion pastrimi
+bBcKrnbNxNz8akREX44tGw `pos`: Drejtimi i shfaqjes; mbështet `'top'`, `'bottom'`, `'left'` dhe `'right'`, me vlerën parazgjedhëse `'top'`. Kur përdoren `'start'` ose `'end'`, flluskëza ndryshon automatikisht anën sipas drejtimit të shkrimit të faqes.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: klasë shtesë që i shtohet nyjes rrënjë
+v9UfQlGjU5IsokXYXQ7zDA Kthen `[setOpen, unmount]`: `setOpen(open, extra_cls)` përdoret për hapjen/mbylljen e kontrolluar dhe për shtimin e klasave shtesë të gjendjes (si `'Done'`), ndërsa `unmount()` përdoret për çmontim dhe pastrim
+@README.md/eo/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Malpeza glasa-stila ŝvelanta bulo-nota komponanto
+kjog5GKxAlk9QzfSZ_yW7w La pop-up-bulo povas esti lokita supre, sube, maldekstre aŭ dekstre de la aktiviga elemento. Ĝi montriĝas ĉe musa superflugo aŭ klavara fokuso; post musa klako, sufiĉas forloĝi la muson por kaŝi ĝin. Se necesas teni la bulon videbla aŭ interagi kun ĝia enhavo, alvoku `setOpen(true)`; post uzo, alvoku `setOpen(false)` por nuligi la fiksadon.
+GLXeXqmhCV9wpm0sDhpnQA # Punktoj por integro
+R78SaQYwrnO4cdkBqKRl0A Necesas du renderrilatoj, kiuj respektive kreas la aktivigan zonon kaj la enhavon de la pop-up-bulo. Ambaŭ povas redoni purigilan funkcion. Por mana regado, alvoku `setOpen(true, cls)` por malfermi kaj aldoni statan stilon, `setOpen(false)` por fermi, kaj `unmount()` por liberigi ambaŭ zonojn.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroj kaj revenvaloroj
+-WARnfh-oyLenk6infwkBw `dom`: la gastiganta nodo por montado
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: montas la enhavon de la ekiga zono kaj povas revenigi purigan funkcion
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: montas la enhavon de la notbulo kaj povas revenigi purigan funkcion
+bBcKrnbNxNz8akREX44tGw `pos`：la elpopa direkto; subtenataj valoroj estas `'top'`, `'bottom'`, `'left'`, `'right'`, kun `'top'` kiel defaŭlto. Kiam oni uzas `'start'` aŭ `'end'`, la bulo aŭtomate ŝanĝas flankon laŭ la skribdirekto de la paĝo.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: kroma klasnomo aldonata al la radika nodo
+v9UfQlGjU5IsokXYXQ7zDA Revenas `[setOpen, unmount]`: `setOpen(open, extra_cls)` por regata ŝalto kaj aldono de statklasoj (ekz. `'Done'`), dum `unmount()` por malmontado kaj purigo
+@README.md/is/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Létt glerkennt fljótandi blettatilkynningareining
+kjog5GKxAlk9QzfSZ_yW7w Hintabubblan má staðsetja ofan við, neðan við, til vinstri við eða til hægri við hnattrunarefnið. Hún birtist við mýsunnið eða lyklaborðsfókús og hverfur þegar mýssin er smellt og fjarlægð. Ef þarf að halda bubblunni sýnilegri eða hafa samskipti við efni hennar skal kalla `setOpen(true)` og, þegar lokið er, kalla `setOpen(false)` til að hætta fastunina.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við inntengingu
+R78SaQYwrnO4cdkBqKRl0A Þarf tvö vörpunarfylki sem hvert um sig býr til hnattrunarsvæði og efni bubblunnar. Báð geta skilað hreinsunarfylki. Við handstýringu skal nota `setOpen(true, cls)` til að opna og bæta við ástandsstíl, `setOpen(false)` til að loka og `unmount()` til að losa bæði svæðin.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Stiklar og afturkallsgildi
+-WARnfh-oyLenk6infwkBw `dom`: Hýsisnótan sem festingargerðin tengist
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Festir innihald virkjunarsvæðisins og getur skilað hreinsifalli
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Festir innihald blettatilkynningarinnar og getur skilað hreinsifalli
+bBcKrnbNxNz8akREX44tGw `pos`: Birtstefna, styður `'top'`, `'bottom'`, `'left'` og `'right'`, með `'top'` sem sjálfgefinu gildi. Þegar `'start'` eða `'end'` er notað skiptir bubblan sjálfkrafa um hlið eftir skrifstefnu síðunnar.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Viðbótarflokkur festur við rótarnótuna
+v9UfQlGjU5IsokXYXQ7zDA Skilar `[setOpen, unmount]`: `setOpen(open, extra_cls)` er notað til stýrðrar birtu og viðbótarstöðuflokkum (t.d. `'Done'`), `unmount()` er notað til að fjarlægja og hreinsa
+@README.md/fa/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # مؤلفهٔ سبک حباب راهنمای شناور با ظاهر شیشه‌ای
+kjog5GKxAlk9QzfSZ_yW7w حباب راهنما را می‌توان در بالا، پایین، چپ یا راست عنصر فعال‌کننده قرار داد. با نگه‌داشتن ماوس یا فوکوس صفحه‌کلید نمایش داده می‌شود و با کلیک‌کردن ماوس و خارج‌شدن از آن، پنهان می‌شود. در صورت نیاز به حفظ دیده‌شدن حباب یا تعامل با محتوای آن، `setOpen(true)` را فراخوانی کنید و پس از اتمام کار، `setOpen(false)` را فراخوانی کنید تا حالت محصورشدن لغو شود.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+R78SaQYwrnO4cdkBqKRl0A به دو تابع رندر نیاز دارید که به‌ترتیب ناحیهٔ فعال‌کننده و محتوای حباب را بسازند. هر دو می‌توانند تابعی برای پاک‌سازی برگردانند. برای کنترل دستی، با `setOpen(true, cls)` حباب را باز کنید و سبک‌های وضعیت را اعمال نمایید، با `setOpen(false)` آن را ببندید و با `unmount()` هر دو ناحیه را آزاد کنید.
+TavC9qa-0VxLnyqVAHBTug # مثال استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامترها و مقدار بازگشتی
+-WARnfh-oyLenk6infwkBw `dom`: گرهٔ میزبان برای نصب
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: محتوای ناحیهٔ محرک را نصب می‌کند و می‌تواند تابع پاک‌سازی را بازگرداند
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: محتوای حباب را نصب می‌کند و می‌تواند تابع پاک‌سازی را بازگرداند
+bBcKrnbNxNz8akREX44tGw `pos`: جهت خروج حباب؛ مقادیر `'top'`، `'bottom'`، `'left'` و `'right'` پشتیبانی می‌شوند و مقدار پیش‌فرض `'top'` است. هنگام استفاده از `'start'` یا `'end'`، حباب بر اساس جهت نوشتار صفحه به‌طور خودکار سمت خود را تغییر می‌دهد.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: نام کلاس اضافی برای افزودن به گرهٔ ریشه
+v9UfQlGjU5IsokXYXQ7zDA بازمی‌گرداند `[setOpen, unmount]`: `setOpen(open, extra_cls)` برای باز/بسته کردن کنترل‌شده و افزودن کلاس‌های وضعیت (مانند `'Done'`) استفاده می‌شود، و `unmount()` برای حذف و پاک‌سازی کاربرد دارد
+@README.md/af/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Liggewig glasagtige zwevende borrelwenkkomponent
+kjog5GKxAlk9QzfSZ_yW7w Die opmerkingsborrel kan bo, onder, links of regs van die element wat dit aktiveer, geplaas word. Dit word vertoon wanneer die muis daaroor beweeg of die sleutelbordfokus daarop is, en kan weggesteek word deur met die muis te klik en dan weg te beweeg. Om die borrel sigbaar te hou of met die inhoud te interaksie te hê, roep `setOpen(true)` aan; roep `setOpen(false)` aan om die vaste posisie te ontkoppel.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrike punte vir integrasie
+R78SaQYwrnO4cdkBqKRl0A Twee renderfunksies is nodig om onderskeidelik die aktiveerarea en die borrelinhoud te skep. Albei kan 'n skoonmaakfunksie teruggee. By handmatige beheer: gebruik `setOpen(true, cls)` om oop te maak en die statusstyl toe te voeg, `setOpen(false)` om toe te maak, en `unmount()` om albei areas vry te stel.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en terugvoerwaardes
+-WARnfh-oyLenk6infwkBw `dom`: gasherelement waaraan dit geheg word
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: heg inhoud aan die snellergebied en kan ’n opruimfunksie teruggee
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: heg inhoud aan die borrel en kan ’n opruimfunksie teruggee
+bBcKrnbNxNz8akREX44tGw `pos`: Die rigting waarin die borrel verskyn; ondersteun `'top'`, `'bottom'`, `'left'` en `'right'`, met `'top'` as verstek. Wanneer `'start'` of `'end'` gebruik word, skakel die borrel outomaties van kant volgens die skrifrigting van die bladsy.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: bykomende klassenaam wat by die wortelknoop gevoeg word
+v9UfQlGjU5IsokXYXQ7zDA Gee `[setOpen, unmount]` terug: `setOpen(open, extra_cls)` word gebruik vir beheerde oopmaak en toemaak en om bykomende statusklasse (soos `'Done'`) by te voeg; `unmount()` word gebruik vir ontkoppeling en opruiming
+@README.md/lv/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Viegla stiklveida peldošo burbuļu paziņojumu komponente
+kjog5GKxAlk9QzfSZ_yW7w Ieteikuma uzburbuli var novietot izraisītāja elementa augšpusē, apakšpusē, kreisajā pusē vai labajā pusē. Tas parādās pelē uzvedot virs elementa vai fokussējot to ar tastatūru, un peli aizvedot prom, tas tiek paslēpts. Ja uzburbuli jātur redzamu vai jāļauj mijiedarboties ar tā saturu, izsauciet `setOpen(true)`; pēc lietošanas izsauciet `setOpen(false)`, lai atceltu fiksēšanu.
+GLXeXqmhCV9wpm0sDhpnQA # Pieslēgšanas pamatprincipi
+R78SaQYwrnO4cdkBqKRl0A Nepieciešamas divas renderēšanas funkcijas, kas atsevišķi izveido izraisītāja zonu un uzburbuļa saturu. Abas var atgriezt tīrīšanas funkciju. Manuālai kontrolei izmantojiet `setOpen(true, cls)`, lai atvērtu un pievienotu stāvokļa stilu, `setOpen(false)`, lai aizvērtu, un `unmount()`, lai atbrīvotu abas zonas.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgriežamās vērtības
+-WARnfh-oyLenk6infwkBw `dom` — pievienošanas saimniekmezgls
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)` — pievieno aktivizēšanas zonas saturu un var atgriezt tīrīšanas funkciju
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)` — pievieno burbuļa saturu un var atgriezt tīrīšanas funkciju
+bBcKrnbNxNz8akREX44tGw `pos`: uzburbuļa izvirziens. Atbalstītās vērtības: `'top'`, `'bottom'`, `'left'`, `'right'`; noklusējumā — `'top'`. Izmantojot `'start'` vai `'end'`, uzburbulis automātiski pāriet uz pretējo pusi atbilstoši lapas rakstības virzienam.
+SBgKxrJVGu8OYGAQTaeNQA `cls` — papildu klases nosaukums, kas pievienots saknes mezglam
+v9UfQlGjU5IsokXYXQ7zDA Atgriež `[setOpen, unmount]`: `setOpen(open, extra_cls)` paredzēts programmētai atvēršanas/slēgšanas pārvaldībai un papildu stāvokļa klasei (piem., `'Done'`), savukārt `unmount()` — atinstalēšanai un tīrīšanai
+@README.md/gl/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Compoñente lixeiro de consello flotante tipo burbulla con efecto vidro
+kjog5GKxAlk9QzfSZ_yW7w A burbulla de aviso pódese sitar enriba, debaixo, á esquerda ou á dereita do elemento desencadente. Móstrase ao pasar o rato por riba ou ao ter o foco do teclado, e ocúltase ao facer clic e afastar o rato. Cando sexa preciso manter a burbulla visible ou interactuar co seu contido, chame a `setOpen(true)`; cando remate, chame a `setOpen(false)` para desanclala.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+R78SaQYwrnO4cdkBqKRl0A Son necesarias dúas funcións de renderizado: unha para crear a zona de activación e outra para o contido da burbulla. Ambas poden devolver unha función de limpeza. No control manual, úsase `setOpen(true, cls)` para abrir a burbulla e aplicar o estilo de estado, `setOpen(false)` para pechala e `unmount()` para liberar ambas as zonas.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros e valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo anfitrión onde se monta
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monta o contido da zona de activación e pode devolver unha función de limpeza
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monta o contido da burbulla e pode devolver unha función de limpeza
+bBcKrnbNxNz8akREX44tGw `pos`: dirección de aparición. Admite `'top'`, `'bottom'`, `'left'` e `'right'`; o valor predeterminado é `'top'`. Cando se usa `'start'` ou `'end'`, a burbulla cambia automaticamente de lado segundo a dirección de escritura da páxina.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: clase adicional engadida ao nodo raíz
+v9UfQlGjU5IsokXYXQ7zDA Devolve `[setOpen, unmount]`: `setOpen(open, extra_cls)` úsase para a apertura e peche controlados e para engadir clases de estado (como `'Done'`), mentres que `unmount()` úsase para desmontar e limpar
+@README.md/el/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Ελαφρύ συστατικό υποδείξεων με αιωρούμενες φυσαλίδες σε στιλ γυαλιού
+kjog5GKxAlk9QzfSZ_yW7w Η αναδυόμενη ένδειξη τοποθετείται πάνω, κάτω, αριστερά ή δεξιά του στοιχείου ενεργοποίησης. Εμφανίζεται με πέρασμα ποντικιού ή εστίαση πληκτρολογίου και κρύβεται απομακρύνοντας το ποντίκι μετά το κλικ. Όταν χρειάζεται να παραμείνει ορατή ή να αλληλεπιδράσετε με το περιεχόμενό της, καλέστε το `setOpen(true)` και, όταν ολοκληρωθεί, καλέστε το `setOpen(false)` για απελευθέρωση της σταθεροποίησης.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ενσωμάτωσης
+R78SaQYwrnO4cdkBqKRl0A Απαιτούνται δύο συναρτήσεις απόδοσης, που δημιουργούν αντίστοιχα τη ζώνη ενεργοποίησης και το περιεχόμενο της ένδειξης. Και οι δύο μπορούν να επιστρέψουν συνάρτηση εκκαθάρισης. Για χειροκίνητο έλεγχο, ανοίγετε με `setOpen(true, cls)` προσθέτοντας στυλ κατάστασης, κλείνετε με `setOpen(false)` και το `unmount()` απελευθερώνει τις δύο ζώνες.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Παράμετροι και τιμές επιστροφής
+-WARnfh-oyLenk6infwkBw `dom`: Ο κόμβος-ξενιστής στον οποίο γίνεται η ανάρτηση
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Αναρτά το περιεχόμενο της περιοχής ενεργοποίησης και μπορεί να επιστρέψει συνάρτηση καθαρισμού
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Αναρτά το περιεχόμενο της φυσαλίδας και μπορεί να επιστρέψει συνάρτηση καθαρισμού
+bBcKrnbNxNz8akREX44tGw `pos`: Κατεύθυνση εμφάνισης. Υποστηρίζονται οι τιμές `'top'`, `'bottom'`, `'left'`, `'right'`. Προεπιλογή: `'top'`. Με χρήση `'start'` ή `'end'`, η ένδειξη αλλάζει πλευρά αυτόματα σύμφωνα με την κατεύθυνση γραφής της σελίδας.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Πρόσθετο όνομα κλάσης που προσαρτάται στον ριζικό κόμβο
+v9UfQlGjU5IsokXYXQ7zDA Επιστρέφει `[setOpen, unmount]`: Το `setOpen(open, extra_cls)` χρησιμοποιείται για ελεγχόμενη ενεργοποίηση/απενεργοποίηση και για πρόσθετες κλάσεις κατάστασης (π.χ. `'Done'`), ενώ το `unmount()` χρησιμοποιείται για απεγκατάσταση και καθαρισμό
+@README.md/lt/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lengvas stiklinės būsenos iššokančių burbulų pranešimų komponentas
+kjog5GKxAlk9QzfSZ_yW7w Įspėjimo burbulą galima padėti virš, po, kairėje arba dešinėje nuo sukeliančio elemento. Jis rodomas užvedus pelę arba fokusavus klaviatūra, o paslėpti galima paspaudus pelę ir pasitraukus. Jei reikia išlaikyti burbulą matomą arba sąveikauti su jo turiniu, iškvieskite `setOpen(true)`, o pasibaigus – `setOpen(false)`, kad atšauktumėte fiksavimą.
+GLXeXqmhCV9wpm0sDhpnQA # Svarbūs integracijos aspektai
+R78SaQYwrnO4cdkBqKRl0A Reikia dviejų atvaizdavimo funkcijų, kurios atskirai kuria suveikimo sritį ir įspėjimo burbulo turinį. Abi gali grąžinti valymo funkciją. Valdant rankiniu būdu, `setOpen(true, cls)` atidaro burbulą ir prideda būsenos stilius, `setOpen(false)` jį užveria, o `unmount()` atlaisvina abi sritis.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrai ir grąžinamosios reikšmės
+-WARnfh-oyLenk6infwkBw `dom`：tvirtinimo pagrindinis mazgas
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：tvirtina suveikimo srities turinį ir gali grąžinti valymo funkciją
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：tvirtina burbulo turinį ir gali grąžinti valymo funkciją
+bBcKrnbNxNz8akREX44tGw `pos` – iššokimo kryptis; palaikomos reikšmės `'top'`, `'bottom'`, `'left'` ir `'right'`, numatytoji – `'top'`. Nurodžius `'start'` arba `'end'`, burbulas automatiškai persikelia į kitą pusę pagal puslapio rašymo kryptį.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：papildoma klasė, pridedama prie šakninio mazgo
+v9UfQlGjU5IsokXYXQ7zDA Grąžina `[setOpen, unmount]`: `setOpen(open, extra_cls)` naudojamas valdomam įjungimui ar išjungimui bei papildomoms būsenos klasėms (pvz., `'Done'`), o `unmount()` – išmontavimui ir valymui
+@README.md/fi/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Kevyt lasimainen leijuva kuplavihjekomponentti
+kjog5GKxAlk9QzfSZ_yW7w Vihje-ikkuna voidaan sijoittaa laukaisevan elementin ylä-, ala-, vasen- tai oikealle puolelle. Ikkuna näkyy hiiren kohdatessa elementtiä tai kun se on näppäimistön fokuksessa, ja se piilotetaan siirtämällä hiiri pois napsautuksen jälkeen. Kun ikkuna on pidettävä näkyvissä tai sen sisältöä halutaan käyttää, kutsu `setOpen(true)` ja vapauta kiinnitys kutsumalla `setOpen(false)` käytön jälkeen.
+GLXeXqmhCV9wpm0sDhpnQA # Integroinnin avainkohdat
+R78SaQYwrnO4cdkBqKRl0A Tarvitaan kaksi renderöintifunktiota: toinen luo laukaisualueen ja toinen vihje-ikkunan sisällön. Molemmat voivat palauttaa siivousfunktion. Manuaalisessa tilanhallinnassa avaa kutsumalla `setOpen(true, cls)` ja liitä tilan tyyli, sulje kutsumalla `setOpen(false)` ja vapauta molemmat alueet kutsumalla `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrit ja paluuarvot
+-WARnfh-oyLenk6infwkBw `dom`: kiinnityksen isäntäsolmu
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: kiinnittää laukaisualueen sisällön ja voi palauttaa siivousfunktion
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: kiinnittää kuplan sisällön ja voi palauttaa siivousfunktion
+bBcKrnbNxNz8akREX44tGw `pos`: Ponnahdussuunta. Tuetut arvot: `'top'`, `'bottom'`, `'left'`, `'right'`. Oletusarvo on `'top'`. Kun arvo on `'start'` tai `'end'`, ikkuna vaihtaa puolta automaattisesti sivun kirjoitussuunnan mukaisesti.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: juurisolmuun lisättävä lisäluokkanimi
+v9UfQlGjU5IsokXYXQ7zDA Palauttaa `[setOpen, unmount]`: `setOpen(open, extra_cls)` käytetään hallittuun avaamiseen ja sulkemiseen sekä tilaluokkien lisäämiseen (esim. `'Done'`), `unmount()` käytetään irrottamiseen ja siivoukseen
+@README.md/sw/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Kijenzi nururi cha vidokezo vya mabonge yanayoelea katika hali ya kioo
+kjog5GKxAlk9QzfSZ_yW7w Buruburu ya taarifa inaweza kuwekwa juu, chini, kushoto, au kulia ya kipengele kichoingiza. Inaonekana kipanya kinapopitishwa juu yake au kipengele kinapopata utulizi wa kibodi; inafichwa kipanya kibonyeze na kushuka tu. Ili kudumisha buruburu kuonekana au kuingiliana na maudhai yake, chama `setOpen(true)`; baada ya matumizi, chama `setOpen(false)` ili kuondoa ulazimishaji.
+GLXeXqmhCV9wpm0sDhpnQA # Nukta za muunganiko
+R78SaQYwrnO4cdkBqKRl0A Huhitaji vitendaji viwili vya urendishaji, kimoja kutengeneza eneo la kuanzisha na kingine kutengeneza maudhui ya buruburu. Vyote vinaweza kurudisha kitendaji cha usafishaji. Unapotumia udhibiti wa mkono, tumia `setOpen(true, cls)` kufungua na kuambatisha mitindo ya hali, `setOpen(false)` kufunga, na `unmount()` kutoa maeneo mawili.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Vigezo na thamani zinazorudishwa
+-WARnfh-oyLenk6infwkBw `dom`: nodi mwenyeji ya kuunganisha kijenzi
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: huunganisha maudhui ya eneo la kuzindua na inaweza kurudisha utendaji wa sifisho
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: huunganisha maudhui ya bonge na inaweza kurudisha utendaji wa sifisho
+bBcKrnbNxNz8akREX44tGw `pos`: Mwelekeo wa kutokea, unashikilia `'top'`, `'bottom'`, `'left'`, `'right'`, na chaguo-msingi ni `'top'`. Unapotumia `'start'` au `'end'`, buruburu hubadilisha upande kiotomatiki kulingana na mwelekeo wa uandishi wa ukurasa.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: jina la ziada la kategoria linaloongezwa kwenye nodi mkuu
+v9UfQlGjU5IsokXYXQ7zDA Hurudisha `[setOpen, unmount]`: `setOpen(open, extra_cls)` hutumiwa kufungua au kufunga kwa kudhibitiwa na kuongeza kategoria za hali (kama `'Done'`), huku `unmount()` ikitumiwa kuondoa na kufanya sifisho
+@README.md/uz/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Yengil shishasimon suzuvchi pufakcha bildirishnoma komponenti
+kjog5GKxAlk9QzfSZ_yW7w Izoh puchagi turtki elementining yuqorida, pastda, chapda yoki o'ngda joylashtirilishi mumkin. Sichqoncha kursori ustiga kelganda yoki klaviatura orqali fokuslanganda ko'rsatiladi; sichqoncha bilan bostirib kursorni olganingizda yashiriladi. Puchakni ko'rinib turishini saqlash yoki mazmun bilan o'zaro ta'sirlash kerak bo'lsa, `setOpen(true)` ni chaqiring, ish tugagach `setOpen(false)` orqali mahkamlashni bekor qiling.
+GLXeXqmhCV9wpm0sDhpnQA # Integrasiya asosiy nuqtalari
+R78SaQYwrnO4cdkBqKRl0A Ikkita renderlash funksiyasi kerak: biri turtki sohasini, ikkinchisi izoh puchagi mazmunini yaratadi. Ikkalasi ham tozalash funksiyasini qaytarishi mumkin. Qo'lda boshqaruvda `setOpen(true, cls)` orqali ochib, holat uslubini qo'shing; `setOpen(false)` orqali yoping, `unmount()` esa ikkala sohani ozod qiladi.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlar va qaytariladigan qiymatlar
+-WARnfh-oyLenk6infwkBw `dom`: joylashtirish uchun asosiy tugun
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: faollashtirish hududi kontentini joylashtiradi va tozalash funksiyasini qaytarishi mumkin
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: pufakcha kontentini joylashtiradi va tozalash funksiyasini qaytarishi mumkin
+bBcKrnbNxNz8akREX44tGw `pos`: ochilish yo'nalishi; `'top'`, `'bottom'`, `'left'`, `'right'` qiymatlarini qabul qiladi, default — `'top'`. `'start'` yoki `'end'` ishlatilganda, izoh puchagi sahifa yozish yo'nalishiga qarab avtomatik ravishda tomonini o'zgartiradi.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: ildiz tugunga qo‘shiladigan qo‘shimcha sinf nomi
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` ni qaytaradi: `setOpen(open, extra_cls)` boshqariladigan yoqish-o‘chirish va qo‘shimcha holat sinflari (masalan, `'Done'`) uchun, `unmount()` esa o‘rnatishdan chiqarish va tozalash uchun ishlatiladi
+@README.md/az/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Yüngül şüşəvari üzən qabarcıq bildiriş komponenti
+kjog5GKxAlk9QzfSZ_yW7w İpucu qabarcığı tetikləyici elementin yuxarısında, aşağısında, solunda və ya sağında yerləşdirilə bilər. Siçan üzərinə gətirildikdə və ya klaviatura ilə fokuslandıqda görünür; siçan düyməsinə basdıqdan sonra uzaqlaşdırılaraq gizlədilə bilər. Qabarcığın görünməsini qorumaq və ya məzmunla qarşılıqlı əlaqədə olmaq lazımdırsa, `setOpen(true)` çağırın; istifadə bitdikdə sabitləməni ləğv etmək üçün `setOpen(false)` çağırın.
+GLXeXqmhCV9wpm0sDhpnQA # Inteqrasiya nöqtələri
+R78SaQYwrnO4cdkBqKRl0A İki render funksiyası tələb olunur: biri tetikləyici zonasını, digəri isə qabarcıq məzmununu yaradır. Hər ikisi təmizləmə funksiyası qaytara bilər. Əl ilə idarəetmə zamanı `setOpen(true, cls)` ilə açın və vəziyyət üslubunu əlavə edin, `setOpen(false)` ilə bağlayın, `unmount()` ilə isə hər iki zonası sərbəst buraxın.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlər və qaytarılan dəyərlər
+-WARnfh-oyLenk6infwkBw `dom`：yerləşdirmə ana düyünü
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：işəsalan sahənin məzmununu yerləşdirir və təmizləmə funksiyasını qaytara bilər
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：qabarcığın məzmununu yerləşdirir və təmizləmə funksiyasını qaytara bilər
+bBcKrnbNxNz8akREX44tGw `pos`: açılma istiqaməti; `'top'`, `'bottom'`, `'left'`, `'right'` dəyərlərini dəstəkləyir, standart dəyər `'top'`dur. `'start'` və ya `'end'` istifadə edildikdə qabarcıq səhifənin yazı istiqamətinə uyğun olaraq avtomatik tərəf dəyişir.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：kök düyünə əlavə edilən əlavə sinif adı
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` qaytarılır: `setOpen(open, extra_cls)` idarə olunan açma-bağlama və əlavə vəziyyət sinifləri (məsələn, `'Done'`) tətbiqi üçündür, `unmount()` isə çıxarma və təmizləmə üçündür
+@README.md/et/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Kerge klaaslaadne hõljuvate mullide vihjekomponent
+kjog5GKxAlk9QzfSZ_yW7w Vihjeballooni saab paigutada käivitava elemendi kohale, alla, vasakule või paremale. See kuvatakse hiirega üle sõitmisel või klaviatuurifookusel ning kaob, kui hiir liigutatakse ära. Kui balloon peab jääma nähtavale või sisuga tuleb suhelda, kutsuge välja `setOpen(true)` ja pärast kasutamist kutsuge välja `setOpen(false)`, et fikseerimine eemaldada.
+GLXeXqmhCV9wpm0sDhpnQA # Ühendamise põhipunktid
+R78SaQYwrnO4cdkBqKRl0A Vaja on kahte renderdusfunktsiooni, mis loovad vastavalt käivitusala ja ballooni sisu. Mõlemad võivad tagastada puhastusfunktsiooni. Manuaalsel juhtimisel avage `setOpen(true, cls)` abil ja lisage olekustiil, sulgege `setOpen(false)` abil ning vabastage mõlemad alad `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameetrid ja tagastusväärtused
+-WARnfh-oyLenk6infwkBw `dom`: paigutuse emasõlm
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: paigutab käivitusala sisu ja võib tagastada puhastusfunktsiooni
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: paigutab mulli sisu ja võib tagastada puhastusfunktsiooni
+bBcKrnbNxNz8akREX44tGw `pos`: väljapopitamise suund; toetab väärtusi `'top'`, `'bottom'`, `'left'`, `'right'`; vaikeväärtus on `'top'`. Kui kasutatakse `'start'` või `'end'`, vahetab balloon automaatselt külge vastavalt lehekülje kirjutamissuunale.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: juuresõlmele lisatav täiendav klassinimi
+v9UfQlGjU5IsokXYXQ7zDA tagastab `[setOpen, unmount]`: `setOpen(open, extra_cls)` võimaldab käsitsi lülitada ja lisada olekuklasse (nt `'Done'`), `unmount()` kasutatakse desinstallimiseks ja puhastamiseks
+@README.md/cs/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lehká skleněná komponenta plovoucích bublinových tipů
+kjog5GKxAlk9QzfSZ_yW7w Tipové bubliny lze umístit nad, pod, vlevo nebo vpravo od spouštěcího prvku. Zobrazí se při najetí myší nebo při zaměření klávesnicí; skryjí se po kliknutí a odchodu myši. Pokud chcete bublinu udržet viditelnou nebo s jejím obsahem interagovat, zavolejte `setOpen(true)`; po skončení zavolejte `setOpen(false)` pro zrušení pevného přichycení.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+R78SaQYwrnO4cdkBqKRl0A Jsou potřeba dvě renderovací funkce – jedna vytvoří spouštěcí oblast, druhá obsah bubliny. Obě mohou vrátit funkci pro úklid. Při ručním ovládání otevřete a přidáte stavový styl pomocí `setOpen(true, cls)`, zavřete pomocí `setOpen(false)` a uvolníte obě oblasti pomocí `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry a návratové hodnoty
+-WARnfh-oyLenk6infwkBw `dom`: Uzel hostitele, ke kterému se komponenta připojí
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Vloží obsah spouštěcí oblasti a může vrátit funkci pro vyčištění
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Vloží obsah bublinového tipu a může vrátit funkci pro vyčištění
+bBcKrnbNxNz8akREX44tGw `pos`: směr vyskakování; podporovány jsou hodnoty `'top'`, `'bottom'`, `'left'` a `'right'`, výchozí je `'top'`. Při použití `'start'` nebo `'end'` se bublina podle směru psaní stránky automaticky přepne na opačnou stranu.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Dodatečná třída přidávaná ke kořenovému uzlu
+v9UfQlGjU5IsokXYXQ7zDA Vrací `[setOpen, unmount]`: `setOpen(open, extra_cls)` slouží k řízenému zapnutí/vypnutí a přidání stavové třídy (např. `'Done'`), `unmount()` slouží k odinstalaci a vyčištění
+@README.md/hu/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Könnyű, üveghatású lebegő tippbuborék-komponens
+kjog5GKxAlk9QzfSZ_yW7w A buborék az aktiváló elem felett, alatta, balra vagy jobbra helyezhető el. Egérkurzorral való áthelyezéskor vagy billentyűzetes fókusz esetén jelenik meg, az egeret elmozdításakor pedig elrejtőzik. Ha a buborékot láthatónak kell tartani vagy a tartalommal kell interakcióba lépni, hívja meg a `setOpen(true)` függvényt, majd használat után a `setOpen(false)` függvénnyel oldja fel a rögzítést.
+GLXeXqmhCV9wpm0sDhpnQA # Bevezetési tudnivalók
+R78SaQYwrnO4cdkBqKRl0A Két renderelési függvényre van szükség: az egyik az aktiváló területet, a másik a buborék tartalmát hozza létre. Mindkettő visszatérhet egy tisztítófüggvénnyel. Kézi vezérlésnél a `setOpen(true, cls)` függvénnyel nyissa meg és csatoljon hozzá állapotstílust, a `setOpen(false)` függvénnyel zárja be, az `unmount()` függvénnyel pedig szabadítsa fel mindkét területet.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraméterek és visszatérési érték
+-WARnfh-oyLenk6infwkBw `dom`: a csatolási gazdacsomópont
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: csatolja a kiváltó terület tartalmát, és visszaadhat egy tisztítófüggvényt
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: csatolja a buborék tartalmát, és visszaadhat egy tisztítófüggvényt
+bBcKrnbNxNz8akREX44tGw `pos`: a megjelenítési irány; a `'top'`, `'bottom'`, `'left'` és `'right'` értékek támogatottak, az alapértelmezett érték `'top'`. `'start'` vagy `'end'` használata esetén a buborék az oldal írási irányához igazodva automatikusan átrendeződik.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: a gyökércsomóponthoz csatolandó további osztálynév
+v9UfQlGjU5IsokXYXQ7zDA Visszatérés: `[setOpen, unmount]`; a `setOpen(open, extra_cls)` a vezérelt ki- és bekapcsolásra, valamint további állapotosztályok (pl. `'Done'`) hozzáadására szolgál; az `unmount()` pedig az eltávolításra és a takarításra szolgál
+@README.md/bg/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Компактен компонент за плуващи подсказки в стъклоподобен стил
+kjog5GKxAlk9QzfSZ_yW7w Подсказката може да се позиционира отгоре, отдолу, отляво или отдясно на елемента, който я задейства. Тя се показва при задържане на курсора или фокус с клавиатура и се скрива при кликване и преместване на курсора. Когато трябва да остане видима или да се поддържа взаимодействие със съдържанието ѝ, извикайте `setOpen(true)`, а след това — `setOpen(false)`, за да премахнете фиксираното състояние.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти при внедряването
+R78SaQYwrnO4cdkBqKRl0A Необходими са две функции за рендериране, които създават съответно зоната за задействане и съдържанието на подсказката. И двете могат да връщат функция за почистване. При ръчно управление използвайте `setOpen(true, cls)`, за да отворите подсказката и да приложите стил за състоянието, `setOpen(false)` за затваряне и `unmount()` за освобождаване на двете зони.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и върнати стойности
+-WARnfh-oyLenk6infwkBw `dom`: възелът домакин за монтиране
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: монтира съдържанието на зоната за задействане и може да върне функция за почистване
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: монтира съдържанието на балончето и може да върне функция за почистване
+bBcKrnbNxNz8akREX44tGw `pos`: посоката на показване, която поддържа `'top'`, `'bottom'`, `'left'` и `'right'`, като по подразбиране е `'top'`. При използване на `'start'` или `'end'` подсказката автоматично сменя страната според посоката на писане на страницата.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: допълнително класово име, добавяно към кореновия възел
+v9UfQlGjU5IsokXYXQ7zDA Връща `[setOpen, unmount]`: `setOpen(open, extra_cls)` се използва за контролирано включване/изключване и добавяне на класове за състоянието (напр. `'Done'`), а `unmount()` служи за деинсталиране и почистване
+@README.md/fr/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Composant léger de bulle d'indication flottante en verre
+kjog5GKxAlk9QzfSZ_yW7w L'infobulle peut être positionnée au-dessus, en dessous, à gauche ou à droite de l'élément déclencheur. Elle s'affiche au survol de la souris ou à la mise au focus clavier, et se masque dès que le curseur quitte après un clic. Pour la maintenir visible ou interagir avec son contenu, appelez `setOpen(true)` ; une fois terminé, appelez `setOpen(false)` pour lever le verrouillage.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+R78SaQYwrnO4cdkBqKRl0A Deux fonctions de rendu sont nécessaires, l'une pour créer la zone déclencheur et l'autre pour le contenu de l'infobulle. Chacune peut renvoyer une fonction de nettoyage. En contrôle manuel, utilisez `setOpen(true, cls)` pour ouvrir et appliquer les styles d'état, `setOpen(false)` pour fermer, et `unmount()` pour libérer les deux zones.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramètres et valeurs de retour
+-WARnfh-oyLenk6infwkBw `dom` : nœud hôte de montage
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)` : monte le contenu de la zone de déclenchement et peut renvoyer une fonction de nettoyage
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)` : monte le contenu de la bulle et peut renvoyer une fonction de nettoyage
+bBcKrnbNxNz8akREX44tGw `pos` : direction de l'infobulle, prend en charge `'top'`, `'bottom'`, `'left'`, `'right'`, avec `'top'` par défaut. Avec `'start'` ou `'end'`, l'infobulle change de côté automatiquement selon le sens d'écriture de la page.
+SBgKxrJVGu8OYGAQTaeNQA `cls` : classe supplémentaire ajoutée au nœud racine
+v9UfQlGjU5IsokXYXQ7zDA renvoie `[setOpen, unmount]` : `setOpen(open, extra_cls)` sert à l'activation/désactivation contrôlée et à l'ajout de classes d'état supplémentaires (comme `'Done'`), `unmount()` sert au nettoyage lors du démontage
+@README.md/tl/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Magaan na glass-morphism na floating bubble tooltip component
+kjog5GKxAlk9QzfSZ_yW7w Maaaring ilagay ang prompt bubble sa itaas, ibaba, kaliwa, o kanan ng trigger element. Lumalabas ito kapag na-hover ang mouse o may keyboard focus, at maaaring itago sa pamamagitan ng pag-aalis ng mouse pagkatapos i-click. Kapag kailangang manatiling nakikita ang bubble o makipag-interact sa nilalaman, tawagin ang `setOpen(true)`; pagkatapos, tawagin ang `setOpen(false)` para alisin ang pin.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+R78SaQYwrnO4cdkBqKRl0A Kailangan ng dalawang render function para lumikha ng trigger area at ng nilalaman ng bubble. Pareho itong maaaring magbalik ng cleanup function. Kapag manu-manong kinokontrol, gamitin ang `setOpen(true, cls)` para buksan at mag-attach ng state class, `setOpen(false)` para isara, at `unmount()` para i-destroy ang parehong area.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Mga parameter at return value
+-WARnfh-oyLenk6infwkBw `dom`：host node para sa pag-mount
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：mag-mount ng nilalaman sa trigger area at maaaring mag-return ng cleanup function
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：mag-mount ng nilalaman sa bubble at maaaring mag-return ng cleanup function
+bBcKrnbNxNz8akREX44tGw `pos`: Direksyon ng pagpapakita, sinusuportahan ang `'top'`, `'bottom'`, `'left'`, `'right'`, default ay `'top'`. Kapag ginamit ang `'start'` o `'end'`, awtomatikong magpaplitan ng gilid ang bubble ayon sa direksyon ng pagsulat ng page.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：karagdagang class na idadagdag sa root node
+v9UfQlGjU5IsokXYXQ7zDA Magre-return ng `[setOpen, unmount]`：ginagamit ang `setOpen(open, extra_cls)` para sa controlled toggle at pagdaragdag ng status class (hal. `'Done'`), at ang `unmount()` para sa unmount cleanup
+@README.md/ko/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # 경량 글래스모피즘 플로팅 말풍선 툴팁 컴포넌트
+kjog5GKxAlk9QzfSZ_yW7w 툴팁은 트리거 요소의 위, 아래, 왼쪽, 오른쪽에 배치할 수 있습니다. 마우스를 올리거나 키보드로 포커싱하면 표시되며, 마우스를 클릭한 후 떼면 숨겨집니다. 툴팁을 계속 보이게 하거나 콘텐츠와 상호작용해야 할 경우 `setOpen(true)`를 호출하고, 사용이 끝나면 `setOpen(false)`를 호출하여 고정 상태를 해제합니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+R78SaQYwrnO4cdkBqKRl0A 트리거 영역과 툴팁 콘텐츠를 각각 생성하는 두 개의 렌더링 함수가 필요합니다. 두 함수 모두 정리 함수를 반환할 수 있습니다. 수동으로 제어할 때는 `setOpen(true, cls)`로 열고 상태 스타일을 추가하며, `setOpen(false)`로 닫고 `unmount()`로 두 영역을 해제합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 매개변수 및 반환값
+-WARnfh-oyLenk6infwkBw `dom`: 마운트 대상 호스트 노드
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: 트리거 영역 콘텐츠를 마운트하고 정리 함수를 반환할 수 있습니다
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: 말풍선 콘텐츠를 마운트하고 정리 함수를 반환할 수 있습니다
+bBcKrnbNxNz8akREX44tGw `pos`: 팝업 방향. `'top'`, `'bottom'`, `'left'`, `'right'`를 지원하며 기본값은 `'top'`입니다. `'start'` 또는 `'end'`를 사용하면 툴팁이 페이지의 글쓰기 방향에 따라 자동으로 위치가 바뀝니다.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: 루트 노드에 추가로 적용할 클래스명
+v9UfQlGjU5IsokXYXQ7zDA 반환값 `[setOpen, unmount]`: `setOpen(open, extra_cls)`는 제어된 토글 및 추가 상태 클래스(예: `'Done'`)에 사용되며, `unmount()`는 언마운트 및 정리에 사용됩니다
+@README.md/gd/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Co-phàirt slocan fiosrachaidh aotrom le stail glainneach
+kjog5GKxAlk9QzfSZ_yW7w Faodar am bogha-facail a chur os cionn, fon, air chlì no air deas an eileamaid a thogas e. Nochdaidh e nuair a chuirear an luchag thairis no nuair a bhios fòcas a' chlàir-luchair air, agus falbhaidh e nuair a chlàicheadh le luchag agus a thèid i air falbh. Nuair a dh'fheumas am bogha-facail a bhith ri fhaicinn no nuair a bhios e ag eadar-obrachadh leis an susbaint, gairm `setOpen(true)`; às dèidh sin, gairm `setOpen(false)` gus an stèidheachadh a chur às.
+GLXeXqmhCV9wpm0sDhpnQA # Puingean a' cheangail
+R78SaQYwrnO4cdkBqKRl0A Tha feum air dà ghnìomh seallaidh, gus am raon-togail agus susbaint a' bhogha-facail a chruthachadh fa leth. Faodaidh an dà ghnìomh gnìomh glanaidh a thoirt air ais. Nuair a thathar ga smachdachadh le làimh, gairm `setOpen(true, cls)` gus a thogail agus stoidhle staid a chur ris, `setOpen(false)` gus a dhùnadh, agus `unmount()` gus an dà raon a leigeil às.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramadairean agus luachan tilleadh
+-WARnfh-oyLenk6infwkBw `dom`: nòd-àrd-ùrlair airson a chrochadh
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: crochidh e susbaint an raoin-ghluasaid agus faodaidh e gnìomh glanaidh a thilleadh
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: crochidh e susbaint an t-slocain agus faodaidh e gnìomh glanaidh a thilleadh
+bBcKrnbNxNz8akREX44tGw `pos`: an taobh anns an nochd am bogha-facail; tha `'top'`、`'bottom'`、`'left'`、`'right'` rim faotainn, le `'top'` mar roghainn àbhaisteach. Nuair a chleachdar `'start'` no `'end'`, atharraichidh am bogha-facail a thaobh gu fèin-obrachail a rèir stiùir sgrìobhaidh na duilleige.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: ainm-clas a bharrachd airson a chur ris a' nòd-rìoghail
+v9UfQlGjU5IsokXYXQ7zDA Tilleas e `[setOpen, unmount]`: cleachdar `setOpen(open, extra_cls)` airson an slocan a chur air no dheth fo smachd agus clas staid a bharrachd (leithid `'Done'`) a chur ris; cleachdar `unmount()` airson a dhì-chrochadh agus glanadh
+@README.md/zh-TW/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # 輕量玻璃態懸浮氣泡提示組件
+kjog5GKxAlk9QzfSZ_yW7w 提示氣泡可放在觸發元素的上方、下方、左方或右方。滑鼠懸停或鍵盤聚焦時顯示，滑鼠點擊後移開即可隱藏。需保持氣泡可見或與內容互動時，呼叫 `setOpen(true)`，用完後呼叫 `setOpen(false)` 解除固定。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+R78SaQYwrnO4cdkBqKRl0A 需要兩個渲染函數，分別建立觸發區與氣泡內容。兩者皆可回傳清理函數。手動控制時用 `setOpen(true, cls)` 開啟並附加狀態樣式，`setOpen(false)` 關閉，`unmount()` 釋放兩個區域。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 參數與返回值
+-WARnfh-oyLenk6infwkBw `dom`：掛載宿主節點
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：掛載觸發區內容並可返回清理函數
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：掛載氣泡內容並可返回清理函數
+bBcKrnbNxNz8akREX44tGw `pos`：彈出方向，支援 `'top'`、`'bottom'`、`'left'`、`'right'`，預設 `'top'`。使用 `'start'` 或 `'end'` 時，氣泡會隨頁面的書寫方向自動切換邊位。
+SBgKxrJVGu8OYGAQTaeNQA `cls`：附加至根節點的額外類別名
+v9UfQlGjU5IsokXYXQ7zDA 返回 `[setOpen, unmount]`：`setOpen(open, extra_cls)` 用於受控開關及附加狀態類別（如 `'Done'`），`unmount()` 用於卸載清理
+@README.md/ja/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # 軽量なグラスモーフィズム・フローティングバブルツールチップコンポーネント
+kjog5GKxAlk9QzfSZ_yW7w ヒントのポップアップは、トリガー要素の上・下・左・右に配置できます。マウスオーバーまたはキーボードフォーカス時に表示され、マウスでクリックして離すと非表示になります。ポップアップを表示したままにするか、コンテンツと対話する必要がある場合は `setOpen(true)` を呼び出し、使用後には `setOpen(false)` を呼び出して固定を解除します。
+GLXeXqmhCV9wpm0sDhpnQA # 導入手順
+R78SaQYwrnO4cdkBqKRl0A レンダリング関数が2つ必要です。それぞれトリガー領域とポップアップのコンテンツを作成します。両方ともクリーンアップ関数を返すことができます。手動で制御する場合、`setOpen(true, cls)` で開いて状態のスタイルを付与し、`setOpen(false)` で閉じ、`unmount()` で2つの領域を解放します。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+-WARnfh-oyLenk6infwkBw `dom`：マウント先のホストノード
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：トリガー領域のコンテンツをマウントし、クリーンアップ関数を返すことができます
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：バブルのコンテンツをマウントし、クリーンアップ関数を返すことができます
+bBcKrnbNxNz8akREX44tGw `pos`：ポップアップの方向を指定します。`'top'`、`'bottom'`、`'left'`、`'right'` をサポートし、デフォルトは `'top'` です。`'start'` または `'end'` を使用すると、ポップアップはページの文字方向に合わせて自動的に位置が切り替わります。
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ルートノードに付加する追加クラス名
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` を返します：`setOpen(open, extra_cls)` は制御された開閉および追加の状態クラス（例：`'Done'`）に使用し、`unmount()` はアンマウントとクリーンアップに使用します
+@README.md/ro/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Componentă ușoară de bule de notificare suspendate în sticlă
+kjog5GKxAlk9QzfSZ_yW7w Balonul de notificare poate fi plasat deasupra, dedesubt, în stânga sau în dreapta elementului declanșator. Se afișează la trecerea mouse-ului peste element sau la focalizarea prin tastatură și se ascunde la mutarea cursorului. Când trebuie menținut balonul vizibil sau interacționat cu conținutul, apelați `setOpen(true)`; după utilizare, apelați `setOpen(false)` pentru a anula fixarea.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+R78SaQYwrnO4cdkBqKRl0A Sunt necesare două funcții de randare, care creează respectiv zona de declanșare și conținutul balonului. Ambele pot returna o funcție de curățare. Pentru control manual, folosiți `setOpen(true, cls)` pentru a deschide și a atașa stilurile de stare, `setOpen(false)` pentru a închide și `unmount()` pentru a elibera ambele zone.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri și valori returnate
+-WARnfh-oyLenk6infwkBw `dom`：nodul gazdă pentru montare
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：montează conținutul zonei de declanșare și poate returna o funcție de curățare
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：montează conținutul bulei de notificare și poate returna o funcție de curățare
+bBcKrnbNxNz8akREX44tGw `pos`: direcția de pop-up; acceptă `'top'`, `'bottom'`, `'left'`, `'right'`, valoarea implicită fiind `'top'`. La utilizarea lui `'start'` sau `'end'`, balonul schimbă automat partea în funcție de direcția de scriere a paginii.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：clase suplimentare adăugate nodului rădăcină
+v9UfQlGjU5IsokXYXQ7zDA Returnează `[setOpen, unmount]`：`setOpen(open, extra_cls)` este folosit pentru comutare controlată și adăugarea claselor de stare suplimentare (de ex. `'Done'`), iar `unmount()` este folosit pentru dezinstalare și curățare
+@README.md/id/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Komponen petunjuk gelembung melayang bertipe kaca yang ringan
+kjog5GKxAlk9QzfSZ_yW7w Gelembung petunjuk dapat ditempatkan di atas, bawah, kiri, atau kanan elemen pemicu. Gelembung muncul saat kursor diarahkan atau elemen difokuskan melalui keyboard, dan akan tersembunyi ketika kursor dialihkan setelah diklik. Jika gelembung perlu tetap terlihat atau berinteraksi dengan konten, panggil `setOpen(true)`, lalu panggil `setOpen(false)` setelah selesai untuk melepaskan status terkunci.
+GLXeXqmhCV9wpm0sDhpnQA # Poin integrasi
+R78SaQYwrnO4cdkBqKRl0A Diperlukan dua fungsi render, masing-masing untuk membuat area pemicu dan konten gelembung. Keduanya dapat mengembalikan fungsi pembersihan. Saat mengontrol secara manual, gunakan `setOpen(true, cls)` untuk membuka dan menerapkan gaya status, `setOpen(false)` untuk menutup, dan `unmount()` untuk melepaskan kedua area.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan nilai kembalian
+-WARnfh-oyLenk6infwkBw `dom`: Node induk tempat komponen dipasang
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Memasang konten area pemicu dan dapat mengembalikan fungsi pembersihan
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Memasang konten gelembung petunjuk dan dapat mengembalikan fungsi pembersihan
+bBcKrnbNxNz8akREX44tGw `pos`: Arah tampilan, mendukung `'top'`, `'bottom'`, `'left'`, `'right'`, dengan nilai default `'top'`. Saat menggunakan `'start'` atau `'end'`, gelembung akan otomatis berganti sisi mengikuti arah penulisan halaman.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Nama kelas tambahan yang ditambahkan ke node akar
+v9UfQlGjU5IsokXYXQ7zDA Mengembalikan `[setOpen, unmount]`: `setOpen(open, extra_cls)` digunakan untuk membuka/menutup secara terkontrol serta menambahkan kelas status (seperti `'Done'`), `unmount()` digunakan untuk melepas dan membersihkan
+@README.md/it/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Componente leggero per bolle di suggerimento fluttuanti in stile vetro
+kjog5GKxAlk9QzfSZ_yW7w Il tooltip può essere posizionato sopra, sotto, a sinistra o a destra dell'elemento che lo attiva. Viene visualizzato al passaggio del mouse o quando l'elemento riceve il focus da tastiera; per nasconderlo è sufficiente spostare il mouse. Per mantenere il tooltip visibile o interagire con il suo contenuto, chiamare `setOpen(true)`; una volta terminato, chiamare `setOpen(false)` per rilasciare il vincolo.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+R78SaQYwrnO4cdkBqKRl0A Sono necessarie due funzioni di rendering, per creare rispettivamente l'area di attivazione e il contenuto del tooltip. Entrambe possono restituire una funzione di cleanup. Per il controllo manuale, usare `setOpen(true, cls)` per aprire e applicare gli stili di stato, `setOpen(false)` per chiudere e `unmount()` per rilasciare entrambe le aree.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri e valori di ritorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo host in cui montare il componente
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monta il contenuto dell'area di attivazione e può restituire una funzione di pulizia
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monta il contenuto della bolla e può restituire una funzione di pulizia
+bBcKrnbNxNz8akREX44tGw `pos`: direzione di comparsa. Supporta `'top'`, `'bottom'`, `'left'` e `'right'`; il valore predefinito è `'top'`. Quando si utilizzano `'start'` o `'end'`, il tooltip cambia lato automaticamente in base alla direzione di scrittura della pagina.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: classe aggiuntiva da applicare al nodo radice
+v9UfQlGjU5IsokXYXQ7zDA Restituisce `[setOpen, unmount]`: `setOpen(open, extra_cls)` serve per attivare/disattivare in modo controllato e applicare classi di stato aggiuntive (ad esempio `'Done'`); `unmount()` serve per la rimozione e la pulizia
+@README.md/ru/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Компонент лёгких всплывающих подсказок в стиле матового стекла
+kjog5GKxAlk9QzfSZ_yW7w Подсказку можно разместить над, под, слева или справа от элемента-триггера. Она появляется при наведении мыши или фокусе с клавиатуры и скрывается после клика и ухода курсора. Если нужно удерживать подсказку видимой или взаимодействовать с её содержимым, вызовите `setOpen(true)`, а по завершении — `setOpen(false)`, чтобы снять фиксацию.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты интеграции
+R78SaQYwrnO4cdkBqKRl0A Необходимы две функции рендеринга: одна создаёт область триггера, другая — содержимое подсказки. Обе могут возвращать функцию очистки. При ручном управлении вызов `setOpen(true, cls)` открывает подсказку и добавляет класс состояния, `setOpen(false)` — закрывает, `unmount()` — освобождает обе области.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры и возвращаемые значения
+-WARnfh-oyLenk6infwkBw `dom`: узел-контейнер для монтирования
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: монтирует содержимое триггерной области и может возвращать функцию очистки
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: монтирует содержимое всплывающей подсказки и может возвращать функцию очистки
+bBcKrnbNxNz8akREX44tGw `pos` — направление появления. Поддерживаются значения `'top'`, `'bottom'`, `'left'`, `'right'`, по умолчанию — `'top'`. При использовании `'start'` или `'end'` подсказка автоматически переключает сторону в соответствии с направлением текста на странице.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: дополнительное имя класса, применяемое к корневому узлу
+v9UfQlGjU5IsokXYXQ7zDA Возвращает `[setOpen, unmount]`: `setOpen(open, extra_cls)` — управляемое включение/выключение и добавление классов состояния (например, `'Done'`); `unmount()` — размонтирование и очистка
+@README.md/sl/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # lahka komponenta za leteče opozorilne mehurčke v steklenem slogu
+kjog5GKxAlk9QzfSZ_yW7w Vzporedne opombe lahko postavimo nad, pod, levo ali desno od sprožilnega elementa. Prikažejo se ob postavitvi kazalnika ali osredotočenju s tipkovnico; umaknejo se takoj, ko kazalnik klikne in odide. Če želite opombo ohraniti vidno ali omogočiti interakcijo z vsebino, pokličite `setOpen(true)`; po uporabi pa `setOpen(false)`, da odstranite fiksiranje.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke vključitve
+R78SaQYwrnO4cdkBqKRl0A Potrebni sta dve funkciji za izris, ki sta ustvarita sprožilno območje oziroma vsebino opombe. Obe lahko vrneta funkcijo za čiščenje. Pri ročnem upravljanju uporabite `setOpen(true, cls)` za odprtje in dodajanje sloga stanja, `setOpen(false)` za zaprtje ter `unmount()` za sprostitev obeh območij.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri in vračane vrednosti
+-WARnfh-oyLenk6infwkBw `dom`: gostiteljsko vozlišče za namestitev
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: namesti vsebino sprožilnega območja in lahko vrne funkcijo za čiščenje
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: namesti vsebino mehurčka in lahko vrne funkcijo za čiščenje
+bBcKrnbNxNz8akREX44tGw `pos`: smer pojavitve; podprte so vrednosti `'top'`, `'bottom'`, `'left'` in `'right'`, privzeto pa je `'top'`. Če uporabite `'start'` ali `'end'`, se opomba samodejno premakne na drugo stran glede na smer pisanja strani.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: dodatni razred, ki se doda korenskemu vozlišču
+v9UfQlGjU5IsokXYXQ7zDA vrne `[setOpen, unmount]`: `setOpen(open, extra_cls)` se uporablja za nadzorovano vklopno/izklopno stanje in dodajanje razredov stanja (npr. `'Done'`), `unmount()` pa za odstranitev in čiščenje
+@README.md/tr/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Hafif cam benzeri kayan baloncuk uyarı bileşeni
+kjog5GKxAlk9QzfSZ_yW7w İpucu balonu, tetikleyici öğenin üstünde, altında, solunda veya sağında konumlandırılabilir. Fareyle üzerine gelindiğinde veya klavye ile odaklanıldığında görüntülenir; fare ile dışarı tıklandığında gizlenir. Balonun görünür kalması veya içerikle etkileşime girilmesi gerektiğinde `setOpen(true)` çağrılır, kullanım bittiğinde sabitlemeyi kaldırmak için `setOpen(false)` çağrılır.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyonun temel noktaları
+R78SaQYwrnO4cdkBqKRl0A Tetikleyici alanı ve ipucu balonu içeriğini oluşturan iki render fonksiyonu gereklidir. Her ikisi de temizleme fonksiyonu döndürebilir. Manuel kontrolde `setOpen(true, cls)` ile açılır ve durum stili eklenir, `setOpen(false)` ile kapatılır, `unmount()` ile iki alan serbest bırakılır.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametreler ve dönüş değerleri
+-WARnfh-oyLenk6infwkBw `dom`: Yerleştirilecek ana düğüm
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: Tetikleme alanının içeriğini yerleştirir ve temizleme işlevi döndürebilir
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: Baloncuk içeriğini yerleştirir ve temizleme işlevi döndürebilir
+bBcKrnbNxNz8akREX44tGw `pos`: Açılma yönü; `'top'`, `'bottom'`, `'left'`, `'right'` değerlerini destekler, varsayılan `'top'`'tur. `'start'` veya `'end'` kullanıldığında balon, sayfanın yazım yönüne göre otomatik olarak taraf değiştirir.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: Kök düğüme eklenecek ek sınıf adı
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` döndürür: `setOpen(open, extra_cls)`, kontrolcü açma/kapama ve ek durum sınıfları (ör. `'Done'`) için kullanılır; `unmount()` ise kaldırma ve temizleme için kullanılır
+@README.md/uk/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Легкий компонент спливаючих підказок у скляному стилі
+kjog5GKxAlk9QzfSZ_yW7w Підказку можна розмістити зверху, знизу, ліворуч або праворуч від елемента, що її активує. Вона відображається під час наведення курсора або фокусування з клавіатури та приховується після натискання й відведення курсора. Щоб підказка залишалася видимою або взаємодіяла з вмістом, викличте `setOpen(true)`, а після завершення — `setOpen(false)`, щоб скасувати фіксацію.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+R78SaQYwrnO4cdkBqKRl0A Потрібні дві функції рендерингу, що створюють зону активації та вміст підказки. Кожна з них може повертати функцію очищення. Під час ручного керування використовуйте `setOpen(true, cls)` для відкриття з додаванням стилів стану, `setOpen(false)` — для закриття, а `unmount()` — для звільнення обох зон.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри та значення, що повертаються
+-WARnfh-oyLenk6infwkBw `dom`: вузол-хост для монтування
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: монтує вміст області тригера й може повертати функцію очищення
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: монтує вміст спливаючої підказки й може повертати функцію очищення
+bBcKrnbNxNz8akREX44tGw `pos`: напрямок спливання; підтримуються `'top'`, `'bottom'`, `'left'`, `'right'`, за замовчуванням — `'top'`. Якщо вказано `'start'` або `'end'`, підказка автоматично змінює бік відповідно до напрямку написання на сторінці.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: додатковий клас, що додається до кореневого вузла
+v9UfQlGjU5IsokXYXQ7zDA Повертає `[setOpen, unmount]`: `setOpen(open, extra_cls)` — для керованого перемикання та додавання класів стану (наприклад, `'Done'`), `unmount()` — для демонтування й очищення
+@README.md/pt/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Componente leve de balão de dica flutuante em estilo vidro
+kjog5GKxAlk9QzfSZ_yW7w Uma bolha de dica pode ser posicionada acima, abaixo, à esquerda ou à direita do elemento de gatilho. Ela é exibida ao passar o mouse ou focar pelo teclado e é ocultada ao clicar e afastar o cursor. Para manter a bolha visível ou interagir com seu conteúdo, chame `setOpen(true)` e, ao terminar, chame `setOpen(false)` para soltar a fixação.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+R78SaQYwrnO4cdkBqKRl0A São necessárias duas funções de renderização, uma para criar a área de gatilho e outra para o conteúdo da bolha. Ambas podem retornar uma função de limpeza. No controle manual, use `setOpen(true, cls)` para abrir e aplicar o estilo de estado, `setOpen(false)` para fechar e `unmount()` para liberar as duas áreas.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parâmetros e valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nó hospedeiro de montagem
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monta o conteúdo da área de gatilho e pode retornar uma função de limpeza
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monta o conteúdo do balão e pode retornar uma função de limpeza
+bBcKrnbNxNz8akREX44tGw `pos`: direção de exibição, com suporte a `'top'`, `'bottom'`, `'left'` e `'right'`; o padrão é `'top'`. Ao usar `'start'` ou `'end'`, a bolha muda de lado automaticamente de acordo com a direção de escrita da página.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: nome de classe extra anexado ao nó raiz
+v9UfQlGjU5IsokXYXQ7zDA Retorna `[setOpen, unmount]`: `setOpen(open, extra_cls)` é usado para abertura controlada e classes de estado adicionais (como `'Done'`), e `unmount()` é usado para desmontagem e limpeza
+@README.md/es/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Componente ligero de burbujas de aviso flotantes con efecto de vidrio
+kjog5GKxAlk9QzfSZ_yW7w El globo de texto puede colocarse arriba, abajo, a la izquierda o a la derecha del elemento que lo activa. Se muestra al pasar el ratón por encima o al enfocarlo con el teclado, y se oculta al hacer clic y alejar el cursor. Si es necesario mantener el globo visible o interactuar con su contenido, llame a `setOpen(true)`; una vez finalizada la interacción, llame a `setOpen(false)` para desactivar el estado fijo.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+R78SaQYwrnO4cdkBqKRl0A Se necesitan dos funciones de renderizado: una para crear el área de activación y otra para el contenido del globo. Ambas pueden devolver una función de limpieza. Para el control manual, use `setOpen(true, cls)` para abrirlo y aplicar los estilos de estado, `setOpen(false)` para cerrarlo y `unmount()` para liberar ambas áreas.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo host de montaje
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monta el contenido del área de activación y puede devolver una función de limpieza
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monta el contenido de la burbuja y puede devolver una función de limpieza
+bBcKrnbNxNz8akREX44tGw `pos`: dirección de aparición. Admite `'top'`, `'bottom'`, `'left'` y `'right'`, con `'top'` como valor predeterminado. Al usar `'start'` o `'end'`, el globo cambiará automáticamente de lado según la dirección de escritura de la página.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: nombre de clase adicional que se añade al nodo raíz
+v9UfQlGjU5IsokXYXQ7zDA Devuelve `[setOpen, unmount]`: `setOpen(open, extra_cls)` se usa para la apertura y el cierre controlados y para añadir clases de estado (como `'Done'`); `unmount()` se usa para desmontar y limpiar
+@README.md/ar/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # مكوّن فقاعة التنبيه العائمة الخفيفة بتصميم زجاجي شفاف
+kjog5GKxAlk9QzfSZ_yW7w يمكن وضع فقاعة التلميح في الأعلى أو الأسفل أو اليسار أو اليمين من العنصر المُشغِّل. تظهر عند تمرير المؤشر أو تركيز لوحة المفاتيح، وتُخفى بمجرد تحريك المؤشر بعيدًا بعد النقر. عند الحاجة إلى إبقاء الفقاعة ظاهرة أو التفاعل مع محتواها، استدعِ `setOpen(true)`، وبعد الانتهاء استدعِ `setOpen(false)` لإلغاء التثبيت.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط التكامل
+R78SaQYwrnO4cdkBqKRl0A يتطلب امرأتَي تصيير، لإنشاء منطقة التفعيل ومحتوى الفقاعة على التوالي. يمكن لكلتيهما إرجاع دالة تنظيف. عند التحكم اليدوي، استخدم `setOpen(true, cls)` لفتحها وإضافة أنماط الحالة، و`setOpen(false)` لإغلاقها، و`unmount()` لتحرير المنطقتين.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # المعايِرات والقيم المُرجَعة
+-WARnfh-oyLenk6infwkBw `dom`: العقدة المضيفة للتثبيت
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: يُثبَّت محتوى منطقة التشغيل ويمكنه إرجاع دالة تنظيف
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: يُثبَّت محتوى الفقاعة ويمكنه إرجاع دالة تنظيف
+bBcKrnbNxNz8akREX44tGw `pos`: اتجاه الظهور، يدعم `'top'` و`'bottom'` و`'left'` و`'right'`، والافتراضي `'top'`. عند استخدام `'start'` أو `'end'`، تتبدَّل جهة الفقاعة تلقائيًا وفق اتجاه كتابة الصفحة.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: فئة إضافية تُضاف إلى العقدة الجذرية
+v9UfQlGjU5IsokXYXQ7zDA تُرجع `[setOpen, unmount]`: تُستخدم `setOpen(open, extra_cls)` للتبديل المُتحكَّم به وإضافة فئات الحالة (مثل `'Done'`)، وتُستخدم `unmount()` لإلغاء التثبيت والتنظيف
+@README.md/nl/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lichte, glasachtige zwevende bubbel-tooltipcomponent
+kjog5GKxAlk9QzfSZ_yW7w De tooltip kan boven, onder, links of rechts van het trigger-element worden geplaatst. Hij wordt weergegeven bij muisover of toetsenbordfocus en verborgen zodra de muis het gebied verlaat. Wanneer de tooltip zichtbaar moet blijven of interactie met de inhoud vereist is, roep je `setOpen(true)` aan; roep na afloop `setOpen(false)` aan om de vastzetting op te heffen.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke punten voor implementatie
+R78SaQYwrnO4cdkBqKRl0A Er zijn twee renderfuncties nodig, die respectievelijk het trigger-gebied en de tooltip-inhoud aanmaken. Beide kunnen een cleanup-functie retourneren. Bij handmatige besturing gebruik je `setOpen(true, cls)` om de tooltip te openen en een statusstijl toe te voegen, `setOpen(false)` om hem te sluiten en `unmount()` om beide gebieden vrij te geven.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en retourwaarden
+-WARnfh-oyLenk6infwkBw `dom`: het hostnode waaraan de component wordt gekoppeld
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: monteert de inhoud van het triggergebied en kan een opruimfunctie retourneren
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: monteert de inhoud van de bubbel en kan een opruimfunctie retourneren
+bBcKrnbNxNz8akREX44tGw `pos`: de pop-richting. Ondersteund worden: `'top'`, `'bottom'`, `'left'` en `'right'`, met `'top'` als standaardwaarde. Bij gebruik van `'start'` of `'end'` schakelt de tooltip automatisch van kant op basis van de schrijfrichting van de pagina.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: extra klassenamen die aan het rootnode worden toegevoegd
+v9UfQlGjU5IsokXYXQ7zDA Retourneert `[setOpen, unmount]`: `setOpen(open, extra_cls)` wordt gebruikt voor gestuurd openen/sluiten en voor het toevoegen van statusklassen (zoals `'Done'`), `unmount()` voor ontkoppeling en opruimen
+@README.md/or/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # ହାଲୁକା ଗ୍ଲାସ୍-ଟାଇପ୍ ଫ୍ଲୋଟିଂ ବବଲ୍ ଟୁଲଟିପ୍ କମ୍ପୋନେଣ୍ଟ
+kjog5GKxAlk9QzfSZ_yW7w ଟୁଲ୍ଟିପ୍‌କୁ ଟ୍ରିଗର ଉପାଦାନର ଉପରେ, ତଳେ, ବାମରେ କିମ୍ବା ଡାହାଣରେ ରଖାଯାଇପାରେ। ମାଉସ୍ ହୁଭର୍ କିମ୍ବା କିବୋର୍ଡ ଫୋକସ୍ ସମୟରେ ଦେଖାଯାଏ, ମାଉସ୍ କ୍ଲିକ୍ କରି ଛାଡ଼ିଲେ ଲୁକ୍କାୟ ହୋଇଯାଏ। ଟୁଲ୍ଟିପ୍‌କୁ ଦୃଶ୍ୟମାନ ରଖିବା କିମ୍ବା କଣ୍ଟେଣ୍ଟ ସହିତ ସଂସ୍ପର୍ଶେ କରିବାକୁ ହେଲେ `setOpen(true)` କୁଲ୍ କରିବା, ପରେ `setOpen(false)` କୁଲ୍ କରି ଫିକ୍ସଡ୍ ଅବସ୍ଥା ହଟାଇବା।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଜନ ମୂଳବିନ୍ଦୁ
+R78SaQYwrnO4cdkBqKRl0A ଦୁଇଟି ରେଣ୍ଡର ଫଙ୍କ୍ସନ୍ ଆବଶ୍ୟକ, ଯାହା ଯଥାକ୍ରମେ ଟ୍ରିଗର ଅଞ୍ଚଳ ଏବଂ ଟୁଲ୍ଟିପ୍ କଣ୍ଟେଣ୍ଟ ସୃଷ୍ଟି କରେ। ଉଭୟ କ୍ଲିନ୍ଅପ୍ ଫଙ୍କ୍ସନ୍ ରିଟର୍ନ୍ କରିପାରେ। ମ୍ୟାନୁଆଲ୍ ନିୟନ୍ତ୍ରଣ ପାଇଁ `setOpen(true, cls)` ଦ୍ୱାରା ଖୋଲି ଅବସ୍ଥା ଷ୍ଟାଇଲ୍ ଯୋଡ଼ାଯାଏ, `setOpen(false)` ଦ୍ୱାରା ବନ୍ଦ, ଏବଂ `unmount()` ଦ୍ୱାରା ଦୁଇଟି ଅଞ୍ଚଳ ମୁକ୍ତ ହୁଏ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ପାରାମିଟର୍ ଓ ରିଟର୍ନ ମୂଲ୍ୟ
+-WARnfh-oyLenk6infwkBw `dom`：ଲଗାଇବା ପାଇଁ ହୋଷ୍ଟ ନୋଡ୍
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ଟ୍ରିଗର୍ ଅଞ୍ଚଳର ସାମଗ୍ରୀ ଲଗାଏ ଏବଂ କ୍ଲିନ୍‌ଅପ୍ ଫଙ୍କସନ୍ ଫେରାଇପାରେ
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ବବଲ୍‌ର ସାମଗ୍ରୀ ଲଗାଏ ଏବଂ କ୍ଲିନ୍‌ଅପ୍ ଫଙ୍କସନ୍ ଫେରାଇପାରେ
+bBcKrnbNxNz8akREX44tGw `pos`: ପ୍ରଦର୍ଶନ ଦିଗ, `'top'`, `'bottom'`, `'left'`, `'right'` ଗ୍ରହଣୀୟ, ମୌଳିକ `'top'`। `'start'` କିମ୍ବା `'end'` ବ୍ୟବହାର କଲେ, ଟୁଲ୍ଟିପ୍ ପେଜର ଲେଖା ଦିଗ ଅନୁଯାୟୀ ସ୍ୱୟଂଚାଳିତ ଭାବେ ପାର୍ଶ୍ୱ ବଦଳାଏ।
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ରୁଟ୍ ନୋଡ୍‌ରେ ଯୋଡ଼ାଯାଉଥିବା ଅତିରିକ୍ତ କ୍ଲାସ୍ ନାମ
+v9UfQlGjU5IsokXYXQ7zDA ରିଟର୍ନ କରେ `[setOpen, unmount]`：`setOpen(open, extra_cls)` ନିୟନ୍ତ୍ରିତ ଭାବେ ଚାଲୁ/ବନ୍ଦ କରିବା ଏବଂ ଅତିରିକ୍ତ ସ୍ଥିତି କ୍ଲାସ୍ (ଯେପରି `'Done'`) ଯୋଡ଼ିବା ପାଇଁ ବ୍ୟବହୃତ; `unmount()` ଅନମାଉଣ୍ଟ ଓ କ୍ଲିନ୍‌ଅପ୍ ପାଇଁ ବ୍ୟବହୃତ
+@README.md/mk/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Лесна стаклеста компонента за плукачки балон-напоменки
+kjog5GKxAlk9QzfSZ_yW7w Пуфчето за совет може да се постави над, под, лево или десно од елементот што го активира. Се прикажува при задржување на курсорот или фокусирање со тастатура, а може да се скрие со преместување на курсорот по кликнување. Кога треба да се зачува пуфчето видливо или да се овозможи интеракција со содржината, повикајте `setOpen(true)`, а по завршување повикајте `setOpen(false)` за да ја отстраните фиксацијата.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+R78SaQYwrnO4cdkBqKRl0A Потребни се две функции за рендерирање, кои засебно ја создаваат областа за активирање и содржината на пуфчето. Двете можат да вратат функција за чистење. При рачно управување, користете `setOpen(true, cls)` за отворање и додавање стил за состојбата, `setOpen(false)` за затворање и `unmount()` за ослободување на двете области.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратни вредности
+-WARnfh-oyLenk6infwkBw `dom`: јазолот-контејнер за монтирање
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: монтира содржина на активирачката област и може да врати функција за чистење
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: монтира содржина на балонот и може да врати функција за чистење
+bBcKrnbNxNz8akREX44tGw `pos`: насока на појавување, поддржани се `'top'`, `'bottom'`, `'left'`, `'right'`, а стандардно е `'top'`. Кога се користи `'start'` или `'end'`, пуфчето автоматски ја менува страната според насоката на пишување на страницата.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: дополнително класно име што се додава на коренскиот јазол
+v9UfQlGjU5IsokXYXQ7zDA врати `[setOpen, unmount]`: `setOpen(open, extra_cls)` служи за контролирано вклучување/исклучување и додавање класи за состојба (на пр. `'Done'`), а `unmount()` служи за отстранување и чистење
+@README.md/ckb/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # پێکهاتەی سووکی بۆڵەی ئاماژەی هەڵواسراوی شیشەیی
+kjog5GKxAlk9QzfSZ_yW7w دیمەنی ئاماژە دەتوانرێت لە سەرەوە، خوارەوە، چەپ یان ڕاستی توخمی دەستپێکەر دابنرێت. کاتێک مۆوس لەسەر دەنیشێت یان فۆکوسی کیبۆرد لێیە، پیشان دەدرێت؛ دوای کلیککردن و لابردنی مۆوس، شاردراو دەبێت. کاتێک پێویستە دیمەنەکە بەردەوام پیشان بدرێت یان لەگەڵ ناوەڕۆکەکە کارپێکراو بێت، `setOpen(true)` بانگ بکەن؛ دوای تەواوبوونیش `setOpen(false)` بانگ بکەن تا جێگیرکردنەکە هەڵبوەشێننەوە.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پێوەکردن
+R78SaQYwrnO4cdkBqKRl0A پێویستە دوو فانکشنی ڕێندەرکردن هەبێت؛ یەکێک بۆ دروستکردنی ناوچەی دەستپێکەر و یەکێک بۆ دروستکردنی ناوەڕۆکی دیمەنەکە. هەردووکیان دەتوانن فانکشنێکی پاککردنەوە بگەڕێننەوە. کاتێک بە دەستی کۆنترۆڵ دەکرێت، `setOpen(true, cls)` بۆ کردنەوە و زیادکردنی شێوازی دۆخ بەکاربهێنن، `setOpen(false)` بۆ داخستن، و `unmount()` بۆ ئازادکردنی هەردوو ناوچەکە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامەتەرەکان و بەهاگەڕانەوەکان
+-WARnfh-oyLenk6infwkBw `dom`：نوودی بنەڕەتی بەستنەوە
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：ناوەڕۆکی ناوچەی دەستپێکەرەوە دەبەستێتەوە و دەتوانێت فەنکشنێکی پاککردنەوە بگەڕێنێتەوە
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：ناوەڕۆکی بۆڵەی ئاماژە دەبەستێتەوە و دەتوانێت فەنکشنێکی پاککردنەوە بگەڕێنێتەوە
+bBcKrnbNxNz8akREX44tGw `pos`: ئاراستەی دەرکەوتن؛ پشتگیری `'top'`، `'bottom'`، `'left'` و `'right'` دەکات و بنەڕەتی `'top'`ە. کاتێک `'start'` یان `'end'` بەکاربهێنرێت، دیمەنەکە بەپێی ئاراستەی نووسینی پەڕەکە خۆکارانە لای دیکە دەگوازێتەوە.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：ناوی پۆلی زیادەی کە بە نوودی ڕەگی پێکهاتەکە دەبەسترێتەوە
+v9UfQlGjU5IsokXYXQ7zDA بەهاگەڕانەوەی `[setOpen, unmount]`：`setOpen(open, extra_cls)` بۆ کردنەوە/داخستنی کۆنترۆڵکراو و زیادکردنی پۆلی دۆخی زیادە (وەک `'Done'`) بەکاردێت، `unmount()` بۆ هەڵوەشاندنەوە و پاککردنەوە بەکاردێت
+@README.md/hr/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lagana komponenta za leteće mjehuriće s obavijestima u staklastom stilu
+kjog5GKxAlk9QzfSZ_yW7w Balončić s uputom može se postaviti iznad, ispod, lijevo ili desno od elementa koji ga aktivira. Prikazuje se pri prolasku miša preko elementa ili uspostavljanju fokusiranja tipkovnicom, a može se sakriti jednostavnim uklanjanjem miša nakon klika. Ako je potrebno zadržati balončić vidljivim ili omogućiti interakciju s njegovim sadržajem, pozovite `setOpen(true)`, a nakon završetka pozovite `setOpen(false)` kako biste uklonili fiksiranje.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+R78SaQYwrnO4cdkBqKRl0A Potrebne su dvije funkcije za renderiranje, koje zasebno stvaraju područje aktivacije i sadržaj balončića. Obje mogu vratiti funkciju za čišćenje. Pri ručnom upravljanju upotrijebite `setOpen(true, cls)` za otvaranje i pridruživanje stilova stanja, `setOpen(false)` za zatvaranje, a `unmount()` za oslobađanje oba područja.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri i povratne vrijednosti
+-WARnfh-oyLenk6infwkBw `dom`: čvor domaćin za montažu
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: montira sadržaj područja aktivacije i može vratiti funkciju za čišćenje
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: montira sadržaj mjehurića i može vratiti funkciju za čišćenje
+bBcKrnbNxNz8akREX44tGw `pos`: smjer iskačućeg prozora; podržane su vrijednosti `'top'`、`'bottom'`、`'left'`、`'right'`, a zadana je `'top'`. Kada se upotrijebi `'start'` ili `'end'`, balončić se automatski premješta na suprotnu stranu u skladu s smjerom pisanja stranice.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: dodatna klasa koja se pridodaje korijenskom čvoru
+v9UfQlGjU5IsokXYXQ7zDA Povratna vrijednost je `[setOpen, unmount]`: `setOpen(open, extra_cls)` služi za kontrolirano uključivanje/isključivanje i pridodavanje statusnih klasa (poput `'Done'`), a `unmount()` za deinstalaciju i čišćenje
+@README.md/ms/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Komponen Petunjuk Gelembung Terapung Ringan Berjenis Kaca
+kjog5GKxAlk9QzfSZ_yW7w Gelembung petunjuk boleh diletakkan di atas, bawah, kiri, atau kanan elemen pencetus. Ia dipaparkan apabila tetikus dilayan atau fokus papan kekunci diperoleh, dan disembunyikan dengan mengalihkan tetikus selepas diklik. Apabila perlu mengekalkan gelembung kelihatan atau berinteraksi dengan kandungan, panggil `setOpen(true)`, dan selepas selesai, panggil `setOpen(false)` untuk melepaskan penetapan.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara penting integrasi
+R78SaQYwrnO4cdkBqKRl0A Dua fungsi pemaparan diperlukan, masing-masing untuk mencipta kawasan pencetus dan kandungan gelembung. Kedua-duanya boleh mengembalikan fungsi pembersihan. Apabila mengawal secara manual, gunakan `setOpen(true, cls)` untuk membuka dan melampirkan gaya status, `setOpen(false)` untuk menutup, dan `unmount()` untuk melepaskan kedua-dua kawasan.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Pulangan
+-WARnfh-oyLenk6infwkBw `dom`：Nod hos pemasangan
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：Memasang kandungan kawasan pencetus dan boleh mengembalikan fungsi pembersihan
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：Memasang kandungan gelembung petunjuk dan boleh mengembalikan fungsi pembersihan
+bBcKrnbNxNz8akREX44tGw `pos`: Arah paparan, menyokong `'top'`, `'bottom'`, `'left'`, `'right'`, dengan lalai `'top'`. Apabila menggunakan `'start'` atau `'end'`, gelembung akan bertukar sisi secara automatik mengikut arah penulisan halaman.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：Nama kelas tambahan yang ditambah pada nod akar
+v9UfQlGjU5IsokXYXQ7zDA Mengembalikan `[setOpen, unmount]`：`setOpen(open, extra_cls)` digunakan untuk mengawal aktif/nonaktif dan kelas status tambahan (seperti `'Done'`), manakala `unmount()` digunakan untuk nyahpasang dan pembersihan
+@README.md/eu/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Beira-efektuko argibide-burbuila flotagarrien osagai arina
+kjog5GKxAlk9QzfSZ_yW7w Burbuila aktibatzaile-elementuaren goian, behean, ezkerrean edo eskuinean kokatu daiteke. Sagua gainean jarri edo teklatuaren fokua lortzean bistaratzen da; sagua sakatu eta kanpora eramanean ezkutatzen da. Burbuila ikusgarri mantendu edo edukiarekin elkarrekintzan aritu behar denean, deitu `setOpen(true)`-ri; amaitutakoan, deitu `setOpen(false)`-ri finkapena kentzeko.
+GLXeXqmhCV9wpm0sDhpnQA # Integratzeko puntu nagusiak
+R78SaQYwrnO4cdkBqKRl0A Bi errendatze-funtzio behar dira: bata aktibatzaile-eremua sortzeko, eta bestea burbuilaren edukia sortzeko. Biak garbitze-funtzio bat itzul dezakete. Eskuz kontrolatzean, deitu `setOpen(true, cls)` irekitzeko eta egoera-estiloa gehitzeko, `setOpen(false)` itxi egiteko, eta `unmount()` bi eremuak askatzeko.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroak eta itzulitako balioak
+-WARnfh-oyLenk6infwkBw `dom`: muntatzeko nodo ostalaria
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: kutsatzaile-eremuko edukia muntatzen du eta garbiketa-funtzio bat itzul dezake
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: burbuilaren edukia muntatzen du eta garbiketa-funtzio bat itzul dezake
+bBcKrnbNxNz8akREX44tGw `pos`: agerketa-norabidea. `'top'`, `'bottom'`, `'left'` eta `'right'` balioak onartzen ditu; lehenetsia `'top'` da. `'start'` edo `'end'` erabiltzean, borbula orrialdearen idazketa-norabidearen arabera automatikoki aldea aldatzen du.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: erro-nodoari gehitzen zaion klase-izen gehigarria
+v9UfQlGjU5IsokXYXQ7zDA `[setOpen, unmount]` itzultzen du: `setOpen(open, extra_cls)` kontrolatutako irekiera/ixterarako eta egoera-klase gehigarriak (adibidez, `'Done'`) eransteko erabiltzen da; `unmount()` deskargatzeko eta garbitzeko erabiltzen da
+@README.md/ka/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # მსუბუქი მინისებრი მცურავი ბუშტუკის მინიშნების კომპონენტი
+kjog5GKxAlk9QzfSZ_yW7w შეტყობინების ბუშტი შეიძლება განთავსდეს გააქტიურების ელემენტის ზემოთ, ქვემოთ, მარცხნივ ან მარჯვნივ. მაუსის დახვევისას ან კლავიატურით ფოკუსირებისას ჩნდება, ხოლო მაუსის კლიკის შემდეგ გადატანისას იმალება. თუ ბუშტის ხილულობის შენარჩუნება ან შინაარსთან ინტერაქციაა საჭირო, გამოიყენეთ `setOpen(true)`, ხოლო დასრულების შემდეგ `setOpen(false)` ფიქსაციის გასაუქმებლად.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრაციის საკვანძო პუნქტები
+R78SaQYwrnO4cdkBqKRl0A საჭიროა ორი გამოყვანის ფუნქცია, რომლებიც ცალ-ცალკე ქმნის გააქტიურების ზონასა და ბუშტის შინაარსს. ორივე შეიძლება დააბრუნოს გაწმენდის ფუნქცია. ხელით მართვისას, `setOpen(true, cls)` გახსნის და მდგომარეობის სტილს ამატებს, `setOpen(false)` იხურება, ხოლო `unmount()` ორივე ზონას განათავისუფლებს.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # პარამეტრები და დაბრუნებული მნიშვნელობები
+-WARnfh-oyLenk6infwkBw `dom`: მიმაგრების მასპინძელი კვანძი
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: ათავსებს აქტივაციის ზონის შინაარსს და შეიძლება დააბრუნოს გასუფთავების ფუნქცია
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: ათავსებს ბუშტუკის შინაარსს და შეიძლება დააბრუნოს გასუფთავების ფუნქცია
+bBcKrnbNxNz8akREX44tGw `pos`：გამოსვლის მიმართულება; მხარდაჭერილია `'top'`, `'bottom'`, `'left'` და `'right'`, ნაგულისხმევი `'top'`. `'start'` ან `'end'`-ის გამოყენებისას ბუშტი ავტომატურად იცვლის მხარეს გვერდის წერის მიმართულების შესაბამისად.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: დამატებითი კლასი, რომელიც ძირეულ
+v9UfQlGjU5IsokXYXQ7zDA გადასცემს `[setOpen, unmount]`：`setOpen(open, extra_cls)` გამოიყენება კონტროლირებადი ჩართვა-გამორთვისა და დამატებითი მდგომარეობის კლასებისთვის (მაგალითად, `'Done'`), ხოლო `unmount()` — დასაშლელად და გასაწმენდად
+@README.md/vi/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Thành phần gợi ý bong bóng lơ lửng hiệu ứng kính mờ, nhẹ gọn
+kjog5GKxAlk9QzfSZ_yW7w Bong bóng gợi ý có thể được đặt ở phía trên, dưới, trái hoặc phải của phần tử kích hoạt. Bong bóng sẽ hiển thị khi di chuột qua hoặc khi nhận focus bằng bàn phím, và sẽ ẩn đi ngay khi chuột được nhấp rồi di chuyển đi. Khi cần giữ bong bóng luôn hiển thị hoặc tương tác với nội dung bên trong, hãy gọi `setOpen(true)`, sau khi xong thì gọi `setOpen(false)` để bỏ cố định.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+R78SaQYwrnO4cdkBqKRl0A Cần có hai hàm render để lần lượt tạo vùng kích hoạt và nội dung bong bóng. Cả hai đều có thể trả về một hàm dọn dẹp. Khi điều khiển thủ công, hãy dùng `setOpen(true, cls)` để mở và gắn kèm kiểu trạng thái, `setOpen(false)` để đóng, và `unmount()` để giải phóng cả hai vùng.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Tham số và giá trị trả về
+-WARnfh-oyLenk6infwkBw `dom`: nút chủ để gắn thành phần
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`: gắn nội dung vùng kích hoạt và có thể trả về hàm dọn dẹp
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: gắn nội dung bong bóng và có thể trả về hàm dọn dẹp
+bBcKrnbNxNz8akREX44tGw `pos`: Hướng hiển thị của bong bóng, hỗ trợ `'top'`, `'bottom'`, `'left'`, `'right'`, mặc định là `'top'`. Khi sử dụng `'start'` hoặc `'end'`, bong bóng sẽ tự động đổi vị trí theo hướng viết của trang.
+SBgKxrJVGu8OYGAQTaeNQA `cls`: tên lớp bổ sung gắn vào nút gốc
+v9UfQlGjU5IsokXYXQ7zDA Trả về `[setOpen, unmount]`: `setOpen(open, extra_cls)` dùng để đóng/mở có kiểm soát và gắn lớp trạng thái bổ sung (như `'Done'`), `unmount()` dùng để gỡ bỏ và dọn dẹp

@@ -2,6 +2,10 @@
 
 Viegls sadaļas virsraksts ar `#0071e3` zilas krāsas doba gredzena marķieri, kas atbalsta papildu vadīklu ligzdas montāžu labajā pusē.
 
+## Pievienošanas pamatprincipi
+
+Lai ģenerētu apakšsadaļas virsrakstu, pietiek pārsūtīt `O(dom, title)`. Ja labajā pusē jānovieto darbības pogas, nodrošiniet `rightRender(extra)` — kā atgriezto vērtību atgrieziet notikumu atsaistīšanas funkciju, lai virsraksta komponents to notīrītu. Atjauninot virsrakstu ar `setTitle(text)`, labās puses saturs tiek saglabāts.
+
 ## Lietošanas piemērs
 
 ```js

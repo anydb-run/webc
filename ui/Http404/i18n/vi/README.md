@@ -2,6 +2,10 @@
 
 Thành phần tương tác hiển thị thông báo 404 ở giữa cùng chú ma con bằng kính lỏng, bao gồm hiệu ứng mắt theo dõi, phát tia laser giận dữ và Easter egg nổ-tái sinh khi nhấp, hỗ trợ chuyển đổi địa chỉ mục tiêu và ngôn ngữ ngay tại chỗ qua `setHref` và `$i18n`.
 
+## Các điểm chính khi tích hợp
+
+Với trang tĩnh, chỉ cần truyền địa chỉ trang chủ. Khi ứng dụng một trang cần xử lý thao tác quay lại, hãy cung cấp `onHome(href, event)`. Sau khi chuyển ngôn ngữ, gọi `setHref(next)`, callback sẽ nhận được địa chỉ mới. Khi rời khỏi trang lỗi, gọi `unmount()`.
+
 ## Ví dụ sử dụng
 
 ```js

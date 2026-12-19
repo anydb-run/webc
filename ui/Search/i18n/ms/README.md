@@ -2,25 +2,34 @@
 
 Butang carian kaca kabur bulat yang dipadankan dengan panel penapis timbul, menyokong kekunci pintas `/` dan `Cmd+K`, mengemas kini sumber data carian secara automatik tanpa menyegarkan semasa menukar bahasa, pemilihan atas-bawah melalui papan kekunci, serta susun atur adaptif papan kekunci maya pada peranti mudah alih.
 
+## Perkara penting penyambungan
+
+Buka panel untuk terus menaip. Komponen memuatkan modul senarai carian dan data secara serentak; `Load` dipaparkan semasa menunggu, dan anda boleh cuba semula jika gagal. Apabila hasil dipilih, `onPick(item)` menerima entri lengkap, dan aplikasi yang menentukan cara navigasi. Jika mahu membuka panel sekali sahaja, panggil `searchOpen` dan simpan fungsi penutupan yang dikembalikannya.
+
 ## Contoh penggunaan
 
 ```js
-// Cara 1: Hantar (lang) => pemuat senarai, mengemas kini data secara automatik tanpa menyegarkan semasa menukar bahasa
-const [setList, unmount] = Search(
+const [init, unmount] = Search(
   nav_right,
-  (lang) => fetchCatalog(lang),
   modal_host,
   ([name, , href]) => go(href || '/' + name)
 )
+init(fetchCatalog)
+```
 
-// Cara kedua: Digabungkan dengan $i18n untuk menghantar fungsi pemuatan terkini secara aktif (berkuat kuasa serta-merta semasa panel dibuka)
+Jika data berasal daripada kamus komponen, anda boleh memulakannya terus dalam pemanggil balik kamus. Apabila bahasa berubah, panggil semula `init`; panel yang sudah terbuka akan menyegarkan hasil dengan senarai baharu sambil mengekalkan terma carian.
+
+```js
 const un_i18n = $i18n((copy_title, copy_brief) => {
-  setList(() => [[copy_title, copy_brief, '/Copy']])
+  init(() => [[copy_title, copy_brief, '/Copy']])
 })
 ```
 
+Apabila menutup halaman, panggil `un_i18n()` dahulu untuk membatalkan langganan luaran, kemudian panggil `unmount()` untuk menutup panel dan melepaskan pintasan papan kekunci.
+
 ## Parameter dan eksport
 
-- Eksport lalai `Search(dom, source, pop_dom, onPick)`: memasang butang carian dan kekunci pintas global, mengembalikan `[setList, unmount]`, `setList(nextSource)` juga menerima fungsi pemuatan
-- Eksport bernama `searchOpen(pop_dom, source, onPick, onClose, onPushSub)`: terus memaparkan panel carian dan mengembalikan fungsi penutupan
-- `source(lang)`: fungsi pemuatan yang mengembalikan senarai `[name, brief, href?]` atau Promise, dipanggil semula secara automatik apabila bahasa ditukar
+- Panggil `Search(dom, pop_dom, onPick?)` untuk memasang butang carian dan pintasan papan kekunci; ia mengembalikan `[init, unmount]`. Gunakan `init(sourceGet)` untuk menetapkan atau menggantikan fungsi pemuatan.
+- Eksport bernama `searchOpen(pop_dom, sourceGet, onPick, onClose, onPushSub)`: memaparkan panel carian secara terus dan mengembalikan fungsi penutupan
+- `sourceGet(lang, signal)` menerima kod bahasa dan isyarat pembatalan pilihan, lalu mengembalikan tatasusunan entri atau Promise yang diselesaikan kepada tatasusunan tersebut. Setiap entri ialah `[name, brief, href?]`, iaitu nama, ringkasan, dan pautan pilihan. Jika tiada hasil, ia mengembalikan `[]`. Apabila menukar bahasa, menggantikan sumber data, atau menutup panel, isyarat lama akan dibatalkan, dan hasil yang lewat tidak akan menggantikan senarai baharu.
+- `onPick(item)` menerima entri lengkap yang dipilih dan tidak perlu mengembalikan sebarang nilai. Komponen akan menutup panel serta-merta selepas memanggilnya.

@@ -1,6 +1,10 @@
 # Puhtalt CSS-il põhinev laadimisanimatsioon
 
-`Lg` kujundustokenitel põhinev kerge, üksnes stiilidega ringikujuline laadimisanimatsiooni komponent, mis kasutab vaikimisi tagasihoidlikke neutraalseid halltoone (saab üle kirjutada `--c-load`-iga), kohandub automaatselt vähendatud liikumise sätetega ega sisalda ühtegi JS-i käitusaja eksporti.
+Üksik `Load`-i kaasamine võimaldab kuvata ringikujulist laadimisanimatsiooni. Kui lehel on juba kaasatud `Lg`, rakendatakse selle värvilahendust ja klaasiefekti tausta; ringi värvi saab määrata ka `--c-load`-iga. Komponent kohandub automaatselt süsteemi seadetele, mis vähendavad dünaamilisi efekte, ning eksporditakse ilma JS-ajamita.
+
+## Ühendamise põhipunktid
+
+Asetage `Load`-i sõlm ootavasse piirkonda. Päringu alguses määrake konteinerile `aria-busy`, lõpus eemaldage indikaator ja taastage selle olek. Nupu sees kasutage `Load Sm`, määrake samal ajal ka natiivne `disabled`; kutsuja kontrollib, millal see taastatakse.
 
 ## Kasutusnäide
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: vaikimisi `24x24px` ringikujuline laadimisindikaator
 - `.Load.Sm`: kompaktne `16x16px` reasisene või nupu suurusega indikaator
 - `.Load.Big`: silmatorkav `36x36px` laadimisindikaator
-- `.LoadBox`: tsentreeritud kohahoidjakonteiner (vaikimisi minimaalse kõrgusega `120px`), mida kasutatakse sageli ajutise kohahoidjana enne asünkroonse sisu lisamist
+- `.LoadBox` kuvab laadimisanimatsiooni sisupiirkonna keskel; vaikimisi minimaalne kõrgus on `120px`.
+- `.LoadBox.LoadFloat` kuvab laadimisanimatsiooni vaateakna keskel. See sobib etappideks, mil hüpikakna kood pole veel alla laaditud ja lehel puudub hüpikakna konteiner. See ei takista klõpsamisi.

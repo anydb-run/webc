@@ -2,6 +2,10 @@
 
 Títol de secció lleuger amb un marcador d'anell buit blau `#0071e3`, compatible amb la incorporació de ranures de controls addicionals a la dreta.
 
+## Punts clau d'integració
+
+Només cal passar `O(dom, title)` per generar el títol de la secció. Si cal mostrar botons d'acció a la dreta, proporcioneu `rightRender(extra)`; la funció per desvincular els esdeveniments es retorna com a valor perquè el component del títol la netegi. En actualitzar el títol amb `setTitle(text)`, es manté el contingut de la dreta.
+
 ## Exemple d'ús
 
 ```js

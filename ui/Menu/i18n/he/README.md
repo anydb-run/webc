@@ -2,20 +2,20 @@
 
 לוח ניווט תקרה-צדדי מזכוכית נוזלית חלקה (ללא צל חיצוני), המתכווץ/מופיע באופן חלק וסנכרוני עם סרגל הניווט העליון באמצעות `var(--nav-top, 68px)`, תוך הגדרת מיקום וצמצום גובה אזור הראייה. הוא כולל קו הפרדה לכותרות, שרטוט מרובה רמות (`L3`) ופס אינדיקציה כחול משמאל למצב הנוכחי, ותומך בהצגה דינמית באמצעות CSR ובHydration הדרגתי באמצעות SSG.
 
+## נקודות החיבור
+
+מעבר רשימה של `[label, href, active, level]` מספיק כדי לשמור על התנהגות הקישור הברירת-המובן. לצורך ניווט בתוך האתר, העבירו `onPick(href, index, label)`; הפריט הנבחר יתעדכן לפני הניווט. לתפריט סטטי קיים ניתן להשתמש ב-`menuHydrate` ישירות. בעת הסרה, קראו את פונקציית הניקוי המתאימה.
+
 ## דוגמאות לשימוש
 
 ```js
 import Menu, { menuHydrate } from './ui/Menu/_.js'
 
-const { setItems, setActive, setTitle, unmount } = Menu(
-  host,
-  'תיעוד',
-  [
-    ['התחלה מהירה', '#start', true],
-    ['מבנה התוכן', '#tree', false, 3]
-  ],
-  (href, idx) => {}
-)
+const { init, setActive, unmount } = Menu(host, navigate)
+init('תיעוד', [
+  ['התחלה מהירה', '#start', true],
+  ['מבנה התוכן', '#tree', false, 3]
+])
 
 // הצגת DOM סטטי באמצעות Hydration הדרגתי
 const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
@@ -23,5 +23,8 @@ const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
 
 ## פרמטרים וייצואים
 
-- הייצוא ברירת המחדל `Menu(dom, title, item_li, onPick)`: פריט הוא `[label, href, active, level]`, מחזיר `{ setItems, setActive, setTitle, unmount }`
-- הייצוא בשם `menuHydrate(root, onPick)`: לוקח צומת `.Menu` שהוצג מראש, מחזיר `[setActive, unmount]`
+- `Menu(dom, onPick = null, cls = '')` מרכיב את סרגל הצד ומחזיר `{ root, init, setActive, unmount }`. `cls` יתוסף לשמות המחלקות של צומת השורש.
+- `init(title, item_li)` מעדכן באופן סינכרוני את הכותרת ואת רשימת הקישורים. כל פריט הוא `[label, href, active?, level?]`; כאשר `level` גדול מ-2, משתמשים במחלקות שרטוט כמו `.L3`. אם `level` אינו מצוין, הפריט מנוהל כפריט ברמה ראשונה. אם הכותרת היא מחרוזת ריקה, שורת הכותרת מוסתרת.
+- `setActive(indexOrHref)` מעדכן את הפריט הנוכחי לפי אינדקס (המתחיל מאפס) או לפי כתובת הקישור, וגורם לגלישה למיקום הנראה.
+- לאחר העברת `onPick(href, index, label)`, לפני לחיצה על קישור יתעדכן הפריט הנוכחי, המעבר המקורי ייחסם ותופעל הקריאה. לאחר חזרת הקריאה, היישום יחליט אם לבצע ניווט.
+- ייצוא בשם `menuHydrate(root, onPick = null)`: לוקח שליטה ישירה בצומת `.Menu` שהוצג מראש ומחזיר `[setActive, unmount]`. אם בצומת חסר `.MenuList`, מוחזרות פונקציות פעולה ריקות.

@@ -1,6 +1,10 @@
 # Reine CSS-Ladeanimation
 
-Eine leichte, rein stilbasierte ringförmige Ladeanimationskomponente auf Basis der Design-Tokens von `Lg`. Standardmäßig verwendet sie eine dezente, neutrale Graustufenfärbung (überschreibbar über `--c-load`), passt sich automatisch an Einstellungen für reduzierte Animation an und exportiert keinerlei JS zur Laufzeit.
+Durch einfaches Einbinden von `Load` wird die ringförmige Ladeanimation angezeigt. Wenn `Lg` bereits auf der Seite eingebunden ist, werden dessen Farbschema und der Glas-Hintergrund übernommen. Alternativ kann die Farbe des Rings mit `--c-load` festgelegt werden. Die Komponente passt sich automatisch den Systemeinstellungen an, die dynamische Effekte reduzieren, und wird ohne JS zur Laufzeit exportiert.
+
+## Wichtige Punkte zur Integration
+
+Platzieren Sie das `Load`-Element in dem Bereich, auf den gewartet wird. Zu Beginn der Anfrage setzen Sie `aria-busy` auf dem Container, nach Abschluss entfernen Sie den Indikator und stellen den ursprünglichen Zustand wieder her. Innerhalb von Schaltflächen verwenden Sie `Load Sm` und setzen zusätzlich das native `disabled`-Attribut; die aufrufende Komponente steuert, wann es wieder aktiviert wird.
 
 ## Anwendungsbeispiel
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Standardmäßiger ringförmiger Ladeindikator mit `24x24px`
 - `.Load.Sm`: Kompakter Indikator mit `16x16px` für Inline- oder Button-Größe
 - `.Load.Big`: Auffälliger Ladeindikator mit `36x36px`
-- `.LoadBox`: Zentrierter Platzhaltercontainer (standardmäßige Mindesthöhe `120px`), häufig als Platzhalter vor dem Einbinden asynchroner Inhalte verwendet
+- `.LoadBox` zeigt die Ladeanimation mittig im Inhaltsbereich an. Die standardmäßige Mindesthöhe beträgt `120px`.
+- `.LoadBox.LoadFloat` zeigt die Ladeanimation mittig im Viewport an. Dies eignet sich für Phasen, in denen der Code für ein Pop-up noch nicht heruntergeladen wurde und es auf der Seite noch keinen Container für das Pop-up gibt. Klicks werden dabei nicht blockiert.

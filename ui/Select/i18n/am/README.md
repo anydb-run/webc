@@ -2,19 +2,19 @@
 
 በንጹህ ፋንክሽን የተዘጋጀ የማት ግላስ ወደ ታች የሚወርድ መምረጫ መቆጣጠሪያ፣ በሥራ ጊዜ የአማራጮችን ጽሑፍ በዳይናሚክ ለመዘመን፣ በኪቦርድ የአቅጣጫ ቁልፎች ለመቀያየር እና ከውጭ በመጫን ለመዝጋት ይደግፋል።
 
+## የመግቢያ ዋና ነጥቦች
+
+እያንዳንዱን አቅርቦት `[value, label, meta?]` በሚል ቅርጽ ይገልጻል። ተጠቃሚው ከመረጠ በኋላ `onChange(value)` ይነሳል። ፕሮግራሙ `setVal(value)`ን ሲጠራ በነባሪ ምንም ሳይነግር ያዘምናል፤ ማመሳሰል የሚያስፈልግ ከሆነ `setVal(value, true)` አስተላልፉ። `init(opt_li, val?)` አማራጮችንና የተመረጠውን እሴት በአንድ ጊዜ ያዘምናል፤ እሴቱ ከተዘረጋ ውጤታማ የሆነውን ምርጫ ይጠብቃል፣ ካልተዘረጋ ግን የመጀመሪያውን አማራጭ ይመርጣል፤ ሲያስወግዱ `unmount()`ን ይጠሩ።
+
 ## የአጠቃቀም ምሳሌ
 
 ```js
-const { setVal, getVal, setOpts, unmount } = Select(
-  host,
-  [
-    ['bun', 'bun'],
-    ['npx', 'npx'],
-    ['deno', 'deno']
-  ],
-  'bun',
-  (val) => console.log(val)
-)
+const { init, setVal, getVal, unmount } = Select(host, onChange)
+init([
+  ['bun', 'bun'],
+  ['npx', 'npx'],
+  ['deno', 'deno']
+], 'bun')
 ```
 
 ## መለኪያዎችና የመመለሻ እሴቶች
@@ -24,4 +24,4 @@ const { setVal, getVal, setOpts, unmount } = Select(
 - `val`፡ በነባሪ የሚመረጠው እሴት
 - የአማራጭ ኖዶች `data-val` (እሴት)፣ `.OptTxt` (ጽሑፍ) እና አማራጭ የሆነውን `.OptMeta` (የረዳት ጽሑፍ) ይይዛሉ፤ ይህም ከተባዙ በኋላ በDOM መሠረት እንደገና ማፍገር ያስችላል
 - `onChange(val)`፡ ምርጫው ሲቀየር የሚጠራ ኮልባክ
-- `{ setVal, getVal, setOpts, unmount }`ን ይመልሳል፦ የእሴት ማዋቀር፣ የእሴት ማውጣት፣ አማራጮችን በዳይናሚክ ማዘመን እና ለማስወገድ የሚያስፈልጉ ፋንክሽኖች
+- `Select(dom, onChange?)` `{ init, setVal, getVal, unmount }`ን ይመልሳል። `getVal()` የአሁኑን እሴት ያነባል፤ `init` ግን `onChange`ን አይነሳም።

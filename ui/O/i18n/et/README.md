@@ -2,6 +2,10 @@
 
 Kerge jaotise pealkiri sinise tühja ringi märgisega `#0071e3`, mis toetab lisakomponentide pesade kinnitamist paremale poolele.
 
+## Ühenduse põhipunktid
+
+Piisab funktsiooni `O(dom, title)` edastamisest, et luua alajaotise pealkiri. Kui paremal poolel on vaja kuvada toimingunuppe, edasta `rightRender(extra)` ja tagasta sündmuse lahtiühendamise funktsioon, et pealkirja komponent saaks selle koristada. `setTitle(text)` säilitab pealkirja uuendamisel parempoolse sisu.
+
 ## Kasutusnäide
 
 ```js

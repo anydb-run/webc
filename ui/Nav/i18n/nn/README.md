@@ -2,6 +2,10 @@
 
 Gjennomsiktig, rammelaus navigasjonslinje med spor på begge sider som deler `Lg`-layouttokena `--w-max` og `--pad-x` og er justert til venstre og høgre med innhaldet nedanfor. Ho kan faldast automatisk saman når rullebeholderen rullar ned og gli fram når ein rullar opp. Ho eksporterer òg `[onNav, navEmit]` basert på `rx.hook(true)` for samhandling med eksterne tilstandar som `--nav-top` på tvers av heile sida.
 
+## Viktige punkt ved tilkopling
+
+`dom` blir brukt for navigering, medan `scroll_view` er behaldaren som faktisk rullar. Innhaldet på venstre- og høgresida blir kopla til dei to nodane som blir returnerte. Den valfrie `onState(hidden, floated)` tek imot tilstand for vising/skjuling og sveving. Når sida lastast ut, blir underkomponentane, eksterne abonnement og navigeringa rydda kvar for seg.
+
 ## Bruksempel
 
 ```js

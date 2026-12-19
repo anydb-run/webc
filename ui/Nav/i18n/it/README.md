@@ -2,6 +2,10 @@
 
 Barra di navigazione trasparente e senza bordi con slot su entrambi i lati, che condivide i token di layout `Lg` `--w-max` e `--pad-x` per allinearsi orizzontalmente al contenuto sottostante. Si nasconde automaticamente quando il contenitore scorre verso il basso e riappare in sovraimpressione quando scorre verso l'alto; esporta inoltre `[onNav, navEmit]`, basati su `rx.hook(true)`, per coordinare l'intera pagina con stati esterni come `--nav-top`.
 
+## Punti chiave per l'integrazione
+
+`dom` è destinato alla navigazione, mentre `scroll_view` è il contenitore in cui avviene lo scorrimento. I contenuti di sinistra e di destra vengono agganciati rispettivamente ai due nodi restituiti. La callback opzionale `onState(hidden, floated)` riceve gli stati di visibilità e di floating. Al momento della rimozione della pagina, si puliscono separatamente i componenti figli, le sottoscrizioni esterne e la navigazione.
+
 ## Esempio di utilizzo
 
 ```js

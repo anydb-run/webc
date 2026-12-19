@@ -2,6 +2,10 @@
 
 ’n Sentraalgeplaasde 404-boodskap en interaktiewe vloeibareglas-spookiekomponent, met oogvolging, woedelaser-afvuur en ’n klik-ontploffing-hergeboorte-eier; ondersteun die plaaslike oorskakeling van die teikenadres en taal deur `setHref` en `$i18n`.
 
+## Toegangspunte
+
+Vir statiese webwerwe hoef slegs die tuisbladadres oorgedra te word. As 'n eenbladtoepassing die terugoperasie moet oorneem, verskaf `onHome(href, event)`. Ná 'n taalwisseling, roep `setHref(next)` aan; die terugroei ontvang die nuwe adres. Roep `unmount()` aan wanneer 'n foutbladsy verlaat word.
+
 ## Gebruiksvoorbeeld
 
 ```js

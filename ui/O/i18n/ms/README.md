@@ -2,6 +2,10 @@
 
 Tajuk bab ringan dengan penanda gelang kosong biru `#0071e3`, menyokong pemasangan slot kawalan tambahan di sebelah kanan.
 
+## Titik utama penyambungan
+
+Cukup hantar `O(dom, title)` untuk menjana tajuk subseksyen. Apabila butang tindakan perlu diletakkan di sebelah kanan, sediakan `rightRender(extra)` dan pulangkan fungsi nyahikat acara sebagai nilai pulangan kepada komponen tajuk untuk pembersihan. `setTitle(text)` mengkekalkan kandungan di sebelah kanan apabila mengemas kini tajuk.
+
 ## Contoh penggunaan
 
 ```js

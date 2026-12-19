@@ -2,6 +2,10 @@
 
 Şeffaf ve çerçevesiz, iki yanı yuvalı gezinme çubuğu; altındaki içerikle yatay olarak hizalanmak üzere `Lg` düzen belirteçleri `--w-max` ve `--pad-x`'i paylaşır; kaydırma kapsayıcısıyla birlikte aşağı kaydırıldığında otomatik olarak gizlenmeyi, yukarı kaydırıldığında ise ortaya çıkmayı destekler ve `rx.hook(true)` tabanlı `[onNav, navEmit]`'i dışa aktararak tüm sayfanın `--nav-top` gibi harici durumlarla bağlantılı çalışmasını sağlar.
 
+## Entegrasyon için önemli noktalar
+
+`dom` navigasyon için kullanılır, `scroll_view` ise kaydırmanın gerçekleştiği asıl konteynerdir. Sol ve sağdaki içeriği, geri döndürülen iki düğüm üzerine ayrı ayrı bağlayın. İsteğe bağlı `onState(hidden, floated)`, gizli/görünür ve yüzen durumları alır. Sayfa kaldırıldığında alt bileşenler, harici abonelikler ve navigasyon ayrı ayrı temizlenir.
+
 ## Kullanım örneği
 
 ```js

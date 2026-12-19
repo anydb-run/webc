@@ -2,6 +2,10 @@
 
 Prosojna navigacijska vrstica brez okvirja z režama na obeh straneh, ki uporablja skupna razporeditvena žetona `Lg` `--w-max` in `--pad-x`, da se na levi in desni poravna s spodnjo vsebino. Ob drsenju navzdol v drsnem vsebniku se samodejno skrije, ob drsenju navzgor pa se prikaže kot plavajoča vrstica. Izvaža tudi `[onNav, navEmit]` na osnovi `rx.hook(true)` za usklajevanje zunanjih stanj, kot je `--nav-top`, po celotni strani.
 
+## Ključne točke povezave
+
+`dom` se uporablja za navigacijo, `scroll_view` pa je vsebnik, v katerem dejansko poteka pomikanje. Vsebino na levi in desni strani priključite na oba vrnjena vozlišča. Izbirni `onState(hidden, floated)` sprejema stanja skritosti in lebdenja. Ob odstranitvi strani ločeno počistite podkomponente, zunanje naročnine in navigacijo.
+
 ## Primer uporabe
 
 ```js

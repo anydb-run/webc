@@ -2,6 +2,10 @@
 
 Sentral na 404 prompt at interactive na liquid-glass ghost component, kasama ang eye-tracking, galit na pagpapalabas ng laser, at Easter egg ng pagsabog at muling pagkabuhay kapag kinlik; sinusuportahan ang in-place na pagpapalit ng target na address at wika gamit ang `setHref` at `$i18n`.
 
+## Mga Pangunahing Punto sa Pag-access
+
+Para sa static site, ipasa lamang ang address ng homepage. Kapag kailangang kontrolin ng single-page application ang back operation, magbigay ng `onHome(href, event)`. Pagkatapos ng pagpalit ng wika, tawagin ang `setHref(next)`; matatanggap ng callback ang bagong address. Kapag umalis sa error page, tawagin ang `unmount()`.
+
 ## Halimbawa ng paggamit
 
 ```js

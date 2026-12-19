@@ -2,6 +2,10 @@
 
 Barra de navegación transparente e sen bordos con rañuras a ambos os lados, que comparte os tokens de deseño `Lg` `--w-max` e `--pad-x` para aliñarse á esquerda e á dereita co contido inferior, permite recolerse automaticamente ao desprazarse cara abaixo no contedor de desprazamento e emerxer ao desprazarse cara arriba, e exporta `[onNav, navEmit]` baseados en `rx.hook(true)` para sincronizar con estados externos como `--nav-top` en toda a páxina.
 
+## Puntos clave da integración
+
+`dom` úsase para alogar a navegación, e `scroll_view` é o contedor onde ocorre o baleiro. Colócanse os contidos da esquerda e da dereita, respectivamente, nos dous nós devoltos. A opcional `onState(hidden, floated)` recibe os estados de visibilidade e flotación. Ao descolocar a páxina, limpanse por separado os compoñentes filiais, as subscricións externas e a navegación.
+
 ## Exemplo de uso
 
 ```js

@@ -2,6 +2,10 @@
 
 'n Deursigtige, raamlose dubbelkantige sleuf-navigasiebalk wat die `Lg`-uitlegtoekenners `--w-max` en `--pad-x` deel en met die inhoud daaronder links en regs belyn is, met ondersteuning vir outomatiese intrekking by afrol en verskyning by oprol van die rolkothouer, en eksporteer `[onNav, navEmit]` op grond van `rx.hook(true)` om eksterne toestande soos `--nav-top` oor die hele bladsy te koördineer.
 
+## Aansluitpunte
+
+`dom` word gebruik om die navigasie te huisves, terwyl `scroll_view` die houer is waar skrolwerklik plaasvind. Hang die linker- en regterinhoud onderskeidelik aan die twee teruggegee nodusse. Die opsionele `onState(hidden, floated)` ontvang sigbaarheids- en zweeftoestande. Wanneer die bladsy ontlas word, skoon onderskeidelik die subkomponente, eksterne intekeninge en navigasie.
+
 ## Gebruiksvoorbeeld
 
 ```js

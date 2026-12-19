@@ -1,6 +1,10 @@
 # Pure-CSS ŝarĝa animacio
 
-Malpeza ringforma ŝarĝa animacia komponanto realigita per nur stiloj surbaze de la dezajnaj jetonoj `Lg`; ĝi defaŭlte uzas moderan neŭtralan grizan koloraron (superigeblan per `--c-load`), aŭtomate adaptiĝas al malstreĉitaj animaciaj agordoj kaj havas neniun JS-rultempan eksportaĵon.
+Nura enkonduko de `Load` sufiĉas por montri rondan ŝarĝan animacion. Se la paĝo jam enkondukis `Lg`, la komponento uzos ties kolorskemon kaj vitran fonon; oni ankaŭ povas agordi la koloron de la ringo per `--c-load`. La komponento aŭtomate adaptiĝas al sistemaj agordoj pri reduktitaj dinamaj efikoj, kun eksporto sen JS-rultempo.
+
+## Enkondukaj punktoj
+
+Metu la `Load`-nodon en la areon, kiu atendas. Kiam la peto komenciĝas, agordu `aria-busy` de la ujo; post ĝia fino, forigu la indikilon kaj restarigu tiun staton. En butonoj uzu `Load Sm` kaj samtempe agordu la originan `disabled`; la vokanto kontrolu, kiam ĝi estas restarigita.
 
 ## Ekzemplo de uzo
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: defaŭlta ringforma ŝarĝa indikilo je `24x24px`
 - `.Load.Sm`: kompakta indikilo je `16x16px` por enlinia uzo aŭ butonoj
 - `.Load.Big`: okulfrapa ŝarĝa indikilo je `36x36px`
-- `.LoadBox`: centrita rezervloka ujo (defaŭlta minimuma alto `120px`), ofte uzata kiel rezervloko antaŭ ol asinkrone aliĝi enhavon
+- `.LoadBox` montras la ŝarĝan animacion centre en la enhava areo, kun defaŭlta minimuma alto de `120px`.
+- `.LoadBox.LoadFloat` montras la ŝarĝan animacion centre en la vidkampo, kio taŭgas por la etapo, kiam la kodo de pop-up-fenestro ankoraŭ ne tute elŝutiĝis kaj en la paĝo ankoraŭ ne ekzistas ujo por tia fenestro. Ĝi ne blokas klakojn.

@@ -2,6 +2,10 @@
 
 Komponen interaktif hantu kecil kaca cecair dengan mesej 404 di tengah, termasuk mata yang menjejaki pergerakan, tembakan laser kemarahan, serta easter egg letupan dan kelahiran semula apabila diklik; menyokong penukaran alamat sasaran dan bahasa secara setempat melalui `setHref` dan `$i18n`.
 
+## Perkara Penting Penyepaduan
+
+Untuk tapak statik, cukup hantar alamat halaman utama. Apabila aplikasi satu halaman perlu mengambil alih operasi pemulangan, sediakan `onHome(href, event)`. Selepas menukar bahasa, panggil `setHref(next)`; fungsi balik akan menerima alamat baharu. Apabila meninggalkan halaman ralat, panggil `unmount()`.
+
 ## Contoh penggunaan
 
 ```js

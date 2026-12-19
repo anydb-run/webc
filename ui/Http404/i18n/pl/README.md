@@ -2,6 +2,10 @@
 
 Wyśrodkowany komunikat 404 z interaktywnym komponentem małego ducha z ciekłego szkła, obejmującym śledzenie wzrokiem, strzelanie gniewnym laserem oraz easter egg w postaci eksplozji i odrodzenia po kliknięciu. Obsługuje natychmiastową zmianę docelowego adresu i języka za pomocą `setHref` oraz `$i18n`.
 
+## Kluczowe punkty integracji
+
+W przypadku statycznej witryny wystarczy przekazać adres strony głównej. Gdy aplikacja jednokartkowa (SPA) wymaga przejęcia obsługi nawigacji wstecz, należy dostarczyć `onHome(href, event)`. Po zmianie języka wywołaj `setHref(next)`; wywołanie zwrotne przyjmie nowy adres. Przed opuszczeniem strony błędu wywołaj `unmount()`.
+
 ## Przykład użycia
 
 ```js

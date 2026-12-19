@@ -2,20 +2,20 @@
 
 ምንም ጠርዝ የሌለው ፈሳሽ መስታወት የጣሪያና የጎን የመራመጃ ፓነል (ውጫዊ ጥላ የለውም)፤ `var(--nav-top, 68px)` አማካይነት ከላይኛው የመራመጃ አሞሌ ጋር በመሆን ሲደረቅ/ሲጋለጥ በሙሉነት ይንቀሳቀሳል፣ የሚታየውን ክልል ከፍታም ይገድባል። በውስጡ የርዕስ መከፋፈያ መስመር፣ ብዙ ደረጃዎች ያላቸው የመግቢያ ማራከቢያዎች (`L3`) እና የአሁኑን ሁኔታ የሚያመለክት በግራ የሚገኝ ሰማያዊ መመልከቻ አሞሌ አለው፤ የCSR ዳይናሚክ ሪንደሪንግን እና የSSG ቀስ በቀስ ሃይድሬሽንን ይደግፋል።
 
+## የመግቢያ ዋና ነጥቦች
+
+`[label, href, active, level]` ዝርዝሩን በማስገባት የማያያዙን ተፈጥሯዊ ባህሪ ማስገረመት ይቻላል። በውስጥ ጣቢያ መራመድ ከሆነ `onPick(href, index, label)`ን ያስገቡ፤ የተመረጠው አማራጭ በቅድሚያ ይዘመናል። ከቀድሞ የነበረ ስታቲክ ሜኑ ካለ `menuHydrate`ን በቀጥታ ማያያዝ ይቻላል። በማስወገድ ጊዜ ተዛማጁን የማጽዳት ፋንክሽን ይጠሩ።
+
 ## የአጠቃቀም ምሳሌ
 
 ```js
 import Menu, { menuHydrate } from './ui/Menu/_.js'
 
-const { setItems, setActive, setTitle, unmount } = Menu(
-  host,
-  'ሰነድ',
-  [
-    ['ፈጣን መጀመሪያ', '#start', true],
-    ['የመዝገብ መዋቅር', '#tree', false, 3]
-  ],
-  (href, idx) => {}
-)
+const { init, setActive, unmount } = Menu(host, navigate)
+init('ሰነድ', [
+  ['ፈጣን መጀመሪያ', '#start', true],
+  ['የመዝገብ መዋቅር', '#tree', false, 3]
+])
 
 // ደረጃ-በደረጃ ሃይድሬሽን የሚከናወን ስታቲክ DOM ሪንደሪንግ
 const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
@@ -23,5 +23,8 @@ const [syncActive, unHydrate] = menuHydrate(document.querySelector('.Menu'))
 
 ## መለኪያዎች እና ማውጣት
 
-- የነባሪው ማውጣት `Menu(dom, title, item_li, onPick)`፤ አባላት `[label, href, active, level]` ሲሆኑ፣ `{ setItems, setActive, setTitle, unmount }` ይመልሳል
-- የተሰየመ ማውጣት `menuHydrate(root, onPick)`፤ ከቀድሞ የተሪንደረውን `.Menu` ኖድ በቀጥታ ይቆጣጠራል፣ `[setActive, unmount]` ይመልሳል
+- `Menu(dom, onPick = null, cls = '')` የጎን ሜኑን ያስገጥማል እና `{ root, init, setActive, unmount }`ን ይመልሳል። `cls` ወደ መሠረታዊ ኖድ ክላስ ይጨመራል።
+- `init(title, item_li)` ርዕስንና የማያያዝ ዝርዝሩን በአንድ ጊዜ ይዘምናል። እያንዳንዱ አባል `[label, href, active?, level?]` ነው፤ `level` ከ2 በላይ ከሆነ `.L3` ወዘተ የመደበኛ ማስገቢያ ክላሶች ይጠቀማል፣ ካልተጠቀሰ ደግሞ እንደ የመጀመሪያ ደረጃ አባል ይቆጠራል። ርዕሱ ባዶ ስትሪንግ ከሆነ የርዕስ አምዱ ይደበቃል።
+- `setActive(indexOrHref)` ከዜሮ ጀምሮ በሚቆጠር ኢንዴክስ ወይም በማያያዝ አድራሻ የአሁኑን አማራጭ ይዘምናል እና ወደ አስተማማኝ ቦታ ይራመዳል።
+- `onPick(href, index, label)` ከተሰጠ፣ ማያያዙን ከመጫን በፊት የአሁኑን አማራጭ ይዘምናል፣ ተፈጥሯዊውን ወደ ሌላ ገጽ ማሸጋገር ይከለክላል እና ማስመለሻውን ይጠራል፤ ማስመለሻው ከተጠናቀቀ በኋላ ለመራመዱ አፕሊኬሽኑ ይወስናል።
+- የተባለውን የተሰጠ ስም ያለው አውጪ `menuHydrate(root, onPick = null)`፦ ከቀድሞ የተሠራውን `.Menu` ኖድ በቀጥታ ይቆጣጠራል እና `[setActive, unmount]`ን ይመልሳል። ኖዱ `.MenuList` ካልያዘ ባዶ የሥራ ፋንክሽን ይመልሳል።

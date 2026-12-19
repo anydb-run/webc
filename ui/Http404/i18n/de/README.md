@@ -2,6 +2,10 @@
 
 Zentrierte 404-Anzeige mit interaktivem „Flüssigglas-Geist“, inklusive Augennachführung, wütenden Laserstrahlen und einem Easter Egg, bei dem der Geist beim Klicken explodiert und wieder erscheint. Über `setHref` und `$i18n` lassen sich Zieladresse und Sprache direkt wechseln.
 
+## Wichtige Punkte zur Anbindung
+
+Bei statischen Websites genügt es, die Adresse der Startseite zu übergeben. Wenn eine Single-Page-Application die Rückwärtsnavigation übernehmen soll, stellen Sie `onHome(href, event)` bereit. Nach einem Sprachwechsel rufen Sie `setHref(next)` auf; der Callback erhält die neue Adresse. Beim Verlassen der Fehlerseite rufen Sie `unmount()` auf.
+
 ## Anwendungsbeispiel
 
 ```js

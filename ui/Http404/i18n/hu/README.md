@@ -2,6 +2,10 @@
 
 Középre igazított 404-es üzenetet mutató, folyékonyüveg kis szellemmel interaktív komponens, amely szemkövetést, dühös lézerlövöldözést és kattintásra történő felrobbanás-újjászületés easter egget tartalmaz. A `setHref` és `$i18n` segítségével a célcímet és a nyelvet közvetlenül, az oldal helyén lehet váltani.
 
+## Bekapcsolási tudnivalók
+
+Statisztikus webhelyek esetén elegendő megadni a kezdőlap címét. Ha az egyoldalas alkalmazásnak át kell vennie a visszatérési műveletet, biztosítson egy `onHome(href, event)` függvényt. Nyelv váltásakor hívja meg a `setHref(next)` függvényt; a visszahívás során megkapja az új címet. A hibaoldal elhagyásakor hívja meg az `unmount()` függvényt.
+
 ## Használati példa
 
 ```js

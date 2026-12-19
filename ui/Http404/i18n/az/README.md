@@ -2,6 +2,10 @@
 
 Mərkəzdə yerləşdirilmiş 404 bildirişi və maye şüşədən hazırlanmış kiçik ruh interaktiv komponenti; göz bəbəyinin izləməsi, qəzəbli lazer atəşi və kliklə partlayaraq yenidən canlanma gizli funksiyalarını əhatə edir. `setHref` və `$i18n` vasitəsilə hədəf ünvanı və dili yerindəcə dəyişmək mümkündür.
 
+## Giriş nöqtələri
+
+Statik saytlar üçün yalnız ana səhifənin ünvanını ötürmək kifayətdir. Qayıtma əməliyyatını idarə etməli olan tək səhifəli tətbiqlər üçün `onHome(href, event)` təmin edin. Dili dəyişdikdən sonra `setHref(next)` çağırın; geri çağırma yeni ünvanı alacaq. Səhv səhifəsindən çıxarkən `unmount()` çağırın.
+
 ## İstifadə nümunəsi
 
 ```js

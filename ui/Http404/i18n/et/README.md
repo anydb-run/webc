@@ -2,6 +2,10 @@
 
 Keskele joondatud 404-teate ja vedelklaas-efektiga väikese kummituse interaktiivne komponent, mis sisaldab silmamunade jälgimist, vihase laseri tulistamist ning klõpsamisel plahvatamise ja taassünni üllatust. Toetab sihtaadressi ja keele kohapealset vahetamist `setHref` ja `$i18n` abil.
 
+## Ühenduse võtmepunktid
+
+Staatilise veebisaidi puhul piisab avalehe aadressi edastamisest. Ühelehelisel rakendusel, kui vaja tagasiliikumist üle võtta, pakkuge `onHome(href, event)`. Keele vahetamisel kutsuge `setHref(next)`; tagasisõnumis saate uue aadressi. Vealehelt lahkudes kutsuge `unmount()`.
+
 ## Kasutusnäide
 
 ```js

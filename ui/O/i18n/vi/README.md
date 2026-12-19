@@ -2,6 +2,10 @@
 
 Tiêu đề chương nhẹ với dấu vòng tròn rỗng màu xanh `#0071e3`, hỗ trợ gắn các slot điều khiển bổ sung ở phía bên phải.
 
+## Điểm chính khi tích hợp
+
+Chỉ cần truyền `O(dom, title)` là có thể tạo tiêu đề tiểu mục. Khi cần đặt nút thao tác ở bên phải, hãy cung cấp `rightRender(extra)`, trả về hàm hủy liên kết sự kiện để thành phần tiêu đề dọn dẹp. `setTitle(text)` khi cập nhật tiêu đề sẽ giữ nguyên nội dung bên phải.
+
 ## Ví dụ sử dụng
 
 ```js

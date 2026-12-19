@@ -2,6 +2,10 @@
 
 Ortalanmış 404 uyarısı ile sıvı camdan yapılmış küçük bir hayaletle etkileşim bileşeni; göz takibi, öfkeli lazer ateşleme ve tıklayınca patlayıp yeniden doğma sürprizi içerir. `setHref` ve `$i18n` ile hedef adresi ve dili yerinde değiştirilebilir.
 
+## Bütünleşme noktaları
+
+Statik siteler için yalnızca ana sayfa adresini iletmeniz yeterlidir. Tek sayfalık uygulamaların geri dönüş işlemini devralması gerektiğinde `onHome(href, event)` sağlanmalıdır. Dil değiştirildikten sonra `setHref(next)` çağrılır, geri çağırma yeni adresi alır. Hata sayfasından ayrılırken `unmount()` çağrılır.
+
 ## Kullanım örneği
 
 ```js

@@ -2,6 +2,10 @@
 
 Earrann eadar-ghnìomhach meadhanach airson teachdaireachd 404 is sìthiche bheag de ghlainne leaghte, a’ toirt a-steach sùilean a’ leantainn, losgadh leusair feargach, is easter egg far a sèidh e is a re-bhreith nuair a bhriogas tu air; a’ toirt taic do ghluasad an t-seòlaidh-tarsnach is a’ chànan aig an aon àite tro `setHref` is `$i18n`.
 
+## Prìomh phuingean ceangail
+
+Airson làrach stèidhichte, cuir seachad seòladh an duilleig-dhachaigh a-mhàin. Ma dh'fheumas aplacaid aon-dhuilleig an siubhal air ais a ghabhail os làimh, solàthraich `onHome(href, event)`. Às dèidh cànan atharrachadh, gairm `setHref(next)`; gheibh an call-back an seòladh ùr. Nuair a dh'fhalas tu an duilleig mhearachd, gairm `unmount()`.
+
 ## Eisimpleir cleachdaidh
 
 ```js

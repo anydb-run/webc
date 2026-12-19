@@ -1,6 +1,10 @@
 # Hrein CSS-hleðsluhreyfing
 
-Léttur hringlaga hleðsluþáttur í hreinum stíl, byggður á hönnunarefnum `Lg`. Sjálfgefið róslegt hlutlaust gráskema (hægt að yfirskrifa með `--c-load`), aðlagast sjálfkrafa stillingum fyrir minnkaða hreyfingu, án nokkurs JS-runtime-útflutnings.
+Það nægir að innleiða `Load` sérstaklega til að sýna hringlaga hleðsluandliti. Ef `Lg` er þegar innleitt á síðunni eru litakerfið og glerbakgrunnurinn notaðir sjálfstæðir, en einnig má stilla lit hringarins með `--c-load`. Íhluturinn aðlagast sjálfkrafa kerfisstillingunni um minni hreyfingar og virkar án JS-lyftiforritunar.
+
+## Aðalatriði við innleiðingu
+
+Settu `Load`-hnútinn á svæðið sem bíður eftir niðurstöðum. Þegar beiðni hefst skaltu setja `aria-busy` á kúpuna, en þegar henni lýkur skaltu fjarlægja vísibikann og endurstilla stöðuna. Notaðu `Load Sm` inni í hnappi og stilltu jafnframt innbyggða `disabled`-eiginleikann; það er kallandið sem ákveður hvenær hann er aftur virkjaður.
 
 ## Notkunardæmi
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Sjálfgefinn hringlaga hleðsluvísir, `24x24px`
 - `.Load.Sm`: Þröngur, `16x16px` vísir í innlínuskeyti eða hnappastærð
 - `.Load.Big`: Áberandi hleðsluvísir, `36x36px`
-- `.LoadBox`: Miðjupláshaldari (sjálfgefin lágmarkshæð `120px`), oft notað sem pláshaldari áður en ósamstæðugt efni er fest
+- `.LoadBox` sýnir hleðsluandlitið miðsvæðis í innihaldsgeiranum; sjálfgefin lágmarks hæð er `120px`.
+- `.LoadBox.LoadFloat` sýnir hleðsluandlitið miðsvæðis á sýnisgeiranum og hentar vel á því stigi þegar kóði sprettigluggans er ekki enn sóttur og enginn sprettigluggakúpur er til á síðunni. Hann kemur ekki í veg fyrir smelli.

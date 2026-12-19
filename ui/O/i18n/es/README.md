@@ -2,6 +2,10 @@
 
 Título de sección ligero con marcador de anillo hueco azul `#0071e3`, compatible con el montaje de ranuras de controles adicionales en el lado derecho.
 
+## Puntos clave de integración
+
+Con pasar solo `O(dom, title)` es suficiente para generar el título de la sección. Si se necesita colocar un botón de acción a la derecha, proporcione `rightRender(extra)`; la función de desvinculación de eventos se devolverá al componente del título para su limpieza. Al actualizar el título con `setTitle(text)`, se mantendrá el contenido de la derecha.
+
 ## Ejemplo de uso
 
 ```js

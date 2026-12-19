@@ -2,6 +2,10 @@
 
 `#0071e3` mavi içi boş halka işaretiyle hafif bir bölüm başlığı; sağ tarafa ek kontrol yuvası bağlamayı destekler.
 
+## Erişim Noktaları
+
+Yalnızca `O(dom, title)` geçirmek, alt bölüm başlığı oluşturmak için yeterlidir. Sağ tarafta işlem düğmeleri yerleştirilmesi gerektiğinde `rightRender(extra)` sağlayın ve olay bağlantı kaldırma fonksiyonunu başlık bileşeninin temizlemesi için geri dönüş değeri olarak iletin. `setTitle(text)` ile başlık güncellendiğinde sağdaki içerik korunur.
+
 ## Kullanım örneği
 
 ```js

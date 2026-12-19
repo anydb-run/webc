@@ -2,6 +2,10 @@
 
 Ein sentrert 404-varsel og ein interaktiv komponent med ein liten spøkelse i flytande glas. Han inneheld augen som følgjer peikaren, sinna laserfyr og eit påskeegg med eksplosjon og gjenfødelse ved klikk. Støttar å bytte måladresse og språk på staden med `setHref` og `$i18n`.
 
+## Viktige punkt ved tilkopling
+
+Statistiske nettstader: Det er nok å sende inn adressa til startsida. Når ein éinsidesapplikasjon skal ta over returhandteringa, leverer ein `onHome(href, event)`. Etter språkskifting kallar ein `setHref(next)`, og tilbakekallet mottar den nye adressa. Når ein forlèt feilsida, kallar ein `unmount()`.
+
 ## Brukarsexempel
 
 ```js

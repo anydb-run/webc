@@ -2,6 +2,10 @@
 
 Centrita 404-raporto kaj interagiva komponanto de likvavitra fantometo, inkluzive de sekvado de la okuloj, pafado de koleraj laseraj rajoj kaj kaŝita funkcio de eksplodo-re-naskiĝo per klako; ebligas surloke ŝanĝi la celadreson kaj lingvon per `setHref` kaj `$i18n`.
 
+## Ĉefaj punktoj de alĵigo
+
+Por statika retejo, sufiĉas transdoni la adreson de la ĉefpaĝo. Kiam unupaga aplikaĵo devas regi la revenan operacion, provizu `onHome(href, event)`. Post ŝanĝo de lingvo, vokiu `setHref(next)`, kaj la rekvoko ricevos la novan adreson. Kiam oni forlasas la erarpaĝon, vokiu `unmount()`.
+
 ## Ekzemploj de uzo
 
 ```js

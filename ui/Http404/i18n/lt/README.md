@@ -2,6 +2,10 @@
 
 Suvienodrintas 404 pranešimas su interaktyviu skysto stiklo vaiduokliuku: akys seka žvilgsnį, galima paleisti pykčio lazerį, o paspaudus komponentas sprogsta ir atgimsta. Per `setHref` ir `$i18n` galima vietoje pakeisti tikslinę nuorodą ir kalbą.
 
+## Prieigos pagrindai
+
+Statinei svetainei pakanka perduoti pagrindinio puslapio adresą. Jei vieno puslapio programai reikia perimti grąžinimo veiksmą, pateikite `onHome(href, event)`. Pakeitus kalbą, iškvieskite `setHref(next)` – atšaukiamoji funkcija gaus naują adresą. Paliekant klaidos puslapį, iškvieskite `unmount()`.
+
 ## Naudojimo pavyzdys
 
 ```js

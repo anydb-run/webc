@@ -2,6 +2,10 @@
 
 `#0071e3` ko'k ichi bo'sh halqa belgisi bilan yengil bo'lim sarlavhasi, o'ng tomonda qo'shimcha boshqaruv elementlari yuvalog'ini ulashni qo'llab-quvvatlaydi.
 
+## Интеграция нуқталари
+
+Факат `O(dom, title)` ни ўтказиш кичик бўлим сарлавҳасини ҳосил қилишга кифоя. Ўнг томонда амал тугмаларини жойлаштириш зарур бўлса, `rightRender(extra)` ни тақдим этинг ва воқеаларни ажратиш функциясини қайтариш қиймати сифатида сарлавҳа компонентига тозалаш учун топширинг. `setTitle(text)` орқали сарлавҳани янгилаганда ўнг томондаги мазмун сақланиб қолади.
+
 ## Ishlatish misoli
 
 ```js

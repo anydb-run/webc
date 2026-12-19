@@ -2,6 +2,10 @@
 
 Isang magaan na heading ng kabanata na may marka ng asul na hollow circle na `#0071e3`, na sumusuporta sa pag-attach ng mga karagdagang control slot sa kanang bahagi.
 
+## Mga Pangunahing Punto sa Pag-access
+
+Sapat na ang pagpasa ng `O(dom, title)` para makagawa ng subtitle. Kapag kailangan mong maglagay ng operasyon button sa kanan, ibigay ang `rightRender(extra)`, at ipasa ang event unbind function bilang return value para malinis ng title component. Kapag nag-update ng pamagat gamit ang `setTitle(text)`, panatilihin ang nilalaman sa kanan.
+
 ## Halimbawa ng paggamit
 
 ```js

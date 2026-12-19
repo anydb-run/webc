@@ -2,10 +2,15 @@
 
 Kasutatakse lehe ülaosas keskel paikneva suure pealkirja ja alapealkirja kombinatsioon, mis saavutab `background-clip: text`-i ja Crisp'i sisemise varju abil selge graveeritud tekstuuri.
 
+## Liitmise põhipunktid
+
+Kinnitamise järgselt kutsuge `init(title, brief?)`, et sünkroonselt seadistada pealkirja ja alapealkirja. Kui teine argument jäetakse välja, tühistatakse alapealkiri. Keele vahetamisel algne sõlm säilitatakse, lehe hävitamisel kutsuge `unmount()`.
+
 ## Kasutusnäide
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Mинimaalne mitmeplatvormiline komponentide kogu')
+const [init, unmount] = H1(host)
+init('WebC', 'Minimaalne ristplatvormide komponentide teek')
 ```
 
 ## Parameetrid ja tagastusväärtused
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Mинimaalne mitmeplatvo
 - `dom`: kinnitamise perenoodus
 - `title`: pealkirja tekst
 - `brief`: alapealkirja tekst
-- Tagastab `[setTitle, setBrief, unmount]`: pealkirja uuendus, alapealkirja uuendus ja lahtivõtmise puhastusfunktsioonid
+- Tagastab `[init, unmount]`, mida kasutatakse sisu uuendamiseks ja komponendi demonteerimiseks.

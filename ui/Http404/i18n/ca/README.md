@@ -2,6 +2,10 @@
 
 Componente interactiu amb un petit fantasma de vidre líquid i un missatge 404 centrat, que inclou seguiment ocular, llançament de làsers d'ira i un ou de Pasqua d'explosió i renaixement en fer-hi clic. Permet canviar in situ l'adreça de destinació i l'idioma mitjançant `setHref` i `$i18n`.
 
+## Punts clau de la integració
+
+Per als llocs estàtics, només cal passar l'adreça de la pàgina d'inici. Si una aplicació d'una sola pàgina necessita gestionar l'operació de retrocés, proporcioneu `onHome(href, event)`. Després de canviar d'idioma, crideu `setHref(next)`; el callback rebra la nova adreça. En sortir de la pàgina d'error, crideu `unmount()`.
+
 ## Exemple d'ús
 
 ```js

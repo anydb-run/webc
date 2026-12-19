@@ -2,16 +2,22 @@
 
 በንጹሕ CSS የተገነባ የሚንሳፈፍ መለያ የግቤት ሳጥን፤ ግቤት ሳይኖር መለያው በመሃል ተቀምጦ የቦታ ምልክት ሆኖ ያገለግላል፣ ስለታም ሲደረግ ወይም ይዘት ሲኖር ደግሞ በሙሉነት ተጠብቶ ወደ ላይ ጫፍ መለያነት ይቀየራል፤ በተጨማሪም ቋንቋ ሲቀየር የግቤት ይዘትንና ስለታምን ሳይጠፋ መለያውንና ምልክቱን በቦታው ለማዘመን የሚያስችል ቀላል የማስገጠሚያ ፈንክሽን ይሰጣል።
 
+## የመግቢያ ዋና ነጥቦች
+
+ለማስገጠም ኮንቴነር ብቻ ያስፈልጋል። በነባሪ የባዶ ጽሑፍ ሳጥን ይፈጠራል። `init(label, hint?)` አንድ ጊዜ የሚንሸራተት መለያውንና የትኩረት ማሳሰቢያውን ያዘጋጃል፤ የእታወቅ ዋጋ፣ የግዴታነት እና የተከለለ ሁኔታ በቀጥታ በነባሪው የእታወቂ ሳጥን ይቆጣጠራሉ። ፎርሙን ከማስወገድዎ በፊት `unmount()`ን ይጠቀሙ።
+
+ለስለት [InputPassword](https://webc.site/zh/ui/InputPassword)ን፣ ለማረጋገጫ ኮድ ደግሞ [InputCode](https://webc.site/zh/ui/InputCode)ን መጠቀም ይቻላል። የስለት ሳጥኖችና ከቀድሞ የነበረ መለያ ጋር የተያያዙ የማረጋገጫ ኮድ ሳጥኖች ሁሉ `[input, init, unmount]`ን ይመልሳሉ።
+
 ## የአጠቃቀም ምሳሌ
 
 ```js
-const [in_email, setEmail, un_email] = Input(form, '', 'email'),
-  [in_pass, setPass, un_pass] = Input(form, '', 'password'),
-  [in_url, setUrl, un_url] = Input(form, DEFAULT_URL, 'url', 'Sm Mono'),
+const [in_email, initEmail, un_email] = Input(form, '', 'email'),
+  [in_pass, initPass, un_pass] = InputPassword(form),
+  [in_url, initUrl, un_url] = Input(form, DEFAULT_URL, 'url', 'Sm Mono'),
   un_t = $i18n((email, pass, pass_hint, verify_url) => {
-    setEmail(email)
-    setPass(pass, pass_hint(8))
-    setUrl(verify_url)
+    initEmail(email)
+    initPass(pass, pass_hint(8))
+    initUrl(verify_url)
   })
 ```
 
@@ -20,15 +26,15 @@ const [in_email, setEmail, un_email] = Input(form, '', 'email'),
 ```html
 <label class="Input">
   <input type="email" placeholder=" ">
-  <span>Email</span>
+  <span class="LgEllipsis">Email</span>
 </label>
 ```
 
 ## መገናኛዎችና መለኪያዎች
 
-- `Input(dom, val = '', type = 'text', cls = '')`፦ በ `dom` ላይ `<label class="Input">`ን ያስገጥማል፣ እንዲሁም `[ipt, set, unmount]`ን ይመልሳል
+- `Input(dom, val = '', type = 'text', cls = '')`፦ በ `dom` ውስጥ `<label class="Input">`ን ያስገጥማል እና `[ipt, init, unmount]`ን ይመልሳል።
 - `ipt`፦ የመነሻ `<input>` ኤለመንት ሲሆን `.value`ን በቀጥታ መንበብና መጻፍ ወይም `.disabled = true` ማድረግ ይቻላል
-- `set(label, hint?)`፦ የሚንሳፈፉትን መለያ ጽሑፍ በቦታው ያዘምናል፤ `hint` ሲላክ የስለታም ሁለተኛ ምልክትንም በተመሳሳይ ያዘምናል（`hint` ሳይላክ ወይም ባዶ ከሆነ `' '` በራሱ ይጠበቃል፣ ይህም የCSS ሁኔታ ለመቀየር ያስገዝማል）
+- `init(label, hint?)` የእታወቁን ይዘትና ትኩረት ሳይቀይር በቦታው ጽሑፉን ያዘምናል። ማሳሰቢያው ከተዘለለ የቀድሞውን ማሳሰቢያ ያስወግዳል፣ ለCSS ሁኔታ ሽግግር የሚያስፈልገውን ባዶ ቦታ ግን ይጠብቃል።
 - `unmount()`፦ ነዳፍቱን ያስወግዳል፣ እንዲሁም ማጽዳት ያደርጋል
 
 ## የስታይል ክፍሎችና የሁኔታ ማብራሪያ
@@ -38,3 +44,31 @@ const [in_email, setEmail, un_email] = Input(form, '', 'email'),
 - `.Input.Mono`፦ የግቤት ይዘቱን ወደ ሞኖስፔስ ፊደል `--font-mono` ይቀይራል፣ መለያዎቹ ግን መደበኛ ያልሆነ ሰረገላ ፊደል ይጠቀማሉ
 - `.Input.Err`፦ የስህተት ምርመራ ሁኔታ ሲሆን፣ ጠርዙ፣ የስለታም ብርሃን ቀለበቱ፣ ጠርሙና የሚንሳፈፉት መለያ በሁሉም ሁኔታዎች ወደ ማስጠንቀቂያ ቀይ ቀለም ይቀየራሉ
 - `input:disabled`፦ በራሱ የተዘጋ ሁኔታን ያሳያል፤ ግልጽነቱ የቀነሰ ግራጫ ጀርባና የተዘጋ ጠርሙስ ይሰጣል
+
+## የተዋሃዱ የእታወቂ ሳጥኖች
+
+- `.InputStack` የፎርም መቆጣጠሪያዎችን በቋሚ አቅጣጫ ያስተራርማል፤ የስህተት ማሳሰቢያዎችም ከተዛማጅ የእታወቂ ሳጥኖቻቸው በቅርብ ይኖራሉ። ርቀቱን በ `--input-gap` መቀየር ይቻላል።
+- `.InputRow` የእታወቂ ሳጥኖችን ከአገር ኮድ መምረጫ፣ ከማረጋገጫ ኮድ ቁልፍ እና ሌሎች መቆጣጠሪያዎች ጋር በአጎድዶ ያሳያል፤ የእታወቂ ሳጥኑም የሚቀረውን ስፋት ይይዛል።
+- ከ `Input/action.js` በነባሪ `inputAction`ን ይገባል፤ ከ [Btn](https://webc.site/zh/ui/Btn) ጋር ይጠቀማል። `inputAction(dom, icon, value?, type?, cls?)` `{ input, init, row, button, unmount }`ን ይመልሳል። ለቁልፉ የአይኮን ክላስ ስም ላክ፣ ከዚያም ለቁልፉ የአክሰሰቢነት ስምና የመጫን ተግባር ይዘጋጁ። የስለት ማሳያ ቁልፍና የቀን መምረጫ ይህንኑ መዋቅር ይጠቀማሉ።
+- ለተዋሃደው ረድፍ `.InputGroup` ከተጨመረ፣ የስህተት ማሳሰቢያው በመላው ረድፍ ሥር ይቀመጣል። የአገር ኮዱ፣ የማረጋገጫ ኮድ ቁልፍ እና የስለት ማሳያ ቁልፍ ግን በቦታቸው ይቆያሉ።
+
+## የስህተት ማሳሰቢያዎች
+
+በእታወቂ ጊዜ የቀድሞውን ማሳሰቢያ ይደብቃል። የተሞላው ይዘት ከትኩረት ሲወጣ ለቅርጽ ይመረመራል፤ ባዶ የሆነ የግዴታ መስክ ደግሞ በሚለቀቅበት ጊዜ ወይም `reportValidity()` ሲጠራ ይጠቁማል። በአንድ ጊዜ በርካታ መስኮች ስህተት ሲኖራቸው፣ ትኩረቱ ወደ መጀመሪያው የስህተት መስክ ይመለሳል። ማሳሰቢያው በ `aria-errormessage` ከእታወቂ ሳጥኑ ጋር ይያያዛል፣ ነባሩን `aria-describedby` ደግሞ ይጠብቃል።
+
+```js
+const [name, label, drop] = Input(form),
+  check = () => {
+    const message = name.value.includes('@') ? 'የአጠቃታይ ስም @ ሊይዝ አይችልም' : ''
+    inputValidity(name, message, false)
+  },
+  unmount = $un([$on(name, 'input', check), drop])
+
+label('የአጠቃታይ ስም')
+inputRequired(name)
+```
+
+- `inputRequired(input)` የግዴታነትን ያዘጋጃል። በመደበኛ የጽሑፍ ሳጥን ላይ የተለየ ቅርጽ ከሌለ፣ ሙሉ በሙሉ ባዶ ይዘትንም ይከላከላል። ለስለት ግን ተጠቃሚው የጻፈባቸውን ባዶ ቦታዎች ይጠብቃል።
+- `inputValidity(input, message, show?)` የነባሪውን ማረጋገጫ ወዲያውኑ ያዘምናል እና በአሁኑ ጊዜ የሚታየውን ማሳሰቢያ ይመልሳል። በእታወቂ ጊዜ `false` ማስገባት ማሳሰቢያውን ለጊዜው ይዘገያል፤ የተሳሳተ ፋይል መምረጥን ያህል ወዲያውኑ ማሳሰቢያ የሚያስፈልግበትን ሁኔታ ግን `true` ላኩ። ቋንቋ ሲቀየር የማሳያውን ሁኔታ ለመጠበቅ ሦስተኛውን መለኪያ ይዘልሉ። ባዶ ስትሪንግ የግል ስህተቱን ያስወግዳል፤ የነባሪው የግዴታነት እና የቅርጽ ማረጋገጫ ግን አሁንም ይሠራሉ።
+- `Input` ማሳሰቢያውን በራሱ ያያያዛል። ለነጻ የነባሪ መቆጣጠሪያዎች፣ ከተገጠሙ በኋላ `const unbind = inputFeedback(input)`ን መጠቀም ይቻላል፤ ለምሳሌ የምስል ፋይል መምረጫ። ከማስወገድዎ በፊት `unbind()`ን ይጠቀሙ።
+- በበርካታ መስኮች ውጤት የሚወሰን ማሳሰቢያ ለመፍጠር `errorBox('EditError')`ን መጠቀም ይቻላል፤ ፎርሙ በስህተት ጊዜ ጽሑፍ ይጽፈዋል፣ እንደገና ሲገቡ ወይም ሲሞክሩ ደግሞ ይሰረዛል። የአውታረ መረብ ችግርና የማስቀመጥ ስህተት የመስኮቹን የነባሪ ትክክለኛነት አይቀይሩም።

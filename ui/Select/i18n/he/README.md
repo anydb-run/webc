@@ -2,19 +2,19 @@
 
 רכיב רשימה נפתחת צף בעל מראה זכוכית מטופסת, המותאם באמצעות פונקציה טהורה; תומך בעדכון דינמי של טקסט האפשרויות בזמן הרצה, במעבר בין אפשרויות באמצעות מקשי החצים במקלדת ובסגירה באמצעות לחיצה מחוץ לרכיב.
 
+## נקודות מפתח לחיבור
+
+כל פריט מיוצג באמצעות `[value, label, meta?]`. לאחר שביחר המשתמש, נקרא `onChange(value)`. כאשר התוכנית קוראת ל-`setVal(value)`, העדכון מתבצע באופן שקט ברירת מחדל; לצורך הודעה מסונכרנת יש להעביר `setVal(value, true)`. `init(opt_li, val?)` מסנכנת את האפשרויות ואת הערך הנבחר. אם הערך מושמט, הבחירה התקינה נשמרת; אחרת, נבחר הפריט הראשון. בעת פירוק יש לקרוא ל-`unmount()`.
+
 ## דוגמת שימוש
 
 ```js
-const { setVal, getVal, setOpts, unmount } = Select(
-  host,
-  [
-    ['bun', 'bun'],
-    ['npx', 'npx'],
-    ['deno', 'deno']
-  ],
-  'bun',
-  (val) => console.log(val)
-)
+const { init, setVal, getVal, unmount } = Select(host, onChange)
+init([
+  ['bun', 'bun'],
+  ['npx', 'npx'],
+  ['deno', 'deno']
+], 'bun')
 ```
 
 ## פרמטרים וערכי החזרה
@@ -24,4 +24,4 @@ const { setVal, getVal, setOpts, unmount } = Select(
 - `val`: הערך הנבחר ברירת מחדל
 - צומת האפשרות כולל `data-val` (ערך), `.OptTxt` (טקסט) ו-`.OptMeta` אופציונלי (טקסט עזר), כדי לאפשר הידרציה מחדש לפי ה-DOM לאחר שיבוט
 - `onChange(val)`: פונקציית גישור לשינוי האפשרות
-- מוחזר `{ setVal, getVal, setOpts, unmount }`: הגדרת ערך, קריאת ערך, רענון דינמי של האפשרויות ופונקציית פירוק וניקוי
+- `Select(dom, onChange?)` מחזיר `{ init, setVal, getVal, unmount }`. `getVal()` קורא את הערך הנוכחי, ו-`init` אינו מפעיל את `onChange`.

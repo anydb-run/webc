@@ -2,6 +2,10 @@
 
 Läbipaistev raamita kahepoolsete pesadega navigeerimisriba, mis jagab `Lg` paigutuse märke `--w-max` ja `--pad-x` ning joondab aluse sisu vasakule ja paremale. Toetab automaatset kokku tõmbamist kerimiskonteineri allapoole kerimisel ja ülespoole kerimisel uuesti esile ilmumist ning eksportib `rx.hook(true)` põhineva `[onNav, navEmit]` kogu lehele, et seostada väliseid olekuid, nagu `--nav-top`.
 
+## Liitmise võtmepunktid
+
+`dom` on ette nähtud navigatsiooni paigutamiseks, `scroll_view` on konteiner, milles kerimine tegelikult toimub. Riputage vasak- ja paremkülje sisu vastavalt tagastatud kahele sõlmele. Valikuline `onState(hidden, floated)` võtab vastu nähtavuse ja hõljumise olekud. Lehe vabastamisel puhastage alamkomponendid, välised tellimused ja navigatsioon.
+
 ## Kasutusnäide
 
 ```js

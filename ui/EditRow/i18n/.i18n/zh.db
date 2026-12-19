@@ -2053,3 +2053,23 @@ Qfc8uDA7qYkmhM6pgTyjbw Upraviť $[name]
 G0ry_SE9xyjIq56oPWIxzA Uložiť
 dVsftAcvf3o_UELgf9aQ5Q Zrušiť
 8xLxv4zq9eLJ7qlTtfvk4w Uloženie zlyhalo, skúste to znova
+@README.md/eu/SKM1Fx1VvGfWCRnnbPUFOg
+zNSrkeWrwQZ5aR--qSspmw # Editatu jatorrizko lerroan eta gorde
+Tg6MG_StjvPsrXhsCeyfZQ Ezkerrean atalen izenak eta uneko balioak agertzen dira; balioa hutsa bada, atalaren izena bakarrik erakusten da. Egin klik laztan-ikonoan formularioa zabaltzeko, eta sakatu Sartu gordetzeko edo Esc bertan behera uzteko. Atalen balidazioa [Input](https://webc.site/zh/ui/Input) osagaiak kudeatzen du. Bidalketa baztertzen bada edo eskaeran akatsik gertatzen bada, mezu bat agertzen da ekintza-botoien gainean, eta zirriborroa gorde egiten da berriro saiatzeko.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+PYFUfePQmzdwVR2HqLq4qQ const editor = (form, value) => {
+UbjCklhRSuVYXiqdSChjnw const [input, label, drop] = Input(form, value)
+D4UPY0nsiW4o7-TqnPJDAQ label('Hiria')
+Bb90mzWXLF0f45lxGctbfg inputRequired(input)
+XsKbTVStu7ebShjmxSRlaQ return [input, () => input.value.trim() || null, drop]
+7naK3q_-3G5R_VT94hthYg [init, start, unmount] = EditRow(dom, 'Lisbon', editor, onSaved)
+iyDpfcFT7g6Gpuu_RHx9WQ init('Bizi zaren hiria', 'Idatzi hiria')
+j9puHgaNvpb1sY_XsgqlVw ```
+_rCNMN67jdSi1JYTaaBokg `EditRow(dom, value, editor, onSaved?, render?)` funtzioak uneko katea eta editorea hartzen ditu argudiotzat. Berez testu gisa erakusten da; hala ere, `render(dom, value)` bidez avatarra edo bestelako edukia erakus daiteke, eta beharrezko garbitze-funtzio bat itzul daiteke.
+AVDd-k2g-aYv6u3VoJlyow `editor(form, value)` funtzioak `[lehen sarrera-kutxa, submit, unmount]` itzultzen du. Bidaltzean `submit()` deitzen da; arrakastaz gero, erakusteko kate berria itzultzen da, baztertuz gero `null`, eta akatsa gertatuz gero salbuespena zuzenean jaurtitzen da. Bidalketa asinkronoa onartzen da, eta huts eginez gero sartutako edukia gorde egiten da.
+6_Gi6h7p7rZcyCWXH1A6uw `init(title, invalid?, action?)` funtzioak atalaren izena, baztertzeko mezu eta ikonoaren mezu eguneratzen ditu, eta dagoeneko editatzen ari den edukia gorde egiten du. Kanpoko botoiek ere `start(button)` deitu dezakete edizioa hasteko.
+QrAW9CfmPoHf4JK866X4eg Arrakastaz gero `onSaved(value)` deitzen da. `unmount()` deitzeak formularioa eta erakuspena garbitzen ditu; jada bidalitako gordeketek deitzaileari jakinarazpena bidaltzen diote, hala ere.
+Dr7xbUYoR-JfJ_WoD1m7zA # Erakuspen-lerroa eta formularioa bereizita erabiltzea
+_AOSLNZoGX9v_EWKVNs5VA `editLine(dom, onEdit, pos?)` funtzioak erakuspen-lerro bat itzultzen du. `init(title, value, action)` deitzeak testua eguneratzen du. Ezkerreko `leading` atalean avatarra manta daiteke, eta `current` atalean uneko balioa erakusten da. Laztan-ikonoak [Pop](https://webc.site/zh/ui/Pop) erabiltzen du ekintzen mezuak erakusteko; mezuak ezkerrean agertzen da berez. Laztan-ikonoan klik egitean `onEdit` deitzen da, eta orrialdea uztean `unmount()`.
+cxio9i4OY3GNso2rEqVQJg `editForm(dom, editor, value, onSaved, onCancel)` adierazitako edukiontzian formularioa muntatzen du, eta `[init, unmount]` itzultzen du. `init(invalid)` deitu uko-oharra ezartzeko. Editoreak hirugarren parametro gisa gordetze-botoia jaso dezake, eta edukia prest dagoen arte `disabled` ezarri.
+kiyhoRx6IZmXIgVOUplLhA Lerro bakarreko testu labur bat aldatzeko, [InlineEdit](https://webc.site/zh/ui/InlineEdit) zuzenean erabil daiteke.

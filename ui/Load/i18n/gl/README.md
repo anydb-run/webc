@@ -1,6 +1,10 @@
 # Animación de carga en CSS puro
 
-Compoñente lixeiro de animación de carga circular puramente estilístico, baseado nos tokens de deseño `Lg`. Emprega por defecto unha gama neutra e comedida de tons grises (sobrescribíbel mediante `--c-load`), adáptase automaticamente á configuración de movemento reducido e non ten ningunha exportación de tempo de execución JS.
+Só hai que importar `Load` para mostrar a animación de carga circular. Se a páxina xa importou `Lg`, reutilizará a súa paleta de cores e o fondo de vidro; tamén se pode usar `--c-load` para definir a cor do anel. O compoñente axústase automaticamente á configuración do sistema que reduce os efectos dinámicos e non require un tempo de execución en JS.
+
+## Puntos clave de integración
+
+Coloca o nodo `Load` na zona que está a esperar. Cando comece a solicitude, establece `aria-busy` no contenedor; ao rematar, elimina o indicador e restaura ese estado. Dentro do botón, usa `Load Sm` e establece tamén o atributo nativo `disabled`; é a parte que o chama quen debe controlar cando se restablece.
 
 ## Exemplos de uso
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: indicador de carga circular de `24x24px` por defecto
 - `.Load.Sm`: indicador compacto de `16x16px`, axeitado para uso en liña ou como tamaño de botón
 - `.Load.Big`: indicador de carga chamativo de `36x36px`
-- `.LoadBox`: contedor centrado de marcador de posición (altura mínima por defecto de `120px`), usado habitualmente para reservar espazo antes de montar contido asíncrono
+- `.LoadBox` mostra a animación de carga centrada dentro da área de contido, cunha altura mínima predeterminada de `120px`.
+- `.LoadBox.LoadFloat` mostra a animación de carga no centro da xanela de visualización, o que resulta axeitado para a etapa na que o código da xanela emerxente aínda non se descargou e a páxina aínda non dispón dun contedor para ela. Non bloquea os clics.

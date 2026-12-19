@@ -2,6 +2,10 @@
 
 Centrována upozornění na chybu 404 a interaktivní komponenta s malým duchem z tekutého skla; zahrnuje sledování očních bulv, vypouštění rozzuřených laserů a easter egg s výbuchem a znovuzrozením po kliknutí. Umožňuje přímo na místě přepínat cílovou adresu a jazyk pomocí `setHref` a `$i18n`.
 
+## Klíčové body integrace
+
+U statických webů stačí předat adresu domovské stránky. Pokud má aplikace s jednou stránkou převzít operaci návratu, je třeba poskytnout `onHome(href, event)`. Po přepnutí jazyka se zavolá `setHref(next)` a zpětné volání obdrží novou adresu. Při odchodu z chybové stránky se zavolá `unmount()`.
+
 ## Příklad použití
 
 ```js

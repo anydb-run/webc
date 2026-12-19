@@ -2,6 +2,10 @@
 
 Componentă interactivă cu un mesaj 404 centrat și o mică fantomă din sticlă lichidă, care include urmărirea ochilor, lansarea de lasere furioase și un easter egg de explozie și renaștere la clic; permite comutarea în loc a adresei țintă și a limbii prin `setHref` și `$i18n`.
 
+## Puncte cheie de conectare
+
+Pentru site-urile statice, este suficient să transmiteți adresa paginii de start. În cazul aplicațiilor single-page care necesită preluarea operațiilor de revenire, furnizați `onHome(href, event)`. După schimbarea limbii, apelați `setHref(next)`; callback-ul va primi adresa nouă. La părăsirea paginii de eroare, apelați `unmount()`.
+
 ## Exemplu de utilizare
 
 ```js

@@ -1,6 +1,10 @@
 # Componente leve de balão de dica flutuante em estilo vidro
 
-Monta balões de dica flutuantes nas quatro direções (acima, abaixo, à esquerda e à direita) ao redor do elemento de gatilho, exibindo-os suavemente ao passar o mouse, focar ou por ativação controlada.
+Uma bolha de dica pode ser posicionada acima, abaixo, à esquerda ou à direita do elemento de gatilho. Ela é exibida ao passar o mouse ou focar pelo teclado e é ocultada ao clicar e afastar o cursor. Para manter a bolha visível ou interagir com seu conteúdo, chame `setOpen(true)` e, ao terminar, chame `setOpen(false)` para soltar a fixação.
+
+## Pontos-chave de integração
+
+São necessárias duas funções de renderização, uma para criar a área de gatilho e outra para o conteúdo da bolha. Ambas podem retornar uma função de limpeza. No controle manual, use `setOpen(true, cls)` para abrir e aplicar o estilo de estado, `setOpen(false)` para fechar e `unmount()` para liberar as duas áreas.
 
 ## Exemplo de uso
 
@@ -18,6 +22,6 @@ const [setOpen, unmount] = Pop(
 - `dom`: nó hospedeiro de montagem
 - `triggerRender(trig)`: monta o conteúdo da área de gatilho e pode retornar uma função de limpeza
 - `popRender(tip)`: monta o conteúdo do balão e pode retornar uma função de limpeza
-- `pos`: direção de exibição, suporta `'top'`, `'bottom'`, `'left'`, `'right'`, com `'top'` como padrão
+- `pos`: direção de exibição, com suporte a `'top'`, `'bottom'`, `'left'` e `'right'`; o padrão é `'top'`. Ao usar `'start'` ou `'end'`, a bolha muda de lado automaticamente de acordo com a direção de escrita da página.
 - `cls`: nome de classe extra anexado ao nó raiz
 - Retorna `[setOpen, unmount]`: `setOpen(open, extra_cls)` é usado para abertura controlada e classes de estado adicionais (como `'Done'`), e `unmount()` é usado para desmontagem e limpeza

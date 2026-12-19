@@ -1,6 +1,10 @@
 # Animasi pemuatan CSS murni
 
-Komponen animasi pemuatan cincin ringan berbasis gaya murni yang diimplementasikan dengan token desain `Lg`, secara default menggunakan skema warna abu-abu netral yang terkendali (dapat ditimpa melalui `--c-load`), otomatis menyesuaikan pengaturan animasi yang dikurangi gerak, tanpa ekspor runtime JS apa pun.
+Cukup impor `Load` secara terpisah untuk menampilkan animasi pemuatan melingkar. Jika halaman sudah mengimpor `Lg`, komponen ini akan mewarisi skema warna dan latar belakang kaca dari `Lg`, atau Anda juga dapat mengatur warna lingkaran dengan `--c-load`. Komponen ini secara otomatis menyesuaikan diri dengan pengaturan sistem yang mengurangi efek dinamis, dan diekspor tanpa dependensi JS saat runtime.
+
+## Poin integrasi
+
+Tempatkan node `Load` di area yang sedang menunggu. Saat permintaan dimulai, atur `aria-busy` pada kontainer; setelah selesai, hapus indikator dan kembalikan status tersebut. Gunakan `Load Sm` di dalam tombol, sekaligus atur atribut `disabled` bawaan, dan biarkan pemanggil mengontrol kapan tombol dapat digunakan kembali.
 
 ## Contoh penggunaan
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Indikator pemuatan cincin default berukuran `24x24px`
 - `.Load.Sm`: Indikator ringkas berukuran `16x16px` untuk inline atau tombol
 - `.Load.Big`: Indikator pemuatan mencolok berukuran `36x36px`
-- `.LoadBox`: Wadah placeholder terpusat (tinggi minimum default `120px`), sering digunakan sebagai placeholder sebelum konten asinkron dipasang
+- `.LoadBox` menampilkan animasi pemuatan di tengah area konten, dengan tinggi minimum default `120px`.
+- `.LoadBox.LoadFloat` menampilkan animasi pemuatan di tengah viewport, cocok untuk tahap saat kode modal belum selesai diunduh dan belum ada kontainer modal di halaman. Komponen ini tidak memblokir klik.

@@ -2,6 +2,10 @@
 
 Navbara navîgasyonê ya du alî ya bi slotan, zelal û bêçarçove, tokenên rahêlanan ên `Lg` yên `--w-max` û `--pad-x` parve dike û bi naveroka jêrîn re li çep û rastê rêz dibe; piştgirî dide ku bi konteynera skrolê re ber bi jêr ve bixweber were veşartin û ber bi jor ve derkeve; û `[onNav, navEmit]` ya li ser bingeha `rx.hook(true)` tê derxistin da ku bi tevahiya rûpelê re bi rewşên derveyî yên wek `--nav-top` re were girêdan.
 
+## Xalên girêdanê
+
+`dom` ji bo cihkirina navigasyonê tê bikaranîn, `scroll_view` jî ew konteyner e ku skrolkirina rastîn lê diqewime. Naverên aliyê çepê û rastê bi awayekî cuda bi her du nodeyên vegerandî ve girêdin. Fonksiyona bijarde `onState(hidden, floated)` rewşa veşartin/derxistin û asêbûnê wergire. Dema rûpel tê jêbirin, pêkhateyên binî, aboneyên derveyî û navigasyonê bi awayekî cuda paqij bikin.
+
 ## Mînaka bikaranînê
 
 ```js

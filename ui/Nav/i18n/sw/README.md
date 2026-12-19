@@ -2,6 +2,10 @@
 
 Upau wa urambazaji wa uwazi usio na ukingo wenye nafasi za kuingiza za pande mbili, unaoshiriki tokeni za mpangilio za `Lg` za `--w-max` na `--pad-x` ili kuoanisha kushoto na kulia na maudhui yaliyo chini, unaoauni kujikunja kiotomatiki unaposogea chini pamoja na kontena la kusogeza na kuelea juu unaposogea juu, na unatoa `[onNav, navEmit]` inayotegemea `rx.hook(true)` kwa ajili ya kuunganisha hali za nje kama `--nav-top` kwenye ukurasa mzima.
 
+## Vilele muhimu vya uunganishaji
+
+`dom` inatumika kuhifadhi navigesheni, `scroll_view` ni chombo ambapo kugeuka halisi hutokea. Maudhui ya upande wa kushoto na wa kulia yawekwe kwenye nodi mbili zinazorudishwa. `onState(hidden, floated)` ya hiari hupokea hali za kuonekana/fichuka na kutarubika. Ukurasa unapofutwa, safisha vipande vya ndani, usajili wa nje na navigesheni kwa mpangilio.
+
 ## Mfano wa matumizi
 
 ```js

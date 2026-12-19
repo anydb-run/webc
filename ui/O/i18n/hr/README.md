@@ -2,6 +2,10 @@
 
 Blagi naslov poglavlja s oznakom praznog plavog prstena `#0071e3`, koji podržava pričvršćivanje dodatnih utora za kontrole s desne strane.
 
+## Ključne točke integracije
+
+Dovoljno je prenijeti samo `O(dom, title)` da biste generirali naslov sekcije. Kada treba postaviti gumbove za akcije s desne strane, osigurajte `rightRender(extra)` i vratite funkciju odjave događaja kao povratnu vrijednost koju komponenta naslova koristi za čišćenje. `setTitle(text)` prilikom ažuriranja naslova zadržava desni sadržaj.
+
 ## Primjer uporabe
 
 ```js

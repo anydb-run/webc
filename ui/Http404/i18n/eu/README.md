@@ -2,6 +2,10 @@
 
 Erdigunean zentratutako 404 abisa eta beira likidozko mutiko txikiaren osagai interaktiboa; begiaren jarraipena, haserre-laserren jaurtiketa eta klik bidezko leherketa eta birsortzeko easter-egia barne hartzen ditu. `setHref` eta `$i18n` bidez helbide helburua eta hizkuntza bere tokian alda daitezke.
 
+## Konexio-puntuak
+
+Gune estatikoetarako, etxeko orriaren helbidea igortzea nahikoa da. Orri bakarreko aplikazioek itzulketa-eragiketak bere gain hartu behar badituzte, eman `onHome(href, event)` funtzioa. Hizkuntza aldatu ondoren, deitu `setHref(next)`; itzuliko deialdiak helbide berria jasoko du. Okerren orritik irtetean, deitu `unmount()`.
+
 ## Erabilera-adibidea
 
 ```js

@@ -2,6 +2,10 @@
 
 Keskitetty 404-viesti ja nestemäistä lasia muistuttavan pienen henken interaktiivinen komponentti, joka sisältää silmien seuraamisen, vihaisen laserlaukaisun sekä napsautusaktivoinnilla tapahtuvan räjähdyksen ja uudelleensyntyvän salatusen yllätyksen. Tukee kohteena olevan osoitteen ja kielen paikan päällä vaihtamista `setHref`- ja `$i18n`-toimintojen avulla.
 
+## Yhdistämisen tärkeät kohdat
+
+Staattiselle sivustolle riittää antaa etusivun osoite. Jos yksisivuinen sovellus tarvitsee hallita palautustoimintoa, anna `onHome(href, event)`. Kun kieli vaihtuu, kutsu `setHref(next)`; takaisinkutsu vastaanottaa uuden osoitteen. Kun poistut virhesivulta, kutsu `unmount()`.
+
 ## Käyttöesimerkki
 
 ```js

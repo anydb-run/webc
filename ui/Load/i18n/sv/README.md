@@ -1,6 +1,10 @@
 # Laddningsanimation i ren CSS
 
-En lättviktig, rent stilbaserad komponent för ringformad laddningsanimation, byggd på design-tokens i `Lg`. Som standard används en återhållsam, neutral gråskala (kan åsidosättas med `--c-load`), och den anpassas automatiskt till inställningar för reducerad rörelse, utan några JS-exporter för körtid.
+Att inkludera `Load` ensam räcker för att visa en cirkulär laddningsanimation. Om sidan redan har `Lg` såvervs är dess färgschema och glasbakgrund, och man kan även använda `--c-load` för att ställa in ringens färg. Komponenten anpassar sig automatiskt till systeminställningen för minskade rörelseffekter och exporteras utan JS-runtime.
+
+## Viktiga punkter för integration
+
+Placera `Load`-noden i det område som väntar. Sätt behållarens `aria-busy` när begäran startar, och ta bort indikatorn samt återställ tillståndet när den är klar. Använd `Load Sm` i knappen och sätt samtidigt det inbyggda attributet `disabled`. Anroparen styr när knappen återaktiveras.
 
 ## Användningsexempel
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Ringformad laddningsindikator, `24x24px` som standard
 - `.Load.Sm`: Kompakt indikator på `16x16px` för inline- eller knappbruk
 - `.Load.Big`: Iögonfallande laddningsindikator på `36x36px`
-- `.LoadBox`: Centrerad platshållarbehållare (minimihöjd `120px` som standard), används ofta som platshållare innan asynkront innehåll monteras
+- `.LoadBox` visar laddningsanimationen centrerat inom innehållsområdet, med en standardminimihöjd på `120px`.
+- `.LoadBox.LoadFloat` visar laddningsanimationen mitt i viewporten, vilket passar i det skede då popup-koden ännu inte har laddats ner och det inte finns någon popup-behållare på sidan. Den blockerar inte klick.

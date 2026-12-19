@@ -2,6 +2,10 @@
 
 `#0071e3` urdineko zirkulu hutsaren markadun atal-titulu arina; eskuinean kontrol-elementu gehigarriren bat muntatzeko ataka onartzen du.
 
+## Konexio-puntu nagusiak
+
+Sufiza da `O(dom, title)` bidaltzea zatikiaren izenburua sortzeko. Eskuinaldean eragiketa-botoiak jarri behar badira, `rightRender(extra)` eman; gertaeren deskonekzio-funtzioa itzulki gisa izenburu-konponenteari eman, hark garbitu dezan. `setTitle(text)` izenburua eguneratzean, eskuinaldeko edukia mantendu egiten da.
+
 ## Erabilera-adibidea
 
 ```js

@@ -1,6 +1,10 @@
 # Indlæsningsanimation i ren CSS
 
-En letvægtskomponent med ringformet indlæsningsanimation, der udelukkende er stylet og implementeret med designtokens fra `Lg`, som standard i afdæmpede, neutrale gråtoner (kan tilsidesættes med `--c-load`), tilpasser sig automatisk indstillinger for reduceret bevægelse og har ingen JS-runtime-eksporter.
+Det er tilstrækkeligt at importere `Load` alene for at vise en ringformet indlæsningsanimation. Hvis `Lg` allerede er importeret på siden, overtages dens farveskema og glasbaggrund. Man kan også bruge `--c-load` til at indstille ringens farve. Komponenten tilpasser sig automatisk systemindstillinger for reducerede dynamiske effekter, uden JS-køretidseksport.
+
+## Integrationspunkter
+
+Placer `Load`-noden i det område, der afventer indlæsning. Når anmodningen startes, sættes beholderens `aria-busy`. Når den er afsluttet, fjernes indikatoren, og tilstanden genoprettes. Brug `Load Sm` inde i knappen og sæt samtidig den indbyggede `disabled`-egenskab. Det er den kaldende part, der styrer, hvornår knappen genaktiveres.
 
 ## Brugseksempel
 
@@ -16,4 +20,5 @@ $add(box, $span('Load'))
 - `.Load`: Ringformet indlæsningsindikator på `24x24px` som standard
 - `.Load.Sm`: Kompakt indikator på `16x16px` til inline-brug eller knapper
 - `.Load.Big`: Iøjnefaldende indlæsningsindikator på `36x36px`
-- `.LoadBox`: Centreret pladsholdercontainer (standardminimumshøjde `120px`), der ofte bruges som pladsholder, før asynkront indhold monteres
+- `.LoadBox` viser indlæsningsanimationen centreret i indholdsområdet. Standardminimumshøjden er `120px`.
+- `.LoadBox.LoadFloat` viser indlæsningsanimationen midt i viewporten. Den er velegnet til den fase, hvor popup-koden endnu ikke er downloadet, og der ikke findes en popup-beholder på siden. Den blokerer ikke for klik.

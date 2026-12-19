@@ -2,15 +2,25 @@
 
 Huonyesha maandishi ya Markdown kuwa nodi za mpangilio kwenye kanvasi isiyo na mipaka, huchuja protokoli hatari za viungo na kujumuisha bloki za `Code` pamoja na kitufe cha kunakili.
 
+## Nukta muhimu za uunganishaji
+
+Ingiza tu kontena na maandishi ya Markdown ili kuonyesha maudhui makuu; vizuizi vya msimbo na kitufe cha kunakili huwekwa na kijenzi. Ikiwa mpiga anayoitisha tayari ametengeneza HTML tuli, tumia `mdHydrate(root)` kuchukua udhibiti wa vizuizi vya msimbo ili kuepuka kuonyesha maudhui makuu tena.
+
 ## Mfano wa matumizi
 
 ```js
 const [setMd, unmount] = Md(host, '# Kichwa\n\nMaudhui ya mwili')
 ```
 
+Maandishi ya msimbo huonyeshwa mara moja. Vinapokutana na kizuizi cha msimbo, ndipo `Code` na `Copy` huapakuliwa; wakati wa kusubiri, `Load` ndogo huonyeshwa katika kona ya juu kulia. Hata ikiwa upakuaji unashindwa, bado unaweza kuchagua maandishi kwa mikono. Tengeneza chaguo za uonyeshaji kwa kutumia `mdOptions()` ya [markdown](https://webc.site/zh/ui/markdown), kisha uzipitishe kama kigezo cha nne. Itisha `setMd(next_md, next_opt)` kusasisha maudhui; wakati wa kuondoa, itisha `unmount()`.
+
 ## Vigezo na uaguzi
 
-- Uaguzi wa chaguo-msingi `Md(dom, md_text)`: huingiza kwenye chombo cha hati na kurudisha `[setMd, unmount]`
-- Uaguzi ulioitwa `mdSplit(md_text)`: huchota mstari wa kwanza wa `# ` kuwa maelezo mafupi, kisha hurudisha `[brief, body]`
-- Uaguzi ulioitwa `mdRender(host, md_text)`: huonyesha maudhui moja kwa moja kwenye nodi iliyotajwa na kurudisha utendaji wa kufuta
+- Kwa kawaida hutolewa `Md(dom, md_text = '', codeMount, opt = MD_DEFAULT, onTitle)`: huunganisha kontena ya hati na kurudisha `[setMd, unmount]`. `setMd(next_md, next_opt)` hubadilisha maudhui makuu na chaguo.
+- `codeMount(host, code, lang)` inaweza kubinafsisha vizuizi vya msimbo. `host` ni nodi ya nafasi ya kizuizi cha msimbo, `code` ni maandishi ya msimbo, na `lang` ni alama ya lugha ya kizuizi. Kigezo cha pili cha thamani iliyorudishwa hutumiwa kama utendaji wa kuondoa. Ikiwa hakipo, `Code` na kitufe cha kunakili vilivyoundwa ndani hutumiwa.
+- `opt` inakubali chaguo za uonyeshaji za [markdown](https://webc.site/zh/ui/markdown), zikiwemo `breaks`, `strip_h1`, `heading_ids`, `ext_blank`, `href_prefix`, `src_prefix`, `hrefResolve`, `mathRender` na `font_url`.
+- Kadiri ya hiari, `onTitle(title)` inapokea kichwa cha kiwango cha kwanza cha mstari wa kwanza mara ya kwanza ya uonyeshaji na kila mara maudhui makuu yanapobadilishwa. Ikiwa hakuna kichwa, inapokea mstari mtupu. Inaweza kutumiwa moja kwa moja kusasisha kichwa cha dirisha linaloonekana.
+- Ikiwa unahitaji tu kusoma kichwa na metadeta, ingiza `mdBrief` kutoka `@webc.site/ui/markdown.js`; hii inaweza kuepuka kupakia mitindo ya kijenzi.
+- Utoaji ulioitwa kwa jina `mdSplit(md_text = '')`: huchota kichwa cha kwanza cha `# ` kama muhtasari, kisha hurudisha `[brief, body, meta]`.
+- Utoaji ulioitwa kwa jina `mdRender(host, md_text = '', codeMount, opt = MD_DEFAULT, onTitle)`: huonyesha maudhui moja kwa moja kwenye nodi iliyotajwa na kurudisha utendaji wa usafishaji.
 - Jina na uagize `mdHydrate(root)`: kwa vizuizi vya msimbo vya `pre.MdCode` vinavyorundikwa kimiminika, vifungie vyenyeji kuzunguka na kusanikiza kitufe cha `Copy` cha kunakili, kisha rudisha utendaji wa kuondoa

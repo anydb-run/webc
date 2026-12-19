@@ -2,25 +2,34 @@
 
 Apskritas matinio stiklo paieškos mygtukas su iššokančiu filtravimo skydeliu, palaikantis `/` ir `Cmd+K` spartuosius klavišus, automatiškai be perkelio atnaujindamas paieškos duomenų šaltinį keičiant kalbą, pasirinkimą klaviatūros „virš" ir „žemyn" rodyklėmis bei adaptinį mobiliųjų įrenginių programinės klaviatūros išdėstymą.
 
+## Prieigos pagrindai
+
+Atidarius skydelį galima nedelsiant pradėti įvesti. Komponentas vienu metu įkelia tiek paieškos sąrašo modulį, tiek duomenis; laukiant rodoma žymė `Load`, nepavykus galima bandyti iš naujo. Pasirinkus rezultatą, `onPick(item)` gauna visą įrašą, o tai, kaip pereiti, nusprendžia programa. Jei norite skydelį atidaryti tik vieną kartą, iškvieskite `searchOpen` ir išsaugokite jo grąžinamą uždarymo funkciją.
+
 ## Naudojimo pavyzdys
 
 ```js
-// Pirmasis būdas: perduoti (lang) => sąrašo įkėlėją, keičiant kalbą duomenys automatiškai atnaujinami be perkelio
-const [setList, unmount] = Search(
+const [init, unmount] = Search(
   nav_right,
-  (lang) => fetchCatalog(lang),
   modal_host,
   ([name, , href]) => go(href || '/' + name)
 )
+init(fetchCatalog)
+```
 
-// Antras būdas: kartu su $i18n aktyviai siunčiama naujausia įkėlimo funkcija (veikia iškart, kol skydelis atidarytas)
+Jei duomenys gaunami iš komponento žodyno, juos galima iškart inicijuoti žodyno grąžinamajame kvietime. Pasikeitus kalbai iš naujo iškvieskite `init`; atidarytas skydelis atnaujins rezultatus nauju sąrašu, išsaugodamas paieškos žodį.
+
+```js
 const un_i18n = $i18n((copy_title, copy_brief) => {
-  setList(() => [[copy_title, copy_brief, '/Copy']])
+  init(() => [[copy_title, copy_brief, '/Copy']])
 })
 ```
 
+Uždarydami puslapį pirmiausia iškvieskite `un_i18n()`, kad atšauktumėte išorines prenumeratas, o tada – `unmount()`, kad uždarytumėte skydelį ir atlaisvintumėte spartuosius klavišus.
+
 ## Parametrai ir eksportas
 
-- Numatytasis eksportas `Search(dom, source, pop_dom, onPick)`: prijungia paieškos mygtuką ir pasaulinius spartuosius klavišus, grąžina `[setList, unmount]`, o `setList(nextSource)` taip pat priima įkėlimo funkciją
-- Vardinis eksportas `searchOpen(pop_dom, source, onPick, onClose, onPushSub)`: tiesiogiai atidaro paieškos skydelį ir grąžina jo uždarymo funkciją
-- `source(lang)`: įkėlimo funkcija, grąžinanti `[name, brief, href?]` sąrašą arba Promise; keičiant kalbą ji automatiškai iškviečiama iš naujo
+- Iškvieskite `Search(dom, pop_dom, onPick?)`, kad prijungtumėte paieškos mygtuką ir spartuosius klavišus; bus grąžintas `[init, unmount]`. Naudodami `init(sourceGet)` nustatykite arba pakeiskite įkėlimo funkciją.
+- Pavadintas eksportas `searchOpen(pop_dom, sourceGet, onPick, onClose, onPushSub)`: tiesiogiai atveria paieškos skydelį ir grąžina uždarymo funkciją
+- `sourceGet(lang, signal)` priima kalbos kodą ir neprivalomą nutraukimo signalą; grąžina įrašų masyvą arba `Promise`, kuris išsprendžiamas į šį masyvą. Kiekvienas elementas yra `[name, brief, href?]` – atitinkamai pavadinimas, aprašymas ir neprivaloma nuoroda. Jei rezultatų nėra, grąžinamas `[]`. Keičiant kalbą, keičiant duomenų šaltinį arba uždarius skydelį senasis signalas nutraukiamas, todėl pavėluoti rezultatai nepakeis naujo sąrašo.
+- `onPick(item)` priima pasirinktą visą įrašą ir neprivalo grąžinti jokios vertės. Iškart po komponento kvietimo skydelis uždaromas.

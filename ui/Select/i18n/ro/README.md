@@ -2,19 +2,19 @@
 
 Un control derulant suspendat, personalizabil printr-o funcție pură, cu aspect de sticlă mată, care suportă actualizarea dinamică a textului opțiunilor în timpul execuției, comutarea prin tastele direcționale de pe tastatură și închiderea la clic în afara controlului.
 
+## Puncte cheie de integrare
+
+Folosiți `[value, label, meta?]` pentru a reprezenta o opțiune. După ce utilizatorul o selectează, se declanșează `onChange(value)`. Programul apelează `setVal(value)` pentru a actualiza implicit în mod silențios; dacă este necesară o notificare sincronă, transmiteți `setVal(value, true)`. `init(opt_li, val?)` actualizează sincron opțiunile și valoarea selectată; dacă valoarea este omisă, se păstrează selecția încă validă, altfel se selectează prima opțiune. La dezinstalare, apelați `unmount()`.
+
 ## Exemplu de utilizare
 
 ```js
-const { setVal, getVal, setOpts, unmount } = Select(
-  host,
-  [
-    ['bun', 'bun'],
-    ['npx', 'npx'],
-    ['deno', 'deno']
-  ],
-  'bun',
-  (val) => console.log(val)
-)
+const { init, setVal, getVal, unmount } = Select(host, onChange)
+init([
+  ['bun', 'bun'],
+  ['npx', 'npx'],
+  ['deno', 'deno']
+], 'bun')
 ```
 
 ## Parametri și valori returnate
@@ -24,4 +24,4 @@ const { setVal, getVal, setOpts, unmount } = Select(
 - `val`: valoarea selectată implicit
 - Nodurile de opțiuni includ `data-val` (valoare), `.OptTxt` (text) și, opțional, `.OptMeta` (text auxiliar), facilitând rehidratarea pe baza DOM-ului după clonare
 - `onChange(val)`: callback la schimbarea opțiunii
-- Returnează `{ setVal, getVal, setOpts, unmount }`: funcții pentru setarea valorii, obținerea valorii, actualizarea dinamică a opțiunilor și curățarea la dezinstalare
+- `Select(dom, onChange?)` returnează `{ init, setVal, getVal, unmount }`. `getVal()` citește valoarea curentă, iar `init` nu declanșează `onChange`.

@@ -2,6 +2,10 @@
 
 Prozirna navigacijska traka bez okvira, s utorima s obje strane, dijeli tokene rasporeda `Lg` `--w-max` i `--pad-x` te je po lijevom i desnom rubu poravnata sa sadržajem ispod. Podržava automatsko skrivanje pri pomicanju prema dolje u kontejneru za pomicanje i pojavljivanje pri pomicanju prema gore, a izvozi i `[onNav, navEmit]` temeljen na `rx.hook(true)` za povezivanje vanjskih stanja poput `--nav-top` na razini cijele stranice.
 
+## Ključne točke integracije
+
+`dom` služi za pohranu navigacije, dok je `scroll_view` kontejner u kojem se zapravo događa pomicanje. Sadržaj s lijeve i desne strane dodijelite dvama vraćenim čvorovima. Opcioni `onState(hidden, floated)` prima informacije o stanjima skrivanja i lebdenja. Pri uklanjanju stranice redom očistite podkomponente, vanjske pretplate i navigaciju.
+
 ## Primjer upotrebe
 
 ```js

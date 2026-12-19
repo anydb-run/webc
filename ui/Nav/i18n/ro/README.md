@@ -2,6 +2,10 @@
 
 Bară de navigare transparentă, fără chenar, cu sloturi pe ambele părți, care partajează token-urile de layout `Lg` `--w-max` și `--pad-x` pentru alinierea stânga-dreapta cu conținutul de dedesubt; suportă ascunderea automată la derularea în jos a containerului de scroll și afișarea la derularea în sus, și exportă `[onNav, navEmit]` bazate pe `rx.hook(true)` pentru a sincroniza stări externe precum `--nav-top` la nivelul întregii pagini.
 
+## Puncte cheie de integrare
+
+`dom` este folosit pentru a stoca navigarea, iar `scroll_view` este containerul în care are loc efectiv derularea. Conținutul din stânga și din dreapta este atașat celor două noduri returnate. Funcția opțională `onState(hidden, floated)` primește stările de vizibilitate și de plutire. La descărcarea paginii, se curăță componentele copil, abonamentele externe și navigarea.
+
 ## Exemplu de utilizare
 
 ```js
