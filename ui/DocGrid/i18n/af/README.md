@@ -2,6 +2,10 @@
 
 'n suiwer stylgebaseerde reaktiewe roostersisteem wat `Lg`-uitlegtokens hergebruik om 'n `.PageW`-maksimumbreedte-uitlyningskader, 'n driedelige dokumentindeling (`.DocGrid`) en 'n tweedelige demonstrasieindeling (`.Col2`) te verskaf.
 
+## Toegangspunte
+
+Voer die styl by die bladsy se toegangspunt in en plaas die bestaande nodusse in die volgorde van linkerpaneel, hoofinhoud en inhoudsopgawe. Indien daar geen inhoudsopgawe is nie, voeg `NoToc` by die houer; indien daar geen sypaneel is nie, voeg `NoSide` by. Oorskakeling tussen breekpunte word deur CSS hanteer; die bladsy hoef nie 'n venstergrootte-luisterder te registreer nie.
+
 ## Gebruikvoorbeelde
 
 ```js
@@ -14,8 +18,8 @@ const main = $div('PageW'),
 ## Beskrywing van stylklasse
 
 - `.PageW`：Hergebruik `--w-max` (standaard `1360px`) en `--pad-x`, en hou dit links en regs presies op dieselfde pixelvlak as `.Nav` (sybalkinhoud en dergelike benodig nie langer negatiewe marge-kompensasie nie)
-- `.DocGrid`: die drie kolomme vul `.PageW` volledig (`--w-side` + `minmax(0, 1fr)` + `--w-toc`); op smal skerms word die regterkantse `.Toc` outomaties ingeklap en tot 'n enkele kolom saamgetrek
+- `.DocGrid` laat die hoofinhoud die oorblywende breedte tussen die twee sypanele beslaan. Die sypaneel se maksimum breedte is `236px` en die inhoudsopgawe s'n `216px`; hulle word onderskeidelik tot `34%` en `24%` van die houer se breedte beperk. Wanneer die skermwydte nie `1100px` oorskry nie, word die regter-`.Toc` versteek; wanneer dit nie `760px` oorskry nie, word die uitleg tot 'n enkele kolom ingeklap.
 - `.DocGrid.NoSide`: Twee-kolom-lay-out sonder linker navigasiebalk
 - `.DocGrid.NoToc`: sonder 'n regterkantse inhoudsopgawe word die regterkolom beskikbaar gestel sodat die hoofinhoudsarea die oorblywende breedte kan benut (kan met `.WideSide` en `.NoSide` gekombineer word)
-- `.DocGrid.WideSide`: breid die linkerkolom uit (`--w-side-wide`, geskik vir 'n tydlynkaart-inhoudsopgawe); onder `860px` word dit tot 'n enkele kolom saamgetrek
-- `.Col2`: Twee-kolom-container met gelyke breedtes (gebruik saam met `.Col`-subkolomme); ingetrek na 'n enkele kolom onder `900px`
+- `.DocGrid.WideSide` verhoog die sypaneel se maksimum breedte tot `252px`, wat geskik is vir tydlynkaarte. Wanneer die skermwydte nie `1180px` oorskry nie, word die inhoudsopgawe versteek; wanneer dit nie `860px` oorskry nie, word die uitleg tot 'n enkele kolom ingeklap.
+- `.Col2` gebruik Flex om twee `.Col`-onderkolomme ewe breed te maak. Wanneer die skermwydte nie `900px` oorskry nie, word die twee kolomme bo-oor mekaar gerangskik.
