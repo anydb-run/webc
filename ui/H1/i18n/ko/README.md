@@ -2,10 +2,15 @@
 
 페이지 상단용 중앙 정렬 대형 제목 및 부제목 조합으로, `background-clip: text`와 Crisp 내부 그림자를 통해 선명한 판각 질감을 구현합니다。
 
+## 연동 핵심 사항
+
+마운트 후 `init(title, brief?)`를 호출하여 제목과 부제를 설정합니다. 두 번째 인수를 생략하면 부제가 지워집니다. 언어 전환 시 기존 노드를 유지하고, 페이지가 파기되면 `unmount()`를 호출합니다.
+
 ## 사용 예시
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', '간결한 크로스 플랫폼 컴포넌트 라이브러리')
+const [init, unmount] = H1(host)
+init('WebC', '간결한 크로스 플랫폼 컴포넌트 라이브러리')
 ```
 
 ## 파라미터 및 반환값
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', '간결한 크로스 플�
 - `dom`: 마운트할 호스트 노드
 - `title`: 메인 제목 텍스트
 - `brief`: 부제목 텍스트
-- 반환값 `[setTitle, setBrief, unmount]`: 제목 업데이트, 소개 문구 업데이트 및 언마운트 정리 함수
+- `[init, unmount]`를 반환하며 콘텐츠 업데이트 및 컴포넌트 언마운트에 사용됩니다

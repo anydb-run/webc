@@ -2,10 +2,15 @@
 
 Combinació de títol gran i subtítol centrats a la part superior de la pàgina, que mitjançant `background-clip: text` i una ombra interior Crisp aconsegueix una textura de gravat nítida.
 
+## Punts clau d'integració
+
+Després de muntar, crida `init(title, brief?)` per establir de manera síncrona el títol i el subtítol. Si s'omet el segon paràmetre, s'esborra el subtítol. En canviar d'idioma, es conserva el node original; quan es destrueix la pàgina, crida `unmount()`.
+
 ## Exemple d'ús
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Biblioteca de components multiplataforma minimalista')
+const [init, unmount] = H1(host)
+init('WebC', 'Biblioteca minimalista de components multiplataforma')
 ```
 
 ## Paràmetres i valors retornats
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Biblioteca de components
 - `dom`: node host on es munta
 - `title`: text del títol principal
 - `brief`: text del subtítol
-- Retorna `[setTitle, setBrief, unmount]`: funcions per actualitzar el títol, actualitzar la descripció i netejar en desmuntar
+- Retorna `[init, unmount]`, que serveix per actualitzar el contingut i desmuntar el component

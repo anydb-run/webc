@@ -2,10 +2,15 @@
 
 En sentrert kombinasjon av hovedtittel og undertittel øverst på siden, som gir en tydelig, gravert tekstur ved hjelp av `background-clip: text` og en Crisp-inner skygge.
 
+## Viktige punkter for integrering
+
+Etter montering, kall `init(title, brief?)` for å synkront stille tittel og undertittel. Hvis det andre argumentet utelates, fjernes undertittelen. Ved språkskifting beholdes den opprinnelige noden; når siden ødelegges, kall `unmount()`.
+
 ## Brukseksempel
 
 ```js
-const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Minimalistisk komponentbibliotek for flere plattformer')
+const [init, unmount] = H1(host)
+init('WebC', 'Minimalistisk komponentbibliotek for flere plattformer')
 ```
 
 ## Parametere og returverdier
@@ -13,4 +18,4 @@ const [setTitle, setBrief, unmount] = H1(host, 'WebC', 'Minimalistisk komponentb
 - `dom`：Vertsnode for montering
 - `title`：Hovedtitteltekst
 - `brief`：Undertitteltekst
-- Returnerer `[setTitle, setBrief, unmount]`：Funksjoner for oppdatering av tittel, oppdatering av undertittel og opprydding ved avmontering.
+- Returnerer `[init, unmount]`, brukt til å oppdatere innhold og avmontere komponenten
