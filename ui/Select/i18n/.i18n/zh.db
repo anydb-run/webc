@@ -2793,3 +2793,339 @@ oilABJqJmWa-uGSieahD8A `val`：預設選中值
 EYCxxQal5Q8ol3juLwZW-Q 選項節點帶有 `data-val`（值）、`.OptTxt`（文案）與可選 `.OptMeta`（輔助文字），便於克隆後依 DOM 重新水合
 H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`：選項變化回調
 A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` 返回 `{ init, setVal, getVal, unmount }`。`getVal()` 讀取目前值，`init` 不觸發 `onChange`。
+@README.md/ko/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # 유체 글래스 드롭다운 선택기
+-j8AZeBvZDTnXcGpBSjY4Q 순수 함수로 커스텀한 프라즈 글래스 플로팅 드롭다운 선택 컨트롤로, 런타임 동적 옵션 텍스트 업데이트, 키보드 방향 키 전환, 외부 클릭 닫기 기능을 지원한다.
+GLXeXqmhCV9wpm0sDhpnQA # 연결 요점
+oP_q6xfx648-MNUztsLDug `[value, label, meta?]`로 항목 하나를 나타냅니다. 사용자가 선택하면 `onChange(value)`가 트리거됩니다. 프로그램이 `setVal(value)`를 호출하면 기본적으로 조용히 업데이트되며, 동기화 알림이 필요한 경우 `setVal(value, true)`로 전달합니다. `init(opt_li, val?)`는 옵션과 선택된 값을 동기화하여 업데이트하며, 값이 생략되면 여전히 유효한 선택을 유지하고 그렇지 않으면 첫 번째 항목을 선택합니다. 언마운트 시에는 `unmount()`를 호출합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 파라미터와 반환값
+-WARnfh-oyLenk6infwkBw `dom`: 마운트할 호스트 노드
+PkvaXLNINbmH75NI75tBrg `opt_li`: 옵션 튜플 목록 `[[value, label, meta?], ...]`이며, `meta`는 오른쪽에 약화된 보조 텍스트(예: 편수)로, 고정폭 숫자를 사용합니다.
+oilABJqJmWa-uGSieahD8A `val`: 기본 선택값
+EYCxxQal5Q8ol3juLwZW-Q 옵션 노드는 `data-val`(값), `.OptTxt`(텍스트) 및 선택적 `.OptMeta`(보조 텍스트)를 포함하며, 복제 후 DOM 기준으로 재수화하기 용이합니다.
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: 옵션 변경 콜백
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)`는 `{ init, setVal, getVal, unmount }`를 반환합니다. `getVal()`은 현재 값을 읽어오며, `init`은 `onChange`를 트리거하지 않습니다.
+@README.md/sv/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Nedrullningsväljare i flytande glas
+-j8AZeBvZDTnXcGpBSjY4Q En ren, anpassad nedrullningsväljare med svävande frostat glas, stöder dynamisk uppdatering av alternativtext vid körning, växling med piltangenterna samt stängning via klick utanför.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+oP_q6xfx648-MNUztsLDug Använd `[value, label, meta?]` för att representera ett element. När användaren gör ett val utlöses `onChange(value)`. När programmet anropar `setVal(value)` utförs en tyst uppdatering som standard; för synkron notis, använd `setVal(value, true)`. `init(opt_li, val?)` uppdaterar alternativen och det valda värdet synkront. Om värdet utelämnas bibehålls ett fortfarande giltigt val, annars väljs det första alternativet. Vid avmontering, anropa `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärden
+-WARnfh-oyLenk6infwkBw `dom`：Värdnoden där komponenten fästs
+PkvaXLNINbmH75NI75tBrg `opt_li`: en lista med optionstuplar `[[value, label, meta?], ...]`, där `meta` är den dämpade hjälptexten till höger, t.ex. sidantal, med monospace-siffror
+oilABJqJmWa-uGSieahD8A `val`：Förvalt markerat värde
+EYCxxQal5Q8ol3juLwZW-Q Optionsnoderna har `data-val` (värde), `.OptTxt` (text) och valfria `.OptMeta` (hjälptext), vilket underlättar återfyllning via DOM efter kloning
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`：Callback vid val av nytt alternativ
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` returnerar `{ init, setVal, getVal, unmount }`. `getVal()` läser det aktuella värdet, och `init` utlöser inte `onChange`.
+@README.md/uz/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Suyuq shishali pastga ochiluvchi tanlovchi
+-j8AZeBvZDTnXcGpBSjY4Q Sof funksiya asosida sozlangan muzlatilgan shisha effektli suzuvchi pastga ochiluvchi tanlov boshqaruv elementi; ish vaqtida variantlar matnini dinamik yangilash, klaviatura yo‘nalish tugmalari bilan almashtirish va tashqi tomondan bosish orqali yopishni qo‘llab-quvvatlaydi.
+GLXeXqmhCV9wpm0sDhpnQA # Ulashish nuqtalari
+oP_q6xfx648-MNUztsLDug Bir bandidi `[value, label, meta?]` ko‘rinishida ifodalanadi. Foydalanuvchi tanlashidan so‘ng `onChange(value)` ishga tushadi. Dastur `setVal(value)` ni chaqirganda odatda sessiz yangilanadi, sinxron xabarnoma kerak bo‘lsa `setVal(value, true)` yuboriladi. `init(opt_li, val?)` variantlar va tanlangan qiymatni sinxron yangilaydi; qiymat ko‘rsatilmaganda hali amaldagi tanlov saqlanadi, aks holda birinchi band tanlanadi, yechib olishda `unmount()` chaqiriladi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlar va qaytariladigan qiymatlar
+-WARnfh-oyLenk6infwkBw `dom`: joylash uchun host-nod
+PkvaXLNINbmH75NI75tBrg `opt_li`: variant koroteg'lar ro'yxati `[[value, label, meta?], ...]`, `meta` — o'ng tomonda xiralashtirilgan yordamchi matn (masalan, boblar soni), teng kenglikdagi raqamlar ishlatiladi
+oilABJqJmWa-uGSieahD8A `val`: standart tanlangan qiymat
+EYCxxQal5Q8ol3juLwZW-Q Variant tugunlarida `data-val` (qiymat), `.OptTxt` (matn) va ixtiyoriy `.OptMeta` (yordamchi matn) mavjud; bu klondan keyin DOM asosida qayta faollashtirishni osonlashtiradi
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: variant o‘zgarganda ishga tushadigan callback
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` `{ init, setVal, getVal, unmount }` ni qaytaradi. `getVal()` joriy qiymatni o‘qiydi, `init` `onChange` ni ishga tushirmaydi.
+@README.md/ja/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # 液态玻璃下拉选择器
+-j8AZeBvZDTnXcGpBSjY4Q 純関数でカスタマイズしたフロストガラスの浮遊ドロップダウン選択コントロールで、実行時のオプションテキストの動的更新、キーボード矢印キーによる切替、外部クリックでの閉じに対応。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+oP_q6xfx648-MNUztsLDug `[value, label, meta?]` で1項目を表す。ユーザーが選択すると `onChange(value)` がトリガーされる。`setVal(value)` を呼び出すとデフォルトでサイレント更新されるが、同期通知が必要な場合は `setVal(value, true)` を渡す。`init(opt_li, val?)` はオプションと選択値を同期更新し、値を省略した場合は依然有効な選択を保持し、それ以外の場合は先頭項目を選択する。アンマウント時に `unmount()` を呼び出す。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+-WARnfh-oyLenk6infwkBw `dom`：ホストノードをマウント
+PkvaXLNINbmH75NI75tBrg `opt_li`：オプションのタプルリスト `[[value, label, meta?], ...]`。`meta` は右側に配置される弱めの補助テキスト（例：章数）で、等幅数字を使用
+oilABJqJmWa-uGSieahD8A `val`：デフォルト選択値
+EYCxxQal5Q8ol3juLwZW-Q オプションノードには `data-val`（値）、`.OptTxt`（テキスト）、および任意の `.OptMeta`（補助テキスト）が設定されており、クローン後に DOM 基準で再ハイドレーションしやすい
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`：オプション変更時のコールバック
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` は `{ init, setVal, getVal, unmount }` を返す。`getVal()` は現在の値を読み取り、`init` は `onChange` をトリガーしない。
+@README.md/th/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # ตัวเลือกแบบดรอปดาวน์แก้วเหลว
+-j8AZeBvZDTnXcGpBSjY4Q คอนโทรลตัวเลือกแบบดรอปดาวน์ลอยตัวสไตล์แก้วฝ้าที่ปรับแต่งด้วยฟังก์ชันบริสุทธิ์ รองรับการอัปเดตข้อความตัวเลือกแบบไดนามิกขณะทำงาน การสลับด้วยปุ่มลูกศรบนคีย์บอร์ด และการปิดเมื่อคลิกที่ด้านนอก
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+oP_q6xfx648-MNUztsLDug ใช้ `[value, label, meta?]` แทนรายการหนึ่งรายการ เมื่อผู้ใช้เลือกแล้วจะเรียกใช้ `onChange(value)` การเรียก `setVal(value)` จากโค้ดจะอัปเดตแบบเงียบโดยค่าเริ่มต้น หากต้องการแจ้งการซิงค์ ให้ส่ง `setVal(value, true)` `init(opt_li, val?)` อัปเดตตัวเลือกและค่าที่เลือกแบบซิงค์ ถ้าเว้นค่าออกจะคงการเลือกที่ยังมีผลอยู่ มิฉะนั้นจะเลือกตัวแรก เมื่อ unmount ให้เรียกใช้ `unmount()`
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่ส่งกลับ
+-WARnfh-oyLenk6infwkBw `dom`: โหนดโฮสต์สำหรับผูกคอมโพเนนต์
+PkvaXLNINbmH75NI75tBrg `opt_li`：รายการทูเพิลของตัวเลือก `[[value, label, meta?], ...]` โดย `meta` คือข้อความเสริมแบบจางทางด้านขวา เช่น จำนวนบท ให้ใช้ตัวเลขแบบ monospace
+oilABJqJmWa-uGSieahD8A `val`: ค่าที่เลือกไว้ล่วงหน้า
+EYCxxQal5Q8ol3juLwZW-Q โหนดตัวเลือกมี `data-val`（ค่า）、`.OptTxt`（ข้อความ）และ `.OptMeta`（ข้อความเสริม）ที่เลือกใส่ได้ เพื่อรองรับการสร้างสำเนาแล้วปรับข้อมูลเข้ากับ DOM ใหม่
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: ฟังก์ชันคอลแบ็กเมื่อตัวเลือกเปลี่ยนแปลง
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` คืนค่า `{ init, setVal, getVal, unmount }` `getVal()` อ่านค่าปัจจุบัน `init` ไม่เรียกใช้ `onChange`
+@README.md/pl/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Selektor rozwijany z efektem płynnego szkła
+-j8AZeBvZDTnXcGpBSjY4Q W pełni konfigurowalny komponent pływającego selektora rozwijanego z efektem matowego szkła, oparty na czystych funkcjach, obsługujący dynamiczną aktualizację etykiet opcji w czasie wykonania, przełączanie za pomocą klawiszy strzałek oraz zamykanie po kliknięciu na zewnątrz.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+oP_q6xfx648-MNUztsLDug Każdy element reprezentowany jest jako `[value, label, meta?]`. Po dokonaniu wyboru przez użytkownika wywoływane jest `onChange(value)`. Wywołanie przez program `setVal(value)` domyślnie aktualizuje w trybie cichym; gdy wymagane jest powiadomienie synchroniczne, przekazuje się `setVal(value, true)`. `init(opt_li, val?)` synchronicznie aktualizuje opcje oraz wybraną wartość. Jeśli wartość nie zostanie podana, zachowany zostaje nadal ważny wybór, w przeciwnym razie wybrany zostaje pierwszy element. Podczas odinstalowywania wywoływane jest `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i wartości zwracane
+-WARnfh-oyLenk6infwkBw `dom`: węzeł hosta, do którego montowany jest komponent
+PkvaXLNINbmH75NI75tBrg `opt_li`: lista krotek z opcjami `[[value, label, meta?], ...]`, gdzie `meta` to osłabiony tekst pomocniczy po prawej stronie, np. liczba rozdziałów, wyświetlany cyframi o stałej szerokości
+oilABJqJmWa-uGSieahD8A `val`: domyślnie wybrana wartość
+EYCxxQal5Q8ol3juLwZW-Q węzły opcji zawierają `data-val` (wartość), `.OptTxt` (tekst) oraz opcjonalny `.OptMeta` (tekst pomocniczy), co ułatwia ponowną hydację na bazie DOM po klonowaniu
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: funkcja zwrotna wywoływana po zmianie wybranej opcji
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` zwraca `{ init, setVal, getVal, unmount }`. `getVal()` odczytuje bieżącą wartość, a `init` nie wywołuje `onChange`.
+@README.md/af/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Vloeibareglas-afrolkeuse
+-j8AZeBvZDTnXcGpBSjY4Q 'n Met puur funksies aangepasde gevatte glas-swewende afrolkeuse-beheer wat dinamiese opdatering van opsieteks tydens uitvoering, skakeling met sleutelbordrigtingspyltjies en sluiting deur eksterne klikke ondersteun.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+oP_q6xfx648-MNUztsLDug Stel 'n item voor as `[value, label, meta?]`. Wanneer die gebruiker 'n keuse maak, word `onChange(value)` geaktiveer. Wanneer die program `setVal(value)` aanroep, word die waarde standaard stilweg bygewerk; indien 'n sinchroniese kennisgewing nodig is, gebruik `setVal(value, true)`. `init(opt_li, val?)` werk die opsies en die geselekteerde waarde sinchronies by. Indien die waarde weggelaat word, bly 'n steeds geldige keuse behoue; andersins word die eerste item geselekteer. Roep `unmount()` aan wanneer ontkoppel word.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en terugkeerwaardes
+-WARnfh-oyLenk6infwkBw `dom`: die gasheernodus waarop dit gemonteer word
+PkvaXLNINbmH75NI75tBrg `opt_li`：lys van opsie-tuples `[[value, label, meta?], ...]`, `meta` is verswakte hulpteks regs, soos die aantal aartikels, met monospasiële syfers
+oilABJqJmWa-uGSieahD8A `val`: die verstekgekose waarde
+EYCxxQal5Q8ol3juLwZW-Q Opsienodes bevat `data-val` (waarde), `.OptTxt` (teks) en die opsionele `.OptMeta` (hulpteks), wat dit vergemaklik om na kloning volgens die DOM te rehigreer
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: terugroepfunksie wanneer die gekose opsie verander
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` gee `{ init, setVal, getVal, unmount }` terug. `getVal()` lees die huidige waarde, en `init` aktiveer nie `onChange` nie.
+@README.md/ug/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # سۇيۇق شىشە ئاستىغا ئېچىلىدىغان تاللىغۇچ
+-j8AZeBvZDTnXcGpBSjY4Q ساپ فۇنكسىيە ئارقىلىق خاسلاشتۇرۇلغان مۇنچاق شىشە ھەۋاغا تۇشقان ئاستىغا ئېچىلىدىغان تاللاش كونتروللىغۇچى؛ ئىجرا ۋاقتىدا تاللاش تېكىستلىرىنى دىنامىكىلىق يېڭىلاش، كۇنۇپكا تاختىسى يۆنىلىش كۇنۇپكىلىرى بىلەن ئالماشتۇرۇش ۋە سىرتقى چېكىش بىلەن يېپىشنى قوللايدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش نۇقتىلىرى
+oP_q6xfx648-MNUztsLDug بىر تۈرنى `[value, label, meta?]` ئارقىلىق ئىپادىلەيدۇ. ئىشلەتكۈچى تاللىغاندىن كېيىن `onChange(value)` قوزغىتىلىدۇ. پروگرامما `setVal(value)` نى چاقىرغاندا سۈكۈتتە يېڭىلايدۇ، سىنخرون خەۋەر قىلىش كېرەك بولسا `setVal(value, true)` شەكلىدە يەتكۈزىدۇ. `init(opt_li, val?)` تاللاش تاللانمىلىرى بىلەن تاللانغان قىممەتنى سىنخرون يېڭىلايدۇ؛ قىممەت كۆرسىتىلمىسە يەنىلا كۈچكە ئىگە تاللاش ساقلىنىدۇ، ئەكسىچە تۇنجى تاللاش تاللىنىدۇ. ئۈزۈۋېتىلگەندە `unmount()` چاقىرىلىدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېتىر ۋە قايتۇرۇلغان قىممەت
+-WARnfh-oyLenk6infwkBw `dom`: ئورۇنلاشتۇرۇلىدىغان ئانا تۈگۈن
+PkvaXLNINbmH75NI75tBrg `opt_li`：تاللاش تۈپلەم تىزىملىكى `[[value, label, meta?], ...]`، `meta` ئوڭ تەرەپتە سۇسلاشتۇرۇلغان ياردەمچى مەزمۇن، مەسىلەن باب سانى، تەڭ كەڭلىكلىك رەقەملەر ئىشلىتىلىدۇ
+oilABJqJmWa-uGSieahD8A `val`: كۆڭۈلدىكى تاللانغان قىممەت
+EYCxxQal5Q8ol3juLwZW-Q تاللاش تۈگۈنلىرىدە `data-val` (قىممەت)، `.OptTxt` (مەزمۇن) ۋە ئىختىيارىي `.OptMeta` (ياردەمچى مەزمۇن) بار، كۆپەيتىلگەندىن كېيىن DOM ئارقىلىق قايتا سۇغۇرۇشقا قولايلىق
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: تاللاش ئۆزگەرگەندە چاقىرىلىدىغان قايتىش فۇنكسىيەسى
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` `{ init, setVal, getVal, unmount }` قايتۇرىدۇ. `getVal()` نەق مەيداندىكى قىممەتنى ئوقۇيدۇ، `init` بولسا `onChange` نى قوزغىتمىيدۇ.
+@README.md/da/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Dropdown-vælger i flydende glas
+-j8AZeBvZDTnXcGpBSjY4Q En tilpasset, svævende dropdown-vælgestyring i mat glas, implementeret som ren funktion, der understøtter dynamisk opdatering af valgemulighedstekst under kørsel, skift via piletaster på tastatur samt lukning ved klik uden for.
+GLXeXqmhCV9wpm0sDhpnQA # Adgangspunkter
+oP_q6xfx648-MNUztsLDug Et element udtrykkes som `[value, label, meta?]`. Når brugeren vælger, udløses `onChange(value)`. Når programmet kalder `setVal(value)`, opdateres værdien som standard lydløst. Hvis en synkron meddelelse er nødvendig, skal `setVal(value, true)` bruges. `init(opt_li, val?)` opdaterer synkront mulighederne og den valgte værdi. Hvis værdien udelades, bevares et stadig gyldigt valg; ellers vælges det første element. Ved afinstallation kaldes `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+-WARnfh-oyLenk6infwkBw `dom`: Værtnoden, som komponenten monteres på
+PkvaXLNINbmH75NI75tBrg `opt_li`: liste over optionstupler `[[value, label, meta?], ...]`, hvor `meta` er den svækkede hjælpetekst til højre, f.eks. antal kapitler, med monospace-cifre
+oilABJqJmWa-uGSieahD8A `val`: Standardværdi
+EYCxxQal5Q8ol3juLwZW-Q Optionsknudepunkter har `data-val` (værdi), `.OptTxt` (tekst) og den valgfrie `.OptMeta` (hjælpetekst), så de kan genhydreres i DOM'en efter kloning
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: Callback ved valgændring
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` returnerer `{ init, setVal, getVal, unmount }`. `getVal()` læser den aktuelle værdi, og `init` udløser ikke `onChange`.
+@README.md/lv/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Šķidra stikla nolaižamā izvēlnes izvēlētājs
+-j8AZeBvZDTnXcGpBSjY4Q Ar tīru funkciju pielāgots miglotā stikla peldošais nolaižamās izvēlnes vadības elements, kas atbalsta opciju teksta dinamisku atjaunināšanu darbības laikā, pārslēgšanos ar tastatūras virzienu taustiņiem un aizvēršanos, noklikšķinot ārpus tā.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatprincipi
+oP_q6xfx648-MNUztsLDug Katru elementu attēlo ar `[value, label, meta?]`. Pēc lietotāja izvēles tiek izsaukts `onChange(value)`. Programma izsauc `setVal(value)` — pēc noklusējuma notiek kluss atjauninājums; ja nepieciešams sinhroni paziņot, jānorāda `setVal(value, true)`. `init(opt_li, val?)` sinhroni atjaunina opcijas un izvēlēto vērtību. Ja vērtība tiek izlaista, saglabājas joprojām derīgā izvēle; pretējā gadījumā tiek izvēlēts pirmais elements. Atinstalēšanas laikā izsauciet `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgriežamās vērtības
+-WARnfh-oyLenk6infwkBw `dom`: piemontēšanas saimniekmezgls
+PkvaXLNINbmH75NI75tBrg `opt_li`: izvēļu tuple saraksts `[[value, label, meta?], ...]`, kur `meta` ir labajā pusē vājināts palīgteksts, piemēram, nodaļu skaits, ar vienplata cipariem
+oilABJqJmWa-uGSieahD8A `val`: noklusējuma atlasītā vērtība
+EYCxxQal5Q8ol3juLwZW-Q izvēles mezgliem ir `data-val` (vērtība), `.OptTxt` (teksts) un opcionāls `.OptMeta` (palīgteksts), lai pēc klonēšanas tos varētu atkārtoti hidrēt, balstoties uz DOM
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: opcijas maiņas atgriezeniskā saite
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` atgriež `{ init, setVal, getVal, unmount }`. `getVal()` nolasī pašreizējo vērtību, bet `init` neizraisa `onChange`.
+@README.md/sk/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Rozbaľovací výberový prvok z tekutého skla
+-j8AZeBvZDTnXcGpBSjY4Q Čisto funkčný, na mieru vytvorený rozbaľovací výberový prvok s efektom matného skla, ktorý podporuje dynamickú aktualizáciu textu možností počas behu programu, prepínanie pomocou kurzorových klávesov na klávesnici a zatvorenie po kliknutí mimo jeho oblasti.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+oP_q6xfx648-MNUztsLDug Položku reprezentuje `[value, label, meta?]`. Po výbere používateľa sa spustí `onChange(value)`. Program zavolá `setVal(value)` a výchozím spôsobom aktualizáciu vykoná potichu; ak je potrebné synchronne oznámiť, prevezme sa `setVal(value, true)`. `init(opt_li, val?)` synchronizovane aktualizuje možnosti aj vybratú hodnotu. Ak sa hodnota vynechá, zostane platný výber; inak sa vyberie prvá položka. Pri odinštalovaní sa zavolá `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+-WARnfh-oyLenk6infwkBw `dom`: hostiteľský uzol pre montovanie
+PkvaXLNINbmH75NI75tBrg `opt_li`: zoznam tuplov možností `[[value, label, meta?], ...]`, `meta` je oslabený pomocný text napravo (napr. počet dielov), zobrazený monospace číslicami
+oilABJqJmWa-uGSieahD8A `val`: predvolene vybraná hodnota
+EYCxxQal5Q8ol3juLwZW-Q Uzel možnosti má `data-val` (hodnota), `.OptTxt` (text) a voliteľný `.OptMeta` (pomocný text), čo uľahčuje opätovnú hydratáciu podľa DOM po naklonovaní
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: spätné volanie pri zmene možnosti
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` vráti `{ init, setVal, getVal, unmount }`. `getVal()` načíta aktuálnu hodnotu, `init` nespustí `onChange`.
+@README.md/no/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Nedtrekksvelger med flytende glass
+-j8AZeBvZDTnXcGpBSjY4Q En skreddersydd, ren funksjon for et flytende nedtrekksvelger med frostat glass-utseende. Støtter dynamisk oppdatering av alternativtekst under kjøring, navigering med piltastene og lukking ved klikk utenfor.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter for tilkobling
+oP_q6xfx648-MNUztsLDug Bruk `[value, label, meta?]` til å angi et element. Når brukeren velger, utløses `onChange(value)`. Når programmet kaller `setVal(value)`, oppdateres verdien i stillhet som standard; hvis synkron varsling er nødvendig, sendes `setVal(value, true)`. `init(opt_li, val?)` oppdaterer alternativene og den valgte verdien synkront. Hvis verdien utelates, beholdes et fortsatt gyldig valg; ellers velges det første alternativet. Ved avinstallering kalles `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametere og returverdier
+-WARnfh-oyLenk6infwkBw `dom`: Vertsnoden som kontrollen monteres på
+PkvaXLNINbmH75NI75tBrg `opt_li`: liste over opsjonstupler `[[value, label, meta?], ...]`, der `meta` er dempet hjelptekst til høyre, f.eks. antall artikler, med monospiserte sifre
+oilABJqJmWa-uGSieahD8A `val`: Forhåndsvalgt verdi
+EYCxxQal5Q8ol3juLwZW-Q Opsjonsnodene har `data-val` (verdi), `.OptTxt` (tekst) og valgfritt `.OptMeta` (hjelpetekst), slik at de kan rehydreres ut fra DOM-en etter kloning
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: Tilbakeringing ved endring av valg
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` returnerer `{ init, setVal, getVal, unmount }`. `getVal()` leser den gjeldende verdien, og `init` utløser ikke `onChange`.
+@README.md/tg/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Интихобгари поёнравандаи шишаи моеъ
+-j8AZeBvZDTnXcGpBSjY4Q Унсури интихобгари поёнравандаи обшавандаи шишаи норавшан, ки бо функсияҳои сода фармоишӣ сохта шудааст; дастигирӣ дорад: навсозии динамикӣи матни вариантҳо дар вақти иҷро, ивазкунии вариантҳо бо тугмаҳои самти клавиатура ва бастани онро бо клик дар берун.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+oP_q6xfx648-MNUztsLDug Ҳар як модаро бо `[value, label, meta?]` ифода мекунанд. Пас аз интихоби корбар `onChange(value)` иҷро мешавад. Талаби `setVal(value)`-и барнома ба таври пешфарз бе огоҳкунӣ навсозӣ мекунад; барои ирсол кардани огоҳии ҳамзамон `setVal(value, true)`-ро интиқол диҳед. Функсияи `init(opt_li, val?)` опсияҳо ва қимати интихобшударо ҳамзамон навсозӣ мекунад: агар қимат гузошта нашавад, интихоби ҳанӯз эътиборнок нигоҳ дошта мешавад, вагарна модаи аввал интихоб мегардад; Ҳангоми ғайрифаъол кардан `unmount()`-ро талаб кунед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардондашуда
+-WARnfh-oyLenk6infwkBw `dom`: гиреҳи мизбоне, ки унсур ба он пайваст карда мешавад
+PkvaXLNINbmH75NI75tBrg `opt_li`: Феҳристи кортҳои интихоб `[[value, label, meta?], ...]`, `meta` матни ёрирасони хираи тарафи рост аст, масалан, шумораи мақолаҳо, бо рақамҳои паҳнояшон яксон
+oilABJqJmWa-uGSieahD8A `val`: қимати пешфарзи интихобшуда
+EYCxxQal5Q8ol3juLwZW-Q Гузинаи интихоб унсурҳои `data-val` (арзиш), `.OptTxt` (матн) ва `.OptMeta`-и ихтиёрӣ (матни ёрирасон) дорад, то пас аз клонкунии он тавассути DOM аз нав пур карда шавад
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: функсияи баргардонанда ҳангоми тағйир ёфтани вариант
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` объектҳои `{ init, setVal, getVal, unmount }`-ро бармегардонад. `getVal()` қимати кунуниро мехонад; `init` функсияи `onChange`-ро иҷро намекунад.
+@README.md/mn/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Шингэн шилэн доошлуулж сонгогч
+-j8AZeBvZDTnXcGpBSjY4Q Цэвэр функцээр тохируулсан манан шилэн хөвөгч доошлуулж сонгох элемент, ажиллах үед сонголтын текстийг динамик шинэчлэх, гарын товчлуурын чиглэлийн товчлоор солих, гаднаас дарж хаах боломжтой.
+GLXeXqmhCV9wpm0sDhpnQA # Холбох үндсэн зүйлс
+oP_q6xfx648-MNUztsLDug `[value, label, meta?]` хэлбэрээр нэг зүйлийг илэрхийлнэ. Хэрэглэгч сонгосны дараа `onChange(value)`-ийг урвуулна. Програм `setVal(value)` дуудвал анхдагчаар намхан шинэчлэгдэнэ, синхрон мэдэгдэл хэрэгтэй бол `setVal(value, true)` дамжуулна. `init(opt_li, val?)` нь сонголтууд болон сонгосон утгыг синхрон шинэчилнэ, утгыг орхивол хүчинтэй хэвээр байгаа сонголтыг хадгална, эс үгүй бол эхний зүйлийг сонгоно, устгах үед `unmount()`-ийг дуудна.
+TavC9qa-0VxLnyqVAHBTug # Ашиглах жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметр болон буцаах утга
+-WARnfh-oyLenk6infwkBw `dom`: холбох эзэн зангилаа
+PkvaXLNINbmH75NI75tBrg `opt_li`: Сонголтын кортежийн жагсаалт `[[value, label, meta?], ...]`, `meta` нь баруун талд сул бичсэн туслах текст (жишээ нь зүйлсийн тоо), жигд өргөнтэй тоо хэрэглэнэ
+oilABJqJmWa-uGSieahD8A `val`: анхны сонгосон утга
+EYCxxQal5Q8ol3juLwZW-Q Сонголтын зангилаа нь `data-val` (утга), `.OptTxt` (текст) болон сонголтын `.OptMeta` (туслах текст)-ийг агуулж, клонлохын дараа DOM-ын дагуу дахин гидратжихыг хялбарчилна
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: сонголт өөрчлөгдөхөд дуудагдах функц
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` нь `{ init, setVal, getVal, unmount }` буцаана. `getVal()` нь одоогийн утгыг уншина, `init` нь `onChange`-ийг урвуулдаггүй.
+@README.md/es/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Selector desplegable de vidrio líquido
+-j8AZeBvZDTnXcGpBSjY4Q Control de selección desplegable flotante con efecto de vidrio esmerilado, personalizado mediante funciones puras. Admite la actualización dinámica del texto de las opciones en tiempo de ejecución, el cambio entre opciones con las teclas de dirección del teclado y el cierre al hacer clic fuera de él.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+oP_q6xfx648-MNUztsLDug Se representa cada elemento como `[value, label, meta?]`. Tras la selección del usuario se dispara `onChange(value)`. La llamada `setVal(value)` actualiza de forma silenciosa por defecto; si se requiere notificación sincrónica, se pasa `setVal(value, true)`. `init(opt_li, val?)` actualiza de forma síncrona las opciones y el valor seleccionado; si se omite el valor, se conserva la selección vigente; en caso contrario, se selecciona el primer elemento. Al desmontar, se llama a `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valores de retorno
+-WARnfh-oyLenk6infwkBw `dom`: nodo anfitrión de montaje
+PkvaXLNINbmH75NI75tBrg `opt_li`: lista de tuplas de opciones `[[value, label, meta?], ...]`, `meta` es el texto auxiliar atenuado a la derecha, como el número de capítulos, utilizando dígitos de ancho fijo
+oilABJqJmWa-uGSieahD8A `val`: valor seleccionado por defecto
+EYCxxQal5Q8ol3juLwZW-Q los nodos de opción incluyen `data-val` (valor), `.OptTxt` (texto) y la opcional `.OptMeta` (texto auxiliar), para facilitar la rehidratación según el DOM tras clonarlos
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: función de devolución de llamada al cambiar la opción
+A7m9k7YajRu9a8TaKOxDvQ `Select(dom, onChange?)` devuelve `{ init, setVal, getVal, unmount }`. `getVal()` lee el valor actual; `init` no dispara `onChange`.
+@README.md/cy/XariOe17I579Pe2D1N_HoA
+UJm8vXnZ3BkREsZsTHDZ4Q # Dewiswr islawglud gwydr hylifol
+-j8AZeBvZDTnXcGpBSjY4Q Rheol dewis islawglud hofran gwydr wlyb wedi'i addasu gan ffwythiant pur, sy'n cefnogi diweddaru testun dewisiadau'n ddeinamig ar adeg rhedeg, newid drwy allweddi cyfeiriad y bysellfwrdd a chau drwy glicio y tu allan.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol cysylltu
+oP_q6xfx648-MNUztsLDug Defnyddiwch `[value, label, meta?]` i gynrychioli eitem. Pan ddewisir gan y defnyddiwr, mae'n sbarduno `onChange(value)`. Mae galwad y rhaglennol o `setVal(value)` yn diweddaru'n dawel yn ddiofyn; pan fo angen hysbyiad cydamserol, pasiwch `setVal(value, true)`. Mae `init(opt_li, val?)` yn diweddaru'r opsiynau a'r gwerth a ddewiswyd yn gydamserol; os caiff y gwerth ei hepgor, rhedeg y dewis sy'n dal yn ddilys, fel arall dewiswch yr eitem gyntaf. Ar daddados, galwch `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o Ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+qglYg-uwD0Z1P_-enjG0vg const { init, setVal, getVal, unmount } = Select(host, onChange)
+20ZDF2w4R9mRqsok-JvfwA init([
+mEatUZRHKf1X739JTsgi2A ['bun', 'bun'],
+h-ax0AufKqptLChBbB_SRg ['npx', 'npx'],
+kQ6aEFTBPgxtfTR7UAbXcQ ['deno', 'deno']
+952gqnrfJia4FLIA0DZzug ], 'bun')
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a Gwerthoedd Dychwelyd
+-WARnfh-oyLenk6infwkBw `dom`: nod cynhwysiant i'w osod
+PkvaXLNINbmH75NI75tBrg `opt_li`：rhestr o dwblau opsiynau `[[value, label, meta?], ...]`, lle mae `meta` yn destun cymorth gwan ar y dde, fel nifer y pennodau, gyda digidau lled-un
+oilABJqJmWa-uGSieahD8A `val`: y gwerth a ddewiswyd yn ddiofyn
+EYCxxQal5Q8ol3juLwZW-Q Mae nodau opsiynau yn cario `data-val`（gwerth）、`.OptTxt`（testun）a `.OptMeta` ddewisol（testun cymorth），gan alluogi ad-hydradu yn ôl y DOM ar ôl clonio
+H7ZaLP0apohVsR5VuOUdKQ `onChange(val)`: galw ôl-ymadd pan fydd y dewis yn newid
+A7m9k7YajRu9a8TaKOxDvQ Mae `Select(dom, onChange?)` yn dychwelyd `{ init, setVal, getVal, unmount }`. Mae `getVal()` yn darllen y gwerth cyfredol; nid yw `init` yn sbarduno `onChange`.

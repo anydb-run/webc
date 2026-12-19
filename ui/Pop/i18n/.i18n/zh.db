@@ -3114,3 +3114,23 @@ _bpIBzjxx2zElUTkDkgqiA `popRender(tip)`: gắn nội dung bong bóng và có th�
 bBcKrnbNxNz8akREX44tGw `pos`: Hướng hiển thị của bong bóng, hỗ trợ `'top'`, `'bottom'`, `'left'`, `'right'`, mặc định là `'top'`. Khi sử dụng `'start'` hoặc `'end'`, bong bóng sẽ tự động đổi vị trí theo hướng viết của trang.
 SBgKxrJVGu8OYGAQTaeNQA `cls`: tên lớp bổ sung gắn vào nút gốc
 v9UfQlGjU5IsokXYXQ7zDA Trả về `[setOpen, unmount]`: `setOpen(open, extra_cls)` dùng để đóng/mở có kiểm soát và gắn lớp trạng thái bổ sung (như `'Done'`), `unmount()` dùng để gỡ bỏ và dọn dẹp
+@README.md/nn/PGRN8Ah0Eybk2pwhS9I9vw
+XgpKtojY5pgaUxOBdlYS1A # Lettvekta glasaktig flytande boblevarsel-komponent
+kjog5GKxAlk9QzfSZ_yW7w Tipsbobla kan plasserast over, under, til venstre eller til høgre for elementet som utløyser henne. Ho blir vist når markøren står over elementet eller når elementet har tastaturfokus, og kan skjulast ved å klikke med musa og flytte markøren bort. Når bobla må vere synleg eller når brukaren skal samhandle med innhaldet, kallar ein `setOpen(true)`, og når ein er ferdig, kallar ein `setOpen(false)` for å fjerne fastlåsinga.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved tilknyting
+R78SaQYwrnO4cdkBqKRl0A Det krevst to renderingsfunksjonar: éin opprettar triggarammet og den andre bobleinnhaldet. Begge kan returnere ein opprydningsfunksjon. Ved manuell kontroll opnar ein med `setOpen(true, cls)` og legg til statusstil, `setOpen(false)` stengjer, og `unmount()` frigjer begge områda.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+IWEeR_rFVpCoHcaawK40iA const [setOpen, unmount] = Pop(
+Ie1AaBXftTanaOOxsvX2yw container,
+8Bhyps2zey5inLiE2G1gow (trig) => $txt(trig, 'Hover me'),
+CtyJmvVzjrRJlSvOJz573w (tip) => $txt(tip, 'Tooltip content'),
+QOjPG4a7AWsKT45HaUnc7Q 'top'
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar og returverdiar
+-WARnfh-oyLenk6infwkBw `dom`：Vertsnoden for montering
+le5TYQCh4T6CGD9jTyoomA `triggerRender(trig)`：Monterer innhaldet i utløysarområdet og kan returnere ein oppryddingsfunksjon
+_bpIBzjxx2zElUTkDkgqiA `popRender(tip)`：Monterer innhaldet i bobla og kan returnere ein oppryddingsfunksjon
+bBcKrnbNxNz8akREX44tGw `pos`：Retning for utbrot, støttar `'top'`、`'bottom'`、`'left'`、`'right'`, standard er `'top'`. Når `'start'` eller `'end'` blir brukt, skiftar bobla automatisk side i samsvar med skriftretninga til sida.
+SBgKxrJVGu8OYGAQTaeNQA `cls`：Ytterlegare klassenamn som lagast på rotnoden
+v9UfQlGjU5IsokXYXQ7zDA Returnerer `[setOpen, unmount]`：`setOpen(open, extra_cls)` blir brukt for styrt aktivering og for å leggje til statusklassar (til dømes `'Done'`), medan `unmount()` blir brukt til avmontering og opprydding
