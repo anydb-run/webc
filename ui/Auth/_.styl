@@ -1,0 +1,300 @@
+.AuthBox
+  max-width 100vw
+
+  &>.Wrap>.BoxCard
+    overflow-y auto
+    padding 30px 26px 24px
+
+  @media (max-width 640px)
+    align-items flex-start
+    padding-top min(12dvh, 66px)
+
+.AuthBody
+  display flex
+  flex-direction column
+  align-items center
+  width 100%
+  color var(--c-ink)
+
+  .AuthMessage
+    margin-bottom 12px
+    font-size 14px
+    color var(--c-err)
+    text-align center
+
+    &[data-status="reset_done"]
+      color var(--c-ok)
+
+    &:empty:not(.Load)
+      display none
+
+.Auth
+  width 100%
+
+  &[tabindex='-1']
+    outline none
+
+  &>.Btn
+    margin-top 6px
+
+  &[aria-busy]:not(:has(.AuthList))
+    opacity 0.65
+
+  .AuthPick[aria-busy]
+    &>.AuthEnter
+      visibility hidden
+
+    &>.Load
+      inset-inline-start auto
+      inset-inline-end 8px
+
+  .AuthLink, .AuthPick
+    background transparent
+    border 0
+    padding 0
+    cursor pointer
+    color var(--c-main)
+    font-size 14px
+
+    &:focus-visible
+      outline 2px solid var(--c-ink)
+      outline-offset 3px
+      border-radius 6px
+
+    &:disabled
+      cursor default
+
+  .AuthLink
+    min-height 30px
+
+    &:hover
+      text-decoration underline
+
+  .AuthNav, .AuthDivider
+    display flex
+    gap 10px
+    align-items center
+    justify-content center
+
+  .AuthNav
+    flex-wrap wrap
+    justify-content space-evenly
+    gap 4px 12px
+
+    &:empty
+      display none
+
+  .AuthEnter
+    flex-shrink 0
+    width 32px
+    height 32px
+    background-color currentColor
+    mask var(--btn-arrow) center / 20px no-repeat
+    scale var(--ico-forward-x) 1
+
+  .AuthMethods
+    display grid
+    grid-auto-rows 1fr
+    gap 12px
+
+    .AuthMethod
+      min-height 54px
+      height auto
+      padding 10px 12px 10px 16px
+      gap 12px
+      border-radius 15px
+      text-align start
+      white-space normal
+      overflow-wrap anywhere
+      font-size 15px
+
+      &:focus-visible
+        outline-color var(--c-main)
+
+      &>.Ico
+        flex none
+        color var(--c-main)
+        width 22px
+        height 22px
+        background-color currentColor
+        mask center / contain no-repeat
+
+      &.AuthPhone>.Ico
+        mask-image url('./svg/phone.svg')
+
+      &.AuthEmail>.Ico
+        mask-image url('./svg/mail.svg')
+
+      &>.AuthEnter
+        margin-inline-start auto
+
+  .AuthAgreement
+    display flex
+    justify-content center
+    align-items baseline
+    flex-wrap wrap
+    margin-top -6px
+    color var(--c-sub)
+    font-size 13px
+    line-height 1.5
+    text-align center
+
+    .AuthLink
+      font-size inherit
+
+  .AuthDivider
+    font-size 13px
+    color var(--c-sub)
+
+    &::after, &::before
+      content ''
+      flex 1
+      height 1px
+      background var(--c-line)
+
+  .AuthProvider
+    .Ico
+      background-size contain
+      background-repeat no-repeat
+      background-position center
+
+    &>.BtnC>.Ico:empty
+      background-color transparent
+
+  &>.StepNav
+    margin-bottom 6px
+
+    .TabLine:has(>.DropMenu)
+      &>.TabNav
+        width auto
+        gap clamp(12px, 7vw, 36px)
+
+      .DropTrigger
+        width 32px
+        height 32px
+
+  .AuthActions
+    .AuthExitAll:enabled:hover, .AuthExitAll:focus-visible
+      color var(--c-err)
+      border-color currentColor
+
+  .AuthList
+    --avatar-size 38px
+    max-height min(40dvh, max(96px, 80dvh - 260px))
+
+    &>.View>.Inner
+      padding-inline 5px
+
+    .AuthUser:first-child
+      padding-top 5px
+
+  .AuthSelect
+    flex 1
+    min-width 0
+
+    &>.PopTrig
+      width 100%
+
+    &.Start>.PopTip
+      inset-inline-end calc(32px + var(--pop-gap))
+
+    &:not(:has(:focus-visible)):not(:has(.AuthEnter:hover))>.PopTip
+      visibility hidden
+      opacity 0
+
+  .AuthUser .PopBody
+    max-width min(140px, 40vw)
+    overflow hidden
+    text-overflow ellipsis
+
+  .AuthUser>.ManageTools
+    --btn-ico-size var(--avatar-size)
+
+  .AuthUser
+    .AuthEnter
+      display none
+
+    @media (hover hover) and (pointer fine)
+      &>.ManageTools
+        display grid
+        place-items center
+
+        &>*
+          grid-area 1 / 1
+
+      .AuthEnter
+        display block
+
+      .Avatar
+        visibility hidden
+        pointer-events none
+
+      .ManageTools .BtnIco
+        background-color var(--bg-lift-hot)
+        box-shadow var(--sh-ctl)
+
+      &:not(:hover):not(:has(:focus-visible)):not(:has(:popover-open)):not(:has([aria-busy]))
+        .Avatar
+          visibility visible
+
+        .AuthEnter, .ManageTools .BtnIco
+          opacity 0
+          pointer-events none
+
+    &.Current .AuthStatus
+      color var(--c-main)
+
+    &.Off
+      .Avatar
+        filter grayscale(1) opacity(75%)
+
+      .AuthStatus
+        color var(--c-meta)
+
+    .AuthForget:hover
+      color var(--c-err)
+
+    .AuthConfOpen>.Ico
+      background-color currentColor
+      mask url('./svg/setting.svg') center / contain no-repeat
+
+    .AuthExit>.Ico
+      background-color currentColor
+      mask url('./svg/exit.svg') center / contain no-repeat
+
+    .AuthForget>.Ico
+      mask-image url('./svg/forget.svg')
+
+  .AuthPick
+    display flex
+    align-items center
+    gap 6px
+    text-align start
+    flex 1
+    min-width 0
+    color var(--c-ink)
+
+    &:enabled:hover .AuthName
+      color var(--c-main)
+
+  .AuthInfo
+    display grid
+    grid-template-columns minmax(0, auto) 1fr
+    align-items baseline
+    gap 3px 8px
+    flex 1
+    min-width 0
+
+  .AuthName
+    font-size 16px
+    font-weight 600
+
+  .AuthAccount
+    grid-column 1 / 3
+    color var(--c-sub)
+    font-size 13px
+
+  .AuthStatus
+    color var(--c-ok)
+    font-size 12px
+    white-space nowrap

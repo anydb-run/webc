@@ -1,0 +1,79 @@
+.SearchBtn > .Ico
+  mask-image url('./svg/search.svg')
+
+.Search
+  gap 14px
+
+  &>.SearchHead
+    display flex
+    align-items center
+    gap 10px
+    width 100%
+    box-sizing border-box
+    padding 0 12px
+    height 44px
+    flex none
+    border-radius 14px
+    background var(--bg-glass)
+    border 1px solid var(--c-line)
+    box-shadow inset 0 1px 2px #00000008
+
+    &:focus-within
+      border-color var(--c-ink)
+
+  .SearchIco
+    width 18px
+    height 18px
+    flex none
+    background var(--c-sub)
+    mask url('./svg/search.svg') center / 18px no-repeat
+
+  .SearchIpt
+    flex 1
+    min-width 0
+    height 100%
+    border none
+    outline none
+    background transparent
+    font-size 15px
+    color var(--c-ink)
+
+    &::placeholder
+      color var(--c-meta)
+      opacity 1
+
+  .ClearBtn>.Ico
+    mask-image var(--ico-clear)
+
+  .SearchIpt:placeholder-shown + .ClearBtn,
+  .SearchWait:empty,
+  .SearchWait:not(:empty) + .SearchList,
+  .CardLi:not(:empty) + .SearchEmpty
+    display none
+
+  &>.SearchList .CardLi
+    padding 2px 0 4px
+    box-sizing border-box
+
+  .SearchEmpty
+    padding 28px 12px
+    text-align center
+    font-size 14px
+    color var(--c-sub)
+
+@media (max-width 640px)
+  .Box.SearchBox
+    --box-scroll 48dvh
+    --box-height 68dvh
+    align-items flex-start
+    padding 14px 12px
+
+    &>.Wrap>.BoxCard
+      padding 16px
+      border-radius 20px
+
+    .SearchIpt
+      font-size 16px
+
+    .CardLi
+      grid-template-columns minmax(0, 1fr)

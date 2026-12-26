@@ -1,0 +1,18 @@
+- const [, , , , , , body] = p
+- const [lang, , site_name, , t] = c
+- const [hrefOf] = h
+section.HomePage.Center.PageStack
+  .Hero.Prose.Branded(style=('--hero-chars:' + (t.brief || '').length))
+    .HeroRow
+      yield
+      .H1.Start
+        h1.Stage3d.Word3d
+          canvas(aria-hidden="true")
+          span= t.title || site_name
+        if t.brief
+          .Brief= t.brief
+        if action_li.length
+          .BtnActions
+            each action, idx in action_li
+              a(key=action[0] class=('Btn LgBtn Multiline' + (idx ? '' : ' Main')) href=hrefOf(lang, action[0]))= action[1]
+  article.Md.Prose!= body

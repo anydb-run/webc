@@ -1,0 +1,219 @@
+# Eangaíl Tógála Suímh
+
+Tóg doiciméid Markdown agus taispeántais chomhpháirte ina suíomh staitiúil ioltragheachta nó iasca oiliúnaigh. Soláhraíonn an suíomh ar líne leathanaigh réamh-thréitithe, comhpháirte idirghníomhacha a luchtú de réir éilimhe, innéacs doiciméad inléite ag múnlaí, agus léarscáil suímh comhbhrúite.
+
+Iompórtáil `init` ó `@webc.site/site`, agus aistrigh eitleán fréamha an tionscain. Cruthaíonn gach `init(cwd)` tasc neamhspleách. Glaoch ar `setXxx` de réir is gá ansin a rith `await job.build()`. Léitear `site/site.nt` mar réamhshocrú, is é `page` an modh tógála. Fillear an tasc reatha ag gach modh socraithe, agus féadfar iad a ghlaoch go sraitheach.
+
+## Úsáid
+
+Taispeáin ó [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/site/examples/basic.js):
+
+```js
+import { init } from '@webc.site/site'
+
+// Tógáil aschair páighne staitici, gan aistriú ná eachtra-scríobh a dhéanamh
+const job = init(process.cwd())
+    .setMode('page')
+    .setOut('dist/site')
+    .setTran(false)
+    .setWriteHistory(false),
+  { out_dir, page_count } = await job.build()
+
+console.log(out_dir, page_count)
+```
+
+## Modhanna Tasc
+
+### Ionchur agus Modhanna Tógála
+
+- Cruthaíonn `init(cwd = process.cwd())` tasc tógála neamhspleách.
+- Sonaíonn `setConf(path)` comhadh coinbhíochta suímh; nuair a fhéadfar é, léitear `site/site.nt`.
+- Sonaíonn `setSiteDir(dir)` eitleán suímh, réamhshocrú `site`.
+- Sonaíonn `setUiDir(dir)` an chomhadháil chomhpháirte; is í `ui` an réamhshocraithe.
+- Sonaíonn `setFromLang(lang)` teanga foinse; nuair a fhéadfar é, úsáidtear `from` nó `zh` ón bhcoinbhíocht.
+- Roghnaíonn `setMode(mode)` `page`, `app` nó `s3`, réamhshocrú `page`.
+- `setOut(dir)` socraíonn sé comhtháthán aschuir bun do `page` agus `app`. Sula dtógtar, glantar na `<out>/<mode>` comhfhreagracha. Ní chruthaíonn nó ní ghlanann mód S3 aon chomhtháthán aschuir.
+- Sonaíonn `setCacheDir(dir)` eitleán fréamha caise, réamhshocrú `.cache/webc-site`.
+- Rialaíonn `setImportmap(enable = true)` an bhfuil mapáil iompórtála ón bhcoinbhíocht á bpleacht; cinnithe sa réamhshocrú.
+- Rialaíonn `setExtensionless(enable)` an bhfuil leathánacha acmhainní staitici á gcur ar falamh; nuair a fhéadfar, úsáidtear luach ón bhcoinbhíocht, agus is í `s3` a chuiríonn ar falamh go réamhshocraithe.
+- `setTran(enable)` rialaíonn sé an glaochfar ar ghnáthchurach aistriúcháin sula dtógtar. Sa mhód S3, fágann sé an t-aistriúchán ar lár go réamhshocraithe; i módanna eile, léitear `tran` ón gcoigeartú.
+- `setWriteHistory(enable = true)` rialaíonn sé an scríobhtar stair na leathanach. Sa mhód S3, bíonn an stair léite-amháin i gcónaí.
+
+### Acmhainní Staitici
+
+- `setCdnOut(dir)` socraíonn sé comhtháthán aschuir ábhar don tógáil áitiúil.
+- Socraíonn `setCdnPrefix(prefix)` réamhír seolta acmhainne, agus cuirtear fáinne saire ama ar deireadh an réamhíre.
+- Sonaíonn `setSuffix(suffix)` leathánach aonachtach; scoipeáil `setJsSuffix`, `setCssSuffix`, `setJsonSuffix`, `setWoff2Suffix`, `setSvgSuffix`, `setPngSuffix` agus `setBinSuffix` na gcineálacha acmhainne comhfhreagraíocha go neamhspleách.
+- `setEmit(emit)` saincheapann sé scríobh ábhar statach. Glacann an gnáthchurach `(buf, kind, ext, hash)` agus tugann sé eochair an ábhair ar ais. Caithfidh eochracha Markdown sufix `.md` a choinneáil.
+- `setS3Hooks(false)` ligheann sé don gcláraitheach seachtrach an gceannas a ghlacadh ar dhá ghrúpa eontas, agus caimbacka scaipeadh an chumraíochta a dhéanamh.
+- `setConcurrency(n = 16)` sraitheonn an comhluaineachas caimbacka scríobhais eacmhainn choitianta. Déantar scríobhanna inmheána ar an méinín agus ar an gcliseadh go díreach.
+
+### Forghníomhú agus Ar Ais Ghlao
+
+- Tosaíonn `setPreview(enable)` seirbhís forghníomhaithe áitiúil tar éis an tógála.
+- Sonaíonn `setHost(host)` agus `setPort(port)` seoladha agus port agusanaithe an fhorgníomhaithe; nuair a fhéadfar, úsáidtear `preview.host` agus `preview.port` ón bhcoinbhíocht.
+- Cláraíonn `setTranslate(translate)` feidhm aistrithe. Nuair a bhfuil aistriú cinnithe, glaochfar `translate(conf)` roimh an tógáil.
+- Cláraíonn `setPublish(publish)` feidhm fhostail chomhpháirte. I modh `page`, glaochfar `publish(conf, cacheDir, version)`.
+
+## Toradh an Tógála
+
+Fillear achoimre don tógáil seo le `await job.build()`:
+
+- `mode`: modh tógála atá ann anois.
+- Tugann `page` agus `app` ar ais `out_dir` agus `cdn_out_dir`.
+- Sa mhód S3, tugtar `s3: [assets, pages]` ar ais. Is `Map<eochair oibiachta, [Buffer, cineál MIME]>` iad araon, agus baineann siad le hard-domhan neamhspleách ábhar agus leis an bpríomhshuíomh faoi seach. Is `index.html` eochair an leatháin bhaile; bíonn eochracha leatháin bhaile teanga agus doiciméid i bhfoirm `zh` nó `zh/doc/dev`, agus is `text/html; charset=utf-8` a gcineál.
+- `comp_li`: liosta ainmneacha comhpháirte a ghlac páirt sa tógáil.
+- `lang_li`：Liosta de theangacha an tsuímh seo, atá ordaithe de réir ord an roghchláir teangach.
+- `route_li`: liosta slí aschair páighne, gan réamhír teanga.
+- `lang_hash_li`: liosta heacs acmhainní `[i18n_hash, data_hash]` do gach teanga.
+- `pfx_li`: ceithre réamhír acmhainne `[asset, data, i18n, font]`.
+- `font_math_key`: seoladha an chlo matamaiticiúil a úsáidtear ar pháighneanna a bhfuil foirmleanna acu; sreang bhán nuair nach bhfuil foirmle ann.
+- `emit_cnt` agus `dedup_cnt`: líon na n-acmhainní a sgríoibhítear agus tar éis dhúblú a bhriseadh.
+- `page_count`: líon na bpáighneanna caighníúla, gan cóipeanna teanga ná páighneanna aileathraithe.
+- `any_math`: an bhfuil páighne ann a theastaíonn cló matamaiticiúil a lódáil.
+- `favicon_generated`: an ndéanta íomhá an tsuímh arís sa tógáil seo.
+- Nuair a bhfuil forghníomhú cinnithe, fillear `url` agus `server` in aghaidh, agus úsáidtear `server.stop()` chun an tseirbhís a dhúnadh.
+
+## Coinbhíocht Suímh
+
+Tagann an choinbhíocht réamhshocraithe ó `site/site.nt`. Réimsí bunúsacha:
+
+```nt
+url: https://webc.site
+name: WebC
+author: WebC
+from: zh
+
+lang:
+  default: en
+  order:
+    - en
+    - zh
+out: dist/site
+tran: false
+li:
+  github: https://github.com/anydb-run/webc
+  atomgit: https://atomgit.com/anydb/webc
+
+doc_comp:
+  - Code
+  - H1
+  - Md
+  - O
+
+preview:
+  host: 127.0.0.1
+  port: 4173
+
+css:
+  - https://cdn.jsdmirror.com/npm/18s@0.2.26/_.css
+
+math:
+  font: https://cdn.jsdmirror.com/npm/18s@0.2.26/m.css
+
+md:
+  href_base: https://atomgit.com/anydb/webc/blob/main/
+  dir_base: https://atomgit.com/anydb/webc/tree/main/
+  img_base: https://atomgit.com/anydb/webc/raw/main/
+  ext_blank: true
+
+favicon:
+  bg: #ffffff
+  pad: 12
+  name: WebC
+  short_name: WebC
+  theme: #db191f
+```
+
+- Is é `url` an seoladha fréamh suímh, agus úsáidtear `name` agus `author` le haghaidh eolais meite ar pháighne.
+- Sonaíonn `from` an teanga fhoinse. Aimsíonn an tógálaí leathanaigh ón gcomhadháil teanga sin, léann staid chaidilite, agus taifeadaíonn am athraithe an fhoinséin bhunaidh.
+- `lang.default` sainmhíníonn an teanga a úsáidtear nuair nach bhfuil teanga chomhfhreaghtach ag an gcuireoir, is é `en` an réamhshocrú, agus ní mór é a bheith ar an liosta teangacha an tsuímh. Nuair a bhreathnaítear ar leathanach gan réamhír teanga, déantar comhréiriú leis an rogha shábháilte ar dtús, ansin leis an teanga bhrabhsálaí, agus ar deireadh úsáidtear `lang.default`.
+- `lang.order` sainmhíníonn na teangacha a bhíonn ag an mbarr de réir urdair na liosta. Sa sampla thuas, cuireadh Sínis shimplíthe agus Béarla ag an mbarr. Ní cheadaítear teanga amháin a shainmhíniú ach uair amháin, agus rúiscítear teangacha atá díghníomhaithe.
+- Cuirtear na teangacha eile i dtríocht inbhéartaithe istigh, agus cuirtear teangacha saincheapta ag an deireadh de réir a gcód. Nuair a mhéadaítear `lang.order`, leanann gach teanga an tríocht inbhéartaithe istigh. Gineann an tógthóir `LANG_LI` atá curtha i dtríocht go díreach, agus ní athraíonn an t-ordú `lang.default`.
+- Sonaíonn `out` an chomhadháil fhréamh aschuir.
+- `li` Socraíonn sé naisc sheachtracha an barra uachtair de réir an ord scríbhneoireachta. Tosaíonn ainmneacha na n-ailt le litreacha beaga agus féadfaidh siad litreacha beaga, digití, caisearbháin agus fo-scoite a bheith iontu; freagraíonn siad do chlasaicí deilbhíní [LinkMenu](https://webc.site/zh/ui/LinkMenu). Is seoladh iomlán HTTP nó HTTPS é an luach. Má fhaightear luach folamh, cuirtear an t-iontráil i bhfolach; mura bhfuil ach aon iontráil amháin ann, osclaítear an nasc go díreach.
+- Tá teimpléid, focalaíocht, isteach agus log eachtrach beagnach ar leith faoi `pug/`, `i18n/`, `entry/`, `history.csv` faoi sheachain an suímh.
+- Sonaíonn `doc_comp` comhpháirte a úsáidtear do dháiltí Markdown, réamhshocrú `Code`, `H1`, `Md` agus `O`.
+- Is liosta leabhar stíle uilligh é `css`, a dhéanfaidh modh `app` dearmait.
+- Is stílchlár foinsí a lódáiltear ar leathanaigh a bhfuil foirmleanna ionntu é `math.font`; rialaíonn `md` naisc doiciméide, an t-innéacs agus seoltaí bunúsacha na n-íomhánna, chomh maith le iompar na bhfuinneacha nua ar naisc sheachtracha.
+- Rialaíonn `favicon` comhad foinse an deilbhín suímh, dath an chúlra, an spásán, an t-ainm agus dath an téimhe; ní gineann mód `app` deilbhíní.
+- Is luachonacha réamhshocraithe den sheirbhís réamhamhairc iad `preview.host` agus `preview.port`.
+- Úsáidtear `pug/404.pug` inbhéartaithe istigh agus `view/http404.js` go réamhshocraithe chun an leathanach 404 a dhéanamh; is féidir iad a fhormú i gcearnóg áitiúil `site/pug/404.pug` nó `site/view/http404.js`, nó is féidir iad a dhíchur trí `not_found: false` a shocrú i `site.nt`.
+
+### Socrú agus foilsíniú sprioc
+
+Cuireann na córais `page`, `app`, `s3` in áit an chumraíochta den mhol anois go gceann ar gceann; is é an t-ualladh réamhshocraithe ag `publish.js` laistigh den chomhthreomhar suíomh ná an oibiont `{ page, app, s3 }`, a chomhcheanglaítear leis an gcumraíocht sprioc cuí.
+
+- Socraíonn `prefix` réamhraf seoltaí acmhainní staiticiúla; is é `/a/` an réamhshocrú do `page`, agus caithfidh `s3` a bheith socraithe go seoladh difriúil ó bhunadh an láithreáin.
+- Socraíonn `cdn_out` comhtháthán ábhar áitiúil, agus ní úsáidtear é ach don aschur áitiúil. Socraíonn `suffix` sufix ábhair. Coinníonn Markdown `.md` i gcónaí.
+- Rialaíonn `extensionless` an iarmhír acmhainn a dhán nó a choinnítear.
+- Socraíonn `importmap` léarscáil bhracht seachtrach. Caithfidh an t-ainm agus an seoladh a bheith ag críochnú le `/`, nó níor cheart go mbeadh aon cheann acu ag críochnú le `/`. I mód `app`, caithfidh gach bracht a bheith pacáilte roimh ré; ní cheadaítear léarscáil aonairte a choinneáil.
+- Cumraítear `s3.publish(assets, pages)` i `publish.js`. Bailíonn an tógálaí liosta iomlán sa mhéinín agus fanann sé go dtí go gcríochnóidh caimbacka an scaipthe. Úsáideann an dá ghrúpa eontas bealaigh mar eochair agus `[Buffer, cineál MIME]` mar luach. Má níl caimbacka cumraithe, ní ndéantar ach tógáil.
+- Ginneann S3 HTML de réir teanga agus comhwilcheann é. Sreabhtar naisc ilteangacha isteach sa mhap láithreáin.
+- Coinnítear grafaic an chéad scátháin i [wait.svg](../../src/svg/wait.svg). Ag tógáil, inlíneáiltear leathanach SVG amháin; roinneann `.W:before` agus `.W:after` an seoladh `data:` céanna, gan gá le glaoch bhreise ar phictiúr. Ríthann dhá fhithiseán ag luasanna éagsúla, ag cur éifeacht sreabhadh ar an imeall istigh. Má athraítear an grafaic, athróidh gach HTML a úsáideann í.
+- Is ionad isteach seasta é `/B.js`. Ar dtús, cláraíonn sé léarscáileanna allmhairt; ansin, lódáiltear stíleanna agus scripteanna modúil go comhgharbhach. Nuair a bhíonn gach glaoch críochnaithe, toghtar an clas `W` de `body`. Má tá an córas socraithe chun gníomhaíocht a laghdú, bíonn an grafaic staiticiúil; má dhíchumasaítear scripteanna, taispeántar an ábhar staiticiúil go díreach.
+- Nuair a fhoilsítear, socraigh `Content-Type` de réir cineál an oibiachta. Uaslódáil acmhainní hash ar dtús. Le linn an chéad nascaithe, scríobh `B.js` ar dtús, ansin an gnáthleathanach agus an leathanach baile. I bhfoilseacháin ina dhiaidh sin, iompaigh go `B.js` tar éis an leathanaigh bhaile. Socraigh `Cache-Control: no-store` do `/B.js`, agus cuir i gcás go ndéanfaidh an CDN agus snáithín oibre an fhreastalaí an taisceadh a sheachaint.
+- `webc site s3 --preview` seolann návéartha agus eacmhaintí statacha go díreach ón méinín, ag dul thar chaimbacka an scaipthe. Seachas an bealach fréamh, léimtear seoladh le sleas ag an deireadh go seoladh gan sleas deireanach le 301, agus coinnítear na paraiméid iarratais.
+
+### Treorchomh agus rútaí
+
+Sainíonn `nav` earráidí treorchomh; tá `key`, `href` agus `match` roghnach ag gach aon earráid. Freagraíonn `key` d'eochair aistrithe; is é `href` slí aschuir na leathanaigh sprioc; úsáidtear `match` chun a chinneadh an bhfuil an earráid reatha ardaithe.
+
+Sainíonn `route` foinse agus aschur na leathanach; seo na réimsí ag gach earráid:
+
+- `src`: téimpléad comhaid fhoinse, tacaíonn le `{lang}`, `{name}` agus `{path}`. Má dhíghlaisteann, glactar leis gur leathanach aschur amháin é.
+- `out`: téimpléad slí aschuir, is féidir na comharthaigh céanna a úsáid le `src`.
+- `view`: ainm an radhairc chomhlachtaithe, `doc` de réir réamhshocraithe.
+- `ignore`: liosta d'ainmfhile nó slíthe coibhéiseacha atá le seachaint.
+- `rss`: nuair a bhítear á shocrú go `true`, cuirtear leis an RSS réamhshocraithe; is féidir ainm an chainéal a chur isteach freisin.
+- `back`: Targéad aisbhualaithe; ábhar `out`, eochair aistrithe `label` agus `mode` (`all` nó `mob`).
+- `href_base`, `dir_base`, `img_base`: Foroibrithe seoltaí bhunaithe do naisc doiciméid, do chomhthéacs agus do ghráifigh.
+- `ext_blank`: Foroibrithe an bhfuil nasc sheachtrach le oscailt i bhfuinneog nua.
+
+Sáraítear na leathanaigh go seasmhach de réir an bhealaigh amais, agus ní choinnítear ach an chéad fhoinse shonraithe do gach amháin.
+
+- Mol folúireachta (`page`, `app`, `s3`): nuair a shocraítear `publish: false` i gceann na foinsí, léimtear an mbealach iomlán agus léimtear é go hiomlán as an gceadlann chomhpháirte, as an fhoclóir déins, as an innéacs ilteanga agus as na torthaí amais. Caithfidh leathanaigh scaipthe a bheith áirithe in iomlán i ngach teanga sprioc; nuair at aistriúchán in easnamh, folamh, nó déanta mar dhreat ar leith, stopfaidh an tógáil roimh ghlanadh an chomhthreomhair folúireachta agus ceanglaíonn sé earráidí le chéile. Sheiceálfar pacáiste teanga agus focail in easnamh sa fhoclóir sula dtosaítear ar an tógáil.
+- Mol forbairthe (`webc dev`): léirítear fós achoimre, an corph agus taispeáint do leathanaigh agus do chomhpháirteanna arna n-ainmniú mar `publish: false`, agus cuireann clós «Gan scaipeadh» ar an gcárta agus ar an teideal, ach ní théann siad isteach i `llms.txt`, `sitemap.xml` ná RSS. Ní imbronn aistriúcháin atá in easnamh ar bhrabhsáil teangacha atá ann cheana; nuair a bhrabhsaítear leathar nó bealach teanga blag gan aistriúchán, filltear 404.
+
+## Innéacs Ioltragheachta
+
+In `site.nt`, socraigh `url` mar lánseolán an tsuímh fhoirmiúil, mar shampla `https://webc.site`. Foilsíonn `page` agus `s3` an t-innéacs teanga agus léarscáil an tsuímh ar an suíomh príomha. Úsáideann an t-freastalaí forbartha conairí `page`. Ní tháirgeann an aip as líne ach `index.html` agus `app.js`.
+
+- Liostáil `/llms.txt` ionchais innéise de réir teanga, leis an teanga cuirte i gcéad áit.
+- Grúpaíonn `/zh/llms.txt` de réir doiciméid, blobh agus comhpháirte, agus liostáil teidil, achoimre agus seoltaí Markdown. Teangacha eile: cuir cód teanga cuí áit `zh`.
+- Is í `/sitemap.xml` an t-ínéacs iomlán a chuirtear chun cuimhne ríomhaire. Tosaíonn gach teanga le comhad mar `/zh/sitemap.xml.gz`; nuair a sháraítear 50,000 seoladh nó 50 MiB tar éis dí-chomhbhrú, leanann sé ag gineáil eilíne mar `sitemap-2.xml.gz`. Ag suiteáil, seol comhaid gzip mar atá, chun díomhaireacht a sheachaint.
+- Ní ghlacann gach taifeach léim léim an suímh seachas seoladh láithreáin ghréasáin chaighdeánach; liostaítear aistriúcháin inúsáidte agus `x-default` a thagraíonn do `lang.default`. Cuirtear `lastmod` isteach nuair a bhí eachtraíocht ag an bhfoinse. Níl eachtraíocht neamhspleách ag an aistriúchán, mar sin caoítear an réimse sin.
+
+### Príomhábhar Markdown
+
+Ní easpórtar an príomhábhar ach do leathanaigh a bhfuil comhad foinse acu. Baineann an tógáil na meiteashonraí ón gcinn; athúsáideann comhaid an stórais agus pictiúir seolán bunaithe `md`.
+
+- Soláthraíonn `page` comhaid ar nós `/zh/index.md` agus `/zh/doc/dev.md` go díreach. Is féidir naisc a dhéanamh idir na príomhábhair trí na conairí seo.
+- I ngleas S3, cuirtear an comhaid i gcóras eacmhaintí, le heochair `<hash>.md` agus le cineál `text/markdown; charset=utf-8`. Sainíonn an tógálaí seoladh an chomhaid ar dtús, ansin gineann sé návéartha agus innéacs a thagann salta ar an seoladh sin.
+- Sa mhód `s3`, tagraíonn naisc idirleathanachta sna comhaid do na leathanaigh gréasáin i dteanga chomhfhreagairt, rud a chuireann cosc ar ainmneacha comhad dhá chomhad a bheith ag brath ar a chéile. Soláthraíonn an leathanach gréasáin seolán Markdown na leagain reatha.
+
+Cuaíonn leathanaigh gréasán tré `rel="describedby"` le hinnéacs teanga, agus tré `rel="alternate" type="text/markdown"` leis an bhfoinséan. Nuair a athraíonn leathanach nó teanga, nuashonraítear seoladh comhshaoil, nasc teanga, achoimre roinneadh agus sonraí struchtúrtha in aghaidh a chéile. Marcáiltear leathanaigh 404 mar `noindex`.
+
+Tagairt formáid: [tosca llms.txt](https://llmstxt.org/), [comhaontú léarscáil suímh](https://www.sitemaps.org/protocol.html) agus [treoir leathanaigh ioltragheachta Google](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
+## Comhaid phoiblí
+
+Freagraíonn `public/` i gcomhtháthán bun an tionscadail do bhunbhealach an tsuímh. Le linn forbartha, soláthraíonn Rsbuild na comhaid; cóipeáiltear iad ag `page` chuig an gcomhtháthán aschuir, agus sa mhód S3 léitear iad isteach i gcleacht oibiachtaí an phríomhshuímh. Ní bhíonn na comhaid seo i bhfeidhmchlár as líne.
+
+- Léann an deilbhín suímh `logo.svg` i gcomhtháthán an tsuímh. I dtógáil áitiúil, cóipeáiltear an comhad foinse mar `public/favicon.svg`. Sa mhód S3, gineann sé oibiacht leis an ainm céanna in cuimhne. Gineann an dá mhód `favicon.ico`, PNG agus liosta an fheidhmchláir. Léann an brabhsálaí an deilbhín leatháin ó `/favicon.ico`.
+- Faisc an t-áirí freastalaí forbairt na gcomhad íomhá bunaidh. Tar éis sábháil, athghinntear na híomhái go huathoibríneach agus tugtar fógra don pháipéar a athnuachaint. Mura féidir an SVG a pharsáil ar feadh tamaill, coinnítear an leagan roimhe seo den íomhá, agus leanfaidh sé ag nuashnú tar éis ceartaithe.
+- Soláhraíonn litir-líosta an aipe íomhái trasnua agus íomhái ghearrtha do 192 agus 512 picteilín. Úsáideann íomhái ghearrtha agus íomhái scátháin Apple `favicon.bg` mar dhath cinn. Ciallaíonn `favicon.pad` fálta aon thaobh ar pháipéar 64 aonad, 12 de ghnáth. Caithfeadh íomhái ghearrtha fálta ar a laghad 14 a bheith acu, chun a chinntiú go mbeidh ceithre chúinne an patrún cearnógta sa [cearnóg slándáil chiorclach](https://www.w3.org/TR/appmanifest/#icon-masks) freisin.
+- Seol na comhaid íomhá bunaidh, comhchomhtha an láithreáin agus comhaid phoiblí a chotháintear de láimh. Ní gá íomhái agus litir-líosta a ghinearáltaítear go huathoibríneach faoi `public/` a sheoladh; féach `.gitignore` ag fréamh an tionscainn do ainmneanna comhaid.
+- Cruthaítear `robots.txt` in easnamh ar an gcéad tosú, agus coinnítear athruithe lámha ina dhiaidh. Nuair a athraíonn an t-ainm láithre, nuashuigh seoladh léarscáil an láithreáin sa chomhad sin go comhsyncrithe.
+- Is féidir comhaid bailíochta dainm láithre a chur i `public/`. Gintear léarscáil an láithreáin agus RSS de réir na rúta; ní gá iad a chothabháil de láimh.
+
+## Easpórtáil chúntach
+
+Nuair a íocsaítear de réir cosáin, nochtar na comhéidreamhanna cúnta tógála seo a leanas freisin:
+
+- `confLoad(options)` i `@webc.site/site/conf.js`: is iad na hairmegaistí `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `out`, `cdn_out`, `cdn_prefix`, `suffix`, `mode`, `extensionless`, `importmap`; filleadh socrúchán an suímh normalaithe.
+- Soláthraíonn `@webc.site/site/dev.js` réamhshocraithe feidhm túsú an fhearthóra forbartha; is iad na hairmegaistí `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `cache_dir`, `port`, `host`.
+- `routeScan(conf)` i `@webc.site/site/route.js`: filleadh `{ comp_li, lang_li, page_li, draft_comp_li }`.
+- `publicCopy({ public_dir, out_dir, worker_file })` i `@webc.site/site/public.js` — cóipeáiltear comhaid phoiblí agus tógear Service Worker; `faviconWatch(conf, cache_dir, reload)` — faisc na gcomhad íomhá bunaidh.
+- `historyRead(csv_path)` i `@webc.site/site/history.js` lúnna stair na bpáipéar; `historySync(csv_path, item_li, cwd, now_iso?)` cuimsíonn agus scríobhann stair.
+- Tá [uirlis líne ordaithe](https://www.npmjs.com/package/@webc.site/cli) comhchomhtha le gach chomhghaird aistrithe agus foilsithe comhpháirte.

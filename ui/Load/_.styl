@@ -1,0 +1,83 @@
+.Load
+  --ring 2px
+  display inline-block
+  position relative
+  width 24px
+  aspect-ratio 1
+  flex none
+  vertical-align middle
+  color var(--c-load, var(--c-sub, #666))
+
+  &::before, &::after
+    content ''
+    position absolute
+    inset 0
+    border-radius 50%
+
+  &::before
+    border var(--ring) solid var(--c-line, #00000014)
+
+  &::after
+    background conic-gradient(transparent 15%, #0000001a 55%, currentColor 94%, transparent)
+    mask radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 1px))
+    animation loadSpin 0.9s linear infinite
+
+  &.Sm
+    width 16px
+
+  &.Big
+    --ring 3px
+    width 36px
+
+.LoadTarget[aria-busy]
+  position relative
+
+  &>.Ico
+    visibility hidden
+
+  &>.Load
+    position absolute
+    inset 0
+    margin auto
+
+  &.Btn:disabled
+    color transparent
+    transition none
+
+.LoadBox
+  display flex
+  align-items center
+  justify-content center
+  width 100%
+  min-height 120px
+  padding 24px 0
+  box-sizing border-box
+
+  &.LoadFloat
+    position fixed
+    inset 0
+    z-index 1401
+    pointer-events none
+    width fit-content
+    height fit-content
+    min-height 0
+    margin auto
+    padding 14px
+    border-radius 50%
+    background var(--bg-glass, #fffe)
+    box-shadow var(--sh-ctl, none)
+
+@keyframes loadSpin
+  to
+    transform rotate(360deg)
+
+@keyframes loadPulse
+  0%, 100%
+    opacity 0.35
+  50%
+    opacity 1
+
+@media (prefers-reduced-motion reduce)
+  .Load::after
+    background currentColor
+    animation loadPulse 1.6s ease-in-out infinite

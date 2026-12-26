@@ -1,0 +1,15 @@
+// Wireframe, hatching and lifting align with the mark before staggered injection.
+export const OUTLINE = 0.02,
+  WRITTEN = 0.3,
+  HATCH_START = 0.22,
+  RULE_FADE_START = 0.95,
+  RULE_FADE_END = 1,
+  PAPER_END = 0.42,
+  RISE_MID = 0.48,
+  RISE_END = 0.55,
+  SPACER_START = 0.56,
+  SPACER_END = 0.82,
+  FILL_START = 0.66,
+  FULL = 0.94,
+  SOLID = FILL_START,
+  CLEAR = 0.96

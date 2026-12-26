@@ -1,0 +1,1826 @@
+$TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # 文本字号自适应
+xSfKS9MHBaaazEPukEGlmg 使用离屏画布测量和动态规划断行，在零 DOM 回流前提下自动计算最均衡且贴合容器宽度的字号。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+zG_KZwjMUadQKz1CY2-JMw 默认导出 `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。返回 `[sync, stop]`。传入 `prop` 时写入指定 CSS 变量（例如 `'--hero-size'`），省略时直接写入 `fontSize`。
+9GhJUEGnf9tlOaUo3n9gyQ 组件在挂载时立即计算一次，并复用 `dom/resize.js` 的 `watchLayout` 同时监听 `ResizeObserver`、`document.fonts.ready` 与 `loadingdone`；文字或语言切换后调用 `sync()` 刷新。内容为空或容器宽度为 `0` 时跳过更新。调用 `stop()` 会断开监听并清除写入的内联样式或变量。
+LMvfiiDTIGuTlieLjTsa-w 纯算法入口 `ui/textFit/fit.js` 不依赖 DOM，可单独导入并在测试或构建期复用。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // 文案变化后手动触发
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // 卸载时清理
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 参数与返回值
+wOlWgtR7-jVbf87oV-hJqw `el`：需要自适应字号的文本元素
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：最小字号（px）
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：最大字号（px）
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：目标 CSS 变量名，为空则写入 `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：允许的最大行数
+mioXfgeMOBZrVpWsELlc-g 返回 `[sync, stop]`：手动重算函数与幂等清理函数
+@README.md/af/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Outomatiese lettergrootte-aanpassing
+xSfKS9MHBaaazEPukEGlmg Gebruik offscreen-kanvasmeting en dinamiese beplanning vir lynbreuke om outomaties die gebalanseerde lettergrootte wat by die houerbreedte pas, te bereken onder die voorwaarde van nul DOM-omvorming.
+GLXeXqmhCV9wpm0sDhpnQA # Integrasiemerkpunte
+zG_KZwjMUadQKz1CY2-JMw Standaard-eksport `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Geeur `[sync, stop]` terug. Wanneer `prop` oorgegee word, skryf dit na die gespesifiseerde CSS-variabel (bv. `'--hero-size'`); wanneer weggelating, skryf dit direk na `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Die komponent bereken dit een keer onmiddellik wanneer dit gemonteer word, en hergebruik `watchLayout` uit `dom/resize.js` om terselfdertyd `ResizeObserver`, `document.fonts.ready` en `loadingdone` dop te hou; nadat teks of taal gewissel is, word `sync()` aangeroep om dit te ververs. As die inhoud leeg is of die houer se breedte `0` is, word die opdatering oorgeslaan. Die aanroep van `stop()` verbreek die monitering en skoonmaak die geskrewe inlynstyle of veranderlikes.
+LMvfiiDTIGuTlieLjTsa-w Die suiwer algoritmiske ingang `ui/textFit/fit.js` hang nie van DOM af en kan onafhanklik geïmporteer en tydens toetse of boufasies hergebruik word.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Handmatig aktiveer nadat die teks verander het
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Skoonmaak by ontkoppel
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en terugkeerwaardes
+wOlWgtR7-jVbf87oV-hJqw `el`: Die tektelemet wat outomatiese lettergrootte-aanpassing benodig
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minimum lettergrootte (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Maksimum lettergrootte (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Doel CSS-variabelnaam; as leeg, word na `el.style.fontSize` geskryf
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Maksimum toegelate aantal reëls
+mioXfgeMOBZrVpWsELlc-g Geeur `[sync, stop]` terug: handmatige herberekeningfunksie en idempotente skoonmaakfunksie
+@README.md/am/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # የጽሑፍ ፎንት መጠን ራስ-አስተጋጣሚ
+xSfKS9MHBaaazEPukEGlmg በአፍታ ካንቫስ ግምትና ዳይናሚክ ፕሮግራሚንግ ሳንት ክፍፋይ መንገድ፣ DOM ዳግም አስተዋጽኦ ያልተፈጠመበት ሁኔታ ለግድብ ስፋት የሚስማማ ሚዛናዊ የፎንት መጠንን በራስ-ሰር ይሰላል።
+GLXeXqmhCV9wpm0sDhpnQA # የአታገባ ቁልፍ ነጥቦች
+zG_KZwjMUadQKz1CY2-JMw ትርኢ ልውውጥ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` ነው። `[sync, stop]` ይመልሳል። `prop` ሲሰጥ ወደ የተገለጸ CSS ለውጥ (ለምሳሌ `'--hero-size'`) ይጽፋል፤ ካልተገለጠ በቀጥታ ወደ `fontSize` ይጽፋል።
+9GhJUEGnf9tlOaUo3n9gyQ ኮምፖነንቱ በሚጫንበት ጊዜ ወዲያውኑ አንድ ጊዜ ያሰላል፣ እንዲሁም የ `dom/resize.js` `watchLayout`ን እንደገና በመጠቀም `ResizeObserver`፣ `document.fonts.ready` እና `loadingdone`ን በአንድ ጊዜ ይከታተላል፤ ጽሑፍ ወይም ቋንቋ ከተቀየረ በኋላ `sync()`ን በመጥራት ያድሳል። ይዘቱ ባዶ ከሆነ ወይም የመያዣው ስፋት `0` ከሆነ ማደስን ይዘላል። `stop()`ን መጥራት ተመልካቾችን ያቋርጣል እና የተጻፉትን inline ስታይል ወይም ተለዋዋጮች ያጸዳል።
+LMvfiiDTIGuTlieLjTsa-w የፓር አልጎሪዝም መግቢያ ነጠላ `ui/textFit/fit.js` DOM ላይ አይተመሰረተም፣ በተናጠል መግባት ይቻላል፣ በሙክረሽ ወይም በማጭመቅ ጊዜ ድግግሞሽ መጠቀም ይቻላል።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀሚያ ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ይቀር ካቀየረ በእጅ ይገፋ
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ሲወገድ ይጽዳ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ተለዋዋጮችና መመለሻ
+wOlWgtR7-jVbf87oV-hJqw `el`፡ ራስ-አስተጋጣሚ የፎንት መጠን የሚፈልግ የጽሑፍ አካል
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`፡ ንክሪያዊ የፎንት መጠን (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`፡ ከፍተኛ የፎንት መጠን (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`፡ ዋናዊ CSS ለውጥ ስም፣ ካልሆነ ወደ `el.style.fontSize` ይጽፋል
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`፡ የሚፈቀድ ከፍተኛ የሳንት ብዛት
+mioXfgeMOBZrVpWsELlc-g መመለሻ `[sync, stop]`፡ በእጅ ድግግሞሽ ማስላት እና idempotent መጻጸፊያ ተግባራት
+@README.md/ar/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # تكيّف حجم الخط تلقائيًا
+xSfKS9MHBaaazEPukEGlmg يقيس عبر لوحة عرض خارج الشاشة ويتقسّم الأسطر بالتخطيط الديناميكي، ليحسب تلقائيًا حجم الخط الأكثر توازنًا والمطابق لعرض الحاوية دون أي إعادة تدفق في DOM.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط التكامل الأساسية
+zG_KZwjMUadQKz1CY2-JMw التصدير الافتراضي `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. يُرجع `[sync, stop]`. عند تمرير `prop` يُكتب في متغير CSS المُحدَّد (مثل `'--hero-size'`)، وعند إغفاله يُكتب مباشرةً في `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ يُحسب المكوّن فورًا مرة واحدة عند تركيبه، ويُعاد استخدام `watchLayout` من `dom/resize.js` لمراقبة `ResizeObserver` و`document.fonts.ready` و`loadingdone` معًا؛ وبعد تغيير النص أو اللغة يُستدعى `sync()` لتحديث المحتوى. تُتخطّى عملية التحديث إذا كان المحتوى فارغًا أو كان عرض الحاوية `0`. يؤدي استدعاء `stop()` إلى إلغاء الاستماع وإزالة الأنماط المضمّنة أو المتغيّرات المُدخَلة.
+LMvfiiDTIGuTlieLjTsa-w نقطة دخول الخوارزمية النقية `ui/textFit/fit.js` لا تعتمد على DOM، ويمكن استيرادها بشكل مستقل وإعادة استخدامها في مرحلة الاختبار أو البناء.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // استدعاء يدوي بعد تغيّر النص
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // التنظيف عند إلغاء التثبيت
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # المعاملات والقيمة المُرجعة
+wOlWgtR7-jVbf87oV-hJqw `el`: عنصر النص الذي يتطلب تكيّف حجم الخط تلقائيًا
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: أدنى حجم للخط (بكسل)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: أقصى حجم للخط (بكسل)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: اسم متغيّر CSS المستهدف، إن كان فارغًا يُكتب في `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: الحد الأقصى المسموح لعدد الأسطر
+mioXfgeMOBZrVpWsELlc-g يُرجع `[sync, stop]`: دالة إعادة الحساب اليدوي ودالة التنظيف (idempotent)
+@README.md/as/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # লিপি আকাৰৰ স্বয়ংক্ৰিয় সমন্বয়
+xSfKS9MHBaaazEPukEGlmg অফ-স্ক্ৰিন ক্যানভাৰ মাৰ্জন আৰু ডাইনামিক প্ৰগ্ৰামিংৰে পংক্তি-বিচ্ছিন্নকৰণ ব্যৱহাৰ কৰি, শূন্য DOM ৰিফ্ল'ৰ চৰ্তত কনটেইনাৰৰ প্ৰস্থৰ সৈতে সবচেয়ে সন্তুলিত আৰু খাপ খোৱা লিপি আকাৰ স্বয়ংক্ৰিয়ভাৱে গণনা কৰা হয়।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ গুৰুত্বপূৰ্ণ বিষয়বোৰ
+zG_KZwjMUadQKz1CY2-JMw ডিফল্ট এক্সপ'ৰ্ট `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। `[sync, stop]` প্ৰত্যৰ্ণ কৰে। `prop` প্ৰদান কৰিলে নিৰ্দিষ্ট CSS ৰিয়েৰেবলত লিখা হয় (যেনে `'--hero-size'`), প্ৰদান নকৰিলে প্ৰত্যক্ষভাৱে `fontSize`-ত লিখা হয়।
+9GhJUEGnf9tlOaUo3n9gyQ কম্পিউনেণ্টটো মাউণ্ট কৰাৰ সময়ত প্ৰথমতে এবাৰ গণনা কৰা হয়, আৰু `dom/resize.js` ৰ `watchLayout` পুনৰব্যৱহাৰ কৰি একেলগে `ResizeObserver`, `document.fonts.ready` আৰু `loadingdone` পৰ্যবেক্ষণ কৰা হয়; লেখা বা ভাষা সলনি হ'লে `sync()` আহ্বান কৰি পুনৰ্নিৰ্মাণ কৰা হয়। বিষয়বস্তু খালী হ'লে বা কনটে'নাৰৰ প্ৰস্থ `0` হ'লে আপডেট নকৰে। `stop()` আহ্বান কৰিলে পৰ্যবেক্ষণ ছেদ কৰা হয় আৰু লিখি থকা ইনলাইন স্টাইল বা চলক আঁতৰাই দিয়া হয়।
+LMvfiiDTIGuTlieLjTsa-w পাৰ্থক্যমূলক এলগৰিথমৰ এণ্ট্ৰি `ui/textFit/fit.js` DOM-ৰ ওপৰত নিৰ্ভৰ নকৰে, আৰু পৃথকে ইমপ'ৰ্ট কৰি টে'ট বা বিল্ড পৰ্যায়ত পুনৰ ব্যৱহাৰ কৰিব পাৰি।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // পাঠ সলনি হোৱাৰ পিছত মনিয়ালি ট্ৰিগাৰ
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // আনমাজ'ৰ সময়ত পৰিষ্কাৰ কৰা
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # পৰামিত্ৰ আৰু প্ৰত্যৰণ মান
+wOlWgtR7-jVbf87oV-hJqw `el`: স্বয়ংক্ৰিয় লিপি আকাৰৰ বাবে প্ৰয়োজনীয় পাঠ তন্ত্ৰ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: সৰ্বনিম্ন লিপি আকাৰ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: সৰ্বাধিক লিপি আকাৰ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: লক্ষ্য CSS পৰিমাণালীৰ নাম, খালী হ'লে `el.style.fontSize`-ত লিখা হয়
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: অনুমোদিত সৰ্বাধিক পংক্তি সংখ্যা
+mioXfgeMOBZrVpWsELlc-g `[sync, stop]` প্ৰত্যৰণ: মনিয়ালি পুনৰ গণনা কৰা ফাংচন আৰু আইডেম্প'টেণ্ট ক্লিনআপ ফাংচন
+@README.md/az/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Mətn şrift ölçüsünün avtomatik uyğunlaşması
+xSfKS9MHBaaazEPukEGlmg Ekranxarici kənavasla ölçmə və dinami proqramlaşdırma ilə sətirlərin bölgüsü vasitəsilə sıfır DOM yenidən axını şərtində konteyner eninə uyğun gələn ən taraz şrift ölçüsünü avtomatik hesablayır.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmə nüansları
+zG_KZwjMUadQKz1CY2-JMw Standart eksport: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。 Qaytarılan qiymət: `[sync, stop]`. `prop` verildikdə müəyyən CSS dəyişəninə yazılır (məs. `'--hero-size'`), vermədikdə birbaşa `fontSize`-a yazılır.
+9GhJUEGnf9tlOaUo3n9gyQ Komponent montaj zamanı dərhal bir dəfə hesablanır və `dom/resize.js`-dəki `watchLayout`-dən istifadə edərək `ResizeObserver`, `document.fonts.ready` və `loadingdone` hadisələrini eyni anda izləyir; mətn və ya dil dəyişdikdə `sync()` çağırılaraq yenilənir. Məzmun boş və ya konteynerin eni `0` olduqda yeniləmə atlanır. `stop()` çağırılması izləməni kəsir və yazılmış daxili üslubları və ya dəyişənləri təmizləyir.
+LMvfiiDTIGuTlieLjTsa-w Təmiz alqoritm girişi `ui/textFit/fit.js` DOM-ə bağlı deyil, ayrıca import edilib test və ya qurulma mərhələsində təkrar istifadə edilə bilər.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Mətn dəyişdikdən sonra əl ilə çağırma
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Çıxarkən təmizləmə
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlər və qaytarılan dəyərlər
+wOlWgtR7-jVbf87oV-hJqw `el`: şrift ölçüsü üçün avtomatik uyğunlaşma tələb olunan mətn elementi
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimal şrift ölçüsü (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimal şrift ölçüsü (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: hədəf CSS dəyişəni adı, boş olduqda `el.style.fontSize`-a yazılır
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: icazə verilən maksimal sətir sayı
+mioXfgeMOBZrVpWsELlc-g Qaytarılan `[sync, stop]`: əl ilə yenidən hesablama funksiyası və idempotent təmizləmə funksiyası
+@README.md/be/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Аўтаадаптацыя памеру шрыфта тэксту
+xSfKS9MHBaaazEPukEGlmg Выкарыстоўвае вымярэнне на асобным канвасе і дынамічнае праграмаванне для разбіўкі на радкі, аўтаматычна разлічвае найбольш выратаны памер шрыфта, які лепш за ўсё адпавядае шырыні кантэйнера, без перабудовы DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты інтэграцыі
+zG_KZwjMUadQKz1CY2-JMw Экспарт па змаўчанні `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Вяртае `[sync, stop]`. Пры перадачы `prop` значэнне запісваецца ў зададзены CSS-змennую (напрыклад, `'--hero-size'`), пры яе адсутнасці — непасрэдна ў `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Кампанент імгненна выконвае разлік адзін раз пры мацаванні, выкарыстоўваючы `watchLayout` з `dom/resize.js` для адначасовага назірання за `ResizeObserver`, `document.fonts.ready` і `loadingdone`; пасля змены тэксту або мовы выклікаецца `sync()` для абнаўлення. Калі змесціце пустое або шырыня кантэйнера роўная `0`, абнаўленне ігнаруецца. Выклік `stop()` перарывае назіранне і выдалае запісаныя інлінныя стылі або пераменныя.
+LMvfiiDTIGuTlieLjTsa-w Модуль чыстага алгарытму `ui/textFit/fit.js` не залежыць ад DOM, можа імпартавацца асобна і выкарыстоўвацца ў тэстах або на этапе сборкі.
+TavC9qa-0VxLnyqVAHBTug # Прыклады выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Пасля змены тэксту ўручную выклікаць
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Ачыстка пры размантоўванні
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры і вяртанне
+wOlWgtR7-jVbf87oV-hJqw `el`: тэлемент з тэкстам, для якога неабходная адаптацыя памеру шрыфта
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: мінімальны памер шрыфта (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максім
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: назва мэтай CSS-зменнай, калі пустая — запіс у `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: максімальная дапушчальная колькасць радоў
+mioXfgeMOBZrVpWsELlc-g Вяртае `[sync, stop]`: функцыя ўручнага пералічэння і ідэмпатэнтная функцыя ачысткі
+@README.md/bg/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Адаптивен размер на шрифта на текста
+xSfKS9MHBaaazEPukEGlmg Използва измерване с офскрийн канвас и динамично програмиране за пренасяне на редове, за да изчисли автоматично най-балансирания размер на шрифта, който се побира в ширината на контейнера, без DOM reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови точки при интегриране
+zG_KZwjMUadQKz1CY2-JMw Експортира се по подразбиране `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Връща `[sync, stop]`. Когато се подаде `prop`, стойността се записва в указаната CSS променлива (например `'--hero-size'`), а при пропускане — директно в `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Компонентът извършва изчисление веднага при монтиране и възползва от `watchLayout` от `dom/resize.js`, за да следи едновременно за `ResizeObserver`, `document.fonts.ready` и `loadingdone`; при смяна на текста или езика се повиква `sync()` за обновяване. Ако съдържанието е празно или ширината на контейнера е `0`, обновяването се пропуска. Повикването на `stop()` спира наблюдението и изтрива записаните вложени стилове или променливи.
+LMvfiiDTIGuTlieLjTsa-w Чисто алгоритмичната входна точка `ui/textFit/fit.js` не зависи от DOM и може да се импортира отделно и да се използва повторно по време на тестове или при изграждане.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ръчно задействане след промяна на текста
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Изчистване при демонтиране
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и върната стойност
+wOlWgtR7-jVbf87oV-hJqw `el`: текстов елемент, за който е нужен адаптивен размер на шрифта
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минимален размер на шрифта (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максимален размер на шрифта (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: име на целевата CSS променлива; ако е празно, се записва в `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: максимален разрешен брой редове
+mioXfgeMOBZrVpWsELlc-g Връща `[sync, stop]`: функция за ръчно преизчисляване и идемпотентна функция за изчистване
+@README.md/bn/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # টেক্সট ফন্ট সাইজ স্বয়ংক্রিয় মান
+xSfKS9MHBaaazEPukEGlmg অফস্ক্রিন ক্যানভাসে মাপ এবং ডাইনামিক প্রোগ্রামিং দিয়ে লাইন-ব্রেকিং করে, শূন্য DOM রিফ্লো শর্তে কনটেইনারের প্রস্থের সাথে সবচেয়ে ভারসাম্যপূর্ণ ও মানানসই ফন্ট সাইজ স্বয়ংক্রিয়ভাবে গণনা করা হয়।
+GLXeXqmhCV9wpm0sDhpnQA # ইন্টিগ্রেশনের মূল বিষয়
+zG_KZwjMUadQKz1CY2-JMw ডিফল্ট এক্সপোর্ট `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। ফেরত দেয় `[sync, stop]`। `prop` দিলে নির্দিষ্ট CSS ভেরিয়েবলে লেখে (যেমন `'--hero-size'`), বাদ দিলে সরাসরি `fontSize`-এ লেখে।
+9GhJUEGnf9tlOaUo3n9gyQ কম্পোনেন্টটি মাউন্ট হওয়ার সাথে সাথে একবার গণনা করে এবং `dom/resize.js`-এর `watchLayout` পুনর্ব্যবহার করে একই সাথে `ResizeObserver`, `document.fonts.ready` ও `loadingdone` শোনে; টেক্সট বা ভাষা পরিবর্তনের পর `sync()` কল করে রিফ্রেশ করে। বিষয়বস্তু খালি থাকলে বা কন্টেইনারের প্রস্থ `0` হলে আপডেট বাদ দেয়। `stop()` কল করলে লিসেনার বিচ্ছিন্ন হয় এবং লেখা ইনলাইন স্টাইল বা ভেরিয়েবল মুছে ফেলে।
+LMvfiiDTIGuTlieLjTsa-w শুদ্ধ অ্যালগরিদম এন্ট্রি `ui/textFit/fit.js` DOM-এ নির্ভরশীল নয়; আলাদা ইমপোর্ট করে টেস্ট বা বিল্ড পর্যায়ে পুনরায় ব্যবহার করা যায়।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // টেক্সট পরিবর্তনের পর ম্যানুয়ালি ট্রিগার
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // আনমাউন্টের সময় ক্লিনআপ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # প্যারামিটার ও রিটার্ন ভ্যালু
+wOlWgtR7-jVbf87oV-hJqw `el`: যার ফন্ট সাইজ স্বয়ংক্রিয়ভাবে মানানসই করতে হবে এমন টেক্সট এলিমেন্ট
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ন্যূনতম ফন্ট সাইজ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: সর্বোচ্চ ফন্ট সাইজ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: লক্ষ্য CSS ভেরিয়েবলের নাম; খালি থাকলে `el.style.fontSize`-এ লেখা হয়
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: অনুমোদিত সর্বোচ্চ লাইন সংখ্যা
+mioXfgeMOBZrVpWsELlc-g ফেরত দেয় `[sync, stop]`: ম্যানুয়াল রিক্যালকুলেশন ফাংশন এবং আইডেমপোটেন্ট ক্লিনআপ ফাংশন
+@README.md/ca/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptació de la mida de text
+xSfKS9MHBaaazEPukEGlmg Utilitza un llenç fora de pantalla per mesurar i el trencament de línies per programació dinàmica per calcular automàticament la mida de text més equilibrada i ajustada a l'amplada del contenedor, sense cap refluix del DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+zG_KZwjMUadQKz1CY2-JMw S'exporta per defecte `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Retorna `[sync, stop]`. En passar `prop`, s'escriu a la variable CSS indicada (per exemple, `'--hero-size'`); si s'omet, s'escriu directament a `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ El component calcula immediatament en muntar-se i reutilitza `watchLayout` de `dom/resize.js` per observar simultàniament `ResizeObserver`, `document.fonts.ready` i `loadingdone`; en canviar el text o l'idioma, es crida `sync()` per actualitzar. Si el contingut és buit o l'amplada del contenidor és `0`, s'omet l'actualització. Cridar `stop()` desconnecta les observacions i suprimeix els estils en línia o les variables escrites.
+LMvfiiDTIGuTlieLjTsa-w L'entrada purament algorítmica `ui/textFit/fit.js` no depèn del DOM i es pot importar aïlladament per reutilitzar-la en proves o en la fase de compilació.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Es dispara manualment després d'un canvi de text
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Es neteja en desmuntar
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paràmetres i valor de retorn
+wOlWgtR7-jVbf87oV-hJqw `el`: element de text que cal adaptar en mida
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: mida de text mínima (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: mida de text màxima (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: nom de la variable CSS objectiu; si és buit, s'escriu a `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: nombre màxim de línies permès
+mioXfgeMOBZrVpWsELlc-g Retorna `[sync, stop]`: funció de recàlcul manual i funció de neteja idempotent
+@README.md/ckb/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # خۆگونکردنی قەبارەی نووسین
+xSfKS9MHBaaazEPukEGlmg بە ئاستەمیزی canvas ی دوور (offscreen) و ڕیزبڕی پڕۆگرامسازی داینامیکی، قەبارەی نووسینی متوازنترین کە وردە لە بەینی کۆنتەینەر دەگونجێت، بە خۆکار حەسب دەکرێت بەبێ ڕیفلووێکی DOM.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە گرنگەکانی گرێدان
+zG_KZwjMUadQKz1CY2-JMw ئەو کۆدەی بنەڕەتیی `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` دەردەخات. گەڕانەوە `[sync, stop]` دەبێت. کاتێک `prop` دادەنرێت، لە CSS متغیرە دیاریکراوەکە (بۆ نموونە `'--hero-size'`) نووسین دەکرێت، ئەگەر جێی هێلدرێت، ڕاستەوخۆ لە `fontSize` دەنووسرێت.
+9GhJUEGnf9tlOaUo3n9gyQ کۆمپۆنت لە کاتی mount یەکجار زوو ھەژماری دەکات و `watchLayout` ی `dom/resize.js` بەکار دەهێنێتەوە بۆ چاودێری هەمان کات لەسەر `ResizeObserver`، `document.fonts.ready` و `loadingdone`؛ پاش گۆڕینی دەق یان زمان، `sync()` دیاری دەکرێت بۆ نوێکردنەوە。ئەگەر ناوەڕۆک بەتاڵ بێت یان پانی کۆنتەینەر `0` بێت، نوێکردنەوە تەخت دەکرێتەوە。ڕاکێشانی `stop()` چاودێرییەکان دابەش دەکات و ستایلە inline یان گۆڕاوەکانی نووسراو ڕادەماشێنێتەوە。
+LMvfiiDTIGuTlieLjTsa-w ناوەندی ئەلگۆریتمی خاو `ui/textFit/fit.js` بەسەردەست نییە لەسەر DOM، بە شێوەیەکی جیا دەکرێت بیئایپۆرت بکات و لە تەست یان قۆناغی build دا دووبارە بەکاربهێنێت.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // دوای گۆڕینی دەق، بە دەستەوە چالاکی دەکرێت
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // کاتی دابەشکردن (unmount) پاکسازی دەکرێت
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامێتەرەکان و گەڕاوەکان
+wOlWgtR7-jVbf87oV-hJqw `el`: توێستەی دەق کە قەبارەیەکی خۆگونکراوی لێیەوێت
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: کەمترین قەبارەی نووسین (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: زۆرترین قەبارەی نووسین (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ناوی CSS متغیرە ئامانجدار، ئەگەر بەتاڵ بێت لە `el.style.fontSize` دەنووسرێت
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: زۆرترین ڕیشەی ڕەوایی
+mioXfgeMOBZrVpWsELlc-g گەڕانەوە `[sync, stop]`: فەنکشنی دووبارەحەسبکردنی دەستی و فەنکشنی پاکسازی ڕەوایی (idempotent)
+@README.md/cs/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptace velikosti písma textu
+xSfKS9MHBaaazEPukEGlmg Pomocí měření na offscreen plátně a dynamického programování pro lámaní řádků automaticky vypočítá nejvyváženější velikost písma přizpůsobenou šířce kontejneru, aniž by docházelo k reflowu DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+zG_KZwjMUadQKz1CY2-JMw Výchozí export `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Vrací `[sync, stop]`. Je-li zadán `prop`, zapisuje do zadané CSS proměnné (např. `'--hero-size'`); je-li vynechan, zapisuje přímo do `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenta při namontování provede výpočet a znovu použije `watchLayout` ze souboru `dom/resize.js`, který současně sleduje `ResizeObserver`, `document.fonts.ready` a `loadingdone`; po změně textu nebo jazyka se pro aktualizaci zavolá `sync()`. Aktualizace se přeskočí, pokud je obsah prázdný nebo má kontejner šířku `0`. Volání `stop()` ukončí sledování a odstraní napsané inline styly nebo proměnné.
+LMvfiiDTIGuTlieLjTsa-w Čistě algorithmický vstupní bod `ui/textFit/fit.js` nezávisí na DOM, lze ho importovat samostatně a opětovně využít při testech nebo v době buildu.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ruční spuštění po změně textu
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Uklizení při odpojení
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry a návratové hodnoty
+wOlWgtR7-jVbf87oV-hJqw `el`: textový prvek, pro který má být velikost písma adaptivní
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimální velikost písma (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maximální velikost písma (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: název cílové CSS proměnné; je-li prázdný, zapíše se do `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: maximální povolený počet řádků
+mioXfgeMOBZrVpWsELlc-g Návrat `[sync, stop]`: funkce pro ruční přepočet a idempotentní funkce pro úklid
+@README.md/cy/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Addasu maint ffont testun yn awtomatig
+xSfKS9MHBaaazEPukEGlmg Defnyddir mesur ar ganfas i ffwrn i'r sgwîn a rhaniad llinell tr programio dynaig i gyfrifo'n awtomatig y maint ffont mwy cydbwys sy'n ffitio lled y cynhwysydd, heb adleoliad DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau integreiddio
+zG_KZwjMUadQKz1CY2-JMw Cyflwynir `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` yn ddiofyn. Dychwela `[sync, stop]`. Pan nodir `prop`, ysgrifennir i newidyn CSS penodedig (er enghraifft `'--hero-size'`); os na nodir, ysgrifennir yn uniongyrchol i `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Mae'r cydrannau'n cyfrifo unwaith ar unwaith wrth eu gorlwytho, ac mae'n aildefnyddio `watchLayout` o `dom/resize.js` i wrando ar `ResizeObserver`, `document.fonts.ready` a `loadingdone` ar un pryd; wrth i destun neu iaith newid, gelwir `sync()` i adnewyddu. Caewir newid pan fo'r cynnwys yn wag neu led y cysyn yn `0`. Wrth alw `stop()`, datgysyllir y monitro a glirir y stylau mewnlin neu newynnau a sgrifennwyd.
+LMvfiiDTIGuTlieLjTsa-w Mae `ui/textFit/fit.js` yn fynegol algorithm pur, heb ddim dibyniaeth ar DOM; gellir ei fewnforio ar ei phen ei hun ac ei hailddefnyddio mewn prawf neu gyfnod adeiladu.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Cychwyn yn llawrydol ar ôl i'r testun newid
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Glanhau wrth ddadbynnu
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a gwerth dychwelyd
+wOlWgtR7-jVbf87oV-hJqw `el`：element testun sydd angen addasu maint ffont
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：maint ffont lleiaf (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：maint ffont mwyaf (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：enw newidyn CSS targedig, os wag ysgrifennir i `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：nifer mwyaf o linellau a ganiateir
+mioXfgeMOBZrVpWsELlc-g Dychwela `[sync, stop]`：swyddogaeth ailgyfrifo llawrydol a swyddogaeth glanhau idempwys
+@README.md/da/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptiv tekstskriftstørrelse
+xSfKS9MHBaaazEPukEGlmg Bruger offscreen-canvas-måling og dynamisk programmering til linjeskift til automatisk at beregne den mest afbalancerede skriftstørrelse, der passer til containerens bredde, uden DOM-reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Integrationspunkter
+zG_KZwjMUadQKz1CY2-JMw Standardeksporten er `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Returnerer `[sync, stop]`. Når `prop` angives, skrives der til den angivne CSS-variabel (f.eks. `'--hero-size'`); når den udelades, skrives der direkte til `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenten beregnes straks én gang ved montering og genbruger `watchLayout` fra `dom/resize.js` til samtidigt at overvære `ResizeObserver`, `document.fonts.ready` og `loadingdone`; efter skift af tekst eller sprog kaldes `sync()` til at opdatere. Hvis indholdet er tomt eller beholderens bredde er `0`, udelades opdateringen. Kald af `stop()` afbryder overvågningen og fjerner de indlejrede stilarter eller variabler, der er blevet skrevet.
+LMvfiiDTIGuTlieLjTsa-w Den rene algoritmeindgang `ui/textFit/fit.js` afhænger ikke af DOM og kan importeres separat og genbruges i test eller under build.
+TavC9qa-0VxLnyqVAHBTug # Anvendelseseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Udløs manuelt, når teksten ændres
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Ryd op ved afmontering
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+wOlWgtR7-jVbf87oV-hJqw `el`: Det tekstelement, der skal have adaptiv skriftstørrelse
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Mindste skriftstørrelse (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Største skriftstørrelse (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Navn på mål-CSS-variablen; hvis tom, skrives der til `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Maksimalt tilladt antal linjer
+mioXfgeMOBZrVpWsELlc-g Returnerer `[sync, stop]`: Manuel genberegningsfunktion og idempotent oprydningsfunktion
+@README.md/de/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Automatische Text-Schriftgrößenanpassung
+xSfKS9MHBaaazEPukEGlmg Mithilfe von Offscreen-Canvas-Messung und dynamischer Programmierung für Zeilenumbrüche wird automatisch die ausgewogenste Schriftgröße berechnet, die exakt zur Containerbreite passt – bei null DOM-Reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Einbindungspunkte
+zG_KZwjMUadQKz1CY2-JMw Standard-Export: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Gibt `[sync, stop]` zurück. Bei Angabe von `prop` wird die angegebene CSS-Variable geschrieben (z. B. `'--hero-size'`), andernfalls wird direkt `fontSize` gesetzt.
+9GhJUEGnf9tlOaUo3n9gyQ Die Komponente wird beim Mounten einmal sofort berechnet; dabei wird das `watchLayout` aus `dom/resize.js` wiederverwendet, um gleichzeitig auf `ResizeObserver`, `document.fonts.ready` und `loadingdone` zu hören. Nach einem Text- oder Sprachwechsel wird `sync()` aufgerufen, um die Ansicht zu aktualisieren. Ist der Inhalt leer oder beträgt die Containerbreite `0`, wird die Aktualisierung übersprungen. Ein Aufruf von `stop()` hebt die Listener auf und entfernt die gesetzten Inline-Stile oder Variablen.
+LMvfiiDTIGuTlieLjTsa-w Der reine Algorithmeneingangspunkt `ui/textFit/fit.js` ist DOM-unabhängig und kann einzeln importiert sowie in Tests oder beim Build wiederverwendet werden.
+TavC9qa-0VxLnyqVAHBTug # Verwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuell auslösen nach Textänderung
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Aufräumen bei Unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter und Rückgabewert
+wOlWgtR7-jVbf87oV-hJqw `el`: Textelement, für das die Schriftgröße adaptiert wird
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minimale Schriftgröße (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Maximale Schriftgröße (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Ziel-CSS-Variable; bei leerem Wert wird `el.style.fontSize` geschrieben
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Maximale zulässige Zeilenanzahl
+mioXfgeMOBZrVpWsELlc-g Gibt `[sync, stop]` zurück: Manuelle Neuberechnungsfunktion und idempotente Aufräumfunktion
+@README.md/el/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Αυτόματη προσαρμογή μεγέθους γραμματοσειράς
+xSfKS9MHBaaazEPukEGlmg Χρησιμοποιεί μέτρηση σε εκτός οθόνης καμβά και δυναμικό προγραμματισμό για σπάσιμο γραμμών, υπολογίζοντας αυτόματα το πιο ισορροπημένο μέγεθος γραμματοσειράς που ταιριάζει στο πλάτος του περιέκτη, με μηδενική επαναδραστηριοποίηση DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ενσωμάτωσης
+zG_KZwjMUadQKz1CY2-JMw Η προεπιλεγμένη εξαγωγή είναι το `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Επιστρέφει το `[sync, stop]`. Όταν περνάται το `prop`, γράφει στην συγκεκριμένη CSS μεταβλητή (π.χ. `'--hero-size'`); όταν παραλείπεται, γράφει απευθείας στο `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Το συστατικό υπολογίζεται άμεσα μία φορά κατά την έγγραψή του και επαναχρησιμοποιεί το `watchLayout` από το `dom/resize.js`, παρακολουθώντας ταυτόχρονα το `ResizeObserver`, το `document.fonts.ready` και το `loadingdone`; μετά από αλλαγή κειμένου ή γλώσσας, καλείται το `sync()` για ανανέωση. Όταν το περιεχόμενο είναι κενό ή το πλάτος του περιέκτη είναι `0`, η ενημέρωση παραλείπεται. Η κλήση του `stop()` διακόπτει την παρακολούθηση και διαγράφει τα inline στυλ ή μεταβλητές που είχαν γραφτεί.
+LMvfiiDTIGuTlieLjTsa-w Το καθαρά αλγοριθμικό σημείο εισόδου `ui/textFit/fit.js` δεν εξαρτάται από DOM και μπορεί να εισαχθεί ανεξάρτητα για επαναχρησιμοποίηση σε δοκιμές ή κατά το build.
+TavC9qa-0VxLnyqVAHBTug # Παραδείγματα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Μανουάλα ενεργοποίηση μετά από αλλαγή κειμένου
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Καθαρισμός κατά την αποσύνδεση (unmount)
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Παράμετροι και επιστρεφόμενες τιμές
+wOlWgtR7-jVbf87oV-hJqw `el`: Το στοιχείο κειμένου που απαιτεί αυτόματη προσαρμογή μεγέθους γραμματοσειράς
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Ελάχιστο μέγεθος γραμματοσειράς (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Μέγιστο μέγεθος γραμματοσειράς (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Όνομα μεταβλητής CSS προορισμού; όταν είναι κενό, γράφεται στο `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Μέγιστος επιτρεπόμενος αριθμός γραμμών
+mioXfgeMOBZrVpWsELlc-g Επιστρέφει `[sync, stop]`: Συνάρτηση χειροκίνητης επαναυπολογίσης και ιδεμπότ συνάρτηση καθαρισμού
+@README.md/en/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptive Text Font Size
+xSfKS9MHBaaazEPukEGlmg Uses offscreen canvas measurement and dynamic programming line breaking to automatically compute the most balanced font size that fits the container width, with zero DOM reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Integration Notes
+zG_KZwjMUadQKz1CY2-JMw Default export is `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Returns `[sync, stop]`. When `prop` is provided, writes to the specified CSS variable (e.g., `'--hero-size'`); when omitted, writes directly to `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ On mount, the component performs an initial calculation and reuses `watchLayout` from `dom/resize.js` to simultaneously observe `ResizeObserver`, `document.fonts.ready`, and `loadingdone`. After a text or language change, it calls `sync()` to refresh. Updates are skipped when the content is empty or the container width is `0`. Calling `stop()` disconnects the listeners and removes any inline styles or variables that were written.
+LMvfiiDTIGuTlieLjTsa-w The pure-algorithm entry `ui/textFit/fit.js` has no DOM dependency and can be imported standalone for reuse in tests or build-time pipelines.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manually trigger after copy changes
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Clean up on unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters & Return Value
+wOlWgtR7-jVbf87oV-hJqw `el`: The text element whose font size should be adapted
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minimum font size (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Maximum font size (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Target CSS variable name; if empty, writes to `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Maximum allowed number of lines
+mioXfgeMOBZrVpWsELlc-g Returns `[sync, stop]`: manual recalculation function and idempotent cleanup function
+@README.md/eo/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Aŭtomata adapto de la tekstaj signojgrandoj
+xSfKS9MHBaaazEPukEGlmg Per ofskranva kanvasa mezado kaj dinamika programado de linifandado, sub la kondiĉo de nula DOM-refluo, aŭtomate kalkuli la plej ekvilibran signojgrandon, kiu kongruas al la larĝo de la kontenero.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj enligpunktoj
+zG_KZwjMUadQKz1CY2-JMw La defaŭta eksporto estas `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Ĝi revenigas `[sync, stop]`. Kiam `prop` estas liverita, oni skribas al la specigita CSS-variablo (ekz. `'--hero-size'`); kiam forlasita, oni skribas rekte en `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ La komponento kalkulas unufoje dum la ŝarĝiĝo kaj reuzas `watchLayout` el `dom/resize.js` por samtempe observi `ResizeObserver`, `document.fonts.ready` kaj `loadingdone`; post ŝanĝo de teksto aŭ lingvo oni vokas `sync()` por ĝisdatigi. La ĝisdatigon oni preteriras, kiam la enhavo estas malplena aŭ la larĝeco de la ujo estas `0`. Voko de `stop()` rompas la observadon kaj forigas la skribitajn enlinajn stilojn aŭ variablojn.
+LMvfiiDTIGuTlieLjTsa-w La pura algoritia enirejo `ui/textFit/fit.js` ne dependas de DOM, kaj povas esti enportata sole kaj reuzata dum provoj aŭ konstruado.
+TavC9qa-0VxLnyqVAHBTug # Uzada ekzemplo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manue aktivigi post tekstoŝanĝo
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Purigi dum demontado
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroj kaj revena valoro
+wOlWgtR7-jVbf87oV-hJqw `el`：la teksta elemento, kies signojgrando devas esti aŭtomate adaptita
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：minimuma signojgrando (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：maksima signojgrando (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：celo de la CSS-variabla nomo; se malplena, skribi en `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：permesita maksimuma lininombro
+mioXfgeMOBZrVpWsELlc-g Revenas `[sync, stop]`: mano-kalkula funkcio kaj idempotencia puriga funkc
+@README.md/es/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptación automática del tamaño de fuente
+xSfKS9MHBaaazEPukEGlmg Mediante la medición con lienzo fuera de pantalla y el ajuste de líneas mediante programación dinámica, se calcula automáticamente el tamaño de fuente más equilibrado que se adapta al ancho del contenedor, sin provocar ningún reflujo del DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+zG_KZwjMUadQKz1CY2-JMw La exportación predeterminada es `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Devuelve `[sync, stop]`. Si se pasa `prop`, se escribe en la variable CSS especificada (por ejemplo, `'--hero-size'`); si se omite, se escribe directamente en `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ El componente calcula una vez inmediatamente al montarse y reutiliza `watchLayout` de `dom/resize.js` para escuchar simultáneamente `ResizeObserver`, `document.fonts.ready` y `loadingdone`; tras un cambio de texto o idioma, se llama a `sync()` para actualizar. Si el contenido está vacío o el ancho del contenedor es `0`, se omite la actualización. Llamar a `stop()` desconecta los oyentes y elimina los estilos en línea o variables escritos.
+LMvfiiDTIGuTlieLjTsa-w La entrada de algoritmo puro `ui/textFit/fit.js` no depende del DOM; puede importarse de forma independiente y reutilizarse en pruebas o durante la compilación.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Disparar manualmente tras cambiar el texto
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Limpiar al desmontar
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valores de retorno
+wOlWgtR7-jVbf87oV-hJqw `el`: elemento de texto que requiere adaptación del tamaño de fuente
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: tamaño de fuente mínimo (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: tamaño de fuente máximo (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: nombre de la variable CSS destino; si está vacío, se escribe en `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: número máximo de líneas permitido
+mioXfgeMOBZrVpWsELlc-g Devuelve `[sync, stop]`: función de recálculo manual y función de limpieza idempotente
+@README.md/et/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Teksti fondisuuruse kohandamine
+xSfKS9MHBaaazEPukEGlmg Kasutades ekraanivälise lõuendiga mõõtmist ja dünaamilist programmeerimist reavahetusteks, arvutab see ilma DOM-i ümberarvutuseta automaatselt kõige tasakaalukama ja konteineri laiusele kõige paremini sobiva fondisuuruse.
+GLXeXqmhCV9wpm0sDhpnQA # Integreerimise põhipunktid
+zG_KZwjMUadQKz1CY2-JMw Vaikimisi eksporditakse `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Tagastab `[sync, stop]`. Kui `prop` on antud, kirjutatakse määratud CSS-i muutujasse (nt `'--hero-size'`), kui see on välja jäetud, kirjutatakse otse `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponent arvutab kohe kord paigaldamisel ja taaskasutab `dom/resize.js` funktsiooni `watchLayout`, et samaaegselt jälgida `ResizeObserver`, `document.fonts.ready` ja `loadingdone`; teksti või keele vahetuse järel kutsutakse `sync()`, et värskendada. Kui sisu on tühi või konteineri laius on `0`, uuendus jäetakse vahele. `stop()` kutsumine katkestab jälgimise ja kustutab kirjutatud sisesed stiilid või muutujad.
+LMvfiiDTIGuTlieLjTsa-w Puhtalt algoritmiline sisenemispunkt `ui/textFit/fit.js` ei sõltu DOM-ist ning seda saab eraldi importida ja kasutada testide või ehituse käigus.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Käsitsi käivitamine pärast teksti muutmist
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Puhastamine demonteerimisel
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameetrid ja tagastusväärtus
+wOlWgtR7-jVbf87oV-hJqw `el`：tekstielement, mille fondisuurus peab kohanduma
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：minimaalne fondisuurus (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：maksimaalne fondisuurus (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：siht-CSS-i muutuja nimi; kui see on tühi, kirjutatakse otse `el.style.fontSize`.
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：lubatud maksimaalne ridade arv
+mioXfgeMOBZrVpWsELlc-g Tagastab `[sync, stop]`：käsitsi ümberarvutamise funktsioon ja idempotentne puhastusfunktsioon
+@README.md/eu/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Testuaren letra-tamainaren egokitzapena
+xSfKS9MHBaaazEPukEGlmg Pantaila-kanpoko kanbasarekin neurtuz eta programazio dinamikoarekin lerroak hautsiz, DOM berfluxurik gabe automatikoki kalkulatzen du letra-tamainarik orekatuena eta edukiontziaren zabalerara ondoen egokitzen dena.
+GLXeXqmhCV9wpm0sDhpnQA # Integrazio-puntu nagusiak
+zG_KZwjMUadQKz1CY2-JMw Lehenespenez `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` esportatzen du. `[sync, stop]` itzultzen du. `prop` pasatzen bada, adierazitako CSS aldagaian idazten du (adibidez, `'--hero-size'`); ez bada ematen, zuzenean `fontSize` idazten du.
+9GhJUEGnf9tlOaUo3n9gyQ Osagaiak muntatzean berehala behin bat kalkulatu eta `dom/resize.js`-eko `watchLayout` berrerabili `ResizeObserver`, `document.fonts.ready` eta `loadingdone` aldi berean behar ahal izateko; testua edo hizkuntza aldatu ondoren `sync()` deitu eguneratzeko. Edukia hutsa bada edo ontziaren zabalera `0` bada, eguneratzea saltzatuko da. `stop()` deitzean entzunak deskonektatuko dira eta idatziak dauden estilo barnekoak edo aldagaiak garbituko dira.
+LMvfiiDTIGuTlieLjTsa-w Algoritmo hutsaren sarrera `ui/textFit/fit.js` ez da DOMen mende, eta bereiz inporta daiteke probetan edo eraikuntza-fasean berrerabiltzeko.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Testua aldatu ondoren eskuz abiarazi
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Desmuntatzean garbitu
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroak eta itzulera-balioa
+wOlWgtR7-jVbf87oV-hJqw `el`: letra-tamaina automatikoki egokitu behar duen testu-elementua
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: gutxieneko letra-tamaina (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: gehieneko letra-tamaina (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: helburuko CSS aldagaiaren izena; hutsik badago, `el.style.fontSize` idazten du
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: onartutako lerro-kopuru handiena
+mioXfgeMOBZrVpWsELlc-g `[sync, stop]` itzultzen du: eskuz birkalkulatzeko funtzioa eta garbiketa idempotentea egiteko funtzioa
+@README.md/fa/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # تطبیق خودکار اندازهٔ قلم متن
+xSfKS9MHBaaazEPukEGlmg با استفاده از اندازه‌گیری روی بوم خارج از صفحه و خط‌شکنی مبتنی بر برنامه‌ریزی پویا، بدون بازچینی DOM، به‌صورت خودکار متعادل‌ترین اندازهٔ قلم را که با عرض محفظه منطبق باشد محاسبه می‌کند.
+GLXeXqmhCV9wpm0sDhpnQA # نکات اتصال
+zG_KZwjMUadQKz1CY2-JMw به‌طور پیش‌فرض تابع `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` را صادر می‌کند. مقدار برگشتی `[sync, stop]` است. در صورت ارسال `prop`، مقدار در متغیر CSS مشخص‌شده نوشته می‌شود (برای مثال `'--hero-size'`)؛ در صورت حذف آن، مقدار مستقیماً در `fontSize` نوشته می‌شود.
+9GhJUEGnf9tlOaUo3n9gyQ مؤلفه هنگام نصب (mount) فوراً یک‌بار محاسبه می‌کند و با استفاده مجدد از `watchLayout` در `dom/resize.js`، هم‌زمان بر `ResizeObserver`، `document.fonts.ready` و `loadingdone` نظارت می‌نماید؛ پس از تغییر متن یا زبان، با فراخوانی `sync()` به‌روزرسانی انجام می‌شود. چنانچه محتوا خالی باشد یا عرض کانتینر `0` باشد، از به‌روزرسانی پرهیز می‌شود. فراخوانی `stop()` نظارت را قطع و استایل‌های درون‌خطی یا متغیرهای نوشته‌شده را پاک می‌کند.
+LMvfiiDTIGuTlieLjTsa-w نقطهٔ ورودی صرفاً الگوریتمی `ui/textFit/fit.js` به DOM وابسته نیست و می‌توان آن را جداگانه وارد کرد و در تست‌ها یا فرایند ساخت مورد استفاده مجدد قرار داد.
+TavC9qa-0VxLnyqVAHBTug # نمونه استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // پس از تغییر متن، به‌صورت دستی فراخوانی کنید
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // هنگام حذف، منابع را پاک کنید
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامترها و مقدار برگشتی
+wOlWgtR7-jVbf87oV-hJqw `el`: عنصر متنی که اندازهٔ قلم آن باید تطبیق یابد
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: حداقل اندازهٔ قلم (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: حداکثر اندازهٔ قلم (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: نام متغیر CSS هدف؛ در صورت خالی بودن، مقدار در `el.style.fontSize` نوشته می‌شود
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: حداکثر تعداد خطوط مجاز
+mioXfgeMOBZrVpWsELlc-g مقدار برگشتی `[sync, stop]`: تابع محاسبهٔ مجدد دستی و تابع پاک‌سازی ایدمپوتان
+@README.md/fi/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Tekstin kirjasinkoon automaattinen mukautus
+xSfKS9MHBaaazEPukEGlmg Käyttää offscreen-kankaan mittausta ja dynaamista ohjelmointia rivinvaihtoihin sekä laskee automaattisesti tasapainoisimman ja säiliön leveyteen parhaiten sopivan kirjasinkoon ilman DOM-reflow'ta.
+GLXeXqmhCV9wpm0sDhpnQA # Integroinnin pääkohdat
+zG_KZwjMUadQKz1CY2-JMw Oletusvienti `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Palauttaa `[sync, stop]`. Kun `prop` annetaan, arvo kirjoitetaan määritettyyn CSS-muuttujaan (esim. `'--hero-size'`); jos se jätetään pois, kirjoitetaan suoraan `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponentti laskee välittömästi kerran asennettaessa ja käyttää `dom/resize.js`:n `watchLayout`-toimintoa seuraamaan samanaikaisesti `ResizeObserver`ia, `document.fonts.ready`-tilaa ja `loadingdone`-tapahtumaa; tekstin tai kielen vaihtuessa kutsutaan `sync()`-funktiota päivittämään sisältö. Jos sisältö on tyhjä tai kontin leveys on `0`, päivitys ohitetaan. `stop()`-funktion kutsu irrottaa kuuntelut ja poistaa kirjoitetut inline-tyylit tai muuttujat.
+LMvfiiDTIGuTlieLjTsa-w Pelkkä algoritmisisääntulo `ui/textFit/fit.js` ei riipu DOMista, ja se voidaan tuoda erikseen sekä käyttää uudelleen testeissä tai build-vaiheessa.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Käynnistä manuaalisesti tekstin muututtua
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Siivoa komponentin poiston yhteydessä
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrit ja paluuarvot
+wOlWgtR7-jVbf87oV-hJqw `el`: tekstielementti, jonka kirjasinkoon pitää mukautua
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: pienin kirjasinkoko (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: suurin kirjasinkoko (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: kohde-CSS-muuttujan nimi; jos tyhjä, kirjoitetaan kohteeseen `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: sallittu enimmäisrivimäärä
+mioXfgeMOBZrVpWsELlc-g Palauttaa `[sync, stop]`: manuaalinen uudelleenlaskentafunktio ja idempotentti siivousfunktio
+@README.md/fr/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptation automatique de la taille de police
+xSfKS9MHBaaazEPukEGlmg Mesure sur canvas hors-écran et césure par programmation dynamique pour calculer automatiquement la taille de police la plus équilibrée et la mieux ajustée à la largeur du conteneur, sans aucun reflow du DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Points d'intégration
+zG_KZwjMUadQKz1CY2-JMw Export par défaut `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Retourne `[sync, stop]`. Si `prop` est fourni, écrit dans la variable CSS spécifiée (p. ex. `'--hero-size'`) ; s'il est omis, écrit directement dans `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Le composant effectue immédiatement un calcul au montage et réutilise `watchLayout` de `dom/resize.js` pour écouter simultanément `ResizeObserver`, `document.fonts.ready` et `loadingdone` ; après un changement de texte ou de langue, il appelle `sync()` pour actualiser. La mise à jour est ignorée si le contenu est vide ou si la largeur du conteneur est `0`. L’appel à `stop()` déconnecte les écouteurs et supprime les styles en ligne ou les variables écrits.
+LMvfiiDTIGuTlieLjTsa-w L'entrée algorithmique pure `ui/textFit/fit.js` ne dépend pas du DOM ; elle peut être importée indépendamment et réutilisée lors des tests ou du build.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Déclencher manuellement après un changement de contenu
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Nettoyage au démontage
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramètres et valeur de retour
+wOlWgtR7-jVbf87oV-hJqw `el` : élément texte dont la taille de police doit s'adapter
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16` : taille de police minimale (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26` : taille de police maximale (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''` : nom de la variable CSS cible ; si vide, écrit dans `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4` : nombre maximal de lignes autorisé
+mioXfgeMOBZrVpWsELlc-g Retourne `[sync, stop]` : fonction de recalculation manuelle et fonction de nettoyage idempotent
+@README.md/ga/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Idirbheartú Mhéid Chló an Téacs
+xSfKS9MHBaaazEPukEGlmg Úsáideann sé tomhas ganbháis thar a gcéile agus briseadh línte de phleanáil dinimiciúil chun méid an chló is cobhsaí a ríomh go huathoibríach, a oireann le leithead an choimeádáin, gan aon athchuinge ar an DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Pointe Príomha Ullmhaithe
+zG_KZwjMUadQKz1CY2-JMw Easpórtáil bhreis: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Filloir `[sync, stop]`. Nuair a thugtar `prop`, scríobhtar an t-athróg CSS a shonáitear (mar shampla `'--hero-size'`); nuair a fhágtar ar shiúl, scríobhtar i `fontSize` go díreach.
+9GhJUEGnf9tlOaUo3n9gyQ Ríomhtar an comhartha láithreach ag an mbuanú, agus déanann sé athúsáid as `watchLayout` ó `dom/resize.js` chun `ResizeObserver`, `document.fonts.ready` agus `loadingdone` a rathadh ag an am céanna; tar éis an téacs nó an teanga a athrú, glaotar ar `sync()` chun nuashonrú a dhéanamh. Cuirtear an nuashonrú ar foshuighiú má bhfuil an ábhar folamh nó má tá leithead na coimeáige cothrom le `0`. Nuair a ghlaochfar ar `stop()`, dhíchomhshaítear na breathnaitheoirí agus scriostar na stíleanna inlín nó na hathruga a scríobhadh.
+LMvfiiDTIGuTlieLjTsa-w Buaic-pointe algairm an-ghlan `ui/textFit/fit.js` — gan brath ar an DOM; is féidir é a iompórtáil go neamhspleách agus athúsáid a dhéanamh le linn tástála nó tógála.
+TavC9qa-0VxLnyqVAHBTug # Samplaí Úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Deimhnigh láimhe tar éis athrú ar an téacs
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Glanadh ag nochtadh
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraiméadars agus Luach Filloir
+wOlWgtR7-jVbf87oV-hJqw `el`: an codán téacs ar gá méid chló idirbheartaigh a sholáthair dó
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: an méid chló is lú (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: an méid chló is mó (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ainm an athróg CSS sprioc; má tá sé folamh, scríobhtar isteach i `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: líon mórán línte a cheadaítear
+mioXfgeMOBZrVpWsELlc-g Filloir `[sync, stop]`: feidhm athríomha láimhe agus feidhm glantacháin atá in-athchuradh
+@README.md/gd/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Meud cruth-clàr teacsa co-ghluasadach
+xSfKS9MHBaaazEPukEGlmg Le tomhas canbhas neo-sgrìn agus sgaradh loidhne le plannadh dynamaigeach, thèid an meud cruth-clàr as co-ionnaiche a tha a' freagairt ri leud an t-seancha a dh'obraicheadh a-mach gu fèin-ghluasadach, gun aon sruthadh a-rìs DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Puingean ceangail
+zG_KZwjMUadQKz1CY2-JMw Tha `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` na easport àbhaisteach. Thillear `[sync, stop]`. Nuair a chithear `prop`, sgrìobhaidh e gu caochladaire CSS sònraichte (m.e. `'--hero-size'`); ma thèid a dhì-chur, sgrìobhaidh e gu dìreach dha `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Tha a' chompàirt a' dèanamh àireamhachadh aon uair sa bhad nuair a thèid a ceangal, agus tha i a' cur an abhailt ri `watchLayout` bho `dom/resize.js` gus `ResizeObserver`, `document.fonts.ready` agus `loadingdone` a choimhead aig an aon àm; chuirear `sync()` an sàs gus ùrachadh a dhèanamh às deidh an t-seanlaidh no an cànan a thionndadh. Nuair a bhios am bunait falamh no leud an soithig `0`, thèid an ùrachadh a leigeil seachad. Nuair a chuirear `stop()` an sàs, thèid a' coimhead a bhriseadh agus na stoidhlichean seachd no caochladairean a chaidh a sgrìobhadh a ghlanadh.
+LMvfiiDTIGuTlieLjTsa-w Chan eil `ui/textFit/fit.js` (bheinn algo pur) an urra ri DOM; faodar a thogail gu sònraichte agus a chleachdadh a-rithist ann an deuchainnean no lèir a' thogail.
+TavC9qa-0VxLnyqVAHBTug # Eiseimpleachd chleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Gluaisidh e gu làimh às deidh an teacsa atharrachadh
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Glanadh nuair a thèid a thoirt air falbh
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramaidean agus luachan a thillear
+wOlWgtR7-jVbf87oV-hJqw `el`: an eileamaid teacsa a dh'fheumas meud cruth-clàr co-ghluasadach
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: meud cruth-clàr as lugha (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: meud cruth-clàr as motha (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ainm a' chaochladaire CSS targaid; ma tha e falamh, sgrìobhaidh e gu `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: an àireamh as motha de loidhnichean a thathar a' ceadachadh
+mioXfgeMOBZrVpWsELlc-g Thillear `[sync, stop]`: gnìomh ath-chothlamadh làimhe agus gnìomh glanaidh idempotent
+@README.md/gl/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Ajuste automático do tamaño de letra
+xSfKS9MHBaaazEPukEGlmg Empregando un canvas sen pantalla para a medición e a programación dinámica para a partición de liñas, calcúlase automaticamente o tamaño de letra máis equilibrado e axeitado á anchura do contedor, sen provocar ningún refluído de DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+zG_KZwjMUadQKz1CY2-JMw A exportación predeterminada é `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Devolve `[sync, stop]`. Ao pasar `prop` grava a variable CSS indicada (por exemplo, `'--hero-size'`); ao omítila, grava directamente en `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ O compoñente fai un cálculo inmediato na montaxe e reutiliza o `watchLayout` de `dom/resize.js` para observar simultaneamente `ResizeObserver`, `document.fonts.ready` e `loadingdone`; despois dun cambio de texto ou de idioma, invócase `sync()` para actualizar. Se o contido está baleiro ou o ancho do contedor é `0`, omítese a actualización. Ao chamar a `stop()`, desvincúlase a observación e elimínanse os estilos en liña ou as variables escritas.
+LMvfiiDTIGuTlieLjTsa-w A entrada pura de algoritmo `ui/textFit/fit.js` non depende de DOM; pode importarse por separado e reutilizarse en probas ou en tempo de compilación.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Activación manual despois dun cambio de texto
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Limpeza ao desmontar
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros e valor de retorno
+wOlWgtR7-jVbf87oV-hJqw `el`: elemento de texto que require ajuste automático do tamaño de letra
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: tamaño de letra mínimo (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: tamaño de letra máximo (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: nome da variable CSS obxectivo; se está baleiro, grava en `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: número máximo de liñas permitido
+mioXfgeMOBZrVpWsELlc-g Devolve `[sync, stop]`: función de recálculo manual e función idempotente de limpeza
+@README.md/gu/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ટેક્સ્ટ ફોન્ટ કદનું સ્વયં-અનુરૂપીકરણ
+xSfKS9MHBaaazEPukEGlmg ઓફસ્ક્રીન કાનવાસ માપન અને ડાયનામિક પ્રોગ્રામિંગ પંજી-વિભાજન દ્વારા, શૂન્ય DOM રિફ્લોના પ્રસ્તાવના હેઠળ સૌથી સંતુલિત અને કન્ટેનર પ્રશિર્તાને અનુરૂપ ફોન્ટ કદ સ્વચાલિત રીતે ગણતરી કરવામાં આવે છે.
+GLXeXqmhCV9wpm0sDhpnQA # જોડાણના મુખ્ય મુદ્દા
+zG_KZwjMUadQKz1CY2-JMw મૂળભૂત નિકાસ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` છે. `[sync, stop]` પાછું ફેરવે છે. `prop` પસંદ કરવામાં આવે ત્યારે નક્કી કરેલ CSS ચલમાં લખવામાં આવે છે (દા.ત. `'--hero-size'`), ખાલી છોડવામાં આવે ત્યારે સીધું `fontSize` માં લખવામાં આવે છે.
+9GhJUEGnf9tlOaUo3n9gyQ કોમ્પોન્ટ મૌન્ટ થતાં જ એક વાર ગણતરી કરે છે, અને `dom/resize.js` માંની `watchLayout` ને પુનઃઉપયોગ કરીને `ResizeObserver`, `document.fonts.ready` તથા `loadingdone` ના અવલોકન માટે વાપરે છે; ટેક્સ્ટ કે ભાષા બદલાયા પછી `sync()` કૉલ કરીને રીફ્રેશ કરે છે. કન્ટેન્ટ ખાલી હોય અથવા કન્ટેનરની પહોળાઈ `0` હોય ત્યારે અપડેટ ચુકી જાય છે. `stop()` કૉલ કરવાથી listener disconnect થાય છે અને લખાયેલા inline styles કે variables ક્લિયર થાય છે.
+LMvfiiDTIGuTlieLjTsa-w શુદ્ધ એલ્ગોરિઝમ એન્ટ્રીપોઇન્ટ `ui/textFit/fit.js` DOM પર આધારિત નથી, તે અલગથી ઇંપોર્ટ કરી શકાય અને ટેસ્ટ કે બિલ્ડ કાળમાં પુનઃ ઉપયોગ કરી શકાય.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગના ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ટેક્સ્ટ બદલાય પછી મૌન્યુઅલ ટ્રિગર
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // અનમાઉન્ટ થતી વખતે ક્લિનઅપ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # પ્રમાણો અને રિટર્ન વાળ
+wOlWgtR7-jVbf87oV-hJqw `el`: સ્વયં-અનુરૂપ ફોન્ટ કદ જોગાવનાર ટેક્સ્ટ ઘટક
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: લઘુત્તમ ફોન્ટ કદ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: મહત્તમ ફોન્ટ કદ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: લક્ષ્ય CSS ચલનું નામ, ખાલી હોય તો `el.style.fontSize` માં લખવામાં આવે છે
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: પરવાનગી ધરાવતી મહત્તમ પંજીઓની સંખ્યા
+mioXfgeMOBZrVpWsELlc-g રિટર્ન `[sync, stop]`: મૌન્યુઅલ રિ-કેલ્ક્યુલેશન ફંક્શન અને આઈડેમ્પોટન્ટ ક્લિનઅપ ફંક્શન
+@README.md/he/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # התאמת גודל גופן אוטומטית
+xSfKS9MHBaaazEPukEGlmg מדידה באמצעות canvas מחוץ למסך ופריצת שורות בתכנון דינמי, לחישוב אוטומטי של גודל גופן מאוזן ומתאים לרוחב הקונטיינר, ללא DOM reflow.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות חיבור
+zG_KZwjMUadQKz1CY2-JMw ייצוא ברירת המחדל: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. מחזיר `[sync, stop]`. בעת הצבת `prop` נכתב למשתנה CSS הנדרש (לדוגמה `'--hero-size'`), ובאי-הצבה נכתב ישירות ל-`fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ הרכיב מחשב פעם אחת באופן מיידי בהרכבה, ומנצל מחדש את `watchLayout` מ-`dom/resize.js` כדי להאזין בו-זמנית ל-`ResizeObserver`, ל-`document.fonts.ready` ול-`loadingdone`; לאחר החלפת טקסט או שפה נקראת `sync()` לרענון. אם התוכן ריק או רוחב המכלי `0`, מדלגים על העדכון. הקריאה ל-`stop()` מנתקת את המשקיפים ומסירה את סגנוני ה-inline או המשתנים שנכתבו.
+LMvfiiDTIGuTlieLjTsa-w כניסת האלגוריתם הטהור ב-`ui/textFit/fit.js` אינה תלויה ב-DOM, ניתן לייבא אותה בנפרד ולהשתמש בה בשלב הבדיקות או בבנייה.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // יזום ידנית לאחר שינוי הטקסט
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ניקוי בעת unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # פרמטרים וערכי חזירה
+wOlWgtR7-jVbf87oV-hJqw `el`: רכיב טקסט הדורש התאמת גודל גופן אוטומטית
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: גודל גופן מינימלי (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: גודל גופן מקסימלי (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: שם משתנה CSS יעד, אם ריק נכתב ל-`el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: מספר שורות מרבי מותר
+mioXfgeMOBZrVpWsELlc-g מחזיר `[sync, stop]`: פונקציה לחישוב ידני ופונקציית ניקוי אידימפוטנטית
+@README.md/hi/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # टेक्स्ट फॉन्ट साइज़ स्वतः अनुकूलन
+xSfKS9MHBaaazEPukEGlmg ऑफ-स्क्रीन कैनवास मापन और डायनेमिक प्रोग्रामिंग लाइन-ब्रेकिंग के माध्यम से, शून्य DOM रीफ्लो की शर्त पर स्वतः सबसे संतुलित तथा कंटेनर चौड़ाई से संगत फॉन्ट साइज़ की गणना की जाती है।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण मुख्य बिंदु
+zG_KZwjMUadQKz1CY2-JMw डिफ़ॉल्ट एक्सपोर्ट `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` है। यह `[sync, stop]` लौटाता है। `prop` पास करने पर निर्दिष्ट CSS चर में लिखा जाता है (उदाहरण: `'--hero-size'`), छोड़ने पर सीधे `fontSize` में लिखा जाता है।
+9GhJUEGnf9tlOaUo3n9gyQ घटक माउंट होने पर तुरंत एक बार गणना करता है, और `dom/resize.js` का `watchLayout` पुन:प्रयोग करके एक साथ `ResizeObserver`, `document.fonts.ready` तथा `loadingdone` की निगरानी करता है; अक्षर या भाषा बदलने पर `sync()` कॉल करके रिफ्रेश करता है। सामग्री खाली हो या कंटेनर की चौड़ाई `0` हो तो अपडेट छोड़ देता है। `stop()` कॉल करने पर निगरानी विराम होती है और लिखे गए इनलाइन शैली या चर हटा दिए जाते हैं।
+LMvfiiDTIGuTlieLjTsa-w शुद्ध एल्गोरिदम एंट्री `ui/textFit/fit.js` DOM पर निर्भर नहीं करता, इसे अलग से इम्पोर्ट कर टेस्टिंग या बिल्ड चरण
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // पाठ परिवर्तन के बाद मैनुअल ट्रिगर
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // अनमाउंट पर सफ़ाई
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पैरामीटर और रिटर्न मान
+wOlWgtR7-jVbf87oV-hJqw `el` : स्वयं-अनुकूरी फ़ॉन्ट साइज़ की आवश्यकता वाला टेक्स्ट तत्व
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16` : न्यूनतम फ़ॉन्ट साइज़ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26` : अधिकतम फ़ॉन्ट साइज़ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''` : लक्ष्य CSS चर नाम, खाली होने पर `el.style.fontSize` में लिखा जाता है
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4` : अनुमत अधिकतम पंक्तियाँ
+mioXfgeMOBZrVpWsELlc-g रिटर्न `[sync, stop]` : मैनुअल पुनर्गणना फ़ंक्शन और आइडीपोटेंट क्लीनअप फ़ंक्शन
+@README.md/hr/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Automatska prilagodba veličine teksta
+xSfKS9MHBaaazEPukEGlmg Mjeri se izvanzaslonskim canvasom i dinamičkim programiranjem prijeloma retka; uz nulti DOM reflow automatski se izračunava najizbalaniranija veličina teksta prilagođena širini spremnika.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+zG_KZwjMUadQKz1CY2-JMw Zadano se izvozi `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Vraća `[sync, stop]`. Ako se preda `prop`, piše u navedenu CSS varijablu (npr. `'--hero-size'`); ako se izostavi, piše izravno u `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenta se odmah preračuna jednom pri montaži i ponovno koristi `watchLayout` iz `dom/resize.js` koji istovremeno nadzire `ResizeObserver`, `document.fonts.ready` i `loadingdone`; nakon promjene teksta ili jezika poziva se `sync()` za osvježavanje. Ako je sadržaj prazan ili širina kontejnera iznosi `0`, osvježavanje se preskače. Pozivom `stop()` prekida se nadzor i brišu se upisani inline stilovi ili varijable.
+LMvfiiDTIGuTlieLjTsa-w Ulazna točka za čisti algoritam `ui/textFit/fit.js` ne ovisi o DOM-u i može se uvoziti zasebno te ponovno koristiti tijekom testiranja ili izgradnje.
+TavC9qa-0VxLnyqVAHBTug # Primjer korištenja
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ručno pokrenite nakon promjene sadržaja
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Isčišćavanje pri odmontiranju
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri i povratne vrijednosti
+wOlWgtR7-jVbf87oV-hJqw `el`: tekstualni element za koji se automatski prilagđuje veličina fonta
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimalna veličina fonta (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimalna veličina fonta (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: naziv ciljane CSS varijable; ako je prazno, piše se u `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: dopušteni maksimalan broj retaka
+mioXfgeMOBZrVpWsELlc-g Vraća `[sync, stop]`: funkcija za ručno ponovno izračunavanje i idempotentna funkcija za isčišćavanje
+@README.md/hu/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptív szöveges betűméret
+xSfKS9MHBaaazEPukEGlmg Az off-screen canvason végzett mérés és a dinamikus programozással alapozott sor tördelés segítségével nulla DOM-reflow mellett automatikusan kiszámítható a konténer szélességéhez leginkább illő, kiegyensúlyozott betűméret.
+GLXeXqmhCV9wpm0sDhpnQA # Beépítés – fő tudnivalók
+zG_KZwjMUadQKz1CY2-JMw Alapértelmezett export: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Visszatérési értéke: `[sync, stop]`. Ha `prop`-ot adunk meg, a megadott CSS változóba ír (pl. `'--hero-size'`), elhagyás esetén közvetlenül a `fontSize` tulajdonságot módosítja.
+9GhJUEGnf9tlOaUo3n9gyQ A komponens mountoláskor azonnal egyszer kiszámít, és a `dom/resize.js` `watchLayout` függvényét újrahasználva egyszerre figyeli a `ResizeObserver`-t, a `document.fonts.ready`-t és a `loadingdone`-t; szöveg- vagy nyelvváltozás után a `sync()` hívásával frissít. Ha a tartalom üres vagy a konténer szélessége `0`, kihagyja a frissítést. A `stop()` hívása leválasztja a figyelést, és törli a beírt inline stílusokat vagy változókat.
+LMvfiiDTIGuTlieLjTsa-w A tiszta algoritmikus belépési pont, a `ui/textFit/fit.js`, nem függ a DOM-tól, külön importálható, és tesztek vagy build során újrahasznosítható.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Kézi indítás szövegváltozás után
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Távolítás (unmount) utáni takarítás
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraméterek és visszatérési értékek
+wOlWgtR7-jVbf87oV-hJqw `el`: a betűméretét adaptálni kívánó szövegelem
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: a minimális betűméret (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: a maximális betűméret (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: a célszerepű CSS változó neve; üres esetén az `el.style.fontSize`-t írja
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: a megengedett maximális sorszámszám
+mioXfgeMOBZrVpWsELlc-g Visszatérési érték `[sync, stop]`: kézi újszámolási függvény és idempotens takarítási függvény
+@README.md/hy/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Տեքստի տառատեսակի չափի ինքնավատի հարմարեցում
+xSfKS9MHBaaazEPukEGlmg Օգտագործելով էկրանից դուրս քանվասի չափում և դինամիկ ծրագրավորման տողաբաժանում, զրոյական DOM վերաշինման պայմաններում ավտոմատ հաշվարկվում է ամենահավասար և անոդի լայնությանը հարմարված տառատեսակի չափը։
+GLXeXqmhCV9wpm0sDhpnQA # Ինտեգրման հիմնական կետեր
+zG_KZwjMUadQKz1CY2-JMw Հիմնական արտահանում՝ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`։ Վերադարձնում է `[sync, stop]`։ Եթե փոխանցվում է `prop`, գրվում է նշված CSS փոփոխականը (օրինակ՝ `'--hero-size'`)։ Եթե թողնվում է, անմիջապես գրվում է `fontSize`-ին։
+9GhJUEGnf9tlOaUo3n9gyQ Կոմպոնենտը փակցման պահին անմիջապես մեկ անգամ հաշվարկում է և վերաօգտագործում է `dom/resize.js`-ի `watchLayout`-ը՝ միաժամանակ հետևելու `ResizeObserver`-ին, `document.fonts.ready`-ին և `loadingdone`-ին։ Տեքստի կամ լեզվի փոփոխությունից հետո կանչվում է `sync()`-ը՝ թարմացնելու համար։ Եթե բովանդակությունը դատարկ է կամ անոթի լայնությունը `0` է, թարմացումը շրջանցվում է։ `stop()`-ի կանչը անջատում է լսիչը և մաքրում է գրված ներփափաթային ձևավորումները կամ փոփոխականները։
+LMvfiiDTIGuTlieLjTsa-w Մաքուր ալգորիթմի մուտքային կետ՝ `ui/textFit/fit.js`, չի կախվում DOM-ից, կարելի է առանձին մուտքագրել և օգտագործել փորձարկման կամ հավաքման ժամանակ։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Տեքստի փոփոխությունից հետո ձեռքով ակտիվացնել
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Անմոնտաժման ժամանակ մաքրել
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Պարամետրեր և վերադարձվող արժեքներ
+wOlWgtR7-jVbf87oV-hJqw `el`։ Տեքստի էլեմենտ, որի տառատեսակի չափը ինքնավատի հարմարեցվում է
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`։ Տառատեսակի նվազագույն չափ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`։ Տառատեսակի առավելագույն չափ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`։ Նպատակային CSS փոփոխականի անունը։ Դատարկ լինելիս գրվում է `el.style.fontSize`-ին
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`։ Թույլատրվող առավելագույն տողերի քանակ
+mioXfgeMOBZrVpWsELlc-g Վերադարձվում է `[sync, stop]`։ Ձեռքով հաշվարկի ֆունկցիա և իդեմպոտենտ մաքրման ֆունկցիա
+@README.md/id/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Penyesuaian Ukuran Font Teks Adaptif
+xSfKS9MHBaaazEPukEGlmg Menggunakan pengukuran canvas offscreen dan pemecahan baris via pemrograman dinamis untuk menghitung otomatis ukuran font paling seimbang dan pas dengan lebar kontainer tanpa reflow DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Poin Integrasi
+zG_KZwjMUadQKz1CY2-JMw Ekspor default `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Mengembalikan `[sync, stop]`. Jika `prop` diberikan, tulis ke variabel CSS yang ditentukan (misalnya `'--hero-size'`); jika diabaikan, tulis langsung ke `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponen menghitung sekali secara langsung saat di-mount, dan menggunakan ulang `watchLayout` dari `dom/resize.js` untuk memantau `ResizeObserver`, `document.fonts.ready`, dan `loadingdone` secara bersamaan; setelah teks atau bahasa berganti, panggil `sync()` untuk memperbarui. Lewati pembaruan jika konten kosong atau lebar kontainer bernilai `0`. Memanggil `stop()` akan memutus pemantauan dan menghapus gaya inline atau variabel yang telah ditulis.
+LMvfiiDTIGuTlieLjTsa-w Entri algoritma murni `ui/textFit/fit.js` tidak bergantung pada DOM, dapat diimpor secara terpisah dan digunakan kembali di pengujian atau tahap build.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Pemicu manual setelah teks berubah
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Bersihkan saat unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Kembalian
+wOlWgtR7-jVbf87oV-hJqw `el`：Elemen teks yang memerlukan penyesuaian ukuran font adaptif
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：Ukuran font minimum (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：Ukuran font maksimum (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：Nama variabel CSS target; jika kosong, tulis ke `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：Jumlah baris maksimum yang diizinkan
+mioXfgeMOBZrVpWsELlc-g Mengembalikan `[sync, stop]`：fungsi hitung ulang manual dan fungsi pembersihan idempoten
+@README.md/is/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Sjálfvirk stafstærðarlögun
+xSfKS9MHBaaazEPukEGlmg Með mælingum á fráskjárs-kanvasi og dýnamískri áætlun í línuskurð er sjálfkrafa reiknað sú stafstærð sem er jafnvægast og best passar við breidd hófs, án neinnar DOM-endurútskanntunar.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við innleiðingu
+zG_KZwjMUadQKz1CY2-JMw Sjálfgefinn útflutningur er `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Skilar `[sync, stop]`. Þegar `prop` er veitt er skrifað í tiltekna CSS-breytu (t.d. `'--hero-size'`); ef hún er ekki til er skrifað beint í `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Hluturinn reiknar strax einu sinni þegar hann er íbúinn og endurnýtir `watchLayout` úr `dom/resize.js` til að hreista samtíma að `ResizeObserver`, `document.fonts.ready` og `loadingdone`; eftir að texti eða tungumál er skipt út er kallið á `sync()` til fræsingar. Ef innihaldið er tómt eða breidd ígætuls er `0`, er uppfærsla sleppt. Er kallið á `stop()`, eru hlýðnir aflagaðar og innfelldar stillingar eða breytur sem voru rittaðar inn eyddar.
+LMvfiiDTIGuTlieLjTsa-w Inngangur að hreinni reikniaðferð, `ui/textFit/fit.js`, er óháður DOM og má flytja inn einn og sér til endurnýtingar í prófunum eða við byggingu.
+TavC9qa-0VxLnyqVAHBTug # Dæmi um notkun
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Handvirk kveikja eftir því sem texti breytist
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Hreinsun við losun
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Stiklar og skild gildi
+wOlWgtR7-jVbf87oV-hJqw `el`: textaeining sem þarf sjálfvirkri stafstærðarlögun
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: lágmarksstafstærð (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: hámarksstafstærð (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: heiti á ámark CSS-breytu; ef tómt, skrifast í `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: hámarks fjöldi lína
+mioXfgeMOBZrVpWsELlc-g Skild gildi `[sync, stop]`: handvirk endurútreikningsfall og óáhrifavirk hreinsunarfall
+@README.md/it/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Dimensione del testo adattiva
+xSfKS9MHBaaazEPukEGlmg Utilizza la misurazione su canvas offscreen e la programmazione dinamica per l'andata a capo, calcolando automaticamente, senza alcun reflow del DOM, la dimensione del carattere più equilibrata e adatta alla larghezza del contenitore.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+zG_KZwjMUadQKz1CY2-JMw Esporta per impostazione predefinita `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Restituisce `[sync, stop]`. Se viene passato `prop`, scrive nella variabile CSS specificata (ad esempio `'--hero-size'`); se omesso, scrive direttamente in `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Il componente esegue un calcolo immediato al momento del montaggio e riusa `watchLayout` di `dom/resize.js` per monitorare simultaneamente `ResizeObserver`, `document.fonts.ready` e `loadingdone`; dopo una modifica del testo o un cambio di lingua viene chiamato `sync()` per l'aggiornamento. L'aggiornamento viene omesso se il contenuto è vuoto o se la larghezza del contenitore è `0`. La chiamata a `stop()` interrompe il monitoraggio e rimuove gli stili inline o le variabili scritti.
+LMvfiiDTIGuTlieLjTsa-w L'entry point puramente algoritmico `ui/textFit/fit.js` non dipende dal DOM e può essere importato separatamente e riutilizzato in fase di test o di build.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Trigger manuale dopo la modifica del testo
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Pulizia allo smontaggio
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri e valore di ritorno
+wOlWgtR7-jVbf87oV-hJqw `el`: l'elemento di testo di cui adattare la dimensione del carattere
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: dimensione minima del carattere (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: dimensione massima del carattere (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: nome della variabile CSS di destinazione; se vuoto, scrive in `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: numero massimo di righe consentito
+mioXfgeMOBZrVpWsELlc-g Restituisce `[sync, stop]`: funzione di ricalcolo manuale e funzione di pulizia idempotente
+@README.md/ja/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # テキストフォントサイズ自動適応
+xSfKS9MHBaaazEPukEGlmg オフスクリーンキャンバスによる測定と動的計画法を用いた改行処理により、DOMリフローなしの前提で、容器幅に最もバランスよくフィットするフォントサイズを自動計算します。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+zG_KZwjMUadQKz1CY2-JMw デフォルトエクスポートは `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。戻り値は `[sync, stop]`。`prop` を指定すると指定した CSS 変数に書き込み（例： `'--hero-size'`）、省略すると `fontSize` に直接書き込み。
+9GhJUEGnf9tlOaUo3n9gyQ コンポーネントのマウント時に即座に一度計算を実行し、`dom/resize.js` の `watchLayout` を再利用して `ResizeObserver`、`document.fonts.ready`、`loadingdone` を同時に監視する。テキストまたは言語が切り替わったら `sync()` を呼んで更新する。内容が空、またはコンテナの幅が `0` の場合は更新をスキップする。`stop()` を呼び出すと監視が解除され、書き込まれたインラインスタイルや変数が削除される。
+LMvfiiDTIGuTlieLjTsa-w アルゴリズム専用のエントリポイント `ui/textFit/fit.js` は DOM に依存せず、単独でインポートしてテストやビルド時に再利用可能です。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // テキスト変更後に手動でトリガー
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // アンマウント時にクリーンアップ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+wOlWgtR7-jVbf87oV-hJqw `el`：フォントサイズを自動適応させる対象のテキスト要素
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：最小フォントサイズ（px）
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：最大フォントサイズ（px）
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：対象の CSS 変数名。空の場合は `el.style.fontSize` に書き込み
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：許可される最大行数
+mioXfgeMOBZrVpWsELlc-g 戻り値 `[sync, stop]`：手動再計算関数と冪等クリーンアップ関数
+@README.md/ka/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ტექსტის შრიფტის ზომის ადაპტაცია
+xSfKS9MHBaaazEPukEGlmg ოფსქრინ canvas-ის გაზომვისა და დინამიური პროგრამირებით ხაზების გაწყვეტის გამოყენებით, DOM-ის ნულოვანი რიფლოუს პირობებში ავტომატურად ითვლება ყველაზე დაბალანსებული და კონტეინერის სიგანესთან მორგებული შრიფტის ზომა.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრაციის ძირითადი პუნქტები
+zG_KZwjMUadQKz1CY2-JMw ნაგულისხმევად ექსპორტირდება `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. აბრუნებს `[sync, stop]`-ს. `prop`-ის გადაცემისას იწერება მითითებულ CSS ცვლადში (მაგალითად `'--hero-size'`), ხოლო გამოტოვებისას პირდაპირ იწერება `fontSize`-ში.
+9GhJUEGnf9tlOaUo3n9gyQ კომპონენტი მონტაჟისას მყისიერად გამოითვლება ერთხელ და ხელმეორედ გამოიყენებს `dom/resize.js`-ის `watchLayout`-ს, რომელიც ერთდროულად აკონტროლებს `ResizeObserver`-ს, `document.fonts.ready`-ს და `loadingdone`-ს; ტექსტის ან ენის ცვლილების შემდეგ გამოიწვევა `sync()` განახლებისთვის. შიგნითის ცარილობის ან კონტეინერის სიგანის `0`-ის შემთხვევაში განახლება გამოტოვდება. `stop()`-ის გამოწვევა გააუქმებს მონიტორინგს და წაშლის ჩაწერილ ინლაინ სტილებს ან ცვლადებს.
+LMvfiiDTIGuTlieLjTsa-w სუფთა ალგორითმული შესასვლელი `ui/textFit/fit.js` არ არის დამოკიდებული DOM-ზე, შეიძლება ცალკე იმპორტირდეს და ტესტებში ან build-ის დროს ხელახლა გამოყენებულ იქნას.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ტექსტის ცვლილების შემდეგ ხელით გამოძახება
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ამოღებისას გასუფთავება
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # პარამეტრები და დაბრუნების მნიშვნელობები
+wOlWgtR7-jVbf87oV-hJqw `el`: ტექსტის ელემენტი, რომელსაც ადაპტირებადი შრიფტის ზომა სჭირდება
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: მინიმალური შრიფტის ზომა (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: მაქსიმალური შრიფტის ზომა (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: სამიზნე CSS ცვლადის სახელი, თუ ცარიელია, ჩაიწერება `el.style.fontSize`-ში
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: დაშვებული ხაზების მაქსიმალური რაოდენობა
+mioXfgeMOBZrVpWsELlc-g აბრუნებს `[sync, stop]`-ს: ხელით გადაანგარიშების ფუნქცია და იდემპოტენტური გასუფთავების ფუნქცია
+@README.md/kk/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Мәтін қаріп өлшемін автоматты реттеу
+xSfKS9MHBaaazEPukEGlmg Сыртқы canvas арқылы өлшеу мен динамикалық бағдарламалау арқылы жол бөлу әдістерін қолданып, DOM-ды қайта есептеуді қажет етпей-ақ, контейнер еніне ең сай келетін жазық өлшемін автоматты түрде есептейді.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграция негіздері
+zG_KZwjMUadQKz1CY2-JMw Әдіс бойынша `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` экспортталады. `[sync, stop]` қайтарады. `prop` берілгенде сәйкес CSS айнымалысына жазылады (мысалы, `'--hero-size'`), берілмесе тікелей `fontSize` жазылады.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент тауылған сәтте бірден бір рет есептеледі және `dom/resize.js`-тегі `watchLayout` қайта пайдаланылып, `ResizeObserver`, `document.fonts.ready` және `loadingdone` оқиғаларын бір мезгілде бақылайды; мәтін немесе тіл ауысқан соң жаңарту үшін `sync()` шақырылады. Мазмұн бос болса немесе контейнер ені `0` болса, жаңарту өткізілмейді. `stop()` шақыру арқылы бақылау үзіліп, жазылған ішкі стиль немесе айнымалы тазартылады.
+LMvfiiDTIGuTlieLjTsa-w Таза алгоритм кіру нүктесі `ui/textFit/fit.js` DOM-ға тәуелді емес, оны бөлек импорттап, тесттеу немесе құрастыру кезінде қайта қолдануға болады.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалдары
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Мәтін өзгергеннен кейін қолмен іске қосу
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Шығарып тастаған кезде тазарту
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер мен қайтарым мәндер
+wOlWgtR7-jVbf87oV-hJqw `el`: қаріп өлшемін автоматты реттеу қажет мәтін элементі
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минималды қаріп өлшемі (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максималды қаріп өлшемі (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: мақсат CSS айнымалысының атауы, бос болса `el.style.fontSize` жазылады
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: рұқсат етілген максималды жол саны
+mioXfgeMOBZrVpWsELlc-g Қайтарым `[sync, stop]`: қолмен қайта есептеу функциясы мен идемпотентті тазарту функциясы
+@README.md/km/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ការកែសម្រួលទំហំអក្សរតាមស្វ័យប្រវត្តិ
+xSfKS9MHBaaazEPukEGlmg ប្រើ canvas offscreen វាស់វែង និង dynamic programming បំបែកជួរ ដើម្បីគណនាទំហំអក្សរដែលមានតុល្យភាព និងសមស្របនឹង width របស់ container ដោយស្វ័យប្រវត្តិ ដោយមិនមាន DOM reflow ទេ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ក្នុងការបញ្ចូល
+zG_KZwjMUadQKz1CY2-JMw បង្ហាញតាមលំនាំដើម `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`។ ត្រលប់វាត់ `[sync, stop]`។ ពេលផ្តល់ `prop` នឹងសរសេរទៅ CSS variable ដែលបានបញ្ជាក់ (ឧ. `'--hero-size'`) បើមិនផ្តល់ នឹងសរសេរផ្ទាល់ទៅ `fontSize`។
+9GhJUEGnf9tlOaUo3n9gyQ មូលដ្ឋានផ្នែកនឹងគណនាម្តងមួយភ្លាមនៅពេល mount ហើយប្រើប្រាស់ `watchLayout` ពី `dom/resize.js` ដើម្បី observe `ResizeObserver` ទាំង `document.fonts.ready` និង `loadingdone` ក្នុងពេលតែមួយ; បន្ទាប់ពីប្តូរអក្សរ ឬភាសា ត្រូវ invoke `sync()` ដើម្បី refresh។ ខណៈដែលមាតិកាទទេ ឬទទឹង container ជា `0` នឹង skip ការ update។ ការ invoke `stop()` នឹង disconnect observer និង clear inline style ឬ variables ដែលបាន write។
+LMvfiiDTIGuTlieLjTsa-w ច្បាប់ចូល (entry) បូកស្វាយ (pure algorithm) `ui/textFit/fit.js` មិនពឹងផ្អែកលើ DOM ទេ អាច import ដោយឡែក ហើយ reuse នៅពេល test ឬ build។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍នៃការប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ធ្វើ trigger ដោយដៃ បន្ទាប់ពីអត្ថបទផ្លាស់ប្តូរ
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ធ្វើ clean up នៅពេល unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ប៉ារ៉ាម៉ែត្រ និងតម្លៃត្រលប់វាត់
+wOlWgtR7-jVbf87oV-hJqw `el`៖ ធាតុអក្សរដែលត្រូវការកែសម្រួលទំហំអក្សរតាមស្វ័យប្រវត្តិ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`៖ ទំហំអក្សរអប្បបរមា (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`៖ ទំហំអក្សរអតិបរមា (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`៖ ឈ្មោះ CSS variable គោលដៅ បើទទេ នឹងសរសេរទៅ `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`៖ ចំនួនជួរអក្សរអតិបរមាដែលអនុញ្ញាត
+mioXfgeMOBZrVpWsELlc-g ត្រលប់វាត់ `[sync, stop]`៖ អនុភាព (function) គណនាឡើងវិញដោយដៃ និងអនុភាព clean up ដែលមានលក្ខណៈ idempotent
+@README.md/kn/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ಪಠ್ಯ ಅಕ್ಷ ಗಾತ್ರ ಸ್ವಯಂಪ್ರೇರಿತ ತಿರಿಕೆ
+xSfKS9MHBaaazEPukEGlmg ಒಫ್-ಸ್ಕ್ರೀನ್ ಕ್ಯಾನ್ವಾಸ್ ಅಳತೆ ಮತ್ತು ಡೈನಾಮಿಕ್ ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಸಾಲು ವಿಭಜನೆ ಬಳಸಿ, ಶೂನ್ಯ DOM ರೀಫ್ಲೋ ಷರತಿನಲ್ಲಿ, ಕಂಟೇನರ್ ಅಗಲಕ್ಕೆ ಹೊಂದಿಕೆಯಾದ ಅತ್ಯಂತ ಸಮತೋಲಿತ ಅಕ್ಷ ಗಾತ್ರವನ್ನು ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗುತ್ತದೆ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಪರ್ಕ ಮುಖ್ಯಬಿಂದುಗಳು
+zG_KZwjMUadQKz1CY2-JMw ಡೀಫಾಲ್ಟ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. `[sync, stop]` ಮರಳುತ್ತದೆ. `prop` ನೀಡಿದಾಗ ಸೂಚಿಸಿದ CSS ಚಲವಿಚಾರಕ್ಕೆ ಬರೆಯಲಾಗುತ್ತದೆ (ಉದಾ. `'--hero-size'`), ಬಿಟ್ಟುಹಾಕಿದರೆ ನೇರವಾಗಿ `fontSize` ಗೆ ಬರೆಯಲಾಗುತ್ತದೆ.
+9GhJUEGnf9tlOaUo3n9gyQ ಘಟಕವು ಮೌಂಟ್ ಆಗುವಾಗ ತಕ್ಷಣವೇ ಒಮ್ಮೆ ಲೆಕ್ಕಾಚಾರ ಮಾಡುತ್ತದೆ ಮತ್ತು `dom/resize.js` ನ `watchLayout` ಅನ್ನು ಮರುಬಳಕೆ ಮಾಡಿ `ResizeObserver`, `document.fonts.ready` ಮತ್ತು `loadingdone` ಅನ್ನು ಏಕಕಾಲದಲ್ಲಿ ಗಮನಿಸುತ್ತದೆ; ಪಠ್ಯ ಅಥವಾ ಭಾಷೆ ಬದಲಾದ ನಂತರ `sync()` ಅನ್ನು ಕರೆದು ರಿಫ್ರೆಶ್ ಮಾಡುತ್ತದೆ. ವಿಷಯ ಖಾಲಿಯಾಗಿದ್ದರೆ ಅಥವಾ ಕಂಟೇನರ್ ಅಗಲ `0` ಆಗಿದ್ದರೆ ನವೀಕರಣವನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ. `stop()` ಅನ್ನು ಕರೆದರೆ ಗಮನಿಸುವಿಕೆಯನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ ಬರೆದ ಇನ್‌ಲೈನ್ ಶೈಲಿಗಳು ಅಥವಾ ವೇರಿಯೇಬಲ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.
+LMvfiiDTIGuTlieLjTsa-w ಶುದ್ಧ ಅಲ್ಗಾರಿದಮ್ ಒಳವರಿ `ui/textFit/fit.js` DOM ಮೇಲೆ ಅವಲಂಬಿತವಿಲ್ಲ; ಪ್ರತ್ಯೇಕವಾಗಿ ಆಮದ್ಡಿಸಿ ಪರೀಕ್ಷೆ ಅಥವಾ ನಿರ್ಮಾಣಾವಧಿಯಲ್ಲಿ ಮರುಬಳಕೆ ಮಾಡಬಹುದು.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ಪಠ್ಯ ಬದಲಾದ ನಂತರ ಹಸ್ತಚಾಲಿತವಾಗಿ ಪ್ರಚೋದಿಸಿ
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ಅನ್‌ಮೌಂಟ್ ಆದಾಗ ಸ್ವಚ್ಛಗೊಳಿಸಿ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಮರಳುವ ಮೌಲ್ಯ
+wOlWgtR7-jVbf87oV-hJqw `el`: ಸ್ವಯಂಪ್ರೇರಿತ ಅಕ್ಷ ಗಾತ್ರ ಬೇಕಾದ ಪಠ್ಯ ಘಟಕ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ಕನಿಷ್ಠ ಅಕ್ಷ ಗಾತ್ರ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ಗರಿಷ್ಠ ಅಕ್ಷ ಗಾತ್ರ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ಗುರಿ CSS ಚಲವಿಚಾರದ ಹೆಸರು, ಖಾಲಿ ಇದ್ದರೆ `el.style.fontSize` ಗೆ ಬರೆಯಲಾಗುತ್ತದೆ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: ಅನುಮತಿಸಿದ ಗರಿಷ್ಠ ಸಾಲುಗಳು
+mioXfgeMOBZrVpWsELlc-g ಮರಳುವ `[sync, stop]`: ಹಸ್ತಚಾಲಿತ ಮರು-ಲೆಕ್ಕಾಚಾರ ಫಂಕ್ಷನ್ ಮತ್ತು ಐಡೆಂಟಿಕ್ ಸ್ವಚ್ಛತಾ ಫಂಕ್ಷನ್
+@README.md/ko/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # 텍스트 글꼴 크기 자동 조정
+xSfKS9MHBaaazEPukEGlmg 오프스크린 캔버스로 측정하고 동적 계획법으로 줄바꿈을 처리하여, DOM 리플로우 없이 컨테이너 너비에 가장 균형 있게 맞는 글꼴 크기를 자동으로 계산합니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 요점
+zG_KZwjMUadQKz1CY2-JMw 기본 내보내기 `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。`[sync, stop]`를 반환합니다。`prop`을 전달하면 지정된 CSS 변수(예: `'--hero-size'`)에 쓰고, 생략하면 `fontSize`에 직접 씁니다。
+9GhJUEGnf9tlOaUo3n9gyQ 컴포넌트가 마운트되면 즉시 한 번 계산하고, `dom/resize.js`의 `watchLayout`을 재사용하여 `ResizeObserver`、`document.fonts.ready`、`loadingdone`를 동시에 감시한다; 텍스트 또는 언어가 변경되면 `sync()`를 호출해 갱신한다. 내용이 비어 있거나 컨테이너 폭이 `0`이면 업데이트를 건너뛴다. `stop()`을 호출하면 감시를 해제하고 작성된 인라인 스타일 또는 변수를 제거한다.
+LMvfiiDTIGuTlieLjTsa-w 순수 알고리즘 진입점 `ui/textFit/fit.js`는 DOM에 의존하지 않으므로, 별도로 가져와 테스트 또는 빌드 시 재사용할 수 있습니다。
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // 텍스트 내용이 변경된 후 수동으로 트리거
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // 언마운트 시 정리
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 파라미터 및 반환값
+wOlWgtR7-jVbf87oV-hJqw `el`: 글꼴 크기 자동 조정이 필요한 텍스트 요소
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: 최소 글꼴 크기(px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: 최대 글꼴 크기(px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: 대상 CSS 변수 이름, 빈 값이면 `el.style.fontSize`에 씁니다
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: 허용되는 최대 줄 수
+mioXfgeMOBZrVpWsELlc-g 반환값 `[sync, stop]`: 수동 재계산 함수와 멱등 정리 함수
+@README.md/ku/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Xwe-êrêjîya qebara tîpê ya nivîsê
+xSfKS9MHBaaazEPukEGlmg Bi pîvandinê li ser canvasê veqetandî (offscreen) û plansaziya dînamîk ji bo şikandina rêzan, di bin şertê reflowa DOM a sifir de, qebara tîpê ya herî hevseng û guncav li gorî firehiya qonaxê bi awayê xwezayî tê hesibandin.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên sereke yên entegrasyonê
+zG_KZwjMUadQKz1CY2-JMw Exporta bingehîn: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Dîrê dexe `[sync, stop]`. Dema `prop` tê dayîn, li guhê CSS  ya diyarkirî tê nivîsandin (mînak `'--hero-size'`); dema neyê danîn, rasterast li `fontSize` tê nivîsandin.
+9GhJUEGnf9tlOaUo3n9gyQ Pîvan dema girandinê bi awayekî rast carekê hesab dike û `watchLayout` ji `dom/resize.js` ji nû ve bikar tîne da ku bi heman demê li `ResizeObserver`, `document.fonts.ready` û `loadingdone` guhdarî bike; piştî guherîna nivîsê an zimanê `sync()` bixwîne da ku nû bike. Dema naver vala be an firehîya konteynerê `0` be, nûvekirinê terike. Dema `stop()` bixwînin, guhdarîkirinê qut dike û şêweyên inline an guhêrbarên hatine nivîsînê jê dike.
+LMvfiiDTIGuTlieLjTsa-w Vegihewandina algorîtmî ya saf `ui/textFit/fit.js` li DOM  ne girêdayî ye; dikare bi awayekî serbixwe were vexwendin û di ceribandinê an dema avakirinê de were dubare bikaranîn.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Piştî guherîna nivîsê bi destê tê bixwazkirin
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Dema derxistinê paqijkirin
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre û dîrêx
+wOlWgtR7-jVbf87oV-hJqw `el`: Elemanê nivîsê yê ku qebara tîpê lê ya xwe-êrêjk e
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Qebarê tîpê yê herî biçûk (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Qebarê tîpê yê herî mezin (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Navê guha CSS  ya armanc; heke valî be, rasterast li `el.style.fontSize` tê nivîsandin
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Hejmara herî zêde ya rêzan a qebûlkirî
+mioXfgeMOBZrVpWsELlc-g Dîrê dexe `[sync, stop]`: Fonksiyona hesibandina ji nû ve ya bi destê û fonksiyona paqijkirina idempotent
+@README.md/ky/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Тексттин шрифт өлчөмүн автоматтык ыңгайлаштыруу
+xSfKS9MHBaaazEPukEGlmg Экрандан тышкаркы canvas менен өлчөө жана динамикалык программалоо аркылуу саптарды бөлүүнү колдонуп, DOM кайра жайгашуусуз эң тең салмактуу жана контейнердин туурасына туура келген шрифт өлчөмүн автоматтык эсептейт.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциялоонун негизги пункттары
+zG_KZwjMUadQKz1CY2-JMw Демейки экспорт `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. `[sync, stop]` кайтарат. `prop` берилсе, көрсөтүлгөн CSS өзгөрмөсүнө жазат (мисалы, `'--hero-size'`), өткөрүлүп калтырылса, түз эле `fontSize` жазат.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент монтоодо дароо бир жолу эсептелет жана `dom/resize.js` тиң `watchLayout` функциясын кайра колдонуп, бир эле учурда `ResizeObserver`ду, `document.fonts.ready` жана `loadingdone` окуяларын байкап турат; текст же тил алмашканда `sync()` чакырылып, жаңыртылат. Мазмун бош же контейнердин кендиги `0` болсо, жаңылоо өткөрүлөт. `stop()` чакырылганда байкоо үзүлүп, кирме стильдер же айымалдар тазаланат.
+LMvfiiDTIGuTlieLjTsa-w Таза алгоритмдик кирүү пункту `ui/textFit/fit.js` DOM'го көз каранды эмес, өзүнчө импорттоп, тест же куруу учурунда кайра колдонсо болот.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Текст өзгөргөндөн кийин кол менен иштетүү
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Өчүргөндө тазалоо
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер жана кайтарылуучу маанилер
+wOlWgtR7-jVbf87oV-hJqw `el`：шрифт өлчөмү ыңгайлаштырылуучу тексттик элемент
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：эң кичине шрифт өлчөмү（px）
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：эң чоң шрифт өлчөмү（px）
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：максаттуу CSS өзгөрмөсүнүн аталышы, бош болсо `el.style.fontSize` жазылат
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：уруксат берилген саптардын эң көп саны
+mioXfgeMOBZrVpWsELlc-g `[sync, stop]` кайтарат：кол менен кайра эсептөө функциясы жана идемпотенттик тазалоо функциясы
+@README.md/lo/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ການປັບຂະໜາດຕົວຫຼັກອັດສະໂພນ
+xSfKS9MHBaaazEPukEGlmg ນຳໃຊ້ການວັດແທກດ້ວຍ canvas offscreen ແລະ ການແບ່ງຫຼັກດ້ວຍ dynamic programming, ຄິດໄລ່ຂະໜາດຕົວຫຼັກທີ່ສົມດຸນທີ່ສຸດ ແລະ ຕົງກັບຄວາມກວ້າງຂອງໂຊງ ໂດຍອັດສະໂພນ ໃນເງື່ອນໄຂທີ່ບໍ່ມີ DOM reflow ແຫ່ງໃດ。
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການປະຕິບັດ
+zG_KZwjMUadQKz1CY2-JMw export ຕົ້ນຕົວ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。ກັບຄືນ `[sync, stop]`。ເມື່ອຜ່ານ `prop` ຈະຂຽນສູ່ CSS variable ທີ່ກຳນົດ (ເຊັ່ນ `'--hero-size'`), ຖ້າປະເຊີນ ຈະຂຽນລົງ `fontSize` ໂດຍກົງ。
+9GhJUEGnf9tlOaUo3n9gyQ ອົງປະກອບຈະຄິດໄລ່ບັງຄັ້ງທັນທີໃນເວລາເມັນຕ ແລະ ນຳໃຊ້ຮຽງ `watchLayout` ແປ້ນໃນ `dom/resize.js` ເພື່ອສັງເກດ `ResizeObserver`, `document.fonts.ready` ແລະ `loadingdone` ພ້ອມກັນ; ຫຼັງຈາກປ່ຽນຂໍ້ຄຳ ຫຼື ພາສາ ແລ້ວໃຫ້ເອີ້ນ `sync()` ເພື່ອປັບໃໝ່. ເມື່ອເນື້ອຫາຫວ່າງ ຫຼື ຂວາງຂອງໂຟງເປັນ `0` ໃຫ້ຂ້າມການປັບໃໝ່. ເມື່ອເອີ້ນ `stop()` ຈະຕັດການສັງເກດ ແລະ ລຶບແຟັກ in-line ຫຼື ຕົວປ່ຽນທີ່ຖືກຂຽນເຂົ້າໄປ.
+LMvfiiDTIGuTlieLjTsa-w ປະຕູເຂົ້າອາລກໍຣິທຸມແປະ `ui/textFit/fit.js` ບໍ່ຄ້າງ DOM, ສາມາດນຳໃຊ້ໄດ້ດຽວນຶ່ງ ແລະ ໃຊ້ໃນ test ຫຼື build ເວລາ。
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ເມື່ອນອຄາປ່ຽນ ໂຊກໂດຍມື
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ລ້າງເມື່ອ unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ລະຄັບ ແລະ ຄ່າກັບຄືນ
+wOlWgtR7-jVbf87oV-hJqw `el`: ອົງປະກອບຕົວພິມທີ່ຕ້ອງການປັບຂະໜາດຕົວຫຼັກອັດສະໂພນ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ຂະໜາດຕົວຫຼັກຕ່ຳສຸດ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ຂະໜາດຕົວຫຼັກສູງສຸດ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ເປື່ອນຂອງ CSS variable, ຖ້າວ່າງ ຈະຂຽນລົງ `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: ຈຳນວນແຖວສູງສຸດທີ່ອະນຸຍາດ
+mioXfgeMOBZrVpWsELlc-g ກັບຄືນ `[sync, stop]`: ຟັງຊັນຄິດໄລ່ໃໝ່ໂດຍມື ແລະ ຟັງຊັນລ້າງແບບ idempotent
+@README.md/lt/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Automatinis teksto šrifto dydžio prisitaikymas
+xSfKS9MHBaaazEPukEGlmg Naudojamas neekraninis canvas matavimui ir dinaminis programavimas eilučių skaidymui – taip automatiškai skaičiuojamas subalansuotas šrifto dydis, pritaikytas konteinerio pločiui, be jokio DOM reflo.
+GLXeXqmhCV9wpm0sDhpnQA # Integravimo pagrindai
+zG_KZwjMUadQKz1CY2-JMw Numatytasis eksportas: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Grąžina `[sync, stop]`. Jei nurodytas `prop`, įrašoma į nurodytą CSS kintamąjį (pvz., `'--hero-size'`); jei nenurodytas, tiesiogiai įrašoma į `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponentas, prisijungus prie DOM, iš karto atlieka apskaitą vieną kartą, iš naujo naudodamas `dom/resize.js` modulyje esančią `watchLayout` funkciją, vienu metu stebėdamas `ResizeObserver`, `document.fonts.ready` ir `loadingdone` įvykius; pakeitus tekstą ar kalbą, kviečiama `sync()` atnaujinimui. Jei turinys tuščias arba konteinerio plotis lygus `0`, atnaujinimas praleidžiamas. Kai kviečiama `stop()`, stebėjimas nutraukiamas ir ištrinami užrašyti vidaus stiliai ar kintamieji.
+LMvfiiDTIGuTlieLjTsa-w Grynai algoritmikas įėjimas `ui/textFit/fit.js` nepriklauso nuo DOM, jį galima atskirai importuoti ir panaudoti testuose ar statymo etape.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Rankinis paleidimas pasikeitus tekstui
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Valymas iškeliant
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrai ir grąžinama vertė
+wOlWgtR7-jVbf87oV-hJqw `el`: teksto elementas, kuriam reikalingas automatinis šrifto dydžio prisitaikymas
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimalus šrifto dydis (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimalus šrifto dydis (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: tikslinis CSS kintamasis; jei tuščias, įrašoma į `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: didžiausias leidžiamas eilučių skaičius
+mioXfgeMOBZrVpWsELlc-g Grąžinama `[sync, stop]`: rankinio perskaičiavimo funkcija ir idempotinis valymo funkcija
+@README.md/lv/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Teksta fonta lieluma automātiska pielāgošana
+xSfKS9MHBaaazEPukEGlmg Izmanto offscreen canvas mērījumus un dinamisko programmēšanu rindu laušanai, lai, neizraisot DOM reflow, automātiski aprēķinātu optimāli līdzsvarotu fonta lielumu, kas atbilst konteinera platumam.
+GLXeXqmhCV9wpm0sDhpnQA # Integrācijas galvenie punkti
+zG_KZwjMUadQKz1CY2-JMw Noklusējuma eksports: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Atgriež `[sync, stop]`. Ievadot `prop`, vērtība tiek rakstīta norādītajā CSS mainīgajā (piem., `'--hero-size'`); ja to izlaiž, raksta tieši uz `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponents pie montāžas nekavējoties veic vienu aprēķinu un atkārtojot izmanto `dom/resize.js` moduļa `watchLayout`, vienlaikus novērojot `ResizeObserver`, `document.fonts.ready` un `loadingdone`; pēc teksta vai valodas maiņas izsauc `sync()`, lai atjauninātu. Ja saturs ir tukšs vai konteinera platums ir `0`, atjaunināšana tiek izlaista. Izsaucot `stop()`, novērošana tiek pārtraukta un dzēsti ierakstītie inline stili vai mainīgie.
+LMvfiiDTIGuTlieLjTsa-w Tīra alģoritma ieeja `ui/textFit/fit.js` nav atkarīga no DOM un to var importēt atsevišķi, izmantojot testos vai build periodā.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemēri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuāli izsaukt pēc teksta maiņas
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Notīrīt demontējot
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgrieztās vērtības
+wOlWgtR7-jVbf87oV-hJqw `el`: teksta elements, kuram jāpielāgo fonta lielums
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimālais fonta lielums (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimālais fonta lielums (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: mērķa CSS mainīgā nosaukums; ja ir tukšs, raksta uz `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: pieļaujamais maksimais rindu skaits
+mioXfgeMOBZrVpWsELlc-g Atgriež `[sync, stop]`: manuāla pārrēķina funkcija un idempenta notīrīšanas funkcija
+@README.md/mk/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Адаптирање на големината на текстот
+xSfKS9MHBaaazEPukEGlmg Со мерење преку offscreen canvas и динамичко планирање на преломи, автоматски се пресметува најрамномерна големина на текст што одговара на ширината на контејнерот, без рефлоу на DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+zG_KZwjMUadQKz1CY2-JMw По подразбирање се извезува `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Враќа `[sync, stop]`. При пренесување на `prop`, вредноста се запишува во наведената CSS-променлива (на пр. `'--hero-size'`); при изоставување, се запишува директно во `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Компонентот веднаш пресметува еднаш при монтирање и го ре-искористува `watchLayout` од `dom/resize.js` за истовремено да следи `ResizeObserver`, `document.fonts.ready` и `loadingdone`; по промена на текстот или јазикот се повикува `sync()` за освежување. Ако содржината е празна или ширината на контејнерот е `0`, ажурирањето се прескача. Повикувањето на `stop()` ја прекинува набљудувањето и ги чисти записаните инлајн-стили или променливи.
+LMvfiiDTIGuTlieLjTsa-w Чисто алгоритамскиот модул `ui/textFit/fit.js` не зависи од DOM и може да се увезе самостојно за повторна употреба при тестирање или при изградба.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Рачно предизвикување по промена на текстот
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Чистење при демонтирање
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратна вредност
+wOlWgtR7-jVbf87oV-hJqw `el`: текстовен елемент за кој треба да се адаптира големината на текстот
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минимална големина на текстот (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максимална големина на текстот (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: име на целната CSS-променлива; ако е празно, се запишува во `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：максимален дозволен број на линии
+mioXfgeMOBZrVpWsELlc-g Враќа `[sync, stop]`：функција за рачно пресметување и идемпотентна функција за чистење
+@README.md/ml/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ഫോണ്ട് സൈസ് ഓട്ടോ-ഫിറ്റ്
+xSfKS9MHBaaazEPukEGlmg ഓഫ്-സ്ക്രീൻ കാൻവാസ് വായനയും ഡൈനാമിക് പ്രോഗ്രാമിംഗ് അധിഷ്‌ഠിത ലൈൻ ബ്രേക്കിംഗും ഉപയോഗിച്ച്, DOM റീഫ്ലോ ഇല്ലാതെ കോൺട്ടെയ്നർ വീതിക്ക് ഏറ്റവും സമതുലിതമായ ഫോണ്ട് സൈസ് സ്വയം കണക്കാക്കുന്നു.
+GLXeXqmhCV9wpm0sDhpnQA # ഇന്റഗ്രേഷൻ പ്രധാന പോയിന്റുകൾ
+zG_KZwjMUadQKz1CY2-JMw ഡിഫോൾട്ട് എക്സ്പോർട്ട് `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. മടക്കം നൽകുന്നത് `[sync, stop]` ആണ്. `prop` നൽകിയാൽ നിർദ്ദിഷ്ട CSS വേരിയബിളിലേക്ക് (ഉദാ: `'--hero-size'`) എഴുതും; ഒഴിവാക്കിയാൽ നേരിട്ട് `fontSize`-ൽ എഴുതും.
+9GhJUEGnf9tlOaUo3n9gyQ ഘടകം മൌണ്ടു ചെയ്യുമ്പോൾ ഉടൻ ഒരൊറ്റ കണക്കുകൂട്ടൽ നടത്തുകയും, `dom/resize.js`-ലെ `watchLayout` പുനർവ്വെപ്രയോഗിച്ച് `ResizeObserver`, `document.fonts.ready`, `loadingdone` എന്നിവ ഒരേസമയം തത്സമയം നിരീക്ഷിക്കുകയും ചെയ്യുന്നു; അക്ഷരമോ ഭാഷമോ മാറുമ്പോൾ `sync()` വിളിച്ചു പുതുക്കുന്നു. അടയാളപ്പെടുത്തൽ ശൂന്യമോ കണ്ടെയ്നറിന്റെ വീതി `0`-ആണോ എങ്കിൽ അപ്ഡേറ്റ് ഒഴിവാക്കുന്നു. `stop()` വിളിച്ചാൽ നിരീക്ഷണം വിച്ഛേദിച്ച് എഴുതിയ ഇൻലൈൻ സ്റ്റൈലുകളോ വേരിയബിളുകളോ നീക്കം ചെയ്യുന്നു.
+LMvfiiDTIGuTlieLjTsa-w ശുദ്ധ അൽഗോരിതം എൻട്രിപോയിന്റ് `ui/textFit/fit.js` DOM-ന് അധിഷ്ഠിതമല്ല; വേറെയും ഇംപോർട്ട് ചെയ്ത് ടെസ്റ്റിലോ ബിൽഡ് സമയത്തോ പുനരുപയോഗിക്കാം.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണങ്ങൾ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ടെക്സ്റ്റ് മാറ്റിയ ശേഷം മാനുവലായി ട്രിഗർ ചെയ്യുക
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // അൺമൗണ്ടു ചെയ്യുമ്പോൾ ക്ലീൻഅപ്പ്
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # പാരാമീറ്ററുകളും മടക്കമുള്ളതും
+wOlWgtR7-jVbf87oV-hJqw `el`: ആഡാപ്റ്റീവ് ഫോണ്ട് സൈസ് ആവശ്യമായ ടെക്സ്റ്റ് എലമെന്റ്
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ഏറ്റവും ചെറിയ ഫോണ്ട് സൈസ് (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ഏറ്റവും വലിയ ഫോണ്ട് സൈസ് (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ലക്ഷ്യ CSS വേരിയബിളിന്റെ പേര്; ശൂന്യമാണെങ്കിൽ `el.style.fontSize`-ൽ എഴുതും
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: അനുവദിച്ച കൂട്ടത്തിലുള്ള വരികളുടെ എണ്ണം
+mioXfgeMOBZrVpWsELlc-g മടക്കം `[sync, stop]`: മാനുവൽ പുനർകണക്ക് ഫംഗ്ഷനും idempotent ക്ലീൻഅപ്പ് ഫംഗ്ഷനും
+@README.md/mn/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Текстний хэмжээ автоматаар тохирох
+xSfKS9MHBaaazEPukEGlmg Оффскрин canvas-ээр хэмжиж, динамик хуваарилалтаар мөр хуваах аргаар DOM-ын рефлоугүйгээр хамгийн тэнцвэртэй, хайртыны өргөнд тохирсон текстийн хэмжээг автоматаар тооцоолно.
+GLXeXqmhCV9wpm0sDhpnQA # Холбох гол зүйлс
+zG_KZwjMUadQKz1CY2-JMw Үндсэн экспорт `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` байна. Үр дүн `[sync, stop]`. `prop` өгсөн үед заасан CSS хувьсагт (жишээ нь `'--hero-size'`) бичигдэж, хаасан үед шууд `fontSize`-т бичигдэнэ.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент суулгах үед шууд нэг удаа тооцоолж, `dom/resize.js`-ийн `watchLayout`-ыг дахин ашиглан `ResizeObserver`, `document.fonts.ready` болон `loadingdone`-ийг зэрэг хянах бөгөөд текст эсвэл хэл солихын дараа `sync()`-г дуудаж шинэчилнэ. Агуулга хоосон эсвэл контайнерийн өргөн `0` байх үед шинэчлэлийг алгана. `stop()`-г дуудснаар хяналт тасарч бичсэн inline стайл эсвэл хувьсаг арилгагдана.
+LMvfiiDTIGuTlieLjTsa-w Цэв алгоритаас эхлэх цэг `ui/textFit/fit.js` DOM-д хамааралгүй, тусдаа импортолж туршилт эсвэл барилгаан үед дахин ашиглах боломжтой.
+TavC9qa-0VxLnyqVAHBTug # Ашиглалтын жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Текст өөрчлөгдөхөд гараар цоожино
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Нуухад цэвэрлэнэ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметр болон буцааж өгх утга
+wOlWgtR7-jVbf87oV-hJqw `el`: автоматаар фонтын хэмжээг тохирох шаардлагатай текст элемент
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: хамгийн бага фонтын хэмжээ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: хамгийн их фонтын хэмжээ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: зорилтот CSS хувьсагчийн нэр, хоосон бол `el.style.fontSize` руу бичнэ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: зөвшөөрөх хамгийн их мөрийн тоо
+mioXfgeMOBZrVpWsELlc-g Буцааж өгнө `[sync, stop]`: гараар дахин тооцоолох функц ба идемпотент цэвэрлэх функц
+@README.md/mr/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # फॉन्ट आकार स्वयन-अनुकूलन
+xSfKS9MHBaaazEPukEGlmg ऑफस्क्रीन कॅनव्हास मोजणी आणि डायनॅमिक प्रोग्रॅमिंगद्वारे ओळ तोडणी वापरून, शून्य DOM रीफ्लोच्या अंतर्गत कंटेनर रुंदीशी जुळणारा सर्वात संतुलित फॉन्ट आकार आपोआप काढला जातो।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण मुद्दे
+zG_KZwjMUadQKz1CY2-JMw मूल्यतः निर्यात `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। परत `[sync, stop]` येते। `prop` दिला असता निर्दिष्ट CSS चलमध्ये लिहिले जाते (उदा. `'--hero-size'`), वगळला असता थेट `fontSize` मध्ये लिहिले जाते।
+9GhJUEGnf9tlOaUo3n9gyQ घटक माउंटींग होताच त्वरित एकदा गणना करतो, आणि `dom/resize.js` मधील `watchLayout` पुनर्वापरून `ResizeObserver`, `document.fonts.ready` व `loadingdone` यांचे निरीक्षण एकाच वेळी करते; मजकूर किंवा भाषा बदलून `sync()` केल्यास रिव्ह्रेश होते. मजकूर खाली असल्यास किंवा कंटेनरची रुंदी `0` असल्यास अपडेट वगळला जातो. `stop()` केल्यास निरीक्षण तुडवले जाते आणि लिहिलेल्या इनलाइन स्टाईल किंवा चलकांचे निरसन होते.
+LMvfiiDTIGuTlieLjTsa-w शुद्ध अल्गोरिदम इनली `ui/textFit/fit.js` DOM वर अवलंबून नसून, ते स्वतंत्रपणे इम्पोर्ट करून टेस्ट किंवा बिल्ड टप्प्यात पुनर्वापर करता येते।
+TavC9qa-0VxLnyqVAHBTug # वापर उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // मजकूर बदलल्यानंतर कृतीने ट्रिगर करा
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // अनमाउंट करताना सफाई करा
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पॅरामीटर आणि परत मूल्य
+wOlWgtR7-jVbf87oV-hJqw `el`: स्वयन-अनुकूलन फॉन्ट आकार आवश्यक असलेला मजकूर घटक
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: न्यूनतम फॉन्ट आकार (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: महत्तम फॉन्ट आकार (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: लक्ष्य CSS चल नाव, रिकामे असल्यास `el.style.fontSize` मध्ये लिहिले जाते
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: परवानगी असलेली कमाल ओळी
+mioXfgeMOBZrVpWsELlc-g परत `[sync, stop]`: कृतीने पुनर्गणना करण्याची फंक्शन आणि idempotent सफाई फंक्शन
+@README.md/ms/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Penyesuaian Saiz Fon Teks Automatik
+xSfKS9MHBaaazEPukEGlmg Menggunakan pengukur kanvas luar skrin dan pengaturcaraan dinamik untuk pemecahan baris, secara automatik mengira saiz fon paling seimbang dan muat dengan lebar bekas, tanpa mencetuskan reflow DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Panduan Integrasi
+zG_KZwjMUadQKz1CY2-JMw Eksport lalai `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Mengembalikan `[sync, stop]`. Apabila `prop` diberikan, nilai ditulis ke pemboleh ubah CSS yang dinyatakan (misalnya `'--hero-size'`); jika dikecualikan, nilai ditulis terus ke `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponen dikira sekali serta-merta semasa pemasangan (mount), dan memakai semula `watchLayout` daripada `dom/resize.js` untuk memantau `ResizeObserver`, `document.fonts.ready` serta `loadingdone` secara serentak; setelah teks atau bahasa ditukar, panggil `sync()` untuk menyegarkan. Kemaskini dilangkau apabila kandungan kosong atau lebar kontena ialah `0`. Memanggil `stop()` akan memutuskan pemantauan serta membersihkan gaya dalam-baris atau pemboleh ubah yang telah ditulis.
+LMvfiiDTIGuTlieLjTsa-w Pemasukan algoritma tulen `ui/textFit/fit.js` tidak bergantung pada DOM, boleh diimport secara berasingan untuk digunakan semula dalam ujian atau ketika binaan.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Tercetus secara manual selepas kandungan teks berubah
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Bersihkan semasa unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan Nilai Pulang
+wOlWgtR7-jVbf87oV-hJqw `el`：Elemen teks yang memerlukan penyesuaian saiz fon
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：Saiz fon minimum (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：Saiz fon maksimum (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：Nama pemboleh ubah CSS sasaran; jika kosong, ditulis ke `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：Bilangan baris maksimum yang dibenarkan
+mioXfgeMOBZrVpWsELlc-g Mengembalikan `[sync, stop]`：Fungsi pengiraan semula manual dan fungsi pembersihan idempoten
+@README.md/my/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # စာအရွယ်အလိုအလျောက်ညှိခြင်း
+xSfKS9MHBaaazEPukEGlmg offscreen canvas တိုင်းတာမှုနှင့် dynamic programming line breaking ကိုအသုံးပြု၍ DOM reflow လုံးဝမရှိသောအခြေအနေတွင် container အကျယ်နှင့်ညီညွတ်သော အတည်တံ့ဆုံးစာအရွယ်ကို အလိုအလျောက်တွက်ချက်ပေးသည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်ရန် အဓိကချက်များ
+zG_KZwjMUadQKz1CY2-JMw default export `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`။ `[sync, stop]` ကို ပြန်လည်ပေးသည်။ `prop` ကို လွှဲပြောလိုက်ပါက သတ်မှတ်ထားသော CSS ကိန်းရှင်ထဲသို့ ဝင်ရောပါသည်（ဥပမာ `'--hero-size'`），ပျက်သွားပါက တိုက်ရိုက် `fontSize` ထဲသို့ ဝင်ရောပါသည်။
+9GhJUEGnf9tlOaUo3n9gyQ ကွန်ပွန်နက် မော်တိတ်အပြီးတွင် အကြိမ်တစ်ကြိမ် တိုက်ရိုက်တွက်ချက်ပြီး `dom/resize.js` မှ `watchLayout` ကို ပြန်အသုံးချကာ `ResizeObserver`၊ `document.fonts.ready` နှင့် `loadingdone` တို့ကို တစ်ပြိုင်နက် စောင့်ကြည့်သည်။ စာသား သို့မဟုတ် ဘာသာစကား ပြောင်းလဲလိုက်ပါက `sync()` ကို ချိန်းဆွဲ၍ အသစ်ပြန်လည်ထုတ်သွင်းသည်။ ဖော်ပြချက် မရှိခြင်း သို့မဟုတ် ကွန်တိန်နာအကျယ် `0` ဖြစ်နေပါက အပ်ဒိတ်ကို ကျော်ဖြတ်သည်။ `stop()` ကို ချိန်းဆွဲလျှင် စောင့်ကြည့်ခြင်းမှ ချိတ်ဆက်ချက်ဖြတ်၍ ရိုက်ထည့်ထားသော အင်လိုင်းစတိုင်လ် သို့မဟုတ် ဗားရှိုးများကို ဖျက်ရှုသည်။
+LMvfiiDTIGuTlieLjTsa-w Pure algorithm ဝင်ခေါင်း `ui/textFit/fit.js` သည် DOM ပေါ်မူတည်ခြင်းမရှိဘဲ တစ်ခုတည်း ပေါင်းထညပြီး test သို့မဟုတ် build အပိုင်းတွင် ပြန်လည်အသုံးပြုနိုင်သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုမှု ဥပမာများ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // စာသား ပြောင်းလဲပြီးနောက် လက်ဖြင့် trigger လုပ်သည်
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // unmount ဖစ်သည့်အခါ ရှင်းလစ်သည်
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ကိန်းရှင်များနှင့် ပြန်လည်ရရှိသောတန်ဖိုးများ
+wOlWgtR7-jVbf87oV-hJqw `el`：အလိုအလျောက် font size ညှိနှိုင်းရန် လိုအပ်သော စာသား element
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：အနည်းဆုံး font size（px）
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：အများဆုံး font size（px）
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：ဦးတည်ရန် CSS ကိန်းရှင်အမည်၊ ပေတန်းဖြစ်ပါက `el.style.fontSize` ထဲသို့ ဝင်ရောပါသည်
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：မဲသတ်ထားသော အများဆုံး စာကြောင်းအရေအတွက်
+mioXfgeMOBZrVpWsELlc-g ပြန်လည်ပေးသော `[sync, stop]`：လက်ဖြင့် ပြန်တွက်သော function နှင့် idempotent ရှင်းလစ် function
+@README.md/ne/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # टेक्स्ट फाइन्ट साइज स्वतः अनुकूलन
+xSfKS9MHBaaazEPukEGlmg आफ-स्क्रीन क्यान्भासद्वारा माप र डाइनामिक प्रोग्रामिङद्वारा रद-ब्रेकिङ प्रयोग गरी, शून्य DOM रिफ्लो सर्तमा कन्टेनर चौडाइसँग सबैभन्दा सन्तुलित र फिट फाइन्ट साइज स्वतः गणना गरिन्छ।
+GLXeXqmhCV9wpm0sDhpnQA # इन्टिग्रेसन बुँदाहरू
+zG_KZwjMUadQKz1CY2-JMw डिफाउल्ट एक्सपोर्ट `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। `[sync, stop]` फर्काउँछ। `prop` दिँदा निर्दिष्ट CSS चरमा लेखिन्छ (जस्तै `'--hero-size'`), छोड्दा सिधै `fontSize` मा लेखिन्छ।
+9GhJUEGnf9tlOaUo3n9gyQ कम्पोनेन्ट mount गरिएको बेला तुरुन्तै एक पटक गणना हुन्छ, र `dom/resize.js` को `watchLayout` पुनः प्रयोग गरेर `ResizeObserver`, `document.fonts.ready` र `loadingdone` लाई एकैसाथ monitor गरिन्छ; पाठ वा भाषा परिवर्तन भएपछि `sync()` बुलाएर refresh गरिन्छ। विषयवस्तु खाली छ वा कन्टेनरको चौडाई `0` छ भने update skip हुन्छ। `stop()` बुलाउँदा monitoring छुटाइन्छ र लेखिएका inline style वा variable हटाइन्छ।
+LMvfiiDTIGuTlieLjTsa-w शुद्ध एल्गोरिदम प्रवेश बिन्दु `ui/textFit/fit.js` ले DOM मा निर्भर गर्दैन, यसलाई अलग्न रूपमा इम्पोर्ट गरी परीक्षण वा बिल्ड समयमा पुनःप्रयोग गर्न सकिन्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // पाठ परिवर्तनपछि हस्तकृत ट्रिगर
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // अनमाउन्ट हुँदा सफाई
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # प्यारामिटर र रिटर्न मान
+wOlWgtR7-jVbf87oV-hJqw `el`: फन्ट साइज स्वतः अनुकूलन चाहिने पाठ तत्त्व
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: न्यूनतम फन्ट साइज (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: अधिकतम फन्ट साइज (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: लक्ष्य CSS चरको नाम, खाली भएमा `el.style.fontSize` मा लेखिनेछ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: अनुमित अधिकतम पंक्ति संख्या
+mioXfgeMOBZrVpWsELlc-g रिटर्न `[sync, stop]`: हस्तकृत पुनःगणना फन्क्सन र आइडिपोटेन्ट सफाई फन्क्सन
+@README.md/nl/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Zelfaangepaste tekstlettergrootte
+xSfKS9MHBaaazEPukEGlmg Met offscreen-canvasmeting en dynamische programmatie voor regelafbreking wordt automatisch de meest gebalanceerde lettergrootte berekend die exact bij de containerbreedte past, zonder DOM-reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Integratiepunten
+zG_KZwjMUadQKz1CY2-JMw Standaardexport `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Retourneert `[sync, stop]`. Bij het doorgeven van `prop` wordt de opgegeven CSS-variabele geschreven (bijv. `'--hero-size'`); bij achterlaten wordt rechtstreeks in `fontSize` geschreven.
+9GhJUEGnf9tlOaUo3n9gyQ Het component voert bij het monteren direct een eerste berekening uit en hergebruikt `watchLayout` uit `dom/resize.js` om gelijktijdig `ResizeObserver`, `document.fonts.ready` en `loadingdone` te bewaken. Na een tekst- of taalwijziging wordt `sync()` aangeroepen om te vernieuwen. Bij lege inhoud of een containerbreedte van `0` wordt de update overgeslagen. Het aanroepen van `stop()` beëindigt de bewaking en verwijdert geschreven inline-stijlen of variabelen.
+LMvfiiDTIGuTlieLjTsa-w De pure algoritme-ingang `ui/textFit/fit.js` is DOM-vrij en kan afzonderlijk worden geïmporteerd voor hergebruik in tests of bij de build.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Handmatig aanroepen na tekstwijziging
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Opschonen bij uitmonteren
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en retourwaarden
+wOlWgtR7-jVbf87oV-hJqw `el`: tekstelement voor zelfaangepaste lettergrootte
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimale lettergrootte (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maximale lettergrootte (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: doel-CSS-variabealnaam; indien leeg, wordt in `el.style.fontSize` geschreven
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: maximaal toegestaan aantal regels
+mioXfgeMOBZrVpWsELlc-g Retourneert `[sync, stop]`: handmatige herberekeningsfunctie en idempotente opschoningsfunctie
+@README.md/nn/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Tilpassing av tekststorleik
+xSfKS9MHBaaazEPukEGlmg Måling med avskjerma kanvas og dynamisk programmering for linjeskifting gjer at fontstorleik blir automatisk rekna ut til å vere mest mogleg balansert og tilpassa containerbreidda, utan noka DOM-reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige integreringspunkt
+zG_KZwjMUadQKz1CY2-JMw Standardeksport `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Retner `[sync, stop]`. Når `prop` er overført, skriv til den oppgitte CSS-variabelen (til dømes `'--hero-size'`); om han er utelaten, skriv direkte til `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenten reknar straks ut ei gong ved montering, og gjenbrukar `watchLayout` frå `dom/resize.js` for samstundes å lytte til `ResizeObserver`, `document.fonts.ready` og `loadingdone`; etter at teksten eller språket er bytt, kallast `sync()` for å oppdatere. Når innhaldet er tomt eller breidda på behaldaren er `0`, hoppast oppdateringa over. Kalling av `stop()` sekkjar av lyttinga og fjernar innligna stilar eller variablar.
+LMvfiiDTIGuTlieLjTsa-w Den reine algoritme-inngangen `ui/textFit/fit.js` er ikkje avhengig av DOM og kan importast separat samt brukast att under testing eller bygg.
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuelt utløysa etter endring av tekst
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Rydde opp ved avmontering
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter og returverdiar
+wOlWgtR7-jVbf87oV-hJqw `el`: tekstelement som skal ha tilpassa fontstorleik
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimum fontstorleik (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimum fontstorleik (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: namn på mål-CSS-variabel; om tom, skriv til `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: maksimalt tillatne tal linjer
+mioXfgeMOBZrVpWsELlc-g Retner `[sync, stop]`: funksjon for manuell gjenberekning og idempotent ryddefunksjon
+@README.md/no/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptiv skriftstørrelse for tekst
+xSfKS9MHBaaazEPukEGlmg Måler ved avskjermet lerret og bruker dynamisk programmering for linjestrekking, og beregner automatisk den mest balanserte skriftstørrelsen som matcher containerens bredde – uten å utløse DOM-omleggning.
+GLXeXqmhCV9wpm0sDhpnQA # Integreringspunkter
+zG_KZwjMUadQKz1CY2-JMw Standardeksport: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Returnerer `[sync, stop]`. Ved oppgitt `prop` skrives det til den angitte CSS-variabelen (f.eks. `'--hero-size'`), ved utelatt `prop` skrives det direkte til `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenten beregnes en gang umiddelbart ved montering, og gjenbruker `watchLayout` fra `dom/resize.js` for samtidig å overvåke `ResizeObserver`, `document.fonts.ready` og `loadingdone`; etter endring av tekst eller språk kalles `sync()` for å oppdatere. Hvis innholdet er tomt eller konteinerens bredde er `0`, hoppes oppdateringen over. Ved å kalle `stop()` kobles overvåkingen fra, og skrevne innlinjestiler eller variabler fjernes.
+LMvfiiDTIGuTlieLjTsa-w Rent algoritme-inngangspunkt `ui/textFit/fit.js` er uavhengig av DOM og kan importeres separat og gjenbrukes i tester eller byggfase.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempler
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuell utløser etter endring av tekst
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Rydding ved avinstallasjon
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrer og returverdier
+wOlWgtR7-jVbf87oV-hJqw `el`: Tekstelement som skal ha adaptiv skriftstørrelse
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minimumsskriftstørrelse (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Maksimal skriftstørrelse (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Mål-CSS-variabelnavn, ved tom verdi skrives det til `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Tillatt maksimalt antall linjer
+mioXfgeMOBZrVpWsELlc-g Returnerer `[sync, stop]`: Manuell nyberegning og idempotent rydding
+@README.md/or/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ପରଞ୍ଚ ଅକ୍ଷର ଆକାର ସ୍ୱୟଂ-ସୁସ୍ଥାପନ
+xSfKS9MHBaaazEPukEGlmg ଅଫ୍-ସ୍କ୍ରିନ୍ କାନ୍ଭାସ ମାପନ ଏବଂ ଡାଇନାମିକ୍ ପ୍ରୋଗ୍ରାମିଂ ଦ୍ୱାରା ଲାଇନ୍ ବ୍ରେକିଂ କରି, ଶୂନ୍ୟ DOM ରିଫ୍ଲୋ ସର୍ତ୍ତରେ ସର୍ବାଧିକ ସନ୍ତୁଳିତ ଏବଂ କଣ୍ଟେନର ଓପର ସହ ମେଳ ଖାଉଆଳ ଅକ୍ଷର ଆକାର ନିର୍ଣ୍ଣୟ କରେ।
+GLXeXqmhCV9wpm0sDhpnQA # ସମନ୍ୱୟ ମୁଖ୍ୟ ବିନ୍ଦୁ
+zG_KZwjMUadQKz1CY2-JMw ଡିଫୋଲ୍ଟ ଏକ୍ସପୋର୍ଟ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। ପ୍ରାପ୍ୟ `[sync, stop]`। `prop` ପ୍ରଦାନ କଲେ ନିର୍ଦ୍ଦିଷ୍ଟ CSS ଚଳରାଶିରେ (ଯଥା `'--hero-size'`) ଲେଖାଯାଏ, ଛାଡ଼ି ଦେଲେ ସିଧା `fontSize`-ରେ ଲେଖାଯାଏ।
+9GhJUEGnf9tlOaUo3n9gyQ କମ୍ପୋନେଣ୍ଟଟି mount ସମୟରେ ତୁରନ୍ତ ଥରାଏ compute କରିଥାଏ ଏବଂ `dom/resize.js` ର `watchLayout` ପୁନଃବ୍ୟବହାର କରି `ResizeObserver`, `document.fonts.ready` ଓ `loadingdone` କୁ ଏକକାଳୀନ ଭାବରେ watch କରେ; ଟେକ୍ସଟ୍ କିମ୍ବା ଭାଷା ପରିବର୍ତ୍ତନ ପରେ `sync()` call କରି refresh କରେ। Content ଖାଲି କିମ୍ବା container width `0` ହେଲେ update skip କରେ। `stop()` call କଲେ listener ବିଚ୍ଛିନ୍ନ ହୁଏ ଏବଂ ଲେଖାଯାଇଥିବା inline style କିମ୍ବା variable ସଫା ହୁଏ।
+LMvfiiDTIGuTlieLjTsa-w ଶୁଦ୍ଧ ଆଲଗୋରିଦମ ଏଣ୍ଟ୍ରି `ui/textFit/fit.js`-ର କୌଣସି DOM ଉପର ନିର୍ଭରତା ନାହିଁ, ଏହାକୁ ସ୍ୱତନ୍ତ୍ର ଭାବେ ଆମ୍ବନ କରି ଟେଷ୍ଟ କିମ୍ବା ବିଲ୍ଡ ସମୟରେ ପୁନର୍ବ୍ୟବହାର କରାଯାଇପାରିବ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ପ୍ରସଙ୍ଗ ବଦଳିବା ପରେ ମାନବୀୟ ଭାବେ ଟ୍ରିଗର କରିବା
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ଅନ୍-ମାଉଣ୍ଟ୍ ସମୟରେ ସଫା କରିବା
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ପାରାମିଟର ଓ ପ୍ରାପ୍ୟ ମୂଲ୍ୟ
+wOlWgtR7-jVbf87oV-hJqw `el`：ଅକ୍ଷର ଆକାର ସ୍ୱୟଂ-ସୁସ୍ଥାପନ ପାଇଁ ପ୍ରୟୋଜ୍ୟ ପରଞ୍ଚ ତତ୍ତ୍ୱ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：କମଂତମ୍ ଅକ୍ଷର ଆକାର (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：ସର୍ବାଧିକ ଅକ୍ଷର ଆକାର (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：ଲକ୍ଷ୍ୟ CSS ଚଳରାଶି ନାମ, ଖାଲି ଥଲେ `el.style.fontSize`-ରେ ଲେଖାଯାଏ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：ଅନୁମୋଦିତ ସର୍ବାଧିକ ଲାଇନ୍ ସଂଖ୍ୟା
+mioXfgeMOBZrVpWsELlc-g ପ୍ରାପ୍ୟ `[sync, stop]`：ମାନବୀୟ ହିସାବ-ପଦ୍ଧତି ଓ ଆଇଡେମ୍ପୋଟେଣ୍ଟ୍ କ୍ଲିନ୍ଅପ୍ ପଦ୍ଧତି
+@README.md/pa/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ਟੈਕਸਟ ਫੌਂਟ ਸਾਈਜ਼ ਆਟੋ-ਐਡੈਪਟੇਸ਼ਨ
+xSfKS9MHBaaazEPukEGlmg ਆਫ਼-ਸਕ੍ਰੀਨ ਕੈਨਵਾਸ ਮਾਪਣ ਅਤੇ ਡਾਈਨਾਮਿਕ ਪ੍ਰੋਗਰਾਮਿੰਗ ਲਾਈਨ-ਬ੍ਰੇਕਿੰਗ ਦੀ ਵਰਤੋਂ ਕਰਕੇ, ਜ਼ੀਰੋ DOM ਰੀਫਲੋ ਦੀ ਸ਼ਰਤ ਹੇਠ ਕੰਟੇਨਰ ਦੀ ਚੌੜਾਈ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਸੰਤੁਲਿਤ ਅਤੇ ਢੁਕਵਾਂ ਫੌਂਟ ਸਾਈਜ਼ ਆਪਣੇ-ਆਪ ਗਣਨਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਮੁੱਖ ਨੁਕਤੇ
+zG_KZwjMUadQKz1CY2-JMw ਡਿਫਾਲਟ ਐਕਸਪੋਰਟ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`। ਵਾਪਸ `[sync, stop]` ਪਰਤਾਉਂਦਾ ਹੈ। `prop` ਪਾਸ ਕਰਨ 'ਤੇ ਨਿਰਦਿਸ਼ਤ CSS ਵੇਰੀਏਬਲ ਵਿੱਚ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ (ਜਿਵੇਂ `'--hero-size'`), ਬਿਨਾਂ ਪਾਏ `fontSize` ਵਿੱਚ ਸਿੱਧਾ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ।
+9GhJUEGnf9tlOaUo3n9gyQ ਘਟਕ ਮਾਊਂਟ ਹੋਣ 'ਤੇ ਤੁਰੰਤ ਇੱਕ ਵਾਰ ਕੈਲਕੂਲੇਟ ਕਰਦਾ ਹੈ, ਅਤੇ `dom/resize.js` ਦੇ `watchLayout` ਨੂੰ ਦੁਬਾਰਾ ਵਰਤੋਂ ਕਰਕੇ ਇੱਕੋ ਸਮੇਂ `ResizeObserver`, `document.fonts.ready` ਅਤੇ `loadingdone` ਦੀ ਨਿਗਰਾਨੀ ਰਖਦਾ ਹੈ; ਲਿਖਤ ਜਾਂ ਭਾਸ਼ਾ ਬਦਲਣ 'ਤੇ `sync()` ਕਾਲ ਕਰਕੇ ਰਿਫ੍ਰੈਸ਼ ਕਰਦਾ ਹੈ। ਸਮੱਗਰੀ ਖਾਲੀ ਜਾਂ ਕੰਟੇਨਰ ਦੀ ਚੌੜਾਈ `0` ਹੋਣ 'ਤੇ ਅੱਪਡੇਟ ਛੱਡ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। `stop()` ਕਾਲ ਕਰਨ ਨਾਲ ਨਿਗਰਾਨੀ ਖਤਮ ਕੀਤੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਲਿਖੇ ਗਏ ਇਨਲਾਈਨ ਸਟਾਈਲ ਜਾਂ ਚਲਵਾਰ ਸਾਫ਼ ਕਰ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ।
+LMvfiiDTIGuTlieLjTsa-w ਪਿਊਰ ਐਲਗੋਰਿਦਮ ਐਂਟਰੀ-ਪੋਇੰਟ `ui/textFit/fit.js` DOM 'ਤੇ ਨਿਰਭਰ ਨਹੀਂ, ਅੱਡੇ-ਅੱਡੇ ਇੰਪੋਰਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਅਤੇ ਟੈਸਟ ਜਾਂ ਬਿਲਡ ਕਾਲ ਵਿੱਚ ਮੁੜ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੇ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ਕਾਪੀ ਬਦਲਣ 'ਤੇ ਮੈਨੁਅਲ ਟ੍ਰਿਗਰ
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ਯੂਨਲੋਡ ਹੋਣ 'ਤੇ ਕਲੀਨਅਪ
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਵਾਪਸੀ ਮੁੱਲ
+wOlWgtR7-jVbf87oV-hJqw `el`: ਫੌਂਟ ਸਾਈਜ਼ ਆਟੋ-ਐਡੈਪਟੇਸ਼ਨ ਲਈ ਟੈਕਸਟ ਐਲੀਮੈਂਟ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ਘੱਟੋ-ਘੱਟ ਫੌਂਟ ਸਾਈਜ਼ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ਸਭ ਤੋਂ ਵੱਧ ਫੌਂਟ ਸਾਈਜ਼ (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ਟਾਰੇਟ CSS ਵੇਰੀਏਬਲ ਨਾਂ, ਖ਼ਾਲੀ ਹੋਣ 'ਤੇ `el.style.fontSize` ਵਿੱਚ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: ਆਡਮਿਟ ਕੀਤੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਲਾਈਨਾਂ
+mioXfgeMOBZrVpWsELlc-g ਵਾਪਸੀ `[sync, stop]`: ਮੈਨੁਅਲ ਰੀਕੈਲਕੁਲੇਟ ਫੰਕਸ਼ਨ ਅਤੇ ਆਈਡੈਂਟ-ਪਾਵਰ ਕਲੀਨਅਪ ਫੰਕਸ਼ਨ
+@README.md/pl/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Automatyczne dostosowanie rozmiaru czcionki
+xSfKS9MHBaaazEPukEGlmg Wykorzystuje mierzenie na offscreen canvasie i łamanie wierszy metodą programowania dynamicznego, aby przy zerowym reflowie DOM automatycznie obliczyć najbardziej zbalansowany rozmiar czcionki dopasowany do szerokości kontenera.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+zG_KZwjMUadQKz1CY2-JMw Domyślnie eksportowane `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Zwraca `[sync, stop]`. Przy podaniu `prop` wartość zapisywana jest do wskazanej zmiennej CSS (np. `'--hero-size'`); gdy pominięte, bezpośrednio do `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponent oblicza wartości natychmiast po zamontowaniu i ponownie wykorzystuje `watchLayout` z `dom/resize.js`, nasłuchując jednocześnie `ResizeObserver`, `document.fonts.ready` oraz `loadingdone`; po zmianie tekstu lub języka wywoływany jest `sync()` w celu odświeżenia. Aktualizacja jest pomijana, gdy treść jest pusta lub szerokość kontenera wynosi `0`. Wywołanie `stop()` rozłącza nasłuchiwanie i usuwa zapisane style wstawiane inline lub zmienne.
+LMvfiiDTIGuTlieLjTsa-w Czysty moduł algorytmiczny `ui/textFit/fit.js` nie zależy od DOM — można go importować samodzielnie i wykorzystywać w testach lub podczas budowania.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // ręczne wywołanie po zmianie treści
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // sprzątanie przy odmontowaniu
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i zwracane wartości
+wOlWgtR7-jVbf87oV-hJqw `el`: element tekstowy wymagający adaptacyjnego rozmiaru czcionki
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimalny rozmiar czcionki (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksymalny rozmiar czcionki (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: docelowa nazwa zmiennej CSS; gdy pusta, zapis do `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: dozwolona maksymalna liczba wierszy
+mioXfgeMOBZrVpWsELlc-g Zwraca `[sync, stop]`: funkcja ręcznego przeliczania oraz idempotentna funkcja czyszczenia
+@README.md/pt/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptação do Tamanho da Fonte do Texto
+xSfKS9MHBaaazEPukEGlmg Utiliza medição em canvas fora da tela e quebra de linhas por programação dinâmica para calcular automaticamente o tamanho de fonte mais equilibrado e ajustado à largura do contêiner, sem nenhum reflow do DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos de Integração
+zG_KZwjMUadQKz1CY2-JMw Exportação padrão `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Retorna `[sync, stop]`. Ao passar `prop`, grava na variável CSS especificada (por exemplo `'--hero-size'`); quando omitido, grava diretamente em `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ O componente é calculado imediatamente uma vez na montagem e reutiliza o `watchLayout` de `dom/resize.js` para monitorar simultaneamente o `ResizeObserver`, o `document.fonts.ready` e o `loadingdone`; após a troca de texto ou idioma, `sync()` é chamado para atualizar. Se o conteúdo estiver vazio ou a largura do contêiner for `0`, a atualização é ignorada. A chamada de `stop()` desconecta os ouvintes e remove os estilos inline ou variáveis já aplicados.
+LMvfiiDTIGuTlieLjTsa-w A entrada de algoritmo puro `ui/textFit/fit.js` não depende do DOM e pode ser importada isoladamente para reutilização em testes ou no pipeline de build.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de Uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Disparo manual após mudança no texto
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Limpeza no desmonte
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parâmetros e Valores de Retorno
+wOlWgtR7-jVbf87oV-hJqw `el`: elemento de texto que precisa de adaptação do tamanho de fonte
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: tamanho mínimo da fonte (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: tamanho máximo da fonte (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: nome da variável CSS de destino; se vazio, grava em `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: número máximo de linhas permitido
+mioXfgeMOBZrVpWsELlc-g Retorna `[sync, stop]`: função de recálculo manual e função de limpeza idempotente
+@README.md/ro/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptare automată a mărimii textului
+xSfKS9MHBaaazEPukEGlmg Măsoară pe un canvas extern și folosește programare dinamică pentru împărțirea pe rânduri, calculând automat o mărime echilibrată a textului, adaptată la lățimea containerului, fără reflow în DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+zG_KZwjMUadQKz1CY2-JMw Exportul implicit este `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Returnează `[sync, stop]`. La pasarea `prop`, se scrie într-o variabilă CSS specificată (de ex. `'--hero-size'`); dacă este omisă, se scrie direct în `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Componenta calculează o dată imediat la montare și reutilizează `watchLayout` din `dom/resize.js` pentru a monitoriza simultan `ResizeObserver`, `document.fonts.ready` și `loadingdone`; după schimbarea textului sau a limbii, se apelează `sync()` pentru a actualiza. Dacă conținutul este gol sau lățimea containerului este `0`, actualizarea se omite. Apelarea `stop()` dezabonează monitorizarea și șterge stilurile inline sau variabilele scrise.
+LMvfiiDTIGuTlieLjTsa-w Punctul de intrare pur algoritmic `ui/textFit/fit.js` nu depinde de DOM, poate fi importat separat și reutilizat în testare sau la compilare.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Se declanșează manual după modificarea textului
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Curățare la demontare
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri și valori returnate
+wOlWgtR7-jVbf87oV-hJqw `el`: elementul de text pentru care se adaptează mărimea
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: mărimea minimă a textului (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: mărimea maximă a textului (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: numele variabilei CSS țintă; dacă este gol, se scrie în `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: numărul maxim de rânduri permise
+mioXfgeMOBZrVpWsELlc-g Returnează `[sync, stop]`: funcție de recalculare manuală și funcție de curățare idempotentă
+@README.md/ru/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Адаптивный размер шрифта
+xSfKS9MHBaaazEPukEGlmg Использует измерения на отложенном канвасе и перенос строк с помощью динамического программирования, автоматически вычисляя наиболее сбалансированный размер шрифта, точно соответствующий ширине контейнера, без reflow DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты интеграции
+zG_KZwjMUadQKz1CY2-JMw По умолчанию экспортирует `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Возвращает `[sync, stop]`. При передаче `prop` значение записывается в указанную переменную CSS (например, `'--hero-size'`); при её отсутствии — непосредственно в `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент выполняет расчёт один раз сразу при монтировании и переиспользует `watchLayout` из `dom/resize.js`, одновременно отслеживая `ResizeObserver`, `document.fonts.ready` и `loadingdone`; после смены текста или языка вызывается `sync()` для обновления. Если содержимое пустое или ширина контейнера равна `0`, обновление пропускается. Вызов `stop()` отключает наблюдение и удаляет записанные inline-стили или переменные.
+LMvfiiDTIGuTlieLjTsa-w Чистая алгоритмическая точка входа `ui/textFit/fit.js` не зависит от DOM и может импортироваться отдельно для повторного использования в тестах или на этапе сборки.
+TavC9qa-0VxLnyqVAHBTug # Примеры использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ручной запуск после изменения текста
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Очистка при размонтировании
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры и возвращаемые значения
+wOlWgtR7-jVbf87oV-hJqw `el`: элемент текста, для которого требуется адаптивный размер шрифта
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минимальный размер шрифта (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максимальный размер шрифта (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: имя целевой переменной CSS; если пусто, значение записывается в `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: максимально допустимое количество строк
+mioXfgeMOBZrVpWsELlc-g Возвращаемое значение `[sync, stop]`: функция ручного пересчёта и идемпотентная функция очистки
+@README.md/si/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # පෙළ අකුරු ප්‍රමාණය ස්වයං-අභිවාදනය
+xSfKS9MHBaaazEPukEGlmg Offscreen canvas මිනුම් සහ dynamic programming line breaking භාවිතයෙන්, DOM reflow ශුන්‍ය තත්‍වයකදී container පළලට වඩාත්ම සමතුලිතව සහ ආශ්‍රිතව අකුරු ප්‍රමාණය ස්වයංක්‍රීයව ගණනය කරයි.
+GLXeXqmhCV9wpm0sDhpnQA # එකතු කිරීමේ වැදගත් කරුණු
+zG_KZwjMUadQKz1CY2-JMw default export `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` වේ. `[sync, stop]` ආපසු ලබා දේ. `prop` දැක්වූ විට නියමිත CSS variable එකට ලිවේ (උදා: `'--hero-size'`); ඉතිරි කළ විට `fontSize` එකට සෘජුව ලියනු ලැබේ.
+9GhJUEGnf9tlOaUo3n9gyQ component mount වූ විට ඉක්මනින් ගණනය කිරීමක් ඉවහල් කරයි. `dom/resize.js` හි `watchLayout` යොදා ගනී, එමගින් `ResizeObserver`, `document.fonts.ready` සහ `loadingdone` සමඟ එකවර නිරීක්ෂණය කරයි. පෙළ හෝ භාෂාව වෙනස් වූ පසු `sync()` ක්‍රියාත්මක කර යාවත්කාලීන කරයි. අන්තර්ගතය හිස් වූ විට හෝ container පළල `0` වූ විට යාවත්කාලීන කිරීම ඉවත් කරයි. `stop()` ක්‍රියාත්මක කිරීමෙන් නිරීක්ෂණය අවසන් කර ලිවූ inline styles හෝ විචල්‍යයන් ඉවත් කරයි.
+LMvfiiDTIGuTlieLjTsa-w pure algorithm entry `ui/textFit/fit.js` DOM dependency නොමැත; test හෝ build stage හි වෙනම import කර reuse කළ හැක.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // අන්තර්ගතය වෙනස් වූ පසු අතින් trigger කිරීම
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // unmount විට cleanup කිරීම
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # පරාමිති සහ ආපසු ලැබෙන අග
+wOlWgtR7-jVbf87oV-hJqw `el`: අකුරු ප්‍රමාණය ස්වයං-අභිවාදනය අවශ්‍ය text element
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: අඩුම අකුරු ප්‍රමාණය (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: උපරිම අකුරු ප්‍රමාණය (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: නියමිත CSS variable නම; හිස් නම් `el.style.fontSize` එකට ලිවේ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: ඉවසිලිහිමි උපරිම පේළි ගණන
+mioXfgeMOBZrVpWsELlc-g `[sync, stop]` ආපසු ලැබේ: අතින් recalculate කාර්මිකය සහ idempotent cleanup කාර්මිකය
+@README.md/sk/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Automatické prispôsobenie veľkosti písma
+xSfKS9MHBaaazEPukEGlmg Pomocou merania na plátne mimo obrazovky a dynamického plánovania lomenia riadkov sa automaticky vypočíta najvyváženejšia veľkosť písma presne priliehajúca šírke kontajnera, bez reflow DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+zG_KZwjMUadQKz1CY2-JMw Predvolaný export `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Vracia `[sync, stop]`. Ak je zadané `prop`, zapíše sa do určeného CSS premenného (napr. `'--hero-size'`); pri vynechaní sa priamo zapíše do `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Zložka sa pri pripojení (mount) okamžite vypočíta raz a opäť využíva `watchLayout` z `dom/resize.js` na súbežné monitorovanie `ResizeObserver`, `document.fonts.ready` aj `loadingdone`. Po zmene textu alebo jazyka sa volá `sync()` na obnovenie. Ak je obsah prázdny alebo šírka kontajnera je `0`, aktualizácia sa preskočí. Volanie `stop()` odpojí monitorovanie a odstráni zapísané inline štýly alebo premenné.
+LMvfiiDTIGuTlieLjTsa-w Čistý algoritmus vo vstupnom bode `ui/textFit/fit.js` nezávisí na DOM, dá sa importovať samostatne a opätovne použiť počas testov alebo buildu.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ručné spustenie po zmene textu
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Upratovanie pri odpojení
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+wOlWgtR7-jVbf87oV-hJqw `el`: textový element, do ktorého sa má prispôsobiť veľkosť písma
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimálna veľkosť písma (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maximálna veľkosť písma (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: meno cieľového CSS premenného; ak je prázdne, zapíše sa do `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: povolený maximálny počet riadkov
+mioXfgeMOBZrVpWsELlc-g Návrat `[sync, stop]`: funkcia na ručný prepočet a idempotentná funkcia na upratovanie
+@README.md/sl/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Samodejno prilagajanje velikosti pisave
+xSfKS9MHBaaazEPukEGlmg Z uporabo izvenzasloni kanv in dinamičnega programiranja za prelom vrstic samodejno izračuna najbolj uravnoteženo velikost pisave, ki se prileže širini posode, brez ponovnega izrisovanja DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+zG_KZwjMUadQKz1CY2-JMw Privzeto izvozi `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Vrne `[sync, stop]`. Ko je podan `prop`, se zapiše v določeno CSS spremenljivko (npr. `'--hero-size'`); če ni podan, se neposredno zapiše v `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenta ob pritrjevanju takoj izvede en izračun in ponovno uporabi `watchLayout` iz `dom/resize.js`, hkrati pa opazuje `ResizeObserver`, `document.fonts.ready` in `loadingdone`; po spremembi besedila ali jezika se klice `sync()` za osvežitev. Če je vsebina prazna ali je širina posode `0`, se posodobitev preskoči. Klic `stop()` prekine opazovanje in odstrani zapišane vgrajene sloge ali spremenljivke.
+LMvfiiDTIGuTlieLjTsa-w Vstopna točka čistega algoritma `ui/textFit/fit.js` ne zahteva DOM in jo lahko ločeno uvozite ter znova uporabite med testiranjem ali ob gradnji.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ročno sproži po spremembi besedila
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Čiščenje ob odmontiranju
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri in vrnjene vrednosti
+wOlWgtR7-jVbf87oV-hJqw `el`: besedilni element, za katerega je treba samodejno prilagoditi velikost pisave
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: najmanjša velikost pisave (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: največja velikost pisave (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ime ciljne CSS spremenljivke; če je prazno, se zapiše v `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: dovoljeno največje število vrstic
+mioXfgeMOBZrVpWsELlc-g Vrne `[sync, stop]`: funkcija za ročni preizračun in idempotentna funkcija za čiščenje
+@README.md/sq/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Adaptimi i madhësisë së fontit
+xSfKS9MHBaaazEPukEGlmg Përdor masim me offscreen canvas dhe planifikim dinamik për ndarjen e rresheve, duke llogaritur automatikisht madhësinë më të balancuar dhe më të përshtatshme me gjerësinë e anës, pa reflow në DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kyse të integrimit
+zG_KZwjMUadQKz1CY2-JMw Eksporti i parazgjedhur `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Kthen `[sync, stop]`. Kur kalohet `prop`, shkrir në ndryshuesin CSS të specifikuar (p.sh. `'--hero-size'`); kur lëhet bosh, shkrir drejtë në `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenti llogarit menjëherë një herë gjatë montimit dhe ripërdor `watchLayout` nga `dom/resize.js` për të monitoruar njëkohësisht `ResizeObserver`, `document.fonts.ready` dhe `loadingdone`; pas ndërrimit të tekstit ose gjuhës, thërrret `sync()` për përditësim. Nëse përmbajtja është bosh ose gjerësia e kontejnerit është `0`, përditësimi anulohet. Thirrja e `stop()` shkëput dëgjuesit dhe pastëron stilet inline ose ndryshoret e shkruara.
+LMvfiiDTIGuTlieLjTsa-w Pyrja e algirit pa varësi nga DOM `ui/textFit/fit.js` mund të hyhet veçmes dhe të ri-përdoret gjatë testeve ose ndërtimit.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Thirrje manuale pas ndryshimit të tekstit
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Pastrim gjatë çmontimit
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametër dhe vlera e kthyer
+wOlWgtR7-jVbf87oV-hJqw `el`: elementi i tekstit që kërkon adaptim të madhësisë së fontit
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: madhësia minimale e fontit (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: madhësia maksimale e fontit (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: emri i ndryshuesit CSS synues; nëse është bosh, shkrir në `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: numri maksimal i rresheve të lejuara
+mioXfgeMOBZrVpWsELlc-g Kthen `[sync, stop]`: funksioni i ripërllogaritjes manuale dhe funksioni i pastrimit idempotent
+@README.md/sr/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Аутоматско прилагођавање величине фонта
+xSfKS9MHBaaazEPukEGlmg Мерење димензија помоћу скривеног платна и динамичко планирање прелома редова омогућавају аутоматско прорачунавање најбоље избалансироване величине фонта која се прилаги ширини контејнера, при нула DOM рефлоуа.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+zG_KZwjMUadQKz1CY2-JMw Подразумевана излазна функција `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Повраћа `[sync, stop]`. Када се пренесе `prop`, уписује се наведена CSS променљива (нпр. `'--hero-size'`); када се изостави, уписује се директно `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenta odmah proračunava jedan put pri montaži i ponovo koristi `watchLayout` iz `dom/resize.js` da bi istovremeno pratila `ResizeObserver`, `document.fonts.ready` i `loadingdone`; nakon promene teksta ili jezika poziva se `sync()` za osvežavanje. Ako je sadržaj prazan ili širina kontejnera `0`, ažuriranje se preskače. Pozivom `stop()` prekida se praćenje i brišu uneti inline stilovi ili varijable.
+LMvfiiDTIGuTlieLjTsa-w Чисто алгоритамски улаз `ui/textFit/fit.js` не зависи од DOM-а; може се увести засебно и користити у тестовима или фази изградње.
+TavC9qa-0VxLnyqVAHBTug # Примери употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ручно покрените после промене текста
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Чишћење при уклањању
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратне вредности
+wOlWgtR7-jVbf87oV-hJqw `el`: елемент текста за који се аутоматски прилагођава величина фонта
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минимална величина фонта (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максимална величина фонта (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: име циљне CSS променљиве; ако је празно, уписује се у `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: дозвољен максималан број редова
+mioXfgeMOBZrVpWsELlc-g Повраћа `[sync, stop]`: функција за ручно прорачунавање и идемпотентна функција за чишћење
+@README.md/sv/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Anpassning av teckenstorlek
+xSfKS9MHBaaazEPukEGlmg Använder mätning via offscreen-canvas och dynamisk programmering för radbrytning för att automatiskt beräkna den mest balanserade teckenstorlek som anpassas till behållarens bredd, utan att orsaka DOM-omläggning.
+GLXeXqmhCV9wpm0sDhpnQA # Integrationspunkter
+zG_KZwjMUadQKz1CY2-JMw Standardexporten `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Returnerar `[sync, stop]`. Om `prop` anges skrivs värdet till den angivna CSS-variabeln (till exempel `'--hero-size'`), annars skrivs det direkt till `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Komponenten beräknar en gång direkt vid montering och återanvänder `watchLayout` från `dom/resize.js` för att samtidigt lyssna på `ResizeObserver`, `document.fonts.ready` och `loadingdone`; när text eller språk har bytts ut anropas `sync()` för att uppdatera. Uppdateringar skippas om innehållet är tomt eller om behållarens bredd är `0`. Anrop av `stop()` bryter lyssnarna och rensar de inskrivna inline-stilarna eller variablerna.
+LMvfiiDTIGuTlieLjTsa-w Den ren algoritm-entrépunkt `ui/textFit/fit.js` har inget DOM-beroende och kan importeras separat samt återanvändas vid testning eller bygg.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuell utlösning efter textändring
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Rensning vid avmontering
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärde
+wOlWgtR7-jVbf87oV-hJqw `el`: Textelement vars teckenstorlek ska anpassas automatiskt
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minsta teckenstorlek (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Största teckenstorlek (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Mål-CSS-variabelnamn; om tomt skrivs värdet till `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Maximalt tillåtet antal rader
+mioXfgeMOBZrVpWsELlc-g Returnerar `[sync, stop]`: Manuell omberäkningsfunktion och idempotent rensningsfunktion
+@README.md/sw/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Ukubwa wa fonti wa maandishi unaojirekebeshia
+xSfKS9MHBaaazEPukEGlmg Inatumia upimaji wa canvas ya nje ya skrini na mpangilio wa hatua kwa hatua katika kukata mstari, chini ya hali ya kujipanga upya sifuri kwa DOM, ili kukokotoa kiotomatiki ukubwa wa fonti unaostawi zaidi na unalingana na upana wa container。
+GLXeXqmhCV9wpm0sDhpnQA # Vilele vya uingizaji
+zG_KZwjMUadQKz1CY2-JMw Utoaji wa chaguo-msingi `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Inarudisha `[sync, stop]`. Wakati `prop` inatolewa, inandikwa katika kigumo cha CSS kilichopangiwa (k.m., `'--hero-size'`); ikiwa imeondolewa, inandikwa moja kwa moja kwenye `fontSize`。
+9GhJUEGnf9tlOaUo3n9gyQ Wakati inapounganishwa, komponenti hutathmini mara moja, na hutumia upya `watchLayout` kutoka `dom/resize.js` kufuatilia kwa pamoja `ResizeObserver`, `document.fonts.ready` na `loadingdone`; baada ya kubadilisha maandishi au lugha, inaita `sync()` ili kusanisha upya. Maudhui yakiwa wazi au upana wa ikiti ukiwa `0`, sasisho huondolewa. Kuita `stop()` hutengeneza ufuatiliaji na kufuta style za ndani au vigezo vilivyowekwa.
+LMvfiiDTIGuTlieLjTsa-w Mwanzo safi wa algoriti `ui/textFit/fit.js` haitegemei DOM, na unaweza kuingizwa peke yake na kutumika tena katika majaribio au wakati wa ujenzi。
+TavC9qa-0VxLnyqVAHBTug # Mifano ya matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Tuma kwa mkono baada ya kubadilika kwa maandishi
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Safisha wakati wa kutolewa
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Vigezo na matokeo ya kurudishwa
+wOlWgtR7-jVbf87oV-hJqw `el`: Kipengele cha maandishi kinachohitaji ukubwa wa fonti unaojirekebeshia
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Ukubwa wa fonti wa chini (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Ukubwa wa fonti wa juu (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Jina la kigumo cha CSS cha lengo; ikiwa tupu, inandikwa kwenye `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Idadi ya vishale inayoruhusiwa
+mioXfgeMOBZrVpWsELlc-g Inarudisha `[sync, stop]`: kazi ya kukokotoa upya kwa mkono na kazi ya kutunza ya usawa
+@README.md/ta/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # உரை எழுத்து அளவு இயக்குதல்
+xSfKS9MHBaaazEPukEGlmg பின்வரி வரைபட அளவீடு மற்றும் இயல்புநிலை திட்டமிடல் வரிப் பிளவுகளைப் பயன்படுத்தி, பூஜ்ஜிய DOM மீள்வாய்வு முன்னர்ப்பார்வைக்கு, கிண்ண அகலத்திற்கு ஏற்ப மிகச்சீரான எழுத்து அளவைத் தானாகக் கணக்கிடுவார்.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கியத்துவங்கள்
+zG_KZwjMUadQKz1CY2-JMw முகப்பு அமைதியான வெளியீடு `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. திரும்பும் `[sync, stop]`. `prop` கடத்தும்போது குறிப்பிட்ட CSS மாறிக்கு எழுதுவார் (உதா. `'--hero-size'`), விடுபடும்போது நேரடியாக `fontSize`-க்கு எழுதுவார்.
+9GhJUEGnf9tlOaUo3n9gyQ கூறு மவுண்ட் செய்யப்படும்போது உடனடியாக ஒருமுறை கணக்கிடப்பட்டு, `dom/resize.js`-ல் உள்ள `watchLayout` மீள்பயன்படுத்தப்பட்டு `ResizeObserver`, `document.fonts.ready` மற்றும் `loadingdone` ஆகியவற்றை ஒரே நேரத்தில் கண்காணிக்கிறது; உரவு அல்லது மொழி மாற்றப்பட்டதும் `sync()` அழைத்து புதுப்பிக்கிறது. உள்ளடக்கம் காலியாக இருந்தால் அல்லது கூட்டு அகலம் `0` ஆக இருந்தால் புதுப்பிப்பைத் தவிர்க்கிறது. `stop()` அழைக்கப்பட்டால் கண்காணிப்புகள் துண்டிக்கப்பட்டு எழுதப்பட்ட உள்வாசல் பாணிகள் அல்லது மாறிகள் நீக்கப்படுகின்றன.
+LMvfiiDTIGuTlieLjTsa-w தூய கணித நுழைவு `ui/textFit/fit.js` DOM-இல் சாராது, தனித்து இறக்குமதி செய்து பரிசோதனை அல்லது உருவாக்க காலத்தில் மீண்டும் பயன்படுத்தலாம்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு உதாரணங்கள்
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // உரை மாற்றத்தின் பின் கைத்தவி அழைப்பு
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // அகற்றும்போது சுத்தம்
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # கருவிகள் மற்றும் திரும்பும் மதிப்புகள்
+wOlWgtR7-jVbf87oV-hJqw `el`: எழுத்து அளவு இயக்குதல் தேவையான உரை உருவகம்
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: குறைந்தபட்ச எழுத்து அளவு (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: அதிகபட்ச எழுத்து அளவு (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: இலக்கு CSS மாறி பெயர், காலியாக இருந்தால் `el.style.fontSize`-க்கு எழுதுவார்
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: அனுமதிக்கப்படும் அதிகபட்ச வரி எண்ணிக்கை
+mioXfgeMOBZrVpWsELlc-g திரும்பும் `[sync, stop]`: கைத்தவி மீண்டும் கணக்கிடும் செயல்பாடு மற்றும் மீள்செயல் சுத்தம் செயல்பாடு
+@README.md/te/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # వాచిక ఫాంట్ పరిమాణ సహజ అనుకూలత
+xSfKS9MHBaaazEPukEGlmg ఆఫ్‌స్క్రీన్ కాన్వాస్ కొలత మరియు డైనమిక్ ప్రోగ్రామింగ్‌తో లైన్ బ్రేకింగ్ చేసి, శూన్యం DOM రీఫ్లో పరిస్థితిలో కంటైనర్ వెడల్పుకు అత్యధిక సమతుల్యతతో సరిపోయే ఫాంట్ పరిమాణాన్ని స్వయంచాలకంగా లెక్కిస్తుంది.
+GLXeXqmhCV9wpm0sDhpnQA # అమలు చేయడానికి ముఖ్యమైన విషయాలు
+zG_KZwjMUadQKz1CY2-JMw డిఫాల్ట్ ఎగుమతి `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. తిరిగి `[sync, stop]` ఇస్తుంది. `prop` ఇవ్వినప్పుడు నిర్దేశిత CSS వేరియబుల్‌కు రాయబడుతుంది (ఉదా. `'--hero-size'`), లేకుండా ఉంటే `fontSize`‌కు నేరుగా రాయబడుతుంది.
+9GhJUEGnf9tlOaUo3n9gyQ కాంపోనెంట్ మౌంట్ అయిన వెంటనే ఒకసారి గణన చేస్తుంది; `dom/resize.js` లోని `watchLayout`ను పునర్వినియోగించి `ResizeObserver`, `document.fonts.ready` మరియు `loadingdone`ను సమాంతరంగా పాక్ష్యం చేస్తుంది; అక్షరాలు లేదా భాష మారిన తర్వాత `sync()` పిలిచి రిఫ్రెష్ చేస్తుంది. విషయం శూన్యంగా ఉన్నప్పుడు లేదా కంటైనర్ వైడత్ `0` అయినప్పుడు అప్డేట్ను పాస్ చేస్తుంది. `stop()` పిలిస్తే పాక్ష్యం విచ్ఛిన్నమై, రాయబడిన ఇన్‌లైన్ శైలు లేదా వేరియబుల్స్ నివర్గించబడతాయి.
+LMvfiiDTIGuTlieLjTsa-w పురమ అల్గారిథం ఎంట్రీ పాయింట్ `ui/textFit/fit.js` DOM పై ఆధారపడదు; పరీక్షలు లేదా బీల్డ్ సమయంలో ప్రత్యేకంగా ఇంపార్ట్ చేసి రీయూజ్ చేయవచ్చు.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // వాచిక మార్చిన తర్వాత మాన్యువల్గా ట్రిగ్‌ర్ చేయండి
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // అన్‌మౌంట్ చేసినప్పుడు క్లీన్-అప్ చేయండి
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # పరామితులు మరియు తిరిగి ఇవ్వదల విలువ
+wOlWgtR7-jVbf87oV-hJqw `el`: అనుకూల ఫాంట్ పరిమాణం కావలసిన వాచిక ఎలమెంట్
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: కనిష్ఠ ఫాంట్ పరిమాణం (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: గరిష్ఠ ఫాంట్ పరిమాణం (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: లక్ష్యం CSS వేరియబుల్ పేరు, ఖాళీగా ఉంటే `el.style.fontSize`‌కు రాయబడుతుంది
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: అనుమతించిన గరిష్ఠ సరిల సంఖ్య
+mioXfgeMOBZrVpWsELlc-g తిరిగి `[sync, stop]` ఇస్తుంది: మాన్యువల్ రీకాల్క్యూలేషన్ ఫంక్షన్ మరియు అయిడెంట్ క్లీనప్ ఫంక్షన్
+@README.md/tg/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Худансоби андозаи хати матн
+xSfKS9MHBaaazEPukEGlmg Бо истифода аз ченкунии канваси берун аз экран ва тақсимсатрии алгоритми барномасозии динамики, дар шароити бардаштовии DOM баробар ба сифр, андозаи хатро худкор ҳисоб мекунад — андозаи мувозинатноктарин, ки ба паҳии контейнер мутобиқ аст.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+zG_KZwjMUadQKz1CY2-JMw Содири пешфарз `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` қимати ` [sync, stop]` бармегардонад. Ҳангоми гузаштани `prop`, ба тағйирёбандаи CSS-и муайян (масалан `'--hero-size'`) менависад; ғайри ин, мустақиман ба `fontSize` менависад.
+9GhJUEGnf9tlOaUo3n9gyQ Ҷузъ дар вақти пайвастшавӣ фавран як маротиба ҳисоб мекунад ва бо истифодаи дубора аз `watchLayout` дар `dom/resize.js` ҳамзамон `ResizeObserver`, `document.fonts.ready` ва `loadingdone`-ро назорат мекунад; пас аз ивазкунии матн ё забон `sync()`-ро даъват карда, мундариҷаро нависолида мешавад. Агар мундариҷа холӣ бошад ё паҳтои контейнер баробари `0` бошад, навсозӣ иҷро намешавад. Даъвати `stop()` назоратро қатъ карда, услубҳои инлайн ё тағйирдиҳандаҳое, ки навишта шудаанд,ро тоза мекунад.
+LMvfiiDTIGuTlieLjTsa-w Вориди алгоритмии холис `ui/textFit/fit.js` ба DOM вобаста нест, метавонад алоҳида ворид шавад ва дар давраи санҷиш ё сохтмон такроран истифода шавад.
+TavC9qa-0VxLnyqVAHBTug # Намунаи истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Дастӣ фаъол кардан пас аз тағйироти матн
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Тозакунӣ ҳангоми unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардонида
+wOlWgtR7-jVbf87oV-hJqw `el`: элементи матнӣ, ки андозаи хати худансоб лозим дорад
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: андозаи минималии хат (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: андозаи максималии хат (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: номи тағйирёбандаи CSS-и марҳамат; агар холӣ бошад, ба `el.style.fontSize` менависад
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: адади максималии иҷозатшудаи сатрҳо
+mioXfgeMOBZrVpWsELlc-g Баргардонида ` [sync, stop]`: функсияи ҳисобкунии дастӣ ва функсияи тозакунии идемпотентӣ
+@README.md/th/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # ปรับขนาดฟอนต์ข้อความอัตโนมัติ
+xSfKS9MHBaaazEPukEGlmg ใช้การวัดบน offscreen canvas ร่วมกับ dynamic programming สำหรับตัดบรรทัด คำนวณขนาดฟอนต์ที่สมดุลและแนบความกว้างของ container โดยไม่เกิด DOM reflow.
+GLXeXqmhCV9wpm0sDhpnQA # จุดสำคัญในการเชื่อมต่อ
+zG_KZwjMUadQKz1CY2-JMw export ค่าเริ่มต้นคือ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` คืนค่า `[sync, stop]` เมื่อส่ง `prop` จะเขียนเข้า CSS variable ที่ระบุ (เช่น `'--hero-size'`) หากเว้นว่างจะเขียนเข้า `fontSize` โดยตรง.
+9GhJUEGnf9tlOaUo3n9gyQ เมื่อคอมโพเนนต์ mount ระบบจะคำนวณหนึ่งครั้งทันที และนำ `watchLayout` จาก `dom/resize.js` มาใช้เพื่อเฝ้าฟัง `ResizeObserver`, `document.fonts.ready` และ `loadingdone` พร้อมกัน; เมื่อสลับข้อความหรือภาษา ให้เรียก `sync()` เพื่อรีเฟรช หากเนื้อหาลงว่างหรือความกว้างของคอนเทนเนอร์เป็น `0` ให้ข้ามการอัปเดต เมื่อเรียก `stop()` จะยกเลิกการเฝ้าฟังและล้าง inline style หรือตัวแปรที่เขียนไว้
+LMvfiiDTIGuTlieLjTsa-w เข้าใช้งานอัลกอริทึมล้วนผ่าน `ui/textFit/fit.js` ไม่พึ่ง DOM นำเข้าแยกได้และ reuse ได้ในขั้นตอนทดสอบหรือ build.
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // เรียก manual หลังข้อความเปลี่ยน
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // ทำความสะอาดเมื่อ unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่คืน
+wOlWgtR7-jVbf87oV-hJqw `el`: องค์ประกอบข้อความที่ต้องปรับขนาดฟอนต์อัตโนมัติ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ขนาดฟอนต์ขั้นต่ำ (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ขนาดฟอนต์ขั้นสูง (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: ชื่อ CSS variable เป้าหมาย หากว่างจะเขียนเข้า `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: จำนวนบรรทัดสูงสุดที่อนุญาต
+mioXfgeMOBZrVpWsELlc-g คืนค่า `[sync, stop]`: ฟังก์ชันคำนวณใหม่แบบ manual และฟังก์ชัน cleanup แบบ idempotent
+@README.md/tl/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Pag-angkop ng Sukat ng Teksto
+xSfKS9MHBaaazEPukEGlmg Gumagamit ng offscreen canvas sa pagsukat at dynamic programming sa paghahati ng linya upang awtomatikong kalkulahin ang pinakabalanseadong sukat ng teksto na angkop sa lapad ng container, nang walang DOM reflow.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto ng Integrasyon
+zG_KZwjMUadQKz1CY2-JMw Ang default na export ay `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Binabalik ang `[sync, stop]`. Kapag may `prop` na naipasa, isusulat sa tinukoy na CSS variable (hal. `'--hero-size'`); kapag iniwal, direktang isusulat sa `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Nakakomputa agad ang komponente kapag itinatag nito, at ginagamit ulit ang `watchLayout` mula sa `dom/resize.js` upang sabay-sabay mong mapanatili ang `ResizeObserver`, `document.fonts.ready`, at `loadingdone`; tukuyin ang `sync()` upang i-refresh pagkatapos magbago ang teksto o wika. I-i-skip ang update kung walang nilalaman o ang lapad ng container ay `0`. Kapag tinukoy ang `stop()`, maghihiwalay ang mga listener at mabubura ang mga isinulat na inline style o variable.
+LMvfiiDTIGuTlieLjTsa-w Ang `ui/textFit/fit.js` ay puro algorithm na entry na hindi umaasar sa DOM, maaaring i-import nang mag-isa at i-reuse sa panahon ng testing o build.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Manuwal na pag-trigger pagkatapos magbago ang teksto
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Linisin kapag nag-unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Mga Parameter at Binabalik na Halaga
+wOlWgtR7-jVbf87oV-hJqw `el`: Element ng teksto na kailangan ng awtomatikong sukat
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Pinakamaliit na sukat ng teksto (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Pinakamalaking sukat ng teksto (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Pangalan ng layuning CSS variable; kung walang halaga, isusulat sa `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Pinakamaraming payo na linya
+mioXfgeMOBZrVpWsELlc-g Binabalik na `[sync, stop]`: manuwal na pagkakalkula at idempotent na paglilinis
+@README.md/tr/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Metin yazı boyutu otomatik uyarlaması
+xSfKS9MHBaaazEPukEGlmg Ekran dışı tuval ölçümü ve dinamik programlama ile satır kırma kullanarak, sıfır DOM yeniden akışı önkoşuluyla en dengeli ve kapsayıcı genişliğine en uygun yazı boyutunu otomatik olarak hesaplar.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyon noktaları
+zG_KZwjMUadQKz1CY2-JMw Varsayılan dışa aktarım `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. `[sync, stop]` döndürür. `prop` aktarıldığında belirtilen CSS değişkenine yazar (örneğin `'--hero-size'`), atlandığında doğrudan `fontSize` değerine yazar.
+9GhJUEGnf9tlOaUo3n9gyQ Bileşen, bağlandığında bir kez derhal hesaplanır ve `dom/resize.js` içindeki `watchLayout`'u yeniden kullanarak `ResizeObserver`, `document.fonts.ready` ve `loadingdone` olaylarını eşzamanlı olarak izler; metin veya dil değiştiğinde `sync()` çağrılarak yenilenir. İçerik boş veya konteyner genişliği `0` ise güncelleme atlanır. `stop()` çağrıldığında dinleyiciler kesilir ve yazılmış satır içi stiller veya değişkenler temizlenir.
+LMvfiiDTIGuTlieLjTsa-w Saf algoritma girişi `ui/textFit/fit.js` DOM'a bağımlı değildir; ayrı olarak içe aktarılabilir ve test veya derleme aşamasında yeniden kullanılabilir.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Metin değiştikten sonra elle tetikle
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Kaldırma sırasında temizle
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametreler ve dönüş değeri
+wOlWgtR7-jVbf87oV-hJqw `el`: Yazı boyutu uyarlanacak metin öğesi
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Minimum yazı boyutu (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Maksimum yazı boyutu (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Hedef CSS değişken adı, boşsa `el.style.fontSize` değerine yazılır
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: İzin verilen maksimum satır sayısı
+mioXfgeMOBZrVpWsELlc-g Dönüş `[sync, stop]`: Elle yeniden hesaplama işlevi ve idempotent temizleme işlevi
+@README.md/tt/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Шрифт зурлыгын автоматик тигезләү
+xSfKS9MHBaaazEPukEGlmg Экраннан тыш канвас үлчәве һәм динамик программалау юл бүлүе аша, нуль DOM кайтару шартларында контейнер киңлегенә иң тигез һәм яраклы шрифт зурлыгын автоматик исәпли.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграция төп нокталары
+zG_KZwjMUadQKz1CY2-JMw Баштагы экспорт `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Кайтарыла `[sync, stop]`. `prop` тапшырганда билгеләнгән CSS үзгәрмәсенә яза (мәсәлән `'--hero-size'`), тапшырмаска булганда турыдан `fontSize` яза.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент монтаж вакытында бер тапкыр исәли һәм `dom/resize.js` дән `watchLayout` ын кулланып `ResizeObserver`, `document.fonts.ready` һәм `loadingdone` вакыйгаларын бер үк вакытта күзәтә; текст яки тел үзгәргәч, `sync()` чакырылып яңартыла. Эчтәлек буш яки контейнер киңлеге `0` булса, яңарту узып чыгарыла. `stop()` чакырылганда күзәтү аерыла, язылган инлайн стильләр яки үзгәрүчеләр бетерелә.
+LMvfiiDTIGuTlieLjTsa-w Чиста алгоритм керү ноктасы `ui/textFit/fit.js` DOM-га бәйле түгел, аерым импорт итә аласыз һәм тест яки җыю чорында кабат кулланып була.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисаллары
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Текст үзгәргәннән соң кул белән китерү
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Салганда тазарту
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлар һәм кайтарыла торган кыйммәтләр
+wOlWgtR7-jVbf87oV-hJqw `el`: шрифт зурлыгы автоматик тигезләнүе кирәк булган текст элементы
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: минималь шрифт зурлыгы (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максималь шрифт зурлыгы (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: максат CSS үзгәрмәсе исеме, буш булса `el.style.fontSize` яза
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: рөхсәт ителгән максималь юл саны
+mioXfgeMOBZrVpWsELlc-g Кайтарыла `[sync, stop]`: кул белән яңадан исәпләү функциясе һәм идемпотент тазарту функциясе
+@README.md/ug/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # تېكىست ھەرپ چوڭلۇقىنىڭ ئۆزلۈك ماسلىشىشى
+xSfKS9MHBaaazEPukEGlmg ئېكران سىرتىدىكى canvas ئارقىلىق ئۆلچەش ۋە دىنامىك پروگراممىلاش ئۇسۇلى بىلەن سىر بۆلۈش ئىشلىتىلىدۇ. نۆل DOM reflow شەرتى ئاستىدا، ئەڭ تەڭپۇڭ ھەم container كەڭلىكىگە ياقپاق ھەرپ چوڭلۇقىنى ئاپتوماتىك ھېسابلايدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # بىرلەشتۈرۈش نۇقتىلىرى
+zG_KZwjMUadQKz1CY2-JMw ئادەتتىكى export `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. قايتۇرۇلۇشى: `[sync, stop]`. `prop` بېرىلگەندە بەلگىلەنگەن CSS ئۆزگەرگۈچىسىگە (مەسىلەن `'--hero-size'`) يېزىلىدۇ، كۆرسىتىلمىگەندە بىۋاسىتە `fontSize` غا يېزىلىدۇ.
+9GhJUEGnf9tlOaUo3n9gyQ قۇرۇلما ئېقىلما بېرىدە بىر قېتىم ھېسابلايدۇ، ھەمدە `dom/resize.js` دىكى `watchLayout` نى قايتا ئىشلىتىپ `ResizeObserver`، `document.fonts.ready` ۋە `loadingdone` نى بىر ۋاقىتتا كۆزىتىدۇ؛ تېكىست ياكى تىل ئالماشتۇرۇلغاندىن كېيىن `sync()` نى چاقىرىپ يېڭىلايدۇ. مەزمۇن بوش ياكى كونتېينېر كېڭلىكى `0` بولسا يېڭىلاشنى ئاتلايدۇ. `stop()` نى چاقىرىلغاندا كۆزىتىش ئۈزۈلىدۇ ۋە يېزىلغان ئىچكى ستىللار ياكى ئۆزگەرگۈچىلەر سىلىنىدۇ.
+LMvfiiDTIGuTlieLjTsa-w تازا ئالگورىزم كىرىش يولى `ui/textFit/fit.js` DOM گە باغلىق ئەمەس، ئايرىمە import قىلىپ سىناق ياكى build مەزگىلىدە قايتا ئىشلىتىشكە بولىدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // تېكىست ئۆزگەرگەندىن كېيىن قولدا بېسىش
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // چۈشۈرگەندە تازىلاش
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېترلار ۋە قايتۇرۇلۇشلار
+wOlWgtR7-jVbf87oV-hJqw `el`: ھەرپ چوڭلۇقىنى ئۆزلۈك ماسلىشۇرۇش كېرەك بولغان تېكىست ئېلېمېنتى
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: ئەڭ كىچىك ھەرپ چوڭلۇقى (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: ئەڭ چوڭ ھەرپ چوڭلۇقى (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: نىشان CSS ئۆزگەرگۈچىسىنىڭ ئىسمى، بوش بولسا `el.style.fontSize` غا يېزىلىدۇ
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: رۇخسەت قىلىنغان ئەڭ كۆپ سىر سانى
+mioXfgeMOBZrVpWsELlc-g قايتۇرۇلۇش `[sync, stop]`: قولدا ھېسابلاش فۇنكسىيەسى ۋە idempotent تازىلاش فۇنكسىيەسى
+@README.md/uk/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Адаптивний розмір шрифту тексту
+xSfKS9MHBaaazEPukEGlmg Використовує вимірювання на позаекранному полотні та динамічне програмування для перенесення рядків, автоматично обчислюючи найбільш збалансований і відповідний ширині контейнера розмір шрифту без жодного переформатування DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+zG_KZwjMUadQKz1CY2-JMw Експорт за замовчуванням `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Повертає `[sync, stop]`. Якщо передано `prop`, записує у вказану CSS-змінну (наприклад, `'--hero-size'`), якщо опущено — записує безпосередньо у `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Компонент при кріпленні одразу виконує обчислення один раз та повторно використовує `watchLayout` з `dom/resize.js`, одночасно стежить за `ResizeObserver`, `document.fonts.ready` та `loadingdone`; після зміни тексту або мови викликається `sync()` для оновлення. Якщо вміст порожній або ширина контейнера дорівнює `0`, оновлення пропускається. Виклик `stop()` припиняє спостереження та видаляє записані інлайн-стилі або змінні.
+LMvfiiDTIGuTlieLjTsa-w Чисто алгоритмічний вхід `ui/textFit/fit.js` не залежить від DOM, його можна імпортувати окремо та повторно використовувати під час тестування чи збірки.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Ручний запуск після зміни тексту
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Очищення під час розмонтування
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри та значення, що повертається
+wOlWgtR7-jVbf87oV-hJqw `el`: текстовий елемент, для якого потрібен адаптивний розмір шрифту
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: мінімальний розмір шрифту (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: максимальний розмір шрифту (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: назва цільової CSS-змінної; якщо порожня, записується в `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: максимально дозволена кількість рядків
+mioXfgeMOBZrVpWsELlc-g Повертає `[sync, stop]`: функцію ручного перерахунку та ідемпотентну функцію очищення
+@README.md/ur/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # متن کے فونٹ سائز خودکار فٹ
+xSfKS9MHBaaazEPukEGlmg آف اسکرین کیینس سے پیمائش اور ڈائنامک پروگرننگ سے لائن بریکنگ استعمال کرتے ہوئے، صفر DOM ریفلو کی پرتا میں کنٹینر کی چوڑائی کے مطابق سب سے متوازن فونٹ سائز خودکار طور پر محاسبہ کی جاتی ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+zG_KZwjMUadQKz1CY2-JMw ڈیفالٹ ایکسپورٹ `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)` ہے۔ ریٹرن `[sync, stop]`۔ `prop` گزرنے پر مقررہ CSS متغیر میں لکھا جاتا ہے (جیسے `'--hero-size'`)، چھوڑنے پر براہِ راست `fontSize` میں لکھا جاتا ہے۔
+9GhJUEGnf9tlOaUo3n9gyQ کمپوننٹ ماؤنٹ ہوتے ہی فوراً ایک بار حساب کیا جاتا ہے، اور `dom/resize.js` کے `watchLayout` کو واپس استعمال کرتے ہوئے `ResizeObserver`، `document.fonts.ready` اور `loadingdone` کو ایک ساتھ مانیٹر کیا جاتا ہے؛ متن یا زبان بدلتے ہی `sync()` کال کر کے ریفرش کیا جاتا ہے۔ مواد خالی ہو یا کنٹینر کی چوڑائی `0` ہو تو اپڈیٹ چھوڑ دی جاتی ہے۔ `stop()` کال کرنے سے مانیٹرنگ ختم ہو جاتی ہے اور لکھے گئے ان لائن اسٹائل یا متغیرات صاف کر دیے جاتے ہیں۔
+LMvfiiDTIGuTlieLjTsa-w خالص الگورتھم انٹری `ui/textFit/fit.js` DOM پر انحصار نہیں کرتا، الگ درآمد کیا جا سکتا ہے اور ٹیسٹنگ یا بلڈ کے مرحلے میں دوبارہ استعمال ہو سکتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // متن بدلنے کے بعد دستی طور پر متحرک کریں
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // آن ماؤنٹنگ پر صفائی کریں
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پیرامیٹرز اور واپسی قیمتیں
+wOlWgtR7-jVbf87oV-hJqw `el`: خودکار فونٹ سائز فٹ کرنے کے لیے مطلوبہ متن عنصر
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: کم از کم فونٹ سائز (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: زیادہ سے زیادہ فونٹ سائز (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: مقصد CSS متغیر کا نام، خالی ہونے پر `el.style.fontSize` میں لکھا جاتا ہے
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: اجازت یافتہ زیادہ سے زیادہ لائنوں کی تعداد
+mioXfgeMOBZrVpWsELlc-g ریٹرن `[sync, stop]`: دستی ری کیلکولیشن فنکشن اور آئیڈیمپوٹنٹ صفائی فنکشن
+@README.md/uz/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Matn shrift o'lchamining avtomatik moslashuvi
+xSfKS9MHBaaazEPukEGlmg Offscreen canvas orqali o'lchash va dinamik dasturlash asosida qatorlarni ajratish usuli yordamida, nol DOM reflow shartida konteyner kengligiga eng mos va muvozanatli shrift o'lchamini avtomatik hisoblaydi.
+GLXeXqmhCV9wpm0sDhpnQA # Integratsiya asosiy nuqtalari
+zG_KZwjMUadQKz1CY2-JMw Standart eksport: `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Qaytariladi: `[sync, stop]`. `prop` berilganda belgilangan CSS o'zgaruvchisiga yoziladi (masalan, `'--hero-size'`), kiritilmagan holida to'g'ridan-to'g'ri `fontSize` ga yoziladi.
+9GhJUEGnf9tlOaUo3n9gyQ Komponent montaj paytida darhol bir marta hisoblanadi va `dom/resize.js` dagi `watchLayout` dan qayta foydalanib, `ResizeObserver`, `document.fonts.ready` hamda `loadingdone` ni bir vaqtda kuzatadi; matn yoki til almashgandan soʻng `sync()` chaqirib yangilanadi. Kontent boʻsh yoki konteyner kengligi `0` boʻlsa, yangilanish oʻtkazib yuboriladi. `stop()` chaqirilsa, kuzatuv boʻshtiriladi va yozilgan inline uslublar yoki oʻzgaruvchilar tozalanyladi.
+LMvfiiDTIGuTlieLjTsa-w Saf algoritm kirish nuqtasi `ui/textFit/fit.js` DOM'ga bog'liq emas, alohida import qilinib test yoki build bosqichida qayta ishlash mumkin.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish namunalari
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Matn o'zgargach qo'lda chaqirish
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Unmount qilishda tozalash
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlar va qaytariladigan qiymat
+wOlWgtR7-jVbf87oV-hJqw `el`: moslashuvchan shrift o'lchami talab qilinadigan matn elementi
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: minimal shrift o'lchami (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: maksimal shrift o'lchami (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: maqsad CSS o'zgaruvchisining nomi, bo'sh bo'lsa `el.style.fontSize` ga yoziladi
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: ruxsat etilgan maksimal qator soni
+mioXfgeMOBZrVpWsELlc-g Qaytariladi `[sync, stop]`: qo'lda qayta hisoblash funksiyasi va idempotent tozalash funksiyasi
+@README.md/vi/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # Tự động điều chỉnh cỡ chữ văn bản
+xSfKS9MHBaaazEPukEGlmg Dùng canvas ngoài màn hình để đo và thuật toán lập trình động để ngắt dòng, tự động tính toán cỡ chữ cân bằng nhất và khớp với độ rộng container mà không gây reflow DOM.
+GLXeXqmhCV9wpm0sDhpnQA # Điểm tích hợp chính
+zG_KZwjMUadQKz1CY2-JMw Mặc định xuất `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`. Trả về `[sync, stop]`. Khi truyền `prop`, ghi vào biến CSS chỉ định (ví dụ `'--hero-size'`); khi bỏ qua thì ghi trực tiếp vào `fontSize`.
+9GhJUEGnf9tlOaUo3n9gyQ Thành phần ngay khi được gắn sẽ tính toán một lần, đồng thời tái sử dụng `watchLayout` trong `dom/resize.js` để cùng lúc theo dõi `ResizeObserver`, `document.fonts.ready` và `loadingdone`; sau khi chuyển văn bản hoặc ngôn ngữ, gọi `sync()` để làm mới. Khi nội dung trống hoặc chiều rộng container là `0` thì bỏ qua cập nhật. Gọi `stop()` sẽ ngắt các bộ theo dõi và xóa style inline hoặc biến đã ghi.
+LMvfiiDTIGuTlieLjTsa-w Lộ nhập thuật toán thuần `ui/textFit/fit.js` không phụ thuộc DOM, có thể import riêng và tái sử dụng trong giai đoạn test hoặc build.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // Gọi thủ công khi văn bản thay đổi
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // Dọn dẹp khi unmount
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Tham số và giá trị trả về
+wOlWgtR7-jVbf87oV-hJqw `el`: Phần tử văn bản cần tự động điều chỉnh cỡ chữ
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`: Cỡ chữ tối thiểu (px)
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`: Cỡ chữ tối đa (px)
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`: Tên biến CSS đích, nếu trống thì ghi vào `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`: Số dòng tối đa cho phép
+mioXfgeMOBZrVpWsELlc-g Trả về `[sync, stop]`: hàm tính lại thủ công và hàm dọn dẹp idempotent
+@README.md/zh-TW/TkS2Cth0G3ElGiiTncQ7Ng
+y7BhEN_jggt0a00XWFWUIQ # 文字字級自適應
+xSfKS9MHBaaazEPukEGlmg 使用離屏畫布測量與動態規劃斷行，在零 DOM 重排前提下自動計算最均衡且貼合容器寬度的字級。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+zG_KZwjMUadQKz1CY2-JMw 預設匯出 `textFit(el, min_size = 16, max_size = 26, prop = '', max_lines = 4)`。回傳 `[sync, stop]`。傳入 `prop` 時寫入指定 CSS 變數（例如 `'--hero-size'`），省略時直接寫入 `fontSize`。
+9GhJUEGnf9tlOaUo3n9gyQ 元件在掛載時立即計算一次，並複用 `dom/resize.js` 的 `watchLayout` 同時監聽 `ResizeObserver`、`document.fonts.ready` 與 `loadingdone`；文字或語言切換後呼叫 `sync()` 刷新。內容為空或容器寬度為 `0` 時跳過更新。呼叫 `stop()` 會斷開監聽並清除寫入的內聯樣式或變數。
+LMvfiiDTIGuTlieLjTsa-w 純演算法入口 `ui/textFit/fit.js` 不依賴 DOM，可單獨匯入並在測試或建置期重複使用。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+RS4ldjtHUFo7kZvVn23o-w const [sync, stop] = textFit(brief_el, 16, 26, '--hero-size')
+D-hN1gvtK9BaMkNSC5r2Rw // 文案變更後手動觸發
+gcE29HG_k1dxIRz3UWCjaA sync()
+fB8Ozm64cwP4HScoTONkUA // 卸載時清理
+aV5FT8P-wh-WHmk5_pJQAw stop()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 參數與回傳值
+wOlWgtR7-jVbf87oV-hJqw `el`：需要自適應字級的文字元素
+bI9MJO3QuBJcJ0Yo9yr-fQ `min_size = 16`：最小字級（px）
+_CcLOiRA-vbnRjy7A5JrTg `max_size = 26`：最大字級（px）
+3PquiXWid6R0A8SvMOvKlQ `prop = ''`：目標 CSS 變數名稱，為空則寫入 `el.style.fontSize`
+s_ChnQzBBpp6cicJMubiIQ `max_lines = 4`：允許的最大行數
+mioXfgeMOBZrVpWsELlc-g 回傳 `[sync, stop]`：手動重算函式與冪等清理函式

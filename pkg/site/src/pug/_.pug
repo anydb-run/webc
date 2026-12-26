@@ -1,0 +1,27 @@
+- const [title, seo, rss_li, theme, head_math, assets, mode] = p
+- const app = mode === 'app'
+- const s3 = mode === 's3'
+- const [nav_l_html, main_html] = s
+- const [lang] = c
+- const [, , , , langDir] = h
+doctype html
+html(lang=lang dir=langDir(lang))
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover")
+    title= title
+    if seo
+      != seo
+    each r in rss_li
+      link(rel="alternate" type="application/rss+xml" title=r[0] href=r[1])
+    if !app
+      link(rel="manifest" href="/site.webmanifest")
+      meta(name="theme-color" content=theme)
+    if head_math
+      != head_math
+    != assets
+  body(class=s3 ? 'W' : null)
+    header.Nav#Nav
+      .NavL#NavL!= nav_l_html
+      .NavR#NavR
+    main.SiteMain.PageW!= main_html

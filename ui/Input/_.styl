@@ -1,0 +1,189 @@
+.Input
+  --in-y -11px
+  --in-s 0.74
+  --in-pad 14px
+  --in-end 0px
+  --in-room calc(100% - 2 * var(--in-pad) - var(--in-end))
+  display flex
+  position relative
+  width 100%
+  min-width 0
+  height 52px
+  box-sizing border-box
+  border-radius 14px
+  background var(--bg-glass)
+  backdrop-filter blur(10px) saturate(150%)
+  border 1px solid var(--c-line)
+  box-shadow inset 0 1px 0 #ffffffd9, 0 1px 2px #00000008
+  cursor text
+  transition border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease
+
+  &:hover
+    background linear-gradient(180deg, #fffffff8 0%, #f7f8fac8 100%)
+    border-color #0000002e
+
+  &:focus-within
+    background linear-gradient(180deg, #ffffff 0%, #fafbfc 100%)
+    border-color var(--c-ink)
+    box-shadow 0 0 0 3px #00000012, 0 2px 8px #0000000a, inset 0 1px 0 #fff
+
+  // A scaled label's original box must not widen the page.
+  &:is(label)
+    overflow clip
+    padding-inline-end var(--in-end)
+
+  & > input
+    flex 1
+    min-width 0
+    margin 0
+    padding 21px var(--in-pad) 7px
+    box-sizing border-box
+    border none
+    outline none
+    background transparent
+    color var(--c-ink)
+    caret-color var(--c-main)
+    font-size 15px
+    font-weight 400
+    line-height 22px
+
+    &::placeholder
+      color transparent
+      transition color 0.16s ease
+
+    &:focus::placeholder
+      color var(--c-meta)
+      opacity 1
+
+  & > input + span
+    position absolute
+    inset-inline-start var(--in-pad)
+    top 50%
+    max-width var(--in-room)
+    color var(--c-sub)
+    font-size 15px
+    font-weight 400
+    line-height 20px
+    pointer-events none
+    user-select none
+    transform translateY(-50%) scale(1)
+    transform-origin left center
+    transition transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.18s ease
+
+    &:dir(rtl)
+      transform-origin right center
+
+  & > input:is(:focus, :not(:placeholder-shown), :autofill) + span
+    font-weight 500
+    letter-spacing 0.5px
+    max-width calc(var(--in-room) / var(--in-s))
+    transform translateY(calc(-50% + var(--in-y))) scale(var(--in-s))
+
+  & > input:focus + span
+    color var(--c-main)
+
+  &.Sm
+    --in-y -9px
+    --in-s 0.78
+    --in-pad 12px
+    height 42px
+    border-radius 10px
+
+    & > input, & > input + span
+      font-size 13px
+      line-height 18px
+
+    & > input
+      padding-block 17px 5px
+
+  &.Mono
+    & > input
+      font-size 13px
+
+    &.Sm > input
+      font-size 12px
+
+  &.Err
+    --c-main var(--c-err)
+    --c-sub var(--c-err)
+    border-color var(--c-err)
+
+    &:focus-within
+      box-shadow 0 0 0 3px #dc26261f, 0 2px 8px #dc262610, inset 0 1px 0 #fff
+
+  &:has(input:disabled)
+    background #f3f4f6a8
+    border-color var(--c-line)
+    cursor not-allowed
+    opacity 0.62
+
+  & > input:disabled
+    color var(--c-sub)
+    cursor not-allowed
+
+  @media (max-width 640px)
+    --in-s 0.69
+
+    & > input, & > input + span
+      font-size 16px
+
+    &.Sm
+      --in-y -10px
+      --in-s 0.72
+      height 46px
+
+      & > input
+        font-size 16px
+        line-height 20px
+        padding-top 19px
+
+      & > input + span
+        font-size 15px
+
+    &.Mono > input, &.Mono.Sm > input
+      font-size 16px
+
+.InputRow
+  display flex
+  width 100%
+  min-width 0
+
+  &>.Input
+    flex 1
+
+.InputAction
+  position relative
+  width 100%
+  min-width 0
+
+  &>.Input
+    --in-end 42px
+
+    &:has(input:disabled)+.BtnIco
+      display none
+
+  &>.BtnIco
+    position absolute
+    inset-inline-end 9px
+    inset-block 0
+    margin-block auto
+
+.InputError
+  color var(--c-err)
+  font-size 13px
+  line-height 1.45
+  overflow-wrap anywhere
+
+  &:empty
+    display none
+
+  &.InputHint
+    margin 6px 12px 0
+
+.InputStack
+  display flex
+  flex-direction column
+  gap var(--input-gap, 14px)
+
+  &>.InputError.InputHint
+    margin-top calc(6px - var(--input-gap, 14px))

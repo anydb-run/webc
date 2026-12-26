@@ -1,0 +1,16 @@
+- const [, , , , , , body] = p
+- const [lang, , site_name, , t, nav_li] = c
+- const [hrefOf] = h
+- const nav_li_cta = nav_li.filter((n) => n[1] !== 'index').slice(0, 2)
+- const brief = t.brief || ''
+section.HomePage.Center.PageStack
+  .HomeHero.Prose
+    .H1.Start
+      h1= t.title || site_name
+      if brief
+        .Brief= brief
+      if nav_li_cta.length
+        .HomeActs
+          each nav, idx in nav_li_cta
+            a(key=nav[1] class=(idx === 0 ? 'Btn LgBtn Main' : 'Btn LgBtn') href=hrefOf(lang, nav[1]))= (nav[0] ? t[nav[0]] : '') || nav[0] || nav[1]
+  article.Md.Prose!= body

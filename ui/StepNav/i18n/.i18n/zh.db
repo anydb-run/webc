@@ -1,0 +1,1660 @@
+$oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # 在同一容器内前进和返回
+MQvzuKja5Sf_lw_qbuLb4w 每次打开下一页，先清理上一页的节点和监听。返回时调用指定函数重建页面，不缓存密码、验证码等表单内容。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? '详情' : '列表', '返回列表')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, '查看详情')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` 挂载新页面，返回 `[header, un_li]`。将本页清理函数加入 `un_li`。
+-x5xHqeFoc3rp32prQEbTA 需要标题时调用一次 `header()`。用 `init(title, backLabel)` 更新文案，或将标签栏放入 `head`。调用 `setBack(fn)` 更改返回操作，传入 `undefined` 隐藏返回按钮。
+V6L4C2napA399WrRJ6ofew `nav.back()` 与点击返回按钮作用相同。离开容器调用 `nav.unmount()`。
+@README.md/af/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Vorentoe en terug in dieselfde houer
+MQvzuKja5Sf_lw_qbuLb4w Elke keer wat die volgende bladsy oopgemaak word, skoon eers die vorige bladsy se knope en luisteraars op. Wanneer teruggegaan word, roep die gespesifiseerde funksie aan om die bladsy te heropbou; buffer nie vorm-inhoud soos wagwoorde, verifikasiekodes ens. nie.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Besonderhede' : 'Lys', 'Terug na lys')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Bekyk besonderhede')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monteer 'n nuwe bladsy en retourneer `[header, un_li]`. Voeg die opruimingfunksie van hierdie bladsy by `un_li`.
+-x5xHqeFoc3rp32prQEbTA Roep `header()` een keer op as 'n titel benodig word. Gebruik `init(title, backLabel)` om die teks te werkstellig, of plaas die etiketbalk in `head`. Roep `setBack(fn)` op om die terugknoppie-handling te verander; koppel `undefined` om die terugknoppie te verborge.
+V6L4C2napA399WrRJ6ofew `nav.back()` het dieselfde effek as die terugknoppie te druk. Om die houer te verlaat, roep `nav.unmount()` op.
+@README.md/am/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # በአንድ ኮንቴነር ውስጥ ወደፊት መሄድና መመለስ
+MQvzuKja5Sf_lw_qbuLb4w የቀጣዩን ገጽ በሚከፍቱበት ጊዜ፣ የቀደመውን ገጽ ኖዶችና ሊስነሮች መጀመሪያ ያጽዱ። ሲመለሱ፣ የተወሰነውን ፋንክሽን ጠርተው ገጹን እንደገና ይገነቡ፤ እንደ ቃለ ምስጢርና የማረጋገጫ ኮድ ያሉ የቅጽ ይዘቶችንም አይቀምሱ።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ዝርዝር መረጃ' : 'ዝርዝር', 'ወደ ዝርዝር መመለስ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ዝርዝር መረጃን ማየት')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` አዲስ ገጽን ያስገባል፣ `[header, un_li]` ይመልሳል። የዚህን ገጽ የማጽዳት ፋንክሽን ወደ `un_li` ይጨምራል።
+-x5xHqeFoc3rp32prQEbTA ርዕስ ሲያስፈልግ `header()`ን አንድ ጊዜ ጠርቱ። `init(title, backLabel)`ን በመጠቀም ጽሑፎቹን ያዘምኑ፣ ወይም የመለያዎቹን ባር ወደ `head` ያስገቡ። `setBack(fn)`ን በመጠቀም የመመለሻውን እርምጃ ይቀይሩ፤ `undefined`ን ስትላክሉ የመመለሻውን ቁልፍ ይደብቁ።
+V6L4C2napA399WrRJ6ofew `nav.back()` ከመመለሻ ቁልፉን ማጠቃቀም ጋር ተመሳሳይ ሚና አለው። ከኮንቴነሩ ሲወጡ `nav.unmount()`ን ጠርቱ።
+@README.md/ar/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # التنقل للأمام والرجوع داخل نفس الحاوية
+MQvzuKja5Sf_lw_qbuLb4w عند فتح الصفحة التالية في كل مرة، امسح أولاً عقد الصفحة السابقة ومستمعاتها. عند الرجوع، استدعِ الدالة المحددة لإعادة بناء الصفحة دون تخزين محتويات النماذج مثل كلمات المرور ورموز التحقق مؤقتًا.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'التفاصيل' : 'القائمة', 'الرجوع إلى القائمة')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'عرض التفاصيل')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` يثبّت صفحة جديدة ويُرجع `[header, un_li]`. أضف دالة مسح هذه الصفحة إلى `un_li`.
+-x5xHqeFoc3rp32prQEbTA عند الحاجة إلى عنوان، استدعِ `header()` مرة واحدة. استخدم `init(title, backLabel)` لتحديث النصوص، أو ضع شريط التسميات داخل `head`. استدعِ `setBack(fn)` لتغيير عملية الرجوع، ومرّر `undefined` لإخفاء زر الرجوع.
+V6L4C2napA399WrRJ6ofew `nav.back()` يؤدي نفس وظيفة النقر على زر الرجوع. عند مغادرة الحاوية، استدعِ `nav.unmount()`.
+@README.md/as/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # একেটা কণ্টেইনাৰৰ ভিতৰত আগুৱাই যোৱা আৰু উভতি অহা
+MQvzuKja5Sf_lw_qbuLb4w প্ৰতিবাৰ পৰৱৰ্তী পৃষ্ঠা খোলাৰ সময়ত প্ৰথমে পূৰ্বৰ পৃষ্ঠাৰ ন’ড আৰু লিছেনাৰসমূহ মচি পেলায়। উভতি অহাৰ সময়ত নিৰ্দিষ্ট ফাংচন কল কৰি পৃষ্ঠা পুনৰ নিৰ্মাণ কৰা হয়; পাসৱৰ্ড, পৰীক্ষা-ক’ড আদি ফৰ্মৰ বিষয়বস্তু কেছ কৰি ৰখা নহয়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'বিৱৰণ' : 'তালিকা', 'তালিকালৈ উভতি যাওক')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'বিৱৰণ চাওক')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)`-এ নতুন পৃষ্ঠা মাউণ্ট কৰে আৰু `[header, un_li]` ৰিটাৰ্ন কৰে। এই পৃষ্ঠাটো মচি পেলোৱা ফাংচনটো `un_li`-ত যোগ কৰা হয়।
+-x5xHqeFoc3rp32prQEbTA শিৰোনামৰ প্ৰয়োজন হ’লে `header()` এবাৰ কল কৰক। `init(title, backLabel)` ব্যৱহাৰ কৰি পাঠ্য আপডেট কৰক, অথবা টেব বাৰটো `head`-ত থোৱা কৰক। `setBack(fn)` কল কৰি উভতি অহাৰ অপাৰেচন সলনি কৰক; `undefined` পাঠালে উভতি অহা বুটামটো লুকুৱাই দিয়ে।
+V6L4C2napA399WrRJ6ofew `nav.back()`-ৰ কাৰ্যকলাপ উভতি অহা বুটামত ক্লিক কৰাৰ সমান। কণ্টেইনাৰ এৰি যাওঁতে `nav.unmount()` কল কৰক।
+@README.md/az/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Eyni konteyner daxilində irəliləmək və geri qayıtmaq
+MQvzuKja5Sf_lw_qbuLb4w Hər dəfə növbəti səhifə açıldıqda əvvəlki səhifənin düyünləri və dinamikaları əvvəlcə təmizlənir. Geri qayıdanda səhifəni yenidən yaratmaq üçün göstərilən funksiya çağırılır; parol, təsdiq kodu və digər forma məzmunu keşlənmir.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Təfərrüat' : 'Siyahı', 'Siyahıya qayıt')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Təfərrüata bax')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` yeni səhifəni yerləşdirir və `[header, un_li]` qaytarır. Cari səhifənin təmizləmə funksiyası `un_li` siyahısına əlavə olunur.
+-x5xHqeFoc3rp32prQEbTA Başlıq tələb olunduqda `header()` bir dəfə çağırılmalıdır. Mətni yeniləmək üçün `init(title, backLabel)` istifadə edin və ya nişan panelini `head` yerləşdirin. Geri qayıtma əməliyyatını dəyişmək üçün `setBack(fn)` çağırın; `undefined` ötürüldükdə geri düyməsi gizlədilir.
+V6L4C2napA399WrRJ6ofew `nav.back()` geri düyməsinə klikləməklə eyni işi görür. Konteynerdən çıxarkən `nav.unmount()` çağırın.
+@README.md/be/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Пераход наперад і назад у адным кантэйнеры
+MQvzuKja5Sf_lw_qbuLb4w Пры кожным адкрыцці наступнай старонкі спачатку ачышчайце вузлы і слухачы папярэдняй старонкі. Пры вяртанні выклікайце указаную функцыю для перабудовы старонкі; не кэшуйце змест формаў, напрыклад паролі і коды праверкі.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Падрабязнасці' : 'Спіс', 'Вярнуцца ў спіс')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Паглядзець падрабязнасці')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` далучае новую старонку і вяртае `[header, un_li]`. Дадайце функцыю ачысткі гэтай старонкі ў `un_li`.
+-x5xHqeFoc3rp32prQEbTA Калі патрэбны загаловак, адзін раз выклікайце `header()`. Абнаўляйце тэкст праз `init(title, backLabel)` або змяшчайце панэль укладак у `head`. Выклікайце `setBack(fn)`, каб змяніць дзеянне вяртання; перадайце `undefined`, каб схаваць кнопку вяртання.
+V6L4C2napA399WrRJ6ofew `nav.back()` дзейнічае гэтак жа, як націск кнопкі вяртання. Пры выхадзе з кантэйнера выклікайце `nav.unmount()`.
+@README.md/bg/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Напред и назад в един и същ контейнер
+MQvzuKja5Sf_lw_qbuLb4w При всяко отваряне на следващата страница първо се изчистват възлите и слушателите от предишната. При връщане се извиква зададена функция за пресъздаване на страницата, като съдържанието на формуляри като пароли и кодове за потвърждение не се кешира.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Подробности' : 'Списък', 'Връщане към списъка')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Виж детайли')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` монтира нова страница и връща `[header, un_li]`. Функцията за изчистване на текущата страница се добавя към `un_li`.
+-x5xHqeFoc3rp32prQEbTA Когато е необходимо заглавие, извикайте `header()` веднъж. Актуализирайте текста с `init(title, backLabel)` или поставете лентата с раздели в `head`. Извикайте `setBack(fn)`, за да промените действието при връщане; предайте `undefined`, за да скриете бутона за връщане.
+V6L4C2napA399WrRJ6ofew `nav.back()` има същия ефект като щракване върху бутона за връщане. При напускане на контейнера извикайте `nav.unmount()`.
+@README.md/bn/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # একই কনটেইনারের ভেতর এগিয়ে যাওয়া ও ফিরে আসা
+MQvzuKja5Sf_lw_qbuLb4w প্রতিবার পরের পৃষ্ঠা খোলার আগে আগের পৃষ্ঠার নোড ও লিসেনারগুলো পরিষ্কার করুন। ফিরে আসার সময় নির্দিষ্ট ফাংশনটি ডাকিয়ে পৃষ্ঠাটি পুনরায় তৈরি করুন; পাসওয়ার্ড, ভেরিফিকেশন কোড ইত্যাদি ফর্মের তথ্য ক্যাশ করবেন না।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'বিস্তারিত' : 'তালিকা', 'তালিকায় ফিরে যান')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'বিস্তারিত দেখুন')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` নতুন পৃষ্ঠা মাউন্ট করে `[header, un_li]` ফেরত দেয়। বর্তমান পৃষ্ঠা পরিষ্কার করার ফাংশনটি `un_li`-তে যোগ করুন।
+-x5xHqeFoc3rp32prQEbTA শিরোনাম প্রয়োজন হলে একবার `header()` ডাকুন। `init(title, backLabel)` ব্যবহার করে লেখা আপডেট করুন, অথবা ট্যাব বারটি `head`-এ রাখুন। `setBack(fn)` ডাকিয়ে ফিরে যাওয়ার অপারেশন পরিবর্তন করুন; `undefined` পাঠালে ফিরে যাওয়ার বোতামটি লুকিয়ে যাবে।
+V6L4C2napA399WrRJ6ofew `nav.back()` ফিরে যাওয়ার বোতামে ক্লিক করার সমান কাজ করে। কনটেইনার থেকে বেরিয়ে যাওয়ার সময় `nav.unmount()` ডাকুন।
+@README.md/ca/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avançar i tornar enrere dins del mateix contenidor
+MQvzuKja5Sf_lw_qbuLb4w Cada vegada que s'obre la pàgina següent, primer es netegen els nodes i els escoltadors de la pàgina anterior. En tornar, es crida la funció especificada per reconstruir la pàgina, sense emmagatzemar en memòria cau continguts de formularis com ara contrasenyes o codis de verificació.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalls' : 'Llista', 'Tornar a la llista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Veure detalls')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` munta una pàgina nova i retorna `[header, un_li]`. Afegeix la funció de neteja d'aquesta pàgina a `un_li`.
+-x5xHqeFoc3rp32prQEbTA Quan calgui un títol, crida `header()` una vegada. Actualitza el text amb `init(title, backLabel)` o insereix la barra de pestanyes a `head`. Crida `setBack(fn)` per canviar l'acció de tornada; passa `undefined` per amagar el botó de tornada.
+V6L4C2napA399WrRJ6ofew `nav.back()` fa el mateix que fer clic al botó de tornada. En sortir del contenidor, crida `nav.unmount()`.
+@README.md/ckb/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # پێشڕەوی و گەڕانەوە لە هەمان کۆنتەینەرەدا
+MQvzuKja5Sf_lw_qbuLb4w هەر جارێک لاپەڕەی داهاتوو دەکرێتەوە، سەرەتا نۆد و لێنراوەکانی لاپەڕەی پێشوو پاک دەکرێنەوە. کاتێک دەگەڕێیتەوە، فانکشنی دیاریکراو بانگ دەکرێت بۆ دووبارە دروستکردنەوەی لاپەڕەکە؛ ناوەڕۆکی فۆرم وەک وشەی نهێنی و کۆدی پشتڕاستکردنەوە کاش ناکرێت.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'وردەکاری' : 'لیست', 'گەڕانەوە بۆ لیست')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'بینینی وردەکاری')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` لاپەڕەی نوێ دابەش دەکات و `[header, un_li]` دەگەڕێنێتەوە. فانکشنی پاککردنەوەی ئەم لاپەڕەیە زیاد بکە بۆ `un_li`.
+-x5xHqeFoc3rp32prQEbTA ئەگەر ناونیشان پێویستە، جارێک `header()` بانگ بکە. بۆ نوێکردنەوەی دەقەکان `init(title, backLabel)` بەکاربهێنە، یان تابی لیستەکە بخەرە ناو `head`. بۆ گۆڕینی کرداری گەڕانەوە `setBack(fn)` بانگ بکە؛ `undefined` بنێرە بۆ شاردنەوەی دوگمەی گەڕانەوە.
+V6L4C2napA399WrRJ6ofew `nav.back()` هەمان کاری دوگمەی گەڕانەوە دەکات. کاتێک کۆنتەینەرەکە جێدەهێڵیت، `nav.unmount()` بانگ بکە.
+@README.md/cs/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Posouvání vpřed a zpět v rámci stejného kontejneru
+MQvzuKja5Sf_lw_qbuLb4w Při otevření další stránky se nejprve odstraní uzly a posluchače z předchozí stránky. Při návratu se stránka znovu vytvoří pomocí zadané funkce; obsah formulářů, jako jsou hesla nebo ověřovací kódy, se neukládá do mezipaměti.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Podrobnosti' : 'Seznam', 'Zpět na seznam')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Zobrazit podrobnosti')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` namontuje novou stránku a vrátí `[header, un_li]`. Funkci pro vyčištění této stránky přidejte do `un_li`.
+-x5xHqeFoc3rp32prQEbTA Je-li potřeba nadpis, zavolejte jednou `header()`. Aktualizujte text pomocí `init(title, backLabel)` nebo vložte panel se záložkami do `head`. Pomocí `setBack(fn)` změňte akci při návratu; předáním `undefined` tlačítko zpět skryjete.
+V6L4C2napA399WrRJ6ofew `nav.back()` funguje stejně jako kliknutí na tlačítko zpět. Při opuštění kontejneru zavolejte `nav.unmount()`.
+@README.md/cy/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Symud ymlaen a nôd o fewn yr un cynhwysydd
+MQvzuKja5Sf_lw_qbuLb4w Bob tro agorir y dudalen nesaf, glanhewch nodau a gwrthyddion y dudalen flaenorol yn gyntaf. Wrth ddychwelyd, galwch y ffwythiant penodedig i ail-lunio'r dudalen, heb gogi cynnwys ffurflenni fel cyfrineiriau a chodau dilysu.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Manylion' : 'Rhestr', 'Dychwelyd i'r Rhestr')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Gweld manylion')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` yn gosod tudalen newydd, gan ddychwelyd `[header, un_li]`. Ychwanegwch y ffwythiant glanhau ar gyfer y dudalen hon at `un_li`.
+-x5xHqeFoc3rp32prQEbTA Pan fo angen teitl, galwch `header()` unwaith. Defnyddiwch `init(title, backLabel)` i ddiweddaru'r labeli, neu rhowch y bar labeli yn `head`. Galwch `setBack(fn)` i newid y gweithred dychwelyd, a phasio `undefined` i guddio'r botwm dychwelyd.
+V6L4C2napA399WrRJ6ofew `nav.back()` yn gweithredu fel clic ar y botwm dychwelyd. Wrth adael y cynhwysydd, galwch `nav.unmount()`.
+@README.md/da/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Gå fremad og tilbage i den samme container
+MQvzuKja5Sf_lw_qbuLb4w Hver gang den næste side åbnes, ryddes først knudepunkterne og lytterne fra den forrige side. Ved tilbagevenden kaldes den angivne funktion til at genoprette siden; der caches ikke formularindhold som adgangskoder eller bekræftelseskoder.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaljer' : 'Liste', 'Tilbage til liste')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Se detaljer')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monterer en ny side og returnerer `[header, un_li]`. Føj sidens oprydningsfunktion til `un_li`.
+-x5xHqeFoc3rp32prQEbTA Kald `header()` én gang, når en titel er nødvendig. Brug `init(title, backLabel)` til at opdatere teksten, eller placer fanefeltet i `head`. Kald `setBack(fn)` for at ændre tilbagevenden; overfør `undefined` for at skjule tilbageknappen.
+V6L4C2napA399WrRJ6ofew `nav.back()` har samme virkning som at klikke på tilbageknappen. Kald `nav.unmount()` ved forladelse af containeren.
+@README.md/de/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Vor- und Zurücknavigation im selben Container
+MQvzuKja5Sf_lw_qbuLb4w Beim Öffnen der nächsten Seite werden zunächst die Knoten und Listener der vorherigen Seite bereinigt. Beim Zurückkehren ruft die angegebene Funktion die Seite neu auf; Formularinhalte wie Passwörter oder Prüfzeichen werden nicht zwischengespeichert.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Details' : 'Liste', 'Zurück zur Liste')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Details anzeigen')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` montiert eine neue Seite und gibt `[header, un_li]` zurück. Die Bereinigungsfunktion der aktuellen Seite wird in `un_li` eingetragen.
+-x5xHqeFoc3rp32prQEbTA Wird ein Titel benötigt, `header()` einmal aufrufen. Den Text mit `init(title, backLabel)` aktualisieren oder die Label-Leiste in `head` einfügen. Das Zurück-Verhalten mit `setBack(fn)` ändern; bei Übergabe von `undefined` wird der Zurück-Button ausgeblendet.
+V6L4C2napA399WrRJ6ofew `nav.back()` entspricht einem Klick auf den Zurück-Button. Beim Verlassen des Containers `nav.unmount()` aufrufen.
+@README.md/el/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Προχωρήστε και επιστρέψτε εντός του ίδιου περιέκτη
+MQvzuKja5Sf_lw_qbuLb4w Κάθε φορά που ανοίγει η επόμενη σελίδα, καθαρίζονται πρώτα οι κόμβοι και οι ακροατές της προηγούμενης. Κατά την επιστροφή καλείται η καθορισμένη συνάρτηση για την επανασύσταση της σελίδας, χωρίς αποθήκευση στο cache περιεχομένου φόρμας όπως κωδικοί πρόσβασης και κωδικοί επαλήθευσης.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Λεπτομέρειες' : 'Λίστα', 'Επιστροφή στη λίστα')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Προβολή λεπτομερειών')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` εγκαθιστά τη νέα σελίδα και επιστρέφει `[header, un_li]`. Προσθέτει τη συνάρτηση καθαρισμού αυτής της σελίδας στο `un_li`.
+-x5xHqeFoc3rp32prQEbTA Αν απαιτείται τίτλος, καλέστε μία φορά το `header()`. Χρησιμοποιήστε το `init(title, backLabel)` για την ενημέρωση του κειμένου ή τοποθετήστε τη γραμμή καρτελών στο `head`. Καλέστε το `setBack(fn)` για να αλλάξετε τη λειτουργία επιστροφής· περάστε `undefined` για να αποκρύψετε το κουμπί επιστροφής.
+V6L4C2napA399WrRJ6ofew `nav.back()` έχει την ίδια λειτουργία με το πάτημα του κουμπιού επιστροφής. Για αποχώρηση από τον περιέκτη, καλέστε το `nav.unmount()`.
+@README.md/en/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Navigating forward and backward within the same container
+MQvzuKja5Sf_lw_qbuLb4w Each time you open the next page, first clear the nodes and listeners of the previous page. When returning, call the specified function to rebuild the page without caching form content such as passwords or verification codes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Details' : 'List', 'Back to List')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'View Details')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` mounts a new page and returns `[header, un_li]`. Add the cleanup function for this page to `un_li`.
+-x5xHqeFoc3rp32prQEbTA Call `header()` once when a title is needed. Use `init(title, backLabel)` to update the text, or place the tab bar in `head`. Call `setBack(fn)` to change the back action; pass `undefined` to hide the back button.
+V6L4C2napA399WrRJ6ofew `nav.back()` has the same effect as clicking the back button. Call `nav.unmount()` when leaving the container.
+@README.md/eo/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avancado kaj revenado ene de la sama ujo
+MQvzuKja5Sf_lw_qbuLb4w Ĉiufoje kiam oni malfermas la sekvan paĝon, oni unue forigas la nodojn kaj aŭskultantojn de la antaŭa paĝo. Kiam oni revenas, oni alvokas la indikitajn funkciojn por rekonstrui la paĝon, sen konservi en kachero formulajn enhavojn kiel pasvortojn kaj kontrolkodojn.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaloj' : 'Listo', 'Reveni al la listo')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Vidi detalojn')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` montas novan paĝon, redonas `[header, un_li]`. Aldonu la forigan funkcion de tiu paĝo al `un_li`.
+-x5xHqeFoc3rp32prQEbTA Kiam bezonas la titolo, alvoku `header()` unufoje. Ĝisdatigu la tekston per `init(title, backLabel)`, aŭ metu la etikedan bendon en `head`. Alvoku `setBack(fn)` por ŝanĝi la revenan agon; transdonu `undefined` por kaŝi la revenan butonon.
+V6L4C2napA399WrRJ6ofew `nav.back()` funkcias same kiel klako sur la revena butono. Kiam oni forlasas la ujon, alvoku `nav.unmount()`.
+@README.md/es/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avanzar y retroceder dentro del mismo contenedor
+MQvzuKja5Sf_lw_qbuLb4w Cada vez que se abre la página siguiente, se eliminan primero los nodos y los listeners de la página anterior. Al retroceder se llama a la función especificada para reconstruir la página, sin almacenar en caché el contenido de formularios como contraseñas o códigos de verificación.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalles' : 'Lista', 'Volver a la lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Ver detalles')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monta una nueva página y devuelve `[header, un_li]`. Añade la función de limpieza de esta página a `un_li`.
+-x5xHqeFoc3rp32prQEbTA Cuando se necesite un título, llama una vez a `header()`. Usa `init(title, backLabel)` para actualizar el texto, o coloca la barra de pestañas en `head`. Llama a `setBack(fn)` para cambiar la acción de retroceso; pasa `undefined` para ocultar el botón de retroceso.
+V6L4C2napA399WrRJ6ofew `nav.back()` tiene el mismo efecto que pulsar el botón de retroceso. Al salir del contenedor, llama a `nav.unmount()`.
+@README.md/et/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Samas konteineris edasi ja tagasi liikumine
+MQvzuKja5Sf_lw_qbuLb4w Iga järgmise lehe avamisel puhastatakse esmalt eelmise lehe sõlmed ja kuulajad. Tagasi pöördudes kutsutakse määratud funktsiooni, et leht uuesti konstrueerida; parooli, kinnituskoodi ega muid vormivälje sisu vahemällu ei hoita.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Üksikasjad' : 'Loend', 'Tagasi loendile')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Vaata üksikasju')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` paigaldab uue lehe ja tagastab `[header, un_li]`. Käesoleva lehe puhastusfunktsioon lisatakse `un_li` hulka.
+-x5xHqeFoc3rp32prQEbTA Pealkirja vajaduse korral kutsutakse üks kord `header()`. Teksti uuendatakse `init(title, backLabel)` abil või asetatakse vahelehtede riba `head`-i. `setBack(fn)` abil muudetakse tagasilülitust; `undefined` sisestamisel peidetakse tagasinupp.
+V6L4C2napA399WrRJ6ofew `nav.back()` toimib samamoodi nagu tagasinupu klõpsamine. Konteinerist lahkumisel kutsutakse `nav.unmount()`.
+@README.md/eu/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Kontainer berean aurrera eta atzera joatea
+MQvzuKja5Sf_lw_qbuLb4w Orri hurrengoa ireki bakoitzean, aurreko orriko nodoak eta entzuleak garbitu lehenik. Atzera egitean, deitu adierazitako funtzioari orria berreraikitzeko; ez gorde cachean pasahitzak, egiaztapen-kodeak edo formularioko beste eduki batzuk.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Xehetasunak' : 'Zerrenda', 'Itzuli zerrendara')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Ikusi xehetasunak')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` funtzioak orri berria muntatzen du, eta `[header, un_li]` itzultzen du. Gehitu orri honetako garbitze-funtzioa `un_li`-ra.
+-x5xHqeFoc3rp32prQEbTA Titulu bat behar denean, deitu behin `header()` funtzioari. Erabili `init(title, backLabel)` testuak eguneratzeko, edo sartu fitxa-barra `head` barruan. Deitu `setBack(fn)`-ri atzerako ekintza aldatzeko; pasa `undefined` atzera botoia ezkutatzeko.
+V6L4C2napA399WrRJ6ofew `nav.back()`-ek atzera botoia sakatzearen berdina egiten du. Kontainerretik irtetean, deitu `nav.unmount()`-ri.
+@README.md/fa/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # حرکت به جلو و بازگشت درون یک کانتینر
+MQvzuKja5Sf_lw_qbuLb4w هر بار که صفحهٔ بعدی باز می‌شود، ابتدا گره‌ها و شنونده‌های صفحهٔ قبلی پاک‌سازی می‌شوند. هنگام بازگشت، تابع مشخص‌شده فراخوانی می‌شود تا صفحه دوباره ساخته شود؛ محتوای فرم‌هایی مانند رمز عبور و کد تأیید در کش ذخیره نمی‌شود.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'جزئیات' : 'لیست', 'بازگشت به لیست')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'مشاهدهٔ جزئیات')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` صفحهٔ جدید را نصب می‌کند و `[header, un_li]` را برمی‌گرداند. تابع پاک‌سازی این صفحه را به `un_li` اضافه کنید.
+-x5xHqeFoc3rp32prQEbTA اگر عنوان لازم است، یک بار `header()` را فراخوانی کنید. با `init(title, backLabel)` متن‌ها را به‌روزرسانی کنید یا نوار برگه‌ها را در `head` قرار دهید. با فراخوانی `setBack(fn)` عملیات بازگشت را تغییر دهید؛ اگر `undefined` پاس داده شود، دکمهٔ بازگشت پنهان می‌شود.
+V6L4C2napA399WrRJ6ofew `nav.back()` همان عملکردی را دارد که کلیک روی دکمهٔ بازگشت دارد. هنگام خروج از کانتینر، `nav.unmount()` را فراخوانی کنید.
+@README.md/fi/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Siirtyminen eteenpäin ja takaisin samassa säiliössä
+MQvzuKja5Sf_lw_qbuLb4w Jokaisella seuraavan sivun avaamisella tyhjennetään ensin edellisen sivun solmut ja kuuntelijat. Palattaessa kutsutaan määritettyä funktiota sivun uudelleen rakentamiseksi, eikä lomakkeen tietoja kuten salasanoja tai vahvistuskoodia tallenneta välimuistiin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Tiedot' : 'Luettelo', 'Takaisin luetteloon')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Katso tiedot')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` liittää uuden sivun ja palauttaa `[header, un_li]`. Lisää tämän sivun siivousfunktio `un_li`-luetteloon.
+-x5xHqeFoc3rp32prQEbTA Jos otsikko tarvitaan, kutsu `header()` kerran. Päivitä teksti käyttämällä `init(title, backLabel)` tai lisää välilehtipalkki `head`-osioon. Muuta paluutoimintoa kutsumalla `setBack(fn)`; välitä `undefined` piilottaaksesi paluupainikkeen.
+V6L4C2napA399WrRJ6ofew `nav.back()` toimii samoin kuin paluupainikkeen napsauttaminen. Kun säiliöstä poistutaan, kutsu `nav.unmount()`.
+@README.md/fr/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avancer et revenir au sein du même conteneur
+MQvzuKja5Sf_lw_qbuLb4w À chaque ouverture d'une nouvelle page, les nœuds et les écouteurs de l'ancienne page sont d'abord nettoyés. Lors du retour, la fonction spécifiée est appelée pour reconstruire la page, sans mettre en cache les données de formulaires telles que les mots de passe ou les codes de vérification.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Détails' : 'Liste', 'Retour à la liste')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Voir les détails')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monte une nouvelle page et renvoie `[header, un_li]`. Ajoutez la fonction de nettoyage de la page actuelle à `un_li`.
+-x5xHqeFoc3rp32prQEbTA Si un titre est nécessaire, appelez `header()` une fois. Mettez à jour le texte avec `init(title, backLabel)` ou insérez la barre d'onglets dans `head`. Appelez `setBack(fn)` pour modifier l'action de retour ; passez `undefined` pour masquer le bouton de retour.
+V6L4C2napA399WrRJ6ofew `nav.back()` a le même effet qu'un clic sur le bouton de retour. Pour quitter le conteneur, appelez `nav.unmount()`.
+@README.md/ga/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Dul ar aghaidh agus filleadh laistigh den choimeádán céanna
+MQvzuKja5Sf_lw_qbuLb4w Gach uair a osclaítear an chéad leathanach eile, glantar nóid agus éisteoirí an leathanaigh roimhe seo ar dtús. Ar fhilleadh, glaoitear ar an bhfeidhm shonraithe chun an leathanach a atógáil; ní choinnítear ábhar foirme ar nós pasfhocail ná cóid fíoraithe i dtaisce.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Sonraí' : 'Liosta', 'Filleadh ar an liosta')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Féach ar na sonraí')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA Greamaíonn `nav.open(body, onBack?)` leathanach nua agus filleann sé `[header, un_li]`. Cuir feidhm ghlanta an leathanaigh seo le `un_li`.
+-x5xHqeFoc3rp32prQEbTA Nuair a bhíonn teideal de dhíth, glaoigh ar `header()` uair amháin. Bain úsáid as `init(title, backLabel)` chun an téacs a nuashonrú, nó cuir an barra cluaisíní isteach in `head`. Glaoigh ar `setBack(fn)` chun an gníomh fillte a athrú; cuir `undefined` isteach chun an cnaipe fillte a cheilt.
+V6L4C2napA399WrRJ6ofew Bíonn an éifeacht chéanna ag `nav.back()` agus ag cliceáil ar an gcnaipe fillte. Nuair a fhágann tú an coimeádán, glaoigh ar `nav.unmount()`.
+@README.md/gd/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Aghaidh air adhart agus air ais taobh a-staigh an aon choinneamh
+MQvzuKja5Sf_lw_qbuLb4w Gach turas a thèid an duilleag a leanas fhosgladh, glan na nódan agus na cluasan bhon duilleag roimhe. Nuair a thèid air ais, cuir an gnìomh a chaidh ainmeachadh an gnìomh gus an duilleag ath-thogail; cha tèid susbaint foirm leithid facal-fairean no còdan dearbhaidh a chumail san tasglann.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Mion-fhiosrachadh' : 'Liosta', 'Air ais chun na liosta')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Sùil air mion-fhiosrachadh')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` a' ceangal duilleag ùr, a' tilleadh `[header, un_li]`. Cuir gnìomh glanaidh na duilleige seo ri `un_li`.
+-x5xHqeFoc3rp32prQEbTA Nuair a bhios tiotal a dhìth, cuir `header()` an gnìomh aon turas. Cleachd `init(title, backLabel)` gus an teacsa ùrachadh, no cuir an clàr-taibhse a-steach do `head`. Cuir `setBack(fn)` an gnìomh gus an gnìomh tilleadh atharrachadh; cuir `undefined` a-steach gus am putan tilleadh a chur à sealladh.
+V6L4C2napA399WrRJ6ofew `nav.back()` a' dèanamh an aon rud ri bhith a' briogadh air a' phutan tilleadh. Nuair a dh'fhàgas tu an coinneamh, cuir `nav.unmount()` an gnìomh.
+@README.md/gl/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avanzar e volver dentro do mesmo contedor
+MQvzuKja5Sf_lw_qbuLb4w Cada vez que se abre a páxina seguinte, limítanse primeiro os nós e os escoitadores da páxina anterior. Ao volver, chámase á función especificada para reconstruír a páxina, sen gardar en caché contidos de formularios como contrasinais nin códigos de verificación.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalles' : 'Lista', 'Volver á lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Ver detalles')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monta unha nova páxina e devolve `[header, un_li]`. Engádese a función de limpeza desta páxina en `un_li`.
+-x5xHqeFoc3rp32prQEbTA Cando se precise un título, chámase unha vez a `header()`. Actualízase o texto con `init(title, backLabel)` ou insírese a barra de pestañas en `head`. Chámase a `setBack(fn)` para cambiar a acción de volver; pásase `undefined` para ocultar o botón de volver.
+V6L4C2napA399WrRJ6ofew `nav.back()` ten o mesmo efecto que premer no botón de volver. Ao saír do contedor, chámase a `nav.unmount()`.
+@README.md/gu/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # એક જ કન્ટેનરમાં આગળ વધવું અને પાછા જવું
+MQvzuKja5Sf_lw_qbuLb4w દરેક વખતે આગલો પૃષ્ઠ ખોલતી વખતે, પહેલાં પાછલા પૃષ્ઠના નોડ્સ અને લિસનર્સને સાફ કરો. પાછા જતી વખતે નિર્દિષ્ટ ફંક્શન બોલાવીને પૃષ્ઠ ફરી બનાવો; પાસવર્ડ, વેરિફિકેશન કોડ જેવી ફોર્મ સામગ્રી કૅશમાં રાખશો નહીં.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'વિગતો' : 'સૂચિ', 'સૂચિ પર પાછા જાઓ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'વિગતો જુઓ')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` નવો પૃષ્ઠ માઉન્ટ કરે છે અને `[header, un_li]` પાછું આપે છે. આ પૃષ્ઠની સફાઈ ફંક્શનને `un_li`માં ઉમેરો.
+-x5xHqeFoc3rp32prQEbTA શીર્ષકની જરૂર હોય તો એક વખત `header()` બોલાવો. `init(title, backLabel)` વડે લખાણ અપડેટ કરો, અથવા ટૅબ બારને `head`માં મૂકો. `setBack(fn)` બોલાવીને પાછા જવાની ક્રિયા બદલો; `undefined` પાસ કરીને પાછા જવાનું બટન છુપાવો.
+V6L4C2napA399WrRJ6ofew `nav.back()` અને પાછા જવાના બટન પર ક્લિક કરવાથી સમાન અસર થાય છે. કન્ટેનર છોડતી વખતે `nav.unmount()` બોલાવો.
+@README.md/he/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # התקדמות וחזרה בתוך אותו מכל
+MQvzuKja5Sf_lw_qbuLb4w בכל פעם שנפתח עמוד הבא, מנקה תחילה את הצמתים ואת מאזיני האירועים של העמוד הקודם. בעת החזרה קוראים לפונקציה שצוינה כדי לבנות מחדש את העמוד, מבלי לאחסן במטמון תוכן של טפסים כגון סיסמאות וקודי אימות.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'פרטים' : 'רשימה', 'חזרה לרשימה')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'צפייה בפרטים')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` מרכיב עמוד חדש ומחזיר `[header, un_li]`. מוסיפים את פונקציית הניקוי של העמוד הנוכחי ל-`un_li`.
+-x5xHqeFoc3rp32prQEbTA כאשר נדרשת כותרת, קוראים פעם אחת ל-`header()`. משתמשים ב-`init(title, backLabel)` כדי לעדכן את הטקסט, או מוסיפים את סרגל הלשוניות ל-`head`. קוראים ל-`setBack(fn)` כדי לשנות את פעולת החזרה; העברת `undefined` תסתיר את כפתור החזרה.
+V6L4C2napA399WrRJ6ofew `nav.back()` פועל באותו אופן כמו לחיצה על כפתור החזרה. בעת יציאה מהמכל קוראים ל-`nav.unmount()`.
+@README.md/hi/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # एक ही कंटेनर में आगे बढ़ना और वापस जाना
+MQvzuKja5Sf_lw_qbuLb4w अगला पेज खोलने पर पहले पिछले पेज के नोड और लिसनर साफ़ करें। वापस आने पर निर्दिष्ट फ़ंक्शन कॉल करके पेज पुनर्निर्मित करें; पासवर्ड, वेरिफ़िकेशन कोड आदि फ़ॉर्म डेटा को कैश न करें।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'विवरण' : 'सूची', 'सूची पर वापस')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'विवरण देखें')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` नया पेज माउंट करता है और `[header, un_li]` लौटाता है। इस पेज का क्लीनअप फ़ंक्शन `un_li` में जोड़ें।
+-x5xHqeFoc3rp32prQEbTA शीर्षक की आवश्यकता होने पर `header()` एक बार कॉल करें। `init(title, backLabel)` से टेक्स्ट अपडेट करें, या टैब बार को `head` में रखें। `setBack(fn)` कॉल करके वापसी क्रिया बदलें; `undefined` पास करके वापसी बटन छिपाएँ।
+V6L4C2napA399WrRJ6ofew `nav.back()` का असर वापसी बटन पर क्लिक जैसा ही है। कंटेनर छोड़ने पर `nav.unmount()` कॉल करें।
+@README.md/hr/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Naprijed i nazad unutar istog kontejnera
+MQvzuKja5Sf_lw_qbuLb4w Pri svakom otvaranju sljedeće stranice najprije se brišu čvorovi i slušači događaja s prethodne stranice. Pri povratku se poziva zadana funkcija za ponovno izgradnju stranice, a sadržaji obrazaca poput lozinke i provjernih kodova ne pohranjuju se u predmemoriju.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalji' : 'Popis', 'Vrati se na popis')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Pogledaj detalje')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` montira novu stranicu i vraća `[header, un_li]`. Funkciju za čišćenje trenutne stranice dodaje u `un_li`.
+-x5xHqeFoc3rp32prQEbTA Ako je potreban naslov, jednom se pozove `header()`. Tekst se ažurira pozivom `init(title, backLabel)` ili se traka s karticama stavlja u `head`. Pozivom `setBack(fn)` mijenja se radnja pri povratku; ako se prenese `undefined`, gumb za povratak skriva se.
+V6L4C2napA399WrRJ6ofew `nav.back()` djeluje jednako kao klik na gumb za povratak. Pri napuštanju kontejnera pozove se `nav.unmount()`.
+@README.md/hu/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Ugrás előre és vissza ugyanabban a konténerben
+MQvzuKja5Sf_lw_qbuLb4w Oldalváltáskor előbb töröljük az előző oldal csomópontjait és figyelőit. Visszatéréskor a megadott függvénnyel újraképezzük az oldalt, és nem tároljuk el a jelszavakat, ellenőrző kódokat és más űrlapadatokat.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Részletek' : 'Lista', 'Vissza a listához')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Részletek megtekintése')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` új oldalt helyez el, és `[header, un_li]` értéket ad vissza. Az aktuális oldal törlési függvényét hozzáadjuk az `un_li` listához.
+-x5xHqeFoc3rp32prQEbTA Cím esetén egyszer hívjuk meg a `header()` függvényt. A szöveg frissítéséhez használjuk az `init(title, backLabel)` függvényt, vagy helyezzük el a fülsort a `head` részben. A `setBack(fn)` függvénnyel módosítható a visszalépés művelete; `undefined` érték átadásával elrejthető a visszalépés gomb.
+V6L4C2napA399WrRJ6ofew `nav.back()` ugyanazt teszi, mint a visszalépés gomb megnyomása. A konténer elhagyásakor hívjuk meg a `nav.unmount()` függvényt.
+@README.md/hy/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Նույն կոնտեյներում առաջ գնալ և հետ վերադառնալ
+MQvzuKja5Sf_lw_qbuLb4w Յուրաքանչյուր անգամ հաջորդ էջը բացելիս նախ մաքրեք նախորդ էջի հանգույցներն ու լսողները։ Հետ վերադառնալիս կանչեք նշված ֆունկցիան՝ էջը կրկին կառուցելու համար, գաղտնաբառեր, ստուգման կոդեր և այլ ձևերի տվյալներ կաշեպատման մեջ չպահպանեք։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Մանրամասներ' : 'Ցանկ', 'Վերադառնալ ցանկը')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Մանրամասները դիտել')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)`-ը կցում է նոր էջ և վերադարձնում `[header, un_li]`։ Սույն էջի մաքրման ֆունկցիան ավելացրեք `un_li`-ի մեջ։
+-x5xHqeFoc3rp32prQEbTA Եթե վերնագիր պետք է, մեկ անգամ կանչեք `header()`։ `init(title, backLabel)`-ով թարմացրեք տեքստը կամ տեղադրեք պիտակների շերտը `head`-ի մեջ։ `setBack(fn)`-ով փոխեք հետ վերադարձի գործողությունը, իսկ `undefined` փոխանցելիս թաքցրեք հետ վերադարձի կոճակը։
+V6L4C2napA399WrRJ6ofew `nav.back()`-ը նույն ազդեցությունն ունի, ինչ հետ վերադարձի կոճակի սեղմումը։ Կոնտեյներից դուրս գալիս կանչեք `nav.unmount()`։
+@README.md/id/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Bergerak maju dan kembali di dalam kontainer yang sama
+MQvzuKja5Sf_lw_qbuLb4w Setiap kali membuka halaman berikutnya, bersihkan dulu node dan listener dari halaman sebelumnya. Saat kembali, panggil fungsi yang ditentukan untuk membangun ulang halaman; jangan menyimpan konten formulir seperti kata sandi atau kode verifikasi di cache.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detail' : 'Daftar', 'Kembali ke daftar')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Lihat detail')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` memasang halaman baru dan mengembalikan `[header, un_li]`. Tambahkan fungsi pembersihan halaman ini ke `un_li`.
+-x5xHqeFoc3rp32prQEbTA Saat memerlukan judul, panggil `header()` sekali. Gunakan `init(title, backLabel)` untuk memperbarui teks, atau masukkan bilah tab ke dalam `head`. Panggil `setBack(fn)` untuk mengubah tindakan kembali; masukkan `undefined` untuk menyembunyikan tombol kembali.
+V6L4C2napA399WrRJ6ofew `nav.back()` memiliki fungsi yang sama dengan mengklik tombol kembali. Saat meninggalkan kontainer, panggil `nav.unmount()`.
+@README.md/is/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Fara áfram og aftur innan sama íláts
+MQvzuKja5Sf_lw_qbuLb4w Í hvert sinn sem næsta síða er opnuð eru hnútar og hlustendur síðustu síðu fyrst hreinsaðir. Þegar farið er aftur er tilgreind fallið kallað til að endurgera síðuna, en formgögn á borð við lykilorð og staðfestingarkóða eru ekki geymd í skyndiminni.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Upplýsingar' : 'Listi', 'Aftur til lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Skoða upplýsingar')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` festir nýja síðu og skilar `[header, un_li]`. Hreinsifallið á þessari síðu er bætt við `un_li`.
+-x5xHqeFoc3rp32prQEbTA Þegar titill er nauðsynlegur er `header()` kallað einu sinni. Notaðu `init(title, backLabel)` til að uppfæra textann eða setja flipalínuna í `head`. Kallaðu `setBack(fn)` til að breyta afturferðaraðgerðinni; sendu `undefined` til að fela afturferðarhnappinn.
+V6L4C2napA399WrRJ6ofew `nav.back()` hefur sömu áhrif og smellur á afturferðarhnappinn. Þegar farið er úr ílátinu skal kalla `nav.unmount()`.
+@README.md/it/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avanzare e tornare indietro all'interno dello stesso contenitore
+MQvzuKja5Sf_lw_qbuLb4w Ogni volta che si apre la pagina successiva, si eliminano prima i nodi e i listener della pagina precedente. Al ritorno, si richiama la funzione specificata per ricostruire la pagina, senza memorizzare nella cache contenuti di moduli come password e codici di verifica.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Dettagli' : 'Elenco', 'Torna all'elenco')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Visualizza dettagli')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monta una nuova pagina e restituisce `[header, un_li]`. Aggiungere la funzione di pulizia della pagina corrente a `un_li`.
+-x5xHqeFoc3rp32prQEbTA Se è necessario un titolo, chiamare una volta `header()`. Usare `init(title, backLabel)` per aggiornare il testo, oppure inserire la barra delle schede in `head`. Chiamare `setBack(fn)` per modificare l'azione di ritorno; passare `undefined` per nascondere il pulsante di ritorno.
+V6L4C2napA399WrRJ6ofew `nav.back()` ha lo stesso effetto del clic sul pulsante di ritorno. Per uscire dal contenitore, chiamare `nav.unmount()`.
+@README.md/ja/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # 同一コンテナ内での進みと戻り
+MQvzuKja5Sf_lw_qbuLb4w 各ページを開くたびに、まず前のページのノードとリスナーをクリアします。戻る際は指定された関数を呼び出してページを再構築し、パスワードや認証コードなどのフォーム内容はキャッシュしません。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? '詳細' : '一覧', '一覧に戻る')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, '詳細を見る')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` は新しいページをマウントし、`[header, un_li]` を返します。現在のページのクリア関数を `un_li` に追加します。
+-x5xHqeFoc3rp32prQEbTA タイトルが必要な場合は `header()` を1回呼び出します。`init(title, backLabel)` でテキストを更新するか、タブバーを `head` に配置します。`setBack(fn)` を呼び出して戻る操作を変更し、`undefined` を渡すと戻るボタンを非表示にします。
+V6L4C2napA399WrRJ6ofew `nav.back()` は戻るボタンをクリックした時と同じ動作をします。コンテナから離れる際は `nav.unmount()` を呼び出します。
+@README.md/ka/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # იმავე კონტეინერში წინსვლა და უკან დაბრუნება
+MQvzuKja5Sf_lw_qbuLb4w ყოველ ჯერზე, როცა შემდეგ გვერდს ხსნით, ჯერ წინა გვერდის კვანძები და მსმენელები გაასუფთავეთ. უკან დაბრუნებისას გამოიძახეთ მითითებული ფუნქცია გვერდის ხელახლა შესაქმნელად; ფორმის შინაარსი, როგორიცაა პაროლი და დასტურების კოდი, ქეშიში არ შეინახოთ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'დეტალები' : 'სია', 'უკან სიაზე')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'დეტალების ნახვა')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ათავსებს ახალ გვერდს და აბრუნებს `[header, un_li]`. ამ გვერდის გასუფთავების ფუნქცია დაამატეთ `un_li`-ში.
+-x5xHqeFoc3rp32prQEbTA თუ სათაურია საჭირო, ერთხელ გამოიძახეთ `header()`. ტექსტის განახლებისთვის გამოიყენეთ `init(title, backLabel)`, ან ჩასვით ნავიგაციის ლენტა `head`-ში. უკან დაბრუნების მოქმედების შესაცვლელად გამოიძახეთ `setBack(fn)`; `undefined`-ის გადაცემით უკან დაბრუნების ღილაკი დამალეთ.
+V6L4C2napA399WrRJ6ofew `nav.back()` იმავე ეფექტს იძლევა, რაც უკან დაბრუნების ღილაკზე დაჭერა. კონტეინერის დატოვებისას გამოიძახეთ `nav.unmount()`.
+@README.md/kk/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Бір контейнер ішінде алға жылжу мен кері қайту
+MQvzuKja5Sf_lw_qbuLb4w Келесі бет ашылғанда алдымен алдыңғы беттің түйіндері мен тыңдаушыларын тазалаңыз. Кері қайтқанда белгіленген функцияны шақырып, бетті қайта құрыңыз; құпиясөз, тексеру коды сияқты нысандық мазмұнды кэштемейді.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Егжей-тегжей' : 'Тізім', 'Тізімге қайту')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Егжейін қарау')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` жаңа бетті орналастырады және `[header, un_li]` қайтарады. Осы бетті тазалау функциясын `un_li` тізіміне қосыңыз.
+-x5xHqeFoc3rp32prQEbTA Тақырып қажет болса, `header()` функциясын бір рет шақырыңыз. Мәтінді `init(title, backLabel)` арқылы жаңартыңыз немесе белгішелер жолағын `head` ішіне қойыңыз. Кері қайту әрекетін өзгерту үшін `setBack(fn)` функциясын шақырыңыз; `undefined` жіберілсе, кері қайту түймесі жасырылады.
+V6L4C2napA399WrRJ6ofew `nav.back()` кері қайту түймесін басумен бірдей әсер етеді. Контейнерден шығар кезде `nav.unmount()` функциясын шақырыңыз.
+@README.md/km/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ការធ្វើបាតុកម្មទៅមុខ និងត្រឡប់ក្នុងកុងតឺន័រតែមួយ
+MQvzuKja5Sf_lw_qbuLb4w រាល់ពេលបើកទំព័របន្ទាប់ ត្រូវលុបបំបាត់ណូត និងការស្តាប់ពីទំព័រមុនសិន។ នៅពេលត្រឡប់មកវិញ ត្រូវហៅអនុគមន៍ដែលបានកំណត់ដើម្បីបង្កើតទំព័រឡើងវិញ ហើយមិនត្រូវរក្សាទុកមាតិការូបបែបដូចជាពាក្យសម្ងាត់ កូដផ្ទៀងផ្ទាត់ ជាដើមទេ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ព័ត៌មានលម្អិត' : 'បញ្ជី', 'ត្រឡប់ទៅបញ្ជី')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'មើលព័ត៌មានលម្អិត')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ដំឡើងទំព័រថ្មី ហើយបង្ហាញ `[header, un_li]`។ បន្ថែមអនុគមន៍លុបបំបាត់ទំព័រនេះទៅក្នុង `un_li`។
+-x5xHqeFoc3rp32prQEbTA បើត្រូវការចំណងជើង ត្រូវហៅ `header()` ម្តង។ ប្រើ `init(title, backLabel)` ដើម្បីធ្វើបច្ចុប្បន្នភាពអត្ថបទ ឬដាក់បន្ទះស្លាកទៅក្នុង `head`។ ហៅ `setBack(fn)` ដើម្បីផ្លាស់ប្តូរប្រតិបត្តិការត្រឡប់ ហើយបញ្ជូន `undefined` ដើម្បីលាក់ប៊ូតុងត្រឡប់។
+V6L4C2napA399WrRJ6ofew `nav.back()` មានប្រសិទ្ធភាពដូចគ្នានឹងការចុចប៊ូតុងត្រឡប់។ នៅពេលចាកចេញពីកុងតឺន័រ ត្រូវហៅ `nav.unmount()`។
+@README.md/kn/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ಒಂದೇ ಕಂಟೇನರ್‌ನಲ್ಲಿ ಮುಂದೆ ಸಾಗುವುದು ಮತ್ತು ಹಿಂದಕ್ಕೆ ಹೋಗುವುದು
+MQvzuKja5Sf_lw_qbuLb4w ಪ್ರತಿ ಬಾರಿ ಮುಂದಿನ ಪುಟವನ್ನು ತೆರೆದಾಗ, ಮೊದಲು ಹಿಂದಿನ ಪುಟದ ನೋಡ್‌ಗಳು ಮತ್ತು ಲಿಸನರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ. ಹಿಂದಕ್ಕೆ ಹೋಗುವಾಗ ನಿರ್ದಿಷ್ಟ ಫಂಕ್ಷನ್‌ನ್ನು ಕರೆದು ಪುಟವನ್ನು ಮರುನಿರ್ಮಿಸಿ; ಪಾಸ್‌ವರ್ಡ್, ಪರಿಶೀಲನಾ ಕೋಡ್ ಮುಂತಾದ ಫಾರ್ಮ್ ವಿಷಯಗಳನ್ನು ಕ್ಯಾಶ್ ಮಾಡಬೇಡಿ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ವಿವರಗಳು' : 'ಪಟ್ಟಿ', 'ಪಟ್ಟಿಗೆ ಹಿಂದಕ್ಕೆ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ವಿವರಗಳನ್ನು ನೋಡಿ')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ಹೊಸ ಪುಟವನ್ನು ಮೌಂಟ್ ಮಾಡಿ, `[header, un_li]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಈ ಪುಟದ ತೆರವುಗೊಳಿಸುವ ಫಂಕ್ಷನ್‌ನ್ನು `un_li`ಗೆ ಸೇರಿಸಿ.
+-x5xHqeFoc3rp32prQEbTA ಶೀರ್ಷಿಕೆ ಅಗತ್ಯವಿದ್ದಾಗ `header()` ಅನ್ನು ಒಮ್ಮೆ ಕರೆ ಮಾಡಿ. `init(title, backLabel)` ಬಳಸಿ ಪಠ್ಯವನ್ನು ನವೀಕರಿಸಿ ಅಥವಾ ಟ್ಯಾಬ್ ಬಾರ್ ಅನ್ನು `head`ಗೆ ಇಡಿ. `setBack(fn)` ಕರೆ ಮಾಡಿ ಹಿಂದಕ್ಕೆ ಹೋಗುವ ಕ್ರಿಯೆಯನ್ನು ಬದಲಾಯಿಸಿ; ಹಿಂದಕ್ಕೆ ಹೋಗುವ ಬಟನ್ ಅನ್ನು ಮರೆಮಾಚಲು `undefined` ಅನ್ನು ಪಾಸ್ ಮಾಡಿ.
+V6L4C2napA399WrRJ6ofew `nav.back()` ಮತ್ತು ಹಿಂದಕ್ಕೆ ಹೋಗುವ ಬಟನ್‌ನ್ನು ಕ್ಲಿಕ್ ಮಾಡುವುದು ಒಂದೇ ಪರಿಣಾಮವನ್ನು ಹೊಂದಿವೆ. ಕಂಟೇನರ್‌ನಿಂದ ಹೊರಹೋಗುವಾಗ `nav.unmount()` ಅನ್ನು ಕರೆ ಮಾಡಿ.
+@README.md/ko/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # 동일한 컨테이너 내에서 앞으로 이동 및 뒤로 가기
+MQvzuKja5Sf_lw_qbuLb4w 다음 페이지를 열 때마다 이전 페이지의 노드와 리스너를 먼저 정리합니다. 뒤로 갈 때는 지정된 함수를 호출하여 페이지를 다시 생성하며, 비밀번호, 인증 코드 등 폼 내용은 캐시하지 않습니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? '상세 정보' : '목록', '목록으로 돌아가기')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, '상세 정보 보기')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)`는 새 페이지를 마운트하고 `[header, un_li]`를 반환합니다. 현재 페이지의 정리 함수를 `un_li`에 추가합니다.
+-x5xHqeFoc3rp32prQEbTA 제목이 필요한 경우 `header()`를 한 번 호출합니다. `init(title, backLabel)`을 사용하여 텍스트를 업데이트하거나 탭 바를 `head`에 넣습니다. `setBack(fn)`을 호출하여 뒤로 가기 동작을 변경할 수 있으며, `undefined`를 전달하면 뒤로 가기 버튼을 숨깁니다.
+V6L4C2napA399WrRJ6ofew `nav.back()`는 뒤로 가기 버튼을 클릭하는 것과 동일한 역할을 합니다. 컨테이너를 나갈 때는 `nav.unmount()`를 호출합니다.
+@README.md/ku/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Di heman konteynerê de pêşveçûn û vegerîn
+MQvzuKja5Sf_lw_qbuLb4w Her carê rûpela nû veşî, pêşî girêk û guhdarên rûpela berê paqij bike. Dema vegerînê fonksiyona diyarkirî ji bo nûve avakirina rûpelê bixwîne; naverên formê wekî şîfre û koda piştrastkirinê neyê depokirin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Hûrgulî' : 'Lîste', 'Vegerî lîsteyê')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Hûrgulîan bibîne')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` rûpela nû girêdide û `[header, un_li]` vedigerîne. Fonksiyona paqijkirina vê rûpelê zêde bike nav `un_li`.
+-x5xHqeFoc3rp32prQEbTA Heke sernav pêwîst be, carekê `header()` bixwîne. Bi `init(title, backLabel)` nivîsên nû bike, an jî tabloya etîketan têxe nav `head`. `setBack(fn)` bixwîne da ku çalakiya vegerînê biguhêre; `undefined` bişîne da ku bişkojka vegerînê veşêre.
+V6L4C2napA399WrRJ6ofew `nav.back()` bi zeliqandina bişkojka vegerînê heman bandorê dike. Dema ji konteynerê derkeve, `nav.unmount()` bixwîne.
+@README.md/ky/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Ошол эле контейнердин ичинде алдыга жана артка өтүү
+MQvzuKja5Sf_lw_qbuLb4w Ар бир жолу кийинки барак ачылганда, адегенде мурунку барактын түйүндөрү менен угуп туруучуларын тазалаңыз. Артка кайтканда, көрсөтүлгөн функцияны чакырып баракты кайра түзүңүз; пароль, текшерүү коду сыяктуу форма маалыматтарын кэштемей башкарыңыз.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Деталдар' : 'Тизме', 'Тизмеге кайтуу')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Деталдарды көрүү')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` жаңы баракты орнотуп, `[header, un_li]` кайтарат. Бул барактын тазалоо функциясын `un_li` тизмесине кошуңуз.
+-x5xHqeFoc3rp32prQEbTA Аталыш керек болсо, `header()` функциясын бир жолу чакырыңыз. Матнда `init(title, backLabel)` аркылуу жаңыртыңыз же белгичалар тилкесин `head` ичине жайгаштырыңыз. Артка кайтуу аракетин өзгөртүү үчүн `setBack(fn)` функциясын чакырыңыз; `undefined` өткөрүлсө, артка кайтуу баскычы жашырылат.
+V6L4C2napA399WrRJ6ofew `nav.back()` функциясы артка кайтуу баскычын баскандагыдай эле иштейт. Контейнерден чыкканда `nav.unmount()` функциясын чакырыңыз.
+@README.md/lo/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ໄປຂ້າງໜ້າ ແລະ ຍ້ອນກັບພາຍໃນຄອນເທນເນີດຽວກັນ
+MQvzuKja5Sf_lw_qbuLb4w ທຸກຄັ້ງທີ່ເປີດໜ້າຕໍ່ໄປ ໃຫ້ລຶບໂນດ ແລະ ຕົວຕິດຕາມຂອງໜ້າກ່ອນໜ້ານີ້ກ່ອນ. ເມື່ອຍ້ອນກັບ ໃຫ້ເອີ້ນຟັງຊັນທີ່ກຳນົດໄວ້ເພື່ອສ້າງໜ້າຂຶ້ນໃໝ່ ໂດຍບໍ່ເກັບລະຫັດຜ່ານ, ລະຫັດກວດສອບ ແລະ ເນື້ອຫາຟອມອື່ນໆໄວ້ໃນຄາຊ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ລາຍລະອຽດ' : 'ລາຍການ', 'ຍ້ອນກັບລາຍການ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ເບິ່ງລາຍລະອຽດ')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ເຊື່ອມໜ້າໃໝ່ ແລະ ສົ່ງຄືນ `[header, un_li]`. ໃຫ້ເພີ່ມຟັງຊັນລຶບຂໍ້ມູນຂອງໜ້ານີ້ເຂົ້າໄປໃນ `un_li`.
+-x5xHqeFoc3rp32prQEbTA ຖ້າຕ້ອງການຫົວຂໍ້ ໃຫ້ເອີ້ນ `header()` ໜຶ່ງຄັ້ງ. ໃຊ້ `init(title, backLabel)` ເພື່ອອັບເດດຂໍ້ຄວາມ ຫຼື ເອົາແຖບປ້ຳໜ້າເຂົ້າໄປໃນ `head`. ເອີ້ນ `setBack(fn)` ເພື່ອປ່ຽນການດຳເນີນການເມື່ອກົດຍ້ອນກັບ ແລະ ສົ່ງ `undefined` ເພື່ອເຊື່ອງປຸ່ມຍ້ອນກັບ.
+V6L4C2napA399WrRJ6ofew `nav.back()` ມີໜ້າທີ່ຄືກັນກັບການກົດປຸ່ມຍ້ອນກັບ. ເມື່ອອອກຈາກຄອນເທນເນີ ໃຫ້ເອີ້ນ `nav.unmount()`.
+@README.md/lt/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Eiti pirmyn ir grįžti tame pačiame konteineryje
+MQvzuKja5Sf_lw_qbuLb4w Kaskart atidarant kitą puslapį pirmiausia pašalinami ankstesnio puslapio mazgai ir klausytuvai. Grįžtant iškviečiama nurodyta funkcija, kad puslapis būtų atkurtas; slaptažodžiai, patvirtinimo kodai ir kiti formos turinio elementai nekešuojami.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalės' : 'Sąrašas', 'Grįžti į sąrašą')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Peržiūrėti detales')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` prijungia naują puslapį ir grąžina `[header, un_li]`. Šio puslapio valymo funkcija įtraukiama į `un_li`.
+-x5xHqeFoc3rp32prQEbTA Jei reikia pavadinimo, vieną kartą iškvieskite `header()`. Tekstą atnaujinkite naudodami `init(title, backLabel)` arba įterpkite skirtukų juostą į `head`. Norėdami pakeisti grįžimo veiksmą, iškvieskite `setBack(fn)`; perduodant `undefined`, grįžimo mygtukas paslepiamas.
+V6L4C2napA399WrRJ6ofew `nav.back()` veikia taip pat, kaip paspaudus grįžimo mygtuką. Išeinant iš konteinerio iškvieskite `nav.unmount()`.
+@README.md/lv/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Pārvietošanās uz priekšu un atpakaļ vienā konteinerā
+MQvzuKja5Sf_lw_qbuLb4w Ikreiz, atverot nākamo lapu, vispirms iztīra iepriekšējās lapas mezglus un klausītājus. Atgriežoties, izsauc norādīto funkciju, lai lapu atjaunotu; tāds veidlapas saturs kā paroles un verifikācijas kodi netiek kešoti.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Sīkāka informācija' : 'Saraksts', 'Atgriezties sarakstā')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Skatīt sīkāku informāciju')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` pievieno jaunu lapu un atgriež `[header, un_li]`. Šīs lapas iztīrīšanas funkciju pievieno `un_li`.
+-x5xHqeFoc3rp32prQEbTA Ja nepieciešams virsraksts, vienreiz izsauc `header()`. Atjaunina tekstu ar `init(title, backLabel)` vai ievieto cilnes joslā `head`. Izsauc `setBack(fn)`, lai mainītu atgriešanās darbību; norādot `undefined`, atgriešanās poga tiek paslēpta.
+V6L4C2napA399WrRJ6ofew `nav.back()` darbojas tāpat kā atgriešanās pogas noklikšķināšana. Pirms konteinera aizvēršanas izsauc `nav.unmount()`.
+@README.md/mk/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Движење напред и назад во истиот контејнер
+MQvzuKja5Sf_lw_qbuLb4w Секогаш при отворање на следната страница, прво се чистат јазлите и слушалките од претходната. При враќање се повикува зададената функција за повторно изградба на страницата, без кеширање на содржини од формулари како лозинки и кодови за потврда.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Детали' : 'Список', 'Врати се на списокот')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Погледни детали')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` го монтира новиот екран и враќа `[header, un_li]`. Функцијата за чистење на тековната страница се додава во `un_li`.
+-x5xHqeFoc3rp32prQEbTA Кога е потребен наслов, повикајте го `header()` еднаш. Користете `init(title, backLabel)` за ажурирање на текстот или ставете ја лентата со картички во `head`. Повикајте `setBack(fn)` за промена на операцијата при враќање; проследете `undefined` за скривање на копчето за враќање.
+V6L4C2napA399WrRJ6ofew `nav.back()` има ист ефект како кликнување на копчето за враќање. При напуштање на контејнерот, повикајте `nav.unmount()`.
+@README.md/ml/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ഒരേ കണ്ടെയ്നറിനുള്ളിൽ മുന്നോട്ടും പിന്നോട്ടും നീങ്ങുക
+MQvzuKja5Sf_lw_qbuLb4w അടുത്ത പേജ് ഓരോ തവണ തുറക്കുമ്പോൾ, മുൻ പേജിലെ നോഡുകളും ലിസണറുകളും ആദ്യം ക്ലിയർ ചെയ്യുക. പിന്നോട്ട് മടങ്ങുമ്പോൾ നിർദിഷ്ട ഫംഗ്ഷൻ വിളിച്ച് പേജ് പുനർനിർമിക്കുക; പാസ്‌വേഡ്, വെരിഫിക്കേഷൻ കോഡ് തുടങ്ങിയ ഫോം ഉള്ളടക്കങ്ങൾ കാഷ് ചെയ്യരുത്.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'വിശദാംശങ്ങൾ' : 'പട്ടിക', 'പട്ടികയിലേക്ക് മടങ്ങുക')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'വിശദാംശങ്ങൾ കാണുക')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ഒരു പുതിയ പേജ് മൗണ്ട് ചെയ്യുകയും `[header, un_li]` തിരികെ നൽകുകയും ചെയ്യുന്നു. ഈ പേജിന്റെ ക്ലിയർ ചെയ്യൽ ഫംഗ്ഷൻ `un_li`-യിൽ ചേർക്കുക.
+-x5xHqeFoc3rp32prQEbTA തലക്കുറിപ്പ് ആവശ്യമാണെങ്കിൽ `header()` ഒരിക്കൽ വിളിക്കുക. `init(title, backLabel)` ഉപയോഗിച്ച് ടെക്സ്റ്റ് അപ്ഡേറ്റ് ചെയ്യുകയോ ടാബ് ബാർ `head`-ൽ ഉൾപ്പെടുത്തുകയോ ചെയ്യുക. `setBack(fn)` വിളിച്ച് മടങ്ങൽ പ്രവർത്തനം മാറ്റുക; മടങ്ങൽ ബട്ടൺ ഒളിപ്പിക്കാൻ `undefined` കൈമാറുക.
+V6L4C2napA399WrRJ6ofew `nav.back()` മടങ്ങൽ ബട്ടൺ ക്ലിക്ക് ചെയ്യുന്നതിന് തുല്യമാണ്. കണ്ടെയ്നർ വിടുമ്പോൾ `nav.unmount()` വിളിക്കുക.
+@README.md/mn/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Нэг контейнер дотор урагшилж, буцах
+MQvzuKja5Sf_lw_qbuLb4w Дараагийн хуудсыг нээх бүрдээ өмнөх хуудсын зангилаа болон сонсогчдыг эхлээд цэвэрлэнэ. Буцах үед тодорхойлсон функцийг дуудаж хуудсыг дахин бүтээнэ; нууц үг, баталгаажуулалтын код зэрэг хэлбэрийн агуулгыг кэшлэхгүй.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Дэлгэрэнгүй' : 'Жагсаалт', 'Жагсаалт руу буцах')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Дэлгэрэнгүй үзэх')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` шинэ хуудсыг холбоно, `[header, un_li]` буцаана. Энэ хуудсыг цэвэрлэх функцийг `un_li`-д нэмнэ.
+-x5xHqeFoc3rp32prQEbTA Гарчиг хэрэгтэй бол `header()`-ийг нэг удаа дуудна. `init(title, backLabel)`-аар текстийг шинэчилж болно, эсвэл шошны хэсгийг `head`-д оруулна. `setBack(fn)`-ийг дуудаж буцах үйлдлийг өөрчилнө; `undefined` дамжуулбал буцах товчийг нууна.
+V6L4C2napA399WrRJ6ofew `nav.back()` нь буцах товчийг дарахтай адил үйлчилнэ. Контейнерээс гарахдаа `nav.unmount()`-ийг дуудна.
+@README.md/mr/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # एकाच कंटेनरमध्ये पुढे जाणे आणि परत येणे
+MQvzuKja5Sf_lw_qbuLb4w पुढील पृष्ठ उघडताना प्रत्येक वेळी आधीच्या पृष्ठावरील नोड्स आणि लिसनर्स साफ करा. मागे येताना निर्दिष्ट फंक्शन कॉल करून पृष्ठ पुन्हा तयार करा; पासवर्ड, सत्यापन कोड यांसारखे फॉर्ममधील मजकूर कॅश करू नका.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'तपशील' : 'सूची', 'सूचीवर परत')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'तपशील पाहा')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` नवीन पृष्ठ माउंट करते आणि `[header, un_li]` परत देते. सध्याच्या पृष्ठाचे क्लीनअप फंक्शन `un_li` मध्ये जोडा.
+-x5xHqeFoc3rp32prQEbTA शीर्षकाची आवश्यकता असल्यास एकदा `header()` कॉल करा. मजकूर अद्ययावत करण्यासाठी `init(title, backLabel)` वापरा किंवा टॅब बार `head` मध्ये ठेवा. परतण्याची क्रिया बदलण्यासाठी `setBack(fn)` कॉल करा; परतण्याचे बटण लपवण्यासाठी `undefined` पास करा.
+V6L4C2napA399WrRJ6ofew `nav.back()` चे कार्य परतण्याच्या बटणावर क्लिक केल्यासारखेच आहे. कंटेनर सोडताना `nav.unmount()` कॉल करा.
+@README.md/ms/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Bergerak ke hadapan dan kembali dalam bekas yang sama
+MQvzuKja5Sf_lw_qbuLb4w Setiap kali halaman seterusnya dibuka, nod dan pendengar dari halaman sebelumnya dibersihkan dahulu. Apabila kembali, fungsi yang ditetapkan dipanggil untuk membina semula halaman; kandungan borang seperti kata laluan dan kod pengesahan tidak disimpan dalam cache.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Butiran' : 'Senarai', 'Kembali ke senarai')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Lihat butiran')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` memasang halaman baharu dan mengembalikan `[header, un_li]`. Tambah fungsi pembersihan halaman ini ke dalam `un_li`.
+-x5xHqeFoc3rp32prQEbTA Apabila tajuk diperlukan, panggil `header()` sekali. Gunakan `init(title, backLabel)` untuk mengemas kini teks, atau letakkan bar tab ke dalam `head`. Panggil `setBack(fn)` untuk mengubah tindakan kembali; hantar `undefined` untuk menyembunyikan butang kembali.
+V6L4C2napA399WrRJ6ofew `nav.back()` berfungsi sama seperti mengklik butang kembali. Apabila meninggalkan bekas, panggil `nav.unmount()`.
+@README.md/my/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # အတူတူကွန်တိန်နာအတွင်း ရှေ့သို့သွားခြင်းနှင့် နောက်သို့ပြန်ခြင်း
+MQvzuKja5Sf_lw_qbuLb4w နောက်မျက်နှာကို ဖွင့်တိုင်း ယခင်မျက်နှာရှိ နိုဒ်များနှင့် လစ်ဆင်များကို ဦးစွာသန့်စင်ပါ။ နောက်သို့ပြန်သည့်အခါ သတ်မှတ်ထားသော ဖန်ရှင်ကို ခေါ်ဆို၍ မျက်နှာကို ပြန်လည်တည်ဆောက်ပါ။ ဖုန်းဝှက်နံပါတ်၊ အတည်ပြုကုန်းစသည့် ဖော်မ်အကြောင်းအရာများကို ကက်ရှ်မထားပါ။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'အသေးစိတ်' : 'စာရင်း', 'စာရင်းသို့ပြန်')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'အသေးစိတ်ကြည့်')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` သည် မျက်နှာသစ်ကို တပ်ဆင်ပြီး `[header, un_li]` ကို ပြန်ပေးပါ။ ယခုမျက်နှာ၏ သန့်စင်ရေးဖန်ရှင်ကို `un_li` အတွင်း ထည့်သွင်းပါ။
+-x5xHqeFoc3rp32prQEbTA ခေါင်းစဉ်လိုအပ်ပါက `header()` ကို တစ်ကြိမ် ခေါ်ဆိုပါ။ `init(title, backLabel)` ဖြင့် စာသားများကို အပ်ဒိတ်လုပ်နိုင်သကဲ့သို့ တက်ဘာများကိုလည်း `head` အတွင်း ထည့်သွင်းနိုင်ပါ။ `setBack(fn)` ကို ခေါ်ဆို၍ နောက်သို့ပြန်သည့် လုပ်ဆောင်ချက်ကို ပြောင်းလဲနိုင်ပြီး `undefined` ပို့ပါက နောက်သို့ပြန်ခလုတ်ကို ဖျောက်ပါ။
+V6L4C2napA399WrRJ6ofew `nav.back()` သည် နောက်သို့ပြန်ခလုတ်ကို နှိပ်ခြင်းနှင့် အလားတူပင်ဖြစ်ပါသည်။ ကွန်တိန်နာမှ ထွက်ခွာရာတွင် `nav.unmount()` ကို ခေါ်ဆိုပါ။
+@README.md/ne/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # एउटै कन्टेनरभित्र अघि बढ्नु र पछि फर्कनु
+MQvzuKja5Sf_lw_qbuLb4w प्रत्येक पटक अर्को पृष्ठ खोल्दा, पहिलेको पृष्ठका नोड र लिसनरहरू हटाउनुहोस्। पछि फर्कँदा निर्दिष्ट फलन कल गरेर पृष्ठ पुनःनिर्माण गर्नुहोस्; पासवर्ड, प्रमाणीकरण कोडजस्ता फर्म सामग्री क्यास गरिँदैन।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'विवरण' : 'सूची', 'सूचीमा फर्कनु')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'विवरण हेर्नु')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ले नयाँ पृष्ठ माउन्ट गर्छ र `[header, un_li]` फर्काउँछ। यस पृष्ठको सफाइ फलनलाई `un_li` मा थपिन्छ।
+-x5xHqeFoc3rp32prQEbTA शीर्षक आवश्यक परेमा `header()` लाई एकपटक कल गर्नुहोस्। `init(title, backLabel)` प्रयोग गरेर पाठ अपडेट गर्नुहोस्, वा ट्याब बारलाई `head` मा राख्नुहोस्। `setBack(fn)` कल गरेर पछि फर्कने कार्य परिवर्तन गर्नुहोस्; `undefined` पास गर्दा पछि फर्कने बटन लुकाइन्छ।
+V6L4C2napA399WrRJ6ofew `nav.back()` पछि फर्कने बटन क्लिक गरेजस्तै काम गर्छ। कन्टेनर छोड्दा `nav.unmount()` कल गर्नुहोस्।
+@README.md/nl/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Vooruit en terug binnen dezelfde container
+MQvzuKja5Sf_lw_qbuLb4w Bij elke keer dat u een volgende pagina opent, worden eerst de knooppunten en listeners van de vorige pagina opgeruimd. Bij terugkeer wordt de opgegeven functie aangeroepen om de pagina opnieuw op te bouwen; formulierinhoud zoals wachtwoorden en verificatiecodes wordt niet gecached.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Details' : 'Lijst', 'Terug naar lijst')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Details bekijken')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` koppelt een nieuwe pagina en geeft `[header, un_li]` terug. Voeg de opruimfunctie van deze pagina toe aan `un_li`.
+-x5xHqeFoc3rp32prQEbTA Roep `header()` eenmaal aan wanneer een titel nodig is. Werk de tekst bij met `init(title, backLabel)`, of plaats de tabbalk in `head`. Roep `setBack(fn)` aan om de terugkeeractie te wijzigen; geef `undefined` door om de terugkeerknop te verbergen.
+V6L4C2napA399WrRJ6ofew `nav.back()` heeft hetzelfde effect als op de terugkeerknop klikken. Roep `nav.unmount()` aan wanneer u de container verlaat.
+@README.md/nn/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Flytte fram og tilbake innanfor same container
+MQvzuKja5Sf_lw_qbuLb4w Kvar gong ei ny side blir opna, blir nodane og lyttarane frå førre side først rydda. Ved tilbakekall blir sida bygd opp på nytt ved hjelp av den oppgjevne funksjonen, og formularinnhald som passord og verifikasjonskodar blir ikkje lagra i cache.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaljar' : 'Liste', 'Tilbake til lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Vis detaljar')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` festar ei ny side og returnerer `[header, un_li]`. Funksjonen som ryddar denne sida, blir lagd til i `un_li`.
+-x5xHqeFoc3rp32prQEbTA Når det trengst ein tittel, kallar ein `header()` éin gong. Bruk `init(title, backLabel)` til å oppdatere teksten, eller legg fanefeltet i `head`. Kall `setBack(fn)` for å endre tilbakehandlinga; send inn `undefined` for å skjule tilbakeknappen.
+V6L4C2napA399WrRJ6ofew `nav.back()` har same verknad som å klikke på tilbakeknappen. Når du forlèt containeren, kallar du `nav.unmount()`.
+@README.md/no/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Flytte frem og tilbake innenfor samme container
+MQvzuKja5Sf_lw_qbuLb4w Hver gang en ny side åpnes, ryddes først nodene og lytterne fra forrige side. Ved tilbakegang kalles den angitte funksjonen for å gjenoppbygge siden. Skjemainnhold som passord og verifiseringskoder lagres ikke i hurtigbuffer.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaljer' : 'Liste', 'Tilbake til listen')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Vis detaljer')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monterer en ny side og returnerer `[header, un_li]`. Funksjonen som rydder denne siden legges til i `un_li`.
+-x5xHqeFoc3rp32prQEbTA Når en tittel er nødvendig, kalles `header()` én gang. Bruk `init(title, backLabel)` til å oppdatere teksten, eller legg fanefeltet i `head`. Bruk `setBack(fn)` til å endre tilbakeaksjonen. Send inn `undefined` for å skjule tilbakeknappen.
+V6L4C2napA399WrRJ6ofew `nav.back()` har samme virkning som å klikke på tilbakeknappen. Når du forlater containeren, kalles `nav.unmount()`.
+@README.md/or/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ସମାନ କଣ୍ଟେନର୍‌ରେ ଆଗକୁ ଯିବା ଓ ଫେରିବା
+MQvzuKja5Sf_lw_qbuLb4w ପ୍ରତିଥର ପରବର୍ତ୍ତୀ ପୃଷ୍ଠା ଖୋଲିବାବେଳେ, ପୂର୍ବ ପୃଷ୍ଠାର ନୋଡ୍‌ଗୁଡ଼ିକ ଓ ଲିସେନର୍‌ଗୁଡ଼ିକୁ ପ୍ରଥମେ ସଫା କରାଯାଏ। ଫେରିବାବେଳେ ନିର୍ଦ୍ଦିଷ୍ଟ ଫଙ୍କସନ୍‌କୁ ଡାକି ପୃଷ୍ଠାକୁ ପୁନର୍ଗଠନ କରାଯାଏ; ପାସୱାର୍ଡ, ଭେରିଫିକେସନ୍ କୋଡ୍ ଇତ୍ୟାଦି ଫର୍ମ ବିଷୟବସ୍ତୁ କ୍ୟାଶ୍ କରାଯାଏ ନାହିଁ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ବିବରଣୀ' : 'ତାଲିକା', 'ତାଲିକାକୁ ଫେରନ୍ତୁ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ବିବରଣୀ ଦେଖନ୍ତୁ')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ଏକ ନୂତନ ପୃଷ୍ଠାକୁ ମାଉଣ୍ଟ କରେ ଏବଂ `[header, un_li]` ଫେରାଏ। ଏହି ପୃଷ୍ଠାର ସଫାକରଣ ଫଙ୍କସନ୍‌କୁ `un_li`ରେ ଯୋଡ଼ାଯାଏ।
+-x5xHqeFoc3rp32prQEbTA ଶୀର୍ଷକ ଆବଶ୍ୟକ ହେଲେ `header()`କୁ ଥରେ ଡାକନ୍ତୁ। `init(title, backLabel)` ବ୍ୟବହାର କରି ଲେଖାକୁ ଅପଡେଟ୍ କରନ୍ତୁ, କିମ୍ବା ଟ୍ୟାବ୍‌ବାର୍‌କୁ `head`ରେ ରଖନ୍ତୁ। `setBack(fn)` ଡାକି ଫେରିବା କାର୍ଯ୍ୟକଳାପକୁ ବଦଳାନ୍ତୁ; ଫେରିବା ବଟନ୍‌କୁ ଲୁଚାଇବା ପାଇଁ `undefined` ପାସ୍ କରନ୍ତୁ।
+V6L4C2napA399WrRJ6ofew `nav.back()`ର କାର୍ଯ୍ୟ ଫେରିବା ବଟନ୍‌କୁ କ୍ଲିକ୍ କରିବା ସହ ସମାନ। କଣ୍ଟେନର୍‌ରୁ ବାହାରିବାବେଳେ `nav.unmount()` ଡାକନ୍ତୁ।
+@README.md/pa/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ਇੱਕੋ ਕੰਟੇਨਰ ਵਿੱਚ ਅੱਗੇ ਵਧਣਾ ਅਤੇ ਵਾਪਸ ਜਾਣਾ
+MQvzuKja5Sf_lw_qbuLb4w ਹਰ ਵਾਰ ਅਗਲਾ ਪੰਨਾ ਖੋਲ੍ਹਣ 'ਤੇ ਪਹਿਲਾਂ ਪਿਛਲੇ ਪੰਨੇ ਦੇ ਨੋਡ ਅਤੇ ਲਿਸਨਰ ਸਾਫ਼ ਕਰੋ। ਵਾਪਸ ਜਾਂਦੇ ਸਮੇਂ ਨਿਰਧਾਰਤ ਫੰਕਸ਼ਨ ਕਾਲ ਕਰਕੇ ਪੰਨਾ ਦੁਬਾਰਾ ਬਣਾਓ; ਪਾਸਵਰਡ, ਪੁਸ਼ਟੀਕਰਨ ਕੋਡ ਆਦਿ ਫਾਰਮ ਸਮੱਗਰੀ ਨੂੰ ਕੈਸ਼ ਨਾ ਕਰੋ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'ਵੇਰਵਾ' : 'ਸੂਚੀ', 'ਸੂਚੀ ਵੱਲ ਵਾਪਸ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ਵੇਰਵਾ ਦੇਖੋ')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ਨਵਾਂ ਪੰਨਾ ਮਾਊਂਟ ਕਰਦਾ ਹੈ ਅਤੇ `[header, un_li]` ਵਾਪਸ ਕਰਦਾ ਹੈ। ਇਸ ਪੰਨੇ ਦਾ ਸਾਫ਼-ਥਾਫ਼ ਫੰਕਸ਼ਨ `un_li` ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।
+-x5xHqeFoc3rp32prQEbTA ਸਿਰਲੇਖ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਇੱਕ ਵਾਰ `header()` ਕਾਲ ਕਰੋ। `init(title, backLabel)` ਨਾਲ ਲਿਖਤ ਅੱਪਡੇਟ ਕਰੋ, ਜਾਂ ਟੈਗ ਬਾਰ ਨੂੰ `head` ਵਿੱਚ ਰੱਖੋ। `setBack(fn)` ਕਾਲ ਕਰਕੇ ਵਾਪਸੀ ਕਾਰਵਾਈ ਬਦਲੋ; `undefined` ਪਾਸ ਕਰਨ ਨਾਲ ਵਾਪਸੀ ਬਟਨ ਲੁਕ ਜਾਂਦਾ ਹੈ।
+V6L4C2napA399WrRJ6ofew `nav.back()` ਦਾ ਕਾਰਜ ਵਾਪਸੀ ਬਟਨ 'ਤੇ ਕਲਿੱਕ ਕਰਨ ਦੇ ਬਰਾਬਰ ਹੈ। ਕੰਟੇਨਰ ਛੱਡਣ 'ਤੇ `nav.unmount()` ਕਾਲ ਕਰੋ।
+@README.md/pl/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Przesuwanie się do przodu i w tył w ramach tego samego kontenera
+MQvzuKja5Sf_lw_qbuLb4w Przy każdym otwarciu następnej strony najpierw usuwane są węzły i nasłuchiwacze strony poprzedniej. Podczas powrotu wywoływana jest określona funkcja w celu ponownego utworzenia strony; nie buforuje się zawartości formularzy, takich jak hasła czy kody weryfikacyjne.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Szczegóły' : 'Lista', 'Powrót do listy')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Zobacz szczegóły')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` montuje nową stronę i zwraca `[header, un_li]`. Funkcję czyszczącą bieżącą stronę należy dodać do `un_li`.
+-x5xHqeFoc3rp32prQEbTA Jeśli potrzebny jest tytuł, wywołaj `header()` raz. Użyj `init(title, backLabel)`, aby zaktualizować tekst, lub umieść pasek z kartami w `head`. Wywołanie `setBack(fn)` zmienia operację powrotu; przekazanie `undefined` ukrywa przycisk powrotu.
+V6L4C2napA399WrRJ6ofew `nav.back()` działa tak samo jak kliknięcie przycisku powrotu. Przed opuszczeniem kontenera wywołaj `nav.unmount()`.
+@README.md/pt/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Avançar e voltar dentro do mesmo contêiner
+MQvzuKja5Sf_lw_qbuLb4w Ao abrir a página seguinte, limpe primeiro os nós e os listeners da página anterior. Ao voltar, chame a função especificada para reconstruir a página, sem armazenar em cache senhas, códigos de verificação ou outros dados de formulários.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalhes' : 'Lista', 'Voltar para a lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Ver detalhes')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monta uma nova página e retorna `[header, un_li]`. Adicione a função de limpeza desta página a `un_li`.
+-x5xHqeFoc3rp32prQEbTA Se precisar de um título, chame `header()` uma vez. Use `init(title, backLabel)` para atualizar o texto ou insira a barra de abas em `head`. Chame `setBack(fn)` para alterar a ação de voltar; passe `undefined` para ocultar o botão de voltar.
+V6L4C2napA399WrRJ6ofew `nav.back()` tem o mesmo efeito que clicar no botão de voltar. Ao sair do contêiner, chame `nav.unmount()`.
+@README.md/ro/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Navigare înainte și înapoi în același container
+MQvzuKja5Sf_lw_qbuLb4w De fiecare dată când se deschide pagina următoare, se curăță mai întâi nodurile și ascultătorii de pe pagina anterioară. La revenire, se apelează funcția specificată pentru a reconstrui pagina, fără a stoca în cache conținutul formularelor precum parolele și codurile de verificare.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalii' : 'Listă', 'Înapoi la listă')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Vizualizare detalii')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` montează o nouă pagină și returnează `[header, un_li]`. Adaugă funcția de curățare a acestei pagini în `un_li`.
+-x5xHqeFoc3rp32prQEbTA Când este necesar un titlu, apelați o dată `header()`. Actualizați textul cu `init(title, backLabel)` sau plasați bara de etichete în `head`. Apelați `setBack(fn)` pentru a modifica acțiunea de revenire; transmiteți `undefined` pentru a ascunde butonul de revenire.
+V6L4C2napA399WrRJ6ofew `nav.back()` are același efect ca apăsarea butonului de revenire. La părăsirea containerului, apelați `nav.unmount()`.
+@README.md/ru/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Переход вперёд и назад в одном контейнере
+MQvzuKja5Sf_lw_qbuLb4w При открытии следующей страницы сначала очищаются узлы и обработчики событий предыдущей. При возврате вызывается указанная функция для пересоздания страницы; данные форм, такие как пароли и коды подтверждения, не кэшируются.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Детали' : 'Список', 'Вернуться к списку')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Посмотреть детали')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` монтирует новую страницу и возвращает `[header, un_li]`. Функция очистки текущей страницы добавляется в `un_li`.
+-x5xHqeFoc3rp32prQEbTA При необходимости заголовка вызовите `header()` один раз. Обновите текст с помощью `init(title, backLabel)` или поместите панель вкладок в `head`. Чтобы изменить действие при возврате, вызовите `setBack(fn)`; передайте `undefined`, чтобы скрыть кнопку возврата.
+V6L4C2napA399WrRJ6ofew `nav.back()` работает так же, как нажатие на кнопку возврата. При выходе из контейнера вызовите `nav.unmount()`.
+@README.md/si/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # එකම කොන්ටේනරය තුළ ඉදිරියට සහ ආපසු යාම
+MQvzuKja5Sf_lw_qbuLb4w ඊළඟ පිටුව විවෘත කරන සෑම විටම, පෙර පිටුවේ නෝඩ් සහ ශ්‍රවක පළවා දමන්න. ආපසු යන විට නියමිත ශ්‍රිතය කැඳවා පිටුව නැවත නිර්මාණය කරන අතර, රහස් වචන, තහවුරු කේත වැනි ෆෝම් අන්තර්ගත කැෂ් නොකරන්න.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'විස්තර' : 'තත්ත්වය', 'තත්ත්වයට ආපසු')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'විස්තර බලන්න')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` නව පිටුව සවි කර `[header, un_li]` ආපසු ලබා දෙයි. මෙම පිටුවේ පිරිසිදු කිරීමේ ශ්‍රිතය `un_li` වෙත එක් කරන්න.
+-x5xHqeFoc3rp32prQEbTA ශීර්ෂයක් අවශ්‍ය නම් `header()` වරක් කැඳවන්න. `init(title, backLabel)` භාවිතයෙන් පෙළ යාවත්කාලීන කරන්න, නැතහොත් ටැබ් පටිය `head` තුළට ඇතුළත් කරන්න. `setBack(fn)` කැඳවා ආපසු යාමේ ක්‍රියාව වෙනස් කරන්න; `undefined` යවා ආපසු බොත්තම සඟවන්න.
+V6L4C2napA399WrRJ6ofew `nav.back()` ආපසු බොත්තම ක්ලික් කිරීමට සමාන ක්‍රියාකාරිත්වයක් ඇත. කොන්ටේනරයෙන් පිටවන විට `nav.unmount()` කැඳවන්න.
+@README.md/sk/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Posúvanie vpred a späť v rámci rovnakého kontajnera
+MQvzuKja5Sf_lw_qbuLb4w Pri každom otvorení nasledujúcej stránky sa najprv odstránia uzly a odpočúvače predchádzajúcej stránky. Pri návrate sa zavolá určená funkcia na opätovné vytvorenie stránky; obsah formulárov, ako sú heslá a overovacie kódy, sa neukladá do vyrovnávacej pamäte.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Podrobnosti' : 'Zoznam', 'Späť na zoznam')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Zobraziť podrobnosti')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` namontuje novú stránku a vráti `[header, un_li]`. Funkciu na vyčistenie tejto stránky pridajte do `un_li`.
+-x5xHqeFoc3rp32prQEbTA Ak je potrebný nadpis, zavolajte `header()` raz. Aktualizujte text pomocou `init(title, backLabel)` alebo vložte panel s kartami do `head`. Pomocou `setBack(fn)` zmeníte akciu pri návrate; odoslaním `undefined` sa tlačidlo návratu skryje.
+V6L4C2napA399WrRJ6ofew `nav.back()` funguje rovnako ako kliknutie na tlačidlo návratu. Pri opustení kontajnera zavolajte `nav.unmount()`.
+@README.md/sl/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Naprej in nazaj znotraj istega vsebnika
+MQvzuKja5Sf_lw_qbuLb4w Ob vsakem odprtju naslednje strani najprej počistimo vozlišča in poslušalce prejšnje strani. Ob vrnitvi pokličemo določeno funkcijo, da stran znova ustvarimo, pri čemer ne shranjujemo vsebin obrazcev, kot so gesla in potrditvene kode.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Podrobnosti' : 'Seznam', 'Nazaj na seznam')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Poglej podrobnosti')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` prikaže novo stran in vrne `[header, un_li]`. Funkcijo za čiščenje trenutne strani dodamo v `un_li`.
+-x5xHqeFoc3rp32prQEbTA Če potrebujemo naslov, enkrat pokličemo `header()`. Besedilo posodobimo s `init(title, backLabel)` ali pa vrstico z zavihki vstavimo v `head`. Z `setBack(fn)` spremenimo dejanje vrnitve; če kot argument podamo `undefined`, gumb za vrnitev skrijemo.
+V6L4C2napA399WrRJ6ofew `nav.back()` deluje enako kot klik na gumb za vrnitev. Ob zapustitvi vsebnika pokličemo `nav.unmount()`.
+@README.md/sq/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Lëvizje përpara dhe prapa brenda të njëjtit kontejner
+MQvzuKja5Sf_lw_qbuLb4w Sa herë hapet faqja tjetër, hiqen fillimisht nyjet dhe dëgjuesit e faqes së mëparshme. Kur kthehemi, thirret funksioni i përcaktuar për të rindërtuar faqen; nuk ruhen në keshë përmbajtje formularësh si fjalëkalimet ose kodet e verifikimit.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaje' : 'Lista', 'Kthehu te lista')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Shiko detajet')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ngarkon një faqe të re dhe kthen `[header, un_li]`. Funksioni i pastrimit të kësaj faqeje shtohet në `un_li`.
+-x5xHqeFoc3rp32prQEbTA Kur nevojitet një titull, thirret një herë `header()`. Përdorni `init(title, backLabel)` për të përditësuar tekstin ose vendosni shiritin e etiketave në `head`. Thirrni `setBack(fn)` për të ndryshuar veprimin e kthimit; kaloni `undefined` për të fshehur butonin e kthimit.
+V6L4C2napA399WrRJ6ofew `nav.back()` ka të njëjtin efekt me klikimin e butonit të kthimit. Kur largohemi nga kontejneri, thirret `nav.unmount()`.
+@README.md/sr/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Напред и назад унутар истог контејнера
+MQvzuKja5Sf_lw_qbuLb4w При отварању следеће стране, најпре очистите чворове и слушалице са претходне. При повратку позовите задату функцију да поново изградите страницу. Не кеширајте садржај образаца као што су лозинке и кодови за потврду.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Детаљи' : 'Листа', 'Врати се на листу')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Погледај детаље')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` монтира нову страницу и враћа `[header, un_li]`. Додајте функцију за чишћење ове стране у `un_li`.
+-x5xHqeFoc3rp32prQEbTA Када је потребан наслов, једном позовите `header()`. Ажурирајте текст помоћу `init(title, backLabel)` или ставите траку са ознакама у `head`. Позовите `setBack(fn)` да промените радњу повратка; проследите `undefined` да сакријете дугме за повратак.
+V6L4C2napA399WrRJ6ofew `nav.back()` ради исто што и кликтање на дугме за повратак. При напуштању контејнера позовите `nav.unmount()`.
+@README.md/sv/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Navigera framåt och tillbaka i samma behållare
+MQvzuKja5Sf_lw_qbuLb4w Varje gång nästa sida öppnas rensas först noderna och lyssnarna från föregående sida. Vid återgång anropas en angiven funktion för att återskapa sidan; formulärinnehåll som lösenord och verifieringskoder cachas inte.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detaljer' : 'Lista', 'Tillbaka till listan')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Visa detaljer')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` monterar en ny sida och returnerar `[header, un_li]`. Lägg till sidans rensningsfunktion i `un_li`.
+-x5xHqeFoc3rp32prQEbTA När en rubrik behövs, anropa `header()` en gång. Använd `init(title, backLabel)` för att uppdatera texten, eller placera flikfältet i `head`. Anropa `setBack(fn)` för att ändra återgångshandlingen; skicka `undefined` för att dölja återgångsknappen.
+V6L4C2napA399WrRJ6ofew `nav.back()` har samma effekt som att klicka på återgångsknappen. Anropa `nav.unmount()` när du lämnar behållaren.
+@README.md/sw/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Kusonga mbele na kurudi ndani ya chombo kilekile
+MQvzuKja5Sf_lw_qbuLb4w Kila unapofungua ukurasa unaofuata, kwanza ondoa vifungu na masikilizaji ya ukurasa uliopita. Unaporudi, ita utendaji ulioainishwa ili kuunda upya ukurasa; usihifadhi kwenye kumbukumbu maudhui ya fomu kama vile maneno ya siri na misimbo ya uthibitisho.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Maelezo' : 'Orodha', 'Rudi kwenye orodha')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Tazama maelezo')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` huunganisha ukurasa mpya na kurudisha `[header, un_li]`. Ongeza utendaji wa kufuta ukurasa huu kwenye `un_li`.
+-x5xHqeFoc3rp32prQEbTA Unapohitaji kichwa, ita `header()` mara moja. Tumia `init(title, backLabel)` kubadilisha maandishi, au uweke kipande cha lebo kwenye `head`. Ita `setBack(fn)` kubadilisha shughuli ya kurudi; ukipitisha `undefined`, kitufe cha kurudi kitafichwa.
+V6L4C2napA399WrRJ6ofew `nav.back()` hufanya kazi sawa na kubonyeza kitufe cha kurudi. Unapotoka kwenye chombo, ita `nav.unmount()`.
+@README.md/ta/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # அதே கண்டெய்னருக்குள் முன்னேறுதல் மற்றும் பின்னோக்கிச் செல்லுதல்
+MQvzuKja5Sf_lw_qbuLb4w அடுத்த பக்கத்தை ஒவ்வொரு முறை திறக்கும்போது, முந்தைய பக்கத்தின் நோட்களையும் லிஸனர்களையும் முதலில் அழிக்கவும். பின்னோக்கிச் செல்லும்போது, குறிப்பிட்ட சார்பை அழைத்து பக்கத்தை மீண்டும் உருவாக்கவும், கடவுச்சொற்கள், சரிபார்ப்புக் குறியீடுகள் போன்ற வடிவப் பொருள்களைக் கேஷ் செய்யாதீர்கள்.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'விவரங்கள்' : 'பட்டியல்', 'பட்டியலுக்குத் திரும்பு')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'விவரங்களைப் பார்க்க')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` புதிய பக்கத்தை மவுண்ட் செய்து, `[header, un_li]`-ஐத் திருப்பித் தரும். இந்தப் பக்கத்தின் சுத்திகரிப்புச் சார்பை `un_li`-க்குச் சேர்க்கவும்.
+-x5xHqeFoc3rp32prQEbTA தலைப்பு தேவைப்பட்டால் `header()`-ஐ ஒருமுறை அழைக்கவும். `init(title, backLabel)` மூலம் உரைகளைப் புதுப்பிக்கவும் அல்லது டேப் பட்டியை `head`-க்குள் வைக்கவும். `setBack(fn)`-ஐ அழைத்து பின்னோக்கிச் செல்லும் செயல்பாட்டை மாற்றவும்; `undefined`-ஐக் கடத்தினால் பின்னோக்கிச் செல்லும் பட்டனை மறைக்கவும்.
+V6L4C2napA399WrRJ6ofew `nav.back()` பின்னோக்கிச் செல்லும் பட்டனைக் கிளிக் செய்வதற்குச் சமமானது. கண்டெய்னரிலிருந்து வெளியேறும்போது `nav.unmount()`-ஐ அழைக்கவும்.
+@README.md/te/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ఒకే కంటైనర్‌లో ముందుకు వెళ్లడం, వెనక్కి రావడం
+MQvzuKja5Sf_lw_qbuLb4w ప్రతిసారీ తదుపరి పేజీని తెరిచినప్పుడు, ముందు పేజీలోని నోడ్‌లు మరియు లిస్నర్‌లను ముందుగా క్లీన్ చేయాలి. వెనక్కి వచ్చినప్పుడు, పేజీని మళ్లీ నిర్మించడానికి నిర్దేశిత ఫంక్షన్‌ను కాల్ చేయాలి; పాస్‌వర్డ్, వెరిఫికేషన్ కోడ్ వంటి ఫార్మ్ కంటెంట్‌ను క్యాష్ చేయకూడదు.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'వివరాలు' : 'పట్టిక', 'పట్టికకు వెనక్కి')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'వివరాలు చూడండి')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` కొత్త పేజీని మౌంట్ చేసి, `[header, un_li]`ను తిరిగి ఇస్తుంది. ఈ పేజీ క్లీనప్ ఫంక్షన్‌ను `un_li`లో చేర్చాలి.
+-x5xHqeFoc3rp32prQEbTA టైటిల్ అవసరమైతే `header()`ను ఒకసారి కాల్ చేయాలి. `init(title, backLabel)`తో టెక్స్ట్‌ను అప్‌డేట్ చేయాలి, లేదా ట్యాబ్ బార్‌ను `head`లో ఉంచాలి. `setBack(fn)`ను కాల్ చేసి వెనక్కి వెళ్లే ఆపరేషన్‌ను మార్చవచ్చు; `undefined`ను పాస్ చేస్తే వెనక్కి వెళ్లే బటన్‌ను దాచవచ్చు.
+V6L4C2napA399WrRJ6ofew `nav.back()` బటన్‌ను క్లిక్ చేసినంతే పని చేస్తుంది. కంటైనర్‌ను విడిచిపెట్టేటప్పుడు `nav.unmount()`ను కాల్ చేయాలి.
+@README.md/tg/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Дар дохили як контейнер ба пеш рафтан ва баргаштан
+MQvzuKja5Sf_lw_qbuLb4w Ҳар дафъа саҳифаи нав кушода шавад, аввал гиреҳҳо ва гӯшкунандаҳои саҳифаи қаблӣ пок карда мешаванд. Ҳангоми баргаштан функсияи муайяншуда барои аз нав сохтани саҳифа даъват карда мешавад; матнҳои шакл аз қабили калимаи вуруд ва рамзи тасдиқ дар кэш нигоҳ дошта намешаванд.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Тафсилот' : 'Рӯйхат', 'Баргаштан ба рӯйхат')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Тафсилотро дида баро')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` саҳифаи навро насб мекунад ва `[header, un_li]`-ро бармегардонад. Функсияи поккунии саҳифаи ҷориро ба `un_li` илова кунед.
+-x5xHqeFoc3rp32prQEbTA Ҳангоми зарурати унвон як бор `header()`-ро даъват кунед. Барои навсозии матн аз `init(title, backLabel)` истифода баред ё панели тегҳоро ба `head` ҷойгир кунед. Барои тағйир додани амали баргаштан `setBack(fn)`-ро даъват кунед; агар `undefined` гузаронда шавад, тугмаи баргаштан пинҳон карда мешавад.
+V6L4C2napA399WrRJ6ofew `nav.back()` ҳамон амале мекунад, ки зиндакунӣ ба тугмаи баргаштан анҷом медиҳад. Ҳангоми тарк кардани контейнер `nav.unmount()`-ро даъват кунед.
+@README.md/th/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # การเลื่อนไปข้างหน้าและย้อนกลับภายในคอนเทนเนอร์เดียวกัน
+MQvzuKja5Sf_lw_qbuLb4w ทุกครั้งที่เปิดหน้าถัดไป ให้ล้างโหนดและลิสต์เนอร์ของหน้าก่อนหน้าก่อน เมื่อย้อนกลับให้เรียกใช้ฟังก์ชันที่ระบุเพื่อสร้างหน้าขึ้นมาใหม่ โดยไม่เก็บข้อมูลฟอร์ม เช่น รหัสผ่านและรหัสยืนยันไว้ในแคช
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'รายละเอียด' : 'รายการ', 'กลับไปที่รายการ')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'ดูรายละเอียด')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` จะติดตั้งหน้าใหม่และคืนค่า `[header, un_li]` โดยเพิ่มฟังก์ชันล้างข้อมูลของหน้านี้เข้าไปใน `un_li`
+-x5xHqeFoc3rp32prQEbTA หากต้องการหัวข้อ ให้เรียกใช้ `header()` หนึ่งครั้ง ใช้ `init(title, backLabel)` เพื่ออัปเดตข้อความ หรือใส่แถบแท็บไว้ใน `head` เรียกใช้ `setBack(fn)` เพื่อเปลี่ยนการดำเนินการเมื่อย้อนกลับ หากส่ง `undefined` เข้าไป ปุ่มย้อนกลับจะถูกซ่อน
+V6L4C2napA399WrRJ6ofew `nav.back()` ทำงานเหมือนกับการคลิกปุ่มย้อนกลับ เมื่อออกจากคอนเทนเนอร์ให้เรียกใช้ `nav.unmount()`
+@README.md/tl/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Pagpunta at Pagbabalik sa Loob ng Iisang Container
+MQvzuKja5Sf_lw_qbuLb4w Sa bawat pagbubukas ng susunod na pahina, linisin muna ang mga node at listener ng nakaraang pahina. Kapag bumabalik, tawagin ang tinukoy na function para muling buuin ang pahina; huwag i-cache ang mga nilalaman ng form tulad ng password at verification code.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Detalye' : 'Listahan', 'Bumalik sa Listahan')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Tingnan ang Detalye')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA Ang `nav.open(body, onBack?)` ay nag-mount ng bagong pahina at nagbabalik ng `[header, un_li]`. Idagdag ang cleanup function ng kasalukuyang pahina sa `un_li`.
+-x5xHqeFoc3rp32prQEbTA Kapag kailangan ng pamagat, tawagin ang `header()` nang isang beses. Gamitin ang `init(title, backLabel)` para i-update ang teksto, o ilagay ang tab bar sa `head`. Tawagin ang `setBack(fn)` para baguhin ang back action; ipasa ang `undefined` para itago ang back button.
+V6L4C2napA399WrRJ6ofew Ang `nav.back()` ay may parehong epekto sa pag-click sa back button. Kapag aalis na sa container, tawagin ang `nav.unmount()`.
+@README.md/tr/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Aynı konteyner içinde ileri ve geri gitme
+MQvzuKja5Sf_lw_qbuLb4w Her yeni sayfa açıldığında önce önceki sayfanın düğümleri ve dinleyicileri temizlenir. Geri dönüşte sayfa, belirtilen fonksiyon çağrılarak yeniden oluşturulur; şifre, doğrulama kodu gibi form içerikleri önbelleğe alınmaz.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Ayrıntı' : 'Liste', 'Listeye dön')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Ayrıntıları görüntüle')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` yeni sayfayı bağlar ve `[header, un_li]` döndürür. Bu sayfanın temizleme fonksiyonunu `un_li` içine ekleyin.
+-x5xHqeFoc3rp32prQEbTA Başlık gerektiğinde `header()` bir kez çağrılır. Metinleri güncellemek için `init(title, backLabel)` kullanın veya etiket çubuğunu `head` içine yerleştirin. Geri dönüş işlemini değiştirmek için `setBack(fn)` çağırın; `undefined` geçirerek geri dönüş düğmesini gizleyin.
+V6L4C2napA399WrRJ6ofew `nav.back()`, geri dönüş düğmesine tıklamakla aynı işlevi görür. Konteynerden ayrılırken `nav.unmount()` çağırın.
+@README.md/tt/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Бер контейнер эчендә алга бару һәм кире кайту
+MQvzuKja5Sf_lw_qbuLb4w Киләсе сәхифәне ачкан саен, алдагы сәхифәнең төеннәрен һәм тыңлаучыларын башта чистартырга кирәк. Кире кайтканда, сәхифәне яңадан төзү өчен билгеләнгән функцияне чакырырга; пароль, тикшерү коды кебек форма эчтәлеген кэшларга ярамый.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Тәфсилләтле мәгълүмат' : 'Тизелмә', 'Тизелмәгә кайту')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Тәфсилләтле мәгълүматны карау')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` яңа сәхифәне урнаштыра һәм `[header, un_li]` кайтара. Бу сәхифәне чистарту функциясен `un_li` исемлегенә өстәргә кирәк.
+-x5xHqeFoc3rp32prQEbTA Баш исем кирәк булса, `header()` функциясен бер тапкыр чакырырга. Текстны яңарту өчен `init(title, backLabel)` кулланырга яки билгеләр панелен `head` эченә урнаштырырга. Кире кайту гамәлен үзгәртү өчен `setBack(fn)` чакырырга; `undefined` күчерелсә, кире кайту төймәсе яшерелә.
+V6L4C2napA399WrRJ6ofew `nav.back()` кире кайту төймәсенә басу белән бер үк эшне башкара. Контейнердан чыкканда `nav.unmount()` чакырырга.
+@README.md/ug/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # بىر قاپ ئىچىدە ئالغا ماڭىش ۋە قايتىش
+MQvzuKja5Sf_lw_qbuLb4w ھەر قېتىم كېيىنكى بەتنى ئاچقاندا، ئالدىنقى بەتتىكى تۈگۈنلەر ۋە ئاڭلىغۇچىلارنى ئاۋۋال تازىلايدۇ. قايتقاندا بەلگىلەنگەن فۇنكسىيەنى چاقىرىپ بەتنى قايتا قۇرىدۇ، پارول، تەكشۈرۈش كودى قاتارلىق فورما مەزمۇنلىرىنى كاشىلا ساقلىمايدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'تەپسىلات' : 'تىزىملىك', 'تىزىملىككە قايتىش')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'تەپسىلاتنى كۆرۈش')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` يېڭى بەتنى ئورنىتىدۇ ۋە `[header, un_li]` نى قايتۇرىدۇ. بۇ بەتنىڭ تازىلاش فۇنكسىيەسىنى `un_li` غا قوشىدۇ.
+-x5xHqeFoc3rp32prQEbTA ماۋزۇ كېرەك بولسا `header()` نى بىر قېتىم چاقىرىڭ. `init(title, backLabel)` ئارقىلىق تېكىستنى يېڭىلاڭ، ياكى بەلگە تاختىسىنى `head` غا قويۇڭ. `setBack(fn)` نى چاقىرىپ قايتىش ھەرىكىتىنى ئۆزگەرتىڭ، `undefined` يوللىسا قايتىش كۇنۇپكىسى يوشۇرۇلىدۇ.
+V6L4C2napA399WrRJ6ofew `nav.back()` قايتىش كۇنۇپكىسىنى باسقان بىلەن ئوخشاش رولغا ئىگە. قاپتىن چىققاندا `nav.unmount()` نى چاقىرىڭ.
+@README.md/uk/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Перехід уперед і назад у межах одного контейнера
+MQvzuKja5Sf_lw_qbuLb4w Щоразу під час відкриття наступної сторінки спочатку очищуйте вузли та слухачі попередньої сторінки. Під час повернення викликайте вказану функцію для відновлення сторінки, не кешуючи паролі, коди підтвердження та інший вміст форм.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Деталі' : 'Список', 'Повернутися до списку')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Переглянути деталі')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` монтує нову сторінку, повертає `[header, un_li]`. Додайте функцію очищення поточної сторінки до `un_li`.
+-x5xHqeFoc3rp32prQEbTA Якщо потрібен заголовок, викличте `header()` один раз. Оновіть текст за допомогою `init(title, backLabel)` або розмістіть панель вкладок у `head`. Викличте `setBack(fn)`, щоб змінити дію повернення; передайте `undefined`, щоб приховати кнопку повернення.
+V6L4C2napA399WrRJ6ofew `nav.back()` працює так само, як натискання кнопки повернення. Перед виходом із контейнера викличте `nav.unmount()`.
+@README.md/ur/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # ایک ہی کنٹینر میں آگے بڑھنا اور واپس آنا
+MQvzuKja5Sf_lw_qbuLb4w ہر بار اگلا صفحہ کھولتے وقت پہلے پچھلے صفحے کے نوڈز اور لسنرز صاف کیے جاتے ہیں۔ واپسی کے وقت مقررہ فنکشن کو صفحہ دوبارہ بنانے کے لیے کال کیا جاتا ہے؛ پاس ورڈ، تصدیقی کوڈ وغیرہ جیسے فارم مواد کو کیش نہیں کیا جاتا۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'تفصیلات' : 'فہرست', 'فہرست پر واپس')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'تفصیلات دیکھیں')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` ایک نیا صفحہ منسلک کرتا ہے اور `[header, un_li]` واپس کرتا ہے۔ اس صفحے کے صفائی فنکشن کو `un_li` میں شامل کریں۔
+-x5xHqeFoc3rp32prQEbTA عنوان درکار ہو تو ایک بار `header()` کال کریں۔ متن اپ ڈیٹ کرنے کے لیے `init(title, backLabel)` استعمال کریں، یا ٹیب بار کو `head` میں شامل کریں۔ واپسی کے عمل کو تبدیل کرنے کے لیے `setBack(fn)` کال کریں؛ واپسی کا بٹن چھپانے کے لیے `undefined` پاس کریں۔
+V6L4C2napA399WrRJ6ofew `nav.back()` کا عمل واپسی کے بٹن پر کلک کرنے جیسا ہی ہے۔ کنٹینر چھوڑتے وقت `nav.unmount()` کال کریں۔
+@README.md/uz/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Bir xil konteyner ichida oldinga va ortga o'tish
+MQvzuKja5Sf_lw_qbuLb4w Har safar keyingi sahifani ochganda, avvalgi sahifadagi tugunlar va tinglovchilar avval tozalanadi. Ortga qaytganda, belgilangan funksiya sahifani qayta yaratadi; parollar, tekshirish kodlari kabi shakl ma'lumotlari keshlanmaydi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Tafsilotlar' : 'Ro'yxat', 'Ro'yxatga qaytish')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Tafsilotlarni ko'rish')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` yangi sahifani joylaydi va `[header, un_li]` ni qaytaradi. Joriy sahifani tozalash funksiyasi `un_li` ga qo'shiladi.
+-x5xHqeFoc3rp32prQEbTA Sarlavha kerak bo'lsa, `header()` ni bir marta chaqiring. Matnni yangilash uchun `init(title, backLabel)` dan foydalaning yoki yorliqlar panelini `head` ga joylang. `setBack(fn)` orqali ortga qaytish amaliyotini o'zgartiring; `undefined` berilsa, ortga qaytish tugmasi yashiriladi.
+V6L4C2napA399WrRJ6ofew `nav.back()` ortga qaytish tugmasini bosish bilan bir xil ta'sirga ega. Konteynerdan chiqish uchun `nav.unmount()` ni chaqiring.
+@README.md/vi/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # Trong cùng một container, tiến tới và quay lại
+MQvzuKja5Sf_lw_qbuLb4w Mỗi lần mở trang tiếp theo, trước tiên hãy dọn dẹp các node và listener của trang trước. Khi quay lại, gọi hàm được chỉ định để dựng lại trang, không lưu bộ nhớ đệm các nội dung biểu mẫu như mật khẩu, mã xác minh.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? 'Chi tiết' : 'Danh sách', 'Quay lại danh sách')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, 'Xem chi tiết')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` gắn trang mới, trả về `[header, un_li]`. Thêm hàm dọn dẹp của trang này vào `un_li`.
+-x5xHqeFoc3rp32prQEbTA Khi cần tiêu đề, gọi `header()` một lần. Dùng `init(title, backLabel)` để cập nhật văn bản, hoặc đặt thanh tab vào `head`. Gọi `setBack(fn)` để thay đổi thao tác quay lại, truyền `undefined` để ẩn nút quay lại.
+V6L4C2napA399WrRJ6ofew `nav.back()` có tác dụng giống như nhấp vào nút quay lại. Khi rời khỏi container, gọi `nav.unmount()`.
+@README.md/zh-TW/oiTCPbF7FpXIVpBSD-wezw
+AQCZt7mza4kpXCRM3Ymw9Q # 在同一個容器內前進與返回
+MQvzuKja5Sf_lw_qbuLb4w 每次開啟下一頁，先清除上一頁的節點與監聽器。返回時呼叫指定函式重建頁面，不快取密碼、驗證碼等表單內容。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HSPR6iv3Rh6yWatzU21qLA const nav = StepNav(dom),
+igvvIUKVo_kpgGgGx3r9vw show = (index) => {
+26eiGi1uXksi1RyeyHGUdA const body = $div(),
+hwApn6HTALMYdUrirSkfGQ [header, un_li] = nav.open(body, index ? () => show(0) : undefined),
+Aqch_o5gfrnVdFBZy3yVFg { init } = header()
+d9Hx8BNXB5SK9JxLUBZQEQ init(index ? '詳情' : '清單', '返回清單')
+xBKOGDDsUeEScgsa3HBP0w if (!index) {
+wzWOONmeTvh-x9EZSgYaTQ const button = $btn('Btn')
+JWCyKRphHdlAqE9_vo0muA $txt(button, '檢視詳情')
+cBaV45lKTI8vahvAI6WCVA $add(body, button)
+KEgoMekjhMofyr5D23b5EA un_li.push($on(button, 'tap', () => show(1)))
+hLj98-HyxI_AYtsLqgmYGA show(0)
+j9puHgaNvpb1sY_XsgqlVw ```
+Cd5kOTE_XdlRdouBqrfjcA `nav.open(body, onBack?)` 掛載新頁面，回傳 `[header, un_li]`。將本頁的清理函式加入 `un_li`。
+-x5xHqeFoc3rp32prQEbTA 需要標題時呼叫一次 `header()`。使用 `init(title, backLabel)` 更新文字，或將標籤欄放入 `head`。呼叫 `setBack(fn)` 變更返回動作，傳入 `undefined` 可隱藏返回按鈕。
+V6L4C2napA399WrRJ6ofew `nav.back()` 與點擊返回按鈕的效果相同。離開容器時呼叫 `nav.unmount()`。

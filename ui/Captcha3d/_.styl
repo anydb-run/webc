@@ -1,0 +1,284 @@
+.Captcha3d
+  background radial-gradient(ellipse at 3% 20%, #1756a9, transparent 34%), radial-gradient(ellipse at 92% 70%, #452277, transparent 42%), #080a26
+  color #fff
+  container-type inline-size
+  direction ltr
+  isolation isolate
+  overflow hidden
+  position relative
+  user-select none
+  width 100%
+
+  .FlightScene
+    aspect-ratio 5 / 6
+    position relative
+
+  .FlightScene > *, .FlightSky > canvas
+    position absolute
+    pointer-events none
+
+  .FlightSky, .FlightSky > canvas, .FlightTrack
+    aspect-ratio auto
+    inset 0
+    height 100%
+    width 100%
+
+  .FlightTimer
+    --fill #32ef94
+    --shine #baffcd
+    --shade #05ad66
+    align-items center
+    display flex
+    font-size 3.85cqw
+    font-weight 750
+    font-variant-numeric tabular-nums
+    gap 2.5cqw
+    inset 1.7% 4% auto
+    line-height 1.12
+
+    > span, > b
+      background linear-gradient(180deg,#030820f5,#19294df5)
+      border-radius 2.9cqw
+      box-shadow inset 0 0.65cqw 1cqw #0009,inset 0 -0.35cqw 0.35cqw #a3d8ff50
+      box-sizing border-box
+      min-width 19%
+      padding 1.6cqw 2cqw
+      text-align center
+
+    > span
+      max-width 47%
+      overflow-wrap anywhere
+
+    > b
+      color var(--shine)
+      white-space nowrap
+
+    &.Warn
+      --fill #ffcf25
+      --shine #fff494
+      --shade #ef8706
+
+    &.Low
+      --fill #ff4943
+      --shine #ffaca0
+      --shade #c5193b
+      @media (prefers-reduced-motion no-preference)
+        > b, .FlightGauge b
+          animation flight-alert 0.8s ease-in-out infinite
+
+  .FlightGauge
+    background #020822cf
+    border-radius 2cqw
+    box-shadow inset 0 0.6cqw 1cqw #0009
+    flex 1
+    height 3.1cqw
+
+    b
+      background linear-gradient(var(--shine),var(--fill) 40%,var(--fill) 62%,var(--shade))
+      border-radius inherit
+      box-shadow inset 0 0.35cqw 0.55cqw #fff6,inset 0 -0.4cqw 0.6cqw #0002
+      display block
+      height 100%
+
+  .FlightPod
+    aspect-ratio 1
+    translate -50% -50%
+    width 22%
+
+    canvas
+      filter drop-shadow(0 0 0.65cqw #4bbfff)
+      inset 18% 18% auto
+      position absolute
+      width 64%
+
+    &.Gone
+      visibility hidden
+
+    &.Arrived canvas
+      filter drop-shadow(0 0 1.4cqw #5ff) brightness(1.5)
+
+    &.Arrived .FlightHp
+      box-shadow 0 0 1.3cqw #7fffff
+
+    &.Hit canvas
+      filter drop-shadow(0 0 2cqw #fff) brightness(1.75)
+
+  .FlightSky.Ready
+    ~ .FlightPod canvas, ~ .FlightJet, ~ .FlightTrack
+      display none
+
+    ~ .FlightBeam
+      clip-path inset(-3cqw -6cqw 10.5cqw)
+
+  .FlightSky:not(.Ready) ~ .FlightPod::before
+    background radial-gradient(ellipse at 26% 17%, #fff 2%, #92faff88 8%, transparent 18%), radial-gradient(circle at 66% 78%, #886aff55, transparent 42%), radial-gradient(#081748, #103281 51%, #4cd9ff 67%, #c1faff 71%)
+    border 1px solid #abffff
+    border-radius 50%
+    box-shadow inset 0 -1.5cqw 1.4cqw #5077ff88, inset 0 0 1cqw #9ff
+    content ''
+    inset 7%
+    position absolute
+
+  .FlightHp
+    background #111532
+    border-radius 1cqw
+    height 6%
+    left 26%
+    overflow hidden
+    position absolute
+    top 0
+    width 48%
+
+    b
+      background linear-gradient(#dfffa5,#55ff69 50%,#14b64b)
+      display block
+      height 100%
+      transition width 50ms linear
+
+      &.Recover
+        transition width 190ms cubic-bezier(.18,1.45,.38,1)
+
+    &::after
+      background repeating-linear-gradient(90deg, transparent 0 21%,#09102d 21% 25%)
+      content ''
+      inset 0
+      position absolute
+
+  .FlightTrack
+    filter drop-shadow(0 0 1cqw #00ddff)
+
+  .FlightJet
+    translate -50% -50%
+    width 27%
+
+  .FlightBeam
+    background var(--dash) top center / 100% auto repeat-y
+    transform-origin bottom center
+    translate -50% -100%
+    width 1.65%
+    &.On
+      background #fffcdd
+      border-radius 2cqw
+      box-shadow 0 0 1cqw #fff,0 0 2cqw #ff8120,0 0 4cqw #ff5e14
+      width 1%
+
+  .FlightButton, .FlightRail
+    cursor pointer
+    pointer-events auto
+    touch-action none
+    -webkit-tap-highlight-color transparent
+
+  .FlightButton:focus-visible
+    outline 2px solid #ffdb67
+    outline-offset 3px
+
+  .FlightRail
+    cursor grab
+    inset 68% 0 0 27%
+    outline none
+    &:active
+      cursor grabbing
+
+  .FlightButton
+    align-items center
+    aspect-ratio 1
+    background radial-gradient(ellipse at 42% 12%,#ffae48,#ff5526 48%,#df2a0e 70%,#910f28)
+    border 0.7cqw solid #ffdf9e
+    border-radius 50%
+    box-shadow inset 0 1cqw 1cqw #fff9,inset 0 -1cqw 1.5cqw #8d1032,0 0.8cqw #831f28
+    display flex
+    justify-content center
+    left 14%
+    padding 0
+    top 81%
+    translate -50% -50%
+    width 18%
+    img
+      pointer-events none
+      width 58%
+    &.Firing
+      filter brightness(1.24)
+      scale 0.94
+
+  .FlightCaption
+    align-items start
+    display grid
+    font-size 4.2cqw
+    font-weight 700
+    grid-template-columns 25% minmax(0, 1fr)
+    line-height 1.3
+    margin-top -10cqw
+    padding-bottom 4.5cqw
+    pointer-events none
+    position relative
+    text-align center
+
+  .FlightFire
+    align-items center
+    display flex
+    gap 1.4cqw
+    justify-content center
+    min-width 0
+    padding-left 3cqw
+    span
+      min-width 0
+      overflow-wrap anywhere
+      text-wrap balance
+
+  .FlightSlide
+    padding 0 4cqw
+    overflow-wrap anywhere
+    text-wrap balance
+
+  .FlightCaption kbd
+    display none
+
+  @media (hover hover) and (pointer fine)
+    .FlightCaption kbd
+      align-items center
+      background #101c36aa
+      border 1px solid #ffdbab94
+      border-radius 1.2cqw
+      box-shadow inset 0 -0.5cqw 0.5cqw #02061f99
+      box-sizing border-box
+      color #fff
+      display inline-flex
+      flex none
+      font-family inherit
+      font-size 3.5cqw
+      font-weight 700
+      height 5.6cqw
+      justify-content center
+      line-height 1
+      width 5.6cqw
+
+    .FlightScene:has(.Firing) + .FlightCaption kbd
+      background #ffb039
+      color #361502
+
+  .FlightGuide
+    background #ffb039
+    border-radius 9cqw
+    box-shadow inset 0 0 1cqw #a04700
+    color #37120a
+    display none
+    font-size 4.4cqw
+    font-weight 750
+    left 50%
+    padding 2cqw 5cqw
+    top 60%
+    translate -50% 0
+    overflow-wrap anywhere
+    text-align center
+    width max-content
+    max-width 76%
+  &.Guide .FlightGuide
+    display block
+
+@keyframes flight-alert
+  50%
+    filter brightness(1.35)
+
+@media (prefers-reduced-motion reduce)
+  .Captcha3d .FlightHp b, .Captcha3d .FlightHp b.Recover
+    transition none

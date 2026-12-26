@@ -1,0 +1,1411 @@
+$QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # 轻量虚拟叠加滚动条容器
+GQiUZNWwgMHCnwoHKkM0cQ 隐藏原生滚动条并在纵横双轴绘制悬浮拖拽滑块。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+8kgtHW3OYM2ZVAamwBWOhQ 先给宿主留出可滚动的高度或宽度，再把子内容挂到返回的 `inner`。异步插入、删除内容或从隐藏变为可见后调用 `sync()` 更新滚动条。卸载先清理子内容，再调用 `unmount()`。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 参数与返回值
+ome_bpOEuhj00EAM23T5sw `dom`：外层定高或定宽宿主节点
+HPnlNoT0w00P-T9cQi-csQ `axis`：滚动方向，`'v'`（纵向）或 `'h'`（横向）
+K0rJpyPchmXIhYB_Asu7tw `cls` 为附加样式类名。下拉框等不定高的纵向列表可用 `Scroll(container, 'v', 'Fit')`，在滚动组件根节点 `.Scroll.V.Fit` 上设置 `max-height`。内容较少时高度随内容收缩，超出上限时自动为滚动条留出空间。
+w4C6i7f1N-xqQDku6A0fSg 返回 `[inner, sync, unmount]`：内容容器、尺寸重算函数与销毁函数
+Gd8EmSgB0C8_L9by9BzSwA 需要监听滚动、定位或复位时，用命名导出 `scrollView(inner)` 取得实际滚动节点。
+@README.md/af/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Ligte virtuele oorlaag-rolbalkhouer
+GQiUZNWwgMHCnwoHKkM0cQ Versteek die oorspronklike rolbalk en teken zweef- en sleepskuifknoppies op albei asse.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+8kgtHW3OYM2ZVAamwBWOhQ Reserveer eers 'n rolbare hoogte of breedte vir die gashere, en koppel dan die subinhoud aan die teruggegee `inner`. Roep `sync()` aan om die rolbalk by te werk nadat inhoud asinkronies ingevoeg of verwyder is, of nadat dit van versteek na sigbaar verander het. Maak subinhoud eers skoon, en roep dan `unmount()` aan om te ontkoppel.
+TavC9qa-0VxLnyqVAHBTug # Voorbeeldgebruik
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en teruggawes
+ome_bpOEuhj00EAM23T5sw `dom`: Buiteste gasheerknooppunt met vaste hoogte of breedte
+HPnlNoT0w00P-T9cQi-csQ `axis`: Rolrigting, `'v'` (vertikaal) of `'h'` (horisontaal)
+K0rJpyPchmXIhYB_Asu7tw `cls` is 'n bykomende stylklassenaam. Vir vertikale lysse met onbepaalde hoogte, soos uittreklyste, kan jy `Scroll(container, 'v', 'Fit')` gebruik en `max-height` op die rolkomponent se wortelknooppunt `.Scroll.V.Fit` stel. Wanneer daar min inhoud is, trek die hoogte in met die inhoud; wanneer dit die boonste limiet oorskry, word outomaties ruimte vir die rolbalk gelaat.
+w4C6i7f1N-xqQDku6A0fSg Gee `[inner, sync, unmount]` terug: inhoudhouer, grootte-herberekeningsfunksie en vernietigingsfunksie
+Gd8EmSgB0C8_L9by9BzSwA Wanneer jy rolbeweging, posisionering of herstel moet dophou, gebruik die benoemde uitvoer `scrollView(inner)` om die werklike rolknooppunt te verkry.
+@README.md/am/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ቀላል ምናባዊ ላይ-ግልጽ የስክሮል ባር መያዣ
+GQiUZNWwgMHCnwoHKkM0cQ መደበኛውን የስክሮል ባር ደብቅ፣ በቁመትና በሰፋት ሁለቱም ዘንጎች ላይ ማብቀቀያ የሚጎተት ሰሌዳ አስላ።
+GLXeXqmhCV9wpm0sDhpnQA # የመግቢያ ዋና ነጥቦች
+8kgtHW3OYM2ZVAamwBWOhQ በመጀመሪያ ለአስተናጋጁ ሊንሸራተት የሚችል ቁመት ወይም ስፋት ይዘጋጁ፣ ከዚያም የውስጥ ይዘቱን በሚመለሰው `inner` ላይ ያገናኙት። ይዘትን በአሲንክሮኒስ ሲጨምሩ፣ ሲያስወግዱ ወይም ከተደበቀ ሁኔታ ወደ ታይነት ሲቀይሩ፣ የስክሮል ባርን ለማዘመን `sync()`ን ይጠቀሙ። ለማስወገድ በመጀመሪያ የውስጥ ይዘቱን ያጽዳው፣ ከዚያም `unmount()`ን ይጠቀሙ።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # መለኪያዎች እና የሚመለሱ እሴቶች
+ome_bpOEuhj00EAM23T5sw `dom`፦ ውጫዊው፣ ቁመት ወይም ስፋቱ የተወሰነ የማስኬያ ኖድ
+HPnlNoT0w00P-T9cQi-csQ `axis`፦ የስክሮል አቅጣጫ፣ `'v'`（ቁመት）ወይም `'h'`（ርዝመት）
+K0rJpyPchmXIhYB_Asu7tw `cls` ተጨማሪ የስታይል ክላስ ስም ነው። እንደ ዳውንሎት ሳጥን ያሉ ቁመታቸው የማይረጋጋ ቁልልዎች `Scroll(container, 'v', 'Fit')`ን ሊጠቀሙ ይችላሉ፤ `max-height`ንም በስክሮል ኮምፖነንቱ ሥር ያለው `.Scroll.V.Fit` ላይ ይዘጋጁ። ይዘቱ ሲያንስ ቁመቱ ከይመቱ ጋር ይቀንሳል፣ ከከፍተኛው ወሰን ሲያልፍ ደግሞ ለስክሮል ባሩ በራሱ ቦታ ይተዋል።
+w4C6i7f1N-xqQDku6A0fSg ይመልሳል `[inner, sync, unmount]`፦ የይዘት መያዣ፣ መጠንን እንደገና የሚያስላ ፋንክሽን እና የማጥፋት ፋንክሽን
+Gd8EmSgB0C8_L9by9BzSwA ስክሮልን፣ አቀማመጥን ወይም ማስመለስን መከታተል ሲያስፈልግ፣ እውነተኛውን የስክሮል ኖድ ለማግኘት በስም የተወጣውን `scrollView(inner)` ይጠቀሙ።
+@README.md/ar/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # حاوية شريط التمرير الافتراضي الخفيف المزمج
+GQiUZNWwgMHCnwoHKkM0cQ إخفاء شريط التمرير الأصلي ورسم منزلق عائم قابل للسحب على كلا المحورين الأفقي والعمودي。
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للدمج
+8kgtHW3OYM2ZVAamwBWOhQ أعد أولاً للضيف مساحة قابلة للتمرير في الارتفاع أو العرض، ثم أرفق المحتوى الفرعي إلى `inner` المُرجَع. بعد الإدراج غير المتزامن أو حذف المحتوى أو تحوله من حالة الإخفاء إلى الظهور، استدعِ `sync()` لتحديث شريط التمرير. عند فك التركيب، نظّف المحتوى الفرعي أولًا ثم استدعِ `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # مثال للاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # المعلمات والقيم المُعادة
+ome_bpOEuhj00EAM23T5sw `dom`：العقدة المضيفة ذات الارتفاع أو العرض الثابت
+HPnlNoT0w00P-T9cQi-csQ `axis`：اتجاه التمرير، `'v'`（عمودي）أو `'h'`（أفقي）
+K0rJpyPchmXIhYB_Asu7tw `cls` هو اسم فئة أنماط إضافية. بالنسبة للقوائم الرأسية ذات الارتفاع المتغير مثل القوائم المنسدلة، يمكن استخدام `Scroll(container, 'v', 'Fit')`، ثم تعيين `max-height` على العقدة الجذرية لمكوّن التمرير `.Scroll.V.Fit`. عندما يكون المحتوى قليلًا، يتقلص الارتفاع تلقائيًا ليتناسب معه، وعند تجاوز الحد الأقصى، يُحجز مكان لشريط التمرير تلقائيًا.
+w4C6i7f1N-xqQDku6A0fSg يُرجع `[inner, sync, unmount]`：حاوية المحتوى، ودالة إعادة حساب الأبعاد، ودالة التدمير
+Gd8EmSgB0C8_L9by9BzSwA عند الحاجة إلى الاستماع إلى التمرير أو تحديد الموضع أو إعادة التعيين، استخدم التصدير المسمى `scrollView(inner)` للحصول على عقدة التمرير الفعلية.
+@README.md/as/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # লাইটৱেইট ভাৰ্টুৱেল ওভাৰলেপ স্ক্ৰ'লবাৰ কণ্টেইনাৰ
+GQiUZNWwgMHCnwoHKkM0cQ মূল স্ক্ৰ'লবাৰ লুকুৱাই দি উলম্ব আৰু অনুভূমিক দুয়ো অক্ষত ভাসমান টানি-নোৱা স্লাইডাৰ আঁকি দিয়া।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়সমূহ
+8kgtHW3OYM2ZVAamwBWOhQ প্ৰথমে হোষ্টৰ বাবে স্ক্ৰ'ল কৰিব পৰা উচ্চতা বা প্ৰস্থ বজাই ৰাখক, তাৰ পিছত উপ-বিষয়বস্তুটো ৰিটাৰ্ন কৰা `inner`-ত সংযুক্ত কৰক। অসমকালীনভাৱে বিষয়বস্তু সন্নিৱেশ বা বিমোচন কৰা, অথবা লুকুৱা অৱস্থাৰ পৰা দৃশ্যমান কৰাৰ পিছত স্ক্ৰ'লবাৰ আপডেট কৰিবলৈ `sync()` কল কৰক। আনমাউণ্ট কৰাৰ সময়ত প্ৰথমে উপ-বিষয়বস্তুসমূহ পৰিষ্কাৰ কৰি তাৰ পিছত `unmount()` কল কৰক।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # পেৰামিটাৰ আৰু ৰিটাৰ্ন মান
+ome_bpOEuhj00EAM23T5sw `dom`：বাহ্যিক স্তৰৰ নিৰ্দিষ্ট উচ্চতা বা প্ৰস্থযুক্ত হোষ্ট ন’ড
+HPnlNoT0w00P-T9cQi-csQ `axis`：স্ক্ৰ'লিং দিশ, `'v'`（উলম্ব）অথবা `'h'`（অনুভূমিক）
+K0rJpyPchmXIhYB_Asu7tw `cls` হৈছে অতিৰিক্ত ষ্টাইল ক্লাছৰ নাম। ড্ৰপ-ডাউন বাক্সৰ দৰে নিৰ্দিষ্ট উচ্চতা নথকা উলম্ব তালিকাৰ বাবে `Scroll(container, 'v', 'Fit')` ব্যৱহাৰ কৰিব পাৰি; স্ক্ৰ'ল কম্প'নেণ্টৰ ৰুট ন'ড `.Scroll.V.Fit`-ত `max-height` সেট কৰক। বিষয়বস্তু কম থাকিলে উচ্চতা বিষয়বস্তুৰ সৈতে সংকুচিত হয়, আৰু সৰ্বোচ্চ সীমা অতিক্ৰম কৰিলে স্বয়ংক্ৰিয়ভাৱে স্ক্ৰ'লবাৰৰ বাবে ঠাই বজাই ৰাখে।
+w4C6i7f1N-xqQDku6A0fSg উলিওৱা হয় `[inner, sync, unmount]`：বিষয়বস্তু কণ্টেইনাৰ, আকাৰ পুনৰ গণনা কৰা ফাংচন আৰু ধ্বংস কৰা ফাংচন
+Gd8EmSgB0C8_L9by9BzSwA স্ক্ৰ'ল, পজিচনিং বা ৰিছেট শ্ৰৱণ কৰাৰ প্ৰয়োজন হ'লে, নামযুক্ত এক্সপ'ৰ্ট `scrollView(inner)` ব্যৱহাৰ কৰি প্ৰকৃত স্ক্ৰ'ল ন'ডটো প্ৰাপ্ত কৰক।
+@README.md/az/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Yüngül virtual qatlı sürüşmə çubuğu konteyneri
+GQiUZNWwgMHCnwoHKkM0cQ Yerli sürüşmə çubuğunu gizlədir və üfüqi və şaquli oxlar üzərində üzən, sürüklənə bilən sürgülər çəkir.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmənin əsas nöqtələri
+8kgtHW3OYM2ZVAamwBWOhQ Əvvəlcə ana elementə sürüşdürülə bilən hündürlük və ya en qoyun, sonra alt məzmunu qaytarılan `inner` elementinə bağlayın. Məzmunu asinxron şəkildə daxil etdikdən, siləndikdən və ya gizli vəziyyətdən görünən vəziyyətə keçirdikdən sonra sürüşdürmə zolağını yeniləmək üçün `sync()` funksiyasını çağırın. Unutma zamanı əvvəlcə alt məzmunu təmizləyin, sonra `unmount()` funksiyasını çağırın.
+TavC9qa-0VxLnyqVAHBTug # Nümunə
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlər və qaytarılan dəyərlər
+ome_bpOEuhj00EAM23T5sw `dom`：Xarici hündürlüyü və ya eni müəyyən edilmiş ana düyün
+HPnlNoT0w00P-T9cQi-csQ `axis`：sürüşdürmə istiqaməti, `'v'` (şaquli) və ya `'h'` (üfüqi)
+K0rJpyPchmXIhYB_Asu7tw `cls` əlavə stil sinfi adını ifadə edir. Açılan siyahı kimi hündürlüyü dəyişən şaquli siyahılarda `Scroll(container, 'v', 'Fit')` istifadə edilə bilər; sürüşdürmə komponentinin kök düyünü olan `.Scroll.V.Fit` üzərində `max-height` təyin edin. Məzmun az olduqda hündürlük məzmuna uyğun kiçilir, maksimum həddi aşdıqda isə sürüşdürmə zolağı üçün avtomatik yer ayrılır.
+w4C6i7f1N-xqQDku6A0fSg Qaytarır `[inner, sync, unmount]`: məzmun konteyneri, ölçülərin yenidən hesablanması funksiyası və məhv funksiyası
+Gd8EmSgB0C8_L9by9BzSwA Sürüşdürməni, mövqeləndirməni və ya sıfırlanmanı izləmək lazım gəldikdə, real sürüşdürmə düyünü əldə etmək üçün adlandırılmış ixrac olan `scrollView(inner)` funksiyasından istifadə edin.
+@README.md/be/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Лёгкі віртуальны кантэйнер з накладзенымі паласамі пракруткі
+GQiUZNWwgMHCnwoHKkM0cQ Хавае натыўныя паласы пракруткі і малюе плаваючыя перацягвальныя паўзункі па гарызантальнай і вертыкальнай восях.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+8kgtHW3OYM2ZVAamwBWOhQ Спачатку забяспечце хосту прагортвальную вышыню або шырыню, затым прымацуйце дачарэннае змесціва да вярнутага `inner`. Пасля асінкруннага ўстаўвання або выдалення змесціва, а таксама пры пераключэнні са схаванага стану ў бачны, выклікайце `sync()` для абнаўлення палясы прагоркі. Пры дэмантажы спачатку ачысціце дачарэннае змесціва, затым выклікайце `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры і вяртальныя значэнні
+ome_bpOEuhj00EAM23T5sw `dom`: знешні вузел-гаспадар з фіксаванай вышынёй або шырынёй
+HPnlNoT0w00P-T9cQi-csQ `axis`: напрамак скрытання, `'v'` (паперчаны) або `'h'` (гарызантальны)
+K0rJpyPchmXIhYB_Asu7tw `cls` — дадатковае імя класа стыляў. Для вертыкальных спісаў з зменнай вышынёй, такіх як выпадальныя спісы, можна выкарыстоўваць `Scroll(container, 'v', 'Fit')` і задаваць `max-height` на каранёвым вузле кампанента прагоркі `.Scroll.V.Fit`. Калі змесціва мала, вышыня сціскаецца адпаведна яму, а пры перавышэнні верхняга ліміту аўтаматычна выдзяляецца месца для палясы прагоркі.
+w4C6i7f1N-xqQDku6A0fSg Вяртае `[inner, sync, unmount]`：кантэйнер зместу, функцыя пераліку памераў і функцыя знішчэння
+Gd8EmSgB0C8_L9by9BzSwA Калі трэба адсочваць прагорку, пазіцыянаванне або скід, выкарыстоўвайце назоўны экспарт `scrollView(inner)`, каб атрымаць фактычны вузел прагоркі.
+@README.md/bg/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Лек виртуален контейнер за наслагване на ленти за превъртане
+GQiUZNWwgMHCnwoHKkM0cQ Скрива нативните ленти за превъртане и рисува плуващи плъзгачи по двете оси – хоризонтална и вертикална.
+GLXeXqmhCV9wpm0sDhpnQA # Основни моменти за интегриране
+8kgtHW3OYM2ZVAamwBWOhQ Първо осигурете на домакина скролираща височина или ширина, после прикачете поддръжкото съдържание към върнатия `inner`. След асинхронно вкарване или премахване на съдържание, или след преминаване от скрито към видимо състояние, извикайте `sync()` за актуализиране на плъзгача за скролиране. При разкачване първо почистете поддръжкото съдържание, после извикайте `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и връщани стойности
+ome_bpOEuhj00EAM23T5sw `dom`: външен възел-домакин с фиксирана височина или ширина
+HPnlNoT0w00P-T9cQi-csQ `axis`：направление на превъртане, `'v'` (вертикално) или `'h'` (хоризонтално)
+K0rJpyPchmXIhYB_Asu7tw `cls` е допълнително име на CSS клас. За вертикални списъци с несигурна височина като разгъващи се менюта използвайте `Scroll(container, 'v', 'Fit')` и задайте `max-height` върху коренния възел на скролиращия компонент `.Scroll.V.Fit`. При малко съдържание височината се свива според него, а при надвишаване на горния лимит автоматично се отделя място за плъзгача за скролиране.
+w4C6i7f1N-xqQDku6A0fSg Връща `[inner, sync, unmount]`: контейнер за съдържание, функция за пресмятане на размерите и функция за унищожаване
+Gd8EmSgB0C8_L9by9BzSwA Когато трябва да проследявате скролиране, позициониране или нулиране, използвайте именованото експортиране `scrollView(inner)`, за да получите действителния скролиращ възел.
+@README.md/bn/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # হালকা ভার্চুয়াল ওভারলে স্ক্রলবার কনটেইনার
+GQiUZNWwgMHCnwoHKkM0cQ নেটিভ স্ক্রলবার লুকিয়ে উল্লম্ব ও অনুভূমিক উভয় অক্ষে ভাসমান, টেনে সরানো যায় এমন স্লাইডার আঁকে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+8kgtHW3OYM2ZVAamwBWOhQ প্রথমে হোস্টের জন্য স্ক্রোলযোগ্য উচ্চতা বা প্রস্থ বরাদ্দ করুন, তারপর ফেরত পাওয়া `inner`-এর সঙ্গে উপ-বিষয়বস্তু সংযুক্ত করুন। অ্যাসিঙ্ক্রোনাসভাবে বিষয়বস্তু সংযোজন, অপসারণ বা অদৃশ্য অবস্থা থেকে দৃশ্যমান করার পর স্ক্রোলবার আপডেট করতে `sync()` কল করুন। আনমাউন্ট করার সময় প্রথমে উপ-বিষয়বস্তু পরিষ্কার করে তারপর `unmount()` কল করুন।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # প্যারামিটার ও রিটার্ন মান
+ome_bpOEuhj00EAM23T5sw `dom`：নির্দিষ্ট উচ্চতা বা প্রস্থযুক্ত বাইরের হোস্ট নোড
+HPnlNoT0w00P-T9cQi-csQ `axis`：স্ক্রলের দিক, `'v'` (উল্লম্ব) অথবা `'h'` (অনুভূমিক)
+K0rJpyPchmXIhYB_Asu7tw `cls` হলো অতিরিক্ত স্টাইল ক্লাসের নাম। ড্রপডাউন বক্সের মতো অনির্দিষ্ট উচ্চতার উল্লম্ব তালিকার জন্য `Scroll(container, 'v', 'Fit')` ব্যবহার করা যায়, স্ক্রোল কম্পোনেন্টের রুট নোড `.Scroll.V.Fit`-এ `max-height` সেট করুন। বিষয়বস্তু কম হলে উচ্চতা বিষয়বস্তুর সঙ্গে কমে যায়, আর সীমা অতিক্রম করলে স্ক্রোলবারের জন্য স্বয়ংক্রিয়ভাবে জায়গা বরাদ্দ হয়।
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` ফেরত দেয়: কনটেন্ট কনটেইনার, আকার পুনর্গণনা ফাংশন এবং ধ্বংস ফাংশন
+Gd8EmSgB0C8_L9by9BzSwA স্ক্রোল, অবস্থান নির্ধারণ বা রিসেট লিসেন করতে হলে নামযুক্ত এক্সপোর্ট `scrollView(inner)` ব্যবহার করে প্রকৃত স্ক্রোল নোডটি পেতে পারেন।
+@README.md/ca/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Contenidor lleuger de barres de desplaçament superposades virtuals
+GQiUZNWwgMHCnwoHKkM0cQ Amaga les barres de desplaçament natives i dibuixa controls lliscants flotants en els eixos horitzontal i vertical.
+GLXeXqmhCV9wpm0sDhpnQA # Punts claus d'integració
+8kgtHW3OYM2ZVAamwBWOhQ Primer, reserveu al host una alçada o amplada desplaçable i, tot seguit, vinculeu-hi el contingut secundari al `inner` retornat. Després d'insertar o eliminar contingut de manera asíncrona, o quan passi d'estar ocult a ser visible, crieu `sync()` per actualitzar la barra de desplaçament. En desinstal·lar, netegeu primer el contingut secundari i després crieu `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paràmetres i valors de retorn
+ome_bpOEuhj00EAM23T5sw `dom`: node host exterior amb alçada o amplada fixa
+HPnlNoT0w00P-T9cQi-csQ `axis`: direcció de desplaçament, `'v'` (vertical) o `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` és una classe d'estil addicional. Per a llistes verticals d'alçada variable, com ara els menús desplegables, podeu utilitzar `Scroll(container, 'v', 'Fit')` i establir `max-height` al node arrel del component de desplaçament `.Scroll.V.Fit`. Quan hi ha poc contingut, l'alçada s'ajusta automàticament al contingut; quan se'n supera el límit, es reserva espai per a la barra de desplaçament.
+w4C6i7f1N-xqQDku6A0fSg Retorna `[inner, sync, unmount]`: el contenidor de contingut, la funció per recalculant les dimensions i la funció de destrucció
+Gd8EmSgB0C8_L9by9BzSwA Si cal escoltar esdeveniments de desplaçament, localització o reinicialització, utilitzeu l'exportació anomenada `scrollView(inner)` per obtenir el node de desplaçament real.
+@README.md/ckb/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # کۆنتەینەری سووک بۆ سەرپۆشی ڤێرتووالی سکرۆڵبار
+GQiUZNWwgMHCnwoHKkM0cQ شاردنەوەی سکرۆڵباری بنەڕەتی و کێشانی سلایدەری هەڵپەڕاوی ڕاکێشان لە هەردوو تەوەری ئاسۆیی و ستوونی.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+8kgtHW3OYM2ZVAamwBWOhQ سەرەتا بەرزی یان پانی ڕۆڵکردن بۆ میزبەن ڕەخسانە، پاشان ناوەڕۆکی فرعی بە `inner`ـی گەڕێنراوەو ببەستەوە. کاتێک ناوەڕۆک بە شێوەی ناهەماهەنگ تێخرایەوە، سڕایەوە، یان لە دۆخی شاراوە بۆ بینراو گۆڕدرا، `sync()` بانگ بکە بۆ نوێکردنەوەی نوارە ڕۆڵەکە. لە کاتی هەڵگرتندا سەرەتا ناوەڕۆکی فرعی پاک بکەرەوە، پاشان `unmount()` بانگ بکە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامەتەرەکان و بەهاگەڕاوەکان
+ome_bpOEuhj00EAM23T5sw `dom`：گرێی میوانداری دەرەوەی بەرزایی یان پانیی دیاریکراو
+HPnlNoT0w00P-T9cQi-csQ `axis`：ئاراستەی ڕۆڵکردن، `'v'`（ستوونی）یان `'h'`（ئاڕاستە）
+K0rJpyPchmXIhYB_Asu7tw `cls` ناوی پۆلی شێوازی زیادکراوەیە. بۆ لیستی ستوونی بە بەرزایی نەدیاریی وەک خانەی داکشاو، دەتوانرێت `Scroll(container, 'v', 'Fit')` بەکاربهێنرێت و `max-height` لەسەر گرێی ڕەگی پێکهاتەی ڕۆڵکردن `.Scroll.V.Fit` دابنرێت. کاتێک ناوەڕۆک کەمە، بەرزایی بەپێی ناوەڕۆک کۆ دەبێتەوە؛ کاتێک سنووری سەرەوە تێپەڕێنرا، بە شێوەی خۆکار بۆ نوارە ڕۆڵەکە شوێن ڕەخساندە.
+w4C6i7f1N-xqQDku6A0fSg گەڕاندنەوەی `[inner, sync, unmount]`：کۆنتەینەری ناوەوە، فەنکشنی دووبارە هەژمارکردنی قەبارە و فەنکشنی لەناوبردن
+Gd8EmSgB0C8_L9by9BzSwA کاتێک پێویستت بە چاودێریکردنی ڕۆڵکردن، شوێندانان یان گەڕاندنەوەی دۆخ بوو، بە دەرکردنی ناودار `scrollView(inner)` گرێی ڕاستەقینەی ڕۆڵکردن بەدەست بهێنە.
+@README.md/cs/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lehký kontejner virtuálních překryvných posuvníků
+GQiUZNWwgMHCnwoHKkM0cQ Skryje nativní posuvníky a vykreslí plovoucí posuvné páky v obou osách.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+8kgtHW3OYM2ZVAamwBWOhQ Nejprve hostiteli nastavte výšku nebo šířku umožňující posouvání a poté připojte podřízený obsah do vráceného `inner`. Po asynchroním vložení nebo odstranění obsahu či po změně stavu ze skrytého na viditelný zavolejte `sync()` pro aktualizaci posuvníku. Při odpojení nejprve odstraňte podřízený obsah a poté zavolejte `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry a vrácená hodnota
+ome_bpOEuhj00EAM23T5sw `dom`: vnější hostitelský uzel s pevnou výškou nebo šířkou
+HPnlNoT0w00P-T9cQi-csQ `axis`: směr posouvání, `'v'` (svislý) nebo `'h'` (vodorovný)
+K0rJpyPchmXIhYB_Asu7tw `cls` představuje dodatečný název třídy stylu. Pro vertikální seznamy s proměnnou výškou, například rozevírací nabídky, lze použít `Scroll(container, 'v', 'Fit')` a na kořenovém uzlu komponenty pro posouvání `.Scroll.V.Fit` nastavit `max-height`. Při malém množství obsahu se výška přizpůsobí jeho rozsahu; překročí-li obsah stanovený limit, komponenta automaticky uvolní prostor pro posuvník.
+w4C6i7f1N-xqQDku6A0fSg Vrací `[inner, sync, unmount]`: kontejner obsahu, funkce pro přepočítání rozměrů a funkce pro zničení
+Gd8EmSgB0C8_L9by9BzSwA Je-li třeba sledovat posouvání, polohu nebo resetování, použijte jmenovaný export `scrollView(inner)` pro získání skutečného uzlu pro posouvání.
+@README.md/cy/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Cynhwysydd bar sgrolio troshaen rhithiol ysgafn
+GQiUZNWwgMHCnwoHKkM0cQ Cuddio'r bar sgrolio brodorol a llunio llithrydd arnofiol y gellir ei lusgo ar y ddwy echelin fertigol a llorweddol.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau cysylltu allweddol
+8kgtHW3OYM2ZVAamwBWOhQ Rhoddwch uchder neu led y gall y host sgrolio ynddo yn gyntaf, ac yna cysylltwch y cynnwys isod â'r `inner` a ddychwelir. Ar ôl mewnosod neu dynnu cynnwys yn anghyfartal, neu newid o guddiedig i weledol, galwch `sync()` i ddiweddaru'r bar sgrolio. Wrth ddadgosod, glanhewch y cynnwys isod yn gyntaf, ac yna galwch `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramedrau a gwerthoedd dychwelyd
+ome_bpOEuhj00EAM23T5sw Nôd gwesteiwr allanol â uchder neu led penodol
+HPnlNoT0w00P-T9cQi-csQ `axis`：cyfeiriad y sgorrio, `'v'` (fertigol) neu `'h'` (llorweddol)
+K0rJpyPchmXIhYB_Asu7tw `cls` yw enw'r dosbarth arddull ychwanegol. Ar gyfer rhestrau fertigol ag uchder ansicr fel blwch islaw, defnyddiwch `Scroll(container, 'v', 'Fit')`, a gosodwch `max-height` ar nod gwreiddiol y gydran sgrolio `.Scroll.V.Fit`. Pan fo cynhwys yn brin, bydd yr uchder yn crebachu gyda'r cynnwys; pan fydd yn fwy na'r terfan uchaf, caiff gofod ar gyfer y bar sgrolio ei neilltuo'n awtomatig.
+w4C6i7f1N-xqQDku6A0fSg Dychwylir `[inner, sync, unmount]`：cynhwysydd cynnwys, ffwythiant ailgyfrifo maint a ffwythiad dinistrio
+Gd8EmSgB0C8_L9by9BzSwA Pan fo angen gwrando ar sgrolio, lleoli neu ailosod, defnyddiwch yr allforfa enwedig `scrollView(inner)` i gael y nod sgrolio gwirioneddol.
+@README.md/da/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Letvægtsbeholder til virtuel overlay-rullebjælke
+GQiUZNWwgMHCnwoHKkM0cQ Skjul den indbyggede rullebjælke og tegn flydende, trækkelige skydere langs både den vandrette og den lodrette akse.
+GLXeXqmhCV9wpm0sDhpnQA # Nøglepunkter ved integrering
+8kgtHW3OYM2ZVAamwBWOhQ Reserver først en rullbar højde eller bredde for værtselementet, og knyt derefter underindholdet til den returnerede `inner`. Anrop `sync()` for at opdatere rullebjælken, når indhold asynkront indsættes eller slettes, eller når elementet skifter fra skjult til synligt. Ved afinstallation ryddes underindholdet først, hvorefter `unmount()` anropes.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre og returværdier
+ome_bpOEuhj00EAM23T5sw Værtknude med fast højde eller bredde
+HPnlNoT0w00P-T9cQi-csQ `axis`: Rulle retning, `'v'` (lodret) eller `'h'` (vandret)
+K0rJpyPchmXIhYB_Asu7tw `cls` er et ekstra stilklassenavn. Lodrette lister med variabel højde, så som rullemenuer, kan bruges med `Scroll(container, 'v', 'Fit')`, hvor `max-height` sættes på rullekomponentens rodnod `.Scroll.V.Fit`. Når indholdet er begrænset, tilpasses højden efter indholdet; overskrides grænsen, reserveres der automatisk plads til rullebjælken.
+w4C6i7f1N-xqQDku6A0fSg Returnerer `[inner, sync, unmount]`：indholdskontainer, funktion til genberegning af størrelse og destruktionsfunktion
+Gd8EmSgB0C8_L9by9BzSwA Når der skal lyttes til rullehændelser, positionering eller nulstilling, kan den faktisk rullebare node hentes ved den navngivne eksport `scrollView(inner)`.
+@README.md/de/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Leichtgewichtiger virtueller Overlap-Rollbalken-Container
+GQiUZNWwgMHCnwoHKkM0cQ Versteckt die nativen Rollbalken und zeichnet schwebende, ziehbare Schieber entlang der horizontalen und vertikalen Achse.
+GLXeXqmhCV9wpm0sDhpnQA # Eckpunkte der Integration
+8kgtHW3OYM2ZVAamwBWOhQ Reservieren Sie dem Host zunächst eine scrollbare Höhe oder Breite und hängen Sie den Kinderinhalt an das zurückgegebene `inner`. Rufen Sie `sync()` auf, um die Scrollleiste zu aktualisieren, nachdem Inhalte asynchron eingefügt oder gelöscht wurden oder ein Übergang von unsichtbar zu sichtbar stattgefunden hat. Räumen Sie beim Unmount zuerst den Kinderinhalt auf und rufen Sie anschließend `unmount()` auf.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter und Rückgabewerte
+ome_bpOEuhj00EAM23T5sw `dom`: übergeordneter Host-Knoten mit fester Höhe oder Breite
+HPnlNoT0w00P-T9cQi-csQ `axis`: Scrollrichtung, `'v'` (vertikal) oder `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` ist ein zusätzlicher Stilklassenname. Für vertikale Listen mit unbestimmter Höhe, z. B. Dropdowns, kann `Scroll(container, 'v', 'Fit')` verwendet werden; setzen Sie dazu `max-height` am Wurzelknoten `.Scroll.V.Fit` der Scrollkomponente. Bei wenig Inhalt passt sich die Höhe an den Inhalt an, bei Überschreitung der Obergrenze wird automatisch Platz für die Scrollleiste freigehalten.
+w4C6i7f1N-xqQDku6A0fSg Gibt `[inner, sync, unmount]` zurück: Inhaltscontainer, Funktion zur Neuberechnung der Abmessungen und Zerstörungsfunktion
+Gd8EmSgB0C8_L9by9BzSwA Zum Überwachen von Scrollen, Positionierung oder Zurücksetzen verwenden Sie den benannten Export `scrollView(inner)`, um den eigentlichen Scrollknoten abzurufen.
+@README.md/el/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Ελαφρύ δοχείο εικονικής επικαλυπτόμενης μπάρας κύλισης
+GQiUZNWwgMHCnwoHKkM0cQ Απόκρυψη της εγγενούς μπάρας κύλισης και σχεδίαση επιπλέοντων ολισθαίνοντων ροδέτων στους οριζόντιο και κατακόρυφο άξονα.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία σύνδεσης
+8kgtHW3OYM2ZVAamwBWOhQ Αρχικά, παραχωρήστε στον κεντρικό φορέα ύψος ή πλάτος που επιτρέπει κύλιση και στη συνέχεια συνδέστε το υποπεριεχόμενο στο `inner` που επιστρέφεται. Μετά από ασύγχρονη εισαγωγή ή διαγραφή περιεχομένου ή μετάβαση από απόκρυψη σε ορατότητα, καλέστε το `sync()` για την ενημέρωση της μπάρας κύλισης. Κατά την απεγκατάσταση, καθαρίστε πρώτα το υποπεριεχόμενο και κατόπιν καλέστε το `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Παράμετροι και τιμές επιστροφής
+ome_bpOEuhj00EAM23T5sw `dom`: κόμβος-φύλλο με καθορισμένο ύψος ή πλάτος
+HPnlNoT0w00P-T9cQi-csQ Κατεύθυνση κύλισης, `'v'` (κατακόρυφη) ή `'h'` (οριζόντια)
+K0rJpyPchmXIhYB_Asu7tw `cls` είναι το όνομα μιας επιπλέον κλάσης στυλ. Για κατακόρυφες λίστες με μη σταθερό ύψος, όπως αναπτυσσόμενα πλαίσια, μπορείτε να χρησιμοποιήσετε το `Scroll(container, 'v', 'Fit')` και να ορίσετε το `max-height` στο ριζικό στοιχείο `.Scroll.V.Fit` του συνιστώματος κύλισης. Όταν το περιεχόμενο είναι λιγότερο, το ύψος συρρικνώνεται ανάλογα· όταν ξεπερνά το ανώτατο όριο, παραχωρείται αυτόματα χώρος για τη μπάρα κύλισης.
+w4C6i7f1N-xqQDku6A0fSg Επιστρέφει `[inner, sync, unmount]`: το περιεχόμενο του container, η συνάρτηση επανυπολογισμού των διαστάσεων και η συνάρτηση καταστροφής
+Gd8EmSgB0C8_L9by9BzSwA Για την παρακολούθηση της κύλισης, τον εντοπισμό θέσης ή την επαναφορά, χρησιμοποιήστε την ονομαστικά εξαγόμενη συνάρτηση `scrollView(inner)` για να λάβετε το πραγματικό στοιχείο κύλισης.
+@README.md/en/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lightweight virtual overlay scrollbar container
+GQiUZNWwgMHCnwoHKkM0cQ Hide the native scrollbar and draw floating draggable sliders on both horizontal and vertical axes.
+GLXeXqmhCV9wpm0sDhpnQA # Key Integration Points
+8kgtHW3OYM2ZVAamwBWOhQ First, provide the host with a scrollable height or width, then attach child content to the returned `inner`. Call `sync()` to update the scrollbar after asynchronously inserting or removing content, or after a hidden-to-visible transition. When unmounting, clean up child content first, then call `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters and Return Values
+ome_bpOEuhj00EAM23T5sw `dom`: Outer host node with fixed height or width
+HPnlNoT0w00P-T9cQi-csQ `axis`: Scroll direction, `'v'` (vertical) or `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` is an additional style class name. Vertical lists with indeterminate height, such as dropdowns, can use `Scroll(container, 'v', 'Fit')` and set `max-height` on the scroll component's root node `.Scroll.V.Fit`. When content is minimal, the height shrinks to fit; once it exceeds the limit, space is automatically reserved for the scrollbar.
+w4C6i7f1N-xqQDku6A0fSg Returns `[inner, sync, unmount]`: the content container, the function to recalculate dimensions, and the destruction function
+Gd8EmSgB0C8_L9by9BzSwA When you need to listen for scrolling, positioning, or resetting, use the named export `scrollView(inner)` to get the actual scroll node.
+@README.md/eo/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Malpeza ujo por virtualaj supermetitaj rulstangoj
+GQiUZNWwgMHCnwoHKkM0cQ Kaŝu la originajn rulstangojn kaj desegnu flutantajn glitblokojn por tirado laŭ ambaŭ aksoj.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj de aliro
+8kgtHW3OYM2ZVAamwBWOhQ Unue rezervu al la gastiganto rulateblan altecon aŭ larĝon, poste kunligu la subenhavon al la redonita `inner`. Post asinkrona enmeto aŭ forigo de enhavo, aŭ post transformo de kaŝita al videbla stato, voku `sync()` por ĝisdatigi la rulumilon. Ĉe malinstalado, unue forigu la subenhavon kaj poste voku `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzado
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroj kaj returnvaloroj
+ome_bpOEuhj00EAM23T5sw `dom`: ekstera gastiga nodo kun fiksa alto aŭ larĝo
+HPnlNoT0w00P-T9cQi-csQ `axis`：rulado direkto, `'v'` (vertikale) aŭ `'h'` (horizontale)
+K0rJpyPchmXIhYB_Asu7tw `cls` estas aldona klasnomo por stiloj. Por vertikalaj listoj kun nedefinita alteco, kiel elŝovaj menuoj, oni povas uzi `Scroll(container, 'v', 'Fit')` kaj agordi `max-height` sur la radunodo de la rulumkomponanto `.Scroll.V.Fit`. Kiam la enhavo estas malgranda, la alteco kuntiriĝas laŭ la enhavo; kiam ĝi superas la supran limon, spaco aŭtomate estas rezervita por la rulumilo.
+w4C6i7f1N-xqQDku6A0fSg Retonas `[inner, sync, unmount]`: enhava ujo, funkcio por rekalkuli la grandon kaj funkcio por detruo
+Gd8EmSgB0C8_L9by9BzSwA Se necesas aŭskulti rulumadon, poziciigon aŭ restarigon, uzu la nomitan eksporton `scrollView(inner)` por akiri la realan rulumnodon.
+@README.md/es/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Contenedor ligero de barras de desplazamiento virtuales superpuestas
+GQiUZNWwgMHCnwoHKkM0cQ Ocultar las barras de desplazamiento nativas y dibujar deslizadores flotantes y arrastrables en ambos ejes, horizontal y vertical.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+8kgtHW3OYM2ZVAamwBWOhQ Primero, reserve al contenedor una altura o anchura que permita el desplazamiento y luego asocie el contenido secundario al `inner` devuelto. Tras insertar o eliminar contenido de forma asíncrona, o al pasar de oculto a visible, llame a `sync()` para actualizar la barra de desplazamiento. Al desmontar, primero limpie el contenido secundario y, a continuación, llame a `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros y valores de retorno
+ome_bpOEuhj00EAM23T5sw `dom`: Nodo anfitrión con altura o anchura fija en el nivel exterior
+HPnlNoT0w00P-T9cQi-csQ `axis`: dirección de desplazamiento, `'v'` (vertical) o `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` es la clase de estilo adicional. Para listas verticales de altura variable, como menús desplegables, puede usar `Scroll(container, 'v', 'Fit')` y establecer `max-height` en el nodo raíz del componente de desplazamiento, `.Scroll.V.Fit`. Si el contenido es escaso, la altura se reduce según su tamaño; si se supera el límite, se reserva automáticamente espacio para la barra de desplazamiento.
+w4C6i7f1N-xqQDku6A0fSg Devuelve `[inner, sync, unmount]`: contenedor de contenido, función para recalcular dimensiones y función de destrucción
+Gd8EmSgB0C8_L9by9BzSwA Si necesita escuchar el desplazamiento, la posición o el restablecimiento, utilice la exportación con nombre `scrollView(inner)` para obtener el nodo de desplazamiento real.
+@README.md/et/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Kerge virtuaalse ülekattuvusega kerimisriba konteiner
+GQiUZNWwgMHCnwoHKkM0cQ Peida algne kerimisriba ning joonista nii horisontaal- kui ka vertikaalteljel hõljuvad lohistatavad liugurid.
+GLXeXqmhCV9wpm0sDhpnQA # Ühenduse põhipunktid
+8kgtHW3OYM2ZVAamwBWOhQ Varustage peremeeselement esmalt keritava kõrguse või laiusega ning kinnitage seejärel alamsisu tagastatud `inner`-ile. Pärast sisu asünkroonset lisamist või eemaldamist ning varjatud olekust nähtavaks muutumist kutsuge välja `sync()`, et värskendada kerimisriba. Eemaldamisel puhastage esmalt alamsisu ja seejärel kutsuge välja `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameetrid ja tagastusväärtused
+ome_bpOEuhj00EAM23T5sw `dom`: väline kõrguse või laiusega kindlaksmääratud emasõlm
+HPnlNoT0w00P-T9cQi-csQ `axis`: kerimissuund, `'v'` (vertikaalne) või `'h'` (horisontaalne)
+K0rJpyPchmXIhYB_Asu7tw `cls` on lisatav stiiliklass. Vertikaalsete loendite puhul, mille kõrgus ei ole fikseeritud, näiteks rippmenüüde puhul, saab kasutada `Scroll(container, 'v', 'Fit')` ning seada kerimiskomponendi juursõlmele `.Scroll.V.Fit` parameetri `max-height`. Kui sisu on vähe, koondub kõrgus koos sisuga; üle piiri minnes jäetakse kerimisribale automaatselt ruumi.
+w4C6i7f1N-xqQDku6A0fSg Tagastab `[inner, sync, unmount]`：sisukonteiner, mõõtmete ümberarvutusfunktsioon ja hävitamisfunktsioon
+Gd8EmSgB0C8_L9by9BzSwA Kui on vaja jälgida kerimist, positsioneerimist või lähtestamist, kasutage nimetatud väljundit `scrollView(inner)`, et saada tegelikku kerimissõlme.
+@README.md/eu/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Arin birtual gainjartutako sarraila-barraren edukiontzia
+GQiUZNWwgMHCnwoHKkM0cQ Jatorrizko sarraila-barrak ezkutatu eta bi ardatzetan (bertikalean zein horizontalean) flotagarriko arrastatze-irristagailuak marraztu.
+GLXeXqmhCV9wpm0sDhpnQA # Konexio-puntu nagusiak
+8kgtHW3OYM2ZVAamwBWOhQ Lehenik emaraileari biraka ditzakeen altuera edo zabalera bat utzi, eta ondoren atalpeko edukia itzultzen den `inner`-ri lotu. Edukia asinkronoki txertatu, ezabatu edo ezkututik ikusgarri bihurtu ondoren, deitu `sync()`-i barra birakaria eguneratzeko. Desinstalatzeko, garbitu lehenik atalpeko edukia, eta deitu gero `unmount()`-i.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametroak eta itzulketa-balioak
+ome_bpOEuhj00EAM23T5sw `dom`：Kanpoko altuera edo zabalera finkatutako nodo ama
+HPnlNoT0w00P-T9cQi-csQ `axis`：biratze- norabidea, `'v'` (bertikala) edo `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` estilo-klase gehigarria da. Altuera finkorik ez duten zerrenda bertikalek —adibidez, menu erorkinak— `Scroll(container, 'v', 'Fit')` erabil dezakete; barra birakariaren osagaiaren nodo nagusian, `.Scroll.V.Fit`-n, `max-height` ezarri behar da. Eduki gutxi dagoenean, altuera edukira murrizten da; muga gainditzen denean, berriz, espazioa bereizten zaio automatikoki barra birakariari.
+w4C6i7f1N-xqQDku6A0fSg Itzuli `[inner, sync, unmount]`: edukiaren edukiontzia, neurriak berrikalkulatzeko funtzioa eta suntsitzeko funtzioa
+Gd8EmSgB0C8_L9by9BzSwA Korapilatzea, kokapena edo berrezarpena monitorizatu behar denean, erabili esportazio izendatua `scrollView(inner)` benetako korapilatzeko nodoa lortzeko.
+@README.md/fa/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # کانتینر سبک نوار اسکرول مجازیِ لایه‌ای
+GQiUZNWwgMHCnwoHKkM0cQ نوارهای اسکرول بومی را پنهان می‌کند و در هر دو محور افقی و عمودی، اسلایدرهای شناورِ قابل‌کشیدن ترسیم می‌کند.
+GLXeXqmhCV9wpm0sDhpnQA # نکات اتصال
+8kgtHW3OYM2ZVAamwBWOhQ ابتدا به میزبان ارتفاع یا عرض قابل اسکرول اختصاص دهید، سپس محتوای فرعی را به `inner` برگشتی متصل کنید. پس از درج یا حذف محتوای ناهمگام، یا تغییر وضعیت از پنهان به مرئی، با فراخوانی `sync()` نوار اسکرول را به‌روزرسانی کنید. هنگام جداسازی، ابتدا محتوای فرعی را پاک کنید و سپس `unmount()` را فراخوانی کنید.
+TavC9qa-0VxLnyqVAHBTug # مثال استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامترها و مقدار بازگشتی
+ome_bpOEuhj00EAM23T5sw `dom`: گره میزبانِ لایه بیرونی با ارتفاع یا عرض ثابت
+HPnlNoT0w00P-T9cQi-csQ `axis`: جهت اسکرول، `'v'` (عمودی) یا `'h'` (افقی)
+K0rJpyPchmXIhYB_Asu7tw `cls` نام کلاس سبک تکمیلی است. برای فهرست‌های عمودی با ارتفاع متغیر مانند باکس‌های کشویی می‌توان از `Scroll(container, 'v', 'Fit')` استفاده کرد و `max-height` را روی گره ریشه مؤلفه اسکرول (`.Scroll.V.Fit`) تنظیم کرد. اگر محتوا اندک باشد، ارتفاع با آن منقبض می‌شود؛ هنگام عبور از سقف، به‌طور خودکار فضایی برای نوار اسکرول در نظر گرفته می‌شود.
+w4C6i7f1N-xqQDku6A0fSg بازمی‌گرداند `[inner, sync, unmount]` : کانتینر محتوا، تابع محاسبه مجدد ابعاد و تابع لغو ثبت
+Gd8EmSgB0C8_L9by9BzSwA برای نظارت بر اسکرول، تعیین موقعیت یا بازنشانی، از خروجی نام‌گذاری‌شده `scrollView(inner)` برای دریافت گره اسکرول واقعی استفاده کنید.
+@README.md/fi/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Kevyt virtuaalinen päällekkäinen vierityspalkkikontti
+GQiUZNWwgMHCnwoHKkM0cQ Piilota natiivi vierityspalkki ja piirrä sekä vaakasuunnassa että pystysuunnassa kelluvat vedettävät liukusäätimet.
+GLXeXqmhCV9wpm0sDhpnQA # Liittämisen periaatteet
+8kgtHW3OYM2ZVAamwBWOhQ Varaa ensin isännälle vieritettävä korkeus tai leveys ja liitä alaisisältö palautettuun `inner`-elementtiin. Kun sisältöä lisätään tai poistetaan asynkronisesti tai kun elementti tulee piilotettuna näkyviin, kutsu `sync()`-metodia vierityspalkin päivitystä varten. Purkauttamisessa tyhjennä ensin alaisisältö ja kutsu sitten `unmount()`-metodia.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrit ja palautusarvot
+ome_bpOEuhj00EAM23T5sw `dom`：Ylempi, kiinteän korkeuden tai leveyden omaava emopäde
+HPnlNoT0w00P-T9cQi-csQ `axis`: vierityssuunta, `'v'` (pystysuunta) tai `'h'` (vaakasuunta)
+K0rJpyPchmXIhYB_Asu7tw `cls` on lisätyyliklassin nimi. Putoavaluetteloille ja muille pystysuuntaisille listoille, joiden korkeus ei ole kiinteä, voi käyttää `Scroll(container, 'v', 'Fit')`-ratkaisua. Aseta `max-height` vierityskomponentin juurisolmukolle `.Scroll.V.Fit`. Kun sisältöä on vähän, korkeus mukautuu sisällön mukaan, ja kun sisältö ylittää enimmäiskorkeuden, vierityspalkille varataan automaattisesti tilaa.
+w4C6i7f1N-xqQDku6A0fSg Palauttaa `[inner, sync, unmount]`: sisältökontainerin, kokojen uudelleenlaskentafunktion ja tuhoamistoiminnon
+Gd8EmSgB0C8_L9by9BzSwA Jos tarvitset seurata vieritystä, sijainnin muuttumista tai nollauksia, käytä nimettyä vientiä `scrollView(inner)` saadaksesi todellisen vierityssolmun.
+@README.md/fr/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Conteneur léger de barre de défilement virtuelle superposée
+GQiUZNWwgMHCnwoHKkM0cQ Masque la barre de défilement native et dessine des curseurs flottants et déplaçables sur les axes horizontal et vertical.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+8kgtHW3OYM2ZVAamwBWOhQ Allouez d'abord à l'hôte une hauteur ou une largeur défilable, puis attachez le contenu enfant à l'`inner` retourné. Après une insertion ou une suppression asynchrone de contenu, ou lors du passage d'un état masqué à visible, appelez `sync()` pour mettre à jour la barre de défilement. Lors de la désinstallation, nettoyez d'abord le contenu enfant, puis appelez `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramètres et valeurs de retour
+ome_bpOEuhj00EAM23T5sw `dom` : nœud hôte externe de hauteur ou largeur fixe
+HPnlNoT0w00P-T9cQi-csQ `axis` : direction du défilement, `'v'` (vertical) ou `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` correspond au nom de la classe de style additionnelle. Pour les listes verticales à hauteur variable, comme les menus déroulants, utilisez `Scroll(container, 'v', 'Fit')` et définissez `max-height` sur le nœud racine du composant de défilement `.Scroll.V.Fit`. Lorsque le contenu est limité, la hauteur se réduit en fonction de celui-ci ; lorsqu'elle dépasse le seuil défini, un espace est automatiquement réservé pour la barre de défilement.
+w4C6i7f1N-xqQDku6A0fSg Retourne `[inner, sync, unmount]` : conteneur de contenu, fonction de recalcul des dimensions et fonction de démontage
+Gd8EmSgB0C8_L9by9BzSwA Pour écouter les événements de défilement, de positionnement ou de réinitialisation, utilisez l'export nommé `scrollView(inner)` afin d'obtenir le nœud de défilement effectif.
+@README.md/ga/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Comhpháirt éadrom de chomhdhéanadh scrollbharra fhíorúil fhorleagtha
+GQiUZNWwgMHCnwoHKkM0cQ Folaítear na scrollbharraí dúchasacha agus tarraingítear sleamhnáin tarraingthe ar snámh ar an dá ais, cothrománach agus ingearach.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascailte
+8kgtHW3OYM2ZVAamwBWOhQ Ar dtús, tabhair don óstach airde nó leithead in-aimseartha, agus ansin ceangail an fo-ábhar leis an `inner` a thugtar ar ais. Tar éis ábhar a chur isteach nó a bhaint go haistíomhach, nó tar éis é a athrú ó bhfolach go infheicthe, glaoigh ar `sync()` chun an barra scrolaithe a nuashonrú. Sula ndéantar é a dhíshuiteáil, glan an fo-ábhar ar dtús, agus ansin glaoigh ar `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraiméadair agus luachanna ar ais
+ome_bpOEuhj00EAM23T5sw nóid ósta an fhréamhchreathaigh le hard nó leithead socraithe
+HPnlNoT0w00P-T9cQi-csQ `axis` treo scrolláid, `'v'` (ingearach) nó `'h'` (cothrománach)
+K0rJpyPchmXIhYB_Asu7tw Is ainm clasa stíle breise é `cls`. I gcás liostaí ingearacha ar airde éagsúil, amhail boscaí anuasacha, úsáid `Scroll(container, 'v', 'Fit')` agus socraigh `max-height` ar bhunchomhartha an ghnéithe scrolaithe `.Scroll.V.Fit`. Nuair nach bhfuil mórán ábhair ann, laghdaíonn an airde i gcomhréir leis an ábhar; nuair a sháraíonn sé an uasteorainn, coinnítear spás don bharra scrolaithe go huathoibríoch.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` a thabhairt ar ais: comhpháirt ábhair, feidhm chun an méid a athrú agus feidhm scriosta
+Gd8EmSgB0C8_L9by9BzSwA Má theastaíonn uait éisteacht le scrolú, suíomh nó athshocrú, bain úsáid as an aschur ainmnithe `scrollView(inner)` chun an fíor-nód scrolaithe a fháil.
+@README.md/gd/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Inneal aotrom de bharra-sgrolachaidh fìor air a chur os cionn
+GQiUZNWwgMHCnwoHKkM0cQ Falach am barra-sgrolachaidh tùsail agus dèan sliotachan-snàmh tarraingeach air an dà aiseil, còmhnard is inghearach.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+8kgtHW3OYM2ZVAamwBWOhQ An toiseach, thoir don an-tasgaidh àirde no leud a ghabhas sgroladh, agus an uair sin ceangail an t-susbaint fho-chomharrach ris an `inner` a thàinig air ais. Às dèidh susbaint a chur a-steach no a sguabadh às gu asioncronach, no às dèidh susbaint a ghluasad bho fhalach gu follaiseach, gairm `sync()` gus an sgrol-bhàr ùrachadh. An nuair a thèid a dhì-chur, glan an t-susbaint fho-chomharrach an toiseach, agus an uair sin gairm `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paramadairean agus luachan tilleadh
+ome_bpOEuhj00EAM23T5sw `dom`：nòd-àrd-ùidh taobh a-muigh le àirde no leud stèidhichte
+HPnlNoT0w00P-T9cQi-csQ `axis`: stiùireadh sgrolaidh, `‘v’` (inghearach) no `‘h’` (còmhnard)
+K0rJpyPchmXIhYB_Asu7tw `cls` ’s e ainm clas stoidhle a bharrachd a th’ ann. Airson liostaichean inghearach le àirde neo-shocraichte, leithid bogsa-tùis msaa, faodar `Scroll(container, 'v', 'Fit')` a chleachdadh, agus `max-height` a shuidheachadh air bun-nod an cho-phàirt sgrolaidh `.Scroll.V.Fit`. Nuair nach eil mòran susbaint ann, crìonaidh an àirde a rèir na susbainte; nuair a thèid a dhol thairis air a’ chuingealachadh, thèid àite a ghlèidheadh airson an sgrol-bhàr gu fèin-obrachail.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` a tilleadh: coimeasg-inntrachd, gnìomh ath-rèiteachaidh meud agus gnìomh sgrios
+Gd8EmSgB0C8_L9by9BzSwA Ma tha feum agad air èisteachd ri sgroladh, suidheachadh no ath-shuidheachadh, cleachd an às-mhalairt ainmichte `scrollView(inner)` gus an nod sgrolaidh fìor fhaighinn.
+@README.md/gl/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Contedor lixeiro de superposición virtual de barras de desprazamento
+GQiUZNWwgMHCnwoHKkM0cQ Oculta a barra de desprazamento nativa e debuxa deslizadores flotantes arrastrables nos eixos horizontal e vertical.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+8kgtHW3OYM2ZVAamwBWOhQ Primeiro, reserva ao elemento anfitrión unha altura ou anchura desprazable e, a continuación, vincula o contido secundario ao `inner` devolto. Despois de inserir ou eliminar contido de forma asíncrona, ou cando un elemento pasa de oculto a visible, chama a `sync()` para actualizar a barra de desprazamento. Ao desmontar, limpa primeiro o contido secundario e despois chama a `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parámetros e valor de retorno
+ome_bpOEuhj00EAM23T5sw `dom`: nodo anfitrión exterior de altura ou ancho fixo
+HPnlNoT0w00P-T9cQi-csQ `axis`: dirección do desplazamento, `'v'` (vertical) ou `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` é a clase de estilo adicional. Para listas verticais de altura variable, como os menús desplegables, pódese empregar `Scroll(container, 'v', 'Fit')` e establecer `max-height` no nodo raíz do compoñente de desprazamento, `.Scroll.V.Fit`. Cando hai pouco contido, a altura axústase a este; cando se supera o límite, resérvase automaticamente espazo para a barra de desprazamento.
+w4C6i7f1N-xqQDku6A0fSg Devolve `[inner, sync, unmount]`：contedor de contido, función de recálculo do tamaño e función de destrución
+Gd8EmSgB0C8_L9by9BzSwA Se necesitas supervisar o desprazamento, a posición ou a redefinición, utiliza a exportación nomeada `scrollView(inner)` para obter o nodo real de desprazamento.
+@README.md/gu/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # હળવું વર્ચ્યુઅલ ઓવરલેપ સ્ક્રોલબાર કન્ટેનર
+GQiUZNWwgMHCnwoHKkM0cQ મૂળભૂત સ્ક્રોલબારને છુપાવીને ઊભી અને આડી બંને અક્ષો પર તરતા ડ્રેગ કરી શકાય તેવા સ્લાઇડર દોરો.
+GLXeXqmhCV9wpm0sDhpnQA # જોડાણના મુખ્ય બિંદુઓ
+8kgtHW3OYM2ZVAamwBWOhQ પહેલાં હોસ્ટને સ્ક્રોલ કરી શકાય એવી ઊંચાઈ અથવા પહોળાઈ આપો, પછી સબ-કન્ટેન્ટને પાછી મળેલી `inner` પર લગાવો. સામગ્રીનું એસિંક્રોનસ રીતે દાખલ કરવું, સામગ્રી કઢી નીકળવું અથવા છુપાયેલી સ્થિતિમાંથી દૃશ્યમાન થવું તે પછી `sync()` કૉલ કરી સ્ક્રોલબાર અપડેટ કરો. અનમાઉન્ટ કરતી વખતે પહેલાં સબ-કન્ટેન્ટ સાફ કરો, પછી `unmount()` કૉલ કરો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # પેરામીટર અને રિટર્ન મૂલ્યો
+ome_bpOEuhj00EAM23T5sw `dom`: બહારનો નિશ્ચિત ઊંચાઈ અથવા નિશ્ચિત પહોળાઈવાળો હોસ્ટ નોડ
+HPnlNoT0w00P-T9cQi-csQ `axis`: સ્ક્રોલિંગ દિશા, `'v'` (ઊભી) અથવા `'h'` (આડી)
+K0rJpyPchmXIhYB_Asu7tw `cls` એ વધારાની સ્ટાઇલ ક્લાસનું નામ છે. ડ્રોપડાઉન બોક્સ જેવી અનિશ્ચિત ઊંચાઈવાળી ઊભી યાદીઓ માટે `Scroll(container, 'v', 'Fit')` વાપરી શકાય છે, સ્ક્રોલ કમ્પોનંટના રૂટ નોડ `.Scroll.V.Fit` પર `max-height` સેટ કરો. સામગ્રી ઓછી હોય ત્યારે ઊંચાઈ સામગ્રી પ્રમાણે ઘટે છે, મહત્તમ મર્યાદા પાર થાય ત્યારે સ્ક્રોલબાર માટે સ્વયંપ્રતિભાવે જગ્યા રાખવામાં આવે છે.
+w4C6i7f1N-xqQDku6A0fSg પાછું આપે છે `[inner, sync, unmount]` : સૂક્તિ કંટેનર, કદ પુનઃગણતરી ફંક્શન અને વિનાશ ફંક્શન
+Gd8EmSgB0C8_L9by9BzSwA સ્ક્રોલિંગ, પોઝિશનિંગ અથવા રીસેટ લિસન કરવાની જરૂર હોય ત્યારે, વાસ્તવિક સ્ક્રોલ નોડ મેળવવા માટે નામિત એક્સપોર્ટ `scrollView(inner)` વાપરો.
+@README.md/he/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # מיכל קל לפס גלילה וירטואלי בשכבת-על
+GQiUZNWwgMHCnwoHKkM0cQ הסתרת פס הגלילה המקורי וציור מחוון גרירה צף בשני הצירים, האנכי והאופקי.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח להתממשקות
+8kgtHW3OYM2ZVAamwBWOhQ תחילה הקצו למארח גובה או רוחב הניתנים לגלילה, ולאחר מכן צמידו את התוכן המשני ל-`inner` המוחזר. לאחר הוספה או הסרה אסינכרונית של תוכן, או מעבר ממצב מוסתר לנראה, קראו ל-`sync()` כדי לעדכן את סרגל הגלילה. בעת הסרה, נקו תחילה את התוכן המשני ולאחר מכן קראו ל-`unmount()`.
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # פרמטרים וערכי החזרה
+ome_bpOEuhj00EAM23T5sw צומת מארח חיצוני עם גובה או רוחב קבועים
+HPnlNoT0w00P-T9cQi-csQ `axis`：כיוון הגלילה, `'v'` (אנכי) או `'h'` (אופקי)
+K0rJpyPchmXIhYB_Asu7tw `cls` הוא שם מחלקת העיצוב הנוספת. עבור רשימות אנכיות בעלות גובה משתנה, כגון תפריט נפתח, ניתן להשתמש ב-`Scroll(container, 'v', 'Fit')` ולהגדיר את `max-height` על גרף השורש של רכיב הגלילה `.Scroll.V.Fit`. כאשר התוכן מועט, הגובה מצטמק בהתאם לתוכן; כאשר הוא חורג מהגבול העליון, מוקצה אוטומטית מקום לסרגל הגלילה.
+w4C6i7f1N-xqQDku6A0fSg מחזיר `[inner, sync, unmount]`: מכל התוכן, פונקציה לחישוב מחדש של הממדים ופונקציית הרס
+Gd8EmSgB0C8_L9by9BzSwA כאשר יש צורך להאזין לגלילה, למיקום או לאיפוס, השתמשו בייצוא המכונה `scrollView(inner)` כדי לקבל את גרף הגלילה בפועל.
+@README.md/hi/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # हल्का वर्चुअल ओवरले स्क्रॉलबार कंटेनर
+GQiUZNWwgMHCnwoHKkM0cQ मूल स्क्रॉलबार को छिपाएँ और क्षैतिज तथा ऊर्ध्वाधर दोनों अक्षों पर तैरते हुए ड्रैग करने योग्य स्लाइडर बनाएँ।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण मुख्य बिंदु
+8kgtHW3OYM2ZVAamwBWOhQ पहले होस्ट को स्क्रॉल करने योग्य ऊंचाई या चौड़ाई की जगह दें, फिर बच्चे कंटेंट को लौटाए गए `inner` में अटैच करें। असिंक रूप से कंटेंट इनसेर्ट, हटाना या छिपे से दृश्य होने के बाद `sync()` कॉल करके स्क्रॉलबार अपडेट करें। अनमाउंट करते समय पहले बच्चे कंटेंट साफ़ करें, फिर `unmount()` कॉल करें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पैरामीटर और रिटर्न मान
+ome_bpOEuhj00EAM23T5sw `dom`: बाहरी होस्ट नोड जिसकी ऊँचाई या चौड़ाई निश्चित होती है
+HPnlNoT0w00P-T9cQi-csQ `axis`: स्क्रॉल करने की दिशा, `'v'` (ऊर्ध्वाधर) या `'h'` (क्षैतिज)
+K0rJpyPchmXIhYB_Asu7tw `cls` अतिरिक्त स्टाइल क्लास का नाम है। ड्रॉपडाउन जैसे अनिश्चित ऊंचाई वाले वर्टिकल लिस्ट के लिए `Scroll(container, 'v', 'Fit')` इस्तेमाल करें, स्क्रॉल कंपोनेंट के रूट नोड `.Scroll.V.Fit` पर `max-height` सेट करें। कंटेंट कम होने पर ऊंचाई कंटेंट के अनुसार सिकुड़ती है, ऊपर की सीमा से अधिक होने पर स्क्रॉलबार की जगह अपने आप बन जाती है।
+w4C6i7f1N-xqQDku6A0fSg लौटाता है `[inner, sync, unmount]`: सामग्री कंटेनर, आकार पुनर्गणना फ़ंक्शन और विनाश फ़ंक्शन
+Gd8EmSgB0C8_L9by9BzSwA स्क्रॉल, पोज़ीशन या रीसेट को मॉनिटर करने की ज़रूरत हो, तो नैम्ड एक्सपोर्ट `scrollView(inner)` से असली स्क्रॉल नोड प्राप्त करें।
+@README.md/hr/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lagani virtualni overlay kontejner za trake pomicanja
+GQiUZNWwgMHCnwoHKkM0cQ Skriva izvorne trake za pomicanje i iscrtava plutajuće klizače za povlačenje na obje osi.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+8kgtHW3OYM2ZVAamwBWOhQ Prvo hostu ostavite visinu ili širinu koja omogućuje pomicanje, zatim podsadržaj vežite na vraćeni `inner`. Nakon asinkronog umetanja ili brisanja sadržaja te prijelaza iz skrivenog u vidljivo stanje, pozovite `sync()` za ažuriranje trake za pomicanje. Pri uklanjanju prvo očistite podsadržaj, zatim pozovite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Primjeri uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri i povratne vrijednosti
+ome_bpOEuhj00EAM23T5sw `dom`: vanjski host čvor s fiksiranom visinom ili širinom
+HPnlNoT0w00P-T9cQi-csQ `axis`: smjer pomicanja, `'v'` (vertikalno) ili `'h'` (horizontalno)
+K0rJpyPchmXIhYB_Asu7tw `cls` je dodatna klasa stilova. Za vertikalne popise promjenjive visine, poput padajućih izbornika, upotrijebite `Scroll(container, 'v', 'Fit')` i na korijenskom čvoru komponente za pomicanje `.Scroll.V.Fit` postavite `max-height`. Kad je sadržaja malo, visina se smanjuje prema njemu; kad ga prekorači, automatski se oslobađa prostor za traku za pomicanje.
+w4C6i7f1N-xqQDku6A0fSg Vraća `[inner, sync, unmount]`：kontejner sadržaja, funkcija za preračunavanje dimenzija i funkcija za uništavanje
+Gd8EmSgB0C8_L9by9BzSwA Ako trebate pratiti pomicanje, pozicioniranje ili ponovno postavljanje, upotrijebite imenovanu izvoznu funkciju `scrollView(inner)` kako biste dobili stvarni čvor za pomicanje.
+@README.md/hu/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Könnyű virtuális átfedő görgetősáv-konténer
+GQiUZNWwgMHCnwoHKkM0cQ Elrejti az eredeti görgetősávot, és mindkét tengelyen lebegő, húzható csúszkát rajzol.
+GLXeXqmhCV9wpm0sDhpnQA # Beépítési tudnivalók
+8kgtHW3OYM2ZVAamwBWOhQ Először biztosíts a gazdának görgethető magasságot vagy szélességet, majd csatold az al tartalmat a visszaadott `inner` elemhez. Aszinkronos betöltés, törlés vagy rejtett állapotból láthatóvá válás után hívd meg a `sync()` függvényt a görgetősáv frissítéséhez. Eltávolításkor előbb tisztítsd meg az al tartalmat, majd hívd meg az `unmount()` függvényt.
+TavC9qa-0VxLnyqVAHBTug # Példahasználat
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Paraméterek és visszatérési értékek
+ome_bpOEuhj00EAM23T5sw Külső, rögzített magasságú vagy szélességű gazdacsomópont
+HPnlNoT0w00P-T9cQi-csQ `axis`: a görgetés iránya, `'v'` (függőleges) vagy `'h'` (vízszintes)
+K0rJpyPchmXIhYB_Asu7tw A `cls` a további stílusosztály neve. A lenyíló listákhoz és más változó magasságú függőleges listákhoz használható a `Scroll(container, 'v', 'Fit')`, amely a görgetőkomponens gyökércsomópontján, a `.Scroll.V.Fit` osztályon állítja be a `max-height` értékét. Kis tartalom esetén a magasság a tartalomhoz igazodik, ha pedig meghaladja a felső határt, automatikusan helyet biztosít a görgetősávnak.
+w4C6i7f1N-xqQDku6A0fSg Visszaadja a `[inner, sync, unmount]` értéket: a tartalmi konténer, az újraszámítási függvény és a felszabadítási függvény.
+Gd8EmSgB0C8_L9by9BzSwA Ha figyelned kell a görgetést, a pozicionálást vagy a visszaállítást, a név szerint exportált `scrollView(inner)` függvénnyel szerezd be a tényleges görgetési csomópontot.
+@README.md/hy/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Թեթև վիրտուալ շերտավորված սահադարակի կոնտեյներ
+GQiUZNWwgMHCnwoHKkM0cQ Թաքցնել բնիկ սահադարակը և ուղղահայաց ու հորիզոնական առանցքներով նկարել լողացող, քաշվող սահիչներ։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+8kgtHW3OYM2ZVAamwBWOhQ Նախ հյուրընկալող տարրին հատկացրեք սահելի բարձրություն կամ լայնություն, ապա ենթաբովանդակությունը կապեք վերադարձված `inner`-ին։ Ասինխրոն ներմուծում, ջնջում կամ թաքնվածից տեսանելի դարձնելուց հետո կանչեք `sync()`՝ սահող ժապավենը թարմացնելու համար։ Անմոնտաժման դեպքում նախ մաքրեք ենթաբովանդակությունը, ապա կանչեք `unmount()`-ը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Պարամետրեր և վերադարձի արժեքներ
+ome_bpOEuhj00EAM23T5sw արտաքին հոստային հանգույց՝ սահմանված բարձրությամբ կամ լայնությամբ
+HPnlNoT0w00P-T9cQi-csQ `axis`՝ սահքի ուղղությունը՝ `'v'` (ուղղահայաց) կամ `'h'` (հորիզոնական)
+K0rJpyPchmXIhYB_Asu7tw `cls`-ը լրացուցիչ ոճային դասի անունն է։ Սահնված ցուցակների համար, որոնց բարձրությունը փոփոխական է (օրինակ՝ իջեցվող դաշտեր), կարելի է օգտագործել `Scroll(container, 'v', 'Fit')`՝ սահող բաղադրիչի արմատային `.Scroll.V.Fit` հանգույցում սահմանելով `max-height`։ Երբ բովանդակությունը քիչ է, բարձրությունը կրճատվում է ըստ բովանդակության, իսկ գերազանցելու դեպքում սահող ժապավենի համար ինքնաբերաբար տեղ է հատկացվում։
+w4C6i7f1N-xqQDku6A0fSg Վերադարձնում է `[inner, sync, unmount]`՝ բովանդակության կոնտեյներ, չափերի վերահաշվարկման ֆունկցիա և ոչնչացման ֆունկցիա
+Gd8EmSgB0C8_L9by9BzSwA Եթե անհրաժեշտ է լսել սահումը, որոշել դիրքը կամ վերականգնել, օգտագործեք անվանված արտահանումը՝ `scrollView(inner)`՝ սահող իրական հանգույցը ստանալու համար։
+@README.md/id/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Wadah bilah gulir tumpang tindih virtual yang ringan
+GQiUZNWwgMHCnwoHKkM0cQ Sembunyikan bilah gulir bawaan dan gambar penggeser seret mengambang pada sumbu vertikal dan horizontal.
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin integrasi
+8kgtHW3OYM2ZVAamwBWOhQ Pertama, sediakan tinggi atau lebar yang dapat digulir untuk host, lalu lampirkan konten anak ke `inner` yang dikembalikan. Setelah menyisipkan atau menghapus konten secara asinkron, atau mengubahnya dari tersembunyi menjadi terlihat, panggil `sync()` untuk memperbarui bilah gulir. Saat melepas, bersihkan konten anak terlebih dahulu, lalu panggil `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan nilai kembalian
+ome_bpOEuhj00EAM23T5sw `dom`：Node induk luar dengan tinggi atau lebar tetap
+HPnlNoT0w00P-T9cQi-csQ `axis`：Arah gulir, `'v'`（vertikal）atau `'h'`（horizontal）
+K0rJpyPchmXIhYB_Asu7tw `cls` adalah nama kelas gaya tambahan. Untuk daftar vertikal dengan tinggi yang tidak tetap seperti kotak tarik-turun, gunakan `Scroll(container, 'v', 'Fit')`, lalu atur `max-height` pada node akar komponen gulir `.Scroll.V.Fit`. Saat konten sedikit, tingginya menyusut mengikuti konten; saat melebihi batas atas, ruang untuk bilah gulir akan otomatis disediakan.
+w4C6i7f1N-xqQDku6A0fSg Mengembalikan `[inner, sync, unmount]`: kontainer konten, fungsi untuk menghitung ulang ukuran, dan fungsi untuk menghancurkan komponen
+Gd8EmSgB0C8_L9by9BzSwA Jika perlu memantau guliran, penentuan posisi, atau pengaturan ulang, gunakan ekspor bernama `scrollView(inner)` untuk mendapatkan node gulir yang sebenarnya.
+@README.md/is/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Léttur gildur yfirlagshólf fyrir rúllustiku
+GQiUZNWwgMHCnwoHKkM0cQ Dular innbyggða rúllustiku og teiknar flotandi, dreganlegan skrunhnapp í lárétt og lóðrétt.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við innlimkun
+8kgtHW3OYM2ZVAamwBWOhQ Úthlutaðu gestgjafa að fletanlegri hæð eða breidd fyrst og hengdu síðan undirinnihaldið í `inner` sem skilað er. Eftir ósamhliða innslátt eða eyðingu efnis, eða þegar efni breytist úr falið í sýnilegt, skaltu kalla `sync()` til að uppfæra flettilistann. Við afmáningu, hreinsaðu fyrst undirinnihaldið og kallaðu síðan `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Stiklar og endurgildi
+ome_bpOEuhj00EAM23T5sw `dom`: Ytri geymsluhnútur með föstu hæð eða breidd
+HPnlNoT0w00P-T9cQi-csQ `axis`: Skrunstefna, `'v'` (lodrétt) eða `'h'` (lárétt)
+K0rJpyPchmXIhYB_Asu7tw `cls` er viðbótastílflokkur. Fyrir lóðréttar listar með ófastri hæð, svo sem fellilista, má nota `Scroll(container, 'v', 'Fit')` og stilla `max-height` á rót flettióseiningarinnar `.Scroll.V.Fit`. Þegar innihaldið er lítið þjappast hæðin að innihaldinu, en þegar hámark er farið yfir er pláss fyrir flettilistann gætt sjálfkrafa.
+w4C6i7f1N-xqQDku6A0fSg Returnar `[inner, sync, unmount]`: innihaldsgáma, fall til að endurreikna stærð og eyðingarfall
+Gd8EmSgB0C8_L9by9BzSwA Þegar þörf er fyrir að fylgjast með flettingu, staðsetningu eða endurstillingu, notfærðu nafngreint útflutningið `scrollView(inner)` til að fá raunverulega flettióseininguna.
+@README.md/it/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Contenitore leggero per barre di scorrimento virtuali sovrapposte
+GQiUZNWwgMHCnwoHKkM0cQ Nasconde le barre di scorrimento native e disegna cursori flottanti e trascinabili su entrambi gli assi.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+8kgtHW3OYM2ZVAamwBWOhQ Prima assegna all'host un'altezza o una larghezza scorrevole, quindi aggancia il contenuto figlio a `inner` restituito. Dopo l'inserimento o la rimozione asincrona di contenuti, o quando questi passano da nascosti a visibili, chiama `sync()` per aggiornare la barra di scorrimento. Durante la disinstallazione, pulisci prima il contenuto figlio e poi chiama `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri e valori di ritorno
+ome_bpOEuhj00EAM23T5sw nodo host con altezza o larghezza definita a livello esterno
+HPnlNoT0w00P-T9cQi-csQ `axis`: direzione dello scorrimento, `'v'` (verticale) o `'h'` (orizzontale)
+K0rJpyPchmXIhYB_Asu7tw `cls` indica una classe di stile aggiuntiva. Per elenchi verticali con altezza variabile, come i menu a tendina, è possibile utilizzare `Scroll(container, 'v', 'Fit')` e impostare `max-height` sul nodo radice del componente di scorrimento `.Scroll.V.Fit`. Quando il contenuto è ridotto, l'altezza si contrae di conseguenza; se supera il limite massimo, viene automaticamente riservato spazio per la barra di scorrimento.
+w4C6i7f1N-xqQDku6A0fSg Restituisce `[inner, sync, unmount]`: contenitore del contenuto, funzione di ricalcolo delle dimensioni e funzione di distruzione.
+Gd8EmSgB0C8_L9by9BzSwA Per ascoltare lo scorrimento, posizionare o resettare, utilizza l'esportazione nominata `scrollView(inner)` per ottenere il nodo di scorrimento effettivo.
+@README.md/ja/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # 軽量仮想オーバーレイスクロールバーコンテナ
+GQiUZNWwgMHCnwoHKkM0cQ ネイティブのスクロールバーを非表示にし、縦横両軸に浮遊ドラッグスライダーを描画します。
+GLXeXqmhCV9wpm0sDhpnQA # 統合のポイント
+8kgtHW3OYM2ZVAamwBWOhQ まずホストにスクロール可能な高さまたは幅を確保し、次に返された `inner` に子コンテンツを接続します。非同期でコンテンツの挿入・削除を行う場合や、非表示から可視になった場合は、`sync()` を呼び出してスクロールバーを更新します。アンマウント時は、先に子コンテンツを破棄してから `unmount()` を呼び出します。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # パラメータと戻り値
+ome_bpOEuhj00EAM23T5sw `dom`：外側の固定高さまたは固定幅ホストノード
+HPnlNoT0w00P-T9cQi-csQ `axis`：スクロール方向、`'v'`（縦方向）または`'h'`（横方向）
+K0rJpyPchmXIhYB_Asu7tw `cls` は追加のスタイルクラス名です。ドロップダウンなどの可変高さの縦リストには `Scroll(container, 'v', 'Fit')` が使用でき、スクロールコンポーネントのルートノード `.Scroll.V.Fit` に `max-height` を設定します。コンテンツが少ない場合は高さが内容に応じて縮小し、上限を超えた場合はスクロールバーのスペースが自動的に確保されます。
+w4C6i7f1N-xqQDku6A0fSg 返す値は `[inner, sync, unmount]`：コンテンツコンテナ、サイズ再計算関数、破棄関数
+Gd8EmSgB0C8_L9by9BzSwA スクロール監視・位置指定・リセットが必要な場合は、名前付きエクスポートの `scrollView(inner)` で実際のスクロールノードを取得します。
+@README.md/ka/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # მსუბუქი ვირტუალური ზედმდებარე სკროლის ზოლის კონტეინერი
+GQiUZNWwgMHCnwoHKkM0cQ მალავს ნატურალურ სკროლის ზოლებს და ორივე ჰორიზონტალურ და ვერტიკალურ ღერძზე აგებს მცურავ, გადათანაცვლებად სლაიდერებს.
+GLXeXqmhCV9wpm0sDhpnQA # მონაკავშირის ძირითადი პუნქტები
+8kgtHW3OYM2ZVAamwBWOhQ ჯერ მასპინძელს მიანიჭეთ სკროლს საშუალო სიმაღლე ან სიგანე, შემდეგ კი შვილის შინაარსი მიამაგრეთ დაბრუნებულ `inner`-ს. შინაარსის ასინქრონული ჩასმის, წაშლის ან დამალული მდგომარეობიდან ხილულად გადასვლის შემდეგ გამოიყენეთ `sync()` სკროლის ზოლის განახლებისთვის. განტვირთვისას ჯერ გაწმინდეთ შვილის შინაარსი, შემდეგ კი გამოიყენეთ `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # პარამეტრები და დაბრუნებული მნიშვნელობები
+ome_bpOEuhj00EAM23T5sw გარე მასპინძელი კვანძი, რომელსაც აქვს ფიქსირებული სიმაღლე ან სიგანე
+HPnlNoT0w00P-T9cQi-csQ გადატრიალების მიმართულება, `'v'` (ვერტიკალური) ან `'h'` (ჰორიზონტალური)
+K0rJpyPchmXIhYB_Asu7tw `cls` არის დამატებითი სტილის კლასის სახელი. ჩამოსაშლელი ჩარჩოს მსგავსი ცვალებადი სიმაღლის ვერტიკალური სიებისთვის შეგიძლიათ გამოიყენოთ `Scroll(container, 'v', 'Fit')` და სკროლის კომპონენტის ფესვის `.Scroll.V.Fit` კლასზე დააყენოთ `max-height`. როდესაც შინაარსი მცირეა, სიმაღლე მასთან ერთად მცირდება, ხოლო ზედა ზღვარს რომ გადააჭარბოს, სკროლის ზოლისთვის ავტომატურად გამოიყოფა ადგილი.
+w4C6i7f1N-xqQDku6A0fSg დააბრუნებს `[inner, sync, unmount]`：შინაგანი კონტეინერი, ზომის ხელახლა გამოთვლის ფუნქცია და განადგურების ფუნქცია
+Gd8EmSgB0C8_L9by9BzSwA სკროლის, პოზიციონირების ან აღდგენის მონიტორინგის საჭიროებისას, გამოიყენეთ დასახელებული ექსპორტი `scrollView(inner)` რეალური სკროლის კვანძის მისაღებად.
+@README.md/kk/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Жеңіл виртуалды қабатталған жылжыту жолағы контейнері
+GQiUZNWwgMHCnwoHKkM0cQ Табиғи жылжыту жолағын жасырып, көлденеңі мен тік осі бойымен қалқып тұратын сүйреу слайдерін салады.
+GLXeXqmhCV9wpm0sDhpnQA # Қосылу негізгі тұстары
+8kgtHW3OYM2ZVAamwBWOhQ Алдымен хост-компонентке айналдыруға арналған биіктік немесе ендік бөліп беріңіз, содан кейін ішкі мазмұнды қайтарылған `inner` элементіне байлаңыз. Мазмұнды асинхронды түрде енгізген, жоққа шығарған немесе жасырын күйден көрінетін күйге ауыстырғаннан кейін айналдыру жолағын жаңарту үшін `sync()` функциясын шақырыңыз. Өшіру кезінде алдымен ішкі мазмұнды тазалап, содан кейін `unmount()` функциясын шақырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер мен қайтарылатын мәндер
+ome_bpOEuhj00EAM23T5sw `dom`: Сыртқы биіктігі немесе ені белгіленген хост түйіні
+HPnlNoT0w00P-T9cQi-csQ `axis`: Ролик бағыты, `'v'` (тік) немесе `'h'` (көлденең)
+K0rJpyPchmXIhYB_Asu7tw `cls` — қосымша стиль класының атауы. Түсірілетін тізім сияқты биіктігі белгісіз тік тізімдер үшін `Scroll(container, 'v', 'Fit')` функциясын қолданып, айналдыру компонентінің түп түйіні `.Scroll.V.Fit` элементіне `max-height` қасиетін белгілеңіз. Мазмұн аз болғанда биіктік мазмұн көлеміне қарай қысқарады, ал шектен асқанда айналдыру жолағына автоматты түрде орын бөлінеді.
+w4C6i7f1N-xqQDku6A0fSg Қайтарады `[inner, sync, unmount]`: мазмұн контейнері, өлшемді қайта есептеу функциясы және жойу функциясы
+Gd8EmSgB0C8_L9by9BzSwA Айналдыруды, орналасуды немесе қалпына келтіруді бақылау қажет болғанда, нақты айналдыру түйінін алу үшін `scrollView(inner)` атанған экспортты пайдаланыңыз.
+@README.md/km/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # កុងតឺន័រខ្សែរូររុញវិការប័រដាក់គ្នាដែលមានទំហំស្រាល
+GQiUZNWwgMHCnwoHKkM0cQ លាក់ខ្សែរូររុញដើម និងគូរប៊ូតុងអូសអត់លើអ័ក្សទាំងពីរផ្ដេកនិងបញ្ឈរ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់នៃការបញ្ចូល
+8kgtHW3OYM2ZVAamwBWOhQ សិនឆ្អែតរក្សាទម្ងាប់ ឬទម្ងាប់កែងដែលអាចរអាប់សម្រាប់ផ្ទះម្ចាស់ រួចភ្ជាប់ខ្សែត្រឡប់មកចម្លើយទៅត្រឡប់ `inner`។ បន្ទាប់ពីបញ្ចូល ដកចោលខ្សែត្រឡប់មកចម្លើយ ឬពីស្ថានភាពមិនមើលឃើញទៅមើលឃើញ ត្រូវក្រោម `sync()` ដើម្បីធ្វើផ្លាស់ប្តូររបាររអាប់។ ពេល unmount សិនរក្សាខ្សែត្រឡប់មកចម្លើយ រួចក្រោម `unmount()`។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ការប្រើ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ប៉ារ៉ាម៉ែត្រ និងតម្លៃត្រឡប់
+ome_bpOEuhj00EAM23T5sw `dom`៖ ក្បាលផ្ទុកខាងក្រៅដែលកំណត់ទובה ឬកំណត់ទទឹង
+HPnlNoT0w00P-T9cQi-csQ `axis`៖ ទិសរុញ  `'v'` (ឈរ) ឬ `'h'` (ដេក)
+K0rJpyPchmXIhYB_Asu7tw `cls` ជាឈ្មោះថ្នាក់ស្ថាយលបន្ថែម។ បញ្ជីកែងដែលមានទម្ងាប់មិនកំណត់ ដូចជាចន្លោះចុះ អាចប្រើ `Scroll(container, 'v', 'Fit')` រួចដាក់ `max-height` លើចំណុចឫសសមាសធាតុរអាប់ `.Scroll.V.Fit`។ នៅពេលខ្សែត្រឡប់មកចម្លើយតិច ទម្ងាប់នឹងរួបទៅតាមខ្សែត្រឡប់មកចម្លើយ រីឯពេលលើសដែនកំណត់ នឹងរក្សាទីប្រសើរសម្រាប់របាររអាប់ដោយស្វ័យប្រវត្តិ។
+w4C6i7f1N-xqQDku6A0fSg ត្រឡប់ `[inner, sync, unmount]`៖ កុងតឺន័រខ្លឹមសារ អនុគមន៍គណនាទំហំឡើងវិញ និងអនុគមន៍បំផ្លាញ
+Gd8EmSgB0C8_L9by9BzSwA នៅពេលត្រូវការស្តាប់ការរអាប់ ទីតាំង ឬកែឡើងវិញ ប្រើនាំចេញដោយឈ្មោះ `scrollView(inner)` ដើម្បីយកចំណុចរអាប់ពិតប្រាកដ។
+@README.md/kn/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ಹಗುರವಾದ ವರ್ಚುವಲ್ ಓವರ್ಲೇ ಸ್ಕ್ರೋಲ್‌ಬಾರ್ ಕಂಟೇನರ್
+GQiUZNWwgMHCnwoHKkM0cQ ಮೂಲ ಸ್ಕ್ರೋಲ್‌ಬಾರ್‌ಗಳನ್ನು ಮರೆಮಾಚಿ, ಉದ್ದ ಮತ್ತು ಅಗಲ ಎರಡೂ ಅಕ್ಷಗಳಲ್ಲಿ ತೇಲುವ ಡ್ರ್ಯಾಗ್ ಸ್ಲೈಡರ್‌ಗಳನ್ನು ಚಿತ್ರಿಸಿ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಯೋಜನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+8kgtHW3OYM2ZVAamwBWOhQ ಮೊದಲು ಹೋಸ್ಟ್‌ಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಬಹುದಾದ ಎತ್ತರ ಅಥವಾ ಅಗಲವನ್ನು ಮೀಸಲಿಡಿ, ನಂತರ ಮಗು ಪರಿಮಾಣವನ್ನು ಹಿಂತಿರುಗಿಸಿದ `inner`ಗೆ ಅಂಟಿಸಿ. ಅಸಿಂಕ್ರೋನಸ್‌ವಾಗಿ ಪರಿಮಾಣವನ್ನು ಸೇರಿಸಿದಾಗ, ಅಳಿಸಿದಾಗ ಅಥವಾ ಮರೆಮಾಚಿದ ಸ್ಥಿತಿಯಿಂದ ದೃಶ್ಯಮಾನವಾಗಿ ಬದಲಾದಾಗ ಸ್ಕ್ರೋಲ್‌ಬಾರ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು `sync()` ಕರೆಯಿರಿ. ಅನ್‌ಮೌಂಟ್ ಮಾಡುವಾಗ ಮೊದಲು ಮಗು ಪರಿಮಾಣವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ, ನಂತರ `unmount()` ಕರೆಯಿರಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಮರುಪಡೆಯುವ ಮೌಲ್ಯಗಳು
+ome_bpOEuhj00EAM23T5sw `dom`：ಹೊರಗಿನ ನಿರ್ದಿಷ್ಟ ಎತ್ತರ ಅಥವಾ ಅಗಲ ಹೊಂದಿರುವ ಹೋಸ್ಟ್ ನೋಡ್
+HPnlNoT0w00P-T9cQi-csQ `axis`：ಸ್ಕ್ರೋಲ್ ದಿಕ್ಕು，`'v'`（ಲಂಬ）ಅಥವಾ `'h'`（ಅಡ್ಡ）
+K0rJpyPchmXIhYB_Asu7tw `cls` ಹೆಚ್ಚುವರಿ ಶೈಲಿ ವರ್ಗದ ಹೆಸರಾಗಿದೆ. ಡ್ರಾಪ್‌ಡೌನ್ ಬಾಕ್ಸ್‌ಗಳಂತಹ ಅನಿಶ್ಚಿತ ಎತ್ತರದ ಲಂಬ ಪಟ್ಟಿಗಳಿಗೆ `Scroll(container, 'v', 'Fit')` ಬಳಸಬಹುದು, ಸ್ಕ್ರೋಲ್ ಕಂಪೋನೆಂಟ್‌ನ ಮೂಲ ನೋಡ್ `.Scroll.V.Fit` ಮೇಲೆ `max-height` ನಿಗದಿಪಡಿಸಿ. ಪರಿಮಾಣ ಕಡಿಮೆಯಿದ್ದಾಗ ಎತ್ತರವು ಅದರೊಂದಿಗೆ ಕುಗ್ಗುತ್ತದೆ, ಮಿತಿ ಮೀರಿದಾಗ ಸ್ಕ್ರೋಲ್‌ಬಾರ್‌ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಜಾಗ ಮೀಸಲಿಡುತ್ತದೆ.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ：ಕಂಟೆಂಟ್ ಕಂಟೇನರ್, ಗಾತ್ರವನ್ನು ಮರುಗಣನೆ ಮಾಡುವ ಫಂಕ್ಷನ್ ಮತ್ತು ನಾಶಪಡಿಸುವ ಫಂಕ್ಷನ್
+Gd8EmSgB0C8_L9by9BzSwA ಸ್ಕ್ರೋಲ್, ಸ್ಥಾನ ನಿರ್ಧಾರ ಅಥವಾ ರೀಸೆಟ್ ಅನ್ನು ಗಮನಿಸಬೇಕಾದಾಗ, ನಾಮನಿರ್ದೇಶಿತ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `scrollView(inner)` ಬಳಸಿ ವಾಸ್ತವ ಸ್ಕ್ರೋಲ್ ನೋಡ್ ಅನ್ನು ಪಡೆಯಿರಿ.
+@README.md/ko/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # 경량 가상 오버레이 스크롤바 컨테이너
+GQiUZNWwgMHCnwoHKkM0cQ 네이티브 스크롤바를 숨기고 가로·세로 두 축에 플로팅 드래그 슬라이더를 그립니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+8kgtHW3OYM2ZVAamwBWOhQ 먼저 호스트에 스크롤 가능한 높이 또는 너비를 할당한 후, 반환된 `inner`에 하위 콘텐츠를 연결하세요. 비동기적으로 콘텐츠를 삽입, 삭제하거나 숨김 상태에서 표시 상태로 변경한 후에는 `sync()`를 호출하여 스크롤바를 업데이트합니다. 언마운트 시에는 먼저 하위 콘텐츠를 정리한 후 `unmount()`를 호출합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 매개변수와 반환값
+ome_bpOEuhj00EAM23T5sw `dom`: 외부에서 높이 또는 너비를 고정하는 호스트 노드
+HPnlNoT0w00P-T9cQi-csQ axis: 스크롤 방향, `'v'`(세로) 또는 `'h'`(가로)
+K0rJpyPchmXIhYB_Asu7tw `cls`는 추가 스타일 클래스 이름입니다. 드롭다운과 같이 높이가 유동적인 세로 목록의 경우 `Scroll(container, 'v', 'Fit')`을 사용할 수 있으며, 스크롤 컴포넌트 루트 노드 `.Scroll.V.Fit`에 `max-height`를 설정합니다. 콘텐츠가 적을 때는 높이가 콘텐츠에 맞춰 줄어들고, 상한을 초과하면 자동으로 스크롤바를 위한 공간을 확보합니다.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` 반환: 콘텐츠 컨테이너, 크기 재계산 함수 및 해제 함수
+Gd8EmSgB0C8_L9by9BzSwA 스크롤, 위치 지정 또는 초기화를 감지해야 할 경우, 네이밍된 내보내기 `scrollView(inner)`를 사용하여 실제 스크롤 노드를 가져옵니다.
+@README.md/ku/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Konteynera sivik a skrolbarê vîrtûel ê serovî
+GQiUZNWwgMHCnwoHKkM0cQ Skrolbarê xwezayî veşêre û li her du eksên serûjor û astengî sliderên asêkirî yên kişandinê bikişîne.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+8kgtHW3OYM2ZVAamwBWOhQ Pêşî ji mêvandar bilindahî an firehiyeke skrolbar veqetîne, paşê naveroka jêrîn bi `inner`a vegerandî ve girêde. Piştî zêdekirin, jêbirin an veguhertina naverokê ji veşartî bo dîtinbar (bi awayekî asînkron), `sync()` bide xebitandin da ku şûrê skrolê nûvekirin bike. Dema rakirinê, pêşî naveroka jêrîn paqij bike, paşê `unmount()` bide xebitandin.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre û nirxên vegerandî
+ome_bpOEuhj00EAM23T5sw `dom`：Girêka hostê derveyî ya bilindahî an firehiya wê sabît e
+HPnlNoT0w00P-T9cQi-csQ `axis`：Araliya scrollê, `'v'`（vertîkal）an `'h'`（asoyî）
+K0rJpyPchmXIhYB_Asu7tw `cls` navê polê şêwazê yê zêdekirî ye. Ji bo lîsteyên vertîkal ên bi bilindahîya neyekgirtî wekî qutiya daketî, dikare `Scroll(container, 'v', 'Fit')` were bikaranîn; li ser girêka kokê ya pêkhateya skrolê `.Scroll.V.Fit` `max-height` were danîn. Dema naverok kêm be, bilindahî bi naverok re biçûk dibe; dema ji sînorê jorîn derbas bibe, bi awayekî xweber ji şûrê skrolê cih tê veqetandin.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` vedigerîne: konteynera naverokê, fonksiyona ji nû ve hesabkirina pîvanan û fonksiyona tunekirinê
+Gd8EmSgB0C8_L9by9BzSwA Dema ku hewce be skrolkirin, cihgirtin an vegerandina sifirê bişopînin, ji bo bidestxistina girêka skrolê ya rastîn `scrollView(inner)` ya navgirtî ya derxistî bi kar bînin.
+@README.md/ky/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Жеңил виртуалдык катмарланган скроллбар контейнери
+GQiUZNWwgMHCnwoHKkM0cQ Табигый скроллбарды жашырып, туурасынан жана тигинен эки ок боюнча калкыма сүйрөлүүчү слайдерлерди чийүү.
+GLXeXqmhCV9wpm0sDhpnQA # Кошуу негиздери
+8kgtHW3OYM2ZVAamwBWOhQ Адегенде ээ-объектке жылдырууга жетиштүү бийиктик же туурасын бөлүп берип, андан кийин ички мазмунду кайтарылган `inner` элементине байлаңыз. Мазмунду асинхрондуу киргизгенден, өчүргөндөн же жашыруун абалдан көрүнөө абалга өткөндөн кийин жылдыруу тилкесин жаңыртуу үчүн `sync()` чакырыңыз. Жок кылганда адегенде ички мазмунду тазалап, андан кийин `unmount()` чакырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлер жана кайтаруу маанилери
+ome_bpOEuhj00EAM23T5sw `dom`: Сырткы бекитилген бийиктикти же туурасын камтыган хост түйүн
+HPnlNoT0w00P-T9cQi-csQ `axis`: Скроллоо багыты, `'v'` (вертикалдуу) же `'h'` (горизонталдуу)
+K0rJpyPchmXIhYB_Asu7tw `cls` — кошумча стиль классынын аталышы. Түшүрмө меню сыяктуу бийиктиги туруксуз тигинен тизмелер үчүн `Scroll(container, 'v', 'Fit')` колдонууга болот; жылдыруу компонентинин түп түйүнүндөгү `.Scroll.V.Fit` элементине `max-height` коюңуз. Мазмун аз болсо, бийиктик ага жараша кыскарат; жогорку чектен ашканда жылдыруу тилкесине автоматтык түрдө орун бөлүнөт.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` кайтарат: мазмун контейнери, өлчөмдү кайра эсептөө функциясы жана жок кылуу функциясы
+Gd8EmSgB0C8_L9by9BzSwA Жылдырууну, позицияны же кайра орнотууну көзөмөлдөө керек болсо, аталышы менен экспорттолгон `scrollView(inner)` аркылуу иш жүзүндөгү жылдыруу түйүнүн алыңыз.
+@README.md/lo/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ຕົວຖືແຖບເລື່ອນແບບຈິນຕະພາບ ທີ່ຊ້ອນເທິງ ແລະ ເບົາ
+GQiUZNWwgMHCnwoHKkM0cQ ເຊື່ອງແຖບເລື່ອນດັ້ງເດີມ ແລະ ສ້າງສາກເລື່ອນແບບລອຍທີ່ສາມາດລາກໄດ້ ທັງໃນແກນນອນ ແລະ ແກນຕັ້ງ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+8kgtHW3OYM2ZVAamwBWOhQ ກ່ອນອື່ນ ໃຫ້ກຳນົດຄວາມສູງ ຫຼື ຄວາມກວ້າງທີ່ສາມາດເລື່ອນໄດ້ໃຫ້ແກ່ໂຕເຈົ້າເຮືອນ, ແລ້ວຈຶ່ງຕິດເນື້ອຫາຍ່ອຍເຂົ້າກັບ `inner` ທີ່ສົ່ງຄືນ. ຫຼັງຈາກແຊກ ຫຼື ລຶບເນື້ອຫາແບບອະສິນຄະຣອນ, ຫຼື ປ່ຽນຈາກເຊື່ອງເປັນສະແດງ, ໃຫ້ເອີ້ນ `sync()` ເພື່ອອັບເດດແຖບເລື່ອນ. ເມື່ອຖອນ ໃຫ້ລຶບເນື້ອຫາຍ່ອຍກ່ອນ, ແລ້ວຈຶ່ງເອີ້ນ `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ພາລາມິເຕີ ແລະ ຄ່າສົ່ງຄືນ
+ome_bpOEuhj00EAM23T5sw `dom`：ໂນດແມ່ທີ່ກຳນົດຄວາມສູງ ຫຼື ຄວາມກວ້າງໄວ້
+HPnlNoT0w00P-T9cQi-csQ `axis`：ທິດທາງການເລື່ອນ, `'v'`（ແນວຕັ້ງ） ຫຼື `'h'`（ແນວນอน）
+K0rJpyPchmXIhYB_Asu7tw `cls` ແມ່ນຊື່ຄລາສສຳລັບເພີ່ມເຕີມ. ລາຍການແນວຕັ້ງທີ່ມີຄວາມສູງບໍ່ຄົງທີ່ ເຊັ່ນ ແກະດຣອບລົງ ສາມາດໃຊ້ `Scroll(container, 'v', 'Fit')` ໄດ້, ໂດຍກຳນົດ `max-height` ເທິງໂນດຮາກຂອງສ່ວນປະກອບເລື່ອນ `.Scroll.V.Fit`. ເມື່ອເນື້ອຫາໜ້ອຍ, ຄວາມສູງຈະຫົດຕົວຕາມເນື້ອຫາ; ເມື່ອເກີນຂອບເຂດ, ມັນຈະເຮັດໃຫ້ພື້ນທີ່ສຳລັບແຖບເລື່ອນໂດຍອັດຕະໂນມັດ.
+w4C6i7f1N-xqQDku6A0fSg ສົ່ງຄືນ `[inner, sync, unmount]`: ກ່ອງເນື້ອຫາ, ຟັງຊັນຄຳນວນຂະໜາດຄືນໃໝ່ ແລະ ຟັງຊັນທຳລາຍ
+Gd8EmSgB0C8_L9by9BzSwA ຖ້າຕ້ອງການຕິດຕາມການເລື່ອນ, ການກຳນົດຕຳແໜ່ງ ຫຼື ການຣີເຊັດ, ໃຫ້ໃຊ້ການສົ່ງອອກແບບມີຊື່ `scrollView(inner)` ເພື່ອຮັບໂນດເລື່ອນທີ່ແທ້ຈິງ.
+@README.md/lt/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lengvas virtualios užduotos slinkties juostos konteineris
+GQiUZNWwgMHCnwoHKkM0cQ Nuslepiama natyvinė slinkties juosta ir abiomis ašimis braižomi plaukiantys traukiamieji slankstikliai.
+GLXeXqmhCV9wpm0sDhpnQA # Prieigos pagrindai
+8kgtHW3OYM2ZVAamwBWOhQ Pirmiausia pagrindiniam elementui skirkite sklandžiai slenkamą aukštį arba plotį, tada prijunkite vaikinį turinį prie grąžinamojo `inner`. Asinchroniškai įterpus ar pašalinus turinį arba pakeitus jo matomumą iš paslėpto į matomą, iškvieskite `sync()`, kad atnaujintumėte slenkamąją juostą. Atliekant atmontavimą pirmiausia išvalykite vaikinį turinį, tada iškvieskite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrai ir grąžinamosios reikšmės
+ome_bpOEuhj00EAM23T5sw `dom`: išorinis talpinantis mazgas su fiksuotu aukščiu arba plotiu
+HPnlNoT0w00P-T9cQi-csQ `axis`：slinkimo kryptis, `'v'` (vertikali) arba `'h'` (horizontali)
+K0rJpyPchmXIhYB_Asu7tw `cls` – papildoma stilių klasių eilutė. Neapibrėžto aukščio vertikalioms sąrašoms, pavyzdžiui, išskleidžiamiesiems langams, galima naudoti `Scroll(container, 'v', 'Fit')` ir nustatyti `max-height` slenkamojo komponento šakniniame mazge `.Scroll.V.Fit`. Kai turinio nedaug, aukštis susitraukia pagal turinį, o jį viršijus automatiškai pasilieka vietos slenkamajai juostai.
+w4C6i7f1N-xqQDku6A0fSg Grąžina `[inner, sync, unmount]`: turinio konteinerį, dydžio perskaičiavimo funkciją ir sunaikinimo funkciją
+Gd8EmSgB0C8_L9by9BzSwA Jei reikia stebėti slenkimą, pozicionavimą arba atstatymą, naudokite pavadinintą eksportą `scrollView(inner)`, kad gautumėte faktinį slenkamąjį mazgą.
+@README.md/lv/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Viegls virtuālā pārklājuma ritināšanas joslas konteiners
+GQiUZNWwgMHCnwoHKkM0cQ Slēpj dzimto ritināšanas joslu un abos asīs uztēļ peldošus velkamus slīdņus.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatprincipi
+8kgtHW3OYM2ZVAamwBWOhQ Vispirms saimniekelementam atvēliet ritināmu augstumu vai platumu, pēc tam apakšsatura elementu pievienojiet atgrieztajam `inner`. Pēc satura asinhronas ievietošanas, dzēšanas vai pāreja no slēptas uz redzamo izsauciet `sync()`, lai atjauninātu ritināšanas joslu. Atinstalēšanas laikā vispirms notīriet apakšsatura elementus, pēc tam izsauciet `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri un atgriežamās vērtības
+ome_bpOEuhj00EAM23T5sw `dom`: ārējais saimniekmezgls ar fiksētu augstumu vai platumu
+HPnlNoT0w00P-T9cQi-csQ axis: ritināšanas virziens, 'v' (vertikāli) vai 'h' (horizontāli)
+K0rJpyPchmXIhYB_Asu7tw `cls` ir papildu stilu klases nosaukums. Vertikālajiem sarakstiem ar ne noteiktu augstumu (piem., nolaižamajiem sarakstiem) var izmantot `Scroll(container, 'v', 'Fit')`, un saknes mezglā `.Scroll.V.Fit` iestatīt `max-height`. Ja satura ir maz, augstums sarūk līdz satura apjomam; pārsniedzot augstuma robežu, ritināšanas joslai automātiski tiek atvēlēta vieta.
+w4C6i7f1N-xqQDku6A0fSg Atgriež `[inner, sync, unmount]`: satura konteineru, izmēru pārrēķina funkciju un iznīcināšanas funkciju
+Gd8EmSgB0C8_L9by9BzSwA Ja nepieciešams klausīties ritināšanas, pozicionēšanas vai atiestatīšanas notikumus, izmantojiet nosaukto eksportu `scrollView(inner)`, lai iegūtu faktisko ritināšanas mezglu.
+@README.md/mk/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Лесен контејнер со виртуелни надредени ленти за лизгање
+GQiUZNWwgMHCnwoHKkM0cQ Ги крие нативните ленти за лизгање и црта пловечки лизгачи за влечење по вертикалната и хоризонталната оска.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+8kgtHW3OYM2ZVAamwBWOhQ Прво на надоместителот му осигурете висина или ширина што овозможува скролување, а потоа прикачете го детското содржиште на вратениот `inner`. По асинхроното вметнување или бришење на содржина, или по преминот од скриено во видливо, повикајте `sync()` за да ја ажурирате лентата за скролување. При демонтирање, прво исчистете го детското содржиште, а потоа повикајте `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и вредности што се враќаат
+ome_bpOEuhj00EAM23T5sw dom:надворешен хост-елемент со зададена висина или ширина
+HPnlNoT0w00P-T9cQi-csQ `axis`: насоката на лизгањето, `'v'` (вертикално) или `'h'` (хоризонтално)
+K0rJpyPchmXIhYB_Asu7tw `cls` е додатно име на стилска класа. За вертикални списоци со неодредена висина, како паѓачки менија, може да се користи `Scroll(container, 'v', 'Fit')`; на коренскиот јазол на компонентата за скролување `.Scroll.V.Fit` се задава `max-height`. Кога има малку содржина, висината се прилагодува кон неа; кога ја надмине горната граница, автоматски се резервира простор за лентата за скролување.
+w4C6i7f1N-xqQDku6A0fSg враќа `[inner, sync, unmount]`：контејнер за содржината, функција за пресметување на димензиите и функција за уништување
+Gd8EmSgB0C8_L9by9BzSwA Кога треба да се прати скролувањето, позиционирањето или ресетирањето, користете го именуваното извезување `scrollView(inner)` за да го добиете вистинскиот јазол за скролување.
+@README.md/ml/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ലൈറ്റ്‌വെയ്റ്റ് വർച്വൽ ഓവർലേ സ്ക്രോൾബാർ കണ്ടെയ്നർ
+GQiUZNWwgMHCnwoHKkM0cQ നേറ്റീവ് സ്ക്രോൾബാറുകൾ ഒളിപ്പിച്ച്, ഊർധ്വ-തിരശ്ചീന രണ്ട് അക്ഷങ്ങളിൽ ഫ്ലോട്ടിംഗ് ഡ്രാഗ് സ്ലൈഡറുകൾ വരയ്ക്കുക.
+GLXeXqmhCV9wpm0sDhpnQA # ഇന്റഗ്രേഷൻ പ്രധാന പോയിന്റുകൾ
+8kgtHW3OYM2ZVAamwBWOhQ ആദ്യം ഹോസ്റ്റിന് സ്ക്രോൾ ചെയ്യാൻ കഴിയുന്ന ഉയരമോ വീതിയോ നൽകുക, പിന്നെ മക്കൾ ഉള്ളടക്കം തിരിച്ചുകിട്ടുന്ന `inner`-ലേക്ക് ഘടിപ്പിക്കുക. അസിങ്ക്രോണസായി ഉള്ളടക്കം ചേർക്കുകയോ നീക്കുകയോ, മറഞ്ഞിരിക്കുന്നതിൽ നിന്ന് ദൃശ്യമാകുകയോ ചെയ്ത ശേഷം സ്ക്രോൾ ബാർ അപ്ഡേറ്റ് ചെയ്യാൻ `sync()` വിളിക്കുക. അൺമൗൺറ്റ് ചെയ്യുമ്പോൾ ആദ്യം മക്കൾ ഉള്ളടക്കം വൃത്തിയാക്കുക, പിന്നെ `unmount()` വിളിക്കുക.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # പാരാമീറ്ററുകളും മടക്കുമൂല്യങ്ങളും
+ome_bpOEuhj00EAM23T5sw `dom`：പുറംവശത്തെ, ഉയരമോ വീതമോ നിശ്ചിതമായ ഹോസ്റ്റ് നോഡ്
+HPnlNoT0w00P-T9cQi-csQ `axis`：സ്ക്രോൾ ദിശ, `'v'`（ലംബം）അല്ലെങ്കിൽ `'h'`（അടിസ്ഥാനം）
+K0rJpyPchmXIhYB_Asu7tw `cls` എന്നത് അധിക സ്റ്റൈൽ ക്ലാസ് പേരാണ്. ഡ്രോപ്പ്-ഡൗൺ ബോക്സ് തുടങ്ങിയ ഉയരം നിശ്ചിതമല്ലാത്ത ലംബ ലിസ്റ്റുകൾക്ക് `Scroll(container, 'v', 'Fit')` ഉപയോഗിക്കാം; സ്ക്രോൾ ഘടകത്തിന്റെ റൂട്ട് നോഡായ `.Scroll.V.Fit`-ൽ `max-height` സജ്ജീകരിക്കുക. ഉള്ളടക്കം കുറവായാൽ ഉയരം അതിനനുസരിച്ച് ചുരുങ്ങും; പരമാവധി പരിധി കവിഞ്ഞാൽ സ്ക്രോൾ ബാറിനായി സ്വയം സ്ഥലം ഉണ്ടാക്കും.
+w4C6i7f1N-xqQDku6A0fSg തിരികെ നൽകുന്നു `[inner, sync, unmount]`: ഉള്ളടക്ക കണ്ടെയ്നർ, വലുപ്പം പുനർഗണിക്കുന്ന ഫങ്ഷൻ, നശീകരണ ഫങ്ഷൻ
+Gd8EmSgB0C8_L9by9BzSwA സ്ക്രോളിംഗ്, ലൊക്കേഷനിംഗ് അല്ലെങ്കിൽ റീസെറ്റ് മോണിറ്റർ ചെയ്യാൻ ആവശ്യമുണ്ടെങ്കിൽ, യഥാർത്ഥ സ്ക്രോൾ നോഡ് നേടാൻ നെയ്മഡ് എക്സ്പോർട്ട് `scrollView(inner)` ഉപയോഗിക്കുക.
+@README.md/mn/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Хөнгөн виртуал давхарга скроллын зурвасын контейнер
+GQiUZNWwgMHCnwoHKkM0cQ Угсааны скроллын зурвасыг нууж, хөндлөн ба босоо хоёр тэнхлэг дээр хөвөгч таталтын шилжүүлэгчийг зурна.
+GLXeXqmhCV9wpm0sDhpnQA # Холбогдох гол зүйлс
+8kgtHW3OYM2ZVAamwBWOhQ Эхлээд эзэн элементэд гүйлгээний өндөр эсвэл өргөн зарцуулж, дараа нь дэд агуулгыг буцаасан `inner`-д холбоно. Агуулгыг асинхронор нэмэх, устгах эсвэл далд байдалаас харагдах болгохын дараа `sync()`-ийг дуудаж гүйлгээний зурвасыг шинэчилнэ. Гадуулах үед эхлээд дэд агуулгыг цэвэрлээд, дараа нь `unmount()`-ийг дуудна.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрүүд ба буцаах утгууд
+ome_bpOEuhj00EAM23T5sw `dom`：Гадна талын өндөр эсвэл өргөнийг тогтоосон хост зангилаа
+HPnlNoT0w00P-T9cQi-csQ `axis`：хөдөлгөөний чиглэл, `'v'`（босоо）эсвэл `'h'`（хэвтээ）
+K0rJpyPchmXIhYB_Asu7tw `cls` нь нэмэлт хэв шинжийн ангиллын нэр. Дэлгэрэнгүй жагсаалт зэрэг өндөр нь тогтоогдохгүй босоо жагсаалтад `Scroll(container, 'v', 'Fit')`-ийг ашиглаж, гүйлгээний компонентийн үндсэн зангилаа `.Scroll.V.Fit` дээр `max-height` тохируулна. Агуулга цөөн үед өндөр нь агуулгатайгаа хамт багасаж, дээд хязгаарыг давсан үед гүйлгээний зурвасанд автоматаар зай зарцуулна.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]`-ийг буцаана: агуулгын контейнер, хэмжээг дахин тооцоолох функц болон устгах функц
+Gd8EmSgB0C8_L9by9BzSwA Гүйлгээ, байрлал тохируулалт эсвэл анхны байдалд буцаах үйлдлийг хянах шаардлагатай бол нэртэй гаргалт `scrollView(inner)`-ийг ашиглан бодит гүйлгээний зангилааг авна.
+@README.md/mr/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # हलका व्हर्च्युअल ओव्हरले स्क्रोलबार कंटेनर
+GQiUZNWwgMHCnwoHKkM0cQ मूळ स्क्रोलबार लपवून आडव्या व उभ्या दोन्ही अक्षांवर तरंगणारे ड्रॅग करण्यायोग्य स्लायडर काढा.
+GLXeXqmhCV9wpm0sDhpnQA # जोडणीचे मुख्य मुद्दे
+8kgtHW3OYM2ZVAamwBWOhQ प्रथम होस्टसाठी स्क्रोल करता येईल इतकी उंची किंवा रुंदी राखून ठेवा, त्यानंतर परत मिळालेल्या `inner` मध्ये उपमजकूर जोडा. असिंक्रोनस पद्धतीने मजकूर समाविष्ट केल्यानंतर, काढल्यानंतर किंवा लपवलेला मजकूर दृश्यमान केल्यानंतर स्क्रोलबार अद्ययावत करण्यासाठी `sync()` कॉल करा. अनमाउंट करताना प्रथम उपमजकूर साफ करा, त्यानंतर `unmount()` कॉल करा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # पॅरामीटर्स आणि परतावा
+ome_bpOEuhj00EAM23T5sw `dom`：बाहेरचा निश्चित-उंची किंवा निश्चित-रुंदी होस्ट नोड
+HPnlNoT0w00P-T9cQi-csQ `axis`：स्क्रॉल दिशा, `'v'` (उभे) किंवा `'h'` (क्षैतिज)
+K0rJpyPchmXIhYB_Asu7tw `cls` हे अतिरिक्त स्टाइल क्लासचे नाव आहे. ड्रॉपडाउन बॉक्ससारख्या अनिश्चित उंचीच्या उभ्या सूचींसाठी `Scroll(container, 'v', 'Fit')` वापरता येते; स्क्रोल घटकाच्या मूळ नोड `.Scroll.V.Fit` वर `max-height` सेट करा. मजकूर कमी असताना उंची मजकुरानुसार कमी होते आणि कमाल मर्यादा ओलांडल्यास स्क्रोलबारसाठी स्वयंचलितपणे जागा राखली जाते.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` परत करा: कंटेंट कंटेनर, आकार पुनर्गणना फंक्शन आणि विनाश फंक्शन
+Gd8EmSgB0C8_L9by9BzSwA स्क्रोलिंग, स्थाननिर्धारण किंवा रीसेट लिसन करण्याची आवश्यकता असल्यास, प्रत्यक्ष स्क्रोल नोड मिळवण्यासाठी नामित एक्सपोर्ट `scrollView(inner)` वापरा.
+@README.md/ms/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Bekas skrol tindanan maya ringan
+GQiUZNWwgMHCnwoHKkM0cQ Sembunyikan bar skrol asli dan lukis peluncur terapung yang boleh diseret pada kedua-dua paksi menegak dan mendatar.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting Penyambungan
+8kgtHW3OYM2ZVAamwBWOhQ Mula-mula, sediakan ruang tinggi atau lebar yang boleh diskrol untuk hos, kemudian lampirkan kandungan anak kepada `inner` yang dikembalikan. Selepas penyisipan atau pemadaman kandungan secara asinkron, atau setelah kandungan beralih daripada tersembunyi kepada kelihatan, panggil `sync()` untuk mengemas kini palang skrol. Semasa nyahpasang, bersihkan kandungan anak dahulu, kemudian panggil `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameter dan nilai return
+ome_bpOEuhj00EAM23T5sw `dom`：nod hos luaran bertinggi atau berlebar tetap
+HPnlNoT0w00P-T9cQi-csQ `axis`：arah skrol, `'v'`（menegak）atau `'h'`（mendatar）
+K0rJpyPchmXIhYB_Asu7tw `cls` ialah nama kelas gaya tambahan. Untuk senarai menegak berketiadaan tidak tetap seperti kotak runtuh, gunakan `Scroll(container, 'v', 'Fit')` dan tetapkan `max-height` pada nod akar komponen skrol `.Scroll.V.Fit`. Apabila kandungan sedikit, ketinggiannya mengecut mengikut kandungan; apabila melebihi had atas, ruang diperuntukkan secara automatik untuk palang skrol.
+w4C6i7f1N-xqQDku6A0fSg Pulangkan `[inner, sync, unmount]`: wadah kandungan, fungsi pengiraan semula saiz dan fungsi pemusnahan
+Gd8EmSgB0C8_L9by9BzSwA Apabila perlu memantau skrol, penentuan kedudukan, atau penetapan semula, gunakan eksport bernama `scrollView(inner)` untuk mendapatkan nod skrol sebenar.
+@README.md/my/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ပေါ့ပါးသော ဗာ့ချွယ်လ် အလွှာထပ် စခရိုလ်ဘားကွန်တိန်နာ
+GQiUZNWwgMHCnwoHKkM0cQ မူလ စခရိုလ်ဘားကို ဖျောက်ပြီး ဒေါင်လိုက်နှင့် အလျားလိုက် နှစ်ဝင်ရိုးစလုံးတွင် လေထဲပျံဝဲနေသော ဆွဲရွှေ့နိုင်သည့် စလိုက်ဒါများကို ရေးဆွဲသည်။
+GLXeXqmhCV9wpm0sDhpnQA # ပေါင်းစပ်ချိတ်ဆက်မှုအဓိကအချက်များ
+8kgtHW3OYM2ZVAamwBWOhQ ဦးစွာ host အတွက် scroll လုပ်နိုင်မည့် အမြင့် သို့မဟုတ် အလျားကို ချထားပေးပြီး၊ child content များကို ပြန်လည်ပေးသော `inner` တွင် attach လုပ်ပါ။ Async ထည့်သွင်းခြင်း၊ ဖယ်ရှားခြင်း သို့မဟုတ် hidden မှ visible သို့ ပြောင်းလဲပြီးနောက် `sync()` ကို ခေါ်ဆို၍ scrollbar ကို အပ်ဒိတ်လုပ်ပါ။ Unmount လုပ်ရာတွင် အရင်ဆုံး child content များကို clear လုပ်ပြီးမှ `unmount()` ကို ခေါ်ဆိုပါ။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ပါရာမီတာများနှင့် ပြန်လည်တန်ဖိုးများ
+ome_bpOEuhj00EAM23T5sw `dom`：အပြင်ပိုင်း အမြင့်သေ သို့မဟုတ် အချောသေ host node
+HPnlNoT0w00P-T9cQi-csQ `axis`：ရွေ့လျားမှုဦးတည်ချက်၊ `'v'`（လုံးထောင့်） သို့မဟုတ် `'h'`（လုံးချင်း）
+K0rJpyPchmXIhYB_Asu7tw `cls` သည် ထပ်ဆောင်း style class အမည်ဖြစ်သည်။ Dropdown box စသည့် အမြင့်မသေချာသော vertical list များအတွက် `Scroll(container, 'v', 'Fit')` ကို အသုံးပြုနိုင်ပြီး၊ scroll component ၏ root node ဖြစ်သော `.Scroll.V.Fit` ပေါ်တွင် `max-height` ကို သတ်မှတ်ပါ။ Content နည်းပါက height သည် content နှင့်အတူ ကျုံ့သွားပြီး၊ အများဆုံး limit ကျော်လွန်သွားပါက scrollbar အတွက် အလိုအလျောက် နေရာချထားပေးမည်။
+w4C6i7f1N-xqQDku6A0fSg ပြန်လည်ပေး `[inner, sync, unmount]`：အကြောင်းအရာထည့်သွင်းရာ၊ အရွယ်အစားပြန်လည်တွက်ချက်ရေး ဖန်ရှင်နှင့် ဖျက်သိမ်းရေး ဖန်ရှင်တို့
+Gd8EmSgB0C8_L9by9BzSwA Scroll၊ positioning သို့မဟုတ် reset event များကို listen လုပ်ရန် လိုအပ်ပါက named export ဖြစ်သော `scrollView(inner)` ကို အသုံးပြု၍ actual scroll node ကို ရယူနိုင်ပါသည်။
+@README.md/ne/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # हल्का वर्चुअल ओभरले स्क्रोलबार कन्टेनर
+GQiUZNWwgMHCnwoHKkM0cQ मूल स्क्रोलबार लुकाएर ऊर्ध्वाधर र क्षैतिज दुवै अक्षमा तैरिने ड्र्याग स्लाइडरहरू तान्ने।
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेस गर्ने मुख्य बुँदाहरू
+8kgtHW3OYM2ZVAamwBWOhQ पहिले होस्टका लागि स्क्रोल गर्न सकिने उचाइ वा चौडाइ छुट्याउनुहोस्, त्यसपछि उप-सामग्रीलाई फर्काइएको `inner` मा जोड्नुहोस्। असिन्क्रोनस रूपमा सामग्री सम्मिलित वा हटाइएपछि, वा लुकाइएको अवस्थाबाट दृश्यमान भएपछि स्क्रोलबार अपडेट गर्न `sync()` कल गर्नुहोस्। अनमाउन्ट गर्दा पहिले उप-सामग्री सफा गरेर त्यसपछि `unmount()` कल गर्नुहोस्।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगको उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # प्यारामिटर र रिटर्न मान
+ome_bpOEuhj00EAM23T5sw `dom`: बाहिरी तहको निश्चित उचाइ वा चौडाइ भएको होस्ट नोड
+HPnlNoT0w00P-T9cQi-csQ `axis`：स्क्रोल दिशा, `'v'`（ठाडो） वा `'h'`（अनुडिग्गम）
+K0rJpyPchmXIhYB_Asu7tw `cls` थप स्टाइल क्लासको नाम हो। ड्रपडाउन बक्सजस्ता निश्चित उचाइ नभएका ठाडो सूचीहरूका लागि `Scroll(container, 'v', 'Fit')` प्रयोग गर्न सकिन्छ; स्क्रोल कम्पोनेन्टको रुट नोड `.Scroll.V.Fit` मा `max-height` सेट गर्नुहोस्। सामग्री कम हुँदा उचाइ सामग्रीअनुसार सिकुडिन्छ, र सीमाभन्दा बढी हुँदा स्वतः स्क्रोलबारका लागि ठाउँ छोडिन्छ।
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` लौटाउँछ: सामग्री कन्टेनर, आकार पुनर्गणना फलन र विनाश फलन
+Gd8EmSgB0C8_L9by9BzSwA स्क्रोल, पोजिसनिङ वा रिसेट लिसन गर्नुपरेमा, वास्तविक स्क्रोल नोड प्राप्त गर्न नामित एक्सपोर्ट `scrollView(inner)` प्रयोग गर्नुहोस्।
+@README.md/nl/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lichte virtuele overlappende scrollbarcontainer
+GQiUZNWwgMHCnwoHKkM0cQ Verberg de native scrollbar en teken op zowel de horizontale als verticale as zwevende, sleepbare schuifregelaars.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke integratiepunten
+8kgtHW3OYM2ZVAamwBWOhQ Geef de host eerst een scrollbare hoogte of breedte, en koppel de subinhoud daarna aan de geretourneerde `inner`. Roep `sync()` aan om de scrollbalk te updaten na asynchrone invoeging of verwijdering van inhoud, of nadat inhoud van verborgen naar zichtbaar is veranderd. Ruim bij het verwijderen eerst de subinhoud op en roep vervolgens `unmount()` aan.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parameters en retourwaarden
+ome_bpOEuhj00EAM23T5sw `dom`: buitenste hostknoop met vaste hoogte of breedte
+HPnlNoT0w00P-T9cQi-csQ `axis`: scrollrichting, `'v'` (verticaal) of `'h'` (horizontaal)
+K0rJpyPchmXIhYB_Asu7tw `cls` is een extra stijlklassenaam. Voor verticale lijsten met een onbepaalde hoogte, zoals een vervolgkeuzelijst, gebruikt u `Scroll(container, 'v', 'Fit')` en stelt u `max-height` in op het rootknooppunt `.Scroll.V.Fit` van het scrollcomponent. Krimp de hoogte bij weinig inhoud mee met de inhoud; overschrijdt de inhoud de bovengrens, dan wordt automatisch ruimte gereserveerd voor de scrollbalk.
+w4C6i7f1N-xqQDku6A0fSg Geeft `[inner, sync, unmount]` terug: de inhoudscontainer, de functie voor het opnieuw berekenen van de afmetingen en de vernietigingsfunctie
+Gd8EmSgB0C8_L9by9BzSwA Wanneer u scrollen, positioneren of resetten wilt bijhouden, gebruikt u de genaamde export `scrollView(inner)` om het daadwerkelijke scrollknooppunt te verkrijgen.
+@README.md/nn/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lette behaldar for virtuelt overlagda rullingstav
+GQiUZNWwgMHCnwoHKkM0cQ Gøym dei innbygde rullingstavane og teikn flytande, trekkjande spakar langs begge akser.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved tilkopling
+8kgtHW3OYM2ZVAamwBWOhQ Gje først vertselementet ei rullbar høgd eller breidd, og fest deretter underinnhaldet til den returnerte `inner`. Etter asynkron setjing eller sletting av innhald, eller når det går frå skjult til synleg, kallar du `sync()` for å oppdatere rullefeltet. Ved avmontering ryddar du først underinnhaldet og kallar deretter `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar og returverdiar
+ome_bpOEuhj00EAM23T5sw `dom`：vertnoder med fast høgd eller breidd
+HPnlNoT0w00P-T9cQi-csQ `axis`：Rulleretning, `'v'` (vertikalt) eller `'h'` (horisontalt)
+K0rJpyPchmXIhYB_Asu7tw `cls` er eit tilleggs stilklassenamn. For loddrette lister med ufast høgd, som nedtrekksmenyar, kan du bruke `Scroll(container, 'v', 'Fit')` og setje `max-height` på rotknuten `.Scroll.V.Fit` til rullekomponenten. Når innhaldet er lite, krympar høgdene seg etter innhaldet; når grensa blir overskriden, blir det automatisk gjort plass til rullefeltet.
+w4C6i7f1N-xqQDku6A0fSg Returnerer `[inner, sync, unmount]`: innhaldskontainar, funksjon for å rekalkulere storleik og funksjon for å destruere
+Gd8EmSgB0C8_L9by9BzSwA Når du treng å lytte til rulling, posisjonering eller tilbakestilling, bruker du den namngjevne eksportfunksjonen `scrollView(inner)` for å få tak i den faktiske rulleknuten.
+@README.md/no/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lettvektsbeholder for virtuelt overleggsrullefelt
+GQiUZNWwgMHCnwoHKkM0cQ Skjul det opprinnelige rullefeltet og tegn flytende dra-og-slipp-glidere langs både den horisontale og vertikale aksen.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige tilkoblingspunkter
+8kgtHW3OYM2ZVAamwBWOhQ Gi først vertselementet en rullbar høyde eller bredde, og knytt deretter underinnholdet til den returnerte `inner`. Når innhold settes inn eller slettes asynkront, eller når elementet går fra skjult til synlig, kalles `sync()` for å oppdatere rullefeltet. Ved avmontering ryddes underinnholdet først, deretter kalles `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametere og returverdier
+ome_bpOEuhj00EAM23T5sw `dom`: Ytre vertsnod med fast høyde eller fast bredde
+HPnlNoT0w00P-T9cQi-csQ `axis`: Rulletretning, `'v'` (vertikal) eller `'h'` (horisontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` angir tilleggsstilklasser. For vertikale lister med variabel høyde, f.eks. nedtrekksmenyer, kan du bruke `Scroll(container, 'v', 'Fit')` og sette `max-height` på rullekomponentens rotknute `.Scroll.V.Fit`. Ved lite innhold krymper høyden med innholdet; overskrives grensen, reserveres det automatisk plass til rullefeltet.
+w4C6i7f1N-xqQDku6A0fSg Returnerer `[inner, sync, unmount]`: innholdskontainer, funksjon for å beregne størrelse på nytt og destruksjonsfunksjon
+Gd8EmSgB0C8_L9by9BzSwA Når du trenger å lytte til rulling, posisjonering eller tilbakestilling, bruker du den navngitte eksporten `scrollView(inner)` for å få den faktiske rulleknuten.
+@README.md/or/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ହାଲୁକା ଭର୍ଚୁଆଲ୍ ଓଭରଲେୟଡ୍ ଷ୍କ୍ରୋଲ୍‌ବାର କଣ୍ଟେନର
+GQiUZNWwgMHCnwoHKkM0cQ ମୂଳ ଷ୍କ୍ରୋଲ୍‌ବାରକୁ ଲୁଚାଇ ଲମ୍ବ ଓ ଅନୁଭୂମିକ ଉଭୟ ଅକ୍ଷରେ ଭାସୁ ଡ୍ରାଗ୍ ସ୍ଲାଇଡର୍ ଚିତ୍ରଣ କରନ୍ତୁ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+8kgtHW3OYM2ZVAamwBWOhQ ପ୍ରଥମେ ହୋଷ୍ଟ୍‌କୁ ସ୍କ୍ରୋଲ୍ କରିହେବା ଯୋଗ୍ୟ ଉଚ୍ଚତା କିମ୍ବା ପ୍ରସ୍ଥର ସ୍ଥାନ ବରାଦ କରନ୍ତୁ, ତା'ପରେ ଫେରାଇଥିବା `inner` ରେ ଉପ-ବିଷୟବସ୍ତୁକୁ ଲଗାନ୍ତୁ। ଅସମକାଳୀନ ଭାବରେ ବିଷୟବସ୍ତୁ ସନ୍ନିଷେପ, ଅପସାରଣ କିମ୍ବା ଲୁଚା ଅବସ୍ଥାରୁ ଦୃଶ୍ୟମାନ ଅବସ୍ଥାକୁ ପରିବର୍ତ୍ତନ ହେବା ପରେ `sync()` କୁ କଲ୍ କରି ସ୍କ୍ରୋଲ୍ ବାର୍ ଅଦ୍ୟତନ କରନ୍ତୁ। ଅନମାଉଣ୍ଟ କରିବା ପାଇଁ ପ୍ରଥମେ ଉପ-ବିଷୟବସ୍ତୁକୁ ସଫା କରନ୍ତୁ, ତା'ପରେ `unmount()` କୁ କଲ୍ କରନ୍ତୁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ନମୁନା
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ପାରିମାଣ ଓ ପ୍ରତ୍ୟାହୃତ ମୂଲ୍ୟ
+ome_bpOEuhj00EAM23T5sw `dom` : ବାହ୍ୟ ନିର୍ଦ୍ଧିଷ୍ଟ-ଉଚ୍ଚତା କିମ୍ବା ନିର୍ଦ୍ଧିଷ୍ଟ-ପ୍ରସ୍ଥ ହଷ୍ଟ୍ ନୋଡ୍
+HPnlNoT0w00P-T9cQi-csQ `axis` : ସ୍କ୍ରୋଲ୍ ଦିଗ, `'v'` (ଲମ୍ବ) କିମ୍ବା `'h'` (ଅଭ୍ୟୁଦୟ)
+K0rJpyPchmXIhYB_Asu7tw `cls` ହେଉଛି ଅତିରିକ୍ତ ଷ୍ଟାଇଲ୍ କ୍ଲାସ୍ ନାମ। ଡ୍ରପ୍-ଡାଉନ୍ ବକ୍ସ ଭଳି ଅନିର୍ଦ୍ଧାରିତ ଉଚ୍ଚତା ଥିବା ଲମ୍ବା ତାଲିକା ପାଇଁ `Scroll(container, 'v', 'Fit')` ବ୍ୟବହାର କରିହେବ; ସ୍କ୍ରୋଲ୍ କମ୍ପୋନେଣ୍ଟର ମୂଳ ନୋଡ୍ `.Scroll.V.Fit` ଉପରେ `max-height` ସେଟ୍ କରନ୍ତୁ। ବିଷୟବସ୍ତୁ କମ୍ ଥିଲେ ଉଚ୍ଚତା ବିଷୟବସ୍ତୁ ଅନୁଯାୟୀ ସଙ୍କୁଚିତ ହେବ, ସୀମା ଅତିକ୍ରମ କଲେ ସ୍କ୍ରୋଲ୍ ବାର୍ ପାଇଁ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ସ୍ଥାନ ବରାଦ ହେବ।
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` ଫେରାଏ：ବିଷୟବସ୍ତୁ କଣ୍ଟେନର୍, ଆକାର ପୁନଃଗଣନା ଫଙ୍କସନ୍ ଏବଂ ଧ୍ୱଂସ ଫଙ୍କସନ୍
+Gd8EmSgB0C8_L9by9BzSwA ସ୍କ୍ରୋଲ୍, ପୋଜିସନିଂ କିମ୍ବା ରିସେଟ୍ ମାନିଟର କରିବା ଆବଶ୍ୟକ ହେଲେ, ନାମିତ ଏକ୍ସପୋର୍ଟ `scrollView(inner)` ବ୍ୟବହାର କରି ପ୍ରକୃତ ସ୍କ୍ରୋଲ୍ ନୋଡ୍ ପ୍ରାପ୍ତ କରନ୍ତୁ।
+@README.md/pa/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ਹਲਕਾ ਵਰਚੁਅਲ ਓਵਰਲੇਅ ਸਕ੍ਰੋਲਬਾਰ ਕੰਟੇਨਰ
+GQiUZNWwgMHCnwoHKkM0cQ ਮੂਲ ਸਕ੍ਰੋਲਬਾਰ ਲੁਕਾਓ ਅਤੇ ਲੰਬਕਾਰੀ-ਅਨੁਢੱਲੀ ਦੋਵਾਂ ਧੁਰਿਆਂ ਉੱਤੇ ਤੈਰਦਾ ਡ੍ਰੈਗ ਕਰਨਯੋਗ ਸਲਾਈਡਰ ਬਣਾਓ।
+GLXeXqmhCV9wpm0sDhpnQA # ਜੋੜਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+8kgtHW3OYM2ZVAamwBWOhQ ਪਹਿਲਾਂ ਮੇਜ਼ਬਾਨ ਲਈ ਸਕ੍ਰੋਲ ਕਰਨਯੋਗ ਉਚਾਈ ਜਾਂ ਚੌੜਾਈ ਛੱਡੋ, ਫਿਰ ਉਪ-ਸਮੱਗਰੀ ਨੂੰ ਵਾਪਸ ਕੀਤੇ ਗਏ `inner` ਨਾਲ ਜੋੜੋ। ਸਮੱਗਰੀ ਨੂੰ ਅਸਮਕਾਲੀ ਢੰਗ ਨਾਲ ਸ਼ਾਮਲ ਕਰਨ, ਹਟਾਉਣ ਜਾਂ ਲੁਕੀ ਹੋਈ ਸਥਿਤੀ ਤੋਂ ਦਿਖਾਈ ਦੇਣਯੋਗ ਬਣਾਉਣ ਤੋਂ ਬਾਅਦ, ਸਕ੍ਰੋਲਬਾਰ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਲਈ `sync()` ਕਾਲ ਕਰੋ। ਅਨਮਾਊਂਟ ਕਰਦੇ ਸਮੇਂ ਪਹਿਲਾਂ ਉਪ-ਸਮੱਗਰੀ ਸਾਫ਼ ਕਰੋ, ਫਿਰ `unmount()` ਕਾਲ ਕਰੋ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦਾ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਰਿਟਰਨ ਵੈਲਿਊ
+ome_bpOEuhj00EAM23T5sw `dom`：ਬਾਹਰੀ ਨਿਰਧਿੱਤ ਉਚਾਈ ਜਾਂ ਨਿਰਧਿੱਤ ਚੌੜਾਈ ਵਾਲਾ ਹੋਸਟ ਨੋਡ
+HPnlNoT0w00P-T9cQi-csQ `axis`：ਸਕ੍ਰੋਲ ਦਿਸ਼ਾ, `'v'` (ਵੈਰਟੀਕਲ) ਜਾਂ `'h'` (ਹੋਰਿਜ਼ੋਂਟਲ)
+K0rJpyPchmXIhYB_Asu7tw `cls` ਇੱਕ ਵਾਧੂ ਸਟਾਈਲ ਕਲਾਸ ਦਾ ਨਾਮ ਹੈ। ਡਰਾਪ-ਡਾਊਨ ਬਾਕਸ ਵਰਗੀਆਂ ਬਦਲਦੀ ਉਚਾਈ ਵਾਲੀਆਂ ਲੰਬਕਾਰੀ ਸੂਚੀਆਂ ਲਈ `Scroll(container, 'v', 'Fit')` ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ; ਸਕ੍ਰੋਲ ਕੰਪੋਨੈਂਟ ਦੇ ਰੂਟ ਨੋਡ `.Scroll.V.Fit` ਉੱਤੇ `max-height` ਸੈੱਟ ਕਰੋ। ਜਦੋਂ ਸਮੱਗਰੀ ਘੱਟ ਹੋਵੇ ਤਾਂ ਉਚਾਈ ਸਮੱਗਰੀ ਅਨੁਸਾਰ ਘਟ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਜਦੋਂ ਉੱਪਰੀ ਸੀਮਾ ਪਾਰ ਹੋ ਜਾਵੇ ਤਾਂ ਸਕ੍ਰੋਲਬਾਰ ਲਈ ਆਪਣੇ ਆਪ ਥਾਂ ਛੱਡ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।
+w4C6i7f1N-xqQDku6A0fSg ਰਿਟਰਨ `[inner, sync, unmount]`：ਸਮੱਗਰੀ ਕੰਟੇਨਰ, ਸਾਈਜ਼ ਮੁੜ-ਗਣਨਾ ਫੰਕਸ਼ਨ ਅਤੇ ਵਿਨਾਸ਼ ਫੰਕਸ਼ਨ
+Gd8EmSgB0C8_L9by9BzSwA ਜਦੋਂ ਸਕ੍ਰੋਲਿੰਗ, ਪੋਜ਼ੀਸ਼ਨਿੰਗ ਜਾਂ ਰੀਸੈੱਟ ਨੂੰ ਸੁਣਨ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਨਾਮਿਤ ਐਕਸਪੋਰਟ `scrollView(inner)` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਸਲ ਸਕ੍ਰੋਲ ਨੋਡ ਪ੍ਰਾਪਤ ਕਰੋ।
+@README.md/pl/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lekki wirtualny kontener nakładanego paska przewijania
+GQiUZNWwgMHCnwoHKkM0cQ Ukrywa natywny pasek przewijania i rysuje unoszone suwaki przeciągania w obu osiach.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+8kgtHW3OYM2ZVAamwBWOhQ Najpierw zarezerwuj dla elementu nadrzędnego przewijalny wymiar (wysokość lub szerokość), a następnie przypisz podtreść do zwróconego `inner`. Po asynchronicznym wstawieniu lub usunięciu treści oraz po zmianie stanu z ukrytego na widoczny wywołaj `sync()`, aby zaktualizować pasek przewijania. Przed odinstalowaniem najpierw wyczyść podtreść, a następnie wywołaj `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametry i wartości zwracane
+ome_bpOEuhj00EAM23T5sw `dom`: węzeł nadrzędny o ustalonym wierszku lub szerokości
+HPnlNoT0w00P-T9cQi-csQ `axis`: kierunek przewijania, `'v'` (pionowy) lub `'h'` (poziomy)
+K0rJpyPchmXIhYB_Asu7tw `cls` to nazwa dodatkowej klasy stylów. W przypadku list pionowych o zmiennej wysokości (np. rozwijanych menu) można użyć `Scroll(container, 'v', 'Fit')` i ustawić `max-height` na węźle głównym komponentu przewijania `.Scroll.V.Fit`. Gdy treści jest niewiele, wysokość dopasowuje się do zawartości; po przekroczeniu limitu automatycznie uwalniane jest miejsce na pasek przewijania.
+w4C6i7f1N-xqQDku6A0fSg Zwraca `[inner, sync, unmount]`: kontener zawartości, funkcja przeliczania rozmiaru oraz funkcja niszczenia
+Gd8EmSgB0C8_L9by9BzSwA Aby nasłuchiwać przewijania, lokalizować pozycję lub resetować stan, użyj eksportu nazwanego `scrollView(inner)`, aby uzyskać rzeczywisty węzeł przewijania.
+@README.md/pt/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Contêiner leve para sobreposição de barras de rolagem virtuais
+GQiUZNWwgMHCnwoHKkM0cQ Oculta as barras de rolagem nativas e desenha controles deslizantes flutuantes e arrastáveis nos eixos horizontal e vertical.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+8kgtHW3OYM2ZVAamwBWOhQ Primeiro, reserve para o host uma altura ou largura que permita rolagem e, em seguida, anexe o conteúdo filho ao `inner` retornado. Após inserir ou excluir conteúdo de forma assíncrona, ou ao alterar o estado de oculto para visível, chame `sync()` para atualizar a barra de rolagem. Ao desinstalar, primeiro limpe o conteúdo filho e, em seguida, chame `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parâmetros e valores de retorno
+ome_bpOEuhj00EAM23T5sw `dom`: Nó hospedeiro com altura ou largura fixa no nível externo
+HPnlNoT0w00P-T9cQi-csQ `axis`: Direção da rolagem, `'v'` (vertical) ou `'h'` (horizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` é uma classe de estilo adicional. Para listas verticais de altura variável, como menus suspensos, use `Scroll(container, 'v', 'Fit')` e defina `max-height` no nó raiz do componente de rolagem `.Scroll.V.Fit`. Quando o conteúdo for pequeno, a altura se ajusta a ele; ao ultrapassar o limite, um espaço é reservado automaticamente para a barra de rolagem.
+w4C6i7f1N-xqQDku6A0fSg Retorna `[inner, sync, unmount]`: contêiner de conteúdo, função de recálculo de dimensões e função de destruição
+Gd8EmSgB0C8_L9by9BzSwA Para monitorar a rolagem, o posicionamento ou a redefinição, use a exportação nomeada `scrollView(inner)` para obter o nó de rolagem real.
+@README.md/ro/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Container ușor pentru bara de derulare virtuală suprapusă
+GQiUZNWwgMHCnwoHKkM0cQ Ascunde barele de derulare native și desenează pe ambele axe, orizontală și verticală, glisoare plutitoare care pot fi trase.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+8kgtHW3OYM2ZVAamwBWOhQ Mai întâi, alocați gazdei o înălțime sau o lățime derulabilă, apoi atașați conținutul copil la `inner` returnat. După inserarea sau ștergerea asincronă a conținutului sau după trecerea de la ascuns la vizibil, apelați `sync()` pentru a actualiza bara de derulare. La dezinstalare, curățați mai întâi conținutul copil, apoi apelați `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri și valori returnate
+ome_bpOEuhj00EAM23T5sw Nod gazdă exterior cu înălțime sau lățime fixă
+HPnlNoT0w00P-T9cQi-csQ `axis`：direcția de derulare, `'v'` (verticală) sau `'h'` (orizontală)
+K0rJpyPchmXIhYB_Asu7tw `cls` este o clasă de stil suplimentară. Pentru liste verticale cu înălțime variabilă, cum ar fi meniurile derulante, folosiți `Scroll(container, 'v', 'Fit')` și setați `max-height` pe nodul rădăcină al componentei de derulare, `.Scroll.V.Fit`. Când conținutul este redus, înălțimea se adaptează acestuia; când depășește limita superioară, se rezervă automat spațiu pentru bara de derulare.
+w4C6i7f1N-xqQDku6A0fSg Returnează `[inner, sync, unmount]`: containerul de conținut, funcția de recalculare a dimensiunilor și funcția de distrugere
+Gd8EmSgB0C8_L9by9BzSwA Dacă trebuie să ascultați evenimente de derulare, să poziționați sau să resetați, folosiți exportul numit `scrollView(inner)` pentru a obține nodul real de derulare.
+@README.md/ru/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Контейнер лёгкой виртуальной наложенной полосы прокрутки
+GQiUZNWwgMHCnwoHKkM0cQ Скрывает нативные полосы прокрутки и рисует парящие ползунки для перетаскивания по горизонтальной и вертикальной осям.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+8kgtHW3OYM2ZVAamwBWOhQ Сначала выделите для хоста прокручиваемую высоту или ширину, затем привяжите дочернее содержимое к возвращаемому `inner`. После асинхронной вставки или удаления содержимого, а также при переходе из скрытого состояния в видимое, вызывайте `sync()` для обновления полосы прокрутки. При отключении сначала очистите дочернее содержимое, а затем вызовите `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметры и возвращаемые значения
+ome_bpOEuhj00EAM23T5sw `dom`: внешний узел-хост с фиксированной высотой или шириной
+HPnlNoT0w00P-T9cQi-csQ `axis`: направление прокрутки — `'v'` (вертикальное) или `'h'` (горизонтальное)
+K0rJpyPchmXIhYB_Asu7tw `cls` — имя дополнительного класса стилей. Для вертикальных списков с переменной высотой, таких как выпадающие меню, можно использовать `Scroll(container, 'v', 'Fit')`, установив `max-height` на корневом узле компонента прокрутки `.Scroll.V.Fit`. При небольшом объёме содержимого высота сжимается под него, а при превышении предела автоматически выделяется место для полосы прокрутки.
+w4C6i7f1N-xqQDku6A0fSg Возвращает `[inner, sync, unmount]`: контейнер содержимого, функция пересчёта размеров и функция уничтожения
+Gd8EmSgB0C8_L9by9BzSwA Если требуется отслеживать прокрутку, позиционирование или сброс, используйте именованный экспорт `scrollView(inner)`, чтобы получить фактический узел прокрутки.
+@README.md/si/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # සැහැල්ලු වර්ථුවල් ආවරණ ස්ක්‍රෝල් බාර් පාත්‍රය
+GQiUZNWwgMHCnwoHKkM0cQ ජාත්‍යන්ත්‍ර ස්ක්‍රෝල් බාර් සඟවා, තිරස් සහ ලම්බක අක්ෂ දෙකෙහි පාවෙන ඇදගැනීමේ ස්ලයිඩර් අඳින්න.
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධ කිරීමේ ප්‍රධාන කරුණු
+8kgtHW3OYM2ZVAamwBWOhQ පළමුව ප්‍රධාන කොටසට ස්ක්‍රෝල් කළ හැකි උසක් හෝ පළලක් වෙන් කර දී, ඉන්පසු උප අන්තර්ගතය ආපසු ලබා දෙන `inner` වෙත සම්බන්ධ කරන්න. අන්තර්ගතය අසමකාලීනව ඇතුළත් කිරීම, ඉවත් කිරීම හෝ සැඟවුණු තත්ත්වයෙන් දෘශ්‍යමාන තත්ත්වයට මාරු කිරීමෙන් පසු ස්ක්‍රෝල් පටිය යාවත්කාලීන කිරීමට `sync()` ක්‍රියා කරන්න. අස්ථාපනය කිරීමේදී පළමුව උප අන්තර්ගතය පිරිසිදු කර, ඉන්පසු `unmount()` ක්‍රියා කරන්න.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # පරාමිතී සහ ප්‍රතිඵල
+ome_bpOEuhj00EAM23T5sw `dom`: බාහිර නියත උස හෝ නියත පළල හෝස්ට් නෝඩ්
+HPnlNoT0w00P-T9cQi-csQ `axis`: ස්ක්‍රෝල් දිශාව, `'v'` (ලම්බ) හෝ `'h'` (තිරසර්‍ය)
+K0rJpyPchmXIhYB_Asu7tw `cls` යනු අතිරේක ශෛලී පන්ති නාමයයි. ඩ්‍රොප්-ඩවුන් පෙට්ටි වැනි නියත නොවන උසක් සහිත තීරු ලැයිස්තු සඳහා `Scroll(container, 'v', 'Fit')` භාවිත කළ හැකි අතර, ස්ක්‍රෝල් සංරචකයේ මූල නෝඩය වන `.Scroll.V.Fit` මත `max-height` සකස් කළ හැක. අන්තර්ගතය අඩු විට උස අන්තර්ගතයට අනුව සංකෝචනය වන අතර, උපරිම සීමාව ඉක්මවන විට ස්ක්‍රෝල් පටිය සඳහා ස්වයංක්‍රීයව අවකාශයක් වෙන් කරයි.
+w4C6i7f1N-xqQDku6A0fSg `[inner, sync, unmount]` ආපසු දේ: අන්තර්ගත ආවරණය, ප්‍රමාණ නැවත ගණනය කිරීමේ ශ්‍රිතය සහ නිරාකරණ ශ්‍රිතය
+Gd8EmSgB0C8_L9by9BzSwA ස්ක්‍රෝල් කිරීම, ස්ථානගත කිරීම හෝ ප්‍රතිස්ථාපනය නිරීක්ෂණය කිරීමට අවශ්‍ය විට, නම්ගත අපනයනයක් වන `scrollView(inner)` භාවිතයෙන් සැබෑ ස්ක්‍රෝල් නෝඩය ලබා ගන්න.
+@README.md/sk/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Ľahký kontajner pre virtuálne prekrývajúce posuvníky
+GQiUZNWwgMHCnwoHKkM0cQ Skryje natívne posuvníky a vykreslí plávajúce ťahacie posuvné jazdce v oboch osiach.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+8kgtHW3OYM2ZVAamwBWOhQ Najprv hostiteľovi zabezpečte rolovanú výšku alebo šírku a potom zaveste detský obsah k vrátenému `inner`. Po asynchrónom vložení alebo odobratí obsahu, resp. prejdení zo skrytého do viditeľného stavu, vyvolajte `sync()` na aktualizáciu posuvníka. Pri odpojení najprv odstraňte detský obsah a potom vyvolajte `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametre a návratové hodnoty
+ome_bpOEuhj00EAM23T5sw `dom`: vonkajší hostiteľský uzol s pevnou výškou alebo šírkou
+HPnlNoT0w00P-T9cQi-csQ `axis`: smer posúvania, `'v'`（vertikálne）alebo `'h'`（horizontálne）
+K0rJpyPchmXIhYB_Asu7tw `cls` je názov dodatočnej triedy štýlu. Zvislé zoznamy s premenlivou výškou, napríklad rozbaľovacie polia, možno spracovať pomocou `Scroll(container, 'v', 'Fit')`, pričom `max-height` sa nastaví na koreňovom uzle komponentu posúvania `.Scroll.V.Fit`. Keď je obsahu málo, výška sa zmenší podľa jeho rozsahu; po prekročení horného limitu sa automaticky vyhradí miesto pre posúvaciu lištu.
+w4C6i7f1N-xqQDku6A0fSg Vracia `[inner, sync, unmount]`: kontejner obsahu, funkcia na prepočet rozmerov a funkcia na zničenie
+Gd8EmSgB0C8_L9by9BzSwA Ak potrebujete monitorovať posúvanie, určovať polohu alebo obnovovať stav, použite menovane exportovanú funkciu `scrollView(inner)` na získanie skutočného uzla posúvania.
+@README.md/sl/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lahka virtualna prekrivna posoda za drsne vrstice
+GQiUZNWwgMHCnwoHKkM0cQ Skrij izvorne drsne vrstice in nariši plavajoče drsnike na obeh, vodoravni in navpični osi.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke pri integraciji
+8kgtHW3OYM2ZVAamwBWOhQ Najprej gostiteljskemu elementu zagotovite višino ali širino, ki omogoča drsenje, nato pa podvsebino pritrdite na vrnjeni `inner`. Po asinhronem vstavljanju ali odstranjevanju vsebine oziroma po spremembi iz skritega v vidno stanje pokličite `sync()`, da posodobite drsnike. Pri razmontiranju najprej počistite podvsebino, nato pa pokličite `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametri in vračane vrednosti
+ome_bpOEuhj00EAM23T5sw `dom`: zunanji gostiteljski vozel z določeno višino ali širino
+HPnlNoT0w00P-T9cQi-csQ `axis`：smer pomika, `'v'` (navpično) ali `'h'` (vodoravno)
+K0rJpyPchmXIhYB_Asu7tw `cls` je ime dodatnega razreda sloga. Za navpične sezname s spremenljivo višino, na primer spustne izbirne sezname, uporabite `Scroll(container, 'v', 'Fit')` in na korenskem vozlišču drsnega komponenta `.Scroll.V.Fit` nastavite `max-height`. Ko je vsebine malo, se višina skrči glede na vsebino; ko vsebina preseže zgornjo mejo, se prostor za drsnik samodejno rezervira.
+w4C6i7f1N-xqQDku6A0fSg Vrne `[inner, sync, unmount]`: vsebnik vsebine, funkcija za preračun velikosti in funkcija za uničenje
+Gd8EmSgB0C8_L9by9BzSwA Če morate spremljati drsenje, določiti položaj ali ponastaviti pogled, s poimenovanim izvozom `scrollView(inner)` pridobite dejansko drsno vozlišče.
+@README.md/sq/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Kontejner i lehtë i shiritit virtual të rrëshqitjes (shtresëzuar)
+GQiUZNWwgMHCnwoHKkM0cQ Fshih shiritat natyreshmë të rrëshqitjes dhe vizat sllajdere pezullues me tërheqje në boshtet horizontal dhe vertikal.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore për integrimin
+8kgtHW3OYM2ZVAamwBWOhQ Fillini elementit pritës një lartësi ose gjerësi të lëvizshme për rrëshqitje, pastaj lidh përmbajtjen e brendshme me `inner`-in e kthyer. Pas futjes ose fshirjes asinkrone të përmbajtjes, ose kur ajo kalon nga gjendja e fshehur në e dukshme, thirr `sync()` për të përditësuar shiritin e rrëshqitjes. Gjatë shkarkimit, hiq fillimisht përmbajtjen e brendshme dhe pastaj thirr `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrat dhe vlerat e kthyera
+ome_bpOEuhj00EAM23T5sw `dom`: nylli pritës jashtëm me lartësi ose gjerësi të fiksuar
+HPnlNoT0w00P-T9cQi-csQ `axis`: drejtimi i rrjedhjes, `'v'` (vertikale) ose `'h'` (orizontale)
+K0rJpyPchmXIhYB_Asu7tw `cls` është emri i klasës shtesë të stilit. Për listat vertikale me lartësi të ndryshueshme, si kutitë rëzës, mund të përdoret `Scroll(container, 'v', 'Fit')`, duke vendosur `max-height` në nyjën rrënjë të komponentit të rrëshqitjes `.Scroll.V.Fit`. Kur përmbajtja është e pakët, lartësia tkurret sipas saj; kur e tejkalon kufirin e sipërm, rezervohet automatikisht hapësirë për shiritin e rrëshqitjes.
+w4C6i7f1N-xqQDku6A0fSg Kthen `[inner, sync, unmount]`: kontejneri i përmbajtjes, funksioni për rillogaritjen e përmasave dhe funksioni për shkatërrimin
+Gd8EmSgB0C8_L9by9BzSwA Kur duhet të monitorohen rrëshqitja, pozicionimi ose rivendosja, përdor eksportin e emërtuar `scrollView(inner)` për të marrë nyjën reale të rrëshqitjes.
+@README.md/sr/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Лагани контејнер са виртуелним преклопним тракама за померање
+GQiUZNWwgMHCnwoHKkM0cQ Сакријте изворне траке за померање и нацртајте лебдеће клизаче за повлачење дуж обе осе.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+8kgtHW3OYM2ZVAamwBWOhQ Најпре домаћину оставите висину или ширину која омогућава скроловање, а затим подсадржај причврстите на враћени `inner`. Након асинхроног уметања или брисања садржаја, као и при преласку из скривеног у видљиво стање, позовите `sync()` ради ажурирања траке за скроловање. При откидању најпре очистите подсадржај, затим позовите `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри и повратне вредности
+ome_bpOEuhj00EAM23T5sw `dom`: спољни чвор-контејнер са задатом висином или ширином
+HPnlNoT0w00P-T9cQi-csQ `axis`: правац скроловања, `'v'` (вертикално) или `'h'` (хоризонтално)
+K0rJpyPchmXIhYB_Asu7tw `cls` означаје додатну класу стилова. За вертикалне листе променљиве висине (нпр. падајуће меније) употребите `Scroll(container, 'v', 'Fit')` и на коренском чвору компоненте за скроловање `.Scroll.V.Fit` подесите `max-height`. Када садржаја има мало, висина се сузава у складу са њим; када се прегори горња граница, простор за траку за скроловање аутоматски се ослобађа.
+w4C6i7f1N-xqQDku6A0fSg враћа `[inner, sync, unmount]`：контејнер садржаја, функција за прерачунавање димензија и функција уништења
+Gd8EmSgB0C8_L9by9BzSwA Када треба да пратите догађаје скроловања, позиционирање или ресетовање, користите именовани извоз `scrollView(inner)` да бисте добили стварни чвор за скроловање.
+@README.md/sv/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Lättviktsbehållare för virtuella överlagrade rullningslister
+GQiUZNWwgMHCnwoHKkM0cQ Dölj den inbyggda rullningslisten och rita flytande dragreglage på både den horisontella och vertikala axeln.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+8kgtHW3OYM2ZVAamwBWOhQ Reservera först en rullningsbar höjd eller bredd för värdkomponenten, och fäst sedan underinnehållet vid den returnerade `inner`. Anropa `sync()` för att uppdatera rullningslisten efter asynkron infogning eller borttagning av innehåll, eller när innehåll byter från dolt till synligt. Vid avmontering, rensa först underinnehållet och anropa sedan `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Exempel på användning
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrar och returvärden
+ome_bpOEuhj00EAM23T5sw `dom`: Den yttre värdnoden med fast höjd eller bredd
+HPnlNoT0w00P-T9cQi-csQ `axis`: Rullningsriktning, `'v'` (vertikal) eller `'h'` (horisontell)
+K0rJpyPchmXIhYB_Asu7tw `cls` är ett extra klassnamn för styling. Vertikala listor med varierande höjd, såsom rullgardinsmenyer, kan använda `Scroll(container, 'v', 'Fit')` och ställa in `max-height` på rullningskomponentens rotnod `.Scroll.V.Fit`. När innehållet är litet anpassas höjden efter innehållet; när övre gränsen överskrids reserveras utrymme för rullningslisten automatiskt.
+w4C6i7f1N-xqQDku6A0fSg Returnerar `[inner, sync, unmount]`: innehållsbehållare, funktion för storleksberäkning och destruktionsfunktion
+Gd8EmSgB0C8_L9by9BzSwA När du behöver lyssna på rullning, positionering eller återställning, använd den namngivna exporten `scrollView(inner)` för att få den faktiska rullningsnoden.
+@README.md/sw/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Kikoa cha uzito hafifu cha mstari wa kuteleza wa utupu unaotulia
+GQiUZNWwgMHCnwoHKkM0cQ Afiche mstari wa kuteleza wa asili na uchore vipeperushi vinavyovutwa vinavyoelea kwenye mhimili wa usukani na wima.
+GLXeXqmhCV9wpm0sDhpnQA # Mambo muhimu ya kuunganisha
+8kgtHW3OYM2ZVAamwBWOhQ Kwanza toa mwenyeji urefu au upana unaoweza kuteleza, kisha uunganishe maudhui ya ndani kwenye `inner` inayorudishwa. Baada ya kuingiza au kufuta maudhui kwa njia isiyo ya moja kwa moja, au kubadilisha kutoka kufichwa hadi kuonekana, ita `sync()` kusasisha upau wa kuteleza. Wakati wa kuondoa, kwanza safisha maudhui ya ndani, kisha ita `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Vigezo na thamani zinazorudishwa
+ome_bpOEuhj00EAM23T5sw `dom`: nodi ya mwenyeji ya nje yenye urefu au upana uliowekwa
+HPnlNoT0w00P-T9cQi-csQ `axis`: mwelekeo wa kuteleza, `'v'` (wima) au `'h'` (mlalo)
+K0rJpyPchmXIhYB_Asu7tw `cls` ni jina la darasa la mitindo ya ziada. Orodha wima zenye urefu usiobadilika, kama vile beseni la kuchagulia, zinaweza kutumia `Scroll(container, 'v', 'Fit')`, huku `max-height` ikiwekwa kwenye kiungo cha mizizi cha kijenzi cha kuteleza `.Scroll.V.Fit`. Maudhui machache yana urefu hupungua kulingana na maudhui; ukizidi kikomo, nafasi ya upau wa kuteleza hupatikana kiotomatiki.
+w4C6i7f1N-xqQDku6A0fSg Inarudisha `[inner, sync, unmount]`：kisanduku cha maudhui, utendaji wa kukokotoa upya ukubwa, na utendaji wa kuangamiza
+Gd8EmSgB0C8_L9by9BzSwA Uhitaji kusikiliza kuteleza, kuweka nafasi au kurekebisha, tumia uagizaji ulio na jina `scrollView(inner)` ili kupata kiungo halisi cha kuteleza.
+@README.md/ta/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # இலகுரக மெய்நிகர் மேலடுக்கு ஸ்க்ரோல்பார் கொள்கலன்
+GQiUZNWwgMHCnwoHKkM0cQ இயல்புநிலை ஸ்க்ரோல்பார்களை மறைத்து, கிடைமட்ட மற்றும் செங்குத்து இரு அச்சுகளிலும் மிதக்கும் இழுவை ஸ்லைடர்களை வரையவும்.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய அம்சங்கள்
+8kgtHW3OYM2ZVAamwBWOhQ முதலில் தாய் உருப்படியுக்கு ஸ்க்ரோல் செய்யக்கூடிய உயரம் அல்லது அகலம் ஒதுக்கிவைத்து, பிறகு திரும்பிவரும் `inner`-இல் துணை உள்ளடக்கத்தை இணைக்கவும். சமநிலையற்ற முறையில் உள்ளடக்கத்தைச் சேர்ப்பது, நீக்குவது அல்லது மறைக்கப்பட்டிருந்து காணக்கூடியதாக மாறுவது போன்ற செயல்களுக்குப் பிறகு ஸ்க்ரோல் பட்டையைப் புதுப்பிக்க `sync()`-ஐ அழைக்கவும். தளர்த்தும்போது முதலில் துணை உள்ளடக்கத்தை அகற்றிவிட்டு, பிறகு `unmount()`-ஐ அழைக்கவும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # அளவுருக்கள் மற்றும் திருப்பி வழங்கப்படும் மதிப்புகள்
+ome_bpOEuhj00EAM23T5sw `dom`：வெளிப்புற உயரம் அல்லது அகலம் நிர்ணயிக்கப்பட்ட தாய் நோடு
+HPnlNoT0w00P-T9cQi-csQ `axis`: உருளும் திசை, `'v'` (செங்குத்து) அல்லது `'h'` (கிடைமட்டம்)
+K0rJpyPchmXIhYB_Asu7tw `cls` என்பது கூடுதல் பாணி வகைப்பெயராகும். டிராப்டவுன் பட்டி போன்ற மாறுபட்ட உயரமுள்ள செங்குத்துப் பட்டியல்களுக்கு `Scroll(container, 'v', 'Fit')`-ஐப் பயன்படுத்தி, ஸ்க்ரோல் உருப்படியின் மூல நோட்டான `.Scroll.V.Fit`-இல் `max-height`-ஐ அமைக்கவும். உள்ளடக்கம் குறைவாக இருக்கும்போது உயரம் உள்ளடக்கத்துடன் சுருங்கும்; மேல் வரம்பைத் தாண்டுகிறது என்றால் ஸ்க்ரோல் பட்டைக்குத் தானாகவே இடம் ஒதுக்கப்படும்.
+w4C6i7f1N-xqQDku6A0fSg திருப்பி வழங்குவது `[inner, sync, unmount]`: உள்ளடக்கக் கொள்கலன், அளவை மறுகணக்கிடும் சார்பு மற்றும் அழிப்பு சார்பு
+Gd8EmSgB0C8_L9by9BzSwA ஸ்க்ரோல், நிலைப்படுத்தல் அல்லது மீட்டமைப்பைக் கண்காணிக்க வேண்டும்போது, பெயரிடப்பட்ட ஏற்றுமதியான `scrollView(inner)`-ஐப் பயன்படுத்தி உண்மையான ஸ்க்ரோல் நோட்டைப் பெறவும்.
+@README.md/te/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # తేలికైన వర్చువల్ ఓవర్‌లే స్క్రోల్‌బార్ కంటైనర్
+GQiUZNWwgMHCnwoHKkM0cQ మూల స్క్రోల్‌బార్‌ను దాచి, నిలువు మరియు అడ్డం రెండు అక్షాలపై తేలియాడే డ్రాగ్ చేయగల స్లైడర్‌లను గీయండి.
+GLXeXqmhCV9wpm0sDhpnQA # అనుసంధాన ప్రధాన అంశాలు
+8kgtHW3OYM2ZVAamwBWOhQ ముందుగా హోస్ట్‌కు స్క్రోల్ చేయగల ఎత్తు లేదా వెడల్పును కేటాయించి, తరువాత సబ్‌కంటెంట్‌ను తిరిగి వచ్చే `inner`కు అనుబంధించాలి. అసింక్రోనస్‌గా కంటెంట్‌ను చేర్చినప్పుడు, తొలగించినప్పుడు లేదా దాచిన స్థితి నుండి కనిపించే స్థితికి మార్చినప్పుడు, స్క్రోల్‌బార్‌ను నవీకరించడానికి `sync()`ను పిలవాలి. అన్‌మౌంట్ చేసేటప్పుడు ముందుగా సబ్‌కంటెంట్‌ను శుభ్రపరచి, తరువాత `unmount()`ను పిలవాలి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # పరామితులు మరియు రిటర్న్ విలువలు
+ome_bpOEuhj00EAM23T5sw `dom`：బయటి స్థిర ఎత్తు లేదా స్థిర వెడల్పు ఉన్న హోస్ట్ నోడ్
+HPnlNoT0w00P-T9cQi-csQ `axis`：స్క్రోల్ దిశ, `'v'` (నిలువు) లేదా `'h'` (అడ్డం)
+K0rJpyPchmXIhYB_Asu7tw `cls` అనేది అదనపు స్టైల్ క్లాస్ పేరు. డ్రాప్‌డౌన్ బాక్స్‌లాంటి స్థిరం కాని ఎత్తు గల నిలువు జాబితాలకు `Scroll(container, 'v', 'Fit')`ను ఉపయోగించవచ్చు; స్క్రోల్ కంపోనెంట్ రూట్ నోడ్ `.Scroll.V.Fit`పై `max-height`ను సెట్ చేయాలి. కంటెంట్ తక్కువగా ఉన్నప్పుడు ఎత్తు కంటెంట్‌కు అనుగుణంగా కుంచించుకుంటుంది; పరిమితిని దాటినప్పుడు స్క్రోల్‌బార్‌కు స్వయంచాలకంగా స్థలం కేటాయిస్తుంది.
+w4C6i7f1N-xqQDku6A0fSg తిరిగి ఇస్తుంది `[inner, sync, unmount]`: కంటెంట్ కంటైనర్, పరిమాణ పునఃగణన ఫంక్షన్ మరియు డిస్ట్రాక్షన్ ఫంక్షన్
+Gd8EmSgB0C8_L9by9BzSwA స్క్రోలింగ్, పొజిషనింగ్ లేదా రీసెట్‌ను గమనించాల్సినప్పుడు, పేరుతో ఎగుమతి చేయబడిన `scrollView(inner)`ను ఉపయోగించి అసలు స్క్రోల్ నోడ్‌ను పొందవచ్చు.
+@README.md/tg/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Контейнери сабуки роллбари виртуалии қабатбанд
+GQiUZNWwgMHCnwoHKkM0cQ Роллбари аслиро пинҳон карда, дар ҳар ду меҳвари уфуқӣ ва амудӣ слайдерҳои шиноварро мекашад.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+8kgtHW3OYM2ZVAamwBWOhQ Аввал ба меҳмон баландӣ ё паҳнои ҷунбидан диҳед, баъдан муҳтавои зериро ба `inner`-и баргардонидашуда пайваст кунед. Пас аз ворид кардан, ҳазф кардан ё аз пинҳонӣ ба намоён табдил ёфтани муҳтаво ба таври асинхронӣ, барои навсозии тасмаи ҷунбидан `sync()`-ро иҷро кунед. Ҳангоми ғайрифаъол кардан аввал муҳтавои зериро тоза намуда, баъдан `unmount()`-ро иҷро кунед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрҳо ва қиматҳои баргардондашуда
+ome_bpOEuhj00EAM23T5sw `dom`：гузориши меҳмонпари баландӣ ё паҳнои доимӣ
+HPnlNoT0w00P-T9cQi-csQ `axis`：самти ғалтидан, `'v'` (амудӣ) ё `'h'` (уфуқӣ)
+K0rJpyPchmXIhYB_Asu7tw `cls` номи синфи иловагии услуб аст. Барои рӯйхатҳои амудии баландии номаълум, мисли рӯйхати поёнрав, `Scroll(container, 'v', 'Fit')`-ро истифода бурда, ба гиреҳи решаи ҷузъи ҷунбидан `.Scroll.V.Fit` қимати `max-height`-ро муайян кунед. Вақте муҳтаво кам бошад, баландӣ мутобиқи муҳтаво хурд мешавад; агар аз ҳадди болоӣ гузарад, ба тасмаи ҷунбидан худкор ҷой ҷудо мегардад.
+w4C6i7f1N-xqQDku6A0fSg Бармегардонад `[inner, sync, unmount]`: контеинери муҳтаво, функсияи ҳисобкунии дубораи андоза ва функсияи несткунӣ
+Gd8EmSgB0C8_L9by9BzSwA Вақте лозим бошад, ки ҷунбиш, муайянсозии мавқеъ ё барқарорсозиро пайгирӣ кунед, бо содироти номгузории `scrollView(inner)` гиреҳи воқеии ҷунбиданро ба даст оред.
+@README.md/th/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # คอนเทนเนอร์แถบเลื่อนเสมือนแบบบางเบาที่ซ้อนทับ
+GQiUZNWwgMHCnwoHKkM0cQ ซ่อนแถบเลื่อนดั้งเดิม และวาดแถบเลื่อนแบบลอยที่ลากได้ทั้งแกนตั้งและแกนนอน
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+8kgtHW3OYM2ZVAamwBWOhQ ก่อนอื่นให้จัดสรรความสูงหรือความกว้างที่เลื่อนได้ไว้ให้โฮสต์ จากนั้นจึงเชื่อมต่อเนื้อหาย่อยเข้ากับ `inner` ที่ส่งคืนมา หลังจากแทรกหรือลบเนื้อหาแบบอะซิงโครนัส หรือเปลี่ยนจากซ่อนเป็นแสดง ให้เรียกใช้ `sync()` เพื่ออัปเดตแถบเลื่อน เมื่อถอนการติดตั้ง ให้ล้างเนื้อหาย่อยก่อน แล้วจึงเรียกใช้ `unmount()`
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # พารามิเตอร์และค่าที่ส่งกลับ
+ome_bpOEuhj00EAM23T5sw `dom`: โหนดโฮสต์ด้านนอกที่กำหนดความสูงหรือความกว้างไว้
+HPnlNoT0w00P-T9cQi-csQ `axis`：ทิศทางการเลื่อน, `'v'` (แนวตั้ง) หรือ `'h'` (แนวนอน)
+K0rJpyPchmXIhYB_Asu7tw `cls` คือชื่อคลาสสไตล์เพิ่มเติม สำหรับรายการแนวตั้งที่มีความสูงไม่แน่นอน เช่น กล่องดรอปดาวน์ สามารถใช้ `Scroll(container, 'v', 'Fit')` โดยตั้งค่า `max-height` บนโหนดรากของส่วนประกอบเลื่อน `.Scroll.V.Fit` ได้ เมื่อเนื้อหามีปริมาณน้อย ความสูงจะหดตามเนื้อหา แต่เมื่อเกินขีดจำกัดสูงสุด ระบบจะจัดพื้นที่สำหรับแถบเลื่อนโดยอัตโนมัติ
+w4C6i7f1N-xqQDku6A0fSg คืนค่า `[inner, sync, unmount]`：คอนเทนเนอร์เนื้อหา, ฟังก์ชันคำนวณขนาดใหม่ และฟังก์ชันทำลาย
+Gd8EmSgB0C8_L9by9BzSwA หากต้องการตรวจจับการเลื่อน การกำหนดตำแหน่ง หรือการรีเซ็ต ให้ใช้การส่งออกที่มีชื่อ `scrollView(inner)` เพื่อรับโหนดเลื่อนที่ใช้งานจริง
+@README.md/tl/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Magaan na virtual na nakaapatong scrollbar container
+GQiUZNWwgMHCnwoHKkM0cQ Itago ang orihinal na scrollbar at iguhit ang mga nakaangat na maaaring i-drag na slider sa parehong horizontal at vertical na axis.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+8kgtHW3OYM2ZVAamwBWOhQ Unang maglaan ng scrollable na taas o lapad para sa host, pagkatapos ay ikabit ang sub-content sa ibinalik na `inner`. Pagkatapos ng asynchronous na pagpasok o pagtanggal ng content, o pagbabago mula sa nakatago patungong nakikita, tawagin ang `sync()` para i-update ang scrollbar. Sa pag-unmount, linisin muna ang sub-content, pagkatapos ay tawagin ang `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawang Pagamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Mga Parametro at Return Value
+ome_bpOEuhj00EAM23T5sw `dom`: Panlabas na may fixed na taas o lapad na host node
+HPnlNoT0w00P-T9cQi-csQ `axis`: Direksyon ng pag-scroll, `'v'` (berikal) o `'h'` (pahalang)
+K0rJpyPchmXIhYB_Asu7tw `cls` ay ang karagdagang style class name. Para sa mga vertical list na may hindi tiyak na taas tulad ng dropdown, maaaring gamitin ang `Scroll(container, 'v', 'Fit')`, at itakda ang `max-height` sa root node ng scroll component na `.Scroll.V.Fit`. Kapag kakaunti ang content, liliit ang taas ayon sa content; kapag lumampas sa maximum limit, awtomatiko nitong maglalaan ng espasyo para sa scrollbar.
+w4C6i7f1N-xqQDku6A0fSg Magbalik ng `[inner, sync, unmount]`：lugar ng nilalaman, function para muling kalkulahin ang sukat, at function para sirain
+Gd8EmSgB0C8_L9by9BzSwA Kapag kailangang i-monitor ang pag-scroll, pagpoposisyon, o pag-reset, gamitin ang named export na `scrollView(inner)` para makuha ang actual na scroll node.
+@README.md/tr/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Hafif sanal katmanlı kaydırma çubuğu kapsayıcısı
+GQiUZNWwgMHCnwoHKkM0cQ Orijinal kaydırma çubuklarını gizleyip hem yatay hem de dikey eksende sürüklenebilir kaydırma halkaları çizer.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyon Anahtar Noktaları
+8kgtHW3OYM2ZVAamwBWOhQ Önce ana kapsayıcıya kaydırılabilir bir yükseklik veya genişlik ayırın, ardından alt içeriği döndürülen `inner` nesnesine bağlayın. İçerik asenkron olarak eklendiğinde, silindiğinde veya gizli durumdan görünür duruma geçtiğinde kaydırma çubuğunu güncellemek için `sync()` çağırın. Kaldırma sırasında önce alt içeriği temizleyin, ardından `unmount()` çağırın.
+TavC9qa-0VxLnyqVAHBTug # Kullanım Örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametreler ve Dönüş Değerleri
+ome_bpOEuhj00EAM23T5sw `dom`：Dış sabit yükseklikli veya sabit genişlikli ana düğüm
+HPnlNoT0w00P-T9cQi-csQ `axis`：Kaydırma yönü, `'v'` (dikey) veya `'h'` (yatay)
+K0rJpyPchmXIhYB_Asu7tw `cls` ek stil sınıfı adını belirtir. Açılır menü gibi değişken yükseklikli dikey listeler için `Scroll(container, 'v', 'Fit')` kullanılabilir; kaydırma bileşeninin kök düğümü olan `.Scroll.V.Fit` üzerinde `max-height` ayarlanır. İçerik az olduğunda yükseklik içeriğe göre küçülür, üst sınırı aşıldığında kaydırma çubuğu için otomatik olarak yer açılır.
+w4C6i7f1N-xqQDku6A0fSg `inner, sync, unmount` döndürür: içerik kapsayıcısı, boyutları yeniden hesaplama işlevi ve imha işlevi
+Gd8EmSgB0C8_L9by9BzSwA Kaydırma, konumlandırma veya sıfırlama olaylarını izlemeniz gerektiğinde, `scrollView(inner)` adlandırılmış dışa aktarmasını kullanarak gerçek kaydırma düğümünü elde edin.
+@README.md/tt/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Җиңел виртуаль өстәмә скроллбар контейнеры
+GQiUZNWwgMHCnwoHKkM0cQ Табигый скроллбарны яшереп, вертикаль һәм горизонталь күчәрләрдә йөзеп торучы тартып күчерелә торган слайдерларны сүртү.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграция төп нокталары
+8kgtHW3OYM2ZVAamwBWOhQ Башта төп компонентка юллама өчен биеклек яки киңлек калдырыгыз, аннары эчке эчтәлекне кайтарылган `inner` төененә бәйләгез. Эчтәлекне асинхрон рәвештә өстәгән, бетергән яки яшереннән күренерлеккә күчергәннән соң юллама тасмасын яңарту өчен `sync()` функциясен чакырыгыз. Йөкләүне бетергәндә башта эчке эчтәлекне чистартыгыз, аннары `unmount()` функциясен чакырыгыз.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметрлар һәм кайтару кыйммәтләре
+ome_bpOEuhj00EAM23T5sw `dom`：Тышкы яктан биеклеген яки киңлеген билгеләүче хуҗа төен
+HPnlNoT0w00P-T9cQi-csQ `axis`：узул юнәлеше, `'v'` (буйлама) яки `'h'` (киңләп)
+K0rJpyPchmXIhYB_Asu7tw `cls` — өстәмә стиль классы исеме. Ачыла торган тизмә кебек биеклеге билгесез вертикаль исемлекләр өчен `Scroll(container, 'v', 'Fit')` кулланырга мөмкин; юллама компонентының төп төенендәге `.Scroll.V.Fit` классына `max-height` билгеләгез. Эчтәлек аз булганда биеклек аның күләме буенча кими, югары чиктән артканда юллама тасмасы өчен автоматик рәвештә урын бүленә.
+w4C6i7f1N-xqQDku6A0fSg Кайтара `[inner, sync, unmount]`: эчтәлек контейнеры, үлчәмне кабат исәпләү функциясе һәм югарылдыру функциясе
+Gd8EmSgB0C8_L9by9BzSwA Юллама, позицияләү яки кире кайтару вакыйгаларын күзәтергә кирәк булса, исемле экспорт `scrollView(inner)` аша чын юллама төенен алыгыз.
+@README.md/ug/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # يېنىك ۋىرتۇئال قاتلاملىق دومىلاش بالدىقى قاچىسى
+GQiUZNWwgMHCnwoHKkM0cQ تۇغما دومىلاش بالدىقىنى يوشۇرۇپ، بويىغا ۋە كۆندىلەڭ ئىككى ئوقتا لەۋلەپ ئۇچىدىغان سۆرەلمە سىيرىغۇچلارنى سىزىدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش ئاچقۇچ نۇقتىلىرى
+8kgtHW3OYM2ZVAamwBWOhQ ئالدى بىلەن ماخزۇنغا سىيرىلىدىغان ئېڭكىزلىك ياكى كېڭلىك ساقلاپ قويۇڭ، ئاندىن بالا مەزمۇننى قايتۇرۇلغان `inner` غا ئۇلاڭ. ھەمبەھىر كىرگۈزۈش، مەزمۇن ئۆچۈرۈش ياكى يوشۇرۇن ھالەتتىن كۆرۈنۈكلىك ھالەتكە ئۆزگەرگەندىن كېيىن `sync()` نى چاقىرىپ سىيرىلما تۈۋرۈكلىكىنى يېڭىلاڭ. سۈركىپ چىقىرىلغاندا ئالدى بىلەن بالا مەزمۇننى تازىلاپ، ئاندىن `unmount()` نى چاقىرۇڭ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پارامېتىرلار ۋە قايتۇرۇلغان قىممەتلەر
+ome_bpOEuhj00EAM23T5sw `dom`：تاشقى قەۋەتتىكى ئېگىزلىكى ياكى كەڭلىكى بەلگىلەنگەن قونۇق تۈگۈن
+HPnlNoT0w00P-T9cQi-csQ `axis`：سۈرۈلۈش يۆنىلىشى، `'v'`（تىك） ياكى `'h'`（ئۇزۇن）
+K0rJpyPchmXIhYB_Asu7tw `cls` قوشۇمچە ستىل خېلىسى نامىدۇر. چۈشۈرۈلۈك ھالقاق قاتارلىق ئېڭكىزلىكى بەلگىلەنمىگەن تىك تىزىملىقلاردا `Scroll(container, 'v', 'Fit')` نى ئىشلىتىشكە بولىدۇ، سىيرىلما تۈركۈمىنىڭ يۈز كۆزى `.Scroll.V.Fit` ئۈستىدە `max-height` نى بەلگىلەڭ. مەزمۇن ئاز بولغاندا ئېڭكىزلىك مەزمۇن بىلەن بىرگە كىچىكلىيدۇ، چەكنى ئېشىپ كەتسە سىيرىلما تۈۋرۈكلىكىگە ئۆزلۈكىدىن بوشلۇق ساقلايدۇ.
+w4C6i7f1N-xqQDku6A0fSg قايتۇرىدۇ `[inner, sync, unmount]`：مەزمۇن قاپلىغۇچى، ئۆلچەمنى قايتا ھېسابلاش فۇنكسىيەسى ۋە يوقىتىش فۇنكسىيەسى
+Gd8EmSgB0C8_L9by9BzSwA سىيرىلما، ئورۇنلاشتۇرۇش ياكى ئەسلىگە قايتۇرۇشنى كۆزىتىش كېرەك بولسا، نامى بار چىقىرىش `scrollView(inner)` نى ئىشلىتىپ ھەقىقىي سىيرىلما كۆزىنى ئېلىۋېلىڭ.
+@README.md/uk/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Легкий віртуальний контейнер накладених смуг прокручування
+GQiUZNWwgMHCnwoHKkM0cQ Приховує рідні смуги прокручування та малює плаваючі повзунки для перетягування за обидвoma осями.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові аспекти інтеграції
+8kgtHW3OYM2ZVAamwBWOhQ Спочатку виділіть хосту прокрутну висоту або ширину, потім прикріпіть дочірній контент до повернутого `inner`. Після асинхронної вставки чи видалення контенту, а також після переходу зі схованого стану до видимого, викличте `sync()` для оновлення смуги прокрутки. Під час розмонтування спочатку очистіть дочірній контент, потім викличте `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Параметри та значення, що повертаються
+ome_bpOEuhj00EAM23T5sw `dom`: зовнішній вузол-контейнер із фіксованою висотою або шириною
+HPnlNoT0w00P-T9cQi-csQ `axis`: напрямок прокручування — `'v'` (вертикальний) або `'h'` (горизонтальний)
+K0rJpyPchmXIhYB_Asu7tw `cls` — додатковий клас стилів. Для вертикальних списків із змінною висотою, таких як випадаючі меню, використовуйте `Scroll(container, 'v', 'Fit')` та встановіть `max-height` на кореневому вузлі компонента прокрутки `.Scroll.V.Fit`. Якщо контенту мало, висота стискається разом із вмістом; при перевищенні ліміту місце для смуги прокрутки виділяється автоматично.
+w4C6i7f1N-xqQDku6A0fSg повертає `[inner, sync, unmount]`：контейнер вмісту, функція перерахунку розмірів і функція знищення
+Gd8EmSgB0C8_L9by9BzSwA Якщо потрібно спостерігати за прокруткою, визначати положення або скидати стан, скористайтеся іменованим експортом `scrollView(inner)`, щоб отримати фактичний вузол прокрутки.
+@README.md/ur/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # ہلکا پھلکا ورچوئل اوورلیے اسکرول بار کنٹینر
+GQiUZNWwgMHCnwoHKkM0cQ اصلی اسکرول بار کو چھپائیں اور افقی و عمودی دونوں محوروں پر فلٹنگ ڈریگ ایبل اسلیڈر کشیں۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+8kgtHW3OYM2ZVAamwBWOhQ پہلے میزبان عنصر کے لیے اسکرول کرنے کے قابل اونچائی یا چوڑائی مختص کریں، پھر ذیلی مواد کو واپس کیے گئے `inner` سے منسلک کریں۔ مواد کو غیر ہم وقت اندراج یا حذف کرنے، یا پوشیدہ حالت سے مرئی حالت میں لانے کے بعد اسکرول بار کو اپ ڈیٹ کرنے کے لیے `sync()` کال کریں۔ انماؤنٹ کرتے وقت پہلے ذیلی مواد صاف کریں، پھر `unmount()` کال کریں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # پیرامیٹرز اور ریٹرن ویلیوز
+ome_bpOEuhj00EAM23T5sw `dom`：بیرونی مقررہ اونچائی یا مقررہ چوڑائی والا ہوسٹ نڈ
+HPnlNoT0w00P-T9cQi-csQ `axis`：اسکرول کی سمت، `'v'` (عمودی) یا `'h'` (افقی)
+K0rJpyPchmXIhYB_Asu7tw `cls` اضافی اسٹائل کلاس کا نام ہے۔ ڈراپ ڈاؤن باکس وغیرہ جیسے غیر متعین اونچائی والی عمودی فہرستوں کے لیے `Scroll(container, 'v', 'Fit')` استعمال کیا جا سکتا ہے؛ اسکرولنگ کمپوننٹ کے روٹ نوڈ `.Scroll.V.Fit` پر `max-height` مقرر کریں۔ جب مواد کم ہو تو اونچائی مواد کے مطابق سکڑ جاتی ہے، جبکہ حد سے تجاوز کرنے پر اسکرول بار کے لیے خودکار طور پر جگہ مختص ہو جاتی ہے۔
+w4C6i7f1N-xqQDku6A0fSg واپس کرتا ہے `[inner, sync, unmount]`: محتوائی کنٹینر، سائز دوبارہ حساب کا فنکشن اور تباہی کا فنکشن
+Gd8EmSgB0C8_L9by9BzSwA اگر اسکرولنگ، پوزیشننگ یا ری سیٹ پر نظر رکھنی ہو تو نامزد ایکسپورٹ `scrollView(inner)` استعمال کرکے حقیقی اسکرولنگ نوڈ حاصل کریں۔
+@README.md/uz/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Yengil virtual qatlamlangan skroll paneli konteyneri
+GQiUZNWwgMHCnwoHKkM0cQ Tabiiy skroll panelini yashiradi va gorizontal hamda vertikal oqsimlarda suzuvchi sudraladigan slayderlarni chizadi.
+GLXeXqmhCV9wpm0sDhpnQA # Integratsiya boʻyicha asosiy nuqtalar
+8kgtHW3OYM2ZVAamwBWOhQ Avval host uchun aylantirish mumkin boʻlgan balandlik yoki kenglikni ajrating, soʻng farzand kontentni qaytarilgan `inner` ga ulang. Asinxron qisimlarni kiritish, oʻchirish yoki yashirin holatdan koʻrinadigan holatga oʻtkazgandan soʻng `sync()` ni chaqirib, aylantirish panelini yangilang. Unmount qilishda avval farzand kontentni tozalang, keyin `unmount()` ni chaqiring.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Parametrlar va qaytariladigan qiymatlar
+ome_bpOEuhj00EAM23T5sw `dom`：tashqi qatlamdagi balandligi yoki kengligi belgilangan host tugun
+HPnlNoT0w00P-T9cQi-csQ `axis`：aylanish yo‘nalishi, `'v'` (vertikal) yoki `'h'` (gorizontal)
+K0rJpyPchmXIhYB_Asu7tw `cls` — qoʻshimcha uslub klassi. Tushirma roʻyxati kabi balandligi oʻzgaruvchi vertikal roʻyxatlar uchun `Scroll(container, 'v', 'Fit')` dan foydalaning; aylantirish komponentining ildiz tugunida `.Scroll.V.Fit` orqali `max-height` oʻrnating. Kontent kam boʻlsa, balandlik kontentga mos ravishda qisqaradi; chegara oshilsa, aylantirish paneli uchun avtomatik joy ajratiladi.
+w4C6i7f1N-xqQDku6A0fSg Qaytariladi `[inner, sync, unmount]`: mazmun konteyneri, o'lchamni qayta hisoblash funksiyasi va yo'q qilish funksiyasi
+Gd8EmSgB0C8_L9by9BzSwA Aylantirishni kuzatish, joylashuvni aniqlash yoki qayta oʻrnatish zarur boʻlsa, nomlangan eksport `scrollView(inner)` orqali haqiqiy aylantirish tugunini oling.
+@README.md/vi/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # Container thanh cuộn lớp phủ ảo nhẹ
+GQiUZNWwgMHCnwoHKkM0cQ Ẩn thanh cuộn gốc và vẽ các thanh trượt kéo nổi trên cả hai trục dọc và ngang.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+8kgtHW3OYM2ZVAamwBWOhQ Trước tiên, hãy dành cho phần tử chứa một chiều cao hoặc chiều rộng có thể cuộn, sau đó gắn nội dung con vào `inner` được trả về. Sau khi chèn, xóa nội dung một cách bất đồng bộ hoặc chuyển từ trạng thái ẩn sang hiển thị, hãy gọi `sync()` để cập nhật thanh cuộn. Khi gỡ bỏ, trước tiên hãy dọn dẹp nội dung con, sau đó gọi `unmount()`.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # Tham số và giá trị trả về
+ome_bpOEuhj00EAM23T5sw `dom`: nút host có chiều cao hoặc chiều rộng cố định phía ngoài
+HPnlNoT0w00P-T9cQi-csQ `axis`: hướng cuộn, `'v'` (dọc) hoặc `'h'` (ngang)
+K0rJpyPchmXIhYB_Asu7tw `cls` là tên lớp kiểu bổ sung. Đối với các danh sách dọc có chiều cao không cố định như hộp thả xuống, có thể sử dụng `Scroll(container, 'v', 'Fit')`, và đặt `max-height` trên nút gốc của thành phần cuộn `.Scroll.V.Fit`. Khi nội dung ít, chiều cao sẽ co lại theo nội dung; khi vượt quá giới hạn, không gian sẽ tự động được dành cho thanh cuộn.
+w4C6i7f1N-xqQDku6A0fSg Trả về `[inner, sync, unmount]`：vùng chứa nội dung, hàm tính toán lại kích thước và hàm hủy bỏ
+Gd8EmSgB0C8_L9by9BzSwA Nếu cần lắng nghe sự kiện cuộn, định vị hoặc đặt lại, hãy sử dụng hàm xuất có tên `scrollView(inner)` để lấy nút cuộn thực tế.
+@README.md/zh-TW/QdUKaGJQ6Xnp71kMOcws2g
+FMc6T4ewxpH1Y4DsD4vQQg # 輕量虛擬疊加捲動軸容器
+GQiUZNWwgMHCnwoHKkM0cQ 隱藏原生捲動軸，並在縱橫雙軸繪製懸浮拖曳滑桿。
+GLXeXqmhCV9wpm0sDhpnQA # 接入重點
+8kgtHW3OYM2ZVAamwBWOhQ 先給宿主留出可滾動的高度或寬度，再把子內容掛到返回的 `inner`。非同步插入、刪除內容或從隱藏變為可見後呼叫 `sync()` 更新滾動條。卸載時先清理子內容，再呼叫 `unmount()`。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+NvQUUR9W0rWv2w1BFHS_8w const [inner, sync, unmount] = Scroll(container, 'v')
+Z20l9fyiqPCn49FBYZiqpg $add(inner, $div('Content'))
+gcE29HG_k1dxIRz3UWCjaA sync()
+j9puHgaNvpb1sY_XsgqlVw ```
+NzlYZwqCBa0v2d_-oOIdgA # 參數與傳回值
+ome_bpOEuhj00EAM23T5sw `dom`：外層設定高度或寬度的宿主節點
+HPnlNoT0w00P-T9cQi-csQ 軸向：滾動方向，`'v'`（縱向）或 `'h'`（橫向）
+K0rJpyPchmXIhYB_Asu7tw `cls` 為附加樣式類名。下拉框等不定高的直向列表可用 `Scroll(container, 'v', 'Fit')`，在滾動元件根節點 `.Scroll.V.Fit` 上設定 `max-height`。內容較少時高度隨內容收縮，超出上限時自動為滾動條留出空間。
+w4C6i7f1N-xqQDku6A0fSg 返回 `[inner, sync, unmount]`：內容容器、尺寸重新計算函數與銷毀函數
+Gd8EmSgB0C8_L9by9BzSwA 需要監聽滾動、定位或重設時，用命名匯出 `scrollView(inner)` 取得實際滾動節點。

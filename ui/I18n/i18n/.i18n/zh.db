@@ -1,0 +1,1411 @@
+$bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # 多语言切换按钮与虚拟滚动选择弹窗
+1BDo26ed7Sbqq5kSKsbPMQ 集成 `@i18n.site/lang` 语言列表，结合 `Box` 与 `Scroll` 提供无刷新语言切换体验。
+CBdtuwzCeNzu8qfaI5n_KQ 点击按钮后先弹出 `Load`，再加载语言列表和滚动组件。等待时可以关闭，加载失败可在弹窗内重试。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+5S4D5z6Hz2Tl3g4mxRNv8A 自定义应用入口先从 `ui/$i18n/_.js` 导入并调用 `init(lang_li, from_lang, initial)`。`I18n(dom)` 默认使用运行时语言列表。指定 `code_li` 可限定范围。选中时组件先调用 `setLang(code)`，再执行可选的 `onPick(code)`，适合在这里更新地址。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+4CJZgUmqE3CI5n-rXtHfEQ 默认导出 `I18n(dom, code_li, pop_dom, onPick)`：挂载语言图标按钮并返回 `unmount()`
+zS6vNqYNJq8YEryWIjrb-A 命名导出 `i18nOpen(pop_dom, code_li, onPick, onClose)` 直接弹出语言选择窗口并返回关闭函数。例如 `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`。
+@README.md/af/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Meertalige omskakelknoppie en virtuele rolkeusevenster
+1BDo26ed7Sbqq5kSKsbPMQ Integreer die `@i18n.site/lang` taallys en bied, saam met `Box` en `Scroll`, 'n taalomskakelervaring sonder herlaai.
+CBdtuwzCeNzu8qfaI5n_KQ Nadat op die knoppie geklik is, verskyn eers `Load`, waarna die taallys en rolkomponent gelaai word. Dit kan tydens die wagtyd gesluit word; indien laai misluk, kan dit binne die pop-up herprobeer word.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrike integrasiepunte
+5S4D5z6Hz2Tl3g4mxRNv8A Vir aangepaste toepassings voer eers `init(lang_li, from_lang, initial)` in vanaf `ui/$i18n/_.js` en roep dit aan. `I18n(dom)` gebruik standaard die tydsgebruikstaallys. Deur `code_li` aan te dui, kan die omvang beperk word. Wanneer 'n item gekies word, roep die komponent eers `setLang(code)` aan en voer daarna die opsionele `onPick(code)` uit — geskik om die adres hier op te dateer.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Koppelvlaktoelichting
+4CJZgUmqE3CI5n-rXtHfEQ Verstek-eksport `I18n(dom, code_li, pop_dom, onPick)`: heg die taalikoonknoppie en gee `unmount()` terug
+zS6vNqYNJq8YEryWIjrb-A Die benoemde uitvoer `i18nOpen(pop_dom, code_li, onPick, onClose)` open direk die taalkeusevenster en gee die sluitfunksie terug. Byvoorbeeld `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/am/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # የብዙ ቋንቋዎች መቀያየሪ ቁልፍ እና የምናባዊ ስክሮል ምርጫ መነሳሻ መስኮት
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` የቋንቋዎችን ዝርዝር በማካተት፣ `Box` እና `Scroll`ን በመጠቀም ያለገልባጥ የቋንቋ መቀየሪያ ልምድ ይሰጣል።
+CBdtuwzCeNzu8qfaI5n_KQ ቁልፉን ከመጫን በኋላ መጀመሪያ `Load` ይታያል፣ ከዚያም የቋንቋዎች ዝርዝርንና የማሽከርከሪያ ክፍሉን ይጫናል። በመጠበቅ ጊዜ መዝጋት ይቻላል፤ ጭነቱ ካልተሳካ በመልእክት መስኮቱ ውስጥ እንደገና መሞከር ይቻላል።
+GLXeXqmhCV9wpm0sDhpnQA # የማገናኛ ዋና ነጥቦች
+5S4D5z6Hz2Tl3g4mxRNv8A የተለየ መተግበሪያ መግቢያ ከ `ui/$i18n/_.js` ወደ ውስጥ አስገብቶ `init(lang_li, from_lang, initial)`ን ይጠራል። `I18n(dom)` በነባሪ የሥራ ጊዜ የቋንቋዎች ዝርዝር ይጠቀማል። `code_li`ን በመጠቆም ወሰን ማግደት ይቻላል። ሲመረጥ ክፍሉ መጀመሪያ `setLang(code)`ን ይጠራል፣ ከዚያም ምርጫዊውን `onPick(code)` ያስፈጽማል፤ ይህም እዚህ አድራሻውን ለማዘመን ተስማሚ ነው።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # የመሳሪያ መግለጫ
+4CJZgUmqE3CI5n-rXtHfEQ በነባሪ `I18n(dom, code_li, pop_dom, onPick)`ን ያውጣል፦ የቋንቋ ምልክት ቁልፍን ያስገጥማል እና `unmount()`ን ይመልሳል
+zS6vNqYNJq8YEryWIjrb-A ስም ተዋጽኦ `i18nOpen(pop_dom, code_li, onPick, onClose)` የቋንቋ ምርጫ መስኮቱን በቀጥታ ያሳያል እና የመዝጊያ ተግባሩን ይመልሳል። ለምሳሌ፦ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`።
+@README.md/ar/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # زر تبديل اللغات ونافذة اختيار التمرير الافتراضي المنبثقة
+1BDo26ed7Sbqq5kSKsbPMQ تتكامل مع قائمة اللغات من `@i18n.site/lang`، وتستخدم `Box` و`Scroll` لتوفير تجربة تبديل للغات دون الحاجة إلى تحديث الصفحة.
+CBdtuwzCeNzu8qfaI5n_KQ بعد النقر على الزر، تظهر نافذة `Load` أولاً، ثم يتم تحميل قائمة اللغات ومكوّن التمرير. يمكن الإغلاق أثناء الانتظار، وفي حال فشل التحميل يمكن إعادة المحاولة من داخل النافذة المنبثقة.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط التكامل
+5S4D5z6Hz2Tl3g4mxRNv8A لتخصيص نقطة دخول التطبيق، استورد واستدعِ `init(lang_li, from_lang, initial)` من `ui/$i18n/_.js`. تستخدم `I18n(dom)` قائمة اللغات في وقت التشغيل افتراضياً. يمكن تقييد النطاق بتحديد `code_li`. عند التحديد، يستدعي المكوّن `setLang(code)` أولاً، ثم ينفّذ `onPick(code)` الاختياري، وهو مناسب لتحديث العنوان هنا.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # وصف الواجهة البرمجية
+4CJZgUmqE3CI5n-rXtHfEQ تُصدّر افتراضيًا الدالة `I18n(dom, code_li, pop_dom, onPick)` التي تربط زر أيقونة اللغة وتُرجع دالة `unmount()` لإلغاء الربط.
+zS6vNqYNJq8YEryWIjrb-A الصَدّ الاسمى `i18nOpen(pop_dom, code_li, onPick, onClose)` يفتح نافذة اختيار اللغة مباشرةً ويُرجع دالة الإغلاق. مثال: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/as/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # বহুভাষিক সুইচ বুটাম আৰু ভাৰ্চুৱেল স্ক্ৰ’লিং নিৰ্বাচন পপ-আপ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ভাষাৰ তালিকা একত্ৰিত কৰি, `Box` আৰু `Scroll`-ৰ সৈতে মিলাই বিনা-ৰিফ্ৰেছ ভাষা সলনিৰ অভিজ্ঞতা প্ৰদান কৰে।
+CBdtuwzCeNzu8qfaI5n_KQ বুটামটো ক্লিক কৰাৰ পিছত প্ৰথমে `Load` পপ-আপ হ'ব, তাৰ পিছত ভাষাৰ তালিকা আৰু স্ক্ৰ'ল কম্প'নেণ্ট লোড হ'ব। অপেক্ষা কৰাৰ সময়ত ইয়াক বন্ধ কৰিব পাৰি; লোড বিফল হ'লে পপ-আপৰ ভিতৰতে পুনৰ চেষ্টা কৰিব পাৰি।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়
+5S4D5z6Hz2Tl3g4mxRNv8A কাষ্টম এপ্লিকেচনৰ এণ্ট্ৰি পইণ্টে প্ৰথমে `ui/$i18n/_.js`-ৰ পৰা ইম্প'ৰ্ট কৰি `init(lang_li, from_lang, initial)` কল কৰিব লাগিব। `I18n(dom)`-এ ডিফ'ল্টভাৱে ৰানটাইমৰ ভাষাৰ তালিকা ব্যৱহাৰ কৰে। `code_li` নিৰ্দিষ্ট কৰিলে পৰিসৰ সীমাবদ্ধ কৰিব পাৰি। নিৰ্বাচন কৰাৰ সময়ত কম্প'নেণ্টে প্ৰথমে `setLang(code)` কল কৰে, তাৰ পিছত বৈকল্পিক `onPick(code)` নিৰ্বাহ কৰে; ঠিকনা আপডেট কৰাৰ বাবে ইয়াক ব্যৱহাৰ কৰা উপযুক্ত।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইণ্টাৰফেইচৰ বিৱৰণী
+4CJZgUmqE3CI5n-rXtHfEQ ডিফল্টভাৱে `I18n(dom, code_li, pop_dom, onPick)` এক্সপ’ৰ্ট কৰে: ভাষাৰ আইকন বুটামটো মাউণ্ট কৰে আৰু `unmount()` ৰিটাৰ্ন কৰে
+zS6vNqYNJq8YEryWIjrb-A `i18nOpen(pop_dom, code_li, onPick, onClose)` নামৰ এক্সপ'ৰ্টে পোনপটীয়াকৈ ভাষা নিৰ্বাচন উইণ্ড' পপ-আপ কৰি বন্ধ কৰা ফাংচন ঘূৰাই দিয়ে। উদাহৰণস্বৰূপে, `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/az/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Çoxdilli keçid düyməsi və virtual sürüşmə seçim pəncərəsi
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` dil siyahısını inteqrasiya edir, `Box` və `Scroll` ilə birlikdə səhifə yenilənmədən dil dəyişdirmə təcrübəsi təqdim edir.
+CBdtuwzCeNzu8qfaI5n_KQ Düyməyə kliklədikdə əvvəlcə `Load` pəncərəsi açılır, sonra dil siyahısı və sürüşdürmə komponenti yüklənir. Gözləmə zamanı pəncərəni bağlamaq mümkündür; yükləmə uğursuz olarsa, pəncərə daxilində yenidən cəhd etmək olar.
+GLXeXqmhCV9wpm0sDhpnQA # Inteqrasiya nöqtələri
+5S4D5z6Hz2Tl3g4mxRNv8A Xüsusi tətbiq girişində əvvəlcə `ui/$i18n/_.js` faylından `init(lang_li, from_lang, initial)` funksiyasını idxal edib çağırın. `I18n(dom)` standart olaraq iş vaxtı dil siyahısından istifadə edir. `code_li` göstərildikdə diapazon məhdudlaşdırıla bilər. Seçim edildikdə komponent əvvəlcə `setLang(code)` funksiyasını, sonra isə ixtiyari `onPick(code)` funksiyasını icra edir; ünvanı burada yeniləmək üçün bu mərhələ uyğundur.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # İnterfeys təsviri
+4CJZgUmqE3CI5n-rXtHfEQ Defolt ixrac `I18n(dom, code_li, pop_dom, onPick)`: dil ikonası düyməsini yerləşdirir və `unmount()` qaytarır
+zS6vNqYNJq8YEryWIjrb-A Adlandırılmış ixrac `i18nOpen(pop_dom, code_li, onPick, onClose)` dil seçimi pəncərəsini birbaşa açır və bağlama funksiyasını qaytarır. Məsələn, `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/be/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Кнопка пераключэння паміж мовамі і ўсплывальнае акно выбару для віртуальнай пракручкі
+1BDo26ed7Sbqq5kSKsbPMQ Інтэгруйце спіс моў `@i18n.site/lang` і, спалучыўшы `Box` з `Scroll`, забяспечце пераключэнне моў без абнаўлення старонкі.
+CBdtuwzCeNzu8qfaI5n_KQ Пасля націскання на кнопку спачатку з'яўляецца `Load`, затым загружаюцца спіс моў і кампанент пракручвання. У часы чакання можна закрыць, пры няўдалай загрузцы можна паўтарыць спробу ў акне.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты інтэграцыі
+5S4D5z6Hz2Tl3g4mxRNv8A Кастамны ўваход у праграму спачатку імпартуе і выклікае `init(lang_li, from_lang, initial)` з `ui/$i18n/_.js`. `I18n(dom)` паводле змаўчання выкарыстоўвае спіс моў у рэжыме выканання. Калі задаць `code_li`, можна абмежаваць дыяпазон. Пры выбары кампанент спачатку выклікае `setLang(code)`, а затым выконвае апцыянальны `onPick(code)` — тут зручна абнаўляць адрас.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Апісанне інтэрфейсу
+4CJZgUmqE3CI5n-rXtHfEQ Па змаўчанні экспартуецца `I18n(dom, code_li, pop_dom, onPick)`: мацуе кнопку значка мовы і вяртае `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Імённы экспарт `i18nOpen(pop_dom, code_li, onPick, onClose)` непасрэдна адкрывае акно выбару моў і вяртае функцыю закрыцця. Напрыклад: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/bg/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Бутон за превключване между езици и изскачащ прозорец за избор чрез виртуално превъртане
+1BDo26ed7Sbqq5kSKsbPMQ Интегрира списъка с езици от `@i18n.site/lang` и използва `Box` и `Scroll`, за да осигури превключване между езици без презареждане.
+CBdtuwzCeNzu8qfaI5n_KQ След натискане на бутона първо се показва `Load`, след което се зареждат списъкът с езици и компонентът за превъртане. Докато се чака, прозорецът може да се затвори; при неуспешно зареждане може да се опита отново директно в него.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти за интеграция
+5S4D5z6Hz2Tl3g4mxRNv8A За персонализирано приложение първо импортирайте и извикайте `init(lang_li, from_lang, initial)` от `ui/$i18n/_.js`. `I18n(dom)` по подразбиране използва списъка с езици по време на изпълнение. Можете да зададете `code_li`, за да ограничите обхвата. При избиране компонентът първо извиква `setLang(code)`, а след това изпълнява опционалния `onPick(code)` — подходящо място за актуализиране на адреса.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание на интерфейса
+4CJZgUmqE3CI5n-rXtHfEQ По подразбиране се експортира `I18n(dom, code_li, pop_dom, onPick)`: свързва иконата на езика с бутон и връща `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Именният експорт `i18nOpen(pop_dom, code_li, onPick, onClose)` директно показва прозореца за избор на език и връща функцията за затваряне. Например: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/bn/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # বহুভাষিক পরিবর্তন বোতাম ও ভার্চুয়াল স্ক্রলিং নির্বাচন পপআপ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ভাষা তালিকা ইন্টিগ্রিটি এবং `Box` ও `Scroll` ব্যবহার করে রিফ্রেশ ছাড়াই ভাষা পরিবর্তনের অভিজ্ঞতা প্রদান করা হয়।
+CBdtuwzCeNzu8qfaI5n_KQ বোতামে ক্লিক করার পর প্রথমে `Load` পপ-আপ প্রদর্শিত হবে, তারপর ভাষার তালিকা ও স্ক্রলিং কম্পোনেন্ট লোড হবে। অপেক্ষার সময় এটি বন্ধ করা যায়; লোড ব্যর্থ হলে পপ-আপের ভিতরেই পুনরায় চেষ্টা করা যায়।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়গুলো
+5S4D5z6Hz2Tl3g4mxRNv8A কাস্টম অ্যাপ্লিকেশনের এন্ট্রি পয়েন্টে প্রথমে `ui/$i18n/_.js` থেকে ইমপোর্ট করে `init(lang_li, from_lang, initial)` কল করুন। `I18n(dom)` ডিফল্টভাবে রানটাইম ভাষা তালিকা ব্যবহার করে। `code_li` নির্দিষ্ট করলে সীমানা সীমাবদ্ধ করা যায়। নির্বাচনের সময় কম্পোনেন্টটি প্রথমে `setLang(code)` কল করে, তারপর বিকল্প `onPick(code)` নির্বাহ করে — ঠিকানা আপডেট করার জন্য এটি উপযুক্ত।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইন্টারফেস বর্ণনা
+4CJZgUmqE3CI5n-rXtHfEQ ডিফল্ট এক্সপোর্ট `I18n(dom, code_li, pop_dom, onPick)`: ভাষা আইকন বোতাম মাউন্ট করে এবং `unmount()` ফিরিয়ে দেয়
+zS6vNqYNJq8YEryWIjrb-A নেমড এক্সপোর্ট `i18nOpen(pop_dom, code_li, onPick, onClose)` সরাসরি ভাষা-নির্বাচন উইন্ডো পপ-আপ করে এবং বন্ধ করার ফাংশন রিটার্ন করে। যেমন: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/ca/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Botó de canvi de llengües i finestral de selecció amb desplaçament virtual
+1BDo26ed7Sbqq5kSKsbPMQ Integra la llista de llengües de `@i18n.site/lang`, combinant `Box` i `Scroll` per oferir una experiència de canvi de llengua sense recàrrega.
+CBdtuwzCeNzu8qfaI5n_KQ Després de fer clic al botó, apareix primer `Load` i, tot seguit, es carreguen la llista d'idiomes i el component de desplaçament. Es pot tancar durant l'espera i, si la càrrega falla, es pot tornar a intentar des del finestret emergent.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+5S4D5z6Hz2Tl3g4mxRNv8A L'entrada de l'aplicació personalitzada importa primer des de `ui/$i18n/_.js` i crida `init(lang_li, from_lang, initial)`. `I18n(dom)` utilitza per defecte la llista d'idiomes del temps d'execució. Especificant `code_li` es pot limitar l'abast. En seleccionar una opció, el component crida primer `setLang(code)` i, després, executa l'opcional `onPick(code)`; és adequat per actualitzar l'adreça en aquest punt.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripció de la interfície
+4CJZgUmqE3CI5n-rXtHfEQ Exportació per defecte `I18n(dom, code_li, pop_dom, onPick)`: munta el botó d'icona de llengua i retorna `unmount()`
+zS6vNqYNJq8YEryWIjrb-A L'exportació amb nom `i18nOpen(pop_dom, code_li, onPick, onClose)` mostra directament el finestret de selecció d'idiomes i retorna la funció de tancament. Per exemple: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ckb/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # دوگمەی گۆڕینی فرەزمان و پەنجەرەی هەڵبژاردنی سکرۆڵی خەیاڵی
+1BDo26ed7Sbqq5kSKsbPMQ لیستی زمانەکانی `@i18n.site/lang` تێکەڵ دەکات، لەگەڵ `Box` و `Scroll` ئەزموونی گۆڕینی زمان بەبێ نوێکردنەوەی لاپەڕە پێشکەش دەکات.
+CBdtuwzCeNzu8qfaI5n_KQ دوای کرتنی دوگمە، سەرەتا `Load` دەرکەوێت، پاشان لیستی زمانەکان و پێکهاتەی سکرۆڵ بار دەکرێن. لە کاتی چاوەڕوانیدا دەتوانرێت دابخرێت؛ ئەگەر بارکردن شکستی بهێنێت، لەناو پەنجەرەکەدا دەتوانرێت هەوڵ بدەیتەوە.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+5S4D5z6Hz2Tl3g4mxRNv8A دەستپێکی بەکارهێنانی خۆساز سەرەتا لە `ui/$i18n/_.js` هێنایەوە و `init(lang_li, from_lang, initial)` بانگ دەکات. `I18n(dom)` بە شێوەی بنەڕەتی لیستی زمانەکانی کاتی ڕیکخستن بەکاردەهێنێت. بە دیاریکردنی `code_li` دەتوانرێت مەوداکە سنووردار بکرێت. کاتێک هەڵبژێردرا، پێکهاتە سەرەتا `setLang(code)` بانگ دەکات، پاشان `onPick(code)`ـی هەڵبژاردەیی جێبەجێ دەکات؛ گونجاوە لێرەدا ناونیشان نوێ بکرێتەوە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ڕوونکردنەوەی ئینتەرفەیس
+4CJZgUmqE3CI5n-rXtHfEQ هەناردەی بنەڕەتی `I18n(dom, code_li, pop_dom, onPick)`: دوگمەی ئایکۆنی زمان دادەمەزرێنێت و `unmount()` دەگەڕێنێتەوە
+zS6vNqYNJq8YEryWIjrb-A هەناردەکردنی بەناوی `i18nOpen(pop_dom, code_li, onPick, onClose)` ڕاستەوخۆ پەنجەرەی هەڵبژاردنی زمان دەر دەخات و فەنکشنی دابخستن دەگەڕێنێتەوە. بۆ نموونە `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/cs/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Tlačítko pro přepínání jazyků a vyskakovací okno pro výběr virtuálního posuvu
+1BDo26ed7Sbqq5kSKsbPMQ Integrujte seznam jazyků `@i18n.site/lang` a pomocí komponentů `Box` a `Scroll` nabídněte přepínání jazyka bez načítání stránky.
+CBdtuwzCeNzu8qfaI5n_KQ Po kliknutí na tlačítko se nejprve zobrazí `Load` a poté se načte seznam jazyků a komponenta pro posouvání. Během čekání lze okno zavřít; při selhání načítání lze akci zopakovat přímo v okně.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+5S4D5z6Hz2Tl3g4mxRNv8A Pro vlastní aplikaci importujte z `ui/$i18n/_.js` a zavolejte `init(lang_li, from_lang, initial)`. `I18n(dom)` standardně používá seznam jazyků při spuštění. Určením `code_li` lze rozsah omezit. Při výběru komponenta nejprve zavolá `setLang(code)` a poté provede volitelnou funkci `onPick(code)`, což je vhodné místo pro aktualizaci adresy.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhraní
+4CJZgUmqE3CI5n-rXtHfEQ Ve výchozím nastavení exportuje `I18n(dom, code_li, pop_dom, onPick)`: připojí tlačítko s jazykovou ikonou a vrátí `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Jmenovaný export `i18nOpen(pop_dom, code_li, onPick, onClose)` přímo zobrazí okno pro výběr jazyka a vrátí funkci pro zavření. Například `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/cy/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Botwm newid iaith a ffenest pop-up dewis sgrolio rhithiol
+1BDo26ed7Sbqq5kSKsbPMQ Integreiwch restr iaith `@i18n.site/lang`, gan gyfuno `Box` a `Scroll` i ddarparu profiad newid iaith heb adnewyddu.
+CBdtuwzCeNzu8qfaI5n_KQ Ar ôl clicio ar y botwm, mae `Load` yn ymddangos yn gyntaf, ac yna caiff y rhestr ieithoedd a'r gydran sgrolio eu llwytho. Gellir ei chau tra'n aros, ac os methu'r llwytho, gellir ailgeisio o fewn y ffenestr bop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau integreiddio
+5S4D5z6Hz2Tl3g4mxRNv8A Mae porthmynediad ap addasol yn mynfyddo o `ui/$i18n/_.js` ac yn galw `init(lang_li, from_lang, initial)` yn gyntaf. Defnyddia `I18n(dom)` rhestr ieithoedd yr amser rhedeg yn ddiofyn. Gall nodi `code_li` gyfyngu'r cwmpas. Pan ddewisir, mae'r gydran yn galw `setLang(code)` yn gyntaf, ac yna'n gweithredu'r `onPick(code)` dewisol; mae hyn yn addas ar gyfer diweddaru'r cyfeiriad yma.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Disgrifiad o'r rhyngwyneb
+4CJZgUmqE3CI5n-rXtHfEQ Arfynhwysiad rhagosodedig `I18n(dom, code_li, pop_dom, onPick)`: mowntio botwm eicon iaith ac yn dychwelyd `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Mae allforiad enwedig `i18nOpen(pop_dom, code_li, onPick, onClose)` yn agor ffenestr dewis ieithoedd yn uniongyrchol ac yn dychwelyd ffwythiant cau. Er enghraifft `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/da/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Knap til sprogskift og pop-up-vindue til valg i virtuel rulleliste
+1BDo26ed7Sbqq5kSKsbPMQ Integrér sproglisten fra `@i18n.site/lang` og kombiner den med `Box` og `Scroll` for at tilbyde en sprogskiftoplevelse uden sideopdatering.
+CBdtuwzCeNzu8qfaI5n_KQ Når knappen trykkes, vises først `Load`, hvorefter sproglisten og rullekomponenten indlæses. Vinduet kan lukkes undervejs, og ved fejl kan der forsøges igen i pop op-vinduet.
+GLXeXqmhCV9wpm0sDhpnQA # Vigtige punkter ved integration
+5S4D5z6Hz2Tl3g4mxRNv8A For en brugerdefineret applikationsindgang importeres og kaldes `init(lang_li, from_lang, initial)` først fra `ui/$i18n/_.js`. `I18n(dom)` bruger som standard sproglisten fra køretiden. Angivelse af `code_li` begrænser omfanget. Når der vælges et sprog, kalder komponenten først `setLang(code)` og derefter den valgfrie `onPick(code)`, hvilket er velegnet til at opdatere adressen her.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Beskrivelse af grænsefladen
+4CJZgUmqE3CI5n-rXtHfEQ Standardeksporterer `I18n(dom, code_li, pop_dom, onPick)`: monterer sprogikonknappen og returnerer `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Den navngivne eksport `i18nOpen(pop_dom, code_li, onPick, onClose)` åbner direkte sprogvalgsvinduet og returnerer en lukkefunktion. F.eks. `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/de/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Schaltfläche zum Wechseln der Sprache und Pop-up zur Auswahl im virtuellen Scrollen
+1BDo26ed7Sbqq5kSKsbPMQ Integrieren Sie die Sprachliste von `@i18n.site/lang` und kombinieren Sie sie mit `Box` und `Scroll`, um ein sprachwechselerlebnis ohne Neuladen der Seite zu ermöglichen.
+CBdtuwzCeNzu8qfaI5n_KQ Nach dem Klick auf die Schaltfläche erscheint zuerst `Load`, anschließend werden die Sprachliste und die Scroll-Komponente geladen. Während des Ladevorgangs kann das Fenster geschlossen werden; bei einem Ladefehler kann innerhalb des Pop-ups ein erneuter Versuch unternommen werden.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Integration
+5S4D5z6Hz2Tl3g4mxRNv8A Der Einstiegspunkt der benutzerdefinierten Anwendung importiert zunächst aus `ui/$i18n/_.js` und ruft `init(lang_li, from_lang, initial)` auf. `I18n(dom)` verwendet standardmäßig die zur Laufzeit verfügbare Sprachliste. Durch Angabe von `code_li` lässt sich der Geltungsbereich eingrenzen. Bei einer Auswahl ruft die Komponente zuerst `setLang(code)` auf und führt anschließend die optionale Funktion `onPick(code)` aus – hier eignet sich der Ort ideal, um die Adresse zu aktualisieren.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API-Beschreibung
+4CJZgUmqE3CI5n-rXtHfEQ Standardmäßig wird `I18n(dom, code_li, pop_dom, onPick)` exportiert: Der Sprachsymbol-Button wird gemountet und `unmount()` wird zurückgegeben.
+zS6vNqYNJq8YEryWIjrb-A Die benannte Exportfunktion `i18nOpen(pop_dom, code_li, onPick, onClose)` öffnet direkt das Sprachauswahlfenster und gibt eine Schließfunktion zurück. Beispiel: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/el/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Κουμπί εναλλαγής γλωσσών και αναδυόμενο παράθυρο επιλογής με εικονική κύλιση
+1BDo26ed7Sbqq5kSKsbPMQ Ενσωματώνει τη λίστα γλωσσών του `@i18n.site/lang` και, σε συνδυασμό με τα `Box` και `Scroll`, προσφέρει εμπειρία εναλλαγής γλώσσας χωρίς ανανέωση της σελίδας.
+CBdtuwzCeNzu8qfaI5n_KQ Μετά το πάτημα του κουμπιού εμφανίζεται πρώτα το `Load` και κατόπιν φορτώνονται η λίστα γλωσσών και το στοιχείο κύλισης. Μπορείτε να το κλείσετε κατά την αναμονή, ενώ σε περίπτωση αποτυχίας φόρτωσης μπορείτε να κάνετε επαναφορά μέσα από το αναδυόμενο παράθυρο.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ενσωμάτωσης
+5S4D5z6Hz2Tl3g4mxRNv8A Για προσαρμογή της εισόδου της εφαρμογής, εισαγάγετε πρώτα από το `ui/$i18n/_.js` και καλέστε το `init(lang_li, from_lang, initial)`. Το `I18n(dom)` χρησιμοποιεί προεπιλεγμένα τη λίστα γλωσσών της εκτέλεσης. Η καθορισμένη τιμή `code_li` μπορεί να περιορίσει το εύρος. Κατά την επιλογή, το στοιχείο καλεί πρώτα το `setLang(code)` και κατόπιν εκτελεί το προαιρετικό `onPick(code)`, ιδανικό σημείο για ενημέρωση της διεύθυνσης.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Περιγραφή διεπαφής
+4CJZgUmqE3CI5n-rXtHfEQ Προεπιλεγμένη εξαγωγή `I18n(dom, code_li, pop_dom, onPick)`: τοποθετεί το κουμπί με το εικονίδιο γλώσσας και επιστρέφει τη συνάρτηση `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Η ονομαστική εξαγωγή `i18nOpen(pop_dom, code_li, onPick, onClose)` εμφανίζει απευθείας το παράθυρο επιλογής γλώσσας και επιστρέφει τη συνάρτηση κλεισίματος. Για παράδειγμα: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/en/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Multilingual Switch Button and Virtual Scroll Selection Pop-up
+1BDo26ed7Sbqq5kSKsbPMQ Integrate the `@i18n.site/lang` language list with `Box` and `Scroll` to provide a language-switching experience without page refresh.
+CBdtuwzCeNzu8qfaI5n_KQ After clicking the button, `Load` appears first, followed by the language list and scroll component. You can close it during loading, and retry within the pop-up if loading fails.
+GLXeXqmhCV9wpm0sDhpnQA # Key Integration Points
+5S4D5z6Hz2Tl3g4mxRNv8A The custom app entry point first imports and calls `init(lang_li, from_lang, initial)` from `ui/$i18n/_.js`. `I18n(dom)` uses the runtime language list by default. Specifying `code_li` narrows the scope. Upon selection, the component first calls `setLang(code)`, then invokes the optional `onPick(code)`, which is a suitable place to update the URL.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Description
+4CJZgUmqE3CI5n-rXtHfEQ Default export `I18n(dom, code_li, pop_dom, onPick)`: Mounts the language icon button and returns `unmount()`.
+zS6vNqYNJq8YEryWIjrb-A The named export `i18nOpen(pop_dom, code_li, onPick, onClose)` opens the language selection window directly and returns a close function. Example: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/eo/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Butono por ŝanĝi lingvon kaj pop-up fenestro por elekto per virtuala rulado
+1BDo26ed7Sbqq5kSKsbPMQ Integru la lingvan liston de `@i18n.site/lang` kaj, kombinte `Box` kun `Scroll`, provizu senrefreŝigan sperton por ŝanĝi lingvon.
+CBdtuwzCeNzu8qfaI5n_KQ Post kiam oni alklakas la butonon, unue aperas `Load`, poste oni ŝargas la lingvan liston kaj la rulumkomponenton. Dum la atendado oni povas ĝin fermi; se la ŝargo malsukcesas, oni povas provi denove en la ŝprucfenestro.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj de la integriĝo
+5S4D5z6Hz2Tl3g4mxRNv8A La eniro de la personigita aplikaĵo unue importas el `ui/$i18n/_.js` kaj alvokas `init(lang_li, from_lang, initial)`. `I18n(dom)` defaŭlte uzas la lingvan liston de la funkciiga medio; per `code_li` oni povas limigi la gamon. Kiam elemento estas elektita, la komponento unue alvokas `setLang(code)` kaj poste plenumas la opcion `onPick(code)`; tie taŭgas ĝisdatigi la adreson.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzado
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Priskribo de la interfaĉo
+4CJZgUmqE3CI5n-rXtHfEQ Defaŭlte eksportas `I18n(dom, code_li, pop_dom, onPick)`: montas la lingvan ikonbutonon kaj redonas `unmount()`
+zS6vNqYNJq8YEryWIjrb-A La nomata eksporto `i18nOpen(pop_dom, code_li, onPick, onClose)` rekte montras la fenestron por elekti lingvon kaj redonas la fermofunkcion. Ekzemple: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/es/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Botón de cambio de idioma y ventana emergente de selección con desplazamiento virtual
+1BDo26ed7Sbqq5kSKsbPMQ Integrar la lista de idiomas de `@i18n.site/lang` y combinarla con `Box` y `Scroll` para ofrecer una experiencia de cambio de idioma sin recargar la página.
+CBdtuwzCeNzu8qfaI5n_KQ Al hacer clic en el botón, primero se muestra la ventana `Load` y a continuación se cargan la lista de idiomas y el componente de desplazamiento. Se puede cerrar durante la espera; si la carga falla, es posible reintentar dentro de la ventana.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de la integración
+5S4D5z6Hz2Tl3g4mxRNv8A En la entrada personalizada de la aplicación, importe y llame primero a `init(lang_li, from_lang, initial)` desde `ui/$i18n/_.js`. `I18n(dom)` usa por defecto la lista de idiomas en tiempo de ejecución. Especificar `code_li` permite limitar el alcance. Al seleccionar un idioma, el componente primero llama a `setLang(code)` y luego ejecuta el `onPick(code)` opcional, que es el lugar adecuado para actualizar la dirección.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripción de la interfaz
+4CJZgUmqE3CI5n-rXtHfEQ Exporta por defecto `I18n(dom, code_li, pop_dom, onPick)`: monta el botón del icono de idioma y devuelve `unmount()`
+zS6vNqYNJq8YEryWIjrb-A La exportación con nombre `i18nOpen(pop_dom, code_li, onPick, onClose)` abre directamente la ventana de selección de idiomas y devuelve la función de cierre. Por ejemplo: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/et/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Mitmekeelse vahetamise nupp ja virtuaalse kerimise valikupop-up
+1BDo26ed7Sbqq5kSKsbPMQ Integreerige `@i18n.site/lang` keelte loend, kasutades koos `Box` ja `Scroll` värskendamata keele vahetamise kogemuse saavutamiseks.
+CBdtuwzCeNzu8qfaI5n_KQ Pärast nuppu klõpsamist kuvatakse esmalt `Load`, seejärel laaditakse keelte loend ja kerimiskomponent. Ootamise ajal on võimalik sulgeda ning laadimise ebaõnnestumisel saab hüpikaknas uuesti proovida.
+GLXeXqmhCV9wpm0sDhpnQA # Liidestuse põhipunktid
+5S4D5z6Hz2Tl3g4mxRNv8A Kohandatud rakenduse käivituspunktis tuleb impordida ja kutsuda funktsiooni `init(lang_li, from_lang, initial)` failist `ui/$i18n/_.js`. `I18n(dom)` kasutab vaikimisi käitusajal kehtivat keelte loendit. Parameetriga `code_li` saab ulatust kitsendada. Valimisel kutsub komponent esmalt `setLang(code)`, seejärel valikulise `onPick(code)`; siin on sobiv aadressi uuendada.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Liideseseletus
+4CJZgUmqE3CI5n-rXtHfEQ Vaikimisi eksport `I18n(dom, code_li, pop_dom, onPick)`: kinnitab keeleikooni nupu ja tagastab `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Nimetatu väljund `i18nOpen(pop_dom, code_li, onPick, onClose)` kuvab otse keele valimise akna ja tagastab sulgemisfunktsiooni. Näiteks: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/eu/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Hizkuntza-aldaketa-botoia eta biragintzako hautaketa-leihatila
+1BDo26ed7Sbqq5kSKsbPMQ Integrazio `@i18n.site/lang` hizkuntza-zerrenda, `Box` eta `Scroll` elementuekin batera, berrkargatu gabe hizkuntza aldatzeko esperientzia eskaintzeko.
+CBdtuwzCeNzu8qfaI5n_KQ Botunea klikatu ondoren, lehenik `Load` leihoa agertzen da, eta ondoren hizkuntza-zerrenda eta scroll osagaia kargatzen dira. Itxaroten bitartean leihoa itxi daiteke; kargatzeak huts eginez gero, leihoaren barruan berriz saia daiteke.
+GLXeXqmhCV9wpm0sDhpnQA # Integrazio-gakoak
+5S4D5z6Hz2Tl3g4mxRNv8A Aplicazio pertsonalizatuaren sarrerako puntutik, lehenik `ui/$i18n/_.js` fitxategitik inportatu eta `init(lang_li, from_lang, initial)` deitu. `I18n(dom)` funtzioak, berez, exekuzio-denborako hizkuntza-zerrenda erabiltzen du. `code_li` adieraziz, eremua mugatu daiteke. Hautatzean, osagaiak lehenik `setLang(code)` deitzen du, eta ondoren, aukeran, `onPick(code)` exekutatzen du; helbidea hemen eguneratzeko egokia da.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfazearen deskribapena
+4CJZgUmqE3CI5n-rXtHfEQ `I18n(dom, code_li, pop_dom, onPick)` funtzioa lehenetsita esportatzen du: hizkuntzaren ikonoaren botoia muntatu eta `unmount()` itzultzen du
+zS6vNqYNJq8YEryWIjrb-A Izendatutako esportazioa, `i18nOpen(pop_dom, code_li, onPick, onClose)`, zuzenean agertarazten du hizkuntza-hautaketaren leihoa eta itxiera-funtzioa itzultzen du. Adibidez: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/fa/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # دکمهٔ تغییر زبان‌های چندگانه و پنجرهٔ بازشوی انتخاب با اسکرول مجازی
+1BDo26ed7Sbqq5kSKsbPMQ با یکپارچه‌سازی فهرست زبان‌های `@i18n.site/lang` و ترکیب `Box` و `Scroll`، تجربهٔ تغییر زبان بدون رفرش فراهم می‌شود.
+CBdtuwzCeNzu8qfaI5n_KQ پس از کلیک روی دکمه، ابتدا `Load` نمایش داده می‌شود و سپس فهرست زبان‌ها و مؤلفهٔ پیمایش بارگذاری می‌گردد. در حین انتظار می‌توان پنجره را بست و در صورت شکست بارگذاری، می‌توان درون همان پنجره دوباره تلاش کرد.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+5S4D5z6Hz2Tl3g4mxRNv8A ورودی برنامهٔ سفارشی ابتدا از `ui/$i18n/_.js` وارد و `init(lang_li, from_lang, initial)` را فراخوانی می‌کند. `I18n(dom)` به‌طور پیش‌فرض از فهرست زبان‌های زمان‌اجرا استفاده می‌کند. با تعیین `code_li` می‌توان دامنه را محدود کرد. هنگام انتخاب، مؤلفه ابتدا `setLang(code)` را فراخوانی می‌کند و سپس `onPick(code)` اختیاری را اجرا می‌کند؛ مناسب است که در اینجا آدرس را به‌روزرسانی کنید.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # شرح رابط کاربری
+4CJZgUmqE3CI5n-rXtHfEQ خروجی پیش‌فرض `I18n(dom, code_li, pop_dom, onPick)`: دکمهٔ نماد زبان را نصب می‌کند و `unmount()` را برمی‌گرداند.
+zS6vNqYNJq8YEryWIjrb-A تابعِ صادراتِ با نام `i18nOpen(pop_dom, code_li, onPick, onClose)` مستقیماً پنجرهٔ انتخاب زبان را نمایش می‌دهد و تابع بستن را برمی‌گرداند. به‌مثال: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/fi/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Kieleen vaihtamisen nappi ja virtuaaliskrollauksen valintaikkuna
+1BDo26ed7Sbqq5kSKsbPMQ Yhdistää `@i18n.site/lang`-kielilistan `Box`in ja `Scroll`in kanssa ja tarjoaa päivityksettömän kielenvaihtokokemuksen.
+CBdtuwzCeNzu8qfaI5n_KQ Kun nappia napsautetaan, ensin näkyviin tulee `Load`, minkä jälkeen kieliluettelo ja vierityskomponentti ladataan. Odottamisen aikana ikkunan voi sulkea ja latausvirheen sattuessa voi yrittää uudelleen ponnahdusikkunassa.
+GLXeXqmhCV9wpm0sDhpnQA # Integroinnin avainkohdat
+5S4D5z6Hz2Tl3g4mxRNv8A Mukautetun sovelluksen käynnistyskohdassa tuodaan ja kutsutaan ensin `ui/$i18n/_.js`-tiedostosta `init(lang_li, from_lang, initial)`. `I18n(dom)` käyttää oletuksena ajonaikaista kielilistaa. `code_li`-parametrilla voidaan rajoittaa valikoimaa. Kun kieli valitaan, komponentti kutsuu ensin `setLang(code)`-metodia ja suorittaa sen jälkeen halutun `onPick(code)`-funktion. Tässä kohtaa voi esimerkiksi päivittää osoitteen.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Rajapintakuvaus
+4CJZgUmqE3CI5n-rXtHfEQ Oletusviennä `I18n(dom, code_li, pop_dom, onPick)`: kiinnittää kielikuvakkeen napin ja palauttaa `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Nimetty vientifunktio `i18nOpen(pop_dom, code_li, onPick, onClose)` näyttää suoraan kielivalintaikkunan ja palauttaa suljentoiminnon. Esimerkiksi `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/fr/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Bouton de commutation multilingue et fenêtre contextuelle de sélection par défilement virtuel
+1BDo26ed7Sbqq5kSKsbPMQ Intègre la liste des langues de `@i18n.site/lang` et combine `Box` et `Scroll` pour une expérience de commutation linguistique sans rafraîchissement.
+CBdtuwzCeNzu8qfaI5n_KQ Après avoir cliqué sur le bouton, `Load` s'affiche d'abord, puis la liste des langues et le composant de défilement sont chargés. La fenêtre peut être fermée pendant l'attente ; en cas d'échec du chargement, il est possible de réessayer directement depuis la fenêtre contextuelle.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+5S4D5z6Hz2Tl3g4mxRNv8A Pour personnaliser le point d'entrée de l'application, importez et appelez d'abord `init(lang_li, from_lang, initial)` depuis `ui/$i18n/_.js`. `I18n(dom)` utilise par défaut la liste des langues au moment de l'exécution. Spécifier `code_li` permet de limiter la portée. Lors de la sélection, le composant appelle d'abord `setLang(code)`, puis exécute la fonction optionnelle `onPick(code)`, ce qui est adapté pour mettre à jour l'adresse à cet endroit.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Description de l'interface
+4CJZgUmqE3CI5n-rXtHfEQ Exporte par défaut `I18n(dom, code_li, pop_dom, onPick)` : attache le bouton d'icône de langue et renvoie `unmount()`
+zS6vNqYNJq8YEryWIjrb-A La fonction exportée `i18nOpen(pop_dom, code_li, onPick, onClose)` affiche directement la fenêtre de sélection de langue et renvoie la fonction de fermeture. Par exemple : `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ga/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Cnaipe malartaithe teangacha agus pop-up roghnúcháin scrolaithe fhoirmiúil
+1BDo26ed7Sbqq5kSKsbPMQ Comhtháthaigh liosta teangacha `@i18n.site/lang`, agus úsáid `Box` agus `Scroll` chun eispéireas malartaithe teanga gan athnuachan a sholáthar.
+CBdtuwzCeNzu8qfaI5n_KQ Tar éis cliceáil ar an gcnaipe, taispeántar an t-ailbhrí `Load` ar dtús, agus ansin luchtaítear an liosta teangacha agus an comhpháirt scrollaithe. Is féidir é a dhúnadh le linn an fanacht; mura n-éiríonn leis an luchtú, is féidir triail a dhéanamh arís sa dialóg.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí comhtháthaithe
+5S4D5z6Hz2Tl3g4mxRNv8A Léimroinn an aipe saincheaptha: allmhairigh ó `ui/$i18n/_.js` agus glaoigh ar `init(lang_li, from_lang, initial)` ar dtús. Úsáideann `I18n(dom)` liosta teangacha an rith-ama go bhfochtar. Is féidir `code_li` a shonrú chun an raon a theorannú. Nuair a roghnaítear teanga, glaoigh an comhpháirt ar `setLang(code)` ar dtús, agus ansin cuir `onPick(code)` roghnach chun feidhme; is áit oiriúnach í seo chun an seoladh a nuashonrú.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Sonraíocht an chomhéadain
+4CJZgUmqE3CI5n-rXtHfEQ As-soláthar réamhshocraithe `I18n(dom, code_li, pop_dom, onPick)`: nascann sé cnaipe deilbhín teanga agus tugann sé `unmount()` ar ais
+zS6vNqYNJq8YEryWIjrb-A Oscailleann an t-onnmhairigh ainmnithe `i18nOpen(pop_dom, code_li, onPick, onClose)` fuinneog roghnúcháin teanga go díreach agus tugtar feidhm dhúnaithe ar ais. Mar shampla: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/gd/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Putan atharrachaidh iomair-earainn agus uinneag-phopaidse taghaidh le sgroladh bhochd
+1BDo26ed7Sbqq5kSKsbPMQ Cur liosta iomair-earainn `@i18n.site/lang` a-steach, ann an co-bhonn ri `Box` is `Scroll`, gus eòlas atharrachaidh iomair-earainn gun ath-luchdachadh a thoirt.
+CBdtuwzCeNzu8qfaI5n_KQ An dèidh briogadh air a' phutain, nochdaidh `Load` an toiseach, an uair sin luchdaichidh e liosta nan cànanan agus am pàirt-sgrolaidh. Faodar a dhùnadh fhad 's a tha e a' feitheamh; mura rathdaich an luchdachadh, faodar feuchainn a-rithist anns an uinneag-phop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean a' cheangail
+5S4D5z6Hz2Tl3g4mxRNv8A Airson prìomh phuing a ghnàthachadh, thoir a-steach bho `ui/$i18n/_.js` agus gairm `init(lang_li, from_lang, initial)` an toiseach. Cleachdaidh `I18n(dom)` liosta nan cànanan aig àm ruith mar bhun-roghainn. Faodar `code_li` a shònrachadh gus an raon a chuingealachadh. Nuair a thèid roghainn a dhèanamh, gairmidh am pàirt `setLang(code)` an toiseach, an uair sin gairmidh e `onPick(code)` ma tha e ann; tha seo freagarrach airson an seòladh a ùrachadh an seo.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir chleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mìneachadh eadar-aghaidh
+4CJZgUmqE3CI5n-rXtHfEQ Foillseachadh àbhaisteach `I18n(dom, code_li, pop_dom, onPick)`: ceanglaicheas putan icon iomair-earainn is thilleas `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Tha an às-mhàil ainmichte `i18nOpen(pop_dom, code_li, onPick, onClose)` a' fosgladh uinneag taghaidh chànan gu dìreach agus a' tilleadh gnìomh dùnaidh. Mar eisimpleir: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/gl/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Botón de cambio de idioma e xanela emerxente de selección con desprazamento virtual
+1BDo26ed7Sbqq5kSKsbPMQ Integra a lista de idiomas de `@i18n.site/lang` e combina `Box` e `Scroll` para ofrecer unha experiencia de cambio de idioma sen recargar a páxina.
+CBdtuwzCeNzu8qfaI5n_KQ Despois de premer no botón, aparece primeiro `Load` e, a continuación, cárganse a lista de idiomas e o compoñente de desprazamento. Pódese pechar mentres se agarda; se a carga falla, pódese reintentar desde a xanela emerxente.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+5S4D5z6Hz2Tl3g4mxRNv8A Para personalizar o punto de entrada da aplicación, importe e chame primeiro a `init(lang_li, from_lang, initial)` desde `ui/$i18n/_.js`. `I18n(dom)` utiliza por defecto a lista de idiomas do tempo de execución. Ao especificar `code_li`, pódese limitar o ámbito. Cando se selecciona unha opción, o compoñente chama primeiro a `setLang(code)` e, despois, executa a función opcional `onPick(code)`, polo que é axeitado actualizar aquí o enderezo.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrición da interface
+4CJZgUmqE3CI5n-rXtHfEQ Por defecto, exporta `I18n(dom, code_li, pop_dom, onPick)`: monta o botón coa bandeira do idioma e devolve `unmount()`
+zS6vNqYNJq8YEryWIjrb-A O método exportado con nome `i18nOpen(pop_dom, code_li, onPick, onClose)` mostra directamente a xanela de selección de idiomas e devolve a función para pechala. Por exemplo, `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/gu/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # મલ્ટી-ભાષા સ્વિચિંગ બટન અને વર્ચ્યુઅલ સ્ક્રોલિંગ પસંદગી પોપ-અપ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ભાષા યાદીને એકત્રિત કરી, `Box` અને `Scroll` ના સંયોજનથી રિફ્રેશ વગર ભાષા સ્વિચિંગનો અનુભવ પ્રદાન કરે છે.
+CBdtuwzCeNzu8qfaI5n_KQ બટન ક્લિક કર્યા પછી પહેલાં `Load` પોપ-અપ દેખાવો, ત્યારબાદ ભાષા યાદી અને સ્ક્રોલિંગ ઘટક લોડ કરો. રાહ જોતી વખતે તે બંધ કરી શકાય છે, લોડિંગ નિષ્ફળ જાય તો પોપ-અપમાં ફરી પ્રયાસ કરી શકાય છે.
+GLXeXqmhCV9wpm0sDhpnQA # એકીકરણના મુખ્ય બિંદુઓ
+5S4D5z6Hz2Tl3g4mxRNv8A કસ્ટમ એપ્લિકેશન એન્ટ્રી પહેલાં `ui/$i18n/_.js` માંથી આયાત કરીને `init(lang_li, from_lang, initial)` નો કૉલ કરો. `I18n(dom)` ડિફૉલ્ટ રીતે રનટાઇમ ભાષા યાદીનો ઉપયોગ કરે છે. `code_li` નિર્દિષ્ટ કરવાથી વ્યાપ મર્યાદિત કરી શકાય છે. પસંદગી થતાં ઘટક પહેલાં `setLang(code)` નો કૉલ કરે છે, ત્યારબાદ વૈકલ્પિક `onPick(code)` ચલાવે છે, જે અહીં સરનામું અપડેટ કરવા માટે યોગ્ય છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ઇન્ટરફેસ વર્ણન
+4CJZgUmqE3CI5n-rXtHfEQ ડિફોલ્ટ ઍક્સપોર્ટ `I18n(dom, code_li, pop_dom, onPick)` : ભાષા આઈકોન બટન મોંટ કરે અને `unmount()` પરત કરે
+zS6vNqYNJq8YEryWIjrb-A નેમ્ડ એક્સપોર્ટ `i18nOpen(pop_dom, code_li, onPick, onClose)` સીધું ભાષા-પસંદગી વિન્ડો દેખાવે છે અને બંધ કરવાનું ફંક્શન પાછું આપે છે. ઉદાહરણ તરીકે `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/he/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # כפתור לסירוגין בין שפות וחלון קופץ לבחירה באמצעות גלילה וירטואלית
+1BDo26ed7Sbqq5kSKsbPMQ משלב את רשימת השפות של `@i18n.site/lang`, יחד עם `Box` ו-`Scroll`, כדי לאפשר סירוגין בין שפות ללא טעינה מחדש.
+CBdtuwzCeNzu8qfaI5n_KQ לאחר לחיצה על הכפתור מופיעה תחילה הודעת `Load`, ולאחר מכן נטענים רשימת השפות ורכיב הגלילה. ניתן לסגור את החלון בזמן ההמתנה, ובמקרה של כישלון בטעינה ניתן לנסות שוב מתוך החלון.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח לשילוב
+5S4D5z6Hz2Tl3g4mxRNv8A כניסת היישום המותאם אישית מייבאת ומקריאה תחילה את `init(lang_li, from_lang, initial)` מתוך `ui/$i18n/_.js`. `I18n(dom)` משתמש ברירת מחדל ברשימת השפות של זמן הפעולה. ציון `code_li` מגביל את הטווח. בעת בחירה הרכיב קורא תחילה את `setLang(code)`, ולאחר מכן את `onPick(code)` האופציונלית, וזו נקודת האחיזה המתאימה לעדכון הכתובת.
+TavC9qa-0VxLnyqVAHBTug # דוגמה לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # תיאור הממשק
+4CJZgUmqE3CI5n-rXtHfEQ מיצא כברירת מחדל את `I18n(dom, code_li, pop_dom, onPick)`: מצמיד את כפתור סמל השפה ומחזיר את `unmount()`
+zS6vNqYNJq8YEryWIjrb-A היצוא המכונה `i18nOpen(pop_dom, code_li, onPick, onClose)` פותח ישירות חלון בחירת שפה ומחזיר פונקציית סגירה. לדוגמה: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/hi/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # बहुभाषी स्विच बटन और वर्चुअल स्क्रॉल चयन पॉप-अप
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` की भाषा सूची को एकीकृत करें, `Box` और `Scroll` के साथ मिलकर बिना रिफ्रेश किए भाषा स्विच करने का अनुभव प्रदान करें।
+CBdtuwzCeNzu8qfaI5n_KQ बटन पर क्लिक करने के बाद पहले `Load` पॉप अप होता है, फिर भाषा सूची और स्क्रॉलिंग कंपोनेंट लोड होते हैं। प्रतीक्षा के दौरान इसे बंद किया जा सकता है, और लोडिंग विफल होने पर पॉप-अप के अंदर पुनः प्रयास किया जा सकता है।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+5S4D5z6Hz2Tl3g4mxRNv8A कस्टम ऐप एंट्री पॉइंट पहले `ui/$i18n/_.js` से `init(lang_li, from_lang, initial)` import करके call करता है। `I18n(dom)` डिफ़ॉल्ट रूप से रनटाइम भाषा सूची का उपयोग करता है। `code_li` निर्दिष्ट करके सीमा को संहृत किया जा सकता है। चयन पर कंपोनेंट पहले `setLang(code)` call करता है, फिर वैकल्पिक `onPick(code)` निष्पादित करता है; यहाँ URL अपडेट करना उपयुक्त है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफ़ेस विवरण
+4CJZgUmqE3CI5n-rXtHfEQ डिफ़ॉल्ट रूप से `I18n(dom, code_li, pop_dom, onPick)` एक्सपोर्ट करता है: भाषा आइकन बटन को माउंट करता है और `unmount()` लौटाता है
+zS6vNqYNJq8YEryWIjrb-A नामित export `i18nOpen(pop_dom, code_li, onPick, onClose)` सीधे भाषा चयन विंडो पॉप अप करता है और close फ़ंक्शन लौटाता है। उदाहरण: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/hr/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Gumb za prebacivanje jezika i iskačući prozor za odabir putem virtualnog pomicanja
+1BDo26ed7Sbqq5kSKsbPMQ Integrira popis jezika iz `@i18n.site/lang` te, u kombinaciji s `Box` i `Scroll`, omogućuje prebacivanje jezika bez osvježavanja stranice
+CBdtuwzCeNzu8qfaI5n_KQ Nakon pritiska na gumb najprije se otvori skočni prozor `Load`, a zatim se učitaju popis jezika i komponenta za pomicanje. Tijekom čekanja može se zatvoriti, a u slučaju neuspjelog učitavanja pokušaj se može ponoviti iz skočnog prozora.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+5S4D5z6Hz2Tl3g4mxRNv8A Za prilagođeni ulaz u aplikaciju najprije uvezite i pozovite `init(lang_li, from_lang, initial)` iz `ui/$i18n/_.js`. `I18n(dom)` po zadani koristi popis jezika tijekom izvršavanja. Zadanjem `code_li` može se ograničiti raspon. Pri odabiru komponenta najprije poziva `setLang(code)`, a zatim izvršava opcionalni `onPick(code)`, što je prikladno za ažuriranje adrese.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis sučelja
+4CJZgUmqE3CI5n-rXtHfEQ Zadani izvoz `I18n(dom, code_li, pop_dom, onPick)`: pričvršćuje gumb s ikonom jezika i vraća `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Nazivani izvoz `i18nOpen(pop_dom, code_li, onPick, onClose)` izravno otvara prozor za odabir jezika i vraća funkciju za zatvaranje. Na primjer `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/hu/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Többnyelvű váltógomb és virtuális görgetéses kiválasztási pop-up ablak
+1BDo26ed7Sbqq5kSKsbPMQ Integrálja az `@i18n.site/lang` nyelvjegyzéket, és a `Box` valamint a `Scroll` segítségével frissítés nélküli nyelvváltási élményt kínál.
+CBdtuwzCeNzu8qfaI5n_KQ A gombra kattintva először megjelenik a `Load`, majd betöltődik a nyelvjegyzék és a görgetőkomponens. A várakozás alatt bezárható, betöltési hiba esetén pedig az előugró ablakban újra megpróbálható.
+GLXeXqmhCV9wpm0sDhpnQA # Bekapcsolási tudnivalók
+5S4D5z6Hz2Tl3g4mxRNv8A A testreszabott alkalmazás belépési pontja először a `ui/$i18n/_.js` fájlból importálja és meghívja az `init(lang_li, from_lang, initial)` függvényt. Az `I18n(dom)` alapértelmezés szerint a futásidőbeli nyelvjegyzéket használja. A `code_li` megadásával korlátozható a tartomány. Kiválasztáskor a komponens először a `setLang(code)` függvényt hívja meg, majd végrehajtja az opcionális `onPick(code)` függvényt; ide illik a cím frissítése is.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfészleírás
+4CJZgUmqE3CI5n-rXtHfEQ Alapértelmezés szerint exportálja az `I18n(dom, code_li, pop_dom, onPick)` függvényt: csatolja a nyelvi ikon gombját, és visszaadja az `unmount()` függvényt
+zS6vNqYNJq8YEryWIjrb-A A névvel exportált `i18nOpen(pop_dom, code_li, onPick, onClose)` függvény közvetlenül megnyitja a nyelvválasztó ablakot, és egy bezáró függvényt ad vissza. Példa: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/hy/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Մարտկոցը լեզուների միջև անցնելու և վիրտուալ սահքով ընտրության պատուհանի համար
+1BDo26ed7Sbqq5kSKsbPMQ Ինտեգրեք `@i18n.site/lang` լեզուների ցանկը՝ `Box`-ի և `Scroll`-ի հետ համատեղ՝ առանց էջը թարմացնելու լեզու փոխելու փորձառություն ապահովելու համար։
+CBdtuwzCeNzu8qfaI5n_KQ Կոճակը սեղմելուց հետո նախ հայտնվում է `Load` պատուհանը, ապա բեռնվում են լեզուների ցանկն ու սահող բաղադրիչը։ Սպասելիս կարելի է փակել, իսկ բեռնման ձախողման դեպքում կարելի է կրկին փորձել պատուհանի ներսում։
+GLXeXqmhCV9wpm0sDhpnQA # Ինտեգրման հիմնական կետեր
+5S4D5z6Hz2Tl3g4mxRNv8A Պատվերով կիրառման մուտքի կետը նախ `ui/$i18n/_.js`-ից ներմուծում և կանչում է `init(lang_li, from_lang, initial)`-ը։ `I18n(dom)`-ը լռելյայն օգտագործում է ընթացիկ ժամանակի լեզուների ցանկը։ `code_li` նշելով կարելի է սահմանափակել տիրույթը։ Ընտրության դեպքում բաղադրիչը նախ կանչում է `setLang(code)`-ը, ապա՝ պարտադիր չէ՝ `onPick(code)`-ը․ հենց այստեղ հարմար է թարմացնել հասցեն։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Ինտերֆեյսի նկարագրություն
+4CJZgUmqE3CI5n-rXtHfEQ `I18n(dom, code_li, pop_dom, onPick)`-ը դեֆոլտային կերպով արտածվում է․ կապում է լեզվի պատկերակի կոճակը և վերադարձնում `unmount()`-ը
+zS6vNqYNJq8YEryWIjrb-A Անվանումով արտահանվող `i18nOpen(pop_dom, code_li, onPick, onClose)`-ը անմիջապես բացում է լեզվի ընտրության պատուհան և վերադարձնում փակման ֆունկցիա։ Օրինակ՝ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`։
+@README.md/id/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Tombol alih bahasa dan pop-up pemilihan gulir virtual
+1BDo26ed7Sbqq5kSKsbPMQ Integrasikan daftar bahasa `@i18n.site/lang`, lalu kombinasikan dengan `Box` dan `Scroll` untuk menyediakan pengalaman beralih bahasa tanpa menyegarkan halaman.
+CBdtuwzCeNzu8qfaI5n_KQ Setelah tombol diklik, `Load` akan muncul terlebih dahulu, lalu daftar bahasa dan komponen gulir akan dimuat. Anda dapat menutupnya saat menunggu, dan jika pemuatan gagal, Anda dapat mencoba lagi di dalam jendela pop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Poin integrasi
+5S4D5z6Hz2Tl3g4mxRNv8A Untuk memulai aplikasi kustom, impor dan panggil `init(lang_li, from_lang, initial)` dari `ui/$i18n/_.js` terlebih dahulu. `I18n(dom)` secara default menggunakan daftar bahasa saat runtime. Anda dapat menentukan `code_li` untuk membatasi cakupannya. Saat sebuah pilihan dipilih, komponen akan memanggil `setLang(code)` terlebih dahulu, lalu menjalankan `onPick(code)` yang bersifat opsional. Bagian ini cocok untuk memperbarui alamat.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Deskripsi antarmuka
+4CJZgUmqE3CI5n-rXtHfEQ Secara default mengekspor `I18n(dom, code_li, pop_dom, onPick)`: memasang tombol ikon bahasa dan mengembalikan `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Ekspor bernama `i18nOpen(pop_dom, code_li, onPick, onClose)` langsung menampilkan jendela pemilihan bahasa dan mengembalikan fungsi penutup. Contohnya: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/is/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Tölkuvalshnappur og sprettigluggi fyrir val í sýndarleysingu
+1BDo26ed7Sbqq5kSKsbPMQ Samþætta tungumálayfirferðina úr `@i18n.site/lang` og nota `Box` ásamt `Scroll` til að bjóða upp á tungumálabreytingu án endurhlaðningar.
+CBdtuwzCeNzu8qfaI5n_KQ Eftir að smellt er á hnappinn birtist fyrst `Load`, en síðan eru tungumáalisti og rúllutæki hlaðin. Á biðartíma er hægt að loka glugganum, og ef hleðslan mistekst er hægt að reyna aftur í sprettiglugganum.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði
+5S4D5z6Hz2Tl3g4mxRNv8A Í sérsniðnum forritamegin er fyrst innflutt úr `ui/$i18n/_.js` og kallað á `init(lang_li, from_lang, initial)`. `I18n(dom)` notar sjálfgefið tungumáalistann í keyrslutíma. Með því að tilgreina `code_li` er hægt að takmarka umfangið. Þegar valið er kallar tækið fyrst `setLang(code)` og síðan valfrjálsa `onPick(code)`, sem er hentugt til að uppfæra heimilisfangið hér.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Lýsing á viðmóti
+4CJZgUmqE3CI5n-rXtHfEQ Sjálfgefin útflutningur `I18n(dom, code_li, pop_dom, onPick)`: festir tungumálstáknahnappinn og skilar `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Nafngreint útflutningur `i18nOpen(pop_dom, code_li, onPick, onClose)` birtir beint tungumálavalsglugga og skilar lokunarfalli. Til dæmis: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/it/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Pulsante di cambio lingua e popup di selezione per lo scorrimento virtuale
+1BDo26ed7Sbqq5kSKsbPMQ Integra la lista di lingue di `@i18n.site/lang` e, combinando `Box` e `Scroll`, offre un'esperienza di cambio lingua senza ricaricamento.
+CBdtuwzCeNzu8qfaI5n_KQ Dopo aver cliccato il pulsante, viene prima mostrato `Load`, poi vengono caricati l'elenco delle lingue e il componente di scorrimento. È possibile chiudere durante l'attesa; in caso di errore nel caricamento si può riprovare all'interno della finestra pop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+5S4D5z6Hz2Tl3g4mxRNv8A Per un punto di ingresso dell'applicazione personalizzato, importare prima da `ui/$i18n/_.js` e chiamare `init(lang_li, from_lang, initial)`. `I18n(dom)` utilizza di default l'elenco delle lingue in runtime. Specificando `code_li` è possibile limitarne l'ambito. Al momento della selezione, il componente chiama prima `setLang(code)`, poi esegue l'eventuale `onPick(code)`, adatto per aggiornare l'indirizzo in questo punto.
+TavC9qa-0VxLnyqVAHBTug # Uso l'esempio
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrizione dell'interfaccia
+4CJZgUmqE3CI5n-rXtHfEQ Esportazione predefinita di `I18n(dom, code_li, pop_dom, onPick)`: monta il pulsante dell'icona della lingua e restituisce `unmount()`
+zS6vNqYNJq8YEryWIjrb-A L'esportazione nominata `i18nOpen(pop_dom, code_li, onPick, onClose)` apre direttamente la finestra di selezione della lingua e restituisce la funzione di chiusura. Ad esempio `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ja/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # 多言語切り替えボタンと仮想スクロール選択ポップアップ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` の言語リストを統合し、`Box` と `Scroll` を組み合わせてリフレッシュなしの言語切り替え体験を提供します。
+CBdtuwzCeNzu8qfaI5n_KQ ボタンをクリックすると、まず `Load` がポップアップ表示され、続いて言語リストとスクロールコンポーネントを読み込みます。待機中は閉じることができ、読み込み失敗時はポップアップ内で再試行できます。
+GLXeXqmhCV9wpm0sDhpnQA # 導入のポイント
+5S4D5z6Hz2Tl3g4mxRNv8A カスタムアプリケーションのエントリでは、まず `ui/$i18n/_.js` から `init(lang_li, from_lang, initial)` をインポートして呼び出します。`I18n(dom)` はデフォルトで実行時の言語リストを使用します。`code_li` を指定すると範囲を限定できます。選択時にコンポーネントはまず `setLang(code)` を呼び出し、次にオプションの `onPick(code)` を実行します。ここで URL を更新するのが適しています。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # インターフェース説明
+4CJZgUmqE3CI5n-rXtHfEQ デフォルトで `I18n(dom, code_li, pop_dom, onPick)` をエクスポート：言語アイコンボタンをマウントし、`unmount()` を返します。
+zS6vNqYNJq8YEryWIjrb-A 名前付きエクスポートの `i18nOpen(pop_dom, code_li, onPick, onClose)` は、言語選択ウィンドウを直接ポップアップ表示し閉じる関数を返します。例えば `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`。
+@README.md/ka/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # მრავალენოვანი გადართვის ღილაკი და ვირტუალური სვლის შერჩის პოპ-აპ ფანჯარა
+1BDo26ed7Sbqq5kSKsbPMQ ინტეგრირეთ `@i18n.site/lang` ენების სია და გამოიყენეთ `Box` და `Scroll` გვერდის გადატვირთვის გარეშე ენის შეცვლის გამოცდილებისთვის.
+CBdtuwzCeNzu8qfaI5n_KQ ღილაკზე დაჭერის შემდეგ ჯერ გამოჩნდება `Load`, შემდეგ კი ჩატვირთვება ენების სია და სქროლვის კომპონენტი. მოლოდინში ფანჯარის დახურვა შესაძლებელია; ჩატვირთვის შეცდომის შემთხვევაში პოპ-აპში ხელახლა სცადეთ.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრირების ძირითადი პუნქტები
+5S4D5z6Hz2Tl3g4mxRNv8A მორგებული აპლიკაციის შესასვლელი ჯერ `ui/$i18n/_.js`-დან იმპორტირებს და `init(lang_li, from_lang, initial)`-ს იძახებს. `I18n(dom)` დეფოლტურად იყენებს რუნტაიმის ენების სიას. `code_li`-ის მითითებით დიაპაზონის შეზღუდვაა შესაძლებელი. არჩევისას კომპონენტი ჯერ `setLang(code)`-ს იძახებს, შემდეგ კი სურვილისამებრ `onPick(code)`-ს — აქ შესაფერისია მისამართის განახლება.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ინტერფეისის აღწერა
+4CJZgUmqE3CI5n-rXtHfEQ დეფოლტურად ექსპორტდება `I18n(dom, code_li, pop_dom, onPick)`：ამაგრებს ენის ღილაკის იკონას და აბრუნებს `unmount()`-ს
+zS6vNqYNJq8YEryWIjrb-A byname ექსპორტი `i18nOpen(pop_dom, code_li, onPick, onClose)` პირდაპირ ახსნის ენის შერჩის ფანჯარას და დახურვის ფუნქციას აბრუნებს. მაგალითად: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/kk/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Көп тілді ауыстыру түймесі мен виртуалды айналдыруды таңдау терезесі
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` тілдер тізімін біріктіріп, `Box` пен `Scroll` арқылы бетті жаңартпай тіл ауыстыру тәжірибесін ұсынады.
+CBdtuwzCeNzu8qfaI5n_KQ Түймені басқаннан кейін алдымен `Load` терезесі ашылады, содан кейін тілдер тізімі мен скролл компоненті жүктеледі. Күту кезінде жабуға болады, ал жүктеу сәтсіз аяқталса, терезе ішінде қайта қайталауға болады.
+GLXeXqmhCV9wpm0sDhpnQA # Біріктіру нүктелері
+5S4D5z6Hz2Tl3g4mxRNv8A Жеке қолданба кіріс нүктесінде алдымен `ui/$i18n/_.js` файлынан импорттап, `init(lang_li, from_lang, initial)` функциясын шақыру керек. `I18n(dom)` әдепкі бойынша іске қосу кезіндегі тілдер тізімін пайдаланады. `code_li` көрсетілсе, ауқымды шектеуге болады. Таңдалған кезде компонент алдымен `setLang(code)` функциясын, содан кейін опциялық `onPick(code)` функциясын орындайды; мұнда мекенжайды жаңартуға ыңғайлы.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс сипаттамасы
+4CJZgUmqE3CI5n-rXtHfEQ Үнсіз тәсіл ретінде `I18n(dom, code_li, pop_dom, onPick)` экспорты: тіл белгішесінің батырмасын орнатып, `unmount()` қайтарады
+zS6vNqYNJq8YEryWIjrb-A Атаулы экспорт `i18nOpen(pop_dom, code_li, onPick, onClose)` тілдерді таңдау терезесін тікелей ашып, жабу функциясын қайтарады. Мысалы: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/km/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ប៊ូតុងប្តូរភាសា និងបង្អួចបោះឆ្នោតជ្រើសរើសរុលវិច្ចរ
+1BDo26ed7Sbqq5kSKsbPMQ បញ្ចូលបញ្ជីភាសា `@i18n.site/lang` ដោយរួមបញ្ចូលជាមួយ `Box` និង `Scroll` ដើម្បីផ្តល់នូវបទពិសោធន៍ប្តូរភាសាដោយមិនចាំបាច់ផ្ទុំទំព័រឡើងវិញ។
+CBdtuwzCeNzu8qfaI5n_KQ បន្ទាប់ពីចុចប៊ូតុង បង្ហាញ `Load` ជាមុន រួចផ្ទុកបញ្ជីភាសា និងសមាសភាគរុញ។ អាចបិទបានក្នុងអំឡុងរង់ចាំ ហើយបើផ្ទុកបរាជ័យ អាចសាកល្បងឡើងវិញក្នុងបង្អួចប៉ុបអ៊ាប់។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗសម្រាប់តភ្ជាប់
+5S4D5z6Hz2Tl3g4mxRNv8A ចំពោះចំណុចចូលកម្មវិធីដែលកំណត់ផ្ទាល់ ត្រូវនាំចូលពី `ui/$i18n/_.js` ហើយហៅ `init(lang_li, from_lang, initial)`។ `I18n(dom)` ប្រើបញ្ជីភាសានៅពេលដំណើរការជាមតិដើម។ ការកំណត់ `code_li` អាចកម្រិតវិសាលភាពបាន។ នៅពេលជ្រើស សមាសភាគនឹងហៅ `setLang(code)` ជាមុន រួចប្រតិបត្តិ `onPick(code)` ដែលជាជម្រើស ស័ក្តិសមសម្រាប់ធ្វើបច្ចុប្បន្នភាពអាសយដ្ឋាននៅទីនេះ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ការពិពណ៌នាអំពីអ៊ីនធឺហ្វេស៍
+4CJZgUmqE3CI5n-rXtHfEQ ដោយធម្មតា នាំចេញ `I18n(dom, code_li, pop_dom, onPick)`៖ ភ្ជាប់ប៊ូតុងរូបតំណាងភាសា និងបង្ហាញ `unmount()`
+zS6vNqYNJq8YEryWIjrb-A នាំចេញដោយកំណត់ឈ្មោះ `i18nOpen(pop_dom, code_li, onPick, onClose)` បង្ហាញបង្អួចជ្រើសភាសាដោយផ្ទាល់ ហើយប្រគល់អនុគមន៍បិទត្រឡប់មកវិញ។ ឧទាហរណ៍ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`។
+@README.md/kn/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ಬಹುಭಾಷೆ ಬದಲಾವಣೆ ಬಟನ್ ಮತ್ತು ವರ್ಚುವಲ್ ಸ್ಕ್ರೋಲ್ ಆಯ್ಕೆ ಪಾಪ್-ಅಪ್
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ಭಾಷಾ ಪಟ್ಟಿಯನ್ನು ಸಂಯೋಜಿಸಿ, `Box` ಮತ್ತು `Scroll` ಜೊತೆಗೆ ರಿಫ್ರೇಶ್ ಇಲ್ಲದೆ ಭಾಷೆ ಬದಲಾವಣೆ ಅನುಭವವನ್ನು ನೀಡಲಾಗುತ್ತದೆ.
+CBdtuwzCeNzu8qfaI5n_KQ ಬಟನ್‌ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿದ ನಂತರ ಮೊದಲು `Load` ಪಾಪ್-ಅಪ್ ಆಗುತ್ತದೆ, ನಂತರ ಭಾಷಾ ಪಟ್ಟಿ ಮತ್ತು ಸ್ಕ್ರೋಲ್ ಕಂಪೋನೆಂಟ್‌ ಅನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಕಾಯುತ್ತಿರುವಾಗ ಇದನ್ನು ಮುಚ್ಚಬಹುದು; ಲೋಡ್ ವಿಫಲವಾದರೆ ಪಾಪ್-ಅಪ್‌ನಲ್ಲೇ ಮರುಪ್ರಯತ್ನಿಸಬಹುದು.
+GLXeXqmhCV9wpm0sDhpnQA # ಏಕೀಕರಣದ ಮುಖ್ಯ ಅಂಶಗಳು
+5S4D5z6Hz2Tl3g4mxRNv8A ಕಸ್ಟಮ್ ಅಪ್ಲಿಕೇಶನ್‌ನ ಎಂಟ್ರಿ ಪಾಯಿಂಟ್‌ನಲ್ಲಿ ಮೊದಲು `ui/$i18n/_.js` ನಿಂದ ಇಂಪೋರ್ಟ್ ಮಾಡಿ `init(lang_li, from_lang, initial)` ಅನ್ನು ಕರೆಯಿರಿ. `I18n(dom)` ಡೀಫಾಲ್ಟ್ ಆಗಿ ರನ್‌ಟೈಮ್ ಭಾಷಾ ಪಟ್ಟಿಯನ್ನು ಬಳಸುತ್ತದೆ. `code_li` ಅನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸುವ ಮೂಲಕ ವ್ಯಾಪ್ತಿಯನ್ನು ಮಿತಿಗೊಳಿಸಬಹುದು. ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಕಂಪೋನೆಂಟ್ ಮೊದಲು `setLang(code)` ಅನ್ನು ಕರೆದು, ನಂತರ ಐಚ್ಛಿಕವಾದ `onPick(code)` ಅನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ; ಇಲ್ಲಿ ವಿಳಾಸವನ್ನು ನವೀಕರಿಸಲು ಇದು ಸೂಕ್ತವಾಗಿದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ಇಂಟರ್‌ಫೇಸ್ ವಿವರಣೆ
+4CJZgUmqE3CI5n-rXtHfEQ ಡೀಫಾಲ್ಟ್ ಆಗಿ `I18n(dom, code_li, pop_dom, onPick)` ಅನ್ನು ರಫ್ತು ಮಾಡುತ್ತದೆ: ಭಾಷಾ ಐಕಾನ್ ಬಟನ್ ಅನ್ನು ಮೌಂಟ್ ಮಾಡಿ `unmount()` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+zS6vNqYNJq8YEryWIjrb-A ನೇಮ್‌ಡ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `i18nOpen(pop_dom, code_li, onPick, onClose)` ಭಾಷಾ ಆಯ್ಕೆ ವಿಂಡೋವನ್ನು ನೇರವಾಗಿ ಪಾಪ್-ಅಪ್ ಮಾಡಿ ಮುಚ್ಚುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಉದಾಹರಣೆಗೆ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ko/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # 다국어 전환 버튼 및 가상 스크롤 선택 팝업
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` 언어 목록을 통합하고 `Box`와 `Scroll`을 결합하여 페이지 새로고침 없이 언어를 전환할 수 있는 경험을 제공합니다.
+CBdtuwzCeNzu8qfaI5n_KQ 버튼을 클릭하면 먼저 `Load`가 팝업된 후 언어 목록과 스크롤 컴포넌트가 로드됩니다. 대기 중에는 닫을 수 있으며, 로딩에 실패할 경우 팝업 내에서 다시 시도할 수 있습니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+5S4D5z6Hz2Tl3g4mxRNv8A 사용자 정의 애플리케이션 진입점에서는 먼저 `ui/$i18n/_.js`에서 `init(lang_li, from_lang, initial)`을 가져와 호출합니다. `I18n(dom)`은 기본적으로 런타임 언어 목록을 사용합니다. `code_li`를 지정하면 범위를 제한할 수 있습니다. 선택 시 컴포넌트는 먼저 `setLang(code)`를 호출한 다음 선택적 `onPick(code)`를 실행하므로, 이 지점에서 주소를 업데이트하는 데 적합합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 인터페이스 설명
+4CJZgUmqE3CI5n-rXtHfEQ 기본 내보내기 `I18n(dom, code_li, pop_dom, onPick)`：언어 아이콘 버튼을 마운트하고 `unmount()` 반환
+zS6vNqYNJq8YEryWIjrb-A 명명된 내보내기 `i18nOpen(pop_dom, code_li, onPick, onClose)`는 언어 선택 창을 바로 팝업하고 닫기 함수를 반환합니다. 예: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ku/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Dûmên guhertina zimanî û pencera hilbijartina skrola virtual
+1BDo26ed7Sbqq5kSKsbPMQ Lihevhatina lîsteya zimanên `@i18n.site/lang` bi `Box` û `Scroll` re, ezmûneke guherandina ziman bê nûvekirina rûpelê pêşkêş dike.
+CBdtuwzCeNzu8qfaI5n_KQ Piştî ku bişkojka tê klîkkirin, pêşî `Load` derdikeve, paşê lîsteya ziman û pêkhateya skrolê tê barkirin. Dema bendê dikare were girtin; heke barkirin têk biçe, di nav pencereya derketî de ji nû ve dikare were ceribandin.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+5S4D5z6Hz2Tl3g4mxRNv8A Di destpêka sepandina xweber de, pêşî ji `ui/$i18n/_.js` tê wergirtin û `init(lang_li, from_lang, initial)` tê banga kirin. `I18n(dom)` bi awayê bingehîn lîsteya zimanên dema xebatê bi kar tîne. Bi diyarkirina `code_li` rêjeyê dikare were sînordarkirin. Dema hilbijartinê, pêkhate pêşî `setLang(code)` bang dike, paşê `onPick(code)` ya vebijarkî pêk tîne; ev cihê guncav e ku li vir navnîşan were nûkirin.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Danasîna navberrûyê
+4CJZgUmqE3CI5n-rXtHfEQ Bi awayê bingehîn `I18n(dom, code_li, pop_dom, onPick)` derdixe: bişkojka îkona ziman saz dike û `unmount()` vedigere
+zS6vNqYNJq8YEryWIjrb-A Fonksiyona navkirî ya derxistinê `i18nOpen(pop_dom, code_li, onPick, onClose)` rasterast pencereya hilbijartina ziman derdixe û fonksiyona girtinê vedigere. Mînak: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ky/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Көп тилдүү которуу баскычы жана виртуалдык скролл тандоо поп-апы
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` тилдер тизимин интеграциялап, `Box` жана `Scroll` компоненттерин айкалыштыруу аркылуу бараканы жаңылоосуз тилди алмаштыруу мүмкүнчүлүгүн камсыздайт.
+CBdtuwzCeNzu8qfaI5n_KQ Түймөнү баскандан кийин адегенде `Load` чыгат, андан соң тилдердин тизмеси жана скролл компонент жүктөлөт. Күтүп турганда терезени жабууга болот, жүктөө ишке ашпаса, терезенин ичинен кайра аракет кылсаңыз болот.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциялоонун негизги жолдору
+5S4D5z6Hz2Tl3g4mxRNv8A Ылайыкташтырылган колдонмону иштетүү үчүн адегенде `ui/$i18n/_.js` файлынан импорттоп, `init(lang_li, from_lang, initial)` функциясын чакырыңыз. `I18n(dom)` демейкиде иштөө учурундагы тилдердин тизмесин колдонот. `code_li` көрсөтүлсө, диапазонду чектөөгө болот. Тандоо жасалганда компонент адегенде `setLang(code)` функциясын чакырып, андан соң талап кылынган `onPick(code)` функциясын аткарат; даректи ушул жерден жаңыртуу үчүн ыңгайлуу.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс жөнүндө маалымат
+4CJZgUmqE3CI5n-rXtHfEQ Демейкинде `I18n(dom, code_li, pop_dom, onPick)` функциясын экспорттоо: тил белгисинин баскычын орнотуп, `unmount()` функциясын кайтарат
+zS6vNqYNJq8YEryWIjrb-A Аталышы менен экспорттолгон `i18nOpen(pop_dom, code_li, onPick, onClose)` функциясы тил тандоо терезесин түздөн-түз ачып, аны жабуучу функцияны кайтарат. Мисалы: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/lo/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ປຸ່ມສະຫຼັບພາສາ ແລະ ໜ້າຕ່າງປັອບອັບເລືອກການເລື່ອນເຊີງສົມມຸດ
+1BDo26ed7Sbqq5kSKsbPMQ ລວມເອົາລາຍການພາສາຈາກ `@i18n.site/lang`, ໂດຍປະສານກັບ `Box` ແລະ `Scroll` ເພື່ອສະໜອງປະສົບການປ່ຽນພາສາໂດຍບໍ່ຕ້ອງໂຫຼດໜ້າໃໝ່.
+CBdtuwzCeNzu8qfaI5n_KQ ເມື່ອກົດປຸ່ມແລ້ວ ຈະມີ `Load` ເປີດຂຶ້ນກ່ອນ ແລ້ວຈຶ່ງໂຫຼດລາຍການພາສາ ແລະ ອົງປະກອບການເລື່ອນ. ໃນຂະນະລໍຖ້າສາມາດປິດໄດ້, ຖ້າໂຫຼດລົ້ມເຫຼືອສາມາດລອງໃໝ່ໄດ້ໃນໜ້າຕ່າງ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+5S4D5z6Hz2Tl3g4mxRNv8A ສຳລັບຈຸດເລີ່ມຕົ້ນຂອງແອັບພລິເຄຊັນທີ່ກຳນົດເອງ ໃຫ້ນຳເຂົ້າ ແລະ ເອີ້ນໃຊ້ `init(lang_li, from_lang, initial)` ຈາກ `ui/$i18n/_.js` ກ່ອນ. `I18n(dom)` ຈະໃຊ້ລາຍການພາສາໃນເວລາເຮັດວຽກເປັນຄ່າເລີ່ມຕົ້ນ. ການກຳນົດ `code_li` ສາມາດຈຳກັດຂອບເຂດໄດ້. ເມື່ອເລືອກແລ້ວ ອົງປະກອບຈະເອີ້ນໃຊ້ `setLang(code)` ກ່ອນ ແລ້ວຈຶ່ງດຳເນີນການ `onPick(code)` ທີ່ເລືອກໄດ້ ເຊິ່ງເໝາະສົມໃຊ້ສຳລັບອັບເດດທີ່ຢູ່ໃນຂັ້ນຕອນນີ້.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ຄຳອະທິບາຍໂຕເຊື່ອມຕໍ່ API
+4CJZgUmqE3CI5n-rXtHfEQ ສົ່ງອອກ `I18n(dom, code_li, pop_dom, onPick)` ເປັນຄ່າເລີ່ມຕົ້ນ: ຕິດຕັ້ງປຸ່ມໄອຄອນພາສາ ແລະ ສົ່ງຄືນ `unmount()`
+zS6vNqYNJq8YEryWIjrb-A ການສົ່ງອອກທີ່ຕັ້ງຊື່ `i18nOpen(pop_dom, code_li, onPick, onClose)` ຈະເປີດໜ້າຕ່າງເລືອກພາສາໂດຍກົງ ແລະ ສົ່ງຄືນຟັງຊັນສຳລັບປິດ. ຕົວຢ່າງ: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/lt/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Daug kalbų perjungimo mygtukas ir virtualaus slankiojimo pasirinkimo langas
+1BDo26ed7Sbqq5kSKsbPMQ Integruojamas `@i18n.site/lang` kalbų sąrašas, derinant `Box` ir `Scroll` – suteikiama kalbų keitimo patirtis be atnaujinimo.
+CBdtuwzCeNzu8qfaI5n_KQ Paspaudus mygtuką pirmiausia atsiveria `Load`, po to įkeliamas kalbų sąrašas ir slankiojimo komponentas. Laukimo metu langą galima uždaryti, o įkėlimui nepavykus – bandyti dar kartą iššokančiame lange.
+GLXeXqmhCV9wpm0sDhpnQA # Integravimo pagrindai
+5S4D5z6Hz2Tl3g4mxRNv8A Nustatytą programėlės įėjimo tašką pirmiausia importuokite iš `ui/$i18n/_.js` ir iškvieskite `init(lang_li, from_lang, initial)`. `I18n(dom)` pagal numatymą naudoja paleidimo metu turimą kalbų sąrašą. Nurodžius `code_li` galima apriboti apimtį. Pasirinkus komponentas pirmiausia iškviečia `setLang(code)`, o tada vykdo neprivalomą `onPick(code)` – čia patogu atnaujinti adresą.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfeiso aprašymas
+4CJZgUmqE3CI5n-rXtHfEQ Numanomas eksportas `I18n(dom, code_li, pop_dom, onPick)`: prijungia kalbos ikonos mygtuką ir grąžina `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Pavadintas eksportas `i18nOpen(pop_dom, code_li, onPick, onClose)` tiesiogiai atidaro kalbų pasirinkimo langą ir grąžina uždarymo funkciją. Pavyzdžiui: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/lv/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Daudzvalodu pārslēgšanas poga un virtuālās ritināšanas izvēles uznirstošais logs
+1BDo26ed7Sbqq5kSKsbPMQ Integrē `@i18n.site/lang` valodu sarakstu, izmantojot `Box` un `Scroll`, lai nodrošinātu valodu pārslēgšanu bez lapas atjaunināšanas.
+CBdtuwzCeNzu8qfaI5n_KQ Pēc pogas noklikšķināšanas vispirms tiek parādīts `Load`, tad tiek ielādēts valodu saraksts un ritināšanas komponents. Gaidīšanas laikā logu var aizvērt, bet ielādes neveiksmes gadījumā mēģinājumu var atkārtot uznirstošajā logā.
+GLXeXqmhCV9wpm0sDhpnQA # Integrācijas pamatprincipi
+5S4D5z6Hz2Tl3g4mxRNv8A Pielāgotas lietotnes sākumpunktā vispirms importējiet un izsaucciet `init(lang_li, from_lang, initial)` no `ui/$i18n/_.js`. `I18n(dom)` pēc noklusējuma izmanto izpildlaika valodu sarakstu. Norādot `code_li`, var ierobežot pieejamo valodu klāstu. Izvēles brīdī komponents vispirms izsauc `setLang(code)`, pēc tam izpilda fakultatīvo `onPick(code)` — šeit ir piemēroti atjaunināt adresi.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Saskarnes apraksts
+4CJZgUmqE3CI5n-rXtHfEQ Noklusējuma eksports `I18n(dom, code_li, pop_dom, onPick)`: piesaista valodu ikonas pogu un atgriež `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Nosauktais eksports `i18nOpen(pop_dom, code_li, onPick, onClose)` tieši atver valodu izvēles logu un atgriež aizvēršanas funkciju. Piemēram: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/mk/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Копче за менување на јазик и скокачки прозорец за избор со виртуелно скролување
+1BDo26ed7Sbqq5kSKsbPMQ Интегрирајте ја листата со јазици `@i18n.site/lang`, комбинирајќи ги `Box` и `Scroll` за да овозможите искуство за менување на јазик без освежување.
+CBdtuwzCeNzu8qfaI5n_KQ По кликнување на копчето прво се покажува `Load`, а потоа се вчитуваат јазичниот список и компонентата за скролање. За време на чекањето може да се затвори; при неуспешно вчитување може повторно да се обиде во прозорецот.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+5S4D5z6Hz2Tl3g4mxRNv8A За прилагодена апликација, од влезната точка прво се увезува и повикува `init(lang_li, from_lang, initial)` од `ui/$i18n/_.js`. `I18n(dom)` по подразбирање го користи јазичниот список од времето на извршување. Со задавање на `code_li` може да се ограничи опсегот. При избор, компонентата прво го повикува `setLang(code)`, а потоа ја извршува опционалната функција `onPick(code)`, што е погодно за ажурирање на адресата.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Опис на интерфејсот
+4CJZgUmqE3CI5n-rXtHfEQ Стандардно се извезува `I18n(dom, code_li, pop_dom, onPick)`: го монтира копчето со иконата за јазик и враќа `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Именуваното извезување `i18nOpen(pop_dom, code_li, onPick, onClose)` директно го отвора прозорецот за избор на јазик и ја враќа функцијата за затворање. На пример: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ml/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # മൾട്ടി-ഭാഷ സ്വിച്ച് ബട്ടണും വെർച്വൽ സ്ക്രോൾ സെലക്ഷൻ പപ്പുപും
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ലെ ഭാഷ ലിസ്റ്റ് ഇന്റഗ്രേറ്റ് ചെയ്ത്, `Box` ഉം `Scroll` ഉം യോജിപ്പിച്ച് റിഫ്രഷ്‌ലസ് ഭാഷ സ്വിച്ചിംഗ് പരിണിതം നൽകുന്നു.
+CBdtuwzCeNzu8qfaI5n_KQ ബട്ടൺ ക്ലിക്ക് ചെയ്ത ശേഷം ആദ്യം `Load` പോപ്പ് പ്രത്യക്ഷപ്പെടും; തുടർന്ന് ഭാഷാ ലിസ്റ്റും സ്ക്രോൾ കമ്പോണന്റും ലോഡ് ചെയ്യും. കാത്തിരിക്കുന്ന സമയത്ത് ഇത് അടയ്ക്കാം; ലോഡ് പരാജയപ്പെട്ടാൽ പോപ്പിൽ തന്നെ വീണ്ടും ശ്രമിക്കാം.
+GLXeXqmhCV9wpm0sDhpnQA # ഏകീകരണത്തിനുള്ള പ്രധാന കാര്യങ്ങൾ
+5S4D5z6Hz2Tl3g4mxRNv8A കസ്റ്റം ആപ്പ് എൻട്രി പോയിന്റിൽ ആദ്യം `ui/$i18n/_.js`-ൽ നിന്ന് ഇറക്തിച്ച് `init(lang_li, from_lang, initial)` കോൾ ചെയ്യുക. `I18n(dom)` ഡിഫോൾട്ടായി റൺടൈം ഭാഷാ ലിസ്റ്റാണ് ഉപയോഗിക്കുന്നത്. `code_li` നിർദേശിച്ചാൽ പരിധി നിയന്ത്രിക്കാം. തിരഞ്ഞെടുക്കുമ്പോൾ കമ്പോണന്റ് ആദ്യം `setLang(code)` കോൾ ചെയ്ത്, തുടർന്ന് ഐച്ഛികമായ `onPick(code)` നിർവഹിക്കും; വിലാസം ഇവിടെ അപ്ഡേറ്റ് ചെയ്യാൻ അനുയോജ്യമാണ്.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ഇന്റർഫേസ് വിവരണം
+4CJZgUmqE3CI5n-rXtHfEQ ഡിഫോൾട്ട് എക്സ്പോർട്ട് `I18n(dom, code_li, pop_dom, onPick)`: ഭാഷ ഐക്കൺ ബട്ടൺ മൗണ്ട് ചെയ്ത് `unmount()` തിരികെ നൽകുന്നു
+zS6vNqYNJq8YEryWIjrb-A `i18nOpen(pop_dom, code_li, onPick, onClose)` എന്ന നാമകരണം ചെയ്ത എക്സ്പോർട്ട് ഭാഷാ തിരഞ്ഞെടുപ്പ് വിൻഡോ നേരിട്ട് പോപ്പ് ചെയ്യുകയും അടയ്ക്കൽ ഫങ്ഷൻ തിരികെ നൽകുകയും ചെയ്യും. ഉദാഹരണത്തിന് `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/mn/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Олон хэлний солих товч болон виртуал гүйлгээний сонголтын цонх
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` хэлний жагсаалтыг нэгтгэж, `Box` болон `Scroll`-ыг ашиглан хуудсыг шинэчлэхгүйгээр хэл солих боломж бүрдүүлнэ.
+CBdtuwzCeNzu8qfaI5n_KQ Товчлуурыг дарсны дараа эхлээд `Load` цонх гарч, дараа нь хэлний жагсаалт болон скроллын бүрэлдэхүүн ачаалагдана. Ачаалах үед хааж болно, ачаалал бүтэлгүйтвэл цонхон дотроос дахин оролдож болно.
+GLXeXqmhCV9wpm0sDhpnQA # Холбох үндсэн зүйлс
+5S4D5z6Hz2Tl3g4mxRNv8A Хэрэглэгчийн хэрэглээний эхлэлийн цэгийг тохируулахдаа эхлээд `ui/$i18n/_.js`-ээс импортолж `init(lang_li, from_lang, initial)`-ийг дуудна. `I18n(dom)` нь танилцуулгаар ажиллах үеийн хэлний жагсаалтыг ашигладаг. `code_li`-ийг зааж өгвөл хүрээг хязгаарлаж болно. Сонгох үед бүрэлдэхүүн эхлээд `setLang(code)`-ийг дуудаж, дараа нь сонголтын дагуу `onPick(code)`-ийг гүйцэтгэнэ. Үүнд хаягийг шинэчлэхэд тохиромжтой.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейсийн тайлбар
+4CJZgUmqE3CI5n-rXtHfEQ `I18n(dom, code_li, pop_dom, onPick)`-ийг default-аар экспортолдог: хэлний дэлгэцийн товчийг холбож, `unmount()`-ийг буцаана
+zS6vNqYNJq8YEryWIjrb-A Нэрийн дагуу гаргах `i18nOpen(pop_dom, code_li, onPick, onClose)` нь хэл сонгох цонгыг шууд гаргаж, хаах функцийг буцааж өгнө. Жишээ нь `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/mr/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # बहुभाषिक स्विच बटण आणि व्हर्च्युअल स्क्रोल निवड पॉप-अप
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` या भाषा-सूचीचे एकीकरण करून, `Box` आणि `Scroll` वापरून रिफ्रेशशिवाय भाषा स्विच करण्याचा अनुभव प्रदान करते.
+CBdtuwzCeNzu8qfaI5n_KQ बटणावर क्लिक केल्यावर आधी `Load` पॉप-अप दिसतो, नंतर भाषांची यादी आणि स्क्रॉलिंग घटक लोड होतात. प्रतीक्षेत ते बंद करता येते; लोडिंग यशस्वी न झाल्यास पॉप-अपमध्ये पुन्हा प्रयत्न करता येतो.
+GLXeXqmhCV9wpm0sDhpnQA # एकत्रीकरणाचे मुद्दे
+5S4D5z6Hz2Tl3g4mxRNv8A कस्टम अ‍ॅपच्या एंट्री पॉइंटमध्ये प्रथम `ui/$i18n/_.js` मधून आयात करून `init(lang_li, from_lang, initial)` कॉल करा. `I18n(dom)` डिफॉल्टने रनटाइम भाषांच्या यादीचा वापर करते. `code_li` निर्दिष्ट केल्यास श्रेणी मर्यादित करता येते. निवड केल्यावर घटक प्रथम `setLang(code)` कॉल करतो, नंतर वैकल्पिक `onPick(code)` चालवतो; इथे पत्ता अपडेट करण्यासाठी योग्य ठिकाण.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफेसचे विवरण
+4CJZgUmqE3CI5n-rXtHfEQ डीफॉल्ट रूपात `I18n(dom, code_li, pop_dom, onPick)` एक्सपोर्ट केले जाते: भाषा-आयकॉन बटण माउंट करते आणि `unmount()` परत करते
+zS6vNqYNJq8YEryWIjrb-A नेम्ड एक्सपोर्ट `i18nOpen(pop_dom, code_li, onPick, onClose)` थेट भाषा निवड विंडो पॉप-अप करते आणि बंद करण्याची फंक्शन परत देते. उदा. `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ms/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Butang untuk menukar bahasa dan tetingkap timbul bagi pilihan tatalan maya
+1BDo26ed7Sbqq5kSKsbPMQ Bersepadu dengan senarai bahasa `@i18n.site/lang`, digabungkan dengan `Box` dan `Scroll` untuk menyediakan pengalaman penukaran bahasa tanpa menyegarkan semula halaman.
+CBdtuwzCeNzu8qfaI5n_KQ Selepas butang diklik, `Load` akan dipaparkan dahulu, kemudian senarai bahasa dan komponen tatalan akan dimuatkan. Semasa menunggu, tetingkap ini boleh ditutup; jika pemuatan gagal, anda boleh cuba semula dalam tetingkap tersebut.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting untuk Integrasi
+5S4D5z6Hz2Tl3g4mxRNv8A Titik masuk aplikasi tersuai perlu mengimport dan memanggil `init(lang_li, from_lang, initial)` daripada `ui/$i18n/_.js` terlebih dahulu. `I18n(dom)` secara lalai menggunakan senarai bahasa masa jalan. Menentukan `code_li` boleh mengehadkan skop. Apabila sesuatu pilihan dipilih, komponen akan memanggil `setLang(code)` dahulu, kemudian melaksanakan `onPick(code)` (pilihan), sesuai untuk mengemas kini alamat di sini.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Penerangan antara muka
+4CJZgUmqE3CI5n-rXtHfEQ Eksport lalai `I18n(dom, code_li, pop_dom, onPick)`: memasang butang ikon bahasa dan mengembalikan `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Eksport bernama `i18nOpen(pop_dom, code_li, onPick, onClose)` memaparkan tetingkap pemilihan bahasa secara terus dan mengembalikan fungsi penutupan. Contoh: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/my/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ဘာသာစကားအမျိုးမျိုး ပြောင်းလဲခလုတ်နှင့် ဗီရှူးအစီးအစီး ရွေးချယ်မှုပေါပ်အပေါက်
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ဘာသာစကားစာရင်းကို ပေါင်းစပ်ထားပြီး `Box` နှင့် `Scroll` တို့နှင့်အတူ စာမျက်နှာမပြန်လုပ်ဘဲ ဘာသာစကားပြောင်းလဲနိုင်သည့် အတွေ့အကြုံကို ပေးစွမ်းသည်။
+CBdtuwzCeNzu8qfaI5n_KQ ဘတ်တန်ကိုနှိပ်ပြီးနောက် ဦးစွာ `Load` ပေါ်လွှာကိုပေါ်စေပြီး၊ ထို့နောက် ဘာသာစကားစာရင်းနှင့် ရွေ့လျားကွပ်ကိုဖွင့်သည်။ စောင့်ဆိုင်းနေစဉ် ပိတ်နိုင်ပြီး၊ ဖွင့်မှုမအောင်မြင်ပါက ပေါ်လွှာအတွင်း ပြန်ကြိုးစားနိုင်သည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်ရာအဓိကအချက်များ
+5S4D5z6Hz2Tl3g4mxRNv8A ကိုယ်ပိုင်အက်ပ်ဝင်ရိုးစွန်းတွင် `ui/$i18n/_.js` မှ ဦးစွာတင်သွင်းပြီး `init(lang_li, from_lang, initial)` ကိုခေါ်ဆိုရမည်။ `I18n(dom)` သည် ပုံမှန်အားဖြင့် အသုံးပြုချိန်ဘာသာစကားစာရင်းကိုအသုံးပြုသည်။ `code_li` ကိုသတ်မှတ်ခြင်းဖြင့် အကျုံးဝင်မှုအပိုင်းအခြားကိုကန့်သတ်နိုင်သည်။ ရွေးချယ်သည့်အခါ ကော်ပနင့်သည် ဦးစွာ `setLang(code)` ကိုခေါ်ဆိုပြီးနောက် ရွေးချယ်စရာ `onPick(code)` ကိုဆောင်ရွက်သည်။ ဤနေရာတွင် လိပ်စာကိုအပ်ဒိတ်လုပ်ရန်သင့်လျော်သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # အင်တာဖေ့စ်အသေးစိတ်
+4CJZgUmqE3CI5n-rXtHfEQ မူလတင်ပေးချက်မှာ `I18n(dom, code_li, pop_dom, onPick)` ဖြစ်သည်—ဘာသာစကားအိုင်ကွန်းခလုတ်ကို တပ်ဆင်ပြီး `unmount()` ကို ပြန်ပေးသည်။
+zS6vNqYNJq8YEryWIjrb-A အမည်ပေး၍တင်ပြထားသော `i18nOpen(pop_dom, code_li, onPick, onClose)` သည် ဘာသာစကားရွေးချယ်မှုဝင်းဒိုးကိုတိုက်ရိုက်ပေါ်စေပြီး ပိတ်ရန်ဖန်ရှင်ကိုပြန်ပေးသည်။ ဥပမာအားဖြင့် `const close = i18nOpen(document.body, ['zh', 'en'], onPick)` ဖြစ်သည်။
+@README.md/ne/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # बहुभाषी स्विच बटन र भर्चुअल स्क्रोल चयन पप-अप
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` को भाषा सूचीलाई एकीकृत गरी, `Box` र `Scroll` सँग मिलाएर पृष्ठ रिफ्रेस नगरी भाषा स्विच गर्ने अनुभव प्रदान गर्छ।
+CBdtuwzCeNzu8qfaI5n_KQ बटन क्लिक गरेपछि पहिले `Load` पप-अप हुन्छ, त्यसपछि भाषा सूची र स्क्रोलिङ कम्पोनेन्ट लोड हुन्छ। प्रतीक्षा गरिरहँदा यसलाई बन्द गर्न सकिन्छ, लोड असफल भए पप-अपभित्रै पुनः प्रयास गर्न सकिन्छ।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरणका मुख्य बुँदाहरू
+5S4D5z6Hz2Tl3g4mxRNv8A कस्टम एप्लिकेसन इन्ट्रीबाट पहिले `ui/$i18n/_.js` बाट आयात गरेर `init(lang_li, from_lang, initial)` कल गर्नुहोस्। `I18n(dom)` ले डिफल्ट रूपमा रनटाइम भाषा सूची प्रयोग गर्छ। `code_li` निर्दिष्ट गरेर दायरा सीमित गर्न सकिन्छ। छानिएपछि कम्पोनेन्टले पहिले `setLang(code)` कल गर्छ, त्यसपछि वैकल्पिक `onPick(code)` कार्यान्वयन गर्छ; यहाँ ठेगाना अपडेट गर्न उपयुक्त हुन्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगको उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इन्टरफेस विवरण
+4CJZgUmqE3CI5n-rXtHfEQ डिफल्ट रूपमा `I18n(dom, code_li, pop_dom, onPick)` एक्सपोर्ट गरिन्छ: भाषा आइकन बटन माउन्ट गरी `unmount()` फर्काउँछ।
+zS6vNqYNJq8YEryWIjrb-A नामक निर्यात `i18nOpen(pop_dom, code_li, onPick, onClose)` ले सिधै भाषा छनोट विन्डो पप-अप गराउँछ र बन्द गर्ने फलन फिर्ता गर्छ। उदाहरणका लागि: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/nl/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Knop voor talwisseling en pop-up voor selectie in virtuele scrollweergave
+1BDo26ed7Sbqq5kSKsbPMQ Integreer de taalenslijst van `@i18n.site/lang` en combineer deze met `Box` en `Scroll` voor een moeiteloze taalwisseling zonder de pagina te verversen.
+CBdtuwzCeNzu8qfaI5n_KQ Na het klikken op de knop verschijnt eerst een `Load`-pop-up, waarna de taallijst en het scrollcomponent worden geladen. Tijdens het wachten kunt u het venster sluiten; bij een laadfout kunt u in de pop-up opnieuw proberen.
+GLXeXqmhCV9wpm0sDhpnQA # Kernpunten voor integratie
+5S4D5z6Hz2Tl3g4mxRNv8A Een aangepaste applicatie-invoer importeert `init(lang_li, from_lang, initial)` vanuit `ui/$i18n/_.js` en roept het aan. `I18n(dom)` gebruikt standaard de runtime-taallijst. Het opgeven van `code_li` beperkt het bereik. Bij selectie roept het component eerst `setLang(code)` aan, waarna de optionele `onPick(code)` wordt uitgevoerd – geschikt om hier de URL bij te werken.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfacebeschrijving
+4CJZgUmqE3CI5n-rXtHfEQ Standaard exporteert het `I18n(dom, code_li, pop_dom, onPick)`: koppelt de taalicoonknop en retourneert `unmount()`
+zS6vNqYNJq8YEryWIjrb-A De genaamde export `i18nOpen(pop_dom, code_li, onPick, onClose)` opent direct het taalselectievenster en geeft de sluitfunctie terug. Bijvoorbeeld: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/nn/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Flerspråkig bytteknapp og popup for val i virtuell rulling
+1BDo26ed7Sbqq5kSKsbPMQ Integrer språklista frå `@i18n.site/lang` og kombiner henne med `Box` og `Scroll` for å tilby ei oppleving med språkskifte utan sideoppfrisking.
+CBdtuwzCeNzu8qfaI5n_KQ Etter at ein har trykt på knappen, blir først `Load` vist, og deretter lastast språklisten og rullingskomponenten. Ein kan lukka medan ein ventar; ved lastingsfeil kan ein prøve på nytt i dialogruta.
+GLXeXqmhCV9wpm0sDhpnQA # Integreringspoeng
+5S4D5z6Hz2Tl3g4mxRNv8A Eigendefinert applikasjonsinngangspunkt importerer først frå `ui/$i18n/_.js` og kallar `init(lang_li, from_lang, initial)`. `I18n(dom)` brukar som standard språklisten ved køyring. Ved å spesifisere `code_li` kan ein avgrense omfanget. Når ein har valt, kallar komponenten først `setLang(code)`, deretter den valfrå `onPick(code)`, som passar for å oppdatere adressen her.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Dokumentasjon av grensesnittet
+4CJZgUmqE3CI5n-rXtHfEQ Standardeksport `I18n(dom, code_li, pop_dom, onPick)`: monterar språkikonknappen og returnerer `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Den namngitte eksporten `i18nOpen(pop_dom, code_li, onPick, onClose)` opnar direkte språkvalsdialogen og returnerer ein lukkefunksjon. Til dømes `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/no/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Knapp for språkveksling og popup for valg i virtuell rulling
+1BDo26ed7Sbqq5kSKsbPMQ Integrer språklisten fra `@i18n.site/lang` og kombiner den med `Box` og `Scroll` for en oppdateringsfri språkbytteopplevelse.
+CBdtuwzCeNzu8qfaI5n_KQ Etter at knappen er klikket, vises et `Load`-vindu først, deretter lastes språklisten og rullekomponenten. Vinduet kan lukkes mens man venter, og ved lastefeil kan man prøve på nytt i vinduet.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige integrasjonspunkter
+5S4D5z6Hz2Tl3g4mxRNv8A For tilpassede app-inngangspunkter importerer og kaller du først `init(lang_li, from_lang, initial)` fra `ui/$i18n/_.js`. `I18n(dom)` bruker språklisten fra kjøretiden som standard. Angi `code_li` for å begrense utvalget. Ved valg kaller komponenten først `setLang(code)`, deretter den valgfrie `onPick(code)`. Dette er et passende sted å oppdatere adressen.
+TavC9qa-0VxLnyqVAHBTug # Se eksempel nedenfor for hvordan du bruker dette.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grensesnittbeskrivelse
+4CJZgUmqE3CI5n-rXtHfEQ Standardeksporterer `I18n(dom, code_li, pop_dom, onPick)`: Monterer språkikonknappen og returnerer `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Den navngitte eksporten `i18nOpen(pop_dom, code_li, onPick, onClose)` åpner språkvelgeren direkte og returnerer en lukkefunksjon. Eksempel: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/or/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ବହୁଭାଷା ସ୍ୱିଚ୍ ବଟନ୍ ଏବଂ ଭର୍ଚୁଆଲ୍ ସ୍କ୍ରୋଲ୍ ଚୟନ ପପ୍-ଅପ୍ ୱିଣ୍ଡୋ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ଭାଷା ତାଲିକାକୁ ଏକୀକୃତ କରି, `Box` ଏବଂ `Scroll` ସହ ମିଶି ରିଫ୍ରେଶ୍ ବିନା ଭାଷା ସ୍ୱିଚ୍ ଅନୁଭୂତି ପ୍ରଦାନ କରେ।
+CBdtuwzCeNzu8qfaI5n_KQ ବଟନ୍‌ରେ କ୍ଲିକ୍ କରିବା ପରେ ପ୍ରଥମେ `Load` ପପ୍-ଅପ୍ ଦେଖାଯାଏ, ତା’ପରେ ଭାଷା ତାଲିକା ଏବଂ ସ୍କ୍ରୋଲ୍ କମ୍ପୋନେଣ୍ଟ ଲୋଡ୍ ହୁଏ। ଅପେକ୍ଷା କରିବାବେଳେ ଏହାକୁ ବନ୍ଦ କରାଯାଇପାରେ; ଲୋଡ୍ ବିଫଳ ହେଲେ ପପ୍-ଅପ୍ ଭିତରେ ପୁଣି ପ୍ରୟାସ କରାଯାଇପାରେ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+5S4D5z6Hz2Tl3g4mxRNv8A କଷ୍ଟମ୍ ଆପ୍ଲିକେସନ୍ ଏଣ୍ଟ୍ରି ପାଇଁ ପ୍ରଥମେ `ui/$i18n/_.js` ରୁ `init(lang_li, from_lang, initial)` ଇମ୍ପୋର୍ଟ କରି ଡାକନ୍ତୁ। `I18n(dom)` ଡିଫଲ୍ଟରେ ରନ୍‌ଟାଇମ୍ ଭାଷା ତାଲିକା ବ୍ୟବହାର କରେ। `code_li` ନିର୍ଦ୍ଦିଷ୍ଟ କଲେ ପରିସରକୁ ସୀମିତ କରାଯାଇପାରିବ। ଚୟନ ହେଲେ କମ୍ପୋନେଣ୍ଟ ପ୍ରଥମେ `setLang(code)` ଡାକେ, ତା’ପରେ ଐଚ୍ଛିକ `onPick(code)` ଚଳାଏ; ଏଠାରେ URL ଅପଡେଟ୍ କରିବା ପାଇଁ ଉପଯୁକ୍ତ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ଇଣ୍ଟରଫେସ୍ ବିବରଣୀ
+4CJZgUmqE3CI5n-rXtHfEQ ଡିଫଲ୍ଟ ଏକ୍ସପୋର୍ଟ `I18n(dom, code_li, pop_dom, onPick)`: ଭାଷା ଆଇକନ୍ ବଟନ୍ ମାଉଣ୍ଟ କରେ ଏବଂ `unmount()` ଫେରାଏ
+zS6vNqYNJq8YEryWIjrb-A ନାମିତ ଏକ୍ସପୋର୍ଟ `i18nOpen(pop_dom, code_li, onPick, onClose)` ସିଧାସଳଖ ଭାଷା ଚୟନ ୱିଣ୍ଡୋ ପପ୍-ଅପ୍ କରେ ଏବଂ କ୍ଲୋଜ୍ ଫଙ୍କସନ୍ ପ୍ରତିଦାନ କରେ। ଉଦାହରଣ: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/pa/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ਮਲਟੀ-ਭਾਸ਼ਾ ਸਵਿੱਚ ਬਟਨ ਅਤੇ ਵਾਚੁਅਲ ਸਕ੍ਰੌਲ ਚੋਣ ਪੌਪਅੱਪ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` ਭਾਸ਼ਾ ਲਿਸਟ ਨੂੰ ਇੰਟੀਗ੍ਰੇਟ ਕਰਦੇ ਹੋਏ, `Box` ਅਤੇ `Scroll` ਨਾਲ ਜੋੜ ਕੇ ਬਿਨਾਂ ਰੀਫ੍ਰੈਸ਼ ਭਾਸ਼ਾ ਸਵਿੱਚਿੰਗ ਦਾ ਅਨੁਭਵ ਪ੍ਰਦਾਨ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+CBdtuwzCeNzu8qfaI5n_KQ ਬਟਨ 'ਤੇ ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਪਹਿਲਾਂ `Load` ਪੌਪ-ਅੱਪ ਹੁੰਦਾ ਹੈ, ਫਿਰ ਭਾਸ਼ਾ ਸੂਚੀ ਅਤੇ ਸਕ੍ਰੋਲ ਕੰਪੋਨੈਂਟ ਲੋਡ ਹੁੰਦੇ ਹਨ। ਉਡੀਕ ਦੌਰਾਨ ਇਸਨੂੰ ਬੰਦ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਲੋਡ ਫੇਲ੍ਹ ਹੋਣ 'ਤੇ ਪੌਪ-ਅੱਪ ਅੰਦਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਐਂਟੀਗ੍ਰੇਸ਼ਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+5S4D5z6Hz2Tl3g4mxRNv8A ਕਸਟਮ ਐਪਲੀਕੇਸ਼ਨ ਐਂਟਰੀ ਪਹਿਲਾਂ `ui/$i18n/_.js` ਤੋਂ ਇੰਪੋਰਟ ਕਰਕੇ `init(lang_li, from_lang, initial)` ਕਾਲ ਕਰਦੀ ਹੈ। `I18n(dom)` ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਰਨਟਾਈਮ ਭਾਸ਼ਾ ਸੂਚੀ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। `code_li` ਨਿਰਧਾਰਤ ਕਰਕੇ ਦਾਇਰਾ ਸੀਮਿਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਚੋਣ ਹੋਣ 'ਤੇ ਕੰਪੋਨੈਂਟ ਪਹਿਲਾਂ `setLang(code)` ਕਾਲ ਕਰਦਾ ਹੈ, ਫਿਰ ਵਿਕਲਪਿਕ `onPick(code)` ਨਿਫ਼ਰਾਤ ਕਰਦਾ ਹੈ; ਇਸ ਥਾਂ 'ਤੇ ਐਡਰੈੱਸ ਅੱਪਡੇਟ ਕਰਨਾ ਢੁਕਵਾਂ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ਇੰਟਰਫੇਸ ਵੇਰਵਾ
+4CJZgUmqE3CI5n-rXtHfEQ ਡੀਫੌਲਟ ਐਕਸਪੋਰਟ `I18n(dom, code_li, pop_dom, onPick)`: ਭਾਸ਼ਾ ਆਈਕਨ ਬਟਨ ਮਾਊਂਟ ਕਰਦਾ ਹੈ ਅਤੇ `unmount()` ਵਾਪਸ ਕਰਦਾ ਹੈ
+zS6vNqYNJq8YEryWIjrb-A ਨਾਮਿਕ ਐਕਸਪੋਰਟ `i18nOpen(pop_dom, code_li, onPick, onClose)` ਸਿੱਧਾ ਭਾਸ਼ਾ-ਚੋਣ ਵਿੰਡੋ ਪੌਪ-ਅੱਪ ਕਰਦਾ ਹੈ ਅਤੇ ਬੰਦ ਕਰਨ ਵਾਲਾ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਉਦਾਹਰਨ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`।
+@README.md/pl/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Przycisk przełączania języka i okno dialogowe wyboru z wirtualnym przewijaniem
+1BDo26ed7Sbqq5kSKsbPMQ Integruje listę języków z `@i18n.site/lang`, łączy `Box` i `Scroll`, zapewniając przełączanie języka bez odświeżania strony.
+CBdtuwzCeNzu8qfaI5n_KQ Po kliknięciu przycisku najpierw pojawia się `Load`, a następnie ładowana jest lista języków i komponent przewijania. W trakcie oczekiwania można to zamknąć, a w przypadku niepowodzenia ładowania spróbować ponownie w wyskakującym oknie.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+5S4D5z6Hz2Tl3g4mxRNv8A Własna aplikacja powinna najpierw zaimportować i wywołać `init(lang_li, from_lang, initial)` z `ui/$i18n/_.js`. `I18n(dom)` domyślnie korzysta z listy języków w czasie wykonania. Określenie `code_li` pozwala ograniczyć zakres. Po wybraniu komponent najpierw wywołuje `setLang(code)`, a następnie opcjonalny `onPick(code)` – odpowiednie miejsce do aktualizacji adresu.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis interfejsu
+4CJZgUmqE3CI5n-rXtHfEQ Domyślny eksport `I18n(dom, code_li, pop_dom, onPick)`: montuje przycik ikony języka i zwraca `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Eksport nazwany `i18nOpen(pop_dom, code_li, onPick, onClose)` bezpośrednio wyświetla okno wyboru języka i zwraca funkcję zamykającą. Na przykład `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/pt/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Botão de alternância de idioma e pop-up de seleção de rolagem virtual
+1BDo26ed7Sbqq5kSKsbPMQ Integre a lista de idiomas de `@i18n.site/lang` e, combinando `Box` e `Scroll`, ofereça uma experiência de troca de idioma sem recarregar a página.
+CBdtuwzCeNzu8qfaI5n_KQ Após clicar no botão, exibe-se primeiro o `Load`, em seguida carregam-se a lista de idiomas e o componente de rolagem. É possível encerrar durante a espera; caso a carga falhe, basta reintentar no próprio diálogo.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos de integração
+5S4D5z6Hz2Tl3g4mxRNv8A A entrada do aplicativo personalizado importa e chama `init(lang_li, from_lang, initial)` a partir de `ui/$i18n/_.js`. `I18n(dom)` usa a lista de idiomas em tempo de execução por padrão; especificar `code_li` delimita o escopo. Ao selecionar, o componente chama primeiro `setLang(code)` e, em seguida, executa o opcional `onPick(code)` — ideal para atualizar o endereço nesse ponto.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrição da interface
+4CJZgUmqE3CI5n-rXtHfEQ Exporta por padrão `I18n(dom, code_li, pop_dom, onPick)`: monta o botão do ícone de idioma e retorna `unmount()`
+zS6vNqYNJq8YEryWIjrb-A A exportação nomeada `i18nOpen(pop_dom, code_li, onPick, onClose)` abre diretamente a janela de seleção de idioma e retorna a função de encerramento. Exemplo: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ro/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Butoane de comutare a limbilor și fereastră de selecție cu derulare virtuală
+1BDo26ed7Sbqq5kSKsbPMQ Integrează lista de limbi `@i18n.site/lang` și, combinând `Box` cu `Scroll`, oferă o experiență de comutare a limbii fără reîncărcare.
+CBdtuwzCeNzu8qfaI5n_KQ După apăsarea butonului, apare mai întâi fereastra `Load`, apoi se încarcă lista de limbi și componenta de derulare. În timpul așteptării, fereastra poate fi închisă; dacă încărcarea eșuează, puteți încerca din nou direct din fereastra pop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+5S4D5z6Hz2Tl3g4mxRNv8A Pentru a personaliza punctul de intrare al aplicației, importați și apelați mai întâi `init(lang_li, from_lang, initial)` din `ui/$i18n/_.js`. `I18n(dom)` utilizează implicit lista de limbi de la rulare. Specificarea lui `code_li` permite limitarea intervalului. La selectare, componenta apelează mai întâi `setLang(code)`, apoi execută opțional `onPick(code)` — un loc potrivit pentru a actualiza adresa.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrierea interfeței
+4CJZgUmqE3CI5n-rXtHfEQ Exportul implicit `I18n(dom, code_li, pop_dom, onPick)`: montează butonul de iconiță de limbă și returnează `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Exportul numit `i18nOpen(pop_dom, code_li, onPick, onClose)` afișează direct fereastra de selecție a limbii și returnează funcția de închidere. De exemplu: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ru/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Кнопка переключения языка и всплывающее окно выбора для виртуальной прокрутки
+1BDo26ed7Sbqq5kSKsbPMQ Интегрируйте список языков из `@i18n.site/lang` и, используя `Box` и `Scroll`, обеспечьте переключение языка без перезагрузки страницы.
+CBdtuwzCeNzu8qfaI5n_KQ После нажатия на кнопку сначала появляется `Load`, затем загружаются список языков и компонент прокрутки. Во время ожидания окно можно закрыть, а при ошибке загрузки — повторить прямо в диалоговом окне.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты интеграции
+5S4D5z6Hz2Tl3g4mxRNv8A Входная точка кастомного приложения сначала импортирует и вызывает `init(lang_li, from_lang, initial)` из `ui/$i18n/_.js`. `I18n(dom)` по умолчанию использует список языков из среды выполнения. Указание `code_li` позволяет ограничить диапазон. При выборе компонент сначала вызывает `setLang(code)`, а затем — опциональный `onPick(code)`, что удобно для обновления адреса именно здесь.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание интерфейса
+4CJZgUmqE3CI5n-rXtHfEQ По умолчанию экспортируется `I18n(dom, code_li, pop_dom, onPick)`: монтирует кнопку языковой иконки и возвращает `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Именованный экспорт `i18nOpen(pop_dom, code_li, onPick, onClose)` непосредственно открывает окно выбора языка и возвращает функцию закрытия. Пример: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/si/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # බහු භාෂා මාරු බොත්තම සහ අතරික ස්ක්‍රෝල් තේරීම් පොප්-අප්
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` භාෂා ලැයිස්තුව ඒකාබද්ධ කර, `Box` සහ `Scroll` භාවිතයෙන් රිෆ්‍රෆ් රහිතව භාෂාව මාරු කරගත හැකි අත්දැකීමක් ලබා දේ.
+CBdtuwzCeNzu8qfaI5n_KQ බොත්තම ක්ලික් කළ පසු ප්‍රථමයෙන් `Load` පෙන්වා, ඉන්පසු භාෂා ලැයිස්තුව සහ ස්ක්‍රෝල් සංරචකය බාගත කරයි. රැඳී සිටින අතරතුර වසා දැමිය හැකි අතර, බාගත කිරීම අසාර්ථක වුවහොත් පොප්-අප් තුළ නැවත උත්සාහ කළ හැකිය.
+GLXeXqmhCV9wpm0sDhpnQA # ඒකාබද්ධ කිරීමේ ප්‍රධාන කරුණු
+5S4D5z6Hz2Tl3g4mxRNv8A අභිරුචි යෙදුම් ඇතුළුවීම සඳහා ප්‍රථමයෙන් `ui/$i18n/_.js` වෙතින් ආයාත් කර `init(lang_li, from_lang, initial)` ක්‍රියාත්මක කරන්න. `I18n(dom)` දෘෂ්ටිකෝණයෙන් ක්‍රියාකාරී භාෂා ලැයිස්තුව භාවිත කරයි. `code_li` දක්වා දීමෙන් පරාසය සීමා කළ හැකිය. තෝරාගත් විට සංරචකය ප්‍රථමයෙන් `setLang(code)` ක්‍රියාත්මක කර, ඉන්පසු විකල්ප `onPick(code)` ක්‍රියාත්මක කරයි; ලිපිනය යාවත්කාලීන කිරීමට මෙතැන සුදුසුය.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API විස්තර
+4CJZgUmqE3CI5n-rXtHfEQ පෙරනිමි ආපැලගත `I18n(dom, code_li, pop_dom, onPick)`: භාෂා ඡායාරූප බොත්තම ස්ථාපනය කර `unmount()` ආපසු ලබා දේ
+zS6vNqYNJq8YEryWIjrb-A නාමික අපනයනය `i18nOpen(pop_dom, code_li, onPick, onClose)` භාෂා තේරීමේ කවුළුව කෙළින්ම පෙන්වා දී වසා දැමීමේ ක්‍රියාව ආපසු ලබා දෙයි. උදාහරණයක් ලෙස `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sk/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Tlačidlo na prepínanie jazykov a vyskakovacie okno na výber pri virtuálnom posúvaní
+1BDo26ed7Sbqq5kSKsbPMQ Integrujte zoznam jazykov `@i18n.site/lang` a spolu s komponentami `Box` a `Scroll` zabezpečte prepínanie jazyka bez načítavania stránky.
+CBdtuwzCeNzu8qfaI5n_KQ Po kliknutí na tlačidlo sa najprv zobrazí `Load` a následne sa načíta zoznam jazykov a posuvná komponenta. Počas čakania možno okno zavrieť; pri zlyhaní načítania možno v okne skúsiť znova.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+5S4D5z6Hz2Tl3g4mxRNv8A Vstupný bod vlastnej aplikácie najprv importuje a zavolá `init(lang_li, from_lang, initial)` zo `ui/$i18n/_.js`. `I18n(dom)` predvolene používa zoznam jazykov v čase spustenia. Určením `code_li` možno obmedziť rozsah. Po výbere komponenta najprv zavolá `setLang(code)` a potom vykoná voliteľnú funkciu `onPick(code)`, čo umožňuje aktualizovať adresu práve v tomto mieste.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhrania
+4CJZgUmqE3CI5n-rXtHfEQ Predvolene exportuje `I18n(dom, code_li, pop_dom, onPick)`: pripojí tlačidlo s jazykovou ikonou a vráti `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Názvovo exportovaná funkcia `i18nOpen(pop_dom, code_li, onPick, onClose)` priamo zobrazí okno na výber jazyka a vráti funkciu na jeho zatvorenie. Napríklad `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sl/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Gumb za preklop jezikov in pojavno okno za izbiro z virtualnim pomikanjem
+1BDo26ed7Sbqq5kSKsbPMQ Integrira seznam jezikov iz `@i18n.site/lang` in s kombinacijo `Box` ter `Scroll` omogoča preklop jezika brez osveževanja strani.
+CBdtuwzCeNzu8qfaI5n_KQ Po kliku na gumb se najprej prikaže okno `Load`, nato pa se naložita seznam jezikov in komponenta za drsenje. Med nalaganjem je mogoče okno zapreti, ob neuspehu pa poskusiti znova neposredno v pojavnem oknu.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+5S4D5z6Hz2Tl3g4mxRNv8A Vstopna točka prilagojene aplikacije najprej uvozi in pokliče `init(lang_li, from_lang, initial)` iz `ui/$i18n/_.js`. `I18n(dom)` privzeto uporablja seznam jezikov v času izvajanja. Z določitvijo `code_li` je mogoče omejiti obseg. Ob izbiri komponenta najprej pokliče `setLang(code)`, nato pa izvede neobvezni `onPick(code)`, zato je to primerno mesto za posodobitev naslova.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis API
+4CJZgUmqE3CI5n-rXtHfEQ Privzeti izvoz `I18n(dom, code_li, pop_dom, onPick)`: pripne gumb z jezikovno ikono in vrne `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Poimenovani izvoz `i18nOpen(pop_dom, code_li, onPick, onClose)` neposredno prikaže okno za izbiro jezika in vrne funkcijo za zaprtje. Na primer `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sq/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Buton i ndërrimit shumëgjuhës dhe dritare zgjedhjeje me rrëshqitje virtuale
+1BDo26ed7Sbqq5kSKsbPMQ Integron listën e gjuhëve `@i18n.site/lang`, duke bashkëlidhur `Box` dhe `Scroll` për një përvojë ndërrimi gjuhe pa rifreskim.
+CBdtuwzCeNzu8qfaI5n_KQ Pas klikimit të butonit, fillimisht shfaqet `Load`, pastaj ngarkohen lista e gjuhëve dhe komponenti i rrëshqitjes. Gjatë pritjes mund ta mbyllni; në rast dështimi të ngarkimit, mund të provoni sërish brenda dritares pop-up.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimitt
+5S4D5z6Hz2Tl3g4mxRNv8A Për hyrjen e aplikacionit të personalizuar, importoni dhe thirrni fillimisht `init(lang_li, from_lang, initial)` nga `ui/$i18n/_.js`. `I18n(dom)` përdor në mënyrë të parazgjedhur listën e gjuhëve gjatë ekzekutimit. Duke caktuar `code_li`, mund ta kufizoni diapazonin. Kur zgjidhet, komponenti thërret fillimisht `setLang(code)` dhe më pas ekzekuton opsionin `onPick(code)`, e përshtatshme për të përditësuar adresën këtu.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Përshkrimi i ndërfaqes
+4CJZgUmqE3CI5n-rXtHfEQ Eksporti i parazgjedhur `I18n(dom, code_li, pop_dom, onPick)`: monton butonin e ikonës së gjuhës dhe kthen `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Eksportimi me emërtim `i18nOpen(pop_dom, code_li, onPick, onClose)` shfaq drejtpërdrejt dritaren e zgjedhjes së gjuhës dhe kthen funksionin e mbylljes. Për shembull: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sr/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Дугме за преbacivanje jezika i prozor za izbor putem virtuelnog skrolovanja
+1BDo26ed7Sbqq5kSKsbPMQ Integriše spisak jezika iz `@i18n.site/lang` i, u kombinaciji sa `Box` i `Scroll`, omogućava prebacivanje jezika bez osvežavanja stranice.
+CBdtuwzCeNzu8qfaI5n_KQ Након клика на дугме прво се отвара `Load`, а затим се учитавају списак језика и компонента за померање. Током чекања прозор се може затворити, а у случају неуспеха учитавања покушај се може поновити у самом прозору.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+5S4D5z6Hz2Tl3g4mxRNv8A За приступ прилагођеној апликацији, прво из `ui/$i18n/_.js` увезите и позовите `init(lang_li, from_lang, initial)`. `I18n(dom)` по основи користи списак језика у време покретања. Дефинисањем `code_li` може се ограничити опсег. При избору компонента прво позива `setLang(code)`, а затим извршава опционални `onPick(code)` — погодан момент за ажурирање адресе.
+TavC9qa-0VxLnyqVAHBTug # Primer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis interfejsa
+4CJZgUmqE3CI5n-rXtHfEQ Podrazumevano izvozi `I18n(dom, code_li, pop_dom, onPick)`: montira dugme sa ikonom jezika i vraća `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Именовани извоз `i18nOpen(pop_dom, code_li, onPick, onClose)` директно отвара прозор за избор језика и враћа функцију за затварање. На пример: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sv/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Flerspråkig växlingsknapp och popup för val i virtuell rullning
+1BDo26ed7Sbqq5kSKsbPMQ Integrera språklistan från `@i18n.site/lang` och kombinera den med `Box` och `Scroll` för en språkbytesupplevelse utan sidfornyelse.
+CBdtuwzCeNzu8qfaI5n_KQ När du klickar på knappen visas först `Load`, därefter laddas språklistan och rullningskomponenten. Under väntetiden kan fönstret stängas, och vid misslyckad laddning kan man försöka igen i popup-fönstret.
+GLXeXqmhCV9wpm0sDhpnQA # Integration – viktiga punkter
+5S4D5z6Hz2Tl3g4mxRNv8A Anpassade applikationsingångar ska först importera från `ui/$i18n/_.js` och anropa `init(lang_li, from_lang, initial)`. `I18n(dom)` använder som standard språklistan vid körning. Genom att ange `code_li` kan omfånget begränsas. Vid val anropar komponenten först `setLang(code)` och därefter den valfria `onPick(code)`, vilket passar för att uppdatera adressen här.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Gränssnittsbeskrivning
+4CJZgUmqE3CI5n-rXtHfEQ Standardexporterar `I18n(dom, code_li, pop_dom, onPick)`: monterar språkikonsknappen och returnerar `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Den namngivna exporten `i18nOpen(pop_dom, code_li, onPick, onClose)` öppnar direkt språkvalsfönstret och returnerar en stängningsfunktion. Till exempel `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/sw/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Kitufe cha kubadilisha lugha na dirisha la pop-up la kuchagua kupitia kuzungusha kwa kidijitali
+1BDo26ed7Sbqq5kSKsbPMQ Jumuisha orodha ya lugha ya `@i18n.site/lang`, kwa kuunganisha `Box` na `Scroll` ili kutoa uzoefu wa kubadilisha lugha bila kupakia upya.
+CBdtuwzCeNzu8qfaI5n_KQ Baada ya kubofya kitufe, kwanza `Load` hujitokeza, kisha orodha ya lugha na kipengele cha kuteleza hukaliwa. Unaweza kufunga wakati wa kusubiri; ikiwa kupakia kumeshindikana, unaweza kujaribu tena ndani ya dirisha linalojitokeza.
+GLXeXqmhCV9wpm0sDhpnQA # Vipengele vya Muunganisho
+5S4D5z6Hz2Tl3g4mxRNv8A Kwenye kilele cha programu iliyobinafsishwa, kwanza ingiza kutoka `ui/$i18n/_.js` na kuita `init(lang_li, from_lang, initial)`. `I18n(dom)` hutumia orodha ya lugha ya wakati wa uendeshaji kwa chaguo-msingi. Ukiweka `code_li`, unaweza kuamua kikomo cha masafa. Wakati wa kuchagua, kipengele kwanza huita `setLang(code)`, kisha hutekeleza `onPick(code)`; hii inafaa kusasisha anwani hapa.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Maelezo ya kiolesura
+4CJZgUmqE3CI5n-rXtHfEQ Kwa default, inatoa `I18n(dom, code_li, pop_dom, onPick)`: huunganisha kitufe cha ishara ya lugha na kurudisha `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Utoaji wenye jina `i18nOpen(pop_dom, code_li, onPick, onClose)` hujitokeza moja kwa moja na dirisha la kuchagua lugha na kurejesha utendaji wa kufunga. Kwa mfano `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ta/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # பல்மொழி மாற்றப் பொத்தான் மற்றும் மெய்நிகர் உருட்டல் தேர்வு டோல்-அப்
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` மொழிப் பட்டியலை ஒருங்கிணைத்து, `Box` மற்றும் `Scroll` ஆகியவற்றை இணைத்து புதுப்பிப்பு இல்லாத மொழி மாற்ற அனுபவத்தை வழங்குகிறது.
+CBdtuwzCeNzu8qfaI5n_KQ பொத்தானை அழுத்திய பிறகு முதலில் `Load` தோன்றும்; பின்னர் மொழிப் பட்டியலும் ஸ்க்ரோல் கூறும் ஏற்றப்படும். காத்திருக்கும்போது மூடலாம்; ஏற்றுதல் தோல்வி கண்டால் தோன்றல் சாளரத்திலேயே மீண்டும் முயற்சி செய்யலாம்.
+GLXeXqmhCV9wpm0sDhpnQA # ஒருங்கிணைப்பு முக்கியங்கள்
+5S4D5z6Hz2Tl3g4mxRNv8A தனிப்பயன் பயன்பாட்டு நுழைவாயில் முதலில் `ui/$i18n/_.js` இலிருந்து `init(lang_li, from_lang, initial)`-ஐ இறக்கி அழைக்க வேண்டும். `I18n(dom)` இயல்பாக இயக்க நேர மொழிப் பட்டியலைப் பயன்படுத்துகிறது. `code_li`-ஐக் குறிப்பிட்டால் வரம்பைத் தணிக்கும். தேர்வு செய்யப்படும்போது கூறு முதலில் `setLang(code)`-ஐ அழைத்து, பின்னர் விருப்பத்திற்குரிய `onPick(code)`-ஐச் செயல்படுத்தும்; இங்கு முகவரியைப் புதுப்பிப்பதற்குப் பொருத்தமானது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # இன்டர்ஃபேஸ் விளக்கம்
+4CJZgUmqE3CI5n-rXtHfEQ இயல்பு ஏற்றுமதி `I18n(dom, code_li, pop_dom, onPick)`: மொழி ஐகான் பொத்தானை இணைத்து `unmount()` ஐ திரும்பித் தருகிறது
+zS6vNqYNJq8YEryWIjrb-A பெயரிட்டு ஏற்றுமதி செய்யப்படும் `i18nOpen(pop_dom, code_li, onPick, onClose)` மொழித் தேர்வுச் சாளரத்தை நேரடியாகத் தோன்றச் செய்து மூடும் சார்பையும் திருப்பி வழங்குகிறது. எடுத்துக்காட்டாக `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/te/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # బహుభాషా స్విచ్ బటన్ మరియు వర్చువల్ స్క్రోల్ ఎంపిక పాప్-అప్ విండో
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` భాషా జాబితాను ఏకీకృతం చేసి, `Box` మరియు `Scroll`లతో కలిపి పునఃలోడ్ లేకుండా భాషను మార్చే అనుభవాన్ని అందిస్తుంది.
+CBdtuwzCeNzu8qfaI5n_KQ బటన్‌ను క్లిక్ చేసిన తర్వాత ముందుగా `Load` పాప్-అప్ అవుతుంది, ఆపై భాషా జాబితా మరియు స్క్రోల్ కంపోనెంట్‌ను లోడ్ చేస్తుంది. ఎదురుచూస్తున్నప్పుడు దాన్ని మూసేయవచ్చు; లోడ్ విఫలమైతే పాప్-అప్‌లోనే మళ్లీ ప్రయత్నించవచ్చు.
+GLXeXqmhCV9wpm0sDhpnQA # అమలు సూచనలు
+5S4D5z6Hz2Tl3g4mxRNv8A కస్టమ్ అనువర్తన ఎంట్రీ కోసం ముందుగా `ui/$i18n/_.js` నుండి దిగుమతి చేసుకుని `init(lang_li, from_lang, initial)`ను కాల్ చేయాలి. `I18n(dom)` డిఫాల్ట్‌గా రన్‌టైమ్ భాషా జాబితాను ఉపయోగిస్తుంది. `code_li`ను నిర్దేశించడం ద్వారా పరిధిని పరిమితం చేయవచ్చు. ఎంచుకున్నప్పుడు కంపోనెంట్ ముందుగా `setLang(code)`ను కాల్ చేసి, ఆపై ఐచ్ఛికమైన `onPick(code)`ను నిర్వహిస్తుంది; చిరునామాను ఇక్కడ అప్‌డేట్ చేయడానికి ఇది అనుకూలంగా ఉంటుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ఇంటర్‌ఫేస్ వివరణ
+4CJZgUmqE3CI5n-rXtHfEQ డిఫాల్ట్‌గా `I18n(dom, code_li, pop_dom, onPick)`ను ఎగుమతి చేస్తుంది: భాషా ఐకాన్ బటన్‌ను మౌంట్ చేసి `unmount()`ను తిరిగి ఇస్తుంది
+zS6vNqYNJq8YEryWIjrb-A నేమ్‌డ్ ఎక్స్‌పోర్ట్ `i18nOpen(pop_dom, code_li, onPick, onClose)` భాషా ఎంపిక విండోను నేరుగా పాప్-అప్ చేసి, మూసివేత ఫంక్షన్‌ను తిరిగి ఇస్తుంది. ఉదాహరణకు `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/tg/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Тугмаи иваз кардани забонҳо ва тирезаи афшураи интихоби скролли виртуалӣ
+1BDo26ed7Sbqq5kSKsbPMQ Интегратсияи рӯйхати забонҳои `@i18n.site/lang` бо истифода аз `Box` ва `Scroll` барои тағйир додани забон бе навсозии саҳифа.
+CBdtuwzCeNzu8qfaI5n_KQ Пас аз пахш кардани тугма, аввал тирезаи `Load` пайдо мешавад, баъд рӯйхати забонҳо ва ҷузъи скролл боргузорӣ мешаванд. Ҳангоми интизорӣ тирзаро бастан мумкин аст; дар сурати нокомии боргузорӣ дар дохили тиреза такроран кӯшиш кардан мумкин аст.
+GLXeXqmhCV9wpm0sDhpnQA # Нуктаҳои асосии интеграция
+5S4D5z6Hz2Tl3g4mxRNv8A Барои роҳи вуруди барномаи фармоишӣ, аввал аз `ui/$i18n/_.js` ворид кунед ва `init(lang_li, from_lang, initial)`-ро иҷро намоед. `I18n(dom)` аз рӯйи фарз рӯйхати забонҳои вақти иҷроро истифода мебарад. Бо муайян кардани `code_li` доираро маҳдуд кардан мумкин аст. Ҳангоми интихоб, ҷузъ аввал `setLang(code)`-ро иҷро карда, баъд функсияи ихтиёрии `onPick(code)`-ро ба кор меандозад; барои навсозии суроға дар ҳамин ҷо мувофиқ аст.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Шарҳи интерфейс
+4CJZgUmqE3CI5n-rXtHfEQ Даромади пешфарз `I18n(dom, code_li, pop_dom, onPick)`：тугмаи рамзи забонро насб карда, `unmount()`-ро бармегардонад
+zS6vNqYNJq8YEryWIjrb-A Экспорти номадори `i18nOpen(pop_dom, code_li, onPick, onClose)` тирезаи интихоби забонро мустақиман мекушояд ва функсияи бастани онро бармегардонад. Масалан: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/th/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # ปุ่มสลับภาษาและหน้าต่างป๊อปอัปสำหรับเลือกการเลื่อนเสมือน
+1BDo26ed7Sbqq5kSKsbPMQ ผสานรวมรายการภาษาจาก `@i18n.site/lang` เข้ากับ `Box` และ `Scroll` เพื่อมอบประสบการณ์การสลับภาษาแบบไม่รีเฟรชหน้าเว็บ
+CBdtuwzCeNzu8qfaI5n_KQ หลังคลิกปุ่ม จะแสดง `Load` ขึ้นมาก่อน จากนั้นจึงโหลดรายการภาษาและส่วนประกอบเลื่อน ในระหว่างที่รอสสามารถปิดได้ หากโหลดล้มเหลวสามารถลองใหม่ได้ในหน้าต่างป๊อปอัป
+GLXeXqmhCV9wpm0sDhpnQA # หัวข้อสำคัญในการเชื่อมต่อ
+5S4D5z6Hz2Tl3g4mxRNv8A สำหรับจุดเริ่มต้นของแอปพลิเคชันที่กำหนดเอง ให้นำเข้าและเรียกใช้ `init(lang_li, from_lang, initial)` จาก `ui/$i18n/_.js` ก่อน โดย `I18n(dom)` จะใช้รายการภาษาที่รันไทม์เป็นค่าเริ่มต้น การระบุ `code_li` จะช่วยจำกัดขอบเขตได้ เมื่อมีการเลือก ส่วนประกอบจะเรียกใช้ `setLang(code)` ก่อน แล้วจึงดำเนินการ `onPick(code)` (ซึ่งเป็นตัวเลือก) ซึ่งเหมาะสำหรับการอัปเดตที่อยู่ในขั้นตอนนี้
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # คำอธิบายอินเทอร์เฟซ
+4CJZgUmqE3CI5n-rXtHfEQ ส่งออกโดยค่าเริ่มต้น `I18n(dom, code_li, pop_dom, onPick)`: โหลดปุ่มไอคอนภาษาและคืนค่า `unmount()`
+zS6vNqYNJq8YEryWIjrb-A การส่งออกแบบตั้งชื่อ `i18nOpen(pop_dom, code_li, onPick, onClose)` จะเปิดหน้าต่างเลือกภาษาโดยตรงและคืนค่าฟังก์ชันปิด ตัวอย่าง `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`
+@README.md/tl/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Mga button para sa pagpapalit ng wika at popup para sa pagpili gamit ang virtual scrolling
+1BDo26ed7Sbqq5kSKsbPMQ Isinama ang listahan ng wika ng `@i18n.site/lang`, at pinagsama ang `Box` at `Scroll` upang magbigay ng karanasan sa pagpapalit ng wika nang walang refresh.
+CBdtuwzCeNzu8qfaI5n_KQ Pagkatapos i-click ang button, unang lalabas ang `Load`, saka i-load ang language list at ang scroll component. Puwedeng isara habang naghihintay; kung mabigo ang pag-load, puwedeng subukang muli sa loob ng popup.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+5S4D5z6Hz2Tl3g4mxRNv8A Sa custom na entry point ng app, i-import muna mula sa `ui/$i18n/_.js` at tawagin ang `init(lang_li, from_lang, initial)`. Ang `I18n(dom)` ay gumagamit sa default na runtime language list. Puwedeng limitahan ang saklaw sa pamamagitan ng pagtukoy sa `code_li`. Kapag may napili, tatawagin muna ng component ang `setLang(code)`, saka isasagawa ang opsyonal na `onPick(code)` — angkop dito para i-update ang address.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Paglalarawan ng interface
+4CJZgUmqE3CI5n-rXtHfEQ Ang default export na `I18n(dom, code_li, pop_dom, onPick)`：nag-mo-mount ng button ng icon ng wika at nagbabalik ng `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Ang named export na `i18nOpen(pop_dom, code_li, onPick, onClose)` ay direktang magpapakita ng language selection window at magbabalik ng close function. Halimbawa: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/tr/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Çoklu dil geçiş düğmesi ve sanal kaydırma seçim açılır penceresi
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` dil listesini entegre eder, `Box` ve `Scroll` ile birlikte yenileme gerektirmeyen dil değiştirme deneyimi sunar.
+CBdtuwzCeNzu8qfaI5n_KQ Düğmeye tıklandıktan sonra önce `Load` penceresi açılır, ardından dil listesi ve kaydırma bileşeni yüklenir. Bekleme sırasında pencere kapatılabilir; yükleme başarısız olursa açılır pencere içinde yeniden denenebilir.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyon noktaları
+5S4D5z6Hz2Tl3g4mxRNv8A Özel uygulama giriş noktaları önce `ui/$i18n/_.js` dosyasından `init(lang_li, from_lang, initial)` fonksiyonunu içe aktarıp çağırmakla başlar. `I18n(dom)` varsayılan olarak çalışma zamanı dil listesini kullanır. `code_li` belirtilerek kapsam sınırlandırılabilir. Bir dil seçildiğinde bileşen önce `setLang(code)` fonksiyonunu çağırır, ardından isteğe bağlı `onPick(code)` fonksiyonunu yürütür; adresi güncellemek için uygundur.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Arayüz Açıklaması
+4CJZgUmqE3CI5n-rXtHfEQ Varsayılan dışa aktarım `I18n(dom, code_li, pop_dom, onPick)`: dil simgesi düğmesini bağlar ve `unmount()` döndürür
+zS6vNqYNJq8YEryWIjrb-A Adlandırılmış dışa aktarım `i18nOpen(pop_dom, code_li, onPick, onClose)`, dil seçimi penceresini doğrudan açar ve kapatma fonksiyonunu döndürür. Örneğin `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/tt/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Күп телле режимны алыштыру төймәсе һәм виртуаль күчереп утырту сайлау поп-апы
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` телләр исемлеген интеграцияләп, `Box` һәм `Scroll` белән берләштерү аша яңартусыз тел алыштыру мөмкинлеге тәкъдим итә.
+CBdtuwzCeNzu8qfaI5n_KQ Төймәгә басыннан соң иртәрәк `Load` тәрәзе ачыла, аннары тел исемлеге һәм тәгәрмәч компонент йөкләнә. Көткәндә ябырга мөмкин, йөкләү уңышсыз булса — тәрәзә эчендә яңадан тырышырга мөмкин.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциянең төп нокталары
+5S4D5z6Hz2Tl3g4mxRNv8A Үз кушымта ерткече `ui/$i18n/_.js` тараудан `init(lang_li, from_lang, initial)` функциясен импорт итеп чакыра. `I18n(dom)` runtime чактагы тел исемлеген буенча эшли. `code_li` күрсәтелгәндә диапазон чикләнә. Тел сайланганда компонент башта `setLang(code)` чакыра, аннары ихтимали `onPick(code)` үтәлә — монда адресны яңарту өчен урталы.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс аңлатмасы
+4CJZgUmqE3CI5n-rXtHfEQ `I18n(dom, code_li, pop_dom, onPick)` функциясе стандарт рәвештә экспортлана: тел иконкасы төймәсен урнаштыра һәм `unmount()` функциясен кайтара
+zS6vNqYNJq8YEryWIjrb-A Атамалы экспорт `i18nOpen(pop_dom, code_li, onPick, onClose)` тел сайлау тәрәзен туры ачып, ябу функциясен кайтара. Мәсәлән, `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ug/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # كۆپ تىللىق ئالماشتۇرۇش كۇنۇپكىسى ۋە ۋيرتۇئال سىيرىلىش تاللاش پەردىسى
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` تىل تىزىملىكىنى بىرلەشتۈرۈپ، `Box` ۋە `Scroll` بىلەن بىرلىكتە سەھىپىنى يېڭىلىماي تىل ئالماشتۇرۇش تەجرىبىسىنى تەمىنلەيدۇ.
+CBdtuwzCeNzu8qfaI5n_KQ كۇنۇپكىغا باسقاندىن كېيىن، ئالدى بىلەن `Load` كۆرۈنىدۇ، ئاندىن تىل تىزىملىكى ۋە سىيرىلىش كومپونېنتى يۈكلەنىدۇ. ساقلاپ تۇرغاندا يېپىۋەتكىلى بولىدۇ، يۈكلەش مەغلۇپ بولسا پوپ ئىشىكچىسى ئىچىدە قايتا سىناپ باققىلى بولىدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇش نۇقتىلىرى
+5S4D5z6Hz2Tl3g4mxRNv8A خاسلاشتۇرۇلغان قوللىنىش پروگراممىسىنىڭ كىرىش نۇقتىسى ئالدى بىلەن `ui/$i18n/_.js` دىن ئىمپورت قىلىپ، `init(lang_li, from_lang, initial)` نى چاقىرىدۇ. `I18n(dom)` سۈرۈشتۈرۈش ۋاقتىدىكى تىل تىزىملىكىنى ئۆزلۈكىدىن ئىشلىتىدۇ. `code_li` نى بەلگىلەش ئارقىلىق دائىرىنى چەكلەشكە بولىدۇ. تاللانغاندا، كومپونېنت ئالدى بىلەن `setLang(code)` نى چاقىرىدۇ، ئاندىن تاللاشلىق `onPick(code)` نى ئىجرا قىلىدۇ؛ بۇ يەردە ئادرېسنى يېڭىلاشقا ماس كېلىدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ئارايلىنىش چۈشەندۈرۈشى
+4CJZgUmqE3CI5n-rXtHfEQ ئالدىن بەلگىلەنگەن ھالدا `I18n(dom, code_li, pop_dom, onPick)` نى ئېكسپورت قىلىدۇ: تىل سىنبەلگىسى كۇنۇپكىسىنى ئورۇنلاشتۇرۇپ، `unmount()` نى قايتۇرىدۇ
+zS6vNqYNJq8YEryWIjrb-A نام بىلەن ئېكسپورت قىلىنغان `i18nOpen(pop_dom, code_li, onPick, onClose)` تىل تاللاش كۆزنەكىنى بىۋاسىتە كۆرسىتىپ، يېپىش فۇنكسىيەسىنى قايتۇرىدۇ. مەسىلەن `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/uk/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Кнопка перемикання мов та спливаюче вікно вибору з віртуальним прокручуванням
+1BDo26ed7Sbqq5kSKsbPMQ Інтегрує список мов із `@i18n.site/lang` та поєднує `Box` і `Scroll`, щоб забезпечити перемикання мов без перезавантаження сторінки.
+CBdtuwzCeNzu8qfaI5n_KQ Після натискання кнопки спочатку відображається `Load`, а потім завантажуються список мов і компонент прокручування. Під час очікування можна закрити, а у разі невдалого завантаження — спробувати повторно у спливаючому вікні.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти інтеграції
+5S4D5z6Hz2Tl3g4mxRNv8A У кастомному вхідному застосунку спочатку імпортуйте та викличте `init(lang_li, from_lang, initial)` із `ui/$i18n/_.js`. `I18n(dom)` за замовчуванням використовує список мов під час виконання. Вказавши `code_li`, можна обмежити діапазон. Під час вибору компонент спочатку викликає `setLang(code)`, а потім — необов'язковий `onPick(code)`, що є зручним місцем для оновлення адреси.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Опис інтерфейсу
+4CJZgUmqE3CI5n-rXtHfEQ Експорт за замовчуванням `I18n(dom, code_li, pop_dom, onPick)`: прив'язує кнопку з іконкою мови та повертає `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Іменований експорт `i18nOpen(pop_dom, code_li, onPick, onClose)` безпосередньо відкриває вікно вибору мови та повертає функцію закриття. Наприклад: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/ur/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # کثیراللہجہ بٹن اور ورچوئل اسکرولنگ انتخاب پاپ اَپ
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` کی زبانوں کی فہرست کو انٹیگریٹ کریں، اور `Box` اور `Scroll` کو ملا کر بغیر صفحہ ریفریش کیے زبان تبدیل کرنے کا تجربہ فراہم کریں۔
+CBdtuwzCeNzu8qfaI5n_KQ بٹن پر کلک کرنے کے بعد پہلے `Load` پاپ اپ ہوگا، پھر زبانوں کی فہرست اور اسکرولنگ کمپوننٹ لوڈ ہوگا۔ انتظار کے دوران اسے بند کیا جا سکتا ہے، اور لوڈنگ ناکام ہونے کی صورت میں پاپ اپ کے اندر دوبارہ کوشش کی جا سکتی ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+5S4D5z6Hz2Tl3g4mxRNv8A حسبِ ضرورت ایپ کے انٹری پوائنٹ کو پہلے `ui/$i18n/_.js` سے درآمد کرکے `init(lang_li, from_lang, initial)` کال کریں۔ `I18n(dom)` بطور ڈیفالٹ رن ٹائم زبانوں کی فہرست استعمال کرتا ہے۔ `code_li` مقرر کرکے دائرۂ کار محدود کیا جا سکتا ہے۔ انتخاب ہوتے ہی کمپوننٹ پہلے `setLang(code)` کال کرتا ہے، پھر اختیاری `onPick(code)` اجرا کرتا ہے؛ یہاں ایڈریس اپ ڈیٹ کرنا موزوں ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # انٹرفیس کی وضاحت
+4CJZgUmqE3CI5n-rXtHfEQ ڈیفالٹ طور پر `I18n(dom, code_li, pop_dom, onPick)` ایکسپورٹ کرتا ہے: زبان کے آئیکن والے بٹن کو ماؤنٹ کرتا ہے اور `unmount()` واپس کرتا ہے
+zS6vNqYNJq8YEryWIjrb-A نامزد ایکسپورٹ `i18nOpen(pop_dom, code_li, onPick, onClose)` براہِ راست زبان کے انتخاب کی ونڈو پاپ اپ کرتا ہے اور بند کرنے کا فنکشن واپس دیتا ہے۔ مثال کے طور پر: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`۔
+@README.md/uz/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Кўп тилли алмаштириш тугмаси ва виртуал скроллаш танлов поп-апи
+1BDo26ed7Sbqq5kSKsbPMQ `@i18n.site/lang` til roʻyxatini integratsiya qilib, `Box` va `Scroll` elementlaridan foydalanib, sahifani yangilamadan tilni almashtirish imkonini taqdim etadi.
+CBdtuwzCeNzu8qfaI5n_KQ Tugmani bosilgach, avval `Load` oyna chiqadi, so'ng tillar ro'yxati va skroll komponenti yuklanadi. Kutilayotganda oynani yopish mumkin, yuklash muvaffaqiyatsiz bo'lsa, oyna ichida qayta urinish qilish mumkin.
+GLXeXqmhCV9wpm0sDhpnQA # Integratsiya nuqtalari
+5S4D5z6Hz2Tl3g4mxRNv8A Maxsus ilova kirish nuqtasi avval `ui/$i18n/_.js` dan import qilib, `init(lang_li, from_lang, initial)` funksiyasini chaqiradi. `I18n(dom)` standart holatda runtime tillar ro'yxatidan foydalanadi. `code_li` ni belgilash orqali doirani cheklash mumkin. Tanlanishda komponent avval `setLang(code)` ni chaqiradi, so'ng ixtiyoriy `onPick(code)` ni bajaradi; manzilni yangilash uchun shu yerda qo'llash qulay.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfeys tavsifi
+4CJZgUmqE3CI5n-rXtHfEQ Ички `I18n(dom, code_li, pop_dom, onPick)` функцияси: тил белгиси тугмасини ўрнатади ва `unmount()` функциясини қайтаради
+zS6vNqYNJq8YEryWIjrb-A `i18nOpen(pop_dom, code_li, onPick, onClose)` nomli eksport funksiyasi tillar tanlash oynasini to'g'ridan-to'g'ri ochadi va yopish funksiyasini qaytaradi. Masalan: `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/vi/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # Nút chuyển đổi đa ngôn ngữ và cửa sổ bật lên chọn cuộn ảo
+1BDo26ed7Sbqq5kSKsbPMQ Tích hợp danh sách ngôn ngữ từ `@i18n.site/lang`, kết hợp với `Box` và `Scroll` để mang lại trải nghiệm chuyển đổi ngôn ngữ không cần làm mới trang.
+CBdtuwzCeNzu8qfaI5n_KQ Sau khi nhấp nút, trước tiên hiện `Load`, sau đó tải danh sách ngôn ngữ và thành phần cuộn. Khi chờ có thể đóng, nếu tải thất bại có thể thử lại trong hộp thoại.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+5S4D5z6Hz2Tl3g4mxRNv8A Điểm vào ứng dụng tùy chỉnh trước tiên nhập từ `ui/$i18n/_.js` và gọi `init(lang_li, from_lang, initial)`. `I18n(dom)` mặc định dùng danh sách ngôn ngữ thời điểm chạy. Chỉ định `code_li` để giới hạn phạm vi. Khi chọn, thành phần trước tiên gọi `setLang(code)`, sau đó thực thi `onPick(code)` (nếu có), thích hợp để cập nhật địa chỉ tại đây.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mô tả giao diện
+4CJZgUmqE3CI5n-rXtHfEQ Mặc định xuất `I18n(dom, code_li, pop_dom, onPick)`: gắn nút biểu tượng ngôn ngữ và trả về `unmount()`
+zS6vNqYNJq8YEryWIjrb-A Xuất có tên `i18nOpen(pop_dom, code_li, onPick, onClose)` trực tiếp mở cửa sổ chọn ngôn ngữ và trả về hàm đóng. Ví dụ `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`.
+@README.md/zh-TW/bWyLU7JUiKC8j6FJPUOEHA
+3bxLbGqSdnd0kmpqGvrW5g # 多語言切換按鈕與虛擬滾動選擇彈出視窗
+1BDo26ed7Sbqq5kSKsbPMQ 整合 `@i18n.site/lang` 語言清單，結合 `Box` 與 `Scroll`，提供無重新載入的語言切換體驗。
+CBdtuwzCeNzu8qfaI5n_KQ 點擊按鈕後先彈出 `Load`，再載入語言列表與捲動元件。等待時可關閉，載入失敗可在彈窗內重試。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+5S4D5z6Hz2Tl3g4mxRNv8A 自訂應用入口先從 `ui/$i18n/_.js` 匯入並呼叫 `init(lang_li, from_lang, initial)`。`I18n(dom)` 預設使用執行時語言列表。指定 `code_li` 可限定範圍。選中時元件先呼叫 `setLang(code)`，再執行可選的 `onPick(code)`，適合在這裡更新網址。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+LNid-HRZbU-B04-GP1XKQw const unmount = I18n(nav_dom, CODE, modal_host, (lang) => {
+ULPhlPxKBavh4VwxguSRtw console.log('selected:', lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 介面說明
+4CJZgUmqE3CI5n-rXtHfEQ 預設匯出 `I18n(dom, code_li, pop_dom, onPick)`：掛載語言圖示按鈕並回傳 `unmount()`
+zS6vNqYNJq8YEryWIjrb-A 命名匯出 `i18nOpen(pop_dom, code_li, onPick, onClose)` 直接彈出語言選擇視窗並回傳關閉函式。例如 `const close = i18nOpen(document.body, ['zh', 'en'], onPick)`。
+$_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ 请选择您的语言
+QDbOCmpQbcO0ftCLswd-1g 语言
+@_.nt/af/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Kies asseblief u taal
+QDbOCmpQbcO0ftCLswd-1g Taal
+@_.nt/am/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ አማርኛን ይምረጡ
+QDbOCmpQbcO0ftCLswd-1g ቋንቋ
+@_.nt/ar/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ يرجى اختيار لغتك
+QDbOCmpQbcO0ftCLswd-1g اللغة
+@_.nt/as/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ অনুগ্ৰহ কৰি আপোনাৰ ভাষাটো বাছনি কৰক
+QDbOCmpQbcO0ftCLswd-1g ভাষা
+@_.nt/az/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Zəhmət olmasa, dilinizi seçin
+QDbOCmpQbcO0ftCLswd-1g Dil
+@_.nt/be/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Выберыце вашу мову
+QDbOCmpQbcO0ftCLswd-1g Мова
+@_.nt/bg/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Изберете своя език
+QDbOCmpQbcO0ftCLswd-1g Език
+@_.nt/bn/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ আপনার ভাষা নির্বাচন করুন
+QDbOCmpQbcO0ftCLswd-1g ভাষা
+@_.nt/ca/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Seleccioneu el vostre idioma
+QDbOCmpQbcO0ftCLswd-1g Idioma
+@_.nt/ckb/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ تکایە زمانەکەتان هەڵبژێرن
+QDbOCmpQbcO0ftCLswd-1g زمان
+@_.nt/cs/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vyberte si svůj jazyk
+QDbOCmpQbcO0ftCLswd-1g Jazyk
+@_.nt/cy/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Dewiswch eich iaith
+QDbOCmpQbcO0ftCLswd-1g Iaith
+@_.nt/da/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vælg dit sprog
+QDbOCmpQbcO0ftCLswd-1g Sprog
+@_.nt/de/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Bitte wählen Sie Ihre Sprache aus
+QDbOCmpQbcO0ftCLswd-1g Sprache
+@_.nt/el/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Επιλέξτε τη γλώσσα σας
+QDbOCmpQbcO0ftCLswd-1g Γλώσσα
+@_.nt/en/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Please select your language
+QDbOCmpQbcO0ftCLswd-1g Language
+@_.nt/eo/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Bonvolu elekti vian lingvon
+QDbOCmpQbcO0ftCLswd-1g Lingvo
+@_.nt/es/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Seleccione su idioma
+QDbOCmpQbcO0ftCLswd-1g Idioma
+@_.nt/et/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Valige oma keel
+QDbOCmpQbcO0ftCLswd-1g keel
+@_.nt/eu/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ：Hautatu zure hizkuntza
+QDbOCmpQbcO0ftCLswd-1g ：Hizkuntza
+@_.nt/fa/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ لطفاً زبان خود را انتخاب کنید
+QDbOCmpQbcO0ftCLswd-1g زبان
+@_.nt/fi/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Valitse kieli
+QDbOCmpQbcO0ftCLswd-1g Kieli
+@_.nt/fr/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Veuillez sélectionner votre langue
+QDbOCmpQbcO0ftCLswd-1g Langue
+@_.nt/ga/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Roghnaigh do theanga
+QDbOCmpQbcO0ftCLswd-1g Teanga
+@_.nt/gd/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Tagh do chànan
+QDbOCmpQbcO0ftCLswd-1g Cànan
+@_.nt/gl/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Seleccione o seu idioma
+QDbOCmpQbcO0ftCLswd-1g Idioma
+@_.nt/gu/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ કૃપા કરીને તમારી ભાષા પસંદ કરો
+QDbOCmpQbcO0ftCLswd-1g ભાષા
+@_.nt/he/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ בחרו את השפה שלכם
+QDbOCmpQbcO0ftCLswd-1g שפה
+@_.nt/hi/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ कृपया अपनी भाषा चुनें
+QDbOCmpQbcO0ftCLswd-1g भाषा
+@_.nt/hr/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Odaberite svoj jezik
+QDbOCmpQbcO0ftCLswd-1g Jezik
+@_.nt/hu/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Kérjük, válassza ki a nyelvét
+QDbOCmpQbcO0ftCLswd-1g Nyelv
+@_.nt/hy/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Խնդրում ենք ընտրել ձեր լեզուն
+QDbOCmpQbcO0ftCLswd-1g Լեզու
+@_.nt/id/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Silakan pilih bahasa Anda
+QDbOCmpQbcO0ftCLswd-1g bahasa
+@_.nt/is/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Veldu tungumálið þitt
+QDbOCmpQbcO0ftCLswd-1g Tungumál
+@_.nt/it/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Seleziona la tua lingua
+QDbOCmpQbcO0ftCLswd-1g Lingua
+@_.nt/ja/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ 言語を選択してください
+QDbOCmpQbcO0ftCLswd-1g 言語
+@_.nt/ka/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ გთხოვთ, აირჩიოთ თქვენი ენა
+QDbOCmpQbcO0ftCLswd-1g ენა
+@_.nt/kk/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Тіліңізді таңдаңыз
+QDbOCmpQbcO0ftCLswd-1g Тіл
+@_.nt/km/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ សូមជ្រើសរើសភាសារបស់អ្នក
+QDbOCmpQbcO0ftCLswd-1g ភាសា
+@_.nt/kn/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+QDbOCmpQbcO0ftCLswd-1g ಭಾಷೆ
+@_.nt/ko/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ 언어를 선택해 주세요
+QDbOCmpQbcO0ftCLswd-1g 언어
+@_.nt/ku/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Zimanê xwe hilbijêrin
+QDbOCmpQbcO0ftCLswd-1g Ziman
+@_.nt/ky/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Тилиңизди тандаңыз
+QDbOCmpQbcO0ftCLswd-1g Тил
+@_.nt/lo/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ກະລຸນາເລືອກພາສາຂອງທ່ານ
+QDbOCmpQbcO0ftCLswd-1g ພາສາ
+@_.nt/lt/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Pasirinkite savo kalbą
+QDbOCmpQbcO0ftCLswd-1g Kalba
+@_.nt/lv/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Lūdzu, izvēlieties savu valodu
+QDbOCmpQbcO0ftCLswd-1g Valoda
+@_.nt/mk/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Изберете ја својата јазик
+QDbOCmpQbcO0ftCLswd-1g Јазик
+@_.nt/ml/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ദയവായി നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക
+QDbOCmpQbcO0ftCLswd-1g ഭാഷ
+@_.nt/mn/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Та өөрийн хэлийг сонгоно уу
+QDbOCmpQbcO0ftCLswd-1g Хэл
+@_.nt/mr/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ कृपया आपली भाषा निवडा
+QDbOCmpQbcO0ftCLswd-1g भाषा
+@_.nt/ms/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Sila pilih bahasa anda
+QDbOCmpQbcO0ftCLswd-1g Bahasa
+@_.nt/my/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ သင့်ဘာသာစကားကို ရွေးချယ်ပါ
+QDbOCmpQbcO0ftCLswd-1g ဘာသာစကား
+@_.nt/ne/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ कृपया आफ्नो भाषा छान्नुहोस्
+QDbOCmpQbcO0ftCLswd-1g भाषा
+@_.nt/nl/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Selecteer uw taal
+QDbOCmpQbcO0ftCLswd-1g Taal
+@_.nt/nn/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vel språket ditt
+QDbOCmpQbcO0ftCLswd-1g Språk
+@_.nt/no/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vennligst velg ditt språk
+QDbOCmpQbcO0ftCLswd-1g Språk
+@_.nt/or/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ଦୟାକରି ନିଜ ଭାଷା ଚୟନ କରନ୍ତୁ
+QDbOCmpQbcO0ftCLswd-1g ଭାଷା
+@_.nt/pa/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ
+QDbOCmpQbcO0ftCLswd-1g ਭਾਸ਼ਾ
+@_.nt/pl/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Proszę wybrać swój język
+QDbOCmpQbcO0ftCLswd-1g Język
+@_.nt/pt/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Por favor, selecione o seu idioma
+QDbOCmpQbcO0ftCLswd-1g Idioma
+@_.nt/ro/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vă rugăm să selectați limba
+QDbOCmpQbcO0ftCLswd-1g Limba
+@_.nt/ru/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Выберите ваш язык
+QDbOCmpQbcO0ftCLswd-1g Язык
+@_.nt/si/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ කරුණාකර ඔබේ භාෂාව තෝරන්න
+QDbOCmpQbcO0ftCLswd-1g භාෂාව
+@_.nt/sk/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vyberte si svoj jazyk
+QDbOCmpQbcO0ftCLswd-1g Jazyk
+@_.nt/sl/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Izberite svoj jezik
+QDbOCmpQbcO0ftCLswd-1g Jezik
+@_.nt/sq/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Zgjidhni gjuhën tuaj
+QDbOCmpQbcO0ftCLswd-1g Gjuha
+@_.nt/sr/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Изаберите свој језик
+QDbOCmpQbcO0ftCLswd-1g Језик
+@_.nt/sv/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Välj ditt språk
+QDbOCmpQbcO0ftCLswd-1g Språk
+@_.nt/sw/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Chagua lugha yako
+QDbOCmpQbcO0ftCLswd-1g Lugha
+@_.nt/ta/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ உங்கள் மொழியைத் தேர்வு செய்யவும்
+QDbOCmpQbcO0ftCLswd-1g மொழி
+@_.nt/te/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ మీ భాషను ఎంచుకోండి
+QDbOCmpQbcO0ftCLswd-1g భాష
+@_.nt/tg/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Лутфан забони худро интихоб кунед
+QDbOCmpQbcO0ftCLswd-1g Забон
+@_.nt/th/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ โปรดเลือกภาษาของคุณ
+QDbOCmpQbcO0ftCLswd-1g ภาษา
+@_.nt/tl/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Mangyaring pumili ng iyong wika
+QDbOCmpQbcO0ftCLswd-1g Wika
+@_.nt/tr/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Lütfen dilinizi seçin
+QDbOCmpQbcO0ftCLswd-1g Dil
+@_.nt/tt/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Телегезне сайлагыз
+QDbOCmpQbcO0ftCLswd-1g Тел
+@_.nt/ug/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ تىلىڭىزنى تاللاڭ
+QDbOCmpQbcO0ftCLswd-1g تىل
+@_.nt/uk/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Будь ласка, виберіть свою мову
+QDbOCmpQbcO0ftCLswd-1g Мова
+@_.nt/ur/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ براہ کرم اپنی زبان منتخب کریں
+QDbOCmpQbcO0ftCLswd-1g زبان
+@_.nt/uz/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Tilni tanlang
+QDbOCmpQbcO0ftCLswd-1g Til
+@_.nt/vi/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ Vui lòng chọn ngôn ngữ của bạn
+QDbOCmpQbcO0ftCLswd-1g Ngôn ngữ
+@_.nt/zh-TW/_g_o89APLn0cGPSZLPZXqQ
+_YINLvz0AmdHZ46iJTGDIQ 請選擇您的語言
+QDbOCmpQbcO0ftCLswd-1g 語言

@@ -1,0 +1,1494 @@
+$Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # 站内无刷新拦截与外链新窗口打开
+HBkIv0SQ_ka03lDFMbfLLg 面向浏览器端的纯 JS 链接分类与点击拦截工具，同源 HTML 链接交由路由接管，外链自动设置新窗口打开（仅适用于 Web 端）。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+zgWc7L6C82ETl5s72KrPGw 容器内有多个动态链接时只绑定一次 `linkBind(root, onNav)`。`onNav` 接收目标地址、是否同页、锚点和原始链接。已由 [路由](https://webc.site/zh/ui/router) 接管的页面无需重复绑定。卸载容器时执行返回的解绑函数。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：同源 HTML 链接阻止默认跳转并返回 `[url, same_doc, hash]`（外链自动补齐 `target="_blank"` 与 `rel="noopener noreferrer"` 并返回 `null`）
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：在容器上代理 `click` 事件，回调签名为 `(url, same_doc, hash, link)`，返回卸载函数
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：默认跳过的静态资源前缀列表（`/static/`、`/ls/`、`/font/` 等）
+eb3wKVKFGtnURTNgHcDEdA `local` 默认为 `false`。本地文件预览时传 `true` 可拦截同协议的根路径和锚点链接。
+@README.md/af/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interne bladsyherlaai-vrye onderskep en buitestaande skakels in nuwe vensters oopmaak
+HBkIv0SQ_ka03lDFMbfLLg 'n Puur JS-instrument vir skakelkategorisering en klikintersepsie op blaaierkant. HTML-skakels op dieselfde oorsprong word aan die roeteerder oorgegee; eksterne skakels word outomaties in 'n nuwe venster oopgemaak (slegs op webkant).
+GLXeXqmhCV9wpm0sDhpnQA # Integrasiemerkstoppunte
+zgWc7L6C82ETl5s72KrPGw Wanneer daar verskeie dinamiese skakels in 'n houer is, word `linkBind(root, onNav)` slegs een keer gebind. `onNav` ontvang die teiken-URL, of dit dieselfde dokument is, die anker en die oorspronklike skakel. Bladsye wat reeds deur [roeteerder](https://webc.site/zh/ui/router) bestuur word, hoef nie dubbel gebind te word nie. Voer die teruggegee ontkoppel-funksie uit wanneer die houer onttrek word.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Uitvoer-interfaces
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Voorkom die verstek-navigasie op HTML-skakels op dieselfde oorsprong en gee `[url, same_doc, hash]` terug (eksterne skakels word outomaties met `target="_blank"` en `rel="noopener noreferrer"` aanvul en gee `null` terug)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Prokseer die `click`-gebeurtenis op die houer; die terugroep-handtekening is `(url, same_doc, hash, link)`, en dit gee 'n ontkoppel-funksie terug
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Die versteklys met voorvoegsels vir statiese hulpbronne wat oorgeslaan word (`/static/`, `/ls/`, `/font/`, ens.)
+eb3wKVKFGtnURTNgHcDEdA `local` het standaard `false`. Wanneer plaaslike lêervoorskoue hanteer word, kan `true` deurgegee word om skakels na wortelpade en ankers op dieselfde protokol te intersepteer.
+@README.md/am/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # የድረ-ገጹ ውስጣዊ አገናኞችን ያለ ገጹን ማደስ መያዝ እና ውጫዊ አገናኞችን በአዲስ መስኮት መክፈት
+HBkIv0SQ_ka03lDFMbfLLg ለዳራ ገጽ የተዘጋጀ ንጹሕ JS የማያያዝ ምደባ እና የመጫን መከላከያ መሣሪያ፤ በተመሳሳይ ምንጭ ያሉ የHTML ማያያዞች በራውተር ይቆጣጠራሉ፣ ከውጭ ያሉ ማያያዞች በራሳቸው በአዲስ መስኮት ይከፈታሉ (ለዌብ ገጽ ብቻ)።
+GLXeXqmhCV9wpm0sDhpnQA # የማስገባት ዋና ነጥቦች
+zgWc7L6C82ETl5s72KrPGw በኮንቴይነሩ ውስጥ ብዙ ተለዋዋጭ ማያያዞች ሲኖሩ `linkBind(root, onNav)` አንድ ጊዜ ብቻ ይታሰራል። `onNav` የመዳረሻ አድራሻውን፣ በተመሳሳይ ገጽ ላይ መሆኑን፣ አንኮራኩሩን እና የመነሻ ማያያዙን ይቀበላል። በ[ራውተር](https://webc.site/zh/ui/router) የተቆጣጠሩ ገጾች እንደገና መታሰር አያስፈልጋቸውም። ኮንቴይነሩን ሲያስወግዱ የሚመለሰውን የማስወገጃ ፋንክሽን ያስፈጽሙ።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የሚወሰዱ በይነገጾች
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`፦ በተመሳሳይ ምንጭ ያሉ የHTML ማያያዞች ከመደበኛው ማሸጋገር ይከላከላሉ እና `[url, same_doc, hash]`ን ይመልሳሉ (ከውጭ ያሉ ማያያዞች `target="_blank"` እና `rel="noopener noreferrer"` በራሳቸው ይሞላሉ እና `null` ይመልሳሉ)።
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`፦ በኮንቴይነሩ ላይ የ`click` ኢቨንትን ይተዳደራል፤ የካልባክ ፍርም ምልክት `(url, same_doc, hash, link)` ሲሆን የማስወገጃ ፋንክሽንን ይመልሳል።
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`፦ በነባሪ የሚዘለሉ የስታቲክ ሀብቶች ቅድመ ቅጥያዎች ዝርዝር（`/static/`፣ `/ls/`፣ `/font/` ወዘተ）
+eb3wKVKFGtnURTNgHcDEdA `local` በነባሪ `false` ነው። የአካል ፋይል ማስቀደም ሲሆን `true` ማስገባት በተመሳሳይ ፕሮቶኮል ላይ ያሉ የመነሻ መንገድ እና የአንኮራኩር ማያያዞችን መከላከል ይችላል።
+@README.md/ar/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # اعتراض روابط الموقع دون تحديث الصفحة وفتح الروابط الخارجية في نافذة جديدة
+HBkIv0SQ_ka03lDFMbfLLg أداة JS خالصة موجهة لواجهة المتصفح، مخصصة لتصنيف الروابط والحيلولة دون النقر عليها؛ تُحال روابط HTML من نفس المصدر إلى المُوجِّه، بينما تُفتح الروابط الخارجية تلقائيًا في نافذة جديدة (تنطبق على بيئة الويب فقط).
+GLXeXqmhCV9wpm0sDhpnQA # نقاط التكامل
+zgWc7L6C82ETl5s72KrPGw عند وجود روابط ديناميكية متعددة داخل الحاوية، يُربَط `linkBind(root, onNav)` مرة واحدة فقط. تستقبل `onNav` عنوان الوجهة، ما إذا كانت ضمن نفس الصفحة، النقطة المرجعية (anchor)، والرابط الأصلي. لا حاجة لإعادة الربط في الصفحات التي يتولى [المُوجِّه](https://webc.site/zh/ui/router) إدارتها بالفعل. عند تفكيك الحاوية، يُنفَّذ دالة فكّ الربط المُرجَعة.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # واجهات التصدير
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: تمنع الروابط من HTML ذات نفس المصدر الانتقال الافتراضي وتُرجع `[url, same_doc, hash]` (أما الروابط الخارجية فتُستَكمَل تلقائيًا بالسمات `target="_blank"` و`rel="noopener noreferrer"` وتُرجع `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: تتولى اعتراض حدث `click` على الحاوية، ويكون توقيع دالة الاستدعاء `(url, same_doc, hash, link)`، وتُرجع دالةً لإزالة الربط.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: قائمة بادئات الموارد الثابتة المُتجاهَلة افتراضيًا (`/static/`، `/ls/`، `/font/`، إلخ)
+eb3wKVKFGtnURTNgHcDEdA `local` قيمتها الافتراضية `false`. عند معاينة ملفات محلية، يُمكن تمرير `true` للحيلولة دون الانتقال إلى المسار الجذر والروابط ذات النقاط المرجعية التي تستخدم نفس البروتوكول.
+@README.md/as/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ইণ্টাৰ্নাল লিংকৰ ৰিফ্ৰেছ-বিহীন ইণ্টাৰচেপ্ট আৰু বাহ্যিক লিংক নতুন উইণ্ড'ত খোলা
+HBkIv0SQ_ka03lDFMbfLLg ব্ৰাউজাৰ-পক্ষৰ বাবে পুৰৈ JS-ৰ লিংক শ্ৰেণীবিন্যাস আৰু ক্লিক আটকানি সঁজুলি, একে উৎসৰ HTML লিংক ৰাউটাৰে গ্ৰহণ কৰে, বাহ্যিক লিংক স্বয়ংক্ৰিয়ভাৱে নতুন উইণ্ড’ত খোলা হয় (কেৱল ৱেব-পক্ষত প্ৰযোজ্য)।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিন্দু
+zgWc7L6C82ETl5s72KrPGw কণ্টেইনাৰত একাধিক ডাইনামিক লিংক থাকিলে কেৱল এবাৰহে `linkBind(root, onNav)` বাইণ্ড কৰিব। `onNav`-এ লক্ষ্য ঠিকনা, একে পৃষ্ঠাত নে নহয়, এংকৰ আৰু মূল লিংক গ্ৰহণ কৰে। [ৰাউটাৰ](https://webc.site/zh/ui/router)-এ ইতিমধ্যে পৰিচালনা কৰা পৃষ্ঠাত পুনৰ বাইণ্ড কৰাৰ প্ৰয়োজন নাই। কণ্টেইনাৰ আন-মাউণ্ট কৰাৰ সময়ত ৰিটাৰ্ন কৰা আন-বাইণ্ড ফাংচনটো চলাব।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপ'ৰ্ট ইণ্টাৰফেচ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: একে উৎসৰ HTML লিংকৰ ডিফ’ল্ট নেভিগেশ্যন ৰোধ কৰি `[url, same_doc, hash]` ৰিটাৰ্ন কৰে (বাহ্যিক লিংকৰ ক্ষেত্ৰত স্বয়ংক্ৰিয়ভাৱে `target="_blank"` আৰু `rel="noopener noreferrer"` যোগ কৰি `null` ৰিটাৰ্ন কৰে)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: কণ্টেইনাৰত `click` ইভেণ্ট প্ৰক্সি কৰে, কলবেকৰ স্বাক্ষৰ `(url, same_doc, hash, link)`, আন-মাউণ্ট ফাংচন ৰিটাৰ্ন কৰে
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: ডিফ'ল্টভাৱে বাদ দিয়া ষ্টেটিক ৰিছ'ৰ্চৰ প্ৰিফিক্সৰ তালিকা (`/static/`, `/ls/`, `/font/` আদি)
+eb3wKVKFGtnURTNgHcDEdA `local`-ৰ ডিফ’ল্ট মান `false`। স্থানীয় ফাইল প্ৰিভিউ কৰাৰ সময়ত `true` পাঠালে একে প্ৰ’ট’কলৰ ৰুট পাথ আৰু এংকৰ লিংক আটকাব পাৰি।
+@README.md/az/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Saytda yenilənməsiz bloklama və xarici keçidlərin yeni pəncərədə açılması
+HBkIv0SQ_ka03lDFMbfLLg Brauzer üçün nəzərdə tutulmuş, təmiz JS əsasında işləyən keçidlərin təsnifatı və kliklərin bloklaşdırılması alətidir. Eyni mənşəli HTML keçidləri marşrutlaşdırmaya ötürülür, xarici keçidlər isə avtomatik yeni pəncərədə açılır (yalnız veb versiyası üçün uyğundur).
+GLXeXqmhCV9wpm0sDhpnQA # İnteqrasiya qaydaları
+zgWc7L6C82ETl5s72KrPGw Konteynerdə bir neçə dinamik keçid olduqda `linkBind(root, onNav)` yalnız bir dəfə bağlanır. `onNav` hədəf ünvanı, eyni səhifədə olub-olmadığını, ankoru və ilkin keçidi qəbul edir. [Marşrutlaşdırma](https://webc.site/zh/ui/router) tərəfindən artıq idarə olunan səhifələrdə təkrar bağlamağa ehtiyac yoxdur. Konteyner kaldırıldıqda qaytarılan bağlamadan azadetmə funksiyasını icra edin.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunələri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac interfeysləri
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Eyni mənşəli HTML keçidlərində standart keçidi bloklayır və `[url, same_doc, hash]` qaytarır (xarici keçidlərə avtomatik `target="_blank"` və `rel="noopener noreferrer"` əlavə edilərək `null` qaytarılır)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Konteynerdə `click` hadisəsini vasitəçiliklə idarə edir, geri çağırma imzası `(url, same_doc, hash, link)` şəklindədir və silmə funksiyasını qaytarır
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Avtomatik atlanan statik resurs prefiksləri siyahısı (`/static/`, `/ls/`, `/font/` və s.)
+eb3wKVKFGtnURTNgHcDEdA `local` default olaraq `false` qiymətini alır. Lokal faylın önizlənməsi zamanı `true` ötürülməklə eyni protokolun kök yollarına və ankor keçidlərinə mane olmaq mümkündür.
+@README.md/be/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Блокіроўка абнаўлення ў межах сайту і адкрыццё знешніх спасылак у новым акне
+HBkIv0SQ_ka03lDFMbfLLg Чысты JS-інструмент для класіфікацыі спасылак і блакіроўкі клікаў на бок браўзера: HTML-спасылкі з таго ж дамена перадаюцца маршрутызацыі, а знешнія спасылкі аўтаматычна адкрываюцца ў новым акне (толькі для вэб-версіі).
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+zgWc7L6C82ETl5s72KrPGw Калі ў кантэйнеры ёсць некалькі дынамічных спасылак, выклікайце `linkBind(root, onNav)` толькі адзін раз. `onNav` атрымлівае мэтавы адрас, прыкмету таго, ці знаходзіцца ён на той жа старонцы, якор і зыходную спасылку. Старонкі, якія ўжо перададзены [маршрутызацыі](https://webc.site/zh/ui/router), не патрабуюць паўторнага звязвання. Пры выдаленні кантэйнера выклікайце вярнутую функцыю развязвання.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспартаваныя інтэрфейсы
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: блакуе стандартны пераход для HTML-спасылкі з таго ж дамена і вяртае `[url, same_doc, hash]` (для знешніх спасылак аўтаматычна дадаюцца `target="_blank"` і `rel="noopener noreferrer"`, а вяртаецца `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: перанакіроўвае падзею `click` у кантэйнеры; падпіс вяртальнага выкліку — `(url, same_doc, hash, link)`, вяртае функцыю выдалення
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: спіс па змаўчанні прэфіксаў статычных рэсурсаў, якія прапускаюцца (`/static/`, `/ls/`, `/font/` і г. д.)
+eb3wKVKFGtnURTNgHcDEdA `local` паводле змаўчання мае значэнне `false`. Пры папярэднім праглядзе лакальных файлаў перадайце `true`, каб блакіраваць спасылкі на каранёвы шлях і якоры з таго ж пратакола.
+@README.md/bg/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Прехващане без презареждане на вътрешни връзки и отваряне на външни в нов прозорец
+HBkIv0SQ_ka03lDFMbfLLg Инструмент, базиран изцяло на JS за браузъра, за класифициране на връзки и пречиране на кликванията. Връзките от същия домейн в HTML се поемат от маршрутизатора, а външните връзки автоматично се отварят в нов прозорец (само за уеб версии).
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти при внедряването
+zgWc7L6C82ETl5s72KrPGw Ако в контейнера има множество динамични връзки, привържете `linkBind(root, onNav)` само веднъж. `onNav` приема целевия адрес, дали е към същата страница, котвата и оригиналната връзка. Страниците, които вече са поети от [маршрутизатора](https://webc.site/zh/ui/router), не се нуждаят от повторно привързване. При унищожаване на контейнера изпълнете върнатата функция за отмяна на привързването.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Пречи на стандартното прехвърляне при връзки от същия домейн в HTML и връща `[url, same_doc, hash]` (за външни връзки автоматично се добавят `target="_blank"` и `rel="noopener noreferrer"` и се връща `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Прехвърля събитията `click` през контейнера. Подписът на обратното повикване е `(url, same_doc, hash, link)`, а функцията връща функция за унищожаване
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Списък по подразбиране с префикси на статични ресурси, които се прескачат (`/static/`, `/ls/`, `/font/` и др.)
+eb3wKVKFGtnURTNgHcDEdA `local` по подразбиране е `false`. При предварителен преглед на локални файлове задайте `true`, за да пречите на връзките към кореновия път и котви със същия протокол.
+@README.md/bn/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # সাইটের অভ্যন্তরীণ নন-রিফ্রেশ ইন্টারসেপশন এবং বাহ্যিক লিংক নতুন উইন্ডোতে খোলা
+HBkIv0SQ_ka03lDFMbfLLg ব্রাউজার-এন্ডেড পিউর JS লিংক শ্রেণিবিন্যাস ও ক্লিক ইন্টারসেপশন টুল; একই সোর্সের HTML লিংক রাউটিংয়ে হস্তান্তরিত হয়, বাহ্যিক লিংক স্বয়ংক্রিয়ভাবে নতুন উইন্ডোতে খোলা হয় (শুধুমাত্র ওয়েব এন্ডে প্রযোজ্য)।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+zgWc7L6C82ETl5s72KrPGw কনটেইনারে একাধিক ডাইনামিক লিংক থাকলে `linkBind(root, onNav)` শুধু একবার বাইন্ড করুন। `onNav` লক্ষ্য ঠিকানা, একই পৃষ্ঠা কিনা, অ্যাঙ্কর এবং মূল লিংক গ্রহণ করে। [রাউটার](https://webc.site/zh/ui/router)-এর অধীনে নেওয়া পৃষ্ঠায় পুনরায় বাইন্ড করার প্রয়োজন নেই। কনটেইনার আনমন্ট করার সময় ফেরত পাওয়া আনবাইন্ড ফাংশনটি চালাও।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপোর্ট ইন্টারফেস
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: একই সোর্সের HTML লিংকে ডিফল্ট নেভিগেশন ব্লক করে `[url, same_doc, hash]` ফেরত দেয় (বাহ্যিক লিংকের ক্ষেত্রে `target="_blank"` এবং `rel="noopener noreferrer"` স্বয়ংক্রিয়ভাবে যোগ করে `null` ফেরত দেয়)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: কনটেইনারে `click` ইভেন্ট প্রক্সি করে, কলব্যাক সিগনেচার `(url, same_doc, hash, link)`, আনমন্ট ফাংশন ফেরত দেয়
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ডিফল্টভাবে স্কিপ করা স্ট্যাটিক রিসোর্সের প্রিফিক্স তালিকা (`/static/`, `/ls/`, `/font/` ইত্যাদি)
+eb3wKVKFGtnURTNgHcDEdA `local`-এর ডিফল্ট মান `false`। লোকাল ফাইল প্রিভিউয়ের সময় `true` পাস করলে একই প্রোটোকলের রুট পাথ ও অ্যাঙ্কর লিংক ইন্টারসেপ্ট করা যায়।
+@README.md/ca/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intercepció sense actualització dins del lloc i obertura d'enllaços externs en una finestra nova
+HBkIv0SQ_ka03lDFMbfLLg Eina de classificació d'enllaços i intercepció de clics basada exclusivament en JS per a navegadors. Els enllaços HTML del mateix origen els gestiona el rutejador, i els enllaços externs s'obren automàticament en una finestra nova (només aplicable al web).
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+zgWc7L6C82ETl5s72KrPGw Quan el contenidor conté diversos enllaços dinàmics, només cal vincular una vegada `linkBind(root, onNav)`. `onNav` rep l'adreça de destinació, un indicador de si es la mateixa pàgina, l'ancora i l'enllaç original. Les pàgines ja gestionades pel [rutejador](https://webc.site/zh/ui/router) no necessiten vincular de nou. En desmuntar el contenidor, executeu la funció de desvinculació retornada.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies d'exportació
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: impedeix el salt per defecte en els enllaços HTML del mateix origen i retorna `[url, same_doc, hash]` (per als enllaços externs, s'afegeixen automàticament `target="_blank"` i `rel="noopener noreferrer"` i es retorna `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: actua com a intermediari dels esdeveniments `click` al contenidor; la signatura de la funció de retrocrida és `(url, same_doc, hash, link)` i retorna una funció de desmuntatge.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: llista de prefixos de recursos estàtics que s'ometen per defecte (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` és `false` per defecte. En la vista prèvia de fitxers locals, passeu `true` per interceptar els enllaços a la ruta arrel i les ancores del mateix protocol.
+@README.md/ckb/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ڕێگری لە نوێکردنەوەی ناو ماڵپەڕ و کردنەوەی لینکە دەرەکییەکان لە پەنجەرەی نوێ
+HBkIv0SQ_ka03lDFMbfLLg ئامرازێکی تەواو JS بۆ پۆلێنکردنی لینک و ڕێگریکردن لە کلیک لە لای وێب؛ لینکە HTMLـەکانی هەمان سەرچاوە دەسپێردرێن بە ڕێڕەو، لینکە دەرەکییەکانیش بە خۆکار لە پەنجەرەیەکی نوێ دەکرێنەوە (تەنها بۆ لای وێب).
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پێوەبەستن
+zgWc7L6C82ETl5s72KrPGw کاتێک چەند لینکی دینامیکی لە ناو کۆنتەینەرێکدا هەن، تەنها یەک جار `linkBind(root, onNav)` ببەستە. `onNav` ناونیشانی ئامانج، هەمان پەڕە یان نەخێری، هێڵەسەنگێنەر و لینکی سەرەتایی وەردەگرێت. ئەو پەڕانەی [ڕێڕەو](https://webc.site/zh/ui/router) پێشتر بەڕێویان دەبڕی، پێویستیان بە پێوەبەستنی دووبارە نییە. کاتێک کۆنتەینەرەکە لابرد، فانکشنی پچڕاندنی گەڕێندراو جێبەجێ بکە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ڕووکارەکانی دەرچوون
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：لینکە HTMLـەکانی هەمان سەرچاوە گواستنەوەی بنەڕەتی ڕادەگرێن و `[url, same_doc, hash]` دەگەڕێنەوە (لینکە دەرەکییەکان بە خۆکار `target="_blank"` و `rel="noopener noreferrer"`یان زیاد دەکرێت و `null` دەگەڕێنەوە)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：لەسەر کۆنتەینەرەکە ڕووداوی `click` نوێنەرایەتی دەکات، واژۆی کالباک `(url, same_doc, hash, link)`ـە و فانکشنێکی لابردن دەگەڕێنێتەوە
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: لیستی پێشگرەکانی سەرچاوە جێگیرەکان کە بە شێوەی بنەڕەتی پشتگوێ دەخرێن (`/static/`، `/ls/`، `/font/` و هتد)
+eb3wKVKFGtnURTNgHcDEdA `local` بە شێوەی بنەڕەتی `false`ـە. لە پێشبینینی فایلە ناوخۆییەکاندا، ناردنی `true` لینکەکانی ڕێڕەوی ڕەگ و هێڵەسەنگێنەرەکانی هەمان پرۆتۆکۆل ڕادەگرێت.
+@README.md/cs/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Záchyt bezobnovovacího přechodu uvnitř webu a otevírání externích odkazů v novém okně
+HBkIv0SQ_ka03lDFMbfLLg Nástroj pro klasifikaci odkazů a zachycení kliknutí čistě v JS, určený pro prohlížeče. Odkazy HTML ze stejného zdroje přebírá směrovač, externí odkazy se automaticky otevírají v novém okně (funguje pouze na webu).
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+zgWc7L6C82ETl5s72KrPGw Pokud se v kontejneru nachází více dynamických odkazů, vazba `linkBind(root, onNav)` se naváže pouze jednou. `onNav` přijímá cílovou adresu, informaci, zda jde o stejnou stránku, kotvu a původní odkaz. Na stránkách, které již převzal [směrovač](https://webc.site/zh/ui/router), není nutné vazbu opakovat. Při odinstalaci kontejneru spusťte vrácenou odvolávací funkci.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhraní
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: U odkazů HTML ze stejného zdroje zabrání výchozímu přesměrování a vrátí `[url, same_doc, hash]` (u externích odkazů automaticky doplní `target="_blank"` a `rel="noopener noreferrer"` a vrátí `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: V kontejneru převzímá událost `click`, signatura zpětného volání je `(url, same_doc, hash, link)`, vrací odinstalovací funkci
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Výchozí seznam předpon statických zdrojů, které se přeskočí (`/static/`, `/ls/`, `/font/` atd.)
+eb3wKVKFGtnURTNgHcDEdA `local` má výchozí hodnotu `false`. Při náhledu místních souborů lze předat `true`, aby se zachytily odkazy na kořenovou cestu a kotvy se stejným protokolem.
+@README.md/cy/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Atal diweddaru mewn safle a chychwyn dolenni allanol mewn ffenestr newydd
+HBkIv0SQ_ka03lDFMbfLLg Offer dosbarthu dolenni ac rhwystro cliciau mewn JS pur ar gyfer porwr; mae dolenni HTML o'r un tarddiad yn cael eu hystyried gan y router, ac mae dolenni allanol yn agor mewn ffenest newydd yn awtomatig (ar gyfer y we yn unig).
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol integreiddio
+zgWc7L6C82ETl5s72KrPGw Pan fydd sawl ddolen ddeinamig yn y cynhwysydd, rhwymwch `linkBind(root, onNav)` unwaith yn unig. Derbynir gan `onNav` y cyfeiriad targed, a yw'n yr un dudalen, yr anker a'r ddolen wreiddiol. Nid oes angen rhwymo eto ar dudalennau sydd eisoes dan reolaeth [y router](https://webc.site/zh/ui/router). Gweithredwch y ffwythiant dad-rwymo a ddychwelir wrth ddad-rhwygo'r cynhwysydd.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwyneb allforio
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Melltitha'r ystum rhagorol ar gyfer dolenni HTML o'r un tarddiad a dychwelir `[url, same_doc, hash]` (ar gyfer dolenni allanol, ychwanegir `target="_blank"` a `rel="noopener noreferrer"` yn awtomatig a dychwelir `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Ymlyna digwyddiad `click` i'r cynhwysydd; mae'r arwyddiad adgymal yn `(url, same_doc, hash, link)` a dychwelir ffwythiant dad-rhwygo
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Rhestr ragflaenwyr adnoddau statig y rhaid eu hepgor yn ddiofyn (`/static/`, `/ls/`, `/font/`, ac ati)
+eb3wKVKFGtnURTNgHcDEdA Mae `local` yn `false` yn ddiofyn. Wrth ragolwgio ffeiliau lleol, mae pasio `true` yn rwystro dolenni llwyfan craidd a dolenni anker o'r un protocol.
+@README.md/da/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interceptering uden sideopdatering på sitet og åbning af eksterne links i nyt vindue
+HBkIv0SQ_ka03lDFMbfLLg Et rent JS-værktøj til kategorisering af links og klikinterception til browseren. Links i HTML fra samme domæne overtages af routeren, mens eksterne links automatisk åbnes i et nyt vindue (gælder kun for web).
+GLXeXqmhCV9wpm0sDhpnQA # Integrationspunkter
+zgWc7L6C82ETl5s72KrPGw Når der er flere dynamiske links i en beholder, bindes `linkBind(root, onNav)` kun én gang. `onNav` modtager måladressen, om det er samme side, ankeret og det oprindelige link. Sider, der allerede overtages af [routeren](https://webc.site/zh/ui/router), behøver ikke bindes igen. Udfør den returnerede unbind-funktion, når beholderen afinstalleres.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterede grænseflader
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Forhindrer standardnavigation for links i HTML fra samme domæne og returnerer `[url, same_doc, hash]` (eksterne links suppleres automatisk med `target="_blank"` og `rel="noopener noreferrer"` og returnerer `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proxyer `click`-hændelser på beholderen. Callback-signaturen er `(url, same_doc, hash, link)`, og funktionen returnerer en afinstallationsfunktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste over præfikser for statiske ressourcer, der som standard springes over (`/static/`, `/ls/`, `/font/` osv.)
+eb3wKVKFGtnURTNgHcDEdA `local` er som standard `false`. Ved forhåndsvisning af lokale filer kan `true` angives for at blokere links til roden og ankerlinks med samme protokol.
+@README.md/de/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interne Links ohne Neuladen abfangen und externe Links in neuem Fenster öffnen
+HBkIv0SQ_ka03lDFMbfLLg Ein reines JS-Tool auf der Browserseite zur Link-Klassifizierung und Klick-Abfangung. HTML-Links mit gleicher Herkunft werden an das Routing übergeben; externe Links öffnen automatisch in einem neuen Fenster (nur für Web-Endgeräte).
+GLXeXqmhCV9wpm0sDhpnQA # Integration – Hinweise
+zgWc7L6C82ETl5s72KrPGw Wenn der Container mehrere dynamische Links enthält, nur einmal `linkBind(root, onNav)` binden. `onNav` erhält die Ziel-URL, ob es dieselbe Seite ist, den Anker und den ursprünglichen Link. Seiten, die bereits vom [Routing](https://webc.site/zh/ui/router) übernommen werden, müssen nicht erneut gebunden werden. Beim Entsorgen des Containers die zurückgegebene Unbind-Funktion ausführen.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Blockiert die Standard-Weiterleitung für HTML-Links mit gleicher Herkunft und gibt `[url, same_doc, hash]` zurück (externe Links erhalten automatisch `target="_blank"` und `rel="noopener noreferrer"` und geben `null` zurück)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proxyt das `click`-Event auf dem Container, Callback-Signatur: `(url, same_doc, hash, link)`, gibt die Unbind-Funktion zurück
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste der Standardpräfixe für statische Ressourcen, die übersprungen werden (`/static/`, `/ls/`, `/font/` u. a.)
+eb3wKVKFGtnURTNgHcDEdA `local` ist standardmäßig `false`. Beim Vorschauen lokaler Dateien `true` übergeben, um Wurzel- und Anker-Links mit gleichem Protokoll abzufangen.
+@README.md/el/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Αποτροπή ανανέωσης σελίδας εντός του ιστότοπου και άνοιγμα εξωτερικών συνδέσμων σε νέο παράθυρο
+HBkIv0SQ_ka03lDFMbfLLg Εργαλείο καθαρού JS για ταξινόμηση συνδέσμων και παρεμπόδιση κλικ στο πρόγραμμα περιήγησης· οι σύνδεσμοι HTML του ίδιου τομέα αναλαμβάνονται από το πρόγραμμα πλοήγησης, ενώ οι εξωτερικοί σύνδεσμοι ανοίγουν αυτόματα σε νέο παράθυρο (ισχύει μόνο για το Web).
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ενσωμάτωσης
+zgWc7L6C82ETl5s72KrPGw Όταν ο περιέκτης περιέχει πολλαπλούς δυναμικούς συνδέσμους, δεσμεύστε μόνο μία φορά το `linkBind(root, onNav)`. Το `onNav` λαμβάνει τη διεύθυνση προορισμού, αν είναι ίδια σελίδα, την άγκυρα και τον αρχικό σύνδεσμο. Οι σελίδες που έχουν ήδη αναληφθεί από το [πρόγραμμα πλοήγησης](https://webc.site/zh/ui/router) δεν χρειάζονται επαναδεσμευση. Κατά την αποδέσμευση του περιέκτη, εκτελέστε τη συνάρτηση αποδέσμευσης που επιστρέφεται.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Διεπαφές εξαγωγής
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Εμποδίζει την προεπιλεγμένη μετάβαση για συνδέσμους HTML του ίδιου τομέα και επιστρέφει `[url, same_doc, hash]` (για εξωτερικούς συνδέσμους προστίθενται αυτόματα τα `target="_blank"` και `rel="noopener noreferrer"` και επιστρέφεται `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Αντικαθιστά το γεγονός `click` στον περιέκτη· η υπογραφή του callback είναι `(url, same_doc, hash, link)` και επιστρέφει τη συνάρτηση αποδέσμευσης
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Κατάλογος προθεμάτων στατικών πόρων που παρακάμπτονται προεπιλεγμένα (`/static/`, `/ls/`, `/font/` κ.λπ.)
+eb3wKVKFGtnURTNgHcDEdA Το `local` είναι `false` από προεπιλογή. Κατά την προεπισκόπηση τοπικών αρχείων, η τιμή `true` επιτρέπει την παρεμπόδιση συνδέσμων ρίζας και αγκυρών του ίδιου πρωτοκόλλου.
+@README.md/en/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Refresh-Free Interception for Same-Site Links and New-Window Opening for External Links
+HBkIv0SQ_ka03lDFMbfLLg A browser-side, pure JS tool for link categorization and click interception. Same-origin HTML links are delegated to the router, while external links are automatically set to open in a new window (Web-only).
+GLXeXqmhCV9wpm0sDhpnQA # Integration Highlights
+zgWc7L6C82ETl5s72KrPGw When a container contains multiple dynamic links, bind `linkBind(root, onNav)` only once. `onNav` receives the target URL, whether it is the same document, the anchor, and the original link. Pages already managed by [Router](https://webc.site/zh/ui/router) do not need to be re-bound. Execute the returned unbinding function when unmounting the container.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported Interfaces
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: For same-origin HTML links, prevents the default navigation and returns `[url, same_doc, hash]` (external links are automatically assigned `target="_blank"` and `rel="noopener noreferrer"`, returning `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proxies `click` events on the container; the callback signature is `(url, same_doc, hash, link)`, returning an unmount function
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: A default list of static resource prefixes to skip (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` defaults to `false`. Pass `true` for local file previews to intercept same-protocol root-path and anchor links.
+@README.md/eo/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interkaptado sen refreŝigo interne de la retejo kaj malfermo de eksteraj ligiloj en nova fenestro
+HBkIv0SQ_ka03lDFMbfLLg Pura JavaScripta ilo por la retumila flanko, kiu klasigas ligilojn kaj interkaptas iliajn klakojn. HTML-ligilojn de la sama fonto transprenas la rutigilo; eksteraj ligiloj aŭtomate malfermiĝas en nova fenestro (nur por retaj medioj).
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj de integro
+zgWc7L6C82ETl5s72KrPGw Kiam en la ujo troviĝas pluraj dinamaj ligiloj, ligu nur unufoje per `linkBind(root, onNav)`. `onNav` ricevas la celan adreson, indikon ĉu temas pri la sama paĝo, la ankron kaj la originan ligilon. Paĝoj, kiujn jam transprenis la [rutigilo](https://webc.site/zh/ui/router), ne bezonas plian ligadon. Kiam la ujo malinstalatas, plenumu la redonitan malkonektan funkcion.
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportitaj interfacoj
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Por HTML-ligilo de la sama fonto, preventas la defaŭltan transiron kaj redonas `[url, same_doc, hash]` (por eksteraj ligiloj aŭtomate aldonas `target="_blank"` kaj `rel="noopener noreferrer"`, kaj redonas `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proksias la eventon `click` en la ujo; la revenkrio estas `(url, same_doc, hash, link)`; redonas malkonektan funkcion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: listo de defaŭltaj prefiksoj de statikaj rimedoj, kiuj estas preterlasataj (`/static/`, `/ls/`, `/font/` ktp.)
+eb3wKVKFGtnURTNgHcDEdA `local` defaŭlte estas `false`. Kiam oni antaŭrigardas lokajn dosierojn, transdonu `true` por interkapti ligilojn al la radika vojo kaj ankroj de la sama protokolo.
+@README.md/es/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intercepción sin recarga en el sitio y apertura de enlaces externos en una nueva ventana
+HBkIv0SQ_ka03lDFMbfLLg Herramienta en JS puro para el navegador que clasifica enlaces e intercepta clics. Los enlaces HTML del mismo origen se delegan al enrutador; los externos se abren automáticamente en una nueva ventana (solo para el entorno web).
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+zgWc7L6C82ETl5s72KrPGw Si el contenedor contiene varios enlaces dinámicos, solo se debe vincular una vez `linkBind(root, onNav)`. `onNav` recibe la URL de destino, un indicador de si es la misma página, el ancla y el enlace original. Las páginas ya gestionadas por [el enrutador](https://webc.site/zh/ui/router) no requieren una nueva vinculación. Al desmontar el contenedor, ejecute la función de desvinculación devuelta.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces de exportación
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: para enlaces HTML del mismo origen, impide el salto predeterminado y devuelve `[url, same_doc, hash]` (los enlaces externos reciben automáticamente `target="_blank"` y `rel="noopener noreferrer"` y devuelven `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: gestiona el evento `click` en el contenedor; la firma de la función de devolución de llamada es `(url, same_doc, hash, link)` y devuelve una función de desmontaje
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lista de prefijos de recursos estáticos que se omiten por defecto (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` es `false` por defecto. Al previsualizar archivos locales, pase `true` para interceptar enlaces a la ruta raíz y anclas del mismo protocolo.
+@README.md/et/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Saitisisese värskendamata blokeerimine ja väliste linkide avamine uues aknas
+HBkIv0SQ_ka03lDFMbfLLg Brauseripõhine puhtalt JS-i linkide klassifitseerimise ja klõpsusündmuste blokeerimise tööriist. Sama päritolu HTML-linkid antakse üle ruuterile, välised lingid seatakse automaatselt uues aknas avamiseks (kehtib ainult veebi jaoks).
+GLXeXqmhCV9wpm0sDhpnQA # Ühendamise põhipunktid
+zgWc7L6C82ETl5s72KrPGw Kui konteineris on mitu dünaamilist linki, sidu `linkBind(root, onNav)` ainult üks kord. `onNav` parameetriteks on siht-URL, sama leht või mitte, ankur ja originaalne link. Lehtedel, mida on juba üle võtnud [ruuter](https://webc.site/zh/ui/router), pole sidumist vaja korrata. Konteineri eemaldamisel käivitage tagastatud sidumise tühistamise funktsioon.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporditavad liidesed
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: sama päritolu HTML-linkide korral blokeeritakse vaikimisi ümbersuunamine ja tagastatakse `[url, same_doc, hash]` (välised lingid täiendatakse automaatselt `target="_blank"` ja `rel="noopener noreferrer"` ning tagastatakse `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: vahendab konteineris `click`-sündmust, tagasiside allkiri on `(url, same_doc, hash, link)`, tagastatakse eemaldamise funktsioon
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: vaikimisi loend staatiliste ressursside eesliidetest, mida vahele jäetakse (`/static/`, `/ls/`, `/font/` jne)
+eb3wKVKFGtnURTNgHcDEdA `local` on vaikimisi `false`. Kohalike failide eelvaatlemisel võimaldab `true` väärtuse edastamine blokeerida sama protokolli juurteed ja ankurilinke.
+@README.md/eu/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Gune barruko berrkargarik gabeko blokeoa eta kanpoko estekak leiho berrian irekitzea
+HBkIv0SQ_ka03lDFMbfLLg Nabigatzailetarako JS hutsez osatutako esteka-sailketa eta klik-blokio tresna; jatorri bereko HTML estekak eruteriak kudeatzen ditu, eta kanpoko estekak automatikoki leiho berri batean irekitzen dira (web aldean soilik).
+GLXeXqmhCV9wpm0sDhpnQA # Integratzeko gakoak
+zgWc7L6C82ETl5s72KrPGw Kapsulan esteka dinamiko asko badaude, `linkBind(root, onNav)` behin bakarrik lotu. `onNav`-k helbideak, orrialde berekoa den ala ez, ankra eta jatorrizko esteka jasotzen ditu. [Eruteriak](https://webc.site/zh/ui/router) kudeatutako orrialdeetan ez da beharrezkoa berriro lotzea. Kapsula deskargatzen denean, itzultzen den deslotze-funtzioa exekutatu behar da.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibideak
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportatutako interfazeak
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: jatorri bereko HTML esteken lehenetsitako bira-biratzea eragozten du, eta `[url, same_doc, hash]` itzultzen du (kanpoko esteketan, `target="_blank"` eta `rel="noopener noreferrer"` automatikoki gehitzen dira, eta `null` itzultzen da)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: kapsulan `click` gertaeraren proxi bat sortzen du; deialdiz-itzulpen sinadura `(url, same_doc, hash, link)` da, eta desinstalazio-funtzio bat itzultzen du
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lehenespenetan saltatzen diren baliabide estatikoen aurrizkien zerrenda (`/static/`, `/ls/`, `/font/`, etab.)
+eb3wKVKFGtnURTNgHcDEdA `local` parametroa, berez, `false` da. Tokiko fitxategiaren aurrebistan, `true` igorrita, protokolo bereko erro-bideko eta ankrako estekak blokeatu daitezke.
+@README.md/fa/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # مسدودسازی بدون رفرش درون‌سایت و بازکردن لینک‌های خارجی در پنجره‌ی جدید
+HBkIv0SQ_ka03lDFMbfLLg ابزاری تمام‌جاوااسکریپتی برای سمت مرورگر جهت دسته‌بندی لینک و مسدودسازی کلیک؛ لینک‌های HTML هم‌منبع به روتر واگذار می‌شوند و لینک‌های خارجی به‌طور خودکار در پنجره‌ی جدید باز می‌شوند (فقط در محیط وب کاربرد دارد).
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+zgWc7L6C82ETl5s72KrPGw اگر درون کانتینر چندین لینک پویا وجود داشته باشد، تنها یک‌بار `linkBind(root, onNav)` را متصل کنید. `onNav` آدرس مقصد، نشانه‌ی هم‌صفحه‌بودن، آنکر و لینک اصلی را دریافت می‌کند. صفحاتی که قبلاً توسط [روتر](https://webc.site/zh/ui/router) تحت کنترل گرفته شده‌اند نیازی به اتصال مجدد ندارند. هنگام حذف کانتینر، تابع لغو‌اتصالِ برگشتی را اجرا کنید.
+TavC9qa-0VxLnyqVAHBTug # نمونه‌ی استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های خروجی
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: پیش‌فرضِ پرش لینک‌های HTML هم‌منبع را مسدود کرده و `[url, same_doc, hash]` برمی‌گرداند (برای لینک‌های خارجی به‌طور خودکار `target="_blank"` و `rel="noopener noreferrer"` افزوده و `null` برمی‌گرداند)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: رویداد `click` را در کانتینر واسطه می‌کند؛ امضای کال‌بک `(url, same_doc, hash, link)` است و تابعی برای لغو‌اتصال برمی‌گرداند
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: فهرست پیش‌فرضِ پیشوندهای منابع ایستا که نادیده گرفته می‌شوند (`/static/`، `/ls/`، `/font/` و غیره)
+eb3wKVKFGtnURTNgHcDEdA مقدار پیش‌فرض `local` برابر `false` است. هنگام پیش‌نمایش فایل محلی، با ارسال `true` می‌توان لینک‌های مسیر ریشه و آنکرِ هم‌پروتکل را مسدود کرد.
+@README.md/fi/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Sivustonsisäisten linkkien päivitysvapaa ohjaus ja ulkoisten linkkien avaaminen uudessa välilehdessä
+HBkIv0SQ_ka03lDFMbfLLg Selaimen puolelle suunnattu puhdas JS-työkalu linkkien luokitteluun ja napsautusten estämiseen. Saman lähteen HTML-linkit ohjataan reitittimen hallintaan, ja ulkoiset linkit avautuvat automaattisesti uudessa ikkunassa (vain web-ympäristöissä).
+GLXeXqmhCV9wpm0sDhpnQA # Integroinnin avainkohdat
+zgWc7L6C82ETl5s72KrPGw Jos kontainerissa on useita dynaamisia linkkejä, `linkBind(root, onNav)` sitotaan vain kerran. `onNav` vastaanottaa kohdeosoitteen, tiedon siitä onko kyseessä sama sivu, ankkurin sekä alkuperäisen linkin. Sivuja, jotka [reititin](https://webc.site/zh/ui/router) on jo ottanut hallintaansa, ei tarvitse sitoa uudelleen. Kun kontaineri irrotetaan, suorita palautettu irtisidontafunktio.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Viedyt rajapinnat
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Estää saman lähteen HTML-linkin oletusarvoisen siirtymän ja palauttaa `[url, same_doc, hash]` (ulkoinen linkki täydennetään automaattisesti `target="_blank"`- ja `rel="noopener noreferrer"`-attribuuteilla, ja funktio palauttaa `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Välittää `click`-tapahtuman kontainerissa. Takaisinkutsun merkintä on `(url, same_doc, hash, link)`, ja funktio palauttaa poiston funktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Oletusarvoisesti ohitettavat staattisten resurssien etuliitteet (`/static/`, `/ls/`, `/font/` jne.)
+eb3wKVKFGtnURTNgHcDEdA `local` on oletusarvoisesti `false`. Paikallisten tiedostojen esikatselussa arvon asettaminen `true`:ksi estää saman protokollan juuripolku- ja ankkurilinkit.
+@README.md/fr/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interception sans rafraîchissement des liens internes et ouverture des liens externes dans un nouvel onglet
+HBkIv0SQ_ka03lDFMbfLLg Outil de classification des liens et d'interception des clics, écrit en JS pur pour le navigateur. Les liens HTML de même origine sont pris en charge par le routeur, les liens externes s'ouvrent automatiquement dans une nouvelle fenêtre (uniquement côté Web).
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+zgWc7L6C82ETl5s72KrPGw Si le conteneur contient plusieurs liens dynamiques, liez `linkBind(root, onNav)` une seule fois. `onNav` reçoit l'adresse cible, un indicateur de même page, le point d'ancrage et le lien original. Les pages déjà reprises par le [routeur](https://webc.site/zh/ui/router) ne nécessitent pas de liaison supplémentaire. Exécutez la fonction de déliaison retournée lors du démontage du conteneur.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportées
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)` : empêche la navigation par défaut pour les liens HTML de même origine et renvoie `[url, same_doc, hash]` (les liens externes reçoivent automatiquement `target="_blank"` et `rel="noopener noreferrer"` et renvoient `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)` : intercepte les événements `click` sur le conteneur. La signature du rappel est `(url, same_doc, hash, link)` et renvoie une fonction de désinstallation.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI` : liste par défaut des préfixes de ressources statiques à ignorer (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` est `false` par défaut. Transmettre `true` lors de l'aperçu de fichiers locaux permet d'intercepter les liens vers le chemin racine et les points d'ancrage du même protocole.
+@README.md/ga/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Cosc ar uasdathú laistigh den suíomh agus oscailt naisc sheachtracha i bhfuinneog nua
+HBkIv0SQ_ka03lDFMbfLLg Uirlis JS íon do chlasáil naisc agus bac a chur ar chliceálacha ar thaobh an bhrabhsálaí; tugtar naisc HTML den bhunús céanna in láimh don rútaíocht, agus osclaítear naisc sheachtracha i bhfuinneog nua go huathoibríoch (do leaganacha gréasáin amháin).
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí comhtháthaithe
+zgWc7L6C82ETl5s72KrPGw Má tá roinnt naisc dhinimiciúla sa chomhpháirt, nasc an fheidhm `linkBind(root, onNav)` uair amháin. Glacann `onNav` an seoladh sprioc, an bhfuil sé ar an leathanach céanna, an t-ancra agus an nasc bunaidh. Ní gá é a nascadh arís ar leatháin a ghlacann an [rútaíocht](https://webc.site/zh/ui/router) leo cheana. Nuair a dhíshuiteáiltear an comhpháirt, feidhmigh an fheidhm dí-nascaithe a thugtar ar ais.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadan easpórtála
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Cuireann sé bac ar naisc HTML den bhunús céanna an gluaiseacht réamhshocraithe a dhéanamh agus tugann sé ar ais `[url, same_doc, hash]` (cuirtear `target="_blank"` agus `rel="noopener noreferrer"` leis go huathoibríoch i gcás naisc sheachtracha, agus tugtar `null` ar ais)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Seolann sé an teagmhas `click` trí an comhpháirt; is é `(url, same_doc, hash, link)` sinéad an chomhghairdeais, agus tugtar fheidhm díshuiteála ar ais
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Liosta réamhshocraithe de réimíreanna acmhainní statacha a ngearrtar tharstu (`/static/`、`/ls/`、`/font/` etc.)
+eb3wKVKFGtnURTNgHcDEdA Is é `false` luach réamhshocraithe `local`. Nuair a dhéantar réamhamharc comhad áitiúil, cuir `true` chun naisc bunbhealaigh agus naisc anclraigh den chaoi chéanna a bhac.
+@README.md/gd/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Stadadh gun ùrachadh taobh a-staigh làrach agus fosgladh ceanglaichean taobh a-muigh ann an uinneag ùr
+HBkIv0SQ_ka03lDFMbfLLg Inneal glan JS airson taobh a' bhrobhsair a' rangachadh ceanglaichean agus a' bacadh briogaidhean; ghabhaidh an t-siostam-rathaid smachd air ceanglaichean HTML den aon thùs, agus fosglaidh ceanglaichean taobh a-muigh ann an uinneag ùr gu fèin-obrachail (airson an taobh Web a-mhàin).
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean an ceangail
+zgWc7L6C82ETl5s72KrPGw Nuair a tha iomadh ceangal dinimigeach taobh a-staigh a' chonnair, ceangail `linkBind(root, onNav)` aon turas a-mhàin. Gabhaidh `onNav` seòladh an t-ìre-targaid, an e an aon dhuilleag a th' ann, an t-anchair agus an ceangal tùsail. Chan eil feum air a cheangal a-rithist air duilleagan a tha air am gabhail thairis mar-thà leis [rathaid](https://webc.site/zh/ui/router). Nuair a thèid a' chonnair a thoirt air falbh, ruith an gnìomh dì-cheangail a thilleas e.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean air an cur a-mach
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Airson ceanglaichean HTML den aon thùs, bacadh e an gluasad àbhaisteach agus tilleas `[url, same_doc, hash]` (air ceanglaichean taobh a-muigh, cuiridh e `target="_blank"` is `rel="noopener noreferrer"` ris gu fèin-obrachail agus tilleas `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Mar fhàsmhor air tachartasan `click` air a' chonnair; is e `(url, same_doc, hash, link)` comharra an ghluaisidh, agus thilleas e gnìomh dì-cheangail
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Liosta ro-làimh de roghainnean-rois goireasan stèidhichte ri leum thairidh (`/static/`, `/ls/`, `/font/`, msaa)
+eb3wKVKFGtnURTNgHcDEdA Tha `local` gu h-àbhaisteach air `false`. Nuair a thathar a' ro-shealladh faidhlichean ionadail, cuir `true` a-steach gus ceanglaichean don phrìomh shlighe is an t-anchair aig an aon phròtacal a bhacadh.
+@README.md/gl/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intercepción sen recarga no sitio e apertura de ligazóns externas en nova pestana
+HBkIv0SQ_ka03lDFMbfLLg Ferramenta de clasificación de ligazóns e intercepción de clics, escrita integramente en JS para o lado do navegador; as ligazóns HTML de mesmo orixe son xestionadas polo enrutador, e as ligazóns externas abrónse automaticamente nunha nova fiestra (aplicable só a entornos web).
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+zgWc7L6C82ETl5s72KrPGw Cando o contenedor inclúe varias ligazóns dinámicas, só se vincula unha vez a chamada `linkBind(root, onNav)`. `onNav` recibe a dirección de destino, un indicador de se é a mesma páxina, a áncora e a ligazón orixinal. As páxinas xa xestionadas polo [enrutador](https://webc.site/zh/ui/router) non precisan volverse vincular. Ao desmontar o contenedor, execútese a función de desvinculación que se devolve.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces de exportación
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: impide a navegación predeterminada nas ligazóns HTML de mesmo orixe e devolve `[url, same_doc, hash]` (nas ligazóns externas engádese automaticamente `target="_blank"` e `rel="noopener noreferrer"`, e devólvese `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: intercepta o evento `click` no contenedor; a sinatura da retrochamada é `(url, same_doc, hash, link)` e devólvese a función de desmontaxe.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lista predeterminada de prefijos de recursos estáticos que se omiten (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA O valor predeterminado de `local` é `false`. Na previsualización de ficheiros locais, pasar `true` permite interceptar as ligazóns á raíz e con áncora do mesmo protocolo.
+@README.md/gu/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # સાઇટ-અંદરની વિના-રિફ્રેશ ઇન્ટરસેપ્શન અને બહારના લિંક માટે નવી વિન્ડોમાં ખોલવું
+HBkIv0SQ_ka03lDFMbfLLg બ્રાઉઝર-સાઇડ માટેનું શુદ્ધ JS લિંક વર્ગીકરણ અને ક્લિક ઇન્ટરસેપ્શન ટૂલ, સમાન-મૂળ HTML લિંક રૂટરને સોંપવામાં આવે છે, બાહ્ય લિંક સ્વચાલિત રીતે નવી વિન્ડોમાં ખુલે છે (કેવળ Web સાઇડ માટે).
+GLXeXqmhCV9wpm0sDhpnQA # એકીકરણના મુખ્ય બિંદુઓ
+zgWc7L6C82ETl5s72KrPGw કન્ટેનરમાં અનેક ડાયનામિક લિંક હોય ત્યારે `linkBind(root, onNav)` માત્ર એક વાર જ બાઇન્ડ કરો. `onNav` લક્ષ્ય URL, શું તે સમાન-પેજ છે, એન્કર અને મૂળ લિંક સ્વીકારે છે. પહેલેથી [રૂટર](https://webc.site/zh/ui/router) દ્વારા સંભાળવામાં આવેલા પેજોમાં ફરીથી બાઇન્ડ કરવાની જરૂર નથી. કન્ટેનર અનમાઉન્ટ કરતી વખતે પાછા મળેલું અનબાઇન્ડ ફંક્શન ચલાવો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # એક્સપોર્ટ ઇન્ટરફેસ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: સમાન-મૂળ HTML લિંક માટે ડિફૉલ્ટ નેવિગેશન રોકે છે અને `[url, same_doc, hash]` પાછું આપે છે (બાહ્ય લિંક માટે સ્વચાલિત રીતે `target="_blank"` અને `rel="noopener noreferrer"` ઉમેરીને `null` પાછું આપે છે)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: કન્ટેનર પર `click` ઇવેન્ટને પ્રોક્સી કરે છે, કોલબૅક સિગ્નેચર `(url, same_doc, hash, link)` છે અને અનમાઉન્ટ ફંક્શન પાછું આપે છે
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ડિફૉલ્ટ રીતે સ્કિપ કરવામાં આવતા સ્ટેટિક રિસોર્સ પ્રીફિક્સની યાદી (`/static/`, `/ls/`, `/font/` વગેરે)
+eb3wKVKFGtnURTNgHcDEdA `local` ડિફૉલ્ટ રીતે `false` છે. સ્થાનિક ફાઇલ પ્રીવ્યૂ દરમિયાન `true` પાસ કરવાથી સમાન-પ્રોટોકોલના રૂટ-પાથ અને એન્કર લિંક ઇન્ટરસેપ્ટ થાય છે.
+@README.md/he/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # חסימה ללא רענון של קישורים בתוך האתר ופתיחת קישורים חיצוניים בחלון חדש
+HBkIv0SQ_ka03lDFMbfLLg אמצעי JS טהור לצד הדפדפן לסיווג קישורים ולחסימת לחיצות. קישורי HTML מאותו מקור מועברים לשליטת המסלול, וקישורים חיצוניים נפתחים אוטומטית בחלון חדש (תקף רק לצד Web).
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח להתממשקות
+zgWc7L6C82ETl5s72KrPGw כאשר בקונטיינר יש כמה קישורים דינמיים, יש לקשר פעם אחת בלבד את `linkBind(root, onNav)`. `onNav` מקבל את כתובת היעד, האם באותו עמוד, העוגן והקישור המקורי. בעמודים שכבר מנוהלים על ידי [המסלול](https://webc.site/zh/ui/router) אין צורך בקישור מחדש. בעת פירוק הקונטיינר, יש להפעיל את פונקציית הניתוק שהוחזרה.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ממשקי יצוא
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: בקישורי HTML מאותו מקור, חוסם את המעבר המוגדר מראש ומחזיר `[url, same_doc, hash]` (בקישורים חיצוניים מוסיפים אוטומטית `target="_blank"` ו-`rel="noopener noreferrer"`, ומחזירים `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: מופעל אירוע `click` דרך הקונטיינר. חתימת הפונקציה המזמינה: `(url, same_doc, hash, link)`, מחזירה פונקציית פירוק
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：רשימת קידומות ברירת המחדל למשאבים סטטיים שנמנעים מהם (`/static/`, `/ls/`, `/font/` וכדומה)
+eb3wKVKFGtnURTNgHcDEdA `local` ברירת המחדל היא `false`. בעת תצוגה מקדימה של קבצים מקומיים, העברת `true` מאפשרת לחסום קישורים לנתיב השורש ולעוגנים באותו פרוטוקול.
+@README.md/hi/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # साइट-आंतरिक बिना-रिफ़्रेश इंटरसेप्शन और बाहरी लिंक को नई विंडो में खोलना
+HBkIv0SQ_ka03lDFMbfLLg ब्राउज़र-साइड के लिए शुद्ध JS लिंक वर्गीकरण और क्लिक इंटरसेप्शन टूल, समान-मूल HTML लिंक रूटिंग को सौंपे जाते हैं, बाहरी लिंक स्वतः नई विंडो में खुलते हैं (केवल वेब-साइड के लिए लागू)।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+zgWc7L6C82ETl5s72KrPGw जब कंटेनर में कई डायनामिक लिंक हों, तो `linkBind(root, onNav)` को केवल एक बार बाइंड करें। `onNav` को लक्ष्य पता, समान पृष्ठ या नहीं, एंकर और मूल लिंक प्राप्त होता है। जो पृष्ठ पहले से [रूटिंग](https://webc.site/zh/ui/router) द्वारा संभाले जा चुके हैं, उन्हें दोबारा बाइंड करने की आवश्यकता नहीं है। कंटेनर को अनमाउंट करते समय लौटाए गए अनबाइंड फ़ंक्शन को निष्पादित करें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इंटरफ़ेस
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: समान-मूल HTML लिंक के लिए डिफ़ॉल्ट नेविगेशन रोकता है और `[url, same_doc, hash]` लौटाता है (बाहरी लिंक के लिए स्वतः `target="_blank"` और `rel="noopener noreferrer"` जोड़े जाते हैं और `null` लौटती है)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: कंटेनर पर `click` इवेंट को प्रॉक्सी करता है, कॉलबैक सिग्नेचर `(url, same_doc, hash, link)` है, और अनमाउंट फ़ंक्शन लौटाता है
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: डिफ़ॉल्ट रूप से छोड़े जाने वाले स्टैटिक रिसोर्स प्रीफ़िक्स की सूची (`/static/`, `/ls/`, `/font/` आदि)
+eb3wKVKFGtnURTNgHcDEdA `local` का डिफ़ॉल्ट मान `false` है। लोकल फ़ाइल पूर्वावलोकन के समय `true` पास करने से समान प्रोटोकॉल के रूट पथ और एंकर लिंक को इंटरसेप्ट किया जा सकता है।
+@README.md/hr/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Zaustavljanje osvežavanja unutar stranice i otvaranje vanjskih poveznica u novom prozoru
+HBkIv0SQ_ka03lDFMbfLLg Alat za kategorizaciju poveznica i blokiranje klikova, isključivo u JS-u, namijenjen preglednicima; poveznice iz HTML-a istog izvora preuzima rutiranje, a vanjske poveznice automatski se otvaraju u novom prozoru (samo za web).
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+zgWc7L6C82ETl5s72KrPGw Kada u kontejneru postoji više dinamičkih poveznica, funkciju `linkBind(root, onNav)` vežite samo jednom. `onNav` prima ciljnu adresu, informaciju radi li se o istoj stranici, sidro i izvornu poveznicu. Stranicama koje je već preuzelo [rutiranje](https://webc.site/zh/ui/router) nije potrebno ponovno vezanje. Pri uklanjanju kontejnera izvršite vraćenu funkciju za raskidanje veze.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozna sučelja
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: za poveznice iz HTML-a istog izvora sprečava zadanu navigaciju i vraća `[url, same_doc, hash]` (vanjskim poveznicama automatski se dodaju `target="_blank"` i `rel="noopener noreferrer"`, te se vraća `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: na kontejneru proslijeđuje događaj `click`; potpis povratne funkcije glasi `(url, same_doc, hash, link)`, vraća funkciju za uklanjanje
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Popis prefiksa statičkih resursa koji se prema zadanom preskaču (`/static/`, `/ls/`, `/font/` itd.)
+eb3wKVKFGtnURTNgHcDEdA `local` je zadano `false`. Pri pregledu lokalnih datoteka proslijedite `true` kako biste blokirali poveznice s korijenskom putanjom i sidrima istog protokola.
+@README.md/hu/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Oldalon belüli frissítésmentes átirányítás és külső linkek új ablakban megnyitása
+HBkIv0SQ_ka03lDFMbfLLg Browszeroldali, tisztán JS-alapú linkcsoportosító és kattintásinterceptelő eszköz: az azonos forrású HTML-linkeket a router veszi át, a külső linkek pedig automatikusan új ablakban nyílnak meg (kizárólag webes környezethez).
+GLXeXqmhCV9wpm0sDhpnQA # Integrációs tudnivalók
+zgWc7L6C82ETl5s72KrPGw Ha a konténerben több dinamikus link is van, a `linkBind(root, onNav)`-t csak egyszer kössük meg. Az `onNav` a célcímet, az ugyanarra az oldalra való tartozást, a horgonyt és az eredeti linket fogadja. Azoknál az oldalakon, amelyeket már a [router](https://webc.site/zh/ui/router) átvett, nem szükséges újra megkötni. A konténer eltávolításakor hívjuk meg a visszatérített leválasztófüggvényt.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfészek
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: az azonos forrású HTML-linkek esetén megakadályozza az alapértelmezett átirányítást, és `[url, same_doc, hash]` értéket ad vissza (a külső linkekhez automatikusan hozzáadja a `target="_blank"` és a `rel="noopener noreferrer"` attribútumokat, és `null` értéket ad vissza)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: a konténeren továbbítja a `click` eseményt; a visszahívás aláírása `(url, same_doc, hash, link)`, és egy leválasztófüggvényt ad vissza
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: az alapértelmezés szerint átugrott statikus erőforrások elérésiútvonal-előtagjainak listája (`/static/`, `/ls/`, `/font/` stb.).
+eb3wKVKFGtnURTNgHcDEdA `local` alapértelmezése `false`. Helyi fájlok előnézetekor az `true` érték megadása révén az azonos protokollú gyökérútvonalak és horgonyhivatkozások is interceptálhatók.
+@README.md/hy/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Միջ-կայքային առանց թարմացման արգելափակում և արտաքին հղումների նոր պատուհանում բացում
+HBkIv0SQ_ka03lDFMbfLLg Միայն JS-ով գրված՝ բրաուզերի կողմի հղումների դասակարգման և սեղմումների խոչընդոտման գործիք․ նույն կայքի HTML հղումները կառավարվում են երթուղիչով, իսկ արտաքին հղումներն ինքնաբերաբար բացվում են նոր պատուհանում (միայն վեբ տարբերակի համար)։
+GLXeXqmhCV9wpm0sDhpnQA # Ինտեգրման հիմնական կետերը
+zgWc7L6C82ETl5s72KrPGw Երբ տարային մեջ կա մի քանի դինամիկ հղում, `linkBind(root, onNav)`-ը կապեք միայն մեկ անգամ։ `onNav`-ը ստանում է նպատակային հասցեն, արդյոք հղումը նույն էջն է, անկորը և սկզբնական հղումը։ Այն էջերը, որոնք արդեն կառավարվում են [երթուղիչով](https://webc.site/zh/ui/router), կրկին կապելու կարիք չունեն։ Տարան անջատելիս կատարեք վերադարձվող անկապման ֆունկցիան։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտածրման ինտերֆեյսներ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`․ նույն կայքի HTML հղումների դեպքում կանխում է լռելյայն անցումը և վերադարձնում `[url, same_doc, hash]` (արտաքին հղումներին ինքնաբերաբար ավելացվում են `target="_blank"`-ը և `rel="noopener noreferrer"`-ը, իսկ վերադարձնում է `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`․ տարայի վրա պրոքսիավորում է `click` իրադարձությունը․ ցանկապատասխանի ստորագրությունը `(url, same_doc, hash, link)` է, իսկ վերադարձնում է անջատման ֆունկցիա
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`․ լռելյայն անտեսվող ստատիկ ռեսուրսների նախածանցների ցանկ (`/static/`, `/ls/`, `/font/` և այլն)
+eb3wKVKFGtnURTNgHcDEdA `local`-ի լռելյայն արժեքը `false` է։ Տեղային ֆայլերի նախադիտման դեպքում `true` փոխանցելը թույլ է տալիս խոչընդոտել նույն արձակուրդի արմատային հասցեներին և անկորային հղումներին։
+@README.md/id/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Pemblokiran tanpa refresh internal dan pembukaan tautan eksternal di jendela baru
+HBkIv0SQ_ka03lDFMbfLLg Alat JS murni untuk mengklasifikasikan tautan dan mencegat klik di sisi peramban. Tautan HTML dari sumber yang sama ditangani oleh router, sedangkan tautan eksternal secara otomatis dibuka di jendela baru (hanya berlaku untuk Web).
+GLXeXqmhCV9wpm0sDhpnQA # Poin integrasi
+zgWc7L6C82ETl5s72KrPGw Saat terdapat beberapa tautan dinamis di dalam kontainer, cukup panggil `linkBind(root, onNav)` satu kali. `onNav` menerima alamat tujuan, apakah berada di halaman yang sama, jangkar, dan tautan asli. Halaman yang sudah ditangani oleh [Router](https://webc.site/zh/ui/router) tidak perlu diikat ulang. Saat kontainer dilepas, jalankan fungsi pelepasan yang dikembalikan.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # API yang diekspor
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Mencegah alihan default untuk tautan HTML dari sumber yang sama dan mengembalikan `[url, same_doc, hash]` (tautan eksternal secara otomatis dilengkapi `target="_blank"` dan `rel="noopener noreferrer"` serta mengembalikan `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Memproksi peristiwa `click` pada kontainer, tanda tangan pemanggilan baliknya `(url, same_doc, hash, link)`, dan mengembalikan fungsi pelepasan
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Daftar awalan sumber daya statis yang secara default dilewati (`/static/`, `/ls/`, `/font/`, dll.)
+eb3wKVKFGtnURTNgHcDEdA `local` bernilai `false` secara default. Saat pratinjau file lokal, berikan `true` untuk mencegat tautan jalur root dan jangkar dengan protokol yang sama.
+@README.md/is/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Stöðvun tengla án endurnýjunar á vefnum og opnun ytri tengla í nýjum glugga
+HBkIv0SQ_ka03lDFMbfLLg Hreint JS-verkfæri fyrir vafra sem flokkar tengla og stjórnar smellum. Tenglar í HTML frá sama upprunastað eru yfirleiddir af leiðavaliðinu en ytri tenglar opnast sjálfkrafa í nýjum glugga (aðeins á vef).
+GLXeXqmhCV9wpm0sDhpnQA # Aðalatriði við uppsetningu
+zgWc7L6C82ETl5s72KrPGw Þegar fleiri hreyfanlegir tenglar eru í behjarinu skal aðeins binda `linkBind(root, onNav)` einu sinni. `onNav` tekur við markslóð, hvort um sömu síðu sé að ræða, anker og upprunalegan tengli. Það þarf ekki að binda aftur á síðum sem [leiðavalið](https://webc.site/zh/ui/router) hefur þegar tekið yfir. Þegar behjarinu er aflýst skal keyra afbindifallið sem fæst aftur.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Úttaksviðmót
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Kemur í veg fyrir sjálfgefna stökkun tengla í HTML frá sama upprunastað og skilar `[url, same_doc, hash]` (ytri tenglum er sjálfkrafa bætt við `target="_blank"` og `rel="noopener noreferrer"` og `null` er skilað)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Umboðar `click`-atburð á behjarinu. Undirritun afturkallsins er `(url, same_doc, hash, link)` og fallið skilar aflýsingarfalli
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listi yfir fyrirfram viðmið fyrir kyrrstæðar auðlindir sem sleppt er yfir (eins og `/static/`, `/ls/`, `/font/` o.s.frv.)
+eb3wKVKFGtnURTNgHcDEdA `local` er `false` sem staðlað. Þegar staðbundnar skrár eru forskoðaðar má senda `true` til að stöðva tengla á rótarslóð og ankeri með sömu samskiptareglunni.
+@README.md/it/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intercettazione senza ricaricamento in-app e apertura di link esterni in nuova finestra
+HBkIv0SQ_ka03lDFMbfLLg Strumento puramente in JS per la classificazione dei link e l'intercettazione dei clic lato browser: i link HTML dello stesso dominio vengono gestiti dal router, mentre i link esterni si aprono automaticamente in una nuova finestra (solo per il Web).
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+zgWc7L6C82ETl5s72KrPGw Quando nel contenitore sono presenti più link dinamici, è sufficiente eseguire un unico binding di `linkBind(root, onNav)`. `onNav` riceve l'indirizzo di destinazione, un booleano che indica se si tratta della stessa pagina, l'ancora e il link originale. Le pagine già gestite dal [router](https://webc.site/zh/ui/router) non richiedono un binding aggiuntivo. Al momento della rimozione del contenitore, eseguire la funzione di unbinding restituita.
+TavC9qa-0VxLnyqVAHBTug # Esempi di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfacce esportate
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: per i link HTML dello stesso dominio, impedisce il reindirizzamento predefinito e restituisce `[url, same_doc, hash]` (per i link esterni aggiunge automaticamente `target="_blank"` e `rel="noopener noreferrer"` e restituisce `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: intercetta gli eventi `click` all'interno del contenitore; la callback ha la firma `(url, same_doc, hash, link)` e restituisce una funzione per la rimozione
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: elenco dei prefissi delle risorse statiche da ignorare per impostazione predefinita (`/static/`, `/ls/`, `/font/`, ecc.)
+eb3wKVKFGtnURTNgHcDEdA `local` è `false` per impostazione predefinita. Durante l'anteprima di file locali, passandolo a `true` è possibile intercettare i link al percorso radice e le ancore con lo stesso protocollo.
+@README.md/ja/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # サイト内リフレッシュなしのインターセプトと外部リンクの新ウィンドウ開き
+HBkIv0SQ_ka03lDFMbfLLg ブラウザ向けの純JSによるリンク分類・クリックインターセプトツール。同一オリジンのHTMLリンクはルーティングに委ね、外部リンクは自動的に新規ウィンドウで開くよう設定する（Web端のみ対応）。
+GLXeXqmhCV9wpm0sDhpnQA # 導入のポイント
+zgWc7L6C82ETl5s72KrPGw コンテナ内に複数の動的リンクがある場合、`linkBind(root, onNav)` は1回のみバインドする。`onNav` はターゲットURL、同一ドキュメントかどうか、アンカー、元リンクを受け取る。すでに[ルーティング](https://webc.site/zh/ui/router) に引き継がれたページでは再バインド不要。コンテナをアンマウントする際は、返されたアンバインド関数を実行する。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポート API
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：同一オリジンのHTMLリンクではデフォルトの遷移を阻止し、`[url, same_doc, hash]` を返す（外部リンクの場合は自動的に `target="_blank"` と `rel="noopener noreferrer"` を補い、`null` を返す）
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：コンテナ上で `click` イベントをプロキシし、コールバックのシグネチャは `(url, same_doc, hash, link)`、アンマウント関数を返す
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：デフォルトでスキップする静的リソースのプレフィックスリスト（`/static/`、`/ls/`、`/font/` など）
+eb3wKVKFGtnURTNgHcDEdA `local` のデフォルトは `false`。ローカルファイルのプレビュー時に `true` を渡すと、同一プロトコルのルートパスおよびアンカーリンクをインターセプトできる。
+@README.md/ka/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # საიტის შიდა გვერდებზე რეფრეშის გარეშე დაბლოკვა და გარე ბმულების ახალ ფანჯარაში გახსნა
+HBkIv0SQ_ka03lDFMbfLLg საბრაუზერო მხარეს განკუთვნილი სუფთა JS ინსტრუმენტი ბმულების კლასიფიკაციისა და კლიკების დასაბლოკად. ერთი წარმოშობის HTML ბმულებს მარშრუტიზატორი იღებს, გარე ბმულები კი ავტომატურად იხსნება ახალ ფანჯარაში (მხოლოდ ვებ-ვერსიისთვის).
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრირების მთავარი პუნქტები
+zgWc7L6C82ETl5s72KrPGw კონტეინერში რამდენიმე დინამიკური ბმულის არსებობისას `linkBind(root, onNav)` მხოლოდ ერთხელ დაუბმით. `onNav` იღებს სამიზნე მისამართს, იმავე გვერდზეა თუ არა, ჟაჭვსა და საწყის ბმულს. [მარშრუტიზატორის](https://webc.site/zh/ui/router) მიერ უკვე მართვად გვერდებზე განმეორებითი დაუბმის საჭიროება არ არის. კონტეინერის გაუქმებისას (unmount) გაუშვით დაბრუნებული გაუბმის ფუნქცია.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტის ინტერფეისები
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ერთი წარმოშობის HTML ბმულის შემთხვევაში სტანდარტულ გადასვლას აბლოკავს და აბრუნებს `[url, same_doc, hash]`-ს (გარე ბმულებზე ავტომატურად ემატება `target="_blank"` და `rel="noopener noreferrer"`, დაბრუნებული მნიშვნელობაა `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: კონტეინერზე `click` მოვლენას აპროქსირებს, კოლბექის ხელმოწერაა `(url, same_doc, hash, link)`, დაბრუნებულია გაუბმის ფუნქცია
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：დეფოლტურად გამოსატოვებელი სტატიკური რესურსების პრეფიქსების სია (`/static/`, `/ls/`, `/font/` და სხვ.)
+eb3wKVKFGtnURTNgHcDEdA `local`-ის ნაგულისხმევი მნიშვნელობაა `false`. ადგილობრივი ფაილის წინასწარი ნახვისას `true`-ის გადაცემით შესაძლებელია იმავე პროტოკოლის ფესვ პათისა და ჟაჭვების ბმულების ბლოკირება.
+@README.md/kk/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Сайт ішіндегі жаңартусыз бөгтеу және сыртқы сілтемелерді жаңа терезеде ашу
+HBkIv0SQ_ka03lDFMbfLLg Браузерге арналған таза JS сілтемелерді жіктеу және басып өтуді бөгеу құралы. Бір домендегі HTML сілтемелерін роутер басқарады, сыртқы сілтемелер автоматты түрде жаңа терезеде ашылады (тек веб-нұсқада қолданылады).
+GLXeXqmhCV9wpm0sDhpnQA # Қосудың негізгі ережелері
+zgWc7L6C82ETl5s72KrPGw Контейнерде бірнеше динамикалық сілтеме болса, `linkBind(root, onNav)` функциясын тек бір рет байланыстырыңыз. `onNav` мақсатты мекенжайды, беттің бірдей екенін, анкорды және бастапқы сілтемесін қабылдайды. [Роутер](https://webc.site/zh/ui/router) басқаратын беттерде байланыстыруды қайталаудың қажеті жоқ. Контейнер жойылғанда қайтарылған байланыстыруды бұзу функциясын орындаңыз.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортталған интерфейстер
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Бір домендегі HTML сілтемесінің стандартты ауысуын тоқтатып, `[url, same_doc, hash]` мәнін қайтарады (сыртқы сілтемелерге автоматты түрде `target="_blank"` және `rel="noopener noreferrer"` қосылып, `null` қайтарылады)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Контейнерде `click` оқиғасын проксилейді, колбэк сигнатурасы `(url, same_doc, hash, link)`, жойғанда орындайтын функцияны қайтарады
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Автоматты түрде өткізіліп кететін статикалық ресурстар префикстерінің тізімі (`/static/`, `/ls/`, `/font/` және т.б.)
+eb3wKVKFGtnURTNgHcDEdA `local` параметрінің әдепкі мәні — `false`. Жергілікті файлдарды алдын ала көру кезінде `true` мәнін берсеңіз, бір хаттамадағы түбірлік жолдар мен анкор сілтемелері бөгтеледі.
+@README.md/km/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ការរារាំងដោយមិនផ្ទុកទំព័រឡើងវិញក្នុងគេហទំព័រ និងការបើកតំណភ្ជាប់ខាងក្រៅក្នុងបង្អួចថ្មី
+HBkIv0SQ_ka03lDFMbfLLg ឧបករណ៍ JS សុទ្ធសាធសម្រាប់ផ្នែក Web សម្រាប់ចាត់ថ្នាក់តំណ និងរារាំងការចុច ដោយតំណ HTML ដែលមានប្រភពដូចគ្នាត្រូវបានប្រគល់ឱ្យរ៉ូតគ្រប់គ្រង ហើយតំណខាងក្រៅបើកក្នុងបង្អួចថ្មីដោយស្វ័យប្រវត្តិ (សម្រាប់តែផ្នែក Web ប៉ុណ្ណោះ)។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗនៃការបញ្ចូលប្រើ
+zgWc7L6C82ETl5s72KrPGw នៅពេលធាតុផ្ទុកមានតំណឌីណាមិកជាច្រើន ត្រូវភ្ជាប់ `linkBind(root, onNav)` តែម្តងប៉ុណ្ណោះ។ `onNav` ទទួលអាសយដ្ឋានគោលដៅ ការជាទំព័រដូចគ្នាឬអត់ អង់ខ័រ និងតំណដើម។ ទំព័រដែលត្រូវបាន [រ៉ូត](https://webc.site/zh/ui/router) គ្រប់គ្រងរួចហើយ មិនចាំបាច់ភ្ជាប់ឡើងវិញទេ។ នៅពេលដោះភ្ជាប់ធាតុផ្ទុក ត្រូវប្រតិបត្តិអនុគមន៍ដោះភ្ជាប់ដែលត្រូវបានបង្ហាញត្រឡប់មកវិញ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ការប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ចម្លើងដែលអាចនាំចេញ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`៖ រារាំងការបោះបង់ស្តង់ដារសម្រាប់តំណ HTML ដែលមានប្រភពដូចគ្នា ហើយបង្ហាញត្រឡប់ `[url, same_doc, hash]` (សម្រាប់តំណខាងក្រៅ បំពេញ `target="_blank"` និង `rel="noopener noreferrer"` ដោយស្វ័យប្រវត្តិ ហើយបង្ហាញត្រឡប់ `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`៖ ធ្វើជាតំណាងសម្រាប់ព្រឹត្តិការណ៍ `click` នៅលើធាតុផ្ទុក ហត្ថលេខាអនុគមន៍ប្រតិកម្មជា `(url, same_doc, hash, link)` ហើយបង្ហាញត្រឡប់អនុគមន៍ដោះភ្ជាប់។
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`៖ បញ្ជីបុព្វបទធនធានស្តាទីកដែលត្រូវលុបចោលជាស្តង់ដារ (`/static/`、`/ls/`、`/font/` ជាដើម)
+eb3wKVKFGtnURTNgHcDEdA `local` មានតម្លៃលំនាំដើមជា `false`។ នៅពេលមើលមុខសំណុំឯកសារក្នុងម៉ាស៊ីន ការបញ្ជូន `true` អាចរារាំងតំណផ្លូវឫស និងតំណអង់ខ័រដែលមានពិធីការដូចគ្នា។
+@README.md/kn/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ಸೈಟ್‌ನೊಳಗಿನ ರಿಫ್ರೆಶ್‌ರಹಿತ ಇಂಟರ್‌ಸೆಪ್ಷನ್ ಮತ್ತು ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳನ್ನು ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯುವಿಕೆ
+HBkIv0SQ_ka03lDFMbfLLg ಬ್ರೌಸರ್-ಸೈಡ್‌ಗಾಗಿ ಶುದ್ಧ JS ಲಿಂಕ್ ವರ್ಗೀಕರಣ ಮತ್ತು ಕ್ಲಿಕ್ ತಡೆಗಟ್ಟುವಿಕೆ ಸಾಧನ, ಒಂದೇ ಮೂಲದ HTML ಲಿಂಕ್‌ಗಳನ್ನು ರೂಟರ್‌ಗೆ ವಹಿಸಲಾಗುತ್ತದೆ, ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯುತ್ತವೆ (ವೆಬ್ ಎಂಡ್‌ಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ).
+GLXeXqmhCV9wpm0sDhpnQA # ಅಳವಡಿಕೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+zgWc7L6C82ETl5s72KrPGw ಕಂಟೇನರ್‌ನಲ್ಲಿ ಹಲವು ಡೈನಾಮಿಕ್ ಲಿಂಕ್‌ಗಳಿದ್ದಾಗ `linkBind(root, onNav)` ಅನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಬೈಂಡ್ ಮಾಡಿ. `onNav` ಗುರಿ ವಿಳಾಸ, ಅದೇ ಪುಟವೇ ಅಥವಾ ಅಲ್ಲ, ಆಂಕರ್ ಮತ್ತು ಮೂಲ ಲಿಂಕ್ ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ. [ರೂಟರ್](https://webc.site/zh/ui/router) ನಿರ್ವಹಿಸುತ್ತಿರುವ ಪುಟಗಳಲ್ಲಿ ಪುನಃ ಬೈಂಡ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ. ಕಂಟೇನರ್ ಅನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವಾಗ ಹಿಂತಿರುಗಿಸಿದ ಅನ್‌ಬೈಂಡ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ಒಂದೇ ಮೂಲದ HTML ಲಿಂಕ್‌ಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ನ್ಯಾವಿಗೇಶನ್ ತಡೆಗಟ್ಟಿ `[url, same_doc, hash]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ (ಹೊರಗಿನ ಲಿಂಕ್‌ಗಳಿಗೆ `target="_blank"` ಮತ್ತು `rel="noopener noreferrer"` ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಿ `null` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: ಕಂಟೇನರ್‌ನಲ್ಲಿ `click` ಇವೆಂಟ್ ಅನ್ನು ಪ್ರಾಕ್ಸಿ ಮಾಡುತ್ತದೆ, ಕಾಲ್‌ಬ್ಯಾಕ್ ಸಹಿ `(url, same_doc, hash, link)`, ಅನ್‌ಲೋಡ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`ಃ ಡೀಫಾಲ್ಟ್‌ವಾಗಿ ಸ್ಕಿಪ್ ಮಾಡಲಾಗುವ ಸ್ಥಿರ ಸಂಪನ್ಮೂಲಗಳ ಪ್ರೀಫಿಕ್ಸ್ ಪಟ್ಟಿ (`/static/`, `/ls/`, `/font/` ಇತ್ಯಾದಿ)
+eb3wKVKFGtnURTNgHcDEdA `local` ಡೀಫಾಲ್ಟ್‌ವಾಗಿ `false`. ಸ್ಥಳೀಯ ಫೈಲ್ ಪೂರ್ವದರ್ಶನದಲ್ಲಿ `true` ನೀಡಿದರೆ ಒಂದೇ ಪ್ರೋಟೋಕಾಲ್‌ನ ರೂಟ್ ಪಾತ್ ಮತ್ತು ಆಂಕರ್ ಲಿಂಕ್‌ಗಳನ್ನು ತಡೆಗಟ್ಟಬಹುದು.
+@README.md/ko/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # 사이트 내 새로고침 없는 인터셉트 및 외부 링크 새 탭 열기
+HBkIv0SQ_ka03lDFMbfLLg 브라우저 전용 순수 JS 링크 분류 및 클릭 차단 도구입니다. 동일 출처 HTML 링크는 라우터가 제어하고, 외부 링크는 자동으로 새 창에서 열립니다(Web 전용).
+GLXeXqmhCV9wpm0sDhpnQA # 연동 요점
+zgWc7L6C82ETl5s72KrPGw 컨테이너 내에 여러 동적 링크가 있는 경우 `linkBind(root, onNav)`는 한 번만 바인딩합니다. `onNav`는 대상 주소, 동일 페이지 여부, 앵커 및 원본 링크를 받습니다. [라우터](https://webc.site/zh/ui/router)가 이미 제어하는 페이지는 중복 바인딩할 필요가 없습니다. 컨테이너를 언로드할 때 반환된 언바인딩 함수를 실행합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내기 인터페이스
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: 동일 출처 HTML 링크의 기본 이동을 차단하고 `[url, same_doc, hash]`를 반환합니다(외부 링크는 자동으로 `target="_blank"`와 `rel="noopener noreferrer"`가 추가되며 `null`을 반환).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: 컨테이너에서 `click` 이벤트를 프록시하며, 콜백 시그니처는 `(url, same_doc, hash, link)`입니다. 언로드 함수를 반환합니다.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：기본적으로 건너뛰는 정적 리소스 접두사 목록（`/static/`、`/ls/`、`/font/` 등）
+eb3wKVKFGtnURTNgHcDEdA `local`의 기본값은 `false`입니다. 로컬 파일 미리보기 시 `true`를 전달하면 동일 프로토콜의 루트 경로 및 앵커 링크를 차단할 수 있습니다.
+@README.md/ku/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Astengkirina bê nûvekirinê ya nav-malperê û vekirina girêdanên derveyî di pencereyeke nû de
+HBkIv0SQ_ka03lDFMbfLLg Amûreke tenê ji JS ya aliyê gerokê ye ji bo kategorîkirina girêdanan û astengkirina klîkan; girêdanên HTML yên heman çavkaniyê tên dan routerê, girêdanên derveyî jî bixweber di pencereyeke nû de tên vekirin (tenê ji bo aliyê Webê guncaw e).
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+zgWc7L6C82ETl5s72KrPGw Dema di konteynerê de gelek girêdanên dînamîk hene, `linkBind(root, onNav)` tenê carekê tê girêdan. `onNav` navnîşana armancê, ka heman rûpel e an na, anchorê û girêdana orîjînal wergire. Rûpelên ku ji aliyê [Router](https://webc.site/zh/ui/router) ve hatine rêvebirin hewce nînin ku ji nû ve bên girêdan. Dema konteyner tê rakirin, fonksiyona bêgirkirinê ya vegerandî bimeşînin.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Navgînên derxistinê
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Girêdanên HTML yên heman çavkaniyê ji veguhastina standard diparêze û `[url, same_doc, hash]` vedigerîne (girêdanên derveyî bixweber `target="_blank"` û `rel="noopener noreferrer"` têne temamkirin û `null` vedigerînin)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Li ser konteynerê bûyera `click` temsîl dike; îmzeya callbackê `(url, same_doc, hash, link)` e û fonksiyoneke rakirinê vedigerîne
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lîsteya pêşgiravên çavkaniyên statîk ên ku bi awayê standard tên derbaskirin (`/static/`, `/ls/`, `/font/` û hwd.)
+eb3wKVKFGtnURTNgHcDEdA `local` bi xweber `false` e. Dema pêşdîtina pelên herêmî tê kirin, bi şandina `true` girêdanên rêya kokê û anchoran ên bi heman protokolê tên astengkirin.
+@README.md/ky/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Сайт ичинде жаңыланбай турган тосуу жана сырткы шилтемелерди жаңы терезеде ачуу
+HBkIv0SQ_ka03lDFMbfLLg Браузерге арналган таза JS байланыштарды категориялоо жана басууну тосуу куралы; бир домендеги HTML байланыштарын роутер башкарат, сырткы байланыштар автоматтык түрдө жаңы терезеде ачылат (тек веб-версияга тиешелүү).
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциялоонун негизги жолдору
+zgWc7L6C82ETl5s72KrPGw Контейнерде бир нече динамикалык байланыш болсо, `linkBind(root, onNav)` функциясын бир гана жолу байланыштырыңыз. `onNav` максаттуу даректи, бир барактабы же жоктугун, анкорду жана түпнуска байланышты кабыл алат. [Роутер](https://webc.site/zh/ui/router) аркылуу башкарылып жаткан барактарды кайрадан байланыштыруунун кереги жок. Контейнерди алып салганды кайтарылган ажыратуу функциясын аткарыңыз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттоо интерфейстери
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Бир домендеги HTML байланышынын кадимки өтүүсүн токтотуп, `[url, same_doc, hash]` маанилерин кайтарат (сырткы байланыштарга автоматтык түрдө `target="_blank"` жана `rel="noopener noreferrer"` кошулуп, `null` кайтарылат).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Контейнерде `click` окуясын проксилейт, колбелгинин форматы `(url, same_doc, hash, link)`, кайтаруучу маани — ажыратуу функциясы.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Демейки түрдө өткөрүлүп кетүүчү статикалык ресурстардын префикстеринин тизмеси（`/static/`、`/ls/`、`/font/` ж.б.）
+eb3wKVKFGtnURTNgHcDEdA `local` мааниси демейкиде `false`. Жергиликтүү файлдарды алдын ала көрүү учурунда `true` маанисин өткөрсөңүз, бирдей протоколдогу түпкү жолдорду жана анкордук байланыштарды тосууга болот.
+@README.md/lo/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ຂັດຈັງຫວະການໂຫຼດໜ້າເວັບໃໝ່ພາຍໃນເວັບໄຊ ແລະ ເປີດລິ້ງພາຍນອກໃນແຖວໜ້າໃໝ່
+HBkIv0SQ_ka03lDFMbfLLg ເຄື່ອງມືຈັດປະເພດລິ້ງ ແລະ ຍຸດການຄລິກ ດ້ວຍ JS ງ່າງດຽວ ສຳລັບໂບຣວເຊີ, ລິ້ງ HTML same-origin ຈະຖືກສົ່ງໄປໃຫ້ router ກວດຄຸມ, ລິ້ງນອກຈະຖືກຕັ້ງໃຫ້ເປີດໜ້າຕ່າງໃໝ່ໂດຍອັດຕະໂນມັດ (ໃຊ້ໄດ້ສະເພາະ Web ເທົ່ານັ້ນ).
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+zgWc7L6C82ETl5s72KrPGw ເມື່ອໃນ container ມີລິ້ງ dynamic ຫຼາຍໂຕ, ໃຫ້ bind ແຕ່ມັດດຽວ `linkBind(root, onNav)`. `onNav` ຮັບ target URL, ວ່າເປັນໜ້າດຽວກັນຫຼືບໍ່, anchor ແລະ ລິ້ງຕົ້ນສະບັບ. ໜ້າທີ່ [router](https://webc.site/zh/ui/router) ກວດຄຸມຢູ່ແລ້ວບໍ່ຕ້ອງ bind ຊ້ຳ. ເມື່ອ unmount container, ໃຫ້ run ເຟັງຊັນ unbind ທີ່ໄດ້ຮັບກັບມາ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ອິນເຕີເຟສ໌ທີ່ສົ່ງອອກ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ລິ້ງ HTML same-origin ຈະຖືກຍຸດ navigation ແບບ default ແລະ ກັບຄ່າ `[url, same_doc, hash]` (ລິ້ງນອກຈະຖືກເຕີມ `target="_blank"` ກັບ `rel="noopener noreferrer"` ໂດຍອັດຕະໂນມັດ ແລະ ກັບຄ່າ `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: ສ້າງ proxy ສຳລັບ event `click` ເທິ container, callback signature ແມ່ນ `(url, same_doc, hash, link)`, ກັບຄ່າເຟັງຊັນ unmount
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ລາຍການຄ່າເລີ່ມຕົ້ນຂອງບູລະພະທີ່ຈະຂ້າມຊັບພະຍາກອນສະຖິດ（`/static/`, `/ls/`, `/font/` ແລະ ອື່ນໆ）
+eb3wKVKFGtnURTNgHcDEdA `local` ມີ default ເປັນ `false`. ເວລາ preview ໄຟລ໌ local, ນຳສົ່ງ `true` ໃຫ້ຍຸດລິ້ງ root path ແລະ anchor ທີ່ເປັນ protocol ດຽວກັນ.
+@README.md/lt/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Vidinės svetainės nuorodų perėmimas be atnaujinimo ir išorinių nuorodų atidarymas naujame lange
+HBkIv0SQ_ka03lDFMbfLLg Naršyklių galui skirtas grynai JS įrankis nuorodų kategorizavimui ir paspaudimų blokavimui: to paties domeno HTML nuorodas perima maršrutizatorius, o išorines nuorodas automatiškai atveria naujame lange (tik žiniatinklio aplinkai).
+GLXeXqmhCV9wpm0sDhpnQA # Pritaikymo pagrindai
+zgWc7L6C82ETl5s72KrPGw Jei konteineryje yra daug dinamiškų nuorodų, `linkBind(root, onNav)` surišama tik vieną kartą. `onNav` priima tikslinį adresą, ar tai tas pats dokumentas, inkarą ir pradinę nuorodą. Puslapiams, kuriuos jau perėmė [maršrutizatorius](https://webc.site/zh/ui/router), pakartotinio surišimo nereikia. Išmontuojant konteinerį įvykdoma grąžinama atjungimo funkcija.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojami metodai
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: to paties domeno HTML nuorodoms blokuojamas numatytasis navigacijos veiksmas ir grąžinamas `[url, same_doc, hash]` (išorinėms nuorodoms automatiškai pridedami `target="_blank"` ir `rel="noopener noreferrer"`, grąžinama `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: konteineryje perimamas `click` įvykis, atšakos parašas `(url, same_doc, hash, link)`, grąžinama išmontavimo funkcija
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: numatytasis sąrašas statinių išteklių priešdėlių, kuriuos praleidžiama (`/static/`, `/ls/`, `/font/` ir kt.)
+eb3wKVKFGtnURTNgHcDEdA `local` pagal nutylėjimą yra `false`. Peržiūrint vietinius failus, nustačius `true` galima blokuoti to paties protokolo šakninio kelio ir inkaro nuorodas.
+@README.md/lv/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Iekšvietnes pārtveršana bez pārlādēšanas un ārējo saišu atvēršana jaunā logā
+HBkIv0SQ_ka03lDFMbfLLg Tīmekļa pārlūkprogrammai paredzēts tīrs JS rīks saites klasificēšanai un klikšķu bloķēšanai, vienās izcelsmes HTML saites pārsūta maršrutētājam, ārējās saites automātiski iestata atvēršanu jaunā logā (darbojas tikai tīmekļa vidē).
+GLXeXqmhCV9wpm0sDhpnQA # Pieslēgšanas pamatprincipi
+zgWc7L6C82ETl5s72KrPGw Ja konteinerī ir vairākas dinamiskas saites, `linkBind(root, onNav)` piesaista tikai vienu reizi. `onNav` saņem mērķa adresi, informāciju, vai tā ir tajā pašā lapā, enkuru un sākotnējo saiti. Lapām, kuras jau pārņēmis [maršrutētājs](https://webc.site/zh/ui/router), atkārtota piesaiste nav nepieciešama. Atinstalējot konteineru, izpilda atgrieztā atsaistīšanas funkcija.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemēri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportējamie saskarnes elementi
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：vienās izcelsmes HTML saitēm bloķē noklusējuma pāreju un atgriež `[url, same_doc, hash]`（ārējām saitēm automātiski pievieno `target="_blank"` un `rel="noopener noreferrer"` un atgriež `null`）
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：konteinerā pārstāv `click` notikumu, atpakaizsauces paraksts ir `(url, same_doc, hash, link)`, atgriež atinstalēšanas funkciju
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI` — noklusējuma saraksts ar statisko resursu prefiksiem, kurus izlaiž (piemēram, `/static/`, `/ls/`, `/font/`)
+eb3wKVKFGtnURTNgHcDEdA `local` noklusējuma vērtība ir `false`. Skatot lokālos failus, norādot `true`, var bloķēt tā paša protokola saknes ceļa un enkura saites.
+@README.md/mk/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Внатрешно пресретнување без освежување и отворање надворешни врски во нов прозорец
+HBkIv0SQ_ka03lDFMbfLLg Браузерска алатка во чист JS за категоризација на линкови и пресретнување на кликања. Истоизворните HTML линкови ги презема рутерот, а надворешните линкови автоматски се отвораат во нов прозорец (важи само за веб-верзијата).
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+zgWc7L6C82ETl5s72KrPGw Кога во контејнерот има повеќе динамички линкови, поврзувањето на `linkBind(root, onNav)` се врши само еднаш. `onNav` прима целна адреса, дали е на иста страница, сидро и оригиналниот линк. Страниците веќе преземени од [рутерот](https://webc.site/zh/ui/router) не треба повторно да се поврзуваат. При отстранување на контејнерот, извршете ја функцијата за прекинување што ја враќа.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфејси за извоз
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: за истоизворни HTML линкови го спречува стандардното насочување и враќа `[url, same_doc, hash]` (за надворешни линкови автоматски се додаваат `target="_blank"` и `rel="noopener noreferrer"` и се враќа `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: пренасочува настанот `click` во контејнерот, потписот на повратниот повик е `(url, same_doc, hash, link)`, враќа функција за отстранување
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Стандардна листа на префикси на статички ресурси што се прескокнуваат (`/static/`, `/ls/`, `/font/` итн.)
+eb3wKVKFGtnURTNgHcDEdA `local` по подразбирање е `false`. При преглед на локални датотеки, задавањето на `true` овозможува пресретнување на линкови кон коренскиот пат и сидра со ист протокол.
+@README.md/ml/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # സൈറ്റിനുള്ളിൽ റിഫ്രഷ് ഇല്ലാത്ത ഇന്റർസെപ്ഷനും ബാഹ്യ ലിങ്കുകൾ പുതിയ വിൻഡോയിൽ തുറക്കലും
+HBkIv0SQ_ka03lDFMbfLLg ബ്രൗസർ-സൈഡിലെ ശുദ്ധ JS അടിസ്ഥാനമാക്കിയുള്ള ലിങ്ക് വർഗീകരണ-ക്ലിക്ക് ഇടപെടൽ ടൂൾ. ഒരേ ഓറിജിനിലുള്ള HTML ലിങ്കുകൾ റൂട്ടിംഗിന് കൈമാർക്കുകയും ബാഹ്യ ലിങ്കുകൾ സ്വയം പുതിയ വിൻഡോയിൽ തുറക്കുകയും ചെയ്യും (വെബ് ഏൻഡിന് മാത്രം).
+GLXeXqmhCV9wpm0sDhpnQA # ഏകീകരണത്തിന്റെ പ്രധാന കാര്യങ്ങൾ
+zgWc7L6C82ETl5s72KrPGw കണ്ടെയ്നറിൽ ഒന്നിലധികം ഡൈനാമിക് ലിങ്കുകൾ ഉള്ളപ്പോൾ `linkBind(root, onNav)` ഒരിക്കൽ മാത്രം ബൈൻഡ് ചെയ്യുക. `onNav` ലക്ഷ്യ വിലാസം, അതേ പേജിലേക്കുള്ളതാണോ, ആങ്കർ, യഥാർത്ഥ ലിങ്ക് എന്നിവ സ്വീകരിക്കും. [റൂട്ടിംഗ്](https://webc.site/zh/ui/router) കൈകാര്യം ചെയ്യുന്ന പേജുകളിൽ ആവർത്തിച്ച് ബൈൻഡ് ചെയ്യേണ്ടതില്ല. കണ്ടെയ്നർ അൺഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ തിരികെ ലഭിക്കുന്ന അൺബൈൻഡ് ഫംഗ്ഷൻ നിർവഹിക്കുക.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # എക്സ്പോർട്ട് ഇന്റർഫേസുകൾ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ഒരേ ഓറിജിനിലുള്ള HTML ലിങ്കുകളുടെ സ്വതഃസാഫി ജംപ് തടഞ്ഞ് `[url, same_doc, hash]` തിരികെ നൽകും (ബാഹ്യ ലിങ്കുകൾക്ക് `target="_blank"`-ഉം `rel="noopener noreferrer"`-ഉം സ്വയം ചേർത്ത് `null` തിരികെ നൽകും)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: കണ്ടെയ്നറിൽ `click` ഇവന്റ് പ്രോക്സി ചെയ്യും; കോൾബാക്ക് സിഗ്നേച്ചർ `(url, same_doc, hash, link)`; അൺഇൻസ്റ്റാൾ ഫംഗ്ഷൻ തിരികെ നൽകും
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: ഡിഫോൾട്ടായി ഒഴിവാക്കുന്ന സ്റ്റാറ്റിക് റിസോഴ്‌സ് പ്രീഫിക്സുകളുടെ പട്ടിക (`/static/`, `/ls/`, `/font/` തുടങ്ങിയവ)
+eb3wKVKFGtnURTNgHcDEdA `local` ഡിഫോൾട്ടായി `false` ആണ്. ലോക്കൽ ഫയൽ പ്രിവ്യൂ സമയത്ത് `true` നൽകിയാൽ അതേ പ്രോട്ടോക്കോളിലുള്ള റൂട്ട് പാതകളും ആങ്കർ ലിങ്കുകളും തടയാം.
+@README.md/mn/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Талбай дотор шинэчлэлгүй хаалт болон гадаад холбоосоо шинэ цонхонд нээх
+HBkIv0SQ_ka03lDFMbfLLg Браузерын талд зориулсан цэвэр JS холбоосны ангилал ба товшилтыг хаах хэрэгсэл. Нэг гаралтай HTML холбоосуудыг маршрутиж хянаж, гадаад холбоосуудыг автоматаар шинэ цонхонд нээх тохиргоо хийнэ (зөвхөн Web талд ашиглагдана).
+GLXeXqmhCV9wpm0sDhpnQA # Интеграцын гол зүйлс
+zgWc7L6C82ETl5s72KrPGw Контейнер дотор олон динамик холбоос байх үед `linkBind(root, onNav)`-ыг зөвхөн нэг удаа холбон. `onNav` нь зорилтын хаяг, ижил хуудас эсэх, эвлэг болон анхны холбоосыг хүлээн авна. [Маршрутиж](https://webc.site/zh/ui/router)-д хянагдаж буй хуудас дахин холбох шаардлагагүй. Контейнерийг устгах үед буцаасан холбоо тайлах функцийг гүйцэтгэнэ.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортлогдох интерфейсүүд
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Нэг гаралтай HTML холбоосын анхны шилжилтийг хааж, `[url, same_doc, hash]` буцаана (гадаад холбоос руу `target="_blank"` болон `rel="noopener noreferrer"`-ыг автоматаар нэмж, `null` буцаана).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Контейнер дээр `click` үйл явдлыг проксилох бөгөөд коллбэкийн гарын үсэг нь `(url, same_doc, hash, link)` байна. Устгах функцийг буцаана.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Анхнаас нь алгасах статик нөөцийн урд нэрсийн жагсаалт (`/static/`, `/ls/`, `/font/` гэх мэт)
+eb3wKVKFGtnURTNgHcDEdA `local` нь анхнаасаа `false` байна. Локал файлыг урьдчилан үзэх үед `true` дамжуулснаар ижил протоколын суурь зам болон эвлэгийн холбоосуудыг хаална.
+@README.md/mr/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # साइटमधील रिफ्रेश-मुक्त इंटरसेप्शन आणि बाह्य लिंक नवीन विंडोमध्ये उघडणे
+HBkIv0SQ_ka03lDFMbfLLg ब्राउझर-साइडसाठीचे शुद्ध JS लिंक वर्गीकरण आणि क्लिक अडथळा साधन. समान-उत्पत्तीचे HTML लिंक राऊटिंगद्वारे हाताळले जातात, तर बाह्य लिंक स्वयंचलितपणे नवीन विंडोमध्ये उघडतात (फक्त Web साठी लागू).
+GLXeXqmhCV9wpm0sDhpnQA # एकत्रीकरणाच्या मुख्य मुद्दे
+zgWc7L6C82ETl5s72KrPGw कंटेनरमध्ये अनेक डायनॅमिक लिंक असल्यास `linkBind(root, onNav)` केवळ एकदा बाइंड करा. `onNav` हे लक्ष्य पत्ता, समान पृष्ठ आहे की नाही, अँकर आणि मूळ लिंक स्वीकारते. [राऊटिंग](https://webc.site/zh/ui/router) ने आधीच हाताळलेल्या पृष्ठांवर पुन्हा बाइंडिंगची गरज नाही. कंटेनर अनइंस्टॉल करताना परत आलेले अनबाइंड फंक्शन चालवा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इंटरफेस
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: समान-उत्पत्तीच्या HTML लिंकसाठी डीफॉल्ट नॅव्हिगेशन रोखते आणि `[url, same_doc, hash]` परत करते (बाह्य लिंकसाठी स्वयंचलितपणे `target="_blank"` आणि `rel="noopener noreferrer"` जोडले जाते व `null` परत केले जाते)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: कंटेनरवर `click` इव्हेंट प्रॉक्सी करते, कॉलबॅकची सिग्नेचर `(url, same_doc, hash, link)` असते, आणि अनइंस्टॉल फंक्शन परत करते
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：डिफॉल्टने वगळल्या जाणाऱ्या स्थिर संसाधनांच्या प्रीफिक्स यादी (`/static/`, `/ls/`, `/font/` इ.)
+eb3wKVKFGtnURTNgHcDEdA `local` चे डीफॉल्ट मूल्य `false` आहे. स्थानिक फाइल प्रिव्ह्यू करताना `true` पास केल्यास समान प्रोटोकॉलमधील रूट पाथ आणि अँकर लिंक अडथळता येतात.
+@README.md/ms/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Sekatan Tanpa Segar Semula dalam Tapak dan Pautan Luar dalam Tetingkap Baharu
+HBkIv0SQ_ka03lDFMbfLLg Alat JS tulen untuk pengelasan pautan dan penyekatan klik di hujung pelayar; pautan HTML sumber sama diserahkan kepada penghala, manakala pautan luar secara automatik ditetapkan untuk dibuka dalam tetingkap baharu（hanya berkaitan hujung Web）.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting Integrasi
+zgWc7L6C82ETl5s72KrPGw Apabila terdapat beberapa pautan dinamik dalam bekas, hanya ikat `linkBind(root, onNav)` sekali sahaja. `onNav` menerima alamat sasaran, sama ada halaman yang sama, sauh, dan pautan asal. Halaman yang telah diuruskan oleh [Penghala](https://webc.site/zh/ui/router) tidak perlu diikat semula. Apabila bekas dinyahpasang, laksanakan fungsi nyahikat yang dikembalikan.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antara Muka Eksport
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Menghalang lompatan lalai bagi pautan HTML sumber sama dan mengembalikan `[url, same_doc, hash]`（pautan luar secara automatik dilengkapkan dengan `target="_blank"` dan `rel="noopener noreferrer"` serta mengembalikan `null`）
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Mewakili peristiwa `click` pada bekas; tandatangan panggilan balik ialah `(url, same_doc, hash, link)`, dan ia mengembalikan fungsi nyahpasang
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Senarai awalan sumber statik yang dilangkau secara lalai (`/static/`, `/ls/`, `/font/`, dsb.)
+eb3wKVKFGtnURTNgHcDEdA `local` secara lalai ialah `false`. Apabila pratonton fail tempatan, hantar `true` untuk menyekat pautan laluan akar dan sauh dengan protokol yang sama.
+@README.md/my/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # စာမျက်နှာအတွင်း ရီဖရက်ရှင်းမရှိဘဲ ချိတ်ဆက်မှု ဟန့်တားခြင်းနှင့် အပြင်ချိတ်ဆက်မှုများကို ဝင်းဒိုးအသစ်တွင် ဖွင့်ခြင်း
+HBkIv0SQ_ka03lDFMbfLLg ဘရောက်ဆာဘက်အတွက် သုံးသည့် JS သက်သက် link အမျိုးအစားခွဲခြားရေးနှင့် click ဟန့်တားရေး ကိရိယာ၊ တစ်ပင်လက်မှ HTML link များကို router က စီမံပေးပြီး၊ ပြင်ပ link များကို ပြတင်းပေါက်သစ်တွင် အလိုအလျောက် ဖွင့်ပေးသည် (Web ဘက်ခြမ်းတွင်သာ အသုံးပြုနိုင်သည်)။
+GLXeXqmhCV9wpm0sDhpnQA # ပေါင်းစည်းသုံးစွဲခြင်း၏ အဓိကအချက်များ
+zgWc7L6C82ETl5s72KrPGw container အတွင်း dynamic link များစွာရှိပါက `linkBind(root, onNav)` ကို တစ်ကြိမ်တည်းသာ bind ပါ။ `onNav` သည် ပစ်မှတ် URL၊ တစ်စာမျက်နှာတည်းဖြစ်/မဖြစ်၊ anchor နှင့် မူလ link ကို လက်ခံသည်။ [Router](https://webc.site/zh/ui/router) က စီမံပြီးဖြစ်သော စာမျက်နှာများတွင် ထပ်မံ bind မလုပ်ရပါ။ container ကို unmount လုပ်သည့်အခါ ပြန်ပေးထားသော unbind function ကို အသုံးပြုပါ။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ပြင်ပထုတ်ပေးသည့် အင်တာဖေ့စ်များ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：တစ်ပင်လက်မှ HTML link များကို default navigation တားဆီးပြီး `[url, same_doc, hash]` ကို ပြန်ပေးသည် (ပြင်ပ link များအတွက် `target="_blank"` နှင့် `rel="noopener noreferrer"` တို့ကို အလိုအလျောက် ဖြည့်စွက်ပြီး `null` ကို ပြန်ပေးသည်)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：container ပေါ်တွင် `click` event ကို proxy လုပ်ပေးပြီး၊ callback signature သည် `(url, same_doc, hash, link)` ဖြစ်ကာ၊ unmount function ကို ပြန်ပေးသည်
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：သဘာဝအလျောက် လျစ်လျူရှုမည့် စတေ့တစ်အရင်းအမြစ်များ၏ အရင်းအနှီးစာရင်း (`/static/`၊ `/ls/`၊ `/font/` စသည်)
+eb3wKVKFGtnURTNgHcDEdA `local` ၏ default တန်ဖိုးမှာ `false` ဖြစ်သည်။ local file ကို preview လုပ်သည့်အခါ `true` ကို pass ပေးခြင်းဖြင့် တစ်ပင်လက်မှ protocol အောက်ရှိ root path နှင့် anchor link များကို ဟန့်တားနိုင်သည်။
+@README.md/ne/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # साइटभित्र रिफ्रेसबिनाको लिंक इन्टरसेप्ट र बाहिरी लिंक नयाँ विन्डोमा खुल्ने
+HBkIv0SQ_ka03lDFMbfLLg ब्राउजर एन्डका लागि शुद्ध JS लिङ्क वर्गीकरण र क्लिक अवरोधन उपकरण; समान-मूल HTML लिङ्कहरू राउटिङले ग्रहण गर्छ, बाह्य लिङ्कहरू स्वतः नयाँ विन्डोमा खुल्ने गरी सेट हुन्छन् (केवल वेब एन्डमा लागू)।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरणका मुख्य बुँदा
+zgWc7L6C82ETl5s72KrPGw कन्टेनरभित्र धेरै गतिशील लिङ्कहरू भए `linkBind(root, onNav)` लाई एकपटक मात्र बाइन्ड गर्नुहोस्। `onNav` ले लक्ष्य ठेगाना, एउटै पेज हो कि होइन, एङ्कर र मूल लिङ्क प्राप्त गर्छ। [राउटिङ](https://webc.site/zh/ui/router) ले गर्हाइसकेका पृष्ठहरूमा दोहोर्‍याएर बाइन्ड गर्नुपर्दैन। कन्टेनर अनइन्स्टल गर्दा फर्काइएको अनबाइन्ड फलन चलाउनुहोस्।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इन्टरफेस
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: समान-मूल HTML लिङ्कको डिफल्ट जम्प रोकेर `[url, same_doc, hash]` फर्काउँछ (बाह्य लिङ्कमा स्वतः `target="_blank"` र `rel="noopener noreferrer"` थपिन्छ र `null` फर्काइन्छ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: कन्टेनरमा `click` इभेन्ट प्रोक्सी गर्छ; कलब्याक हस्ताक्षर `(url, same_doc, hash, link)` हो र अनइन्स्टल फलन फर्काउँछ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：डिफल्ट रूपमा छोडिने स्थिर स्रोत प्रिफिक्स सूची (`/static/`、`/ls/`、`/font/` आदि)
+eb3wKVKFGtnURTNgHcDEdA `local` को डिफल्ट मान `false` हो। स्थानीय फाइल पूर्वावलोकन गर्दा `true` पास गर्दा समान प्रोटोकलका रुट पाथ र एङ्कर लिङ्कहरू अवरोधन गर्न सकिन्छ।
+@README.md/nl/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interceptie zonder verversing op de site en externe links in een nieuw venster
+HBkIv0SQ_ka03lDFMbfLLg Een puur JS-instrument voor de browser voor het indelen van links en het onderscheppen van klikken; links naar HTML-bestanden van dezelfde oorsprong worden door de router overgenomen, en externe links worden automatisch geopend in een nieuw venster (alleen van toepassing op de webomgeving).
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke punten voor integratie
+zgWc7L6C82ETl5s72KrPGw Wanneer de container meerdere dynamische links bevat, wordt `linkBind(root, onNav)` slechts één keer gebonden. `onNav` ontvangt het doeladres, of de link dezelfde pagina betreft, het anker en de oorspronkelijke link. Pagina's die al door [Router](https://webc.site/zh/ui/router) worden overgenomen, hoeven niet opnieuw te worden gebonden. De geretourneerde ontbindingsfunctie wordt uitgevoerd bij het verwijderen van de container.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporteerbare interfaces
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: voor HTML-links van dezelfde oorsprong wordt de standaarddoorverwijzing voorkomen en wordt `[url, same_doc, hash]` geretourneerd (voor externe links worden `target="_blank"` en `rel="noopener noreferrer"` automatisch toegevoegd en wordt `null` geretourneerd)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: neemt het `click`-event af op de container; de callback heeft de signatuur `(url, same_doc, hash, link)` en retourneert een ontbindingsfunctie
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lijst met standaardvoorvoegsels voor statische bestanden die worden overgeslagen (`/static/`, `/ls/`, `/font/`, etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` is standaard `false`. Bij het weergeven van lokale bestanden kunt u `true` doorgeven om rootpaden en ankerlinks binnen hetzelfde protocol te onderscheppen.
+@README.md/nn/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Blokkering utan sideoppdatering for interne lenkjer og opning av eksterne lenkjer i nytt vindauge
+HBkIv0SQ_ka03lDFMbfLLg Eit rein JS-verktøy for nettlesaren som kategoriserer lenkjer og blokkerer klikk. Lenkjer med same opphav (HTML) blir overtekne av rutinga, medan eksterne lenkjer automatisk opnar i eit nytt vindauge (gjeld berre for nett).
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved integrering
+zgWc7L6C82ETl5s72KrPGw Når det finst fleire dynamiske lenkjer i behaldaren, bind du berre `linkBind(root, onNav)` éin gong. `onNav` tek imot måladressa, om det er same side, ankeret og den opphavlege lenkja. Sider som allereie er overtekne av [rutinga](https://webc.site/zh/ui/router), treng ikkje bindast på nytt. Når behaldaren avmonterast, køyrer du den returnerte avbindingsfunksjonen.
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Hindrar standardhending for lenkjer med same opphav (HTML) og returnerer `[url, same_doc, hash]` (eksterne lenkjer får automatisk `target="_blank"` og `rel="noopener noreferrer"` og returnerer `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proksierer `click`-hendingar på behaldaren. Tilbakemeldingssignaturen er `(url, same_doc, hash, link)`, og funksjonen returnerer ein rydnadsfunksjon.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Standardliste over prefiks for statiske ressursar som hoppast over (`/static/`, `/ls/`, `/font/` m.fl.)
+eb3wKVKFGtnURTNgHcDEdA `local` er standard `false`. Når du førehandsviser lokale filer, kan du sende `true` for å blokkere lenkjer til rotstien og anker med same protokoll.
+@README.md/no/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intersepsjon uten sideoppdatering på nettstedet og åpning av eksterne lenker i nytt vindu
+HBkIv0SQ_ka03lDFMbfLLg Et rene JS-verktøy for nettlesersiden som kategoriserer lenker og intercepterer klikk. HTML-lenker fra samme opphav overtas av ruteren, mens eksterne lenker automatisk åpnes i et nytt vindu (gjelder bare for web).
+GLXeXqmhCV9wpm0sDhpnQA # Integrasjonspunkter
+zgWc7L6C82ETl5s72KrPGw Når beholderen inneholder flere dynamiske lenker, bindes `linkBind(root, onNav)` bare én gang. `onNav` mottar måladressen, om det er samme side, ankeret og den opprinnelige lenken. Sider som allerede er overtatt av [ruteren](https://webc.site/zh/ui/router), trenger ikke å bindes på nytt. Når beholderen demonteres, kjøres den returnerte avbindingsfunksjonen.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporteringsgrensesnitt
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: For HTML-lenker fra samme opphav hindres standardnavigering og `[url, same_doc, hash]` returneres (eksterne lenker får automatisk `target="_blank"` og `rel="noopener noreferrer"` tilføyd og returnerer `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Prokser `click`-hendelsen på beholderen, tilbakemeldingssignaturen er `(url, same_doc, hash, link)`, returnerer en demonteringsfunksjon
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Liste over prefikser for statiske ressurser som standard utelates (`/static/`, `/ls/`, `/font/` osv.)
+eb3wKVKFGtnURTNgHcDEdA `local` er som standard `false`. Ved forhåndsvisning av lokale filer kan du sende `true` for å blokkere rotstier og ankerlenker med samme protokoll.
+@README.md/or/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ସାଇଟ୍ ଭିତରେ ରିଫ୍ରେଶ୍ ବିନା ଅଟକାଇବା ଏବଂ ବାହ୍ୟ ଲିଙ୍କ୍‌କୁ ନୂଆ ୱିଣ୍ଡୋରେ ଖୋଲିବା
+HBkIv0SQ_ka03lDFMbfLLg ବ୍ରାଉଜର୍-ସାଇଡ୍ ପାଇଁ ଶୁଦ୍ଧ JS ଲିଙ୍କ୍ ବର୍ଗୀକରଣ ଓ କ୍ଲିକ୍ ଅବରୋଧ ଉପକରଣ; ସମାନ ମୂଳର HTML ଲିଙ୍କ୍‌ଗୁଡ଼ିକୁ ରାଉଟର୍ ଦ୍ୱାରା ପରିଚାଳିତ କରାଯାଏ, ବାହ୍ୟ ଲିଙ୍କ୍‌ଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବେ ନୂଆ ୱିଣ୍ଡୋରେ ଖୋଲାଯାଏ (କେବଳ ୱେବ୍ ସାଇଡ୍ ପାଇଁ ପ୍ରଯୁଜ୍ୟ)।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+zgWc7L6C82ETl5s72KrPGw କଣ୍ଟେନର୍‌ରେ ଏକାଧିକ ଡାଇନାମିକ୍ ଲିଙ୍କ୍ ଥିଲେ `linkBind(root, onNav)` କୁ କେବଳ ଥରେ ବାଇଣ୍ଡ କରନ୍ତୁ। `onNav` ଲକ୍ଷ୍ୟ ଠିକଣା, ସମାନ ପୃଷ୍ଠା କି ନୁହେଁ, ଆଙ୍କର୍ ଏବଂ ମୂଳ ଲିଙ୍କ୍‌କୁ ଗ୍ରହଣ କରେ। [ରାଉଟର୍](https://webc.site/zh/ui/router) ଦ୍ୱାରା ପୂର୍ବରୁ ପରିଚାଳିତ ପୃଷ୍ଠାରେ ପୁନର୍ବାର ବାଇଣ୍ଡ କରିବା ଆବଶ୍ୟକ ନୁହେଁ। କଣ୍ଟେନର୍‌କୁ ଅନମାଉଣ୍ଟ କରିବାବେଳେ ଫେରାଇଥିବା ଅନବାଇଣ୍ଡ ଫଙ୍କସନ୍‌ଟି ଚାଲୁ କରନ୍ତୁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ଏକ୍ସପୋର୍ଟ ଇଣ୍ଟରଫେସ୍
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ସମାନ ମୂଳର HTML ଲିଙ୍କ୍‌ଗୁଡ଼ିକର ଡିଫଲ୍ଟ ଜମ୍ପ୍‌କୁ ଅଟକାଇ `[url, same_doc, hash]` ଫେରାଏ (ବାହ୍ୟ ଲିଙ୍କ୍‌ଗୁଡ଼ିକ ପାଇଁ ସ୍ୱୟଂଚାଳିତ ଭାବେ `target="_blank"` ଏବଂ `rel="noopener noreferrer"` ଯୋଡ଼ାଯାଏ ଏବଂ `null` ଫେରାଏ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: କଣ୍ଟେନର୍‌ରେ `click` ଇଭେଣ୍ଟକୁ ପ୍ରକ୍ସି କରେ; କଲବ୍ୟାକ୍‌ର ସିଗ୍ନେଚର୍ ହେଉଛି `(url, same_doc, hash, link)` ଏବଂ ଏହା ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଏ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ଡିଫଲ୍ଟରେ ଛାଡ଼ିଦିଆଯାଉଥିବା ଷ୍ଟାଟିକ୍ ରିସୋର୍ସ ପ୍ରିଫିକ୍ସ ତାଲିକା (`/static/`, `/ls/`, `/font/` ଇତ୍ୟାଦି)
+eb3wKVKFGtnURTNgHcDEdA `local` ଡିଫଲ୍ଟରେ `false`। ସ୍ଥାନୀୟ ଫାଇଲ୍ ପ୍ରିଭ୍ୟୁ ସମୟରେ `true` ପାଠାଇଲେ ସମାନ ପ୍ରୋଟୋକଲ୍‌ର ରୁଟ୍ ପାଥ୍ ଏବଂ ଆଙ୍କର୍ ଲିଙ୍କ୍‌ଗୁଡ଼ିକୁ ଅବରୋଧ କରାଯାଇପାରିବ।
+@README.md/pa/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # ਸਾਈਟ-ਅੰਦਰ ਬਿਨਾਂ ਰਿਫ੍ਰੈਸ਼ ਰੁਕਾਵਟ ਅਤੇ ਬਾਹਰੀ ਲਿੰਕ ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹਣਾ
+HBkIv0SQ_ka03lDFMbfLLg ਬ੍ਰਾਊਜ਼ਰ-ਸਾਈਡ ਲਈ ਸ਼ੁੱਧ JS ਲਿੰਕ ਵਰਗੀਕਰਨ ਅਤੇ ਕਲਿੱਕ ਇੰਟਰਸੈਪਸ਼ਨ ਟੂਲ, ਸਮੇਂ-ਮੂਲ HTML ਲਿੰਕ ਰੂਟਰ ਨੂੰ ਸੌਂਪੇ ਜਾਂਦੇ ਹਨ, ਬਾਹਰੀ ਲਿੰਕ ਆਪਣੇ ਆਪ ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੁੱਲ੍ਹਣ ਲਈ ਸੈੱਟ ਹੁੰਦੇ ਹਨ (ਕੇਵਲ ਵੈੱਬ ਐਂਡ ਲਈ)।
+GLXeXqmhCV9wpm0sDhpnQA # ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+zgWc7L6C82ETl5s72KrPGw ਜਦੋਂ ਕੰਟੇਨਰ ਵਿੱਚ ਕਈ ਗਤੀਸ਼ੀਲ ਲਿੰਕ ਹੋਣ ਤਾਂ `linkBind(root, onNav)` ਨੂੰ ਕੇਵਲ ਇੱਕ ਵਾਰ ਬੰਨ੍ਹੋ। `onNav` ਨੂੰ ਲਕਸ਼ੀ ਪਤਾ, ਕੀ ਉਹੀ ਡਾਕੂਮੈਂਟ ਹੈ, ਐਂਕਰ ਅਤੇ ਮੂਲ ਲਿੰਕ ਮਿਲਦੇ ਹਨ। [ਰੂਟਰ](https://webc.site/zh/ui/router) ਦੁਆਰਾ ਪਹਿਲਾਂ ਹੀ ਸੰਭਾਲੇ ਗਏ ਪੰਨਿਆਂ ਨੂੰ ਦੁਬਾਰਾ ਬੰਨ੍ਹਣ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਕੰਟੇਨਰ ਅਨਇੰਸਟਾਲ ਕਰਦੇ ਸਮੇਂ ਵਾਪਸ ਮਿਲੇ ਅਨਬਾਈਂਡ ਫੰਕਸ਼ਨ ਨੂੰ ਚਲਾਓ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਬਾਹਰ ਕੱਢੇ ਗਏ ਇੰਟਰਫੇਸ
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ਸਮੇਂ-ਮੂਲ HTML ਲਿੰਕ ਲਈ ਡਿਫੌਲਟ ਜੰਪ ਰੋਕਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ `[url, same_doc, hash]` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ (ਬਾਹਰੀ ਲਿੰਕ ਲਈ `target="_blank"` ਅਤੇ `rel="noopener noreferrer"` ਆਪਣੇ ਆਪ ਜੋੜੇ ਜਾਂਦੇ ਹਨ ਅਤੇ `null` ਵਾਪਸ ਕੀਤੀ ਜਾਂਦੀ ਹੈ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: ਕੰਟੇਨਰ ਉੱਤੇ `click` ਈਵੈਂਟ ਦੀ ਪ੍ਰੋਕਸੀ ਕਰਦਾ ਹੈ, ਕਾਲਬੈਕ ਸਿਗਨੇਚਰ `(url, same_doc, hash, link)` ਹੈ, ਅਤੇ ਅਨਮਾਉਂਟ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ਡਿਫਾਲਟ ਸਕਿਪ ਸਟੈਟਿਕ ਰਿਸੋਰਸ ਪ੍ਰੀਫਿਕਸ ਸੂਚੀ (`/static/`、`/ls/`、`/font/` ਆਦਿ)
+eb3wKVKFGtnURTNgHcDEdA `local` ਦਾ ਡਿਫੌਲਟ ਮੁੱਲ `false` ਹੈ। ਸਥਾਨਕ ਫ਼ਾਈਲ ਪ੍ਰੀਵਿਊ ਦੌਰਾਨ `true` ਪਾਸ ਕਰਨ ਨਾਲ ਉਸੇ ਪ੍ਰੋਟੋਕੋਲ ਵਾਲੇ ਰੂਟ ਪਾਥ ਅਤੇ ਐਂਕਰ ਲਿੰਕ ਇੰਟਰਸੈਪਟ ਹੋ ਜਾਂਦੇ ਹਨ।
+@README.md/pl/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Blokowanie przeładowania strony w serwisie i otwieranie linków zewnętrznych w nowym oknie
+HBkIv0SQ_ka03lDFMbfLLg Narzędzie w czystym JS dla strony przeglądarki, służące do klasyfikacji linków i przechwytywania kliknięć. Linki HTML z tego samego źródła są przekazywane do routera, a linki zewnętrzne automatycznie otwierają się w nowym oknie (tylko dla wersji webowej).
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+zgWc7L6C82ETl5s72KrPGw Gdy w kontenerze znajduje się wiele dynamicznych linków, `linkBind(root, onNav)` należy powiązać tylko raz. `onNav` przyjmuje docelowy adres, informację, czy jest to ta sama strona, kotwicę oraz oryginalny link. Strony już obsługiwane przez [router](https://webc.site/zh/ui/router) nie wymagają ponownego powiązania. Po odinstalowaniu kontenera należy wywołać zwróconą funkcję odłączającą.
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: dla linków HTML z tego samego źródła blokuje domyślne przekierowanie i zwraca `[url, same_doc, hash]` (dla linków zewnętrznych automatycznie uzupełnia `target="_blank"` oraz `rel="noopener noreferrer"` i zwraca `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: pośredniczy w zdarzeniu `click` w kontenerze, sygnatura wywołania zwrotnego to `(url, same_doc, hash, link)`, zwraca funkcję odinstalowującą
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: domyślna lista prefiksów statycznych zasobów, które są pomijane (`/static/`, `/ls/`, `/font/` itp.)
+eb3wKVKFGtnURTNgHcDEdA `local` domyślnie ma wartość `false`. Podczas podglądu plików lokalnych przekazanie `true` pozwala przechwytywać linki do ścieżki głównej oraz kotwice w tym samym protokole.
+@README.md/pt/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interceptação sem recarregar na página e abertura de links externos em nova aba
+HBkIv0SQ_ka03lDFMbfLLg Ferramenta em JS puro para classificação de links e interceptação de cliques no lado do navegador. Links HTML do mesmo domínio são delegados ao roteador, e links externos são configurados automaticamente para abrir em nova janela (apenas para a web).
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+zgWc7L6C82ETl5s72KrPGw Quando houver vários links dinâmicos dentro do contêiner, vincule `linkBind(root, onNav)` apenas uma vez. `onNav` recebe o endereço de destino, se é a mesma página, a âncora e o link original. Páginas já gerenciadas pelo [roteador](https://webc.site/zh/ui/router) não precisam de vinculação repetida. Ao desmontar o contêiner, execute a função de desvinculação retornada.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: para links HTML do mesmo domínio, impede a navegação padrão e retorna `[url, same_doc, hash]` (para links externos, adiciona automaticamente `target="_blank"` e `rel="noopener noreferrer"` e retorna `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: intercepta o evento `click` no contêiner. A assinatura do callback é `(url, same_doc, hash, link)`, e retorna a função de desmontagem
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: lista de prefixos de recursos estáticos ignorados por padrão (`/static/`, `/ls/`, `/font/` etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` assume `false` por padrão. Ao visualizar arquivos locais, passe `true` para interceptar links de caminho raiz e âncoras do mesmo protocolo.
+@README.md/ro/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Intercepție fără reîncărcare pentru linkurile interne și deschidere în fereastră nouă pentru linkurile externe
+HBkIv0SQ_ka03lDFMbfLLg Instrument pur JS pentru clasificarea linkurilor și interceptarea clicurilor, destinat browserului; linkurile HTML din aceeași sursă sunt predate rutării, iar linkurile externe se deschid automat într-o fereastră nouă (valabil doar pe partea de Web).
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+zgWc7L6C82ETl5s72KrPGw Când containerul conține mai multe linkuri dinamice, se leagă o singură dată `linkBind(root, onNav)`. `onNav` primește adresa țintă, flag-ul de aceeași pagină, ancora și linkul original. Paginile deja preluate de [rutare](https://webc.site/zh/ui/router) nu necesită legare duplicată. La dezinstalarea containerului, se execută funcția de dezlegare returnată.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfețe de export
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: linkurile HTML din aceeași sursă blochează navigarea implicită și returnează `[url, same_doc, hash]` (linkurile externe primesc automat `target="_blank"` și `rel="noopener noreferrer"` și se returnează `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: interceptează evenimentul `click` pe container; semnătura callback-ului este `(url, same_doc, hash, link)`, iar funcția returnată servește la dezinstalare
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listă implicită de prefixe pentru resurse statice care sunt omise (`/static/`, `/ls/`, `/font/` etc.)
+eb3wKVKFGtnURTNgHcDEdA `local` este implicit `false`. La previzualizarea fișierelor locale, transmiterea `true` interceptează linkurile de tip root și de ancoră din același protocol.
+@README.md/ru/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Перехват ссылок без перезагрузки и открытие внешних ссылок в новом окне
+HBkIv0SQ_ka03lDFMbfLLg Инструмент на чистом JS для классификации ссылок и перехвата кликов в браузере. Ссылки на HTML-страницы того же домена передаются в управление маршрутизатору, внешние ссылки автоматически открываются в новом окне (применимо только к веб-окружению).
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты интеграции
+zgWc7L6C82ETl5s72KrPGw Если в контейнере несколько динамических ссылок, привязывайте `linkBind(root, onNav)` только один раз. В `onNav` передаются целевой адрес, признак перехода на ту же страницу, якорь и исходная ссылка. Страницы, уже подведомственные [маршрутизатору](https://webc.site/zh/ui/router), не требуют повторной привязки. При удалении контейнера вызовите возвращаемую функцию отвязки.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемые функции
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: для HTML-ссылок того же домена предотвращает стандартный переход и возвращает `[url, same_doc, hash]` (для внешних ссылок автоматически добавляются `target="_blank"` и `rel="noopener noreferrer"`, возвращается `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: перехватывает событие `click` в контейнере. Подпись колбэка: `(url, same_doc, hash, link)`, возвращается функция отвязки.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: список префиксов статических ресурсов, которые по умолчанию пропускаются (`/static/`, `/ls/`, `/font/` и т. д.)
+eb3wKVKFGtnURTNgHcDEdA `local` по умолчанию равен `false`. При просмотре локальных файлов передайте `true`, чтобы перехватывать ссылки на корневой путь и якоря того же протокола.
+@README.md/si/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # අභ්‍යන්තර සබැඳි අවිරික්තව අත්හරින බව සහ බාහිර සබැඳි නව කවුළුවකින් විවෘත කරන බව
+HBkIv0SQ_ka03lDFMbfLLg බ්‍රවුසර පැත්ත සඳහා පිරිසිදු JS සබැඳි වර්ගීකරණ සහ ක්ලික් අවහිරකරණ මෙවලමකි; එකම මූලාශ්‍රයේ HTML සබැඳි මාර්ගගතකරණයට භාර දෙන අතර, පිටත සබැඳි ස්වයංක්‍රීයව නව කවුළුවක විවෘත කෙරේ (Web පැත්තට පමණක් අදාළ වේ).
+GLXeXqmhCV9wpm0sDhpnQA # සම්බන්ධකිරීමේ ප්‍රධාන කරුණු
+zgWc7L6C82ETl5s72KrPGw කොන්ටේනරය තුළ ගතික සබැඳි කිහිපයක් තිබේ නම් `linkBind(root, onNav)` එක වරක් පමණක් බන්ධනය කරන්න. `onNav` ඉලක්ක ලිපිනය, එකම පිටුව ද යන්න, ඇණ්කර් සහ මුල් සබැඳිය ලබා ගනී. [මාර්ගගතකරණය](https://webc.site/zh/ui/router) මඟින් දැනටමත් භාරගෙන ඇති පිටු සඳහා නැවත බන්ධනය කිරීම අවශ්‍ය නැත. කොන්ටේනරය ඉවත් කරන විට ආපසු ලබා දෙන අබන්ධන ශ්‍රිතය ක්‍රියාත්මක කරන්න.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අපනයන අතුරුමුහුණත්
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: එකම මූලාශ්‍රයේ HTML සබැඳියක් සඳහා ස්වාභාවික පැන යාම වළක්වා `[url, same_doc, hash]` ආපසු ලබා දෙයි (පිටත සබැඳි සඳහා `target="_blank"` සහ `rel="noopener noreferrer"` ස්වයංක්‍රීයව එක් කර `null` ආපසු ලබා දේ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: කොන්ටේනරය මත `click` සිදුවීම් ප්‍රතිනිදහස් කරයි, කැල්බැක් අත්සන `(url, same_doc, hash, link)` වන අතර ඉවත් කිරීමේ ශ්‍රිතයක් ආපසු ලබා දේ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ස්වාභාවිකව නොසලකා හරින ස්ථිතික සම්පත් පෙරපෙළ ලැයිස්තුවකි (`/static/`、`/ls/`、`/font/` ආදිය)
+eb3wKVKFGtnURTNgHcDEdA `local` හි උපකල්පිත අගය `false` වේ. ප්‍රාදේශීය ගොනු පූර්වාපේක්ෂණයේදී `true` යැවීමෙන් එකම ප්‍රෝටෝකෝලයේ මූල පථ සහ ඇණ්කර් සබැඳි අවහිර කළ හැක.
+@README.md/sk/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Zachytávanie prechádzania bez obnovenia stránky v rámci lokality a otváranie externých odkazov v novom okne
+HBkIv0SQ_ka03lDFMbfLLg Nástroj na klasifikáciu odkazov a zachytávanie kliknutí v čistom JS, určený pre prehliadač. Odkazy HTML z rovnakého zdroja preberá router, externé odkazy sa automaticky otvárajú v novom okne (platí iba pre webovú verziu).
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+zgWc7L6C82ETl5s72KrPGw Ak sa v kontajneri nachádza viacero dynamických odkazov, `linkBind(root, onNav)` sa naviaže iba raz. `onNav` prijíma cieľovú adresu, informáciu, či ide o rovnakú stránku, kotvu a pôvodný odkaz. Na stránkach, ktoré už prebral [router](https://webc.site/zh/ui/router), nie je potrebné naviazanie opakovať. Po odmontovaní kontajnera zavolajte vrátenú funkciu na odviazanie.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhrania
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: pri odkaze HTML z rovnakého zdroja zablokuje predvolené presmerovanie a vráti `[url, same_doc, hash]` (pri externom odkaze automaticky doplní `target="_blank"` a `rel="noopener noreferrer"` a vráti `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: preberá udalosť `click` v kontajneri, signatúra spätnej funkcie je `(url, same_doc, hash, link)`, vráti odviazaciu funkciu
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Predvolený zoznam prefixov statických zdrojov, ktoré sa preskakujú (`/static/`, `/ls/`, `/font/` atď.)
+eb3wKVKFGtnURTNgHcDEdA `local` má predvolene hodnotu `false`. Pri náhlade lokálnych súborov zadajte `true` na zachytenie odkazov na koreňovú cestu a kotvy s rovnakým protokolom.
+@README.md/sl/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Brez osveževanja znotraj strani in odpiranje zunanjih povezav v novem oknu
+HBkIv0SQ_ka03lDFMbfLLg Čisto JS orodje za razvrščanje povezav in zajemanje klikov na strani brskalnika; povezave HTML z iste domene prevzame usmerjevalnik, zunanje povezave pa se samodejno odprejo v novem oknu (velja le za spletno stran).
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+zgWc7L6C82ETl5s72KrPGw Ko vsebnik vsebuje več dinamičnih povezav, se `linkBind(root, onNav)` veže le enkrat. `onNav` sprejme ciljni naslov, ali gre za isto stran, sidro in izvorno povezavo. Strani, ki jih je že prevzel [usmerjevalnik](https://webc.site/zh/ui/router), ni treba znova vezati. Ob odstranitvi vsebnika izvedite vrnjeno funkcijo za prekinitev vezi.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoženi vmesniki
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: pri povezavah HTML z iste domene prepreči privzeto preusmeritev in vrne `[url, same_doc, hash]` (pri zunanjih povezavah samodejno doda `target="_blank"` in `rel="noopener noreferrer"` ter vrne `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: posreduje dogodek `click` v vsebniku; podpis povratnega klica je `(url, same_doc, hash, link)`, vrne pa funkcijo za odstranitev
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Seznam predpon statičnih virov, ki se privzeto izpustijo (`/static/`, `/ls/`, `/font/` itd.)
+eb3wKVKFGtnURTNgHcDEdA `local` privzeto znaša `false`. Pri predogledu lokalnih datotek lahko z vrednostjo `true` zajamete povezave do korenske poti in sidra z istim protokolom.
+@README.md/sq/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interceptimi pa rifreskim i lidhjeve të brendshme dhe hapja e lidhjeve të jashtme në dritare të re
+HBkIv0SQ_ka03lDFMbfLLg Mjet i thjeshtë me JS, i orientuar për shfletuesin, për kategorizimin e lidhjeve dhe bllokimin e klikimeve; lidhjet HTML të së njëjtës origjinë i dorëzohen rutimit, ndërsa lidhjet e jashtme hapen automatikisht në dritare të re (vetëm për Web).
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimit
+zgWc7L6C82ETl5s72KrPGw Kur në enë ka disa lidhje dinamike, lidhni vetëm një herë `linkBind(root, onNav)`. `onNav` merr adresën e synuar, nëse është e njëjta faqe, ankorimin dhe lidhjen origjinale. Faqet që tashmë janë marrë nën kontroll nga [Rutimi](https://webc.site/zh/ui/router) nuk kanë nevojë të lidhen sërish. Gjatë çmontimit të enës, ekzekutoni funksionin e shkëputjes që kthehet.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ndërfaqe eksporti
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: bllokon kalimin e parazgjedhur për lidhjet HTML të së njëjtës origjinë dhe kthen `[url, same_doc, hash]` (për lidhjet e jashtme plotëson automatikisht `target="_blank"` dhe `rel="noopener noreferrer"` dhe kthen `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: proksionon ngjarjen `click` në enë, firma e thirrjes është `(url, same_doc, hash, link)`, kthen funksionin e çmontimit
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Lista e parashtesave të burimeve statike që anashkalohen në mënyrë të parazgjedhur (`/static/`, `/ls/`, `/font/` etj.)
+eb3wKVKFGtnURTNgHcDEdA `local` është `false` si parazgjedhje. Gjatë paraqitjes paraprake të skedarit lokal, kalimi i `true` mund të bllokojë lidhjet e rrënjës dhe ankorimet me të njëjtin protokol.
+@README.md/sr/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Интерцепција без освежавања на сајту и отварање спољних линкова у новом прозору
+HBkIv0SQ_ka03lDFMbfLLg Алатка за категоризацију линкова и пресретање кликова, написана искључиво у JS-у за прегледаче. Линкови из HTML-а истог порекла препуштају се рутирању, док се спољни линкови аутоматски отварају у новом прозору (важи само за веб-окружење).
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+zgWc7L6C82ETl5s72KrPGw Када контејнер садржи више динамичких линкова, `linkBind(root, onNav)` се везује само једном. `onNav` прима циљну адресу, ознаку да ли се ради о истој страници, сидро и изворни линк. Страницама које је већ преузела [рутирачка компонента](https://webc.site/zh/ui/router) није потребно поновно везивање. При уклањању контејнера извршити функцију за одвезивање коју ова функција враћа.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфејси за извоз
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: спречава подразумевано преусмеравање линкова из HTML-а истог порекла и враћа `[url, same_doc, hash]` (спољним линковима се аутоматски додају `target="_blank"` и `rel="noopener noreferrer"` и враћа се `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: преноси догађај `click` унутар контејнера; потпис повратног позива је `(url, same_doc, hash, link)`, а враћа функцију за уклањање.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：листа префикса статичких ресурса који се подразумевано прескачу (`/static/`, `/ls/`, `/font/` и сл.)
+eb3wKVKFGtnURTNgHcDEdA `local` подразумева `false`. При прегледу локалних датотека, преношење `true` омогућава пресретање линкова ка коренском путу и сидрима истог протокола.
+@README.md/sv/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Interceptering utan uppdatering för inra länkar och öppnande av externa länkar i nytt fönster
+HBkIv0SQ_ka03lDFMbfLLg Ett renodlat JS-verktyg för webbläsaren som kategoriserar länkar och blockerar klick. Länkar till HTML-sidor på samma domän hanteras av routern, medan externa länkar automatiskt öppnas i ett nytt fönster (endast för webb).
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för integration
+zgWc7L6C82ETl5s72KrPGw När behållaren innehåller flera dynamiska länkar bindes `linkBind(root, onNav)` endast en gång. `onNav` tar emot måladress, om det är samma sida, ankaret och den ursprungliga länken. Sidor som redan hanteras av [routern](https://webc.site/zh/ui/router) behöver inte bindas igen. När behållaren avmonteras, anropas den returnerade avbindningsfunktionen.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterade gränssnitt
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: För länkar till HTML-sidor på samma domän förhindras standardnavigation och `[url, same_doc, hash]` returneras (externa länkar får automatiskt `target="_blank"` och `rel="noopener noreferrer"` tillagt och `null` returneras)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proxyar `click`-händelser på behållaren. Callbackens signatur är `(url, same_doc, hash, link)` och funktionen returnerar en avmonteringsfunktion
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Standardlista över prefix för statiska resurser som hoppas över (t.ex. `/static/`, `/ls/`, `/font/` m.fl.)
+eb3wKVKFGtnURTNgHcDEdA `local` är `false` som standard. Skicka `true` vid förhandsvisning av lokala filer för att blockera länkar till rotvägen och ankare med samma protokoll.
+@README.md/sw/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Kuzuia kuruka bila kusasisha ndani ya tovuti na kufungua viungo vya nje kwenye dirisha jipya
+HBkIv0SQ_ka03lDFMbfLLg Zana ya JS safi inayolenga upesi wa kivinjari kwa ajili ya kuainisha viungo na kuzuia mibofyo; viungo vya HTML vya asili ileile vinachukuliwa na router, huku viungo vya nje vikifunguliwa kiotomatiki kwenye dirisha jipya (inatumika kwa upesi wa Web tu).
+GLXeXqmhCV9wpm0sDhpnQA # Hatua muhimu za kuunganisha
+zgWc7L6C82ETl5s72KrPGw Kuna viungo vingi vinavyobadilika ndani ya chombo, `linkBind(root, onNav)` huunganishwa mara moja tu. `onNav` hupokea anwani ya lengo, iko kwenye ukurasa uleule, anchor, na kiungo cha awali. Ukurasa ambao tayari umechukuliwa na [router](https://webc.site/zh/ui/router) hauhitaji kuunganishwa tena. Wakati wa kuondoa chombo, tumia utendaji wa kufuta unaorudishwa.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Kifungo cha kutoa nje
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Kwa viungo vya HTML vya asili ileile, huzuia kuruka kwa chaguo-msingi na kurudisha `[url, same_doc, hash]` (viungo vya nje hujazwa kiotomatiki `target="_blank"` na `rel="noopener noreferrer"` na kurudisha `null`).
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Hupokea tukio la `click` kwenye chombo; saini ya kazi ya kurejea ni `(url, same_doc, hash, link)`, na hurudisha utendaji wa kuondoa.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Orodha ya awali ya viambishi vya rasilimali zisizobadilika zilizopuuzwa (`/static/`, `/ls/`, `/font/` na kadhalika)
+eb3wKVKFGtnURTNgHcDEdA `local` ni `false` kwa msingi. Wakati wa kuangalia faili za ndani, uwasilisha `true` ili kuzuia viungo vya njia ya mizizi na anchor vya protokoli ileile.
+@README.md/ta/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # தளத்திற்குள் புதுப்பிப்பின்றி தடுப்பு மற்றும் வெளிப்புற இணைப்புகளைப் புதிய கண்ணாடியில் திறப்பு
+HBkIv0SQ_ka03lDFMbfLLg உலாவிக்கான தூய JS இணைப்பு வகைப்பாடு மற்றும் கிளிக் தடுப்புக் கருவி; ஒரே தள HTML இணைப்புகளை வழித்தடம் கையாளும், வெளிப்புற இணைப்புகள் தானாக புதிய சாளரத்தில் திறக்கும் (இணையப் பதிப்புக்கு மட்டுமே).
+GLXeXqmhCV9wpm0sDhpnQA # ஒருங்கிணைப்பு முக்கிய அம்சங்கள்
+zgWc7L6C82ETl5s72KrPGw கொள்கலனில் பல இயக்க இணைப்புகள் இருந்தால், `linkBind(root, onNav)`-ஐ ஒருமுறை மட்டுமே இணைக்கவும். `onNav` இலக்கு முகவரி, அதே பக்கமா என்பது, ஆங்கர் மற்றும் அசல் இணைப்பு ஆகியவற்றைப் பெறும். [வழித்தடம்](https://webc.site/zh/ui/router) ஏற்கனவே கையாண்டுள்ள பக்கங்களில் மீண்டும் இணைக்கத் தேவையில்லை. கொள்கலனை நீக்கும்போது, அது திருப்பித் தரும் இணைப்பு நீக்கும் செயல்பாட்டை இயக்கவும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ஏற்றுமதி இடைமுகங்கள்
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: ஒரே தள HTML இணைப்பின் இயல்புநிலைத் தாவலைத் தடுத்து, `[url, same_doc, hash]`-ஐத் திருப்பித் தரும் (வெளிப்புற இணைப்புகளுக்கு `target="_blank"` மற்றும் `rel="noopener noreferrer"` தானாகச் சேர்க்கப்பட்டு `null` திருப்பித் தரப்படும்)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: கொள்கலனில் `click` நிகழ்வை வழிநடத்துகிறது; திருப்பி அழைப்பின் கையொப்பம் `(url, same_doc, hash, link)` ஆகும், மேலும் நீக்கும் செயல்பாட்டைத் திருப்பித் தரும்
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：இயல்புநிலையில் புறக்கணிக்கப்படும் நிலையான வள முன்னொடிகளின் பட்டியல் (`/static/`, `/ls/`, `/font/` போன்றவை)
+eb3wKVKFGtnURTNgHcDEdA `local` இயல்புநிலை `false` ஆகும். உள்ளூர் கோப்பு முன்னோட்டத்தின்போது `true` என்று வழங்கினால், அதே நெறிமுறையைப் பயன்படுத்தும் வேர் வழிப்பாதை மற்றும் ஆங்கர் இணைப்புகளைத் தடுக்கலாம்.
+@README.md/te/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # సైట్-ఇంటర్నల్ రిఫ్రెష్ లేకుండా ఇంటర్‌సెప్ట్‌షన్ మరియు బాహ్య లింక్‌లను కొత్త విండోలో తెరవడం
+HBkIv0SQ_ka03lDFMbfLLg బ్రౌజర్-సైడ్ కోసం పూర్తిగా JS ఆధారిత లింక్ వర్గీకరణ మరియు క్లిక్ ఇంటర్సెప్షన్ సాధనం; అదే మూలం HTML లింక్‌లను రౌటింగ్ వ్యవస్థ నిర్వహిస్తుంది, బాహ్య లింక్‌లు స్వయంచాలకంగా కొత్త విండోలో తెరుచుకుంటాయి (వెబ్ ఎండీకి మాత్రమే వర్తిస్తుంది).
+GLXeXqmhCV9wpm0sDhpnQA # అమలు ప్రధాన అంశాలు
+zgWc7L6C82ETl5s72KrPGw కంటైనర్‌లో అనేక డైనమిక్ లింక్‌లు ఉన్నప్పుడు `linkBind(root, onNav)`‌ను ఒక్కసారి మాత్రమే బైండ్ చేయాలి. `onNav` లక్ష్య చిరునామా, అదే పేజీకి చెందినదా అనే సమాచారం, యాంకర్ మరియు మూల లింక్‌ను స్వీకరిస్తుంది. [రౌటింగ్](https://webc.site/zh/ui/router) ఇప్పటికే నిర్వహిస్తున్న పేజీల్లో పునఃబైండ్ చేయాల్సిన అవసరం లేదు. కంటైనర్‌ను అన్‌ఇన్‌స్టాల్ చేసేటప్పుడు తిరిగి లభించే అన్‌బైండ్ ఫంక్షన్‌ను అమలు చేయాలి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఎగుమతి ఇంటర్‌ఫేస్‌లు
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：అదే మూలం HTML లింక్‌కు డిఫాల్ట్ జంప్‌ను నిరోధించి `[url, same_doc, hash]`‌ను తిరిగి ఇస్తుంది (బాహ్య లింక్‌లకు స్వయంచాలకంగా `target="_blank"` మరియు `rel="noopener noreferrer"` జోడించి `null`‌ను తిరిగి ఇస్తుంది)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：కంటైనర్‌పై `click` ఈవెంట్‌ను ప్రాక్సీ చేస్తుంది; కాల్‌బ్యాక్ సంతకం `(url, same_doc, hash, link)`; అన్‌ఇన్‌స్టాలేషన్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: డిఫాల్ట్‌గా స్కిప్ చేయబడే స్థిర వనరుల ప్రీఫిక్స్‌ల జాబితా (`/static/`, `/ls/`, `/font/` మొదలైనవి)
+eb3wKVKFGtnURTNgHcDEdA `local` డీఫాల్ట్‌గా `false`. స్థానిక ఫైల్ ప్రివ్యూ సమయంలో `true`‌ను అందిస్తే, అదే ప్రోటోకాల్‌కు చెందిన రూట్ పాత్ మరియు యాంకర్ లింక్‌లను ఇంటర్సెప్ట్ చేయవచ్చు.
+@README.md/tg/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Боздоштани гузариш бе навсозӣ дар дохили сомона ва кушодани пайвандҳои беруна дар тирезаи нав
+HBkIv0SQ_ka03lDFMbfLLg Абзори комилан JS-и тарафи браузер барои гурӯҳбандии пайвандҳо ва пешгирии кликҳо, пайвандҳои HTML-и ҳамманбаъс ба роутер супорида мешаванд, пайвандҳои берунӣ худкор дар тиреҳаи нав кушода мешаванд (танҳо барои ҷони Web мувофиқ аст).
+GLXeXqmhCV9wpm0sDhpnQA # Нуктаҳои асосии пайвасткунӣ
+zgWc7L6C82ETl5s72KrPGw Агар дар дохили контейнер чанд пайванди динамикӣ вуҷуд дошта бошад, `linkBind(root, onNav)`-ро танҳо як маротиба пайванд кунед. `onNav` суроғаи ҳадаф, оё ҳамсаҳифа аст, анкор ва пайванди аслро қабул мекунад. Саҳифаҳое, ки аллакай тавассути [роутер](https://webc.site/zh/ui/router) идора мешаванд, дигар пайванд кардан лозим нест. Ҳангоми хориҷ кардани контейнер функсияи ғайрипайвандкунандаеро, ки баргардонида мешавад, иҷро кунед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсҳои баровардашуда
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：барои пайвандҳои HTML-и ҳамманбаъс гузариши пешфарзро пешгирӣ карда, `[url, same_doc, hash]`-ро бармегардонад (дар пайвандҳои берунӣ `target="_blank"` ва `rel="noopener noreferrer"` худкор илова шуда, `null` бармегардонад)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：дар контейнер воқеаи `click`-ро прокси мекунад, имзои callback `(url, same_doc, hash, link)` аст ва функсияи хориҷкунандаро бармегардонад
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：рӯйхати пешгириҳои пешфарзи захираҳои статикӣ, ки сипарӣ мешаванд (`/static/`, `/ls/`, `/font/` ва ғайра)
+eb3wKVKFGtnURTNgHcDEdA `local` аз рӯйи фарз `false` аст. Ҳангоми пешнамоиши файлҳои маҳаллӣ, агар `true` гузаронида шавад, пайвандҳои ҳампротоколӣ ба роҳи реша ва анкорҳо пешгирӣ карда мешаванд.
+@README.md/th/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # การสกัดกั้นการรีเฟรชภายในไซต์และการเปิดลิงก์ภายนอกในหน้าต่างใหม่
+HBkIv0SQ_ka03lDFMbfLLg เครื่องมือจัดหมวดหมู่ลิงก์และสกัดกั้นการคลิกด้วย JS ล้วนสำหรับฝั่งเบราว์เซอร์ โดยลิงก์ HTML ที่มาจากโดเมนเดียวกันจะถูกส่งต่อให้ระบบเรูทจัดการ ส่วนลิงก์ภายนอกจะถูกตั้งค่าให้เปิดในหน้าต่างใหม่อัตโนมัติ (ใช้ได้เฉพาะบนเว็บ)
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+zgWc7L6C82ETl5s72KrPGw เมื่อมีลิงก์แบบไดนามิกหลายรายการในคอนเทนเนอร์ ให้ผูก `linkBind(root, onNav)` เพียงครั้งเดียว `onNav` จะรับที่อยู่ปลายทาง, ข้อมูลว่าหน้าเดียวกันหรือไม่, แฮช และลิงก์ดั้งเดิม สำหรับหน้าที่ถูกควบคุมโดย [เรูท](https://webc.site/zh/ui/router) แล้ว ไม่จำเป็นต้องผูกซ้ำอีก เมื่อถอนการติดตั้งคอนเทนเนอร์ ให้เรียกใช้ฟังก์ชันสำหรับยกเลิกการผูกที่ส่งคืนกลับมา
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซที่ส่งออก
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: สำหรับลิงก์ HTML ที่มาจากโดเมนเดียวกัน จะทำการยับยั้งการเปลี่ยนหน้าและส่งคืนค่า `[url, same_doc, hash]` (ส่วนลิงก์ภายนอกจะถูกเติมค่า `target="_blank"` และ `rel="noopener noreferrer"` ให้โดยอัตโนมัติ พร้อมทั้งส่งคืนค่า `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: ทำหน้าที่เป็นพร็อกซีสำหรับเหตุการณ์ `click` บนคอนเทนเนอร์ โดยมีซิกเนเจอร์ของฟังก์ชันคอลแบ็กเป็น `(url, same_doc, hash, link)` และส่งคืนฟังก์ชันสำหรับถอนการติดตั้ง
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：รายการคำนำหน้าของทรัพยากรคงที่ที่ข้ามโดยค่าเริ่มต้น (`/static/`, `/ls/`, `/font/` เป็นต้น)
+eb3wKVKFGtnURTNgHcDEdA `local` มีค่าเริ่มต้นเป็น `false` เมื่อใช้สำหรับดูตัวอย่างไฟล์ในเครื่อง ให้ส่งค่า `true` เพื่อสกัดกั้นลิงก์ที่เป็นพาثرากและแฮชซึ่งใช้โปรโตคอลเดียวกัน
+@README.md/tl/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Pag-block ng in-page na walang refresh at pagbubukas ng external link sa bagong window
+HBkIv0SQ_ka03lDFMbfLLg Isang purong JS na tool sa browser para sa pag-uuri ng link at pagpo-block ng pag-click; ang mga HTML link na nasa parehong domain ay ipinapasa sa router, habang ang mga external link ay awtomatikong binubuksan sa bagong window (para lamang sa Web).
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto ng Integrasyon
+zgWc7L6C82ETl5s72KrPGw Kapag may maraming dynamic na link sa loob ng container, isang beses lang i-bind ang `linkBind(root, onNav)`. Tinatanggap ng `onNav` ang target address, kung nasa parehong pahina ito, ang anchor, at ang orihinal na link. Hindi na kailangang i-bind ulit ang mga pahinang nasa ilalim na ng [Router](https://webc.site/zh/ui/router). Kapag ina-unload ang container, tawagin ang nireturn na unbind function.
+TavC9qa-0VxLnyqVAHBTug # Mga halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mga exported interface
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Pinipigilan ang default na pag-jump ng mga HTML link na nasa parehong domain at nagre-return ng `[url, same_doc, hash]` (ang mga external link ay awtomatikong dinadagdagan ng `target="_blank"` at `rel="noopener noreferrer"` at nagre-return ng `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Nagpe-proxy ng `click` event sa container; ang signature ng callback ay `(url, same_doc, hash, link)`, at nagre-return ito ng unload function
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: Listahan ng mga default na pinangbabayang prefix ng static resource (`/static/`, `/ls/`, `/font/`, atbp.)
+eb3wKVKFGtnURTNgHcDEdA Ang `local` ay `false` bilang default. Kapag nagpe-preview ng mga lokal na file, ipasa ang `true` para ma-intercept ang mga link sa root path at anchor na nasa parehong protocol.
+@README.md/tr/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Site içi yenilemesiz engelleme ve harici bağlantıları yeni pencerede açma
+HBkIv0SQ_ka03lDFMbfLLg Tarayıcı tarafı için saf JS tabanlı bağlantı sınıflandırma ve tıklama yakalama aracı. Aynı kaynaklı HTML bağlantıları yönlendirme tarafından devralınır, dış bağlantılar otomatik olarak yeni pencerede açılır (yalnızca web tarafı için geçerlidir).
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyon Noktaları
+zgWc7L6C82ETl5s72KrPGw Konteyner içinde birden fazla dinamik bağlantı varsa `linkBind(root, onNav)` yalnızca bir kez bağlanır. `onNav`, hedef adresi, aynı sayfa olup olmadığını, çapraz işareti ve orijinal bağlantıyı alır. Zaten [yönlendirme](https://webc.site/zh/ui/router) tarafından devralınan sayfaların tekrar bağlanmasına gerek yoktur. Konteyner kaldırıldığında döndürülen ayrıştırma fonksiyonu çalıştırılır.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Dışa aktarım arayüzleri
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Aynı kaynaklı HTML bağlantılarının varsayılan yönlendirmesini engeller ve `[url, same_doc, hash]` döndürür (dış bağlantılar için `target="_blank"` ve `rel="noopener noreferrer"` otomatik olarak eklenir ve `null` döndürülür)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Konteyner üzerinde `click` olayını vekilleştirir, geri çağırma imzası `(url, same_doc, hash, link)` şeklindedir, kaldırma fonksiyonu döndürür
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Varsayılan olarak atlanan statik kaynak önekleri listesi (`/static/`, `/ls/`, `/font/` vb.)
+eb3wKVKFGtnURTNgHcDEdA `local` varsayılan olarak `false`'tur. Yerel dosya önizlemelerinde `true` değeri geçirildiğinde, aynı protokolden kök yol ve çapraz işaretli bağlantılar yakalanır.
+@README.md/tt/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Сайт эчендәге яңартусыз тоткарлау һәм тышкы сылтамаларны яңа тәрәзәдә ачу
+HBkIv0SQ_ka03lDFMbfLLg Браузер өчен саф JS-та ясалган сылтамаларны төркемләү һәм басуны тоткарлау коралы; бер үк домендагы HTML-сылтамаларны маршрутизациягә тапшыра, ә чит домен сылтамалары автоматик рәвештә яңа тәрәзәдә ачыла (бары тик Web-версия өчен).
+GLXeXqmhCV9wpm0sDhpnQA # Тоташтыру нигезләре
+zgWc7L6C82ETl5s72KrPGw Контейнерда берничә динамик сылтама булганда, `linkBind(root, onNav)` бер тапкыр гына бәйләнә. `onNav` максат адресын, шул ук бит булу-булмавын, якорьне һәм башлангыч сылтаманы кабул итә. [Маршрутизация](https://webc.site/zh/ui/router) идарәсенә күчерелгән битләргә кабат бәйләү кирәк түгел. Контейнер юк ителгәндә, кайтарылган бәйләүне бетерү функциясен башкарыгыз.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорт интерфейслары
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: бер үк домендагы HTML-сылтама стандарт күчешне туктата һәм `[url, same_doc, hash]` кайтара (чит домен сылтамаларына автоматик рәвештә `target="_blank"` һәм `rel="noopener noreferrer"` өстәлә, шуңа күрә `null` кайтарыла)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: контейнерда `click` вакыйгасын проксилый, колбэк имзасы — `(url, same_doc, hash, link)`, юк итү функциясен кайтара
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：Статик ресурслар өчен алдан билгеләнгән префикслар исемлеге (`/static/`, `/ls/`, `/font/` һ.б.)
+eb3wKVKFGtnURTNgHcDEdA `local` килешенгәнчә `false`. Җирле файлларны алдан караганда `true` күчергәндә, бер үк протоколдагы төп юл һәм якорь сылтамалары тоткарлана.
+@README.md/ug/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # تور ئىچىدىكى يېڭىلاشسىز توسۇش ۋە سىرتقى ئۇلانمىلارنى يېڭى كۆزنەكتە ئېچىش
+HBkIv0SQ_ka03lDFMbfLLg تارائتچى ئۈچۈن ساپ JS دا يېزىلغان باغلىنىش تۈرلەشتۈرۈش ۋە چېكىش توسۇش قورالى؛ ئوخشاش مەنبەلىك HTML باغلىنىشلىرى يوللاش سىستېمىسى تەرىپىدىن باشقۇرۇلىدۇ، سىرتقى باغلىنىشلار ئاپتوماتىك يېڭى كۆزنەكتە ئېچىلىدۇ (پەقەت Web تەرەپكە ماس كېلىدۇ).
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇش نۇقتىلىرى
+zgWc7L6C82ETl5s72KrPGw قاپ ئىچىدە بىر نەچچە دىنامىكىلىق باغلىنىش بولسا، `linkBind(root, onNav)` نى پەقەت بىر قېتىملا باغلاڭ. `onNav` نىشان ئادرېسى، شۇ بەتتە ياكى ئەمەسلىكى، ئانكور ۋە ئەسلى باغلىنىشنى قوبۇل قىلىدۇ. [يوللاش](https://webc.site/zh/ui/router) تەرىپىدىن باشقۇرۇلۇۋاتقان بەتلەردە قايتا باغلاش ھاجەتسىز. قاپنى ئېلىۋەتكەندە قايتۇرۇلغان باغلىنىشنى بىكار قىلىش فۇنكسىيەسىنى ئىجرا قىلىڭ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # سىرتقا چىقىرىش ئارىلىقى
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：ئوخشاش مەنبەلىك HTML باغلىنىشىنىڭ كۆڭۈلدىكى سەكرىكىنى توسۇپ، `[url, same_doc, hash]` قايتۇرىدۇ (سىرتقى باغلىنىشلارغا ئاپتوماتىك ھالدا `target="_blank"` ۋە `rel="noopener noreferrer"` قوشۇلۇپ، `null` قايتۇرۇلىدۇ)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：قاپ ئۈستىدە `click` ۋەقەسىنى ۋاكالەت قىلىدۇ؛ قايتا چاقىرىش ئىشارىسى `(url, same_doc, hash, link)` بولۇپ، ئېلىۋېتىش فۇنكسىيەسى قايتۇرىدۇ
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：كۆڭۈلدىكى ئۆتكۈزۈۋېتىلىدىغان تۇراقلىق بايلىق ئالدى قوشۇمچىلىرى تىزىملىكى (`/static/`، `/ls/`، `/font/` قاتارلىقلار)
+eb3wKVKFGtnURTNgHcDEdA `local` نىڭ كۆڭۈلدىكى قىممىتى `false`. يەرلىك ھۆججەت ئالدىن كۆرۈش ۋاقتىدا `true` يوللانسا، شۇ پروتوكولدىكى يىلتىز يولى ۋە ئانكور باغلىنىشلىرىنى توسۇشقا بولىدۇ.
+@README.md/uk/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Перехоплення без оновлення сторінки на сайті та відкриття зовнішніх посилань у новому вікні
+HBkIv0SQ_ka03lDFMbfLLg Інструмент класифікації посилань і перехоплення кліків у чистому JS для сторони браузера: HTML-посилання з того самого домену передаються під керування маршрутизатора, а зовнішні посилання автоматично відкриваються в новому вікні (лише для веб-сторони).
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+zgWc7L6C82ETl5s72KrPGw Якщо в контейнері є кілька динамічних посилань, `linkBind(root, onNav)` прив'язують лише один раз. `onNav` отримує цільову адресу, прапорець «та сама сторінка», якор і початкове посилання. Сторінки, якими вже керує [маршрутизатор](https://webc.site/zh/ui/router), не потребують повторного прив'язування. Під час вилучення контейнера виконайте повернуту функцію відв'язування.
+TavC9qa-0VxLnyqVAHBTug # Приклади використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: для HTML-посилань з того самого домену блокує стандартний перехід і повертає `[url, same_doc, hash]` (для зовнішніх посилань автоматично доповнює `target="_blank"` та `rel="noopener noreferrer"` і повертає `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: перехоплює подію `click` у контейнері; сигнатура зворотного виклику — `(url, same_doc, hash, link)`, повертає функцію вилучення
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: список префіксів статичних ресурсів, які за замовчуванням пропускаються (`/static/`, `/ls/`, `/font/` тощо)
+eb3wKVKFGtnURTNgHcDEdA `local` за замовчуванням дорівнює `false`. Під час перегляду локальних файлів передача `true` дає змогу перехоплювати посилання на кореневий шлях і якорі з того самого протоколу.
+@README.md/ur/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # سائٹ کے اندر بغیر ریفریش انٹرسیپشن اور بیرونی لنکس کو نئی ونڈو میں کھولنا
+HBkIv0SQ_ka03lDFMbfLLg براؤزر کے لیے خالص JS پر مبنی لنک درجہ بندی اور کلک انٹرسیپشن ٹول، یک ہی ذرائع کے HTML لنکس کو روٹنگ سنبھالنے دیتا ہے، جبکہ بیرونی لنکس خودکار طور پر نئی ونڈو میں کھلتے ہیں (صرف ویب کے لیے)۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+zgWc7L6C82ETl5s72KrPGw جب کنٹینر میں متعدد متحرک لنکس ہوں تو صرف ایک بار `linkBind(root, onNav)` بائنڈ کریں۔ `onNav` کو ہدفی ایڈریس، آیا یہ اسی صفحے کا لنک ہے، اینکر اور اصل لنک وصول ہوتے ہیں۔ [روٹر](https://webc.site/zh/ui/router) کی جانب سے سنبھالے گئے صفحات کو دوبارہ بائنڈنگ کی ضرورت نہیں۔ کنٹینر کو اَن انسٹال کرتے وقت واپس کی گئی اَن بائنڈنگ فنکشن کو چلائیں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ایکسپورٹ انٹرفیس
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: یک ہی ذرائع کے HTML لنکس کے لیے ڈیفالٹ جَپ کو روکتا ہے اور `[url, same_doc, hash]` واپس کرتا ہے (بیرونی لنکس کے لیے خودکار طور پر `target="_blank"` اور `rel="noopener noreferrer"` شامل کرکے `null` واپس کرتا ہے)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: کنٹینر پر `click` ایونٹ کو پروکسی کرتا ہے، کال بیک کا سگنیچر `(url, same_doc, hash, link)` ہے، اور اَن انسٹالیشن فنکشن واپس کرتا ہے
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：ڈیفالٹ طور پر نظرانداز کیے جانے والے اسٹیٹک ریسورسز کے پریفکسز کی فہرست (`/static/`، `/ls/`، `/font/` وغیرہ)
+eb3wKVKFGtnURTNgHcDEdA `local` کی ڈیفالٹ قدر `false` ہے۔ مقامی فائل پیش منظر دیکھتے وقت `true` پاس کرنے سے یک ہی پروٹوکول کے روٹ پاتھ اور اینکر لنکس کو روکا جا سکتا ہے۔
+@README.md/uz/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Sayt ichida yangilanishsiz to‘sib qo‘yish va tashqi havolalarni yangi oynada ochish
+HBkIv0SQ_ka03lDFMbfLLg Brauzer uchun sof JS havolalarni tasniflash va bosishni to'sish vositasi. Bir xil manbadagi HTML havolalari marshrut tomonidan boshqariladi, tashqi havolalar esa avtomatik ravishda yangi oynada ochiladi (faqat Web tomon uchun).
+GLXeXqmhCV9wpm0sDhpnQA # Integratsiya asoslari
+zgWc7L6C82ETl5s72KrPGw Konteynerda bir nechta dinamik havola bo'lsa, `linkBind(root, onNav)` faqat bir marta bog'lanadi. `onNav` maqsad manzili, bir sahifada yoki boshqa sahifada ekanligi, ankor va asl havolani qabul qiladi. [Marshrut](https://webc.site/zh/ui/router) tomonidan boshqarilayotgan sahifalarda qayta bog'lash talab qilinmaydi. Konteyner olib tashlanganda qaytarilgan uzish funksiyasini bajaring.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport interfeyslari
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Bir xil manbadagi HTML havolasining standart o'tishini to'sib, `[url, same_doc, hash]` ni qaytaradi (tashqi havolalarga avtomatik ravishda `target="_blank"` va `rel="noopener noreferrer"` qo'shib, `null` qaytariladi)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Konteynerda `click` hodisasini proksi qiladi, qayta chaqiruv imzosi `(url, same_doc, hash, link)`, qaytariladigani olib tashlash funksiyasidir
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：sukut bo‘yicha o‘tkazib yuboriladigan statik resurs prefikslari ro‘yxati (`/static/`, `/ls/`, `/font/` va boshqalar)
+eb3wKVKFGtnURTNgHcDEdA `local` standart holatda `false`. Mahalliy fayl ko'rishda `true` uzatilsa, bir xil protokoldagi ildiz yo'llar va ankor havolalarini to'sish mumkin.
+@README.md/vi/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # Chặn không làm mới trong site và mở liên kết ngoài trong cửa sổ mới
+HBkIv0SQ_ka03lDFMbfLLg Công cụ phân loại liên kết và chặn nhấp chuột bằng JS thuần túy dành cho trình duyệt, liên kết HTML cùng nguồn sẽ được router xử lý, liên kết ngoài tự động mở trong cửa sổ mới (chỉ áp dụng cho Web).
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+zgWc7L6C82ETl5s72KrPGw Khi trong container có nhiều liên kết động, chỉ cần bind `linkBind(root, onNav)` một lần. `onNav` nhận địa chỉ đích, liệu có phải cùng trang hay không, anchor và liên kết gốc. Các trang đã được [Router](https://webc.site/zh/ui/router) xử lý thì không cần bind lại. Khi gỡ bỏ container, hãy thực thi hàm unbind được trả về.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`: Ngăn chặn hành vi chuyển hướng mặc định của các liên kết HTML cùng nguồn và trả về `[url, same_doc, hash]` (liên kết ngoài sẽ tự động được thêm `target="_blank"` và `rel="noopener noreferrer"`, đồng thời trả về `null`)
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`: Proxy sự kiện `click` trên container, chữ ký callback là `(url, same_doc, hash, link)`, trả về hàm gỡ bỏ.
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`: danh sách tiền tố tài nguyên tĩnh mặc định được bỏ qua (`/static/`, `/ls/`, `/font/`, v.v.)
+eb3wKVKFGtnURTNgHcDEdA `local` mặc định là `false`. Khi xem trước tệp cục bộ, truyền `true` để chặn các liên kết đến đường dẫn gốc và anchor cùng giao thức.
+@README.md/zh-TW/Lo9W2ghNAWRehTudY3NO6A
+UM_PQSPzV8MG6VvUkddoJw # 站內無刷新攔截與外鏈新視窗開啟
+HBkIv0SQ_ka03lDFMbfLLg 針對瀏覽器端的純 JS 連結分類與點擊攔截工具，同源 HTML 連結交由路由接管，外部連結自動設定在新視窗開啟（僅適用於 Web 端）。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+zgWc7L6C82ETl5s72KrPGw 容器內有多個動態連結時，只需綁定一次 `linkBind(root, onNav)`。`onNav` 接收目標位址、是否同頁、錨點與原始連結。已由 [路由](https://webc.site/zh/ui/router) 接管的頁面無需重複綁定。卸載容器時執行返回的解綁函式。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+3-DTy0ubk7o0Pg6TxGx7qQ import { linkBind } from './ui/link/_.js'
+nlY7Bc2mfhTDPgfoCLW7OA const bindLinks = (root, navigate) =>
+TmaV2PAbm-TMzbm7Yp-7qA linkBind(root, (url, same_doc, hash) => {
+1lop5yMl_S5v5LXdurRUSw if (same_doc) location.hash = hash
+fgZaLNKPB6b4nK8cjN5LTw else navigate(url)
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+6hZ0ZjHR2bAk0OaaA8AwyA `selfLink(a, e, skip_li?, local?)`：同源 HTML 連結阻止預設跳轉並返回 `[url, same_doc, hash]`（外部連結自動補齊 `target="_blank"` 與 `rel="noopener noreferrer"` 並返回 `null`）
+AOmngl5LCm2dX8ViRUTSuw `linkBind(root, onNav, skip_li?, local?)`：在容器上代理 `click` 事件，回調簽名為 `(url, same_doc, hash, link)`，返回卸載函式
+uauSM1SH6FkrIh5WbjlvUQ `DEFAULT_SKIP_LI`：預設跳過的靜態資源前綴清單（`/static/`、`/ls/`、`/font/` 等）
+eb3wKVKFGtnURTNgHcDEdA `local` 預設為 `false`。本機檔案預覽時傳 `true` 可攔截同協定的根路徑與錨點連結。

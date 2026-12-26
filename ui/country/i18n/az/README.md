@@ -1,0 +1,9 @@
+# Ölkə və bölgə adları, axtarış təxəllüsləri və telefon kodları
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) və [InputPhone](https://webc.site/zh/ui/InputPhone) eyni bölgə kodlarından və lokalizasiya adlarından istifadə edir. Çağırış zamanı [$i18n](https://webc.site/zh/ui/$i18n) obyektinin cari dili `LANG` ötürülür.
+
+- `likelyRegion(lang)` əvvəlcə dil etiketindəki bölgəni götürür, əks halda `Intl.Locale` vasitəsilə ən çox istifadə olunan bölgəni müəyyənləşdirir.
+- `regionNames(lang)` `(iso) => [name, alias_li]` axtarış funksiyasını qaytarır. İki işarəli bölgə kodu ötürüldükdə lokalizasiya adı və axtarış təxəllüsü əldə edilir. Təxəllüslər bölgə kodunu, yerli dilin qısaltmasını və ingilis adını əhatə edir.
+- `countryOptions(lang)` [SelectSearch](https://webc.site/zh/ui/SelectSearch) seçimlərini yaradır; hər element `[bölgə kodu, lokalizasiya adı, '', axtarış təxəllüsləri siyahısı]` formatındadır. Seçimlər bölgəyə görə unikallaşdırılır və cari dilə görə sıralanır; eyni bölgəyə aid bir neçə kod axtarış üçün istifadə oluna bilər.
+- `localizedOptions(build)` keşlənmiş dil seçimləri fabriki `(lang) => options` qaytarır. Eyni dil üçün dondurulmuş massiv və təxəllüslər siyahısı yenidən istifadə olunur; bu, `SelectCountry` və ya fərdi seçicilər üçün quraq nəticələrin yenidən istifadəsi uyğundur.
+- `dial.js` defoltda SMS bölgə kodları siyahısını ixrac edir; hər sətrdə bölgə kodu və artı işarəsi ilə kod göstərilir. Siyahı [Alibaba Cloud telefon kodları](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) və [Çin materikindən kənar ölkə və bölgələrə göndərilən SMS-lərin qiymətləndirilməsi siyahısı](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland) əsasında hazırlanıb. Ölkə seçimləri siyahısına [BMT Statistika Departamentinin M49 bölgələr cədvəli](https://unstats.un.org/unsd/methodology/m49/overview/)nda ayrı SMS qeydi olmayan bölgələr də daxil edilib.

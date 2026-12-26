@@ -1,0 +1,219 @@
+# 站点构建接口
+
+把 Markdown 文档和组件演示构建为多语言静态站点或离线应用。在线站点提供预渲染页面、按需加载的交互组件、模型可读的文档索引和压缩站点地图。
+
+从 `@webc.site/site` 导入 `init`，传入项目根目录。每次 `init(cwd)` 创建独立任务。按需调用 `setXxx` 后执行 `await job.build()`。默认读取 `site/site.nt`，构建模式为 `page`。所有设置方法都返回当前任务，可以链式调用。
+
+## 使用
+
+演示来自 [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/site/examples/basic.js)：
+
+```js
+import { init } from '@webc.site/site'
+
+// 构建静态页面输出，不执行翻译和历史写入
+const job = init(process.cwd())
+    .setMode('page')
+    .setOut('dist/site')
+    .setTran(false)
+    .setWriteHistory(false),
+  { out_dir, page_count } = await job.build()
+
+console.log(out_dir, page_count)
+```
+
+## 任务方法
+
+### 输入与构建模式
+
+- `init(cwd = process.cwd())` 创建独立构建任务。
+- `setConf(path)` 指定站点配置文件，省略时读取 `site/site.nt`。
+- `setSiteDir(dir)` 指定站点目录，默认 `site`。
+- `setUiDir(dir)` 指定组件目录，默认为 `ui`。
+- `setFromLang(lang)` 指定源语言，省略时使用配置中的 `from` 或 `zh`。
+- `setMode(mode)` 选择 `page`、`app` 或 `s3`，默认 `page`。
+- `setOut(dir)` 设置 `page` 和 `app` 的输出根目录。构建前清理对应的 `<out>/<mode>`。S3 模式不会创建或清理输出目录。
+- `setCacheDir(dir)` 指定缓存根目录，默认 `.cache/webc-site`。
+- `setImportmap(enable = true)` 控制是否使用配置中的导入映射，默认启用。
+- `setExtensionless(enable)` 控制是否省略静态资源后缀，省略时使用配置中的值，`s3` 默认省略。
+- `setTran(enable)` 控制构建前是否调用翻译回调。S3 模式默认跳过翻译，其他模式读取配置中的 `tran`。
+- `setWriteHistory(enable = true)` 控制是否写入页面历史。S3 模式始终只读历史。
+
+### 静态资源
+
+- `setCdnOut(dir)` 设置本地构建的资源输出目录。
+- `setCdnPrefix(prefix)` 设置资源地址前缀，会补全末尾斜杠。
+- `setSuffix(suffix)` 指定统一后缀，`setJsSuffix`、`setCssSuffix`、`setJsonSuffix`、`setWoff2Suffix`、`setSvgSuffix`、`setPngSuffix` 和 `setBinSuffix` 单独覆盖对应资源类型。
+- `setEmit(emit)` 自定义静态资源写入。回调接收 `(buf, kind, ext, hash)` 并返回资源键。Markdown 键须保留 `.md` 后缀。
+- `setS3Hooks(false)` 让外部发布器接管两组对象，跳过配置中的发布回调。
+- `setConcurrency(n = 16)` 限制自定义资源写入回调的并发数。内置的内存和磁盘写入直接执行。
+
+### 预览与回调
+
+- `setPreview(enable)` 在构建后启动本地预览服务。
+- `setHost(host)` 和 `setPort(port)` 指定预览监听地址与端口，省略时使用配置中的 `preview.host` 和 `preview.port`。
+- `setTranslate(translate)` 注册翻译函数。启用翻译时在构建前调用 `translate(conf)`。
+- `setPublish(publish)` 注册组件发布函数。`page` 模式下调用 `publish(conf, cacheDir, version)`。
+
+## 构建结果
+
+`await job.build()` 返回本次构建的摘要：
+
+- `mode`：当前构建模式。
+- `page` 和 `app` 返回 `out_dir` 与 `cdn_out_dir`。
+- S3 模式返回 `s3: [assets, pages]`。两者都是 `Map<对象键, [Buffer, MIME 类型]>`，分别对应独立资源域名和主站。首页键是 `index.html`，语言首页和文档键形如 `zh`、`zh/doc/dev`，类型为 `text/html; charset=utf-8`。
+- `comp_li`：参与构建的组件名称列表。
+- `lang_li`：按语言菜单顺序排列的本站语言列表。
+- `route_li`：页面输出路径列表，省略语言前缀。
+- `lang_hash_li`：每门语言的 `[i18n_hash, data_hash]` 资源哈希列表。
+- `pfx_li`：`[asset, data, i18n, font]` 四类资源前缀。
+- `font_math_key`：含公式页面使用的数学字体地址，不含公式时为空字符串。
+- `emit_cnt` 与 `dedup_cnt`：写入与去重后的资源数量。
+- `page_count`：规范页面数量，不含语言副本和重定向页。
+- `any_math`：是否存在需要加载数学字体的页面。
+- `favicon_generated`：本次是否重新生成了站点图标。
+- 启用预览时额外返回 `url` 和 `server`，用 `server.stop()` 关闭服务。
+
+## 站点配置
+
+默认配置来自 `site/site.nt`。基础字段：
+
+```nt
+url: https://webc.site
+name: WebC
+author: WebC
+from: zh
+
+lang:
+  default: en
+  order:
+    - en
+    - zh
+out: dist/site
+tran: false
+li:
+  github: https://github.com/anydb-run/webc
+  atomgit: https://atomgit.com/anydb/webc
+
+doc_comp:
+  - Code
+  - H1
+  - Md
+  - O
+
+preview:
+  host: 127.0.0.1
+  port: 4173
+
+css:
+  - https://cdn.jsdmirror.com/npm/18s@0.2.26/_.css
+
+math:
+  font: https://cdn.jsdmirror.com/npm/18s@0.2.26/m.css
+
+md:
+  href_base: https://atomgit.com/anydb/webc/blob/main/
+  dir_base: https://atomgit.com/anydb/webc/tree/main/
+  img_base: https://atomgit.com/anydb/webc/raw/main/
+  ext_blank: true
+
+favicon:
+  bg: #ffffff
+  pad: 12
+  name: WebC
+  short_name: WebC
+  theme: #db191f
+```
+
+- `url` 是站点根地址，`name`、`author` 用于页面元信息。
+- `from` 指定源语言。构建器从该语言的目录发现页面，读取发布状态并记录原文的修改时间。
+- `lang.default` 指定访问者没有匹配语言时使用的语言，默认 `en`，必须在站点语言列表中。访问不带语言前缀的页面时，先匹配已保存的选择，再匹配浏览器语言，最后使用 `lang.default`。
+- `lang.order` 按列表顺序指定置顶语言。上例将英语和简体中文置顶，同一语言只能指定一次，未启用的语言会跳过。
+- 其余语言按内置顺序排列，自定义语言按代码排在最后。省略 `lang.order` 时，全部语言沿用内置顺序。构建器直接生成排好序的 `LANG_LI`，排序不改变 `lang.default`。
+- `out` 指定输出根目录。
+- `li` 按书写顺序配置顶栏外链。键名以小写字母开头，可包含小写字母、数字、连字符和下划线，对应 [LinkMenu](https://webc.site/zh/ui/LinkMenu) 的图标类名。值为完整的 HTTP 或 HTTPS 地址。留空时隐藏入口，只有一项时直接打开链接。
+- 模板、词典、入口与历史记录分别位于站点目录下的 `pug/`、`i18n/`、`entry/`、`history.csv`。
+- `doc_comp` 指定 Markdown 文档使用的组件，默认 `Code`、`H1`、`Md`、`O`。
+- `css` 是全局样式表列表，`app` 模式会忽略。
+- `math.font` 是含公式页面加载的字体样式表，`md` 控制文档链接、目录与图片基准地址以及外链新窗口行为。
+- `favicon` 控制站点图标源文件、底色、留白、名称和主题色，`app` 模式不生成图标。
+- `preview.host` 与 `preview.port` 是预览服务默认值。
+- 默认使用内置 `pug/404.pug` 与 `view/http404.js` 渲染 404 页面，可在本地 `site/pug/404.pug` 或 `site/view/http404.js` 覆写，也可在 `site.nt` 设 `not_found: false` 关闭。
+
+### 目标配置与发布
+
+`page`、`app`、`s3` 段分别覆盖对应模式的配置，站点目录下的 `publish.js` 默认导出 `{ page, app, s3 }` 对象，合并到对应目标配置上。
+
+- `prefix` 设置静态资源地址前缀，`page` 默认 `/a/`，`s3` 必须设置为与站点不同源的地址。
+- `cdn_out` 设置本地资源目录，仅本地输出使用。`suffix` 设置资源后缀。Markdown 始终保留 `.md`。
+- `extensionless` 控制是否省略资源后缀。
+- `importmap` 设置外部依赖映射。名称和地址都要以 `/` 结尾，或都不以 `/` 结尾。`app` 模式必须提前打包所有依赖，不能保留导入映射。
+- 在 `publish.js` 中配置 `s3.publish(assets, pages)`。构建器在内存中收集完整清单，等待发布回调完成。两组对象均以路径为键，以 `[Buffer, MIME 类型]` 为值。未配置回调时只构建。
+- S3 按语言生成并压缩 HTML。多语言链接写入站点地图。
+- 首屏图形维护在 [wait.svg](../../src/svg/wait.svg)。构建时只内联一份 SVG，`.W:before` 和 `.W:after` 共用同一个 `data:` 地址，无需额外请求图片。两层圆环以不同速度旋转，让内缘呈现流动感。修改图形会改变所有使用它的 HTML。
+- 固定入口 `/B.js` 先注册导入映射，再并发加载样式和模块脚本。全部请求结束后移除 `body` 的 `W` 类。系统设置为减少动态效果时图形静止，禁用脚本时直接显示静态正文。
+- 发布时按对象类型设置 `Content-Type`。先上传哈希资源。首次接入时先写 `B.js`，再写普通页面和首页。后续发布在首页之后切换 `B.js`。为 `/B.js` 设置 `Cache-Control: no-store`，并让 CDN 和服务工作线程跳过缓存。
+- `webc site s3 --preview` 直接从内存提供页面和静态资源，跳过发布回调。除根路径外，末尾带斜杠的地址以 301 跳转到无尾斜杠的地址，并保留查询参数。
+
+### 导航与路由
+
+`nav` 定义导航项，每项包含 `key`、`href` 和可选的 `match`。`key` 对应翻译键，`href` 是目标页面输出路径，`match` 用于判断当前项是否高亮。
+
+`route` 定义页面来源与输出，每项字段如下：
+
+- `src`：来源文件模板，支持 `{lang}`、`{name}` 与 `{path}`。省略时视为只有输出的页面。
+- `out`：输出路径模板，可使用与 `src` 相同的占位符。
+- `view`：渲染视图名称，默认 `doc`。
+- `ignore`：忽略的文件名或相对路径列表。
+- `rss`：设为 `true` 时加入默认 RSS，也可填写频道名称。
+- `back`：返回目标，包含 `out`、翻译键 `label` 和 `mode`（`all` 或 `mob`）。
+- `href_base`、`dir_base`、`img_base`：覆盖文档链接、目录与图片基准地址。
+- `ext_blank`：覆盖是否让外链在新窗口打开。
+
+页面按输出路径稳定排序，同一输出只保留首个匹配来源。
+
+- 发布模式（`page`、`app`、`s3`）：源文头部设置 `publish: false` 会跳过整条路由，并将其从组件目录、演示词典、多语言索引与输出产物中完全排除。已发布页面须备齐全部目标语言译文；译文缺失、为空或单独标为草稿时，构建会在清理发布目录前停止并汇总报错。构建前还会检查语言包和词典缺词。
+- 开发模式（`webc dev`）：标为 `publish: false` 的页面与组件仍展示简介、正文与演示，并在卡片和标题处标注「未发布」标签，但不进入 `llms.txt`、`sitemap.xml` 与 RSS。缺失译文不影响浏览已有语言，访问未翻译的文档或博客语言路径时返回 404。
+
+## 多语言索引
+
+在 `site.nt` 中把 `url` 设为正式站点的完整地址，例如 `https://webc.site`。`page` 和 `s3` 都在主站发布语言索引和站点地图。开发服务器采用 `page` 的路径。离线应用只输出 `index.html` 和 `app.js`。
+
+- `/llms.txt` 按语言列出索引入口，默认访问语言排在首位。
+- `/zh/llms.txt` 按文档、博客和组件分组，列出标题、简介和 Markdown 地址。其他语言将 `zh` 换成对应语言代码。
+- `/sitemap.xml` 是提交给搜索引擎的总索引。每种语言从 `/zh/sitemap.xml.gz` 这样的文件开始，超过 50,000 个网址或解压后 50 MiB 时继续生成 `sitemap-2.xml.gz` 等分片。部署时按原样提供 gzip 文件，避免再次压缩。
+- 每条站点地图记录只收录规范网页地址，列出可用译文和指向 `lang.default` 的 `x-default`。源文有历史记录时写入 `lastmod`。译文没有独立修改记录，省略该字段。
+
+### Markdown 正文
+
+只有带源文件的页面才导出正文。构建会去掉头部元数据，仓库文件和图片复用 `md` 的基准地址。
+
+- `page` 直接提供 `/zh/index.md`、`/zh/doc/dev.md` 等文件。正文之间可以通过这些路径互链。
+- S3 模式把正文放在资源集合中，键名为 `<hash>.md`，类型为 `text/markdown; charset=utf-8`。构建器先确定正文地址，再生成引用该地址的页面和索引。
+- 在 `s3` 模式下，正文中的文档互链指向对应语言的网页，避免两篇文档的文件名互相依赖。网页提供当前版本的 Markdown 地址。
+
+网页通过 `rel="describedby"` 指向语言索引，通过 `rel="alternate" type="text/markdown"` 指向正文。切换页面或语言时，规范地址、语言互链、分享摘要和结构化数据同步更新。404 页面标记为 `noindex`。
+
+格式参考 [llms.txt 提案](https://llmstxt.org/)、[站点地图协议](https://www.sitemaps.org/protocol.html)和 [Google 多语言网页指南](https://developers.google.com/search/docs/specialty/international/localized-versions)。
+
+## 公开文件
+
+项目根目录的 `public/` 对应网站根路径。开发时由 Rsbuild 提供文件，`page` 将其复制到输出目录，S3 模式将其读入主站对象集合。离线应用不包含这些文件。
+
+- 站点图标读取站点目录下的 `logo.svg`。本地构建将源文件复制为 `public/favicon.svg`。S3 模式在内存中生成同名对象。两种模式都会生成 `favicon.ico`、PNG 和应用清单。浏览器从 `/favicon.ico` 读取标签页图标。
+- 开发服务器监听图标源文件。保存后自动重新生成图标并通知页面刷新。若 SVG 暂时无法解析，保留上一版图标，修正后继续更新。
+- 应用清单为 192 和 512 像素分别提供透明图标和可裁切图标。可裁切图标和 Apple 触屏图标使用 `favicon.bg` 作为底色。`favicon.pad` 表示 64 单位画布上的单侧留白，默认 12。可裁切图标至少留 14，保证方形图案的四角也在[圆形安全区](https://www.w3.org/TR/appmanifest/#icon-masks)内。
+- 提交图标源文件、站点配置和手工维护的公开文件。`public/` 下自动生成的图标和应用清单无需提交，文件名见项目根目录的 `.gitignore`。
+- 首次启动时会创建缺失的 `robots.txt`，之后保留手工修改。域名变更时请同步更新其中的站点地图地址。
+- 可将域名验证文件放在 `public/`。站点地图和 RSS 根据路由生成，无需手动维护。
+
+## 辅助导出
+
+按路径导入时还会暴露以下构建辅助接口：
+
+- `@webc.site/site/conf.js` 的 `confLoad(options)`：参数包括 `cwd`、`conf`、`site_dir`、`ui_dir`、`from_lang`、`out`、`cdn_out`、`cdn_prefix`、`suffix`、`mode`、`extensionless`、`importmap`，返回归一化后的站点配置。
+- `@webc.site/site/dev.js` 默认导出开发服务器启动函数，参数包括 `cwd`、`conf`、`site_dir`、`ui_dir`、`from_lang`、`cache_dir`、`port`、`host`。
+- `@webc.site/site/route.js` 的 `routeScan(conf)`：返回 `{ comp_li, lang_li, page_li, draft_comp_li }`。
+- `@webc.site/site/public.js` 的 `publicCopy({ public_dir, out_dir, worker_file })` 复制公开文件并构建 Service Worker，`faviconWatch(conf, cache_dir, reload)` 监听图标源文件。
+- `@webc.site/site/history.js` 的 `historyRead(csv_path)` 读取页面历史，`historySync(csv_path, item_li, cwd, now_iso?)` 合并并写入历史。
+- [命令行工具](https://www.npmjs.com/package/@webc.site/cli) 已配置翻译与组件发布回调。

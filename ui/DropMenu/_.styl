@@ -1,0 +1,52 @@
+.DropMenu
+  display inline-flex
+  flex-shrink 0
+
+  .DropTrigger
+    color var(--c-sub)
+
+    &>.Ico
+      mask-image url('./svg/down.svg')
+      mask-size 14px
+      transition transform 0.16s ease
+
+    &[aria-expanded="true"]>.Ico
+      transform rotate(180deg)
+
+.DropPanel
+  .DropItem
+    display flex
+    align-items center
+    gap 8px
+    box-sizing border-box
+    width 100%
+    min-height 38px
+    padding 6px 16px
+    border none
+    border-radius 9px
+    background transparent
+    font-size 14px
+    text-align start
+    color var(--c-ink)
+    cursor pointer
+
+    &:only-child
+      justify-content center
+      min-width 96px
+
+    &:hover, &:focus-visible
+      color var(--drop-active, var(--c-main))
+      background color-mix(in srgb, currentColor 6%, transparent)
+      outline none
+
+    &>.Ico
+      width 18px
+      height 18px
+      flex-shrink 0
+
+  .DropLabel
+    max-width 100%
+
+  &:has(>.DropItem>.Ico)>.DropItem:not(:has(>.Ico))::before
+    content ''
+    flex 0 0 18px

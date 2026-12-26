@@ -1,0 +1,9 @@
+# Imena držav in regij, iskalni nadimki in telefonske predpone
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) in [InputPhone](https://webc.site/zh/ui/InputPhone) skupaj uporabljata kode regij in lokalizirana imena. Ob klicu se preda trenutni jezik `LANG` iz [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` najprej poskuša določiti regijo iz jezikovne oznake, sicer pa z `Intl.Locale` ugiba običajno regijo.
+- `regionNames(lang)` vrne poizvedbeno funkcijo `(iso) => [name, alias_li]`. Ob predaji dvomestne kode regije dobite lokalizirano ime in iskalni nadimek. Nadimek vključuje kodo regije, kratko obliko v lokalnem jeziku ter angleško ime.
+- `countryOptions(lang)` ustvari možnosti za [SelectSearch](https://webc.site/zh/ui/SelectSearch), pri čemer ima vsaka obliko `[koda_regije, lokalizirano_ime, '', seznam_iskalnih_nadimkov]`. Možnosti so brez podvojenih regij in urejene glede na trenutni jezik; za iskanje je mogoče uporabiti tudi več telefonskih predpon iste regije.
+- `localizedOptions(build)` vrne tovarno jezikovnih možnosti s predpomnjenjem `(lang) => options`. Za isti jezik se ponovno uporabi zamrznjen seznam in seznam nadimkov, zato je primerno za ponovno uporabo rezultatov gradnje v `SelectCountry` ali prilagojenem izbirniku.
+- `dial.js` privzeto izvozi seznam telefonskih predpon za SMS, pri čemer vsaka vrstica vsebuje kodo regije in predpono s znakom plus. Seznam je pripravljen na podlagi [Alibaba Cloudovih telefonskih kod](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) in [seznama SMS-destinacij](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Seznam za izbiro države vključuje tudi regije, ki v [regijski tabeli Statističnega urada ZN](https://unstats.un.org/unsd/methodology/m49/overview/) nimajo samostojne SMS-postavke.

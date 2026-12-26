@@ -1,0 +1,208 @@
+import { describe, expect, test } from 'bun:test'
+import { existsSync, mkdirSync, mkdtempDisposableSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import read from '@1-/read'
+import write from '@3-/write'
+import addCmd, { addPrune } from '../pkg/cli/src/cmd/add.js'
+import ejectCmd, { ejectList } from '../pkg/cli/src/cmd/eject.js'
+import initCmd from '../pkg/cli/src/cmd/init.js'
+import { ERR_CLI } from '../pkg/cli/src/const.js'
+import { init as siteInit } from '../pkg/site/src/build.js'
+
+const ROOT = resolve(import.meta.dirname, '..')
+
+describe('init, eject, fallback/override, and minimal zero-UI site', () => {
+  test('scaffolds a lean site using built-in defaults, links only active views, and builds cleanly', async () => {
+    using tmp = mkdtempDisposableSync(join(ROOT, '.cache-ui-init-'))
+    const dir = join(tmp.path, 'demo')
+    mkdirSync(dir, { recursive: true })
+
+    await initCmd({
+      dir,
+      name: 'Demo',
+      url: 'https://demo.example',
+      theme: '#2563EB',
+      pages: 'home,blog,about',
+      local: ROOT
+    })
+
+    // No boilerplate templates, views, or runtime glue copied into the scaffold
+    expect(existsSync(join(dir, 'knip.json'))).toBe(true)
+    expect(existsSync(join(dir, 'bunfig.toml'))).toBe(true)
+    expect(existsSync(join(dir, 'i18n.nt'))).toBe(true)
+    expect(existsSync(join(dir, 'AGENTS.md'))).toBe(true)
+    expect(existsSync(join(dir, 'site/site.nt'))).toBe(true)
+    expect(existsSync(join(dir, 'site/pug/doc.pug'))).toBe(false)
+    expect(existsSync(join(dir, 'site/pug/blog.pug'))).toBe(false)
+    expect(existsSync(join(dir, 'site/view/blog.js'))).toBe(false)
+    expect(existsSync(join(dir, 'site/entry/route.js'))).toBe(false)
+    expect(existsSync(join(dir, 'site/style/base.styl'))).toBe(false)
+
+    const added = addCmd([], { cwd: dir, from: join(ROOT, 'ui') })
+    expect(added.created).toContain('Timeline')
+    expect(added.created).toContain('TagFilter')
+    expect(added.created).toContain('Http404')
+    expect(added.created).toContain('Md')
+    expect(added.created).toContain('Nav')
+    expect(added.created).not.toContain('Search')
+    expect(added.created).not.toContain('Card')
+
+    const res = await siteInit(dir).build()
+    expect(existsSync(join(res.out_dir, 'en/index.html'))).toBe(true)
+    expect(existsSync(join(res.out_dir, 'zh/index.html'))).toBe(true)
+    expect(existsSync(join(res.out_dir, 'en/blog.html'))).toBe(true)
+    expect(existsSync(join(res.out_dir, 'en/about.html'))).toBe(true)
+    expect(existsSync(join(res.out_dir, '404.html'))).toBe(true)
+    expect(existsSync(join(res.out_dir, 'sitemap.xml'))).toBe(true)
+    expect(await read(join(dir, 'site/.gen/viewLoad.js'))).toContain(
+      '@webc.site/site/view/blog.js'
+    )
+    expect(addPrune(dir, 'ext/webc', join(ROOT, 'ui'))).toEqual([])
+  }, 60000)
+
+  test('does not link unused blog or 404 components when disabled in site.nt', async () => {
+    using tmp = mkdtempDisposableSync(join(ROOT, '.cache-ui-noblog-'))
+    const dir = join(tmp.path, 'docs')
+    mkdirSync(dir, { recursive: true })
+
+    await initCmd({
+      dir,
+      name: 'Docs',
+      pages: 'home,about',
+      local: ROOT
+    })
+    const conf_file = join(dir, 'site/site.nt')
+    write(conf_file, (await read(conf_file)) + '\nnot_found: false\n')
+
+    const added = addCmd([], { cwd: dir, from: join(ROOT, 'ui') })
+    expect(added.created).toContain('Md')
+    expect(added.created).toContain('Toc')
+    expect(added.created).not.toContain('Timeline')
+    expect(added.created).not.toContain('TagFilter')
+    expect(added.created).not.toContain('Select')
+    expect(added.created).not.toContain('Http404')
+  })
+
+  test('file-level pug and view overrides win over built-ins while includes fall back cleanly', async () => {
+    using tmp = mkdtempDisposableSync(join(ROOT, '.cache-ui-override-'))
+    const dir = join(tmp.path, 'custom')
+    mkdirSync(dir, { recursive: true })
+
+    await initCmd({
+      dir,
+      name: 'Custom',
+      pages: 'home,about',
+      local: ROOT
+    })
+    addCmd([], { cwd: dir, from: join(ROOT, 'ui') })
+
+    // Eject list and single-file eject with import rewrite & no-overwrite guard
+    expect(ejectList()).toContain('pug/doc.pug')
+    expect(ejectList()).toContain('view/blog.js')
+    await expect(
+      ejectCmd({ file_li: ['pug/nope.pug'], cwd: dir })
+    ).rejects.toHaveProperty('0', ERR_CLI)
+
+    const ej = await ejectCmd({
+      file_li: ['pug/doc.pug', 'view/doc.js', 'style/base.styl'],
+      cwd: dir
+    })
+    expect(ej.written).toContain('pug/doc.pug')
+    expect(ej.written).toContain('view/doc.js')
+    expect(ej.written).toContain('style/base.styl')
+    expect(ej.written).toContain('svg/rss.svg')
+    expect(await read(join(dir, 'site/view/doc.js'))).toContain(
+      "import tpl from '../pug/doc.pug'"
+    )
+    expect(await read(join(dir, 'site/view/doc.js'))).toContain(
+      "import docMount from '@webc.site/site/view/docMount.js'"
+    )
+
+    // Modify ejected doc.pug (still includes built-in _toc.pug) and verify no-overwrite without force
+    const doc_pug = join(dir, 'site/pug/doc.pug'),
+      custom_pug = (await read(doc_pug)).replace(
+        'section.DocPage',
+        'section.DocPage(data-custom-doc="1")'
+      )
+    write(doc_pug, custom_pug)
+    const retry = await ejectCmd({ file_li: ['pug/doc.pug'], cwd: dir })
+    expect(retry.skipped).toEqual(['pug/doc.pug'])
+    expect(await read(doc_pug)).toContain('data-custom-doc="1"')
+
+    // Local _toc.pug override takes effect even inside built-in templates
+    write(
+      join(dir, 'site/pug/_toc.pug'),
+      'if has_toc\n  aside.Menu.DocRail.Toc(data-custom-toc="1")\n    .MenuHead= t.toc || "TOC"\n'
+    )
+    write(
+      join(dir, 'site/doc/en/about.md'),
+      '# About\n\n## Section One\n\nHello.\n'
+    )
+    write(join(dir, 'site/doc/zh/about.md'), '# 关于\n\n## 第一节\n\n你好。\n')
+
+    const res = await siteInit(dir).build(),
+      about_html = await read(join(res.out_dir, 'en/about.html'))
+    expect(about_html).toContain('data-custom-doc="1"')
+    expect(about_html).toContain('data-custom-toc="1"')
+    expect(await read(join(dir, 'site/.gen/viewLoad.js'))).toContain(
+      '../view/doc.js'
+    )
+
+    // Force overwrite restores default doc.pug
+    const forced = await ejectCmd({
+      file_li: ['pug/doc.pug'],
+      cwd: dir,
+      force: true
+    })
+    expect(forced.written).toEqual(['pug/doc.pug'])
+    expect(await read(doc_pug)).not.toContain('data-custom-doc')
+  }, 60000)
+
+  test('minimal zero-UI site builds without ext/webc, i18n, pug, view, or forced styles', async () => {
+    using tmp = mkdtempDisposableSync(join(ROOT, '.cache-ui-zero-'))
+    const dir = join(tmp.path, 'bare')
+    mkdirSync(dir, { recursive: true })
+
+    write(
+      join(dir, 'site/site.nt'),
+      [
+        'url: https://bare.example',
+        'name: Bare',
+        'from: en',
+        'lang:',
+        '  default: en',
+        'not_found: false',
+        'nav:',
+        '  index:',
+        '    src: doc/{lang}/index.md',
+        '    view: home',
+        ''
+      ].join('\n')
+    )
+    write(join(dir, 'site/doc/en/index.md'), '# Bare\n\nHello minimal world.\n')
+    write(join(dir, 'site/entry/app.js'), 'console.log("bare")\n')
+
+    const added = addCmd([], { cwd: dir, from: join(ROOT, 'ui') })
+    expect(added.created).toEqual([])
+
+    const res = await siteInit(dir).build(),
+      html = await read(join(res.out_dir, 'en/index.html'))
+    expect(html).toContain('Hello minimal world.')
+    expect(html).not.toContain('rel="stylesheet"')
+    const js_match = html.match(
+      /<script type="module" src="\/a\/([^"]+)"><\/script>/
+    )
+    expect(js_match).toBeTruthy()
+    const js_text = await read(join(res.cdn_out_dir, js_match[1]))
+    expect(Buffer.byteLength(js_text)).toBeLessThan(256)
+  }, 60000)
+
+  test('webc add defaults output directory to ext/webc', () => {
+    using tmp = mkdtempDisposableSync(join(ROOT, '.cache-ui-add-ext-'))
+    const app_dir = join(tmp.path, 'app')
+    mkdirSync(app_dir, { recursive: true })
+    const res = addCmd(['Copy'], { cwd: app_dir, from: join(ROOT, 'ui') })
+    expect(res.created).toContain('Copy')
+    expect(existsSync(join(app_dir, 'ext/webc/Copy/_.js'))).toBe(true)
+  })
+})

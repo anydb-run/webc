@@ -1,0 +1,82 @@
+body
+  min-height 100dvh
+  display flex
+  flex-direction column
+
+.SiteMain
+  flex 1 0 auto
+  display flex
+  flex-direction column
+  padding-top 12px
+  padding-bottom 108px
+
+  // Account for the space below the navigation before the menu sticks.
+  .Nav:not(.Hide) + & .Menu.DocRail
+    --rail-gap 40px
+
+  @media (max-width 700px)
+    padding-top 8px
+    padding-bottom 76px
+
+.BlogRss>.Ico
+  mask-image url('../svg/rss.svg')
+
+// Blog is master-detail on narrow screens: index shows the list, a post shows the article (back lives in #NavL)
+@media (max-width 860px)
+  .DocGrid.BlogPost>.Timeline, .DocGrid.BlogIdx>.DocMain
+    display none
+
+.BlogMeta
+  display flex
+  align-items center
+  flex-wrap wrap
+  gap 6px 12px
+  color var(--c-meta)
+  font-size 13px
+  letter-spacing 0.5px
+
+.BlogDate
+  font-variant-numeric tabular-nums
+
+.DraftTag
+  display inline-flex
+  align-items center
+  gap 5px
+  height 18px
+  padding 0 7px
+  box-sizing border-box
+  border 1px solid color-mix(in srgb, #d97706 24%, transparent)
+  border-radius 999px
+  background color-mix(in srgb, #f59e0b 10%, #ffffffcc)
+  box-shadow inset 0 1px 0 #ffffffcc
+  color #9a5b13
+  font-size 11px
+  font-weight 500
+  line-height 1
+  letter-spacing 0.2px
+  white-space nowrap
+
+  &::before
+    content ''
+    width 5px
+    height 5px
+    border-radius 50%
+    background #d97706
+    flex none
+
+.H1Tag
+  display flex
+  justify-content center
+  margin-bottom 8px
+
+.H1.Start>.H1Tag
+  justify-content flex-start
+
+.HomePage>.Hero + .Md
+  &>p:first-child
+    font-size 16px
+    text-wrap balance
+
+  &>ul
+    gap 12px
+    color #303035

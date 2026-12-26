@@ -1,0 +1,72 @@
+.EditRow
+  min-width 0
+  padding-block 12px
+  color var(--c-ink)
+
+  &+.EditRow
+    border-top 1px solid var(--c-line)
+
+  .EditLine
+    display flex
+    align-items center
+    gap 12px
+
+  .EditInfo
+    min-width 0
+    flex 1
+    display grid
+    gap 4px
+    overflow-wrap anywhere
+
+  .EditLabel
+    font-size 13px
+    color var(--c-sub)
+    line-height 18px
+
+  .EditValue
+    display flex
+    font-size 16px
+    line-height 22px
+
+    &:empty
+      display none
+
+  .EditInfo:has(.EditValue:empty) .EditLabel
+    font-size 16px
+    line-height 22px
+    color var(--c-ink)
+
+  .EditStart
+    --btn-icon-size 16px
+    color var(--c-meta)
+
+    &>.Ico
+      mask-image url('./svg/edit.svg')
+
+    &:hover, &:focus-visible
+      color var(--c-main)
+
+    @media (hover hover) and (prefers-reduced-motion no-preference)
+      &>.Ico
+        transition transform 0.2s ease
+
+      &:hover>.Ico
+        transform scale(1.15)
+
+  &:has(>.EditForm) .EditStart
+    display none
+
+  &>.EditForm:not(.InlineForm)
+    margin-top 14px
+
+  .EditLeading
+    display flex
+    flex none
+    align-items center
+
+    &:empty
+      display none
+
+.EditForm
+  --input-gap 12px
+  min-width 0

@@ -1,0 +1,1245 @@
+$PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # 工程制图尺寸标注叠加层
+OJZzgMED4-RZsNHxu-3l1A 配合 WebGPU 绘图平面显示实时数值标注的矢量叠加层。高分屏下保持清晰，无额外纹理显存与着色器开销，标尺收回后自动卸载节点。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` 为承载叠加层的容器；`spec_li` 为标注元组数组 `[x, y, value_units, align, prefix]`，其中 `align` 取 `0`（左对齐）、`1`（居中）、`2`（右对齐），`prefix` 可选（如直径符号 `Ø `）。
+xMJNWufXmf6CdWJMvtmsjg 选项 `opt`：`span`（视框边长，默认 `128`）、`font_size`（SVG 用户单位字号，默认 `3.25`）、`ink`（RGB 归一数组）、`flip_y`（是否翻转 Y 轴以匹配 WebGPU 向上为正，默认 `true`）、`count`（是否随进度滚动计数，默认 `true`）、`slide`（滑入偏移，默认 `1.6`）、`decimals`（小数位数，默认 `2`）。
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：按每项 `0..1` 进度和实时比例因子更新数字与位置；进度接近 `1` 时自动吸附至精确终值，无变化时跳过 DOM 写入；返回本帧是否发生更新。
+DxOyG5r0Jals6TJQln--Nw 边界条件：不显示单位后缀，使用等宽数字避免计数抖动；全部标注透明度不高于 `0.002` 时自动移除 `<svg>` 节点；`unmount()` 可幂等调用。
+@README.md/af/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Oorlaidingslaag vir afmeting-aanduidings op ingenieurstekeninge
+OJZzgMED4-RZsNHxu-3l1A Vektor-oorlaidingslaag wat reële-tyd getal-aanduidings op 'n WebGPU-tekenvlak vertoon. Bly skerp op hoë-resolusieskrme, sonder ekstra tekstuur-VRAM- of shader-oorkoers; nodusse word outomaties ongelai nadat die liniaal teruggetrek is.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` is die houer wat die oorlaidingslaag dra; `spec_li` is 'n reeks aanduiding-tuppels `[x, y, value_units, align, prefix]`, waar `align` `0` (linksgelyk), `1` (gesentreer) of `2` (regs-gelyk) aaneem, en `prefix` opsioneel is (bv. deursnee-simbool `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opsies `opt`: `span` (viewport-kantlengte, verstek `128`), `font_size` (SVG-gebruikerseenheid-grootte, verstek `3.25`), `ink` (RGB-genormaliseerde reeks), `flip_y` (of die Y-as omgekeer moet word om by WebGPU se bo-positiewe konvensie te pas, verstek `true`), `count` (of die teller met vooruitgang moet rol, verstek `true`), `slide` (gly-in-verskuiwing, verstek `1.6`), `decimals` (aantal desimale syfers, verstek `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Werk getalle en posisies by op grond van elke item se `0..1`-vooruitgang en reële-tyd skaalfaktor; span outomaties aan by die presiese eindwaarde wanneer vooruitgang naby `1` is; slaan DOM-skrif oor as daar geen verandering is; gee terug of 'n opdatering in hierdie raam plaasgevind het.
+DxOyG5r0Jals6TJQln--Nw Grensvoorwaardes: eenheid-naslae word nie vertoon nie; monosporige syfers word gebruik om teltremoring te voorkom; wanneer almal aanduiding-transparansie nie hoër is as `0.002` nie, word die `<svg>`-nodus outomaties verwyder; `unmount()` kan idempotent aangeroop word.
+@README.md/am/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # የመሙያ ንድፍ ልኬት ጭርጋጭ የላይ ገጽ
+OJZzgMED4-RZsNHxu-3l1A ከWebGPU የፍቃድ ገጽ ጋር ተጨመሮ የጊዜ ሂደት ቁጥራዊ ጭርጋጭ የሚያሳይ ቬክቶር ጋልጫ። በከፍተኛ ርቀት ማሳያ ላይ ግልጽ ይቆያል፣ ተጨማሪ የቴክስቸር ጊፒ እና የሻደር መጠቀማያ የለም፣ ልኬቱ ከጣም በኋላ ኖድ በፈጣን ሁኔታ ይቀላቀላል።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`፡ `host` የጋልጫውን የሚያጠብቅ ኮንተይነር ነው፤ `spec_li` የጭርጋጭ ሚሎ-አሬይ `[x, y, value_units, align, prefix]` ሲሆን፣ `align` ዋጋ `0` (የግራ ገጽ)፣ `1` (ማእከል)፣ `2` (የቀኝ ገጽ) ይኖረዋል፤ `prefix` ነጻ (ለምሳሌ የቀስቆሮ ምልክት `Ø `)።
+xMJNWufXmf6CdWJMvtmsjg ምርጫ `opt`፡ `span` (የማሳያ ገጽ ወገን ርዝመት፣ ወሰን `128`)፣ `font_size` (SVG ተጠቃሚ ሂደት ቅብ ቁልፍ፣ ወሰን `3.25`)፣ `ink` (የተመጣጠነ RGB አሬይ)፣ `flip_y` (Y-አክሲስን ለWebGPU የላይ-አዎንታዊ ስርዓት ለመስማማት ማገላል፣ ወሰን `true`)፣ `count` (ከጊዜ ሂደት ጋር ቁጥር ማቅረብ፣ ወሰን `true`)፣ `slide` (የመግባት ልዩነት፣ ወሰን `1.6`)፣ `decimals` (የደምብ ቁጥር፣ ወሰን `2`)።
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`፡ በእያንዳንዱ `0..1` ጊዜ ሂደት እና ቀጥታ ምጥባራዊ ፋክተር ቁጥርን እና ቦታን ያወሳሰባል፤ ጊዜ ሂደት `1` ወደገጥመት በፈጣን ሁኔታ ትክክለኛውን የመጨረሻ ዋጋ ይመርካል፤ ለውጥ ሲኖር DOM ጽሕፈታ ይተላላፋል፤ ይህንን ፍሬም ላይ ለውጥ ማንኛውም እንዳለ ይመልሳል።
+DxOyG5r0Jals6TJQln--Nw ወሰን ሁኔታ፡ የሜትሪክ ማገሪያ አይታይም፣ ተመሳሳይ ስፋት ቁጥሮችን በመጠቀም የቁጥር ምንቀቃትን ይቀንሳል፤ የሁሉም ጭርጋጮች አጠቃላይ ግልጽነት ከ`0.002` በታች ሲሆን `<svg>` ኖድ በፈጣን ሁኔታ ይቀላቀላል፤ `unmount()` በተደጋጋሚ ጥሪ መጠበቅ ይችላል።
+@README.md/ar/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # طبقة تراكب لأبعاد الرسومات الهندسية
+OJZzgMED4-RZsNHxu-3l1A طبقة تراكب متجهية تعرض أبعادًا رقمية فورية على مستوى رسم WebGPU. تظل واضحة على الشاشات عالية الدقة، من دون استهلاك إضافي لذاكرة الأنسجة أو موارد المظللات، وتزيل العقد تلقائيًا بعد اختفاء المسطرة.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` هو الحاوية التي تحمل طبقة التراكب؛ و`spec_li` مصفوفة من صفّات الأبعاد `[x, y, value_units, align, prefix]`، حيث تأخذ `align` القيم `0` (محاذاة لليسار)، أو `1` (توسيط)، أو `2` (محاذاة لليمين)، ويكون `prefix` اختياريًا (مثل رمز القطر `Ø `).
+xMJNWufXmf6CdWJMvtmsjg خيارات `opt`: `span` (طول جانب إطار العرض، والقيمة الافتراضية `128`)، و`font_size` (حجم الخط بوحدات SVG، والقيمة الافتراضية `3.25`)، و`ink` (مصفوفة RGB موحّدة)، و`flip_y` (ما إذا كان ينبغي عكس محور Y ليتوافق مع اعتبار WebGPU الاتجاه العلوي موجبًا، والقيمة الافتراضية `true`)، و`count` (ما إذا كان ينبغي عداد التمرير مع التقدم، والقيمة الافتراضية `true`)، و`slide` (إزاحة الانزلاق للداخل، والقيمة الافتراضية `1.6`)، و`decimals` (عدد الخانات العشرية، والقيمة الافتراضية `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: تحدّث الأرقام والمواضع وفقًا لتقدم كل عنصر ضمن النطاق `0..1` ومعامل القياس الفوري؛ وعندما يقترب التقدم من `1`، تلتصق تلقائيًا بالقيمة النهائية الدقيقة، وتتخطى أي كتابة في DOM عند عدم وجود تغيير؛ وتُرجع ما إذا حدث تحديث في الإطار الحالي.
+DxOyG5r0Jals6TJQln--Nw حالات الحدود: لا تُعرض لاحقة الوحدة، وتُستخدم أرقام متساوية العرض لتجنب اهتزاز العداد؛ وعندما لا تتجاوز شفافية جميع الأبعاد `0.002`، تُزال عقدة `<svg>` تلقائيًا؛ ويمكن استدعاء `unmount()` بشكل متكرر من دون تأثير تراكمي.
+@README.md/as/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ইঞ্জিনিয়ৰিং চিত্ৰৰ মাপ-সূচনা আৱৰণ স্তৰ
+OJZzgMED4-RZsNHxu-3l1A WebGPU চিত্ৰণ সমতলৰ সৈতে খাপ খাই প্ৰত্যাহ্বিক সংখ্যাত্মক সূচনা প্ৰদৰ্শন কৰা ভেক্টৰ আৱৰণ স্তৰ। উচ্চ-বিক্ৰমপৰিসৰৰ স্ক্ৰিনত স্পষ্টতা ৰক্ষা কৰে, কোনো অতিৰিক্ত টেক্সচাৰ মেমৰি আৰু শেডাৰ খৰচ নহয়, ৰুল আঁতৰোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে ন'ড আনল'ড হয়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` হৈছে আৱৰণ স্তৰ বহন কৰা কনটেনাৰ; `spec_li` হৈছে সূচনা টুপল সংখ্যা `[x, y, value_units, align, prefix]`, য'ত `align` ৰ মান `0` (বাওঁ-সন্নিবেশ), `1` (মাঝৰে সন্নিবেশ), `2` (সোঁ-সন্নিবেশ), আৰু `prefix` ঐচ্ছিক (যেনে ভৰ্ষণ চিহ্ন `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg বিকল্প `opt`: `span` (দৃশ্য-ফ্ৰেমৰ বাৰ্হ, মুণ্ডান `128`), `font_size` (SVG ব্যৱহাৰকাৰী-এককৰ ফ'ণ্ট আকাৰ, মুণ্ডান `3.25`), `ink` (RGB মানককৃত সংখ্যা), `flip_y` (WebGPU-ৰ ওপৰ-ধনাত্মক সৈতে মিলাবলৈ Y অক্ষ উলিয়াব নহয় নে, মুণ্ডান `true`), `count` (প্ৰগতিৰ লগত স্কেৰোল-গণনা হ'ব নে, মুণ্ডান `true`), `slide` (স্লাইড-অন অফচেট, মুণ্ডান `1.6`), `decimals` (দশমালিক স্থানৰ সংখ্যা, মুণ্ডান `2`)।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: প্ৰতিটো আছলৈ `0..1` প্ৰগতি আৰু প্ৰত্যাহ্বিক স্কেল-কৰকতকৰ সাধাৰ্ণ আৰু অৱস্থান আপডেট কৰে; প্ৰগতি `1`-ৰ ওচৰ চামলি স্বয়ংক্ৰিয়ভাৱে নিখুঁত শেষ-মানত বান্ধি দিয়ে, পৰিৱৰ্তন নাথাকিলে DOM লিখত পৰিৱৰ্তন নাই; এই ফ্ৰেমত আপডেট হৈছিল নে নাই তাৰ ফলিত প্ৰতিদান কৰে।
+DxOyG5r0Jals6TJQln--Nw সীমানা চৰ্ত: একক সৰ্ফিক্স প্ৰদৰ্শন নকৰা, গণনা-কাঁপুনি পৰিহাৰ কৰিবলৈ সম-প্ৰস্থ সংখ্যা ব্যৱহাৰ কৰা; সকলো সূচনাৰ স্বচ্ছতা `0.002`-তকৈ বেছি নহ'লে স্বয়ংক্ৰিয়ভাৱে `<svg>` ন'ড আঁতৰোৱা হয়; `unmount()` শক্তিৰে কল কৰিব পাৰি।
+@README.md/az/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Texniki qrafikada ölçü qeydləri üçün overlay qatı
+OJZzgMED4-RZsNHxu-3l1A WebGPU çəkiliş düzəyi ilə birlikdə real vaxt rəqəmsi qeydləri göstərən vektor overlay qatı. Yüksək həndisə ekranlarında açıqlıq saxlanılır, əlavə tekstura yaddaş və şeyder xərci yoxdur; miqyas geri çəkildikdə düyün avtomatik sökülür.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — overlay qatını daşıyan konteynerdir; `spec_li` — qeyd tuplesi massividir `[x, y, value_units, align, prefix]`, burada `align` `0` (sol düzəliş), `1` (orta düzəliş), `2` (sağ düzəliş) qiymətlərini qəbul edir, `prefix` isə ixtiyari parametrdir (məsələn, diametr simvolu `Ø `).
+xMJNWufXmf6CdWJMvtmsjg `opt` parametrləri: `span` (görünüş çərçivəsinin kənar uzunluğu, standart `128`), `font_size` (SVG istifadəçi vahidi font ölçüsü, standart `3.25`), `ink` (RGB normalizasiya olunmuş massiv), `flip_y` (Y oxunu WebGPU-də yuxarı istiqamətin müsbət olması ilə uyğunlaşdırmaq üçün çevrilib-çevrilməməsi, standart `true`), `count` (irəliləyiş ilə yanaşı axar sayğac təsiri, standart `true`), `slide` (sürüşmə ofseti, standart `1.6`), `decimals` (kəsr rəqəmlərinin sayı, standart `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: hər element üçün `0..1` irəliləyiş və real vaxt miqyas amili əsasında rəqəmlərin və mövqelərin yenilənməsi; irəliləyiş `1`-ə yaxınlaşdıqda dəqiq son qiymətə avtomatik yapışdırılır, dəyişiklik olmadıqda DOM yazma atlanır; bu çərçvədə yeniləmə baş verib-verməməsi qaytarılır.
+DxOyG5r0Jals6TJQln--Nw Sərhəd şərtləri: vahid sonu göstərilmir, sayğac titrəməsinin qarşısını almaq üçün sabit enli rəqəmlər istifadə olunur; bütün qeydlərin şəffaflığı `0.002`-dən yuxarı olmadıqda `<svg>` düyünü avtomatik silinir; `unmount()` idempotent şəkildə çağırıla bilər.
+@README.md/be/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Укладка пазначэння памераў у тэхнічным кранкаванні
+OJZzgMED4-RZsNHxu-3l1A Вектарная ўкладка для адлюстравання лікавых азначак у рэальным часе ў супрацоўніцтве з плоскасцю адлюстравання WebGPU. Захоўвае выразнасць на дысплеях з высокім разрадам, не стварае дадатковых выдаткаў на тэкстурную відуальную памяць і шэйдэры, пасля скрыцця лінейкі вузел аўтаматычна адлучаецца.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — кантэйнер, які нясе ўкладку; `spec_li` — масіў коссак азначак `[x, y, value_units, align, prefix]`, дзе `align` прымае значэнні `0` (левы выраўноўванне), `1` (цэнтраванне), `2` (правае выраўноўванне), `prefix` неабавязковы (напрыклад, сімвал дыяметра `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Параметры `opt`: `span` (памер боку адлюстравальнага акна, па змаўчанні `128`), `font_size` (памер шрыфта ў карыстальніцкіх адзінках SVG, па змаўчанні `3.25`), `ink` (нормаваны масіў RGB), `flip_y` (ці інвертаваць вось Y, каб супаўнуць з WebGPU, дзе ўверх — дадатны кірунак, па змаўчанні `true`), `count` (ці адлюстроўваць лічэнне прагрэсу, па змаўчанні `true`), `slide` (зрух пры ўсціланні, па змаўчанні `1.6`), `decimals` (колькасць дзесятковых знакаў, па змаўчанні `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: абнаўляе лічбы і пазіцыі паводле прагрэсу `0..1` кожнага элемента і каэфіцыянта маштаба ў рэальным часе; калі прагрэс набліжаецца да `1`, аўтаматычна прымацаваецца да дакладнага канчатковага значэння, пры адсутнасці змен прапускае запіс у DOM; вяртае, адбылося абнаўленне ў гэтым кадры.
+DxOyG5r0Jals6TJQln--Nw Межавыя ўмовы: суфікс адзінкі не адлюстроўваецца, выкарыстоўваюцца лічбы з фіксаванай шырынёй, каб пазбегнуць дрыгання пры лічэнні; калі празрыстасць усіх азнак не вышэйшая за `0.002`, аўтаматычна прыбіраецца вузел `<svg>`; `unmount()` дапушчае ідэмпатэнтнае выкліканне.
+@README.md/bg/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Наслагане за размерно маркиране в инженерното чертане
+OJZzgMED4-RZsNHxu-3l1A Векторно наслагване, което показва числови отметки в реално време върху рисувалната равнина на WebGPU. Остава ясно при екрани с висока плътност, без допълнителна за памет на текстури и шейдъри; след прибиране на линийката автоматично се демонтират възлите.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` е контейнерът, който приема наслагването; `spec_li` е масив от кортове за маркиране `[x, y, value_units, align, prefix]`, като `align` приема `0` (ляво подравняване), `1` (център), `2` (дясно подравняване), а `prefix` е произволен (напр. символ за диаметър `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опция `opt`: `span` (дължина на страната на видимата рамка, по подразбиране `128`), `font_size` (размер на шрифта в SVG потребителски единици, по подразбиране `3.25`), `ink` (масив от нормализирани RGB стойности), `flip_y` (обръщане на оста Y, за да съответства на WebGPU, където нагоре е положително, по подразбиране `true`), `count` (превъртане на цифрите съобразно прогреса, по подразбиране `true`), `slide` (офсет за плъзгащо влизане, по подразбиране `1.6`), `decimals` (брой десетични знаци, по подразбиране `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: обновява числата и позициите за всеки елемент според прогрес `0..1` и коефициента на мащаб в реално време; при приближаване на прогреса до `1` автоматично фиксира точно крайно значение, при липса на промени пропусква записите в DOM; връща дали в текущия кадър има обновяване.
+DxOyG5r0Jals6TJQln--Nw Гранични условия: не се показва суфикс за единици; използват се monospace цифри, за да се избегне трептене при смяна на стойностите; когато непрозрачността на всички етикети не превишава `0.002`, възелът `<svg>` се премахва автоматично; `unmount()` може да се извиква идемпотентно.
+@README.md/bn/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # প্রকৌশল চিত্রে মাত্রা নির্দেশক ওভারলে
+OJZzgMED4-RZsNHxu-3l1A WebGPU রেন্ডারিং প্লেনের সাথে সামঞ্জস্যপূর্ণ, বাস্তব-সময়ে সংখ্যাসূচক অ্যানোটেশন প্রদর্শনের ভেক্টর ওভারলে। উচ্চ-রেজোলিউশন স্ক্রিনে স্পষ্ট থাকে, বাড়তি টেক্সচার মেমোরি বা শেডার খরচ নেই; রুল ফিরিয়ে নেওয়া হলে নোড স্বয়ংক্রিয়ভাবে আনমাউন্ট হয়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` হলো ওভারলে ধারণকারী কন্টেইনার; `spec_li` হলো অ্যানোটেশন টুপল অ্যারে `[x, y, value_units, align, prefix]`, যার মধ্যে `align`-এর মান `0` (বাম-সংবাহন), `1` (কেন্দ্র), `2` (ডান-সংবাহন), `prefix` ঐচ্ছিক (যেমন ব্যাস চিহ্ন `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg ঐচ্ছিক `opt`: `span` (ভিউপোর্টের বাহুর দৈর্ঘ্য, ডিফল্ট `128`), `font_size` (SVG ইউজার ইউনিটে ফন্ট সাইজ, ডিফল্ট `3.25`), `ink` (RGB নরমালাইজড অ্যারে), `flip_y` (Y-অক্ষ ফ্লিপ করবে কিনা যাতে WebGPU-এর উপর-ইতিবাচক ব্যবস্থার সাথে মিলে যায়, ডিফল্ট `true`), `count` (প্রগ্রেস অনুযায়ী স্ক্রল-কাউন্টিং চলবে কিনা, ডিফল্ট `true`), `slide` (স্লাইড-ইন অফসেট, ডিফল্ট `1.6`), `decimals` (দশমিক স্থান সংখ্যা, ডিফল্ট `2`)।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: প্রতিটি আইটেমের `0..1` প্রগ্রেস ও রিয়েল-টাইম স্কেল ফ্যাক্টর অনুযায়ী সংখ্যা ও অবস্থান আপডেট করে; প্রগ্রেস `1`-এর কাছাকাছি হলে সঠিক চূড়ান্ত মানের সাথে স্ন্যাপ হয়, কোনো পরিবর্তন না থাকলে DOM লেখা টাই বাদ দেয়; বর্তমান ফ্রেমে আপডেট হয়েছে কি না সেটা রিটার্ন করে।
+DxOyG5r0Jals6TJQln--Nw সীমান্তিক শর্ত: ইউনিট সাক্ষেপ প্রদর্শন করা হয় না, কাউন্টিং-জিটার এড়াতে মোনোস্পেস ডিজিট ব্যবহার করা হয়; সব অ্যানোটেশনের অস্বচ্ছতা `0.002`-এর বেশি না হলে `<svg>` নোড স্বয়ংক্রিয়ভাবে সরানো হয়; `unmount()` আইডেমপোটেন্টভাবে কল করা যায়।
+@README.md/ca/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Capa de superposició d'acotació de dimensions en dibuix tècnic
+OJZzgMED4-RZsNHxu-3l1A Capa vectorial de superposició que, juntament amb el pla de dibuix WebGPU, mostra acotacions numèriques en temps real. A pantalles d'alta densitat de punts es manté nítida, sense cost addicional de memòria de textura ni de shaders; en replegar la regla, es desmunten automàticament els nodes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` és el contenidor que allotja la capa de superposició; `spec_li` és un tauler de tuples d'acotació `[x, y, value_units, align, prefix]`, on `align` pren el valor `0` (alineada a l'esquerra), `1` (centrada) o `2` (alineada a la dreta), i `prefix` és opcional (per exemple, el símbol de diàmetre `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opcions `opt`: `span` (longitud del costat del marc de vista, per defecte `128`), `font_size` (mida de la font en unitats d'usuari d'SVG, per defecte `3.25`), `ink` (tauler RGB normalitzat), `flip_y` (si s'ha d'invertir l'eix Y per ajustar-lo a WebGPU, on cap amunt és positiu, per defecte `true`), `count` (si la comptabilització ha d'evolucionar segons l'avanç, per defecte `true`), `slide` (desplaçament d'entrada per lliscament, per defecte `1.6`), `decimals` (nombre de decimals, per defecte `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: actualitza els valors numèrics i les posicions segons el progrés de cada element (`0..1`) i el factor d'escala en temps real; quan el progrés s'acosta a `1`, s'adsorbeix automàticament al valor final exacte, i si no hi ha cap canvi s'ometeix l'escriptura al DOM; retorna si en aquest fotograma s'ha produït una actualització.
+DxOyG5r0Jals6TJQln--Nw Condicions de límit: no s'hi mostren sufixos d'unitat i s'usen xifres de calada fixa per evitar tremolors en la comptabilització; quan la transparència de totes les acotacions no supera el valor `0.002`, es elimina automàticament el node `<svg>`; `unmount()` es pot cridar de forma idempotent.
+@README.md/ckb/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # بۆ پۆشیانی نیشانەی پێوانەی نەخشەبێنی ڕەوانگەری
+OJZzgMED4-RZsNHxu-3l1A بۆ پۆشیانێکی ڤێکتۆری کە لەگەڵ ڕووی نەخشەبڕدنی WebGPU هاوکاری دەکات بۆ پیشاندانی نیشانەی ژمارەیی لە ڕاستەوخۆ. لەسەر شاشەی وردەکاری بەرز ڕوون دەمێنێتەوە، بەبێ بارخستنی زیادەی بۆ یادەوەری ڤیدیۆیی تێکسچەر و shader، دوای گەڕانەوەی حێڵەبڕ بە ئۆتۆماتیکی گڵڵە دەردەبرێت.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` : `host` کۆنەینەرێکە بۆ گرتنی بۆ پۆشیان؛ `spec_li` زنجیرەیەکی توپلی نیشانە `[x, y, value_units, align, prefix]`ە، کە `align` دەتوانێت `0` (چەپ)، `1` (ناوەڕاست)، `2` (ڕاست) ب گرێت، `prefix` ئەواڵە (وەک نیشانەی قەتر `Ø `).
+xMJNWufXmf6CdWJMvtmsjg ئەواڵەکان `opt` : `span` (ڕوونای لای چوارچێوەی بینین، بنەڕەت `128`)، `font_size` (قەبارەی فۆنت بە یەکەی SVG، بنەڕەت `3.25`)، `ink` (زنجیرەی نرخی RGB لە 0 بۆ 1)، `flip_y` (ئایا تەوەری Y بچرێنرێت بۆ گونجاندن لەگەڵ WebGPU کە ئارای سەرەوە ڕەقەمە، بنەڕەت `true`)، `count` (ئایا ژمارەشمارکردن لەگەڵ پێشکەوتن هەڵبچێت، بنەڕەت `true`)، `slide` (لێدەری هاتن، بنەڕەت `1.6`)، `decimals` (ژمارەی ژمارەکانی دوای خاڵ، بنەڕەت `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` : بەپێی پێشکەوتنی هەر بڕیارێکی `0..1` و گەرداوی ڕاستەوخۆ، ژمارە و شوێن نوێ دەکرێنەوە؛ کاتی پێشکەوتن نزیک `1` بوو، بە ئۆتۆماتیکی بۆ نرخی کۆتایی ڕاستگۆڕ دەگیرێت، کاتێک گۆڕانکاری نییە نووسینی DOM ڕادەبڕێتەوە؛ دەگەڕێنەوە ئایا لەم فریمەدا نوێکردنەوە ڕوویداوە.
+DxOyG5r0Jals6TJQln--Nw شریتی سنووری: پاشگۆیی یەکە پیشان نادرێت، ژمارەی یەک‌پانی (monospace) بۆ کەمکردنەوەی هەڵپەڕینی ژمارەشمارکردن بەکاردەهێنرێت؛ کاتی شەفافیەتی هەموو نیشانەکان لەسەر `0.002` زۆرنەبووبێت، گڵڵەی `<svg>` بە ئۆتۆماتیکی دەردەبرێتەوە؛ `unmount()` دەتوانرێت بە شێوەیەکی idempotent بخرێتە جێبەجێ.
+@README.md/cs/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Vrstva kót rozměrů v technické kresbě
+OJZzgMED4-RZsNHxu-3l1A Vektorová vrstva zobrazení reálných číselných kót, která spolupracuje s kreslicím plátnem WebGPU. Na displejích s vysokým rozlišením zůstává ostrá, bez dodatečných nákladů na texturovou paměť a shadery; po stažení kót se uzel automaticky odpojí.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` je kontejner nesoucí vrstvu; `spec_li` je pole kótovacích trojic `[x, y, value_units, align, prefix]`, kde `align` nabývá hodnot `0` (zarovnání vlevo), `1` (střed), `2` (zarovnání vpravo); `prefix` je volitelný (např. symbol průměru `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Možnosti `opt`: `span` (délka hrany viewportu, výchozí `128`), `font_size` (velikost písme v uživatelských jednotkách SVG, výchozí `3.25`), `ink` (normalizované pole RGB), `flip_y` (zda převrátit osu Y pro shodu s WebGPU, kde nahoru je kladný směr, výchozí `true`), `count` (zda při pokroku provádět kroužkové inkrementování, výchozí `true`), `slide` (ofs zasunutí, výchozí `1.6`), `decimals` (počet desetinných míst, výchozí `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: podle pokroku `0..1` každé položky a aktuálního měřítka aktualizuje čísla i pozice; když se pokrok blíží k `1`, automaticky se přichytí na přesnou koncovou hodnotu; při bezvýznamné změně přeskočí zápis do DOM; vrací, zda se ve tomto snímku uskutečnila aktualizace.
+DxOyG5r0Jals6TJQln--Nw Mezní podmínky: jednotkové přípony se nezobrazují, používají se monospační číslice, aby se předešlo chvění při inkrementaci; když je průhlednost všech kót nejvýše `0.002`, uzel `<svg>` se automaticky odstraní; `unmount()` lze volat idempotentně.
+@README.md/cy/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Haen Arwyneb Nodweddu Maint Darlennu Peirindraidd
+OJZzgMED4-RZsNHxu-3l1A Haen arwyneb fectorol sy'n dangos nodiadau gwerthweddol amser real gyda phlân darlunio WebGPU. Ar sgriniau uchel-didrediad, mae'n aros yn glir, heb orffwysiad ymarferol o VRAM gwead na shader. Ar ôl i'r rhoddir gael ei hollwng, diddodir y nodyn yn awtomatig.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` yw'r cymhlyg sy'n cario'r haen arwyneb; `spec_li` yw rhestr tblem nodweddu `[x, y, value_units, align, prefix]`, lle mae gwerthoedd `align` yn `0` (chwith-alinio), `1` (canol), `2` (dde-alinio), ac mae `prefix` yn dewisol (e.e., symbol diametr `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Dewisiadau `opt`: `span` (hyd ochr y ffin, diofyn `128`), `font_size` (maint ffont uned defnyddiwr SVG, diofyn `3.25`), `ink` (rhestr normalised RGB), `flip_y` (a newid cyfeiriad yr echelin Y i gyfaddawysio â phositif-i-fyny WebGPU, diofyn `true`), `count` (a gyfrif cynyddol yn dilyn cynnydd, diofyn `true`), `slide` (rhywymediad slyd-i-mewn, diofyn `1.6`), `decimals` (nifer lleoedd degol, diofyn `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: yn diweddaru rhifau a lleoliadau yn ôl cynnydd `0..1` fesul eitem a ffactor graddfa amser real; pan fo cynnydd yn agosáu at `1`, llyfnhau'n awtomatig at y gwerth terfynol manwl; sarchwilio ysgrifennu DOM pan nad oes newid; yn dychwelyd a ddigwyddodd diweddariad yn y ffram hon.
+DxOyG5r0Jals6TJQln--Nw Amodau ffin: dim olenni uned yn cael eu dangos; defnyddio rhifau lled cyson i atal dirgryniad cyfrif; pan fo trawsedd pob nodyn yn is na `0.002`, tynnir y nodyn `<svg>` yn awtomatig; gellir alw `unmount()` yn bwerus.
+@README.md/da/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Overlay for målnoteringer i tekniske tegninger
+OJZzgMED4-RZsNHxu-3l1A Vektor-overlay, der viser numeriske målnoteringer i realtid på WebGPU-tegningsfladen. Skarpt på højopløselige skærme uden ekstra teksturhukommelse eller shader-overhead. Noderne afmonteres automatisk, når målestokken trækkes tilbage.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` er containeren, der bærer overlayet; `spec_li` er et array af måltupler `[x, y, value_units, align, prefix]`, hvor `align` kan have værdien `0` (venstrestillet), `1` (centreret) eller `2` (højrestillet), og `prefix` er valgfri (f.eks. diameter-symbolet `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Valgemulighed `opt`: `span` (kantlængde for visningsrammen, standard `128`), `font_size` (skriftstørrelse i SVG-brugerenheder, standard `3.25`), `ink` (normaliseret RGB-array), `flip_y` (om Y-aksen skal vendes, så op er positiv i WebGPU, standard `true`), `count` (om der tælles rullende med fremdriften, standard `true`), `slide` (indskydningsforskydning, standard `1.6`), `decimals` (antal decimaler, standard `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Opdaterer tal og positioner efter hver postens `0..1`-fremdrift og realtidsskaleringsfaktor; når fremdriften nærmer sig `1`, snaples den automatisk til den præcise endværdi, og hvis intet ændres, springes DOM-skrivningen over; returnerer, om der opstod en opdatering i denne frame.
+DxOyG5r0Jals6TJQln--Nw Grænsetilfælde: Enhedssuffiks vises ikke, og fastbredde-cifre bruges for at undgå tællerygning; når alle annotationers transparens er `0.002` eller lavere, fjernes `<svg>`-noden automatisk; `unmount()` kan kaldes idempotent.
+@README.md/de/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Bemaßungs-Overlay für technische Zeichnungen
+OJZzgMED4-RZsNHxu-3l1A Vektor-Overlay, das Echtzeit-Maßwerte auf der WebGPU-Fläche darstellt. Bleibt auf HiDPI-Displays scharf, verursacht keinen zusätzlichen VRAM-Verbrauch für Texturen oder Shader-Overhead und entlädt die Knoten automatisch, sobald die Maßstäbe eingeklappt sind.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ist der Container, der das Overlay trägt; `spec_li` ist ein Array von Bemaßungs-Tupeln `[x, y, value_units, align, prefix]`, wobei `align` den Wert `0` (linksbündig), `1` (zentriert) oder `2` (rechtsbündig) annimmt und `prefix` optional ist (z. B. das Durchmesserzeichen `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Optionen `opt`: `span` (Viewport-Seitenlänge, Standard: `128`), `font_size` (Schriftgröße in SVG-Benutzereinheiten, Standard: `3.25`), `ink` (normalisiertes RGB-Array), `flip_y` (ob die Y-Achse invertiert wird, um WebGUs Konvention mit nach oben = positiv zu entsprechen, Standard: `true`), `count` (ob beim Fortschritt hochgezählt wird, Standard: `true`), `slide` (Einschiebeversatz, Standard: `1.6`), `decimals` (Anzahl der Dezimalstellen, Standard: `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Aktualisiert die Zahlen und Positionen anhand des Fortschritts (`0..1`) pro Element und eines Echtzeit-Skalierungsfaktors; wird bei Fortschritt nahe `1` automatisch auf den exakten Endwert gesnapt und DOM-Schreibvorgänge übersprungen, wenn sich nichts geändert hat; gibt zurück, ob in der aktuellen Frame ein Update stattgefunden hat.
+DxOyG5r0Jals6TJQln--Nw Grenzfälle: Es werden keine Einheitensuffixe angezeigt und Monospace-Ziffern verwendet, um Zähl-Jitter zu vermeiden; beträgt die Transparenz aller Bemaßungen ≤ `0.002`, wird der `<svg>`-Knoten automatisch entfernt; `unmount()` ist idempotent aufrufbar.
+@README.md/el/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Υπόγραφο Σημάνσεων Διαστάσεων Τεχνικού Σχεδιασμού
+OJZzgMED4-RZsNHxu-3l1A Διανυσματικό υπόγραφο σε συνεργασία με το επίπεδο απόδοσης WebGPU για εμφάνιση αριθμητικών σημάτων σε πραγματικό χρόνο. Διατηρεί καθαρότητα σε οθόνες υψηλής πυκνότητας, χωρίς επιπλέον κόστος μνήμης υφασμάτων ή shader, με αυτόματη αποσύνδεση κόμβων μετά την απόκρυψη του κανόνα.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: Το `host` είναι η επιφάνεια υποδοχής του υπογράφου; το `spec_li` είναι πίνακας δεδομένων σημάνσεων `[x, y, value_units, align, prefix]`, όπου το `align` δέχεται `0` (αριστερή ευθυγράμμιση), `1` (κεντραρισμένη), `2` (δεξιά ευθυγράμμιση), και το `prefix` είναι προαιρετικό (π.χ. σύμβολο διαμέτρου `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Επιλογές `opt`: `span` (μήκος πλευράς πλαισίου προβολής, προεπιλογή `128`), `font_size` (μέγεθος γραμματοσειράς σε μονάδες χρήστη SVG, προεπιλογή `3.25`), `ink` (κανονικοποιημένη RGB διάταξη), `flip_y` (αν θα ανατραπεί ο άξονας Y ώστε να ταιριάζει με το WebGPU όπου προς τα πάνω είναι θετικό, προεπιλογή `true`), `count` (αν γίνεται κυλιόμενη μέτρηση με την πρόοδο, προεπιλογή `true`), `slide` (αποκλίνουσα ολίσθησης, προεπιλογή `1.6`), `decimals` (ψηφία δεκαδικού, προεπιλογή `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Ανανέωση αριθμών και θέσεων βάσει προόδου `0..1` ανά στοιχείο και πραγματικού συντελεστή κλίμακας; όταν η πρόοδος πλησιάζει το `1`, γίνεται αυτόματη προσκόλληση στην ακριβή τελική τιμή; όταν δεν υπάρχει αλλαγή, παραλείπεται η εγγραφή στο DOM; επιστρέφει αν επήλθε ανανέωση στο τρέχον πλαισίωμα.
+DxOyG5r0Jals6TJQln--Nw Συνοριακές συνθήκες: δεν εμφανίζεται επίθεμα μονάδας, χρησιμοποιούνται ψηφία σταθερού πλάτους για αποφυγή παραλλαγής στη μέτρηση; όταν η διαφάνεια όλων των σημάνσεων δεν υπερβαίνει το `0.002`, αφαιρείται αυτόματα ο κόμβος `<svg>`; η κλήση `unmount()` είναι ιδεμπίδω.
+@README.md/en/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Engineering Dimension Annotation Overlay
+OJZzgMED4-RZsNHxu-3l1A A vector overlay that renders real-time numeric annotations alongside the WebGPU drawing plane. Stays crisp on high-DPI displays, with no extra texture memory or shader overhead; nodes are automatically unmounted once the ruler is retracted.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` is the container that hosts the overlay; `spec_li` is an array of annotation tuples `[x, y, value_units, align, prefix]`, where `align` takes `0` (left), `1` (center), or `2` (right), and `prefix` is optional (e.g. the diameter symbol `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Options in `opt`: `span` (viewport edge length, default `128`), `font_size` (font size in SVG user units, default `3.25`), `ink` (normalized RGB array), `flip_y` (flip the Y axis to match WebGPU's positive-up, default `true`), `count` (roll digits with progress, default `true`), `slide` (slide-in offset, default `1.6`), `decimals` (decimal places, default `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: updates the numeric values and positions for each item based on its `0..1` progress and a real-time scale factor; automatically snaps to the exact final value when progress approaches `1`, and skips DOM writes when nothing has changed; returns whether an update was performed this frame.
+DxOyG5r0Jals6TJQln--Nw Edge cases: no unit suffix is shown; monospaced digits prevent counting jitter; when every annotation's opacity is at or below `0.002`, the `<svg>` node is automatically removed; `unmount()` is idempotent.
+@README.md/eo/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Superavido de Dimensiaj Anotaĵoj por Inĝeniera Desegno
+OJZzgMED4-RZsNHxu-3l1A Vektora superavido, kiu pare al la WebGPU-desa pano montras realtempan numeran anotadon. Ĝi restas klara sur altresoluciaj ekranoj, sen aldona tekstura VRAM kaj ŝadlerŝarĝo; post retroiro de la skalo, la nodo estas aŭtomate demuntita.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` estas la ujo, kiu enhavas la superavidon; `spec_li` estas masivo de anotaciaj tuploj `[x, y, value_units, align, prefix]`, kie `align` prenas `0` (maldekstre aligita), `1` (centrita), `2` (dekstre aligita); `prefix` estas elektinda (ekz. la diametrsimbolo `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opcioj `opt`：`span` (flanka longeco de la vidkadro, defaŭlte `128`), `font_size` (SVG-uzunua fontgrando, defaŭlte `3.25`), `ink` (RGB-normalizita masivo), `flip_y` (ĉu inversigi la Y-akson por kongrui kun WebGPU, kie supren estas pozitiva, defaŭlte `true`), `count` (ĉu ruli nombrilon laŭ progreso, defaŭlte `true`), `slide` (ŝliĝanta devalo, defaŭlte `1.6`), `decimals` (nombro da decimaloj, defaŭlte `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：Laŭ la `0..1`-progoso de ĉiu ero kaj la realtempa proporcifaktoro ĝi ĝisdatigas la numerojn kaj poziciojn; kiam la progeso proksimiĝas al `1`, ĝi aŭtomate gluiĝas al la ekzakta fina valoro; sen ŝanĝoj ĝi preterpasas DOM-skribon; revenas ĉu ĉi-kriza ĝisdatigo okazis.
+DxOyG5r0Jals6TJQln--Nw Limkondicioj: Oni ne montras unuajn sufiksojn; oni uzas egaldiaj ciferojn por eviti nombrilan tremon. Kiam la opakeco de ĉiuj anotadoj ne superas `0.002`, la `<svg>`-nodo estas aŭtomate forigita; `unmount()` povas esti idempotente vokata.
+@README.md/es/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Capa de superposición de anotaciones de cotas para dibujo técnico
+OJZzgMED4-RZsNHxu-3l1A Capa de superposición vectorial que muestra anotaciones numéricas en tiempo real junto al plano de dibujo de WebGPU. Se mantiene nítida en pantallas de alta densidad, sin memoria de texturas ni sobrecoste de shaders adicionales, y desmonta automáticamente los nodos cuando se retrae la regla.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` es el contenedor que aloja la superposición; `spec_li` es un arreglo de tuplas de anotación `[x, y, value_units, align, prefix]`, donde `align` toma `0` (alineación izquierda), `1` (centrado) o `2` (alineación derecha), y `prefix` es opcional (p. ej., el símbolo de diámetro `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opciones `opt`: `span` (longitud del lado del marco de vista, por defecto `128`), `font_size` (tamaño de fuente en unidades de usuario SVG, por defecto `3.25`), `ink` (arreglo RGB normalizado), `flip_y` (si se invierte el eje Y para coincidir con WebGPU, donde hacia arriba es positivo, por defecto `true`), `count` (si se cuenta de forma progresiva según el avance, por defecto `true`), `slide` (desplazamiento de deslizamiento de entrada, por defecto `1.6`), `decimals` (número de decimales, por defecto `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: actualiza los números y las posiciones según el avance `0..1` de cada elemento y el factor de escala en tiempo real; cuando el avance se aproxima a `1`, se ajusta automáticamente al valor final exacto, omite las escrituras al DOM si no hay cambios y devuelve si se produjo una actualización en este fotograma.
+DxOyG5r0Jals6TJQln--Nw Condiciones límite: no se muestra el sufijo de unidad y se usan cifras de ancho fijo para evitar el temblor del conteo; cuando la opacidad de todas las anotaciones no supera `0.002`, se elimina automáticamente el nodo `<svg>`; `unmount()` puede invocarse de forma idempotente.
+@README.md/et/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Insenerijoonistuse mõõtmete märkimise ülekate
+OJZzgMED4-RZsNHxu-3l1A WebGPU kujunduspinna koostöös reaalajas arvulisi märgistusi kuvav vektorikiht. Suure eraldusvõimega ekraanidel jääb selgeks, ilma lisaks tekstuurimälumaksmata ja shaderi kulu. Pärast lineaali kokkuvoldimist eemaldatakse sõlm automaatselt.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` on kihti kandev konteiner; `spec_li` on märgistustuplede massiiv `[x, y, value_units, align, prefix]`, kus `align` võtab väärtuse `0` (vasakjoondus), `1` (keskendamine), `2` (paremjoondus), `prefix` on valikuline (nt läbimõõdu sümbol `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Valikud `opt`: `span` (vaatekasti külje pikkus, vaikimisi `128`), `font_size` (SVG kasutajaidendi fonti suurus, vaikimisi `3.25`), `ink` (RGB normeeritud massiiv), `flip_y` (kas pöörata Y-telge, et vastaks WebGPU positiivsele üles suunale, vaikimisi `true`), `count` (kas edasiminekuga rullitult lugeda, vaikimisi `true`), `slide` (libisemiskaldus, vaikimisi `1.6`), `decimals` (koma järgune tänamärkide arv, vaikimisi `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: iga elementi `0..1` edasiminekuga ja reaalajas skaleerit teguriga arvud ja asendid uuendatakse; edasiminekule `1` lähenedes kinnitatakse automaatselt täpse lõppväärtusele; muutuste puudumisel vahelejäetakse DOM-i kirjutamine; tagastab, kas käesoleval kaadril toimus uuendus.
+DxOyG5r0Jals6TJQln--Nw Piirtingimused: ühikuliidet ei kuvata; kasutatakse fikseeritud laiusega numbreid, et vältida lugemise kolinemist; kui kõikide märgistuste läbipaistvus ei ületa `0.002`, eemaldatakse `<svg>` sõlm automaatselt; `unmount()` on idempotentne.
+@README.md/eu/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Marrazketa teknikoko dimentsio-etiketen gainjartze geruza
+OJZzgMED4-RZsNHxu-3l1A WebGPU marrazketa-planoarekin batera denbora errealeko balio-etiketak erakusten dituen gainjartze bektoriala. Bereizmen handiko pantailan argi mantentzen da, testura-memoriarik eta shader-kosturik gehigarririk gabe; erregela bildu ondoren nodoak automatikoki deskargatzen dira.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` gainjartzea jasotzen duen edukiontzia da; `spec_li` etiketa-tuplen arraya da `[x, y, value_units, align, prefix]`, non `align` balioak `0` (ezkerreko lerrokatzea), `1` (erdiko lerrokatzea), `2` (eskuineko lerrokatzea) diren, eta `prefix` hautazkoa da (adibidez, diametro-ikurra `Ø `).
+xMJNWufXmf6CdWJMvtmsjg `opt` aukerak: `span` (ikuspuntu-koadroaren albo-luzera, lehenetsia `128`), `font_size` (SVG erabiltzaile-unitateetako letra-tamaina, lehenetsia `3.25`), `ink` (RGB balio normalizatuen arraya), `flip_y` (Y ardatza irauliko den WebGPUren goranzko positiboarekin bat egiteko, lehenetsia `true`), `count` (aurrerapenarekin batera zenbatuko den kontagailua, lehenetsia `true`), `slide` (sartze-desplazamendua, lehenetsia `1.6`), `decimals` (hamartarren kopurua, lehenetsia `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: elementu bakoitzaren `0..1` aurrerapenaren eta denbora errealeko eskala-faktorearen arabera zenbakiak eta posizioak eguneratzen ditu; aurrerapena `1`etik gertu dagoenean automatikoki itsasten da azken balio zehatzera; aldaketarik ez dagoenean DOM idazketa saihesten du; fotograma honetan eguneraketarik gertatu den itzultzen du.
+DxOyG5r0Jals6TJQln--Nw Erpin-baldintzak: ez du unitate-atzerizkirik erakusten; zifra monóespaziatuak erabiltzen ditu kontaketaren dardara saihesteko; etiketa guztien opakutasuna `0.002` edo txikiagoa denean, `<svg>` nodoa automatikoki kentzen da; `unmount()` modu idempotentean dei daiteke.
+@README.md/fa/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # لایهٔ روکش ارجاع اندازه‌ها در ترسیم فنی
+OJZzgMED4-RZsNHxu-3l1A لایهٔ روکش برداری است که به‌همراه صفحهٔ ترسیم WebGPU ارجاع‌های عددی بلادرنگ را نمایش می‌دهد. بر نمایشگرهای با تراکم پیکسل بالا واضح می‌ماند، بدون بار اضافهٔ حافظهٔ بافت و شیدر؛ پس از جمع شدن خط‌کش، گره به‌طور خودکار از بار خارج می‌شود.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` : `host` ظرف نگهدارندهٔ لایهٔ روکش است؛ `spec_li` آرایه‌ای از تپل‌های ارجاع `[x, y, value_units, align, prefix]` است که در آن `align` مقدار `0` (چینش چپ)، `1` (مرکز) یا `2` (چینش راست) را می‌گیرد و `prefix` اختیاری است (مانند نم قطر `Ø `).
+xMJNWufXmf6CdWJMvtmsjg گزینه‌های `opt` : `span` (طول ضلع چارچوب دید، پیش‌فرض `128`)، `font_size` (اندازهٔ قلم به‌عنوان واحد کاربر SVG، پیش‌فرض `3.25`)، `ink` (آرایهٔ نرمال‌شدهٔ RGB)، `flip_y` (معکوس‌کردن محور Y برای تطبیق با WebGPU که مثبت به‌سوی بالا است، پیش‌فرض `true`)، `count` (شمارش غلتانی همراه با پیشرفت، پیش‌فرض `true`)، `slide` (جابه‌جایی ورود، پیش‌فرض `1.6`)، `decimals` (تعداد ارقام اعشار، پیش‌فرض `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` : با توجه به پیشرفت `0..1` هر قلم و ضریب مقیاس بلادرنگ، اعداد و موقعیت‌ها به‌روزرسانی می‌شوند؛ هنگامی که پیشرفت به `1` نزدیک می‌شود، به‌طور خودکار به مقدار پایانی دقیق می‌چسبد و در صورت عدم تغییر، نوشتن به DOM رد می‌شود؛ مقدار بازگشتی نشان‌دهندهٔ به‌روزرسانی در این فریم است.
+DxOyG5r0Jals6TJQln--Nw شرایط مرزی: پسوند واحد نمایش داده نمی‌شود و از اعداد با عرض ثابت استفاده می‌شود تا لرزش شمارش جلوگیری شود؛ در صورتی که شفافیت همهٔ ارجاع‌ها بیشتر از `0.002` نباشد، گره `<svg>` به‌طور خودکار حذف می‌شود؛ `unmount()` قابلیت فراخوانی ایدمپتان دارد.
+@README.md/fi/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Tekniikan piirtojen mittausmerkintö-yläkerros
+OJZzgMED4-RZsNHxu-3l1A Vektoripohjainen yläkerros, joka yhdessä WebGPU:n piirtoalustan kanssa näyttää reaaliaikaiset numeeriset merkinnöt. Jää teräväksi korkean resoluution näytöillä, ei lisätextuurimuistia tai shader-kuormitusta; kun asteikot vedetään pois, solmut puretaan automaattisesti.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` on yläkerroksen kontena; `spec_li` on merkintätupleiden taulukko `[x, y, value_units, align, prefix]`, jossa `align` voi olla `0` (vasen sivu), `1` (keskitetty) tai `2` (oikea sivu), ja `prefix` on valinnainen (esim. halkaisumerkki `Ø `).
+xMJNWufXmf6CdWJMvtmsjg `opt`: `span` (näkyalueen sivun pituus, oletusarvo `128`), `font_size` (SVG:n käyttäjäyksiköissä määritetty fonttikoko, oletusarvo `3.25`), `ink` (RGB:n normalisoitu taulukko), `flip_y` (käännetäänkö Y-akseli WebGPU:n ylöspäin positiivisen koordinaatiston mukaiseksi, oletusarvo `true`), `count` (käytetäänkö edistyksen mukaista rullalukua, oletusarvo `true`), `slide` (liukuvirran siirto, oletusarvo `1.6`), `decimals` (desimaalikohtien määrä, oletusarvo `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: päivittää kunkin merkinnän luvut ja sijoitukset sen `0..1`-edistyksen ja reaaliaikaisen mittakaava-tekijän perusteella; kun edistyminen on lähellä `1`-arvoa, lukitsee automaattisesti tarkan lopullisen arvon; muutosten puuttuessa ohittaa DOM-kirjoitukset; palauttaa, tapahtuiko päivitys tällä kehyksellä.
+DxOyG5r0Jals6TJQln--Nw Reunaehdot: yksikköliitteitä ei näytetä; monoleveyksiä numeroita käytetään lukujen nytkymisen välttämiseksi; kun kaikkien merkintöjen läpinäkyvyys on enintään `0.002`, `<svg>`-solmu puretaan automaattisesti; `unmount()` voidaan kutsua idempotentisti.
+@README.md/fr/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Calque de cotation dimensionnelle pour dessin technique
+OJZzgMED4-RZsNHxu-3l1A Calque vectoriel affichant des cotes numériques en temps réel sur le plan de rendu WebGPU. Rendu net sur les écrans haute densité, sans coût supplémentaire en mémoire texture ni en shader. Les nœuds sont automatiquement démontés une fois les règles rétractées.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` : `host` est le conteneur accueillant le calque superposé ; `spec_li` est un tableau de n-uplets de cotation `[x, y, value_units, align, prefix]`, où `align` prend la valeur `0` (alignement à gauche), `1` (centré) ou `2` (alignement à droite), et `prefix` est facultatif (par ex. le symbole de diamètre `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Options `opt` : `span` (côté de la fenêtre de visualisation, valeur par défaut `128`), `font_size` (taille de police en unités SVG utilisateur, valeur par défaut `3.25`), `ink` (tableau RGB normalisé), `flip_y` (inversion de l'axe Y pour correspondre au repère WebGPU où le haut est positif, valeur par défaut `true`), `count` (décompte incrémental selon la progression, valeur par défaut `true`), `slide` (décalage d'animation de glissement, valeur par défaut `1.6`), `decimals` (nombre de décimales, valeur par défaut `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` : met à jour les chiffres et les positions en fonction de la progression `0..1` de chaque élément et du facteur d'échelle en temps réel ; lorsque la progression approche de `1`, la valeur est automatiquement ajustée à la valeur finale exacte, et l'écriture DOM est omise en l'absence de modification ; renvoie un booléen indiquant si une mise à jour a eu lieu dans cette frame.
+DxOyG5r0Jals6TJQln--Nw Conditions limites : aucun suffixe d'unité n'est affiché ; des chiffres à chasse fixe sont utilisés pour éviter les scintillements pendant le décompte ; lorsque la transparence de l'ensemble des cotes est inférieure ou égale à `0.002`, le nœud `<svg>` est automatiquement retiré ; `unmount()` peut être appelé de manière idempotente.
+@README.md/ga/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Ciseal chomhshuite nótaí tomaid do léaráidí innealtóireachta
+OJZzgMED4-RZsNHxu-3l1A Ciseal veictear chomhshuite a thaispeánann nótaí uimhriúla in am fíor i gcomhar le hachar cruthaithe WebGPU. Fanann sí soiléir ar scátháin ard-réiteach, gan chosnamh cuimhne teicseire bhreise ná costais ghéaraighéara; díorthaítear na nodanna go huathoibríocht nuair a mbíonn an scála tarraingthe isteach.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: is é `host` an t-aonad a iompraíonn an ciseal chomhshuite; is asclann tairbhíochán nótaí `spec_li` `[x, y, value_units, align, prefix]`, áit a nglacann `align` `0` (líneáil ar chlé), `1` (i lár), `2` (líneáil ar dheis), agus `prefix` roghnach (m.sh. an tsiombail trasgheachta `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Roghanna `opt`: `span` (fad taobh an fhráma amhairc, réamhshuim `128`), `font_size` (méid an fhónta i n-aonaid úsáideora SVG, réamhshuim `3.25`), `ink` (asclean RGB normalaithe), `flip_y` (an fliuchfar an ais Y chun a bheith ag teacht le treoshuíomh WebGPU áit a bhfuil an treo uas-threo dearfach, réamhshuim `true`), `count` (an gcomhaireofar de réir casta, réamhshuim `true`), `slide` (éagán sáile, réamhshuim `1.6`), `decimals` (líon na n-ádaimh deachúla, réamhshuim `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: nuashonraíonn sé na huimhreacha agus na suíomh de réir casta `0..1` in aghaidh gach eitear agus fachtóir scála am-fíor; nuair a bhíonn an casta ag teacht in aice le `1`, greamóidh sé go huathoibríocht ar an luach deiridh cruinn; leagtar as scríobhachtaí DOM nuair nach bhfuil aon athrú ann; filltear an bhfuil nuashonrú tarlaithe sa fhreám seo.
+DxOyG5r0Jals6TJQln--Nw Coinníollacha teorann: ní thaispeántar iolair aonaid; úsáidtear digití comhleitheadacha chun tarcham comhaireachta a sheachaint; nuair nach bhfuil trédhearcacht na nótaí go léir níos airde ná `0.002`, baintear an nod `<svg>` go huathoibríocht; is féidir `unmount()` a ghlaoch go comhionannach.
+@README.md/gd/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Còmhrag Aonadan Tomhais air Dreach Innleireachd
+OJZzgMED4-RZsNHxu-3l1A Còmhrag vectair a sheallaidh aonadan àireamhach fìor-ùine a tha a' co-obrachadh ri plèana càraidh WebGPU. A' cumail soilleir air scrionaichean àird-shoilleireachd, gun chosgais cuimhne teacsar no gineadair a bharr, a' toir air falbh nodan gu fèin-ghluasadach às deidh dhan rèimh a bhith air a tharraing air ais.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: is e `host` an t-àidsean a bheir an còmhrag; is e `spec_li` earràidh tuinn anan tomhais `[x, y, value_units, align, prefix]`, far a bheir `align` luach `0` (cothromachadh clì), `1` (cothromachadh meadhanach), `2` (cothromachadh deas), agus tha `prefix` roghnach (m.e. comharra trast-thomais `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Roghainnean `opt`: `span` (fad taobh a' bhogsa-seallaidh, àbhaisteach `128`), `font_size` (meud cruth-clò ann an aonadan cleachdaiche SVG, àbhaisteach `3.25`), `ink` (earràidh nòrmaichte RGB), `flip_y` (a bheil an axis Y a' tionndadh gus co-aontachadh ri WebGPU far a bheil suas deimhneach, àbhaisteach `true`), `count` (a bheil cunnt sgrùlaichte a-rèir adhart, àbhaisteach `true`), `slide` (eas-dhàimh sleamhnachaidh, àbhaisteach `1.6`), `decimals` (àireamh figearan deicheach, àbhaisteach `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: a' ùrachadh nan àireamhan agus nan suidheachaidhean a-rèir adhart `0..1` gach nì agus factar co-mheas fìor-ùine; nuair a bhios adhart faisg air `1`, a' glacadh gu luach deireannach mionaideach gu fèin-ghluasadach, a' seachnadh sgrìobhadh DOM nuair nach eil atharrachadh ann; a' tilleadh an robh ùrachadh anns an fhram sa bha.
+DxOyG5r0Jals6TJQln--Nw Condaithean crìche: chan eil eas-ainmearan aonadan a' nochdadh, tha figearan aon-fhad a' cleachdadh gus caolachadh cunnt a sheachnadh; nuair nach eil tracadh nan aonadan uile nas àirde na `0.002`, a' toir air falbh nod `<svg>` gu fèin-ghluasadach; faodar `unmount()` a ghairm gu h-idempotent.
+@README.md/gl/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Capa superposta de anotación de cotas en deseño enxeñeril
+OJZzgMED4-RZsNHxu-3l1A Capa vectorial superposta que amosa anotacións numéricas en tempo real no plano de renderización de WebGPU. Mantén a nitidez en pantallas de alta densidade de píxeis, sen sobrecarga adicional de memoria de textura nin de shaders; unha vez contraída a regra, descarganse os nodos automaticamente.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` é o contedor que acolle a capa superposta; `spec_li` é un array de tuplas de anotación `[x, y, value_units, align, prefix]`, onde `align` adoitae `0` (axuste á esquerda), `1` (centrado), `2` (axuste á dereita), e `prefix` é opcional (por exemplo, o símbolo de diámetro `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opcións `opt`: `span` (lonxitude do lado do encadramento, valor por defecto `128`), `font_size` (tamaño de letra en unidades de usuario SVG, valor por defecto `3.25`), `ink` (vector normalizado RGB), `flip_y` (se se inverte o eixe Y para axustar á convención de WebGPU onde o positivo é cara arriba, valor por defecto `true`), `count` (se se conta co desprazamento do progreso, valor por defecto `true`), `slide` (desprazamento de deslizamento, valor por defecto `1.6`), `decimals` (número de decimais, valor por defecto `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: actualiza os números e posicións segundo o progreso `0..1` de cada elemento e o factor de escala en tempo real; cando o progreso se achega a `1`, adhérese automaticamente ao valor final exacto; se non hai cambios, omítense as escrituras ao DOM; devolve se se produciu actualización no actual cadro.
+DxOyG5r0Jals6TJQln--Nw Conditións límite: non se amosan sufixos de unidade; úsanse cifras monoespaziadas para evitar oscilacións na contaxe; se a opacidade de todas as anotacións non supera `0.002`, retírase automaticamente o nodo `<svg>`; `unmount()` pode chamarse de forma idempotente.
+@README.md/gu/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ઇન્જિનિયરિંગ ડ્રોઇંગ માપાંકન ઓવરલેય
+OJZzgMED4-RZsNHxu-3l1A WebGPU રેન્ડરિંગ પ્લેન સાથે રિયલ-ટાઇમ નમ્બરિકલ એનોટેશન બતાવતું વેક્ટર ઓવરલેય. ઊંચી રિઝોલ્યુશન સ્ક્રીન પર સ્પષ્ટતા જાળવી રાખે છે, વધારાના ટેક્સચર મેમરી અને શેડર ઓવરહેડ વિના; રૂલર પાછું હટાવ્યા પછી નોડ્સ સ્વચાલિત રીતે અનમાઉન્ટ થાય છે.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` એ ઓવરલેય ધરાવતું કન્ટેનર છે; `spec_li` એ એનોટેશન ટ્યુપલ આરે `[x, y, value_units, align, prefix]` છે, જેમાં `align` `0` (ડાબી ટેબિંગ), `1` (મધ્યમાં), `2` (જમણી ટેબિંગ) લે છે, `prefix` વૈકલ્પિક છે (દા.ત. વ્યાસ ચિહ્ન `Ø `).
+xMJNWufXmf6CdWJMvtmsjg વિકલ્પ `opt`: `span` (દૃશ્ય ફ્રેમ બાજુની લંબાઈ, ડિફોલ્ટ `128`), `font_size` (SVG યુઝર યુનિટ ફોન્ટ સાઈઝ, ડિફોલ્ટ `3.25`), `ink` (RGB નોર્મલાઇઝેડ એરે), `flip_y` (Y-અક્ષ ઉલટાવવાનો છે કે નહીં જે WebGPU ની ઉપર-ધન યોગ્યતા માટે, ડિફોલ્ટ `true`), `count` (પ્રગતિના પ્રમાણે સ્ક્રોલિંગ કાઉન્ટ, ડિફોલ્ટ `true`), `slide` (સ્લાઇડ-ઇન ઓફસેટ, ડિફોલ્ટ `1.6`), `decimals` (દશમિક અંકો, ડિફોલ્ટ `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: દરેક ટેક્સ્ટ માટે `0..1` પ્રગતિ અને રિયલ-ટાઇમ સ્કેલિંગ ફેક્ટર પ્રમાણે ડિજિટ્સ અને પોઝિશન અપડેટ કરે છે; પ્રગતિ `1` ની નજીક હોય ત્યારે સ્પષ્ટ અંતિમ મૂલ્ય પર ઓટો-સ્ટિક થાય છે, કોઈ ફેરફાર ન હોય ત્યારે DOM લેખન ટાળે છે; વર્તમાન ફ્રેમમાં અપડેટ થઈ છે કે નહીં તે પરત કરે છે.
+DxOyG5r0Jals6TJQln--Nw બોર્ડર કન્ડિશન્સ: યુનિટ સફિક્સ બતાવવામાં આવતું નથી; કાઉન્ટિંગ જિટ્ટર ટાળવા માટે ઇક્વિ-વિડ્થ ડિજિટ્સ વપરાય છે; બધી એનોટેશનોની ઓપેસિટી `0.002` કે તેની નીચે હોય ત્યારે `<svg>` નોડ ઓટોમેટિક રીતે કાઢી નીચે મૂકાય છે; `unmount()` ને ઈડેમ્પોટન્ટ રીતે કૉલ કરી શકાય છે.
+@README.md/he/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # שכבת חפיפה של סימון ממדים בשרטוט מהנדסי
+OJZzgMED4-RZsNHxu-3l1A שכבת חפיפה וקטורית המציגה סימוני ערך בזמן אמת במשטח השרטוט של WebGPU. שומרת על חדות במסכי רזולוציה גבוהה, ללא עלות נוספת בזיכרון טקסטורות וב-shaders; לאחר נסיגת הסרגל הצמתים מנותקים אוטומטית.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` הוא המכיל המארח את שכבת החפיפה; `spec_li` הוא מערך של מאות סימון `[x, y, value_units, align, prefix]`, שבהן `align` מקבל `0` (יישור לשמאל), `1` (מרכז), `2` (יישור לימין), ו-`prefix` היא אופציונלית (למשל סמל הקוטר `Ø `).
+xMJNWufXmf6CdWJMvtmsjg אופציות `opt`: `span` (אורך צלע מסגרת הצפייה, ברירת מחדל `128`), `font_size` (גודל גופן ביחידות משתמש של SVG, ברירת מחדל `3.25`), `ink` (ווקטור RGB מנורמל), `flip_y` (האם להפוך את ציר ה-Y כדי להתאים למערכת הצירים של WebGPU שבה למעלה היא החיובי, ברירת מחדל `true`), `count` (האם לספור לידות בהתאם להתקדמות, ברירת מחדל `true`), `slide` (הזזת החלקה, ברירת מחדל `1.6`), `decimals` (מספר ספרות אחרי הנקודה העשרונית, ברירת מחדל `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: מעדכנת ספרים ומיקומים לפי התקדמות `0..1` לכל פריט ולפי מקדם יחס בזמן אמת; כאשר ההתקדמות קרובה ל-`1` נספגת אוטומטית לערך הסופי המדויק, ובמידה ואין שינוי – כתיבה ל-DOM מבוטלת; מחזירה האם בוצע עדכון בפיילם הנוכחי.
+DxOyG5r0Jals6TJQln--Nw תנאי גבול: אין להציג סיומת יחידות; שימוש בספרים בעריכה קבועה (monospace) למניעת רעידת ספירה; כאשר השקיפות של כל הסימונים אינה עולה על `0.002` – צומת `<svg>` מוסר אוטומטית; `unmount()` ניתן לקריאה אידימפטנטית.
+@README.md/hi/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # इंजीनियरिंग ड्रॉफ्टिंग में माप चिह्नण ओवरले
+OJZzgMED4-RZsNHxu-3l1A WebGPU ड्रॉइंग प्लेन के समन्वय में रियल-टाइम मान चिह्नणों को प्रदर्शित करने वाला वेक्टर ओवरले। हाई-रिज़ॉल्यूशन डिस्प्ले पर स्पष्टता बनाए रखता है, कोई अतिरिक्त टेक्स्चर VRAM या शेडर ओवरहेड नहीं; स्केल वापस लेने के बाद नोड स्वतः अनमाउंट हो जाता है।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` ओवरले का वाहक कंटेनर है; `spec_li` चिह्नण टुपल समूह `[x, y, value_units, align, prefix]` है, जिसमें `align` का मान `0` (बायाँ एलाइन), `1` (मध्य), `2` (दायाँ एलाइन) होता है, `prefix` वैकल्पिक है (जैसे व्यास प्रतीक `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg विकल्प `opt`: `span` (विज़्युअल फ्रेम किनारे की लंबाई, डिफ़ॉल्ट `128`), `font_size` (SVG यूज़र-यूनिट फ़ॉन्ट साइज़, डिफ़ॉल्ट `3.25`), `ink` (RGB नॉर्मलाइज़्ड एरे), `flip_y` (WebGPU में ऊपर-धनात्मक संवय पर्यक्षण से मेल खाने हेतु Y-अक्ष उलटने की आवश्यकता, डिफ़ॉल्ट `true`), `count` (प्रगति के साथ रोलिंग काउंटिंग, डिफ़ॉल्ट `true`), `slide` (स्लाइड-इन ऑफ़सेट, डिफ़ॉल्ट `1.6`), `decimals` (दशमलव अंकों की संख्या, डिफ़ॉल्ट `2`)।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：प्रत्येक आइटम की `0..1` प्रगति और रियल-टाइम स्केल फैक्टर के आधार पर अंक व स्थिति अपडेट करता है; प्रगति `1` के निकट होने पर स्वतः सटीक अंतिम मान से चिपक जाता है, परिवर्तन न होने पर DOM लेखन छोड़ दिया जाता है; वर्तमान फ्रेम में अपडेट हुआ या नहीं, वापस करता है।
+DxOyG5r0Jals6TJQln--Nw सीमा शर्तें: इकाई सफिक्स प्रदर्शित नहीं किए जाते, गिनती में कंपन से बचने हेतु monospace अंक प्रयुक्त होते हैं; सभी चिह्नणों की पारदर्शिता `0.002` या कम होने पर `<svg>` नोड स्वतः हटाया जाता है; `unmount()` को idempotent रूप से कॉल किया जा सकता है।
+@README.md/hr/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Preklopni sloj dimenzijskih oznaka u tehničkom crtaću
+OJZzgMED4-RZsNHxu-3l1A Vektorski preklopni sloj koji uz WebGPU crtačku ravninu prikazuje numeričke oznake u realnom vremenu. Ostaje oštar i na ekranima visoke rezolucije, bez dodatne memorije tekstura ni troška shadera; nakon povlačenja ravnala čvor se automatski odjava.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` je spremnik koji nosi preklopni sloj; `spec_li` je niz n-arki oznaka `[x, y, value_units, align, prefix]`, pri čemu `align` poprima `0` (lijevo poravnavanje), `1` (centrirano), `2` (desno poravnavanje), a `prefix` je opcionalan (npr. simbol promjera `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opcije `opt`: `span` (dužina strane vidnog polja, zadano `128`), `font_size` (veličina fonta u SVG korisničkim jedinicama, zadano `3.25`), `ink` (normalizirani RGB niz), `flip_y` (okretanje Y-ose da bi odgovaralo WebGPU konvenciji prema gore kao pozitivno, zadano `true`), `count` (pokretno brojanje uz napredak, zadano `true`), `slide` (pomak kliznog ulaska, zadano `1.6`), `decimals` (broj decimalnih mjesta, zadano `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: za svaku stavku osvježava brojku i položaj na temelju napretka `0..1` i omjera u realnom vremenu; kad napredak dosegne `1`, vrijednost se automatski prilepi na točno završno stanje; ako nema promjene, upis u DOM se preskoči; vraća je li se u ovoj okviri izvršilo osvježenje.
+DxOyG5r0Jals6TJQln--Nw Granični uvjeti: sufiksi jedinica se ne prikazuju, koriste se brojke jednakog širokog karaktera radi izbjegavanja treperenja brojanja; kad je prozirnost svih oznaka niža ili jednaka `0.002`, čvor `<svg>` se automatski ukloni; `unmount()` može se idempotentno pozvati.
+@README.md/hu/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Munkatérkép méretmegjelölő felülréteg
+OJZzgMED4-RZsNHxu-3l1A Vektoros felülréteg, amely a WebGPU rajzfelülettel együttműködve valós idejű numerikus annotációkat jelenít meg. Nagy felbontású kijelzőn éles marad, nem okoz plusz textúra-élem- vagy shader-terhelést; a vonalzó visszavonása után a csomópontot automatikusan leválasztja.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: a `host` a felülréteget befogadó konténer; a `spec_li` az annotációs tupleok `[x, y, value_units, align, prefix]` listája, ahol az `align` értéke `0` (balra igazítás), `1` (középre igazítás), `2` (jobbra igazítás), a `prefix` pedig opcionális (pl. átmérőjel: `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Az `opt` lehetőségei: `span` (nézetkeret élszáma, alapérték: `128`), `font_size` (SVG felhasználói egységben mért betűméret, alapérték: `3.25`), `ink` (normalizált RGB-tömb), `flip_y` (a Y-tengely fordítása a WebGPU felfelé pozitív irányával való egyezéshez, alapérték: `true`), `count` (haladás szerinti számlálás engedélyezése, alapérték: `true`), `slide` (csúszó bejövő eltolás, alapérték: `1.6`), `decimals` (tizedesjegyek száma, alapérték: `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: elemenkénti `0..1` haladás és valós idejű arányszám szerint frissíti a számokat és a pozíciókat; amikor a haladás közelít a `1`-hez, automatikusan a pontos végtértékhez ragad; változás hiányában kihagyja a DOM-írásokat; azt adja vissza, hogy az adott keretben történt-e frissítés.
+DxOyG5r0Jals6TJQln--Nw Határfeltételek: nincs mértékegységszó utáni szuffix, monospace számjegyeket használva elkerülhető a számlálás remegése; ha minden annotáció átlátszósága nem haladja meg a `0.002` értéket, a `<svg>` csomópont automatikusan eltávolításra kerül; az `unmount()` idempotens.
+@README.md/hy/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Ինժեներական գծագրության չափային նշումների խանդիր
+OJZzgMED4-RZsNHxu-3l1A Վեկտորային խանդիր, որը WebGPU-ի գծահարթակի հետ արտահայտված իրական ժամանակի թվային նշումներ է ցույց տալիս։ Բարձր լուծայտվածության էկրաններում պահպանում է հստակությունը՝ առանց լրացուցիչ տեքստուրայի հիշողության և ցուցաչափիչների ծախսի։ Չափական գիծը հետ ձգվելիս նկարը ավտոմատ հանվում է։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`՝ `host`-ը խանդիրը ընդունող ամբողջույթն է։ `spec_li`-ը նշումների մեթափոսերի զանգվածն է՝ `[x, y, value_units, align, prefix]`, որտեղ `align`-ը ընդունում է `0` (ձախ շարվածք), `1` (կենտրոնացում), `2` (աջ շարվածք), իսկ `prefix`-ը առանձնահատուկ է (օրինակ՝ տրամագծի խորհրդանիշ `Ø `)։
+xMJNWufXmf6CdWJMvtmsjg Ընտրանքներ `opt`՝ `span` (նկատարարի արևմտյան երկարություն, չսահմանված՝ `128`), `font_size` (SVG-ի օգտատիրոջ միավորով մակերես, չսահմանված՝ `3.25`), `ink` (RGB նորմալացված զանգված), `flip_y` (Y աքսիի փոխդարձում WebGPU-ի վերև-դրական համապատասխանության համար, չսահմանված՝ `true`), `count` (ընթացքի հետ թվերի փոփոխություն, չսահմանված՝ `true`), `slide` (գոցման շեղում, չսահմանված՝ `1.6`), `decimals` (տասանորդային գույքի քանակ, չսահմանված՝ `2`)։
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`՝ յուրաքանչյուր տարրի `0..1` ընթացքով և իրական ժամանակի սանդղակային գործակիցով թվերն ու դիրքերը թարմացվում են։ Ընթացքը `1`-ին մոտենալիս թվը զուգահեռ նվազեցվում է ճշգրիտ վերջնական արժեքին, փոփոխությունների բացակայության դեպքում DOM գրումը բացվում է։ Արդյունավետ է՝ այս կադրում փոփոխություն տեղի է ունեցել։
+DxOyG5r0Jals6TJQln--Nw Ռանճային պայմաններ՝ միավորի վերնադարձը չի ցուցադրվում, մոնոշերտ թվերով հաշվարկի ժպիտը թուլացվում է։ Երբ բոլոր նշումների թափանցիկությունը `0.002`-ից ցածր է, `<svg>` նկարը զուգահեռ հանվում է։ `unmount()` կարող է հզոր կանչվել։
+@README.md/id/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Lapisan Overlay Anotasi Dimensi Gambar Teknik
+OJZzgMED4-RZsNHxu-3l1A Lapisan overlay vektor yang menampilkan anotasi nilai real-time di bidang penggambaran WebGPU. Tetap tajam di layar resolusi tinggi, tanpa overhead memori tekstur dan shader tambahan, serta node otomatis di-unmount setelah penggaris ditarik.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` adalah wadah yang menampung lapisan overlay; `spec_li` adalah array tuple anotasi `[x, y, value_units, align, prefix]`, di mana `align` bernilai `0` (rata kiri), `1` (rata tengah), `2` (rata kanan), dan `prefix` opsional (misalnya simbol diameter `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opsi `opt`: `span` (panjang sisi viewport, default `128`), `font_size` (ukuran font dalam unit pengguna SVG, default `3.25`), `ink` (array RGB ternormalisasi), `flip_y` (membalik sumbu Y untuk menyesuaikan WebGPU yang menggunakan arah ke atas sebagai positif, default `true`), `count` (menghitung dengan gulir sesuai kemajuan, default `true`), `slide` (offset geser masuk, default `1.6`), `decimals` (jumlah angka desimal, default `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: memperbarui angka dan posisi berdasarkan kemajuan `0..1` per item serta faktor skala real-time; ketika kemajuan mendekati `1`, otomatis terkunci ke nilai akhir yang presisi; lewati penulisan DOM jika tidak ada perubahan; mengembalikan apakah terjadi pembaruan pada frame ini.
+DxOyG5r0Jals6TJQln--Nw Kondisi batas: tidak menampilkan sufiks unit, menggunakan angka monospace untuk menghindari jitter saat penghitungan; node `<svg>` otomatis dihapus saat opacity seluruh anotasi ≤ `0.002`; `unmount()` dapat dipanggil secara idempoten.
+@README.md/is/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Málamerkingayfirleggur fyrir tegnerstegningar
+OJZzgMED4-RZsNHxu-3l1A Vigurlag yfirfallslags sem sýnir rauntímumálamerkingar samhliða teikniskerfi WebGPU. Halist skýrt á háskerðum skjám, án viðbótar textúruminnis eða shader-afsöfnunar, og aflökar hnútum sjálfkrafa þegar málbúrir eru tekin aftur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` er hniggurinn sem bærir yfirfallslagið; `spec_li` er fylki af tenglum `[x, y, value_units, align, prefix]`, þar sem `align` tekur gildin `0` (vinstrajafnan), `1` (miðjupláss), `2` (hægri jöfnun); `prefix` er valfrjálst (t.d. þvermálsmerkið `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Valmöguleikar `opt`: `span` (hliðarlengd sjáramyndar, sjálfgefin `128`), `font_size` (leturstærð í SVG-notaeyninu, sjálfgefin `3.25`), `ink` (RGB-normaðt talsnið), `flip_y` (hvort Y-ásur sé snúinn til að passa við að WebGPU noti upp sem jákvætt, sjálfgefin `true`), `count` (hvort tölurnar hliði samhliða framvindu, sjálfgefin `true`), `slide` (hliðrunarafstæða, sjálfgefin `1.6`), `decimals` (fjöldi titla, sjálfgefin `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Uppfærir tölur og stöður samkvæmt framvindu `0..1` og rauntíma hlutfallsþátti fyrir hvert lið; þegar framvind nær nálægt `1` er lokað við nákvæmt lokagildi og sleppt DOM-skráningu ef engin breyting; skilar hvort uppfærsla átti stað í rammannum.
+DxOyG5r0Jals6TJQln--Nw Mörk: Engar einingar sýnast sem endaforritunir, fastbreidd tölustafir notaðir til að forðast talningarskrið; þegar gennmáttur allra málamerkinga er ekki yfir `0.002` er `<svg>`-hnútur fjarlægður sjálfkrafa; `unmount()` má kalla endurhæft (idempotent).
+@README.md/it/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Livello di sovrapposizione per le annotazioni dimensionali in disegno tecnico
+OJZzgMED4-RZsNHxu-3l1A Livello vettoriale di sovrapposizione che, in abbinamento al piano di rendering WebGPU, mostra annotazioni numeriche in tempo reale. Resta nitido anche su display ad alta densità pixel, senza costi aggiuntivi di memoria video per texture né di shader; i nodi vengono automaticamente smontati al richiamo del righello.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` è il contenitore che ospita il livello di sovrapposizione; `spec_li` è un array di tuple di annotazione `[x, y, value_units, align, prefix]`, dove `align` assume `0` (allineamento a sinistra), `1` (centratura) o `2` (allineamento a destra); `prefix` è facoltativo (es. il simbolo di diametro `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opzioni `opt`: `span` (lunghezza del lato del viewbox, default `128`), `font_size` (dimensione carattere in unità utente SVG, default `3.25`), `ink` (array RGB normalizzato), `flip_y` (inversione dell'asse Y per allinearsi alla convenzione WebGPU verso l'alto come positivo, default `true`), `count` (conteggio progressivo con rotolamento, default `true`), `slide` (offset di scorrimento, default `1.6`), `decimals` (numero di cifre decimali, default `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: aggiorna numeri e posizioni in base al progresso `0..1` di ciascun elemento e al fattore di scala in tempo reale; quando il progresso si avvicina a `1`, il valore viene automaticamente agganciato al valore finale esatto; in assenza di variazioni, la scrittura nel DOM viene saltata; restituisce se nel frame corrente si sia verificato un aggiornamento.
+DxOyG5r0Jals6TJQln--Nw Condizioni ai limiti: nessun suffisso di unità viene visualizzato; si utilizzano cifre a larghezza fissa per evitare il tremolio durante il conteggio; quando l'opacità di tutte le annotazioni non supera `0.002`, il nodo `<svg>` viene rimosso automaticamente; `unmount()` è chiamabile in modo idempotente.
+@README.md/ja/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # 工程図面の寸法注記オーバーレイ
+OJZzgMED4-RZsNHxu-3l1A WebGPU の描画プレーンと連携し、リアルタイムの数値注記を表示するベクトルオーバーレイ。高解像度ディスプレイでも鮮明に保ち、追加のテクスチャ VRAM やシェーダ処理のオーバーヘッドを伴わない。メジャーを収納後、ノードを自動的にアンマウントする。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` はオーバーレイを保持するコンテナ；`spec_li` は注記タプルの配列 `[x, y, value_units, align, prefix]`。`align` は `0`（左揃え）、`1`（中央揃え）、`2`（右揃え）のいずれかをとり、`prefix` は省略可能（例：直径記号 `Ø `）。
+xMJNWufXmf6CdWJMvtmsjg オプション `opt`：`span`（ビューポートの辺長、デフォルト `128`）、`font_size`（SVG ユーザー単位のフォントサイズ、デフォルト `3.25`）、`ink`（RGB 正規化配列）、`flip_y`（WebGPU の上向き正方向に合わせるため Y 軸を反転するか、デフォルト `true`）、`count`（進捗に応じてカウントアップするか、デフォルト `true`）、`slide`（スライドインのオフセット、デフォルト `1.6`）、`decimals`（小数点以下の桁数、デフォルト `2`）。
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：各項目の `0..1` 進捗とリアルタイムのスケーリング係数に応じて数値と位置を更新。進捗が `1` に近づくと正確な最終値に自動的にスナップし、変化がない場合は DOM 書き込みをスキップ。本フレームで更新が発生したかを返す。
+DxOyG5r0Jals6TJQln--Nw 境界条件：単位接尾辞は表示せず、等幅数字を使用することでカウント時のジッターを防止する。全注記の透明度が `0.002` 以下になった場合は `<svg>` ノードを自動削除する。`unmount()` は冪等として呼び出せる。
+@README.md/ka/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # მრეწველობრივი ხუროთმოძღვრის ზომათი მარკირების გადადებული ფენა
+OJZzgMED4-RZsNHxu-3l1A ვექტორული გადადებული ფენა WebGPU გრაფიკულ სიბრტყესთან ერთად რეალურ დროში რიცხვით მარკირებების მისაჩვენებლად. მაღალი მასშტაბის ეკრანზე სიშარფე ინარჩუნებს, გარეშე დამატებითი ტექსტურული VRAM-ისა და შეიდერის ხარჯის; ზომის წესის შემოკრების შემდეგ ნოდა ავტომატურად მოხსნის.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` — გადადებულ ფენას მარტოვანი კონტეინერია; `spec_li` — მარკირების მეტუპლების მასივი `[x, y, value_units, align, prefix]`, სადაც `align` `0` (მარცხენაწევი), `1` (მასშტაბური), `2` (მარჯვენაწევი) მნიშვნელობას იღებს, `prefix` ვალდებული არ არის (მაგ., დიამეტრის სიმბოლო `Ø `).
+xMJNWufXmf6CdWJMvtmsjg პარამეტრი `opt`：`span` (მოსახლების გვერდის სიგრძე, ნაგულისხმევი `128`), `font_size` (SVG მომხმარებლის ერთეულებში ფონტის ზომა, ნაგულისხმევი `3.25`), `ink` (RGB ნორმირებული მასივი), `flip_y` (Y ღერძის ბრუნვა WebGPU-ს ზემოთ დადებითობასთან შესაბამისობისთვის, ნაგულისხმევი `true`), `count` (პროგრესის შესაბამისად რიცხვითი გადაშენება, ნაგულისხმევი `true`), `slide` (შენძლვათი გადახრის სიდიდე, ნაგულისხმევი `1.6`), `decimals` (ციფრების რაოდენობა მძიმე ნიშნის შემდეგ, ნაგულისხმევი `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：სავიწრო `0..1` პროგრესისა და რეალურ დროში მასშტაბის კოეფიციენტის მიხედვით რიცხვსა და პოზიციას ახდენს; პროგრესი `1`-ის მიმართულებით მიისწრაფვის, ავტომატურად ზუსტ საბოლოო მნიშვნელობაზე მიმაგრებს; ცვლილების არარსებობისას DOM წერას უარყოფს; დაუბრუნებს, ხდებოდა თუ არა განახლება ამ კადრზე.
+DxOyG5r0Jals6TJQln--Nw საზღვრული პირობები: ერთეულის სახელი არ გამოისახება, მონოსაფერქო ციფრები გამოიყენება რიცხვითი ირღვევის თავიდან ასაცილებლად; ყველა მარკირების გამჭვირვალობა `0.002`-ზე ნაკლებ ან ტოლი იქნება, ავტომატურად წაიშლება `<svg>` ნოდა; `unmount()` იდემპოტენტურად გამოიძახება.
+@README.md/kk/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Инженерлік сызу өлшем белгілеу үстеме қабаты
+OJZzgMED4-RZsNHxu-3l1A WebGPU графика жазбалық алаңымен бірге нақты уақыттағы сандық белгілерді көрсететін векторлық үстеме қабат. Жоғары ажыратымдылықты экрандарда анықтығы сақталады, қосымша текстура жадысы мен шейдер шығыны жоқ, өлшем сызғыштары жиналғаннан кейін түйін автоматты түрде босатылады.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — үстеме қабатты барлаушы контейнер; `spec_li` — белгілеу кортежі массивы `[x, y, value_units, align, prefix]`, мұнда `align` мәндері: `0` (солға реттеу), `1` (ортаға реттеу), `2` (оңға реттеу), `prefix` — қажет емес (мысалы, диаметр символы `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опция `opt`: `span` (көрініс шеңберінің қабырғасының ұзындығы, әрдең `128`), `font_size` (SVG пайдаланушы бірлігі бойынша қаріп өлшемі, әрдең `3.25`), `ink` (RGB нормативті массив), `flip_y` (Y осін WebGPU-да жоғары бағыт оң болуы үшін бұру, әрдең `true`), `count` (барыс бойынша саналу, әрдең `true`), `slide` (сырғып кіру ығысуы, әрдең `1.6`), `decimals` (ондық таңбалар саны, әрдең `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: әр элемент бойынша `0..1` барысы мен нақты уақыттағы масштаб коэффициенті арқылы сандар мен орынды жаңарту; барыс `1`-ге жақындағанда нақты соңғы мәнге автоматты бекіту, өзгеріс болмаса DOM жазбасын өткізіп жіберу; бұл кадрда жаңарту болғанын қайтару.
+DxOyG5r0Jals6TJQln--Nw Шекаралық шарттар: өлшем жұрнағын көрсетпеу, сан айырмашылығын болдырмау үшін тұрақты ені бар цифрларды қолдану; барлық белгілердің мөлдірсіздігі `0.002`-дан аспаса `<svg>` түйінін автоматты алып тастау; `unmount()` қайталанбалы шақыруға мүмкіндік береді.
+@README.md/km/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ស្រទាប់ផ្ដុំការសម្គាល់វិមាត្មានៅក្នុងការគូររូបវិទ្យា
+OJZzgMED4-RZsNHxu-3l1A ស្រទាប់ផ្ដុំវិទ្យុស ដែលបង្ហាញការសម្គាល់តម្លៃលេខពេលវេលាពិត ដោយផ្គូផ្គងជាមួយស៊ីជុំរូប WebGPU។ រក្សាភាពច្បាស់លើអេក្រង់ភាពត្រង់ខ្ពស់ គ្មានការប្រើប្រាស់ VRAM រូបតស៊ីធី និង shader បន្ថែម បន្ទាប់ពីស្រូបរាល ដោះសោភ្ជាប់ node ដោយស្វ័យប្រវត្តិ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`៖ `host` ជាកន្សែងដែលរក្សាស្រទាប់ផ្ដុំ៖ `spec_li` ជាអារេតូសម្គាល់វិមាត្រ `[x, y, value_units, align, prefix]` ដែល `align` យក `0` (សម្របខាងឆ្វេង) `1` (កណ្តាល) `2` (សម្របខាងស្តាំ) ចំណែង `prefix` មិនចាំបាច់ (ដូចជាសញ្ញាអង្កត់ផ្ចិត `Ø `)។
+xMJNWufXmf6CdWJMvtmsjg ជម្រើស `opt`៖ `span` (ប្រវែងជ្រុងក្របមើល តម្លៃលើកចម្បង `128`) `font_size` (ទំហំអក្សរក្នុងឯកតា SVG របស់អ្នកប្រើ តម្លៃលើកចម្បង `3.25`) `ink` (អារេ RGB ដែលត្រូវបានធ្វើស្តង់ដារ) `flip_y` (ត្រូវបានបញ្ច្រាស Y-axis ដើម្បីត្រូវ WebGPU ដែលខាងលើជាវិជ្ជមាន តម្លៃលើកចម្បង `true`) `count` (ត្រូវបានរាប់លើកវេនតាមការដំណើរ តម្លៃលើកចម្បង `true`) `slide` (ការផ្លាស់ទីជាន់ចូល តម្លៃលើកចម្បង `1.6`) `decimals` (ចំនួនខ្ទាស់ តម្លៃលើកចម្បង `2`)។
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`៖ ធ្វើបច្ចៀន លេខ និងទីតាំង តាមការដំណើររបស់ foreach `0..1` និងកត្តាផលធៀបពេលវេលាពិត។ នៅពេលការដំណើរជិត `1` ដោយស្វ័យប្រវត្តិជំពះទៅតម្លៃចុងក្រោយត្រឹមត្រូវ មិនមានការផ្លាស់ប្តូរ លុបការសរសេរ DOM។ ត្រឡប់មកវិញថា frame បច្ចុប្បន្នត្រូវបានធ្វើបច្ចៀន ឬអត់។
+DxOyG5r0Jals6TJQln--Nw លក្ខខណ្ឌព្រំដែន៖ មិនបង្ហាញ suffix ឯកតា ប្រើលេខដែលមានទទឹងស្មើ កុំឱ្យការរាប់មានការរំកិល។ នៅពេលដែលភាពមិនច្បាស់នៃការសម្គាល់សរធី មិនលើសពី `0.002` ដោះសោភ្ជាប់ `<svg>` node ដោយស្វ័យប្រវត្តិ។ `unmount()` អាចតម្រាប ជាមុន ដោយមិនប៉ះពាល់លទ្ធផល។
+@README.md/kn/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ಇಂಜಿನಿಯರಿಂಗ್ ಚಿತ್ರಣ ಆಯಾಮ ಲೇಬಲ್ ಒದುವಿಕೆ ಪದರ
+OJZzgMED4-RZsNHxu-3l1A WebGPU ಅದಳಿಸುವಿಕೆ ಮಟ್ಟಿಗೆ ಸಮರ್ಪಿತವಾಗಿ, ಸಂವೇದನಾತ್ಮಕ ಸಂಖ್ಯಾ ಲೇಬಲ್‌ಗಳನ್ನು ಪ್ರದರ್ಶಿಸುವ ವೆಕ್ಟರ್ ಒದುವಿಕೆ ಪದರ. ಹೆಚ್ಚಿನ ಸಂಕೇತನ ತೆರೆಯಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಉಳಿಯುತ್ತದೆ; ಅತಿರಿಕ್ತ ಟೆಕ್ಸ್ಚರ್ VRAM ಮತ್ತು ಷೇಡರ್ ಖರ್ಚಿಲ್ಲ; ಮಾಪಕವನ್ನು ತೆಗೆದ ನಂತರ ನೋಡ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ unmount ಆಗುತ್ತವೆ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` ಒದುವಿಕೆ ಪದರವನ್ನು ಹೊರುವ ಪೂಜಿ; `spec_li` ಲೇಬಲ್ ಮೂಲಿಕೆ ಅರೇ `[x, y, value_units, align, prefix]`, ಇಲ್ಲಿ `align` ಮೌಲ್ಯಗಳು `0` (ಎಡ ಸಮವಾಗಿಸಿ), `1` (ಮಧ್ಯ), `2` (ಬಲ ಸಮವಾಗಿಸಿ); `prefix` ಆಯ್ಕೆ ಇದೆ (ಉದಾಹರಣೆಗೆ ವ್ಯಾಸ ಚಿಹ್ನೆ `Ø `).
+xMJNWufXmf6CdWJMvtmsjg ಆಯ್ಕೆಗಳು `opt`：`span` (ದೃಶ್ಯ ಪೊಟ್ಟೆ ಪಾರ್ಶ್ವ ಉದ್ದ, ಡಿಫಾಲ್ಟ್ `128`), `font_size` (SVG ಉಪಯೋಗಕಾರ-ಏಕ ಫಾಂಟ್ ಒಳ್ಯಮಾನ್ಯ, ಡಿಫಾಲ್ಟ್ `3.25`), `ink` (RGB ಹೊಂದಾಣಿಕೆ ಅರೇ), `flip_y` (WebGPU ಮೇಲಕ್ಕೆ ಧನಾತ್ಮಕ ಸೊಲಿಗೆ Y ಅಕ್ಷವನ್ನು ಮರಿಬದಲಿಸಬೇಕೇ, ಡಿಫಾಲ್ಟ್ `true`), `count` (ಪ್ರಗತಿಯೊಂದಿಗೆ ಸ್ಕ್ರಾಲ್-ಗಣನೆ ಮಾಡಬೇಕೇ, ಡಿಫಾಲ್ಟ್ `true`), `slide` (ಸ್ಲೈಡ್-ಇನ್ ಆಫ್‌ಸೆಟ್, ಡಿಫಾಲ್ಟ್ `1.6`), `decimals` (ದಶಮಾಂಶ ಸ್ಥಾನಗಳ ಸಂಖ್ಯೆ, ಡಿಫಾಲ್ಟ್ `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：ಪ್ರತಿಯೊಂದು ಐಟಮ್‌ಗೆ `0..1` ಪ್ರಗತಿ ಮತ್ತು ಸಂವೇದನಾತ್ಮಕ ಅನುಪಾತ ಗುಣಕವನ್ನು ಆಧರಿಸಿ ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಸ್ಥಾನಗಳನ್ನು ನವೀಕರಿಸುತ್ತದೆ; ಪ್ರಗತಿ `1` ಕಡೆಗೆ ಹೋದಾಗ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಖರ ಅಂತಿಮ ಮೌಲ್ಯಕ್ಕೆ ಸೆಟ್ ಆಗುತ್ತದೆ; ಬದಲಾವಣೆ ಇಲ್ಲದಾಗ DOM ಬರಹವನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ; ಈ ಫ್ರೇಮ್‌ನಲ್ಲಿ ನವೀಕರಣ ಆಗಿದೆಯೇ ಎಂಬುದನ್ನು ಪರತೀಯಿಸುತ್ತದೆ.
+DxOyG5r0Jals6TJQln--Nw ಮಿತಿ ಷರತ್ತುಗಳು: ಏಕಕ ಸರ್ಪಾಧಿಕ ಪ್ರದರ್ಶಿಸಲಾಗುವುದಿಲ್ಲ, ಸಮ-ವಿಶಾಲ ಅಂಕೆಗಳನ್ನು ಬಳಸಿ ಗಣನೆ ನಡುಗ ತಡೆಯಲಾಗುತ್ತದೆ; ಎಲ್ಲಾ ಲೇಬಲ್‌ಗಳ ಮುದುಕುತೆ `0.002`ಗಿಂತ ಹೆಚ್ಚಿಲ್ಲದಿದ್ದಾಗ `<svg>` ನೋಡ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆಯಲಾಗುತ್ತದೆ; `unmount()` ಸಮ-ಆಯ್ಕೆ ಕರೆಯಬಹುದು.
+@README.md/ko/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # 공학 도면 치수 표기 오버레이
+OJZzgMED4-RZsNHxu-3l1A WebGPU 렌더링 표면과 연동하여 실시간 수치 표기를 표시하는 벡터 오버레이. 고해상도 화면에서도 선명도를 유지하며, 추가 텍스처 VRAM과 셰이더 오버헤드가 없고, 스케일 바가 수축되면 노드를 자동으로 언마운트한다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host`는 오버레이를 호스트하는 컨테이너. `spec_li`는 표기 튜플 배열 `[x, y, value_units, align, prefix]`이며, `align`은 `0`(왼쪽 정렬), `1`(가운데 정렬), `2`(오른쪽 정렬) 중 하나를 취하고 `prefix`는 선택 사항(예: 지름 기호 `Ø `).
+xMJNWufXmf6CdWJMvtmsjg 옵션 `opt` : `span`(뷰포트 변 길이, 기본값 `128`), `font_size`(SVG 사용자 단위 폰트 크기, 기본값 `3.25`), `ink`(RGB 정규화 배열), `flip_y`(WebGPU의 양수 방향(위쪽)에 맞춰 Y축을 반전할지 여부, 기본값 `true`), `count`(진행도에 따라 롤링 카운트를 수행할지 여부, 기본값 `true`), `slide`(슬라이드 인 오프셋, 기본값 `1.6`), `decimals`(소수점 이하 자릿수, 기본값 `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: 각 항목의 `0..1` 진행률과 실시간 스케일 팩터에 따라 숫자와 위치를 업데이트하며, 진행률이 `1`에 가까워지면 정확한 최종값으로 스냅하고, 변화가 없으면 DOM 쓰기를 스킵하며, 현재 프레임에 업데이트가 발생했는지를 반환한다.
+DxOyG5r0Jals6TJQln--Nw 경계 조건 : 단위 접미사를 표시하지 않고 모노스페이스 숫자를 사용하여 카운팅 시 흔들림을 방지하며, 모든 표기 투명도가 `0.002` 이하일 때 `<svg>` 노드를 자동으로 제거하고, `unmount()`는 멱등적으로 호출할 수 있다.
+@README.md/ku/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Qata serê nîşana pîvanên rûbernameya endezyariyê
+OJZzgMED4-RZsNHxu-3l1A Qatek vektorî ya li ser rûbera xêzkirina WebGPU ji bo nîşandana hejmarî ya dem-bas. Li ser ekranên bilind-rastî zelal dimîne, bê veqetandina zêde ya bîra xêz û şîner, piştî vekişandina rûmetrê qada lêva bi-xwe xelas dibe.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` qutara qata serê dî; `spec_li` rêze ya tûpelên nîşanê `[x, y, value_units, align, prefix]`, li ku `align` giringa `0` (baskirina çep), `1` (nîvîn), `2` (baskirina rast), `prefix` ne-hewce ye (wek nîşana dîametrê `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Vebijêr `opt`: `span` (dirêjahiya aliyê çarçoveya dîtinê, bi-berfirehî `128`), `font_size` (mezinahiya pîva nûsar ya SVG, bi-berfirehî `3.25`), `ink` (rêza RGB ya normalizekirî), `flip_y` (ma tewereya Y bi ser ve vegere ji bo hevgirtina WebGPU ya ser-wek-pozîtîf, bi-berfirehî `true`), `count` (ma bi pêşketinê hejmarê digere, bi-berfirehî `true`), `slide` (veguhastina lêçûnê, bi-berfirehî `1.6`), `decimals` (hejmara xanên dehsalî, bi-berfirehî `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Li gorî pêşketina `0..1` a her tîk û faktora pîvana dem-bas hejmar û cih nû dike; dema pêşketin nêzîkî `1` be, bi-xwe ber bi nirxa dawî ya rast ve dikişe, dema guherîn tune be nivîsandina DOM derbas dike; dîtina ka vê çarçove guherîn çêbû an na vedigere.
+DxOyG5r0Jals6TJQln--Nw Mercên sînorî: paşgira yekeyê nîşan nade, xanên wek-berev bi kar tîne ji bo paşguhkirina lêkînên hejmarê; dema şefaftiya hemû nîşanan ne ji `0.002` zêdetir be, qada `<svg>` bi-xwe derdikeve; `unmount()` dikare ji nû ve were bixwazin bêyî guherîna encamê.
+@README.md/ky/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Инженердик тартууда өлчөм белгилөө үстүрө катlamы
+OJZzgMED4-RZsNHxu-3l1A WebGPU чыгаруу жазыгына ылайык реалдуу учурдагы сандык белгилөөлөрдү көрсөтүүчү вектордук үстүрө катlamы. Жогорку ажыратуу экранында тактык сакталат, кошумча текстура видео эс тутум жана шейдер чыгымсыз, сызгыч кайтарылганда түйүн автоматтык түрдө алынат.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` — айкалымдык катмарды камсыздаган контейнер; `spec_li` — белгилөө төртликтеринин массивы `[x, y, value_units, align, prefix]`, мында `align` параметри `0` (солго жайгаштыруу), `1` (ортосуна жайгаштыруу), `2` (оңго жайгаштыруу) маанилерин кабыл алат, `prefix` милдеттүү эмес (мисалы, диаметр белгиси `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опциялар `opt`：`span` (көрүү рамкасынын кырын узундугу, түзмөк `128`), `font_size` (SVG колдонуучу бирдиктериндеги шрифт өлчөмү, түзмөк `3.25`), `ink` (RGB нормалдаштырылган массив), `flip_y` (WebGPU үчүн Y огу жогору оң болушуна ылайыкташтыруу үчүн Y огуңду бурбууну аныктайт, түзмөк `true`), `count` (прогресс боюнча саналоо жүргүзүүнү көрсөтөт, түзмөк `true`), `slide` (сыдырылуу ыңгайы, түзмөк `1.6`), `decimals` (ондук бутурчама сандардын саны, түзмөк `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：ар бир элементтин `0..1` прогресси жана реалдуу учурдагы масштабдык коэффициент боюнча сандарды жана жайгашууну жаңылайт; прогресс `1` ге жакканда так аяктоочу маанига автоматтуу жабышат, өзгөрүү жок болсо DOM жазууну өткөрүп жиберебиз; бул кадрда жаңылоо болгондугун кайтарат.
+DxOyG5r0Jals6TJQln--Nw Чектөө шарттары: бирдик кошулмасы көрсөтүлбөйт, эсептөөдөгү термелүүдү болтурбоо үчүн бирдей кеңдиктеги сандар колдонулат; бардык белгилөөлөрдүн көрүнбөстүгү `0.002` дөн жогору болбосо, `<svg>` түйүнү автоматтуу алынат; `unmount()` идемпотенттик түрдө кайталанма кылышууга ылайык колдонулушу мүмкүн.
+@README.md/lo/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ເຊັ້ນປະກອບການໂທ້ກຂະໜາດໃນແຜນແຕະ
+OJZzgMED4-RZsNHxu-3l1A ເຊັ້ນປະກອບແບບເວັກເຕີ ທີ່ສະແດງການໂທ້ກຄ່າຕົວເລກຈິງເປັນເວລາແທ້ ພ້ອມກັບກະດານແຕະ WebGPU. ໃນໜ່ວຍສະແດງຄວາມລະອຽດສູງ ຈະຮັກສາຄວາມຊັດໄດ້ ບໍ່ມີພື້ນທີ່ texture ແລະ shader ເພີ່ມເຕີມ ແລະ ຈະຍົກ node ອອກໂດຍອັດຕະໂນມັດເມື່ອຊັກຖືກດຶງກັບຄືນ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ແມ່ນຕົວຈັບເຊັ້ນປະກອບ; `spec_li` ແມ່ນຕຳລາຂອງຄູ່ຂໍ້ມູນການໂທ້ກ `[x, y, value_units, align, prefix]` ເຊິ່ງ `align` ເອົາຄ່າ `0` (ເຊັນຊ້າຍ), `1` (ເຊັນກາງ), `2` (ເຊັນຂວາ) ແລະ `prefix` ບໍ່ຈຳເປັນ (ເຊັ່ນ ສັນຍາລັກຊັງຈາກ `Ø `).
+xMJNWufXmf6CdWJMvtmsjg ອາທິບຳເພນີ `opt`: `span` (ຄວາມຍາວຂອງຂອບກ່ອງມອງ, ຄ່າດັ້ງເດີມ `128`), `font_size` (ຂະໜາດຕົວອັກສອນໃນຫົວໜ່ວຍ SVG, ຄ່າດັ້ງເດີມ `3.25`), `ink` (ຕຳລາ RGB ທີ່ປັບຄ່າເປັນປັດໃຫ້), `flip_y` (ຈະປີກແກນ Y ເພື່ອກົງກັບລະບົບເສັ້ນພິກັດຂອງ WebGPU ທີ່ເທິງເປັນບວກ ຫຼືບໍ່, ຄ່າດັ້ງເດີມ `true`), `count` (ຈະນັບຕາມຄວາມຄືບໜ້າ ຫຼືບໍ່, ຄ່າດັ້ງເດີມ `true`), `slide` (ຊ່ຽງຂອງການເລື່ອນເຂົ້າ, ຄ່າດັ້ງເດີມ `1.6`), `decimals` (ຈຳນວນຕຳແໜ່ງທົດສະບາດ, ຄ່າດັ້ງເດີມ `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ປັບປຸງຕົວໝາຍ ແລະ ຕຳແໜ່ງຕາມຄວາມຄືບໜ້າ `0..1` ແຕ່ລະຢ່າງ ແລະ ສຳປະສິດສ່ວນປັບແຕ່ລະເວລາ; ເມື່ອຄວາມຄືບໜ້າໃກ້ `1` ຈະດຶງໄປຍຶດຄ່າສຸດທ້າຍທີ່ແນ່ນອນໂດຍອັດຕະໂນມັດ ແລະ ຕະກັດການຂຽນ DOM ຖ້າບໍ່ມີການປ່ຽນແປງ; ຜົນຜະລິດວ່າມີການປັບປຸງໃນເຟຣມນີ້ຫຼືບໍ່.
+DxOyG5r0Jals6TJQln--Nw ສະພາບຜົນລັດ: ບໍ່ສະແດງຫົວໜ່ວຍສຳເລັດຖີ່ ໃຊ້ຕົວເລກຄວາມກວ້າງສະເໝີເພື່ອກັນການສ່ຽງຂອງການນັບ; ເມື່ອຄວາມຊັດໃນຂອງການໂທ້ກທັງໝົດບໍ່ສູງກວ່າ `0.002` ຈະກະໂອກຕົວ `<svg>` ອອກໂດຍອັດຕະໂນມັດ; ໜ້າຕາ `unmount()` ສາມາດເອີ້ນໄດ້ຫຼາຍເທື່ອ.
+@README.md/lt/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Inžinerinio piešinio matmenų ženklinimo sluoksnis
+OJZzgMED4-RZsNHxu-3l1A Vektorinis sluoksnis, suderintas su WebGPU piešimo plokštuma, rodantis realaus laiko skaitines anotacijas. Aukštos raiškos ekranuose išlieka aiškumas; be papildomo tekstūrų atminties ir shaderių krūvio. Po skalenės paslėpimo mazgas automatiškai atsisiunčiamas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` – konteineris, laikantis sluoksnį; `spec_li` – anotacijų tulpės masyvas `[x, y, value_units, align, prefix]`, kur `align` ima `0` (kairinys), `1` (centrinis), `2` (dešininis); `prefix` – nep būtinas (pvz., skersmens simbolis `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Parinktys `opt`: `span` (vaizdo rėmo krašties ilgis, numatyta `128`), `font_size` (SVG naudotojo vienetų šrifto dydis, numatyta `3.25`), `ink` (RGB normalizuotas masyvas), `flip_y` (ar apversti Y ašį, kad atitiktų WebGPU teigiamą kryptį į viršų, numatyta `true`), `count` (ar skaičiuoti, sekant progresą, numatyta `true`), `slide` (įslydimo poslėkis, numatyta `1.6`), `decimals` (kūpinių skaičius, numatyta `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: atnauja skaičius ir pozicijas pagal kiekvieno elemento `0..1` progresą bei realaus laiko masto koeficientą; kai progresas artėja prie `1`, automatiškai prilimpa prie tikslios galutinės reikšmės; be pokyčių praleidžiamas DOM užrašymas; grąžina, ar šiame kadre buvo atlikto atnaujinimo.
+DxOyG5r0Jals6TJQln--Nw Ribos sąlygos: vienetų prefiksai nerodomi; naudojami monospaciniai skaičiai, kad išvengtumėte skaičiavimo virpesio. Kai visų žymių skaidrumas neviršija `0.002`, `<svg>` mazgas automatiškai pašalinamas; `unmount()` galima kvazuoti idempentiškai.
+@README.md/lv/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Inženiertehnikas attēlošanas izmēru anotācijas pārklājuma slānis
+OJZzgMED4-RZsNHxu-3l1A Vektoru pārklājuma slānis reāllaika skaitlisko anotāciju rādīšanai, strādājot ar WebGPU attēlošanas plakni. Augstas izšķirtspējas ekrānos saglabā asumu, bez papildu tekstūru atmiņas un shaderu slodzes; pēc lineāla atvilkšanas automātiski izņem mezglus.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ir konteiners, kas satur pārklājuma slāni; `spec_li` ir anotāciju tuple masīvs `[x, y, value_units, align, prefix]`, kur `align` pieņem vērtību `0` (kreisajā pusē), `1` (centrā) vai `2` (labajā pusē); `prefix` ir fakultatīvs (piem., diametra simbols `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Iestatījumi `opt`: `span` (skatīšanas rāmja malas garums, noklusējumā `128`), `font_size` (SVG lietotāja vienību fonta izmērs, noklusējumā `3.25`), `ink` (RGB normēts masīvs), `flip_y` (vai apgriezt Y asi, lai atbilstu WebGPU konvencijai, kur uz augšu ir pozitīvā virziena, noklusējumā `true`), `count` (vai rādīt skaitīšanu, kas virzās kopā ar progresu, noklusējumā `true`), `slide` (ieslīdēšanas nobīde, noklusējumā `1.6`), `decimals` (decimāldaļas ciparu skaits, noklusējumā `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: katram elementam, balstoties uz `0..1` progresu un reāllaika mēroga koeficientu, atjaunina skaitļus un pozīcijas; kad progress tuvojas `1`, automātiski nostiprina uz precīzu gala vērtību, bez izmaiņām attālo DOM rakstīšanu; atgriež, vai šajā kadā notika atjauninājums.
+DxOyG5r0Jals6TJQln--Nw Robežnosacījumi: vienības pievienotais simbols netiek rādīts, izmantot monospace ciparus, lai izvairītos no skaitīšanas trīces; ja visa anotācija caurredzamība ir neaugstāka par `0.002`, automātiski noņem `<svg>` mezglu; `unmount()` var izsaukt idempendenti.
+@README.md/mk/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Слой за наслоување на ознаки за димензии во инженерско цртање
+OJZzgMED4-RZsNHxu-3l1A Векторски слој за наслоување за прикажување на ознаки со вредности во реално време, усогласено со површината за цртање во WebGPU. Останува оштар и на екрани со висока резолуција, без дополнителна потрошувачка на текстурна меморија и шейдери. По повлекување на ракалото, јазлите се автоматски демонтираат.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` е контејнерот што го носи слојот за наслоување; `spec_li` е низа на кортежи за ознаки `[x, y, value_units, align, prefix]`, каде што `align` зема `0` (лево порамнето), `1` (центрирано), `2` (десно порамнето); `prefix` е опционален (на пр. симболот за пречник `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опции `opt`: `span` (должина на страната на приказниот оквир, по основно `128`), `font_size` (големина на текст во SVG кориснички единици, по основно `3.25`), `ink` (нормирана RGB низа), `flip_y` (да ли да се инвертира оската Y за да одговара на WebGPU каде кон горе е позитивно, по основно `true`), `count` (да ли броењето да се одвива постепено според напредокот, по основно `true`), `slide` (поместување за лизгавен влез, по основно `1.6`), `decimals` (број на децимали, по основно `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ажурира броеви и позиции според напредокот `0..1` за секоја ставка и реалниот фактор за скалирање; кога напредокот е блиску до `1`, автоматски се заклучува на точната крајна вредност; кога нема промени, заобинува се записување во DOM; враќа дали во тековниот кадр е направено ажурирање.
+DxOyG5r0Jals6TJQln--Nw Гранични услови: не се прикажуваат суфикси за единици; користат се цифри со еднаква ширина за да се избегне тресење при броење; кога транспарентноста на сите ознаки не е поголема од `0.002`, автоматски се отстранува јазолот `<svg>`; `unmount()` може да се повикува идемпотентно.
+@README.md/ml/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ഇൻജിനീയറിംഗ് ഡ്രോയിംഗ് സൈസ്-അൻതേഷൻ ഓവർലേ
+OJZzgMED4-RZsNHxu-3l1A വെബ്ജിപിയു (WebGPU) ഡ്രോയിംഗ് പ്ലെയിനുമായി ഒന്നിച്ച് റിയൽ-ടൈം നമ്പറിക് അൻതേഷൻ തൃട്രികളൊരു വെക്ടർ ഓവർലേയ്ക്ക് സഹായിക്കുന്നു. ഉയർന്ന റെസല്യൂഷനുള്ള സ്ക്രീനിൽ സഫീതമായി തുടരുന്നു; അധിക ടെക്സ്ചർ മെമ്മറി അല്ലെങ്കിൽ ഷേഡർ ഉൾക്കുഴച്ചില്ല, റൂളർ പിൻ വലിച്ചെടുക്കുമ്പോൾ സ്വയമേവ നോഡ് ഡിമാൗണ്ട് ചെയ്യുന്നു.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ഓവർലേ ഹോസ്റ്റ് ചെയ്യുന്ന കണ്ടെയ്നർ; `spec_li` അൻതേഷൻ ടവുൾ അറേ `[x, y, value_units, align, prefix]`, ഇതിൽ `align` `0` (ഇടത്-ആലിൻ), `1` (നടു-ആലിൻ), `2` (വലത്-ആലിൻ) എന്നിവയാണ്; `prefix` ഓപ്ഷണൽ (ഉദാ., ഡയമീറ്റർ സിംബൾ `Ø `).
+xMJNWufXmf6CdWJMvtmsjg ഓപ്ഷൻ `opt`: `span` (വ്യുഘടന-ഭാഗം, ഡിഫോൾട്ട് `128`), `font_size` (SVG യൂസർ-യൂണിറ്റ് ഫോണ്ട്-സൈസ്, ഡിഫോൾട്ട് `3.25`), `ink` (RGB നോർമലൈസ്ഡ് അറേ), `flip_y` (Y-അക്ഷം ഫ്ലിപ്പ് ചെയ്ത് WebGPU-യിലെ അപ്പോഴ്സ്-പോസിറ്റീവ് സിസ്റ്റത്തെ മനസ്സിലാക്കാനോ, ഡിഫോൾട്ട് `true`), `count` (പ്രോഗ്രസ്സുമായി റോളിംഗ്-കൗണ്ട് ചെയ്യണോ, ഡിഫോൾട്ട് `true`), `slide` (സ്പൈഡ്-ഇൻ ഓഫ്സെറ്റ്, ഡിഫോൾട്ട് `1.6`), `decimals` (ഡെസിമൽ-ഡിജിറ്റ്, ഡിഫോൾട്ട് `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: എല്ലാ ഐടങ്ങളിലെയും `0..1` പ്രോഗ്രസ്സും റിയൽ-ടൈം സ്കെയിൽ-ഫാക്ടറും അടിസ്ഥാനമാക്കി ഡിജിറ്റുകളും സ്ഥലവും അപ്ഡേറ്റ് ചെയ്യുന്നു; പ്രോഗ്രസ്സ് `1`-ൽ അടുക്കുമ്പോൾ ഏകകൃത-അന്തിമ-മൂല്യത്തിലേക്ക് ഓട്ടോ-സ്നാപ്പ് ചെയ്യുന്നു, മാറ്റമില്ലെങ്കിൽ DOM ലെക്കിംഗ് തള്ളിക്കളയും; ഈ ഫ്രെയിമിൽ അപ്ഡേറ്റ് നടന്നുണ്ടോ എന്ന് നേരതിരിക്കുന്നു.
+DxOyG5r0Jals6TJQln--Nw ബോർഡർ-കണ്ടീഷൻ: യൂണിറ്റ്-സഫിക്സ് കാണിക്കുന്നില്ല, കൗണ്ട്-ജിറ്ററിലേക്കായി ഏക-അപ്ഡേറ്റ് ഡിജിറ്റുകൾ ഉപയോഗിക്കുന്നു; എല്ലാ അൻതേഷനുകളുടെയും ഓപ്പാസിറ്റി `0.002`-ൽ താഴെയാകുമ്പോൾ `<svg>` നോഡ് സ്വയമേവ നീക്കം ചെയ്യുന്നു; `unmount()` ഇഡെംപോട്ടെൻ്റ് ആയി വിളിക്കാം.
+@README.md/mn/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Инженерийн зураглалын хэмжээ тэмдэглэгээний давхарга
+OJZzgMED4-RZsNHxu-3l1A WebGPU зурах талбартай хамтарч бодит цагийн тоон тэмдэглэгээг харуулах вектор давхарга. Өндөр нягтралтай дэлгэц дээр тод хэвээр үлдэнэ, нэмэлт текстур VRAM болон shader ачаалалгүй, хэмжүүр буцсан дараа нутагийг автоматаар хасах.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` нь давхаргыг агуулах агуулагч; `spec_li` нь тэмдэглэгээний тэрпл массив `[x, y, value_units, align, prefix]`, энд `align` нь `0` (зүүн тэгшлэх), `1` (цагиур тэгшлэх), `2` (баруун тэгшлэх) утгыг авч, `prefix` нь сонголтоор (жишээ нь диаметр тэмдэг `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Сонголт `opt`: `span` (харах талбайн талын урт, өөгтлөө `128`), `font_size` (SVG хэрэглэгчийн нэгжээр тусгай үсгийн хэмжээ, өөгтлөө `3.25`), `ink` (RGB нормализацлагдсан массив), `flip_y` (WebGPU-ийн дээш эерэгтэй нийлүүлэхийн тулд Y тэнхлэгийг урвуулах эсэх, өөгтлөө `true`), `count` (үүрэгтэйгээр скроллон тоолох эсэх, өөгтлөө `true`), `slide` (хамарч орох шилжилт, өөгтлөө `1.6`), `decimals` (бутархайн орон, өөгтлөө `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: элемент тус бүрийн `0..1` үүрэг ба бодит цагийн эрэгтэй коэффициентээр тоо ба байрлалыг шинэчилнэ; үүрэг `1`-д ойртох үед автоматаар яг эцсийн утгад татагдана, өөрчлөлтгүй үед DOM бичлэгийг даран даална; энэ фреймд шинэчлэл гарсан эсэхийг буцааж өгнө.
+DxOyG5r0Jals6TJQln--Nw Хилийн нөхцөл: нэгжийн сулгууг харуулахгүй, тооллын дурдтай урахын тулд тэгш өргөн цифр ашиглах; бүх тэмдэглэгээний тодрох чанар `0.002`-оос дээшгүй үед `<svg>` нутагийг автоматаар хасах; `unmount()` идемпотент дуудагдаж болно.
+@README.md/mr/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # इंजिनियरिंग ड्राइंग आयाम-नोटेशन ओव्हरलेय
+OJZzgMED4-RZsNHxu-3l1A WebGPU चित्रण प्रतलानुसार वास्तविक-कालांतील संख्या-नोटेशन दाखवणारी वेक्टर ओव्हरलेय. उच्च-रेझोल्यूशन स्क्रीनवर स्पष्टता टिकवते, अतिरिक्त टेक्स्चर-व्हिडिओमेमरी किंवा शेडर खर्च नाही; स्केल रीट्रॅक्ट झाल्यावर नोड आपोआप अनमाउंट होते.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` : `host` म्हणजे ओव्हरलेय वहन करणारा कंटेनर; `spec_li` म्हणजे नोटेशन टुपल सूची `[x, y, value_units, align, prefix]`, ज्यात `align` चे मूल्य `0` (डावी-समान), `1` (मध्यम), `2` (उजवी-समान) असते, `prefix` पर्यायी (उदा. व्यास चिन्ह `Ø `).
+xMJNWufXmf6CdWJMvtmsjg पर्याय `opt` : `span` (दृश्य-फ्रेम बाजू, डीफ़ॉल्ट `128`), `font_size` (SVG वापरकर्ता-अक्षर आकार, डीफ़ॉल्ट `3.25`), `ink` (RGB सामान्यीकृत मालिका), `flip_y` (WebGPU वर-दृश्ये धनमूर्ततेशी जुळण्यासाठी Y-अक्ष उलटायचा की नाही, डीफ़ॉल्ट `true`), `count` (प्रगतीनुसार रोलिंग-काउंट करायचा की नाही, डीफ़ॉल्ट `true`), `slide` (स्लाइड-इन ऑफसेट, डीफ़ॉल्ट `1.6`), `decimals` (दशांश स्थान, डीफ़ॉल्ट `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` : प्रत्येक टर्मची `0..1` प्रगती आणि वास्तविक-काल प्रमाणित-कारकानुसार संख्या व स्थान नवीन करतो; प्रगती `1` जवळ असताना अचूक अंतिम मूल्याकडे आपोआप स्नॅप होते, बदल नसल्यास DOM लेखन वगळले जाते; ह्या फ्रेममध्ये अपडेट झाल्याचे परतते.
+DxOyG5r0Jals6TJQln--Nw सीमा-अटी: एकक-समीत्य दाखवली जात नाही, काउंटिंग झेल टाळण्यासाठी मोनोस्पेस अंक वापरले जातात; सर्व नोटेशन्सची पारदर्शकता `0.002` पेक्षा जास्त नसल्यास `<svg>` नोड आपोआप काढला जातो; `unmount()` इडेमपोटंट पद्धतीने कॉल करता येते.
+@README.md/ms/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Lapisan Tindih Anotasi Saiz Gambar Teknikal
+OJZzgMED4-RZsNHxu-3l1A Lapisan vektor yang memaparkan anotasi nilai masa nyata bersebelahan dengan satah lukisan WebGPU. Kekal jelas pada skrin resolusi tinggi, tanpa kos tambahan memori tekstur dan shader; nod dinyahpasang secara automatik setelah skala ditarik balik.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ialah kontena yang menampung lapisan tindih; `spec_li` ialah susunan tupel anotasi `[x, y, value_units, align, prefix]`, di mana `align` mengambil nilai `0` (selari kiri), `1` (tengah), `2` (selari kanan), dan `prefix` adalah pilihan (seperti simbol diameter `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Pilihan `opt`: `span` (panjang sisi bingkai pandangan, lalai `128`), `font_size` (saiz fon dalam unit pengguna SVG, lalai `3.25`), `ink` (laras RGB ternormal), `flip_y` (sama ada flip paksi Y untuk sepadan dengan sistem WebGPU yang positif ke atas, lalai `true`), `count` (sama ada kiraan bergulung mengikut kemajuan, lalai `true`), `slide` (bias gelongsor masuk, lalai `1.6`), `decimals` (bilangan tempat perpuluhan, lalai `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: kemas kini nilai nombor dan kedudukan bagi setiap item berdasarkan kemajuan `0..1` dan faktor nisbah masa nyata; apabila kemajuan hampir `1`, nilai dikunci secara automatik kepada nilai akhir yang tepat; penulisan DOM dilangkau jika tiada perubahan; mengembalikan sama ada kemas kini berlaku pada bingkai ini.
+DxOyG5r0Jals6TJQln--Nw Syarat sempadan: tidak paparkan sufiks unit, gunakan angka monospace untuk mengelakkan gegar pengiraan; apabila kelewapan semua penanda tidak melebihi `0.002`, buang nod `<svg>` secara automatik; `unmount()` boleh dipanggil secara idempoten.
+@README.md/my/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ပင်မင်ဂျီနီယာရင်း ပုံဆွဲအတွက် ချိန်တိုင်းအမှတ်အသား Overlay Layer
+OJZzgMED4-RZsNHxu-3l1A WebGPU ပုံဆွဲအပြင်နှင့် လိုက်လက်ပြီး အချိန်တိုင်းရင်း numeric annotation များပြသသော vector overlay။ မြင့်မားသော resolution display များတွင် ထင်ရှားမှုကို ထိန်းသိမ်းပြီး၊ ထပ်ဆင့် texture VRAM သို့ shader overhead မရှိပါ။ စကေးချုံ့လိုက်သည့်အခါ node များကို အလိုအလျောက် unmount လုပ်ပါသည်။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` - `host` သည် overlay ကို ဆောင်သွားသော container ဖြစ်သည်။ `spec_li` သည် annotation tuple array `[x, y, value_units, align, prefix]` ဖြစ်ပြီး၊ `align` သည် `0` (ဘယ်ဘက် justify)၊ `1` (အလယ် justify)၊ `2` (ညာဘက် justify) တို့တွင် ယူနိုင်သည်၊ `prefix` သည် optional (ဥပမာ diameter symbol `Ø `) ဖြစ်သည်။
+xMJNWufXmf6CdWJMvtmsjg Options `opt` - `span` (viewbox အနားအရှည်, default `128`)၊ `font_size` (SVG user unit font size, default `3.25`)၊ `ink` (RGB normalized array)၊ `flip_y` (WebGPU positive-up coordinate system နှင့် မကိုက်ညီသည့်အတွက် Y axis ကို flip လုပ်မလုပ်, default `true`)၊ `count` (progress နှင့်အတူ rolling count လုပ်မလုပ်, default `true`)၊ `slide` (slide-in offset, default `1.6`)၊ `decimals` (decimal places, default `2`)။
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` - အတမ်းအဆုံး `0..1` progress နှင့် အချိန်တိုင်းရင်း scale factor ဖြင့် number နှင့် position များကို update လုပ်သည်။ progress သည် `1` တွင် ခပ်နီးသောအခါ တိကျသော final value သို့ အလိုအလျောက် snap လုပ်ပြီး၊ ပြောင်းလဲမှုမရှိပါက DOM write ကို skip လုပ်သည်။ ယခု frame တွင် update ဖြစ်ပွားခဲ့မဟုတ်ကို return လုပ်သည်။
+DxOyG5r0Jals6TJQln--Nw Boundary conditions - unit suffix မပြပါ၊ count တွင် jitter ဖြစ်မှုကို ကင်းလွှာရန် monospace digits ကို အသုံးပြုသည်။ annotation အားလုံး၏ opacity သည် `0.002` ထက် မပိုလျှင် `<svg>` node ကို အလိုအလျောက် remove လုပ်သည်။ `unmount()` သည် idempotent ဖြစ်ပြီး နှစ်ကြိမ်ခေါ်လည်း တူညီသော ရလဒ်ပေးပါသည်။
+@README.md/ne/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # इन्जिनियरिङ रेखाचित्र मापन अंकन ओभरले
+OJZzgMED4-RZsNHxu-3l1A WebGPU रेखाचित्र तलपटकसँग वास्तविक समयमा संख्यात्मक अंकन देखाउने भेक्टर ओभरले। उच्च रिजलुसन स्क्रिनमा स्पष्ट रहन्छ, अतिरिक्त टेक्सचर भिडियो मेमोरी र सेडर खर्च छैन, स्केल भन्चिएपछि नोड स्वतः अनटाउन हुन्छ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ओभरले बोक्ने कन्टेनर हो; `spec_li` अंकन टुपल array `[x, y, value_units, align, prefix]` हो, जसमा `align` को मान `0` (बायाँ LAइन), `1` (मध्य), `2` (दायाँ LAइन) हुन्छ, `prefix` वैकल्पिक (जस्तै व्यास संकेत `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg विकल्प `opt`：`span`（भ्युपोर्ट किनारा लम्बाइ, डिफल्ट `128`）、`font_size`（SVG प्रयोगकर्ता एकाइ फन्ट साइज, डिफल्ट `3.25`）、`ink`（RGB सामान्यीकृत ऐरे）、`flip_y`（Y-अक्ष उल्ट्याएर WebGPU को माथि-सकारात्मक निर्देशांकसँग मेल खाने, डिफल्ट `true`）、`count`（प्रगतिसँगै स्क्रोल गन्ती हुने, डिफल्ट `true`）、`slide`（स्लाइड-इन अपसरण, डिफल्ट `1.6`）、`decimals`（दशमलव स्थान संख्या, डिफल्ट `2`）।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: हरेक तत्वको `0..1` प्रगति र वास्तविक-समय अनुपात गुणक अनुसार अङ्क र स्थान अपडेट गर्दछ; प्रगति `1` नजिक पुग्दा सटीक अन्तिम मानमा स्वतः स्न्याप हुन्छ, परिवर्तन नभए DOM लेखन छोडिन्छ; यो फ्रेममा अपडेट भयो कि भएनो फर्काउँछ।
+DxOyG5r0Jals6TJQln--Nw सीमा अवस्था: इकाई सUFFIX प्रदर्शन हुँदैन, गणना झिलमिलाउने जोगन रोक्न सम-चौडा अङ्क प्रयोग गरिन्छ; सबै लेबलको अपारदर्शता `0.002` भन्दा बढी नभए `<svg>` नोड स्वतः हटाइन्छ; `unmount()` इड्योपोटेन्ट रूपमा पुनः आहूत गर्न सकिन्छ।
+@README.md/nl/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Overlaylaag voor dimensionering van technische tekeningen
+OJZzgMED4-RZsNHxu-3l1A Een vectoroverlay die in combinatie met het WebGPU-tekenvlak realtime numerieke annotaties weergeeft. Blijft scherp op schermen met hoge resolutie, zonder extra textuurgeheugen- of shader-overhead; de node wordt automatisch afgeketen nadat de schaal is ingetrokken.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` is de container die de overlaylaag huisvest; `spec_li` is een array van annotatietuppels `[x, y, value_units, align, prefix]`, waarbij `align` de waarde `0` (links uitgelijnd), `1` (gecentreerd) of `2` (rechts uitgelijnd) kan aannemen, en `prefix` optioneel is (bijv. het diameter-symbool `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opties `opt`: `span` (zijdelengte van het zichtvenster, standaard `128`), `font_size` (lettergrootte in SVG-gebruikersunits, standaard `3.25`), `ink` (genormaliseerde RGB-array), `flip_y` (of de Y-as wordt omgekeerd om te corresponderen met de positieve-omhoog-conventie van WebGPU, standaard `true`), `count` (of de teller mee met de voortgang meeloopt, standaard `true`), `slide` (inschuif-afstand, standaard `1.6`), `decimals` (aantal decimalen, standaard `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: updateert de cijfers en positie op basis van de voortgang (`0..1`) per item en de realtime schalingsfactor; wanneer de voortgang bijna `1` bereikt, wordt automatisch vastgezet op de exacte eindwaarde, en bij geen veranderingen wordt het DOM-schrijven overgeslagen; retourneert of er in het huidige frame een update heeft plaatsgevonden.
+DxOyG5r0Jals6TJQln--Nw Randvoorwaarden: geen eenheidssuffix weergeven en monospaced cijfers gebruiken om tellertrilling te voorkomen; als de transparantie van alle annotaties niet hoger is dan `0.002`, wordt de `<svg>`-node automatisch verwijderd; `unmount()` kan idempotent worden aangeroepen.
+@README.md/nn/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Dimensjonsmerke-överlegg for teknisk teikning
+OJZzgMED4-RZsNHxu-3l1A Vektor-överlegg som viser sanntidsverdimarkeringar i samspel med WebGPU-teiknflata. Hald klarheit på høgoppløyde skjermer utan ekstra teksturminne eller shaderkostnad. Demonterer noden automatisk når linealen trekkjast attende.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` er behaldarkassen for överlegget; `spec_li` er ei liste av dimensjonsmerketuppelar `[x, y, value_units, align, prefix]`, der `align` tek verdien `0` (venstrejustert), `1` (sentrert) eller `2` (høgrejustert), medan `prefix` er valfri (til dømes diameter-teiknet `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Alternativ i `opt`: `span` (visningsrammens kantlengd, standard `128`), `font_size` (skriftstorleik i SVG-brukareiningar, standard `3.25`), `ink` (normalisert RGB-arrayer), `flip_y` (om Y-akselen skal snusast for å tilsvarer WebGPU si oppegåande positivretning, standard `true`), `count` (om tellaren skal rullegjere med fremskrivinga, standard `true`), `slide` (glideskifft, standard `1.6`), `decimals` (tal på desimalar, standard `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: oppdaterer tal og posisjonar med fremskriving `0..1` for kvar post og ein sanntidsproportionsfaktor; når fremskrivinga nærmar seg `1` klistrar den seg automatisk til den presise sluttverdien, og når ingenting endrar seg hoppa over DOM-skriving; returnerer om det skjedde ein oppdatering i denne ramma.
+DxOyG5r0Jals6TJQln--Nw Grensetilfelle: vis ikkje einingssufiks, bruk sifre med fast breidde for å unngå tallelring; fjern `<svg>`-noden automatisk når gjennomsiktigheten til alle merkeringar er ikkje høgare enn `0.002`; `unmount()` kan kallas idempotent.
+@README.md/no/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Dimensjonsmerkingsoverlegg for ingeniørtegninger
+OJZzgMED4-RZsNHxu-3l1A Vektoroverlegg som viser sanntids numeriske dimensjonsmerker i samvirke med WebGPU-tegnesjiktet. Forblir skarpt på høyt oppløste skjermer uten ekstra teksturgpu-minne eller shaderkostnad. Noder lastes automatisk ut etter at målestokken er trukket tilbake.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` er beholderen som bærer overlegget; `spec_li` er et tuple-array av dimensjonsmerker `[x, y, value_units, align, prefix]`, der `align` tar `0` (venstrejustert), `1` (sentrert), `2` (høyrejustert), `prefix` er valgfritt (f.eks. diameter-symbol `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Alternativer i `opt`: `span` (kantlengde i visingsrammen, standard `128`), `font_size` (skriftstørrelse i SVG-brukerenheter, standard `3.25`), `ink` (RGB-normalisert array), `flip_y` (om Y-akselen skal snus for å samsvare med WebGUs opp-retning, standard `true`), `count` (om antall skal rulle med fremskritt, standard `true`), `slide` (glideskyveforflytning, standard `1.6`), `decimals` (antall desimalplasser, standard `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Oppdaterer tall og posisjoner per element basert på `0..1`-fremskritt og sanntids skalingsfaktor; når fremskrittet nærmer seg `1` ligger det automatisk fast på den nøyaktige slutten, og DOM-skriving hoppes over når ingen endring foreligger; returnerer om en oppdatering skjedde i denne rammesekvensen.
+DxOyG5r0Jals6TJQln--Nw Grensetilfeller: Enhetssuffiks vises ikke, monospace-sifre brukes for å unngå risting i tellingen; når opasiteten for alle merker er på eller under `0.002`, fjernes `<svg>`-noden automatisk; `unmount()` kan kaldes idempotent.
+@README.md/or/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ଇଞ୍ଜିନିୟରିଂ ଡ୍ରୋଇଂ ମାପ ଅଙ୍କନ ସ୍ତର
+OJZzgMED4-RZsNHxu-3l1A WebGPU ଚିତ୍ରଣ ପୃଷ୍ଠ ସହ ବାସ୍ତବ-ସମୟ ସଂଖ୍ୟାତ୍ମକ ଅଙ୍କନ ଦେଖାଇବା ପାଇଁ ଭେକ୍ଟର ସ୍ତର। ଉଚ୍ଚ ବିଭେଦକ୍ଷମତା ପରଦାରେ ସ୍ପଷ୍ଟତା ରହେ, ଅତିରିକ୍ତ ଟେକ୍ସଚର୍ ମେମୋରୀ କିମ୍ବା ଶେଡର ମହନ ନାହିଁ, ମାପକାଠୀ ଫେରିଲେ ନୋଡ୍ ସ୍ୱୟଂସ୍ୱତଃ ଅନମାଉଣ୍ଟ ହୁଏ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`:`host` ହେଉଛି ଅଭିସ୍ତରକୁ ଧାରଣ କରୁଥିବା ପାତ୍ର; `spec_li` ହେଉଛି ଅଙ୍କନ ଟୁପଲ୍ ଆରେ `[x, y, value_units, align, prefix]`, ଯେଉଁଠାରେ `align` ର ମୂଲ୍ୟ `0`(ବାମ ଆଲାଇନ୍), `1`(ମଧ୍ୟମ ଆଲାଇନ୍), `2`(ଡାହାଣ ଆଲାଇନ୍), `prefix` ସ୍ୱେଚ୍ଛାକରୀ (ଯେପରିକି ଉତ୍ତାବ୍ୟାସ ପ୍ରତୀକ `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg `opt` ବିକଳ୍ପ:`span`(ଦୃଷ୍ଟ କଠା ବାହୁ ଦୈର୍ଘ୍ୟ, ମୂଳମାନ `128`), `font_size`(SVG ଯୁକ୍ତ ଏକକ ଫଣ୍ଟ୍ ଆକାର, ମୂଳମାନ `3.25`), `ink`(RGB ନର୍ମାଲାଇଜଡ୍ ଆରେ), `flip_y`(Y-ଅକ୍ଷ ଉପର-ଧନାତ୍ମକ WebGPU ସହ ମେଳାଇବା ପାଇଁ ଫ୍ଲିପ୍ କରିବ କି ନାହିଁ, ମୂଳମାନ `true`), `count`(ଗତି ଅନୁସାରେ ଗଣନା କରିବ କି ନାହିଁ, ମୂଳମାନ `true`), `slide`(ସ୍ଲାଇଡ୍-ଇନ୍ ଅଫସେଟ୍, ମୂଳମାନ `1.6`), `decimals`(ଦଶମଳ ଅଙ୍କ ସଂଖ୍ୟା, ମୂଳମାନ `2`)।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`:ପ୍ରତି ଟୁପଲ୍ `0..1` ଗତି ଏବଂ ବାସ୍ତବ-ସମୟ ସ୍କେଲ୍ ଗୁଣନକ ଦ୍ୱାରା ସଂଖ୍ୟା ଓ ସ୍ଥାନ ଅପଡେଟ୍ କରେ; ଗତି `1` ର ନିକଟବର୍ତ୍ତୀ ହେଲେ ସଠିକ୍ ଅନ୍ତିମ ମୂଲ୍ୟକୁ ସ୍ୱୟଂସ୍ୱତଃ ଧରିବାୟ, କୌଣସି ପରିବର୍ତ୍ତନ ନାହିଁ ହେଲେ DOM ଲେଖା ଟକ୍କର କରେ; ବର୍ତ୍ତମାନ ଫ୍ରେମରେ ଅପଡେଟ୍ ହେଲା କି ନାହିଁ ଫେରାଏ।
+DxOyG5r0Jals6TJQln--Nw ସୀମା ସର୍ତ୍ତ:ଏକକ ସୁଫିକ୍ସ ଦିଶାଏ ନାହିଁ, ଗଣନା ଟ୍ରେମର ରୋକିବା ପାଇଁ ସମାନ-ଚଉଡା ସଂଖ୍ୟା ବ୍ୟବହାର କରେ; ସମସ୍ତ ଅଙ୍କନର ପାରଦର୍ଶିତା `0.002` ଠାରୁ ଅଧିକ ନହେଲେ `<svg>` ନୋଡ୍ ସ୍ୱୟଂସ୍ୱତଃ ହଟାଯାଏ; `unmount()` ଡାଇଡେମ୍ପୋଟେଣ୍ଟ ଭାବେ କ୍ରିୟାକରଣ।
+@README.md/pa/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ਇੰਜਨੀਅਰਿੰਗ ਡਰਾਇੰਗ ਡਾਇਮੈਨਸ਼ਨ ਐਨੋਟੇਸ਼ਨ ਓਵਰਲੇਅਰ
+OJZzgMED4-RZsNHxu-3l1A WebGPU ਡਰਾਇੰਗ ਪਲੇਨ ਨਾਲ ਮਿਲ ਕੇ ਰਿਅਲ-ਟਾਈਮ ਨਿਊਮੈਰਿਕ ਐਨੋਟੇਸ਼ਨ ਦਿਖਾਉਣ ਵਾਲਾ ਵੈਕਟਰ ਓਵਰਲੇਅਰ। ਹਾਈ-ਡਾਈ ਸਕ੍ਰੀਨ 'ਤੇ ਸਾਫ਼ੀਆਈ ਰਹਿੰਦਾ ਹੈ; ਵਾਧੂ ਟੈਕਸਚਰ ਵਿਦੀਓ ਯਾਦਦਾਸ਼ਤਾ ਜਾਂ ਸ਼ੇਡਰ ਓਵਰਹੈੱਡ ਨਹੀਂ; ਰੂਲਰ ਮੋੜੇ ਜਾਣ 'ਤੇ ਨੋਡ ਆਪੇ ਅਣਮਾਊਂਟ ਹੋ ਜਾਂਦਾ ਹੈ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`:`host` ਓਵਰਲੇਅਰ ਧਾਰਨ ਕਰਨ ਵਾਲਾ ਕੰਟੇਨਰ ਹੈ; `spec_li` ਐਨੋਟੇਸ਼ਨ ਟਿਊਪਲ ਐਰੇ `[x, y, value_units, align, prefix]` ਹੈ, ਜਿੱਥੇ `align` ਦੇ ਮੁੱਲ `0` (ਖੱਬਾ ਚੇਤਰਿਕ), `1` (ਮੱਧ ਚੇਤਰਿਕ), `2` (ਸੱਜਾ ਚੇਤਰਿਕ) ਹੁੰਦੇ ਹਨ, `prefix` ਚੋਣਵਾਰ ਹੈ (ਜਿਵੇਂ ਵਿਆਸ ਚਿੰਨ੍ਹ `Ø `)।
+xMJNWufXmf6CdWJMvtmsjg ਵਿਕਲਪ `opt`:`span` (ਵਿਊਪੋਰਟ ਬਾਰ ਦੇ ਆਕਾਰ, ਮੂਲ ਢੰਗ `128`), `font_size` (SVG ਯੂਜ਼ਰ-ਯੂਨਿਟ ਫ਼ੰਟ-ਸਾਈਜ਼, ਮੂਲ ਢੰਗ `3.25`), `ink` (RGB ਨਾਰਮਲਾਈਜ਼ਡ ਐਰੇ), `flip_y` (ਕੀ Y-ਏਕਸ ਦਾ ਅਸਤੀ-ਬਸਤੀ ਕਰਨਾ ਹੈ ਤਾਂ ਜੋ WebGPU ਦੇ ਉੱਪਰ-ਧਨਾਤਮਕ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਮੂਲ ਢੰਗ `true`), `count` (ਕੀ ਪ੍ਰਗਤੀ ਨਾਲ ਰੋਲਿੰਗ ਕਾਉਂਟ ਕਰਨਾ ਹੈ, ਮੂਲ ਢੰਗ `true`), `slide` (ਸਲਾਈਡ-ਇਨ ਓਫ਼ਸੈੱਟ, ਮੂਲ ਢੰਗ `1.6`), `decimals` (ਦਸ਼ਮਲਵ ਸਥਾਨ, ਮੂਲ ਢੰਗ `2`)।
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`:ਹਰ ਇਕਾਈ ਦੀ `0..1` ਪ੍ਰਗਤੀ ਅਤੇ ਰਿਅਲ-ਟਾਈਮ ਸਕੇਲ-ਫੈਕਟਰ ਅਨੁਸਾਰ ਅੰਕਾਂ ਅਤੇ ਸਥਾਨ ਦਾ ਅੱਪਡੇਟ ਕਰਦਾ ਹੈ; ਜਦੋਂ ਪ੍ਰਗਤੀ `1` ਦੇ ਕਰੀਬ ਹੋਵੇ ਤਾਂ ਆਪੇ ਸਹੀ ਅੰਤਿਮ ਮੁੱਲ 'ਤੇ ਸਨੈਪ ਹੋ ਜਾਂਦਾ ਹੈ; ਕੋਈ ਬਦਲਾਅ ਨਾ ਹੋਣ 'ਤੇ DOM ਲਿਖਾਈ ਛੱਡ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ; ਇਸ ਫ੍ਰੇਅਮ ਵਿੱਚ ਅੱਪਡੇਟ ਹੋਇਆ ਜਾਂ ਨਹੀਂ, ਇਹ ਰਿਟਰਨ ਕਰਦਾ ਹੈ।
+DxOyG5r0Jals6TJQln--Nw ਸੀਮਾ ਸ਼ਰਤਾਂ: ਇਕਾਈ ਸੱਫਿਕਸ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ; ਐਕੋਸਪੈਸਡ ਅੰਕਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਾਉਂਟ ਜਿਟਰ ਘਟਾਇਆ ਜਾਂਦਾ ਹੈ; ਜੇ ਸਾਰੀਆਂ ਐਨੋਟੇਸ਼ਨਾਂ ਦੀ ਓਪੈਸਿਟੀ `0.002` ਤੋਂ ਉੱਪਰ ਨਾ ਹੋਵੇ ਤਾਂ `<svg>` ਨੋਡ ਆਪੇ ਹਟਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ; `unmount()` ਆਈਡੀਮਪੋਟੈਂਟ ਕਾਲ ਦੇ ਯੋਗ ਹੈ।
+@README.md/pl/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Nakładka adnotacji wymiarowych w rysunku technicznym
+OJZzgMED4-RZsNHxu-3l1A Nakładka wektorowa wyświetlająca adnotacje numeryczne w czasie rzeczywistym w parze z płaszczyzną rysowania WebGPU. Zachowuje ostrość na ekranach HiDPI, bez dodatkowego obciążenia pamięci tekstur i shaderów; po zwinięciu linijki automatycznie odłącza węzeł.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` to kontener obsługujący nakładkę; `spec_li` to tablica krotek adnotacji `[x, y, value_units, align, prefix]`, gdzie `align` przyjmuje `0` (lewe wyrównanie), `1` (środek), `2` (prawe wyrównanie); `prefix` opcjonalny (np. symbol średnicy `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opcje `opt`: `span` (długość boku ramki widoku, domyślnie `128`), `font_size` (rozmiar czcionki w jednostkach użytkownika SVG, domyślnie `3.25`), `ink` (tablica znormalizowanych wartości RGB), `flip_y` (czy odwrócić oś Y, aby dopasować do WebGPU, w której kierunek górny jest dodatni, domyślnie `true`), `count` (czy licznik przewija się wraz z postępem, domyślnie `true`), `slide` (przesunięcie animacji wjazdu, domyślnie `1.6`), `decimals` (liczba miejsc po przecinku, domyślnie `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: aktualizuje wartości i pozycje na podstawie postępu `0..1` dla każdego elementu oraz współczynnika skali w czasie rzeczywistym; gdy postęp zbliża się do `1`, automatycznie przyciąga do dokładnej wartości końcowej; przy braku zmian pomija zapis do DOM; zwraca, czy w bieżącej klatce nastąpiła aktualizacja.
+DxOyG5r0Jals6TJQln--Nw Warunki brzegowe: brak sufiksu jednostki, użycie cyfr o stałej szerokości w celu unikania drgania licznika; gdy przezroczystość wszystkich adnotacji nie przekracza `0.002`, węzeł `<svg>` jest automatycznie usuwany; `unmount()` można wywoływać w sposób idempotentny.
+@README.md/pt/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Camada de anotação de dimensões em desenho técnico
+OJZzgMED4-RZsNHxu-3l1A Camada vetorial de anotações numéricas em tempo real, integrada ao plano de desenho WebGPU. Mantém nitidez em telas de alta densidade, sem sobrecarga adicional de memória de texturas ou shaders; descarta os nós automaticamente após a recolha das réguas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` é o contêiner que hospeda a camada; `spec_li` é um array de tuplas de anotação `[x, y, value_units, align, prefix]`, em que `align` assume `0` (alinhamento à esquerda), `1` (centrado) ou `2` (alinhamento à direita); `prefix` é opcional (ex.: símbolo de diâmetro `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opções `opt`: `span` (comprimento do lado da viewport, padrão `128`), `font_size` (tamanho da fonte em unidades de usuário SVG, padrão `3.25`), `ink` (array normalizado RGB), `flip_y` (inverter o eixo Y para corresponder ao WebGPU com Y positivo para cima, padrão `true`), `count` (contagem rolante conforme o progresso, padrão `true`), `slide` (deslocamento de entrada, padrão `1.6`), `decimals` (número de casas decimais, padrão `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: atualiza os valores numéricos e as posições com base no progresso `0..1` de cada item e no fator de escala em tempo real; quando o progresso se aproxima de `1`, faz snap automático ao valor final exato; sem alterações, a gravação no DOM é ignorada; retorna se houve atualização neste frame.
+DxOyG5r0Jals6TJQln--Nw Condições de fronteira: sufixo de unidade não é exibido; dígitos monoespaçados são usados para evitar oscilação na contagem; quando a opacidade de todas as anotações é ≤ `0.002`, o nó `<svg>` é removido automaticamente; `unmount()` pode ser chamado de forma idempotente.
+@README.md/ro/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Suprapunere de cote pentru desene tehnice
+OJZzgMED4-RZsNHxu-3l1A Suprapunere vectorială pentru afișarea în timp real a valorilor cotate pe planul de desen WebGPU. Rămâne clară pe ecranele de înaltă densitate, fără costuri suplimentare de memorie video pentru texturi sau pentru shader; nodul este descărcat automat după retragerea riglei.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` este containerul care găzduiește suprapunerea; `spec_li` este matricea de tupluri de cote `[x, y, value_units, align, prefix]`, unde `align` ia valoarea `0` (aliniere stânga), `1` (centru), `2` (aliniere dreapta), iar `prefix` este opțional (de ex. simbolul de diametru `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opțiunea `opt`: `span` (lungimea laturii cadrului de vizualizare, implicit `128`), `font_size` (dimensiunea fontului în unități SVG de utilizator, implicit `3.25`), `ink` (vector normalizat RGB), `flip_y` (se inversează axa Y pentru a corespunde convenției WebGPU cu susul pozitiv, implicit `true`), `count` (decontează în funcție de progres, implicit `true`), `slide` (deplasare la intrare, implicit `1.6`), `decimals` (numărul de zecimale, implicit `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: actualizează valorile și pozițiile în funcție de progresul `0..1` al fiecărui element și de factorul de scalare în timp real; când progresul se apropie de `1`, se fixează automat la valoarea finală exactă; dacă nu s-au produs modificări, se omit scrierile în DOM; returnează dacă a avut loc o actualizare în cadrul curent.
+DxOyG5r0Jals6TJQln--Nw Condiții-limită: sufixul de unitate nu este afișat; se folosesc cifre cu lățime constantă pentru a evita tremurul la decontare; când transparența tuturor cotațiilor nu depășește `0.002`, nodul `<svg>` este eliminat automat; `unmount()` poate fi apelat idempotent.
+@README.md/ru/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Слой наложения размерных выносок для инженерного черчения
+OJZzgMED4-RZsNHxu-3l1A Векторный слой наложения для отображения численных выносок в реальном времени на поверхностях отрисовки WebGPU. Остаётся чётким на экранах с высокой плотностью пикселей; не влечёт дополнительных затрат по текстурной памяти и шейдерам; после сворачив
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — контейнер, несущий наложенный слой; `spec_li` — массив кортежей разметки `[x, y, value_units, align, prefix]`, где `align` принимает значения `0` (по левому краю), `1` (по центру), `2` (по правому краю), `prefix` — необязательный параметр (например, символ диаметра `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Параметры `opt`: `span` (длина стороны вьюпорта, по умолчанию `128`), `font_size` (размер шрифта в пользовательских единицах SVG, по умолчанию `3.25`), `ink` (нормализованный RGB-массив), `flip_y` (инвертируется ли ось Y для соответствия модели WebGPU, где вверх — положительное направление, по умолчанию `true`), `count` (происходит ли прокрутка счётчика по мере прогресса, по умолчанию `true`), `slide` (смещение вступления, по умолчанию `1.6`), `decimals` (число десятичных знаков, по умолчанию `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: обновляет значения и позиции по прогрессу `0..1` каждого элемента и текущему фактору масштаба; при приближении прогресса к `1` автоматически доводит до точного конечного значения, при отсутствии изменений пропускает запись в DOM; возвращает, было ли обновление в текущем кадре.
+DxOyG5r0Jals6TJQln--Nw Граничные условия: суффикс единиц не отображается; используются моноширинные цифры для исключения дрожания при отсчёте; при непрозрачности всех разметок не выше `0.002` узел `<svg>` удаляется автоматически; `unmount()` допускает идемпотентный вызов.
+@README.md/si/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ඉංජිනේරු නිරූපණ මාන ලකුණු පරිඨාරක ස්තරය
+OJZzgMED4-RZsNHxu-3l1A WebGPU සිතරුම් මට්ටම සමඟ තත්ක්ෂණික සංඛ්‍යාත්මක ලකුණු පෙන්වන වෛචික පරිඨාරක ස්තරයකි. ඉහළ කම්විස්තර තිරවල තීව්‍රතාවය රඳවාගෙන යයි; අතිරික්ත තැතිර මතකය හෝ shader පිරිපදවීමක් නොමැත. මානකය ආදේශ වූ පසු නෝඩ් ස්වයංක්‍රීයව ඉවත් කරයි.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` පරිඨාරක ස්තරය තබාගන්නා ධාරාකාරකයයි; `spec_li` ලකුණු ටියුපල් වින්‍යාසයකි `[x, y, value_units, align, prefix]`, මෙහි `align` `0` (වමට සමාන්තර), `1` (මැද), `2` (දකුණට සමාන්තර) අගයන් ගනී, `prefix` විකල්පයකි (උදා: විෂ්කම්භ සංකේතය `Ø `).
+xMJNWufXmf6CdWJMvtmsjg විකල්ප `opt`：`span` (දර්ශන ඉම දිග, මූලිකව `128`), `font_size` (SVG පරිශීලක ඒකක අකුරු ප්‍රමාණය, මූලිකව `3.25`), `ink` (RGB සමානකරන ලද වින්‍යාසය), `flip_y` (WebGPU ඉහළට ධන බවට ගැලපීමට Y අක්ෂය ප්‍රතිලෝම කළ යුතුද, මූලිකව `true`), `count` (ප්‍රගතිය සමඟ අංක චලනය කරන්නද, මූලිකව `true`), `slide` (පිනි වීමේ ප්‍රතික්ෂේපය, මූලිකව `1.6`), `decimals` (දශම අංක සංඛ්‍යාව, මූලිකව `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：සෑම ව්‍යුත්පන්නයකම `0..1` ප්‍රගතිය සහ තත්ක්ෂණික අනුපාත සාධකය අනුව සංඛ්‍යා සහ පිහිටීම් යාවත්කාලීන කරයි; ප්‍රගතිය `1` ට ආසන්න වූ විට නිවැරදි අවසන් අගයට ස්වයංක්‍රීයව ගැටවේ, වෙනසක් නොමැති විට DOM ලිවීම බලහත්කාරීව හැරයාදුම; මෙම ඡායාරූපයක යාවත්කාලීනකරණයක් සිදු වූ දැයි ආපසු ලබා දේ.
+DxOyG5r0Jals6TJQln--Nw මායිම් කොන්දේසි: ඒකක පසුවිත ලකුණු පෙන්වන්න, ගණන් ගැනීමේ කම්පනය වළක්වා ගැනීමට සමපළාත්මක අංක භාවිතා කරයි; සියලු ලකුණු පාරදෘශ්‍යතාව `0.002` ට හෝ ඊට අඩු විට `<svg>` නෝඩ් ස්වයංක්‍රීයව ඉවත් කරයි; `unmount()` අපාර්ධනීයව කතරය කළ හැක.
+@README.md/sk/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Vrstva znázornenia rozmerov technického kreslenia
+OJZzgMED4-RZsNHxu-3l1A Vektorová vrstva pre zobrazenie rýchlych číselových popiskov v súprave s kresľovou rovinou WebGPU. Na displejoch s vysokým rozlíšením ostáva ostro, bez dodatočnej textúrovej pamäte ani nárokov na shader. Po stiahnutí pravítka sa uzol automaticky odpojí.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` je kontajner nesúci vrstvu; `spec_li` je pole poznámkových trojíc `[x, y, value_units, align, prefix]`, kde `align` nadobúda hodnoty `0` (ľavé zarovnanie), `1` (vycentrovanie), `2` (pravé zarovnanie); `prefix` je nepovinný (napr. symbol priemeru `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Možnosti `opt`: `span` (dĺžka hrany viewportu, výchozí `128`), `font_size` (veľkosť písma v užívateľských jednotkách SVG, výchozí `3.25`), `ink` (normalizované RGB pole), `flip_y` (či preklopiť os Y tak, aby korešpondovala s WebGPU, kde smer nahor je kladný, výchozí `true`), `count` (či s pokrokom preotáčať odpočet, výchozí `true`), `slide` (posun pri vjazde, výchozí `1.6`), `decimals` (počet desatinných miest, výchozí `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: podľa pokroku `0..1` každého prvku a v reálnom čase úmerného faktora aktualizuje čísla a polohy; keď sa pokrok približuje k `1`, automaticky pripne presnú konečnú hodnotu; ak sa nič nezmení, preskočí zápis do DOM; vráti, či sa v tejto snímke vyskytla aktualizácia.
+DxOyG5r0Jals6TJQln--Nw Hraničné podmienky: jednotkové pripony sa nezobrazujú, používajú sa číslice s konštantnou šírkou, aby sa predišlo trepaniu odpočtu; ak je priehľadnosť všetkých poznámok najviac `0.002`, automaticky sa odstráni uzol `<svg>`; `unmount()` možno volať idempotentne.
+@README.md/sl/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Nadlego dimenzijskih označb v tehničnem risanju
+OJZzgMED4-RZsNHxu-3l1A Vektorska nadlego za prikaz realnočasovnih označb vrednosti na risni ravnini WebGPU. Na zaslonih z visoko gostoto pikslov ohranja ostrost, brez dodatnih stroškov teksturnega VRAM in sencerja; ko je merilna pravillica zložena, se vozlišče samodejno odloži.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` je vsebnik za nadlego; `spec_li` je poljur oznak `[x, y, value_units, align, prefix]`, kjer `align` prevzame `0` (levo poravnano), `1` (sredinsko), `2` (desno poravnano); `prefix` je izbirno (npr. simbol premera `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Možnosti `opt`: `span` (dolžina ogledalnega roba, privzeto `128`), `font_size` (velikost pisave v uporabniških enotah SVG, privzeto `3.25`), `ink` (normalizirano RGB polje), `flip_y` (ali se os Y obrne, da ustreza WebGPU, kjer je gor pozitivno, privzeto `true`), `count` (ali se številke sproti spreminjajo z napredkom, privzeto `true`), `slide` (odmik drsenja, privzeto `1.6`), `decimals` (število decimalnih mest, privzeto `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: posodobi vrednosti in položaje glede na napredek vsakega elementa v območju `0..1` in realnočasovni razmerje; ko napredek približuje `1`, se samodejno pripenja na natančno končno vrednost; če ni sprememb, se preskoči zapis v DOM; vrne, ali se v tekočem okviru zgodila posodobitev.
+DxOyG5r0Jals6TJQln--Nw Mejni pogoji: naziv enote se ne prikaže; za preprečevanje tresenja ob števanju se uporabijo pisave s fiksno širino; ko je prozornost vseh oznak enaka ali manjša od `0.002`, se vozlišče `<svg>` samodejno odstrani; `unmount()` se lahko idempotentno pokliče.
+@README.md/sq/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Shtresa shënimesh matuese për vizatim inxhinierik
+OJZzgMED4-RZsNHxu-3l1A Shtresë vektoriale që shfaq shënimet numerike në kohë reale mbi sipërfaqen e vizatimit WebGPU. Mbahet e qartë në ekrane me rezolucion të lartë, pa kosto shtesë të memorieve të tekstureve dhe të shaderave; kur shkalla të tërhiqet, nyjet hiqen automatikisht.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` është kontejneri mbi të cilën mbahet shtresa; `spec_li` është rresht tupleve shënimesi `[x, y, value_units, align, prefix]`, ku `align` merri `0` (majtas), `1` (qendër), `2` (djathtas), `prefix` është opsionale (p.sh. simboli i diametrit `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Opsionet `opt`: `span` (gjësia e kornizës së pamjes, parazgjedhje `128`), `font_size` (madhësia e fskesës në njësi të përdoruesit SVG, parazgjedhje `3.25`), `ink` (rresht RGB normalizuar), `flip_y` (a të invertohet boshti Y për të përputhur WebGPU me lartësi pozitive, parazgjedhje `true`), `count` (a të llogaritet rrëshqitshmëri me progresin, parazgjedhje `true`), `slide` (zbatim hyrjeje, parazgjedhje `1.6`), `decimals` (numri i shifrave dhjetore, parazgjedhje `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: përditëson numrat dhe pozicionet sipas progresit `0..1` për secilën dhe faktorit të shkallës në kohë reale; kur progresi të jetë afër `1`, thithet automatikisht te vlera e saktë përfundimtare, pa ndryshime kalohet mbi shkrirjen në DOM; kthen nëse ka ndodhur përditësim në këtë kornizë.
+DxOyG5r0Jals6TJQln--Nw Kushtet e kufirit: nuk shfaqet sufiksi i njësive, përdorin numra me gjerësi të barabartë për të shmangur dridhjen e numërimit; kur transparencat e të gjitha shënimeve të jenë jo më të larta se `0.002`, nyja `<svg>` hiqet automatikisht; `unmount()` mund të thërrilet idempotentisht.
+@README.md/sr/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Векторски слој димензионације за техничко цртање
+OJZzgMED4-RZsNHxu-3l1A Векторски слој за приказ једновремених нумеричких анотација у сагласности са WebGPU равни цртања. Остаје оштар на HiDPI екранима, без додатног трошка текстурног VRAM-а и шејдера; након повлачења линеалке, чвор се самостално демонтира.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` је контејнер који носи векторски слој; `spec_li` је низ анотационих кортежа `[x, y, value_units, align, prefix]`, где `align` узима `0` (лево поравнање), `1` (центровање), `2` (десно поравнање), а `prefix` је опционално (нпр. симбол пречника `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опције `opt`: `span` (дужина стране видљиве оквира, по основи `128`), `font_size` (величина слова у SVG корисничким јединицама, по основи `3.25`), `ink` (нормиран RGB низ), `flip_y` (да ли се инвертује Y-оса да одговара WebGPU где горе је позитивно, по основи `true`), `count` (да ли се бројач траса уз напредак, по основи `true`), `slide` (померање при клизању, по основи `1.6`), `decimals` (број децимала, по основи `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: према напредку сваког елемента (`0..1`) и једновременом фактору скалирања ажурира вредности и позиције; када напредак приближава `1`, самостално се закључава на тачну коначну вредност; уколико нема промена, DOM писање се прескаче; враћа да ли је у текућој оквири дошло до ажурирања.
+DxOyG5r0Jals6TJQln--Nw Гранични услови: не приказује се суфикс јединице; користе се цифре једнаке ширине да би се избегло тресетење бројила; када је непродирност свих анотација не већа од `0.002`, `<svg>` чвор се самостално уклања; `unmount()` се може идемпотентно позвати.
+@README.md/sv/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Overlay för måttanmärkningar i teknisk ritning
+OJZzgMED4-RZsNHxu-3l1A Vektoroverlay för numeriska realtidsanmärkningar på en WebGPU-renderingsyta. Behåller skärpa på skärmar med hög pixeltäthet utan extra texturminne eller shaderkostnad; noder demonteras automatiskt när skalan dras in.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` är behållaren för overlayn; `spec_li` är ett array av anmärkningstuplar `[x, y, value_units, align, prefix]`, där `align` antar värdet `0` (vänsterjusterad), `1` (centrerad) eller `2` (högerjusterad), och `prefix` är valfri (t.ex. diameter-tecknet `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Alternativ i `opt`: `span` (kantlängd på vyramen, standard `128`), `font_size` (teckenstorlek i SVG-användarenheter, standard `3.25`), `ink` (normaliserad RGB-array), `flip_y` (om Y-axeln ska vändas för att matcha WebGPU:s konvention med uppåt positiv, standard `true`), `count` (om räknaren ska rulla med förloppet, standard `true`), `slide` (inskjutningsförskjutning, standard `1.6`), `decimals` (antal decimaler, standard `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: uppdaterar siffror och positioner per post utifrån `0..1`-förlopp och en realtidsproportionsfaktor; när förloppet närmar sig `1` fastnar värdet automatiskt vid exakta slutvärdet, DOM-skrivningar släpps över när inget förändrats; returnerar om en uppdatering skedde under aktuell ram.
+DxOyG5r0Jals6TJQln--Nw Gränsfall: ingen enhetssuffix visas, siffror med fast bredd används för att undvika flimmer i räkningen; när opaciteten för alla anmärkningar är `0.002` eller lägre tas `<svg>`-noden bort automatiskt; `unmount()` kan anropas idempotent.
+@README.md/sw/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Tabaka la Mwangako wa Vipimo vya Mchoro wa Uhandisi
+OJZzgMED4-RZsNHxu-3l1A Tabaka la vektori linaloshikilia upatanisho wa michoro wa WebGPU ili kuonyesha vichapisho vya namba za wakati halisi. Linabaki wazi kwenye skrini za chetu cha juu, bila gharama ya ziada ya kumbukumbu ya texture na shadheri; nodi hupunguzwa kiotomatiki baada ya kurejesha kipimo.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` ni chombo kinachobeba tabaka la mwangako; `spec_li` ni orodha ya mitambo vya vichapisho `[x, y, value_units, align, prefix]`, ambapo `align` inachukua `0` (mpangilio wa kushoto), `1` (katikati), `2` (mpangilio wa kulia), na `prefix` ni hiari (kwa mfano alama ya upana `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Chaguzi za `opt`: `span` (urefu wa upande wa mtazamaji, chaguo msingi `128`), `font_size` (ukubwa wa herufi katika vitengo vya mtumiaji wa SVG, chaguo msingi `3.25`), `ink` (orodha ya RGB iliyorekebwa), `flip_y` (kugeuza mhimili wa Y ili kulingana na WebGPU inayotumia juu kama chanya, chaguo msingi `true`), `count` (kukumbua kwa kupinda kulingana na maendeleo, chaguo msingi `true`), `slide` (usawa wa kuingia, chaguo msingi `1.6`), `decimals` (idadi ya tarakimu za desimali, chaguo msingi `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Inasasisha namba na mahali kulingana na maendeleo ya `0..1` ya kila kipengele na kiwango cha wakati halisi; maendeleo yanapokaribia `1` hushikwa kiotomatiki kwenye thamani ya mwisho sahihi, hupitisha kuandika DOM kama hakuna mabadiliko; inarudisha kama sasisho limefanyika kwenye fremu hii.
+DxOyG5r0Jals6TJQln--Nw Hali za mipaka: mnyambuliko wa vitengo huonyeshwi, namba za mtindo mmoja zinatumiwa ili kuzuia mtetemeo wa kukumbua; wakati uwazi wa vichapisho vyote hauzidi `0.002`, nodi ya `<svg>` hutozwa kiotomatiki; kumpiga `unmount()` mara kadiri ya mara kunafanana na kumpiga mara moja.
+@README.md/ta/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # பொறியியல் வரைவு அளவு குறித்தல் மேலேற்ற அடுக்கு
+OJZzgMED4-RZsNHxu-3l1A WebGPU வரைவு மேடையுடன் இணைந்து நிகழ்நேர எண் குறிப்புகளைக் காட்டும் வெக்டர் மேலேற்ற அடுக்கு. அதிக-பிசாரல் திரையில் தெளிவு நிலைபெறுகிறது; கூடுதல் உருவப்பட விடுதிறன் நினைவகமோ ஷேடர் செலவும் இல்லை; அளவுகோல் மூடப்பட்ட பிறகு கோடையுடன் தன்னியக்கமாக நீக்கப்படும்.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`:`host` என்பது மேலேற்ற அடுக்கைக் கொண்டிருக்கும் சககோடு; `spec_li` என்பது குறிப்பு இணைகளின் அடுக்கு `[x, y, value_units, align, prefix]` (இதில் `align` மதிப்பு `0` (இடது இணை), `1` (நடு இணை), `2` (வலது இணை) ஆகும்); `prefix` விருப்பமானது (எ.கா., விட்டச் சின்னம் `Ø `).
+xMJNWufXmf6CdWJMvtmsjg விருப்பங்கள் `opt`:`span` (காட்சிப் பெட்டி விளிம்பு நீளம், முன்னிருப்பு `128`), `font_size` (SVG பயனர் அலகு எழுத்துப் பெருக்கு, முன்னிருப்பு `3.25`), `ink` (RGB குறையீடு அடுக்கு), `flip_y` (WebGPU மேல் நேர்மறை அமைப்பைப் பொருத்த Y-அச்சைத் தலைகீழ் மாற்ற வேண்டுமா, முன்னிருப்பு `true`), `count` (முன்னேற்றத்துடன் சுருள் எண்ணிக்கை செய்ய வேண்டுமா, முன்னிருப்பு `true`), `slide` (சுருள் இடப்பெயர்வு, முன்னிருப்பு `1.6`), `decimals` (தசம இடங்கள், முன்னிருப்பு `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`:ஒவ்வொரு உருப்படத்திற்கும் `0..1` முன்னேற்றமும் நிகழ்நேர அளவுக் காரணியும் அடிப்படையில் எண்கள் மற்றும் நிலைகள் புதுப்பிக்கப்படுகின்றன; முன்னேற்றம் `1`-க்கு அருகில் வந்தால் துல்லிய முடிவு மதிப்பிற்கு தன்னியக்கமாக இணைக்கப்படும்; மாற்றம் இல்லையெனில் DOM எழுதல் தவிர்க்கப்படும்; இந்தப் பலகை அமைப்பில் புதுப்பிப்பு நடந்ததா என்பதைத் திருப்புகிறது.
+DxOyG5r0Jals6TJQln--Nw எல்லை நிபந்தனைகள்:அலகு உருவம் காட்டப்படுவதில்லை; எண் சரிவினைத் தவிர்க்க சீரான அகல் எண்கள் பயன்படுத்தப்படுகின்றன; அனைத்து குறிப்புகளின் பயக்கமும் `0.002`-ஐ விட அதிகமாக இல்லை எனில் `<svg>` கோடை தன்னியக்கமாக நீக்கப்படும்; `unmount()` மீள்-செயல்பாட்டாக அழைக்கப்படலாம்.
+@README.md/te/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # ఇంజనీరింగ్ డ్రాఫ్టింగ్ పరిమాణ నిర్దేశ అవతరణ పొర
+OJZzgMED4-RZsNHxu-3l1A WebGPU డ్రాయింగ్ ప్లేన్‌పై రియల్‌టైమ్ న్యూమరికల్ అనోటేషన్‌లను ప్రదర్శించే వెక్టర్ అవతరణ పొర. హై-రిజల్యూషన్ స్క్రీన్‌లపై స్పష్టతను నిలుపుతుంది; అదనపు టెక్స్చర్్ వీఆర్‌ఎం లేదా షేడర్ ఓవర్‌హెడ్ లేదు; స్కేల్ వాపరపై తీసుకున్న తర్వాత నోడ్‌ను ఆటోమేటిక్‌గా అన్మౌంట్ చేస్తుంది.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` అంటే అవతరణ పొరును కలిగి ఉండే ధనిక ఘనం (కంటైనర్); `spec_li` అంటే అనోటేషన్ టుపులుల సమూహం `[x, y, value_units, align, prefix]`, ఇందులో `align` విలువ `0` (ఎడమ అలైన్‌మెంట్), `1` (ముడిగ్గలో), `2` (కుడి అలైన్‌మెంట్); `prefix` అదనపుది (ఉదా. వ్యాసం ప్రమేయం `Ø `).
+xMJNWufXmf6CdWJMvtmsjg `opt` ఎంపికలు: `span` (వ్యూఫ్రేమ్ పొడవు, డిఫాల్ట్ `128`), `font_size` (SVG యూజర్ యూనిట్ ఫాంట్ సైజ్, డిఫాల్ట్ `3.25`), `ink` (RGB ప్రతిష్ఠాత్మక అమయాం), `flip_y` (WebGPU పైకి ధనాత్మకం అయ్యేలా Y అక్షాన్ని తిప్పవాలా, డిఫాల్ట్ `true`), `count` (ప్రగతితో పాటు స్క్రోల్ కౌంట్ చేయాలా, డిఫాల్ట్ `true`), `slide` (స్లైడ్-ఇన్ ఆఫ్సెట్, డిఫాల్ట్ `1.6`), `decimals` (దశాంశ అంకెల సంఖ్య, డిఫాల్ట్ `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ప్రతి అంశానికి `0..1` ప్రగతి మరియు వాస్తవ-కాలం స్కేల్ ఫ్యాక్టర్ ఆధారంగా సంఖ్యలు, స్థానాలను నవీకరించుతుంది; ప్రగతి `1` కి దగ్గరపడినప్పుడు స్వయంచాలకంగా ఖచ్చితమైన అంతిమ విలువకు స్నాప్ అవుతుంది, మార్పులు లేనప్పుడు DOM రాయడం వదిలేస్తుంది; ప్రస్తుత ఫ్రేమ్‌లో నవీకరణ జరిగిందో లేదో రీటర్న్ చేస్తుంది.
+DxOyG5r0Jals6TJQln--Nw బౌండరీ నిబంధనలు: యూనిట్ సఫిక్స్‌ను ప్రదర్శించరు, మోనోస్పేస్డ్ అంకెలను ఉపయోగించి కౌంటింగ్ షేక్‌ను నివారించడం; అన్ని లేబల్ల ఓపాసిటీ `0.002` కంటే ఎక్కువగా లేనప్పుడు `<svg>` నోడ్‌ను స్వయంచాలకంగా తీసేయడం; `unmount()`ను ఇడెపోటెంట్గా పిలిచవచ్చు.
+@README.md/tg/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Қабати аломатгузории андозаҳо дар нақшаи муҳандисӣ
+OJZzgMED4-RZsNHxu-3l1A Қабати вектории аломатгузории рақамии воқеӣ барои намоён кардан дар ҳамвори WebGPU. Дар экранҳои баландҳалатӣ равшанӣ нигоҳ дошта, сарфи иловагии хотираи матнӣ ва shader вуҷуд надорад; баъди макрӯз кардани андозасанҷ нӯг автоматан азбод карда мешавад.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — контейнери ҷойгиркунандаи қабат; `spec_li` — ҳароси tuple-ҳои аломатгузорӣ `[x, y, value_units, align, prefix]`, дар он `align` қиматҳои `0` (равонамои чап), `1` (марказӣ), `2` (равонамои рост) мегирад, `prefix` ихтиёрӣ аст (масалан, аломати диаметр `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Option-и `opt`: `span` (дарозиҳои паҳлуи чорчӯбаи намоён, пешфарз `128`), `font_size` (андозаи хат дар воҳиди SVG, пешфарз `3.25`), `ink` (ҳароси RGB-и нормализатсияшуда), `flip_y` (оё меҳвари Y-ро барои мувофиқат бо WebGPU-и боло-мусбат ғайриқаллоб кардан, пешфарз `true`), `count` (оё бо пешрафт ҳисобкунии ғиллӣ анҷом додан, пешфарз `true`), `slide` (инҳирофи воридшавӣ, пешфарз `1.6`), `decimals` (шумораи рақамҳои касрӣ, пешфарз `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Ҳар бахшро бо пешрафти `0..1` ва омили таносуби воқеӣ рақамҳо ва ҷойро навсозӣ мекунад; вақте ки пешрафт ба `1` наздик мешавад, автоматан ба қимати дақиқи охирин часпида, агар тағйирот набошад, навиштан ба DOM-ро гузаронида, оё дар ин кадр навсозӣ рух дода, бармегардонад.
+DxOyG5r0Jals6TJQln--Nw Шартҳои сарҳадӣ: пасфи воҳид намоён карда намешавад, рақамҳои муқаррарпайдарпадар барои пешгирии ларзи ҳисоб истифода мешаванд; вақте ки шаффофии ҳамаи аломатҳо аз `0.002` баландтар набошад, нӯги `<svg>` автоматан хориҷ карда мешавад; `unmount()`-ро идемпогентӣ иҷро кардан мумкин аст.
+@README.md/th/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # เลเยอร์ทับซ้อนการกำกับขนาดในงานเขียนแบบวิศวกรรม
+OJZzgMED4-RZsNHxu-3l1A เลเยอร์เวกเตอร์ทับซ้อนสำหรับแสดงการกำกับค่าตัวเลขแบบเรียลไทม์บนระนาบการวาด WebGPU ชัดเจนบนจอความละเอียดสูง โดยไม่เพิ่มภาระหน่วยความจำท็กซ์เชอร์หรือชิพ (shader) และเมื่อพับไม้บรรทัดกลับ ระบบจะ unmount โหนดโดยอัตโนมัติ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` คือคอนเทนเนอร์ที่รองรับเลเยอร์ทับซ้อน; `spec_li` คืออาร์เรย์ของทูเพิลกำกับขนาด `[x, y, value_units, align, prefix]` โดย `align` รับค่า `0` (จัดชิดซ้าย), `1` (จัดกึ่งกลาง), `2` (จัดชิดขวา) และ `prefix` เป็นตัวเลือก (เช่น สัญลักษณ์เส้นผ่านศูนย์กลาง `Ø `)
+xMJNWufXmf6CdWJMvtmsjg ตัวเลือก `opt`: `span` (ความยาวด้านเฟรมมุมมอง ค่าเริ่มต้น `128`), `font_size` (ขนาดตัวอักษรในหน่วยผู้ใช้ SVG ค่าเริ่มต้น `3.25`), `ink` (อาร์เรย์ RGB แบบ normalized), `flip_y` (พลิกแกน Y เพื่อตรงกับ WebGPU ที่ขึ้นเป็นบวกหรือไม่ ค่าเริ่มต้น `true`), `count` (นับถอยหลังจากความคืบหน้าหรือไม่ ค่าเริ่มต้น `true`), `slide` (ออฟเซตเลื่อนเข้า ค่าเริ่มต้น `1.6`), `decimals` (จำนวนหลักทศนิยม ค่าเริ่มต้น `2`)
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: อัปเดตตัวเลขและตำแหน่งตามความคืบหน้า `0..1` และตัวคูณสเกลแบบเรียลไทม์ของแต่ละรายการ; เมื่อความคืบหน้าใกล้ `1` ระบบจะยึดค่าสุดท้ายที่แน่นอนโดยอัตโนมัติ และข้ามการเขียนลง DOM เมื่อไม่มีสิ่งเปลี่ยนแปลง; คืนค่าว่าเฟรมนี้มีอัปเดตเกิดขึ้นหรือไม่
+DxOyG5r0Jals6TJQln--Nw เงื่อนไขขอบเขต: ไม่แสดงหน่วยต่อท้าย ใช้ตัวเลขหน้ากว้างคงที่ (monospace) เพื่อหลีกเลี่ยงการสั่นเวลาลงค่านับ; เมื่อค่าความโปร่งใสของป้ายกำกับทั้งหมดไม่เกิน `0.002` ระบบจะถอดโหนด `<svg>` ออกโดยอัตโนมัติ; `unmount()` เรียกใช้แบบ idempotent ได้
+@README.md/tl/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Overlay ng Anotasyon ng Sukatan sa Pagguhit Teknikal
+OJZzgMED4-RZsNHxu-3l1A Isang vector overlay na nagpapakita ng real-time na numerikal na anotasyon na pagsama-sama sa pagguhit na plano ng WebGPU. Mananatiling malinaw sa mataas na resolusyon na screen, walang karagdagang gastos sa texture memory at shader, at awtomatikong naaalis ang node pagkatapos maipako ang ruler.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: ang `host` ay konteyner na nagdadala ng overlay; ang `spec_li` ay array ng annotation tuples na `[x, y, value_units, align, prefix]`, kung saan ang `align` ay `0` (left-align), `1` (gitnang posisyon), `2` (right-align), at ang `prefix` ay opsyonal (hal. simbolo ng diyametro `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Mga opsyon ng `opt`: `span` (haba ng gilid ng viewbox, default na `128`), `font_size` (laki ng font sa SVG user unit, default na `3.25`), `ink` (normalized na RGB array), `flip_y` (kung ibabalik ang Y-axis upang magsama sa WebGPU na ang pataas ay positibo, default na `true`), `count` (kung may rolling count na sumusunod sa progreso, default na `true`), `slide` (slide-in offset, default na `1.6`), `decimals` (bilang ng desimal na puwesto, default na `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ina-update ang numero at posisyon batay sa bawat `0..1` na progreso at real-time na scale factor; kapag malapit na ang progreso sa `1`, awtomatikong nakakabit sa eksaktong final na halaga; kapag walang pagbabago, nalalaktahan ang pagpasulat sa DOM; nagbabalik kung may nangyaring update sa frame na ito.
+DxOyG5r0Jals6TJQln--Nw Mga kondisyon sa hangganan: hindi ipapakita ang sufixo ng yunit; ginagamit ang monospace na numero upang maiwasan ang paghahakbang ng pagbilang; kapag ang transparency ng lahat ng mga label ay hindi hihigit sa `0.002`, awtomatikong tatanggalin ang `<svg>` node; ang `unmount()` ay maaaring tumawag nang idempotent.
+@README.md/tr/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Mühendislik Çizimlerinde Boyut İşaretleme Örtük Katmanı
+OJZzgMED4-RZsNHxu-3l1A WebGPU çizim düzlemiyle uyumlu, gerçek zamanlı sayısal işaretleme gösteren vektörel örtük katman. Yüksek çözünürlüklü ekranlarda netlik korunur; ek doku VRAM veya shader maliyeti yoktur. Cetvel geri çekildikten sonra düğüm otomatik olarak kaldırılır.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host`, örtük katmanı taşıyan konteynerdir; `spec_li`, boyut işaretleme demeti dizisi `[x, y, value_units, align, prefix]` şeklindedir; burada `align` değeri `0` (sol hizalı), `1` (ortalanmış), `2` (sağ hizalı) olur; `prefix` isteğe bağlıdır (örn. çap sembolü `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Seçenekler `opt`: `span` (görünüm çerçevesi kenar uzunluğu, varsayılan `128`), `font_size` (SVG kullanıcı birimi yazı boyutu, varsayılan `3.25`), `ink` (RGB normalize edilmiş dizi), `flip_y` (WebGPU pozitif-yukarı eksen uyumu için Y ekseni ters çevrilecek mi, varsayılan `true`), `count` (ilerlemeye göre kayan sayaç, varsayılan `true`), `slide` (kaydırma ofseti, varsayılan `1.6`), `decimals` (ondalık basamak sayısı, varsayılan `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: Her öğe için `0..1` ilerleme oranı ve gerçek zamanlı ölçekleme faktörüne göre sayıları ve konumları günceller; ilerleme `1` değerine yaklaştığında kesin son değere otomatik olarak sabitlenir, değişiklik yoksa DOM yazımı atlanır; karede güncelleme olup olmadığını döndürür.
+DxOyG5r0Jals6TJQln--Nw Sınır koşulları: Birim eki gösterilmez; sayaç titremesini önlemek için sabit genişlikli rakamlar kullanılır. Tüm işaretleme opaklığı `0.002` eşiğinin altına düştüğünde `<svg>` düğümü otomatik olarak kaldırılır; `unmount()` idempotent olarak çağrılabilir.
+@README.md/tt/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Инженер графикасында өлчәү билгеләүләре өстәмә катламы
+OJZzgMED4-RZsNHxu-3l1A WebGPU сызу яссылыгында вакытлы сан билгеләүләрен күрсәтүче вектор өстәмә катламы. Югары чишелешле экраннарда ачык кала, өстәмә текстура хәтере яки шейдер чыгымнары юк; үлчәү сызыгы тартылгач төеннәр автоматик яугарыла.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` — өстәмә катламын йөрткән контейнер; `spec_li` — билгеләү кортеджлары массивы `[x, y, value_units, align, prefix]`, монда `align` кыйммәте `0` (сул якка тигезләү), `1` (үзәккә тигезләү), `2` (уң якка тигезләү), `prefix` ихтимал (мәсәлән, диаметр билгесе `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Авыртмалар `opt`: `span` (көрү чарты як озынлыгы, башта `128`), `font_size` (SVG кулланучы берәмлегендә шрифт зурлыгы, башта `3.25`), `ink` (нормальланган RGB массивы), `flip_y` (WebGPU өскә уңай булуына кушылу өчен Y күчәрен кирегә айландыру яки юк, башта `true`), `count` (прогресс белән агып баручы санлау яки юк, башта `true`), `slide` (керү офсы, башта `1.6`), `decimals` (үзеннән артык урыннар саны, башта `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: һәр элементның `0..1` прогрессы һәм вакытлы масштаб коэффициенты буенча саннар һәм урыннарны яңарту; прогресс `1`-гә якынлашканда автоматик төгәл ахыргы кыйммәткә ябышу, үзгәреш булмаса DOM язуын узып китү; бу кадрда яңарту булганы яки юклыгын кайтару.
+DxOyG5r0Jals6TJQln--Nw Чик шартлары: берәмлек суффикс күрсәтелми, санлауда тибрәнүне кисәтү өчен тигез киңлекле цифрлар кулланыла; барлык билгеләүләрнең ачыклыгы `0.002`-дән югарырак булмаса `<svg>` төене автоматик бетерелә; `unmount()` идемпотент рәвештә чакырыла ала.
+@README.md/ug/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # مۇھەندىسلىك سىزىقچىلىقتا ئۆلچەم بەلگىلەش قاتلامى
+OJZzgMED4-RZsNHxu-3l1A WebGPU سىزىش قاتلىمى بىلەن بىرلەشتۈرۈلۈپ ۋاقىتلىق سان قىممەت بەلگىلىرىنى كۆرسىتىدىغان ۋېكتور قاتلام. يۇقىرى چۈشكۈرلۈك تاراتقۇدا ئېنىقلىقى ساقلىنىدۇ، قوشۇمچە تېكسچا ۋە shader كۈچەيتمىسى يوق، ئۆلچەك سىيرىلغاندا تۈيۈن ئاپتوماتىك يېيىلىدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` قاتلامنى ئاساسلايدىغان سىتۇن؛ `spec_li` بەلگى تۈپلۈك مەجمۇسى `[x, y, value_units, align, prefix]`، بۇنىڭدا `align` قىممىتى `0` (سولغا تەڭشەش)، `1` (ئوتتۇرىغا تەڭشەش)، `2` (ئوڭغا تەڭشەش) بولىدۇ، `prefix` تاللاش (مەسىلەن diametr بەلگىسى `Ø `).
+xMJNWufXmf6CdWJMvtmsjg تاللاشلار `opt`: `span` (كۆرۈنۈش رامكىسى تەرەپ ئۇزۇنلۇقى، مۆلچەر `128`)، `font_size` (SVG ئىشلەتكۈچى بىرلىكىدىكى شېكىر چوڭلۇقى، مۆلچەر `3.25`)، `ink` (RGB نورماللاشتۇرۇلغان مەجمۇ)، `flip_y` (Y ئوقىنى ئەكىسلىتىپ WebGPU نىڭ يۇقىرى يۆنىلىش مۇسبەت بولۇشىغا ماسلاشتۇرۇش-ئەمەس، مۆلچەر `true`)، `count` (ئىلگىرىلەش بىلەن بىرگە ساندۇقلىنىش-ئەمەس، مۆلچەر `true`)، `slide` (سۈرۈلۈپ كىرىش ئاغشىشى، مۆلچەر `1.6`)، `decimals` (ئونلۇق خانا سانى، مۆلچەر `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ھەر بىر ئەنەلنىڭ `0..1` ئىلگىرىلەش ۋە ۋاقىتلىق نىسبەت كۆپەيتمىسى بويىچە سان ۋە ئورنى يېڭىلىنىدۇ؛ ئىلگىرىلەش `1` گە يېقىنلاشقاندا ئاپتوماتىك توغرا ئاخىرقى قىممەتكە يېپىشتۈرۈلىدۇ، ۋەزىيەت ئۆزگەرمىگەندە DOM يېزىش ئاتلىنىدۇ؛ بۇ كادرىدا يېڭىلاش بولغان-بولمىغانىنى قايتۇرىدۇ.
+DxOyG5r0Jals6TJQln--Nw چەك شەرتلىرى: بىرلىك قوشۇمچىسى كۆرسىتىلمەيدۇ، سىلىق تەڭ كېڭلىكلىك سانلار ئىشلىتىپ ساندۇقلاشتا تەۋرىنىشنىڭ ئالدىنى ئالىدۇ؛ ھەممە بەلگىنىڭ سۇزۇقلۇقى `0.002` دىن يۇقىرى ئەمەس بولسا `<svg>` تۈيۈنى ئاپتوماتىك چىقىرىۋېتىلىدۇ؛ `unmount()` تەكرار چاقىرۇشقا بولىدۇ (idempotent).
+@README.md/uk/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Оверлей розмірної розмітки в інженерному кресленні
+OJZzgMED4-RZsNHxu-3l1A Векторний оверлей для відображення змінних числових розміток у реальному часі на площині малюнка WebGPU. Зберігає чіткість на дисплеях високої роздільної здатності, без додаткових витрат пам'яті GPU на текстури та шейдери; після ховання лінійки вузли автоматично знімаються.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)` — `host`: контейнер, що містить оверлей; `spec_li` — масив кортежів розміток `[x, y, value_units, align, prefix]`, де `align` приймає значення `0` (ліве вирівнювання), `1` (центроване), `2` (праве вирівнювання), `prefix` є необов'язковим (наприклад, символ діаметра `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Опції `opt`: `span` (довжина сторони оглядової рамки, за замовчуванням `128`), `font_size` (розмір шрифту в юзерських одиницях SVG, за замовчуванням `3.25`), `ink` (нормалізований масив RGB), `flip_y` (чи перевертати вісь Y для відповідності положитивному напрямку вгору в WebGPU, за замовчуванням `true`), `count` (чи прокручувати лічильник за прогресом, за замовчуванням `true`), `slide` (зсув ковзного входу, за замовчуванням `1.6`), `decimals` (кількість знаків після десяткової крапки, за замовчуванням `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)` — оновлює числа та положення за прогресом `0..1` кожного елемента і коефіцієнтом масштабу в реальному часі; коли прогрес наближається до `1`, значення автоматично прив'язується до точного кінцевого; при відсутності змін запис у DOM пропускається; повертає, чи відбулось оновлення у поточному кадрі.
+DxOyG5r0Jals6TJQln--Nw Граничні умови: суфікс одиниці не відображається, використовуються табличні цифри для уникнення дріфу лічильника; якщо непрозорість усіх розміток не перевищує `0.002`, вузол `<svg>` автоматично видаляється; `unmount()` можна викликати ідемпотентно.
+@README.md/ur/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # انجینئرنگ ڈرائنگ سائز اینوٹیشن اوورلی
+OJZzgMED4-RZsNHxu-3l1A ویب جی پی یو ڈرائنگ پلین کے ہمراہ حقیقی وقت کی عددی نشانگاری ظاہر کرنے والی ویکٹر اوورلی۔ ہائی ڈی پیزل اسکرین پر بھی واضح رہتی ہے، کوئی اضافی ٹیکسچر VRAM یا شڈر اوور ہیڈ نہیں، رولر واپس ہونے کے بعد نڈا خودکار طور پر ڈن ماؤنٹ ہو جاتا ہے۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` اوورلی کو دھارنے والا کنٹینر ہے؛ `spec_li` اینوٹیشن ٹوپل کے ارایے `[x, y, value_units, align, prefix]` سے مشتمل ہے، جس میں `align` کی قیمت `0` (بائیں الائن)، `1` (درمیان)، `2` (دائیں الائن) ہو سکتی ہے، `prefix` اختیاری ہے (جیسے قطر کی علامت `Ø `)۔
+xMJNWufXmf6CdWJMvtmsjg اختیارات `opt`: `span` (ویو باکس کی طرف کی لمبائی، پیشِ نظر `128`)، `font_size` (ایس وی جی یوزر یونٹ فونٹ سائز، پیشِ نظر `3.25`)، `ink` (آر جی بی نارملائزڈ ارایہ)، `flip_y` (کیا Y محور کو الٹا جائے تاکہ ویب جی پی یو کی اوپر مثبت سمت سے مطابقت ہو، پیشِ نظر `true`)، `count` (کیا پروگریس کے ساتھ کائونٹر سکول ہو، پیشِ نظر `true`)، `slide` (سلائیڈ ان آفسیٹ، پیشِ نظر `1.6`)، `decimals` (دسیمل خانے، پیشِ نظر `2`)۔
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: ہر آئٹم کی `0..1` پروگریس اور حقیقی وقت کے پیمانے کے ضریب کے مطابق اعداد اور مقامات کو اپ ڈیٹ کیا جاتا ہے؛ پروگریس `1` کے قریب پہنچنے پر خودکار طور پر درست حتمی قدر پر سینک ہو جاتا ہے، کوئی تبدیلی نہ ہونے پر ڈی او ایم لکھائی چھوڑ دی جاتی ہے؛ موجودہ فریم میں اپ ڈیٹ ہونے یا نہ ہونے کی تصدیق واپس کی جاتی ہے۔
+DxOyG5r0Jals6TJQln--Nw حدودی شرائط: یونٹ کی سرفکس ظاہر نہیں کی جاتی، کائونٹر کے لرزنے سے بچاؤ کے لیے مونواسپیس ڈیجٹس استعمال کی جاتی ہیں؛ تمام اینوٹیشنز کی ٹرانسپیرونسی `0.002` یا اس سے کم ہو تو خودکار طور پر `<svg>` نڈا ہٹا دیا جاتا ہے؛ `unmount()` کو آئیڈی پوٹنٹ طور پر بل کیا جا سکتا ہے۔
+@README.md/uz/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Munitsariy chizish oʻlchov belgilari qoʻshma qatlami
+OJZzgMED4-RZsNHxu-3l1A WebGPU chizish maydoni bilan birgalikda real vaqtda raqamli oʻlchov belgilarini koʻrsatadigan vektor qoʻshma qatlam. Yuqori aniqlik ekranlarda aniq qoladi, qoʻshimcha tekstura xotirasi yoki shader tadbirlari talab qilinmaydi, oʻlchov shkalasi yashirilgach tuzilmalar avtomatik yoʻq qilinadi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` — qoʻshma qatlamni saqlovchi konteyner; `spec_li` — `[x, y, value_units, align, prefix]` koʻrinishidagi oʻlchov belgilarini tasvirlaydigan massiv toʻplami, bunda `align` qiymati `0` (chapga tekislash), `1` (markazga tekislash), `2` (oʻngga tekislash) boʻladi, `prefix` ixtiyoriy (masalan, diametr belgisi `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Parametrlar `opt`：`span` (koʻrinish ramkasining tomon uzunligi, default `128`), `font_size` (SVG foydalanuvchi birliklari boʻyicha shrift oʻlchami, default `3.25`), `ink` (RGB normallashtirilgan massivi), `flip_y` (WebGPU da Y oʻqi yuqoriga musbat yoʻnalishiga moslashtirish uchun Y oʻqini teskari burish, default `true`), `count` (harakat jarayonida sonli hisoblashni aylanish rejimida olib borish, default `true`), `slide` (siljish ofseti, default `1.6`), `decimals` (kasr xonalar soni, default `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：har bir elementning `0..1` harakat koʻrsatkichi va real vaqtdagi proporsional faktor asosida raqamlarni va joylashuvni yangilaydi; harakat `1` ga yaqinlashganda avtomatik aniq oxirgi qiymatga moslashadi, oʻzgarish boʻlmaganda DOM yozuvini oʻtkazib yuboradi; joriy freymda yangilanish boʻlganini qaytaradi.
+DxOyG5r0Jals6TJQln--Nw Chegaraviy shartlar: birlik qoʻshma belgilari koʻrsitilmaydi, hisoblanish paytida raqamlarning titrashini oldini olish uchun kengligi bir xil raqamlar ishlatiladi; barcha belgilarning shaffofligi `0.002` dan oshmasa, `<svg>` tuzilmasi avtomatik yoʻq qilinadi; `unmount()` idempotent ravishda chaqirilishi mumkin.
+@README.md/vi/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # Lớp phủ chú thích kích thước trong vẽ kỹ thuật
+OJZzgMED4-RZsNHxu-3l1A Lớp phủ vector hiển thị chú thích giá trị số thời gian thực cùng mặt phẳng vẽ WebGPU. Giữ sắc nét trên màn hình phân giải cao, không phát sinh thêm bộ nhớ hiển thị texture và shader, tự động unmount node sau khi thước co lại.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`: `host` là container chứa lớp phủ; `spec_li` là mảng bộ ba chú thích `[x, y, value_units, align, prefix]`, trong đó `align` nhận `0` (căn trái), `1` (căn giữa), `2` (căn phải), `prefix` tuỳ chọn (ví dụ ký hiệu đường kính `Ø `).
+xMJNWufXmf6CdWJMvtmsjg Tuỳ chọn `opt`: `span` (chiều dài cạnh khung nhìn, mặc định `128`), `font_size` (cỡ chữ theo đơn vị người dùng SVG, mặc định `3.25`), `ink` (mảng RGB chuẩn hoá), `flip_y` (có lật trục Y để khớp WebGPU lấy hướng lên là dương, mặc định `true`), `count` (có đếm cuộn theo tiến trình hay không, mặc định `true`), `slide` (độ lệch trượt vào, mặc định `1.6`), `decimals` (số chữ số thập phân, mặc định `2`).
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`: cập nhật số và vị trí theo tiến độ `0..1` của từng mục và hệ số tỷ lệ thời gian thực; khi tiến độ gần `1` sẽ tự động bám vào giá trị cuối chính xác, bỏ qua ghi DOM khi không có thay đổi; trả về việc khung hình này có cập nhật hay không.
+DxOyG5r0Jals6TJQln--Nw Điều kiện biên: không hiển thị hậu tố đơn vị, sử dụng chữ số cố định chiều rộng để tránh rung khi đếm; khi độ trong suốt của tất cả chú thích không cao hơn `0.002`, tự động loại bỏ nút `<svg>`; `unmount()` có thể gọi idempotent.
+@README.md/zh-TW/PLLsq7xQJ40MUpJ7MxHnKQ
+DDanN5nBXwha2oOg71ITRw # 工程製圖尺寸標註疊加層
+OJZzgMED4-RZsNHxu-3l1A 配合 WebGPU 繪圖平面顯示即時數值標註的向量疊加層。高分螢幕下保持清晰，無額外紋理顯存與著色器開銷，標尺收回後自動卸載節點。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+WKLEiJmmszEgvWYa0vKvBg const [update, unmount] = Dim3d(
+uJ6M4amzS2JmUFqU78kvQg host,
+2CaAL1gPMXsweq0R4CueUw [-40, 37.8, 18, 0, 'Ø ']
+hgjtrwQUUx7BakGCmXIlDQ { span: 128, font_size: 3.1, ink: [0.086, 0.314, 0.761] }
+AtCMCNV8PN--xXPC4rEJrw update([1, 1], rect.width / 64, 1)
+JunARazvGcQS6cva_OqQWQ unmount()
+j9puHgaNvpb1sY_XsgqlVw ```
+1h7jnKKTNJ6BSFjCQY-7bA `Dim3d(host, spec_li, opt?)`：`host` 為承載疊加層的容器；`spec_li` 為標註元組陣列 `[x, y, value_units, align, prefix]`，其中 `align` 取 `0`（左對齊）、`1`（置中）、`2`（右對齊），`prefix` 可選（如直徑符號 `Ø `）。
+xMJNWufXmf6CdWJMvtmsjg 選項 `opt`：`span`（視框邊長，預設 `128`）、`font_size`（SVG 使用者單位字號，預設 `3.25`）、`ink`（RGB 歸一化陣列）、`flip_y`（是否翻轉 Y 軸以匹配 WebGPU 向上為正，預設 `true`）、`count`（是否隨進度滾動計數，預設 `true`）、`slide`（滑入偏移，預設 `1.6`）、`decimals`（小數位數，預設 `2`）。
+1wY9QqZUUG3Arzz1DClNBA `update(prog_li, unit?, alpha?)`：按每項 `0..1` 進度與即時比例因子更新數字與位置；進度接近 `1` 時自動吸附至精確終值，無變化時跳過 DOM 寫入；返回本幀是否發生更新。
+DxOyG5r0Jals6TJQln--Nw 邊界條件：不顯示單位後綴，使用等寬數字避免計數抖動；全部標註透明度不高於 `0.002` 時自動移除 `<svg>` 節點；`unmount()` 可冪等調用。

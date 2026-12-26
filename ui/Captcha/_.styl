@@ -1,0 +1,369 @@
+$bg-ok = linear-gradient(135deg, var(--c-ok), #005a41)
+
+.Captcha
+  align-items stretch
+  box-shadow 0 6px 20px #0000000a, 0 1px 3px #00000008, inset 0 1px 0 #fffc
+  box-sizing border-box
+  display flex
+  flex-direction column
+  gap 10px
+  max-width 100%
+  padding 12px
+  user-select none
+  width 344px
+
+  .CapHead
+    align-items center
+    display flex
+    flex-shrink 0
+    gap 11px
+    min-height 54px
+    padding 1px 0
+
+  .CapResume
+    display none
+
+  &:is(.idle, .fail, .net, .loading)
+    position relative
+
+    .CapHead, .CapStage
+      visibility hidden
+
+  &:is(.idle, .fail, .net) .CapResume
+    align-items center
+    background #fff
+    border 0
+    border-radius inherit
+    color #000
+    cursor pointer
+    display flex
+    flex-direction column
+    font-size 17px
+    font-weight 600
+    gap 16px
+    inset 0
+    justify-content center
+    line-height 1.4
+    overflow-wrap anywhere
+    padding 0 20px
+    position absolute
+    text-wrap balance
+
+    &::before
+      background currentColor
+      content ''
+      flex none
+      height 56px
+      mask url('./svg/play.svg') center / contain no-repeat
+      width 56px
+
+    &:focus-visible
+      outline 2px solid currentColor
+      outline-offset -4px
+
+    &:active
+      background #f5f5f7
+
+  .CapMessage
+    align-items center
+    background linear-gradient(155deg, #e5222b, #d91622 72%, #cc1320)
+    border-radius 12px
+    box-shadow inset 0 2px 3px #660f1e47, inset 0 -1px 0 #ffd5d83d
+    box-sizing border-box
+    color #fff
+    display flex
+    font-size 15px
+    font-weight 600
+    gap 8px
+    line-height 1.4
+    margin-bottom 12px
+    max-width 100%
+    order -1
+    padding 9px 16px
+
+    &:empty
+      display none
+
+    &::before
+      background currentColor
+      content ''
+      flex none
+      height 18px
+      mask var(--ico-clear) center / contain no-repeat
+      width 18px
+
+  &.loading
+    & > .LoadBox
+      inset 0
+      position absolute
+      --c-load var(--c-main)
+
+  .CapTipIco
+    animation cap-flip 0.26s cubic-bezier(0.34, 1.56, 0.64, 1)
+    background linear-gradient(145deg, #fffefb, #fff7ed)
+    border 1px solid #fed7aa
+    border-radius 14px
+    box-shadow inset 0 2px 6px #9a341214, inset 0 1px 2px #0000000a, 0 1px 2px #00000006
+    box-sizing border-box
+    display grid
+    flex none
+    height 52px
+    overflow hidden
+    place-items center
+    width 52px
+
+  .CapTipImg
+    display block
+    height 44px
+    pointer-events none
+    width 44px
+
+  .CapMid
+    display flex
+    flex 1
+    flex-direction column
+    gap 8px
+    justify-content center
+    min-width 0
+
+  .CapTitle
+    align-items center
+    color var(--c-ink)
+    display flex
+    font-size 16px
+    gap 4px
+    font-weight 700
+    letter-spacing 0.2px
+    line-height 1.25
+    min-width 0
+    transition color 0.2s
+    overflow-wrap anywhere
+
+  &.ready .CapTitle
+    gap 7px
+
+    &::before
+      animation cap-point 1.7s ease-in-out infinite
+      background linear-gradient(90deg, #ea580c, #ff8a35)
+      content ''
+      flex none
+      height 18px
+      mask url('./svg/point.svg') center / contain no-repeat
+      scale var(--ico-forward-x) 1
+      width 22px
+
+  .CapSub
+    color var(--c-sub)
+    font-size 13px
+    line-height 1.35
+    overflow-wrap anywhere
+
+  .CapStage:has(.Captcha3d)
+    aspect-ratio auto
+
+  .CapRef
+    align-items center
+    background var(--bg-ctl)
+    border 1px solid var(--c-line)
+    border-radius 12px
+    box-shadow var(--sh-ctl)
+    box-sizing border-box
+    color var(--c-ink)
+    cursor pointer
+    display flex
+    flex-shrink 0
+    height 42px
+    justify-content center
+    outline none
+    padding 0
+    transition background 0.2s, border-color 0.2s, color 0.2s, transform 0.16s
+    width 42px
+
+    &::before
+      background currentColor
+      content ''
+      height 22px
+      mask-image url('./svg/refresh.svg')
+      mask-position center
+      mask-repeat no-repeat
+      mask-size contain
+      transition transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s
+      width 22px
+
+    &:disabled
+      opacity 0.45
+      pointer-events none
+
+    &:hover
+      background var(--bg-main)
+      border-color var(--c-main)
+      color #fff
+
+      &::before
+        transform rotate(180deg)
+
+    &:active
+      transform scale(0.93)
+
+  .CapStage
+    aspect-ratio 5 / 6
+    isolation isolate
+    border-radius 14px
+    box-shadow inset 0 1px 4px #00000038
+    background #080a26
+    flex-shrink 0
+    overflow hidden
+    position relative
+    width 100%
+
+  .CapSpark
+    background #fff9ca
+    box-shadow 0 0 8px #ffe685
+    clip-path polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%)
+    height 13px
+    margin -6px
+    opacity 0
+    pointer-events none
+    position absolute
+    width 13px
+    z-index 5
+
+    &:nth-child(even)
+      background #b5ffff
+      height 8px
+      width 8px
+
+  .CapBurst
+    pointer-events none
+    position absolute
+    z-index 30
+
+    &::before, &::after
+      animation cap-flare 0.26s ease-out both
+      background linear-gradient(90deg, transparent, #ffbf61, #fff 45% 55%, #ffbf61, transparent)
+      content ''
+      height 3px
+      left -64px
+      position absolute
+      top -1px
+      width 128px
+
+    &::after
+      rotate 85deg
+      scale 0.6
+
+    b
+      animation cap-shard 0.48s cubic-bezier(0.1, 0.71, 0.25, 1) both
+      background linear-gradient(113deg, #e0e7ef 35%, #fff 37% 64%, #9eaabd 65%)
+      clip-path polygon(0 48%, 68% 0, 100% 58%, 57% 100%)
+      height 9px
+      left -9px
+      position absolute
+      rotate var(--ray)
+      top -4px
+      width 21px
+
+      &:nth-child(even)
+        background linear-gradient(126deg, #f59e0b 36%, #ffebac 37% 65%, #ffae40 66%)
+        height 6px
+        width 16px
+
+      &:nth-child(5n)
+        background linear-gradient(120deg, #69faff, white, #95abff)
+
+      &:nth-child(3n)
+        animation-duration 0.36s
+        height 4px
+        width 30px
+
+  .CapMask
+    align-items center
+    backdrop-filter blur(8px)
+    background #ffffff66
+    display none
+    inset 0
+    justify-content center
+    position absolute
+    z-index 20
+
+  &.wait, &.suc
+    .CapMask
+      display flex
+
+  &.wait .CapTitle
+    color var(--c-sub)
+
+  &.suc
+    .CapTitle
+      color var(--c-ok)
+
+    .CapMask
+      background #fffc
+
+    .CapMask::before
+      content ''
+      animation cap-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards
+      background $bg-ok
+      height 56px
+      mask var(--ico-check) center / contain no-repeat
+      width 56px
+
+.Box.CapBox
+  & > .Wrap
+    max-width 344px
+
+    & > .BoxCard
+      backdrop-filter none
+      background transparent
+      border none
+      box-shadow none
+      padding 0
+      width auto
+
+@keyframes cap-point
+  0%, 55%, 100%
+    translate 0 0
+  28%
+    translate calc(-4px * var(--ico-forward-x)) 0
+
+@keyframes cap-pop
+  0%
+    opacity 0
+    transform scale(0.6)
+  100%
+    opacity 1
+    transform scale(1)
+
+@keyframes cap-shard
+  0%
+    opacity 0
+    transform translateX(0) scale(0.25)
+  14%
+    opacity 1
+  100%
+    opacity 0
+    transform translateX(var(--reach)) rotate(var(--spin)) scale(0.2)
+
+@keyframes cap-flare
+  from
+    opacity 1
+    transform scaleX(0.35)
+  to
+    opacity 0
+    transform scaleX(1.6)
+
+@keyframes cap-flip
+  from
+    opacity 0
+    transform perspective(260px) rotateY(-68deg) translateY(8px) scale(0.75)
+  to
+    opacity 1
+    transform perspective(260px) rotateY(0) translateY(0) scale(1)
+
+@media (prefers-reduced-motion reduce)
+  .Captcha
+    .CapBurst, .CapSpark
+      display none
+
+    .CapTipIco, .CapMask::before, &.ready .CapTitle::before
+      animation none !important

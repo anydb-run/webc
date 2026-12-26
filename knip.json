@@ -1,0 +1,66 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": [
+    "@webc.site/meta",
+    "@webc.site/data",
+    "@webc.site/catalog",
+    "@webc.site/inline",
+    "@webc.site/ui",
+    "@webc.site/pug"
+  ],
+  "rules": {
+    "duplicates": "off"
+  },
+  "workspaces": {
+    ".": {
+      "entry": [
+        "ui/*/_.js",
+        "ui/*/demo/_.js",
+        "ui/$i18n/dev.js",
+        "ui/**/bench.js",
+        "ui/wgpu/geo/*.js",
+        "ui/wgpu/draft/*.js",
+        "ui/dom/*.js",
+        "ui/rx/_.js",
+        "ui/rx/request.js",
+        "ui/ease/_.js",
+        "ui/Word3d/asset.js",
+        "site/entry/app.js",
+        "site/view/*.js",
+        "site/helper.js",
+        "backend/*/serve.js",
+        "misc/*.js",
+        "test/*.test.js",
+        "test/helper/captchaWorker.js"
+      ],
+      "project": [
+        "ui/**/*.js",
+        "backend/**/*.js",
+        "site/**/*.js",
+        "misc/*.js",
+        "test/**/*.js"
+      ]
+    },
+    "pkg/cli": {
+      "entry": ["src/cmd/*.js"],
+      "project": ["src/**/*.js"]
+    },
+    "pkg/3d": {
+      "entry": ["src/cmd/*.js"],
+      "project": ["src/**/*.js"]
+    },
+    "pkg/compile": {
+      "project": ["src/**/*.js"]
+    },
+    "pkg/pugc": {
+      "project": ["src/**/*.js"]
+    },
+    "pkg/rsbuild": {
+      "project": ["src/**/*.js"]
+    },
+    "pkg/site": {
+      "entry": ["src/data/*.js", "src/view/*.js", "src/runtime/*.js"],
+      "project": ["src/**/*.js"]
+    }
+  }
+}

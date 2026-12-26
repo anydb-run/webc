@@ -1,0 +1,9 @@
+# Názvy zemí a regionů, vyhledávací aliasy a předvolby
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) a [InputPhone](https://webc.site/zh/ui/InputPhone) sdílejí kódy regionů a lokalizované názvy. Při volání předávejte aktuální jazyk `LANG` z [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` nejprve použije region uvedený v jazykovém štítku, jinak pomocí `Intl.Locale` odhadne běžně používaný region.
+- `regionNames(lang)` vrací vyhledávací funkci `(iso) => [name, alias_li]`. Při předání dvoupísmenného kódu regionu získáte lokalizovaný název a vyhledávací aliasy. Aliasy zahrnují kód regionu, zkratku místního jazyka a anglický název.
+- `countryOptions(lang)` generuje možnosti pro [SelectSearch](https://webc.site/zh/ui/SelectSearch), přičemž každá položka má tvar `[kód regionu, lokalizovaný název, '', seznam vyhledávacích aliasů]`. Možnosti jsou odfiltrovány podle regionu a seřazeny podle aktuálního jazyka; pro vyhledávání lze použít všechny předvolby patřící do stejného regionu.
+- `localizedOptions(build)` vrací továrnu na jazykové možnosti s mezipamětí `(lang) => options`. Pro tentýž jazyk znovu používá zmrazené pole a seznam aliasů, což je vhodné pro opětovné využití výsledků sestavení v komponentě `SelectCountry` nebo vlastním výběrovém komponentu.
+- `dial.js` výchozím způsobem exportuje seznam předvoleb pro SMS, přičemž každý řádek obsahuje kód regionu a předvolbu s pluskem. Seznam byl sestaven na základě [telefonních kódů Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) a [seznamu destinací SMS](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Seznam pro výběr zemí navíc zahrnuje regiony, které nejsou v [seznamu regionů OSN](https://unstats.un.org/unsd/methodology/m49/overview/) uvedeny jako samostatné položky pro SMS.

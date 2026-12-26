@@ -1,0 +1,29 @@
+// Operation codes, error codes, and void HTML tag set for @webc.site/pugc
+export const OP_TEXT = 1,
+  OP_ATTR = 2,
+  OP_CLS = 3,
+  OP_RAW = 4,
+  OP_IF = 5,
+  OP_EACH = 6,
+  // Error codes
+  ERR_PUGC_UNSUPPORTED = 50,
+  ERR_PUGC_PARSE = 51,
+  // Default runtime specifier imported by compiled browser DOM modules
+  DEFAULT_RT_SPEC = '@webc.site/pugc/rt.js',
+  // Standard HTML void tags without closing tag
+  VOID_TAG_SET = new Set([
+    'area',
+    'base',
+    'br',
+    'col',
+    'embed',
+    'hr',
+    'img',
+    'input',
+    'link',
+    'meta',
+    'param',
+    'source',
+    'track',
+    'wbr'
+  ])

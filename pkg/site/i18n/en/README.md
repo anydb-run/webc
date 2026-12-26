@@ -1,0 +1,219 @@
+# Site Build API
+
+Build Markdown docs and component demos into a multilingual static site or offline app. The online site provides prerendered pages, on-demand interactive components, model-readable documentation indexes, and compressed sitemaps.
+
+Import `init` from `@webc.site/site` and pass in the project root directory. Each call to `init(cwd)` creates an independent task. Call `setXxx` as needed, then execute `await job.build()`. By default, it reads `site/site.nt`, and the build mode is `page`. All setter methods return the current task, so they can be chained.
+
+## Usage
+
+Demo from [basic.js](https://atomgit.com/anydb/webc/blob/main/pkg/site/examples/basic.js):
+
+```js
+import { init } from '@webc.site/site'
+
+// Build static page output without performing translation or history writing
+const job = init(process.cwd())
+    .setMode('page')
+    .setOut('dist/site')
+    .setTran(false)
+    .setWriteHistory(false),
+  { out_dir, page_count } = await job.build()
+
+console.log(out_dir, page_count)
+```
+
+## Task Methods
+
+### Input and Build Mode
+
+- `init(cwd = process.cwd())` creates an independent build task.
+- `setConf(path)` specifies the site configuration file; if omitted, it reads `site/site.nt`.
+- `setSiteDir(dir)` specifies the site directory, defaulting to `site`.
+- `setUiDir(dir)` sets the component directory; defaults to `ui`.
+- `setFromLang(lang)` specifies the source language; if omitted, it uses `from` or `zh` from the configuration.
+- `setMode(mode)` selects `page`, `app`, or `s3`, defaulting to `page`.
+- `setOut(dir)` sets the root output directories for `page` and `app`. Cleans up the corresponding `<out>/<mode>` before building. S3 mode does not create or clean up output directories.
+- `setCacheDir(dir)` specifies the cache root directory, defaulting to `.cache/webc-site`.
+- `setImportmap(enable = true)` controls whether to use the import map from the configuration; enabled by default.
+- `setExtensionless(enable)` controls whether to omit static resource suffixes; if omitted, it uses the value from the configuration, and `s3` omits them by default.
+- `setTran(enable)` controls whether the translation callback is invoked before building. S3 mode skips translation by default; other modes read the `tran` field from the configuration.
+- `setWriteHistory(enable = true)` controls whether page history is written. S3 mode always treats history as read-only.
+
+### Static Assets
+
+- `setCdnOut(dir)` sets the output directory for resources in local builds.
+- `setCdnPrefix(prefix)` sets the resource address prefix and appends a trailing slash if missing.
+- `setSuffix(suffix)` specifies a unified suffix; `setJsSuffix`, `setCssSuffix`, `setJsonSuffix`, `setWoff2Suffix`, `setSvgSuffix`, `setPngSuffix`, and `setBinSuffix` individually override the corresponding resource types.
+- `setEmit(emit)` customizes how static resources are written. The callback receives `(buf, kind, ext, hash)` and returns a resource key. Markdown keys must retain the `.md` extension.
+- `setS3Hooks(false)` lets an external publisher take over the two object groups and skips the publish callbacks in the config.
+- `setConcurrency(n = 16)` caps the concurrency of custom asset write callbacks. Built-in memory and disk writes run directly.
+
+### Preview and Callbacks
+
+- `setPreview(enable)` starts a local preview server after the build.
+- `setHost(host)` and `setPort(port)` specify the preview listen address and port; if omitted, they use `preview.host` and `preview.port` from the configuration.
+- `setTranslate(translate)` registers a translation function. When translation is enabled, `translate(conf)` is called before building.
+- `setPublish(publish)` registers a component publishing function. In `page` mode, `publish(conf, cacheDir, version)` is called.
+
+## Build Results
+
+`await job.build()` returns a summary of this build:
+
+- `mode`: The current build mode.
+- `page` and `app` return `out_dir` and `cdn_out_dir`.
+- S3 mode returns `s3: [assets, pages]`. Both are `Map<object key, [Buffer, MIME type]>`, corresponding to the independent resource domain and the main site, respectively. The home page key is `index.html`; language home pages and document keys take the form of `zh` or `zh/doc/dev`, with type `text/html; charset=utf-8`.
+- `comp_li`: The list of component names included in the build.
+- `lang_li`: List of this site's languages in language menu order.
+- `route_li`: The list of page output paths, without language prefixes.
+- `lang_hash_li`: The list of `[i18n_hash, data_hash]` resource hashes for each language.
+- `pfx_li`: The prefixes for the four resource types `[asset, data, i18n, font]`.
+- `font_math_key`: The address of the math font used by pages containing formulas; an empty string if there are no such pages.
+- `emit_cnt` and `dedup_cnt`: The number of resources written and after deduplication.
+- `page_count`: The number of canonical pages, excluding language copies and redirect pages.
+- `any_math`: Whether any page requires loading math fonts.
+- `favicon_generated`: Whether the site icon was regenerated in this build.
+- When preview is enabled, `url` and `server` are also returned; use `server.stop()` to shut down the server.
+
+## Site Configuration
+
+The default configuration comes from `site/site.nt`. Basic fields:
+
+```nt
+url: https://webc.site
+name: WebC
+author: WebC
+from: zh
+
+lang:
+  default: en
+  order:
+    - en
+    - zh
+out: dist/site
+tran: false
+li:
+  github: https://github.com/anydb-run/webc
+  atomgit: https://atomgit.com/anydb/webc
+
+doc_comp:
+  - Code
+  - H1
+  - Md
+  - O
+
+preview:
+  host: 127.0.0.1
+  port: 4173
+
+css:
+  - https://cdn.jsdmirror.com/npm/18s@0.2.26/_.css
+
+math:
+  font: https://cdn.jsdmirror.com/npm/18s@0.2.26/m.css
+
+md:
+  href_base: https://atomgit.com/anydb/webc/blob/main/
+  dir_base: https://atomgit.com/anydb/webc/tree/main/
+  img_base: https://atomgit.com/anydb/webc/raw/main/
+  ext_blank: true
+
+favicon:
+  bg: #ffffff
+  pad: 12
+  name: WebC
+  short_name: WebC
+  theme: #db191f
+```
+
+- `url` is the site root address; `name` and `author` are used for page metadata.
+- `from` specifies the source language. The builder discovers pages from that language's directory, reads publication status, and records the modification time of the original text.
+- `lang.default` specifies the language used when a visitor has no matching language. Defaults to `en` and must be in the site's language list. When a page is accessed without a language prefix, the system first matches the saved selection, then the browser language, and finally falls back to `lang.default`.
+- `lang.order` specifies pinned languages in list order. The example above pins English and Simplified Chinese. The same language can only appear once; disabled languages are skipped.
+- Remaining languages follow the built-in order; custom languages are placed last by code. Omitting `lang.order` keeps all languages in the built-in order. The builder generates a pre-sorted `LANG_LI` directly, and reordering does not affect `lang.default`.
+- `out` specifies the output root directory.
+- `li` configures top-bar external links in the order they are written. Keys must start with a lowercase letter and may contain lowercase letters, digits, hyphens, and underscores, corresponding to the icon class name of [LinkMenu](https://webc.site/zh/ui/LinkMenu). Values must be full HTTP or HTTPS URLs. Leaving a key empty hides its entry; when only one item is present, the link opens directly.
+- Templates, dictionaries, entries, and history are located under the site directory at `pug/`, `i18n/`, `entry/`, and `history.csv`, respectively.
+- `doc_comp` specifies the components used by Markdown documentation, defaulting to `Code`, `H1`, `Md`, and `O`.
+- `css` is a list of global stylesheets; `app` mode ignores it.
+- `math.font` is the font stylesheet loaded by pages containing formulas; `md` controls document links, table of contents and image base addresses, and whether external links open in new windows.
+- `favicon` controls the source file, background color, padding, name, and theme color of the site icon; the `app` mode does not generate an icon.
+- `preview.host` and `preview.port` are the default values for the preview service.
+- By default the built-in `pug/404.pug` and `view/http404.js` render the 404 page. You can override them via local `site/pug/404.pug` or `site/view/http404.js`, or disable the feature by setting `not_found: false` in `site.nt`.
+
+### Target Configuration and Publishing
+
+The `page`, `app`, and `s3` sections cover the configuration for their respective modes. The `publish.js` file in the site directory default-exports a `{ page, app, s3 }` object, which is merged into the corresponding target configuration.
+
+- `prefix` sets the URL prefix for static resources. The default for `page` is `/a/`; `s3` must be set to a URL with a different origin from the site.
+- `cdn_out` sets the local resource directory, used only for local output. `suffix` sets the resource suffix. Markdown always retains `.md`.
+- `extensionless` controls whether to omit resource suffixes.
+- `importmap` sets up mappings for external dependencies. Both names and URLs must end with `/`, or neither may end with `/`. The `app` mode must bundle all dependencies ahead of time and cannot keep import mappings.
+- In `publish.js`, configure `s3.publish(assets, pages)`. The builder collects the full manifest in memory and waits for the publish callbacks to complete. Both object groups are keyed by path with values of `[Buffer, MIME type]`. If no callback is configured, only the build runs.
+- S3 generates and compresses HTML per language. Multilingual links are written to the sitemap.
+- The above-the-fold graphic is maintained in [wait.svg](../../src/svg/wait.svg). At build time, only one copy of the SVG is inlined; `.W:before` and `.W:after` share the same `data:` URL, so no additional image request is needed. The two rings rotate at different speeds, giving the inner edge a flowing feel. Modifying the graphic changes all HTML that uses it.
+- The fixed entry point `/B.js` first registers the import map, then loads styles and module scripts concurrently. After all requests finish, the `W` class is removed from `body`. When the system is set to reduce motion, the graphic remains static; when scripts are disabled, the static body content is displayed directly.
+- Set the `Content-Type` based on the object type during deployment. Upload the hash resource first. For the initial integration, write `B.js` first, followed by the regular page and the homepage. For subsequent deployments, switch `B.js` after the homepage. Set `Cache-Control: no-store` for `/B.js` and ensure the CDN and service worker skip caching.
+- `webc site s3 --preview` serves pages and static assets directly from memory, skipping the publish callbacks. Except for the root path, trailing-slash URLs 301-redirect to their equivalents without the trailing slash, preserving query parameters.
+
+### Navigation and Routing
+
+`nav` defines navigation items. Each item contains `key`, `href`, and an optional `match`. `key` corresponds to a translation key, `href` is the output path of the target page, and `match` determines whether the current item is highlighted.
+
+`route` defines page sources and outputs. The fields of each item are as follows:
+
+- `src`: The source file template, supporting `{lang}`, `{name}`, and `{path}`. If omitted, the page is treated as having only an output.
+- `out`: The output path template, which can use the same placeholders as `src`.
+- `view`: The name of the view to render, defaulting to `doc`.
+- `ignore`: A list of filenames or relative paths to ignore.
+- `rss`: When set to `true`, includes the default RSS feed; a channel name can also be specified.
+- `back`: The return target, containing `out`, the translation key `label`, and `mode` (`all` or `mob`).
+- `href_base`, `dir_base`, `img_base`: Override the base URLs for document links, directories, and images.
+- `ext_blank`: Overrides whether external links open in a new window.
+
+Pages are stably sorted by output path; for a given output, only the first matching source is retained.
+
+- Publish modes (`page`, `app`, `s3`): Setting `publish: false` in the source front matter skips the entire route and fully excludes it from the component directory, demo dictionary, multi-language index, and build output. Published pages must have translations for all target languages; if a translation is missing, empty, or individually flagged as a draft, the build halts before cleaning the publish directory and reports all errors in a summary. Language packs and the dictionary are also checked for missing entries before the build runs.
+- Development mode (`webc dev`): Pages and components marked `publish: false` still display their intro, body, and demos, with an "Unpublished" label on the card and title, but are excluded from `llms.txt`, `sitemap.xml`, and RSS. Missing translations do not affect browsing in languages that already have content; navigating to an untranslated document or blog language path returns a 404.
+
+## Multilingual Index
+
+In `site.nt`, set `url` to the full address of the production site, for example `https://webc.site`. Both `page` and `s3` publish language indexes and sitemaps on the main site. The development server uses the `page` paths. Offline apps output only `index.html` and `app.js`.
+
+- `/llms.txt` lists index entries by language, with the default access language first.
+- `/zh/llms.txt` groups entries by docs, blog, and components, listing titles, summaries, and Markdown URLs. For other languages, replace `zh` with the corresponding language code.
+- `/sitemap.xml` is the master index submitted to search engines. Each language starts with a file such as `/zh/sitemap.xml.gz`; when it exceeds 50,000 URLs or 50 MiB uncompressed, additional shards such as `sitemap-2.xml.gz` are generated. Serve the gzip files as-is during deployment to avoid recompression.
+- Each sitemap record includes only the canonical web address, lists available translations, and points to `lang.default` via `x-default`. If the source has revision history, `lastmod` is written. Translations lack independent modification records, so the field is omitted.
+
+### Markdown body
+
+Only pages with source files export body content. The build strips header metadata, and repository files and images reuse the base URL from `md`.
+
+- `page` directly serves files such as `/zh/index.md` and `/zh/doc/dev.md`. Body content can link to one another via these paths.
+- In S3 mode, content is placed in the asset collection with the key `<hash>.md` and type `text/markdown; charset=utf-8`. The builder resolves the content address first, then generates pages and an index that reference that address.
+- In `s3` mode, inter-document links in body content point to the web pages of the corresponding language, avoiding mutual dependence between the filenames of two documents. The web pages provide the Markdown URL for the current version.
+
+Web pages point to the language index via `rel="describedby"` and to the body content via `rel="alternate" type="text/markdown"`. When switching pages or languages, the canonical URL, language alternate links, share summaries, and structured data update together. The 404 page is marked `noindex`.
+
+Format reference: [llms.txt proposal](https://llmstxt.org/), [Sitemap protocol](https://www.sitemaps.org/protocol.html), and [Google's guide to localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
+## Public files
+
+The `public/` directory at the project root corresponds to the site's root path. During development, Rsbuild serves the files; `page` copies them to the output directory, and S3 mode reads them into the main site's object collection. Offline applications do not include these files.
+
+- The site icon is read from `logo.svg` in the site directory. A local build copies the source file as `public/favicon.svg`. S3 mode generates an object with the same name in memory. Both modes generate `favicon.ico`, PNG icons, and an application manifest. The browser reads the tab icon from `/favicon.ico`.
+- The dev server watches the icon source file. After a save, it automatically regenerates the icons and notifies the page to refresh. If the SVG cannot be parsed temporarily, the previous version of the icons is kept and updating resumes once it is fixed.
+- The app manifest provides transparent and maskable icons for 192 and 512 pixels respectively. Maskable icons and the Apple touch icon use `favicon.bg` as the background color. `favicon.pad` is the padding on each side of a 64-unit canvas, defaulting to 12. Maskable icons should have at least 14 to ensure the four corners of a square graphic also fall within the [circular safe zone](https://www.w3.org/TR/appmanifest/#icon-masks).
+- Commit the icon source file, the site configuration, and manually maintained public files. Auto-generated icons and the app manifest under `public/` do not need to be committed; see `.gitignore` in the project root for their file names.
+- On first startup, a missing `robots.txt` is created; afterwards, manual modifications are preserved. When the domain changes, be sure to update the sitemap URL in it accordingly.
+- Domain verification files can be placed in `public/`. The sitemap and RSS are generated from routes and do not need manual maintenance.
+
+## Auxiliary Exports
+
+When importing by path, the following build helper interfaces are also exposed:
+
+- `confLoad(options)` in `@webc.site/site/conf.js`: parameters include `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `out`, `cdn_out`, `cdn_prefix`, `suffix`, `mode`, `extensionless`, and `importmap`; returns the normalized site configuration.
+- `@webc.site/site/dev.js` default-exports the dev server startup function, with parameters including `cwd`, `conf`, `site_dir`, `ui_dir`, `from_lang`, `cache_dir`, `port`, and `host`.
+- `routeScan(conf)` in `@webc.site/site/route.js`: returns `{ comp_li, lang_li, page_li, draft_comp_li }`.
+- `publicCopy({ public_dir, out_dir, worker_file })` in `@webc.site/site/public.js` copies public files and builds the Service Worker; `faviconWatch(conf, cache_dir, reload)` watches the icon source files.
+- `historyRead(csv_path)` in `@webc.site/site/history.js` reads page history; `historySync(csv_path, item_li, cwd, now_iso?)` merges and writes history.
+- The [command-line tool](https://www.npmjs.com/package/@webc.site/cli) has been configured with translation and component-publishing callbacks.

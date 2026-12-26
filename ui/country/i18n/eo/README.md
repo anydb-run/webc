@@ -1,0 +1,9 @@
+# Nomoj de landoj kaj regionoj, serĉaj alinomoj kaj telefonaj regionkodoj
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) kaj [InputPhone](https://webc.site/zh/ui/InputPhone) kune uzas regionkodojn kaj lokigitajn nomojn. Dum voko, transdonu la aktualan lingvon `LANG` de [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` unue prenas la regionon el la lingva etikedo; alie ĝi uzas `Intl.Locale` por dedukti la kutiman regionon.
+- `regionNames(lang)` redonas serĉfunkcion `(iso) => [name, alias_li]`. Transdonu du-ciferecan regionkodon por ricevi la lokigitan nomon kaj serĉan alinomon. La alinomoj inkluzivas la regionkodon, la mallongigon en la loka lingvo kaj la anglan nomon.
+- `countryOptions(lang)` generas opciojn por [SelectSearch](https://webc.site/zh/ui/SelectSearch), kie ĉiu elemento estas `[regionkodo, lokigita nomo, '', listo de serĉaj alinomoj]`. La elementoj estas senigitaj laŭ regiono kaj ordigitaj laŭ la aktuala lingvo; pluraj regionkodoj de la sama regiono povas servi por serĉo.
+- `localizedOptions(build)` redonas kaŝmemorilan fabrikon de lingvaj opcioj `(lang) => options`. Por la sama lingvo oni reuzas la jam frostigitan aron kaj liston de alinomoj, kio taŭgas por reuzi la konstruitajn rezultojn en `SelectCountry` aŭ en memfaritaj elektiloj.
+- `dial.js` defaŭlte eksportas liston de SMS-regionkodoj, kie ĉiu vico enhavas regionkodon kaj regionkodon antaŭmetitan per pluso. La listo estas kompilita laŭ la [telefonaj kodoj de Aliyun](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) kaj la [listo de SMS-cellokoj](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). La listo de landelektoj ankaŭ enhavas regionojn, kiuj ne havas sendependan SMS-eniron en la [regiona tabelo de la Statistika Divizio de UN](https://unstats.un.org/unsd/methodology/m49/overview/).

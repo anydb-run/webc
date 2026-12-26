@@ -1,0 +1,136 @@
+@layer base
+  :root
+    --ico-chevron url('./svg/chevron.svg')
+    --ico-check url('./svg/check.svg')
+    --ico-clear url('./svg/clear.svg')
+    --c-ink #000
+    --c-txt var(--c-ink)
+    --c-sub var(--c-ink)
+    --c-meta var(--c-ink)
+    --c-main #163fb5
+    --c-ok #0a7c50
+    --c-err #dc2626
+    --c-line #00000014
+    --bg-head linear-gradient(180deg, #111 0%, #29292b 100%)
+    --sh-head 0 1px 1px #ffffff1f
+    --bg-glass linear-gradient(180deg, #ffffffec 0%, #f5f5f7b0 100%)
+    --bg-main var(--c-main)
+    --bg-err var(--c-err)
+    --bg-ok linear-gradient(180deg, #16a870 0%, #0a8758 100%)
+    --bg-ctl #ffffffa3
+    --bg-nav linear-gradient(180deg, #ffffffc2, #ffffff70)
+    --bd-ctl 1px solid #0000001a
+    --bd-active 3px double #00000033
+    --sh-ctl inset 0 1px 3px #0000000d
+    --bg-hint #e4e4e8cc
+    --bg-lift #ffffff75
+    --bg-lift-hot #efeff2d9
+    --bg-code linear-gradient(180deg, #fdfdfd 0, #f5f5f7 100%)
+    --w-max 1360px
+    --pad-x 24px
+    --sp-sec 16px
+    --nav-top 82px
+
+  :root, [dir="ltr"]
+    --ico-forward-x 1
+    --ico-back-x -1
+
+  [dir="rtl"]
+    --ico-forward-x -1
+    --ico-back-x 1
+
+  @media (prefers-reduced-transparency reduce), (prefers-contrast more)
+    :root
+      --bg-nav #fff
+
+  @media (prefers-contrast more)
+    :root
+      --bd-active 3px double currentColor
+
+  :root.NavHide
+    --nav-top 20px
+
+  @media (max-width 700px)
+    :root
+      --pad-x 16px
+      --sp-sec 14px
+      --nav-top 72px
+
+.Lg
+  background var(--bg-glass)
+  backdrop-filter blur(10px) saturate(150%)
+  border 1px solid var(--c-line)
+  box-shadow inset 0 1px 0 #fff9
+  border-radius 16px
+  box-sizing border-box
+
+.LgEllipsis
+  overflow hidden
+  white-space nowrap
+  text-overflow ellipsis
+
+.LgChevron
+  &::after
+    content ''
+    flex none
+    width var(--chevron-size, 12px)
+    aspect-ratio 1
+    background currentColor
+    mask var(--ico-chevron) center / contain no-repeat
+    rotate 90deg
+    pointer-events none
+
+    @media (prefers-reduced-motion no-preference)
+      transition rotate 0.2s ease
+
+  &:is([aria-expanded="true"], :has(>[aria-expanded="true"]))::after
+    rotate 270deg
+
+.LgOption
+  display flex
+  align-items center
+  justify-content space-between
+  box-sizing border-box
+  font-size 14px
+  color var(--c-sub)
+  overflow-wrap anywhere
+
+  &[role="option"]
+    position relative
+    padding-inline 32px 10px
+    cursor pointer
+    background transparent
+
+    @media (hover hover)
+      &:hover
+        background color-mix(in srgb, currentColor 5%, transparent)
+
+    &:is(.A, .Chosen)
+      color var(--c-main)
+      font-weight 600
+
+      &::before
+        content ''
+        position absolute
+        inset-inline-start 9px
+        width 16px
+        height 16px
+        mask var(--ico-check) center / contain no-repeat
+        background currentColor
+
+.LgPanel
+  max-height min(var(--panel-space, 100dvh), var(--panel-limit, min(45dvh, 320px)))
+  padding 5px
+  box-shadow 0 12px 32px #00000014, 0 2px 6px #00000008, inset 0 1px 0 #fff
+  position fixed
+  inset auto
+  margin 0
+  width max-content
+  max-width calc(100vw - 16px)
+  overflow auto
+  overscroll-behavior contain
+  box-sizing border-box
+  border var(--bd-ctl)
+  border-radius 14px
+  background #fffffffc
+  backdrop-filter blur(20px) saturate(160%)

@@ -1,0 +1,137 @@
+.ImgCrop
+  display grid
+  grid-template-columns minmax(0, 1fr)
+  gap 12px
+  justify-items center
+  min-width 0
+
+  .CropScroll
+    height auto
+    max-height 40dvh
+    border-radius 8px
+    background var(--bg-hint)
+
+    &:has(.CropStage:empty)
+      display none
+
+    &:has(:focus-visible)
+      outline 2px solid var(--c-ink)
+      outline-offset 3px
+
+  .CropStage
+    flex none
+    width 100%
+    overflow hidden
+    position relative
+    touch-action pan-y
+    user-select none
+    cursor crosshair
+    outline none
+
+    &[aria-busy]
+      display grid
+      place-items center
+      aspect-ratio 1
+      max-height 40dvh
+      cursor progress
+
+      &>.LoadBox
+        min-height 0
+        padding 0
+
+    &>img
+      display block
+      width 100%
+      height auto
+      pointer-events none
+
+  .CropFrame
+    position absolute
+    cursor move
+    touch-action none
+    box-shadow 0 0 0 9999px #10152280, inset 0 0 0 1px #fff
+
+    &::before
+      content ''
+      position absolute
+      inset 0
+      border-radius 50%
+      box-shadow inset 0 0 0 1px #fffb
+      pointer-events none
+
+  .CropHandle
+    // Keep most of the hit area outside, leaving the center free to drag.
+    position absolute
+    width min(32px, calc(20px + 20%))
+    height min(32px, calc(20px + 20%))
+    cursor nwse-resize
+
+    &::before
+      content ''
+      position absolute
+      pointer-events none
+      width 12px
+      height 12px
+      background #fff
+      border-radius 50%
+      box-shadow 0 1px 5px #0008, 0 0 0 1px #0002
+
+    &.NE, &.SW
+      cursor nesw-resize
+
+    &.NW, &.NE
+      top -20px
+
+      &::before
+        top 14px
+
+    &.SW, &.SE
+      bottom -20px
+
+      &::before
+        bottom 14px
+
+    &.NW, &.SW
+      left -20px
+
+      &::before
+        left 14px
+
+    &.NE, &.SE
+      right -20px
+
+      &::before
+        right 14px
+
+  .CropTools
+    --crop-tool-size 52px
+    min-height var(--crop-tool-size)
+    display flex
+    align-items center
+    justify-content space-between
+    gap 12px
+    width 100%
+
+    &:has(>.CropError:not(:empty))>.CropPreview
+      display none
+
+  .CropReplace
+    --btn-ico-size var(--crop-tool-size)
+    --btn-icon-size 30px
+    color #444
+
+    &:hover, &:focus-visible, &:active
+      color var(--c-ink)
+
+    &:focus-visible
+      background-color #00000012
+
+    &>.Ico
+      mask-image url('./svg/upload.svg')
+
+  .CropPreview
+    width var(--crop-tool-size)
+    height var(--crop-tool-size)
+    border-radius 50%
+    background var(--bg-hint)
+    box-shadow 0 0 0 1px var(--c-line)

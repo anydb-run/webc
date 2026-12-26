@@ -1,0 +1,39 @@
+{
+  "name": "webc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "pkg/*"
+  ],
+  "scripts": {
+    "prepare": "./init.js && bun pkg/cli/src/_.js hook install",
+    "gen": "bun pkg/cli/src/_.js gen",
+    "check": "bun pkg/cli/src/_.js check",
+    "test": "bun test",
+    "test:full": "WEBC_TEST_FULL=1 bun test",
+    "dev": "bun pkg/cli/src/_.js dev",
+    "captcha": "bun run dl && bun run pub && bun backend/Captcha/serve.js",
+    "dl": "bun pkg/cli/src/_.js dl",
+    "pub": "bun pkg/cli/src/_.js pub",
+    "site": "bun pkg/cli/src/_.js site",
+    "preview": "bun pkg/cli/src/_.js site --preview",
+    "i18n": "bun pkg/cli/src/_.js i18n",
+    "tran": "bun pkg/cli/src/_.js tran",
+    "new": "bun pkg/cli/src/_.js new",
+    "add": "bun pkg/cli/src/_.js add",
+    "e2e": "bun misc/e2e.js",
+    "check:unit": "bun pkg/cli/src/lib/styleUnit.js"
+  },
+  "dependencies": {
+    "@i18n.site/lang": "^0.3.0"
+  },
+  "devDependencies": {
+    "@1-/read": "^0.1.1",
+    "@3-/write": "^0.1.2",
+    "@webc.site/3d": "workspace:*",
+    "@webc.site/site": "workspace:*",
+    "knip": "^6.58.0",
+    "yargs": "^18.2.1"
+  }
+}

@@ -1,0 +1,1494 @@
+$LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # 配置站点请求
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` 只接受完整的 HTTP 或 HTTPS 网址字符串。各请求只传以单个 `/` 开头的路径，例如 `apiUrl('/user')`。未配置网址时调用会报错。
+eGIPCcos3mLRdg2_VRYz4Q # 默认配置
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP 接口返回值
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` 返回拼接后的完整网址字符串。以下请求函数都接收 `(path, init?)`，默认携带凭据和当前语言头。用 `await` 读取结果。
+gwuoKn_fmrj9Z6CbfGhucg `fReq` 返回原始 `Response`，可读取响应头或流。
+FWmq25zZzylsNlSuY5OEOw `fTxt` 返回正文字符串，空正文返回空字符串。
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` 返回解析后的 JSON 值，空正文返回 `undefined`，格式错误时抛出解析异常。
+k-O-GP5FFfLvV4Jen9x2oA `fBin` 返回 `Uint8Array`，适合读取验证码等二进制数据。
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` 返回 `[status, bytes]`，分别为数字状态码和 `Uint8Array`。它跳过统一的 HTTP 状态检查和错误回调，网络异常直接抛出。
+lIm1e03bjKCKIf_7yT55Mg 前四个函数共用 `fReq` 的错误处理。网络请求失败时抛出原错误。HTTP 状态为 2xx、0、301 或 304 时返回响应，其他状态触发错误回调并抛出原始 `Response`。
+@README.md/af/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigureer siteversoeke
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` aanvaar slegs volledige HTTP- of HTTPS-URL-reekse. Vir elke versoek word slegs 'n pad wat met 'n enkele `/` begin oorgedra, byvoorbeeld `apiUrl('/user')`. Indien geen URL gekonfigureer is nie, sal 'n aanroep 'n fout veroorsaak.
+eGIPCcos3mLRdg2_VRYz4Q # Standaardkonfigurasie
+IIpyb4vlC4jEtI9cBd2Zgg # Terugwaardes van HTTP-koppelvlakke
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` gee die saamgevoegde volledige URL-reeks terug. Al die volgende versoekfunksies aanvaar `(path, init?)` en dra standaard gloofsdata en die huidige taalkop. Gebruik `await` om die resultaat te lees.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` gee die oorspronklike `Response` terug, sodat responskoppe of -strome gelees kan word.
+FWmq25zZzylsNlSuY5OEOw `fTxt` gee die hooftekstreeks terug; 'n leë hoofteks gee 'n leë reeks terug.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` gee die ontbinde JSON-waarde terug; 'n leë hoofteks gee `undefined` terug, en 'n formaatfout veroorsaak 'n ontbindingsuitsondering.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` gee 'n `Uint8Array` terug, geskik vir die lees van binêre data soos CAPTCHA's.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` gee `[status, bytes]` terug, onderskeidelik 'n numeriese statuskode en 'n `Uint8Array`. Dit slaan die eenvormige HTTP-statuskontrole en foutterugroep oor, en netwerkuitsonderings word direk gegooi.
+lIm1e03bjKCKIf_7yT55Mg Die eerste vier funksies deel `fReq` se fouthantering. Wanneer 'n netwerkversoek misluk, word die oorspronklike fout gegooi. Wanneer die HTTP-status 2xx, 0, 301 of 304 is, word die respons teruggegee; ander statusse aktiveer die foutterugroep en gooi die oorspronklike `Response`.
+@README.md/am/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # የጣቢያ ጥያቄዎችን ማዋቀር
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ሙሉ የHTTP ወይም HTTPS ድር አድራሻ ስትሪንግን ብቻ ይቀበላል። እያንዳንዱ ጥያቄ በቅድመ ` /` የሚጀምር የመንገድ ክፍል ብቻ ይላካል፣ ለምሳሌ `apiUrl('/user')`። ድር አድራሻ ካልተዋቀረ ሲጠራ ስህተት ይፈጥራል።
+eGIPCcos3mLRdg2_VRYz4Q # የነባሪ ዋቅር
+IIpyb4vlC4jEtI9cBd2Zgg # የHTTP መገናኛ የመመለሻ እሴቶች
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` የተዋሃደውን ሙሉ ድር አድራሻ ስትሪንግ ይመልሳል። ከዚህ በታች ያሉት የጥያቄ ፈንክሽኖች ሁሉ `(path, init?)`ን ይቀበላሉ፤ በነባሪም መረጃዎችን እና የአሁኑን የቋንቋ ሄደር ይዘው ይላካሉ። ውጤቱን ለማንበብ `await`ን ይጠቀሙ።
+gwuoKn_fmrj9Z6CbfGhucg `fReq` የመጀመሪያውን `Response` ይመልሳል፤ የምላሽ ሄደሮችን ወይም ፍሰትን ማንበብ ይቻላል።
+FWmq25zZzylsNlSuY5OEOw `fTxt` የጽሑፍን ስትሪንግ ይመልሳል፤ ባዶ ምላሽ ግን ባዶ ስትሪንግ ይመልሳል።
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` የተተረጎመውን JSON እሴት ይመልሳል፤ ባዶ ምላሽ ግን `undefined`ን ይመልሳል፣ የቅርጽ ስህተት ሲኖር ደግሞ የመተረጎም ስህተት ይገለጣል።
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array`ን ይመልሳል፤ የማረጋገጫ ኮዶችን እና ሌሎች የባይናሪ መረጃዎችን ለማንበብ ተስማሚ ነው።
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]`ን ይመልሳል፤ እነዚህም በቅደም ተከተል የቁጥር ሁኔታ ኮድ እና `Uint8Array` ናቸው። የHTTPን ወጥ የሁኔታ ምርመራ እና የስህተት ካልባኮች ያሳልፋል፤ የአውታረ መረብ ስህተት ግን በቀጥታ ይገለጣል።
+lIm1e03bjKCKIf_7yT55Mg የመጀመሪያዎቹ አራት ፈንክሽኖች የ`fReq`ን የስህተት አያያዝ ይጋራሉ። የአውታረ መረብ ጥያቄ ሲከሰር የመጀመሪያውን ስህተት ይገልጻሉ። የHTTP ሁኔታ 2xx፣ 0፣ 301 ወይም 304 ሲሆን ምላሽን ይመልሳል፤ በሌሎች ሁኔታዎች ደግሞ የስህተት ካልባክን አነሳስቶ የመጀመሪያውን `Response` ይገልጻል።
+@README.md/ar/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # إعداد طلبات الموقع
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw تتقبل `init(url)` فقط سلسلة عنوان URL كاملة من نوع HTTP أو HTTPS. لكل طلب، مرّر مسارًا يبدأ بشرطة مائلة واحدة فقط، مثل `apiUrl('/user')`. سيؤدي استدعاؤها دون إعداد عنوان URL إلى حدوث خطأ.
+eGIPCcos3mLRdg2_VRYz4Q # الإعدادات الافتراضية
+IIpyb4vlC4jEtI9cBd2Zgg # قيم إرجاع واجهة HTTP
+8pQyyowzRrFfgoovbpQVPQ تُرجع `apiUrl(path)` سلسلة عنوان URL كاملة بعد الدمج. تقبل جميع دوال الطلب التالية الوسيطين `(path, init?)`، وتضمّن افتراضيًا بيانات الاعتماد ورأس اللغة الحالية. استخدم `await` لقراءة النتيجة.
+gwuoKn_fmrj9Z6CbfGhucg تُرجع `fReq` كائن `Response` الأصلي، مما يتيح قراءة رؤوس الاستجابة أو التدفق.
+FWmq25zZzylsNlSuY5OEOw تُرجع `fTxt` سلسلة نصية لمحتوى الاستجابة، وتُرجع سلسلة فارغة إذا كان المحتوى فارغًا.
+-YB3ZS5IjXnJ1SJ_t6cHPQ تُرجع `fJson` قيمة JSON بعد التحليل، وتُرجع `undefined` إذا كان المحتوى فارغًا، وتُطلق استثناء تحليل عند وجود خطأ في التنسيق.
+k-O-GP5FFfLvV4Jen9x2oA تُرجع `fBin` كائن `Uint8Array`، وهو مناسب لقراءة البيانات الثنائية مثل رموز التحقق.
+t3u5Vtu7nacFVcPAT0B2QA تُرجع `fRaw` مصفوفة `[status, bytes]`، تمثل رمز الحالة الرقمي و`Uint8Array` على التوالي. تتجاوز هذه الدالة التحقق الموحد من حالة HTTP ومعالجة الأخطاء، وتُطلق الاستثناء مباشرةً في حال حدوث خطأ شبكي.
+lIm1e03bjKCKIf_7yT55Mg تتشارك الدوال الأربع الأولى نفس معالجة الأخطاء الخاصة بـ `fReq`. عند فشل طلب الشبكة، تُطلق الخطأ الأصلي. تُرجع الاستجابة عندما تكون حالة HTTP من نوع 2xx أو 0 أو 301 أو 304، بينما تؤدي الحالات الأخرى إلى تشغيل معالجة الخطأ وإطلاق كائن `Response` الأصلي.
+@README.md/as/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ষ্টেচন অনুৰোধ কনফিগাৰ কৰা
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)`-এ কেৱল সম্পূৰ্ণ HTTP বা HTTPS ৱেব ঠিকানাৰ ষ্ট্ৰিংহে গ্ৰহণ কৰে। প্ৰতিটো অনুৰোধত কেৱল একক `/`-ৰে আৰম্ভ হোৱা পাথ পঠিয়াব লাগে, যেনে `apiUrl('/user')`। ৱেব ঠিকানা কনফিগাৰ নকৰাকৈ কল কৰিলে ত্ৰুটি হ'ব।
+eGIPCcos3mLRdg2_VRYz4Q # ডিফ'ল্ট কনফিগাৰেচন
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ইণ্টাৰফেচৰ ৰিটাৰ্ন ভেলু
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)`-এ সংযোজিত সম্পূৰ্ণ ৱেব ঠিকানাৰ ষ্ট্ৰিং ৰিটাৰ্ন কৰে। তলৰ সকলো অনুৰোধ ফাংচনে `(path, init?)` গ্ৰহণ কৰে আৰু ডিফ'ল্টভাৱে ক্ৰেডেনচিয়েল তথা বৰ্তমানৰ ভাষা হেড লগাই পঠিয়ায়। ফলাফল পঢ়িবলৈ `await` ব্যৱহাৰ কৰাওক।
+gwuoKn_fmrj9Z6CbfGhucg `fReq`-এ মূল `Response` ৰিটাৰ্ন কৰে; ইয়াৰ পৰা ৰেছপন্স হেড বা ষ্ট্ৰীম পঢ়িব পাৰি।
+FWmq25zZzylsNlSuY5OEOw `fTxt`-এ মূল টেক্সটৰ ষ্ট্ৰিং ৰিটাৰ্ন কৰে; খালী বডি থাকিলে খালী ষ্ট্ৰিং ৰিটাৰ্ন কৰে।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson`-এ পাৰ্স কৰা JSON মান ৰিটাৰ্ন কৰে; খালী বডি থাকিলে `undefined` ৰিটাৰ্ন কৰে আৰু ফৰ্মেট ত্ৰুটি হ'লে পাৰ্সিং এক্সেপচন প্ৰদান কৰে।
+k-O-GP5FFfLvV4Jen9x2oA `fBin`-এ `Uint8Array` ৰিটাৰ্ন কৰে; ই কেপচা আদি বাইনাৰি ডেটা পঢ়িবলৈ উপযুক্ত।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw`-এ `[status, bytes]` ৰিটাৰ্ন কৰে, য'ত ক্ৰমে নিউমেৰিক ষ্টেটাছ ক'ড আৰু `Uint8Array` থাকে। ই একক HTTP ষ্টেটাছ পৰীক্ষা আৰু ত্ৰুটি কলবেক বাদ দিয়ে; নেটৱৰ্ক এক্সেপচন পোনপটীয়াকৈ প্ৰদান কৰে।
+lIm1e03bjKCKIf_7yT55Mg প্ৰথম চাৰিটা ফাংচনে `fReq`-ৰ ত্ৰুটি পৰিচালনা একেলগে ব্যৱহাৰ কৰে। নেটৱৰ্ক অনুৰোধ ব্যৰ্থ হ'লে মূল ত্ৰুটি প্ৰদান কৰে। HTTP ষ্টেটাছ 2xx, 0, 301 বা 304 হ'লে ৰেছপন্স ৰিটাৰ্ন কৰে; অন্যান্য ষ্টেটাছ হ'লে ত্ৰুটি কলবেক ট্ৰিগাৰ কৰি মূল `Response` প্ৰদান কৰে।
+@README.md/az/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Sayt sorğularının konfiqurasiyası
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` yalnız tam HTTP və ya HTTPS URL simvol sırasını qəbul edir. Hər bir sorğuda yalnız tək `/` ilə başlayan yol ötürülməlidir, məsələn, `apiUrl('/user')`. URL konfiqurasiya edilməmişsə, çağırış zamanı xəta yaranır.
+eGIPCcos3mLRdg2_VRYz4Q # Standart konfiqurasiya
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP interfeysinin qaytardığı dəyərlər
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` birləşdirilmiş tam URL simvol sırasını qaytarır. Aşağıdakı sorğu funksiyalarının hamısı `(path, init?)` qəbul edir və standart olaraq etibarlılıq məlumatlarını və cari dil başlığını daşıyır. Nəticəni oxumaq üçün `await` istifadə edin.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ilkin `Response` obyektini qaytarır; onun cavab başlıqlarını və ya axınını oxumaq mümkündür.
+FWmq25zZzylsNlSuY5OEOw `fTxt` əsas mətn simvol sırasını qaytarır; mətn boşdursa, boş simvol sırası qaytarılır.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` parslanmış JSON dəyərini qaytarır; mətn boşdursa, `undefined` qaytarılır, format səhv olduqda isə pars etmə xətası yaradılır.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` qaytarır və doğrulama kodu kimi ikili məlumatları oxumaq üçün uyğundur.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` qaytarır; burada `status` ədədi vəziyyət kodu, `bytes` isə `Uint8Array` obyektidir. Bu funksiya vahid HTTP vəziyyət yoxlamasını və xəta geri çağırma funksiyasını keçir; şəbəkə xətası birbaşa yaradılır.
+lIm1e03bjKCKIf_7yT55Mg İlk dörd funksiya eyni `fReq` xəta emalından istifadə edir. Şəbəkə sorğusu uğursuz olduqda ilkin xəta yaradılır. HTTP vəziyyəti 2xx, 0, 301 və ya 304 olduqda cavab qaytarılır; digər vəziyyətlərdə xəta geri çağırma funksiyası işə salınır və ilkin `Response` obyektı yaradılır.
+@README.md/be/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Настройка запытаў да сайта
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` прымае толькі поўныя радкі з адрасамі HTTP або HTTPS. Для кожнага запыту перадавайце толькі шлях, які пачынаецца з аднаго `/`, напрыклад `apiUrl('/user')`. Пры выкліку без наладжанага адраса ўзнікае памылка.
+eGIPCcos3mLRdg2_VRYz4Q # Настройкі па змаўчанні
+IIpyb4vlC4jEtI9cBd2Zgg # Значэнні, якія вяртаюць HTTP-інтэрфейсы
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` вяртае злучаны поўны радок адраса. Усе прыведзеныя ніжэй функцыі запытаў прымаюць `(path, init?)` і па змаўчанні перадаюць упэўненасці і загаловак з бягучай мовай. Выкарыстоўвайце `await` для чытання выніку.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` вяртае першапачатковы `Response`, з якога можна прачытаць загаловкі або паток.
+FWmq25zZzylsNlSuY5OEOw `fTxt` вяртае радок з асноўным зместам; пры пустым змесце вяртае пусты радок.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` вяртае разабранае значэнне JSON; пры пустым змесце вяртае `undefined`, а пры няправільным фармаце выкідвае выключэнне разбору.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` вяртае `Uint8Array`, што падыходзіць для чытання двайковых даных, напрыклад капчы.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` вяртае `[status, bytes]`, дзе `status` — лікавы код стану, а `bytes` — `Uint8Array`. Яна апускае адзіную праверку стану HTTP і зваротны выклік памылкі; пры сеткавым выключэнні адразу выкідвае яго.
+lIm1e03bjKCKIf_7yT55Mg Першыя чатыры функцыі выкарыстоўваюць агульную апрацоўку памылак `fReq`. Пры няўдачы сеткавага запыту выкідваецца першапачатковая памылка. Калі код стану HTTP — 2xx, 0, 301 або 304, вяртаецца адказ; пры іншых кодах запускаецца зваротны выклік памылкі і выкідваецца першапачатковы `Response`.
+@README.md/bg/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Настройка на заявките към сайта
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` приема само пълен URL адрес в формат HTTP или HTTPS. За всяка заявка се предава само път, започващ с единичен `/`, например `apiUrl('/user')`. При извикване без зададен URL адрес се генерира грешка.
+eGIPCcos3mLRdg2_VRYz4Q # Настройки по подразбиране
+IIpyb4vlC4jEtI9cBd2Zgg # Връщани стойности от HTTP интерфейса
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` връща обединения пълен URL адрес. Всички следващи функции за заявки приемат `(path, init?)` и по подразбиране включват идентификационните данни и заглавката за текущия език. Използвайте `await`, за да прочетете резултата.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` връща оригиналния `Response`, от който могат да се прочетат заглавките или потокът на отговора.
+FWmq25zZzylsNlSuY5OEOw `fTxt` връща текстовия корпус като низ; при празен корпус връща празен низ.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` връща разпознатата JSON стойност; при празен корпус връща `undefined`, а при невалиден формат изхвърля изключение при разпознаването.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` връща `Uint8Array`, подходящ за четене на бинарни данни като капча.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` връща `[status, bytes]`, съответно числов код на състоянието и `Uint8Array`. Прескача единната проверка на HTTP състоянието и обратната връзка за грешки, а при мрежова неизправност изхвърля директно грешката.
+lIm1e03bjKCKIf_7yT55Mg Първите четири функции споделят обработката на грешки на `fReq`. При неуспех на мрежовата заявка се изхвърля оригиналната грешка. При HTTP състояние 2xx, 0, 301 или 304 се връща отговорът; при други състояния се задейства обратната връзка за грешка и се изхвърля оригиналният `Response`.
+@README.md/bn/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # সাইটের অনুরোধ কনফিগার করুন
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` শুধু সম্পূর্ণ HTTP বা HTTPS ওয়েব ঠিকানার স্ট্রিং গ্রহণ করে। প্রতিটি অনুরোধে শুধু একটি `/` দিয়ে শুরু হওয়া পাথ পাঠান, যেমন `apiUrl('/user')`। ওয়েব ঠিকানা কনফিগার না থাকলে কল করলে ত্রুটি দেখাবে।
+eGIPCcos3mLRdg2_VRYz4Q # ডিফল্ট কনফিগারেশন
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ইন্টারফেসের রিটার্ন ভ্যালু
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` সংযোজিত সম্পূর্ণ ওয়েব ঠিকানার স্ট্রিং ফেরত দেয়। নিম্নলিখিত অনুরোধ ফাংশনগুলো সবই `(path, init?)` গ্রহণ করে এবং ডিফল্টভাবে ক্রেডেনশিয়াল ও বর্তমান ভাষার হেড পাঠায়। ফলাফল পড়তে `await` ব্যবহার করুন।
+gwuoKn_fmrj9Z6CbfGhucg `fReq` মূল `Response` ফেরত দেয়; এখান থেকে রেসপন্স হেড বা স্ট্রিম পড়া যায়।
+FWmq25zZzylsNlSuY5OEOw `fTxt` বডি টেক্সটের স্ট্রিং ফেরত দেয়; খালি বডি থাকলে খালি স্ট্রিং ফেরত দেয়।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` পার্স করা JSON মান ফেরত দেয়; খালি বডি থাকলে `undefined` ফেরত দেয় এবং ফরম্যাট ভুল হলে পার্সিং এক্সেপশন থ্রো করে।
+k-O-GP5FFfLvV4Jen9x2oA `fBin` একটি `Uint8Array` ফেরত দেয়, যা ক্যাপচাসহ বাইনারি ডেটা পড়ার জন্য উপযুক্ত।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ফেরত দেয়, যার প্রথমটি সংখ্যাগত স্ট্যাটাস কোড এবং দ্বিতীয়টি `Uint8Array`। এটি একীভূত HTTP স্ট্যাটাস পরীক্ষা ও ত্রুটি কলব্যাক এড়িয়ে যায়; নেটওয়ার্ক অস্বাভাবিকতা সরাসরি এক্সেপশন হিসেবে থ্রো করে।
+lIm1e03bjKCKIf_7yT55Mg প্রথম চারটি ফাংশন `fReq`-এর ত্রুটি পরিচালনা একই সঙ্গে ব্যবহার করে। নেটওয়ার্ক অনুরোধ ব্যর্থ হলে মূল ত্রুটি থ্রো করে। HTTP স্ট্যাটাস 2xx, 0, 301 বা 304 হলে রেসপন্স ফেরত দেয়; অন্যান্য স্ট্যাটাসে ত্রুটি কলব্যাক ট্রিগার হয় এবং মূল `Response` থ্রো করে।
+@README.md/ca/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuració de les sol·licituds del lloc
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` només accepta cadenes d'adreces HTTP o HTTPS completes. Cada sol·licitud només ha de passar una ruta que comenci per una sola `/`, per exemple `apiUrl('/user')`. Si es crida sense haver configurat cap adreça web, es produeix un error.
+eGIPCcos3mLRdg2_VRYz4Q # Configuració predeterminada
+IIpyb4vlC4jEtI9cBd2Zgg # Valors retornats per les interfícies HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` retorna la cadena d'adreça web completa després de concatenar-la. Totes les funcions de sol·licitud següents reben `(path, init?)` i, per defecte, inclouen les credencials i l'encapçalament d'idioma actual. Llegiu el resultat amb `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` retorna el `Response` original, de manera que es poden llegir els encapçalaments o el flux de la resposta.
+FWmq25zZzylsNlSuY5OEOw `fTxt` retorna la cadena del cos; si el cos és buit, retorna una cadena buida.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` retorna el valor JSON després de parsejar-lo; si el cos és buit, retorna `undefined`, i si el format és incorrecte, llança una excepció de parseig.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` retorna un `Uint8Array`, adequat per llegir dades binàries com ara codis de verificació.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` retorna `[status, bytes]`, és a dir, el codi d'estat numèric i un `Uint8Array`. Omét la comprovació unificada d'estats HTTP i el callback d'error; en cas d'error de xarxa, llança directament l'excepció.
+lIm1e03bjKCKIf_7yT55Mg Les quatre primeres funcions comparteixen el maneig d'errors de `fReq`. Si la sol·licitud de xarxa falla, es llança l'error original. Quan l'estat HTTP és 2xx, 0, 301 o 304, es retorna la resposta; en qualsevol altre estat, s'activa el callback d'error i es llança el `Response` original.
+@README.md/ckb/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ڕێکخستنی داواکارییەکانی ماڵپەڕ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` تەنها زنجیرەیەکی تەواوی ناونیشانی HTTP یان HTTPS قبوڵ دەکات. بۆ هەر داواکارییەک تەنها ڕێڕەوێک بنێرە کە بە `/`ی تاکە دەست پێ بکات، بۆ نموونە `apiUrl('/user')`. ئەگەر ناونیشانی ماڵپەڕ ڕێک نەخرابێت، بانگکردنەکە هەڵە دەدات.
+eGIPCcos3mLRdg2_VRYz4Q # ڕێکخستنە بنەڕەتییەکان
+IIpyb4vlC4jEtI9cBd2Zgg # بەهای گەڕاوەی ڕووکاری HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` زنجیرەی ناونیشانی تەواوی پێکەوەبەستراو دەگەڕێنێتەوە. هەموو فانکشنەکانی داواکاریی خوارەوە `(path, init?)` وەردەگرن و بە شێوەی بنەڕەتی متمانەنامە و هێدری زمانی ئێستا لەگەڵ خۆیان دەبەن. بۆ خوێندنەوەی ئەنجامەکە `await` بەکاربهێنە.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ئۆبجێکتی سەرەتایی `Response` دەگەڕێنێتەوە و دەتوانیت هێدەرەکانی وەڵام یان ڕەوتەکەی بخوێنیتەوە.
+FWmq25zZzylsNlSuY5OEOw `fTxt` زنجیرەی دەقی سەرەکی دەگەڕێنێتەوە؛ ئەگەر دەق بەتاڵ بێت، زنجیرەیەکی بەتاڵ دەگەڕێنێتەوە.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` بەهای JSONی شیکراو دەگەڕێنێتەوە؛ ئەگەر دەق بەتاڵ بێت، `undefined` دەگەڕێنێتەوە و ئەگەر شێوەکە هەڵە بێت، هەڵەی شیکردنەوە هەڵدەدات.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` دەگەڕێنێتەوە و بۆ خوێندنەوەی داتای باینری وەک کۆدی پشتڕاستکردنەوە گونجاوە.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` دەگەڕێنێتەوە؛ واتە کۆدی دۆخی ژمارەیی و `Uint8Array`. ئەمە پشکنینی یەکگرتووی دۆخی HTTP و کۆڵبەکی هەڵە پشتگوێ دەخات و لە کاتی کێشەی تۆڕدا ڕاستەوخۆ هەڵە هەڵدەدات.
+lIm1e03bjKCKIf_7yT55Mg چوار فانکشنی یەکەم هەمان پرۆسەی بەڕێوەبردنی هەڵەی `fReq` بە شێوەیەکی هاوبەش بەکاردەهێنن. کاتێک داواکاریی تۆڕ شکست دەهێنێت، هەڵە سەرەکییەکە هەڵدەدات. ئەگەر دۆخی HTTP بریتی بێت لە 2xx، 0، 301 یان 304، وەڵامەکە دەگەڕێنێتەوە؛ دۆخەکانی دیکە کۆڵبەکی هەڵە هەڵدەخەن و `Response`ی سەرەکی هەڵدەدەن.
+@README.md/cs/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurace požadavků na web
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` přijímá pouze úplný řetězec adresy URL ve formátu HTTP nebo HTTPS. Každý požadavek přenáší pouze cestu začínající jediným lomítkem, například `apiUrl('/user')`. Při volání bez nakonfigurované adresy URL dojde k chybě.
+eGIPCcos3mLRdg2_VRYz4Q # Výchozí konfigurace
+IIpyb4vlC4jEtI9cBd2Zgg # Hodnoty vrácené rozhraním HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` vrací složený úplný řetězec adresy URL. Následující funkce požadavků přijímají `(path, init?)` a ve výchozím případě přenáší ověřovací údaje a aktuální jazykovou hlavičku. Výsledek načtěte pomocí `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` vrací původní `Response`, takže lze přečíst hlavičky odpovědi nebo proud.
+FWmq25zZzylsNlSuY5OEOw `fTxt` vrací řetězec těla odpovědi; při prázdném těle vrací prázdný řetězec.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` vrací rozbalenou hodnotu JSON; při prázdném těle vrací `undefined`, při chybném formátu vyvolá výjimku analýzy.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` vrací `Uint8Array`, což je vhodné pro načítání binárních dat, například ověřovacích kódů.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` vrací `[status, bytes]`, tedy číselný stavový kód a `Uint8Array`. Přeskočí jednotnou kontrolu stavu HTTP a chybová zpětná volání; při síťové chybě výjimku přímo vyvolá.
+lIm1e03bjKCKIf_7yT55Mg První čtyři funkce sdílejí zpracování chyb `fReq`. Při selhání síťového požadavku se vyvolá původní chyba. Pokud je stav HTTP 2xx, 0, 301 nebo 304, vrátí se odpověď; v ostatních případech se spustí chybové zpětné volání a vyvolá se původní `Response`.
+@README.md/cy/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Gosodiadau gofyniadau safle
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Mae `init(url)` yn derbyn dim ond llinell gyfeiriadur we HTTP neu HTTPS gyflawn. Ar gyfer pob gofyniad, anfonwch dim ond llwybr sy'n dechrau ag un `/`, er enghraifft `apiUrl('/user')`. Os ceir galw heb gyfeiriadur wedi'i osod, bydd gwall yn cael ei daflu.
+eGIPCcos3mLRdg2_VRYz4Q # Gosodiadau diofyn
+IIpyb4vlC4jEtI9cBd2Zgg # Gwerthoedd dychwelyd rhyngwyneb HTTP
+8pQyyowzRrFfgoovbpQVPQ Mae `apiUrl(path)` yn dychwelyd llinell gyfeiriadur we gyflawn wedi'i chydio. Mae'r ffwythiannau gofyniad canlynol i gyd yn derbyn `(path, init?)`, ac yn ddiofyn maent yn cario credydau a phen llenw iaith gyfredol. Defnyddiwch `await` i ddarllen y canlyniad.
+gwuoKn_fmrj9Z6CbfGhucg Mae `fReq` yn dychwelyd `Response` gwreiddiol, a ellir darllen penion ymateb neu lif.
+FWmq25zZzylsNlSuY5OEOw Mae `fTxt` yn dychwelyd llinell destun; os yw'r corff yn wag, dychwelir llinell wag.
+-YB3ZS5IjXnJ1SJ_t6cHPQ Mae `fJson` yn dychwelyd gwerth JSON wedi'i ddehongli; os yw'r corff yn wag, dychwelir `undefined`, ac os oes camgymeriad fformat, caiff eithriad dehongli ei daflu.
+k-O-GP5FFfLvV4Jen9x2oA Mae `fBin` yn dychwelyd `Uint8Array`, sy'n addas ar gyfer darllen data binaraidd fel codau cadarnhad.
+t3u5Vtu7nacFVcPAT0B2QA Mae `fRaw` yn dychwelyd `[status, bytes]`, sef rhif statws a `Uint8Array` yn y drefn honno. Mae'n neilltuo gwirio statws HTTP a'r gweithredydd gwall; os oes camgymeriad rhwydwaith, caiff ei daflu'n uniongyrchol.
+lIm1e03bjKCKIf_7yT55Mg Mae'r pedwar ffwythiant cyntaf yn rhannu prosesu gwallau `fReq`. Pan fydd gofyniad rhwydwaith yn methu, caiff y gwall gwreiddiol ei daflu. Pan fydd statws HTTP yn 2xx, 0, 301 neu 304, dychwelir yr ymateb; pan fydd yn statws arall, caiff y gweithredydd gwall ei sbarduno a'r `Response` gwreiddiol ei daflu.
+@README.md/da/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguration af siteanmodninger
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` accepterer kun komplette webadressestrengs i HTTP- eller HTTPS-format. Hver anmodning skal kun sende en sti, der begynder med ét enkelt `/`, for eksempel `apiUrl('/user')`. Et kald uden konfigureret webadresse giver en fejl.
+eGIPCcos3mLRdg2_VRYz4Q # Standardkonfiguration
+IIpyb4vlC4jEtI9cBd2Zgg # Returværdier fra HTTP-grænseflader
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnerer den sammensatte, komplette webadressestreng. Alle følgende anmodningsfunktioner accepterer `(path, init?)` og medsender som standard legitimationsoplysninger samt den aktuelle sprogheader. Brug `await` til at læse resultatet.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnerer den oprindelige `Response`, hvorpå responsens headere eller strøm kan læses.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnerer brødteksten som en streng. En tom brødtekst giver en tom streng.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnerer den parsete JSON-værdi. En tom brødtekst giver `undefined`, og ved formatfejl udløses en parsningsundtagelse.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnerer en `Uint8Array`, hvilket er velegnet til at læse binære data såsom captcha'er.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnerer `[status, bytes]`, henholdsvis en numerisk statuskode og en `Uint8Array`. Funktionen springer den generelle kontrol af HTTP-statusser og fejltilbagekald over, og netværksundtagelser udløses direkte.
+lIm1e03bjKCKIf_7yT55Mg De første fire funktioner bruger den samme fejlhåndtering som `fReq`. Hvis en netværksanmodning mislykkes, udløses den oprindelige fejl. Når HTTP-statussen er 2xx, 0, 301 eller 304, returneres responsen. Andre statusser udløser fejltilbagekaldet og kaster den oprindelige `Response`.
+@README.md/de/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguration von Seitenanfragen
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` akzeptiert nur vollständige HTTP- oder HTTPS-URL-Strings. Jede Anfrage übergibt lediglich einen Pfad, der mit einem einzelnen `/` beginnt, beispielsweise `apiUrl('/user')`. Ein Aufruf ohne konfigurierte URL führt zu einem Fehler.
+eGIPCcos3mLRdg2_VRYz4Q # Standardkonfiguration
+IIpyb4vlC4jEtI9cBd2Zgg # Rückgabewerte der HTTP-Schnittstelle
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` gibt den zusammengesetzten vollständigen URL-String zurück. Alle folgenden Anfragefunktionen akzeptieren `(path, init?)` und senden standardmäßig Anmeldedaten sowie den aktuellen Sprach-Header. Das Ergebnis wird mit `await` gelesen.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` gibt das ursprüngliche `Response`-Objekt zurück, dessen Antwort-Header oder -Stream gelesen werden können.
+FWmq25zZzylsNlSuY5OEOw `fTxt` gibt den Klartext als String zurück; bei leerem Inhalt wird ein leerer String geliefert.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` gibt den geparsten JSON-Wert zurück; bei leerem Inhalt wird `undefined` geliefert, und bei ungültigem Format wird eine Parsing-Ausnahme ausgelöst.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` gibt ein `Uint8Array` zurück, das sich zum Lesen binärer Daten wie Captchas eignet.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` gibt `[status, bytes]` zurück, also den numerischen Statuscode und ein `Uint8Array`. Es überspringt die einheitliche HTTP-Statusprüfung und den Fehler-Callback; Netzwerkfehler werden direkt ausgelöst.
+lIm1e03bjKCKIf_7yT55Mg Die ersten vier Funktionen nutzen gemeinsam die Fehlerbehandlung von `fReq`. Bei einem fehlgeschlagenen Netzwerkaufruf wird der ursprüngliche Fehler ausgelöst. Bei HTTP-Statuswerten von 2xx, 0, 301 oder 304 wird die Antwort zurückgegeben; bei anderen Statuswerten wird der Fehler-Callback ausgelöst und das ursprüngliche `Response`-Objekt geworfen.
+@README.md/el/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Ρύθμιση αιτημάτων ιστότοπου
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Το `init(url)` δέχεται μόνο πλήρη συμβολοσειρά διεύθυνσης URL HTTP ή HTTPS. Κάθε αίτημα μεταδίδει μόνο διαδρομή που ξεκινά με ένα `/`, για παράδειγμα `apiUrl('/user')`. Η κλήση χωρίς ρυθμισμένη διεύθυνση URL προκαλεί σφάλμα.
+eGIPCcos3mLRdg2_VRYz4Q # Προεπιλεγμένες ρυθμίσεις
+IIpyb4vlC4jEtI9cBd2Zgg # Τιμές επιστροφής διεπαφής HTTP
+8pQyyowzRrFfgoovbpQVPQ Το `apiUrl(path)` επιστρέφει τη συνδυασμένη πλήρη συμβολοσειρά διεύθυνσης URL. Όλες οι ακόλουθες συναρτήσεις αιτήματος δέχονται `(path, init?)` και, από προεπιλογή, περιλαμβάνουν διαπιστευτήρια και την κεφαλίδα της τρέχουσας γλώσσας. Διαβάστε το αποτέλεσμα με `await`.
+gwuoKn_fmrj9Z6CbfGhucg Το `fReq` επιστρέφει το αρχικό `Response`, επιτρέποντας την ανάγνωση των κεφαλιών ή της ροής της απόκρισης.
+FWmq25zZzylsNlSuY5OEOw Το `fTxt` επιστρέφει τη συμβολοσειρά του κύριου περιεχομένου· αν το κύριο περιεχόμενο είναι κενό, επιστρέφει κενή συμβολοσειρά.
+-YB3ZS5IjXnJ1SJ_t6cHPQ Το `fJson` επιστρέφει την αναλυμένη τιμή JSON· αν το κύριο περιεχόμενο είναι κενό, επιστρέφει `undefined`, ενώ σε περίπτωση λάθους μορφής ρίπνει εξαίρεση ανάλυσης.
+k-O-GP5FFfLvV4Jen9x2oA Το `fBin` επιστρέφει `Uint8Array`, κατάλληλο για ανάγνωση δυαδικών δεδομένων όπως επαληθευτικοί κώδικες.
+t3u5Vtu7nacFVcPAT0B2QA Το `fRaw` επιστρέφει το `[status, bytes]`, δηλαδή τον αριθμητικό κωδικό κατάστασης και ένα `Uint8Array`. Παρακάμπτει τον ενιαίο έλεγχο κατάστασης HTTP και τον επαναλήπτη σφαλμάτων· σε περίπτωση δικτυακής ανωμαλίας ρίπνει εξαίρεση απευθείας.
+lIm1e03bjKCKIf_7yT55Mg Οι πρώτες τέσσερις συναρτήσεις μοιράζονται την επεξεργασία σφαλμάτων του `fReq`. Όταν αποτυγχάνει ένα δικτυακό αίτημα, ρίπνει το αρχικό σφάλμα. Όταν η κατάσταση HTTP είναι 2xx, 0, 301 ή 304, επιστρέφει την απόκριση· σε άλλες καταστάσεις ενεργοποιεί τον επαναλήπτη σφαλμάτων και ρίπνει το αρχικό `Response`.
+@README.md/en/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuring Site Requests
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` accepts only a complete HTTP or HTTPS URL string. Each request passes a path beginning with a single `/`, e.g. `apiUrl('/user')`. Calling it without a configured URL will throw an error.
+eGIPCcos3mLRdg2_VRYz4Q # Default configuration
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP Interface Return Values
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returns the fully concatenated URL string. All request functions listed below accept `(path, init?)` and send credentials and the current language header by default. Use `await` to read the result.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returns the raw `Response`, so you can read response headers or the stream.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returns the response body as a string; an empty body yields an empty string.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returns the parsed JSON value; an empty body yields `undefined`, and a malformed body throws a parse error.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returns a `Uint8Array`, suitable for reading binary data such as CAPTCHA images.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returns `[status, bytes]` — a numeric status code and a `Uint8Array`. It skips the unified HTTP status check and error callback; network exceptions are thrown as-is.
+lIm1e03bjKCKIf_7yT55Mg The first four functions share `fReq`'s error handling. A failed network request throws the original error. When the HTTP status is 2xx, 0, 301, or 304, the response is returned; otherwise, the error callback is triggered and the original `Response` is thrown.
+@README.md/eo/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguri retejajn petojn
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` akceptas nur kompletajn HTTP- aŭ HTTPS-retadresajn ĉenojn. Por ĉiu peto sendu nur vojon komenciĝantan per unu `/`, ekzemple `apiUrl('/user')`. Alvoko sen konfigurita retadreso kaŭzos eraron.
+eGIPCcos3mLRdg2_VRYz4Q # Defaŭlta konfiguro
+IIpyb4vlC4jEtI9cBd2Zgg # Returnvaloroj de HTTP-interfacoj
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnas la kunmetitan kompletan retadresan ĉenon. Ĉiuj jenaj petfunkcioj akceptas `(path, init?)` kaj defaŭlte kunportas identigilojn kaj la nunan lingvan kapon. Uzatu `await` por legi la rezulton.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnas la originalan `Response`, per kiu oni povas legi respondajn kapojn aŭ fluon.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnas la tekstan enhavon; se la enhavo estas malplena, ĝi returnas malplenan ĉenon.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnas analizitan JSON-valoron; se la enhavo estas malplena, ĝi returnas `undefined`, kaj ĉe format-eraro ĝi ĵetas analizan escepton.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnas `Uint8Array`, taŭgan por legi binarajn datumojn kiel kontrolkodojn.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnas `[status, bytes]`, respektive numeran statokodon kaj `Uint8Array`. Ĝi preterlasas la unuigitan kontrolon de HTTP-statoj kaj erarretrokukoj, kaj ĉe reta eraro ĝi rekte ĵetas la eraron.
+lIm1e03bjKCKIf_7yT55Mg La unuaj kvar funkcioj uzas la saman erartraktadon kiel `fReq`. Se reta peto malsukcesas, ĝi ĵetas la originalan eraron. Kiam la HTTP-stato estas 2xx, 0, 301 aŭ 304, ĝi returnas la respondon; ĉe aliaj statoj ĝi aktivigas la erarretrokukon kaj ĵetas la originalan `Response`.
+@README.md/es/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuración de solicitudes del sitio
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` solo acepta cadenas de URL completas con HTTP o HTTPS. Cada solicitud solo debe recibir una ruta que comience con una única `/`, por ejemplo, `apiUrl('/user')`. Llamar a esta función sin haber configurado una URL generará un error.
+eGIPCcos3mLRdg2_VRYz4Q # Configuración predeterminada
+IIpyb4vlC4jEtI9cBd2Zgg # Valores de retorno de la interfaz HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` devuelve la cadena de URL completa concatenada. Todas las siguientes funciones de solicitud aceptan `(path, init?)` y, por defecto, incluyen las credenciales y el encabezado de idioma actual. Usa `await` para leer el resultado.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` devuelve el `Response` original, lo que permite leer los encabezados o el flujo de la respuesta.
+FWmq25zZzylsNlSuY5OEOw `fTxt` devuelve la cadena de texto del cuerpo; si el cuerpo está vacío, devuelve una cadena vacía.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` devuelve el valor JSON analizado; si el cuerpo está vacío, devuelve `undefined`, y si el formato es incorrecto, lanza una excepción de análisis.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` devuelve un `Uint8Array`, adecuado para leer datos binarios como CAPTCHA.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` devuelve `[status, bytes]`, es decir, el código de estado numérico y un `Uint8Array`. Omite la comprobación unificada de estados HTTP y el callback de error; en caso de fallo de red, lanza directamente una excepción.
+lIm1e03bjKCKIf_7yT55Mg Las cuatro primeras funciones comparten el mismo manejo de errores de `fReq`. Si la solicitud de red falla, se lanza el error original. Cuando el estado HTTP es 2xx, 0, 301 o 304, se devuelve la respuesta; cualquier otro estado activa el callback de error y lanza el `Response` original.
+@README.md/et/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Saidi päringute seadistamine
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` aktsepteerib ainult täieliku HTTP- või HTTPS-aadressi stringina. Iga päringu puhul edastatakse ainult üksiku `/`-ga algav teek, näiteks `apiUrl('/user')`. Aadressi määramata jätmisel tekitab kutse vea.
+eGIPCcos3mLRdg2_VRYz4Q # Vaikekonfiguratsioon
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP-liidese tagastusväärtused
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` tagastab kokku liidetud täieliku aadressi stringina. Kõik järgmised päringufunktsioonid võtavad argumendid `(path, init?)` ning kaasavad vaikimisi autentimisandmed ja keelepealise. Tulemuse lugemiseks kasutage `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` tagastab algse `Response`, millest saab lugeda vastuse pealisi või voogu.
+FWmq25zZzylsNlSuY5OEOw `fTxt` tagastab põhiteksti stringina; tühja põhiteksti korral tagastatakse tühi string.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` tagastab dekodeeritud JSON-väärtuse; tühja põhiteksti korral tagastatakse `undefined` ja valesti vormindatud andmete korral esineb dekodeerimisviga.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` tagastab `Uint8Array`-i, mis sobib kontrollkoodi ja muu binaarandme lugemiseks.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` tagastab `[status, bytes]`, vastavalt numbrilise olekukoodi ja `Uint8Array`-i. See jätab ühtse HTTP-oleku kontrolli vea tagasiside vahele ning esitab võrguviga korral vea otse.
+lIm1e03bjKCKIf_7yT55Mg Esimesed neli funktsiooni kasutavad ühist `fReq`-i veatöötlust. Võrgupäringu ebaõnnestumise korral esitatakse algne viga. Kui HTTP-olek on 2xx, 0, 301 või 304, tagastatakse vastus; muude olekute korral käivitatakse vea tagasiside ja esitatakse algne `Response`.
+@README.md/eu/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Gunearen eskaerak konfiguratzea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)`-k HTTP edo HTTPS helbide osoen kateak bakarrik onartzen ditu. Eskaera bakoitzak `/` batekin hasten den bide bakarra transmititzen du; adibidez, `apiUrl('/user')`. Helbiderik ezarri gabe deitzen bada, akatsa itzuliko da.
+eGIPCcos3mLRdg2_VRYz4Q # Lehenetsitako konfigurazioa
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP interfazeen itzulpenak
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` funtzioak bideak elkartuta sortutako helbide osoaren katea itzultzen du. Hurrengo eskaera-funtzio guztiek `(path, init?)` hartzen dute; lehenetsiz, kredentzialak eta uneko hizkuntza-buruak eramaten dituzte. Emaitzak `await` erabiliz irakur daitezke.
+gwuoKn_fmrj9Z6CbfGhucg `fReq`-k jatorrizko `Response` objektua itzultzen du; erantzun-buruak edo fluxua irakur daitezke.
+FWmq25zZzylsNlSuY5OEOw `fTxt`-k testu arrunten katea itzultzen du; testu hutsa dagoenean, kate hutsa itzultzen du.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson`-k deskonprimatutako JSON balioa itzultzen du; testu hutsa dagoenean, `undefined` itzultzen du, eta formatu okerra dagoenean deskonprimatze-akatsa jaurtitzen du.
+k-O-GP5FFfLvV4Jen9x2oA `fBin`-k `Uint8Array` bat itzultzen du; ziurtapen-kodeak eta bestelako datu binarioak irakurtzeko egokia da.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw`-k `[status, bytes]` itzultzen du: egoera-kode numerikoa eta `Uint8Array` bat. HTTP egoera-egiaztapen bateratua eta akatsen itzulerak saihesten ditu; sareko akatsak zuzenean jaurtitzen ditu.
+lIm1e03bjKCKIf_7yT55Mg Lehen lau funtzioek `fReq`-ren akats-kudeaketa partekatzen dute. Sareko eskaerak huts egiten duenean, jatorrizko akatsa jaurtitzen da. HTTP egoera 2xx, 0, 301 edo 304 bada, erantzuna itzultzen da; bestelako egoeretan, akatsen itzulera pizten da eta jatorrizko `Response` objektua jaurtitzen da.
+@README.md/fa/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # پیکربندی درخواست‌های سایت
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` فقط رشته‌های کامل آدرس HTTP یا HTTPS را می‌پذیرد. برای هر درخواست، فقط مسیری را ارسال کنید که با یک `/` شروع شود؛ مثلاً `apiUrl('/user')`. فراخوانی این تابع در صورت پیکربندی‌نشدن آدرس، خطا ایجاد می‌کند.
+eGIPCcos3mLRdg2_VRYz4Q # پیکربندی پیش‌فرض
+IIpyb4vlC4jEtI9cBd2Zgg # مقادیر برگشتی رابط HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` رشتهٔ کامل آدرس وبِ الحاق‌شده را برمی‌گرداند. تمام توابع درخواست زیر `(path, init?)` را می‌پذیرند و به‌طور پیش‌فرض اعتبارنامه‌ها و سر زبان جاری را همراه می‌فرستند. برای خواندن نتیجه از `await` استفاده کنید.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` شیء `Response` خام را برمی‌گرداند و امکان خواندن سرهای پاسخ یا جریان آن فراهم است.
+FWmq25zZzylsNlSuY5OEOw `fTxt` رشتهٔ متن اصلی را برمی‌گرداند؛ در صورت خالی‌بودن متن، رشتهٔ خالی بازگردانده می‌شود.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` مقدار JSON تجزیه‌شده را برمی‌گرداند؛ در صورت خالی‌بودن متن، `undefined` بازگردانده می‌شود و در صورت خطای قالب، استثناي تجزیه پرتاب می‌شود.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` یک `Uint8Array` برمی‌گرداند و برای خواندن داده‌های باینری مانند کد تأیید مناسب است.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` مقدار `[status, bytes]` را برمی‌گرداند که به‌ترتیب شامل کد وضعیت عددی و یک `Uint8Array` است. این تابع بررسی یکپارچهٔ وضعیت HTTP و فراخوانی پسین خطا را نادیده می‌گیرد و در صورت بروز خطای شبکه، مستقیماً استثنا پرتاب می‌کند.
+lIm1e03bjKCKIf_7yT55Mg چهار تابع نخست از پردازش خطای `fReq` به‌اشتراک استفاده می‌کنند. در صورت شکست درخواست شبکه، خطای اصلی پرتاب می‌شود. اگر وضعیت HTTP برابر با 2xx، 0، 301 یا 304 باشد، پاسخ بازگردانده می‌شود؛ در غیر این صورت، فراخوانی پسین خطا فعال شده و شیء `Response` اصلی پرتاب می‌شود.
+@README.md/fi/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Sivuston pyynnön määrittely
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` hyväksyy vain täydellisen HTTP- tai HTTPS-osoitteen merkkijonon. Jokaisessa pyynnössä lähetetään vain polku, joka alkaa yhdellä `/`-merkillä, esimerkiksi `apiUrl('/user')`. Jos osoitetta ei ole määritetty, kutsu aiheuttaa virheen.
+eGIPCcos3mLRdg2_VRYz4Q # Oletusasetukset
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP-rajapinnan palautusarvot
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` palauttaa yhdistetyn täydellisen osoitteen merkkijonon. Kaikki seuraavat pyyntötoiminnot ottavat vastaan `(path, init?)` ja lähettävät oletusarvoisesti todennustiedot sekä nykyisen kieliohjeen. Tulokset luetaan `await`-avainsanalla.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` palauttaa alkuperäisen `Response`-objektin, josta voidaan lukea vastausohjeita tai virtaa.
+FWmq25zZzylsNlSuY5OEOw `fTxt` palauttaa pelkkäksen merkkijonon; tyhjä sisältö palauttaa tyhjän merkkijonon.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` palauttaa jäsennetyn JSON-arvon; tyhjä sisältö palauttaa `undefined`, ja virheellinen muoto heittää jäsennyspoikkeuksen.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` palauttaa `Uint8Array`-tietueen, joka soveltuu binääridatan, kuten CAPTCHA-tietojen, lukemiseen.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` palauttaa `[status, bytes]`, jotka ovat vastaavasti numeerinen tilakoodi ja `Uint8Array`-tietue. Se ohittaa yhtenäisen HTTP-tilatarkastuksen ja virhekutsut; verkkopoikkeukset heitetään suoraan.
+lIm1e03bjKCKIf_7yT55Mg Neljä ensimmäistä toimintoa käyttävät samaa `fReq`-virheenkäsittelyä. Verkkopyynnön epäonnistuessa alkuperäinen virhe heitetään. Tilat 2xx, 0, 301 tai 304 palauttavat vastauksen; muut tilat käynnistävät virhekutsun ja heittävät alkuperäisen `Response`-objektin.
+@README.md/fr/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuration des requêtes du site
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` n'accepte que des chaînes d'URL HTTP ou HTTPS complètes. Chaque requête ne transmet qu'un chemin commençant par un seul `/`, par exemple `apiUrl('/user')`. Un appel sans URL configurée génère une erreur.
+eGIPCcos3mLRdg2_VRYz4Q # Configuration par défaut
+IIpyb4vlC4jEtI9cBd2Zgg # Valeurs de retour des interfaces HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` renvoie la chaîne d'URL complète concaténée. Toutes les fonctions de requête ci-dessous acceptent `(path, init?)` et incluent par défaut les identifiants ainsi que l'en-tête de langue actuel. Utilisez `await` pour lire le résultat.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` renvoie l'objet `Response` brut, permettant de lire les en-têtes ou le flux de la réponse.
+FWmq25zZzylsNlSuY5OEOw `fTxt` renvoie la chaîne de texte du corps ; un corps vide renvoie une chaîne vide.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` renvoie la valeur JSON analysée ; un corps vide renvoie `undefined`, et une erreur d'analyse est levée en cas de format incorrect.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` renvoie un `Uint8Array`, adapté à la lecture de données binaires telles que les captchas.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` renvoie `[status, bytes]`, correspondant respectivement au code d'état numérique et à un `Uint8Array`. Il ignore la vérification unifiée des états HTTP et les rappels d'erreur ; les exceptions réseau sont directement levées.
+lIm1e03bjKCKIf_7yT55Mg Les quatre premières fonctions partagent le gestionnaire d'erreurs de `fReq`. En cas d'échec de la requête réseau, l'erreur d'origine est levée. Lorsque l'état HTTP est 2xx, 0, 301 ou 304, la réponse est renvoyée ; pour tout autre état, le rappel d'erreur est déclenché et l'objet `Response` d'origine est levé.
+@README.md/ga/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Socraíonn tú iarratais suíomh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Ní ghlacann `init(url)` ach le string URL iomlán HTTP nó HTTPS. I ngach iarratas, seoladh anseo a thosaíonn le `/` amháin, mar shampla `apiUrl('/user')`. Má thugtar glao nuair nach bhfuil URL socraithe, cuirfear botún.
+eGIPCcos3mLRdg2_VRYz4Q # Socruithe réamhshocraithe
+IIpyb4vlC4jEtI9cBd2Zgg # Luachanna ar ais ó chomhéadan HTTP
+8pQyyowzRrFfgoovbpQVPQ Tugann `apiUrl(path)` string URL iomlán chomhcheangailte ar ais. Glacann na feidhmeanna iarratais seo a leanas go léir `(path, init?)`, agus iad ag iompar creidiúnais agus an cheannaire teanga reatha go huathoibríoch. Úsáid `await` chun an toradh a léamh.
+gwuoKn_fmrj9Z6CbfGhucg Tugann `fReq` an `Response` bunaidh ar ais, agus is féidir ceannairí an fhreagartha nó sruth a léamh uaidh.
+FWmq25zZzylsNlSuY5OEOw Tugann `fTxt` string téacs ar ais; má tá an t-ábhar folamh, tugtar string folamh ar ais.
+-YB3ZS5IjXnJ1SJ_t6cHPQ Tugann `fJson` luach JSON a d'aisghabhadh ar ais; má tá an t-ábhar folamh, tugtar `undefined` ar ais, agus má tá an fhoirméadú mícheart, cuirtear eisceacht aisghabhála.
+k-O-GP5FFfLvV4Jen9x2oA Tugann `fBin` `Uint8Array` ar ais, atá oiriúnach chun sonraí déagáin amhail cóid deimhnithe a léamh.
+t3u5Vtu7nacFVcPAT0B2QA Tugann `fRaw` `[status, bytes]` ar ais, is é sin an cód stádais uimhriúil agus `Uint8Array`. Seachnaíonn sé an tseiceáil chaighdeánach ar stádas HTTP agus an fheidhm aisghairme botúin; má tharlaíonn eisceacht líonra, cuirtear í ar ais go díreach.
+lIm1e03bjKCKIf_7yT55Mg Roinneann na ceithre fheidhm chéadacha an chuidiú botúin chéanna le `fReq`. Má theipeann ar iarratas líonra, cuirtear an botún bunaidh ar ais. Nuair atá stádas HTTP 2xx, 0, 301 nó 304, tugtar an freagra ar ais; i gcás stádais eile, spreagtar an fheidhm aisghairme botúin agus cuirtear an `Response` bunaidh ar ais.
+@README.md/gd/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Suidheachadh iarrtasan làraich
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Gabhaidh `init(url)` ach sreath sheòlaidh iomlan HTTP no HTTPS. Airson gach iarrtas, cuir a-steach slighe a thòisicheas le aon `/` a-mhàin, mar eisimpleir `apiUrl('/user')`. Ma thèid a ghairm gun t-seòladh air a shuidheachadh, thèid mearachd a thogail.
+eGIPCcos3mLRdg2_VRYz4Q # Suidheachadh àbhaisteach
+IIpyb4vlC4jEtI9cBd2Zgg # Luachan tilleadh eadar-aghaidh HTTP
+8pQyyowzRrFfgoovbpQVPQ Tha `apiUrl(path)` a' tilleadh sreath sheòlaidh iomlan air a cho-chur. Gabhaidh gach fhunksainn iarrtais gu h-ìosal `(path, init?)`, agus mar àbhaist iad creideasan agus ceann-lìn na cànan làithreach a ghiùlan. Cleachd `await` gus an toradh a leughadh.
+gwuoKn_fmrj9Z6CbfGhucg Tha `fReq` a' tilleadh an `Response` thùsail; faodar a cheann-lìn no an sruth a leughadh.
+FWmq25zZzylsNlSuY5OEOw Tha `fTxt` a' tilleadh sreath teacsa; ma tha am prìomh chorp falamh, thèid sreath fhalamh a thilleadh.
+-YB3ZS5IjXnJ1SJ_t6cHPQ Tha `fJson` a' tilleadh luach JSON air a pharsadh; ma tha am prìomh chorp falamh, thèid `undefined` a thilleadh, agus ma tha an fhoirmle ceàrr, thèid easbhaidh pharsachaidh a thogail.
+k-O-GP5FFfLvV4Jen9x2oA Tha `fBin` a' tilleadh `Uint8Array`, a tha freagarrach airson dàta binèireach mar chòdan dearbhaidh a leughadh.
+t3u5Vtu7nacFVcPAT0B2QA Tha `fRaw` a' tilleadh `[status, bytes]`, is iad sin còd-staid àireamhach agus `Uint8Array`. Leigeas e seachad sgrùdadh coitcheann air staid HTTP agus an t-ais-tharraing mhearachd; ma thachras easbhaidh lìonraidh, thèid a thogail sa bhad.
+lIm1e03bjKCKIf_7yT55Mg Tha na ceithir chiad fhunksanan a' co-roinn làimhseachadh mearachdan `fReq`. Ma thèid iarrtas lìonraidh a dhùnadh le mearachd, thèig an easbhaidh thùsail a thogail. Ma tha staid HTTP 2xx, 0, 301 no 304, thèid an `Response` a thilleadh; ma tha e air choreigin eile, thèid an t-ais-tharraing mhearachd a bhrosnachadh agus an `Response` thùsail a thogail.
+@README.md/gl/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuración das solicitudes do sitio
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` só acepta cadeas de URL HTTP ou HTTPS completas. Cada solicitude só debe recibir unha ruta que comeza por `/`, por exemplo `apiUrl('/user')`. Se se chama sen configurar unha URL, xerarase un erro.
+eGIPCcos3mLRdg2_VRYz4Q # Configuración predeterminada
+IIpyb4vlC4jEtI9cBd2Zgg # Valores de retorno das interfaces HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` devuelve a URL completa concatenada. Todas as funcións de solicitude seguintes aceptan `(path, init?)` e, de maneira predeterminada, inclúen as credenciais e o encabezado de idioma actual. Usa `await` para ler o resultado.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` devuelve o `Response` orixinal, polo que se poden ler os encabezados ou o fluxo da resposta.
+FWmq25zZzylsNlSuY5OEOw `fTxt` devuelve a cadea de texto principal; se o corpo está baleiro, devuelve unha cadea baleira.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` devuelve o valor JSON analizado; se o corpo está baleiro, devuelve `undefined`, e se o formato é incorrecto, lanza unha excepción de análise.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` devuelve un `Uint8Array`, axeitado para ler datos binarios como códigos de verificación.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` devuelve `[status, bytes]`, é dicir, o código de estado numérico e un `Uint8Array`. Omite a comprobación unificada de estados HTTP e a función de retroalimentación de erros; as anomalías de rede lanzan directamente unha excepción.
+lIm1e03bjKCKIf_7yT55Mg As catro primeiras funcións comparten o tratamento de erros de `fReq`. Cando falla unha solicitude de rede, lanza o erro orixinal. Cando o estado HTTP é 2xx, 0, 301 ou 304, devolve a resposta; noutros estados activa a función de retroalimentación de erros e lanza o `Response` orixinal.
+@README.md/gu/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # સાઇટના અનુરોધોનું કૉન્ફિગરેશન
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` માત્ર સંપૂર્ણ HTTP અથવા HTTPS વેબસાઇટ સ્ટ્રિંગ જ સ્વીકારે છે. દરેક અનુરોધ માટે માત્ર એક `/` થી શરૂ થતો પાથ મોકલો, ઉદાહરણ તરીકે `apiUrl('/user')`. વેબસાઇટનું સરનામાં કૉન્ફિગર કર્યું ન હોય તો કૉલ કરતાં ત્રુટિ આવે છે.
+eGIPCcos3mLRdg2_VRYz4Q # ડિફૉલ્ટ કૉન્ફિગરેશન
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ઇન્ટરફેસના પ્રતિભાવના મૂલ્યો
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` જોડાયેલું સંપૂર્ણ વેબસાઇટ સ્ટ્રિંગ પાછું આપે છે. નીચેના તમામ અનુરોધ ફંક્શનો `(path, init?)` સ્વીકારે છે અને ડિફૉલ્ટ રીતે ક્રેડેન્શિયલ્સ તથા વર્તમાન ભાષાનું હેડર સાથે મોકલે છે. પરિણામ વાંચવા માટે `await` નો ઉપયોગ કરો.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` મૂળ `Response` પાછું આપે છે, જેનાથી રેસ્પોન્સ હેડર્સ અથવા સ્ટ્રીમ વાંચી શકાય છે.
+FWmq25zZzylsNlSuY5OEOw `fTxt` મુખ્ય ટેક્સ્ટનું સ્ટ્રિંગ પાછું આપે છે; ખાલી બોડી હોય તો ખાલી સ્ટ્રિંગ પાછું આપે છે.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` પાર્સ કરેલું JSON મૂલ્ય પાછું આપે છે; ખાલી બોડી હોય તો `undefined` પાછું આપે છે અને ફોર્મેટ ખોટું હોય તો પાર્સિંગ એરર ફેંકે છે.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` પાછું આપે છે, જે કેપ્ચા જેવા બાઇનરી ડેટા વાંચવા માટે યોગ્ય છે.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` પાછું આપે છે, જેમાં અનુક્રમે સંખ્યાત્મક સ્ટેટસ કોડ અને `Uint8Array` સામેલ છે. તે સંયુક્ત HTTP સ્ટેટસ ચકાસણી અને એરર કૉલબૅકને બાકાત રાખે છે; નેટવર્ક એરર સીધી જ ફેંકાય છે.
+lIm1e03bjKCKIf_7yT55Mg પહેલાં ચાર ફંક્શનો `fReq` ની એરર હેન્ડલિંગ શેર કરે છે. નેટવર્ક અનુરોધ નિષ્ફળ જાય તો મૂળ એરર ફેંકાય છે. HTTP સ્ટેટસ 2xx, 0, 301 અથવા 304 હોય તો રેસ્પોન્સ પાછું આપાય છે; અન્ય સ્ટેટસ હોય તો એરર કૉલબૅક ટ્રિગર થાય છે અને મૂળ `Response` ફેંકાય છે.
+@README.md/he/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # הגדרת בקשות לאתר
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` מקבל רק מחרוזת כתובת מלאה של HTTP או HTTPS. בכל בקשה מעבירים רק נתיב המתחיל ב-`/` יחיד, לדוגמה `apiUrl('/user')`. קריאה ללא הגדרת כתובת תעלה שגיאה.
+eGIPCcos3mLRdg2_VRYz4Q # הגדרות ברירת מחדל
+IIpyb4vlC4jEtI9cBd2Zgg # ערכי החזרה של ממשק HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` מחזיר מחרוזת כתובת מלאה שנוצרה באמצעות חיבור. כל פונקציות הבקשה הבאות מקבלות `(path, init?)`, וברירת המחדל כוללת אישורים וכותרת השפה הנוכחית. קראו את התוצאה באמצעות `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` מחזיר את `Response` המקורי, ומאפשר לקרוא כותרות או זרם של התגובה.
+FWmq25zZzylsNlSuY5OEOw `fTxt` מחזיר מחרוזת של תוכן הטקסט; תוכן ריק מחזיר מחרוזת ריקה.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` מחזיר את ערך JSON שפורש; תוכן ריק מחזיר `undefined`, ושגיאת פירוש מועלית אם הפורמט שגוי.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` מחזיר `Uint8Array`, המתאים לקריאת נתונים בינאריים כגון קודי אימות.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` מחזיר `[status, bytes]`, כלומר קוד מצב מספרי ו-`Uint8Array`. הוא מדלג על בדיקת המצב האחידה של HTTP ועל מעקב השגיאות, ושגיאות רשת מועלות ישירות.
+lIm1e03bjKCKIf_7yT55Mg ארבע הפונקציות הראשונות משתמשות באותה סליקת שגיאות של `fReq`. כאשר בקשת רשת נכשלת, השגיאה המקורית מועלית. כאשר מצב ה-HTTP הוא 2xx, 0, 301 או 304, התגובה מוחזרת; מצבים אחרים מפעילים את מעקב השגיאות ומעלים את `Response` המקורי.
+@README.md/hi/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # साइट अनुरोध कॉन्फ़िगरेशन
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` केवल पूर्ण HTTP या HTTPS वेबसाइट स्ट्रिंग स्वीकार करता है। प्रत्येक अनुरोध में केवल एक `/` से शुरू होने वाला पाथ भेजें, जैसे `apiUrl('/user')`। वेबसाइट कॉन्फ़िगर न किए जाने पर कॉल करने पर त्रुटि आएगी।
+eGIPCcos3mLRdg2_VRYz4Q # डिफ़ॉल्ट कॉन्फ़िगरेशन
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP इंटरफ़ेस वापसी मान
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` संयोजित पूर्ण वेबसाइट स्ट्रिंग लौटाता है। निम्नलिखित अनुरोध फ़ंक्शन सभी `(path, init?)` स्वीकार करते हैं, और डिफ़ॉल्ट रूप से क्रेडेंशियल और वर्तमान भाषा हेडर साथ ले जाते हैं। परिणाम पढ़ने के लिए `await` का उपयोग करें।
+gwuoKn_fmrj9Z6CbfGhucg `fReq` मूल `Response` लौटाता है, जिससे रिस्पॉन्स हेडर या स्ट्रीम पढ़ी जा सकती है।
+FWmq25zZzylsNlSuY5OEOw `fTxt` मुख्य भाग की स्ट्रिंग लौटाता है; खाली मुख्य भाग पर खाली स्ट्रिंग लौटाता है।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` पार्स किया हुआ JSON मान लौटाता है; खाली मुख्य भाग पर `undefined` लौटाता है, और प्रारूप त्रुटि होने पर पार्सिंग अपवाद फेंकता है।
+k-O-GP5FFfLvV4Jen9x2oA `fBin` एक `Uint8Array` लौटाता है, जो कैप्चा जैसी बाइनरी डेटा पढ़ने के लिए उपयुक्त है।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` लौटाता है, जो क्रमशः संख्यात्मक स्टेटस कोड और `Uint8Array` हैं। यह एकीकृत HTTP स्थिति जाँच और त्रुटि कॉलबैक को छोड़ देता है; नेटवर्क अपवाद सीधे फेंके जाते हैं।
+lIm1e03bjKCKIf_7yT55Mg पहले चार फ़ंक्शन `fReq` का त्रुटि प्रबंधन साझा करते हैं। नेटवर्क अनुरोध विफल होने पर मूल त्रुटि फेंकी जाती है। जब HTTP स्थिति 2xx, 0, 301 या 304 हो तो रिस्पॉन्स लौटाया जाता है; अन्य स्थितियाँ त्रुटि कॉलबैक ट्रिगर करती हैं और मूल `Response` फेंकी जाती है।
+@README.md/hr/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguracija zahtjeva za web-mjesto
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` prihvaća samo potpune URL-ove u obliku HTTP ili HTTPS. Za svaki zahtjev proslijedite samo putanju koja počinje s jednim `/`, primjerice `apiUrl('/user')`. Poziv bez konfiguriranog URL-a izazvat će pogrešku.
+eGIPCcos3mLRdg2_VRYz4Q # Zadane postavke
+IIpyb4vlC4jEtI9cBd2Zgg # Vraćene vrijednosti HTTP sučelja
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` vraća spojeni potpuni URL. Sve navedene funkcije zahtjeva primaju `(path, init?)` i zadano uključuju vjerodajnice te zaglavlje s trenutačnim jezikom. Rezultat pročitajte pomoću `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` vraća izvorni `Response`, pa mu možete pročitati zaglavlja ili tok.
+FWmq25zZzylsNlSuY5OEOw `fTxt` vraća tekstualni sadržaj, a za prazan sadržaj vraća prazan niz.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` vraća parsiranu JSON vrijednost, za prazan sadržaj vraća `undefined`, a pri neispravnom formatu baca iznimku parsiranja.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` vraća `Uint8Array`, prikladan za čitanje binarnih podataka poput CAPTCHA slika.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` vraća `[status, bytes]`, odnosno brojčani statusni kod i `Uint8Array`. Zaobilazi standardnu provjeru HTTP statusa i povratnu funkciju za pogreške, a mrežne iznimke izravno baca.
+lIm1e03bjKCKIf_7yT55Mg Prve četiri funkcije dijele isti mehanizam obrade pogrešaka iz `fReq`. Ako mrežni zahtjev ne uspije, baca se izvorna pogreška. Za HTTP status 2xx, 0, 301 ili 304 vraća se odgovor; za sve ostale statuse pokreće se povratna funkcija za pogreške i baca se izvorni `Response`.
+@README.md/hu/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Az oldal kérelmeinek konfigurálása
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Az `init(url)` csak teljes HTTP- vagy HTTPS-webcím karakterláncát fogadja el. Minden kéréshez csak egyetlen `/` jellel kezdődő elérési utat adjon meg, például `apiUrl('/user')`. Ha nincs megadva webcím, a hívás hibát dob.
+eGIPCcos3mLRdg2_VRYz4Q # Alapértelmezett konfiguráció
+IIpyb4vlC4jEtI9cBd2Zgg # Az HTTP-felvétel visszatérési értékei
+8pQyyowzRrFfgoovbpQVPQ A `apiUrl(path)` a hozzáillesztett, teljes webcím karakterláncát adja vissza. Az alábbi kérésfüggvények mindegyike `(path, init?)` argumentumokat fogad el, és alapértelmezés szerint hitelesítő adatokat, valamint a jelenlegi nyelvfejléccsel együtt továbbítja. Az eredményt `await` segítségével olvassa el.
+gwuoKn_fmrj9Z6CbfGhucg A `fReq` az eredeti `Response` objektumot adja vissza, amelyből a válaszfejléc vagy az adatfolyam is elolvasható.
+FWmq25zZzylsNlSuY5OEOw A `fTxt` a válasz törzsének szövegét adja vissza; üres törzs esetén üres karakterláncot.
+-YB3ZS5IjXnJ1SJ_t6cHPQ A `fJson` a beolvasott JSON-értéket adja vissza; üres törzs esetén `undefined` értéket, érvénytelen formátum esetén pedig elemzési kivételt dob.
+k-O-GP5FFfLvV4Jen9x2oA A `fBin` `Uint8Array` értéket ad vissza, amely alkalmas captcha-adatok vagy más bináris tartalmak beolvasására.
+t3u5Vtu7nacFVcPAT0B2QA A `fRaw` `[status, bytes]` értéket ad vissza, ahol az első elem a numerikus állapotkód, a második pedig `Uint8Array`. Ez kihagyja az egységes HTTP-állapot-ellenőrzést és a hibavisszahívást; hálózati hiba esetén közvetlenül kivételt dob.
+lIm1e03bjKCKIf_7yT55Mg Az első négy függvény az `fReq` hibakezelését használja közösen. Ha a hálózati kérés sikertelen, az eredeti hibát dobja. Ha az HTTP-állapot 2xx, 0, 301 vagy 304, a függvény visszaadja a választ; minden más állapot esetén kiváltja a hibavisszahívást, és az eredeti `Response` objektumot dobja.
+@README.md/hy/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Կայքի հարցումների կարգավորում
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)`-ն ընդունում է միայն HTTP կամ HTTPS հասցեի ամբողջական տող։ Յուրաքանչյուր հարցման համար փոխանցեք միայն `/`-ով սկսվող ուղին, օրինակ՝ `apiUrl('/user')`։ Առանց հասցե կարգավորելու կանչելիս սխալ է առաջանում։
+eGIPCcos3mLRdg2_VRYz4Q # Ըստ լռյալի կարգավորումներ
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ինտերֆեյսի վերադարձվող արժեքներ
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)`-ը վերադարձնում է միավորված ամբողջական հասցեի տողը։ Ստորև ներկայացված բոլոր հարցման ֆունկցիաներն ընդունում են `(path, init?)` և ըստ լռյալի ուղեկցում են հավատարմագրերն ու ընթացիկ լեզվի գլխագիրը։ Արդյունքը կարդացեք `await`-ի միջոցով։
+gwuoKn_fmrj9Z6CbfGhucg `fReq`-ը վերադարձնում է բնօրինակ `Response`-ը, որից կարելի է կարդալ արձագանքի գլխագրերը կամ հոսքը։
+FWmq25zZzylsNlSuY5OEOw `fTxt`-ը վերադարձնում է հիմնական տեքստի տողը, իսկ դատարկ մարմնի դեպքում՝ դատարկ տող։
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson`-ը վերադարձնում է վերլուծված JSON արժեքը, դատարկ մարմնի դեպքում՝ `undefined`, իսկ ձևաչափի սխալի դեպքում նետում է վերլուծման բացառություն։
+k-O-GP5FFfLvV4Jen9x2oA `fBin`-ը վերադարձնում է `Uint8Array`, որը հարմար է հաստատման կոդերի և այլ բինար տվյալների կարդման համար։
+t3u5Vtu7nacFVcPAT0B2QA `fRaw`-ը վերադարձնում է `[status, bytes]`՝ համապատասխանաբար թվային վիճակի կոդը և `Uint8Array`-ը։ Այն շրջանցում է HTTP վիճակի միասնական ստուգումն ու սխալների հետդարձ կանչերը, իսկ ցանցային բացառությունները ուղղակի նետում է։
+lIm1e03bjKCKIf_7yT55Mg Առաջին չորս ֆունկցիաները կիսվում են `fReq`-ի սխալների մշակմամբ։ Ցանցային հարցման ձախողման դեպքում նետվում է սկզբնական սխալը։ Երբ HTTP վիճակը 2xx, 0, 301 կամ 304 է, վերադարձվում է արձագանքը, իսկ այլ վիճակների դեպքում գործարկվում է սխալի հետդարձ կանչը և նետվում է բնօրինակ `Response`-ը։
+@README.md/id/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurasi permintaan situs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` hanya menerima string URL HTTP atau HTTPS yang lengkap. Setiap permintaan hanya meneruskan jalur yang dimulai dengan satu `/`, misalnya `apiUrl('/user')`. Pemanggilan tanpa URL yang dikonfigurasi akan menghasilkan kesalahan.
+eGIPCcos3mLRdg2_VRYz4Q # Konfigurasi default
+IIpyb4vlC4jEtI9cBd2Zgg # Nilai kembalian antarmuka HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` mengembalikan string URL lengkap yang telah digabungkan. Semua fungsi permintaan berikut menerima `(path, init?)` dan secara default menyertakan kredensial serta header bahasa saat ini. Gunakan `await` untuk membaca hasilnya.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` mengembalikan `Response` mentah, sehingga header atau aliran respons dapat dibaca.
+FWmq25zZzylsNlSuY5OEOw `fTxt` mengembalikan string isi teks; jika isi kosong, mengembalikan string kosong.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` mengembalikan nilai JSON yang telah diurai; jika isi kosong, mengembalikan `undefined`, dan jika formatnya salah, melempar pengecualian penguraian.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` mengembalikan `Uint8Array`, cocok untuk membaca data biner seperti CAPTCHA.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` mengembalikan `[status, bytes]`, masing-masing berupa kode status numerik dan `Uint8Array`. Fungsi ini melewati pemeriksaan status HTTP terpadu dan callback kesalahan; jika terjadi anomali jaringan, pengecualian langsung dilempar.
+lIm1e03bjKCKIf_7yT55Mg Empat fungsi pertama berbagi penanganan kesalahan yang sama dengan `fReq`. Jika permintaan jaringan gagal, kesalahan asli dilempar. Respons dikembalikan jika status HTTP adalah 2xx, 0, 301, atau 304; status lain memicu callback kesalahan dan melempar `Response` asli.
+@README.md/is/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Stillingar fyrir fyrirspurnir á síðunni
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` samþykkir aðeins heila vefslóðarstreng á HTTP- eða HTTPS-formi. Í hverri fyrirspurn skal aðeins senda slóð sem byrjar á einum `/`, til dæmis `apiUrl('/user')`. Ef vefslóð er ekki stillt veldur köllun villu.
+eGIPCcos3mLRdg2_VRYz4Q # Sjálfgefnar stillingar
+IIpyb4vlC4jEtI9cBd2Zgg # Afturköll frá HTTP-viðmótum
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` skilar samsettri heilli vefslóðarstreng. Fylgjandi fyrirspurnarfall taka öll `(path, init?)` og bera sjálfgefið auðkenningar og núverandi tungumálshaus. Notaðu `await` til að lesa niðurstöðu.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` skilar upprunalega `Response`, þannig að hægt er að lesa svörunarhaus eða streym.
+FWmq25zZzylsNlSuY5OEOw `fTxt` skilar textastreng; ef enginn texti er til staðar er skilað tómum strengi.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` skilar greindu JSON-gildi; ef enginn texti er til staðar er skilað `undefined`, og ef málsvið er ógilt er greiningarvilla kastað.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` skilar `Uint8Array`, sem hentar til að lesa tvíundargögn á borð við staðfestingarkóða.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` skilar `[status, bytes]`, þar sem `status` er tölulegur stöðukóði og `bytes` er `Uint8Array`. Hún sleppir samræmdu HTTP-stöðuathugun og villuafturköllum; netvilla er kastað beint.
+lIm1e03bjKCKIf_7yT55Mg Fyrstu fjögur föllin deila villumeðhöndlun `fReq`. Ef netfyrirspurn mistekst er upprunalega villan kastað. Þegar HTTP-stöðun er 2xx, 0, 301 eða 304 er svörun skilað; aðrar stöður kalla villuafturkall og kasta upprunalega `Response`.
+@README.md/it/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configurazione delle richieste del sito
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` accetta solo stringhe di URL HTTP o HTTPS complete. Per ogni richiesta, trasmettere solo un percorso che inizi con un singolo `/`, ad esempio `apiUrl('/user')`. Se l'URL non è configurato, la chiamata genera un errore.
+eGIPCcos3mLRdg2_VRYz4Q # Configurazione predefinita
+IIpyb4vlC4jEtI9cBd2Zgg # Valori di ritorno delle interfacce HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` restituisce la stringa di URL completo concatenata. Tutte le seguenti funzioni di richiesta accettano `(path, init?)` e, per impostazione predefinita, includono le credenziali e l'intestazione della lingua corrente. Utilizzare `await` per leggere il risultato.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` restituisce il `Response` originale, consentendo di leggere le intestazioni o il flusso di risposta.
+FWmq25zZzylsNlSuY5OEOw `fTxt` restituisce la stringa del corpo; se il corpo è vuoto, restituisce una stringa vuota.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` restituisce il valore JSON analizzato; se il corpo è vuoto, restituisce `undefined`, mentre in caso di formato errato lancia un'eccezione di analisi.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` restituisce un `Uint8Array`, adatto per leggere dati binari come i codici di verifica.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` restituisce `[status, bytes]`, ovvero rispettivamente il codice di stato numerico e un `Uint8Array`. Salta la verifica unificata dello stato HTTP e la callback di errore; in caso di errore di rete, lancia direttamente un'eccezione.
+lIm1e03bjKCKIf_7yT55Mg Le prime quattro funzioni condividono la gestione degli errori di `fReq`. In caso di fallimento della richiesta di rete, viene lanciato l'errore originale. Se lo stato HTTP è 2xx, 0, 301 o 304, viene restituita la risposta; per tutti gli altri stati, si attiva la callback di errore e viene lanciato il `Response` originale.
+@README.md/ja/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # サイトリクエストの設定
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` は、完全な HTTP または HTTPS の URL 文字列のみを受け付けます。各リクエストでは、`/` で始まるパスのみを渡します（例：`apiUrl('/user')`）。URL が設定されていない状態で呼び出すとエラーになります。
+eGIPCcos3mLRdg2_VRYz4Q # デフォルト設定
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP インターフェースの戻り値
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` は、結合後の完全な URL 文字列を返します。以下のリクエスト関数はすべて `(path, init?)` を受け付け、デフォルトで認証情報と現在の言語ヘッダーを付与します。`await` を使って結果を読み取ります。
+gwuoKn_fmrj9Z6CbfGhucg `fReq` は生の `Response` を返し、レスポンスヘッダーやストリームを読み取ることができます。
+FWmq25zZzylsNlSuY5OEOw `fTxt` は本文の文字列を返し、本文が空の場合は空文字列を返します。
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` は解析後の JSON 値を返し、本文が空の場合は `undefined` を返し、形式が間違っている場合は解析例外をスローします。
+k-O-GP5FFfLvV4Jen9x2oA `fBin` は `Uint8Array` を返し、CAPTCHA などのバイナリデータを読み取るのに適しています。
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` は `[status, bytes]` を返し、それぞれ数値のステータスコードと `Uint8Array` となります。統一された HTTP ステータスチェックとエラーコールバックをスキップし、ネットワーク異常は直接スローします。
+lIm1e03bjKCKIf_7yT55Mg 最初の 4 つの関数は `fReq` のエラー処理を共有します。ネットワークリクエストが失敗した場合は、元のエラーをスローします。HTTP ステータスが 2xx、0、301、または 304 の場合はレスポンスを返し、その他のステータスではエラーコールバックをトリガーして生の `Response` をスローします。
+@README.md/ka/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # საიტის მოთხოვნების კონფიგურაცია
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` მხოლოდ სრული HTTP ან HTTPS URL-ის სტრიქონს იღებს。თითოეულ მოთხოვნაზე გადაეცემა მხოლოდ ერთი `/`-ით დაწყებული გზა, მაგალითად `apiUrl('/user')`。URL-ის გარეშე გამოწვევა შეცდომას გამოიწვევს。
+eGIPCcos3mLRdg2_VRYz4Q # ნაგულისხმევი კონფიგურაცია
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ინტერფეისის დაბრუნებული მნიშვნელობები
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` აბრუნებს შეერთებულ სრულ URL-ის სტრიქონს。შემდეგი მოთხოვნის ფუნქციები ყველა იღებს `(path, init?)`-ს და ნაგულისხმევად ატარებს ავტორიზაციის მონაცემებსა და მიმდინარე ენის ჰედს。შედეგის წასაკითხად გამოიყენეთ `await`。
+gwuoKn_fmrj9Z6CbfGhucg `fReq` აბრუნებს საწყის `Response`-ს, რომლისგანაც შესაძლებელია პასუხის ჰედების ან ნაკადის წაკითხვა。
+FWmq25zZzylsNlSuY5OEOw `fTxt` აბრუნებს ტექსტის სტრიქონს; ცარიელი ტექსტის შემთხვევაში აბრუნებს ცარიელ სტრიქონს。
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` აბრუნებს გაანალიზებულ JSON-ის მნიშვნელობას; ცარიელი ტექსტის შემთხვევაში აბრუნებს `undefined`-ს, ხოლო ფორმატის შეცდომისას აგდებს პარსინგის გამონაკლისს。
+k-O-GP5FFfLvV4Jen9x2oA `fBin` აბრუნებს `Uint8Array`-ს და შესაფერისია CAPTCHA-ისა და სხვა ბინარული მონაცემების წასაკითხად。
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` აბრუნებს `[status, bytes]`-ს, შესაბამისად მდგომარეობის ციფრულ კოდსა და `Uint8Array`-ს。ის გადადებს ერთიან HTTP მდგომარეობის შემოწმებასა და შეცდომის კოლბექს; ქსელური გამონაკლისი პირდაპირ იგდებს გამონაკლისს。
+lIm1e03bjKCKIf_7yT55Mg პირველი ოთხი ფუნქცია იზიარებს `fReq`-ის შეცდომების მომუშავეობას。ქსელური მოთხოვნის ჩავარდნისას იგდებს საწყის შეცდომას。როდესაც HTTP მდგომარეობაა 2xx, 0, 301 ან 304, აბრუნებს პასუხს; სხვა მდგომარეობებისას ააქტიურებს შეცდომის კოლბექს და იგდებს საწყის `Response`-ს。
+@README.md/kk/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Сайт сұрақтарын баптау
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` тек толық HTTP немесе HTTPS URL жолын қабылдайды. Әр сұрақ жалғыз `/`-мен басталатын жолды ғана жібереді, мысалы `apiUrl('/user')`. URL бапталмаған кезде шақыру қате береді.
+eGIPCcos3mLRdg2_VRYz4Q # Әдепкі баптау
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP интерфейсі қайтару мәндері
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` біріктірілген толық URL жолын қайтарады. Төмендегі сұрақ функцияларының барлығы `(path, init?)` қабылдайды, әдепкі бойынша сенімділік белгілерін және ағымдағы тіл таңбашасын алып жүреді. Нәтижені `await` арқылы оқыз.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` бастапқы `Response`-ті қайтарады, жауап таңбашасын немесе ағынды оқуға болады.
+FWmq25zZzylsNlSuY5OEOw `fTxt` мәтіндік жолды қайтарады, бос мәтін бос жолды қайтарады.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` талданған JSON мәнін қайтарады, бос мәтін `undefined` қайтарады, формат қатесінде талдау қатесі қозғалады.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` қайтарады, тексеру коды сияқты екілік мәліметтерді оқуға ыңғайлы.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` қайтарады, сәйкесінше сандық мәртебе коды және `Uint8Array`. Жалпы HTTP мәртебе тексеруі мен қате қайтуын өткізеді, желі қатесі тікелей қозғалады.
+lIm1e03bjKCKIf_7yT55Mg Төрт функция `fReq` қате өңдеуін ортақ пайдаланады. Желі сұрағы сәтсіз болса бастапқы қате қозғалады. HTTP мәртебесі 2xx, 0, 301 немесе 304 болғанда жауап қайтарлады, басқа мәртебелер қате қайтуын қозғатып, бастапқы `Response`-ті қозғатады.
+@README.md/km/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ការកំណត់សំណើសម្រាប់គេហទំព័រ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ទទួលបានតែខ្សែអក្សរអាសយដ្ឋានគេហទំព័រ HTTP ឬ HTTPS ពេញលេញប៉ុណ្ណោះ។ សំណើនីមួយៗត្រូវផ្ញើតែផ្លូវដែលចាប់ផ្តើមដោយ `/` តែមួយ ឧទាហរណ៍ `apiUrl('/user')`។ ប្រសិនបើហៅនៅពេលមិនទាន់កំណត់អាសយដ្ឋានគេហទំព័រ វានឹងបង្ហាញកំហុស។
+eGIPCcos3mLRdg2_VRYz4Q # ការកំណត់លំនាំដើម
+IIpyb4vlC4jEtI9cBd2Zgg # តម្លៃត្រឡប់របស់ចំណុចប្រទាក់ HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ត្រឡប់ខ្សែអក្សរអាសយដ្ឋានគេហទំព័រពេញលេញដែលត្រូវបានបន្ត។ អនុគមន៍សំណើខាងក្រោមទាំងអស់ទទួល `(path, init?)` ហើយជាលំនាំដើមផ្ទុកព័ត៌មានសម្គាល់ និងមេក្លាយភាសាបច្ចុប្បន្ន។ ប្រើ `await` ដើម្បីអានលទ្ធផល។
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ត្រឡប់ `Response` ដើម ដែលអាចអានមេក្លាយឬស្ទ្រីមឆ្លើយតបបាន។
+FWmq25zZzylsNlSuY5OEOw `fTxt` ត្រឡប់ខ្សែអក្សរខ្លឹមសារ ហើយប្រសិនបើខ្លឹមសារទទេ វានឹងត្រឡប់ខ្សែអក្សរទទេ។
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ត្រឡប់តម្លៃ JSON ដែលត្រូវបានវិភាគ ហើយប្រសិនបើខ្លឹមសារទទេ វានឹងត្រឡប់ `undefined`។ ប្រសិនបើទម្រង់មិនត្រឹមត្រូវ វានឹងបញ្ចេញកំហុសវិភាគ។
+k-O-GP5FFfLvV4Jen9x2oA `fBin` ត្រឡប់ `Uint8Array` ដែលស័ក្តិសមសម្រាប់អានទិន្នន័យប៊ីនារីដូចជាកូដបញ្ជាក់។
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` ត្រឡប់ `[status, bytes]` ដែលតាមលំដាប់គឺលេខស្ថានភាពជាចំនួន និង `Uint8Array`។ វារំលងការត្រួតពិនិត្យស្ថានភាព HTTP ដែលបានកំណត់ជាធម្មតា និងការហៅត្រឡប់កំហុស ហើយបញ្ចេញកំហុសដោយផ្ទាល់នៅពេលមានបញ្ហាបណ្តាញ។
+lIm1e03bjKCKIf_7yT55Mg អនុគមន៍ទាំងបួនដំបូងចែករំលែកការដោះស្រាយកំហុសរបស់ `fReq`។ នៅពេលសំណើបណ្តាញបរាជ័យ វានឹងបញ្ចេញកំហុសដើម។ នៅពេលស្ថានភាព HTTP គឺ 2xx 0 301 ឬ 304 វានឹងត្រឡប់ឆ្លើយតប ប៉ុន្តែស្ថានភាពផ្សេងទៀតនឹងបង្កឱ្យមានការហៅត្រឡប់កំហុស និងបញ្ចេញ `Response` ដើម។
+@README.md/kn/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ಸೈಟ್ ಅನುರೋಧಗಳ ಕಾನ್ಫಿಗರೇಶನ್
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ಪೂರ್ಣ HTTP ಅಥವಾ HTTPS ವಿಳಾಸದ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಮಾತ್ರ ಸ್ವೀಕರಿಸುತ್ತದೆ. ಪ್ರತಿಯೊಂದು ಅನುರೋಧಕ್ಕೂ ಒಂದೇ `/` ಅನ್ನು ಮುಂದುವರಿಸುವ ಪಾತ್ ಅನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಿ; ಉದಾಹರಣೆಗೆ `apiUrl('/user')`. ವಿಳಾಸವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡದೆ ಕರೆ ಮಾಡಿದರೆ ದೋಷ ಉಂಟಾಗುತ್ತದೆ.
+eGIPCcos3mLRdg2_VRYz4Q # ಡೀಫಾಲ್ಟ್ ಕಾನ್ಫಿಗರೇಶನ್
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ಇಂಟರ್‌ಫೇಸ್ ಹಿಂತಿರುಗಿಸುವ ಮೌಲ್ಯಗಳು
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ಸಂಯೋಜಿತ ಪೂರ್ಣ ವಿಳಾಸದ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಕೆಳಗಿನ ಎಲ್ಲ ಅನುರೋಧ ಫಂಕ್ಷನ್‌ಗಳು `(path, init?)` ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತವೆ ಮತ್ತು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಕ್ರೆಡೆನ್ಷಿಯಲ್‌ಗಳು ಹಾಗೂ ಪ್ರಸ್ತುತ ಭಾಷಾ ಹೆಡರ್ ಅನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ. ಫಲಿತಾಂಶವನ್ನು ಓದಲು `await` ಬಳಸಿ.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ಮೂಲ `Response` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಪ್ರತಿಕ್ರಿಯೆಯ ಹೆಡರ್‌ಗಳು ಅಥವಾ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಓದಬಹುದು.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ಮುಖ್ಯ ಪಠ್ಯದ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಖಾಲಿ ಮುಖ್ಯ ಪಠ್ಯವಿದ್ದರೆ ಖಾಲಿ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ವಿಶ್ಲೇಷಿಸಲಾದ JSON ಮೌಲ್ಯವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಖಾಲಿ ಮುಖ್ಯ ಪಠ್ಯವಿದ್ದರೆ `undefined` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ ಮತ್ತು ಫಾರ್ಮ್ಯಾಟ್ ದೋಷವಿದ್ದರೆ ವಿಶ್ಲೇಷಣಾ ಎಕ್ಸೆಪ್ಷನ್ ಅನ್ನು ಎಸೆಯುತ್ತದೆ.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಇದು CAPTCHA ಮುಂತಾದ ಬೈನರಿ ಡೇಟಾವನ್ನು ಓದಲು ಸೂಕ್ತವಾಗಿದೆ.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಇವು ಕ್ರಮವಾಗಿ ಸಂಖ್ಯಾತ್ಮಕ ಸ್ಟೇಟಸ್ ಕೋಡ್ ಮತ್ತು `Uint8Array` ಆಗಿವೆ. ಇದು ಏಕೀಕೃತ HTTP ಸ್ಟೇಟಸ್ ಪರಿಶೀಲನೆ ಮತ್ತು ದೋಷ ಕಾಲ್‌ಬ್ಯಾಕ್‌ಗಳನ್ನು ಹಾರಿಸುತ್ತದೆ; ನೆಟ್‌ವರ್ಕ್ ಎಕ್ಸೆಪ್ಷನ್‌ಗಳು ನೇರವಾಗಿ ಎಸೆಯಲ್ಪಡುತ್ತವೆ.
+lIm1e03bjKCKIf_7yT55Mg ಮೊದಲ ನಾಲ್ಕು ಫಂಕ್ಷನ್‌ಗಳು `fReq` ದ ದೋಷ ನಿರ್ವಹಣೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ. ನೆಟ್‌ವರ್ಕ್ ಅನುರೋಧ ವಿಫಲವಾದರೆ ಮೂಲ ದೋಷವನ್ನು ಎಸೆಯಲಾಗುತ್ತದೆ. HTTP ಸ್ಟೇಟಸ್ 2xx, 0, 301 ಅಥವಾ 304 ಆಗಿದ್ದರೆ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುತ್ತದೆ; ಇತರ ಸ್ಟೇಟಸ್‌ಗಳು ದೋಷ ಕಾಲ್‌ಬ್ಯಾಕ್ ಅನ್ನು ಟ್ರಿಗರ್ ಮಾಡಿ ಮೂಲ `Response` ಅನ್ನು ಎಸೆಯುತ್ತವೆ.
+@README.md/ko/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # 사이트 요청 구성
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)`은 완전한 HTTP 또는 HTTPS URL 문자열만 허용합니다. 각 요청에는 `/`로 시작하는 경로만 전달합니다(예: `apiUrl('/user')`). URL이 구성되지 않은 상태에서 호출하면 오류가 발생합니다.
+eGIPCcos3mLRdg2_VRYz4Q # 기본 구성
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP 인터페이스 반환값
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)`는 연결된 완전한 URL 문자열을 반환합니다. 아래 요청 함수들은 모두 `(path, init?)`을 받으며, 기본적으로 자격 증명과 현재 언어 헤더를 포함합니다. `await`를 사용하여 결과를 읽습니다.
+gwuoKn_fmrj9Z6CbfGhucg `fReq`는 원본 `Response`를 반환하므로 응답 헤더나 스트림을 읽을 수 있습니다.
+FWmq25zZzylsNlSuY5OEOw `fTxt`는 본문 문자열을 반환하며, 본문이 비어 있으면 빈 문자열을 반환합니다.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson`은 파싱된 JSON 값을 반환하며, 본문이 비어 있으면 `undefined`를 반환하고 형식이 잘못되면 파싱 예외를 발생시킵니다.
+k-O-GP5FFfLvV4Jen9x2oA `fBin`은 `Uint8Array`를 반환하므로 CAPTCHA와 같은 바이너리 데이터를 읽기에 적합합니다.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw`는 `[status, bytes]`를 반환하며, 각각 숫자 상태 코드와 `Uint8Array`입니다. 이 함수는 통합된 HTTP 상태 검사 및 오류 콜백을 건너뛰고, 네트워크 예외는 직접 발생시킵니다.
+lIm1e03bjKCKIf_7yT55Mg 앞의 네 함수는 `fReq`의 오류 처리를 공유합니다. 네트워크 요청이 실패하면 원본 오류를 발생시킵니다. HTTP 상태가 2xx, 0, 301 또는 304일 경우 응답을 반환하고, 그 외 상태에서는 오류 콜백을 트리거하며 원본 `Response`를 발생시킵니다.
+@README.md/ku/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Mîhengkirina daxwazên malperê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` tenê strîngên navnîşana HTTP an HTTPS ya temam qebûl dike. Ji bo her daxwazê tenê rêyekê ku bi `/` yek dest pê dike bişînin, wekî `apiUrl('/user')`. Heke navnîşan nehatiye mîhengkirin, bangkirin xeletiyê dide.
+eGIPCcos3mLRdg2_VRYz4Q # Mîhengên bingehîn
+IIpyb4vlC4jEtI9cBd2Zgg # Nirxên vegerandina navgîniya HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` strînga navnîşana temam a hatî girêdan vedigere. Hemû fonksiyonên daxwazê yên jêrîn `(path, init?)` qebûl dikin û bi xweber krediyel û sernavê zimanê heyî bi xwe re dibin. Bi `await` encamê bixwînin.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` `Response` ya orîjînal vedigere; dikarin sernavên bersivê an jî herikînê bixwînin.
+FWmq25zZzylsNlSuY5OEOw `fTxt` strînga naverokê ya sereke vedigere; heke naverok vala be, strîngeke vala vedigere.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` nirxa JSON a hatî şîrovekirin vedigere; heke naverok vala be, `undefined` vedigere, û heke formata xelet be, xeletiya şîrovekirinê derdixe.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` vedigere, ku ji bo xwendina daneyên binary wekî kodê piştrastkirinê guncaw e.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` vedigere; ev bi rêzê koda rewşê ya hejmarî û `Uint8Array` ne. Ew kontrola yekpare ya rewşên HTTP û fonksiyona vegerandina xeletiyê derbas dike; di dema pirsgirêkên torê de xeletiyê rasterast derdixe.
+lIm1e03bjKCKIf_7yT55Mg Çar fonksiyonên pêşîn heman rêvebirina xeletiyên `fReq` parve dikin. Dema ku daxwaza torê têk diçe, xeletiya orîjînal tê derxistin. Heke rewşa HTTP 2xx, 0, 301 an 304 be, bersiv tê vegerandin; di rewşên din de, fonksiyona vegerandina xeletiyê tê xebitandin û `Response` ya orîjînal tê derxistin.
+@README.md/ky/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Сайт суроолорун жөндөө
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` толук HTTP же HTTPS дареги болгон сапты гана кабыл алат. Ар бир суроодо бир гана `/` белгиси менен башталган жолду өткөрүңүз, мисалы: `apiUrl('/user')`. Сайттын дареги жөндөлбөсө, чакыруу катаны жаратат.
+eGIPCcos3mLRdg2_VRYz4Q # Демейки жөндөөлөр
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP интерфейсинин кайтарым маанилери
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` бириктирилген толук сайттын дареги болгон сапты кайтарат. Төмөндөгү суроо функцияларынын баары `(path, init?)` параметрлерин кабыл алат жана демейки түрдө далилдер менен учурдагы тил башкаруучусун алып жүрөт. Натыйжаны `await` аркылуу окуп алыңыз.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` түпнуска `Response` объектисин кайтарат; андан жооптун башкаруучуларын же агымын окууга болот.
+FWmq25zZzylsNlSuY5OEOw `fTxt` негизги тексттин сапты кайтарат; текст болбосо, бош сапты кайтарат.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` чечмеленген JSON маанисин кайтарат; текст болбосо, `undefined` маанисин кайтарат, ал эми формат ката болсо, чечмелөө катасын жаратат.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` массивин кайтарат; ал текшерүү коду сыяктуу бинардык маалыматтарды окуу үчүн ылайыктуу.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` массивин кайтарат: алар тиешелүүлүгүнө жараша сандык статус коду жана `Uint8Array` массиви болуп саналат. Ал бирдиктүү HTTP статус текшерүүсүн жана ката кайтарым байланышын өткөрүп жиберет, ал эми тармактык ката түздөн-түз жаратат.
+lIm1e03bjKCKIf_7yT55Mg Биринчи төрт функция `fReq` функциясынын ката башкаруусун бөлүшөт. Тармактык суроо ийгиликсиз болсо, түпнуска ката жаратат. HTTP статусу 2xx, 0, 301 же 304 болсо, жооп кайтарылат; башка статустар ката кайтарым байланышын иштетип, түпнуска `Response` объектисин жаратат.
+@README.md/lo/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ຕັ້ງຄ່ຳການຖາມຂອງເວັບໄຊ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ຮັບແຄ້ນໜາດເວັບໄຊ HTTP ຫຼື HTTPS ທັງໝົດ. ການຖາມແຕ່ລະຄັ້ງສົ່ງແຄ້ນໜາດທີ່ເລີ່ມດ້ວຍ `/` ເດັດດຽວ, ເຊັ່ນ `apiUrl('/user')`. ຖ້າຍັງບໍ່ໄດ້ຕັ້ງຄ່ຳໜາດ, ການກຳເນີດຈະອອກເປັນຜິດພາດ.
+eGIPCcos3mLRdg2_VRYz4Q # ຄ່າຕັ້ງຄ່ຳດ້ວຍຕົ້ນ
+IIpyb4vlC4jEtI9cBd2Zgg # ຄ່າກຳກັບຄືນຂອງ interface HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ກຳກັບຄືນໜາດເວັບໄຊທີ່ເຊື່ອມຕໍ່ທັງໝົດ. ຟັງຊັນການຖາມຕໍ່ໄປນີ້ທັງໝົດຮັບ `(path, init?)`, ດ້ວຍຕົ້ນນຳພາສີດ ແລະ header ພາສາຍປັດຈຸບັນ. ໃຊ້ `await` ຕິດຕາມຜົນ.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ກຳກັບຄືນ `Response` ຕົ້ນສະບັບ, ສາມາດຕິດຕາມ header ສະດວກ ຫຼື ສະຕຣິມ.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ກຳກັບຄືນລຳດັບພັດທະນາບັນຍາຍ, ສ່ວນຄວາມບໍ່ມີຄ່າກຳກັບຄືນແຄ້ນຫົວ.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ກຳກັບຄືນຄ່າ JSON ທີ່ແຕະຕົກແລ້ວ, ສ່ວນຄວາມບໍ່ມີຄ່າກຳກັບຄືນ `undefined`, ເມື່ອຮູບແບບຜິດແຈ້ງຈະອອກເປັນຜິດພາດແຕະຕົກ.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` ກຳກັບຄືນ `Uint8Array`, ຄວາມແມ່ນແລ້ວສຳລັບການຕິດຕາມລະຫັດກຳກັບຄືນ ແລະ ພາຍວຽກບັນຍາຍສອງມື.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` ກຳກັບຄືນ `[status, bytes]`, ເປັນສະຖານະຕົວເລກ ແລະ `Uint8Array`. ມັນຍ້າຍຜ່ານການກວດສອບສະຖານະ HTTP ທົ່ວໄປ ແລະ ຟັງຊັນກຳກັບຄືນຜິດພາດ, ຜິດພາດຖາມແຕ້ມອອກແຍະໆ.
+lIm1e03bjKCKIf_7yT55Mg ຟັງຊັນຫຼາຍຈາກ `fReq` ທັງສີ່ໃຊ້ການກຳກັບຜິດພາດຮ່ວມກັນ. ເມື່ອການຖາມແຕ້ມລົ້ມເຫຼວ, ອອກແຍະຜິດພາດຕົ້ນສະບັບ. ເມື່ອສະຖານະ HTTP ເປັນ 2xx, 0, 301 ຫຼື 304, ກຳກັບຄືນສະດວກ, ສະຖານະອື່ນກຳກັບຄືນຜິດພາດ ແລະ ອອກແຍະ `Response` ຕົ້ນສະບັບ.
+@README.md/lt/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Svetainės užklausų konfigūravimas
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` priima tik visą HTTP arba HTTPS svetainės adreso eilutę. Kiekvienai užklausiai perduodamas tik kelias, pradedantis vienu `/`, pavyzdžiui, `apiUrl('/user')`. Iškvietus, kai svetainės adresas nenustatytas, sugeneruojama klaida.
+eGIPCcos3mLRdg2_VRYz4Q # Numatytosios konfigūracijos
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP sąsajos grąžinamos reikšmės
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` grąžina sujungtą visą svetainės adreso eilutę. Visos toliau nurodytos užklausos funkcijos priima `(path, init?)` ir numatytai kartu siunčia autentifikavimo duomenis bei dabartinės kalbos antraštę. Rezultatą skaitykite naudodami `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` grąžina originalų `Response`, iš kurio galima skaityti atsakymo antraštes arba srautą.
+FWmq25zZzylsNlSuY5OEOw `fTxt` grąžina teksto eilutę; esant tuščiam tekstui grąžinama tuščia eilutė.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` grąžina suprojektuotą JSON reikšmę; esant tuščiam tekstui grąžinama `undefined`, o dėl netinkamo formato išmetama projekavimo klaida.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` grąžina `Uint8Array`, tinkamą binariniams duomenims, pavyzdžiui, verifikacijos kodui, skaityti.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` grąžina `[status, bytes]` – atitinkamai skaitmeninį būsenos kodą ir `Uint8Array`. Ji praleidžia bendrą HTTP būsenos patikrą ir klaidų grįžtamuosius skambučius, o dėl tinklo problemų klaida išmetama tiesiogiai.
+lIm1e03bjKCKIf_7yT55Mg Pirmosios keturios funkcijos naudoja tą pačią `fReq` klaidų apdorojimo logiką. Nepavykus tinklo užklausai, išmetama originali klaida. Kai HTTP būsenos kodas yra 2xx, 0, 301 arba 304, grąžinamas atsakymas; kitais atvejais suaktyvinamas klaidos grįžtamasis skambutis ir išmetamas originalus `Response`.
+@README.md/lv/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Vietnes pieprasījumu konfigurācija
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` pieņem tikai pilnu HTTP vai HTTPS vietnes adreses virkni. Katram pieprasījumam norādiet tikai ceļu, kas sākas ar vienu `/`, piemēram, `apiUrl('/user')`. Ja vietnes adrese nav konfigurēta, izsaukums izraisīs kļūdu.
+eGIPCcos3mLRdg2_VRYz4Q # Noklusējuma konfigurācija
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP saskarnes atgriežamās vērtības
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` atgriež saliktu pilnas vietnes adreses virkni. Visas turpmākās pieprasījumu funkcijas pieņem `(path, init?)` un pēc noklusējuma ietver autentifikācijas datus un pašreizējās valodas galveni. Rezultātu nolasiet ar `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` atgriež oriģinālo `Response`, no kura var nolasīt atbildes galvenes vai straumi.
+FWmq25zZzylsNlSuY5OEOw `fTxt` atgriež teksta virkni; ja ķermenis ir tukšs, tiek atgriezta tukša virkne.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` atgriež parsēto JSON vērtību; ja ķermenis ir tukšs, tiek atgriezta `undefined`, bet formatēšanas kļūdas gadījumā tiek izmesta parsēšanas izņēmuma kļūda.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` atgriež `Uint8Array`, kas piemērots bināru datu, piemēram, captcha, nolasīšanai.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` atgriež `[status, bytes]` — attiecīgi skaitlisko statusa kodu un `Uint8Array`. Tas izlaiž vienoto HTTP statusa pārbaudi un kļūdu atgriezenisko saiti; tīkla izņēmumi tiek izmesti tieši.
+lIm1e03bjKCKIf_7yT55Mg Pirmās četras funkcijas koplieto `fReq` kļūdu apstrādi. Ja tīkla pieprasījums neizdodas, tiek izmesta oriģinālā kļūda. Ja HTTP statuss ir 2xx, 0, 301 vai 304, tiek atgriezta atbilde; citos gadījumos tiek izsaukta kļūdu atgriezeniskā saite un izmesta oriģinālā `Response`.
+@README.md/mk/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Конфигурирајте ги барањата за сајтот
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` прифаќа само целосна HTTP- или HTTPS-URL-адреса како низа. За секое барање пренесувајте само патека што започнува со еден `/`, на пример `apiUrl('/user')`. Ако URL-адресата не е конфигурирана, повикувањето ќе предизвика грешка.
+eGIPCcos3mLRdg2_VRYz4Q # Подразбирана конфигурација
+IIpyb4vlC4jEtI9cBd2Zgg # Враќани вредности од HTTP-интерфејсот
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` враќа составена целосна URL-адреса како низа. Следниве функции за барање примаат `(path, init?)` и по подразбирање ги носат овластувањата и заглавјето за тековниот јазик. Користете `await` за да го прочитате резултатот.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` враќа оригинален `Response`, преку кој можете да ги прочитате заглавјата или текот на одговорот.
+FWmq25zZzylsNlSuY5OEOw `fTxt` враќа низа со главниот текст; ако текстот е празен, враќа празна низа.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` враќа парсирана JSON-вредност; ако текстот е празен, враќа `undefined`, а при невалиден формат исфрла грешка при парсирањето.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` враќа `Uint8Array`, што е погодно за читање бинарни податоци како што се капчиња.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` враќа `[status, bytes]`, односно броен статусен код и `Uint8Array`. Таа ги прескокнува стандардната проверка на HTTP-статусот и повратниот повик за грешки, а при мрежна грешка директно исфрла грешка.
+lIm1e03bjKCKIf_7yT55Mg Првите четири функции ја делат истата обработка на грешки преку `fReq`. Кога мрежното барање ќе пропадне, се исфрла првобитната грешка. Ако HTTP-статусот е 2xx, 0, 301 или 304, се враќа одговорот; за сите други статуси се активира повратниот повик за грешки и се исфрла оригиналниот `Response`.
+@README.md/ml/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # സൈറ്റ് അഭ്യർത്ഥനകൾ ക്രമീകരിക്കുക
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` പൂർണ്ണമായ HTTP അല്ലെങ്കിൽ HTTPS വെബ്‌സൈറ്റ് വിലാസ സ്ട്രിങ്ങിൽ മാത്രം സ്വീകരിക്കും. ഓരോ അഭ്യർത്ഥനയും ഒരൊറ്റ `/` കൊണ്ട് ആരംഭിക്കുന്ന പാത മാത്രം കൈമാറുന്നു; ഉദാഹരണത്തിന് `apiUrl('/user')`. വിലാസം ക്രമീകരിച്ചിട്ടില്ലെങ്കിൽ കോൾ ചെയ്യുമ്പോൾ പിശക് ഉണ്ടാകും.
+eGIPCcos3mLRdg2_VRYz4Q # ഡിഫോൾട്ട് ക്രമീകരണം
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ഇന്റർഫേസ് തിരികെ നൽകുന്ന മൂല്യങ്ങൾ
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ചേർത്ത് നിർമ്മിച്ച പൂർണ്ണ വെബ്‌സൈറ്റ് വിലാസ സ്ട്രിങ് തിരികെ നൽകുന്നു. താഴെ പറയുന്ന എല്ലാ അഭ്യർത്ഥന ഫംഗ്ഷനുകളും `(path, init?)` സ്വീകരിക്കുന്നു; ഡിഫോൾട്ടായി ക്രെഡൻഷ്യലുകളും നിലവിലെ ഭാഷാ ഹെഡറും ഉൾപ്പെടുത്തുന്നു. `await` ഉപയോഗിച്ച് ഫലം വായിക്കുക.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` യഥാർത്ഥ `Response` തിരികെ നൽകുന്നു; റെസ്പോൺസ് ഹെഡറുകളോ സ്ട്രീമോ വായിക്കാം.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ബോഡി ടെക്സ്റ്റ് സ്ട്രിങ് തിരികെ നൽകുന്നു; ശൂന്യമായ ബോഡിക്ക് ശൂന്യ സ്ട്രിങ് തിരികെ നൽകുന്നു.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` പാർസ് ചെയ്ത JSON മൂല്യം തിരികെ നൽകുന്നു; ശൂന്യമായ ബോഡിക്ക് `undefined` തിരികെ നൽകുന്നു. ഫോർമാറ്റ് പിശക് ഉണ്ടെങ്കിൽ പാർസിംഗ് എക്സ്സെപ്ഷൻ throw ചെയ്യും.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` തിരികെ നൽകുന്നു; CAPTCHA പോലുള്ള ബൈനറി ഡാറ്റ വായിക്കാൻ അനുയോജ്യം.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` തിരികെ നൽകുന്നു; യഥാക്രമം നമ്പർ സ്റ്റാറ്റസ് കോഡും `Uint8Array`-ഉം. ഇത് ഏകീകൃത HTTP സ്റ്റാറ്റസ് പരിശോധനയും എറർ കോൾബാക്കും ഒഴിവാക്കുന്നു; നെറ്റ്‌വർക്ക് അസാമാന്യതകൾ നേരിട്ട് throw ചെയ്യുന്നു.
+lIm1e03bjKCKIf_7yT55Mg ആദ്യ നാല് ഫംഗ്ഷനുകളും `fReq`-ന്റെ എറർ ഹാൻഡ്ലിംഗ് പങ്കിടുന്നു. നെറ്റ്‌വർക്ക് അഭ്യർത്ഥന പരാജയപ്പെട്ടാൽ യഥാർത്ഥ എറർ throw ചെയ്യും. HTTP സ്റ്റാറ്റസ് 2xx, 0, 301 അല്ലെങ്കിൽ 304 ആണെങ്കിൽ റെസ്പോൺസ് തിരികെ നൽകും; മറ്റ് സ്റ്റാറ്റസുകൾ എറർ കോൾബാക്ക് പ്രവർത്തിപ്പിച്ച് യഥാർത്ഥ `Response` throw ചെയ്യും.
+@README.md/mn/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Сайтын хүсэлтийг тохируулах
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` зөвхөн бүрэн HTTP эсвэл HTTPS вэб хаяг бүхий тэмдэгт мөрийг хүлээн авна. Хүсэлт бүрд нэг `/`-ээр эхэлд замаас л дамжуулна, жишээ нь `apiUrl('/user')`. Вэб хаяг тохируулаагүй үед дуудвал алдаа гарна.
+eGIPCcos3mLRdg2_VRYz4Q # Анхдагч тохиргоо
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP интерфэйсийн буцаах утга
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` нь холбогдсон бүрэн вэб хаяг бүхий тэмдэгт мөрийг буцаана. Доорх хүсэлтийн функцүүд бүгд `(path, init?)` хүлээн авч, анхдагчаар баталгаажуулалтын мэдээлэл болон одоогийн хэлний толгойг хамруулна. Үр дүнг `await`-ээр уншина.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` нь анхны `Response`-ийг буцаах тул хариуны толгой эсвэл урсгалыг уншиж болно.
+FWmq25zZzylsNlSuY5OEOw `fTxt` нь гол бичвэрийн тэмдэгт мөрийг буцаана, хоосон бичвэр бол хоосон тэмдэгт мөр буцаана.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` нь задарсны дараах JSON утгыг буцаана, хоосон бичвэр бол `undefined` буцаах бөгөөд формат алдаатай бол задарлын алдаа гаргана.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` нь `Uint8Array` буцаах тул баталгаажуулалтын код зэрэг хоёртын өгөгдлийг уншихад тохиромжтой.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` нь `[status, bytes]` буцаах бөгөөд тус тус тоон статус код болон `Uint8Array` байна. Энэ нь нэгдсэн HTTP статусын шалгалт болон алдааны коллбэгийг алгасах тул сүлжээний алдааг шууд гаргана.
+lIm1e03bjKCKIf_7yT55Mg Эхний дөрвөн функц `fReq`-ийн алдааны боловсруулалтыг хамтран ашиглана. Сүлжээний хүсэлт бүтэлгүйтвэл анхны алдааг гаргана. HTTP статус 2xx, 0, 301 эсвэл 304 бол хариуг буцаах, бусад статусын үед алдааны коллбэгийг идэвхжүүлж, анхны `Response`-ийг гаргана.
+@README.md/mr/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # स्टेशन विनंती कॉन्फिगर करा
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` केवळ पूर्ण HTTP किंवा HTTPS वेबसाइटचा स्ट्रिंग पत्ता स्वीकारते. प्रत्येक विनंतीसाठी केवळ एका `/` ने सुरू होणारे पथ पाठवा, उदाहरणार्थ `apiUrl('/user')`. वेबसाइटचा पत्ता कॉन्फिगर केलेला नसल्यास कॉल केल्यास त्रुटी येते.
+eGIPCcos3mLRdg2_VRYz4Q # डीफॉल्ट कॉन्फिगरेशन
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP इंटरफेसचे परतावे मूल्य
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` संयोजित पूर्ण वेबसाइटचा स्ट्रिंग पत्ता परत करते. पुढील सर्व विनंती फंक्शन्स `(path, init?)` स्वीकारतात आणि डीफॉल्टनुसार क्रेडेंशियल्स व सध्याचा भाषा हेडर समाविष्ट करतात. परिणाम वाचण्यासाठी `await` वापरा.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` मूळ `Response` परत करते; त्यातून प्रतिसाद हेडर किंवा स्ट्रीम वाचता येते.
+FWmq25zZzylsNlSuY5OEOw `fTxt` मुख्य मजकूरचा स्ट्रिंग परत करते; रिकाम्या मजकूरासाठी रिकामा स्ट्रिंग परत करते.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` विश्लेषण केलेले JSON मूल्य परत करते; रिकाम्या मजकूरासाठी `undefined` परत करते आणि चुकीच्या स्वरूपामुळे विश्लेषण त्रुटी उत्पन्न होते.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` परत करते; कॅप्चासारखे बाइनरी डेटा वाचण्यासाठी हे योग्य आहे.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` परत करते—अनुक्रमे संख्यात्मक स्थितीकोड आणि `Uint8Array`. ते एकसमान HTTP स्थिती तपासणी आणि त्रुटी कॉलबॅक वगळते; नेटवर्क अपवाद थेट उत्पन्न होतो.
+lIm1e03bjKCKIf_7yT55Mg पहिली चार फंक्शन्स `fReq` ची त्रुटी-हँडलिंग सामायिक करतात. नेटवर्क विनंती अपयशी झाल्यास मूळ त्रुटी उत्पन्न होते. HTTP स्थिती 2xx, 0, 301 किंवा 304 असल्यास प्रतिसाद परत केला जातो; इतर स्थितींमध्ये त्रुटी कॉलबॅक ट्रिगर होते आणि मूळ `Response` उत्पन्न होते.
+@README.md/ms/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurasi permintaan tapak
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` hanya menerima rentetan alamat web HTTP atau HTTPS yang lengkap. Setiap permintaan hanya menghantar laluan yang bermula dengan satu `/`, contohnya `apiUrl('/user')`. Panggilan tanpa alamat web yang dikonfigurasi akan mencetuskan ralat.
+eGIPCcos3mLRdg2_VRYz4Q # Konfigurasi lalai
+IIpyb4vlC4jEtI9cBd2Zgg # Nilai pulangan antara muka HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` mengembalikan rentetan alamat web lengkap yang digabungkan. Semua fungsi permintaan berikut menerima `(path, init?)` dan secara lalai membawa kredential serta pengepala bahasa semasa. Gunakan `await` untuk membaca hasil.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` mengembalikan `Response` mentah, yang membolehkan pengepala respons atau aliran dibaca.
+FWmq25zZzylsNlSuY5OEOw `fTxt` mengembalikan rentetan teks biasa; teks biasa kosong mengembalikan rentetan kosong.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` mengembalikan nilai JSON yang telah dihurai; teks biasa kosong mengembalikan `undefined`, dan ralat format mencetuskan pengecualian penghuraian.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` mengembalikan `Uint8Array`, sesuai untuk membaca data binari seperti kod pengesahan.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` mengembalikan `[status, bytes]`, iaitu kod status numerik dan `Uint8Array`. Ia melangkau pemeriksaan status HTTP seragam dan pemanggil balik ralat; ralat rangkaian dicetuskan secara langsung.
+lIm1e03bjKCKIf_7yT55Mg Empat fungsi pertama berkongsi pengendalian ralat `fReq`. Apabila permintaan rangkaian gagal, ralat asal dicetuskan. Respons dikembalikan jika status HTTP ialah 2xx, 0, 301, atau 304; status lain mencetuskan pemanggil balik ralat dan mencetuskan `Response` asal.
+@README.md/my/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ဆိုက်တွင်း တောင်းဆိုမှုများကို ကိန်းရှင်ခြင်း
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` သည် ပြည့်စုံသော HTTP သို့မဟုတ် HTTPS ဝက်ဘ်လိပ်စာ စာတန်းကိုသာ လက်ခံပါသည်။ တောင်းဆိုမှုတစ်ခုစီတွင် `/` တစ်ခုဖြင့် စတင်သော လမ်းကြောင်းကိုသာ ပို့ပါ၊ ဥပမာ `apiUrl('/user')`။ ဝက်ဘ်လိပ်စာကို ကိန်းရှင်မထားဘဲ ခေါ်ဆိုပါက အမှားပေါ်လာမည်။
+eGIPCcos3mLRdg2_VRYz4Q # မူလကိန်းရှင်များ
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP အင်တာဖေ့စ်၏ ပြန်လာတန်ဖိုးများ
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` သည် ပေါင်းစပ်ပြီးဖြစ်သော ပြည့်စုံသည့် ဝက်ဘ်လိပ်စာ စာတန်းကို ပြန်ပေးပါသည်။ အောက်ပါ တောင်းဆိုမှုဖန်ရှင်များအားလုံးသည် `(path, init?)` ကို လက်ခံပြီး မူလအားဖြင့် အထောက်အထားနှင့် လက်ရှိဘာသာစကား header တို့ကို ပါဝင်ပေးပါသည်။ `await` ဖြင့် ရလဒ်ကို ဖတ်ရှုပါ။
+gwuoKn_fmrj9Z6CbfGhucg `fReq` သည် မူလ `Response` ကို ပြန်ပေးပြီး response header သို့မဟုတ် stream ကို ဖတ်ရှုနိုင်ပါသည်။
+FWmq25zZzylsNlSuY5OEOw `fTxt` သည် အဓိကစာသား စာတန်းကို ပြန်ပေးပြီး အကြောင်းအရာမရှိပါက စာတန်းလွတ်ကို ပြန်ပေးပါသည်။
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` သည် ဖတ်ဖွင့်ပြီးဖြစ်သော JSON တန်ဖိုးကို ပြန်ပေးပြီး အကြောင်းအရာမရှိပါက `undefined` ကို ပြန်ပေးပါသည်။ ပုံစံမှားယွင်းပါက ဖတ်ဖွင့်မှုဆိုင်ရာ အမှားတစ်ခုကို ပစ်လွှတ်ပါသည်။
+k-O-GP5FFfLvV4Jen9x2oA `fBin` သည် `Uint8Array` ကို ပြန်ပေးပြီး အတည်ပြုကုဒ်ကဲ့သို့သော binary ဒေတာများကို ဖတ်ရှုရန် သင့်လျော်ပါသည်။
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` သည် `[status, bytes]` ကို ပြန်ပေးပြီး ၎င်းတို့မှာ အရေအတွက်အခြေအနေကုဒ် နှင့် `Uint8Array` တို့ဖြစ်ပါသည်။ ၎င်းသည် စည်းမျဉ်းတစ်သားဖြင့် စစ်ဆေးသော HTTP အခြေအနေများနှင့် အမှားပြန်လည်ဆင်းသက်မှုများကို ဖြတ်သန်းပြီး ကွန်ရက်ဆိုင်ရာ အမှားများကို တိုက်ရိုက်ပစ်လွှတ်ပါသည်။
+lIm1e03bjKCKIf_7yT55Mg ပထမလေးဖန်ရှင်တို့သည် `fReq` ၏ အမှားကိုင်တွယ်မှုကို အတူတကွ အသုံးပြုပါသည်။ ကွန်ရက်တောင်းဆိုမှု မအောင်မြင်ပါက မူလအမှားကို ပစ်လွှတ်ပါသည်။ HTTP အခြေအနေသည် 2xx၊ 0၊ 301 သို့မဟုတ် 304 ဖြစ်ပါက response ကို ပြန်ပေးပြီး အခြားအခြေအနေများတွင် အမှားပြန်လည်ဆင်းသက်မှုကို ဖြစ်ပေါ်စေကာ မူလ `Response` ကို ပစ်လွှတ်ပါသည်။
+@README.md/ne/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # साइट अनुरोधहरू कन्फिगर गर्नुहोस्
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ले केवल पूर्ण HTTP वा HTTPS वेबसाइट स्ट्रिङ स्वीकार गर्छ। प्रत्येक अनुरोधमा केवल एउटा `/` बाट सुरु हुने पाथ पठाउनुहोस्, जस्तै `apiUrl('/user')`। वेबसाइट कन्फिगर नगरी कल गरेमा त्रुटि आउँछ।
+eGIPCcos3mLRdg2_VRYz4Q # डिफल्ट कन्फिगरेसन
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP इन्टरफेसका फर्काएका मानहरू
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ले जोडिएको पूर्ण वेबसाइट स्ट्रिङ फर्काउँछ। तलका सबै अनुरोध फलनहरूले `(path, init?)` स्वीकार गर्छन् र डिफल्ट रूपमा क्रेडेन्सियल तथा वर्तमान भाषा हेडर समावेश गर्छन्। परिणाम पढ्न `await` प्रयोग गर्नुहोस्।
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ले मूल `Response` फर्काउँछ, जसबाट रेस्पन्स हेडर वा स्ट्रिम पढ्न सकिन्छ।
+FWmq25zZzylsNlSuY5OEOw `fTxt` ले मुख्य सामग्रीको स्ट्रिङ फर्काउँछ; खाली सामग्री भएमा खाली स्ट्रिङ फर्काउँछ।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ले पार्स गरिएको JSON मान फर्काउँछ; खाली सामग्री भएमा `undefined` फर्काउँछ र फर्म्याट गलत भएमा पार्सिङ अपवाद उत्पन्न गर्छ।
+k-O-GP5FFfLvV4Jen9x2oA `fBin` ले `Uint8Array` फर्काउँछ, जुन क्याप्चाजस्ता बाइनरी डेटा पढ्न उपयुक्त हुन्छ।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` ले `[status, bytes]` फर्काउँछ, जहाँ पहिलो मान संख्यात्मक स्टेटस कोड र दोस्रो `Uint8Array` हो। यसले एकीकृत HTTP स्टेटस जाँच र त्रुटि कलब्याकहरू बाईपास गर्छ, र नेटवर्क अपवाद सिधै उत्पन्न गर्छ।
+lIm1e03bjKCKIf_7yT55Mg पहिलो चार फलनहरूले `fReq` को त्रुटि प्रबन्धन साझा गर्छन्। नेटवर्क अनुरोध असफल भएमा मूल त्रुटि उत्पन्न हुन्छ। HTTP स्टेटस 2xx, 0, 301 वा 304 भएमा रेस्पन्स फर्काइन्छ; अन्य स्टेटसहरूले त्रुटि कलब्याक ट्रिगर गरेर मूल `Response` उत्पन्न गर्छन्।
+@README.md/nl/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuratie van siteverzoeken
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` accepteert alleen een volledige HTTP- of HTTPS-URL-string. Elke verzoek overdraagt alleen een pad dat met één `/` begint, bijvoorbeeld `apiUrl('/user')`. Een aanroep zonder geconfigureerde URL resulteert in een fout.
+eGIPCcos3mLRdg2_VRYz4Q # Standaardconfiguratie
+IIpyb4vlC4jEtI9cBd2Zgg # Retourwaarden van HTTP-interfaces
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` retourneert de samengevoegde, volledige URL-string. Alle onderstaande verzoekfuncties accepteren `(path, init?)` en sturen standaard inloggegevens en de huidige taalheader mee. Gebruik `await` om het resultaat te lezen.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` retourneert de ruwe `Response`, waarmee responsheaders of streams kunnen worden gelezen.
+FWmq25zZzylsNlSuY5OEOw `fTxt` retourneert de tekstinhoud als string; bij een lege inhoud wordt een lege string geretourneerd.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` retourneert de geparseerde JSON-waarde; bij een lege inhoud wordt `undefined` geretourneerd en bij een ongeldige opmaak wordt een parse-uitzondering gegenereerd.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` retourneert een `Uint8Array`, geschikt voor het lezen van binaire gegevens zoals captcha's.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` retourneert `[status, bytes]`, respectievelijk de numerieke statuscode en een `Uint8Array`. Het slaat de uniforme HTTP-statuscontrole en foutcallback over; netwerkfouten worden direct gegenereerd.
+lIm1e03bjKCKIf_7yT55Mg De eerste vier functies delen de foutafhandeling van `fReq`. Bij een mislukt netwerkverzoek wordt de oorspronkelijke fout gegenereerd. Wanneer de HTTP-status 2xx, 0, 301 of 304 is, wordt de respons geretourneerd; bij andere statussen wordt de foutcallback geactiveerd en wordt de oorspronkelijke `Response` gegenereerd.
+@README.md/nn/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigureringskrav for nettstader
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` tek berre imot komplette nettadresser i HTTP- eller HTTPS-format. Kvar førespurnad skal berre sende ein bane som byrjar med eitt enkelt `/`, til dømes `apiUrl('/user')`. Dersom du kallar funksjonen utan å ha konfigurert ei nettadresse, blir det rapportert ein feil.
+eGIPCcos3mLRdg2_VRYz4Q # Standardkonfigurasjon
+IIpyb4vlC4jEtI9cBd2Zgg # Returnerte verdiar frå HTTP-grensesnittet
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnerer den samansette, komplette nettadressa som ei streng. Alle førespurnadsfunksjonane nedanfor tek `(path, init?)` og sender som standard med legitimasjon og språkhovudet for den gjeldande språkindstillinga. Bruk `await` til å lese resultatet.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnerer den opphavlege `Response`-objekten, slik at du kan lese responshovudet eller straumen.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnerer kroppsteksten som ei streng. Dersom kroppen er tom, blir ei tom streng returnert.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnerer den analyserte JSON-verdien. Dersom kroppen er tom, blir `undefined` returnert. Dersom formatet er feil, blir det kasta ein analysefeil.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnerer ein `Uint8Array` og eignar seg til å lese binære data som captcha.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnerer `[status, bytes]`, det vil seie statuskoden som tal og `Uint8Array`. Denne funksjonen hoppar over den standardiserte kontrollen av HTTP-status og feiltilbakekalla, og kastar nettverksfeil direkte.
+lIm1e03bjKCKIf_7yT55Mg Dei fire første funksjonane deler same feilhandsaming som `fReq`. Dersom ei nettverksførespurnad mislykkast, blir den opphavlege feilen kasta. Når HTTP-statusen er 2xx, 0, 301 eller 304, blir responsen returnert. Andre statusar utløyser feiltilbakekallet og kastar den opphavlege `Response`-objekten.
+@README.md/no/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurering av nettstedets forespørsler
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` godtar bare komplette nettadresser med HTTP eller HTTPS. Hver forespørsel sender bare en sti som begynner med ett enkelt `/`, for eksempel `apiUrl('/user')`. Hvis nettadressen ikke er konfigurert, vil et anrop gi en feil.
+eGIPCcos3mLRdg2_VRYz4Q # Standardkonfigurasjon
+IIpyb4vlC4jEtI9cBd2Zgg # Tilbakeverdier fra HTTP-grensesnittet
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnerer en komplett nettadresse som er satt sammen. Alle forespørselsfunksjonene nedenfor tar `(path, init?)` og sender som standard med legitimasjon og det aktuelle språkhodet. Bruk `await` til å lese resultatet.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnerer den opprinnelige `Response`-objekten, slik at du kan lese responsens hoder eller strøm.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnerer kroppsteksten som en streng. En tom kropp returnerer en tom streng.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnerer den analyserte JSON-verdien. En tom kropp returnerer `undefined`, og feil format utløser en analysefeil.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnerer en `Uint8Array` og egner seg til å lese binære data som captcha.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnerer `[status, bytes]`, henholdsvis en numerisk statuskode og en `Uint8Array`. Den hopper over den enhetlige kontrollen av HTTP-status og feiltilbakekallingen, og nettverksfeil utløses direkte.
+lIm1e03bjKCKIf_7yT55Mg De fire første funksjonene deler samme feilbehandling som `fReq`. Hvis nettverksforespørselen mislykkes, utløses den opprinnelige feilen. Når HTTP-statusen er 2xx, 0, 301 eller 304, returneres responsen. Andre statuser utløser feiltilbakekallingen og kaster den opprinnelige `Response`-objekten.
+@README.md/or/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ସାଇଟ୍ ଅନୁରୋଧ କନଫିଗରେସନ୍
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` କେବଳ ସମ୍ପୂର୍ଣ୍ଣ HTTP କିମ୍ବା HTTPS ୱେବ୍‌ସାଇଟ୍ ଠିକଣା ଷ୍ଟ୍ରିଙ୍ଗ୍ ଗ୍ରହଣ କରେ। ପ୍ରତ୍ୟେକ ଅନୁରୋଧରେ କେବଳ ଏକକ `/` ଦ୍ୱାରା ଆରମ୍ଭ ହେଉଥିବା ପାଥ୍ ପଠାନ୍ତୁ, ଯେପରିକି `apiUrl('/user')`। ୱେବ୍‌ସାଇଟ୍ ଠିକଣା କନଫିଗର୍ ନହୋଇଥିଲେ କଲ୍ କରିବାରୁ ତ୍ରୁଟି ହୁଏ।
+eGIPCcos3mLRdg2_VRYz4Q # ଡିଫଲ୍ଟ କନଫିଗରେସନ୍
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ଇଣ୍ଟରଫେସ୍ ରିଟର୍ଣ୍ନ୍ ମୂଲ୍ୟ
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ସଂଯୋଜିତ ସମ୍ପୂର୍ଣ୍ଣ ୱେବ୍‌ସାଇଟ୍ ଠିକଣା ଷ୍ଟ୍ରିଙ୍ଗ୍ ଫେରାଏ। ନିମ୍ନଲିଖିତ ଅନୁରୋଧ ଫଙ୍କସନ୍‌ଗୁଡ଼ିକ ସମସ୍ତେ `(path, init?)` ଗ୍ରହଣ କରନ୍ତି, ଡିଫଲ୍ଟ ଭାବେ କ୍ରେଡେନ୍ସିଆଲ୍ ଓ ବର୍ତ୍ତମାନର ଭାଷା ହେଡ୍ ସହିତ। ଫଳାଫଳ ପଢ଼ିବାକୁ `await` ବ୍ୟବହାର କରନ୍ତୁ।
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ମୂଳ `Response` ଫେରାଏ, ରେସ୍ପନ୍ସ ହେଡ୍ କିମ୍ବା ଷ୍ଟ୍ରିମ୍ ପଢ଼ିହେବ।
+FWmq25zZzylsNlSuY5OEOw `fTxt` ବଡ଼ି ଟେକ୍ସଟ୍ ଷ୍ଟ୍ରିଙ୍ଗ୍ ଫେରାଏ, ଖାଲି ବଡ଼ି ପାଇଁ ଖାଲି ଷ୍ଟ୍ରିଙ୍ଗ୍ ଫେରାଏ।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ପାର୍ସ ହୋଇଥିବା JSON ମୂଲ୍ୟ ଫେରାଏ, ଖାଲି ବଡ଼ି ପାଇଁ `undefined` ଫେରାଏ, ଫର୍ମାଟ୍ ତ୍ରୁଟି ହେଲେ ପାର୍ସିଂ ଏକ୍ସେପ୍ସନ୍ ଥ୍ରୋ ହୁଏ।
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ଫେରାଏ, କ୍ୟାପ୍ଚା ଭଳି ବାଇନାରି ଡାଟା ପଢ଼ିବା ପାଇଁ ଉପଯୁକ୍ତ।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ଫେରାଏ, ଯେଉଁଠାରେ ପ୍ରଥମଟି ସଂଖ୍ୟାତ୍ମକ ଷ୍ଟାଟସ୍ କୋଡ୍ ଏବଂ ଦ୍ୱିତୀୟଟି `Uint8Array`। ଏହା ଏକକୃତ HTTP ଷ୍ଟାଟସ୍ ଯାଞ୍ଚ ଏବଂ ତ୍ରୁଟି କଲ୍‌ବ୍ୟାକ୍‌କୁ ଛାଡ଼ିଯାଏ, ନେଟୱର୍କ ଏକ୍ସେପ୍ସନ୍ ସିଧାସଳଖ ଥ୍ରୋ ହୁଏ।
+lIm1e03bjKCKIf_7yT55Mg ପ୍ରଥମ ଚାରିଟି ଫଙ୍କସନ୍ `fReq` ର ତ୍ରୁଟି ପରିଚାଳନାକୁ ସାଧାରଣ ଭାବେ ବ୍ୟବହାର କରନ୍ତି। ନେଟୱର୍କ ଅନୁରୋଧ ବିଫଳ ହେଲେ ମୂଳ ତ୍ରୁଟି ଥ୍ରୋ ହୁଏ। HTTP ଷ୍ଟାଟସ୍ 2xx, 0, 301 କିମ୍ବା 304 ହେଲେ ରେସ୍ପନ୍ସ ଫେରାଏ, ଅନ୍ୟ ଷ୍ଟାଟସ୍‌ଗୁଡ଼ିକ ତ୍ରୁଟି କଲ୍‌ବ୍ୟାକ୍ ଟ୍ରିଗର୍ କରି ମୂଳ `Response` ଥ୍ରୋ କରେ।
+@README.md/pa/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # ਸਾਈਟ ਦੇ ਅਨੁਰੋਧਾਂ ਦੀ ਕਾਨਫ਼ਿਗਰੇਸ਼ਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` ਸਿਰਫ਼ ਪੂਰਾ HTTP ਜਾਂ HTTPS ਵੈੱਬ-ਪਤਾ ਸਟ੍ਰਿੰਗ ਹੀ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ। ਹਰੇਕ ਅਨੁਰੋਧ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ `/` ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਪਾਥ ਭੇਜੋ, ਉਦਾਹਰਨ ਲਈ `apiUrl('/user')`। ਵੈੱਬ-ਪਤਾ ਕਾਨਫ਼ਿਗਰ ਨਾ ਕੀਤਾ ਹੋਵੇ ਤਾਂ ਇਸਨੂੰ ਕਾਲ ਕਰਨ 'ਤੇ ਤਰੁੱਟੀ ਆਵੇਗੀ।
+eGIPCcos3mLRdg2_VRYz4Q # ਡਿਫਾਲਟ ਕਾਨਫ਼ਿਗਰੇਸ਼ਨ
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ਇੰਟਰਫੇਸ ਦੇ ਮੁੜ-ਮੁੱਲ
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ਜੋੜ ਕੇ ਬਣਿਆ ਪੂਰਾ ਵੈੱਬ-ਪਤਾ ਸਟ੍ਰਿੰਗ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਹੇਠਲੇ ਸਾਰੇ ਅਨੁਰੋਧ ਫੰਕਸ਼ਨ `(path, init?)` ਸਵੀਕਾਰ ਕਰਦੇ ਹਨ ਅਤੇ ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਕ੍ਰੈਡੈਂਸ਼ਲਾਂ ਅਤੇ ਮੌਜੂਦਾ ਭਾਸ਼ਾ ਹੈਡਰ ਸ਼ਾਮਲ ਕਰਦੇ ਹਨ। ਨਤੀਜਾ ਪੜ੍ਹਨ ਲਈ `await` ਦੀ ਵਰਤੋਂ ਕਰੋ।
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ਮੂਲ `Response` ਵਾਪਸ ਕਰਦਾ ਹੈ, ਜਿਸ ਤੋਂ ਰਿਸਪਾਂਸ ਹੈਡਰ ਜਾਂ ਸਟ੍ਰੀਮ ਪੜ੍ਹੀ ਜਾ ਸਕਦੀ ਹੈ।
+FWmq25zZzylsNlSuY5OEOw `fTxt` ਮੁੱਖ ਟੈਕਸਟ ਦੀ ਸਟ੍ਰਿੰਗ ਵਾਪਸ ਕਰਦਾ ਹੈ; ਖਾਲੀ ਮੁੱਖ ਟੈਕਸਟ ਲਈ ਖਾਲੀ ਸਟ੍ਰਿੰਗ ਵਾਪਸ ਕਰਦਾ ਹੈ।
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ਪਾਰਸ ਕੀਤਾ JSON ਮੁੱਲ ਵਾਪਸ ਕਰਦਾ ਹੈ; ਖਾਲੀ ਮੁੱਖ ਟੈਕਸਟ ਲਈ `undefined` ਵਾਪਸ ਕਰਦਾ ਹੈ ਅਤੇ ਫਾਰਮੈਟ ਦੀ ਗਲਤੀ 'ਤੇ ਪਾਰਸਿੰਗ ਐਕਸੈਪਸ਼ਨ ਥ੍ਰੋ ਕਰਦਾ ਹੈ।
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ਵਾਪਸ ਕਰਦਾ ਹੈ, ਜੋ ਕੈਪਚਾ ਵਰਗੇ ਬਾਈਨਰੀ ਡਾਟੇ ਨੂੰ ਪੜ੍ਹਨ ਲਈ ਢੁਕਵਾਂ ਹੈ।
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ਵਾਪਸ ਕਰਦਾ ਹੈ, ਜਿੱਥੇ ਪਹਿਲਾ ਨੰਬਰੀ ਸਟੇਟਸ ਕੋਡ ਅਤੇ ਦੂਜਾ `Uint8Array` ਹੈ। ਇਹ ਇਕਸਾਰ HTTP ਸਟੇਟਸ ਜਾਂਚ ਅਤੇ ਤਰੁੱਟੀ ਕਾਲਬੈਕ ਨੂੰ ਬਾਈਪਾਸ ਕਰਦਾ ਹੈ; ਨੈੱਟਵਰਕ ਐਕਸੈਪਸ਼ਨ ਸਿੱਧੇ ਥ੍ਰੋ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।
+lIm1e03bjKCKIf_7yT55Mg ਪਹਿਲੇ ਚਾਰ ਫੰਕਸ਼ਨ `fReq` ਦੀ ਤਰੁੱਟੀ-ਹੈਂਡਲਿੰਗ ਸਾਂਝੀ ਕਰਦੇ ਹਨ। ਨੈੱਟਵਰਕ ਅਨੁਰੋਧ ਅਸਫਲ ਹੋਣ 'ਤੇ ਮੂਲ ਤਰੁੱਟੀ ਥ੍ਰੋ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਜਦੋਂ HTTP ਸਟੇਟਸ 2xx, 0, 301 ਜਾਂ 304 ਹੋਵੇ, ਤਾਂ ਰਿਸਪਾਂਸ ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ; ਹੋਰ ਸਟੇਟਸ 'ਤੇ ਤਰੁੱਟੀ ਕਾਲਬੈਕ ਟ੍ਰਿਗਰ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੂਲ `Response` ਥ੍ਰੋ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+@README.md/pl/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguracja żądań witryny
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` akceptuje wyłącznie pełne adresy URL w formacie HTTP lub HTTPS. Każde żądanie przekazuje jedynie ścieżkę zaczynającą się od pojedynczego `/`, na przykład `apiUrl('/user')`. Wywołanie bez skonfigurowanego adresu URL spowoduje błąd.
+eGIPCcos3mLRdg2_VRYz4Q # Domyślne konfiguracje
+IIpyb4vlC4jEtI9cBd2Zgg # Wartości zwracane przez interfejsy HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` zwraca połączony, pełny adres URL jako ciąg znaków. Wszystkie poniższe funkcje żądań przyjmują `(path, init?)` i domyślnie dołączają dane uwierzytelniające oraz nagłówek bieżącego języka. Wynik odczytuje się za pomocą `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` zwraca surowy obiekt `Response`, z którego można odczytać nagłówki lub strumień odpowiedzi.
+FWmq25zZzylsNlSuY5OEOw `fTxt` zwraca tekstowy ciąg znaków; w przypadku pustej treści zwraca pusty ciąg.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` zwraca sparsowaną wartość JSON; w przypadku pustej treści zwraca `undefined`, a przy nieprawidłowym formacie rzuca wyjątek parsowania.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` zwraca `Uint8Array`, co jest odpowiednie do odczytywania danych binarnych, takich jak kody weryfikacyjne.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` zwraca `[status, bytes]`, czyli odpowiednio numeryczny kod statusu oraz `Uint8Array`. Pomija standardową weryfikację statusu HTTP oraz obsługę błędów; w przypadku błędu sieciowego od razu rzuca wyjątek.
+lIm1e03bjKCKIf_7yT55Mg Pierwsze cztery funkcje współdzielą ten sam mechanizm obsługi błędów oparty na `fReq`. W przypadku niepowodzenia żądania sieciowego rzucany jest oryginalny błąd. Odpowiedź jest zwracana, gdy status HTTP wynosi 2xx, 0, 301 lub 304; w pozostałych przypadkach wywoływana jest funkcja zwrotna błędu, a następnie rzucany jest oryginalny obiekt `Response`.
+@README.md/pt/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configuração de requisições do site
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` aceita apenas strings de URL completas com HTTP ou HTTPS. Cada requisição passa apenas um caminho que começa com `/`, por exemplo, `apiUrl('/user')`. Chamar sem uma URL configurada resultará em erro.
+eGIPCcos3mLRdg2_VRYz4Q # Configurações padrão
+IIpyb4vlC4jEtI9cBd2Zgg # Valores de retorno da interface HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` retorna a string de URL completa concatenada. Todas as funções de requisição a seguir aceitam `(path, init?)` e, por padrão, incluem credenciais e o cabeçalho de idioma atual. Use `await` para ler o resultado.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` retorna o `Response` original, permitindo ler cabeçalhos de resposta ou o fluxo.
+FWmq25zZzylsNlSuY5OEOw `fTxt` retorna a string do corpo da resposta; se o corpo estiver vazio, retorna uma string vazia.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` retorna o valor JSON analisado; se o corpo estiver vazio, retorna `undefined`. Erros de formatação lançam uma exceção de análise.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` retorna um `Uint8Array`, adequado para ler dados binários, como CAPTCHAs.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` retorna `[status, bytes]`, correspondendo ao código de status numérico e a um `Uint8Array`. Ele ignora a verificação unificada de status HTTP e o callback de erro; exceções de rede são lançadas diretamente.
+lIm1e03bjKCKIf_7yT55Mg As quatro primeiras funções compartilham o tratamento de erros de `fReq`. Falhas na requisição de rede lançam o erro original. Respostas com status HTTP 2xx, 0, 301 ou 304 são retornadas; outros códigos acionam o callback de erro e lançam o `Response` original.
+@README.md/ro/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Configurarea cererilor pentru site
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` acceptă doar un șir complet de adrese URL HTTP sau HTTPS. Fiecare cerere transmite doar o cale care începe cu un singur `/`, de exemplu `apiUrl('/user')`. Apelarea fără a configura o adresă URL va genera o eroare.
+eGIPCcos3mLRdg2_VRYz4Q # Configurare implicită
+IIpyb4vlC4jEtI9cBd2Zgg # Valori returnate de interfața HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnează șirul complet de adrese URL concatenat. Următoarele funcții de cerere acceptă toate `(path, init?)` și, în mod implicit, includ datele de autentificare și antetul de limbă curent. Citiți rezultatul folosind `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnează obiectul `Response` brut, permițând citirea antetelor de răspuns sau a fluxului.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnează șirul de caractere al corpului; dacă corpul este gol, se returnează un șir gol.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnează valoarea JSON analizată; dacă corpul este gol, se returnează `undefined`, iar la un format incorect se aruncă o excepție de analiză.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnează un `Uint8Array`, potrivit pentru citirea datelor binare, cum ar fi codurile de verificare.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnează `[status, bytes]`, respectiv codul de stare numeric și un `Uint8Array`. Ocolește verificarea unificată a stării HTTP și callback-ul de eroare; excepțiile de rețea sunt aruncate direct.
+lIm1e03bjKCKIf_7yT55Mg Primele patru funcții partajează mecanismul de gestionare a erorilor din `fReq`. În cazul eșecului cererii de rețea, se aruncă eroarea originală. Când starea HTTP este 2xx, 0, 301 sau 304, se returnează răspunsul; alte stări declanșează callback-ul de eroare și aruncă obiectul `Response` original.
+@README.md/ru/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Настройка запросов к сайту
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` принимает только полные строки с HTTP- или HTTPS-адресами. Для каждого запроса передаётся только путь, начинающийся с одного слэша `/`, например `apiUrl('/user')`. При вызове без настроенного URL-адреса возникает ошибка.
+eGIPCcos3mLRdg2_VRYz4Q # Настройки по умолчанию
+IIpyb4vlC4jEtI9cBd2Zgg # Возвращаемые значения HTTP-интерфейсов
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` возвращает составленную полную строку URL-адреса. Все перечисленные ниже функции запроса принимают `(path, init?)` и по умолчанию передают учётные данные и заголовок текущего языка. Результат считывается с помощью `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` возвращает исходный объект `Response`, позволяя считывать заголовки или поток ответа.
+FWmq25zZzylsNlSuY5OEOw `fTxt` возвращает строку с основным содержимым; при пустом содержимом возвращается пустая строка.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` возвращает распарсенное значение JSON; при пустом содержимом возвращается `undefined`, а при некорректном формате генерируется исключение парсинга.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` возвращает `Uint8Array`, что подходит для чтения двоичных данных, например капчи.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` возвращает `[status, bytes]`, где `status` — числовой код состояния, а `bytes` — `Uint8Array`. Она пропускает единые проверки состояния HTTP и обработчики ошибок, а при сетевых сбоях сразу генерирует исключение.
+lIm1e03bjKCKIf_7yT55Mg Первые четыре функции используют общую обработку ошибок `fReq`. При сбое сетевого запроса генерируется исходная ошибка. Если состояние HTTP равно 2xx, 0, 301 или 304, возвращается ответ; в остальных случаях вызывается обработчик ошибок и генерируется исходный объект `Response`.
+@README.md/si/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # වෙබ් අඩවි ඉල්ලීම් සැකසුම
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` සම්පූර්ණ HTTP හෝ HTTPS වෙබ් ලිපින පෙළක් පමණක් පිළිගනී. සෑම ඉල්ලීමකටම තනි `/` එකකින් ආරම්භ වන මාර්ගයක් පමණක් යවන්න; උදාහරණයක් ලෙස `apiUrl('/user')`. වෙබ් ලිපිනයක් සැකස නොකර කැඳවනු ලැබුවහොත් දෝෂයක් ඇති වේ.
+eGIPCcos3mLRdg2_VRYz4Q # සාමාන්‍ය සැකසුම
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP අතුරුමුහුණත් ආපසු අගයන්
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` එක් කර සකසාගත් සම්පූර්ණ වෙබ් ලිපින පෙළ ආපසු දෙයි. පහත ඉල්ලීම් ශ්‍රිත සියල්ල `(path, init?)` පිළිගන්නා අතර, සාමාන්‍යයෙන් සත්‍යාපන තොරතුරු සහ වර්තමාන භාෂා හෙඩරය ද එක් කරයි. `await` භාවිතයෙන් ප්‍රතිඵලය කියවන්න.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` මුල් `Response` ආපසු දෙයි; ප්‍රතිචාර හෙඩර හෝ ස්ට්‍රීම් කියවිය හැකිය.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ප්‍රධාන පෙළ ආපසු දෙයි; හිස් ප්‍රධාන පෙළක් සඳහා හිස් පෙළක් ආපසු දෙයි.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` විශ්ලේෂණය කළ JSON අගය ආපසු දෙයි; හිස් ප්‍රධාන පෙළක් සඳහා `undefined` ආපසු දෙන අතර, ආකෘති දෝෂයක් ඇති වුවහොත් විශ්ලේෂණ දෝෂයක් ඉස්මතු කරයි.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ආපසු දෙයි; සත්‍යාපන කේත වැනි ද්විමය දත්ත කියවීමට සුදුසුය.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ආපසු දෙයි; ඒවා පිළිවෙළින් සංඛ්‍යාත්මක තත්ත්ව කේතය සහ `Uint8Array` වේ. එය එකම HTTP තත්ත්ව පරීක්ෂාව සහ දෝෂ කැල්බැක් නොසලකා හරින අතර, ජාල දෝෂ කෙළින්ම ඉස්මතු කරයි.
+lIm1e03bjKCKIf_7yT55Mg පළමු ශ්‍රිත හතර `fReq` හි දෝෂ සැලකිල්ල පොදුවේ භාවිත කරයි. ජාල ඉල්ලීමක් අසාර්ථක වුවහොත් මුල් දෝෂය ඉස්මතු කෙරේ. HTTP තත්ත්වය 2xx, 0, 301 හෝ 304 නම් ප්‍රතිචාරය ආපසු දෙන අතර, අනෙකුත් තත්ත්ව සඳහා දෝෂ කැල්බැක් ක්‍රියාත්මක කර මුල් `Response` ඉස්මතු කරයි.
+@README.md/sk/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurácia požiadaviek na lokalitu
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` prijíma iba úplný reťazec adresy URL s protokolom HTTP alebo HTTPS. Každá požiadavka prenáša iba cestu začínajúcu jediným lomkom, napríklad `apiUrl('/user')`. Ak sa zavolá bez nakonfigurovanej adresy URL, vyvolá sa chyba.
+eGIPCcos3mLRdg2_VRYz4Q # Predvolená konfigurácia
+IIpyb4vlC4jEtI9cBd2Zgg # Návratové hodnoty rozhrania HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` vracia zložený úplný reťazec adresy URL. Všetky nasledujúce funkcie požiadaviek prijímajú `(path, init?)` a predvolene prenášajú poverenia a hlavičku aktuálneho jazyka. Výsledok načítajte pomocou `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` vracia pôvodný objekt `Response`, z ktorého možno načítať hlavičky odpovede alebo tok.
+FWmq25zZzylsNlSuY5OEOw `fTxt` vracia reťazec s hlavným obsahom; pri prázdnom obsahu vracia prázdny reťazec.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` vracia analyzovanú hodnotu JSON; pri prázdnom obsahu vracia `undefined` a pri chybe formátu vyvolá výnimku analýzy.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` vracia `Uint8Array`, vhodný na načítanie binárnych údajov, napríklad overovacích kódov.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` vracia `[status, bytes]`, teda číselný stavový kód a `Uint8Array`. Preskočí jednotnú kontrolu stavov HTTP a spätné volania chýb; pri sieťovej chybe okamžite vyvolá výnimku.
+lIm1e03bjKCKIf_7yT55Mg Prvé štyri funkcie zdieľajú rovnaké spracovanie chýb ako `fReq`. Pri zlyhaní sieťovej požiadavky sa vyvolá pôvodná chyba. Ak je stav HTTP 2xx, 0, 301 alebo 304, vráti sa odpoveď; iné stavy spustia spätné volanie chyby a vyvolajú pôvodný objekt `Response`.
+@README.md/sl/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfiguracija zahtevkov za spletno mesto
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` sprejema samo polne naslove URL v obliki HTTP ali HTTPS. Vsak zahtevek prenaša samo pot, ki se začne z enim znakom `/`, na primer `apiUrl('/user')`. Klic brez konfiguriranega naslova URL povzroči napako.
+eGIPCcos3mLRdg2_VRYz4Q # Privzete nastavitve
+IIpyb4vlC4jEtI9cBd2Zgg # Vračilne vrednosti vmesnika HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` vrne sestavljen polni naslov URL. Vse naslednje funkcije za zahtevke sprejemajo `(path, init?)` in privzeto vključujejo poverilnice ter glavo trenutnega jezika. Rezultat preberite z `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` vrne izvorni objekt `Response`, iz katerega lahko preberete glave odziva ali tok.
+FWmq25zZzylsNlSuY5OEOw `fTxt` vrne besedilno vsebino; če je vsebina prazna, vrne prazen niz.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` vrne razčlenjeno vrednost JSON; če je vsebina prazna, vrne `undefined`, ob nepravilni obliki pa sproži izjemo razčlenjevanja.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` vrne `Uint8Array`, ki je primeren za branje binarnih podatkov, kot so CAPTCHA.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` vrne `[status, bytes]`, kjer sta številska statusna koda in `Uint8Array`. Preskoči enotno preverjanje statusov HTTP in povratne klice za napake; omrežne izjeme sproži neposredno.
+lIm1e03bjKCKIf_7yT55Mg Prve štiri funkcije uporabljajo isto obravnavanje napak kot `fReq`. Če omrežni zahtevek ne uspe, se sproži izvorna napaka. Odziv se vrne, če je HTTP-status 2xx, 0, 301 ali 304; v nasprotnem primeru se sproži povratni klic za napako in izvorni objekt `Response`.
+@README.md/sq/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurimi i kërkesave të faqes
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` pranon vetëm vargje të plota adrese HTTP ose HTTPS. Për secilën kërkesë, përcaktoni vetëm një rrugë që fillon me një slash `/`, për shembull `apiUrl('/user')`. Thirrja pa adresë të konfiguruar do të shkaktojë një gabim.
+eGIPCcos3mLRdg2_VRYz4Q # Konfigurimi parazgjedhor
+IIpyb4vlC4jEtI9cBd2Zgg # Vlerat e kthyera nga ndërfaqet HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` kthen vargun e plotë të adresës së internetit të përbërë. Të gjitha funksionet e mëposhtme të kërkesave pranojnë `(path, init?)` dhe, parazgjedhje, përfshijnë besueshmërinë dhe kokën e gjuhës aktuale. Përdorni `await` për të lexuar rezultatin.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` kthen `Response`-in fillestar, duke mundësuar leximin e kokave ose rrjedhës së përgjigjes.
+FWmq25zZzylsNlSuY5OEOw `fTxt` kthen vargun e tekstit; kur trupi është bosh, kthen një varg të boshatisur.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` kthen vlerën e analizuar JSON; kur trupi është bosh, kthen `undefined`, ndërsa kur formati është i pavlefshëm, hedh një përjashtim analize.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` kthen `Uint8Array`, i përshtatshëm për leximin e të dhënave binare, siç janë kodet e verifikimit.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` kthen `[status, bytes]`, përkatësisht kodin numerik të statusit dhe `Uint8Array`. Ajo anashkalon kontrollin e unifikuar të statusit HTTP dhe funksionin e kthimit për gabime; kur ndodh një problem rrjeti, përjashtimi hidhet drejtpërdrejt.
+lIm1e03bjKCKIf_7yT55Mg Katër funksionet e para përdorin të njëjtën trajtim gabimesh për `fReq`. Kur kërkesa rrjetit dështon, hidhet gabimi fillestar. Kur statusi HTTP është 2xx, 0, 301 ose 304, kthehet përgjigja; për statuset e tjera, aktivizohet funksioni i kthimit për gabime dhe hidhet `Response`-i fillestar.
+@README.md/sr/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Конфигурација захтева за сајт
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` прихвата само потпуне HTTP или HTTPS URL-ове као низове. Сваки захтев прима само путању која почиње једним `/`, на пример `apiUrl('/user')`. Ако URL није конфигурисан, позив даје грешку.
+eGIPCcos3mLRdg2_VRYz4Q # Подразумеване конфигурације
+IIpyb4vlC4jEtI9cBd2Zgg # Повратне вредности HTTP интерфејса
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` враћа спојени потпун URL као низ. Све наведене функције за захтеве примају `(path, init?)` и подразумевано шаљу акредитиве и заглавље са тренутним језиком. Резултат се чита помоћу `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` враћа изворни `Response`; могу се читати заглавља одговора или ток.
+FWmq25zZzylsNlSuY5OEOw `fTxt` враћа низ са главним текстом; ако је текст празан, враћа празан низ.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` враћа парсирани JSON-податак; ако је текст празан, враћа `undefined`, а при неправилном формату избацује изузетак парсирања.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` враћа `Uint8Array`, што је погодно за читање бинарних података као што су верификациони кодови.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` враћа `[status, bytes]`, односно нумерички статусни код и `Uint8Array`. Прескаче уједињену проверу HTTP статуса и повратну функцију за грешке, а при мрежном проблему одмах избацује изузетак.
+lIm1e03bjKCKIf_7yT55Mg Прве четири функције деле исти механизам обраде грешака из `fReq`. Ако мрежни захтев не успее, избацује се изворна грешка. Одговор се враћа када је HTTP статус 2xx, 0, 301 или 304; у свим другим случајевима покреће се повратна функција за грешке и избацује изворни `Response`.
+@README.md/sv/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Konfigurera webbplatsförfrågningar
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` accepterar endast kompletta webbadresser i formatet HTTP eller HTTPS. Varje förfrågan skickar endast en sökväg som börjar med ett enda `/`, till exempel `apiUrl('/user')`. Om en webbadress inte har konfigurerats uppstår ett fel vid anrop.
+eGIPCcos3mLRdg2_VRYz4Q # Standardkonfiguration
+IIpyb4vlC4jEtI9cBd2Zgg # Returvärden från HTTP-gränssnittet
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` returnerar en sammansatt, komplett webbadress. Följande förfrågningsfunktioner accepterar alla `(path, init?)` och skickar som standard med autentiseringsuppgifter och den aktuella språkheadern. Använd `await` för att läsa resultatet.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` returnerar det ursprungliga `Response`-objektet, vilket gör att du kan läsa responsens headrar eller ström.
+FWmq25zZzylsNlSuY5OEOw `fTxt` returnerar en textsträng; en tom kropp returnerar en tom sträng.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` returnerar det parsa JSON-värdet; en tom kropp returnerar `undefined`, och vid felaktigt format kastas ett parsningsundantag.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` returnerar en `Uint8Array`, vilket är lämpligt för att läsa binär data som captcha-koder.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` returnerar `[status, bytes]`, det vill säga en numerisk statuskod respektive en `Uint8Array`. Den hoppar över den enhetliga kontrollen av HTTP-status och felkallbacken, och nätverksfel kastas direkt.
+lIm1e03bjKCKIf_7yT55Mg De första fyra funktionerna delar `fReq`:s felhantering. Om en nätverksförfrågan misslyckas kastas det ursprungliga felet. Vid HTTP-status 2xx, 0, 301 eller 304 returneras responsen; vid andra statusar utlöses en felkallback och den ursprungliga `Response`-objektet kastas.
+@README.md/sw/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Kuandaa maombi ya tovuti
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` hukubali mfuatano kamili wa URL ya HTTP au HTTPS pekee. Kila ombi huleta njia inayoanza na `/` moja tu, k.m. `apiUrl('/user')`. Kuita bila URL iliyowekwa husababisha makosa.
+eGIPCcos3mLRdg2_VRYz4Q # Usanisi chaguo-msingi
+IIpyb4vlC4jEtI9cBd2Zgg # Thamani zinazorudishwa na kundi la HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` hurudisha mfuatano kamili wa URL uliounganishwa. Funksi zifuatazo za maombi zote hupokea `(path, init?)`, na kwa chaguo-msingi huleta vifaa vya uthibitishaji pamoja na kichwa cha lugha ya sasa. Tumia `await` kusoma matokeo.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` hurudisha `Response` ya asili, ambayo unaweza kusoma vichwa vya jibu au mtiririko.
+FWmq25zZzylsNlSuY5OEOw `fTxt` hurudisha mfuatano wa herufi ya mwili; mwili mtupu hurudisha mfuatano mtupu.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` hurudisha thamani ya JSON iliyochanganuliwa; mwili mtupu hurudisha `undefined`, na kosa la umbo hutolea hitilafu ya uchanganuzi.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` hurudisha `Uint8Array`, inayofaa kusoma data ya binary kama captcha.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` hurudisha `[status, bytes]`, yaani msimbo wa hali wa namba na `Uint8Array`. Hupuuja ukaguzi wa hali za HTTP uliojumuishwa na marejesheo ya makosa; hitilafu ya mtandao hutolewa moja kwa moja.
+lIm1e03bjKCKIf_7yT55Mg Funksi nne za kwanza hushiriki usimamizi wa makosa wa `fReq`. Ombi la mtandao linashindwa, kosa la asili hutolewa. Hali za HTTP za 2xx, 0, 301 au 304 hurudisha jibu; hali nyingine husababisha marejesheo ya kosa na kutoa `Response` ya asili.
+@README.md/ta/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # தளக் கோரிக்கைகளை அமைத்தல்
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` முழுமையான HTTP அல்லது HTTPS இணைய முகவரித் தொடரை மட்டுமே ஏற்கும். ஒவ்வொரு கோரிக்கையிலும் ஒற்றை `/`-ஆல் தொடங்கும் பாதை மட்டுமே அனுப்பவும்; எடுத்துக்காட்டாக `apiUrl('/user')`. இணைய முகவரி அமைக்கப்படாதபோது அழைத்தால் பிழை ஏற்படும்.
+eGIPCcos3mLRdg2_VRYz4Q # இயல்புநிலை அமைப்புகள்
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP இடைமுகத்தின் திருப்பி அனுப்பும் மதிப்புகள்
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` இணைக்கப்பட்ட முழுமையான இணைய முகவரித் தொடரைத் திருப்பி அனுப்புகிறது. கீழேயுள்ள கோரிக்கைச் செயல்பாடுகள் அனைத்தும் `(path, init?)` ஐ ஏற்கின்றன; இயல்புநிலையில் அடையாளத் தகவல்களையும் தற்போதைய மொழித் தலைப்பையும் சேர்க்கும். முடிவைப் படி `await` ஐப் பயன்படுத்தவும்.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` அசல் `Response` ஐத் திருப்பி அனுப்புகிறது; அதன் பதில் தலைப்புகளையோ ஓடையையோ படியலாம்.
+FWmq25zZzylsNlSuY5OEOw `fTxt` உடல் உள்ளடக்கத்தின் உரைத் தொடரைத் திருப்பி அனுப்புகிறது; உடல் காலியாக இருந்தால் காலித் தொடரைத் திருப்பி அனுப்பும்.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` பகுப்பாய்வு செய்யப்பட்ட JSON மதிப்பைத் திருப்பி அனுப்புகிறது; உடல் காலியாக இருந்தால் `undefined` ஐத் திருப்பி அனுப்பும். வடிவமைப்புப் பிழை ஏற்பட்டால் பகுப்பாய்வு விதிவிலக்கு ஏற்படும்.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ஐத் திருப்பி அனுப்புகிறது; சரிபார்ப்புக் குறியீடு போன்ற இருப்புத் தரவுகளைப் படிப்பதற்கு இது பொருத்தமானது.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` என்பதைத் திருப்பி அனுப்புகிறது; அவை முறையே எண் நிலைக்குறியையும் `Uint8Array` ஐயும் குறிக்கின்றன. இது ஒருங்கிணைந்த HTTP நிலைச் சரிபார்ப்பையும் பிழை மீளழைப்பையும் தவிர்க்கிறது; வலைப்பிணையப் பிழை ஏற்பட்டால் நேரடியாக விதிவிலக்கு ஏற்படும்.
+lIm1e03bjKCKIf_7yT55Mg முதல் நான்கு செயல்பாடுகளும் `fReq` இன் பிழைக் கையாளலைப் பகிர்ந்துகொள்கின்றன. வலைப்பிணையக் கோரிக்கை தோல்வியடைந்தால் அசல் பிழை வெளியிடப்படும். HTTP நிலை 2xx, 0, 301 அல்லது 304 என இருந்தால் பதில் திருப்பி அனுப்பப்படும்; மற்ற நிலைகள் பிழை மீளழைப்பைத் தூண்டி, அசல் `Response` ஐ வெளியிடும்.
+@README.md/te/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # సైట్ అభ్యర్థనల కాన్ఫిగరేషన్
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` పూర్తి HTTP లేదా HTTPS URL స్ట్రింగ్‌ను మాత్రమే స్వీకరిస్తుంది. ప్రతి అభ్యర్థనకు ఒకే ఒక `/` తో ప్రారంభమయ్యే పాత్‌ను పంపండి; ఉదాహరణకు `apiUrl('/user')`. URL కాన్ఫిగర్ చేయకుండా కాల్ చేస్తే ఎరర్ వస్తుంది.
+eGIPCcos3mLRdg2_VRYz4Q # డిఫాల్ట్ కాన్ఫిగరేషన్
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ఇంటర్‌ఫేస్ తిరిగి ఇచ్చే విలువలు
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` కలిపిన పూర్తి URL స్ట్రింగ్‌ను తిరిగి ఇస్తుంది. కింది అభ్యర్థన ఫంక్షన్‌లన్నీ `(path, init?)` ను స్వీకరిస్తాయి; డిఫాల్ట్‌గా క్రెడెన్షియల్స్ మరియు ప్రస్తుత లాంగ్వేజ్ హెడర్‌ను తీసుకెళ్తాయి. ఫలితాన్ని చదవడానికి `await` ను ఉపయోగించండి.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` అసలు `Response` ను తిరిగి ఇస్తుంది; దాని ద్వారా రెస్పాన్స్ హెడర్‌లు లేదా స్ట్రీమ్‌ను చదవవచ్చు.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ముఖ్య పాఠ్య స్ట్రింగ్‌ను తిరిగి ఇస్తుంది; ఖాళీ పాఠ్యం ఉంటే ఖాళీ స్ట్రింగ్‌ను ఇస్తుంది.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` పార్స్ చేసిన JSON విలువను తిరిగి ఇస్తుంది; ఖాళీ పాఠ్యం ఉంటే `undefined` ను ఇస్తుంది, ఫార్మాట్ ఎర్రర్ ఉంటే పార్సింగ్ ఎక్స్‌సెప్షన్‌ను ప్రసారం చేస్తుంది.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ను తిరిగి ఇస్తుంది; CAPTCHA వంటి బైనరీ డేటాను చదవడానికి అనుకూలంగా ఉంటుంది.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ను తిరిగి ఇస్తుంది; అవి వరుసగా సంఖ్యాత్మక స్టేటస్ కోడ్ మరియు `Uint8Array`. ఇది ఏకీకృత HTTP స్టేటస్ తనిఖీ మరియు ఎరర్ కాల్‌బ్యాక్‌లను దాటివేసి, నెట్‌వర్క్ ఎక్స్‌సెప్షన్‌ను నేరుగా ప్రసారం చేస్తుంది.
+lIm1e03bjKCKIf_7yT55Mg మొదటి నాలుగు ఫంక్షన్‌లు `fReq` యొక్క ఎరర్ హ్యాండ్లింగ్‌ను పంచుకుంటాయి. నెట్‌వర్క్ అభ్యర్థన విఫలమైతే అసలు ఎరర్‌ను ప్రసారం చేస్తుంది. HTTP స్టేటస్ 2xx, 0, 301 లేదా 304 అయితే రెస్పాన్స్‌ను తిరిగి ఇస్తుంది; ఇతర స్టేటస్‌లు ఎరర్ కాల్‌బ్యాక్‌ను ట్రిగ్గర్ చేసి, అసలు `Response` ను ప్రసారం చేస్తాయి.
+@README.md/tg/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Танзими даъвоҳои сомона
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` танҳо рӯйхати пурраи суроғаи HTTP ё HTTPS-ро қабул мекунад. Ҳар дархост танҳо масъиреро, ки бо ягона `/` оғоз мешавад, мегузаронад, масалан `apiUrl('/user')`. Агар суроға танзим нашуда бошад, даъват хатогиеро нишон медиҳад.
+eGIPCcos3mLRdg2_VRYz4Q # Танзими пешфарз
+IIpyb4vlC4jEtI9cBd2Zgg # Қиматҳои баргаштии интерфейси HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` рӯйхати пурраи пайвастшудаи суроғаро бармегардонад. Функсияҳои дархости зер `(path, init?)`-ро қабул мекунанд ва ба таври пешфарз эҳволаҳои тасдиқкунанда ва сарлавҳаи забони ҷориро дар бар мегиранд. Барои хондани натиҷа `await` истифода баред.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` `Response`-и аслиро бармегардонад, ки сарлавҳаи ҷавоб ё ҷоро хондан мумкин аст.
+FWmq25zZzylsNlSuY5OEOw `fTxt` матни асосиро ҳамчун рӯйхат бармегардонад; матни холӣ рӯйхати холӣ бармегардонад.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` қимати JSON-и таҳлилшударо бармегардонад; матни холӣ `undefined` бармегардонад; дар хатогии формат илоҷоти таҳлил андохта мешавад.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array`-ро бармегардонад, ки барои хондани маълумоти бинарии монанди рамзи санҷиш мувофиқ аст.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]`-ро бармегардонад, яъне коди ҳолати ададӣ ва `Uint8Array`. Ин тафтиши якхелаи ҳолати HTTP ва callback-и хатогиро мегузаронад; хатогиҳои шабака бевосита андохта мешаванд.
+lIm1e03bjKCKIf_7yT55Mg Чор функсияи аввал тафтиши хатогии `fReq`-ро мусҳарак мекунанд. Дар шикеҷии даъвои шабака, хатогии аслӣ андохта мешавад. Ҳолати HTTP 2xx, 0, 301 ё 304 будан, ҷавоб бармегардонад; ҳолатҳои дигар callback-и хатогиро ба вуҷуд меоранд ва `Response`-и аслӣ андохта мешавад.
+@README.md/th/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # การตั้งค่าคำขอของไซต์
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` รับได้เฉพาะสตริงที่อยู่เว็บ HTTP หรือ HTTPS แบบสมบูรณ์เท่านั้น แต่ละคำขอให้ส่งเฉพาะพาธที่ขึ้นต้นด้วย `/` ตัวเดียว เช่น `apiUrl('/user')` หากเรียกใช้โดยไม่ได้ตั้งค่าที่อยู่เว็บจะเกิดข้อผิดพลาด
+eGIPCcos3mLRdg2_VRYz4Q # การตั้งค่าเริ่มต้น
+IIpyb4vlC4jEtI9cBd2Zgg # ค่าที่คืนค่าจากอินเทอร์เฟซ HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` คืนค่าสตริงที่อยู่เว็บแบบสมบูรณ์ที่ต่อรวมแล้ว ฟังก์ชันคำขอทั้งหมดด้านล่างรับ `(path, init?)` และโดยค่าเริ่มต้นจะแนบข้อมูลรับรองและส่วนหัวภาษาปัจจุบัน ใช้ `await` เพื่ออ่านผลลัพธ์
+gwuoKn_fmrj9Z6CbfGhucg `fReq` คืนค่า `Response` ดั้งเดิม ซึ่งสามารถอ่านส่วนหัวการตอบกลับหรือสตรีมได้
+FWmq25zZzylsNlSuY5OEOw `fTxt` คืนค่าสตริงเนื้อหาหลัก หากไม่มีเนื้อหาจะคืนค่าสตริงว่าง
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` คืนค่า JSON ที่แยกส่วนแล้ว หากไม่มีเนื้อหาจะคืนค่า `undefined` และจะโยนข้อผิดพลาดในการแยกส่วนหากข้อมูลไม่ถูกต้อง
+k-O-GP5FFfLvV4Jen9x2oA `fBin` คืนค่า `Uint8Array` เหมาะสำหรับอ่านข้อมูลไบนารี เช่น CAPTCHA
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` คืนค่า `[status, bytes]` ซึ่งคือรหัสสถานะแบบตัวเลขและ `Uint8Array` ตามลำดับ ฟังก์ชันนี้จะข้ามการตรวจสอบสถานะ HTTP และการเรียกกลับข้อผิดพลาดแบบรวม และจะโยนข้อผิดพลาดโดยตรงเมื่อเกิดปัญหาเครือข่าย
+lIm1e03bjKCKIf_7yT55Mg ฟังก์ชันสี่ตัวแรกใช้การจัดการข้อผิดพลาดร่วมกันกับ `fReq` เมื่อคำขอเครือข่ายล้มเหลว จะโยนข้อผิดพลาดดั้งเดิมออกมา หากสถานะ HTTP เป็น 2xx, 0, 301 หรือ 304 จะคืนค่าการตอบกลับ แต่หากเป็นสถานะอื่นจะกระตุ้นฟังก์ชันเรียกกลับข้อผิดพลาดและโยน `Response` ดั้งเดิมออกมา
+@README.md/tl/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Pag-configure ng mga request ng site
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw Ang `init(url)` ay tanggapin lamang ang buong HTTP o HTTPS URL string. Bawat request ay ipinasa lamang ang path na nagsisimula sa isang `/`, halimbawa `apiUrl('/user')`. Kung wala pang na-configure na URL, magre-report ng error ang pagtawag.
+eGIPCcos3mLRdg2_VRYz4Q # Default configuration
+IIpyb4vlC4jEtI9cBd2Zgg # Mga return value ng HTTP interface
+8pQyyowzRrFfgoovbpQVPQ Ang `apiUrl(path)` ay nagbabalik ng buong URL string na pinagsama. Ang mga sumusunod na request function ay tumatanggap ng `(path, init?)`, at sa default ay kasama ang credentials at kasalukuyang language header. Basahin ang result gamit ang `await`.
+gwuoKn_fmrj9Z6CbfGhucg Ang `fReq` ay nagbabalik ng raw `Response`; mababasa ang response headers o stream.
+FWmq25zZzylsNlSuY5OEOw Ang `fTxt` ay nagbabalik ng body string; kung walang body, bumalik ang empty string.
+-YB3ZS5IjXnJ1SJ_t6cHPQ Ang `fJson` ay nagbabalik ng parsed JSON value; kung walang body, `undefined` ang ibinabalik; kung may format error, nai-launch ang parsing exception.
+k-O-GP5FFfLvV4Jen9x2oA Ang `fBin` ay nagbabalik ng `Uint8Array`; angkop ito sa pagbabasa ng binary data tulad ng captcha.
+t3u5Vtu7nacFVcPAT0B2QA Ang `fRaw` ay nagbabalik ng `[status, bytes]`, na numero ng status code at `Uint8Array` ang bawat isa. Ipinag-iiwanan nito ang unified HTTP status check at error callback; ang network exception ay direkta nang nai-launch.
+lIm1e03bjKCKIf_7yT55Mg Ang unang apat na function ay nagbabahagi ng error handling ng `fReq`. Kung nabigo ang network request, nai-launch ang orihinal na error. Kung ang HTTP status ay 2xx, 0, 301, o 304, ibinabalik ang response; sa ibang status, nai-trigger ang error callback at nai-launch ang raw `Response`.
+@README.md/tr/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Site isteği yapılandırması
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` yalnızca tam HTTP veya HTTPS web adresi dizgelerini kabul eder. Her istekte yalnızca tek bir `/` ile başlayan yol gönderilir; örneğin `apiUrl('/user')`. Web adresi yapılandırılmamışsa çağrı hata verir.
+eGIPCcos3mLRdg2_VRYz4Q # Varsayılan yapılandırma
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP arayüzü dönüş değerleri
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` birleştirilmiş tam web adresi dizgisini döndürür. Aşağıdaki istek fonksiyonlarının tümü `(path, init?)` alır ve varsayılan olarak kimlik bilgilerini ve mevcut dil başlığını taşır. Sonucu okumak için `await` kullanın.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` orijinal `Response` nesnesini döndürür; yanıt başlıkları veya akışı okunabilir.
+FWmq25zZzylsNlSuY5OEOw `fTxt` metin dizgisini döndürür; boş metin durumunda boş dize döndürür.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ayrıştırılmış JSON değerini döndürür; boş metin durumunda `undefined` döndürür, biçim hatası durumunda ayrıştırma istisnası atılır.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` bir `Uint8Array` döndürür; doğrulama kodu gibi ikili verileri okumak için uygundur.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` döndürür; bunlar sırasıyla sayısal durum kodu ve `Uint8Array`'dir. Birleşik HTTP durum denetimini ve hata geri aramasını atlar; ağ istisnaları doğrudan atılır.
+lIm1e03bjKCKIf_7yT55Mg İlk dört fonksiyon `fReq`'un hata işleme mekanizmasını paylaşır. Ağ isteği başarısız olduğunda orijinal hata atılır. HTTP durumu 2xx, 0, 301 veya 304 ise yanıt döndürülür; diğer durumlarda hata geri araması tetiklenir ve orijinal `Response` nesnesi atılır.
+@README.md/tt/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Сайт сорауларын көйләү
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` функциясе тулы HTTP яки HTTPS сайт адресы җыелмасын гына кабул итә. Һәр сорауда бер генә `/` белән башланган юл җибәрегез, мәсәлән, `apiUrl('/user')`. Сайт адресы көйләнмәгән булса, чакыру хата белән тәмамлана.
+eGIPCcos3mLRdg2_VRYz4Q # Стандарт көйләүләр
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP интерфейсы кайтарган кыйммәтләр
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` берләштерелгән тулы сайт адресы җыелмасын кайтара. Түбәндәге сорау функцияләренең һәркайсы `(path, init?)` кабул итә һәм стандарт рәвештә расламаларны, шулай ук хәзерге тел башчасын җибәрә. Нәтиҗәне `await` ярдәмендә укыгыз.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` төп `Response` объектын кайтара; аннан җавап башчаларын яки агымны укырга мөмкин.
+FWmq25zZzylsNlSuY5OEOw `fTxt` төп текст җыелмасын кайтара; буш текст булса, буш җыелма кайтарыла.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ачыкланган JSON кыйммәтен кайтара; буш текст булса, `undefined` кайтарыла, ә форматы хата булса, ачыклау исключениесе ташлана.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` кайтара; ул тикшерү коды кебек бинар мәгълүматны уку өчен кулланыла.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` кайтара: биредә `status` — санлы статус коды, ә `bytes` — `Uint8Array`. Ул бердәм HTTP статус тикшерүен һәм хата кире элемтәсен узуы белән аерыла; челтәр хатасы турыдан-туры ташлана.
+lIm1e03bjKCKIf_7yT55Mg Беренче дүрт функция `fReq` хаталарын эшкәртүен уртаклаша. Челтәр соравы уңышсыз тәмамланганда, төп хата ташлана. HTTP статусы 2xx, 0, 301 яки 304 булса, җавап кайтарыла; башка статусларда хата кире элемтәсе эшләтеп, төп `Response` объекты ташлана.
+@README.md/ug/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # تور بەكەت ئىلتىماسىنى تەڭشەش
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` پەقەت تولۇق HTTP ياكى HTTPS تور ئادرېسى سىزىقىنىلا قوبۇل قىلىدۇ. ھەر بىر ئىلتىماسقا پەقەت بىر `/` بىلەن باشلىنىدىغان يولنىلا يوللاڭ، مەسىلەن `apiUrl('/user')`. تور ئادرېسى تەڭشەلمىگەن ھالدا چاقىرىلسا خاتالىق چىقىدۇ.
+eGIPCcos3mLRdg2_VRYz4Q # كۆڭۈلدىكى تەڭشەك
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP ئارايۈزىنىڭ قايتۇرۇش قىممىتى
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` بىرلەشتۈرۈلگەن تولۇق تور ئادرېسى سىزىقىنى قايتۇرىدۇ. تۆۋەندىكى ئىلتىماس فۇنكسىيەلىرىنىڭ ھەممىسى `(path, init?)` نى قوبۇل قىلىدۇ ۋە كۆڭۈلدىكىدە ئىسپات ماتېرىيالى بىلەن ھازىرقى تىل باشلىقىنى بىللە يوللايدۇ. نەتىجىنى `await` ئارقىلىق ئوقۇڭ.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` ئەسلى `Response` نى قايتۇرىدۇ، ئۇنىڭدىن جاۋاب باشلىقى ياكى ئېقىمنى ئوقۇغىلى بولىدۇ.
+FWmq25zZzylsNlSuY5OEOw `fTxt` ئاساسىي مەزمۇن سىزىقىنى قايتۇرىدۇ؛ بوش مەزمۇن بولسا بوش سىزىق قايتۇرىدۇ.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` ئايرىلىپ بولغان JSON قىممىتىنى قايتۇرىدۇ؛ بوش مەزمۇن بولسا `undefined` قايتۇرىدۇ، فورمات خاتالىقى بولسا ئايرىش ئېكسېپتسىيەسىنى تاشلايدۇ.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` قايتۇرىدۇ ۋە تەستىق كودى قاتارلىق ئىككىلىك سانلىق مەلۇماتلارنى ئوقۇشقا ماس كېلىدۇ.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` قايتۇرىدۇ؛ ئۇلار ئايرىم-ئايرىم ھالدا سانلىق ھالەت كودى ۋە `Uint8Array` نى كۆرسىتىدۇ. ئۇ بىرلىككە كەلگەن HTTP ھالەت تەكشۈرۈشى ۋە خاتالىق قايتا چاقىرىش فۇنكسىيەسىدىن ھالقىپ ئۆتىدۇ، تور ئېكسېپتسىيەسى بولسا بىۋاسىتە تاشلىنىدۇ.
+lIm1e03bjKCKIf_7yT55Mg تۇنجى تۆت فۇنكسىيە بىرلىكتە `fReq` نىڭ خاتالىق بىر تەرەپ قىلىش مېخانىزمىدىن پايدىلىنىدۇ. تور ئىلتىماسى مەغلۇپ بولسا، ئەسلى خاتالىق تاشلىنىدۇ. HTTP ھالىتى 2xx، 0، 301 ياكى 304 بولسا جاۋاب قايتۇرۇلىدۇ؛ باشقا ھالەتلەردە خاتالىق قايتا چاقىرىش فۇنكسىيەسى قوزغىتىلىپ، ئەسلى `Response` تاشلىنىدۇ.
+@README.md/uk/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Налаштування запитів до сайту
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` приймає лише повний рядок із URL-адресою HTTP або HTTPS. Для кожного запиту передавайте лише шлях, що починається з одного символа `/`, наприклад `apiUrl('/user')`. Виклик без налаштованої URL-адреси спричинить помилку.
+eGIPCcos3mLRdg2_VRYz4Q # Налаштування за замовчуванням
+IIpyb4vlC4jEtI9cBd2Zgg # Повернуті значення HTTP-інтерфейсу
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` повертає складений повний рядок URL-адреси. Усі наведені нижче функції запиту приймають `(path, init?)` і за замовчуванням передають облікові дані та заголовок поточної мови. Результат читайте за допомогою `await`.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` повертає вихідний об'єкт `Response`, з якого можна прочитати заголовки або потік.
+FWmq25zZzylsNlSuY5OEOw `fTxt` повертає рядок основного тексту; у разі порожнього тексту повертається порожній рядок.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` повертає розібране значення JSON; у разі порожнього тексту повертається `undefined`, а за помилки формату викидається виняток розбору.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` повертає `Uint8Array`, що підходить для читання двійкових даних, наприклад капчі.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` повертає `[status, bytes]` — відповідно числовий код стану та `Uint8Array`. Вона пропускає уніфіковану перевірку станів HTTP і обробник помилок, а під час мережевої помилки одразу викидає виняток.
+lIm1e03bjKCKIf_7yT55Mg Перші чотири функції спільно використовують обробку помилок `fReq`. У разі невдалого мережевого запиту викидається вихідна помилка. Якщо стан HTTP дорівнює 2xx, 0, 301 або 304, повертається відповідь; для інших станів активується обробник помилок і викидається вихідний об'єкт `Response`.
+@README.md/ur/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # سائٹ کے درخواستی کنفیگریشن
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` صرف مکمل HTTP یا HTTPS ویب پتے کی اسٹرنگ قبول کرتا ہے۔ ہر درخواست میں صرف ایک `/` سے شروع ہونے والا پاتھ بھیجیں، مثلاً `apiUrl('/user')`۔ ویب پتا کنفیگر نہ ہونے کی صورت میں کال کرنے پر ایرر آئے گا۔
+eGIPCcos3mLRdg2_VRYz4Q # ڈیفالٹ کنفیگریشن
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP انٹرفیس کی واپسی قدریں
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` ملا کر بنایا گیا مکمل ویب پتے کی اسٹرنگ واپس کرتا ہے۔ درج ذیل تمام درخواستی فنکشنز `(path, init?)` قبول کرتے ہیں اور ڈیفالٹ طور پر کریڈینشلز اور موجودہ زبان کا ہیڈر بھیجتے ہیں۔ نتیجہ پڑھنے کے لیے `await` استعمال کریں۔
+gwuoKn_fmrj9Z6CbfGhucg `fReq` اصل `Response` واپس کرتا ہے، جس سے ریسنس ہیڈرز یا اسٹریم پڑھی جا سکتی ہے۔
+FWmq25zZzylsNlSuY5OEOw `fTxt` متن کی اسٹرنگ واپس کرتا ہے؛ خالی متن کی صورت میں خالی اسٹرنگ واپس کرتا ہے۔
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` پارس کی گئی JSON قدر واپس کرتا ہے؛ خالی متن کی صورت میں `undefined` واپس کرتا ہے، جبکہ خراب فارمیٹ پر پارسنگ ایکسپشن تھرو کرتا ہے۔
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` واپس کرتا ہے، جو کیپچا جیسے بائنری ڈیٹا پڑھنے کے لیے موزوں ہے۔
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` واپس کرتا ہے، یعنی بالترتیب عددی اسٹیٹس کوڈ اور `Uint8Array`۔ یہ یکساں HTTP اسٹیٹس جانچ اور ایرر کیل بیکس کو نظرانداز کرتا ہے، جبکہ نیٹ ورک ایکسپشن براہِ راست تھرو کرتا ہے۔
+lIm1e03bjKCKIf_7yT55Mg پہلے چار فنکشنز `fReq` کا ایرر ہینڈلنگ مشترکہ طور پر استعمال کرتے ہیں۔ نیٹ ورک درخواست ناکام ہونے پر اصل ایرر تھرو کیا جاتا ہے۔ جب HTTP اسٹیٹس 2xx، 0، 301 یا 304 ہو تو ریسنس واپس کی جاتی ہے؛ دیگر اسٹیٹس پر ایرر کیل بیک ٹرگر ہوتا ہے اور اصل `Response` تھرو کی جاتی ہے۔
+@README.md/uz/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # So‘rov sozlamalari
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` faqat to‘liq HTTP yoki HTTPS URL satrini qabul qiladi. Har bir so‘rovda faqat bitta `/` bilan boshlanadigan yo‘l yuboriladi, masalan, `apiUrl('/user')`. URL sozlanmagan bo‘lsa, chaqiruv xatoga olib keladi.
+eGIPCcos3mLRdg2_VRYz4Q # Standart sozlamalar
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP interfeyslari qaytaradigan qiymatlar
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` yorliq qo‘shilgan to‘liq URL satrini qaytaradi. Quyidagi so‘rov funksiyalarining barchasi `(path, init?)` ni qabul qiladi va standart ravishda identifikator ma’lumotlari hamda joriy til boshqasini yuboradi. Natijani `await` yordamida o‘qing.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` asl `Response` obyekti qaytaradi; undan javob boshqalari yoki oqimini o‘qish mumkin.
+FWmq25zZzylsNlSuY5OEOw `fTxt` asosiy matn satrini qaytaradi; matn bo‘sh bo‘lsa, bo‘sh satr qaytariladi.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` tahlil qilingan JSON qiymatini qaytaradi; matn bo‘sh bo‘lsa, `undefined` qaytariladi, format xatosi yuz bersa esa tahlil xatosi yuzaga keladi.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` `Uint8Array` ni qaytaradi; u tasdiqlash kodi kabi ikkilik ma’lumotlarni o‘qish uchun mos keladi.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` `[status, bytes]` ni qaytaradi: ular mos ravishda sonli holat kodi va `Uint8Array` bo‘ladi. U umumiy HTTP holat tekshiruvi va xato bo‘yicha qaytarish funksiyasini o‘tkazib yuboradi; tarmoq xatosi yuz bersa, xato bevosita yuzaga keladi.
+lIm1e03bjKCKIf_7yT55Mg Oldingi to‘rtta funksiya `fReq` ning xatolarni qayta ishlash mexanizmidan foydalanadi. Tarmoq so‘rovi muvaffaqiyatsiz bo‘lsa, asl xato yuzaga keladi. HTTP holati 2xx, 0, 301 yoki 304 bo‘lsa, javob qaytariladi; boshqa holatlarda xato bo‘yicha qaytarish funksiyasi ishga tushadi va asl `Response` obyekti yuzaga keladi.
+@README.md/vi/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # Cấu hình yêu cầu trang web
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` chỉ chấp nhận chuỗi địa chỉ URL HTTP hoặc HTTPS đầy đủ. Mỗi yêu cầu chỉ truyền đường dẫn bắt đầu bằng một dấu `/`, ví dụ `apiUrl('/user')`. Nếu gọi khi chưa cấu hình địa chỉ URL sẽ báo lỗi.
+eGIPCcos3mLRdg2_VRYz4Q # Cấu hình mặc định
+IIpyb4vlC4jEtI9cBd2Zgg # Giá trị trả về của giao diện HTTP
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` trả về chuỗi địa chỉ URL đầy đủ sau khi ghép nối. Các hàm yêu cầu dưới đây đều nhận `(path, init?)`, mặc định mang theo thông tin xác thực và tiêu đề ngôn ngữ hiện tại. Dùng `await` để đọc kết quả.
+gwuoKn_fmrj9Z6CbfGhucg `fReq` trả về `Response` gốc, có thể đọc tiêu đề phản hồi hoặc luồng dữ liệu.
+FWmq25zZzylsNlSuY5OEOw `fTxt` trả về chuỗi nội dung chính; nội dung trống trả về chuỗi rỗng.
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` trả về giá trị JSON đã phân tích; nội dung trống trả về `undefined`, định dạng sai sẽ ném ra ngoại lệ phân tích.
+k-O-GP5FFfLvV4Jen9x2oA `fBin` trả về `Uint8Array`, phù hợp để đọc dữ liệu nhị phân như mã xác minh.
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` trả về `[status, bytes]`, tương ứng là mã trạng thái dạng số và `Uint8Array`. Nó bỏ qua kiểm tra trạng thái HTTP thống nhất và hàm callback lỗi; ngoại lệ mạng sẽ được ném ra trực tiếp.
+lIm1e03bjKCKIf_7yT55Mg Bốn hàm đầu dùng chung cơ chế xử lý lỗi của `fReq`. Khi yêu cầu mạng thất bại, lỗi gốc sẽ được ném ra. Nếu trạng thái HTTP là 2xx, 0, 301 hoặc 304, phản hồi được trả về; các trạng thái khác kích hoạt hàm callback lỗi và ném ra `Response` gốc.
+@README.md/zh-TW/LbhugsE_P3HBa9cvZB35dg
+zaHWFxtMfChLYPqmHYwQow # 設定網站請求
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+fbqlQkYjJHCIpNW-TxnafA import { setOnError } from './ui/net/_.js'
+Pwh5QdTpGZr4hJDVi2YOtA import { toastErr } from './ui/Toast/_.js'
+E1DahVR5MYWVP17GOWjlXQ const unset = init('https://api.example.com/v1'),
+Ehlok-pvGbD4SJQ4SDndOA offError = setOnError((label, err) => toastErr(label + ' ' + err)),
+j9puHgaNvpb1sY_XsgqlVw ```
+mA3wbcckY6cOVvwbUhxmWw `init(url)` 只接受完整的 HTTP 或 HTTPS 網址字串。各請求只傳以單個 `/` 開頭的路徑，例如 `apiUrl('/user')`。未設定網址時呼叫會報錯。
+eGIPCcos3mLRdg2_VRYz4Q # 預設設定
+IIpyb4vlC4jEtI9cBd2Zgg # HTTP 介面傳回值
+8pQyyowzRrFfgoovbpQVPQ `apiUrl(path)` 傳回拼接後的完整網址字串。以下請求函數都接收 `(path, init?)`，預設攜帶憑證和目前語言標頭。用 `await` 讀取結果。
+gwuoKn_fmrj9Z6CbfGhucg `fReq` 傳回原始的 `Response`，可讀取回應標頭或流。
+FWmq25zZzylsNlSuY5OEOw `fTxt` 傳回純文字字串，空內容傳回空字串。
+-YB3ZS5IjXnJ1SJ_t6cHPQ `fJson` 傳回解析後的 JSON 值，空內容傳回 `undefined`，格式錯誤時拋出解析異常。
+k-O-GP5FFfLvV4Jen9x2oA `fBin` 傳回 `Uint8Array`，適合讀取驗證碼等二進位資料。
+t3u5Vtu7nacFVcPAT0B2QA `fRaw` 傳回 `[status, bytes]`，分別為數字狀態碼和 `Uint8Array`。它跳過統一的 HTTP 狀態檢查和錯誤回調，網路異常直接拋出。
+lIm1e03bjKCKIf_7yT55Mg 前四個函數共用 `fReq` 的錯誤處理。網路請求失敗時拋出原錯誤。HTTP 狀態為 2xx、0、301 或 304 時傳回回應，其他狀態觸發錯誤回調並拋出原始的 `Response`。
