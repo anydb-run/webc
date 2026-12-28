@@ -1,0 +1,9 @@
+# Tên quốc gia và khu vực, biệt danh tìm kiếm và mã vùng điện thoại
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) và [InputPhone](https://webc.site/zh/ui/InputPhone) dùng chung mã khu vực và tên địa phương hóa. Khi gọi, truyền `LANG` là ngôn ngữ hiện tại của [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` ưu tiên lấy khu vực từ nhãn ngôn ngữ, nếu không sẽ dùng `Intl.Locale` để suy đoán khu vực thường dùng.
+- `regionNames(lang)` trả về hàm truy vấn `(iso) => [name, alias_li]`. Truyền vào mã khu vực hai chữ cái, nhận về tên địa phương hóa và biệt danh tìm kiếm. Biệt danh bao gồm mã khu vực, tên viết tắt theo ngôn ngữ địa phương và tên tiếng Anh.
+- `countryOptions(lang)` tạo ra các tùy chọn cho [SelectSearch](https://webc.site/zh/ui/SelectSearch), mỗi mục có dạng `[mã khu vực, tên địa phương hóa, '', danh sách biệt danh tìm kiếm]`, được loại bỏ trùng lặp theo khu vực và sắp xếp theo ngôn ngữ hiện tại. Nhiều mã vùng của cùng một khu vực đều có thể dùng để tìm kiếm.
+- `localizedOptions(build)` trả về một nhà máy tùy chọn ngôn ngữ có bộ nhớ đệm `(lang) => options`. Cùng một ngôn ngữ sẽ tái sử dụng mảng đã đóng băng và danh sách biệt danh, phù hợp để `SelectCountry` hoặc các bộ chọn tùy chỉnh tái sử dụng kết quả đã xây dựng.
+- `dial.js` xuất mặc định danh sách mã vùng tin nhắn, mỗi dòng là mã khu vực và mã vùng có dấu cộng. Danh sách này được tổng hợp dựa trên [Mã điện thoại của Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) và [Danh sách điểm đến tin nhắn](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Danh sách chọn quốc gia còn bao gồm các khu vực không có mục tin nhắn độc lập trong [Bảng phân vùng của Cục Thống kê Liên Hợp Quốc](https://unstats.un.org/unsd/methodology/m49/overview/).

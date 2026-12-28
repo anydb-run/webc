@@ -1,0 +1,16 @@
+- const [back_mode, back_out, back_key] = p
+- const [lang, out, , , t, nav_li] = c
+- const [hrefOf, navActive] = h
+- const back_txt = (back_key ? t[back_key] : '') || 'Back'
+- const menu_txt = t.menu || 'Menu'
+- const menu_cls = back_mode === 1 ? 'NavMenu Fold' : back_mode === 2 ? 'NavMenu FoldMob' : 'NavMenu'
+if back_mode
+  a(class=(back_mode === 2 ? 'BtnC Back Mob' : 'BtnC Back') href=hrefOf(lang, back_out) aria-label=back_txt title=back_txt)
+    span.Ico
+nav(class=menu_cls id="NavMenu")
+  button.BtnC.NavMenuBtn(type="button" aria-label=menu_txt title=menu_txt)
+    span.Ico
+  .NavList
+    each nav in nav_li
+      - const label = (nav[0] ? t[nav[0]] : '') || nav[0] || nav[1]
+      a(key=nav[1] class=(navActive(nav, out) ? 'NavLink BtnP A' : 'NavLink BtnP') href=hrefOf(lang, nav[1]))= label

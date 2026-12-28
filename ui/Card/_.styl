@@ -1,0 +1,86 @@
+.CardLi
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(min(100%, 248px), 1fr))
+  gap 14px
+  width 100%
+
+.Card
+  position relative
+  display flex
+  flex-direction column
+  gap 4px
+  width 100%
+  min-width 0
+  padding 15px 18px
+  padding-inline-end 38px
+  box-sizing border-box
+  border-radius 14px
+  background var(--bg-lift)
+  border 1px solid var(--c-line)
+  color var(--c-ink)
+  text-align start
+  text-decoration none
+  overflow-wrap anywhere
+  cursor pointer
+  user-select none
+  transition border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease
+
+  &>.Name
+    display flex
+    align-items center
+    flex-wrap wrap
+    gap 6px 8px
+    font-size 15px
+    font-weight 500
+    line-height 1.35
+
+  &>.Brief
+    font-size 13px
+    font-weight 400
+    color var(--c-sub)
+    line-height 1.5
+
+  &::after
+    content ''
+    position absolute
+    inset-inline-end 14px
+    top 50%
+    width 16px
+    height 16px
+    background currentColor
+    mask var(--ico-chevron) center / contain no-repeat
+    opacity 0
+    transform translateY(-50%)
+    transition opacity 0.2s ease, transform 0.2s ease
+    scale var(--ico-forward-x) 1
+
+  &:hover, &:focus-visible
+    background var(--bg-lift-hot)
+    border var(--bd-ctl)
+
+  &:hover, &:focus-visible, &.A
+    &::after
+      opacity 0.65
+      transform translateY(-50%) translateX(2px)
+
+  &.A
+    background var(--bg-hint)
+    border var(--bd-ctl)
+    box-shadow var(--sh-ctl)
+
+  &.Draft
+    border-style dashed
+    border-color color-mix(in srgb, #b45309 28%, var(--c-line))
+    background color-mix(in srgb, #fffbeb 34%, var(--bg-lift))
+
+    &:hover, &:focus-visible
+      border-style dashed
+      border-color color-mix(in srgb, #b45309 48%, transparent)
+      background color-mix(in srgb, #fffbeb 50%, var(--bg-lift-hot))
+
+  &:active
+    transform scale(0.985)
+
+  @media (prefers-reduced-motion reduce)
+    &, &::after
+      transition none

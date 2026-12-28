@@ -1,0 +1,92 @@
+.IndexPage
+  .IndexToggle
+    display none
+
+  .MenuHead, .MenuList>.MenuItem
+    display flex
+    align-items center
+    justify-content space-between
+    gap 12px
+
+  .IndexCount
+    font-size 13px
+    font-variant-numeric tabular-nums
+    color var(--c-meta)
+
+  .A>.IndexCount
+    font-weight 600
+
+  .Section
+    scroll-margin-top 92px
+
+  // Leave enough room for the last anchor to reach the scroll spy.
+  .Section:last-child
+    min-height calc(100dvh - 200px)
+
+  @media (min-width 1100px)
+    .CardLi
+      grid-template-columns repeat(3, minmax(0, 1fr))
+
+    .CardLi:has(> :nth-child(4):last-child)
+      grid-template-columns repeat(4, minmax(0, 1fr))
+
+  @media (max-width 760px)
+    &>.PageStack, .IndexToggle
+      grid-area 1 / 1
+
+    .IndexToggle
+      display inline-flex
+      justify-self end
+      position sticky
+      top var(--nav-top)
+      z-index 10
+
+      .Nav.Hide + .SiteMain &
+        top 12px
+
+      &>.Ico
+        mask-image url('../svg/list.svg')
+
+    &:has(:popover-open)
+      .CardLi
+        pointer-events none
+
+    .Menu.DocRail
+      display none
+
+      &:popover-open
+        display flex
+        position fixed
+        inset var(--menu-top) auto auto
+        max-height calc(100dvh - var(--menu-top) - 16px)
+        inset-inline-end var(--pad-x)
+        margin 0
+        width min(248px, 90vw)
+        background var(--bg-glass)
+        box-shadow 0 10px 36px #0002, 0 2px 6px #0001
+        transition none
+
+      &::backdrop
+        background #10182014
+
+      .MenuItem
+        min-height 44px
+        box-sizing border-box
+        font-size 15px
+
+    .Section
+      scroll-margin-top 82px
+
+      &>.O
+        padding-inline-end 56px
+
+      &:first-child>.O
+        min-height 44px
+        margin-bottom 8px
+
+      &.Down
+        scroll-margin-top 22px
+
+.UseSec, .DemoSec, .DocSec, .Sandbox
+  width 100%
+  min-width 0

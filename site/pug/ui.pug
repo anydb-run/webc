@@ -1,0 +1,32 @@
+- const [, , , flags, , , comp_name, md_brief, body] = p
+- const [lang, , , , t, , comp_li] = c
+- const comp = comp_li.find((x) => x[0] === comp_name)
+- const has_demo = comp[2]
+- const is_draft = Boolean(flags & 4)
+- const draft_txt = t.draft || (lang.startsWith('zh') ? '未发布' : 'Draft')
+section.DemoPage.PageStack#DemoPage(data-comp=comp_name)
+  .H1
+    if is_draft
+      .H1Tag
+        span.DraftTag= draft_txt
+    h1= comp_name
+    if md_brief
+      .Brief= md_brief
+  .Col2.DemoMain
+    .Col
+      section.UseSec#InstallMount
+        .O
+          span.Text= t.install || 'Install'
+      if has_demo
+        section.DemoSec
+          .O
+            span.Text= t.demo || 'Demo'
+          .Sandbox#DemoMount
+            .LoadBox(role="status" aria-busy="true")
+              span.Load
+    if body
+      .Col
+        section.DocSec
+          .O
+            span.Text= t.doc || 'Document'
+          article.Md!= body

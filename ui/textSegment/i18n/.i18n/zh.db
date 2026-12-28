@@ -1,0 +1,913 @@
+$L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # 按词和字素切分文本
+Ul7iwzSAr0gbRSeOpGcQpw 排版和逐字动画共用分段规则，保留原文中的空白、标点与位置。连写文字适合按词显示，组合音标和表情适合按字素显示。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ 两个函数均接收原文和可选语言标签，返回可迭代的分段结果。每段的 `segment` 是原文片段，`index` 是起始位置。用 `index + segment.length` 得到结束位置，可直接传给文本节点的 `Range`。按词切分时还可读取 `isWordLike` 判断是否为词。
+NQILJfBfdj6pTFdTIR3VpQ 空字符串产生零段。语言标签为空或无效时，使用运行环境的默认语言。环境缺少 `Intl.Segmenter` 时返回 `undefined`，由调用方决定后备行为。例如字号适配按码点断行，逐词动画按空白切分，避免拆开连写文字。
+o1IxZbOjs68tDCLcfPAtQA 每种粒度只复用最近一种语言的分词器。切换语言不会改变已返回的结果。组件不保存原文，无需清理。
+@README.md/af/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Tekstsegmentasie per woord en grafem
+Ul7iwzSAr0gbRSeOpGcQpw Opskakeling en karakter-vir-karakter-animasie deel die segmentasiereëls en behou spasie, interpunksie en posisie in die bronneks. Saamgeskrywe teks is geskik om per woord te vertoon; kombineerde fonetiese tekens en emojies is geskik om per grafem te vertoon.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Beide funksies aanvaar die bronneks en 'n opsionele taalletiket en lewer 'n itererbare segmentasieresultaat terug. Vir elke segment is `segment` die bronneks-fragment en `index` die beginposisie. Gebruik `index + segment.length` om die eindposisie te verkry; dit kan direk aan die `Range` van 'n teksnode oorgedra word. By segmentasie per woord kan `isWordLike` ook gespoor word om te bepaal of 'n segment 'n woord is.
+NQILJfBfdj6pTFdTIR3VpQ 'n Leë string lewer nul segmente. As die taalletiket leeg of ongeldig is, word die omgewing se verstekte taal gebruik. As die omgewing `Intl.Segmenter` ontbeer, word `undefined` terugekeer en die aanroeper bepaal die terugsvalgedrag. Byvoorbeeld: lettergrootte-aanpassing breek reëls by kodepunte, en woord-vir-woord-animasie skeur per witruimte sodat saamgeskrywe teks nie onnodig ontmantel word nie.
+o1IxZbOjs68tDCLcfPAtQA Elke korrelgrootte hergebruik slegs die nuutste taal se segmenter. Om van taal te skakel, verander die reeds terugekere resultate nie. Die komponent stoor nie die bronneks nie, dus is geen opruiming nodig nie.
+@README.md/am/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ጽሕፈትን በቃላት እና በግራፎሜች መክፈል
+Ul7iwzSAr0gbRSeOpGcQpw ስርዓተ ጽሕፈት እና ባይታ-በ-ባይታ አኒሜሽን አንድ የክፍሎች ሕጎችን ይጠቀማሉ፣ በመግለጫው ውስጥ ያሉ ማዕፀኛ፣ ክፈሎት እና ቦታዎችን ይጠብቃሉ። ተገጣጭ ጽሕፈት በቃላት መቅረብ ይሻላል፣ ተጨማሪ ናቸዎች እና ኢሞጂዎች ደግሞ በግራፎሜ መቅረብ ይሻላል።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ሁለቱም ፋንክሽኖች መግለጫውን እና አማራጭ የቋጊያ መለዋጫን ይቀበላሉ፣ ሊጠራ የሚችሉ የክፍሎች ውጤት ይመልሳሉ። በእያንዳንዱ ክፍል `segment` የመግለጫ ክፍል ሲሆን `index` መነሻ ቦታ ነው። `index + segment.length` በመጠቀም ጨረሻውን ማግኘት ይቻላል፣ ለጽሕፈት ንድፍ `Range` በቀጥታ ማስተላለፍ ይቻላል። በቃላት መክፈል ሲሆን `isWordLike` በመጠቀም ከቃል መሆን መገለጽ ይቻላል።
+NQILJfBfdj6pTFdTIR3VpQ ባዶ ጽሕፈት ዜሮ ክፍሎች ይሰጣል። የቋጊያ መለዋጫው ባዶ ወይም ግባዳ ሲሆን፣ የመሣሪያ ክፍተት ቅጵ ዋጋ ቋጊያ ይጠቀማል። `Intl.Segmenter` ሲሉት `undefined` ይመልሳል፣ የመፍትሔ አማራጭ ባህሪን ተጠቃሚው ይወስናል። ለምሳሌ የፊደል መጠን ማስገጣጠም በኮድ ቶች ደረሰኝ ይሰጣል፣ ቃል-በ-ቃል አኒሜሽን በማዕፀኛ መክፈል ይጠቀማል፣ ተገጣጭ ጽሕፈትን ለመክፈል ይረታል።
+o1IxZbOjs68tDCLcfPAtQA እያንዳንዱ የዝርጋጅ ደረጃ የቅርብ ቋጊያ ማከፋፍያን ብቻ ይጠቀማል። ቋጊያ መቀየር የተመለሱ ውጤቶችን አይቀይረም። ኮምፎነቱ መግለጫውን አያቀምጥም፣ ማጣራት አያስፈልጋም።
+@README.md/ar/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # تقسيم النص حسب الكلمات والوحدات الصيغية
+Ul7iwzSAr0gbRSeOpGcQpw تشارك تخطيط النصوص والرسوم المتحركة حرفًا بحرف قواعد التقسيم نفسها، مع الحفاظ على المسافات والعلامات الترقيمية والمواضع في النص الأصلي. النصوص ذات الكتابة المتصلة تناسب العرض على مستوى الكلمات، بينما العلامات الصوتية المركّبة والرموز التعبيرية تناسب العرض على مستوى الوحدات الصيغية.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ تستقبل الدالّتان كلتاهما النص الأصلي ووسم اللغة الاختياري، وتعيدان نتيجة تقسيم قابلة للتكرار. في كل مقطع، تمثل `segment` جزءًا من النص الأصلي، و`index` هي موضع البداية. للحصول على موضع النهاية استخدم `index + segment.length`، ويمكن تمريره مباشرة إلى `Range` لعقدة النص. عند التقسيم حسب الكلمات، يمكن أيضًا قراءة `isWordLike` لمعرفة ما إذا كان المقطع يشكّل كلمة.
+NQILJfBfdj6pTFdTIR3VpQ النص الفارغ ينتج صفر مقاطع. عندما يكون وسم اللغة فارغًا أو غير صالح، تُستخدم اللغة الافتراضية للبيئة المنفِّذة. عند غياب `Intl.Segmenter` في البيئة، يُعاد `undefined`، ويتولّى المُستدعي تحديد سلوك الاحتياط. على سبيل المثال، يتكيّف حجم الخط عبر كسر السطر حسب نقاط الرمز، بينما تُقسَّم الرسوم المتحركة كلمةً بكلمة حسب المسافات، لتجنّب تفكيك النصوص المتصلة.
+o1IxZbOjs68tDCLcfPAtQA يُعاد استخدام مُقسِّم اللغة الأخيرة فقط لكل مستوى تفصيل. تبديل اللغة لا يغيّر النتائج المُعادَة. لا تحفظ المكوّنات النص الأصلي، فلا حاجة إلى تنظيف.
+@README.md/as/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # শব্দ আৰু গ্ৰাফেম অনুসৰি পাঠ বিভাজন
+Ul7iwzSAr0gbRSeOpGcQpw চিনাকি বিন্যাস আৰু অক্ষৰ-অক্ষৰ অ্যানিমেচনে একেই বিভাজন নিয়ম ব্যৱহাৰ কৰে, মূল পাঠৰ শূন্য ঠাই, চিহ্ন আৰু স্থান সংৰক্ষণ কৰি। সংযোগ প্ৰদৰ্শিত পাঠ শব্দ-অনুসৰি প্ৰদৰ্শনৰ উপযুক্ত, সংযুক্ত ধ্বনিচিহ্ন আৰু ইম'জি গ্ৰাফেম-অনুসৰি প্ৰদৰ্শনৰ উপযুক্ত।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ দুটা ফ'ncশনেই মূল পাঠ আৰু ঐচ্ছিক ভাষা চিহ্ন গ্ৰহণ কৰে, পৰাবৃত্তযোগ্য বিভাজন ফলাফল প্ৰত্যৰ্জন কৰে। প্ৰতিটি অংশৰ `segment` হৈছে মূল পাঠৰ খণ্ড, `index` হৈছে আৰম্ভণি স্থান। `index + segment.length` ব্যৱহাৰ কৰি সমাপ্তি স্থান নিৰ্ণয় কৰা যায়, যাক পোনপটীয়াকৈ পাঠ ন'ডৰ `Range`-লৈ পঠিওৱা যাব পাৰি। শব্দ-অনুসৰি বিভাজনত `isWordLike` পঢ়ি শব্দ নে নহয় বুলি নিৰ্ণয় কৰিব পাৰি।
+NQILJfBfdj6pTFdTIR3VpQ খালি স্ট্ৰিঙে শূন্য অংশ উৎপন্ন কৰে। ভাষা চিহ্ন খালি বা অবৈধ থাকিলে, চলনীয়া পৰিৱেশৰ স্বাৱিক ভাষা ব্যৱহাৰ হয়। পৰিৱেশত `Intl.Segmenter` নাথাকিলে `undefined` প্ৰত্যৰ্জন হয়, ফলব্যাক ব্যৱহাৰ কলকৰ্তাই নিৰ্ধাৰণ কৰে। উদাহৰণস্বৰূপে, অক্ষৰ আকাৰ সমন্বয়ে কোডপইণ্ট অনুসৰি লাইন ভাঙে, শব্দ-দৰে অ্যানিমেচনে শূন্য ঠাই অনুসৰি বিভাজন কৰে, সংযোগ প্ৰদৰ্শিত পাঠ ভাগ হোৱাৰ পৰা ৰক্ষা কৰে।
+o1IxZbOjs68tDCLcfPAtQA প্ৰতিটা স্তৰত কেৱল সৰ্বশেষৰ এটা ভাষাৰ শব্দ-বিভাজক পুনৰ্ব্যৱহাৰ হয়। ভাষা সলনি কৰিলে ইতিমধ্যে প্ৰত্যৰ্জিত ফলাফলৰ পৰিৱৰ্তন নহয়। উপাদানে মূল পাঠ সংৰক্ষণ নকৰে, ক্লিনআপৰ প্ৰয়োজন নহয়।
+@README.md/az/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Mətni söz və qrafemlərə görə bölmək
+Ul7iwzSAr0gbRSeOpGcQpw Dizgi və hərf-hərf animasiya eyni seqmentləşdirmə qaydalarından istifadə edir, orijinal mətndəki boşluqları, durğu işarələrini və mövqeləri saxlayır. Bitişik yazılar sözlər üzrə göstərməyə, birləşmiş diakritik işarələr və emoji isə qrafemlər üzrə göstərməyə uyğundur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Hər iki funksiya orijinal mətni və istəyə bağlı dil etiketini qəbul edir, iterasiya edilə bilən seqmentləşdirmə nəticəsini qaytarır. Hər seqmentin `segment` hissəsi orijinal mətn parçası, `index` hissəsi isə başlanğıc mövqeyidir. Son mövqeyi almaq üçün `index + segment.length` istifadə olunur və birbaşa mətn düyününün `Range`-inə ötürülə bilər. Sözlər üzrə bölmə zamanı söz olub-olmadığını müəyyən etmək üçün `isWordLike` də oxuna bilər.
+NQILJfBfdj6pTFdTIR3VpQ Boş sətir sıfır seqment yaradır. Dil etiketi boş və ya etibarsız olduqda, icra mühitinin standart dili istifadə olunur. Mühitdə `Intl.Segmenter` yoxdursa, `undefined` qaytarılır və ehtiyat davranışı çağıran tərəf müəyyən edir. Məsələn, şrift ölçüsünün uyğunlaşdırılması kod nöqtələrinə görə sətir bölür, söz-söz animasiya isə boşluqlara görə bölür ki, bitişik yazılar parçalanmasın.
+o1IxZbOjs68tDCLcfPAtQA Hər dənəvərlik üçün yalnız ən son dilin seqmentləşdiricisi təkrar istifadə olunur. Dilin dəyişdirilməsi artıq qaytarılmış nəticələri dəyişmir. Komponent orijinal mətni saxlamır, təmizləməyə ehtiyac yoxdur.
+@README.md/be/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Раздзяленне тэксту на словы і графемы
+Ul7iwzSAr0gbRSeOpGcQpw Тыпаграфіка і палітарная анімацыя выкарыстоўваюць агульныя правілы сегментацыі, захоўваючы прабелы, знакі прыпынку і пазіцыі ў зыходным тэксце. Злітнае пісьмо лепш паказваць па словах, а камбінаваныя дыякрытычныя знакі і эмодзі — па графемах.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Абедзве функцыі прымаюць зыходны тэкст і неабавязковую моўную метку і вяртаюць ітэравальны вынік сегментацыі. Для кожнага сегмента `segment` — гэта фрагмент зыходнага тэксту, а `index` — пачатковая пазіцыя. З дапамогай `index + segment.length` атрымліваецца канечная пазіцыя, якую можна наўпрост перадаць у `Range` тэкставага вузла. Пры падзеле па словах таксама можна чытаць `isWordLike`, каб вызначыць, ці з’яўляецца сегмент словам.
+NQILJfBfdj6pTFdTIR3VpQ Пусты радок дае нуль сегментаў. Калі моўная метка пустая або несапраўдная, выкарыстоўваецца мова па змоўчанні асяроддзя выканання. Калі ў асяроддзі няма `Intl.Segmenter`, вяртаецца `undefined`, а рэзервовую паводзіны вызначае той, хто выклікае. Напрыклад, падгонка памеру шрыфта пераносіць радкі па кодавых пунктах, а паслоўная анімацыя сегментуе па прабелах, каб не разрываць злітнае пісьмо.
+o1IxZbOjs68tDCLcfPAtQA Для кожнай гранулярнасці паўторна выкарыстоўваецца толькі сегментатар апошняй мовы. Пераключэнне мовы не змяняе ўжо вернутыя вынікі. Кампанент не захоўвае зыходны тэкст, таму ачыстка не патрэбна.
+@README.md/bg/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Разделяне на текст по думи и графemi
+Ul7iwzSAr0gbRSeOpGcQpw Типографията и анимацията символ по символ споделят правилата за разбиване и запазват пробелите, пунктуацията и позициите в оригиналния текст. Слепеният текст е подходящ за показване по думи, а комбиниращите диакритични знаци и емоджита — по графemi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ И двете функции приемат оригиналния текст и опционален етикет на езика и връщат итерируеми секции. При всяка секция `segment` е отсечка от оригиналния текст, а `index` е началната позиция. Края се получава чрез `index + segment.length` и може директно да се предаде на `Range` на текстов възел. При разбиване по думи може да се провери и `isWordLike`, за да се определи дали става дума за дума.
+NQILJfBfdj6pTFdTIR3VpQ Празната низка дава нула секции. При липсващ или невалиден етикет на езика се използва езикът по подразбиране на средата. Ако в средата липсва `Intl.Segmenter`, се връща `undefined`, а позиваещият код решава резервното поведение. Например адаптирането на размера на шрифта прекъсва ред по кодни точки, а анимацията дума по дума разбива по интервали, за да се избегне разкъсване на слепени думи.
+o1IxZbOjs68tDCLcfPAtQA За всяко ниво на детайлност се използва само секционерът за последния език. Промяната на езика не променя вече връщаните резултати. Компонентът не съхранява оригиналния текст и не изисква изчистване.
+@README.md/bn/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # শব্দ ও গ্রাফেম অনুযায়ী টেক্সট বিভাজন
+Ul7iwzSAr0gbRSeOpGcQpw টাইপসেটিং এবং অক্ষর-প্রতি অ্যানিমেশন উভয়ে বিভাজন নিয়ম শেয়ার করে, মূল টেক্সটের স্পেস, পংক্তিচিহ্ন ও অবস্থান অপরিবর্তিত রাখা হয়। সংযুক্ত লিপি (যেমন আরবি, থাই) শব্দ-স্তরে প্রদর্শনের জন্য উপযুক্ত, সংযোজক স্বর-লিখিত ও ইমোজি গ্রাফেম-স্তরে প্রদর্শনের জন্য উপযুক্ত।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ উভয় ফাংশনই মূল টেক্সট এবং ঐচ্ছিক ভাষা-ট্যাগ গ্রহণ করে, ইটারেটযোগ্য বিভাজন ফলাফল প্রত্যাহরণ করে। প্রতিটি সেগমেন্টের `segment` মূল টেক্সটের একটি অংশ, `index` হলো প্রারম্ভিক অবস্থান। `index + segment.length` ব্যবহার করে সমাপ্তি-অবস্থান পাওয়া যায়, যা সরাসরি টেক্সট নোডের `Range`-এ পাস করা যায়। শব্দ-স্তরে বিভাজনের সময় `isWordLike` পড়ে দেখা যায় যে এটি কৌশলগতভাবে একটি শব্দ কি না।
+NQILJfBfdj6pTFdTIR3VpQ খালি স্ট্রিং শূন্য সেগমেন্ট উৎপন্ন করে। ভাষা-ট্যাগ খালি বা অবৈধ হলে রানটাইম পরিবেশের ডিফল্ট ভাষা ব্যবহার করা হয়। পরিবেশে `Intl.Segmenter` না থাকলে `undefined` ফেরত দেওয়া হয়, কলার বিকল্প আচরণ নির্ধারণ করে। যেমন, ফন্ট-সাইজ এডাপটেশন কোডপয়েন্টে র‍্যাপ করে, শব্দ-প্রতি অ্যানিমেশন স্পেসে বিভক্ত করে, সংযুক্ত লিপি ভাঙা এড়ানো হয়।
+o1IxZbOjs68tDCLcfPAtQA প্রতিটি গ্র্যান্ডুলারিটি শুধুমাত্র সর্বশেষ ভাষার টোকেনাইজার পুনঃব্যবহার করে। ভাষা পরিবর্তন করলে ইতিমধ্যে ফেরত দেওয়া ফলাফল পরিবর্তিত হয় না। কম্পোনেন্টটি মূল টেক্সট সংরক্ষণ করে না, তাই ক্লিনআপের প্রয়োজন নেই।
+@README.md/ca/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentació de text per paraules i grafemes
+Ul7iwzSAr0gbRSeOpGcQpw La maquetació i l'animació lletra per lletra comparteixen les regles de segmentació i conserven els espais en blanc, la puntuació i les posicions del text original. El text de paraules unides s'adapta millor a la visualització per paraules, mentre que els diacrítics combinats i les emoticones s'adapten millor a la visualització per grafemes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Les dues funcions reben el text original i una etiqueta de llengua opcional, i retornen un resultat de segments iterable. En cada segment, el valor de `segment` és un fragment del text original i `index` és la posició d'inici. Utilitzeu `index + segment.length` per obtenir la posició final, que es pot passar directament a la `Range` d'un node de text. En segmentar per paraules, també podeu llegir `isWordLike` per determinar si es tracta d'una paraula.
+NQILJfBfdj6pTFdTIR3VpQ Una cadena buida produeix zero segments. Quan l'etiqueta de llengua està buida o no és vàlida, s'utilitza el llenguatge predeterminat de l'entorn d'execució. Quan l'entorn no disposa d'`Intl.Segmenter`, es retorna `undefined` i és el crident qui decideix el comportament de reserva. Per exemple, l'adaptació de la mida de lletra trenca línies per punts de codi, l'animació paraula a paraula segmenta per espais en blanc, i així s'evita desfer paraules unides.
+o1IxZbOjs68tDCLcfPAtQA Cada nivell de granularitat només reutilitza el segmentador de la llengua més recent. Canviar de llengua no altera els resultats ja retornats. El component no conserva el text original, de manera que no cal cap neteja.
+@README.md/ckb/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # دابەشکردنی دەق بەپێی وشە و گرافێم
+Ul7iwzSAr0gbRSeOpGcQpw ڕیزکردن و ئەنیمەیشنی تێکیپە ڕێسای دابەشکردنی هاوبەش بەکاردێنن و بۆشایی، هێما و شوێنی لە دەقی بنەڕەتدا هەڵدەگرن. دەقی پەیوەندیدار گونجاوە بۆ نمایش بە وشە، هێمای کۆمبو و ڕووکار گونجاون بۆ نمایش بە گرافێم.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ هەردوو فەنکشن دەقی بنەڕەت و نیشانەی زمانی هەڵبژێردراو ڕەسیددەکەن و ئەنجامی دابەشکردنی ژوورەوە دەگەڕێنەوە. لە هەر پارچەیەک، `segment` پارچەیەکی دەقی بنەڕەتە و `index` شوێنی سەرەتاییە. بە `index + segment.length` شوێنی کۆتایی دەدۆزڕێتەوە کە بە ڕاستەوخۆ دەدرێتە `Range`ی نۆدی دەق. لە کاتی دابەشکردنی وشەییدا دەتوانیت `isWordLike` بخوێنیتەوە بۆ دڵنیابوونەوەی ئەوەیایا وشەیە.
+NQILJfBfdj6pTFdTIR3VpQ زنجیرەی بەتاڵ هیچ پارچەیەک دروستناکات. کاتێک نیشانەی زمان بەتاڵ یان نادروست بێت، زمانی پێشوەڵی ژووری جێبەجێکردن بەکاردێت. کاتێک ژوور `Intl.Segmenter` نەبێت، `undefined` دەگەڕێتەوە و پەیڕەودەر ڕەفتاری پاشگەزی دیاری دەکات. بۆ نموونە، گونجاندنی قەبارەی فۆنت بەپێی خاڵی کۆد هەڵگەڕان دەکات، ئەنیمەیشنی وشەبەوشە بەپێی بۆشایی دابەش دەکرێت، بۆ ئەوەی دەقی پەیوەندیدار نەپارچێتەوە.
+o1IxZbOjs68tDCLcfPAtQA هەر وردەییەک تەنها تۆکنایزەری نوێترین زمانەکە بەکارهێنایەوە. گۆڕینی زمان ئەنجامە دوایینەکان ناکات. کۆمپۆنێنت دەقی بنەڕەت هەڵنادات، بۆیە پێویست بە سەفکردن نییە.
+@README.md/cs/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Rozdělení textu na slova a grafém
+Ul7iwzSAr0gbRSeOpGcQpw Typografický layout a animace po znaku sdílí pravidla dělení textu a v původním textu zachovávají mezery, interpunkci i pozice. Spojený text je vhodné zobrazovat podle slov, kombinované diakritické znaky a emoji podle grafém.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Obě funkce přijímají původní text a volitelný jazykový štítek a vrací iterovatelný výsledek dělení. U každého segmentu je `segment` úsekem původního textu a `index` jeho startovní pozice. Koncovou pozici získáte výrazem `index + segment.length`, kterou můžete přímo předat `Range` textového uzlu. Při dělení podle slov můžete navíc číst `isWordLike` a zjistit, zda jde o slovo.
+NQILJfBfdj6pTFdTIR3VpQ Prázdný řetězec vytvoří nula segmentů. Je-li jazykový štítek prázdný nebo neplatný, použije se výchozí jazyk provozního prostředí. Pokud prostředí nemá `Intl.Segmenter`, vrátí se `undefined` a volající strana sama určuje náhradní chování. Například přizpůsobení velikosti písma lomí řádky podle kódových bodů, animace po slovech dělí podle mezer a zabraňuje tak roztrhávání spojeného textu.
+o1IxZbOjs68tDCLcfPAtQA Pro každou úroveň jemnosti se využívá pouze segmenter nejnovějšího jazyka. Přepnutí jazyka nezmění již vrácené výsledky. Komponenta neuchovává původní text, úklid tedy není potřeba.
+@README.md/cy/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Rhannu testun yn ôl geiriau a graphemau
+Ul7iwzSAr0gbRSeOpGcQpw Mae lluniadu ac animeiddiad llythyren-wr-lythyren yn rhannu'r un rheolau rhannu, gan gadw gwagle, nodiadau a safleoedd yn y testun gwreiddiol. Mae testun wedi'i gyfuno'n addas i'w
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Mae'r ddau ffwythiant yn derbyn y testun gwreiddiol a thag iaith detholol, ac maent yn dychwelyd canlyniad segmentiad sy'n iteradwy. Mae `segment` pob segment yn ffragnet o'r testun gwreiddiol, ac mae `index` yn y safle cychwyn. Defnyddiwch `index + segment.length` i gael y safle terfynol, a gellir ei basio'n union i `Range` nodyn testun. Wrth wanhau yn ôl gair, gellir darllen `isWordLike` hefyd i benderfynu a yw'n air neu na.
+NQILJfBfdj6pTFdTIR3VpQ Mae string wag yn cynhyrchu sero segment. Pan fo'r tag iaith yn wag neu'n annilys, defnyddir iaith ddynol amgylchedd y gweithredu. Pan nad oes `Intl.Segmenter` yn yr amgylchedd, mae'n dychwelyd `undefined`, ac mae'r galwyr yn penderfynu ymddwyniad wrthwais. Er enghraifft, mae addasu maint ffont yn torri llinellau yn ôl pwyntiau cod, mae animeiddio air wr air yn gwanhau yn ôl gwlân, gan atal torri testun cysylltiedig.
+o1IxZbOjs68tDCLcfPAtQA Mae pob cronni yn ailddefnyddio segmentydd yr iaith ddiwethaf yn unig. Nid yw newid iaith yn newid canlyniadau a ddychwelwyd yn barod. Nid yw'r cydran yn cadw'r testun gwreiddiol, felly nid oes angen glanhau.
+@README.md/da/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Opdeling af tekst i ord og grafemer
+Ul7iwzSAr0gbRSeOpGcQpw Typografiering og animation pr. bogstav f deles fælles opdelingsregler, der bevarer mellemrum, tegnsætning og positioner i teksten. Sammensatte ord egner sig til visning pr. ord, mens kombinerede diakritiske tegn og emoji egner sig til visning pr. grafem.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Begge funktioner tager teksten og et valgfrit sprogtag og returnerer et itererbart opdelingsresultat. Hver segments `segment` er det tilhørende tekststykke, og `index` er startpositionen. Brug `index + segment.length` for at beregne slutpositionen, som kan overgives direkte til en tekstnodes `Range`. Ved ord-baseret opdeling kan du også læse `isWordLike` for at vurdere, om stykket er et ord.
+NQILJfBfdj6pTFdTIR3VpQ En tom streng giver nul segmenter. Er sprogtaget tomt eller ugyldigt, anvendes miljøets standardsprog. Mangler miljøet `Intl.Segmenter`, returneres `undefined`, og det er opkaldenden, der bestemmer fallback-adfærden. Eksempelvis opdeles linjebrud ved fontstørrelsespasning pr. kodeskridt, mens ord-baseret animation opdeles efter hvidt rum for at undgå at opdele sammensatte ord.
+o1IxZbOjs68tDCLcfPAtQA For hvert opdelingsniveau genbruges kun den seneste sprogsegmentering. Skift af sprog påvirker ikke allerede returnerede resultater. Komponenten gemmer ikke teksten, så oprydning er ikke nødvendig.
+@README.md/de/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Text in Wörter und Grapheme segmentieren
+Ul7iwzSAr0gbRSeOpGcQpw Typografie und zeichenweise Animationen teilen sich die Segmentierungsregeln und behalten Leerzeichen, Satzzeichen und Positionen im Originaltext bei. Zusammenhängende Wörter eignen sich für die Darstellung nach Wörtern, Kombinationsdiakritika und Emojis für die Darstellung nach Graphemen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Beide Funktionen erhalten den Originaltext und ein optionales Sprachkürzel und liefern ein iterierbares Segmentierungsergebnis. Das Feld `segment` eines Segments ist eine Teilstrecke des Originaltexts, `index` die Startposition. Mit `index + segment.length` erhält man die Endposition, die direkt an die `Range` eines Textknotens übergeben werden kann. Bei der Segmentierung nach Wörtern kann zusätzlich `isWordLike` gelesen werden, um zu prüfen, ob es sich um ein Wort handelt.
+NQILJfBfdj6pTFdTIR3VpQ Eine leere Zeichenkette erzeugt null Segmente. Ist das Sprachkürzel leer oder ungültig, wird die Standardsprache der Laufzeitumgebung verwendet. Fehlt `Intl.Segmenter` in der Umgebung, wird `undefined` zurückgegeben; das Fallback-Verhalten liegt beim Aufrufer. So bricht beispielsweise die Zeichengrößenanpassung an Codepoints um, die Wort-für-Wort-Animation segmentiert nach Leerraum, damit zusammenhängende Wörter nicht zerbrochen werden.
+o1IxZbOjs68tDCLcfPAtQA Für jede Granularität wird nur der Segmentierer der zuletzt verwendeten Sprache wiederverwendet. Ein Sprachwechsel ändert bereits gelieferte Ergebnisse nicht. Die Komponente speichert den Originaltext nicht, ein Aufräumen ist daher nicht erforderlich.
+@README.md/el/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Διαμερισμός κειμένου ανά λέξη και γράφημα
+Ul7iwzSAr0gbRSeOpGcQpw Η τυποποίηση και η συγκίνηση ανά χαρακτήρα μοιράζονται τους κανόνες διαμερισμού, διατηρώντας τα κενά, τα σημεία στίξης και τις θέσεις του αρχικού κειμένου. Το συνεχές κείμενο (συνδιαγραφή) είναι κατάλληλο για προβολή ανά λέξη, τα συνδυαστικά διακριτικά και τα emoji για προβολή ανά γράφημα.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Και οι δύο συναρτήσεις λαμβάνουν το αρχικό κείμενο και μια προαιρετική ετικέτα γλώσσας, επιστρέφοντας διαδραματίσιμο αποτέλεσμα διαμερισμού. Σε κάθε τμήμα, το `segment` είναι αποσπάσμα του αρχικού κειμένου και το `index` είναι η αρχική θέση. Η θέση λήξης προκύπτει από `index + segment.length` και μπορεί να δοθεί απευθείας στο `Range` κόμβου κειμένου. Κατά τον διαμερισμό ανά λέξη, μπορεί επίσης να διαβαστεί το `isWordLike` για να ελεγχθεί αν το τμήμα αντιστοιχεί σε λέξη.
+NQILJfBfdj6pTFdTIR3VpQ Άδειο string παράγει μηδενικά τμήματα. Όταν η ετικέτα γλώσσας είναι άδειη ή άκυρη, χρησιμοποιείται η προεπιλεγμένη γλώσσα του περιβάλλοντος εκτέλεσης. Αν το περιβάλλον δεν διαθέτει `Intl.Segmenter`, επιστρέφεται `undefined` και ο κλήρων ορίζει τη συμπεριφορά εναλλακτικής. Για παράδειγμα, η προσαρμογή μεγέθους γράμματος διακόπτει γραμμές ανά κωδικό σημείο, η συγκίνηση ανά λέξη διαμερίζει κατά των κενών, αποφεύγοντας την αποσύνδεση του συνεχούς κειμένου.
+o1IxZbOjs68tDCLcfPAtQA Κάθε σταθμός διαμερισμού επαναχρησιμοποιεί μόνο τον αναγνωριστή της πιο πρόσφατης γλώσσας. Η αλλαγή γλώσσας δεν επηρεάζει τα ήδη επιστραφένα αποτελέσματα. Το στοιχείο δεν αποθηκεύει το αρχικό κείμενο, οπότε δεν απαιτείται καθαρισμός.
+@README.md/en/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segment Text by Words and Graphemes
+Ul7iwzSAr0gbRSeOpGcQpw Typography and character-by-character animation share the same segmentation rules, preserving whitespace, punctuation, and position in the source text. Connected scripts are best displayed word by word, while composed diacritics and emoji are best displayed grapheme by grapheme.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Both functions accept the source text and an optional language tag, and return an iterable of segments. Each segment's `segment` is a slice of the source text, and `index` is the starting offset. Use `index + segment.length` to get the end offset, which can be passed directly to a text node's `Range`. When segmenting by word, you can also read `isWordLike` to check whether the segment is word-like.
+NQILJfBfdj6pTFdTIR3VpQ An empty string yields zero segments. If the language tag is empty or invalid, the runtime's default language is used. If the environment lacks `Intl.Segmenter`, the functions return `undefined`, and the caller decides the fallback behavior. For example, font-size fitting may break lines by code point, and word-by-word animation may split on whitespace to avoid breaking apart connected scripts.
+o1IxZbOjs68tDCLcfPAtQA Each granularity reuses only the most recent segmenter for a given language. Switching language does not alter results that have already been returned. The component does not retain the source text, so no cleanup is needed.
+@README.md/eo/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Sekci la tekston laŭ vortoj kaj grafemoj
+Ul7iwzSAr0gbRSeOpGcQpw Tipografio kaj grafemaj animoj komune sekvas la samajn sekcium-regulojn, konservante spacojn, interpunkciajn signojn kaj poziciojn en la originalo. Kunmetitaj vortoj taŭgas por vorta prezentado; kombinitaj diakritaj signoj kaj emojoj taŭgas por grafema prezentado.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ambaŭ funkcioj ricevas la originalon kaj elektan lingvotan etikedon, kaj revenas itereblan sekciumrezulton. La `segment` de ĉiu sekcio estas fragmento de la originalo; la `index` estas la komenca pozicio. Per `index + segment.length` oni akiras la finan pozicion, kiuon oni povas rekte transdoni al la `Range` de tekstnodo. Ĉe vorta sekciumo oni povas ankaŭ legi `isWordLike` por ekzameni, ĉu temas pri vorto.
+NQILJfBfdj6pTFdTIR3VpQ Manka ŝnuro produktas nulo sekcion. Se la lingvota etikedo estas manka aŭ nevalida, la defaŭta lingvo de la funkciiga medio estas uzata. Se la medio mankas `Intl.Segmenter`, oni revenas `undefined`, kaj la vokanto decidu la falan kondukon. Ekzemple adaptado de la ŝrifgrando dividu linion laŭ kodopojntoj, kaj vorta animo dividu per spacoj, evitante rompi kunmetitajn vortojn.
+o1IxZbOjs68tDCLcfPAtQA Ĉiu granuleco nur reuzas la plej recentan vortumilon de unu lingvo. Lingvaŭto ne ŝanĝas jam revenitajn rezultojn. La komponento ne stokas la originalon; ne necesas purigo.
+@README.md/es/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentar texto por palabras y grafemas
+Ul7iwzSAr0gbRSeOpGcQpw La composición tipográfica y la animación carácter por carácter comparten las reglas de segmentación, conservando los espacios en blanco, la puntuación y la posición del texto original. Las escrituras con letras ligadas se muestran mejor por palabras, y los signos diacríticos combinados y los emojis, por grafemas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ambas funciones reciben el texto original y una etiqueta de idioma opcional, y devuelven un resultado de segmentación iterable. En cada segmento, `segment` es el fragmento del texto original e `index` es la posición inicial. Con `index + segment.length` se obtiene la posición final, que puede pasarse directamente al `Range` de un nodo de texto. Al segmentar por palabras, también puede leerse `isWordLike` para determinar si es una palabra.
+NQILJfBfdj6pTFdTIR3VpQ Una cadena vacía produce cero segmentos. Si la etiqueta de idioma está vacía o no es válida, se usa el idioma predeterminado del entorno de ejecución. Si el entorno carece de `Intl.Segmenter`, se devuelve `undefined` y es el llamador quien decide el comportamiento de reserva. Por ejemplo, el ajuste del tamaño de fuente corta las líneas por puntos de código y la animación palabra por palabra divide por espacios en blanco, para evitar separar escrituras con letras ligadas.
+o1IxZbOjs68tDCLcfPAtQA Cada granularidad solo reutiliza el segmentador del último idioma. Cambiar de idioma no altera los resultados ya devueltos. El componente no almacena el texto original, por lo que no requiere limpieza.
+@README.md/et/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Teksti jagamine sõnade ja graafemite järgi
+Ul7iwzSAr0gbRSeOpGcQpw Typograafia ja tähekaudne animeerimine kasutavad samu jagamist reegleid ning säilitavad originaaltekstis tühikud, kirjavari ja asukoha. Ligiituri teksti puhul on sobiv kuvamine sõne kaupa, kombineeritud diakriitikute ja emojide puhul – graafemi kaupa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Mõlemad funktsioonid võtavad vastu originaalteksti ja valikulise keelesildi ning tagavad iteratava jagamistulemuse. Iga tüki `segment` on originaaltekstist fragment, `index` on algasukoht. Lõppasukoha saamiseks kasuta `index + segment.length`, mille saab edastada otseselt tekstisõlme `Range`-ile. Sõnade kaupa jagamisel on võimalik lugeda ka `isWordLike`, et tuvastada, kas on tegu sõnaga.
+NQILJfBfdj6pTFdTIR3VpQ Tühi tekst annab null jagu. Kui keelesilt on tühi või kehtetu, kasutatakse rakenduskonna vaikekeelt. Kui keskkonnas puudub `Intl.Segmenter`, tagastatakse `undefined` ja helistaja otsustab varukäitumise. Näiteks kirjasuuruse adaptatsioon katkestab ridad koodipunktide kaupa, sõne kaupa animeerimine jagab tühikute kaupa, et mitte lõikada ligiituri teksti.
+o1IxZbOjs68tDCLcfPAtQA Iga taseme puhul taaskasutatakse ainult viimase keele jagajat. Keele vahetamine ei muuda juba tagastatud tulemusi. Komponent ei salvesta originaalteksti, puhastamist pole vaja.
+@README.md/eu/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Testua hitz eta grafema arabera zatitzea
+Ul7iwzSAr0gbRSeOpGcQpw Maketazioak eta letra-animazioak zatiketa-arauak partekatzen dituzte, jatorri-testuko zuriuneak, puntuazioa eta kokapena mantenduz. Testu jarraituak hitz arabera erakusteko egokiak dira, eta konbinatutako ikur fonetikoak eta emotikoak grafema arabera.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Bi funtzioek jatorri-testua eta aukerako hizkuntza-etiketa jasotzen dituzte, eta zatiketa-emaitza iteragarria itzultzen dute. Segmentu bakoitzean, `segment` jatorri-testuaren zati bat da, eta `index` hasierako kokapena. `index + segment.length` erabiliz lortzen da amaierako kokapena, testu-nodoko `Range`-ri zuzenean pasatzeko. Hitz arabera zatitzean, `isWordLike` ere irakur daiteke hitz bat den zehazteko.
+NQILJfBfdj6pTFdTIR3VpQ Kate hutsak zero segmentu sortzen ditu. Hizkuntza-etiketa hutsa edo baliogabea denean, exekuzio-ingurunearen lehen hizkuntza erabiltzen da. Inguruneak `Intl.Segmenter` ez badu, `undefined` itzultzen da, eta deitzaileak erabakitzen du jokabide ordezkoa. Adibidez, tamaina-egokitzapenak lerroak kode-puntu arabera apaltzen ditu, eta hitz bidezko animazioak zuriuneen arabera zatitzen du, testu jarraituak ez hasteko.
+o1IxZbOjs68tDCLcfPAtQA Zehaztasun-maila bakoitzak azken hizkuntzako segmentatzailea berriz erabiltzen du. Hizkuntza aldatzeak ez du itzuli diren emaitzak aldatzen. Osagaiak ez du jatorri-testua gordetzen, ez da garbiketarik behar.
+@README.md/fa/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # برش متن بر اساس کلمه و گرافم
+Ul7iwzSAr0gbRSeOpGcQpw چیدمان و انیمت‌ن حروفی از قواعد مشترک برش استفاده می‌کنند و فاصله، نشانه‌گذاری و جایگاه متن اصلی را پابرجا می‌دارند. متن‌های پیوسته برای نمایش کلمه‌به‌کلمه مناسب‌اند و علامت‌های تلفظی ترکیبی و اموجی برای نمایش گرافم‌به‌گرافم.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ هر دو تابع، متن اصلی و برچسب اختیاری زبان را دریافت می‌کنند و مجموعه‌ای قابل‌پیمایش از بخش‌ها برمی‌گردانند. در هر بخش، `segment` قطعه‌ای از متن اصلی و `index` موقعیت آغاز است. با `index + segment.length` موقعیت پایان به دست می‌آید که مستقیماً قابل انتقال به `Range` گره متنی است. هنگام برش کلمه‌ای می‌توان `isWordLike` را خواند تا مشخص شود آیا آن بخش کلمه‌سان است یا نه.
+NQILJfBfdj6pTFdTIR3VpQ رشته خالی، صفر بخش تولید می‌کند. اگر برچسب زبان خالی یا نامعتبر باشد، زبان پیش‌فرض محیط اجرا به‌کار می‌رود. اگر `Intl.Segmenter` در محیط در دسترس نباشد، مقدار `undefined` بازگردانده می‌شود و رفتار جایگزین بر عهده فراخوان است. به‌عنوان نمونه، تطبیق اندازه قلم بر حسب نقطه کد خط‌شکنی می‌کند و انیمت‌ن کلمه‌به‌کلمه بر اساس فاصله‌های سفید برش می‌خورد تا از گسستن متن‌های پیوسته جلوگیری شود.
+o1IxZbOjs68tDCLcfPAtQA در هر سطح دانه‌بندی، تنها برشگر آخرین زبانِ مصرف‌شده دوباره به‌کار می‌رود. تعویض زبان، نتایج قبلی را تغییر نمی‌دهد. مؤلفه متن اصلی را ذخیره نمی‌کند، پس تمیزکاری‌ای لازم نیست.
+@README.md/fi/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Tekstin jakaminen sanoiksi ja grafeemiksi
+Ul7iwzSAr0gbRSeOpGcQpw Tyypittely ja merkki kerrallaan -animaatiot käyttävät samaa segmentointisääntöä, joka säilyttää alkuperäisen tekstin välilyönnit, välimerkit ja sijainnit. Liittos sanat sopivat parhaiten sanajakoon, ja yhdistetyt transkriptaatiomerkit sekä emojit sopivat grafeemajakoon.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Molemmat funktiot ottavat vastaan alkuperäisen tekstin ja valinnaisen kielen tunnisteen ja palauttavat iteroitavan segmentointituloksen. Jokaisessa segmentissä `segment` on alkuperäisen tekstin osuus ja `index` aloitusasema. Loppuasema saadaan lausekkeella `index + segment.length`, jonka voi syöttää suoraan tekstimuotojen `Range`-olioon. Sanajakon yhteydessä voi lukea `isWordLike`-ominaisuuden määrittämään, onko kyseessä sana.
+NQILJfBfdj6pTFdTIR3VpQ Tyhjä merkkijono tuottaa nolla segmenttiä. Kun kielentunniste on tyhjä tai virheellinen, käytetään ajotoimintoympäristön oletuskielet. Jos ympäristössä ei ole `Intl.Segmenter`-olioita, palautetaan `undefined`, ja kutsuja määrittää varavalinnon. Esimerkiksi fonttikoon mukautus katkaisee rivit merkkikoodeilla, ja sanajoko animaatiot segmentoi tekstiä välilyöntejä pitkin, jotta liittos sanat eivät katkea.
+o1IxZbOjs68tDCLcfPAtQA Jokainen hienosarvuus käyttää vain viimeisimmän kielen segmentoijaa. Kielesvaihto ei muuta jo palautettuja tuloksia. Komponentti ei tallenna alkuperäistä tekstiä, joten siivous on turha.
+@README.md/fr/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Découpage du texte en mots et en graphèmes
+Ul7iwzSAr0gbRSeOpGcQpw La mise en page et les animations lettre par lettre partagent les règles de segmentation, en préservant les espaces, la ponctuation et les positions du texte d'origine. Les textes écrits en continu conviennent à l'affichage par mots, tandis que les diacritiques combinatoires et les émojis conviennent à l'affichage par graphèmes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Les deux fonctions reçoivent le texte d'origine et une étiquette de langue facultative, et renvoient un résultat de segmentation itérable. Pour chaque segment, `segment` est l'extrait du texte d'origine et `index` la position de départ. `index + segment.length` donne la position de fin, transmissible directement à `Range` d'un nœud de texte. En découpage par mots, on peut également lire `isWordLike` pour déterminer s'il s'agit d'un mot.
+NQILJfBfdj6pTFdTIR3VpQ Une chaîne vide produit zéro segment. Si l'étiquette de langue est vide ou invalide, la langue par défaut de l'environnement d'exécution est utilisée. Si `Intl.Segmenter` est absent, la valeur `undefined` est renvoyée et c'est à l'appelant de définir le comportement de repli. Par exemple, l'adaptation de la taille de police effectue le retour à la ligne par points de code, et les animations mot par mot découpent par espaces afin de ne pas séparer les textes écrits en continu.
+o1IxZbOjs68tDCLcfPAtQA Chaque granularité ne réutilise que le segmenteur de la langue la plus récente. Le changement de langue ne modifie pas les résultats déjà renvoyés. Le composant ne conserve pas le texte d'origine, aucun nettoyage n'est requis.
+@README.md/ga/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Deighil téacs de réir focal agus grafaim
+Ul7iwzSAr0gbRSeOpGcQpw Roinnonn cruthú téacs agus beochan carachtar ar charachtar riail roinnte céanna, ag coimeád spásán, poncú agus suíomh ón bhun-athróg. Oiriúnóidh gnáthchomharthaí do thaispeáint de réir focal, agus oiriúnóidh díacróin chomhcheangailte agus eimicí do thaispeáint de réir grafaim.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Glacann an dá fheidhm an bun-téacs agus taga teanga roghnach, agus filleann siad toradh roinnte in-eitrithe. Is frinn den bhun-téacs é `segment` i ngach codán, agus is é `index` an suíomh tosaigh. Faightear an suíomh deiridh le `index + segment.length`, atá in-ith ar `Range` nód téacs go díreach. Nuair a roinntear de réir focal, is féidir `isWordLike` a léamh chun a bhreithnú an bhfuil sé ina fhocal.
+NQILJfBfdj6pTFdTIR3VpQ Gineann téacs folamh nialas codáin. Nuair a bhíonn an taga teanga folamh nó neamhbhailí, úsáidtear teanga bhreisíneach an timpeallaidh rith. Nuair a bhíonn `Intl.Segmenter` ar easnamh sa timpeallacht, filleann sé `undefined`, agus cinneann an glaothach an iompar cúlaíoch. Mar shampla, roinnonn oiriúnú méid uimhreacha línte de réir códphointí, agus roinnonn beochan focal ar fhocal de réir spásán, ag seachaint gnáthchomharthaí a bhriseadh.
+o1IxZbOjs68tDCLcfPAtQA Athúsáideann gach gránuiltíocht roinnteoir teanga an teanga is déanaí amháin. Ní athraíonn athrú teanga na toraidheanna atá fillte cheana. Ní stórálfóidh an comhpháirt an bun-téacs, agus ní gá glantachán.
+@README.md/gd/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # A roinn teacsa a rèir facal is graifim
+Ul7iwzSAr0gbRSeOpGcQpw Tha clàr-ghrìthe is gluasad graifim-fhacaile a' co-roinne riaghailtean a roinn, a' gleidheadh falamhachd, comharran is suidheachaidhean anns an teacsa tùsail. Tha teacsa ceangailte freagarrach airson a shealltainn a rèir facal, agus tha comharran fuaime a chur ri chèile is eomaid freagarrach airson a shealltainn a rèir graifim.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Gabhaidh an dà fhunnsan an teacsa tùsail is comharra cainnt roghainneil, a' tilleadh toradh a roinn a dh'fhaodas a dh'fhoillseachadh. Tha `segment` anns gach roinn na snip den teacsa tùsail, agus tha `index` na shuidheachadh toisich. Gheibhear suidheachadh deireannach le `index + segment.length`, a ghabhas a chur gu `Range` nod teacsa gu dìreach. Nuair a thathar a' roinn a rèir facal, ghabhar `isWordLike` a leughadh gus faighinn a-maigh an robh e na fhacal.
+NQILJfBfdj6pTFdTIR3VpQ Bidh teacsa falamh a' cruthachadh neoni roinnean. Nuair a tha an comharra cainnt falamh no mì-dhligheach, cleachdar cànain àbhaisteach an àrainn. Nuair a tha `Intl.Segmenter` a dhìth san àrainn, tilleadh `undefined`, agus bidh an duine a thagraas a' co-dhùnadh dreach eile mar dhleastanas. Mar eisimpleir, gnothach meud clò a' roinn lìnre a rèir còd-poinnt, gluasad facal-facaile a' roinn a rèir falamhachd, gus seachad a dhèanamh air teacsa ceangailte a bhriseadh.
+o1IxZbOjs68tDCLcfPAtQA Aig gach ìre mionaideachd, cleachdar dìreach roinnear a' chiad chànain a chleachd. Chan atharraich cunntas cainnt toradh a chaidh a thilleadh. Chan sgiobair a' chom-phàirt an teacsa tùsail; chan fheum glanadh.
+@README.md/gl/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Dividir texto en palabras e grafemas
+Ul7iwzSAr0gbRSeOpGcQpw A composición tipográfica e a animación letra a letra comparten as regras de segmentación, conservando os espazos, a puntuación e as posicións do texto orixinal. Os textos de escritura continua convéñense para a visualización en palabras, mentres que os diacríticos combinados e os emojis convéñense para a visualización en grafemas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ As dúas funcións reciben o texto orixinal e unha etiqueta de idioma opcional, e devolven un resultado segmentado iterable. En cada segmento, `segment` é un fragmento do orixinal e `index` é a posición de inicio. Co `index + segment.length` obtense a posición de fin, que se pode pasar directamente ao `Range` do nodo de texto. Ao dividir en palabras, tamén se pode ler `isWordLike` para determinar se é unha palabra.
+NQILJfBfdj6pTFdTIR3VpQ Unha cadea baleira xera cero segmentos. Cando a etiqueta de idioma está baleira ou é inválida, úsase o idioma predeterminado do entorno de execución. Se o entorno carece de `Intl.Segmenter`, devólvese `undefined` e é o chamador o que determina a conducta alternativa. Por exemplo, a adaptación do tamaño da letra divide a liña por puntos de código, e a animación palabra a palabra divide por espazos, para evitar partir palabras de escritura continua.
+o1IxZbOjs68tDCLcfPAtQA Cada granularidade só reutiliza o segmentador da última lingua. Cambiar de lingua non altera os resultados xá devolvidos. O compoñente non garda o texto orixinal, polo que non precisa limpeza.
+@README.md/gu/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # શબ્દ અને ગ્રાફીમ મુજબ ટેક્સ્ટ વિભાજન
+Ul7iwzSAr0gbRSeOpGcQpw ટાઇપોગ્રાફી અને વર્ગ-દર-વર્ગ એનિમેશન બંને એક જ વિભાજન નિયમો શેર કરે છે, જે મૂળ ટેક્સ્ટમાંની ખાલી જગ્યા, ચિહ્નો અને સ્થાન સંભાળે છે. જોડાયેલ લખાણ શબ્દ સ્તરે પ્રદર્શિત કરવા માટે યોગ્ય છે, જ્યારે સંયુક્ત ધ્વનિ ચિહ્નો અને ઇમોજી ગ્રાફીમ સ્તરે પ્રદર્શિત કરવા માટે યોગ્ય છે.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ બંને ફંક્શન મૂળ ટેક્સ્ટ અને વૈકલ્પિક ભાષા ટેગ પ્રમાણે લે છે, ઈટરેબલ વિભાજન પરિણામ પરત કરે છે. દરેક `segment` એ મૂળ ટેક્સ્ટનો તારો છે, `index` શરૂઆતનો સ્થાન છે. `index + segment.length` વાપરેને અંતિમ સ્થાન મળે છે, જે સીધું ટેક્સ્ટ નોડની `Range` માં પસાર કરી શકાય છે. શબ્દ મુજબ વિભાજન કરતી વખતે `isWordLike` વાંચીને શબ્દ છે કે નહીં તે નક્કી કરી શકાય છે.
+NQILJfBfdj6pTFdTIR3VpQ ખાલી સ્ટ્રિંગ શૂન્ય સેગમેન્ટ ઉત્પન્ન કરે છે. ભાષા ટેગ ખાલી અથવા અમાલિક હોય ત્યારે, રનટાઇમ પર્યાવરણની ડિફૉલ્ટ ભાષા વાપરવામાં આવે છે. પર્યાવરણમાં `Intl.Segmenter` ન હોય તો `undefined` પરત કરવામાં આવે છે, બેકફોલ વર્તન કોલર દ્વારા નક્કી થાય છે. ઉદાહરણ તરીકે, ફોન્ટ સાઇઝ અડેપ્ટેશન કોડ પોઇન્ટ મુજબ લાઇન બ્રેક કરે છે, શબ્દ-દર-શબ્દ એનિમેશન ખાલી જગ્યા મુ
+o1IxZbOjs68tDCLcfPAtQA દરેક ગ્રેન્યુલારિટી માટે ફક્ત સૌથી અંતિમ ભાષાનો ટોકનાઇઝર પુનઃપ્રયોગ થાય છે. ભાષા બદલવાથી પાછા મળેલા પરિણામો પર કોઈ અસર પડતી નથી. કંપોનમેંટ મૂળ ટેક્સ્ટ સાચવતું નથી, તેથી સફાઈ જરૂરી નથી.
+@README.md/he/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # פיצול טקסט לפי מילים ולפי ליגרפים
+Ul7iwzSAr0gbRSeOpGcQpw פריסה ואנימציה תו־לתו משתמשים באותם כללי חיתוך, תוך שמירה על רווחים, סימני פיסול ומיקום בטקסט המקורי. טקסט רצוף מתאים להצגה לפי מילים, וסימני נגייה מורכבים ואמוג'י מתאימים להצגה לפי ליגרפים.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ שתי הפונקציות מקבלות את הטקסט המקורי וסימון שפה לא־חובה, ומחזירות תוצאת חיתוך איטרטיבית. בכל חלק, `segment` הוא קטע מהטקסט המקורי, ו־`index` הוא המיקום התחלתי. באמצעות `index + segment.length` מקבלים את המיקום הסופי, שאפשר להעביר ישירות ל־`Range` של צומת טקסט. בחיתוך לפי מילים ניתן גם לקרוא `isWordLike` כדי לקבוע אם מדובר במילה.
+NQILJfBfdj6pTFdTIR3VpQ מחרוזת ריקה מייצרת אפס חלקים. כאשר סימון השפה ריק או לא תקין, משתמשים בשפת ברירת המחדל של סביבת הרציה. אם `Intl.Segmenter` אינו זמין בסביבה, מוחזר `undefined` והקורא קובע את התנהגות הגיבוי. לדוגמה: התאמת גודל גופן חותכת שורות לפי נקודות קוד, ואנימציה מילית פוצלת לפי רווחים, כדי למנוע פירוק של טקסט רצוף.
+o1IxZbOjs68tDCLcfPAtQA בכל רמת חיתוך משתמשים רק במחצֵה של השפה האחרונה. החלפת שפה אינה משנה תוצאות שכבר הוחזרו. הרכיב אינו שומר את הטקסט המקורי, ואין צורך בניקוי.
+@README.md/hi/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # पद और ग्राफ़ीम के आधार पर पाठ का विभाजन
+Ul7iwzSAr0gbRSeOpGcQpw लेआउट और अक्षर-वार एनीमेशन दोनों एक ही विभाजन-नियमों का अनुसरण करते हैं, जिसमें मूल पाठ के विलयन, विराम चिह्न और स्थिति का संरक्षण होता है। संचयित लिपि के लिए शब्द-स्तरीय प्रदर्शन उपयुक्त है, जबकि संयुक्त स्वर-चिह्न और इमोजी के लिए ग्राफ़ीम-स्तरीय प्रदर्शन उपयुक्त है।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ दोनों फ़ंक्शन मूल पाठ और वैकल्पिक भाषा-लैबल स्वीकार करते हैं, तथा पुनरावर्तनीय विभाजन-परिणाम वापस करते हैं। प्रत्येक खंड का `segment` मूल पाठ का टुकड़ा है, `index` प्रारंभिक स्थिति है। समापन स्थिति प्राप्त करने के लिए `index + segment.length` का उपयोग करें, जिसे सीधे पाठ-नोड के `Range` में पास किया जा सकता है। शब्द-विभाजन में `isWordLike` का पठन कर यह भी निर्धारित किया जा सकता है कि वह शब्द है या नहीं।
+NQILJfBfdj6pTFdTIR3VpQ खाली स्ट्रिंग से शून्य खंड उत्पन्न होते हैं। भाषा-लैबल खाली या अमान्य होने पर, चालू-पर्यावरण की डिफ़ॉल्ट भाषा का उपयोग होता है। यदि पर्यावरण में `Intl.Segmenter` उपलब्ध नहीं है, तो `undefined` वापस किया जाता है, और फ़ॉलबैक व्यवहार आह्वानकर्ता तय करता है। उदाहरण के लिए, फ़ॉन्ट-आकार अनुकूलन कोड-पॉइंट के आधार पर पंक्ति-विभाजन करता है, और शब्द-वार एनीमेशन विलयन के आधार पर विभाजन करता है, ताकि संचयित लिपि का भंग न हो।
+o1IxZbOjs68tDCLcfPAtQA प्रत्येक विभाजन-स्तर केवल सबसे हाल की भाषा के टोक나이ज़र का पुनः-उपयोग करता है। भाषा बदलने से पूर्ववर्ती वापस-कृत परिणाम अपरिवर्तित रहते हैं। कंपोनेंट मूल पाठ संग्रहीत नहीं करते, अतः सफ़ाई की आवश्यकता नहीं होती।
+@README.md/hr/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Podjela teksta riječima i grafemima
+Ul7iwzSAr0gbRSeOpGcQpw Tipografija i animacija po znaku dijele ista pravila segmentiranja i zadržavaju razmake, interpunkcijske znakove i položaje iz izvornog teksta. Povezani tekstovi prikladni su za prikaz po riječima, a kombinacijski dijakritički znakovi i emojiji za prikaz po grafemima.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Obje funkcije primaju izvorni tekst i opcionalnu jezičnu oznaku te vraćaju iterabilan rezultat segmentiranja. Kod svakog segmenta, `segment` je odlomak izvornog teksta, a `index` početni položaj. `index + segment.length` daje završni položaj, koji se može izravno proslijediti `Range` čvoru teksta. Kod podjele po riječima, `isWordLike` omogućuje provjeru radi li se o riječi.
+NQILJfBfdj6pTFdTIR3VpQ Prazna niska rezultira s nula segmenata. Ako je jezična oznaka prazna ili nevažeća, koristi se zadani jezik okruženja izvršavanja. Ako okruženje nema `Intl.Segmenter`, vraća se `undefined`, a pozivnik određuje zamjensko ponašanje. Primjerice, prilagodba veličine pisma prelama po kodnim točkama, a animacija po riječima cijepa po praznim znakovima i izbjegava razdvajanje povezanih tekstova.
+o1IxZbOjs68tDCLcfPAtQA Svaka zrnatost ponovno koristi segmenter samo za najnoviji jezik. Prebacivanje jezika ne mijenja već vraćene rezultate. Komponenta ne pohranjuje izvorni tekst, pa nije potrebno čišćenje.
+@README.md/hu/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Szavas és grafémás alapú szegmensezés
+Ul7iwzSAr0gbRSeOpGcQpw A tipográfia és a karakterenkénti animáció közös szegmensezési szabályokat használ, megőrizve az eredeti szöveg szóközeit, írásjeleit és pozícióit. Az összevonva írt szövegek szavas megjelenítéshez illenek, a kombinált hangjelzések és az emoji-jeles szövegek grafémás megjelenítéshez.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Mindkét függvény az eredeti szöveget és egy opcionális nyelv-etikettét fogadja, és iterálható szegmensezési eredményt ad vissza. Minden szegmens `segment` mezője az eredeti szöveg egy szakasza, az `index` pedig a kezdőpozíció. A zárópozíciót az `index + segment.length` kifejezéssel kapjuk meg, amely közvetlenül átadható a szövegcsomópont `Range` objektumának. Szavas szegmensezésnél az `isWordLike` mező olvasásával megállapítható, hogy a szegmens szó-e.
+NQILJfBfdj6pTFdTIR3VpQ Az üres szöveg nulla szegmenst eredményez. Ha a nyelv-etikett üres vagy érvénytelen, a futtatási környezet nyelvi alapértéke használatba. Ha a környezet nem tartalmaz `Intl.Segmenter` objektumot, a függvény `undefined`-et ad vissza, és a felhívó oldalon áll a döntés a tartalék működésről. Például a betűnagyság-illesztés kódpont-alapon tör, a szavas animáció pedig szóközök mentén szegmensez, hogy elkerülje az összevonva írt szövegek szétszedését.
+o1IxZbOjs68tDCLcfPAtQA Minden granularitásnál csak a legutóbb használt nyelv szegmensezőjét újrahasznosítja. A nyelv váltása nem módosítja a már visszaadott eredményeket. A komponens nem tárolja az eredeti szöveget, ezért nincs szükség takarításra.
+@README.md/hy/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Տեքստի բառերով և գրաֆեմներով ճեղքել
+Ul7iwzSAr0gbRSeOpGcQpw Տիպագրությունը և նոճա-նոճ անիմացիան ընդհանուր բաժանման կանոններ են օգտագործում, պահպանելով բնօրինակում դատարկ տեղերը, կետագրությունը և դիրքերը: Շարունակական տեքստը հարմար է բառերով ցուցադրել, իսկ համադրված ձայնարանային նշաններն ու էմոջիները՝ գրաֆեմներով:
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Երկու ֆունկցիաներն էլ ստանում են բնօրինակ տեքստը և առընչելի լեզվի պիտակը, հետ են վերադարձնում իտերացիայի ենթակա բաժանման արդյունք: Բաժանումներից յուրաքանչյուրի `segment`-ը բնօրինակի խտորություն է, `index`-ը՝ սկզբնական դիրքը: `index + segment.length`-ով ստացվում է ավարտի դիրքը, որը կարելի է ուղղակի փոխանցել տեքստի հանգույցի `Range`-ին: Բառերով ճեղքելիս հնարավոր է կարդալ `isWordLike`՝ որոշելու համար, թե արդյոք բառ է:
+NQILJfBfdj6pTFdTIR3VpQ Կոնտ տեքստը զրգի բաժանում է: Եթե լեզվի պիտակը դատարկ կամ անվավեր է, օգտագործվում է կատարմամբ միջավայրի լեզվի պիտակը: Եթե միջավայրում չկա `Intl.Segmenter`, հետ է վերադարձվում `undefined`, և ձուլվող վարվեցքը որոշում է հրավիրող կողմը: Օրինակ՝ տառատեսակի չափի հարմարեցումը գիծերը կոդակետերով է բաժանում, նոճա-նոճ անիմացիան դատարկ տեղերով է ճեղքում, խուսափելով շարունակական տեքստը բաժանելուց:
+o1IxZbOjs68tDCLcfPAtQA Բաժանման յուրաքանչյուր մանրամուտությունը օգտագործում է միայն ամենավերջին լեզվի բաժանողը: Լեզվի փոփոխությունը չի փոխում արդեն վերադարձված արդյունքը: Կոմպոնենտը չի պահում բնօրինակը, մաքրանքի կարիք չկա:
+@README.md/id/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Memecah Teks Berdasarkan Kata dan Grafem
+Ul7iwzSAr0gbRSeOpGcQpw Penataan huruf dan animasi per karakter bersama-sama menggunakan aturan segmentasi, serta mempertahankan spasi, tanda baca, dan posisi di dalam teks asli. Teks serangkai cocok ditampilkan per kata, sedangkan tanda diakritik penggabungan dan emoji cocok ditampilkan per grafem.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Kedua fungsi menerima teks asli dan label bahasa opsional, lalu mengembalikan hasil segmentasi yang dapat diiterasi. Setiap `segment` adalah potongan teks asli, dan `index` adalah posisi awal. Gunakan `index + segment.length` untuk mendapatkan posisi akhir, yang dapat langsung diberikan ke `Range` pada node teks. Pada segmentasi per kata, Anda juga dapat membaca `isWordLike` untuk menentukan apakah potongan tersebut berupa kata.
+NQILJfBfdj6pTFdTIR3VpQ String kosong menghasilkan nol segmen. Jika label bahasa kosong atau tidak valid, gunakan bahasa bawaan lingkungan runtime. Jika lingkungan tidak memiliki `Intl.Segmenter`, kembalikan `undefined`; pemanggil menentukan perilaku cadangan. Misalnya, penyesuaian ukuran huruf melakukan perbaris berdasarkan code point, dan animasi per kata memecah berdasarkan spasi untuk menghindari memotong teks serangkai.
+o1IxZbOjs68tDCLcfPAtQA Setiap granularitas hanya menggunakan ulang segmenter dari satu bahasa terakhir yang digunakan. Mengganti bahasa tidak mengubah hasil yang sudah dikembalikan. Komponen tidak menyimpan teks asli, sehingga tidak perlu pembersihan.
+@README.md/is/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Skerja texta í orð og grafem
+Ul7iwzSAr0gbRSeOpGcQpw Setning og stafur-á-staf hreyfing deila skiptistuforskrifum og varðveita hvítaskurð, setningartök og staðsetning í frumtextanum. Samfelldur texti hentar vel til sýnis á orðagrunni, en samsett hljóðmerki og ímyndasymbl henta vel til sýnis á grafemagrunni.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Bæði fallin taka frumtexta og valkvæða tungumálavísu og skila ítarlegri skiptingu. `segment` í hverjum liði er hluti af frumtextanum, `index` er upphafsstaðsetning. Með `index + segment.length` fæst lokastaðsetning, sem hægt er að senda beint í `Range` textanóðu. Við orðaskiptingu er einnig mögulegt að lesa `isWordLike` til að meta hvort um orð sé ræðis.
+NQILJfBfdj6pTFdTIR3VpQ Tómr strengur skilar núlli liðum. Þegar tungumálavísan er tóm eða ógild notast við sjálfgefið tungumál í hlaupsumhverfi. Ef `Intl.Segmenter` vantar í umhverfið er `undefined` skilað og boðandi ákvarðar sjálfgefna áttakuna. Til dæmis leturstærðarhópasskráing brýtur línur eftir kóðapunktum, orðhreyfing skilar eftir hvítaskurðum, til að forðast að skera í sundur samfelldan texta.
+o1IxZbOjs68tDCLcfPAtQA Hver skiptistugerð endurnýtar aðeins skiptistufallið fyrir nýlegasta tungumálið. Tungumálsbreyting breytir ekki skildum niðurstöðum. Einingin geymir ekki frumtexta, engin hreinsun nauðsynleg.
+@README.md/it/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentazione del testo per parole e grafemi
+Ul7iwzSAr0gbRSeOpGcQpw La composizione tipografica e le animazioni carattere per carattere condividono le regole di segmentazione, preservando gli spazi, la punteggiatura e le posizioni del testo originale. I testi in forma concatenata si prestano alla visualizzazione per parola; i diacritici combinati e gli emoji si prestano alla visualizzazione per grafema.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Entrambe le funzioni accettano il testo originale e un tag linguistico opzionale, restituendo un risultato iterabile di segmenti. Per ciascun segmento, `segment` è un frammento del testo originale e `index` è la posizione iniziale. Con `index + segment.length` si ottiene la posizione finale, che può essere passata direttamente alla `Range` di un nodo di testo. Nella segmentazione per parola è inoltre possibile leggere `isWordLike` per verificare se si tratta di una parola.
+NQILJfBfdj6pTFdTIR3VpQ Una stringa vuota produce zero segmenti. Se il tag linguistico è vuoto o non valido, viene utilizzata la lingua predefinita dell'ambiente di esecuzione. Se nell'ambiente manca `Intl.Segmenter`, viene restituito `undefined` e spetta al chiamante decidere il comportamento di fallback. Ad esempio, l'adattamento della dimensione del carattere interviene sul cambio riga per codici, mentre l'animazione parola per parola segmenta per spazi bianchi, evitando di spezzare testi concatenati.
+o1IxZbOjs68tDCLcfPAtQA Ogni livello di granularietà riusa solo il segmentatore della lingua più recente. Il cambio di lingua non modifica i risultati già restituiti. Il componente non conserva il testo originale, quindi non è necessaria alcuna operazione di pulizia.
+@README.md/ja/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # 単語と文字素でテキストを分割する
+Ul7iwzSAr0gbRSeOpGcQpw レイアウトと文字単位のアニメーションは同じセグメント化ルールを共有し、原文の空白、句読点、位置を保持します。連写テキストは単語単位での表示に適し、複合音符記号や絵文字は文字素単位での表示に適しています。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ 両関数は原文と任意の言語タグを受け取り、反復可能なセグメント結果を返します。各セグメントの `segment` は原文の断片、`index` は開始位置です。`index + segment.length` で終了位置を求め、テキストノードの `Range` に直接渡せます。単語単位の分割では、`isWordLike` を読むことで単語かどうかを判断できます。
+NQILJfBfdj6pTFdTIR3VpQ 空の文字列はセグメントをゼロ件生成します。言語タグが空または無効な場合、実行環境のデフォルト言語を使用します。環境に `Intl.Segmenter` が存在しない場合は `undefined` を返し、フォールバック挙動は呼び出し側が決定します。例えば、フォントサイズの適応はコードポイント単位で行分割し、単語単位のアニメーションは空白で分割して連写テキストを壊さないようにします。
+o1IxZbOjs68tDCLcfPAtQA 各粒度では、直近に使用した言語のセグメンターのみを再利用します。言語を切り替えても、返された結果は変わりません。コンポーネントは原文を保持しないため、クリーンアップは不要です。
+@README.md/ka/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ტექსტის სიტყვებად და გრაფემებად დაყოფა
+Ul7iwzSAr0gbRSeOpGcQpw რასწერა და ასო-ასო ანიმაცია იზიარებს ერთსა და იმავე დაყოფის წესს; საწყის ტექსტში ცარიელი სივრცეები, მარკები და პოზიციები ინარჩუნდება. უშორისი ტექსტი სიტყვების დონეზე ჩვენებას ემსახურება, ხოლო შემატებადი დიაკრიტიკული ნიშნები და ემოჯები — გრაფემების დონეზე.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ორივე ფუნქცია მიიღებს საწყის ტექსტს და არაავალდებულო ენის აღნიშვნას და დაუბრუნებს იტერაციად დაყოფის შედეგს. თითოეული სეგმენტის `segment`-ი საწყის ტექსტის ფრაგმენტია, `index` — საწყისი პოზიცია. `index + segment.length`-ით მიიღებთ საბოლოო პოზიციას, რომელიც პირდაპირ შეგიძლიათ გადმოცეთ ტექსტის კვანცის `Range`-ს. სიტყვების მიხედვით დაყოფისას `isWordLike`-ს კითხვით გაარჩევთ, ხომ არ არის სიტყვა.
+NQILJfBfdj6pTFdTIR3VpQ ცარიელი სტრინგი იძლევა ნულ სეგმენტს. ენის აღნიშვნის სიცარიელის ან არასწორობის შემთხვევაში გამოიყენება ჩამუშავების გარემოს ნაგულისხმები ენა. `Intl.Segmenter`-ის არარსებობის შემთხვევაში დამიბრუნებულია `undefined`, სანაშენო ქმედების გადაწყვეტა მწოდენის ხელშია. მაგალითად, ფონტის ზომის ადაპტაცია კოდის კვანცებით წრფეს ჭამს, სიტყვა-სიტყვის ანიმაცია ცარიელი სივრცით იყოფება, რათა უშორისი ტექსტი არ დაიშალოს.
+o1IxZbOjs68tDCLcfPAtQA თითოეული მასშტაბი მხოლოდ ბოლო ენის სეგმენტატორს იყენებს. ენის შეცვლა უკვე დამბრუნებულ შედეგებს არ ცვლის. კომპონენტი საწყის ტექსტს არ ინახავს, გასუფთავება სავალდებულო არ არის.
+@README.md/kk/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Мәтінді сөз бен графема бойынша бөлшектеу
+Ul7iwzSAr0gbRSeOpGcQpw Композиция мен әріп-әріп анимациясы бөлшектеу ережелерін ортақ пайдаланады, бастапқы мәтіндегі бос орынды, тыныс белгілерін және олардың орнын сақтайды. Жалғас жазылатын мәтін сөз бойынша көрсетуге қолайлы, ал жинақталған дыбыс белгілері мен эмодзи графема бойынша көрсетуге қолайлы.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Екі функция да бастапқы мәтін мен қажетті емес тіл белгісін қабылдап, итерацияға жарамды бөлшектеу нәтижелерін қайтарады. Әр бөлімдегі `segment` бастапқы мәтін үзіндісін, ал `index` бастапқы позицияны білдіреді. Аяқтау позициясын `index + segment.length` арқылы алуға болады, оны мәтін торапшысының `Range`-ына тікелей беру мүмкін. Сөз бойынша бөлгенде `isWordLike` арқылы сөз екенін анықтауға болады.
+NQILJfBfdj6pTFdTIR3VpQ Бос тіркес нөл бөлім береді. Тіл белгісі бос немесе жарасымсыз болса, орындау ортасының негізгі тілі қолданылады. Ортада `Intl.Segmenter` жоқ болса, `undefined` қайтарылып, қалған мінез-құлықты шақырушы анықтайды. Мысалы, қаріп өлшемін сәйкестендіру код нүктесі бойынша жолды бөледі, ал сөз-сөз анимациясы бос орын бойынша бөліп, жалғас жазылатын мәтінді үзбейді.
+o1IxZbOjs68tDCLcfPAtQA Әр бөлшектеу деңгейі тек ең соңғы қолданылған тілдің сөз бөлгішін қайта пайдаланады. Тілді ауыстыру қайтарылған нәтижелерді өзгертпейді. Құрамдас бөлік бастапқы мәтінді сақтамайды, сондықтан тазалау қажет емес.
+@README.md/km/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # បំបែកអត្តបទតាមពាក្យ និងអក្សរ
+Ul7iwzSAr0gbRSeOpGcQpw ចម្រោះអក្សរ និងចលនាអក្សរម្លឹកមួយ ប្រើរួមក្បួនបំបែក រក្សាកន្លែងទទេ ចំណុច និងទីតាំងក្នុងអត្តបទដើម។ អក្សរភ្ជាប់គ្នាសម្របសម្រាមបង្ហាញតាមពាក្យ រីឯជួរសញ្ញាសម្លេង និងសញ្ញាមុខសម្របសម្រាមបង្ហាញតាមអក្សរ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ អនុគមន៍ទាំងពីរទទួលអត្តបទដើម និងពាក្យសម្គាល់ភាសា (មិនចាំបាច់) ត្រឡប់លទ្ធផលបំបែកដែលអាចធ្វើរាល់។ ក្នុងមួយឈុត `segment` គឺជាផ្នែកអត្តបទដើម `index` គឺជាទីតាំងចាប់ផ្តើម។ ប្រើ `index + segment.length` ដើម្បីទទួលបានទីតាំងបញ្ចប់ អាចផ្តល់ផ្ទាល់ទៅ `Range` នៃកន្សោមអត្តបទ។ នៅពេលបំបែកតាមពាក្យ ក៏អាចអាន `isWordLike` ដើម្បីកំណត់ថាត្រូវជាពាក្យឬផ្ទុយ។
+NQILJfBfdj6pTFdTIR3VpQ ខ្ញែកទទេបង្កឈុតសូន្យ។ នៅពេលពាក្យសម្គាល់ភាសាទទេ ឬមិនមានប្រសិទ្ធភាព ប្រើភាសាលំនាំដើមនៃបរិវេណដំណើរការ។ បរិវេណមិនមាន `Intl.Segmenter` ត្រឡប់ `undefined` ដោយខាងករណីកំណត់ម៉ូលបម្រុង។ ឧទាហរណ៍ ការសមស្របទំហំអក្សរបំបែកខ្សែតាមកូដ ចលនាពាក្យមួយម្តងបំបែកតាមកន្លែងទទេ ជៀសវាងបំបែកអក្សរភ្ជាប់។
+o1IxZbOjs68tDCLcfPAtQA មួយកម្រិតគ្រាន់តែប្រើត្រឡែងម៉ាស៊ីនបំបែកពាក្យនៃភាសាថ្មីបំផុត។ ការប្តូរភាសាមិនផ្លាស់ប្តូរលទ្ធផលដែលបានត្រឡប់ទេ។ ផ្នែកមិនរក្សាអត្តបទដើម មិនចាំបាច់សម្អាត។
+@README.md/kn/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ಪದ ಮತ್ತು ಗ್ರಾಫೀಮ್‌ಗಳ ಪ್ರಕಾರ ಪಠ್ಯವನ್ನು ವಿಭಜಿಸುವುದು
+Ul7iwzSAr0gbRSeOpGcQpw ಲೇಔಟ್ ಮತ್ತು ಅಕ್ಷರ-ಹಂತದ ಅ್ಯಾನಿಮೇಶನ್‌ಗಳು ವಿಭಜನೆ ನಿಯಮಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ, ಮೂಲ ಪಠ್ಯದ ಬಿಲ್ವ, ಸ್ಥೂಪ್ತಿಮುಗಳು ಮತ್ತು ಸ್ಥಾನವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಸಂಯೋಜಿತ ಪಠ್ಯ ಪದ-ಮಟ್ಟದ ಪ್ರದರ್ಶನಕ್ಕೆ ಸೂಕ್ತ, ಸಂಯೋಜಿತ ಧ್ವನಿಚಿಹ್ನೆಗಳು ಮತ್ತು ಇಮೋಜಿಗಳು ಗ್ರಾಫೀಮ್-ಮಟ್ಟದ ಪ್ರದರ್ಶನಕ್ಕೆ ಸೂಕ್ತ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ಎರಡೂ ಫಂಕ್ಷನ್‌ಗಳು ಮೂಲ ಪಠ್ಯ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಬಹುದಾದ ಭಾಷೆ ಟ್ಯಾಗ್ ಅನ್ನು ಗ್ರಹಿಸಿ, ಪುನರಾವರ್ತನೀಯ ವಿಭಜನೆ ಫಲಿತಾಂಶವನ್ನು ಪರಿಹಿಸುತ್ತವೆ. ಪ್ರತಿ ವಿಭಾಗದ `segment` ಮೂಲದ ಒಂದು ಖಂಡವಾಗಿದ್ದು, `index` ಪ್ರಾರಂಭ ಸ್ಥಾನವಾಗಿದೆ. `index + segment.length` ಬಳಸಿ ಅಂತ್ಯ ಸ್ಥಾನವನ್ನು ಪಡೆಯಬಹುದು, ಇದನ್ನು ನೇರವಾಗಿ ಪಠ್ಯ ನೋಡ್‌ನ `Range` ಗೆ ಕಳುಹಿಸಬಹುದು. ಪದ-ಪ್ರಕಾರ ವಿಭಜನೆಯಲ್ಲಿ `isWordLike` ಅನ್ನು ಓದಿ ಪದವೇ ಅಥವಾ ಅಲ್ಲವೆಂದು ನಿರ್ಧರಿಸಬಹುದು.
+NQILJfBfdj6pTFdTIR3VpQ ಖಾಲಿ ಸ್ಟ್ರಿಂಗ್ ಶೂನ್ಯ ವಿಭಾಗಗಳನ್ನು ಉತ್ಪಾದಿಸುತ್ತದೆ. ಭಾಷೆ ಟ್ಯಾಗ್ ಖಾಲಿ ಅಥವಾ ಅಮಾನ್ಯವಾಗಿದ್ದಾಗ, ರನ್‌ಟೈಮ್ ಪರಿಸರದ ಡೀಫಾಲ್ಟ್ ಭಾಷೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ. ಪರಿಸರದಲ್ಲಿ `Intl.Segmenter` ಇಲ್ಲದಿದ್ದಾಗ `undefined` ಅನ್ನು ಪರಿಹಿಸಲಾಗುತ್ತದೆ, ಫಾಲ್‌ಬ್ಯಾಕ್ ವರ್ತನೆಯನ್ನು ಕಾಲ್ ಮಾಡುವವರು ನಿರ್ಧರಿಸುತ್ತಾರೆ. ಉದಾಹರಣೆಗೆ, ಫಾಂಟ್ ಗಾತ್ರ ಪರಿಹರಣೆ ಕೋಡ್ ಪಾಯಿಂಟ್‌ಗಳ ಪ್ರಕಾರ ಪದಗಳನ್ನು ವಿಭಜಿಸುತ್ತದೆ, ಪದ-ದರ-ಪದ ಅ್ಯಾನಿಮೇಶನ್ ಬಿಲ್ವ ಪ್ರಕಾರ ವಿಭಜಿಸಿ ಸಂಯೋಜಿತ ಪಠ್ಯವನ್ನು ಒಡೆಯದಿರಲು.
+o1IxZbOjs68tDCLcfPAtQA ಪ್ರತಿ ಗರಿತೆಯು ಕೊನೆಯ ಬಳಸಿದ ಭಾಷೆಯ ವಿಭಾಜಕವನ್ನು ಮಾತ್ರ ಪುನಃಬಳಕೆ ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ. ಭಾಷೆ ಬದಲಿಸಿದರೂ ಈಗಾಗಲೇ ಪರಿಹಿಸಿದ ಫಲಿತಾಂಶಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. ಕಾಂಪೋನೆಂಟ್ ಮೂಲ ಪಠ್ಯವನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ, ಸ್ವಚ್ಛಗೊಳಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.
+@README.md/ko/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # 단어와 글자소 기준으로 텍스트 분할
+Ul7iwzSAr0gbRSeOpGcQpw 타이포그래피와 글자별 애니메이션은 분할 규칙을 공유하며, 원문의 공백·문장 부호·위치를 보존합니다. 연결 문자는 단어별 표시에, 조합 음부호와 이모지는 글자소별 표시에 적합합니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ 두 함수 모두 원문과 선택적 언어 태그를 입력으로 받아 반복 가능한 분할 결과를 반환합니다. 각 세그먼트의 `segment`는 원문의 조각이고, `index`는 시작 위치입니다. `index + segment.length`로 끝 위치를 구할 수 있으며, 이를 텍스트 노드의 `Range`에 바로 전달할 수 있습니다. 단어별로 분할할 때는 `isWordLike`를 읽어서 단어 여부도 확인합니다.
+NQILJfBfdj6pTFdTIR3VpQ 빈 문자열은 세그먼트 0개를 생성합니다. 언어 태그가 비어 있거나 유효하지 않으면 런타임 환경의 기본 언어를 사용합니다. 환경에 `Intl.Segmenter`가 없으면 `undefined`를 반환하고, 폴백 동작은 호출 측에서 결정합니다. 예를 들어 글자 크기 자동 조정은 코드 포인트 기준으로 줄바꿈하고, 단어별 애니메이션은 공백 기준으로 분할하여 연결 문자가 분리되지 않도록 합니다.
+o1IxZbOjs68tDCLcfPAtQA 각 분할 단위별로 가장 최근 언어의 세그멘터만 재사용합니다. 언어를 변경해도 이미 반환된 결과는 변하지 않습니다. 컴포넌트는 원문을 저장하지 않으므로 정리할 필요가 없습니다.
+@README.md/ku/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Li gorî peyvan û grafeman nivîsê dabeş bike
+Ul7iwzSAr0gbRSeOpGcQpw Sazkirin û anîmasyona her tîpê hevpar in di qaîdeyên dabeşkirinê de, valahî, nîşaneyên xwendinê û cihên di nivîsa orîjînal de biparêzin. Nivîsa bi hev ve nivîsandî ji bo nîşandana li gorî peyvan guncaw e, nîşaneyên dengî yên yekbûyî û emojî jî ji bo nîşandana li gorî grafeman guncaw in.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Her du fonksiyon nivîsa orîjînal û nîşaneya zimanê ya vebijarkî werdigirin û encamên dabeşkirî yên vegerbar vedigerînin. `segment` ya her beşê beşeke nivîsa orîjînal e, `index` jî cihê destpêkê ye. Bi `index + segment.length` cihê dawiyê tê bidestxistin, ku dikare rasterast ji `Range` ya girêka nivîsê re were şandin. Dema dabeşkirin li gorî peyvan tê kirin, `isWordLike` jî dikare were xwendin da ku were zanîn ka peyv e an na.
+NQILJfBfdj6pTFdTIR3VpQ Rêzika vala sifir beş çêdike. Dema nîşaneya zimanê vala an nederbasdar be, zimanê xwerû yê jîngeha xebitandinê tê bikaranîn. Dema `Intl.Segmenter` di jîngehê de tune be, `undefined` tê vegerandin, û kiryar biryarê li ser tevgera paşvekêşanê dide. Bo nimûne, lihevhatina mezinahiya tîpan li gorî xalên kodê rêzê dişkîne, anîmasyona peyv bi peyv jî li gorî valahiyan dabeş dike, da ku nivîsa bi hev ve nivîsandî neyê veqetandin.
+o1IxZbOjs68tDCLcfPAtQA Her astek tenê dabeşkera zimanê herî dawî ji nû ve bikar tîne. Guhertina ziman encamên ku berê hatine vegerandin naguherîne. Pêkhate nivîsa orîjînal naparêze, ji ber vê yekê hewceyî paqijkirinê nîne.
+@README.md/ky/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Сөздөр жана графемалар боюнча текстти бөлүү
+Ul7iwzSAr0gbRSeOpGcQpw Тиректирүү жана графема-графема анимация бир эле бөлүү эрежелерин колдонушат жана баштапкы тексттеги боштуктарды, тилче белгилерди жана орундарды сактайт. Боштуксуз жазылуучу текст сөз боюнча көрсөтүүгө ылайыктуу, ал эми бирикмелий фонетикалык белгилер жана эмодилер графема боюнча көрсөтүүгө ылайыктуу.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Эки функция да баштапкы текстти жана милдети жок тил этикетин алып, итерацияга ылайыктуу бөлүктөрдүн натыйжасын кайтарат. Ар бир бөлүктүн `segment` мааниси баштапкы тексттин үлгүсү, `index` – баштоо орду. `index + segment.length` аркылуу аяктоо орду алынып, ал текст түйүнүнүн `Range` объектине түз өткөрүлөт. Сөз боюнча бөлгөндө `isWordLike` аркылуу сөз боло-болбогонун текшерүүгө да болот.
+NQILJfBfdj6pTFdTIR3VpQ Бош сап нөл бөлүк берет. Тил этикеты бош же жараксыз болсо, иш жүзүндөгү чөйрөнүн тили колдонулат. Чөйрөдө `Intl.Segmenter` жок болсо `undefined` кайтарылып, резервдик аракетти чакыруучу аныктайт. Мисалы, шрифт өлчөмүнө ыңгайлаштыруу коддук чекиттер боюнча жолду бөлөт, сөз-сөз анимация боштуктар боюнча бөлөт, боштуксуз жазылуучу текстти бөлүп коюудан сактанат.
+o1IxZbOjs68tDCLcfPAtQA Ар бир гранулалык деңгээлде акыркы тилдин сегментаторун гана кайра колдонулат. Тилди алмаштыруу мурун кайтарылган натыйжаларды өзгөртпөйт. Компонент баштапкы текстти сактабайт, тазалоо зарыл эмес.
+@README.md/lo/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ແບ່ງຂໍ້ຄວາມຕາມຄຳ ແລະ ໜ່ວຍອັກສອນ
+Ul7iwzSAr0gbRSeOpGcQpw ການຈັດໜ້າ ແລະ ການເຄື່ອນໄຫວແບບລະອັກສອນໃຊ້ກົດການແບ່ງພາກດຽວກັນ ໂດຍຮັກສາຊ່ອງວ່າງ ໝາຍເລຂ ແລະ ຕຳແໜ່ງໃນຂໍ້ຄວາມຕົ້ນສະບັບໄວ້. ຂໍ້ຄວາມທີ່ເຊື່ອມກັນເໝາະສົມທີ່ຈະສະແດງເປັນຄຳ ສ່ວນສັນຍາລັກສຽງທີ່ປະກອບກັນ ແລະ ເມມໂຊໄຣເໝາະສົມທີ່ຈະສະແດງເປັນໜ່ວຍອັກສອນ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ທັງສອງຟັງຊັນຮັບຂໍ້ຄວາມຕົ້ນສະບັບ ແລະ ປ້າຍກຳກັບພາສາທີ່ເລືອກໄດ້ ແລ້ວສົ່ງຄືນຜົນການແບ່ງພາກທີ່ສາມາດເຮັດຊ້ຳໄດ້. `segment` ຂອງແຕ່ລະພາກແມ່ນສ່ວນຂອງຂໍ້ຄວາມຕົ້ນສະບັບ `index` ແມ່ນຕຳແໜ່ງເລີ່ມຕົ້ນ. ໃຊ້ `index + segment.length` ເພື່ອຫາຕຳແໜ່ງສິ້ນສຸດ ເຊິ່ງສາມາດສົ່ງໂດຍກົງໄປຍັງ `Range` ຂອງໂນດຂໍ້ຄວາມໄດ້. ເມື່ອແບ່ງຕາມຄຳ ຍັງສາມາດອ່ານ `isWordLike` ເພື່ອກວດສອບວ່າເປັນຄຳຫຼືບໍ່.
+NQILJfBfdj6pTFdTIR3VpQ ຂໍ້ຄວາມວ່າງຈະສ້າງເປັນສູນພາກ. ຖ້າປ້າຍກຳກັບພາສາວ່າງ ຫຼື ບໍ່ຖືກຕ້ອງ ຈະໃຊ້ພາສາໂດຍປົກກະຕິຂອງສະພາບແວດລ້ອມການດຳເນີນງານ. ຖ້າສະພາບແວດລ້ອມບໍ່ມີ `Intl.Segmenter` ຈະສົ່ງຄືນ `undefined` ແລະ ຜູ້ເອີ້ນໃຊ້ຈະເປັນຜູ້ກຳນົດການດຳເນີນງານສຳຮອງ. ຕົວຢ່າງເຊັ່ນ ການປັບຂະໜາດຕົວອັກສອນແບ່ງແຖວຕາມຈຸດລະຫັດ ການເຄື່ອນໄຫວແບບລະຄຳແບ່ງຕາມຊ່ອງວ່າງ ເພື່ອຫຼີກລ່ຽງການແຍກຂໍ້ຄວາມທີ່ເຊື່ອມກັນ.
+o1IxZbOjs68tDCLcfPAtQA ແຕ່ລະລະດັບການແບ່ງຈະນຳໃຊ້ເຄື່ອງແບ່ງຄຳຂອງພາສາລ່າສຸດທີ່ເຄີຍໃຊ້ຊ້ຳ. ການປ່ຽນພາສາຈະບໍ່ປ່ຽນຜົນທີ່ໄດ້ສົ່ງຄືນໄປແລ້ວ. ອົງປະກອບບໍ່ໄດ້ເກັບຮັກສາຂໍ້ຄວາມຕົ້ນສະບັບ ຈຶ່ງບໍ່ຈຳເປັນຕ້ອງລ້າງຂໍ້ມູນ.
+@README.md/lt/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Teksto skaidymas pagal žodžius ir grafemus
+Ul7iwzSAr0gbRSeOpGcQpw Teksto išdėstymas ir po-simbolių animacija naudoja bendras skaidymo taisykles, išlaikydamos originalo tuštumus, skyrio ženklus ir pozicijas. Neskillamai rašomam tekstu tinka rodymas žodžiais, o derinamiesiems diakritiniams ženkliams ir emodži – grafemais.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Abi funkcijos priima originalą ir neprivalomą kalbos žymuą, grąžina iteruojamą skaidymo rezultatą. Kiekviename skyriuje `segment` yra originalo fragmentas, `index` – pradinė pozicija. `index + segment.length` duoda pabaigos poziciją, kurią galima tiesiog perduoti teksto mazgo `Range`. Skaidant pagal žodžius galima perskaityti `isWordLike` ir nustatyti, ar tai žodis.
+NQILJfBfdj6pTFdTIR3VpQ Tuščia eilutė sukuria nulinį skyrių skaičių. Kai kalbos žymuo tuščias arba netinkamas, naudojama vykdančiosios aplinkos nutylėjimo kalba. Kai aplinkoje nėra `Intl.Segmenter`, grąžinamas `undefined`, o rezervinę elgseną nustato kvietėjas. Pavyzdžiui, šrifto dydžio pritaikymui perkarpimas atliekamas pagal kodinius taškus, o žodžių animacijoje skaidymas atliekamas pagal tuštumus, išvengiant neskillamai rašomo teksto ardymo.
+o1IxZbOjs68tDCLcfPAtQA Kiekvienas skaidymo lygis naudoja tik paskutinės kalbos segmentatorių. Kalbos keitimas nekeičia jau grąžintų rezultatų. Komponentai nesaugo originalo, todėl valymo nereikia.
+@README.md/lv/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Teksta sadalīšana pa vārdiem un grafēmām
+Ul7iwzSAr0gbRSeOpGcQpw Tipogrāfijā un rakstu-zimi animācijā izmanto kopīgus sadalīšanas noteikumus, saglabājot oriģinālā teksta tukšumus, interpunkcijas un pozīcijas. Sakopto rakstu tekstu labāk attēlot pa vārdiem, kombinētās transkripcijas zīmes un emotikonas — pa grafēmām.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Abas funkcijas saņem oriģinālo tekstu un izvēles iespējamu valodas etiķeti un atgriež iterējamu sadalīšanas segmentu kolekciju. Katra segmenta lauks `segment` ir oriģinālā teksta fragments, `index` ir sākuma pozīcija. Ar `index + segment.length` iegūstam beigu pozīciju, kuru var tieši nodot teksta mezgla `Range`. Sadalot pa vārdiem, ir pieejams `isWordLike`, lai noteiktu, vai fragments atbilst vārdam.
+NQILJfBfdj6pTFdTIR3VpQ Tukša virkne dod nulle segmentu. Ja valodas etiķete ir tukša vai nederīga, tiek izmantota izpildes vides noklusētā valoda. Ja videi trūkst `Intl.Segmenter`, atgriež `undefined`, un rezerves uzvedumu nosaka izsaukējs. Piemēram, fonta liela pielāgošanā rindu pārtraukumi notiek pa kodzīmēm, pa-vārdiem animācijā sadalīšana notiek pa tukšumiem, lai nesajauktu sakopto rakstu zīmes.
+o1IxZbOjs68tDCLcfPAtQA Katrai sadalīšanas smalkumai tiek atkārtoti izmantots tikai pēdēji lietotās valodas vārdosdalītājs. Valodas maiņa nemaina jau atgūtos rezultātus. Komponents nesaglabā oriģinālo tekstu, tāpēc iztīrīšana nav nepieciešama.
+@README.md/mk/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Сегментирање текст по зборови и графеми
+Ul7iwzSAr0gbRSeOpGcQpw Типографијата и анимацијата по знаци ги делат истите правила за сегментирање, при што се зачувуваат празнините, интерпункцијата и позициите од изворниот текст. Споените писма се погодни за прикажување по зборови, а комбинирачките дијакритички знаци и емотиконите се погодни за прикажување по графеми.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Двете функции примаат изворен текст и опционална ознака за јазик и враќаат резултат што може да се итерира. Секој сегмент има `segment` како дел од изворниот текст и `index` како почетна позиција. Крајната позиција се добива со `index + segment.length` и може директно да се пренесе на `Range` на текстуалниот јазол. При сегментирање по зборови, може да се прочита и `isWordLike` за да се утврди дали се работи за збор.
+NQILJfBfdj6pTFdTIR3VpQ Празна низа дава нула сегменти. Кога ознаката за јазик е празна или неважечка, се користи стандардниот јазик на околината. Ако околината нема `Intl.Segmenter`, се враќа `undefined`, а повикувачот одлучува за резервното однесување. На пример, прилагодувањето на големината на фонтот врши пренос по кодни точки, а анимацијата збор по збор се сегментира по празни места, за да не се разделуваат споените писма.
+o1IxZbOjs68tDCLcfPAtQA За секоја грануларност се реупотребува само сегментаторот за најновиот јазик. Промената на јазикот не ги менува веќе вратените резултати. Компонентата не го зачувува изворниот текст, па не е потребно чистење.
+@README.md/ml/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # വാക്കുകളും ഗ്രഫീംകളും അനുസരിച്ച് ടെക്സ്റ്റ് സെഗ്മെന്റ് ചെയ്യുക
+Ul7iwzSAr0gbRSeOpGcQpw ടൈപോഗ്രഫിയും അക്ഷരം-അക്ഷരം അനിമേഷനും സെഗ്മെന്റേഷൻ നിയമങ്ങൾ പങ്കിടുന്നു; യഥാർത്ഥ ടെക്സ്റ്റിലെ വെളി, അറവ്ചിഹ്നങ്ങളും അവയുടെ സ്ഥാനങ്ങളും സംരക്ഷിക്കപ്പെടുന്നു. ഏകീകൃതമായി എഴുതുന്ന ലിപികൾ വാക്കുകൾ അനുസരിച്ച് പ്രദർശിപ്പിക്കുന്നതിന് അനുയോജ്യമാണ്; കൂട്ടിച്ചേർന്ന ധ്വനി-സൂചകങ്ങളും ഇമോജികളും ഗ്രഫീം അനുസരിച്ച് പ്രദർശിപ്പിക്കുന്നതിന് അനുയോജ്യമാണ്.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ രണ്ട് ഫംഗ്ഷനുകളും യഥാർത്ഥ ടെക്സ്റ്റും ഓപ്ഷണൽ ഭാഷ ടാഗും സ്വീകരിക്കുന്നു, ഇറ്ററേബിൾ സെഗ്മെന്റേഷൻ ഫലം ലഭിക്കുന്നു. ഓരോ സെഗ്മെന്റിന്റെ `segment` യഥാർത്ഥ ടെക്സ്റ്റ് ഖണ്ഡമാണ്, `index` തുടക്ക സ്ഥാനമാണ്. `index + segment.length` ഉപയോഗിച്ച് അവസാന സ്ഥാനം കണ്ടെത്താം; അത് നേരിട്ട് ടെക്സ്റ്റ് നോഡിന്റെ `Range`-ൽ നൽകാം. വാക്കുകൾ അനുസരിച്ച് സെഗ്മെന്റ് ചെയ്യുമ്പോൾ `isWordLike` വായിച്ച് അത് വാക്കാണ് എന്ന് ഉറപ്പിക്കാം.
+NQILJfBfdj6pTFdTIR3VpQ ഖല ടെക്സ്റ്റ് ഏതെങ്കിലും സെഗ്മെന്റുകളും ഉണ്ടാക്കുന്നില്ല. ഭാഷ ടാഗ് খালി അല്ലെങ്കിൽ അനിർധാരണയാണെങ്കിൽ, റണ്ണൈംഗ് ഏരിയുടെ ഡിഫോൾട്ട് ഭാഷ ഉപയോഗിക്കുന്നു. പരിസ്ഥിതിയിൽ `Intl.Segmenter` ഇല്ലെങ്കിൽ `undefined` റിട്ടേൺ ചെയ്യുന്നു; ഫോൾബാക്ക് പെരുമാറ്റം വിളിക്കുന്നവർ തീരുമാനിക്കുന്നു. ഉദാഹരണത്തിന്, ഫോണ്ട് സൈസ് അഡാപ്റ്റേഷൻ കോഡ് പോയിന്റുകൾ അനുസരിച്ച് വെട്ടിച്ച് എഴുതുന്നു; വാക്ക്-അനുസരിച്ച് അനിമേഷൻ വെളികൾ അനുസരിച്ച് ഭാഗിക്കുന്നു, ഏകീകൃതമായി എഴുതുന്ന ലിപികളെ വേർപെടുത്തുന്നത് ഒഴിവാക്കുന്നു.
+o1IxZbOjs68tDCLcfPAtQA ഓരോ ഗ്രെയിനുലാരിറ്റിയിലും ഏറ്റവും പുറമെയുള്ള ഒരു ഭാഷയുടെ ടോക്കണൈസർ മാത്രം വീണ്ടും ഉപയോഗിക്കുന്നു. ഭാഷ മാറ്റുന്നത് മുമ്പ് റിട്ടേൺ ചെയ്ത ഫലങ്ങളെ സ്വാധീനിക്കില്ല. ഘടകം യഥാർത്ഥ ടെക്സ്റ്റ് സംരക്ഷിക്കുന്നില്ല; വൃത്തിയാക്കൽ ആവശ്യമില്ല.
+@README.md/mn/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Текстийг үгээр ба графемээр хуваах
+Ul7iwzSAr0gbRSeOpGcQpw Хэвлэлт ба үсэг бүрээр анимаци хоёуланг хуваарилах дүрмийг хуваалдаж, эх текстийн хоосон зай, тэмдэгт болон байрлалыг хадгална. Холбоотой бичих текст нь үгээр харахад тохиромжтой, нэгдсэн диакритик тэмдэг болон эмодзи нь графемээр харахад тохиромжтой.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Хоёр функц хоёулаа эх текст болон сонгох хэлний шошгыг хүлээн авч, итерацид хуваарилагдах үр дүнг буцаана. Хэсэг бүрийн `segment` нь эх текстийн хэсэг, `index` нь эхлэх байрлал юм. `index + segment.length`-ээр дүгдэх байрлалыг гаргаж, текстийн нөөдийн `Range`-д шууд дамжуулна. Үгээр хуваах үед `isWordLike`-ийг уншиж, үг эсэхийг тодорхойлж болно.
+NQILJfBfdj6pTFdTIR3VpQ Хоосон мөр нь нэг хэсэг ч үүсгэхгүй. Хэлний шошго хоосон эсвэл хүчингүй үед ажиллагааны орчны домёгийн хэлийг ашиглана. Орчинд `Intl.Segmenter` байхгүй үед `undefined` буцааж, дуудагч тал орлогын занарыг тодорхойлдог. Жишээлбэл, үсгийн хэмжээ тохиргох нь код цэгээр мөр тасладаг, үг бүрээр анимаци нь хоосон заваар хуваадаг, холбоотой бичих текстийг салгаж хуваахыг сэргийлнэ.
+o1IxZbOjs68tDCLcfPAtQA Нарийн зэрэг бүрд сүүлийн хэлний сегментаторыг зөвхөн дахин ашигладаг. Хэл солих нь аль хэдийн буцаасан үр дүнг өөрчлөхгүй. Компонент эх текстуудыг хадгалахгүй тул цэвэрлэх шаардлагагүй.
+@README.md/mr/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # शब्द आणि ग्राफीमनिहाय मजकूर विभाजन
+Ul7iwzSAr0gbRSeOpGcQpw टायपोग्राफी आणि अक्षरनिहाय एनिमेशन यांमध्ये विभाजन नियम सामायिक आहेत; मूळ मजकूरातील रिकी जागा, मुद्देविराम आणि स्थान जसेच्या तसे राखले जातात. जोडलेले लिपी शब्दनिहाय दाखवण्यासाठी योग्य आहेत, तर संयुक्त स्वर-चिन्हे आणि इमोजी ग्राफीमनिहाय दाखवण्यासाठी योग्य आहेत.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ दोन्ही फंक्शन्स मूळ मजकूर आणि वैकल्पिक भाषा-टॅग घेतात आणि इटरबल विभाजन निकाल परत देतात. प्रत्येक विभागाची `segment` ही मूळ मजकूरातील एक खोळगी असते, `index` ही सुरुवातीची जागा असते. `index + segment.length` वापरून समाप्तीची जागा शोधता येते, जी थेट मजकूर नोडच्या `Range` ला देता येते. शब्दनिहाय विभाजनात `isWordLike` वाचून तो शब्द आहे का ते ठरवता येते.
+NQILJfBfdj6pTFdTIR3VpQ रिकामा साखळी शून्य विभाग देते. भाषा-टॅग रिकामा किंवा अमान्य असल्यास, चालू वातावरणाची मुलभूत भाषा वापरली जाते. वातावरणात `Intl.Segmenter` नसल्यास `undefined` परतते, आणि बॅकफॉल वागणे कॉलर ठरवतो. उदाहरणार्थ, फॉन्ट साइस फिटिंग कोडपॉइंटनुसार ओळ तोडते, शब्दनिहाय एनिमेशन खालीनुसार विभाजन करते, जोडलेले लिपी फुटू नये म्हणून.
+o1IxZbOjs68tDCLcfPAtQA प्रत्येक सूक्ष्मतेसाठी फक्त सर्वात अलीकडील भाषेचा विभाजक पुनर्वापर केला जातो. भाषा बदलली तरी आधी परतलेले निकाल बदलत नाहीत. घटक मूळ मजकूर साठवत नाही, त्यामुळे साफसफाईची गरज नाही.
+@README.md/ms/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmen teks mengikut perkataan dan grafem
+Ul7iwzSAr0gbRSeOpGcQpw Pembarisan dan animasi per-huruf berkongsi peraturan pengsegregan, mengekalkan ruang kosong, tanda baca dan kedudukan dalam teks asal. Teks bertaut sesuai dipaparkan mengikut perkataan, sedangkan tanda fonetik gabungan dan emoj sesuai dipaparkan mengikut grafem.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Dua-dua fungsi menerima teks asal dan label bahasa pilihan, serta mengembalikan hasil pengsegregan yang boleh diulang. Setiap segmen mempunyai `segment` sebagai petikan teks asal dan `index` sebagai kedudukan permulaan. Dapatkan kedudukan akhir dengan `index + segment.length`, yang boleh terus diberikan kepada `Range` nod teks. Apabila mengsegregan mengikut perkataan, `isWordLike` juga boleh dibaca untuk menentukan sama ada ia merupakan perkataan.
+NQILJfBfdj6pTFdTIR3VpQ Rentetan kosong menghasilkan sifar segmen. Apabila label bahasa kosong atau tidak sah, bahasa lalai persekitaran pelaksanaan digunakan. Sekiranya `Intl.Segmenter` tiada dalam persekitaran, `undefined` dikembalikan dan pihak pemanggil menentukan tindakan sandaran. Contohnya, penyesuaian saiz fon memenggal baris mengikut kod titik, dan animasi per-perkataan memotong mengikut ruang kosong bagi mengelakkan pemecahan teks bertaut.
+o1IxZbOjs68tDCLcfPAtQA Setiap tahap kehalusan hanya menggunakan semula pemotong perkataan bagi bahasa yang paling kebelakangan. Menukar bahasa tidak mengubah hasil yang telah dikembalikan. Komponen tidak menyimpan teks asal, jadi tiada pembersihan diperlukan.
+@README.md/my/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # စာသားကို နှုန်းနှင့် grapheme ဖြင့် ခွဲခြားခြင်း
+Ul7iwzSAr0gbRSeOpGcQpw layout နှင့် character-by-character animation တို့သည် segment ပိုင်းခြားနိယမ်တစ်ခုလုံးကို ကပ်ယူအသုံးပြုပြီး မူရင်းစာသားရှိ whitespace၊ punctuation နှင့် position တို့ကို ထိန်းသိမ်းထားသည်။ အခွံမပါ ဖြတ်သားစာပုံစံသည် နှုန်းအဆင့်ဖြင့် ဖော်ပြရန် သင့်တော်ပြီး၊ combining diacritical mark နှင့် emoji သည် grapheme အဆင့်ဖြင့် ဖော်ပြရန် သင့်တော်သည်။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ရန်နှင့်နှစ်ခုလုံးသည် မူရင်းစာသားနှင့် optional language tag ကို လက်ခံပြီး iterable ဖြစ်သော segment ခွဲခြားရလဒ်ကို ပြန်ဆင့်ပေးသည်။ segment တစ်ခုစီ၏ `segment` သည် မူရင်းစာသား၏ ပိုင်းအစတစ်ခု ဖြစ်ပြီး၊ `index` သည် စတင်နေရာ ဖြစ်သည်။ `index + segment.length` ကို သုံး၍ နိဂုံးနေရာ ရနိုင်ပြီး၊ text node ၏ `Range` သို့ တိုက်ရိုက်ပေးသွင်းနိုင်သည်။ နှုန်းအလိုအရ ခွဲခြားသည့်အခါ `isWordLike` ကို ဖတ်ရှု၍ နှုန်းဖြစ်မဖြစ် ကြည့်ရှုနိုင်သည်။
+NQILJfBfdj6pTFdTIR3VpQ လွတ်ရိုင်း string သည် segment သုညကို ပေးမည်။ Language tag သည် ဗလာ သို့မဟုတ် မှားယွင်းပါက၊ runtime environment ၏ default language ကို အသုံးပြုမည်။ Environment တွင် `Intl.Segmenter` မရှိပါက `undefined` ကို ပြန်ဆင့်ပေးပြီး၊ caller သည် fallback behavior ကို ဆုံးဖြတ်မည်။ ဥပမာ - font size adaptation သည် code point အလိုအရ လမ်းကြောင်းပြတ်သိမ်းပြီး၊ word-by-word animation သည် whitespace အလိုအရ ခွဲခြားသည်။ ၎င်းတို့သည် အခွံမပါ ဖြတ်သားစာကို ကွဲလဲစေခြင်းကို တားဆီးသည်။
+o1IxZbOjs68tDCLcfPAtQA granularity တစ်ခုစီသည် နောက်ဆုံးအသုံးပြုခဲ့သော language ၏ segmenter ကိုသာ reuse လုပ်သည်။ Language ပြောင်းလဲခြင်းသည် ပြန်ဆင့်ပေးပြီးသား ရလဒ်များကို မပြောင်းလဲပါ။ Component သည် မူရင်းစာသားကို မသိမ်းရှိထားသဖြင့်၊ cleanup မလိုအပ်ပါ။
+@README.md/ne/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # पद र ग्र्याफेमअनुसार पाठ विभाजन
+Ul7iwzSAr0gbRSeOpGcQpw टाइपसेटिङ्ग र अक्षर-दर-अक्षर एनिमेसनले समान विभाजन नियम साझा गर्छन्, जसले मूल पाठमाका खाली ठाउँ, चिन्ह र स्थानहरू जसै राख्छ। जोडिएका लिपि पद अनुसार देखाउन उपयुक्त हुन्छन्, संयोजक स्वर-चिन्ह र इमोजी ग्र्याफेम अनुसार देखाउन उपयुक्त हुन्छन्।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ दुवै फन्क्सनले मूल पाठ र वैकल्पिक भाषा ट्याग लिन्छन्, र इटेरेबल विभाजन नतिजा फिर्ता गर्छन्। हरेक खण्डको `segment` मूल पाठको टुक्रो हो, `index` सुरुपूँजी हो। `index + segment.length` ले अन्तिम स्थान दिन्छ, जुन सिधै टेक्स्ट नोडको `Range` मा दिन सकिन्छ। पद अनुसार विभाजन गर्दा `isWordLike` पढेर त्यो पद हो कि होइन भन्ने पहिचान गर्न सकिन्छ।
+NQILJfBfdj6pTFdTIR3VpQ खाली स्ट्रिङ जह्रै खण्ड दिन्छ। भाषा ट्याग खाली वा अमान्य हुँदा चालु वातावरणको डिफाल्ट भाषा प्रयोग गरिन्छ। वातावरणमा `Intl.Segmenter` नभएको बेला `undefined` फिर्ता गरिन्छ, फलभ्याक व्यवहार कलरसँग निर्धारण गर्छ। उदाहरणका लागि, फन्ट साइज समायोजन कोडपुइन्ट अनुसार लाइन तोड्छ, पद-दर-पद एनिमेसन खाली ठाउँ अनुसार विभाजन गर्छ, जोडिएका लिपिहरूलाई टुक्राउनेबाट बचाउन।
+o1IxZbOjs68tDCLcfPAtQA हरेक ग्रानुलार्फिटीले केवल सबैभन्दा नयाँ भाषाको सेगमेन्टर फेरि प्रयोग गर्छ। भाषा परिवर्तनले पहिले नै फिर्ता गरिएका नतिजाहरू परिवर्तन गर्दैन। कम्पोनेन्टले मूल पाठ भण्डारण गर्दैन, त्यसैले सफाई आवश्यक छैन।
+@README.md/nl/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Tekst in woorden en grafemen segmenteren
+Ul7iwzSAr0gbRSeOpGcQpw Typografie en letter-voor-letter-animatie delen dezelfde segmentatieregels, waarbij de witruimte, leestekens en posities uit de brontekst behouden blijven. Doorlopende tekst is het beste per woord weer te geven; samengestelde klanktekens en emoji's zijn het beste per grafeme weer te geven.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Beide functies accepteren de brontekst en een optioneel taalcriterium en retourneren een iterable reeks segmenten. Per segment is `segment` een fragment van de brontekst en `index` de startpositie. De eindpositie wordt berekend met `index + segment.length` en kan rechtstreeks aan de `Range` van een tekstnode worden doorgegeven. Bij segmentatie per woord kan ook `isWordLike` worden gelezen om te bepalen of het om een woord gaat.
+NQILJfBfdj6pTFdTIR3VpQ Een lege string levert nul segmenten op. Als het taalcriterium leeg of ongeldig is, wordt de standaardtaal van de uitvoeringsomgeving gebruikt. Als de omgeving `Intl.Segmenter` niet heeft, wordt `undefined` geretourneerd en beslist de aanroeper over de fallback-gedraging. Bijvoorbeeld: bij lettergrootte-aanpassing worden regels afgebroken op codepunten, en bij per-woord-animatie wordt op witruimte gesplitst om te voorkomen dat doorlopende woorden worden gescheurd.
+o1IxZbOjs68tDCLcfPAtQA Per granulariteit wordt alleen de meest recente segmenteerder voor de betreffende taal hergebruikt. Een taalwisseling verandert geen reeds geretourneerde resultaten. De component slaat de brontekst niet op, dus opruiming is niet nodig.
+@README.md/nn/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Del tekst i ord og grafem
+Ul7iwzSAr0gbRSeOpGcQpw Tekstsetting og teikn-for-teikn-animasjon deler dei same segmenteringsreglane og bevarar kvithet, skiljetikn og posisjonar i opphavsteksten. Samansette ord egnar seg til vising per ord, medan kombinerte fonetiske symbol og emoji egnar seg til vising per grafem.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Båe funksjonane tek imot opphavstekst og eit valfritt språkmerke, og gjev att eit itererbart segmenteringsresultat. For kvart segment er `segment` eit utsnitt av opphavsteksten, og `index` er startposisjonen. Med `index + segment.length` finn ein sluttposisjonen, som kan brukast direkte i `Range` for ein tekstknude. Ved segmentering per ord kan ein òg lese `isWordLike` for å bestemme om det er eit ord.
+NQILJfBfdj6pTFdTIR3VpQ Ei tom streng gjev null segment. Når språkmerket er tomt eller ugyldig, vert føresette språken i køyremiljøet brukt. Når miljøet manglar `Intl.Segmenter`, vert `undefined` gjeve att, og kallarparten bestemmer fallback-atferda. Til dømes bryt skriftstorleikspassing linje per kodepunkt, og ordvis animasjon deler per kvithet, slik at samansette ord ikkje blir kløyvde.
+o1IxZbOjs68tDCLcfPAtQA For kvart kornstorleik vert berre ordsegmentararen for det nyaste språket gjenbrukt. Bytjing av språk endrar ikkje allereie returnerte resultat. Komponanten lagrar ikkje opphavsteksten, så det krevst inga rydding.
+@README.md/no/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Splitte tekst etter ord og grafemer
+Ul7iwzSAr0gbRSeOpGcQpw Typografi og tegn-for-tegn-animasjon bruker felles segmenteringsregler og bevarer hvitrom, tegn og posisjoner i originalteksten. Sammenskrevet tekst passer til visning etter ord, mens sammensatte fonetiske symboler og emoji-er passer til visning etter grafemer.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Begge funksjonene mottar originaltekst og et valgfritt språktagg, og returnerer et iterbart segmenteringsresultat. Hver segments `segment` er et utdrag av originalteksten, og `index` er startposisjon. Bruk `index + segment.length` for å finne sluttposisjon, som kan sendes direkte til en tekstnods `Range`. Ved ordvis segmentering kan man også lese `isWordLike` for å vurdere om segmentet er et ord.
+NQILJfBfdj6pTFdTIR3VpQ En tom streng gir null segmenter. Når språktaggen er tom eller ugyldig, brukes kjøremiljøets standardspråk. Når miljøet mangler `Intl.Segmenter`, returneres `undefined`, og kalleren bestemmer tilbakefallsoppfølgingen. For eksempel bruker skriftstørrelsistilpasning kodepunkter for linjeskift, og ordvis animasjon deler på hvitrom for å unngå å splitte sammenskrevet tekst.
+o1IxZbOjs68tDCLcfPAtQA Hver granulærhet gjenbruker bare segmenteren for det seneste språket. Bytter språk endrer ikke allerede returnerte resultater. Komponenten lagrer ikke originaltekst og krever ingen rydding.
+@README.md/or/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ଶବ୍ଦ ଓ ଗ୍ରାଫେମ୍ ଅନୁଯାୟୀ ପାଠ୍ୟ ବିଭାଜନ
+Ul7iwzSAr0gbRSeOpGcQpw ଟାଇପଗ୍ରାଫି ଏବଂ ଅକ୍ଷର-ଦ୍ୱାରା-ଅକ୍ଷର ଅନିମେସନ ଉଭୟ ସମାନ ବିଭାଜନ ନିୟମ ଅବଲମ୍ବନ କରନ୍ତି, ମୂଳ ପାଠ୍ୟର ଖାଲି ସ୍ଥାନ, ବରଣଚିହ୍ନ ଓ ଅବସ୍ଥାନ ସଂରକ୍ଷିତ ରହେ। ସଂଯୁକ୍ତ ଲିପି ପାଇଁ ଶବ୍ଦ ଅନୁଯାୟୀ ପ୍ରଦର୍ଶନ ଉପଯୁକ୍ତ, ସଂଯୋଜ୍ୟ ଚିହ୍ନ ଏବଂ ଇମୋଜି ପାଇଁ ଗ୍ରାଫେମ୍ ଅନୁଯାୟୀ ପ୍ରଦର୍ଶନ ଉପଯୁକ୍ତ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ଦୁଇଟି ଫଙ୍କସନ୍ ମୂଳ ପାଠ୍ୟ ଏବଂ ସ୍ୱେଚ୍ଛା ଭାଷା ପରିଚୟ ଗ୍ରହଣ କରି ପୁନରାବୃତ୍ତ ବିଭାଜନ ଫଳାଫଳ ପ୍ରଦାନ କରେ। ପ୍ରତ୍ୟେକ ଖଣ୍ଡର `segment` ମୂଳ ପାଠ୍ୟର ଅଂଶ, `index` ଆରମ୍ଭ ସ୍ଥାନ। `index + segment.length` ଦ୍ୱାରା ଶେଷ ସ୍ଥାନ ପ୍ରାପ୍ତ ହୁଏ, ପାଠ୍ୟ ନୋଡ୍‌ର `Range`-କୁ ସିଧା ପ୍ରଦାନ କରାଯାଇପାରେ। ଶବ୍ଦ ବିଭାଜନ ସମୟରେ `isWordLike` ପଢ଼ି ଶବ୍ଦ କି ନୁହେଁ ଜାଣିହୁଏ।
+NQILJfBfdj6pTFdTIR3VpQ ଖାଲି ସ୍ତ୍ରିଂରୁ ଶୂନ୍ୟ ଖଣ୍ଡ ସୃଷ୍ଟି ହୁଏ। ଭାଷା ପରିଚୟ ଖାଲି କିମ୍ବା ଅବୂଲମ୍ବନ ହେଲେ, ଚାଳନା ପରିବେଶର ମୂଳଭୂତ ଭାଷା ବ୍ୟବହାର ହୁଏ। ପରିବେଶରେ `Intl.Segmenter` ନ ଥିଲେ `undefined` ପ୍ରତିଗ୍ରହ ହୁଏ, ପକ୍ଷୀଙ୍କୁ ପ୍ରତିକାରୀ କାର୍ଯ୍ୟ ନିର୍ଦ୍ଧାରଣ କରିବାକୁ ହୁଏ। ଉଦାହରଣ ସ୍ୱରୂପ ଫଣ୍ଟ୍ ଆକାର ଯୁକ୍ତୀକରଣ କୋଡ୍ ପଏଣ୍ଟ ଅନୁଯାୟୀ ଲାଇନ୍ ବ୍ରେକ୍ କରେ, ଶବ୍ଦ-ଦ୍ୱାରା-ଶବ୍ଦ ଅନିମେସନ ଖାଲି ସ୍ଥାନ ଅନୁଯାୟୀ ବିଭାଜନ କରେ, ସଂଯୁକ୍ତ ଲିପିକୁ ଭାଙ୍ଗିବାକୁ ଦିଏ ନାହିଁ।
+o1IxZbOjs68tDCLcfPAtQA ପ୍ରତ୍ୟେକ ସୂକ୍ଷ୍ମତା ସ୍ତରରେ କେବଳ ସାମ୍ପ୍ରତିକ ଭାଷାର ଶବ୍ଦ ବିଭାଜକ ପୁନଃ ବ୍ୟବହୃତ ହୁଏ। ଭାଷା ବଦଳାଇଲେ ପୂର୍ବରୁ ପ୍ରଦାନ ଫଳାଫଳରେ ପରିବର୍ତ୍ତନ ଆସେ ନାହିଁ। ଉପାଂଶ ମୂଳ ପାଠ୍ୟ ସଂରକ୍ଷିତ ରଖେ ନାହିଁ, ପରିଷ୍କାର ପ୍ରକ୍ରିୟା ଆବଶ୍ୟକ ନୁହେଁ।
+@README.md/pa/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # ਸ਼ਬਦਾਂ ਤੇ ਯੋਗਿੱਕਾਂ ਨਾਲ਼ ਪਾੜਾ ਕਟੀਦਾ
+Ul7iwzSAr0gbRSeOpGcQpw ਟਾਈਪੋਗ੍ਰਾਫੀ ਤੇ ਅੱਖਰ-ਦਰ-ਅੱਖਰ ਐਨੀਮੇਸ਼ਨ ਦੋਵੇਂ ਅੰਦਾੜਾ ਕੈਦੇ ਸਾਂਝੇ ਕਰਦੇ ਹਨ, ਮੂਲ ਪਾੜੇ ਦੇ ਅੰਦਰ ਖਾਲੀ ਜਗਹਾਂ, ਪੰਕਚਿਊਨੇਸ਼ਨ ਤੇ ਥਾਂਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਜੋੜੀਦੀ ਲਿਖਾਈ ਲਈ ਸ਼ਬਦ ਅੰਦਾੜਾ ਨਾਲ਼ ਦਿਸਾਉਣਾ ਉਚਿਤ ਹੁੰਦਾ, ਜੋੜੀਦੇ ਆਵਾਜ਼ ਦੇ ਚਿੰਨ ਤੇ ਐਮੋਜੀ ਲਈ ਯੋਗਿੱਕ ਅੰਦਾੜਾ ਨਾਲ਼ ਦਿਸਾਉਣਾ ਉਚਿਤ ਹੁੰਦਾ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ਦੋਵੇਂ ਫੰਕਸ਼ਨ ਮੂਲ ਪਾੜਾ ਤੇ ਚੁਣੀ-ਕਿ-ਹੋਣ ਵਾਲੀ ਭਾਸ਼ਾ ਟੈਗ ਲੈਂਦੇ ਹਨ, ਤੇ ਇਟਰੇਬਲ ਅੰਦਾੜਾ ਨਤੀਜਾ ਮੁਹਾਰਦੇ ਹਨ। ਹਰ ਟੁੱਕਰ ਦਾ `segment` ਮੂਲ ਪਾੜੇ ਦਾ ਟੁੱਕਰ ਹੁੰਦਾ, `index` ਸ਼ੁਰੂਆਤੀ ਥਾਂ ਹੁੰਦੀ। `index + segment.length` ਨਾਲ਼ ਅੰਤਿਮ ਥਾਂ ਪਾਈਦੀ, ਜੋ ਟੈਕਸਟ ਨਾਡ ਦੇ `Range` ਦਾ ਸਿੱਧਾ ਪਾਈ ਜਾਂਦੀ। ਸ਼ਬਦ ਅੰਦਾੜਾ ਕਦੇ `isWordLike` ਪੜ੍ਹ ਕੇ ਪਤਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਕਿ ਕੀ ਇਹ ਸ਼ਬਦ ਹੈ।
+NQILJfBfdj6pTFdTIR3VpQ ਖਾਲੀ ਸਟ੍ਰਿੰਗ ਜ਼ੀਰੋ ਟੁੱਕਰਾਂ ਪੈਦਾ ਕਰੀਦੀ। ਭਾਸ਼ਾ ਟੈਗ ਖਾਲੀ ਜਾਂ ਅਵੈਧ ਹੋਵੇ ਤਾਂ ਚੱਲਦੇ ਹੋਏ ਵਾਤਾਵਰਣ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਰਤੀਦੀ। ਵਾਤਾਵਰਣ ਵਿੱਚ `Intl.Segmenter` ਨਾ ਮਿਲੇ ਤਾਂ `undefined` ਮੁਹਾਰਦਾ, ਬੈਕਫਾਲ ਵਿਹਾਰ ਬੁਲਾਉਣ ਵਾਲੇ ਵੱਲੋਂ ਤੈਅ ਕੀਤਾ ਜਾਂਦਾ। ਉਦਾਹਰਨ ਲਈ ਫੌੰਟ ਸਾਈਜ਼ ਢਲਾਵਾ ਕੋਡ ਪੁਆਇੰਟਾਂ ਅੰਦਾੜਾ ਕਰਦਾ, ਸ਼ਬਦ-ਦਰ-ਸ਼ਬਦ ਐਨੀਮੇਸ਼ਨ ਖਾਲੀ ਜਗਹਾਂ ਅੰਦਾੜਾ ਕਰਦੀ, ਜੋੜੀਦੀ ਲਿਖਾਈ ਵੱਖ ਕਰਨ ਤੋਂ ਬਚੀਦੀ।
+o1IxZbOjs68tDCLcfPAtQA ਹਰ ਮੁੱਖਤਾ ਸਿਰਫ਼ ਸਭ ਤੋਂ ਨਵੀਂ ਭਾਸ਼ਾ ਦੀ ਅੰਦਾੜੀ ਮੁੜ ਵਰਤੀਦੀ। ਭਾਸ਼ਾ ਬਦਲਣ ਨਾਲ਼ ਪਹਿਲਾਂ ਮੁਹਾਰੇ ਨਤੀਜੇ ਨਹੀਂ ਬਦਲੀਦੇ। ਕੰਪੋਨੈਂਟ ਮੂਲ ਪਾੜਾ ਨਹੀਂ ਰੱਖੀਦਾ, ਸਾਫ਼-ਸੁਥਾਰੇ ਦੀ ਲੋੜ ਨਹੀਂ।
+@README.md/pl/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Dzielenie tekstu na słowa i grafemy
+Ul7iwzSAr0gbRSeOpGcQpw Skład typograficzny i animacja znak po znaku korzystają z wspólnych zasad segmentacji, zachowując białe znaki, interpunkcję i pozycje w tekście źródłowym. Tekst pism ciągłego nadaje się do wyświetlania na poziomie słów, a diakrytyki łączące oraz emoji — na poziomie grafemów.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Obie funkcje przyjmują tekst źródłowy oraz opcjonalny tag językowy, zwracając iterowalną kolekcję segmentów. Pole `segment` każdego segmentu to fragment tekstu źródłowego, a `index` to pozycja początkowa. Wyrażenie `index + segment.length` daje pozycję końcową, którą można bezpośrednio przekazać `Range` węzła tekstowego. Przy segmentacji na słowa można dodatkowo odczytać `isWordLike`, aby ustalić, czy segment jest słowem.
+NQILJfBfdj6pTFdTIR3VpQ Pusty łańcuch znaków generuje zero segmentów. Gdy tag językowy jest pusty lub nieprawidłowy, używany jest domyślny język środowiska uruchomieniowego. Gdy środowisko nie dysponuje `Intl.Segmenter`, zwracane jest `undefined`, a strona wywołująca określa zachowanie zapasowe. Na przykład dopasowanie rozmiaru czcionki łamie wiersze według punktów kodowych, a animacja słowo po słowie segmentuje według spacji, unikając rozrywania tekstu pism ciągłego.
+o1IxZbOjs68tDCLcfPAtQA Każdy poziom szczegółowości ponownie wykorzystuje segmenter jedynie najnowszego języka. Zmiana języka nie wpływa na zwrócone wcześniej wyniki. Komponent nie przechowuje tekstu źródłowego, więc nie wymaga czyszczenia.
+@README.md/pt/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentar texto por palavra e por grafema
+Ul7iwzSAr0gbRSeOpGcQpw A composição tipográfica e a animação caractere a caractere compartilham as mesmas regras de segmentação, preservando espaços, pontuação e posição do texto original. Palavras de escrita contínua são adequadas para exibição por palavra; fonemas combinados e emojis são adequados para exibição por grafema.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ambas as funções recebem o texto original e um rótulo de idioma opcional, retornando um resultado de segmentação iterável. O `segment` de cada unidade é um fragmento do texto original; `index` é a posição inicial. `index + segment.length` fornece a posição final, que pode ser passada diretamente ao `Range` de um nó de texto. Na segmentação por palavra, também é possível ler `isWordLike` para verificar se se trata de uma palavra.
+NQILJfBfdj6pTFdTIR3VpQ Uma string vazia produz zero segmentos. Quando o rótulo de idioma está vazio ou é inválido, usa-se o idioma padrão do ambiente de execução. Se o ambiente não tiver `Intl.Segmenter`, retorna `undefined`, cabendo ao chamador definir o comportamento de reserva. Por exemplo, o ajuste de tamanho de fonte quebra linhas por ponto de código, e a animação palavra a palavra segmenta por espaços, a fim de não separar palavras de escrita contínua.
+o1IxZbOjs68tDCLcfPAtQA Cada granularidade reutiliza apenas o segmentador da linguagem mais recentemente utilizada. Alterar a linguagem não modifica os resultados já retornados. O componente não retém o texto original; não há limpeza necessária.
+@README.md/ro/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentarea textului pe cuvinte și pe grafeme
+Ul7iwzSAr0gbRSeOpGcQpw Tipografia și animațiile pe grafeme partajează regulile de segmentare, păstrând spațiile, punctuația și pozițiile din textul original. Cuvintele scrise în formă continuă se potrivesc afișării pe cuvinte, iar semnele fonetice combinate și emjoile se potrivesc afișării pe grafeme.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ambele funcții primesc textul original și o etichetă de limbă opțională, întorcând un rezultat de segmentare iterabil. Pentru fiecare segment, `segment` este fragmentul din textul original, iar `index` este poziția de început. Poziția de final se obține prin `index + segment.length` și poate fi transmisă direct în obiectul `Range` al unui nod de text. La segmentarea pe cuvinte, se poate citi și `isWordLike` pentru a stabili dacă fragmentul este un cuvânt.
+NQILJfBfdj6pTFdTIR3VpQ Șirul gol produce zero segmente. Dacă eticheta de limbă este goală sau nevalidă, se folosește limba implicită a mediului de execuție. Dacă mediul nu dispune de `Intl.Segmenter`, se întoarce `undefined`, iar comportamentul de rezervă este ales de apelant. De exemplu, adaptarea dimensiunii fontului se face pe puncte de cod, iar animația pe cuvinte se bazează pe spațiile albe, pentru a evita despicarea cuvintelor scrise în formă continuă.
+o1IxZbOjs68tDCLcfPAtQA Fiecare granularitate reutilizează doar segmentatorul celei mai recente limbi. Schimbarea limbii nu modifică rezultele deja întorsese. Componentele nu păstrează textul original, deci nu este necesară nicio curățare.
+@README.md/ru/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Разбиение текста на слова и графемы
+Ul7iwzSAr0gbRSeOpGcQpw Вёрстка и посимвольная анимация используют общие правила сегментации: пробелы, знаки препинания и позиции в исходном тексте сохраняются. Текст со слитным написанием удобнее отображать пословно, а комбинированные фонемы и эмоджи — по графемам.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Обе функции принимают исходный текст и необязательный языковой тег, возвращают итерируемый результат сегментации. В каждом сегменте `segment` — фрагмент исходного текста, `index` — начальная позиция. Конечная позиция вычисляется как `index + segment.length` и может быть напрямую передана в `Range` текстового узла. При пословном разбиении также можно читать `isWordLike`, чтобы определить, является ли сегмент словом.
+NQILJfBfdj6pTFdTIR3VpQ Пустая строка даёт ноль сегментов. Если языковой тег пуст или недействителен, используется язык по умолчанию среды выполнения. Если в среде отсутствует `Intl.Segmenter`, возвращается `undefined` — выбор поведения при сбое определяет вызывающая сторона. Например, адаптация размера шрифта переносит строки по кодовым точкам, а пословная анимация разбивает текст по пробелам, чтобы не разрывать слитно написанные слова.
+o1IxZbOjs68tDCLcfPAtQA Для каждого уровня детализации переиспользуется сегментатор только для последнего языка. Смена языка не изменяет уже возвращённые результаты. Компонент не хранит исходный текст, поэтому очистка не требуется.
+@README.md/si/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # පද සහ ග්‍රැෆිම් අනුව පෙළ කැපීම
+Ul7iwzSAr0gbRSeOpGcQpw ව්‍යුහය සහ අකුරු-පසු-අකුරු අනුකරණය කැපීමේ නීති බෙදාගනී. මූල පෙළේ හිස්තැන්, අංකුර සහ ස්ථාන ආරක්ෂා කරයි. සම්බන්ධ ලිපි පද මට්ටමින් පෙන්වීමට සුදාපාමයි. එකතු වන ශබ්ද ලක්ෂණ සහ විඳා ග්‍රැෆිම් මට්ටමින් පෙන්වීමට සුදාපාමයි.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ශ්‍රිත දෙකම මූල පෙළ සහ විකල්ප භාෂා මාත්‍රකය පවරා ගනී, පුනරාවර්තනය කළ හැකි කැපූ ප්‍රතිඵල ආපසු යවයි. සෑම කොටසකම `segment` යනු මූල පෙළ කොටසකි, `index` යනු ආරම්භක ස්ථානයයි. `index + segment.length` භාවිතයෙන් අවසාන ස්ථානය ලබා ගත හැක. එය පෙළ ගැටයක `Range` ට සෘජුවම යොදවිය හැක. පද අනුව කැපූ විට `isWordLike` කියවා එය පදයක් ද නැත ද තක්සේරු කළ හැක.
+NQILJfBfdj6pTFdTIR3VpQ හිස් දාමයකින් බිංදු කොටස් ජනනය වේ. භාෂා මාත්‍රකය හිස් හෝ අපහසුකර්මානී වූ විට, ධාවන පරිසරයේ ඉල්ලේ භාෂාව භාවිතා කරයි. පරිසරයේ `Intl.Segmenter` නොමැති විට `undefined` ආපසු යවයි; වාසල් ක්‍රියා පටිපාට්තී ඇමතුම් කරන්නා තීරණය කරයි. උදාහරණයක් ලෙස, අකුරු ප්‍රමාණය සැලසුම කෝඩ් පුඟල අනුව පේළි බිඳයි, පද-පසු-පද අනුකරණය හිස්තැන් අනුව කැපේ, එමගින් සම්බන්ධ ලිපි බිඳීම වළකයි.
+o1IxZbOjs68tDCLcfPAtQA සෑම මට්ටමක්ම අවසන් භාෂාවේ වචන කැපීමකරය නැවත භාවිතා කරයි. භාෂාව වෙනස් කිරීමෙන් ආපසු යවා ඇති ප්‍රතිඵල වෙනස් නොවේ. සංරචකය මූල පෙළ නිපඳුම්බා නොකරයි, පිරිපදීම අවශ්‍ය නොවේ.
+@README.md/sk/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Rozdelenie textu na slová a grafémy
+Ul7iwzSAr0gbRSeOpGcQpw Typografické usporiadanie a animácia znak po znaku zdieľajú pravidlá segmentácie a zachovávajú medzery, interpunkciu a polohy v pôvodnom texte. Spojené slová sú vhodné na zobrazenie podľa slov; kombinované diakritické znaky a emotikóny sú vhodné na zobrazenie podľa grafém.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Obe funkcie prijímajú pôvodný text a voliteľný jazykový tag a vrátia iterovateľný výsledok segmentácie. U každého segmentu je `segment` úryvok pôvodného textu a `index` počiatočná pozícia. Koncovú pozíciu získate výrazom `index + segment.length`, ktorý možno priamo odovzdať `Range` textového uzla. Pri rozdelení podľa slov môžete okrem toho čítať `isWordLike` a zistiť, či ide o slovo.
+NQILJfBfdj6pTFdTIR3VpQ Prázdny reťazec vygeneruje nula segmentov. Ak je jazykový tag prázdny alebo neplatný, použije sa predvolený jazyk prostredia. Ak prostredie neobsahuje `Intl.Segmenter`, vráti sa hodnota `undefined` a volajúca strana si určí spádové správanie. Napríklad prispôsobovanie veľkosti písma láme riadky podľa kóдовых bodov, animácia slovo po slove rozdeľuje podľa bielych priestorov, aby sa predišlo rozštiepeniu spojených slov.
+o1IxZbOjs68tDCLcfPAtQA Každá granularita opäť použije len segmentátor najnovšieho jazyka. Prepnutie jazyka neovplyvní už vrátené výsledky. Komponent neukladá pôvodný text, takže nie je potrebné nič upratovať.
+@README.md/sl/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentiranje besedila po besedah in grafemih
+Ul7iwzSAr0gbRSeOpGcQpw Postavitev in znakovna animacija delita pravila segmentacije, pri čemer se ohranijo razmake, ločila in položaji v izvirnem besedilu. Zvezano besedilo je primerno za prikaz po besedah, kombinacijski znaki in emojiji pa za prikaz po grafemih.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Obe funkciji prejmetata izvirno besedilo in izbirno jezikovno oznako ter vrneta iterabilen rezultat segmentacije. Vsak fragment `segment` je del izvirnega besedila, `index` pa začetna pozicija. Končno pozicijo dobite s `index + segment.length`, kar lahko neposredno predate `Range` besedilnega vozlišča. Pri segmentaciji po besedah lahko preberete `isWordLike`, da preverite, ali gre za besedo.
+NQILJfBfdj6pTFdTIR3VpQ Prazna niska povzroči nič odsekov. Če je jezikovna oznaka prazna ali neveljavna, se uporabi privzeti jezik okolja. Če okolje nima `Intl.Segmenter`, se vrne `undefined`, klicatelj pa določi rezervno vedenje. Na primer prilagajanje velikosti pisav lomi vrstice po kodnih točkah, animacija po besedah pa ločuje po presledkih, da se ne razbije zvezano besedilo.
+o1IxZbOjs68tDCLcfPAtQA Vsaka raven granulacije reuporabi le segmentator zadnjega uporabljenega jezika. Preklop jezika ne spremeni že vrnenih rezultatov. Komponenta ne shranjuje izvirnega besedila, zato čiščenje ni potrebno.
+@README.md/sq/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Ndarja e tekstit sipas fjalëve dhe grafsëmave
+Ul7iwzSAr0gbRSeOpGcQpw Tipografia dhe animacioni karakter-për-karakter përdorin të njëjtat rregulla ndarjeje, duke ruajtur hapësirat, pikëzimin dhe pozicionet në tekstin origjinal. Teksti i lidhur është i përshtatshëm për shfaqje sipas fjalëve, ndërsa simbolet fonetike të kombinuar dhe emoji-t janë të përshtatshme për shfaqje sipas grafsëmave.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Të dyja funksionet pranojnë tekstin origjinal dhe një etiketë gjuheje opcionale dhe kthejnë rezultate të ndaruara të iterrueshme. Për secilën segment, `segment` është fragmenti i tekstit origjinal, ndërsa `index` është pozicioni i nisjes. Përdorni `index + segment.length` për të marrë pozicionin e mbylljes, i cili mund të kthehet drejtpërdrejt te `Range` i nyjes së tekstit. Kur ndahet sipas fjalëve, mund të lexohet edhe `isWordLike` për të përcaktuar nëse është fjalë.
+NQILJfBfdj6pTFdTIR3VpQ Një varg bosh prodzon zero segmente. Kur etiketa e gjuhës është bosh ose e pavlefshme, përdoret gjuha e parazgjedhur e ambientit të ekzekutimit. Kur ambientet nuk kanë `Intl.Segmenter`, kthehet `undefined`, dhe thirrësi vendos sjelljen e rezervuar. Për shembull, përshtatja e madhësisë së fontit ndan rreshtat sipas pikave të kodit, ndërsa animacioni fjalë-për-fjalë ndan sipas hapësirave, duke shmangur ndarjen e tekstit të lidhur.
+o1IxZbOjs68tDCLcfPAtQA Secila granularitet ripërdor vetëm ndarësin e fjalëve të gjuhës së fundit. Ndërrimi i gjuhës nuk ndryshon rezultatet e kthyera. Komponenti nuk ruaj tekstin origjinal, prandaj nuk ka nevojë për pastrim.
+@README.md/sr/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Сегментација текста по речима и графемама
+Ul7iwzSAr0gbRSeOpGcQpw Типографија и анимација по карактеру деле правила сегментације, чувајући размаци, interpunkcione знаке и позиције из оригиналног текста. Лигатуре су погодне за приказ на нивоу речи, док комбиновани дијакритички знакови и емотикони боље одговарају приказу на нивоу графема.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Обе функције примају оригинални текст и опционалну ознаку језика, и враћају итеријабилан резултат сегментације. За сваки сегмент, `segment` је део оригиналног текста, а `index` је почетna позиција. Крајња позиција се добија изразом `index + segment.length` и може се директно проследити `Range`-у чвора текста. При сегментацији по речима, може се читати и `isWordLike` да би се утврдило да ли се ради о речи.
+NQILJfBfdj6pTFdTIR3VpQ Празан нисак даје нулу сегмената. Ако је ознака језика празна или неисправна, користи се подразумевани језик окружења извођења. Ако окружење нема `Intl.Segmenter`, враћа се `undefined`, а позивар одређује резервно понашање. На пример, прилагођавање величине фонта прелама ред по кодним тачкама, а анимација по речима сегментира по размацима, избегавајући раздвајање лигатура.
+o1IxZbOjs68tDCLcfPAtQA За сваки ниво грануларности користи се само сегментатор последњег коришћеног језика. Промена језика не мења резултате који су већ враћени. Компонент не чува оригинални текст, па чишћење није потребно.
+@README.md/sv/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Segmentera text per ord och grafem
+Ul7iwzSAr0gbRSeOpGcQpw Typografi och karaktär-för-karaktär-animationer delar segmenteringsregler och bevarar blanksteg, interpunktion och positioner i originaltexten. Sammanskrivna ord är bäst att visa per ord, medan sammanställda diakritiska tecken och emoji är bäst att visa per grafem.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Båda funktionerna tar emot originaltexten och en valfri språketikett och returnerar ett itererbart segmenteringsresultat. Varje segments `segment` är ett urval av originaltexten, och `index` är startpositionen. Använd `index + segment.length` för att få slutpositionen, som kan skickas direkt till en textnods `Range`. Vid segmentering per ord kan man även läsa `isWordLike` för att avgöra om det är ett ord.
+NQILJfBfdj6pTFdTIR3VpQ Tom sträng ger noll segment. När språketiketten är tom eller ogiltig används körmiljöns standardspråk. Om miljö saknar `Intl.Segmenter` returneras `undefined`, och det är upp till anropande sida att bestämma reservbeteendet. Till exempel använder teckenstorleksanpassning radbrott vid kodpunkter, och ord-för-ord-animation delar på blanksteg för att undvika att bryta sammanskrivna ord.
+o1IxZbOjs68tDCLcfPAtQA Varje segmenteringsnivå återanvänder endast den senast använda språketikettens segmenterare. Att byta språk påverkar inte redan returnerade resultat. Komponenten sparar inte originaltexten, så ingen rensning krävs.
+@README.md/sw/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Kusawazisha maandishi kwa maneno na grafemi
+Ul7iwzSAr0gbRSeOpGcQpw Kanuni za kusawazisha hushirikiana kati ya kuunda maandishi na animesheni ya herufi-mw-herufi, zikienga nafasi tupu, alama za msaada, na nafasi katika maandishi ya asili. Maandishi yasiyogawanywa kwa nafasi yanafaa kuonyeshwa kwa maneno; alama za kuongezeka za sauti pamoja na emojis zanafaa kuonyeshwa kwa grafemi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Fanksheni mbili zote hupokea maandishi ya asili na lebo ya lugha iliyochaguliwa, na kurodhesha matokeo ya kusawazisha yanayoweza kuzungushwa. Kila `segment` ni sehemu ya maandishi ya asili, na `index` ni nafasi ya mwanzo. Tumia `index + segment.length` kupata nafasi ya mwisho, inayoweza kutozwa moja kwa moja kwa `Range` ya nodi ya maandishi. Wakati wa kusawazisha kwa maneno, unaweza pia kusoma `isWordLike` kubaini kama sehemu hiyo ni neno.
+NQILJfBfdj6pTFdTIR3VpQ Nuru tupu inatoa sehemu sifuri. Lebo ya lugha ikiwa tupu au isiyo sahihi, hutumiwa lugha chaguo-msingi ya mazingira ya utekelezaji. Mazingira ikiwa hakuna `Intl.Segmenter`, inarudisha `undefined`, na kiitaji ndio kitataka tamua utendaji wa kibakuli. Kwa mfano, usawa wa ukubwa wa herufi hugawanywa kwa nukta za kodi, na animesheni ya maneno hugawanywa kwa nafasi tupu, ili kuduia kutengwa kwa maandishi yasiyogawanywa kwa nafasi.
+o1IxZbOjs68tDCLcfPAtQA Kila kiwango cha uthili hutumia tu msawazishaji wa lugha mpya zaidi. Kubadilisha lugha halibadili matokeo tayari yamerudishwa. Kipengele hakihifadhi maandishi ya asili, hivyo hakuhitaji usafishaji.
+@README.md/ta/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # சொற்களும் கீம்களும் அடிப்படையில் உரையைப் பிரித்தல்
+Ul7iwzSAr0gbRSeOpGcQpw வரிசை அமைப்பதும் எழுத்துக்காட்சி அனிமேஷனும் ஒரே பிரிப்பு விதிகளைப் பகிர்ந்து கொள்கின்றன; மூல உரையிலுள்ள வெளியிடங்கள், இடைக்குறிப்புகள் மற்றும் நிலைகளைப் பாதுகாக்கின்றன. இணை எழுது உரை சொல் அளவில் காட்டப் பொருத்தமானது; இணை எழுத்துச் சின்னங்களும் உணர்ச்சிச் சின்னங்களும் கீம் அளவில் காட்டப் பொருத்தமானவை.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ இரு தோன்றல்களும் மூல உரையையும் விருப்பமான மொழிச் சான்றையும் பெற்று, மடக்கக்கூடிய பிரிப்பு முடிவுகளைத் தருகின்றன. ஒவ்வொரு பிரிப்பின் `segment` மூல உரைத் துண்டாகவும், `index` தொடக்க இடமாகவும் இருக்கும். `index + segment.length` மூலம் முடிவு இடத்தைப் பெறலாம்; இதை நேரடியாக உரைக் குருவின் `Range`-க்கு அனுப்பலாம். சொல் அளவில் பிரிக்கும்போது, `isWordLike` படித்து அது சொல்லா என்பதைத் தீர்மானிக்கலாம்.
+NQILJfBfdj6pTFdTIR3VpQ வெறு உரை பூஜ்ஜி பிரிவுகளைத் தரும். மொழிச் சான்று காலியாகவோ தவறாகவோ இருந்தால், இயக்கச் சூழலின் முன்னிருப்பு மொழியைப் பயன்படுத்தும். சூழலில் `Intl.Segmenter` இல்லாவிட்டால் `undefined` திரும்பும்; பின்விளைவு நடவடிக்கையை அழைப்பவர் தீர்மானிப்பார். எடுத்துக்காட்டாக, எழுத்து அளவு பொருத்தம் கோட்-பாய்ண்ட் அடிப்படையில் வரி முறிவு செய்வதும், சொல்தோறும் அனிமேஷன் வெளியிடங்களில் பிரிப்பதும் இணை எழுது உரையைப் பிரிப்பதைத் தடுக்கும்.
+o1IxZbOjs68tDCLcfPAtQA ஒவ்வொரு அளவும் சமீபத்திய மொழியின் பிரிப்பானை மட்டுமே மறுபயன்படுத்தும். மொழி மாற்றினாலும் ஏற்கனவே திரும்பிய முடிவுகள் மாறாது. கூறுகள் மூல உரையைச் சேமிக்காது; தூய்மையாக்கல் தேவையில்லை.
+@README.md/te/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # పదాలు మరియు గ్రాఫీమ్‌ల వారీగా టెక్స్ట్ విభజన
+Ul7iwzSAr0gbRSeOpGcQpw లేఅవుట్ మరియు అక్షర-ప్రత్యక్ష యానిమేషన్‌లు రెండూ సాధారణ విభజన నియమాలను పాటి, అసలు టెక్స్ట్‌లోని బ్రాన్‌స్‌పేస్‌లు, పంచ్‌మార్కులు, స్థానాలను భద్రపరుచుకుంటాయి. అనుసంధాన లిపిలు పదాల వారీగా ప్రదర్శించడానికి అనుకూలం; సమ్మేళన ఫోనెమిక్ చిహ్నాలు మరియు ఇమోజీలు గ్రాఫీమ్‌ల వారీగా ప్రదర్శించడానికి అనుకూలం.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ రెండు ఫంక్షన్‌లు అసలు టెక్స్ట్‌ను మరియు ఎంపిక భాష ట్యాగ్‌ను స్వీకరించి, ఇటరేబుల్ విభజన ఫలితాన్ని తిరిగి ఇస్తాయి. ప్రతి సెగ్మెంట్‌లో `segment` అసలు టెక్స్ట్ యొక్క ఒక భాగం, `index` ప్రారంభ స్థానం. `index + segment.length` ద్వారా అంతటా స్థానం పొందవచ్చు, దానిని టెక్స్ట్ నోడ్ యొక్క `Range`‌కి నేరుగా అందించవచ్చు. పదాల వారీగా విభజన చేస్తున్నప్పుడు `isWordLike` చదవడం ద్వారా అది పదమా కాదా అని తెలుసుకోవచ్చు.
+NQILJfBfdj6pTFdTIR3VpQ ఖాళీ స్ట్రింగ్ నుండి సేరో సెగ్మెంట్‌లు వస్తాయి. భాష ట్యాగ్ ఖాళీ లేదా అవలంబనీయం అయితే, రన్‌టైమ్ ఎన్‌విరాన్‌మెంట్ యొక్క డిఫాల్ట్ భాషను ఉపయోగిస్తారు. ఎన్‌విరాన్‌మెంట్‌లో `Intl.Segmenter` లేనప్పుడు `undefined` తిరిగి ఇవ్వబడుతుంది; కాలింగ్ పార్టీ బ్యాక్‌ఫాల్‌బు వర్తనను నిర్ణయించాలి. ఉదాహరణకు, ఫాంట్ సైజ్ అడాప్టేషన్ కోడ్ పాయింట్ల వారీగా లైన్‌బ్రీక్ చేస్తుంది, పద-ప్రత్యక్ష యానిమేషన్ బ్రాన్‌స్‌పేస్‌ల వారీగా విభజిస్తుంది, అనుసంధాన లిపిలను విడదీయకుండా ఉంచడంతో.
+o1IxZbOjs68tDCLcfPAtQA ప్రతి విభజన స్థాయి తాజా భాష యొక్క విభజకాన్ని మాత్రమే రీయూస్ చేస్తుంది. భాషను మార్చినంతలో ఇప్పటికే తిరిగి వచ్చిన ఫలితాలు మారవు. క్రిప్స్ అసలు టెక్స్ట్‌ను నిల్వ చేయదు, క్లీన్‌అప్ అవసరం లేదు.
+@README.md/tg/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Тақсимкунии матн бо калимаҳо ва графемаҳо
+Ul7iwzSAr0gbRSeOpGcQpw Тартибдиҳӣ ва аниматсияи ҳарфмаоҳарфӣ як қоидаро тақсимкунӣ мегардонанд. Дар матни аслӣ сафеҳҳо, аломатҳои тамомкунӣ ва ҷойгиршавӣ нигоҳ дошта мешаванд. Матни баста барои намоиш бо калимаҳо, ишораҳои фонетикӣ ва эмодзиҳо барои намоиш бо графемаҳо мувофиқ аст.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ҳарду функсия матни аслӣ ва номи забони ихтиёрӣ қабул мекунанд ва натиҷаи тақсимшудаеро бармегардонанд, ки иҷропазир аст. Д
+NQILJfBfdj6pTFdTIR3VpQ Таркиши холӣ сифри сегмент меҳосил кунад. Агар нишонаи забон холӣ ё ғайрикор бошад, аз забони пешфарзи муҳити иҷро истифода мешавад. Агар муҳит `Intl.Segmenter`-ро надорад, `undefined` баргашт мешавад ва ҷони даъваткунанда рафтори ҷойгузинро муайян мекунад. Мисолан, мутобиқ кардани андозаи хат тибқи нуқтаи код хатро тақсим мекунад, аниматсияи калима ба калима тибқи фосилаҳо тақсим мешавад, то матни пайвастаро ҷудо накунад.
+o1IxZbOjs68tDCLcfPAtQA Ҳар дараҷаи ҷузъинорӣ танҳо сегменткунандаи охирин забонро такрор истифода мебардорад. Тағйири забон натиҷаҳои баргашташударо тағйир намедиҳад. Унсур матни аслӣро нигоҳ надорад, тозакарӣ лозим нест.
+@README.md/th/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # แบ่งข้อความตามคำและกรอโฟม
+Ul7iwzSAr0gbRSeOpGcQpw การจัดหน้าและการทำแอนิเมชันทีละตัวอักษรใช้กฎการแบ่งส่วนร่วมกัน โดยรักษาช่องว่าง สัญลักษณ์ และตำแหน่งในข้อความต้นฉบับไว้ ข้อความที่เขียนต่อเนื่องเหมาะกับการแสดงทีละคำ ส่วนเครื่องหมายเสียงประกอบและอีโมจิเหมาะกับการแสดงทีละกรอโฟม
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ฟังก์ชันทั้งสองรับข้อความต้นฉบับและแท็กภาษาที่เลือกได้ แล้วคืนผลลัพธ์การแบ่งส่วนที่วนซ้ำได้ สำหรับแต่ละส่วน `segment` คือข้อความส่วนหนึ่งของต้นฉบับ ส่วน `index` คือตำแหน่งเริ่มต้น ใช้ `index + segment.length` หาตำแหน่งสิ้นสุด แล้วส่งให้ `Range` ของโหนดข้อความได้เลย เมื่อแบ่งตามคำ ยังสามารถอ่านค่า `isWordLike` เพื่อตรวจสอบว่าตรงกับคำหรือไม่
+NQILJfBfdj6pTFdTIR3VpQ สตริงว่างจะสร้างส่วนเป็นศูนย์ หากแท็กภาษาว่างหรือไม่ถูกต้อง ให้ใช้ภาษาเริ่มต้นของสภาพแวดล้อมการรัน เมื่อสภาพแวดล้อมไม่มี `Intl.Segmenter` จะคืนค่า `undefined` โดยให้ผู้เรียกใช้กำหนดพฤติกรรมสำรองเอง ตัวอย่างเช่น การปรับขนาดฟอนต์จะตัดบรรทัดตามโค้ดพอยต์ ส่วนแอนิเมชันทีละคำจะแบ่งตามช่องว่าง เพื่อหลีกเลี่ยงการแยกข้อความที่เขียนต่อเนื่อง
+o1IxZbOjs68tDCLcfPAtQA แต่ละระดับความละเอียดใช้ตัวแบ่งคำของภาษาล่าสุดเพียงภาษาเดียว การสลับภาษาจะไม่เปลี่ยนแปลงผลลัพธ์ที่คืนไปแล้ว ส่วนประกอบไม่ได้เก็บข้อความต้นฉบับ จึงไม่ต้องล้างข้อมูล
+@README.md/tl/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Pagsasakatan ng teksto ayon sa salita at grapheme
+Ul7iwzSAr0gbRSeOpGcQpw Magkakagamit ng patakaran ng pagsasakatan ang layout at animasyon per character, at pinapanatili ang espasyo, punctuation, at posisyon sa orihinal na teksto. Ang magkakaugnay na teksto ay angkop na ipakita sa antas ng salita; ang nagsasabay na phonetic at emoji naman ay angkop sa antas ng grapheme.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ang dalawang function ay tumatanggap ng orihinal na teksto at opsyonal na language tag, at nagbabalik ng iterable na resulta ng pagsasakatan. Ang `segment` ng bawat segment ay piraso ng orihinal na teksto, at ang `index` ay posisyon ng simula. Sa pamamagitan ng `index + segment.length` maaaring makuha ang posisyon ng wakas, na maaaring ipasa direktang sa `Range` ng text node. Sa pagsasakatan ayon sa salita, maaari ring basahin ang `isWordLike` upang matukoy kung salita ang naaapi.
+NQILJfBfdj6pTFdTIR3VpQ Ang walang nilalang string ay nagdudulot ng zero na segment. Kapag walang nila o hindi wasto ang language tag, ginagamit ang default language ng runtime environment. Kapag walang `Intl.Segmenter` sa environment, bumabalik ng `undefined`, at ang caller ang humuhusga ng fallback behavior. Halimbawa, ang font size adaptation ay humihati ng linya ayon sa code point, at ang animasyon per word ay humihati ayon sa espasyo, upang maiwasan ang paghahati ng magkakaugnay na teksto.
+o1IxZbOjs68tDCLcfPAtQA Ang bawat granularity ay gumagamit muli lamang ng segmenter ng huling language. Ang paglipat ng language ay hindi nagbabago ng mga result na nakauwi na. Hindi nilalagyan ng component ang orihinal na teksto, kaya walang kailangang linisin.
+@README.md/tr/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Metni kelime ve grafem olarak bölme
+Ul7iwzSAr0gbRSeOpGcQpw Tipografi ve harf harf animasyon ortak bölümleme kurallarını paylaşır; orijinal metindeki boşlukları, noktalama işaretlerini ve konumları korur. Bitişik yazılan metinler kelime bazında, birleşik fonetik işaretler ve emojiler grafem bazında gösterilmeye uygundur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Her iki işlev de orijinal metni ve isteğe bağlı bir dil etiketini kabul eder, yineleyilebilir bölüm sonuçları döndürür. Her bölümün `segment` alanı orijinal metnin bir parçasıdır, `index` başlangıç konumudur. Bitiş konumu `index + segment.length` ile elde edilir ve bir metin düğümünün `Range` nesnesine doğrudan aktarılabilir. Kelime bazında bölmede `isWordLike` okunarak bölümün bir kelime olup olmadığı da değerlendirilebilir.
+NQILJfBfdj6pTFdTIR3VpQ Boş dize sıfır bölüm üretir. Dil etiketi boş veya geçersizse çalışma ortamının varsayılan dili kullanılır. `Intl.Segmenter` bulunmayan ortamlarda `undefined` döndürülür; yedek davranışı çağıran taraf belirler. Örneğin punto uyumu kod noktasına göre satır kırar, kelime kelime animasyon bitişik yazılan metinleri ayırmamak için boşluklara göre bölme yapar.
+o1IxZbOjs68tDCLcfPAtQA Her taneleme seviyesi yalnızca en son dilin ayrıştırıcısını yeniden kullanır. Dil değiştirilse bile döndürülmüş sonuçlar değişmez. Bileşen orijinal metni saklamaz, temizlik gerektirmez.
+@README.md/tt/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Текстны сүзләр һәм графемалар буенча бүлү
+Ul7iwzSAr0gbRSeOpGcQpw Тискәрү һәм хәрф-хәрф анимациясе уртак бүлү кагыйләләрен кулланалар, башлангыч тексттагы бушлыкларны, пунктуацияне һәм урыннарны саклыйлар. Бергә язылучы текстлар сүзләр буенча күрсәтүгә яраклы, ә кушымта фонетик билгеләр һәм эмодзилар графемалар буенча күрсәтүгә яраклы.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ике функция дә башлангыч текстны һәм сайлап алырга мөмкин булган тел биремен кабул итә, итерацияләнә ала торган бүленеш нәтиҗәсен кайтара. Һәр бүлекнең `segment` кыйммәте — башлангыч текст фрагменты, `index` — башлангыч позиция. Тәмам позициясен `index + segment.length` ярдәмендә алып, аны турыдан-туры текст узелының `Range` объектына тапшырырга була. Сүзләр буенча бүлгәндә `isWordLike` кыйммәтен укып, сүз булу-булмавын ачыклап була.
+NQILJfBfdj6pTFdTIR3VpQ Буш юл исемдәрыс нуль бүлек бирә. Тел биреме буш яки дөрес булмаса, эшләүче мохитнең телен кулланыла. Мохиттә `Intl.Segmenter` юк булса, `undefined` кайтарыла, резерв хәрәкәтне чакыручы як бирә. Мәсәлән, үлчәмне яраштыру код нокталары буенча юлларга бүлү, сүз-сүз анимациясе бушлыклар буенча бүленә — бергә язылучы текстларны өзүдән сакланыр өчен.
+o1IxZbOjs68tDCLcfPAtQA Һәр гранулярлык дәрәҗәсендә бары тик соңгы телнең сүз бүлүчесе генә кабат кулланыла. Телне үзгәрткәндә кайтарылган нәтиҗәләр үзгәрми. Компонент башлангыч текстны сакламый, чистарту кирәк түгел.
+@README.md/ug/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # تېكىستنى سۆز ۋە گرافېم بويىچە بۆلۈش
+Ul7iwzSAr0gbRSeOpGcQpw تىزىلىش ۋە ھەرپمۇ-ھەرپ ئەنماتسىيە ئورتاق پارچىلاش قائىدىسىنى ئىشلىتىدۇ، ئەسلى تېكىستتىكى بوش ئورۇنلار، نۇقتا بەلگىلىرى ۋە ئورۇنلارنى ساقلاپ قالىدۇ. ئۇلىشىپ يېزىلىدىغان تېكىست سۆز بويىچە كۆرسىتىشكە مۇناسىۋەتلىك، بىرىكمە ساوت بەلگىلىرى ۋە ئېموتىكونلار گرافېم بويىچە كۆرسىتىشكە مۇناسىۋەتلىك.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ ئىككى فۇنكسىيەمۇ ئەسلى تېكىست ۋە تاللاشقا بولىدىغان تىل بەلگىسىنى قوبۇل قىلىدۇ، ئايلاندۇرغىلى بولىدىغان پارچە نەتىجىسى قايتۇرىدۇ. ھەر پارچىنىڭ `segment` ئەھۋالى ئەسلى تېكىست بۆلىكى، `index` ئۇنىڭ باشلىنىش ئورنى. `index + segment.length` بىلەن ئاخىرلىشىش ئورنىغا ئېرىشكە بولىدۇ، بۇنى بىۋاسىتە تېكىست تۈگۈنىنىڭ `Range` غا بېرىش مۇمكىن. سۆز بويىچە بۆلگەندە `isWordLike` نى ئوقۇپ، سۆز ياكى ئەمەسلىكىنى ئايرىپ بېكىتكىلى بولىدۇ.
+NQILJfBfdj6pTFdTIR3VpQ بوش سىرىق نۆل پارچە بېرىدۇ. تىل بەلگىسى بوش ياكى سەۋەمسىز بولسا، ئىجرا مۇھىتىنىڭ ئادەتتىكى تىلى ئىشلىتىلىدۇ. مۇھىتتە `Intl.Segmenter` يوق كۈنسە `undefined` قايتۇرۇلىدۇ، زاپاس ھەرىكەتنى چاقۇرغۇچى ئۆزى بېكىتىدۇ. مەسىلەن، ھەرپ چوڭلۇقى ماسلىشىش كود نۇقتا بويىچە قاتار بۆلىدۇ، سۆزمۇ-سۆز ئەنماتسىيە بوش ئورۇن بويىچە بۆلىنىدۇ، ئۇلىشىپ يېزىلىدىغان تېكىستنى پارچىلىپ كەتكىندىن ساقلىنىدۇ.
+o1IxZbOjs68tDCLcfPAtQA ھەر بىر دانالىق پەقەت ئاخىرقى تىلنىڭ سۆز بۆلگۈچىنى قايتا ئىشلىتىدۇ. تىل ئالماشتۇرۇش قايتۇرۇلغان نەتىجىلەرنى ئۆزگەرتتۈرمەيدۇ. بىرلەشمە ئەسلى تېكىستنى ساقلىمايدۇ، تازىلاش تەلەپ قىلىنمەيدۇ.
+@README.md/uk/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Розбиття тексту за словами та графемами
+Ul7iwzSAr0gbRSeOpGcQpw Розмітка та посимвольна анімація спільно використовують правила сегментації, зберігаючи пробіли, знаки пунктуації та їхні позиції в оригінальному тексті. Спішний текст підходить для відображення за словами, поєднані діакритичні знаки та емоджі — за графемами.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Обидві функції приймають оригінальний текст і необов'язковий мовний тег і повертають ітерувану колекцію сегментів. У кожному сегменті `segment` — фрагмент оригінального тексту, а `index` — позиція початку. Щоб отримати позицію кінця, скористайтеся виразом `index + segment.length`; його можна безпосередньо передати об'єкту `Range` вузла тексту. Під час розбиття за словами також можна читати `isWordLike`, щоб визначити, чи є сегмент словом.
+NQILJfBfdj6pTFdTIR3VpQ Порожній рядок дає нульову кількість сегментів. Якщо мовний тег порожній або некоректний, використовується мова за замовчуванням середовища виконання. Якщо в середовищі відсутній `Intl.Segmenter`, повертається `undefined`, а резервну поведінку визначає викликувач. Наприклад, адаптація розміру шрифту розбиває рядки за кодовими точками, а послівна анімація — за пробілами, щоб не розривати спішний текст.
+o1IxZbOjs68tDCLcfPAtQA Для кожного рівня гранулярності використовується лише сегментатор останньої мови. Зміна мови не впливає на вже отримані результати. Компонент не зберігає оригінальний текст, тому очищення не потрібне.
+@README.md/ur/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # متن کی لفظ اور گرافیم کے لحاظ سے تقسیم
+Ul7iwzSAr0gbRSeOpGcQpw ٹائپوگرافی اور حروف وار اینیمیشن دونوں تقسیم کے مشترکہ اصول پر عمل کرتے ہیں، جن میں اصل متن کے خلا، نشانات اور مقامات محفوظ رہتے ہیں۔ جڑے ہوئے خطوط کے لیے لفظی سطح پر دکھانا مناسب ہے، جبکہ مرکب صوتی علامتیں اور ایموجی کے لیے گرافیم سطح پر دکھانا مناسب ہے۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ دونوں فنکشنز اصل متن اور اختیاری زبان ٹیگ کو قبول کرتے ہیں اور iterable تقسیم کے نتائج واپس لاتے ہیں۔ ہر حصے کا `segment` اصل متن کا ٹکڑا ہے، `index` ابتدائی مقام ہے۔ اختتامی مقام حاصل کرنے کے لیے `index + segment.length` استعمال کریں، جسے براہِ راست ٹیکسٹ نوڈ کے `Range` میں پاس کیا جا سکتا ہے۔ لفظی تقسیم کے دوران `isWordLike` پڑھ کر بھی یہ طے کیا جا سکتا ہے کہ ٹکڑا لفظ ہے یا نہیں۔
+NQILJfBfdj6pTFdTIR3VpQ خالی سٹرنگ صفر حصے پیدا کرتی ہے۔ جب زبان ٹیگ خالی یا غیر معتبر ہو، رن ٹائم ماحول کی ڈیفالٹ زبان استعمال ہوتی ہے۔ ماحول میں `Intl.Segmenter` نہ ہونے پر `undefined` واپس آتا ہے، اور فالبیک رویے کا فیصلہ کال کرنے والے پر ہوتا ہے۔ مثلاً فونٹ سائز ایڈجسٹمنٹ میں کوڈ پوائنٹس کے لحاظ سے لائن بریک ہوتی ہے، اور لفظ وار اینیمیشن میں خلا کے ذریعے تقسیم ہوتی ہے تاکہ جڑے ہوئے خطوط ٹوٹنے سے بچیں۔
+o1IxZbOjs68tDCLcfPAtQA ہر درجے کی تقسیم صرف سب سے تازہ زبان کے سیگمینٹر کو دوبارہ استعمال کرتی ہے۔ زبان تبدیل کرنے سے پہلے واپس مل چکے نتائج نہیں بدلتے۔ کمپوننٹ اصل متن محفوظ نہیں رکھتا، لہذا صفائی کی ضرورت نہیں۔
+@README.md/uz/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Matnni soʻz va grafemalar boʻyicha boʻlishdirish
+Ul7iwzSAr0gbRSeOpGcQpw Tartiblash va harfma-harf animatsiyasi bir xil boʻlishdirish qoidalaridan foydalanadi va asl matndagi boʻsh joylarni, ishoralarni hamda ularning oʻrnini saqlab qoladi. Birikma yozuv soʻz boʻyicha koʻrsatishga mos, kombinatsiyalangan fonetik belgilar va emojilarni esa grafema boʻyicha koʻrsatishga mos.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Ikkala funksiya ham asl matn va ixtiyoriy til belgisini qabul qilib, iteratsiya qilish mumkin boʻlgan boʻlishdirish natijasini qaytaradi. Har bir boʻlakdagi `segment` — asl matn parchasi, `index` — boshlangʻich pozitsiya. `index + segment.length` orqali tugash pozitsiyasini topish mumkin, bu qiymat matn tuzilmasining `Range` ga toʻgʻridan-toʻgʻri uzatiladi. Soʻz boʻyicha boʻlishdirishda `isWordLike` ni oʻqib, bu soʻzgaga oʻxshashmi emasmi aniqlash mumkin.
+NQILJfBfdj6pTFdTIR3VpQ Boʻsh qator nol boʻlak beradi. Til belgisi boʻsh yoki nogʻir boʻlsa, ishlash muhitining dastlabki tili ishlatiladi. Muhitda `Intl.Segmenter` mavjud boʻlmasa, `undefined` qaytariladi va zaxira xatti-harakatni chaqiruvchi tomon hal qiladi. Masalan, shrift oʻlchamini moslash kod punktlari boʻyicha qatorlarni boʻlishadi, soʻzma-soʻz animatsiya boʻsh joylar boʻyicha boʻlishadi — birikma yozuvni buzib tashlashning oldini oladi.
+o1IxZbOjs68tDCLcfPAtQA Har bir donalik darajasida faqat eng soʻnggi til tokenlashchisi qayta ishlatiladi. Tilni almashtirish allaqachon qaytarilgan natijalarni oʻzgartirmaydi. Komponent asl matnni saqlamaydi, shu sababli tozalash kerak emas.
+@README.md/vi/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # Tách văn bản theo từ và grapheme
+Ul7iwzSAr0gbRSeOpGcQpw Bố cục và hoạt ảnh từng ký tự dùng chung quy tắc phân đoạn, giữ nguyên khoảng trắng, dấu câu và vị trí trong văn bản gốc. Chữ viết liền phù hợp để hiển thị theo từ, dấu kết hợp và biểu tượng cảm xúc phù hợp để hiển thị theo grapheme.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ Cả hai hàm đều nhận văn bản gốc và nhãn ngôn ngữ tùy chọn, trả về kết quả phân đoạn có thể lặp. `segment` của mỗi đoạn là phần văn bản gốc, `index` là vị trí bắt đầu. Dùng `index + segment.length` để lấy vị trí kết thúc, có thể truyền trực tiếp vào `Range` của nút văn bản. Khi tách theo từ còn có thể đọc `isWordLike` để xác định có phải là từ hay không.
+NQILJfBfdj6pTFdTIR3VpQ Chuỗi rỗng tạo ra không đoạn nào. Khi nhãn ngôn ngữ rỗng hoặc không hợp lệ, dùng ngôn ngữ mặc định của môi trường chạy. Khi môi trường thiếu `Intl.Segmenter`, trả về `undefined`, do bên gọi quyết định hành vi dự phòng. Ví dụ, điều chỉnh cỡ chữ ngắt dòng theo điểm mã, hoạt ảnh theo từ tách theo khoảng trắng, tránh tách rời chữ viết liền.
+o1IxZbOjs68tDCLcfPAtQA Mỗi loại độ chi tiết chỉ tái sử dụng bộ phân tách của ngôn ngữ gần nhất. Việc chuyển ngôn ngữ không làm thay đổi kết quả đã trả về. Thành phần không lưu văn bản gốc, không cần dọn dẹp.
+@README.md/zh-TW/L2KZHZZr78zRGwwbsy9-2A
+FU2_zk5oJdz2ybFOsgiHqQ # 按詞和字素切分文本
+Ul7iwzSAr0gbRSeOpGcQpw 排版和逐字動畫共用分段規則，保留原文中的空白、標點與位置。連寫文字適合按詞顯示，組合音標和表情適合按字素顯示。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+5GU0w0irtd75CHdTWfvCuA import { word, grapheme } from '../textSegment/_.js'
+9V-OAcnJK8ac6pC33MbzFg const parts = word(text, lang)
+A1yMfZcu-VNbNMRDsK0ejw const glyphs = grapheme(text, lang)
+j9puHgaNvpb1sY_XsgqlVw ```
+IB8rCazFQSvzGXvHX8WNfQ 兩個函數均接收原文和可選語言標籤，返回可迭代（iterable）的分段結果。每段的 `segment` 是原文片段，`index` 是起始位置。用 `index + segment.length` 得到結束位置，可直接傳給文本節點的 `Range`。按詞切分時還可讀取 `isWordLike` 判斷是否為詞。
+NQILJfBfdj6pTFdTIR3VpQ 空字串產生零段。語言標籤為空或無效時，使用執行環境的預設語言。環境缺少 `Intl.Segmenter` 時返回 `undefined`，由調用方決定後備行為。例如字號適配按碼點斷行，逐詞動畫按空白切分，避免拆開連寫文字。
+o1IxZbOjs68tDCLcfPAtQA 每種粒度只複用最近一種語言的分詞器。切換語言不會改變已返回的結果。元件不保存原文，無需清理。

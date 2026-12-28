@@ -1,0 +1,21 @@
+---
+publish: false
+---
+
+# Binárne rozhranie leteckého CAPTCHA
+
+V koreňovom priečine WebC spustíte lokálnu Bun službu príkazom `bun run captcha`. Demo a server zdieľajú ten istý Wasm.
+
+```js
+const [mount, open] = captcha('/captcha')
+const drop = mount(dom, onDone)
+```
+
+- Na získanie úlohy sa odošle požiadavka POST na `/captcha`. Odpoveď má pevnú dĺžku 14616 bajtov, ktoré postupne obsahujú 16-bajtové číslo úlohy, 8-bajtovú počiatočnú hodnotu pohybu a šesť kôl materiálu. Každé kolo pozostáva z 2304-bajtovej trojrozmernej mračna bodov a 128-bajtovej dvojrozmernej legendy. Mračno bodov je uložené prekladaním 6 skupín po 192 trojrozmerných vzorkovaných bodov. Generátor úloh aplikoval mierne rušenie a náhodné naklonenie o malý uhol; jednotlivé skupiny sú navzájom nezávisle premiešané. Každý bod zaberá 2 bajty: tri súradnice po 5 bitoch a 1 bit jasu. Legenda obsahuje 64 dvojrozmerných bodov usporiadaných podľa obrysu, pričom X aj Y každého bodu majú po 8 bitov.
+- Na overenie sa na `/captcha/verify` odošle nekomprimované binárne telo požiadavky, ktoré musí obsahovať `Content-Length`. Hlavička v4 má celkovo 20 bajtov. V prvom byte za číslom úlohy sú dolných 6 bitov počet vzoriek a horné 2 bity typ vstupu. Druhý byte od najnižšieho po najvyšší: 3 bity exponentu škálovania súradníc, 1 bit príznaku bitového poľa príkazov a 4 bity verzie. Napokon u16 hodnota E – milisekundy od začiatku hry do prekonania šiesteho kola. Typ vstupu: 0 – neznámy, 1 – myš, 2 – dotykový displej, 3 – pero.
+- Každá hra trvá 60 sekúnd, 20 krokov za sekundu, najviac 1200 krokov. Prvý krok je pevne v strede a nevystreľuje. Najvyšší bit operačného bajtu označuje požiadavku na výstrel, zvyšných 7 bitov určuje polohu na suporte. Výstrel sa uskutoční po skončení chladenia a pri nastavení požiadavky; striedaný výstrel aj dlhý stisk musia byť od seba aspoň 2 kroky. Streľba počas prechodových scén spotrebúva iba čas chladenia. Zmeny bitových máp a hodnoty sa odosielajú iba v kratších intervaloch. Každý bod trajektórie má 4 bajty; ak interval dosiahne 1813 milisekúnd, pridá sa jeden ďalší bajt. Najviac 63 bodov (najviac 32 rozširujúcich bajtov). Celkový limit balíka je 1504 bajty. Poukážka je platná 70 sekúnd od vystavenia. Frontend a server musia prejsť synchronizovanou aktualizáciou.
+- Viacbajtové celé čísla sú v malom endiáne a typ správy je `application/octet-stream`. Odpoveď na získanie úlohy nie je komprimovaná. Úspešná kontrola vracia 204, neúspešná 422. Žiadna z nich nemá telo odpovede. Klient znovu načíta úlohu až po kliknutí na možnosť skúsiť znova. Každý doklad sa overí iba raz.
+- Služba Bun nastaví `maxRequestBodySize` na 1504. Skontrolujte, či router odmieta požiadavky bez dĺžky (411), príliš dlhé požiadavky (413) a požiadavky s kódovaním obsahu (415).
+- Hostiteľ zavolá `create()` a získa `[packet, verify]`. Priamo odošle balík úlohy pevnej dĺžky `packet` a podľa čísla úlohy uloží `verify` spolu s hodnotou `performance.now()` po vygenerovaní materiálu a zabalení. Po úplnom prečítaní odpovedného balíka zaznamená hodnotu toho istého časovača, vytiahne a odstráni poukážku a zavolá `verify(answer, received - started)`. Časový rozdiel poskytne hostiteľ; binárny odpovedný balík nemusí obsahovať časovú pečiatku. Rozhranie Wasm má tvar `verify(ticket, byte_len, elapsed_ms)`, pričom `byte_len` označuje počet bajtov odpovedného balíka.
+- Prvý zásah je možný najskôr v 1. kroku. Každé kolo umožňuje 3 výstrely, medzi ktorými musí byť odstup aspoň 2 kroky; prechod medzi kolami trvá 16 krokov. Teoreticky najkratší čas je `(1 + 6 × 2 × 2 + 5 × 16) × 50 = 5250` milisekúnd. Hra musí spĺňať `5250 ≤ E < 60000`, počet krokov je `1 + floor(E / 50)`. Milisekundový rozdiel hosta po zaokrúhlení nadol musí byť menší ako 70000; po odčítaní E musí byť v rozmedzí 0 až 10000. Prenos, inicializácia a odoslanie spoločne využívajú týchto 10 sekúnd, server teda nedokáže samostatne pozorovať začiatok hry. Pri jednom odoslaní sa pošle šesť po sebe idúcich príkazov; server v každom kole overí prvú zničenú guľu a posledný krok, potom skontroluje trajektóriu.
+- Server číta cez voliteľnú spätnú väzbu onTrace hodnotu { id, commands, trace, passed }. Demo ukladá tokeny v procese, nie sú prepojené s biznisovou reláciou.

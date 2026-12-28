@@ -1,0 +1,186 @@
+.Captcha3d
+  background #080a26
+  color #fff
+  container-type inline-size
+  direction ltr
+  isolation isolate
+  overflow hidden
+  position relative
+  user-select none
+  width 100%
+
+  .FlightScene
+    aspect-ratio var(--flight-aspect)
+    position relative
+
+  .FlightScene > *
+    pointer-events none
+    position absolute
+
+  .FlightScene > canvas
+    height 100%
+    inset 0
+    width 100%
+
+  .FlightTimer, .FlightCaption, .FlightGuide
+    font-size 3.85cqw
+    font-weight 700
+    letter-spacing .08cqw
+
+  .FlightTimer > span, .FlightCaption
+    color #eaf6ff
+    text-shadow 0 .2cqw .9cqw #040924e6, 0 0 1.4cqw #1a66ff4d
+
+  .FlightTimer
+    align-items center
+    display flex
+    gap 2.5cqw
+    inset 5cqw 4% auto
+    line-height 1.05
+
+    > span
+      max-width 47%
+      overflow-wrap anywhere
+      text-align start
+
+  .FlightGauge
+    flex 1
+    height 3.85cqw
+
+  .FlightButton, .FlightRail
+    pointer-events auto
+    touch-action none
+    -webkit-tap-highlight-color transparent
+
+  .FlightButton:focus-visible:not(.Firing)
+    outline 1px dashed #b2eeff
+    outline-offset 3px
+
+  .FlightRail
+    cursor grab
+    inset 69.5% 0 0 27%
+    outline none
+    &:active
+      cursor grabbing
+
+  .FlightButton
+    aspect-ratio 1
+    background transparent
+    border 0
+    border-radius 50%
+    cursor pointer
+    outline none
+    padding 0
+    translate -50% -50%
+    width 18%
+
+  .FlightCaption
+    align-items center
+    display grid
+    grid-template-columns 25% minmax(0, 1fr)
+    line-height 1.25
+    margin-top -9.5cqw
+    padding-bottom 4.8cqw
+    pointer-events none
+    position relative
+    text-align center
+
+  .FlightFire, .FlightSlide
+    align-items center
+    display flex
+    justify-content center
+
+  .FlightFire
+    gap 1.6cqw
+    min-width 0
+    padding-left 3cqw
+    span
+      min-width 0
+      overflow-wrap anywhere
+      text-wrap balance
+
+  .FlightSlide
+    overflow-wrap anywhere
+    padding 0 3.5cqw
+    text-wrap balance
+
+  .FlightCaption kbd
+    display none
+
+  @media (hover hover) and (pointer fine)
+    .FlightCaption kbd
+      align-items center
+      background #101c36aa
+      border 1px solid #93daff94
+      border-radius 1.3cqw
+      box-shadow inset 0 -.45cqw .45cqw #02061f99, 0 .2cqw .6cqw #0000004d
+      box-sizing border-box
+      color #eaf6ff
+      display inline-flex
+      flex none
+      font-family inherit
+      font-size 3.1cqw
+      font-weight 700
+      height 5cqw
+      justify-content center
+      letter-spacing 0
+      line-height 1
+      text-shadow none
+      width 5cqw
+
+    .FlightScene:has(.Firing) + .FlightCaption kbd
+      background #80172c
+      border-color #993550
+      box-shadow inset 0 .65cqw 1.1cqw #230419d9
+      translate 0 .32cqw
+
+  .FlightGuide
+    backdrop-filter blur(8px)
+    background linear-gradient(175deg, #362010e8, #1c1009f2 62%, #130b1cf5)
+    border 1px solid #ffcb6bb8
+    border-radius 3.4cqw
+    bottom 30%
+    box-shadow inset 0 .28cqw .2cqw #fff3cc4d, inset 0 -.35cqw .8cqw #ff8c1a24, 0 1.6cqw 4cqw #020416e0, 0 0 2.6cqw #ff9e2c3d
+    box-sizing border-box
+    color #fff6e5
+    display none
+    left 50%
+    line-height 1.32
+    max-width 82%
+    overflow-wrap anywhere
+    padding 1.9cqw 4.4cqw
+    text-align center
+    text-shadow 0 .2cqw .6cqw #0009
+    text-wrap balance
+    translate -50% 0
+    width max-content
+    z-index 6
+
+    &::after
+      animation flight-arrow 1s ease-in-out infinite
+      background linear-gradient(180deg, #ffda7a, #ff8f24)
+      clip-path polygon(0 0, 100% 0, 50% 100%)
+      content ''
+      filter drop-shadow(0 .4cqw 1cqw #ff9e2c99)
+      height 2.1cqw
+      left 50%
+      position absolute
+      top calc(100% + .25cqw)
+      translate -50% 0
+      width 3.6cqw
+
+  .FlightScene.Guide .FlightGuide
+    animation flight-guide .24s cubic-bezier(.22, 1.35, .36, 1) both
+    display block
+
+@keyframes flight-guide
+  from
+    opacity 0
+    translate -50% 1.2cqw
+  to
+    opacity 1
+    translate -50% 0
+
+@keyframes flight-arrow
+  50%
+    translate -50% .9cqw

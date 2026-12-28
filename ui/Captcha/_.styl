@@ -1,0 +1,330 @@
+$cap-width = var(--captcha-width, 344px)
+$cap-head = 54px
+$cap-gap = 10px
+$cap-arrow = 22px
+$cap-arrow-gap = 7px
+
+.Captcha
+  align-items stretch
+  box-shadow 0 6px 20px #0000000a, 0 1px 3px #00000008, inset 0 1px 0 #fffc
+  display flex
+  flex-direction column
+  gap $cap-gap
+  max-width 100%
+  padding 12px
+  user-select none
+  width $cap-width
+
+  .CapHead
+    align-items center
+    box-sizing border-box
+    display flex
+    flex-shrink 0
+    gap 9px
+    min-height $cap-head
+    padding 1px 0
+
+  .CapResume
+    display none
+
+  &:is(.idle, .fail, .net, .loading)
+    position relative
+
+    .CapHead, .CapStage
+      visibility hidden
+
+  &:is(.idle, .fail, .net) .CapResume
+    align-items center
+    background #fff
+    border 0
+    border-radius inherit
+    color #000
+    cursor pointer
+    display flex
+    flex-direction column
+    font-size 17px
+    font-weight 600
+    gap 16px
+    inset 0
+    justify-content center
+    line-height 1.4
+    overflow-wrap anywhere
+    padding 0 20px
+    position absolute
+    text-wrap balance
+
+    &::before
+      background currentColor
+      content ''
+      flex none
+      height 56px
+      mask url('./svg/play.svg') center / contain no-repeat
+      width 56px
+
+    &:focus-visible
+      outline 2px solid currentColor
+      outline-offset -4px
+
+    &:active
+      background #f5f5f7
+
+  .CapMessage
+    align-items center
+    background linear-gradient(155deg, #e5222b, #d91622 72%, #cc1320)
+    border-radius 12px
+    box-shadow inset 0 2px 3px #660f1e47, inset 0 -1px 0 #ffd5d83d
+    box-sizing border-box
+    color #fff
+    display flex
+    font-size 15px
+    font-weight 600
+    gap 8px
+    line-height 1.4
+    margin-bottom 12px
+    max-width 100%
+    order -1
+    padding 9px 16px
+
+    &:empty
+      display none
+
+    &::before
+      background currentColor
+      content ''
+      flex none
+      height 18px
+      mask var(--ico-clear) center / contain no-repeat
+      width 18px
+
+  & > .LoadBox, .CapStage > .LoadBox
+    inset 0
+    position absolute
+    --c-load var(--c-main)
+
+  .CapStage > .LoadBox
+    backdrop-filter blur(8px)
+    background #ffffff66
+    z-index 20
+
+  .CapTipIco
+    background linear-gradient(145deg, #fffefb, #fff7ed)
+    border 1px solid #fed7aa
+    border-radius 14px
+    box-shadow inset 0 2px 6px #9a341214, inset 0 1px 2px #0000000a
+    box-sizing border-box
+    flex none
+    height 52px
+    overflow hidden
+    width 52px
+
+  .CapTipIco > canvas
+    display block
+    height 100%
+    pointer-events none
+    width 100%
+
+  .CapMid
+    display flex
+    flex 1
+    flex-direction column
+    gap 5px
+    justify-content center
+    min-width 0
+    padding-inline-start calc($cap-arrow + $cap-arrow-gap)
+    position relative
+
+  &.ready .CapMid::before
+    background linear-gradient(90deg, var(--cap-arrow))
+    content ''
+    inset-block 0
+    inset-inline-start 0
+    mask url('./svg/point.svg') center / contain no-repeat
+    position absolute
+    scale var(--ico-forward-x) 1
+    width $cap-arrow
+
+    @media (prefers-reduced-motion no-preference)
+      animation cap-point 1.7s ease-in-out infinite
+
+  .CapHeading
+    align-items center
+    display flex
+    flex-wrap wrap
+    gap 4px 8px
+
+  .CapTitle
+    color var(--c-ink)
+    font-size 16px
+    font-weight 700
+    letter-spacing 0.2px
+    line-height 1.25
+    overflow-wrap anywhere
+
+  .CapRound
+    align-items center
+    background #fff
+    border 1px solid #d9dce1
+    border-radius 7px
+    box-shadow inset 0 1px 3px #18223914
+    box-sizing border-box
+    color #303743
+    display none
+    font-size 12px
+    font-variant-numeric tabular-nums
+    font-weight 600
+    gap 4px
+    height 20px
+    justify-content center
+    line-height 1
+    padding 0 7px
+
+  .CapSlash
+    scale 1.15 0.74
+
+  &.ready .CapRound
+    display flex
+
+  .CapSub
+    color var(--c-sub)
+    font-size 13px
+    line-height 1.35
+    overflow-wrap anywhere
+
+  .CapRef
+    align-items center
+    background var(--bg-ctl)
+    border 1px solid var(--c-line)
+    border-radius 12px
+    box-shadow var(--sh-ctl)
+    box-sizing border-box
+    color var(--c-ink)
+    cursor pointer
+    display flex
+    flex-shrink 0
+    height 42px
+    justify-content center
+    outline none
+    padding 0
+    transition background 0.2s, border-color 0.2s, color 0.2s, transform 0.16s
+    width 42px
+
+    &::before
+      background currentColor
+      content ''
+      height 22px
+      mask url('./svg/refresh.svg') center / contain no-repeat
+      transition transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)
+      width 22px
+
+    &:disabled
+      opacity 0.45
+      pointer-events none
+
+    &:hover
+      background var(--bg-main)
+      border-color var(--c-main)
+      color #fff
+
+      &::before
+        transform rotate(180deg)
+
+    &:active
+      transform scale(0.93)
+
+  .CapStage
+    aspect-ratio var(--flight-aspect)
+    isolation isolate
+    border-radius 14px
+    box-shadow inset 0 1px 4px #00000038
+    background #080a26
+    flex-shrink 0
+    overflow hidden
+    position relative
+    width 100%
+
+    &:has(.Captcha3d)
+      aspect-ratio auto
+
+  .CapSpark
+    background #fff9ca
+    clip-path polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%)
+    height 13px
+    margin -6px
+    opacity 0
+    pointer-events none
+    position absolute
+    width 13px
+    z-index 5
+
+    &:nth-child(even)
+      background #b5ffff
+      height 8px
+      margin -4px
+      width 8px
+
+  &.wait .CapTitle
+    color var(--c-sub)
+
+  &.suc
+    background #fff
+
+  .CapDone
+    align-items center
+    aspect-ratio var(--flight-aspect)
+    display flex
+    font-size 0
+    justify-content center
+    margin-block calc(($cap-head + $cap-gap) / 2)
+    min-height 0
+
+    &::before
+      aspect-ratio 1
+      background var(--bg-ok)
+      content ''
+      mask var(--ico-check) center / contain no-repeat
+      width min(52%, 180px, 40dvh)
+
+      @media (prefers-reduced-motion no-preference)
+        animation cap-check 0.38s ease-out both
+
+.Box.CapBox
+  & > .Wrap
+    max-width $cap-width
+
+    &:has(.Captcha.suc) > .X
+      display none
+
+    & > .BoxCard
+      backdrop-filter none
+      background transparent
+      border none
+      box-shadow none
+      overflow-y auto
+      padding 0
+      width auto
+
+      > .Captcha
+        width 100%
+
+        &:not(.suc)
+          flex none
+
+        &.suc
+          min-height 0
+
+@keyframes cap-point
+  0%, 55%, 100%
+    translate 0 0
+  28%
+    translate calc(-4px * var(--ico-forward-x)) 0
+
+@keyframes cap-check
+  0%
+    clip-path inset(0 100% 0 0)
+    scale 0.8
+  65%
+    clip-path inset(0)
+    scale 1.06
+  100%
+    clip-path inset(0)
+    scale 1

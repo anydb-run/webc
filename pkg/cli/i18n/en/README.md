@@ -1,0 +1,282 @@
+# @webc.site/cli
+
+The `webc` CLI tool, responsible for component scaffolding generation, hot-update debugging, two-step standalone Web component builds, component synchronization via Git and relative-path symlinks, multi-locale translation compilation, and static showcase site builds.
+
+The build script uses the site interface via `@webc.site/site`. The project check configuration is imported from `@webc.site/cli/knip.js`.
+
+## Installation
+
+Install the global CLI tool ([Bun](https://bun.sh/) must be installed first):
+
+```sh
+bun i -g @webc.site/cli
+```
+
+## Usage
+
+Create and preview a single component or the full showcase site:
+
+```sh
+# Generate component, styles, entries, and demo template under ui/Alert
+webc new Alert
+
+# Start the full showcase site dev server
+webc dev
+
+# Start a single-component dev server
+webc dev Copy
+```
+
+Two-step build of standalone components, or symlink component synchronization from the `webc` repository in the parent directory.
+
+```sh
+# Step 1: Compile ui/ into a readable, relative-path downloadable component that retains necessary external dependencies (dist/dl)
+webc dl
+
+# Step 2: Generate minified, online URL-importable artifacts for CDN/npm publishing from dist/dl (dist/pub)
+webc pub
+
+# Clone or update ../webc in the parent directory, scan project references, and symlink components and their transitive dependencies to ext/webc
+webc add
+
+# Explicitly symlink a specified component, or skip git pull to reuse the local repository
+webc add Copy --no-pull
+```
+
+Translate and build a demo site or language pack:
+
+```sh
+# Validate .nt syntax and perform incremental translation via @i18n.site/sdk
+webc tran
+
+# Compile language packs to dist/i18n only
+webc i18n
+
+# Build and preview the static site
+webc site --preview
+```
+
+## CLI Arguments
+
+### Create the site
+
+```sh
+webc init demo --pages home,doc,blog,about
+cd demo
+bun install
+bun run add
+bun run check
+bun run build
+```
+
+Use `--local /path/to/webc` to associate the local toolkit. Components are soft-linked from the same source code; run `bun run add --no-pull` when offline. Add `ui` to `--pages` when a component list and detail pages are needed. New components default to draft; debug with `webc dev Alert` first.
+
+### `new <name>`
+
+The first letter determines the scaffold type. Existing directories are not overwritten.
+
+- `webc new motionCurve` uses camelCase naming, generating a plain-script entry `_.js` and a deferred `i18n/<from>/README.md`.
+- `webc new Alert` uses PascalCase naming, generating a component entry, styles, documentation, a component glossary entry, and a standalone demo.
+
+- `<name>`: required positional argument, the component name
+- `--ui-dir`: component library root directory, defaults to `ui`
+- `--from`: Source language. By default, it inherits the site's `from` setting; if not configured, `zh` is used.
+- `--cat`: category name to write into `site/compGroup.js` (lowerCamelCase names default to `cat_js`)
+
+### `check`
+
+`webc check` and the commit hook share style units, code conventions, component dependencies, soft links, and Knip checks. The component showcase site checks whether public components and their demos depend on drafts.
+
+The `knip.config.js` file in the project root imports shared configuration from `@webc.site/cli/knip.js`. `siteKnip(import.meta.dirname)` registers the build entry points that actually exist and the views enabled by routing. Knip identifies tests via the `bun test` script in `package.json`. Components and their demo entry points are listed as independent modules only after component display is enabled. Utility functions must still have actual callers.
+
+### `dev [comp]`
+
+Start an isolated single-component debugging server or a showcase-site development server. If `--from` is not passed, the site's source language is retained; standalone component libraries default to `zh`.
+
+- `[comp]`: optional component name; when omitted, starts the full showcase service
+- `--ui-dir`: component library root directory, defaults to `ui`
+- `--site-dir`: Showcase site source directory, default `site`
+- `--conf, -c`: Path to the site configuration file; defaults to reading `<site-dir>/site.nt`
+- `--from`: Source language. By default, it inherits the site's `from` setting; if not configured, `zh` is used.
+- `--port`: Web debugging port, defaults to `3000`
+- `--host`: Listen host address, default `127.0.0.1`
+
+### `dl`
+
+Determine release status from `i18n/<from>/README.md` in the source language. Components with `publish: false` are excluded from the download package. When a public component directly or indirectly depends on a draft, the command errors before clearing the output directory and lists the dependency chain.
+
+Compile publishable components into a readable standalone ESM directory that retains necessary external dependencies (`<Comp>/_.js`, `<Comp>/_.css`, `<Comp>/i18n/<lang>.js`, shared runtime `_/`, and `manifest.json`).
+
+- `--ui-dir`: Component library root directory, default `ui`
+- `--from`: Source language. By default, it inherits the site's `from` setting; if not configured, `zh` is used.
+- `--out`: Output directory, default `dist/dl`
+- `--tran`: Run `tran` incremental translation before build, default `false`
+
+### `pub`
+
+Read the download package by filenames and digests in `dl/manifest.json`, ignoring files outside the manifest. Terminate when files are missing, paths are invalid, or digests do not match. Generate a two-layer release package with a root containing a compressed `<Comp>.js` (inlined CSS, deduplicated and split `svg/<hash>.js`, single-component directory `i18n/<Comp>/<lang>.js`) and a `dl/` subdirectory.
+
+- `--dl`: First build step result directory, default `dist/dl`
+- `--out`: Publish package output directory, default `dist/pub`
+- `--name`: Generated `package.json` package name, default `@webc.site/ui`
+- `--ver`: Specify package version; when omitted, reads the current working directory `package.json` or falls back to `0.1.0`
+
+### `add [comp..]`
+
+Automatically clones or fast-forward pulls the `webc` repository in the parent directory of the host project (default: `../webc`). It scans the project source code, configured styles, and enabled built-in views, then creates relative-path symlinks for the required components and their transitive dependencies into the `ext` directory of `site.nt`. The same set of entry points is used when cleaning up symlinks. If the workspace has uncommitted changes, the pull is skipped. A pull failure raises an error; use `--no-pull` to explicitly opt for the local copy.
+
+- `[comp..]`: optional positional argument; when omitted, project references are scanned automatically; when specified, symlinks are created for the given components and their transitive dependencies
+- `--ext, --out`: Target directory. Overrides the site's `ext` directory; if not configured, `ext/webc` is used.
+- `--from`: directly specify a local `ui` directory, skipping `git clone` and `git pull`
+- `--repo`: Git repository URL used when cloning `webc`, default `https://atomgit.com/anydb/webc.git`
+- `--site-dir`: site configuration and entry directory used to scan enabled built-in views, default `site`
+- `--pull` / `--no-pull`: whether to run `git pull` when a `webc` repository already exists in the parent directory, default `true`
+- `--list`: list symlinked components and their status
+- `--check`: verify whether dangling, incorrect, or conflicting symlinks exist; exits with a non-zero status on anomalies
+- `--prune`: remove symlinks no longer referenced by project source or transitive dependencies
+
+Multi-locale components depend on `$i18n/_.js` via relative imports. `webc dl` compiles the component entry, auxiliary JS modules referenced by the entry, and the `$i18n` macro in `default.js`. `webc add` automatically links that module and its transitive dependencies; to link it on its own, use `webc add '$i18n'`. After publishing to a CDN it maps to `$i18n.js`.
+
+### `site [mode]`
+
+Use `webc site app`, `webc site page`, or `webc site s3` to select a build mode. Omitting one defaults to building `page`. Within a repo, `bun site` can be used in place of `webc site`.
+
+```text
+dist/site/
+  app/
+    index.html
+    app.js
+  page/
+    index.html
+    zh/doc/dev.html
+    zh/doc/dev.md
+    llms.txt
+    zh/llms.txt
+    sitemap.xml
+    zh/sitemap.xml.gz
+    a/<hash>.js
+    a/<hash>.css
+    a/<hash>.json
+    c/Copy.js
+```
+
+- `app` is designed for mobile WebView. Entry routes use the `#/zh/doc/dev` format. Page data, demos, entries, and code dependencies are all bundled into a single JS file. Styles are embedded with the bundle, using system fonts. Business APIs are still provided by the application.
+- `page` deploys the entire `page/` to the site root. The server must map `/zh/doc/dev` to `/zh/doc/dev.html`. Intra-site navigation loads JSON on demand. Preserve the 404 page, RSS, sitemap, and icons. A `/c/` component package is generated only when the component showcase is enabled and publishable components exist.
+- `s3` is constructed in memory only. The resource domain serves hashed assets and `<hash>.md` content; the main site serves pages, indexes, and sitemaps. The resource domain must allow cross-origin reads from the main site. The homepage uses `index.html`; other pages use object keys such as `zh` and `zh/doc/dev` directly. Legacy links like `/zh/` 301-redirect to `/zh`, preserving query parameters.
+
+Both online modes publish [llms.txt](https://llmstxt.org/) and `sitemap.xml` at the site root. The model selects a language from `/llms.txt`, then locates the corresponding Markdown content via `/zh/llms.txt`. Search engines only need to submit `/sitemap.xml`, which lists gzip shards per language. Content URLs for `page` take the form `/zh/doc/dev.md`, while those for `s3` are composed of `s3.prefix` and the filename. Ensure content is publicly readable.
+
+Write the publishing settings to `site/site.nt`, where `url` is used to generate canonical addresses and absolute links in the index.
+
+```nt
+url: https://webc.site
+out: dist/site
+from: zh
+
+lang:
+  default: en
+  order:
+    - en
+    - zh
+
+preview:
+  host: 127.0.0.1
+  port: 4173
+
+page:
+  prefix: /a/
+
+s3:
+  prefix: https://assets.example.org/
+  extensionless: true
+```
+
+- `out` specifies the output root directory for `page` and `app`. `from` specifies the source language used for scanning pages and translation.
+- `lang.default` is the language used when the visitor's language does not match, defaulting to `en` and must be a language supported by the site; `lang.order` specifies the priority order of the language menu.
+- When translations for published pages are missing, empty, or marked as drafts, the build lists all missing items at once and keeps the previous publish directory.
+- `page.prefix` sets the asset path, defaulting to `/a/`. Changing it to `/static/` also writes assets to `page/static/`.
+- Set `s3.prefix` to the dedicated asset domain and path. Replace the example domain before publishing. Setting `s3.extensionless` to `false` preserves each file's original extension.
+- `page` can configure `cdn_out` to specify a separate resource output directory. The output directory is resolved relative to the working directory. Use a dedicated directory; it will be entirely replaced after a successful build.
+- Setting `tran: true` at the top level runs an incremental translation pass before the local build. In S3 mode, only existing translations are read.
+
+`publish.js` and `site.nt` are in the same directory and are loaded during the build. The example below makes Page bundle the dependency, allowing S3 to load a specified version of `lang` from jsDelivr. If Page also uses the same mapping, add `page: { importmap }` to the exported object.
+
+```js
+const importmap = {
+  '@i18n.site/lang/': 'https://cdn.jsdelivr.net/npm/@i18n.site/lang@0.3.0/'
+}
+
+export default {
+  s3: { importmap }
+}
+```
+
+- `importmap` keys can match a module exactly or use a package prefix ending in `/` to match sub-paths. Prefix mapping values must also end in `/`. When no mapping is specified, local dependencies are bundled. App always bundles dependencies.
+- Configure `s3.publish(assets, pages)` in `publish.js`. The builder collects the complete manifest in memory and waits for the publish callback to complete. Both objects are keyed by path with values of `[Buffer, MIME type]`. If no callback is configured, only the build runs.
+- S3 generates and compresses HTML per language. Pages load styles, import maps, and application scripts through a fixed `/B.js`. Multilingual links are written to the sitemap.
+- Set the `Content-Type` based on the object type during deployment. Upload the hash resource first. For the initial integration, write `B.js` first, followed by the regular page and the homepage. For subsequent deployments, switch `B.js` after the homepage. Set `Cache-Control: no-store` for `/B.js` and ensure the CDN and service worker skip caching.
+- `webc site s3 --preview` serves pages and static assets directly from memory, skipping the publish callback. For all paths except the root, URLs ending with a trailing slash are 301-redirected to the version without it, preserving query parameters.
+- Asset names are derived from the final content hash. The builder processes referenced files first, then rewrites references and computes the hash for the upper-level file. If chunks form a cycle, the build fails and lists the reference chain.
+
+```sh
+webc site app
+webc site page --preview
+webc site s3
+```
+
+- `--conf` or `-c` specifies the site config file, defaulting to `site/site.nt`.
+- `--preview` starts a preview server after the build; the listen address is determined by `preview.host` and `preview.port`.
+
+### `i18n`
+
+A production build filters local and external components according to the source language specification and likewise excludes drafts when scanning the project root. Explicitly specifying a drafts directory will cause an error. The development dictionary may include drafts but cannot be uploaded. The command outputs a mapping between languages and file names.
+
+- `--dir`: Scan directory array, default `['ui']`
+- `--from`: Source language. By default, it inherits the site's `from` setting; if not configured, `zh` is used.
+- `--mode`: Compilation mode. Supports `prod`, `comp`, and `dev`; defaults to `prod`.
+- `--suffix`: Production package file name suffix; when set to an empty string, outputs a bare hash name, default `.js`
+- `--out`: Local output directory. Defaults to `.cache/i18n` in development mode and `dist/i18n` in other modes.
+- `--s3`: Upload production language packs to object storage and write returned links into `lang_map`, default `false`
+- `--tran`: Call `tran` to translate entries before compiling, default `false`
+- `--include-demo`: Whether to include entries under the `demo` directory, default `false`
+
+### `tran`
+
+First validates single-layer `.nt` syntax and interpolation variables using [@webc.site/compile](https://www.npmjs.com/package/@webc.site/compile), then calls [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk) to translate entries and docs.
+
+- `--dir`: Array of directories to translate; when empty and `i18n.nt` exists, executes per the config file rules
+- `-c, --conf`: Specify the task config file path
+- `--from`: source language code, defaults to `zh`
+- `-t, --to`: Specify target language code array; supports comma-separated values or repeated arguments
+- `--api-conf`: Model API config file path (defaults to reading `I18N_API_CONF` or the system config directory `i18n.site/api.nt`)
+- `-j, --jobs`: Global translation concurrency limit
+- `--theirs`: When Git conflict markers exist, prefer the incoming side, default `false`
+- `--purge`: Clear the target directory translation cache and exit without requesting the translation API, default `false`
+- `--check`: Run `.nt` structure validation before translation; can be skipped with `--no-check`, default `true`
+- `--plain`: Force per-line translation progress output; by default the terminal auto-refreshes the progress bar, default `false`
+- `--quiet`: Disable real-time translation progress output, default `false`
+- `--retry`: Number of automatic retry rounds to fill in missing translations when some files fail; defaults to `3`
+
+## Config File
+
+### Translation task config `i18n.nt`
+
+When running `webc tran` without specifying `--dir`, looks for `i18n.nt` in the working directory:
+
+```nt
+-
+  dir: ./**/i18n
+  from: zh
+  to:
+    - en
+```
+
+- `dir`: `i18n` directory path or wildcard pattern to scan
+- `from`: Source language code
+- `to`: Target language code list; when omitted, translates to all supported languages
+
+The model API config `api.nt`, glossary `i18n.term.nt`, and translation cache mechanism are managed centrally by [@i18n.site/sdk](https://www.npmjs.com/package/@i18n.site/sdk).
+
+### Object Storage Upload Environment Variables
+
+When running `webc i18n --s3`, language packs are uploaded via [@i18n.site/s3up](https://www.npmjs.com/package/@i18n.site/s3up) using content-hash naming; `--suffix` determines whether to write an object with or without an extension.

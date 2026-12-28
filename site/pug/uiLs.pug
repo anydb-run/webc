@@ -1,0 +1,31 @@
+- const [lang, , , , t, , comp_li, doc_comp_li] = c
+- const [hrefOf, , groupComps] = h
+- const group_li = groupComps(comp_li, s, doc_comp_li)
+- const draft_txt = t.draft || (lang.startsWith('zh') ? '未发布' : 'Draft')
+section.IndexPage.DocGrid.NoToc(aria-label=t.all)
+  button.BtnC.IndexToggle(type="button" popovertarget="Categories" aria-label=t.toc)
+    span.Ico
+  aside.Menu.DocRail#Categories
+    .MenuHead
+      span= t.toc
+      span.Badge= String(comp_li.length)
+    nav.MenuList(aria-label=t.toc)
+      each grp in group_li
+        a.MenuItem(key=grp[0] href=('#' + grp[0]))
+          span= t[grp[0]]
+          span.IndexCount= String(grp[1].length)
+  .PageStack
+    each grp in group_li
+      section.Section(key=grp[0] id=grp[0])
+        h2.O
+          span.Text= t[grp[0]]
+          span.Badge= String(grp[1].length)
+        .CardLi
+          each item in grp[1]
+            a(key=item[0] class=(item[2] ? 'Card Draft' : 'Card') href=hrefOf(lang, 'ui/' + item[0]))
+              .Name
+                span= item[0]
+                if item[2]
+                  span.DraftTag= draft_txt
+              if item[1]
+                .Brief= item[1]

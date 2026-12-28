@@ -1,0 +1,1162 @@
+$jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # 按标签筛选卡片的下拉选择器
+04I-F4q41Md9H1CyWDfbxA 把服务端直出的 `.TagFilter` 下拉（`ui/Select` 的 DOM 结构）水合为可交互的 `Select`，选择标签后隐藏 scope 内不匹配的 `.TlCard` 以及没有可见卡片的 `.TlYear`。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+7swj5GJsxbOfm-ewAEzhfQ 给 `tagFilter(scope)` 传入同时包含筛选栏和时间线卡片的根节点。筛选只影响该容器。主栏与抽屉各绑定一次，销毁时分别调用各自的清理函数。可选第二个参数指定初始选中的标签值，省略时为全部。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // 页面直出或克隆得到的 scope 内含 .TagFilter 与 .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # 约定
+Epce3wy9Mv8vjoYh1eIq0g 选项节点 `.Opt[data-val]`，空 `data-val` 表示全部；`.OptTxt` 为标签名，可选 `.OptMeta` 为篇数
+-tgQOQb2GDV_RETGQmWIfg 卡片 `.TlCard[data-tag]` 为空格分隔的标签 slug
+PGROujZaTjbJDZ4h6fYZmw 返回卸载函数；对克隆出的抽屉内容可再次调用，各自独立筛选
+@README.md/af/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Aftreklys om kaarte volgens etiket te filtreer
+04I-F4q41Md9H1CyWDfbxA Hydrateer die `.TagFilter`-aftreklys wat direk deur die bediener gelewer word (die DOM-struktuur van `ui/Select`) tot ’n interaktiewe `Select`. Nadat ’n etiket gekies is, verberg dit die `.TlCard`-elemente binne die scope wat nie ooreenstem nie, asook `.TlYear`-elemente sonder sigbare kaarte.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+7swj5GJsxbOfm-ewAEzhfQ Gee die wortelknooppunt wat sowel die filterbalk as die tydlynkaart bevat aan `tagFilter(scope)` oor. Die filter beïnvloed slegs hierdie houer. Bind die hoofbalk en die laai elk een keer, en roep by vernietiging onderskeidelik hul eie skoonmaakfunksies aan. 'n Opsionele tweede parameter spesifiseer die aanvanklik geselekteerde etiketwaarde; indien weggelaat, word almal gekies.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Die scope wat direk deur die bladsy gegenereer of gekloneer is, bevat .TagFilter en .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvensies
+Epce3wy9Mv8vjoYh1eIq0g Opsieknooppunte is `.Opt[data-val]`; ’n leë `data-val` beteken alles. `.OptTxt` bevat die etiketnaam, en die opsionele `.OptMeta` die aantal artikels.
+-tgQOQb2GDV_RETGQmWIfg Kaarte is `.TlCard[data-tag]`, met etiket-slugs wat deur spasies geskei word.
+PGROujZaTjbJDZ4h6fYZmw Gee ’n ontkoppelingsfunksie terug; dit kan weer op gekloneerde laai-inhoud aangeroep word, sodat elkeen onafhanklik filtreer.
+@README.md/am/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # በመለያ ለማጣራት የካርድ ዝርዝር ምርጫ
+04I-F4q41Md9H1CyWDfbxA ከሰርቨር በቀጥታ የተላለፈውን `.TagFilter` ዝርዝር ምርጫ (`ui/Select` የDOM መዋቅር) ወደ ግባእተኛ `Select` ማድረስ፤ መለያ ከተመረጠ በኋላ በስኮፉ ውስጥ ከመለያው ጋር የማይስማሙትን `.TlCard` እና የሚታዩ ካርዶች የሌላቸውን `.TlYear` ያደብቃል።
+GLXeXqmhCV9wpm0sDhpnQA # የመግቢያ ዋና ነጥቦች
+7swj5GJsxbOfm-ewAEzhfQ ለ `tagFilter(scope)` ማጣሪያውንና የጊዜ መስመር ካርዶችን በአንድ ጊዜ የሚይዘውን ሥር ኖድ አስገቡ። ማጣሪያው በዚህ ኮንቴነር ውስጥ ብቻ ይሠራል። ዋናው ማዕዘንና ድራወር እያንዳንዳቸው አንድ ጊዜ ይያያዛሉ፤ በሚወገዱበት ጊዜም የየራሳቸውን የማጽዳት ፈንክሽኖች በተናጠል ይጠራሉ። ሁለተኛውን ምርጫ ለመጀመሪያው የተመረጠው የመለያ እሴት ለመወሰን ይችላሉ፤ ካልተሰጠ ደግሞ ሁሉም ይመረጣሉ።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // በገጹ በቀጥታ የተሰጠ ወይም የተባዛ ስኮፕ ውስጥ `.TagFilter` እና `.TlCard[data-tag]` አሉ።
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ስምምነቶች
+Epce3wy9Mv8vjoYh1eIq0g የአማራጭ ኖድ `.Opt[data-val]`፤ ባዶ `data-val` ሁሉንም ማለት ነው፤ `.OptTxt` የመለያ ስም ሲሆን፣ ምርጫዊ `.OptMeta` ደግሞ የጽሑፍ ብዛት ነው።
+-tgQOQb2GDV_RETGQmWIfg ካርድ `.TlCard[data-tag]` በቦታ የተለያዩ የመለያ slugዎች ናቸው።
+PGROujZaTjbJDZ4h6fYZmw የማስወገጃ ፋንክሽን ይመልሳል፤ ለተባዛው የመስገር ይዘት እንደገና ሊጠራ ይችላል፣ እያንዳንዱ በራሱ ራሱን ለራሱ ያጣራል።
+@README.md/ar/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # محدد القائمة المنسدلة لتصفية البطاقات حسب الوسم
+04I-F4q41Md9H1CyWDfbxA تحويل القائمة المنسدلة `.TagFilter` التي يُخرجها الخادم مباشرةً (بنية DOM الخاصة بـ `ui/Select`) إلى عنصر `Select` تفاعلي؛ بعد اختيار الوسم، يُخفى عناصر `.TlCard` غير المتطابقة ضمن النطاق، وكذلك عناصر `.TlYear` التي لا تحتوي على أي بطاقات مرئية.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للاتصال
+7swj5GJsxbOfm-ewAEzhfQ مرر إلى `tagFilter(scope)` العقدة الجذرية التي تحتوي على كل من شريط التصفية وبطاقات الخط الزمني. يؤثر التصفية على هذا الحاوي فقط. يتم ربط الشريط الرئيسي والدرج مرة لكل منهما، وعند التدمير، يتم استدعاء دالة التنظيف الخاصة بكل منهما على حدة. يمكن تحديد قيمة العلامة المحددة مسبقًا كوسيط اختياري ثانٍ، وإذا تم حذفه، فسيتم تحديد جميع العلامات.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // يحتوي النطاق المُخرج مباشرةً من الصفحة أو المُستنسخ على .TagFilter و .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # اتفاقيات
+Epce3wy9Mv8vjoYh1eIq0g عناصر الخيارات `.Opt[data-val]`، حيث تشير قيمة `data-val` الفارغة إلى «الكل»؛ و`.OptTxt` اسم الوسم، و`.OptMeta` اختياريًا عدد المنشورات
+-tgQOQb2GDV_RETGQmWIfg البطاقات `.TlCard[data-tag]` تحمل وسوم (slug) مفصولة بمسافات
+PGROujZaTjbJDZ4h6fYZmw تُرجع دالة إلغاء التثبيت؛ ويمكن استدعاؤها مجددًا على محتوى الدرج المُستنسخ، بحيث تعمل كلٌّ منها بشكل مستقل في التصفية
+@README.md/as/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # টেগ অনুসৰি কাৰ্ড ফিল্টাৰ কৰাৰ ড্ৰপডাউন সিলেক্টৰ
+04I-F4q41Md9H1CyWDfbxA ছাৰ্ভাৰৰ পৰা পোনপটীয়াকৈ প্ৰদান কৰা `.TagFilter` ড্ৰপডাউনটো (`ui/Select`-ৰ DOM গঠন) ইণ্টাৰেক্টিভ `Select` হিচাপে হাইড্ৰেট কৰক; টেগ বাছনি কৰাৰ পিছত scope-ৰ ভিতৰত মিল নাখুজা `.TlCard` আৰু দৃশ্যমান কাৰ্ড নথকা `.TlYear` লুকুৱাই দিয়ক।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়সমূহ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-লৈ ফিল্টাৰ বাৰ আৰু টাইমলাইন কাৰ্ড দুয়োটা একেলগে থকা ৰুট ন’ডটো পাছ কৰক। ফিল্টাৰে কেৱল সেই কণ্টেইনাৰটোত প্ৰভাৱ পেলায়। মূল বাৰ আৰু ড্ৰয়াৰ প্ৰতিটোকে এবাৰকৈ বাইণ্ড কৰক; ধ্বংস কৰাৰ সময়ত প্ৰতিটোৰে নিজৰ ক্লিনআপ ফাংচন পৃথকে পৃথকে কল কৰক। ঐচ্ছিক দ্বিতীয় পাৰামিটাৰে আৰম্ভণিতে নিৰ্বাচিত টেগৰ মান নিৰ্ধাৰণ কৰে; বাদ দিলে সকলো টেগ নিৰ্বাচিত হয়।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // পৃষ্ঠা পোনপটীয়াকৈ প্ৰদান কৰা বা ক্লোন কৰা scope-ত `.TagFilter` আৰু `.TlCard[data-tag]` থাকে
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # চুক্তি
+Epce3wy9Mv8vjoYh1eIq0g অপচন ন'ড `.Opt[data-val]`, খালী `data-val`-এ সকলো বুজায়; `.OptTxt` হৈছে টেগৰ নাম, বৈকল্পিক `.OptMeta`-ত পোষ্টৰ সংখ্যা
+-tgQOQb2GDV_RETGQmWIfg কাৰ্ড `.TlCard[data-tag]`-ত স্পেশেৰে পৃথক কৰা টেগ slug থাকে
+PGROujZaTjbJDZ4h6fYZmw আনইনষ্টল ফাংচন ঘূৰাই দিয়ক; ক্লোন কৰা ড্ৰয়াৰৰ বিষয়বস্তুৰ ক্ষেত্ৰতো পুনৰ কল কৰিব পাৰি, প্ৰতিটোৱে স্বতন্ত্ৰভাৱে ফিল্টাৰ কৰিব
+@README.md/az/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Etiketlərə görə kartları filtrləmək üçün açılan seçim menyu
+04I-F4q41Md9H1CyWDfbxA Server tərəfindən birbaşa çıxarılan `.TagFilter` açılan menyusunu (`ui/Select`-in DOM strukturu) interaktiv `Select` elementinə hidrasiya edin; etiket seçildikdən sonra scope daxilində uyğun gəlməyən `.TlCard` elementlərini və görünən kartı olmayan `.TlYear` elementlərini gizlədin.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmə əsas məqamları
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` funksiyasına həm filtrləmə panelini, həm də zaman xətti kartlarını ehtiva edən kök düyünü ötürün. Filtrləmə yalnız bu konteynerə təsir göstərir. Əsas panel və çəkmə hər biri bir dəfə bağlanır, məhv edilmə zamanı isə onların müvafiq təmizləmə funksiyaları ayrıca çağırılır. İstəyə bağlı ikinci parametr əvvəlcədən seçilmiş etiketin qiymətini müəyyənləşdirir; göstərilmədikdə bütün etiketlər seçilmiş sayılır.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Səhifədən birbaşa çıxarılan və ya klonlanan scope daxilində .TagFilter və .TlCard[data-tag] elementləri mövcuddur
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Razılaşmalar
+Epce3wy9Mv8vjoYh1eIq0g Seçim düyünləri `.Opt[data-val]` şəklindədir; boş `data-val` hamısını ifadə edir; `.OptTxt` etiketin adını, seçili `.OptMeta` isə məqalə sayını göstərir
+-tgQOQb2GDV_RETGQmWIfg Kartlar `.TlCard[data-tag]` formatında olub boşluqla ayrılmış etiket slqlarını ehtiva edir
+PGROujZaTjbJDZ4h6fYZmw Unmontage funksiyasını qaytarır; klonlanan çəkmənin məzmunu üçün funksiya təkrar çağırıla bilər və hər biri müstəqil şəkildə filtrləmə aparır
+@README.md/be/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Выпадальны спіс для фільтрацыі картак паводле тэгаў
+04I-F4q41Md9H1CyWDfbxA Гідрыруйце выпадальны спіс `.TagFilter`, які сервер аддае наўпрост (DOM-структура `ui/Select`), у інтэрактыўны `Select`. Пасля выбару тэга схавайце ў межах scope карткі `.TlCard`, якія не супадаюць, а таксама `.TlYear`, у якіх няма бачных картак.
+GLXeXqmhCV9wpm0sDhpnQA # Пункты падключэння
+7swj5GJsxbOfm-ewAEzhfQ Перадайце ў `tagFilter(scope)` каранёвы вузел, які адначасова змяшчае панэль фільтрацыі і карткі часовай шкалы. Фільтрацыя ўплывае толькі на гэты кантэйнер. Прывяжыце па адным разе да асноўнай панэлі і бакавой панэлі, а пры знішчэнні выклікайце адпаведныя функцыі ачысткі для кожнай. Неабавязковы другі параметр задае пачаткова выбранае значэнне тэга; калі яго прапусціць, будуць выбраныя ўсе.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // У scope, атрыманы наўпрост на старонцы або шляхам кланавання, ёсць .TagFilter і .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Пагадненні
+Epce3wy9Mv8vjoYh1eIq0g Узлы опцый `.Opt[data-val]`; пусты `data-val` азначае «усё»; `.OptTxt` — назва тэга, а `.OptMeta` (неабавязкова) — колькасць артыкулаў
+-tgQOQb2GDV_RETGQmWIfg Карткі `.TlCard[data-tag]` змяшчаюць slug-і тэгаў, падзеленыя прабеламі
+PGROujZaTjbJDZ4h6fYZmw Вяртае функцыю размонтавання; для змесціва ў кланаванай скрыні можна выклікаць паўторна — кожная будзе фільтраваць незалежна
+@README.md/bg/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Падащ селектор за филтриране на картите по тагове
+04I-F4q41Md9H1CyWDfbxA Хидратирайте директно генерирания от сървъра `.TagFilter` падащ списък (DOM структурата на `ui/Select`) в интерактивен `Select`; след избор на таг скрийте несъответстващите `.TlCard` в scope-а и `.TlYear`, които нямат видими карти.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти при интеграцията
+7swj5GJsxbOfm-ewAEzhfQ Предайте на `tagFilter(scope)` кореновия възел, който съдържа едновременно панела за филтриране и картите на времевата линия. Филтрирането засяга само този контейнер. Основният панел и чекмеджето се привързват по един път; при унищожаване извикайте съответната функция за почистване за всеки от тях. По избор може да се зададе втори параметър, определящ първоначално избраната стойност на тагата; ако се пропусне, стойността е „всички".
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-ът, получен чрез директно генериране от страницата или клониране, съдържа .TagFilter и .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Конвенции
+Epce3wy9Mv8vjoYh1eIq0g Опционните възли са `.Opt[data-val]`; празен `data-val` означава „всички"; `.OptTxt` е името на тага, а `.OptMeta` (опционално) – брой на публикациите.
+-tgQOQb2GDV_RETGQmWIfg Картите `.TlCard[data-tag]` съдържат тагове (slug), разделени с интервали.
+PGROujZaTjbJDZ4h6fYZmw Връща функция за отписване; съдържанието на клонираните чекмеджета може да се извика повторно – всяко филтрира независимо.
+@README.md/bn/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ট্যাগ অনুযায়ী কার্ড ফিল্টার করার ড্রপডাউন সিলেক্টর
+04I-F4q41Md9H1CyWDfbxA সার্ভার-রেন্ডারড `.TagFilter` ড্রপডাউন (`ui/Select`-এর DOM স্ট্রাকচার) কে ইন্টারঅ্যাক্টিভ `Select`-এ হাইড্রেট করা হয়; ট্যাগ নির্বাচন করার পর scope-এ মেলানো না-যে `.TlCard` এবং দৃশ্যমান কার্ডবিহীন `.TlYear` লুকানো হয়।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-এর কাছে সেই রুট নোডটি পাঠান যেখানে ফিল্টার বার এবং টাইমলাইন কার্ড—উভয়ই রয়েছে। ফিল্টারটি শুধু ওই কনটেইনারটিকেই প্রভাবিত করবে। প্রধান বার এবং ড্রয়ার—উভয়ের সঙ্গে একবার করে বাইন্ড করুন; ধ্বংস করার সময় সংশ্লিষ্ট পরিষ্কারকরণ ফাংশন দুটি আলাদাভাবে কল করুন। দ্বিতীয় অপশনাল প্যারামিটার দিয়ে প্রাথমিকভাবে নির্বাচিত ট্যাগের মান নির্দিষ্ট করা যায়; এটি বাদ দিলে সব ট্যাগ নির্বাচিত থাকবে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // পেজ-রেন্ডারড বা ক্লোন করা scope-এ .TagFilter এবং .TlCard[data-tag] থাকে
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # কনভেনশন
+Epce3wy9Mv8vjoYh1eIq0g অপশন নোড `.Opt[data-val]`, খালি `data-val` অর্থাৎ সব; `.OptTxt` হলো ট্যাগের নাম, ঐচ্ছিক `.OptMeta` হলো আর্টিকেল সংখ্যা
+-tgQOQb2GDV_RETGQmWIfg কার্ড `.TlCard[data-tag]` হলো স্পেস-অলঙ্কিত ট্যাগ স্লগ
+PGROujZaTjbJDZ4h6fYZmw আনমন্ট ফাংশন ফেরত দেয়; ক্লোন করা ড্রয়ার কনটেন্টে আবার ডাকা যায়, প্রতিটি স্বাধীনভাবে ফিল্টার করে
+@README.md/ca/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selector desplegable per filtrar targetes per etiqueta
+04I-F4q41Md9H1CyWDfbxA Hydrata el desplegable `.TagFilter` generat directament pel servidor (estructura DOM de `ui/Select`) perquè sigui un `Select` interactiu; després de seleccionar una etiqueta, amaga les `.TlCard` que no coincideixin dins l'scope i les `.TlYear` sense targetes visibles.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+7swj5GJsxbOfm-ewAEzhfQ Passa a `tagFilter(scope)` el node arrel que conté alhora la barra de filtratge i les targetes de la línia de temps. El filtratge només afecta aquest contenidor. Vincula la barra principal i el calaix un cop cadascun i, en destruir-los, crida les seves funcions de neteja respectives. El segon paràmetre opcional especifica el valor de l'etiqueta seleccionada inicialment; si s'omet, se seleccionen totes.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // L'scope generat directament per la pàgina o obtingut per clonació conté .TagFilter i .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convencions
+Epce3wy9Mv8vjoYh1eIq0g Els nodes d'opcions són `.Opt[data-val]`; un `data-val` buit indica «totes»; `.OptTxt` conté el nom de l'etiqueta i, opcionalment, `.OptMeta` conté el nombre d'entrades
+-tgQOQb2GDV_RETGQmWIfg Les targetes `.TlCard[data-tag]` contenen slugs d'etiquetes separats per espais
+PGROujZaTjbJDZ4h6fYZmw Retorna una funció de desmuntatge; es pot tornar a invocar sobre el contingut de calaixos clonats, i cadascun mantindrà un filtratge independent
+@README.md/ckb/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # هەڵبژاردەرێکی داکشێنراو بۆ پاڵاوتنی کارتەکان بە تێگ
+04I-F4q41Md9H1CyWDfbxA `.TagFilter` ـی داکشێنراوی ڕاستەوخۆ لە سێرڤەرەوە دروستکراو (پێکهاتەی DOM ـی `ui/Select`) هایدڕەیت بکە بۆ `Select` ـێکی کارلێک‌پذیر؛ دوای هەڵبژاردنی تێگ، ئەو `.TlCard` ـانەی لە scope ـدا هاوتایان نییە و ئەو `.TlYear` ـانەی کارتێکی بینراویان نییە بشارنه‌وە.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` نۆدی ڕەگی ئەو بۆخۆی پێ بدە کە هەم ستوونی پالوتن و هەم کارتی هێڵی کات لەخۆ بگرێت. پالوتن تەنها کاریگەری لەسەر ئەو کۆنتەینەرە هەیە. ستوونی سەرەکی و کشوەر هەر یەکێکیان تەنها جارێک بەستە؛ لە کاتی لەناوبردندا، هەر یەکێکیان فانکشنی پاککردنەوەی خۆی بپارێت. پارامەتری دووەمی هەڵبژاردەیی بەهای تاقەکەی سەرەتایی دیاری دەکات؛ ئەگەر نەهێنرێت، هەموو تاقەکان هەڵبژێردراون.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // scope ـی ڕاستەوخۆ لە پەڕە یان کلۆنکراو، `.TagFilter` و `.TlCard[data-tag]` لەخۆدەگرێت
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ڕێککەوتنەکان
+Epce3wy9Mv8vjoYh1eIq0g گرێی هەڵبژاردە `.Opt[data-val]` ـە؛ `data-val` ـی بەتاڵ واتە هەموویان؛ `.OptTxt` ناوی تێگە و `.OptMeta` ـی هەڵبژێردراو ژمارەی بابەتەکانە
+-tgQOQb2GDV_RETGQmWIfg `data-tag` ـی کارت `.TlCard` slug ـی تێگەکانە کە بە بۆشایی جیادەکرێنەوە
+PGROujZaTjbJDZ4h6fYZmw فەنکشنێکی جیابوونەوە دەگەڕێنێتەوە؛ دەتوانرێت لەسەر ناوەڕۆکی کشوەری کلۆنکراو جارێکی تر بانگ بکرێت، هەر یەکەیان بە سەربەخۆیی پاڵاوتن دەکات
+@README.md/cs/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Rozbalovací výběr pro filtrování karet podle štítků
+04I-F4q41Md9H1CyWDfbxA Hydratujte rozevírací nabídku `.TagFilter` přímo vygenerovanou serverem (struktura DOM komponenty `ui/Select`) na interaktivní `Select`. Po výběru štítku skryjte v rámci scope karty `.TlCard`, které mu neodpovídají, i `.TlYear` bez viditelných karet.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+7swj5GJsxbOfm-ewAEzhfQ Do `tagFilter(scope)` předávejte kořenový uzel, který obsahuje jak panel filtru, tak karty časové osy. Filtr ovlivňuje pouze tento kontejner. Hlavní panel i drawer se navážou jednou a při zničení se pro každý zavolá jeho vlastní úklidová funkce. Volitelný druhý parametr určuje počáteční vybranou hodnotu štítku; pokud se vynechá, jsou vybrány všechny.
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope přímo vygenerovaný na stránce nebo vytvořený klonováním obsahuje .TagFilter a .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvence
+Epce3wy9Mv8vjoYh1eIq0g Uzly možností `.Opt[data-val]` – prázdné `data-val` znamená všechny; `.OptTxt` je název štítku, volitelné `.OptMeta` je počet článků
+-tgQOQb2GDV_RETGQmWIfg Karta `.TlCard[data-tag]` obsahuje sluggy štítků oddělené mezerou
+PGROujZaTjbJDZ4h6fYZmw Funkce vrací funkci pro odinstalování; na klonovaný obsah zásuvky lze volat znovu, každá instance filtruje nezávisle
+@README.md/cy/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dewislen isgogi ar gyfer hidlo cardiau yn ôl tag
+04I-F4q41Md9H1CyWDfbxA Hydratwch y dewislen `.TagFilter` a gynhyrchir gan y gwasanaeth (strwythur DOM `ui/Select`) yn `Select` rhyngweithiol; ar ôl dewis tag, cuddiwch y `.TlCard` nad ydynt yn cyfateb o fewn y scope a'r `.TlYear` heb gardiau gweladwy.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol integreiddio
+7swj5GJsxbOfm-ewAEzhfQ Rhowch y nod gwraidd sy'n cynnwys y bar hidlo a'r cerdyn llinell amser ar yr un pryd i `tagFilter(scope)`. Dim ond y cynhwysydd hwnnw y mae'r hidlo yn effeithio arno. Mae'r prif far a'r drôr yn cael eu clymu unwaith yr un, a phan gânt eu dinistrio, gelwir eu ffwythiannau glanhau priodol. Gellir defnyddio'r ail baramedr dewisol i bennu gwerth y tag a ddewiswyd yn gychwynnol; os hepgorir ef, dewisir pob un.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Mae'r scope a gynhyrchir yn uniongyrchol ar y dudalen neu a glonwyd yn cynnwys .TagFilter a .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Confensiynau
+Epce3wy9Mv8vjoYh1eIq0g Nodau dewis `.Opt[data-val]`, mae `data-val` gwag yn golygu 'pob un'; `.OptTxt` yw enw'r tag, ac `.OptMeta` (dewisol) yw nifer yr erthyglau
+-tgQOQb2GDV_RETGQmWIfg Mae'r cardiau `.TlCard[data-tag]` yn cynnwys slugiau tagiau wedi'u gwahanu gan agweddau
+PGROujZaTjbJDZ4h6fYZmw Dychwela ffwythiant dadgysylltu; gellir ei alw eto ar gynnwys y ddres a glonwyd, pob un yn hidlu'n annibynnol
+@README.md/da/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dropdown-vælger til at filtrere kort efter tag
+04I-F4q41Md9H1CyWDfbxA Hydrater den server-side-renderede `.TagFilter`-dropdown (`ui/Select`-DOM-strukturen) til en interaktiv `Select`. Når en tag vælges, skjules de `.TlCard`, der ikke matcher, samt de `.TlYear`, som ikke har nogen synlige kort, inden for scope'et.
+GLXeXqmhCV9wpm0sDhpnQA # Integrationspunkter
+7swj5GJsxbOfm-ewAEzhfQ Send `tagFilter(scope)` en rodnode, der både indeholder filterlinjen og tidslinjekortet. Filteret påvirker kun denne beholder. Hovedspalten og skuffen bindes én gang hver, og ved destruktion kaldes deres respektive oprydningsfunktioner. Den valgfrie anden parameter angiver den oprindeligt valgte tagværdi; udelades den, vælges alle.
+TavC9qa-0VxLnyqVAHBTug # Brugs-eksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope'et, som er server-side-renderet eller klonet, indeholder .TagFilter og .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konventioner
+Epce3wy9Mv8vjoYh1eIq0g Optionsnoden `.Opt[data-val]`; en tom `data-val` betyder alle; `.OptTxt` er tag-navnet, og valgfrit `.OptMeta` angiver antallet af indlæg
+-tgQOQb2GDV_RETGQmWIfg Kortet `.TlCard[data-tag]` indeholder tag-slugs adskilt med mellemrum
+PGROujZaTjbJDZ4h6fYZmw Returnerer en afinstallationsfunktion; kan kaldes igen for indholdet i den klonede skuffe, så hver skuffe filtrerer uafhængigt
+@README.md/de/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dropdown-Auswahlfeld zum Filtern von Karten nach Tags
+04I-F4q41Md9H1CyWDfbxA Hydratisiere das serverseitig gerenderte `.TagFilter`-Dropdown (DOM-Struktur von `ui/Select`) zu einem interaktiven `Select`. Nach der Tag-Auswahl werden nicht passende `.TlCard`-Elemente innerhalb des Scopes sowie `.TlYear`-Elemente ohne sichtbare Karten ausgeblendet.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Anbindung
+7swj5GJsxbOfm-ewAEzhfQ Übergeben Sie an `tagFilter(scope)` den Wurzelknoten, der sowohl das Filterfeld als auch die Zeitlinienkarten enthält. Die Filterung wirkt sich nur auf diesen Container aus. Binden Sie die Hauptspalte und die Schublade jeweils einmal an und rufen Sie beim Zerstören die jeweiligen Bereinigungsfunktionen auf. Optional kann über den zweiten Parameter der initial ausgewählte Tag-Wert festgelegt werden; bei Weglassen werden alle ausgewählt.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Der serverseitig gerenderte oder geklonte Scope enthält .TagFilter und .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konventionen
+Epce3wy9Mv8vjoYh1eIq0g Optionsknoten `.Opt[data-val]`, leeres `data-val` steht für „alle"; `.OptTxt` ist der Tag-Name, optional `.OptMeta` für die Beitragsanzahl
+-tgQOQb2GDV_RETGQmWIfg Karten `.TlCard[data-tag]` nutzen leerbuchstabengetrennte Tag-Slugs
+PGROujZaTjbJDZ4h6fYZmw Gibt eine Deinitialisierungsfunktion zurück; bei geklontem Drawer-Inhalt kann sie erneut aufgerufen werden – jede Instanz filtert unabhängig
+@README.md/el/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Κανατάνι επιλογής για φιλτράρισμα καρτών ανά ετικέτα
+04I-F4q41Md9H1CyWDfbxA Υδρατώνουμε το αναπτυσσόμενο `.TagFilter` που εξάγεται απευθείας από τον διακομιστή (δομή DOM του `ui/Select`) σε διαδραστικό `Select`. Μετά την επιλογή ετικέτας, αποκρύπτουμε τις `.TlCard` που δεν ταιριάζουν εντός του scope και τις `.TlYear` χωρίς ορατές κάρτες.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία ένταξης
+7swj5GJsxbOfm-ewAEzhfQ Μετάδωσε στον `tagFilter(scope)` τον ριζικό κόμβο που περιλαμβάνει τόσο τη γραμμή φιλτραρίσματος όσο και τις κάρτες χρονογραμμής. Το φιλτράρισμα επηρεάζει μόνο αυτόν τον περιέκτη. Δέσε τη βασική στήλη και το συρτάρι μία φορά το καθένα· κατά την καταστροφή, κάλεσε ξεχωριστά τις αντίστοιχες συναρτήσεις εκκαθάρισης. Ο προαιρετικός δεύτερος παράμετρος καθορίζει την αρχικά επιλεγμένη τιμή ετικέτας· αν παραλειφθεί, επιλέγονται όλες.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Το scope που εξάγεται απευθείας από τη σελίδα ή προκύπτει από κλωνοποίηση περιέχει το .TagFilter και το .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Συμβάσεις
+Epce3wy9Mv8vjoYh1eIq0g Κόμβοι επιλογής `.Opt[data-val]`, κενό `data-val` δηλώνει όλες; `.OptTxt` είναι το όνομα της ετικέτας, προαιρετικό `.OptMeta` είναι ο αριθμός δημοσιεύσεων
+-tgQOQb2GDV_RETGQmWIfg Κάρτες `.TlCard[data-tag]` με slug ετικετών διαχωρισμένα με κενά
+PGROujZaTjbJDZ4h6fYZmw Επιστρέφει συνάρτηση απεγκατάστασης; για το κλωνοποιημένο περιεχόμενο του συρταριού μπορεί να ξανακληθεί, με κάθε κλώνο να φιλτράρει ανεξάρτητα
+@README.md/en/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dropdown selector for filtering cards by tag
+04I-F4q41Md9H1CyWDfbxA Hydrate the server-rendered `.TagFilter` dropdown (the DOM structure of `ui/Select`) into an interactive `Select`. After a tag is selected, hide any `.TlCard` elements that don't match within the scope, as well as any `.TlYear` elements with no visible cards.
+GLXeXqmhCV9wpm0sDhpnQA # Key Integration Points
+7swj5GJsxbOfm-ewAEzhfQ Pass the root node that contains both the filter bar and the timeline cards to `tagFilter(scope)`. The filter only affects this container. Bind it once to the main panel and once to the drawer, and call their respective cleanup functions upon destruction. An optional second parameter can specify the initially selected tag value; if omitted, all tags are selected.
+TavC9qa-0VxLnyqVAHBTug # Usage example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // The scope, whether server-rendered or cloned, contains .TagFilter and .TlCard[data-tag] elements.
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Conventions
+Epce3wy9Mv8vjoYh1eIq0g Option nodes are `.Opt[data-val]`; an empty `data-val` means "all". `.OptTxt` is the tag name, and an optional `.OptMeta` shows the post count.
+-tgQOQb2GDV_RETGQmWIfg Cards are `.TlCard[data-tag]` with space-separated tag slugs.
+PGROujZaTjbJDZ4h6fYZmw Returns an unmount function. It can be called again on cloned drawer content; each instance filters independently.
+@README.md/eo/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Subĵeta elektilo por filtrado de kartoj laŭ etikedoj
+04I-F4q41Md9H1CyWDfbxA Hydrati la de la servilo rekte generitan subĵetan menuon `.TagFilter` (la DOM-strukturo de `ui/Select`) en interaktivan `Select`; post elekto de etikedo, kaŝu en la skopo la nesamajn `.TlCard`-elementojn kaj la `.TlYear`-elementojn sen videblaj kartoj.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj pri integriĝo
+7swj5GJsxbOfm-ewAEzhfQ Transdonu al `tagFilter(scope)` la radan nodon, kiu enhavas samtempe la filtran panelon kaj la tempoliniajn kartojn. La filtrado influas nur tiun ujon. La ĉefa panelo kaj la tirkesto estas ligataj po unu fojo, kaj ĉe detruo oni respektive alvoku iliajn proprajn purigajn funkciojn. La opcia dua parametro specifas la komence elektitan etikedvaloron; se ĝi estas preterlasita, estas elektitaj ĉiuj.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // La skopo, rekte generita de la paĝo aŭ el klonita versio, enhavas .TagFilter kaj .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvencioj
+Epce3wy9Mv8vjoYh1eIq0g Elektaj nodoj estas `.Opt[data-val]`; malplena `data-val` signifas "ĉiujn"; `.OptTxt` estas la nomo de la etikedo, kaj opce `.OptMeta` indikas la nombron de artikoloj
+-tgQOQb2GDV_RETGQmWIfg Kartoj estas `.TlCard[data-tag]`, kie la valoro estas spacseparitaj etikedaj slug-oj
+PGROujZaTjbJDZ4h6fYZmw Returnu malmuntan funkcion; oni povas denove voki ĝin por la klonita enhavo de la tirkesto, kaj ĉiu filtrados sendepende
+@README.md/es/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selector desplegable para filtrar tarjetas por etiqueta
+04I-F4q41Md9H1CyWDfbxA Hidrata el desplegable `.TagFilter` generado directamente por el servidor (estructura DOM de `ui/Select`) para convertirlo en un `Select` interactivo. Tras seleccionar una etiqueta, oculta las `.TlCard` que no coincidan dentro del scope, así como los `.TlYear` que no contengan ninguna tarjeta visible.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+7swj5GJsxbOfm-ewAEzhfQ Pase a `tagFilter(scope)` el nodo raíz que contenga tanto la barra de filtrado como las tarjetas de la línea de tiempo. El filtrado solo afecta a este contenedor. Vincule una vez cada uno para la barra principal y el cajón, y al destruirlos, llame respectivamente a sus funciones de limpieza. Opcionalmente, el segundo parámetro puede especificar el valor de la etiqueta seleccionada inicialmente; si se omite, se seleccionan todas.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // El scope generado directamente por la página o clonado contiene .TagFilter y .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convenciones
+Epce3wy9Mv8vjoYh1eIq0g Los nodos de opción son `.Opt[data-val]`; un `data-val` vacío indica «todos». `.OptTxt` contiene el nombre de la etiqueta, y opcionalmente `.OptMeta` muestra el número de artículos.
+-tgQOQb2GDV_RETGQmWIfg Las tarjetas `.TlCard[data-tag]` almacenan slugs de etiquetas separados por espacios.
+PGROujZaTjbJDZ4h6fYZmw Devuelve una función de desmontaje; se puede volver a llamar sobre el contenido clonado del cajón, aplicando filtros de forma independiente en cada caso.
+@README.md/et/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Kaartide siltide järgi filtreerimiseks mõeldud rippmenüü
+04I-F4q41Md9H1CyWDfbxA Hüdreeri serverist otse väljastatud `.TagFilter` rippmenüü (`ui/Select` DOM-i struktuur) interaktiivseks `Select`iks; sildi valimisel peida skoopis sobimatud `.TlCard` elemendid ning `.TlYear` elemendid, millel pole nähtavaid kaarte.
+GLXeXqmhCV9wpm0sDhpnQA # Ühenduse võtmepunktid
+7swj5GJsxbOfm-ewAEzhfQ Edasta `tagFilter(scope)`-ile juursõlm, mis sisaldab nii filtririba kui ka ajajoone kaarte. Filtreerimine mõjutab ainult seda konteinerit. Põhiveerg ja sahtel seotakse kumbki üks kord ning hävitamisel kutsutakse eraldi välja nende vastavad puhastusfunktsioonid. Valikulise teise parameetriga saab määrata algselt valitud sildi väärtuse; kui see ära jätta, on valitud kõik.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Leheküljelt otse väljastatud või kloonitud skoop sisaldab .TagFilter-i ja .TlCard[data-tag] elemente
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Kokkulepped
+Epce3wy9Mv8vjoYh1eIq0g Valiku sõlmed on `.Opt[data-val]`; tühja `data-val` tähendab kõiki; `.OptTxt` on sildi nimi, valikuline `.OptMeta` näitab artiklite arvu
+-tgQOQb2GDV_RETGQmWIfg Kaardid `.TlCard[data-tag]` kasutavad tühikutega eraldatud sildisluge
+PGROujZaTjbJDZ4h6fYZmw Tagastab desinstallimise funktsiooni; kloonitud sahtli sisu puhul saab funktsiooni uuesti kutsuda, igaüks filtreerib iseseisvalt
+@README.md/eu/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Etiketaren arabera txartelak iragartzeko beherako hautagailua
+04I-F4q41Md9H1CyWDfbxA Zerbitzariak zuzenean itzultzen duen `.TagFilter` beherako hautagailua (`ui/Select`-en DOM egitura) interaktibo den `Select` batera hidratatu; etiketa hautatzean, ezkutatu scope barruko bat ez datozen `.TlCard` guztiak eta txartel ikusgarririk ez dituen `.TlYear` guztiak.
+GLXeXqmhCV9wpm0sDhpnQA # Konexio-puntu nagusiak
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` funtzioari iragazki-barra zein denbora-lerroko txartelak barne hartzen dituen nodo erroa pasatu. Iragazkiak kontainer horri bakarrik eragiten dio. Barra nagusia eta tiradera bakoitza behin lotzen dira, eta suntsitzean bakoitzaren garbiketa-funtzioa deitzen da. Bigarren parametro aukerakoak hasieran hautatutako etiketaren balioa zehazten du; ez bada ematen, guztiak hautatuta daude.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Orrialdeak zuzenean itzultzen duen edo klonatutako scope barruan .TagFilter eta .TlCard[data-tag] daude
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konbentzioak
+Epce3wy9Mv8vjoYh1eIq0g Aukeren nodoek `.Opt[data-val]` dute; `data-val` hutsak denak adierazten du; `.OptTxt` etiketaren izena da, eta, aukeran, `.OptMeta` artikulu kopurua adieraz dezake
+-tgQOQb2GDV_RETGQmWIfg Txartelak `.TlCard[data-tag]` dira, espazioz bereizitako etiketa-slug-ekin
+PGROujZaTjbJDZ4h6fYZmw Desinstalatzeko funtzio bat itzultzen du; klonatutako panelaren edukira berriro deitu daiteke, bakoitza bere kabuz iragazteko
+@README.md/fa/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # انتخابگر کشویی برای فیلتر کردن کارت‌ها بر اساس برچسب
+04I-F4q41Md9H1CyWDfbxA دراپ‌داون `.TagFilter` ارایه‌شده از سمت سرور (ساختار DOM مربوط به `ui/Select`) را به یک `Select` تعاملی آبه‌بندی کنید؛ پس از انتخاب برچسب، `.TlCard`های ناسازگار درون scope و `.TlYear`هایی که کارت قابل‌رویتی ندارند، پنهان شوند.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+7swj5GJsxbOfm-ewAEzhfQ به `tagFilter(scope)` یک نود ریشه‌ای بدهید که هم نوار فیلتر و هم کارت‌های خط زمانی را در بر بگیرد. فیلتر فقط بر همین کانتینر اثر می‌گذارد. نوار اصلی و کشو هر کدام یک‌بار بایند شوند و هنگام نابودی، تابع پاک‌سازی هر کدام جداگانه فراخوانی شود. پارامتر دومِ اختیاری مقدار برچسبِ انتخاب‌شدهٔ اولیه را مشخص می‌کند؛ اگر حذف شود، همه انتخاب می‌شوند.
+TavC9qa-0VxLnyqVAHBTug # مثال استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // scope حاصل از ارایه مستقیم صفحه یا کلون‌کردن، شامل .TagFilter و .TlCard[data-tag] است
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # قرارداد
+Epce3wy9Mv8vjoYh1eIq0g گره‌های گزینه `.Opt[data-val]` هستند؛ `data-val` خالی به معنای «همه» است. `.OptTxt` نام برچسب و `.OptMeta` (اختیاری) تعداد مقالات
+-tgQOQb2GDV_RETGQmWIfg کارت `.TlCard[data-tag]` شامل slugهای برچسب است که با فاصله از هم جدا شده‌اند
+PGROujZaTjbJDZ4h6fYZmw تابعی برای آن‌لود برگشت می‌دهد؛ می‌توان آن را روی محتوای کلون‌شده کشویی دوباره فراخوانی کرد و هرکدام مستقل فیلتر شود
+@README.md/fi/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Tunnisteiden mukaan kortteja suodattava alasvetovalikko
+04I-F4q41Md9H1CyWDfbxA Hydratoidaan palvelimelta suoraan toimitettu `.TagFilter`-alasvetovalikko (`ui/Select`-komponentin DOM-rakenne) interaktiiviseksi `Select`-komponentiksi. Kun tunniste valitaan, piilotetaan scope-alueen ne `.TlCard`-kortit, jotka eivät vastaa valittua tunnisteeta, sekä ne `.TlYear`-elementit, joissa ei ole näkyviä kortteja.
+GLXeXqmhCV9wpm0sDhpnQA # Liittämisen avainkohdat
+7swj5GJsxbOfm-ewAEzhfQ Välitä `tagFilter(scope)`-funktiolle juurisolmu, joka sisältää sekä suodatinpalkin että aikajanaluukun. Suodatus vaikuttaa vain tähän kontteeriin. Pääpalkki ja vetolaatikko sitoutetaan kerran kummallekin; tuhoutumisen yhteydessä kutsutaan kummankin siivousfunktio erikseen. Valinnaisella toisella parametrilla voidaan määrittää aluksi valittu tunniste; jos se jätetään pois, kaikki tunnisteet ovat valittuna.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Sivulta suoraan toimitettu tai kloonattu scope-alue sisältää .TagFilter- ja .TlCard[data-tag]-elementtejä
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Sovellusohjeet
+Epce3wy9Mv8vjoYh1eIq0g Valintakohteen solmu on `.Opt[data-val]`; tyhjä `data-val` tarkoittaa kaikkia; `.OptTxt` sisältää tunnistenimen ja valinnainen `.OptMeta` artikkelien lukumäärän.
+-tgQOQb2GDV_RETGQmWIfg Kortin `.TlCard[data-tag]` tunnisteet ovat välilyönnein erotellut tunniste-slugit.
+PGROujZaTjbJDZ4h6fYZmw Palautetaan purkufunktio; kloonattuun vetolaatikon sisältöön voidaan soveltaa suodatus uudelleen, ja kukin toimii itsenäisesti.
+@README.md/fr/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Sélecteur déroulant pour filtrer les cartes par tag
+04I-F4q41Md9H1CyWDfbxA Hydrater le menu déroulant `.TagFilter` généré côté serveur (structure DOM de `ui/Select`) en un composant `Select` interactif. Après sélection d'un tag, masquer les `.TlCard` non correspondantes dans le scope ainsi que les `.TlYear` sans carte visible.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+7swj5GJsxbOfm-ewAEzhfQ Transmettez à `tagFilter(scope)` le nœud racine contenant à la fois la barre de filtrage et les cartes de chronologie. Le filtrage n'affecte que ce conteneur. Liez la barre principale et le tiroir une fois chacun, et appelez respectivement leurs fonctions de nettoyage lors de la destruction. Un second paramètre facultatif peut spécifier la valeur d'étiquette sélectionnée initialement ; s'il est omis, toutes les étiquettes sont sélectionnées.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Le scope, généré directement par la page ou obtenu par clonage, contient .TagFilter et .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convention
+Epce3wy9Mv8vjoYh1eIq0g Nœuds d'option `.Opt[data-val]` ; un `data-val` vide signifie « tous » ; `.OptTxt` correspond au nom du tag ; `.OptMeta` (facultatif) indique le nombre d'articles
+-tgQOQb2GDV_RETGQmWIfg Les cartes `.TlCard[data-tag]` contiennent des slugs de tags séparés par des espaces
+PGROujZaTjbJDZ4h6fYZmw Retourne une fonction de désinstallation ; sur le contenu cloné du tiroir, elle peut être rappelée, chaque instance effectuant un filtrage indépendant
+@README.md/ga/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Roghnóir rolla anuas chun cárt a scagadh de réir leibhéil
+04I-F4q41Md9H1CyWDfbxA Hiodrátaigh an roghnóir rolla anuas `.TagFilter` a chuir an freastalaí amach go díreach (struchtúr DOM `ui/Select`) ina `Select` idirghníomhach; tar éis leibhéal a roghnú, folaigh na `.TlCard` nach n-oireann laistigh den raon agus na `.TlYear` nach bhfuil aon chárta infheicthe iontu.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí comhtháthaithe
+7swj5GJsxbOfm-ewAEzhfQ Cuir an nod fréamhach a chuimsíonn an barra scagaire agus cártaí na líne ama isteach in `tagFilter(scope)`. Ní dhéanann an scagaire difear ach don chomhpháirt sin. Ceangail an príomhbharr agus an tarraiceán uair amháin gach ceann acu, agus nuair a scriostar iad, glaoigh ar fheidhm ghlantacháin aonair gach ceann acu. Is féidir an dara paraméadar roghnach a úsáid chun luach an chlib a roghnaítear ar dtús a shonrú; má fhágtar ar lár é, roghnaítear gach clib.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Tá .TagFilter agus .TlCard[data-tag] sa raon a chuir an leathanach amach go díreach nó a fhaightear trí chlónáil
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Conbhinsiúin
+Epce3wy9Mv8vjoYh1eIq0g Is nóid roghanna iad `.Opt[data-val]`; más folamh `data-val`, ciallaíonn sé gach rud; is ainm an leibhéil é `.OptTxt`, agus is féidir `.OptMeta` a úsáid mar uimhir na bpost
+-tgQOQb2GDV_RETGQmWIfg Is sluganna leibhéal iad na cáirtí `.TlCard[data-tag]`, arna scaradh le spásanna
+PGROujZaTjbJDZ4h6fYZmw Ar ais feidhm díshuiteála; is féidir í a ghlao arís ar ábhar na drathair a clónáladh, agus déanfar scagadh neamhspleách ar gach ceann acu
+@README.md/gd/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Roghainn-luaidhe airson cairtean a shìoladh a-rèir tagh
+04I-F4q41Md9H1CyWDfbxA Beò-ghabhail an roghainn-luaidhe `.TagFilter` a chaidh a dhèanamh air taobh a' chùis-loidhne (structar DOM de `ui/Select`) gu `Select` eadar-ghnàthach; às deidh taga a thaghadh, falaich `.TlCard` nach freagarraich taobh a-staigh a' scope, agus `.TlYear` gun chairtean faicsinneach.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+7swj5GJsxbOfm-ewAEzhfQ Thoir don `tagFilter(scope)` an noda-freumh a tha a’ gabhail a-steach an dà chuid am bàr sìolaidh agus cairt na loidhne-tìm. Chan eil buaidh aig an t-sìoladh ach air an t-soitheach sin. Ceanglaich e aon turas ris a’ phrìomh-bhàr agus aon turas ris an drathair; nuair a thèid a sgrios, gair na gnìomhan-glanaidh fa leth aca. Faodaidh an dàrna paramadair roghainneil luach an leubail a tha ri thaghadh bhon toiseach a shònrachadh; ma thèid fhàgail air falbh, thèid na leubail uile a thaghadh.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Tha an scope (air a dhèanamh air taobh a' chùis-loidhne no air a chluanachadh) a' gabhail a-steach .TagFilter agus .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Cunnraidhean
+Epce3wy9Mv8vjoYh1eIq0g Nòdan roghainn `.Opt[data-val]`; `data-val` falamh a' ciallachadh "uile"; `.OptTxt` a' toirt seachad ainm an taga, agus `.OptMeta` (rogainneil) a' toirt seachad àireamh nan artaiglean
+-tgQOQb2GDV_RETGQmWIfg Tha cairtean `.TlCard[data-tag]` nan slugan taga air an sgaradh le spàs
+PGROujZaTjbJDZ4h6fYZmw Thilleidh e feart unmount; faodar a ghairm a-rithist air susaint an drathaid a chaidh a chluanachadh, a' sìoladh gu neo-eisimeach
+@README.md/gl/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selector despregable para filtrar tarxetas por etiqueta
+04I-F4q41Md9H1CyWDfbxA Hidrata o despregable `.TagFilter` xerado directamente polo servidor (a estrutura DOM de `ui/Select`) para convertelo nun `Select` interactivo; tras seleccionar unha etiqueta, oculta as `.TlCard` que non coincidan dentro do scope e as `.TlYear` sen tarxetas visibles.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+7swj5GJsxbOfm-ewAEzhfQ Pásalle a `tagFilter(scope)` o nodo raíz que inclúa tanto a barra de filtrado como as tarxetas da liña temporal. O filtrado só afecta a ese contedor. A barra principal e o caixón vincúlanse unha vez cada un; ao destruílos, chámase respectivamente á súa función de limpeza. O segundo parámetro é opcional e permite especificar o valor da etiqueta seleccionada inicialmente; se se omite, selecciónanse todas.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // O scope xerado directamente pola páxina ou obtido por clonación contén .TagFilter e .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convencións
+Epce3wy9Mv8vjoYh1eIq0g Os nós de opción son `.Opt[data-val]`; un `data-val` baleiro indica «todos»; `.OptTxt` é o nome da etiqueta e o `.OptMeta` opcional indica o número de artigos
+-tgQOQb2GDV_RETGQmWIfg As tarxetas `.TlCard[data-tag]` conteñen slugs de etiquetas separados por espazos
+PGROujZaTjbJDZ4h6fYZmw Devolve unha función de desmontaxe; pódese volver chamar sobre o contido clonado do caixón, e cada instancia filtra de forma independente
+@README.md/gu/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ટૅગ મુજબ કાર્ડ ફિલ્ટર કરવા માટેનો ડ્રોપડાઉન સિલેક્ટર
+04I-F4q41Md9H1CyWDfbxA સર્વર-સાઇડ ડાયરેક્ટ રેન્ડર થયેલા `.TagFilter` ડ્રોપડાઉનને (`ui/Select` ની DOM સ્ટ્રક્ચર) ઇન્ટરેક્ટિવ `Select` તરીકે હાઇડ્રેટ કરો; ટૅગ પસંદ કર્યા પછી scope માં અસંગત `.TlCard` અને જે `.TlYear` માં કોઈ દૃશ્યમાન કાર્ડ ન હોય તેને છુપાવો.
+GLXeXqmhCV9wpm0sDhpnQA # એક્સેસ કરવાના મુખ્ય બિંદુઓ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` માં એવું રૂટ નોડ પાસ કરો જેમાં ફિલ્ટર બાર અને ટાઇમલાઇન કાર્ડ બંને સામેલ હોય. ફિલ્ટર માત્ર આ કન્ટેનરને જ અસર કરે છે. મુખ્ય બાર અને ડ્રોઅરને એક-એક વાર બાઇન્ડ કરો અને ડિસ્ટ્રોય થતાં સમયે તેમના પોતાના ક્લિયર કરવાના ફંક્શન અલગથી કૉલ કરો. વૈકલ્પિક બીજા પેરામીટરથી શરૂઆતમાં પસંદ કરાયેલા ટૅગનું મૂલ્ય નક્કી કરી શકાય છે; તે છોડી દેવામાં આવે તો બધા ટૅગ પસંદ રહે છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // પેજ-સાઇડ ડાયરેક્ટ રેન્ડર અથવા ક્લોન કરેલા scope માં .TagFilter અને .TlCard[data-tag] હોય છે
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # નિયમો
+Epce3wy9Mv8vjoYh1eIq0g ઓપ્શન નોડ `.Opt[data-val]`; ખાલી `data-val` નો અર્થ "બધા" છે; `.OptTxt` ટૅગનું નામ છે, વૈકલ્પિક `.OptMeta` લેખોની સંખ્યા છે
+-tgQOQb2GDV_RETGQmWIfg કાર્ડ `.TlCard[data-tag]` સ્પેસથી અલગ કરેલા ટૅગ સ્લગ છે
+PGROujZaTjbJDZ4h6fYZmw અનમાઉન્ટ ફંક્શન રિટર્ન કરો; ક્લોન કરેલા ડ્રોઅરનું કન્ટેન્ટ વારંવાર કૉલ કરી શકાય, દરેકનું ફિલ્ટરિંગ સ્વતંત્ર છે
+@README.md/he/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # רשימת ניווט נפתחת לסינון כרטיסים לפי תגיות
+04I-F4q41Md9H1CyWDfbxA להידר את רשימת הניווט הנפתחת `.TagFilter` שהשרת מפיק ישירות (מבנה ה-DOM של `ui/Select`) לרכיב `Select` אינטראקטיבי; לאחר בחירת תגית, הסתרת `.TlCard` שאינם תואמים בתוך ה-scope וכן `.TlYear` ללא כרטיסים נראים.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח להתממשקות
+7swj5GJsxbOfm-ewAEzhfQ העבירו ל-`tagFilter(scope)` את צומת השורש המכיל גם את סרגל הסינון וגם את כרטיסי ציר הזמן. הסינון ישפיע רק על המכולה הזו. קשרו את הסרגל הראשי ואת המגירה כל אחד פעם אחת, ובעת ההשמדה קראו לכל אחת מהן את פונקציית הניקוי שלה. ניתן להעביר כפרמטר שני את ערך התווית הנבחרת כברירת מחדל; אם הוא מושמט, ייבחרו כל התוויות.
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ה-scope שהופק ישירות מהשרת או שנוצר מהעתקה מכיל את .TagFilter ואת .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # הסכמות
+Epce3wy9Mv8vjoYh1eIq0g צומת האפשרויות `.Opt[data-val]`; `data-val` ריק מייצג את הכול; `.OptTxt` הוא שם התגית, וניתן להוסיף `.OptMeta` לציון מספר הפוסטים
+-tgQOQb2GDV_RETGQmWIfg הכרטיס `.TlCard[data-tag]` מכיל סלאגים של תגיות המופרדים ברווחים
+PGROujZaTjbJDZ4h6fYZmw מחזיר פונקציית פירוק; ניתן לקרוא שוב על תוכן המגירה שהועתק, וכל קריאה תסנן באופן עצמאי
+@README.md/hi/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # टैग के आधार पर कार्ड फ़िल्टर करने वाला ड्रॉपडाउन सिलेक्टर
+04I-F4q41Md9H1CyWDfbxA सर्वर-साइड पर सीधे रेंडर की गई `.TagFilter` ड्रॉपडाउन (`ui/Select` का DOM स्ट्रक्चर) को हाइड्रेट कर इंटरैक्टिव `Select` में बदलें; टैग चुनने पर scope में मेल न भतने वाले `.TlCard` तथा बिना दृश्यमान कार्ड के `.TlYear` छिपाएँ।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` में वह रूट नोड पास करें जिसमें फ़िल्टर बार और टाइमलाइन कार्ड दोनों शामिल हों। फ़िल्टर केवल इसी कंटेनर को प्रभावित करता है। मुख्य बार और ड्रॉअर दोनों को एक-एक बार बाइंड करें, और डिस्ट्रॉय होने पर उनके-अपने क्लीनअप फ़ंक्शन को अलग-अलग कॉल करें। वैकल्पिक दूसरे पैरामीटर से शुरुआत में चयनित टैग मान निर्दिष्ट किया जा सकता है; यदि इसे छोड़ दिया जाए, तो सभी टैग चयनित रहेंगे।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // पेज पर सीधे रेंडर की गई या क्लोन की गई scope में .TagFilter और .TlCard[data-tag] शामिल हैं
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # कन्वेन्शन
+Epce3wy9Mv8vjoYh1eIq0g ऑप्शन नोड `.Opt[data-val]`, खाली `data-val` का अर्थ है सभी; `.OptTxt` टैग का नाम है, वैकल्पिक `.OptMeta` लेखों की संख्या है
+-tgQOQb2GDV_RETGQmWIfg कार्ड `.TlCard[data-tag]` स्पेस-सेपरेटेड टैग स्लग हैं
+PGROujZaTjbJDZ4h6fYZmw अनमाउंट फ़ंक्शन लौटाएँ; क्लोन की गई ड्रॉयर सामग्री पर दोबारा कॉल किया जा सकता है, प्रत्येक स्वतंत्र रूप से फ़िल्टर करेगी
+@README.md/hr/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Padajući odabir za filtriranje kartica prema oznakama
+04I-F4q41Md9H1CyWDfbxA Hidrirajte padajući popis `.TagFilter` koji poslužitelj izravno isporučuje (DOM-struktura `ui/Select`) u interaktivni `Select`. Nakon odabira oznake sakrijte `.TlCard` koje se ne podudaraju s odabranom oznakom unutar opsega te `.TlYear` koji ne sadrži nijednu vidljivu karticu.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+7swj5GJsxbOfm-ewAEzhfQ U `tagFilter(scope)` proslijedite korijenski čvor koji istodobno sadrži traku za filtriranje i kartice vremenske linije. Filtriranje utječe samo na taj kontejner. Glavnu traku i ladicu povežite po jednom, a pri uništavanju zasebno pozovite odgovarajuće funkcije za čišćenje. Neobavezni drugi parametar određuje početno odabranu vrijednost oznake; ako se izostavi, odabrane su sve.
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Opseg izravno isporučen na stranici ili dobiven kloniranjem sadrži .TagFilter i .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvencije
+Epce3wy9Mv8vjoYh1eIq0g Čvorovi opcija imaju klasu `.Opt[data-val]`; prazan `data-val` označava sve. `.OptTxt` predstavlja naziv oznake, a `.OptMeta` (opcionalno) prikazuje broj objava.
+-tgQOQb2GDV_RETGQmWIfg Kartice `.TlCard[data-tag]` sadrže slugove oznaka odvojene razmacima.
+PGROujZaTjbJDZ4h6fYZmw Vraća funkciju za uklanjanje; na sadržaj izvučene ladice dobiven kloniranjem možete ponovno pozvati funkciju, pri čemu svaki primjer obavlja neovisno filtriranje.
+@README.md/hu/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Címkék szerinti kártyaszűrésre szolgáló legördülő választó
+04I-F4q41Md9H1CyWDfbxA A szerver által közvetlenül kiadott `.TagFilter` legördülő menüt (`ui/Select` DOM-struktúráját) hidrogénezze interaktív `Select`-té; címke kiválasztása után rejtse el a scope-ban a nem egyező `.TlCard` elemeket, valamint azokat a `.TlYear` elemeket, amelyekben nincs látható kártya.
+GLXeXqmhCV9wpm0sDhpnQA # Beillesztési szempontok
+7swj5GJsxbOfm-ewAEzhfQ Adja át a `tagFilter(scope)` függvénynek azt a gyökércsomópontot, amely egyszerre tartalmazza a szűrősávot és az idővonal-kártyákat. A szűrés kizárólag ezt a konténert érinti. A fő sávot és a fiókot egy-egy alkalommal kell hozzákötni, megsemmisítéskor pedig külön-külön kell meghívni a hozzájuk tartozó tisztító függvényt. Az opcionális második paraméterrel megadható a kezdetben kiválasztott címke értéke; elhagyása esetén az összes címke szerepel.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Az oldalról közvetlenül kiadott vagy klónozott scope tartalmazza a .TagFilter és a .TlCard[data-tag] elemeket
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Megállapodások
+Epce3wy9Mv8vjoYh1eIq0g Az opciós csomópontok `.Opt[data-val]` formátumúak; üres `data-val` esetén az összes címke érvényes; az `.OptTxt` a címke neve, az opcionális `.OptMeta` pedig a cikkek száma
+-tgQOQb2GDV_RETGQmWIfg A kártyák `.TlCard[data-tag]` attribútuma szóközökkel elválasztott címkéslugeket tartalmaz
+PGROujZaTjbJDZ4h6fYZmw Visszaad egy eltávolító függvényt; a klónozott fióktartalomra ismét meghívható, és mindegyik önállóan szűr
+@README.md/hy/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Սելեկտոր՝ քարտերը ըստ պիտակների զտելու համար
+04I-F4q41Md9H1CyWDfbxA Սերվերից ուղղակի արտածված `.TagFilter` սելեկտորը (`ui/Select`-ի DOM կառուցվածքը) հիդրատացնել՝ փոխակերպելով ինտերակտիվ `Select`։ Պիտակ ընտրելուց հետո թաքցնել scope-ում չհամընկնող `.TlCard`-երը և տեսանելի քարտ չունեցող `.TlYear`-երը։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-ին փոխանցեք արմատային հանգույցը, որը միաժամանակ պարունակում է զտման վահանակն ու ժամանակագծի քարտերը։ Զտումն ազդում է միայն այս կոնտեյների վրա։ Հիմնական վահանակն ու դարակը կապվում են մեկական անգամ, իսկ ոչնչացման պահին առանձին կանչվում են դրանց մաքրման ֆունկցիաները։ Ըստ ցանկության երկրորդ պարամետրով կարելի է նշել սկզբնական ընտրված պիտակի արժեքը, իսկ բաց թողնելու դեպքում ընտրվում են բոլորը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Էջից ուղղակի արտածված կամ կլոնավորված scope-ում առկա են `.TagFilter`-ն և `.TlCard[data-tag]`-ը
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Կարգ՝
+Epce3wy9Mv8vjoYh1eIq0g Տարբերակների հանգույցներ՝ `.Opt[data-val]`․ դատարկ `data-val`-ը նշանակում է «բոլորը»․ `.OptTxt`-ը պիտակի անունն է, իսկ `.OptMeta`-ն (ըստ ցանկության)՝ հոդվածների քանակը
+-tgQOQb2GDV_RETGQmWIfg Քարտեր՝ `.TlCard[data-tag]`։ `data-tag`-ը բաժանված բացատով պիտակների slug-եր են
+PGROujZaTjbJDZ4h6fYZmw Վերադարձնում է ապաակտիվացման ֆունկցիա․ կլոնավորված շպրիցի բովանդակության համար կարելի է նորից կանչել, և յուրաքանչյուրը զտում է անկախաբար
+@README.md/id/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Pemilih dropdown untuk memfilter kartu berdasarkan tag
+04I-F4q41Md9H1CyWDfbxA Hydrate dropdown `.TagFilter` yang langsung dihasilkan server (struktur DOM `ui/Select`) menjadi `Select` yang dapat diinteraksi. Setelah tag dipilih, sembunyikan `.TlCard` yang tidak cocok dalam scope serta `.TlYear` yang tidak memiliki kartu yang terlihat.
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin integrasi
+7swj5GJsxbOfm-ewAEzhfQ Teruskan `tagFilter(scope)` dengan node root yang berisi bilah pemfilteran dan kartu lini masa secara bersamaan. Pemfilteran hanya memengaruhi kontainer ini. Ikatkan bilah utama dan laci masing-masing satu kali, lalu panggil fungsi pembersihan masing-masing saat dihancurkan. Parameter kedua opsional dapat menentukan nilai label yang dipilih secara awal; jika dihilangkan, semua label akan terpilih.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope yang dihasilkan langsung atau dikloning dari halaman berisi .TagFilter dan .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvensi
+Epce3wy9Mv8vjoYh1eIq0g Node opsi `.Opt[data-val]`, `data-val` kosong berarti semua; `.OptTxt` adalah nama tag, opsional `.OptMeta` untuk jumlah artikel
+-tgQOQb2GDV_RETGQmWIfg Kartu `.TlCard[data-tag]` berisi slug tag yang dipisahkan spasi
+PGROujZaTjbJDZ4h6fYZmw Mengembalikan fungsi unmount; konten drawer yang dikloning dapat dipanggil lagi, masing-masing melakukan pemfilteran secara independen
+@README.md/is/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Valkostur til að sía kort eftir merkjum
+04I-F4q41Md9H1CyWDfbxA Hydreraðu `.TagFilter`-valkostann (DOM-gerð `ui/Select`) sem þjónninn skilar beint út að gagnvirkt `Select`; þegar merki er valið eru `.TlCard`-kort sem ekki passa og `.TlYear`-einingar án sýnilegra korta faldar innan scope-ið.
+GLXeXqmhCV9wpm0sDhpnQA # Aðgangspunktar
+7swj5GJsxbOfm-ewAEzhfQ Gefðu `tagFilter(scope)` rótarnótuna sem inniheldur bæði síuþræðinn og tímalínukortið. Sían hefur aðeins áhrif á þetta tilvik. Aðalþræðinum og skúffunni er bundið einu sinni hvort um sig, og við eyðingu er kallað á viðeigandi hreinsifall hvors um sig. Valfrjáls annar breytu getur tilgreint upphaflega valda taggverð; ef hann er sleppt eru allir valdir.
+TavC9qa-0VxLnyqVAHBTug # Dæmi um notkun
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-ið sem fæst með beinni útgreiningu eða afritun inniheldur .TagFilter og .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Samkomulög
+Epce3wy9Mv8vjoYh1eIq0g Valkostahnútar eru `.Opt[data-val]`; tómur `data-val` táknar alla. `.OptTxt` er nafn merkisins og valfrjálsa `.OptMeta` sýnir fjölda greina.
+-tgQOQb2GDV_RETGQmWIfg Kortin `.TlCard[data-tag]` innihalda slug-a merkja aðskilda með millirúmum.
+PGROujZaTjbJDZ4h6fYZmw Skilar afskeytunarfalli; hægt er að kalla fallið aftur á innihaldi afritaðs dragahólfsins, og hvert sía sér sjálfstætt.
+@README.md/it/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selettore a discesa per filtrare le schede per tag
+04I-F4q41Md9H1CyWDfbxA Idratare il menu a discesa `.TagFilter` restituito direttamente dal server (struttura DOM di `ui/Select`) rendendolo un `Select` interattivo; dopo la selezione di un tag, nascondere le `.TlCard` non corrispondenti all'interno dello scope e le `.TlYear` prive di schede visibili.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave dell'integrazione
+7swj5GJsxbOfm-ewAEzhfQ Fornire a `tagFilter(scope)` il nodo radice che include sia la barra di filtri sia le card della timeline. La filtrazione ha effetto esclusivamente su tale contenitore. Colonna principale e drawer vengono ciascuno associati una volta; in fase di distruzione, chiamare rispettivamente le proprie funzioni di pulizia. Il secondo parametro facoltativo specifica il valore del tag inizialmente selezionato; se omesso, si intendono tutti.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Lo scope restituito dalla pagina o clonato contiene .TagFilter e .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convenzioni
+Epce3wy9Mv8vjoYh1eIq0g I nodi delle opzioni `.Opt[data-val]`; un `data-val` vuoto indica tutti; `.OptTxt` è il nome del tag, `.OptMeta` (opzionale) indica il numero di articoli.
+-tgQOQb2GDV_RETGQmWIfg Le schede `.TlCard[data-tag]` contengono gli slug dei tag separati da spazi.
+PGROujZaTjbJDZ4h6fYZmw Restituisce una funzione di disinstallazione; il contenuto del drawer clonato può essere richiamato nuovamente, con filtri indipendenti per ciascuna istanza.
+@README.md/ja/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # タグでカードを絞り込むドロップダウンセレクター
+04I-F4q41Md9H1CyWDfbxA サーバーから直接出力される `.TagFilter` ドロップダウン（`ui/Select` の DOM 構造）を、インタラクティブな `Select` に水合します。タグを選択すると、スコープ内で一致しない `.TlCard` および表示可能なカードがない `.TlYear` を非表示にします。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` に、フィルターバーとタイムラインカードの両方を含むルートノードを渡します。フィルターはこのコンテナにのみ影響します。メインバーとドロワーにはそれぞれ1回バインドし、破棄時にはそれぞれのクリーンアップ関数を呼び出します。2番目の引数で初期選択のタグ値を指定できます。省略した場合はすべてが選択されます。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ページから直接出力されるか、クローンされたスコープ内に .TagFilter と .TlCard[data-tag] が含まれます
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # 規約
+Epce3wy9Mv8vjoYh1eIq0g オプションノードは `.Opt[data-val]` で、`data-val` が空の場合は「すべて」を表します。`.OptTxt` はタグ名、任意の `.OptMeta` に記事数を記述できます。
+-tgQOQb2GDV_RETGQmWIfg カード `.TlCard[data-tag]` は、スペース区切りのタグスラグを保持します。
+PGROujZaTjbJDZ4h6fYZmw アンインストール関数を返します。クローンされたドロワーの内容に対して再度呼び出し可能で、それぞれ独立して絞り込みが行われます。
+@README.md/ka/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ბარათების ტაგებით გასაფილტრებელი გადმოწოლილი შერჩევა
+04I-F4q41Md9H1CyWDfbxA სერვერიდან პირდაპირ გატანილი `.TagFilter` გადმოწოლა (`ui/Select`-ის DOM-სტრუქტურა) ჰიდრატირებული იქნეს ინტერაქტიულ `Select`-ად; ტაგის შერჩევის შემდეგ scope-ში დამალული იქნეს არმეტოჟებული `.TlCard`-ები და ისეთი `.TlYear`-ები, რომლებსაც ხილული ბარათი არ აქვს.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრაციის ძირითადი პუნქტები
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-ს გადაეცით ფესვის კვანძი, რომელიც ერთდროულად მოიცავს ფილტრის ზოლსა და დროის ხაზის ბარათებს. ფილტრაცია გავლენას მხოლოდ ამ კონტეინერზე ახდენს. მთავარი ზოლი და უჯრა თითოეული ერთხელ დაუკავშირდით, განადგურებისას კი ცალ-ცალკე გამოიძახეთ მათი შესაბამისი გასაწმენდი ფუნქციები. არასავალდებულო მეორე პარამეტრით მიუთითეთ საწყისად შერჩეული ტეგის მნიშვნელობა; გამოტოვებისას იქნება ყველა.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // გვერდიდან პირდაპირ გატანილ ან კლონირებულ scope-ში არის .TagFilter და .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # შეთანხმებები
+Epce3wy9Mv8vjoYh1eIq0g ოპციის კვანძებია `.Opt[data-val]`; ცარიელი `data-val` ნიშნავს ყველას; `.OptTxt` არის ტაგის სახელი; `.OptMeta` (არასავალდებულო) — სტატიების რაოდენობა
+-tgQOQb2GDV_RETGQmWIfg ბარათი `.TlCard[data-tag]` შეიცავს სივრცეებით გამყოფ ტაგ-სლაგებს
+PGROujZaTjbJDZ4h6fYZmw დააბრუნეთ დაშლის ფუნქცია; კლონირებულ ჩადგმულ შინაარსზე მისი ხელახლა გამოძახება შესაძლებელია — თითოეული დამოუკიდებლად ფილტრავს
+@README.md/kk/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Белгілер бойынша карталарды сүзуге арналған ашылатын тізім селекторы
+04I-F4q41Md9H1CyWDfbxA Серверден тікелей шығарылған `.TagFilter` ашылатын тізімін (`ui/Select`-тің DOM құрылымын) өзара әрекеттесуге қабілетті `Select`-ке гидратациялау; белгі таңдалғаннан кейін scope ішіндегі сәйкес келмейтін `.TlCard` карталарын және көрінетін картасы жоқ `.TlYear` элементтерін жасыру.
+GLXeXqmhCV9wpm0sDhpnQA # Қосылудың негізгі тұстары
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` функциясына сүзгі жолағы мен уақыт сызығы карточкаларын бірге қамтитын түбірлік түйінді жіберіңіз. Сүзгі тек осы контейнерге әсер етеді. Негізгі панель мен тартпа бір реттен байланыстырылады, жойылған кезде олардың әрқайсысының тазалау функциясы жеке шақырылады. Қосымша екінші параметр бастапқы таңдалған тег мәнін көрсетеді, өткізіп жіберілсе — барлығы.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Беттен тікелей шығарылған немесе клондалған scope ішінде `.TagFilter` және `.TlCard[data-tag]` болады
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Келісімдер
+Epce3wy9Mv8vjoYh1eIq0g Таңдау элементі `.Opt[data-val]`; бос `data-val` — барлығын білдіреді; `.OptTxt` — белгі атауы, міндетті емес `.OptMeta` — мақалалар саны
+-tgQOQb2GDV_RETGQmWIfg Карта `.TlCard[data-tag]` — бос орынмен бөлінген белгі slug-тары
+PGROujZaTjbJDZ4h6fYZmw Унмонт функциясын қайтарады; клондалған сөре мазмұнына қайтадан шақыруға болады, әрқайсысы тәуелсіз сүзгілейді
+@README.md/km/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ឧបករណ៍ជ្រើសរើសបែបធ្លាក់ចុះសម្រាប់ត្រង់កាតតាមស្លាក
+04I-F4q41Md9H1CyWDfbxA ធ្វើឱ្យប៊ូតុងធ្លាក់ចុះ `.TagFilter` ដែលម៉ាស៊ីនមេផ្តល់ផ្ទាល់ (រចនាសម្ព័ន្ធ DOM របស់ `ui/Select`) ក្លាយជា `Select` ដែលអាចអន្តរកម្មបាន បន្ទាប់ពីជ្រើសរើសស្លាក ត្រូវលាក់ `.TlCard` ដែលមិនត្រូវគ្នានៅក្នុង scope និង `.TlYear` ដែលគ្មានកាតអាចមើលឃើញ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗនៃការតភ្ជាប់
+7swj5GJsxbOfm-ewAEzhfQ ផ្ញើ `tagFilter(scope)` ទៅណូដឫសដែលមានទាំងរបារជម្រុះ និងកាតបន្ទាត់ពេលវេលា។ ការជម្រុះមានឥទ្ធិពលតែលើកុងតឺន័រនោះប៉ុណ្ណោះ។ របារចម្បង និងថតចាក់ ត្រូវភ្ជាប់ម្តងនីមួយៗ ហើយពេលបំផ្លាញ ត្រូវហៅអនុគមន៍សម្អាតរបស់រៀងៗខ្លួន។ ប៉ារ៉ាម៉ែត្រទីពីរជាជម្រើសអាចកំណត់តម្លៃស្លាកដែលបានជ្រើសដំបូង ហើយបើលោតចោល នោះគឺទាំងអស់។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // scope ដែលម៉ាស៊ីនមេផ្តល់ផ្ទាល់ ឬបានក្លោនមក មាន .TagFilter និង .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # កិច្ចព្រមព្រៀង
+Epce3wy9Mv8vjoYh1eIq0g ថ្នាំងជម្រើស `.Opt[data-val]` ដែល `data-val` ទទេមានន័យថា ជ្រើសរើសទាំងអស់; `.OptTxt` គឺជាឈ្មោះស្លាក ហើយ `.OptMeta` ជាជម្រើសបន្ថែមសម្រាប់ចំនួនអត្ថបទ
+-tgQOQb2GDV_RETGQmWIfg កាត `.TlCard[data-tag]` មាន slug ស្លាកដែលបំបែកដោយចន្លោះ
+PGROujZaTjbJDZ4h6fYZmw ត្រូវប្រគល់មុខងារដោះ; អាចហៅមុខងារនេះម្តងទៀតចំពោះខ្លឹមសារប្រអប់ដែលបានក្លោន ដោយប្រព័ន្ធត្រង់នីមួយៗដំណើរការដោយឯករាជ្យ
+@README.md/kn/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ಟ್ಯಾಗ್‌ಗಳಿಂದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಶೋಧಿಸುವ ಡ್ರಾಪ್‌ಡೌನ್ ಆಯ್ಕೆದಾರ
+04I-F4q41Md9H1CyWDfbxA ಸರ್ವರ್‌ನಿಂದ ನೇರವಾಗಿ ನೀಡಲಾದ `.TagFilter` ಡ್ರಾಪ್‌ಡೌನ್ (`ui/Select`ನ DOM ರಚನೆ) ಅನ್ನು ಪರಸ್ಪರ ಕ್ರಿಯಾಶೀಲ `Select` ಆಗಿ ಹೈಡ್ರೇಟ್ ಮಾಡಿ; ಟ್ಯಾಗ್ ಆಯ್ಕೆಮಾಡಿದ ನಂತರ scope‌ನಲ್ಲಿ ಹೊಂದಿಕೆಯಾಗದ `.TlCard`ಗಳು ಮತ್ತು ಕಾಣುವ ಕಾರ್ಡ್‌ಗಳಿಲ್ಲದ `.TlYear`ಗಳನ್ನು ಮರೆಮಾಚಿ.
+GLXeXqmhCV9wpm0sDhpnQA # ಒತ್ತುಸೇರಿಸುವ ಮುಖ್ಯ ಅಂಶಗಳು
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` ಗೆ ಸ್ಕ್ರೀನಿಂಗ್ ಬಾರ್ ಮತ್ತು ಟೈಮ್‌ಲೈನ್ ಕಾರ್ಡ್ ಎರಡನ್ನೂ ಒಳಗೊಂಡಿರುವ ಮೂಲ ನೋಡ್ ಅನ್ನು ಪಾಸ್ ಮಾಡಿ. ಸ್ಕ್ರೀನಿಂಗ್ ಈ ಕಂಟೇನರ್ ಅನ್ನು ಮಾತ್ರ ಪ್ರಭಾವಿಸುತ್ತದೆ. ಮುಖ್ಯ ಕಾಲನ್ ಮತ್ತು ಡ್ರಾಯರ್ ಎರಡನ್ನೂ ಒಮ್ಮೆ ಬಂಧಿಸಿ; ನಾಶಪಡಿಸುವಾಗ ಅವುಗಳ ಸ್ವಂತ ಸ್ವಚ್ಛತಾ ಕಾರ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಕರೆಯಿರಿ. ಆಯ್ಕೆಯ ಎರಡನೇ ಪ್ಯಾರಾಮೀಟರ್ ಮೂಲಕ ಆರಂಭದಲ್ಲಿ ಆಯ್ಕೆಮಾಡಲಾದ ಟ್ಯಾಗ್ ಮೌಲ್ಯವನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಬಹುದು; ಅದನ್ನು ಬಿಟ್ಟುಬಿಟ್ಟರೆ ಎಲ್ಲವೂ ಆಯ್ಕೆಮಾಡಲ್ಪಡುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ಪುಟದಿಂದ ನೇರವಾಗಿ ನೀಡಲಾದ ಅಥವಾ ಕ್ಲೋನ್ ಮಾಡಲಾದ scope‌ನಲ್ಲಿ .TagFilter ಮತ್ತು .TlCard[data-tag] ಇರುತ್ತದೆ
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ನಿಯಮಾವಳಿಗಳು
+Epce3wy9Mv8vjoYh1eIq0g ಆಯ್ಕೆ ನೋಡ್ `.Opt[data-val]`, ಖಾಲಿ `data-val` ಎಲ್ಲವನ್ನೂ ಸೂಚಿಸುತ್ತದೆ; `.OptTxt` ಟ್ಯಾಗ್ ಹೆಸರು, ಆಯ್ಕೆಯ `.OptMeta` ಲೇಖನಗಳ ಸಂಖ್ಯೆ
+-tgQOQb2GDV_RETGQmWIfg ಕಾರ್ಡ್ `.TlCard[data-tag]` ಅಂತರಗಳಿಂದ ಪ್ರತ್ಯೇಕಿಸಲಾದ ಟ್ಯಾಗ್ ಸ್ಲಗ್‌ಗಳು
+PGROujZaTjbJDZ4h6fYZmw ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಕ್ಲೋನ್ ಮಾಡಲಾದ ಡ್ರಾಯರ್ ವಿಷಯಕ್ಕೆ ಮತ್ತೊಮ್ಮೆ ಕರೆಯಬಹುದು, ಪ್ರತಿಯೊಂದೂ ಸ್ವತಂತ್ರವಾಗಿ ಶೋಧಿಸುತ್ತದೆ
+@README.md/ko/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # 태그별로 카드를 필터링하는 드롭다운 선택기
+04I-F4q41Md9H1CyWDfbxA 서버에서 직접 렌더링된 `.TagFilter` 드롭다운(`ui/Select`의 DOM 구조)을 상호작용 가능한 `Select`로 하이드레이션하며, 태그를 선택하면 scope 내에서 일치하지 않는 `.TlCard`와 표시할 카드가 없는 `.TlYear`을 숨깁니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연동 핵심 사항
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`에 필터링 바와 타임라인 카드를 모두 포함하는 루트 노드를 전달하세요. 필터링은 해당 컨테이너에만 영향을 미칩니다. 메인 바와 드로어에 각각 한 번씩 바인딩하고, 삭제 시에는 각자의 정리 함수를 호출하세요. 선택적으로 두 번째 파라미터로 초기에 선택될 태그 값을 지정할 수 있으며, 생략 시에는 전체가 선택됩니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // 페이지에서 직접 렌더링하거나 복제한 scope 내에 .TagFilter와 .TlCard[data-tag]가 포함됩니다
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # 규약
+Epce3wy9Mv8vjoYh1eIq0g 옵션 노드는 `.Opt[data-val]`이며, `data-val`이 비어 있으면 전체를 의미합니다. `.OptTxt`는 태그 이름이고, 선택적으로 `.OptMeta`는 글 개수입니다
+-tgQOQb2GDV_RETGQmWIfg 카드 `.TlCard[data-tag]`는 공백으로 구분된 태그 슬러그입니다
+PGROujZaTjbJDZ4h6fYZmw 언마운트 함수를 반환합니다. 복제한 드로어 콘텐츠에 대해 다시 호출할 수 있으며, 각각 독립적으로 필터링됩니다
+@README.md/ku/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Hilbijartina dropdownê ji bo parzûnkirina kartan li gorî etîketan
+04I-F4q41Md9H1CyWDfbxA Dropdowna `.TagFilter` ya rasterast ji aliyê serverê ve dayî (avahiya DOM-ê ya `ui/Select`) bihîvre bike û bike `Select`-eke interaktîf; piştî hilbijartina etîketê, `.TlCard`-ên ku di scope-ê de naguncin û `.TlYear`-ên ku kartên dîtinbar nînin veşêre.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` bi girêdana kokê re ku hem stûna parzûnê û hem jî kartên xeta demê dihewîne, bişîne. Parzûn tenê bandorê li vê konteynerê dike. Stûna sereke û dolabê her yek carekê tê girêdan; dema ku tên hilweşandin, fonksiyonên paqijkirinê yên wan bi awayekî cuda tên bangkirin. Parametreya duyemîn, ku bijarte ye, dikare nirxa etîketa destpêkê ya hilbijartî diyar bike; heke were paşguhkirin, hemû etîket tên hilbijartin.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Di scope-ê de ku rasterast ji rûpelê ve hatî dayîn an jî klonekirin, .TagFilter û .TlCard[data-tag] hene
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Peyman
+Epce3wy9Mv8vjoYh1eIq0g Girêkên vebijarkan `.Opt[data-val]` in; `data-val`-a vala tê wateya hemûyan; `.OptTxt` navê etîketê ye, û `.OptMeta` (hejmara gotaran) vebijarkî ye
+-tgQOQb2GDV_RETGQmWIfg Kartên `.TlCard[data-tag]` slugên etîketan in ku bi valahiyê ji hev hatine veqetandin
+PGROujZaTjbJDZ4h6fYZmw Fonksiyona paqijkirinê vegerîne; naveroka drawer-a klonekirî dikare careke din were gazîkirin, û her yek bi serê xwe parzûn dike
+@README.md/ky/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Белгилер боюнча карталарды чыпкалоочу түшүрмө тандоочу
+04I-F4q41Md9H1CyWDfbxA Серверден түз чыгарылган `.TagFilter` түшүрмөсүн (`ui/Select` компонентинин DOM түзүмү) интерактивдүү `Select` компонентине айландыруу; белги тандалгандан кийин scope ичинде дал келбеген `.TlCard` элементтерин жана көрүнүүчү картасы жок `.TlYear` элементтерин жашыруу.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциялоо боюнча негизги жагдайлар
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` функциясына чыпка тилкесин жана убакыт сызыгынын карточкаларын бирге камтыган түпкү түйүндү өткөрүңүз. Чыпка ушул контейнерге гана таасир этет. Негизги тилке жана тартма панель ар бири бир жолу байланыштырылат, жок кылынганда ар биринин өз тазалоо функциясы чакырылат. Кошумча экинчи параметр баштапкы тандалган тегдин маанисин көрсөтөт, көрсөтүлбөсө — баары.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Баракчадан түз чыгарылган же клондолгон scope ичинде .TagFilter жана .TlCard[data-tag] бар
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Келишимдер
+Epce3wy9Mv8vjoYh1eIq0g Параметр түйүндөрү `.Opt[data-val]`; бош `data-val` баарын билдирет; `.OptTxt` — белгинин аталышы, талап кылынбаган `.OptMeta` — макалалардын саны
+-tgQOQb2GDV_RETGQmWIfg Карталар `.TlCard[data-tag]` боштук менен бөлүнгөн белги slug'тарынан турат
+PGROujZaTjbJDZ4h6fYZmw Жок кылуу функциясын кайтарат; клондолгон тартма мазмунуна кайрадан чакырууга болот, ар бири өз алдынча чыпкалайт
+@README.md/lo/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ໂຕເລືອກແບບດຣອບດາວນ໌ສຳລັບຕັກປາດຕາມປ້າຍກຳກັບ
+04I-F4q41Md9H1CyWDfbxA ປ່ຽນ `.TagFilter` ແບບດຣອບດາວນ໌ທີ່ຝັ່ງເຊີບເວີສົ່ງມາໂດຍກົງ (ໂຄງສ້າງ DOM ຂອງ `ui/Select`) ໃຫ້ເປັນ `Select` ທີ່ສາມາດໂຕ້ຕອບໄດ້, ເມື່ອເລືອກປ້າຍກຳກັບແລ້ວ ໃຫ້ເຊື່ອງ `.TlCard` ທີ່ບໍ່ກົງກັນພາຍໃນ scope ແລະ `.TlYear` ທີ່ບໍ່ມີປາດໃດໆສາມາດເບິ່ງເຫັນໄດ້.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+7swj5GJsxbOfm-ewAEzhfQ ສົ່ງ `tagFilter(scope)` ເຂົ້າໄປໂດຍໃຊ້ໂນດຮາກທີ່ປະກອບມີທັງແຖບຕົວກອງ ແລະ ບັດເວລາ (timeline card) ພ້ອມກັນ. ການຕົວກອງຈະສົ່ງຜົນກະທົບພຽງແຕ່ຄອນເທນເນີນັ້ນເທົ່ານັ້ນ. ແຖວຫຼັກ ແລະ ລິ້ນຊັກ (drawer) ແຕ່ລະອັນຈະຖືກຜູກພັນເທື່ອໜຶ່ງ, ເມື່ອທຳລາຍຈະເອີ້ນໃຊ້ຟັງຊັນລ້າງຂອງແຕ່ລະອັນ. ສາມາດລະບຸພາລາມິເຕີທີສອງເພື່ອກຳນົດຄ່າ tag ທີ່ເລືອກໄວ້ເລີ່ມຕົ້ນໄດ້, ຖ້າບໍ່ລະບຸຈະເປັນທັງໝົດ.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ໃນ scope ທີ່ໄດ້ຮັບໂດຍກົງຈາກໜ້າເວັບ ຫຼື ທີ່ຄລອນມາ ຈະມີ `.TagFilter` ແລະ `.TlCard[data-tag]`
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ຂໍ້ກຳນົດ
+Epce3wy9Mv8vjoYh1eIq0g ໂນດຕົວເລືອກ `.Opt[data-val]`, ຖ້າ `data-val` ວ່າງ ໝາຍເຖິງທັງໝົດ; `.OptTxt` ແມ່ນຊື່ປ້າຍກຳກັບ, ສາມາດມີ `.OptMeta` ສະແດງຈຳນວນບົດໄດ້
+-tgQOQb2GDV_RETGQmWIfg ປາດ `.TlCard[data-tag]` ແມ່ນຊຸດ slug ຂອງປ້າຍກຳກັບທີ່ແຍກດ້ວຍຊ່ອງວ່າງ
+PGROujZaTjbJDZ4h6fYZmw ສົ່ງຄືນຟັງຊັນລ້າງຕອນ; ສຳລັບເນື້ອໃນ drawer ທີ່ຄລອນອອກມາ ສາມາດເອີ້ນໃຊ້ອີກຄັ້ງໄດ້ ໂດຍແຕ່ລະອັນຈະຕັກຕົກຢ່າງເປັນເອກະລາດ
+@README.md/lt/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Kortelių filtravimo pagal žymes išskleidžiamasis sąrašas
+04I-F4q41Md9H1CyWDfbxA Serverio tiesiogiai sugeneruotą `.TagFilter` išskleidžiamąjį sąrašą (`ui/Select` DOM struktūrą) hidruokite į interaktyvų `Select`. Pasirinkus žymę, slėpkite scope'e neatitinkančias `.TlCard` bei `.TlYear`, kuriuose nėra matomų kortelių.
+GLXeXqmhCV9wpm0sDhpnQA # Integravimo pagrindiniai punktai
+7swj5GJsxbOfm-ewAEzhfQ Į `tagFilter(scope)` perduokite šakninį mazgą, kuriame kartu yra ir filtravimo juosta, ir laiko juostos kortelės. Filtravimas veikia tik šį konteinerį. Pagrindinę juostą ir stalčių prisijunkite po vieną kartą, o naikinant atskirai iškvieskite kiekvieno jų valymo funkciją. Antruoju parametru galima nurodyti iš pradžių pasirinktą žymos vertę; jei jis praleidžiamas, pasirenkamos visos.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Puslapyje tiesiogiai sugeneruotame arba nukopijuotame scope'e yra .TagFilter ir .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Sutartys
+Epce3wy9Mv8vjoYh1eIq0g Parinkčių mazgai – `.Opt[data-val]`; tuščias `data-val` reiškia „visos"; `.OptTxt` – žymės pavadinimas, pasirinktinis `.OptMeta` – įrašų skaičius
+-tgQOQb2GDV_RETGQmWIfg Kortelių `.TlCard[data-tag]` žymių slug atskiriami tarpais
+PGROujZaTjbJDZ4h6fYZmw Grąžina atjungimo funkciją; nukopijuoto slenkstinio skydelio turiniui funkciją galima iškvieti dar kartą – kiekvienas filtravimas veikia nepriklausomai
+@README.md/lv/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Nolaižamā izvēlne kāršu filtrēšanai pēc tagiem
+04I-F4q41Md9H1CyWDfbxA Hydratējiet servera tieši renderēto `.TagFilter` nolaižamo izvēlni (DOM struktūru no `ui/Select`) par interaktīvu `Select`; pēc taga izvēles slēpiet scope ietvaros neatbilstošos `.TlCard` elementus un `.TlYear` elementus, kuros nav redzamu kāršu.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas galvenie punkti
+7swj5GJsxbOfm-ewAEzhfQ Nododiet `tagFilter(scope)` saknes mezglu, kas vienlaikus satur gan filtrēšanas joslu, gan laika līnijas kartītes. Filtrēšana ietekmē tikai šo konteineru. Galvenā josla un atvilktne tiek piesaistītas katru vienu reizi, un iznīcināšanas brīdī katrai atsevišķi jāizsauc sava tīrīšanas funkcija. Neobligātais otrais parametrs norāda sākotnēji atlasīto tagu vērtību; ja tas izlaists, tiek atlasīti visi.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Lappusē tieši renderētajā vai klonētajā scope atrodas .TagFilter un .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvencijas
+Epce3wy9Mv8vjoYh1eIq0g Izvēles opciju mezgliem ir klase `.Opt[data-val]`; tukšs `data-val` nozīmē visu. `.OptTxt` norāda taga nosaukumu, bet opcionālais `.OptMeta` — ierakstu skaitu.
+-tgQOQb2GDV_RETGQmWIfg Kārtēm ir klase `.TlCard[data-tag]`, kuras vērtība ir ar atstarpēm atdalīti tagu slugi.
+PGROujZaTjbJDZ4h6fYZmw Atgriež atinstalēšanas funkciju; klonētajam izvilknes saturam funkciju var izsaukt atkārtoti, un katrai kopijai filtrēšana notiek neatkarīgi.
+@README.md/mk/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Изборник за филтрирање картички според ознаки
+04I-F4q41Md9H1CyWDfbxA Хидрирајте го директно испратениот од серверот `.TagFilter` изборник (DOM-структурата на `ui/Select`) во интерактивен `Select`. По избор на ознака, скријте ги `.TlCard` што не се совпаѓаат во scope-от и `.TlYear` без видливи картички.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за поврзување
+7swj5GJsxbOfm-ewAEzhfQ На `tagFilter(scope)` предајте му коренски јазол што ги содржи и панелот за филтрирање и картичките на временската линија. Филтрирањето влијае само на тој контејнер. Главната лента и фиоката поврзете ги по еднаш, а при уништување одделно повикајте ги нивните функции за чистење. Изборниот втор параметар ја одредува почетно избраната вредност на ознаката; ако се изостави, се избираат сите.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-от добиен директно од страницата или по клонирање содржи .TagFilter и .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Конвенции
+Epce3wy9Mv8vjoYh1eIq0g Опции: `.Opt[data-val]`; празen `data-val` значи сите; `.OptTxt` е име на ознаката, опционален `.OptMeta` е број на објави
+-tgQOQb2GDV_RETGQmWIfg Картичката `.TlCard[data-tag]` содржи slug-ови на ознаки одделени со празнина
+PGROujZaTjbJDZ4h6fYZmw Се враќа функција за отстранување; за клонираната содржина на фиојот може повторно да се повика, при што секое филтрира независно
+@README.md/ml/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ടാഗ് അനുസരിച്ച് കാർഡുകൾ ഫിൽട്ടർ ചെയ്യുന്ന ഡ്രോപ്പ്-ഡൗൺ സെലക്ടർ
+04I-F4q41Md9H1CyWDfbxA സർവർ നേരിട്ട് നൽകുന്ന `.TagFilter` ഡ്രോപ്പ്-ഡൗണിനെ (`ui/Select`-ന്റെ DOM ഘടന) ഇന്ററാക്ടീവായ `Select` ആക്കി ഹൈഡ്രേറ്റ് ചെയ്യുക; ടാഗ് തിരഞ്ഞെടുത്താൽ, സ്കോപ്പിൽ പൊരുത്തപ്പെടാത്ത `.TlCard`-കളും കാണാനാകുന്ന കാർഡുകളില്ലാത്ത `.TlYear`-കളും ഒളിപ്പിക്കുക.
+GLXeXqmhCV9wpm0sDhpnQA # ഇൻടഗ്രേഷൻ പോയിന്റുകൾ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-ന് ഫിൽട്ടർ ബാറും ടൈംലൈൻ കാർഡുകളും ഇരുകൂടിയുള്ള റൂട്ട് നോഡ് കൈമാറുക. ഫിൽട്ടർ ഈ കണ്ടെയ്നറിനെ മാത്രമേ ബാധിക്കൂ. പ്രധാന കോളവും ഡ്രോയറും ഓരോ തവണ ബൈൻഡ് ചെയ്യുക; destroy ചെയ്യുമ്പോൾ അവയുടെ യഥാതികയുള്ള ക്ലീൻ-അപ്പ് ഫംഗ്ഷനുകൾ വെവ്വേറെ വിളിക്കുക. രണ്ടാം പരാമീറ്റർ (ഓപ്ഷണൽ) ആദ്യം തിരഞ്ഞെടുക്കുന്ന ലേബൽ മൂല്യം നിർണ്ണയിക്കാൻ ഉപയോഗിക്കാം; ലാപിച്ചാൽ എല്ലാം തിരഞ്ഞെടുക്കപ്പെടും.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // പേജിൽ നേരിട്ട് നൽകിയതോ ക്ലോൺ ചെയ്തതോ ആയ സ്കോപ്പിൽ .TagFilter-ഉം .TlCard[data-tag]-ഉം ഉൾപ്പെടും
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # കരാറുകൾ
+Epce3wy9Mv8vjoYh1eIq0g ഓപ്ഷൻ നോഡുകൾ `.Opt[data-val]`; ഒഴിഞ്ഞ `data-val` എല്ലാം എന്നാണ് അർഥം; `.OptTxt` ടാഗിന്റെ പേരാണ്, ഓപ്ഷണലായി `.OptMeta` ആർട്ടിക്കിളുകളുടെ എണ്ണം സൂചിപ്പിക്കും
+-tgQOQb2GDV_RETGQmWIfg കാർഡുകൾ `.TlCard[data-tag]` ഇടവേളകളാൽ വേർതിരിച്ച ടാഗ് സ്ലഗുകളാണ്
+PGROujZaTjbJDZ4h6fYZmw അൺമൗണ്ട് ഫങ്ഷൻ തിരികെ നൽകും; ക്ലോൺ ചെയ്ത ഡ്രോയർ ഉള്ളടക്കത്തിന് വീണ്ടും വിളിക്കാം, ഓരോന്നും സ്വതന്ത്രമായി ഫിൽട്ടർ ചെയ്യും
+@README.md/mn/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Шошгоор хуудсыг шүүх доошлуур сонгогч
+04I-F4q41Md9H1CyWDfbxA Серверээс шууд гаргасан `.TagFilter` доошлуурыг (`ui/Select`-ийн DOM бүтэц) идэвхжүүлж харилцан үйлдэлтэй `Select` болгож, шошго сонгосны дараа scope-д таарахгүй `.TlCard`-ууд болон харагдах хуудасгүй `.TlYear`-уудыг нууна.
+GLXeXqmhCV9wpm0sDhpnQA # Холбогдох гол зүйлс
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)`-д шүүлтүүрийн хэсэг болон цагийн шугамын картыг хоёуланг нь агуулсан үндсэн зангилааг дамжуулна. Шүүлтүүр зөвхөн тухайн контейнерт нөлөөлнө. Гол хэсэг болон савхыг тус тус нэг удаа холбож, устгахдаа тэдгээрийн цэвэрлэх функцүүдийг тусад нь дуудна. Сонголтын дагуу хоёр дахь параметрээр анх сонгогдсон шошгын утгыг зааж болно, заагаагүй бол бүгдийг сонгоно.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Хуудаснаас шууд гаргасан эсвэл клонлож авсан scope-д .TagFilter болон .TlCard[data-tag] агуулагдана
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Нөхцөл
+Epce3wy9Mv8vjoYh1eIq0g Сонголтын зангилаа `.Opt[data-val]`, хоосон `data-val` нь бүгдийг илэрхийлнэ; `.OptTxt` нь шошгын нэр, сонгож болох `.OptMeta` нь нийтлэлийн тоо
+-tgQOQb2GDV_RETGQmWIfg Хуудасны `.TlCard[data-tag]` нь зайгаар тусгаарлагдсан шошгын slug
+PGROujZaTjbJDZ4h6fYZmw Устгах функцийг буцаана; клонлож авсан савны агуулгад дахин дуудаж болох бөгөөд тус бүр нь бие даан шүүлт хийнэ
+@README.md/mr/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # टॅगनुसार कार्ड फिल्टर करण्यासाठी ड्रॉपडाउन सेलेक्टर
+04I-F4q41Md9H1CyWDfbxA सर्व्हरकडून थेट मिळालेला `.TagFilter` ड्रॉपडाउन (`ui/Select` ची DOM संरचना) हायड्रेट करून इंटरॅक्टिव्ह `Select` मध्ये रूपांतरित करा; टॅग निवडल्यानंतर scope मधील न जुळणारे `.TlCard` तसेच दृश्यमान कार्ड नसलेले `.TlYear` लपवा.
+GLXeXqmhCV9wpm0sDhpnQA # इंटिग्रेशनचे मुख्य मुद्दे
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` मध्ये फिल्टर बार आणि टाइमलाइन कार्ड दोन्ही समाविष्ट असलेले रूट नोड पास करा. फिल्टर फक्त त्या कंटेनरवर परिणाम करते. मुख्य बार आणि ड्रॉअर प्रत्येकी एकदा बाइंड करा; नष्ट करताना प्रत्येकाचे स्वतःचे क्लीनअप फंक्शन वेगवेगळे कॉल करा. पर्यायी दुसरा पॅरामीटर सुरुवातीला निवडलेले टॅग मूल्य निर्दिष्ट करतो; तो वगळल्यास सर्व निवडलेले असतात.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // पृष्ठकडून थेट मिळालेल्या किंवा क्लोन केलेल्या scope मध्ये .TagFilter आणि .TlCard[data-tag] असतात
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # करार
+Epce3wy9Mv8vjoYh1eIq0g पर्याय नोड `.Opt[data-val]`; रिकामा `data-val` म्हणजे सर्व; `.OptTxt` हे टॅगचे नाव, आणि ऐच्छिक `.OptMeta` मध्ये लेखांची संख्या
+-tgQOQb2GDV_RETGQmWIfg कार्ड `.TlCard[data-tag]` मध्ये अवकाशाने विभागलेले टॅग slug असतात
+PGROujZaTjbJDZ4h6fYZmw अनमाउंट फंक्शन परत द्या; क्लोन केलेल्या ड्रॉअरच्या मजकुरावर पुन्हा कॉल करता येते, प्रत्येकाचे फिल्टर स्वतंत्र राहते
+@README.md/ms/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Pemilih juntai bawah untuk menapis kad mengikut tag
+04I-F4q41Md9H1CyWDfbxA Hidratkan juntai bawah `.TagFilter` yang dijana terus oleh pelayan (struktur DOM `ui/Select`) kepada `Select` yang boleh berinteraksi. Selepas tag dipilih, sembunyikan `.TlCard` yang tidak sepadan dalam skop serta `.TlYear` yang tiada kad kelihatan.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara penting untuk penyepaduan
+7swj5GJsxbOfm-ewAEzhfQ Hantar nod akar yang mengandungi kedua-dua bar penapis dan kad garis masa kepada `tagFilter(scope)`. Penapisan hanya memberi kesan kepada bekas ini. Ikatkan sekali setiap satu untuk bar utama dan laci, dan panggil fungsi pembersihan masing-masing semasa pemusnahan. Parameter kedua yang pilihan boleh digunakan untuk menyatakan nilai tag yang dipilih pada mulanya; jika ditinggalkan, semua tag akan dipilih.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Skop yang dijana terus atau diklon daripada halaman mengandungi .TagFilter dan .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvensyen
+Epce3wy9Mv8vjoYh1eIq0g Nod pilihan ialah `.Opt[data-val]`; `data-val` kosong bermaksud semua. `.OptTxt` ialah nama tag, manakala `.OptMeta` (pilihan) ialah bilangan entri.
+-tgQOQb2GDV_RETGQmWIfg Kad `.TlCard[data-tag]` mengandungi slug tag yang dipisahkan oleh ruang.
+PGROujZaTjbJDZ4h6fYZmw Memulangkan fungsi nyahpasang; kandungan laci yang diklon boleh dipanggil semula, dan setiap satu melakukan penapisan secara berasingan.
+@README.md/my/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # တက်ဂ်အလိုက် ကတ်များကို စစ်ထုတ်ရန် ဒရော့ဒေါင်းရွေးချယ်စက်
+04I-F4q41Md9H1CyWDfbxA ဆာဗာဘက်မှ တိုက်ရိုက်ထုတ်ပေးထားသော `.TagFilter` ဒရော့ဒေါင်း (`ui/Select` ၏ DOM ဖွဲ့စည်းပုံ) ကို အပြန်အလှန်သုံးနိုင်သည့် `Select` အဖြစ် hydrate ပြီး၊ တက်ဂ်ရွေးချယ်ပြီးနောက် scope အတွင်း မကိုက်ညီသော `.TlCard` များနှင့် မြင်နိုင်သည့် ကတ်မပါသော `.TlYear` များကို ဖျောက်လိုက်ပါ။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်အသုံးပြုရန် အဓိကအချက်များ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` သို့ စစ်ထုတ်ရေးဘားနှင့် အချိန်ဇယားကတ်များ နှစ်ခုလုံးပါဝင်သော အမြစ်နိုဒ်ကို ထည့်သွင်းပါ။ စစ်ထုတ်မှုသည် ထိုကွန်တိန်နာကိုသာ သက်ရောက်သည်။ ပင်မဘားနှင့် ဒရောင်းတို့ကို တစ်ကြိမ်စီ ချိတ်ဆက်ပြီး ဖျက်သိမ်းချိန်တွင် သက်ဆိုင်ရာ သန့်ရှင်းရေးလုပ်ဆောင်ချက်များကို အသီးသီး ခေါ်ပါ။ ရွေးချယ်နိုင်သော ဒုတိယပါရာမီတာဖြင့် ကနဦးရွေးချယ်ထားသော တက်ဂ်တန်ဖိုးကို သတ်မှတ်နိုင်ပြီး ချန်လှပ်ထားလျှင် အားလုံးဖြစ်သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // စာမျက်နှာမှ တိုက်ရိုက်ထုတ်ပေးသော သို့မဟုတ် ကူးယူထားသော scope အတွင်း .TagFilter နှင့် .TlCard[data-tag] တို့ ပါဝင်သည်
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # သတ်မှတ်ချက်များ
+Epce3wy9Mv8vjoYh1eIq0g ရွေးချယ်စရာ နုဒ် `.Opt[data-val]`၊ `data-val` ဟာနေပါက အားလုံးကို ဆိုလိုသည်။ `.OptTxt` သည် တက်ဂ်အမည်ဖြစ်ပြီး၊ ရွေးချယ်စွဲ `.OptMeta` သည် ဆောင်းပါးအရေအတွက်ဖြစ်သည်
+-tgQOQb2GDV_RETGQmWIfg ကတ် `.TlCard[data-tag]` သည် အချည်ဖြင့် ခွဲထားသော တက်ဂ် slug များဖြစ်သည်
+PGROujZaTjbJDZ4h6fYZmw unmount function ကို ပြန်ပေးသည်။ ကူးယူထားသော drawer အကြောင်းအရာများအတွက် ထပ်ခေါ်ဆိုနိုင်ပြီး၊ တစ်ခုစီ သီးခြားစီ စစ်ထုတ်သည်
+@README.md/ne/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ट्यागअनुसार कार्डहरू छान्ने ड्रपडाउन सिलेक्टर
+04I-F4q41Md9H1CyWDfbxA सर्भरबाट सिधै निस्केको `.TagFilter` ड्रपडाउन (`ui/Select` को DOM संरचना) लाई अन्तरक्रियाशील `Select` मा हाइड्रेट गर्नुहोस्; ट्याग छानेपछि scope भित्र नमिल्ने `.TlCard` र दृश्यमान कार्ड नभएका `.TlYear` लुकाउनुहोस्।
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेस गर्ने मुख्य बुँदाहरू
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` मा फिल्टर बार र टाइमलाइन कार्ड दुवै समावेश भएको रुट नोड पास गर्नुहोस्। फिल्टरले केवल उक्त कन्टेनरलाई मात्र प्रभाव पार्छ। मुख्य बार र ड्रअरलाई एक-एकपटक बाइन्ड गर्नुहोस्, र डिस्ट्रक्ट गर्दा तिनीहरूका आ-आफ्ना क्लिनअप फलनहरू छुट्टाछुट्टै कल गर्नुहोस्। वैकल्पिक दोस्रो प्यारामिटरले सुरुमा छानिएको ट्याग मान निर्दिष्ट गर्न सक्छ; छोडिएमा सबै छानिएका हुन्छन्।
+TavC9qa-0VxLnyqVAHBTug # प्रयोगको उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // पृष्ठबाट सिधै निस्केको वा क्लोन गरिएको scope मा `.TagFilter` र `.TlCard[data-tag]` हुन्छन्
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # सम्झौता
+Epce3wy9Mv8vjoYh1eIq0g विकल्प नोड `.Opt[data-val]` हो; खाली `data-val` ले सबै जनाउँछ; `.OptTxt` ट्यागको नाम हो, वैकल्पिक `.OptMeta` ले लेखको सङ्ख्या जनाउँछ
+-tgQOQb2GDV_RETGQmWIfg कार्ड `.TlCard[data-tag]` मा खाली ठाउँले छुट्याइएका ट्याग slug हरू हुन्छन्
+PGROujZaTjbJDZ4h6fYZmw अनइन्स्टाल फलन फिर्ता गर्नुहोस्; क्लोन गरिएको ड्रअरको सामग्रीमा पुनः कल गर्न सकिन्छ, र प्रत्येकले स्वतन्त्र रूपमा छनोट गर्छ
+@README.md/nl/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dropdownselekteerder voor het filteren van kaarten op label
+04I-F4q41Md9H1CyWDfbxA Hydrateer de serverrenderde `.TagFilter`-dropdown (DOM-structuur van `ui/Select`) tot een interactieve `Select`. Na het selecteren van een label worden in de scope de niet-matchinge `.TlCard`-elementen en `.TlYear`-elementen zonder zichtbare kaarten verborgen.
+GLXeXqmhCV9wpm0sDhpnQA # Integratiepunten
+7swj5GJsxbOfm-ewAEzhfQ Geef `tagFilter(scope)` de root-node die zowel de filterbalk als de tijdlijnkaarten bevat. Het filter heeft alleen invloed op deze container. Bind het hoofdpaneel en de drawer elk één keer en roep bij vernietiging de desbetreffende opschoonfunctie aan. Een optionele tweede parameter specificeert de aanvankelijk geselecteerde tagwaarde; bij weglating worden alle tags weergegeven.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // De scope, verkregen via serverrendering of klonen, bevat .TagFilter en .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Conventies
+Epce3wy9Mv8vjoYh1eIq0g Optienodes `.Opt[data-val]`; een lege `data-val` staat voor alle; `.OptTxt` is de labelnaam, optioneel `.OptMeta` voor het aantal artikelen
+-tgQOQb2GDV_RETGQmWIfg Kaarten `.TlCard[data-tag]` bevatten spatiegescheiden label-slugs
+PGROujZaTjbJDZ4h6fYZmw Geeft een onmount-functie terug; kan opnieuw worden aangeroepen op de gekloonde schuifpaneel-inhoud, elk filtert onafhankelijk
+@README.md/nn/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Nedtrekksveljar for å filtrere kort etter taggar
+04I-F4q41Md9H1CyWDfbxA Hydrerer `.TagFilter`-nedtrekksmenyen som er rendera direkte på serveren (DOM-strukturen til `ui/Select`) til ein interaktiv `Select`. Når ein tagg er vald, blir `.TlCard` som ikkje samsvarar, og `.TlYear` utan synlege kort, skjult innanfor scope-et.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved integrering
+7swj5GJsxbOfm-ewAEzhfQ Send `tagFilter(scope)` rot-elementet som inneheld både filterfeltet og tidslinjekortet. Filteret påverkar berre denne behaldaren. Bind hovudfeltet og skuffa éin gong kvar, og kall den respektive oppryddingsfunksjonen når dei blir øydelagde. Ein valfri andre parameter kan angi verdien til den initialt valde etiketten; om han utelatast, blir alle valde.
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-et som er rendera direkte på sida, eller som er klona, inneheld .TagFilter og .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvensjonar
+Epce3wy9Mv8vjoYh1eIq0g Alternativnodane er `.Opt[data-val]`, der tom `data-val` tyder alle; `.OptTxt` er taggnamnet, og valfri `.OptMeta` er talet på innlegg
+-tgQOQb2GDV_RETGQmWIfg Korta `.TlCard[data-tag]` inneheld tagg-slugar skilde med mellomrom
+PGROujZaTjbJDZ4h6fYZmw Returnerer ein avinstalleringsfunksjon; kan kallast på nytt for klona skuffinnhald, slik at kvart innhald blir filtrert uavhengig
+@README.md/no/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Nedtrekksvelger for å filtrere kort etter tagg
+04I-F4q41Md9H1CyWDfbxA Hydratiser den servergenererte `.TagFilter`-nedtrekkslisten (DOM-strukturen for `ui/Select`) til en interaktiv `Select`. Når en tagg velges, skjules `.TlCard`-elementer som ikke samsvarer, samt `.TlYear`-elementer uten synlige kort innenfor scope-en.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter ved tilkobling
+7swj5GJsxbOfm-ewAEzhfQ Send rot-elementet som inneholder både filterlinjen og tidslinjekortene, inn til `tagFilter(scope)`. Filteret påvirker bare denne beholderen. Hovedkolonnen og skuffen bindes én gang hver, og ved ødeleggelse kalles deres respektive oppryddingsfunksjoner. Et valgfritt andre parameter angir den initialt valgte etikettverdien; utelates det, velges alle.
+TavC9qa-0VxLnyqVAHBTug # Brukeksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-en som genereres direkte på siden eller klones, inneholder .TagFilter og .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvensjoner
+Epce3wy9Mv8vjoYh1eIq0g Alternativnodene er `.Opt[data-val]`. En tom `data-val` betyr «alle». `.OptTxt` inneholder taggnavnet, og det valgfrie `.OptMeta` viser antall artikler.
+-tgQOQb2GDV_RETGQmWIfg Kortene `.TlCard[data-tag]` inneholder tagg-slugger atskilt med mellomrom.
+PGROujZaTjbJDZ4h6fYZmw Returnerer en avinstalleringsfunksjon. Funksjonen kan kalles igjen på kloneded innhold i skuffen, og hver instans filtrerer uavhengig.
+@README.md/or/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ଟ୍ୟାଗ୍ ଅନୁସାରେ କାର୍ଡ ଫିଲ୍ଟର୍ କରିବା ପାଇଁ ଡ୍ରପ୍-ଡାଉନ୍ ସିଲେକ୍ଟର୍
+04I-F4q41Md9H1CyWDfbxA ସର୍ଭର‌ରୁ ସିଧାସଳଖ ଆସୁଥିବା `.TagFilter` ଡ୍ରପ୍-ଡାଉନ୍‌କୁ (`ui/Select`ର DOM ଗଠନ) ଇଣ୍ଟରାକ୍ଟିଭ୍ `Select`ରେ ହାଇଡ୍ରେଟ୍ କରନ୍ତୁ; ଟ୍ୟାଗ୍ ଚୟନ କରିବା ପରେ ସ୍କୋପ୍‌ରେ ଥିବା ଅମେଳ ଖାଉଥିବା `.TlCard` ଏବଂ ଦୃଶ୍ୟମାନ କାର୍ଡ ନଥିବା `.TlYear`ଗୁଡ଼ିକୁ ଲୁଚାଇ ଦିଅନ୍ତୁ।
+GLXeXqmhCV9wpm0sDhpnQA # ଜାଡ଼ିବା ମୁଖ୍ୟ ବିନ୍ଦୁ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` କୁ ସେହି ରୁଟ୍ ନୋଡ୍ ପାସ୍ କରନ୍ତୁ ଯାହାରେ ଫିଲ୍ଟର୍ ବାର୍ ଏବଂ ଟାଇମ୍‌ଲାଇନ୍ କାର୍ଡ—ଦୁଇଟିକୁ ଗୋଠା ହୋଇ ଅଛି। ଫିଲ୍ଟର୍ କେବଳ ଏହି କଣ୍ଟେନର୍‌କୁ ପ୍ରଭାବିତ କରେ। ମୁଖ୍ୟ କଲମ୍ ଏବଂ ଡ୍ରୟର୍‌କୁ ପ୍ରତ୍ୟେକ ଥରେ ବାଇଣ୍ଡ୍ କରନ୍ତୁ; ଡିଷ୍ଟ୍ରୟ୍ ସମୟରେ ପ୍ରତ୍ୟେକ ନିଜ ନିଜ କ୍ଲିନଅପ୍ ଫଙ୍କସନ୍ କଲ୍ କରନ୍ତୁ। ଦ୍ୱିତୀୟ ପାରାମିଟର୍ ଭାବେ ପ୍ରାରମ୍ଭିକ ଚୟିତ ଟ୍ୟାଗ୍ ମୂଲ୍ୟ ନିର୍ଦ୍ଦିଷ୍ଟ କରିପାରିବେ; ଏହା ଛାଡ଼ିଦିଲେ ସମସ୍ତ ଚୟନିତ ରହିବ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ପୃଷ୍ଠାରୁ ସିଧାସଳଖ ଆସିଥିବା କିମ୍ବା କ୍ଲୋନ୍ କରାଯାଇଥିବା ସ୍କୋପ୍‌ରେ .TagFilter ଏବଂ .TlCard[data-tag] ରହିଥାଏ
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ଚୁକ୍ତି
+Epce3wy9Mv8vjoYh1eIq0g ଅପ୍ସନ୍ ନୋଡ୍ `.Opt[data-val]`; ଖାଲି `data-val`ର ଅର୍ଥ ସମସ୍ତ; `.OptTxt` ହେଉଛି ଟ୍ୟାଗ୍‌ର ନାମ, ଏବଂ ବୈକଳ୍ପିକ `.OptMeta`ରେ ଲେଖା ସଂଖ୍ୟା ରହିପାରେ
+-tgQOQb2GDV_RETGQmWIfg କାର୍ଡ `.TlCard[data-tag]`ରେ ସ୍ପେସ୍‌ରେ ପୃଥକ କରାଯାଇଥିବା ଟ୍ୟାଗ୍ ସ୍ଲଗ୍‌ଗୁଡ଼ିକ ରହିଥାଏ
+PGROujZaTjbJDZ4h6fYZmw ଏକ ଅନମାଉଣ୍ଟ ଫଙ୍କସନ୍ ଫେରାଇ ଦିଅନ୍ତୁ; କ୍ଲୋନ୍ କରାଯାଇଥିବା ଡ୍ରୟର୍ ବିଷୟବସ୍ତୁ ପାଇଁ ଏହାକୁ ପୁନର୍ବାର କଲ୍ କରିହେବ, ଏବଂ ପ୍ରତ୍ୟେକଟି ସ୍ୱାଧୀନ ଭାବେ ଫିଲ୍ଟର୍ କରିବ
+@README.md/pa/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ਟੈਗ ਦੁਆਰਾ ਕਾਰਡ ਫ਼ਿਲਟਰ ਕਰਨ ਵਾਲਾ ਡਰਾਪਡਾਊਨ ਸੀਲੈਕਟਰ
+04I-F4q41Md9H1CyWDfbxA ਸਰਵਰ-ਰੈਂਡਰਡ `.TagFilter` ਡਰਾਪਡਾਊਨ (`ui/Select` ਦੀ DOM ਬਣਤਰ) ਨੂੰ ਇੰਟਰਐਕਟਿਵ `Select` ਵਿੱਚ ਹਾਈਡ੍ਰੇਟ ਕਰੋ; ਟੈਗ ਚੁਣਨ ਤੋਂ ਬਾਅਦ, scope ਵਿੱਚ ਅਸੰਗਤ `.TlCard` ਅਤੇ ਕੋਈ ਵੀ ਦਿੱਖ-ਯੋਗ ਕਾਰਡ ਨਾ ਰੱਖਣ ਵਾਲੇ `.TlYear` ਨੂੰ ਲੁਕਾਓ।
+GLXeXqmhCV9wpm0sDhpnQA # ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਦੇ ਮੁੱਖ ਨੁਕਤੇ
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` ਵਿੱਚ ਉਹ ਰੂਟ ਨੋਡ ਪਾਸ ਕਰੋ ਜਿਸ ਵਿੱਚ ਫਿਲਟਰ ਬਾਰ ਅਤੇ ਟਾਈਮਲਾਈਨ ਕਾਰਡ ਦੋਵੇਂ ਸ਼ਾਮਲ ਹੋਣ। ਫਿਲਟਰ ਸਿਰਫ਼ ਇਸ ਕੰਟੇਨਰ ਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰਦਾ ਹੈ। ਮੁੱਖ ਬਾਰ ਅਤੇ ਡਰਾਅਰ ਨੂੰ ਇੱਕ-ਇੱਕ ਵਾਰ ਬੰਡਲ ਕਰੋ ਅਤੇ ਨਸ਼ਟ ਕਰਨ ਵੇਲੇ ਉਨ੍ਹਾਂ ਦੇ ਆਪਣੇ-ਆਪਣੇ ਸਫ਼ਾਈ ਫੰਕਸ਼ਨ ਕਾਲ ਕਰੋ। ਵਿਕਲਪਿਕ ਦੂਜੇ ਪੈਰਾਮੀਟਰ ਨਾਲ ਸ਼ੁਰੂਆਤ ਵਿੱਚ ਚੁਣਿਆ ਗਿਆ ਟੈਗ ਮੁੱਲ ਨਿਰਧਾਰਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ; ਜੇ ਇਸਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਵੇ, ਤਾਂ ਸਾਰੇ ਟੈਗ ਚੁਣੇ ਜਾਂਦੇ ਹਨ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // ਸਰਵਰ-ਸਾਈਡ ਰੈਂਡਰਿੰਗ ਜਾਂ ਕਲੋਨਿੰਗ ਰਾਹੀਂ ਮਿਲੇ scope ਵਿੱਚ .TagFilter ਅਤੇ .TlCard[data-tag] ਹੁੰਦੇ ਹਨ
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ਰੂੜ੍ਹੀਆਂ
+Epce3wy9Mv8vjoYh1eIq0g ਵਿਕਲਪ ਨੋਡ `.Opt[data-val]`; ਖ਼ਾਲੀ `data-val` ਦਾ ਮਤਲਬ ਸਾਰੇ ਹਨ; `.OptTxt` ਟੈਗ ਦਾ ਨਾਮ ਹੈ, ਵਿਕਲਪਿਕ `.OptMeta` ਲੇਖਾਂ ਦੀ ਗਿਣਤੀ ਹੈ
+-tgQOQb2GDV_RETGQmWIfg ਕਾਰਡ `.TlCard[data-tag]` ਸਪੇਸ-ਵਿੱਭਜਿਤ ਟੈਗ ਸਲੱਗ ਹਨ
+PGROujZaTjbJDZ4h6fYZmw ਅਨਮਾਊਂਟ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰੋ; ਕਲੋਨ ਕੀਤੇ ਡਰਾਅਰ ਸਮੱਗਰੀ ਉੱਤੇ ਇਸਨੂੰ ਮੁੜ ਕਾਲ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਹਰੇਕ ਆਪਣੇ ਆਪ ਵਿੱਚ ਸੁਤੰਤਰ ਫ਼ਿਲਟਰ ਕਰਦਾ ਹੈ
+@README.md/pl/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selektor rozwijany do filtrowania kart według tagów
+04I-F4q41Md9H1CyWDfbxA Hydratuj rozwijaną listę `.TagFilter` renderowaną bezpośrednio przez serwer (strukturę DOM `ui/Select`), przekształcając ją w interaktywny komponent `Select`. Po wybraniu tagu ukryj w bieżącym scope niezgodne `.TlCard` oraz `.TlYear` bez widocznych kart.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+7swj5GJsxbOfm-ewAEzhfQ Do `tagFilter(scope)` przekaż węzeł główny zawierający jednocześnie pasek filtrów i karty osi czasu. Filtrowanie dotyczy wyłącznie tego kontenera. Pasek główny i szufladę powiąż po razie, a przy niszczeniu wywołaj odpowiednio ich funkcje czyszczące. Opcjonalny drugi parametr określa początkowo wybraną wartość tagu; po pominięciu zaznaczone są wszystkie.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope wyrenderowany bezpośrednio na stronie lub sklonowany zawiera .TagFilter oraz .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konwencje
+Epce3wy9Mv8vjoYh1eIq0g Elementy opcji: `.Opt[data-val]` — pusty `data-val` oznacza „wszystko"; `.OptTxt` to nazwa tagu, opcjonalnie `.OptMeta` zawiera liczbę wpisów
+-tgQOQb2GDV_RETGQmWIfg Karty: `.TlCard[data-tag]` — wartości `data-tag` to listy slugów tagów oddzielone spacjami
+PGROujZaTjbJDZ4h6fYZmw Zwraca funkcję odinstalowującą; można ją ponownie wywołać dla sklonowanych zawartości szuflad — każda z nich będzie filtrowana niezależnie
+@README.md/pt/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Seletor suspenso para filtrar cartões por tag
+04I-F4q41Md9H1CyWDfbxA Hidrate o menu suspenso `.TagFilter` renderizado diretamente pelo servidor (estrutura DOM do `ui/Select`) em um `Select` interativo. Após selecionar uma tag, oculte os `.TlCard` que não correspondem no escopo, bem como os `.TlYear` sem cartões visíveis.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+7swj5GJsxbOfm-ewAEzhfQ Passe para `tagFilter(scope)` o nó raiz que contém tanto a barra de filtro quanto os cartões da linha do tempo. O filtro afeta apenas esse contêiner. Vincule a barra principal e a gaveta uma vez cada e, ao destruí-los, chame respectivamente suas funções de limpeza. O segundo parâmetro é opcional e especifica o valor da tag selecionada inicialmente; se omitido, todas as tags ficam selecionadas.
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // O escopo renderizado diretamente na página ou clonado contém .TagFilter e .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convenções
+Epce3wy9Mv8vjoYh1eIq0g Os nós de opção são `.Opt[data-val]`; um `data-val` vazio indica "todos". `.OptTxt` exibe o nome da tag, e `.OptMeta` (opcional) mostra a contagem de artigos.
+-tgQOQb2GDV_RETGQmWIfg Os cartões `.TlCard[data-tag]` contêm slugs de tags separados por espaços.
+PGROujZaTjbJDZ4h6fYZmw Retorna uma função de desmontagem; o conteúdo do drawer clonado pode ter a função chamada novamente, com filtragens independentes para cada instância.
+@README.md/ro/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Selector dropdown pentru filtrarea cardurilor după etichetă
+04I-F4q41Md9H1CyWDfbxA Hydratează dropdown-ul `.TagFilter` generat direct de server (structura DOM a lui `ui/Select`) într-un `Select` interactiv; după selectarea unei etichete, ascunde `.TlCard`-urile care nu corespund din scope, precum și `.TlYear`-urile fără carduri vizibile.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+7swj5GJsxbOfm-ewAEzhfQ Transmiteți lui `tagFilter(scope)` nodul rădăcină care conține atât bara de filtrare, cât și cardurile de cronologie. Filtrarea afectează doar acest container. Legați componenta o dată pentru bara principală și o dată pentru sertar, iar la distrugere apelați separat funcțiile lor de curățare. Al doilea parametru este opțional și specifică valoarea etichetei selectate inițial; dacă este omis, sunt selectate toate.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope-ul generat direct de pagină sau obținut prin clonare conține .TagFilter și .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Convenții
+Epce3wy9Mv8vjoYh1eIq0g Nodurile de opțiuni sunt `.Opt[data-val]`; un `data-val` gol înseamnă „toate". `.OptTxt` reprezintă numele etichetei, iar `.OptMeta` este opțional și indică numărul de articole.
+-tgQOQb2GDV_RETGQmWIfg Cardurile `.TlCard[data-tag]` conțin slug-uri de etichete separate prin spații.
+PGROujZaTjbJDZ4h6fYZmw Returnează o funcție de dezinstalare; poate fi apelată din nou pentru conținutul șuierului clonat, fiecare instanță efectuând filtrarea independent.
+@README.md/ru/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Выпадающий селектор для фильтрации карточек по тегам
+04I-F4q41Md9H1CyWDfbxA Гидратируйте серверный выпадающий список `.TagFilter` (структуру DOM `ui/Select`) в интерактивный `Select`; после выбора тега скрывайте в scope несовпадающие `.TlCard` и `.TlYear`, в которых нет видимых карточек.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+7swj5GJsxbOfm-ewAEzhfQ Передайте в `tagFilter(scope)` корневой узел, одновременно содержащий панель фильтрации и карточки временной шкалы. Фильтрация влияет только на этот контейнер. Привязка выполняется один раз для основной панели и один раз для выдвижной панели; при уничтожении для каждой из них вызывается своя функция очистки. Необязательный второй параметр задаёт значение метки, выбранной изначально; если его опустить, выбираются все метки.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope, полученный напрямую с сервера или клонированный, содержит .TagFilter и .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Соглашения
+Epce3wy9Mv8vjoYh1eIq0g Узел опции `.Opt[data-val]`: пустой `data-val` означает «все»; `.OptTxt` — название тега, необязательный `.OptMeta` — количество статей
+-tgQOQb2GDV_RETGQmWIfg Карточка `.TlCard[data-tag]`: slug-и тегов, разделённые пробелами
+PGROujZaTjbJDZ4h6fYZmw Возвращает функцию отписки; для содержимого клонированных выпадающих панелей можно вызвать повторно — каждая фильтруется независимо
+@README.md/si/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ටැග් අනුව කාඩ්පත් පෙරීම සඳහා ද්‍රෝණි තේරීම
+04I-F4q41Md9H1CyWDfbxA සේවාදායකයෙන් සෘජුව නිකුත් කරන `.TagFilter` ද්‍රෝණිය (`ui/Select` හි DOM ව්‍යුහය) අන්තර්ක්‍රියාකාරී `Select` එකක් ලෙස හයිඩ්‍රේට් කරන්න; ටැග් එකක් තෝරාගැනීමෙන් පසු scope තුළ නොගැළපෙන `.TlCard` සහ දෘශ්‍යමාන කාඩ්පත් නොමැති `.TlYear` සඟවන්න.
+GLXeXqmhCV9wpm0sDhpnQA # ඒකාබද්ධ කිරීමේ ප්‍රධාන කරුණු
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` වෙත ෆිල්ටර් තීරුව සහ කාලරේඛා කාඩ්පත දෙකම එකවර අඩංගු මූල නෝඩය ලබා දෙන්න. ෆිල්ටර් කිරීම බලපාන්නේ එම කන්ටේනරයට පමණි. ප්‍රධාන තීරුව සහ ඩ්‍රෝයරය එක් වරක් බැගින් බැඳ, විනාශ කිරීමේදී ඒවායේ අදාළ පිරිසිදු කිරීමේ ශ්‍රිත වෙන වෙනම කැඳවන්න. විකල්ප දෙවන පරාමිතියකින් මුලින් තෝරාගත් ලේබල් අගය සඳහන් කළ හැකි අතර, එය අත්හැරුවහොත් සියල්ල තෝරාගනු ලැබේ.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා නිදර්ශනය
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // පිටුවෙන් සෘජුව නිකුත් කරන ලද හෝ පිටපත් කරන ලද scope තුළ .TagFilter සහ .TlCard[data-tag] ඇත
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ගිවිසුම්
+Epce3wy9Mv8vjoYh1eIq0g විකල්ප නෝඩ් `.Opt[data-val]` වේ; හිස් `data-val` එකක් සියල්ල නියෝජනය කරයි; `.OptTxt` ටැග් නාමය වන අතර, විකල්පයක් ලෙස `.OptMeta` ලිපි ගණන දක්වයි
+-tgQOQb2GDV_RETGQmWIfg කාඩ්පත් `.TlCard[data-tag]` හි අගයන් අන්තරයෙන් වෙන්කර ඇති ටැග් slug වේ
+PGROujZaTjbJDZ4h6fYZmw අන්ඉන්ස්ටෝල් ශ්‍රිතයක් ආපසු ලබා දෙයි; පිටපත් කර නිර්මාණය කරන ලද ඩ්‍රෝයර් අන්තර්ගතය සඳහා නැවත කැඳවිය හැකි අතර, එක් එක් ඒවා ස්වාධීනව පෙරීම සිදු කරයි
+@README.md/sk/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Rozbaľovací výber na filtrovanie kariet podľa štítkov
+04I-F4q41Md9H1CyWDfbxA Hydratujte rozbaľovací zoznam `.TagFilter` priamo generovaný serverom (DOM štruktúra `ui/Select`) na interaktívny `Select`. Po výbere štítku skryte v rámci scope nepasujúce `.TlCard` aj `.TlYear` bez viditeľných kariet.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+7swj5GJsxbOfm-ewAEzhfQ Do `tagFilter(scope)` odovzdajte koreňový uzol, ktorý obsahuje zároveň panel na filtrovanie aj karty časovej osi. Filtrovanie ovplyvňuje iba tento kontajner. Hlavný panel a posuvný panel sa priradia každý raz a pri zničení sa pre každý z nich zavolá príslušná funkcia na čistenie. Voliteľným druhým parametrom možno zadať hodnotu štandardne vybraného štítku; ak sa vynechá, vybrané budú všetky.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope priamo generovaný na stránke alebo klonovaný obsahuje .TagFilter a .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Dohoda
+Epce3wy9Mv8vjoYh1eIq0g Uzly možností `.Opt[data-val]`; prázdny `data-val` znamená všetky; `.OptTxt` je názov štítku, voliteľné `.OptMeta` je počet príspevkov
+-tgQOQb2GDV_RETGQmWIfg Karty `.TlCard[data-tag]` obsahujú slugy štítkov oddelené medzerou
+PGROujZaTjbJDZ4h6fYZmw Vracia funkciu na odinštalovanie; na obsah klonovanej zásuvky ju možno zavolať opakovane, každá s nezávislým filtrovaním
+@README.md/sl/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Spustni seznam za filtriranje kartic po oznakah
+04I-F4q41Md9H1CyWDfbxA Hydratirajte spustni seznam `.TagFilter`, ki ga strežnik neposredno izpostreže (DOM-struktura `ui/Select`), v interaktiven `Select`. Po izbiri oznake skrijte `.TlCard`, ki se ne ujemajo, ter `.TlYear` brez vidnih kartic znotraj obsega.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke vključitve
+7swj5GJsxbOfm-ewAEzhfQ Funkciji `tagFilter(scope)` podajte korensko vozlišče, ki hkrati vsebuje vrstico filtrov in kartice časovnice. Filtriranje vpliva samo na ta vsebnik. Glavna vrstica in predal naj bosta vezana po enkrat, ob uničenju pa pokličite vsak svojo čistilno funkcijo. Neobvezni drugi parameter določa začetno izbrano vrednost oznake; če ga izpustite, so izbrane vse.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Obseg, dobljen s stranjo ali kloniranjem, vsebuje .TagFilter in .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konvencije
+Epce3wy9Mv8vjoYh1eIq0g Možnosti so elementi `.Opt[data-val]`; prazen `data-val` pomeni vse. `.OptTxt` vsebuje ime oznake, opcionalno pa je `.OptMeta` s številom objav.
+-tgQOQb2GDV_RETGQmWIfg Kartice `.TlCard[data-tag]` vsebujejo liste slugov oznak, ločenih s presledki.
+PGROujZaTjbJDZ4h6fYZmw Vrne funkcijo za raznamestitev; na vsebino iz kloniranega predala jo je mogoče znova klicati, pri čemer vsak deluje neodvisno.
+@README.md/sq/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Përzgjedhësi rëtinë për filtrimin e kartave sipas etiketave
+04I-F4q41Md9H1CyWDfbxA Hidratoni rëtinë `.TagFilter` të nxjerrë drejtpërdrejt nga serveri (struktura DOM e `ui/Select`) në një `Select` interaktiv; pas zgjedhjes së etiketës, fshi `.TlCard`-të që nuk përputhen brenda skopit, si edhe `.TlYear`-të pa karta të dukshme.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimit
+7swj5GJsxbOfm-ewAEzhfQ Kaloni `tagFilter(scope)` një nyje rrënjë që përmban njëkohësisht panelin e filtrimit dhe kartat e linjës kohore. Filtrimi ndikon vetëm në këtë kontejner. Lidhni panelin kryesor dhe sirtarin nga një herë secilin dhe, kur shkatërrohen, thirrni veçmas funksionet përkatëse të pastrimit. Si parametër të dytë opsional mund të specifikoni vlerën e etiketës së zgjedhur fillimisht; nëse hiqet, zgjidhen të gjitha.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Skopi i nxjerrë drejtpërdrejt nga faqja ose i krijuar me klonim përmban .TagFilter dhe .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konventa
+Epce3wy9Mv8vjoYh1eIq0g Nodët e opsioneve janë `.Opt[data-val]`; `data-val` i zbrazët do të thotë të gjitha; `.OptTxt` është emri i etiketës, ndërsa `.OptMeta` (opsionale) tregon numrin e artikujve.
+-tgQOQb2GDV_RETGQmWIfg Kartat `.TlCard[data-tag]` përmbajnë slug-e të etiketave të ndara me hapësira.
+PGROujZaTjbJDZ4h6fYZmw Kthen një funksion çinstalimi; përmbajtja e tërhequr e krijuar me klonim mund të thirret përsëri, duke realizuar filtrim të pavarur për secilën.
+@README.md/sr/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Опадајући селектор за филтрирање картица по ознакама
+04I-F4q41Md9H1CyWDfbxA Хидратујте `.TagFilter` падајући мени (DOM структуру `ui/Select`) коју сервер директно испоручује у интерактивни `Select`; након избора ознаке сакријте `.TlCard` које не одговарају унутар scope-а, као и `.TlYear` који немају видљиве картице.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+7swj5GJsxbOfm-ewAEzhfQ У `tagFilter(scope)` проследите коренски чвор који садржи и траку филтера и картице временске линије. Филтрирање утиче само на тај контејнер. Главну траку и фиоку повежите по једном, а приликом уништавања позовите њихове одговарајуће функције за чишћење. Необавезни други параметар одређује почетно изабране вредности ознака; ако се изостави, бирају се све.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope добијен директним испоручивањем или клонирањем садржи .TagFilter и .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Конвенције
+Epce3wy9Mv8vjoYh1eIq0g Чворови опција `.Opt[data-val]`; празан `data-val` означава „све"; `.OptTxt` је назив ознаке, а опционални `.OptMeta` је број чланака
+-tgQOQb2GDV_RETGQmWIfg Картице `.TlCard[data-tag]` садрже slug-ове ознака одвојене размаком
+PGROujZaTjbJDZ4h6fYZmw Враћа функцију за уклањање; на садржај издвојене фиоке добијен клонирањем може се поново позвати, при чему свака фиока врши независно филтрирање
+@README.md/sv/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Rullgardinsmeny för att filtrera kort efter tagg
+04I-F4q41Md9H1CyWDfbxA Hydratera den serverrenderade `.TagFilter`-rullgardinsmenyn (DOM-strukturen för `ui/Select`) till en interaktiv `Select`. När en tagg väljs döljs `.TlCard` som inte matchar inom scope samt `.TlYear` utan synliga kort.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+7swj5GJsxbOfm-ewAEzhfQ Skicka en rotnod som samtidigt innehåller filterfältet och tidslinjekortet till `tagFilter(scope)`. Filtreringen påverkar endast den behållaren. Huvudfältet och lådan binds en gång vardera, och vid förstöring anropas respektive rensningsfunktion. En valfri andra parameter anger det initialt valda etikettvärdet; utelämnas den väljs alla.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope som serverrenderas eller klonas innehåller .TagFilter och .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Konventioner
+Epce3wy9Mv8vjoYh1eIq0g Alternativnod `.Opt[data-val]`; tom `data-val` betyder alla. `.OptTxt` är taggnamnet, valfritt `.OptMeta` är antalet inlägg
+-tgQOQb2GDV_RETGQmWIfg Kortet `.TlCard[data-tag]` innehåller mellansagsseparerade tagg-slugs
+PGROujZaTjbJDZ4h6fYZmw Returnerar en avinstalleringsfunktion. Kan anropas igen för klonade dragskåpsinnehåll; varje instans filtrerar oberoende
+@README.md/sw/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Kichaguzi cha orodha inayoshuka cha kuchuja kadi kwa lebo
+04I-F4q41Md9H1CyWDfbxA Hidrata orodha inayoshuka ya `.TagFilter` inayotolewa moja kwa moja na seva (muundo wa DOM wa `ui/Select`) kufanya iwe `Select` inayoweza kuingiliwa; baada ya kuchagua lebo, fiche `.TlCard` zisizolingana ndani ya scope na `.TlYear` zisizo na kadi zinazoonekana.
+GLXeXqmhCV9wpm0sDhpnQA # Mambo muhimu ya uunganishaji
+7swj5GJsxbOfm-ewAEzhfQ Pitisha kwa `tagFilter(scope)` nodi ya mzizi inayojumuisha kwa wakati mmoja upau wa kuchuja na kadi za mstari wa wakati. Uchujaji huathiri kontena hilo pekee. Upau mkuu na droo kila mmoja hufungwa mara moja; wakati wa kuharibu, kila mmoja huita kazi yake ya kusafisha. Kigezo cha pili cha hiari hubainisha thamani ya lebo iliyochaguliwa mwanzoni; kikiachwa, ni zote.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope inayotolewa moja kwa moja kwenye ukurasa au iliyopatikana kwa kunakili ina `.TagFilter` na `.TlCard[data-tag]`
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Makubaliano
+Epce3wy9Mv8vjoYh1eIq0g Nodi za chaguo ni `.Opt[data-val]`; `data-val` tupu inamaanisha zote; `.OptTxt` ni jina la lebo, `.OptMeta` (ya hiari) ni idadi ya makala
+-tgQOQb2GDV_RETGQmWIfg Kadi `.TlCard[data-tag]` zina slug za lebo zilizotenganishwa kwa nafasi
+PGROujZaTjbJDZ4h6fYZmw Hurejesha utendaji wa kuondoa; unaweza kuita tena kwa maudhui ya drawer yaliyonakiliwa, kila mmoja ukiwa na uchujaji wake huru
+@README.md/ta/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # டேகுகளால் கார்டுகளை வடிகட்டும் டிராப்-டவுன் தேர்வுப்பட்டி
+04I-F4q41Md9H1CyWDfbxA சர்வரில் நேரடியாக வழங்கப்படும் `.TagFilter` டிராப்-டவுனை (`ui/Select`-ன் DOM கட்டமைப்பு) துல்லியமான `Select` ஆக ஹைட்ரேட் செய்க; டேக் தேர்ந்தெடுக்கப்பட்ட பிறகு, scope-க்குள் பொருந்தாத `.TlCard`-களையும் காணக்கூடிய கார்டுகள் இல்லாத `.TlYear`-களையும் மறைக்கவும்.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய அம்சங்கள்
+7swj5GJsxbOfm-ewAEzhfQ வடிகட்டல் பட்டை மற்றும் காலவரிசை அட்டைகள் இரண்டையும் உள்ளடக்கிய மூல நோட்டை `tagFilter(scope)`-க்குப் புகட்டவும். வடிகட்டல் அந்தக் கொள்கலனை மட்டுமே பாதிக்கும். முக்கியப் பட்டையும் இழுப்பறையும் ஒவ்வொன்றும் ஒரு முறை இணைக்கப்படும்; அழிக்கும்போது ஒவ்வொருவருக்குமான சுத்திகரிப்புச் செயலைத் தனித்தனியே அழைக்கவும். தொடக்கநிலையில் தேர்ந்தெடுக்கப்படும் டேக் மதிப்பைக் குறிப்பிட விரும்பினால், விருப்பத்திற்குரிய இரண்டாவது அளவுருவை வழங்கலாம்; அது விட்டுவைக்கப்பட்டால் அனைத்தும் மட்டுமே தேர்ந்தெடுக்கப்படும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // பக்கத்தில் நேரடியாக வழங்கப்பட்ட அல்லது குளோன் செய்யப்பட்ட scope-ல் .TagFilter மற்றும் .TlCard[data-tag] இருக்கும்
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # விதிமுறைகள்
+Epce3wy9Mv8vjoYh1eIq0g தேர்வு நோட்கள் `.Opt[data-val]`; வெற்று `data-val` அனைத்தையும் குறிக்கும்; `.OptTxt` டேக் பெயர், தேர்வுக்கான `.OptMeta` கட்டுரைகளின் எண்ணிக்கை
+-tgQOQb2GDV_RETGQmWIfg கார்டு `.TlCard[data-tag]` இடைவெளியால் வரையறுக்கப்பட்ட டேக் slug-களைக் கொண்டுள்ளது
+PGROujZaTjbJDZ4h6fYZmw அன்மவுன்ட் செயலியைத் திருப்பி வழங்கும்; குளோன் செய்யப்பட்ட டிரே உள்ளடக்கங்களுக்கு மீண்டும் அழைக்கலாம், ஒவ்வொன்றும் சுயாதீனமாக வடிகட்டும்.
+@README.md/te/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ట్యాగ్‌ల ప్రకారం కార్డులను ఫిల్టర్ చేసే డ్రాప్‌డౌన్ సెలెక్టర్
+04I-F4q41Md9H1CyWDfbxA సర్వర్ నుంచి నేరుగా రెండర్ అయిన `.TagFilter` డ్రాప్‌డౌన్‌ను (`ui/Select` యొక్క DOM నిర్మాణం) ఇంటరాక్టివ్ `Select`గా హైడ్రేట్ చేయండి; ట్యాగ్‌ను ఎంచుకున్న తర్వాత, స్కోప్‌లోని సరిపోలని `.TlCard`లను, అలాగే కనిపించే కార్డులు లేని `.TlYear`లను దాచండి.
+GLXeXqmhCV9wpm0sDhpnQA # యాక్సెస్ పాయింట్లు
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` కు ఫిల్టర్ బార్ మరియు టైమ్‌లైన్ కార్డ్ రెండింటినీ కలిగి ఉన్న రూట్ నోడ్‌ను పంపండి. ఫిల్టర్ ఈ కంటైనర్‌ను మాత్రమే ప్రభావితం చేస్తుంది. మెయిన్ బార్ మరియు డ్రాయర్‌లకు ఒక్కోసారి బైండ్ చేయండి, డిస్ట్రాయ్ చేసేటప్పుడు వాటి స్వంత క్లీనప్ ఫంక్షన్‌లను విడివిడిగా కాల్ చేయండి. ఐచ్ఛికంగా, రెండవ పారామీటర్ ద్వారా ప్రారంభంలో ఎంచుకున్న ట్యాగ్ విలువను నిర్దేశించవచ్చు; దాన్ని వదిలేస్తే అన్నీ ఎంచుకున్నట్లుగా పరిగణించబడుతుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // పేజీ నుంచి నేరుగా రెండర్ అయిన లేదా క్లోన్ చేసిన స్కోప్‌లో .TagFilter మరియు .TlCard[data-tag] ఉంటాయి
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ఒప్పందాలు
+Epce3wy9Mv8vjoYh1eIq0g ఆప్షన్ నోడ్ `.Opt[data-val]`; ఖాళీ `data-val` అనేది అన్నిటినీ సూచిస్తుంది; `.OptTxt` ట్యాగ్ పేరు, ఎంపికగా `.OptMeta` వ్యాసాల సంఖ్యను సూచిస్తుంది
+-tgQOQb2GDV_RETGQmWIfg కార్డ్ `.TlCard[data-tag]`లో స్పేస్‌తో వేరుచేసిన ట్యాగ్ స్లగ్‌లు ఉంటాయి
+PGROujZaTjbJDZ4h6fYZmw అన్‌మౌంట్ ఫంక్షన్‌ను తిరిగి ఇవ్వండి; క్లోన్ చేసిన డ్రాయర్ కంటెంట్‌పై మళ్లీ పిలవవచ్చు, ప్రతిదీ స్వతంత్రంగా ఫిల్టర్ అవుతుంది
+@README.md/tg/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Интихобгари поёнрав барои филтр кардани кортҳо аз рӯйи тегҳо
+04I-F4q41Md9H1CyWDfbxA `.TagFilter`-ро, ки аз сервер ҳамчун сохтори DOM-и `ui/Select` бароварда мешавад, ба `Select`-и интерактивӣ табдил диҳед; пас аз интихоби тег, `.TlCard`-ҳои номувофиқ дар дохили scope ва `.TlYear`-ҳое, ки корти намоён надоранд, пинҳон карда шаванд.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+7swj5GJsxbOfm-ewAEzhfQ Ба `tagFilter(scope)` гиреҳи решаеро интиқол диҳед, ки ҳамзамон панели филтр ва кортҳои хатти замонро дар бар мегирад. Филтр танҳо ба ҳамин контейнер таъсир мерасонад. Панели асосӣ ва қуттии канорӣ ҳар кадом як бор баста мешаванд ва ҳангоми нест кардан функсияҳои тозакунии худашон алоҳида даъват мегарданд. Параметри дуюми интихобӣ қимати барчаспҳои дар аввал интихобшударо муайян мекунад; агар сарфи назар шавад, ҳама мебошад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Дар scope-е, ки аз саҳифа бароварда ё клон карда шудааст, .TagFilter ва .TlCard[data-tag] мавҷуданд
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Қоидаҳо
+Epce3wy9Mv8vjoYh1eIq0g Гузинаҳо аз `.Opt[data-val]` иборатанд; `data-val`-и холӣ маънои ҳамагӣ дорад; `.OptTxt` номи тег аст ва `.OptMeta`-и ихтиёрӣ шумораи мақолаҳоро нишон медиҳад
+-tgQOQb2GDV_RETGQmWIfg Кортҳо дар шакли `.TlCard[data-tag]` slug-ҳои тегҳоро бо фосила ҷудошуда нигоҳ медоранд
+PGROujZaTjbJDZ4h6fYZmw Функсияи беҳдоштро бармегардонад; муҳтавои ҷевоне, ки клон карда шудааст, метавонад дубора истифода шавад ва ҳар кадомаш мустақилона филтр мекунад
+@README.md/th/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ตัวเลือกดรอปดาวน์สำหรับกรองการ์ดตามแท็ก
+04I-F4q41Md9H1CyWDfbxA ฮাইเดรต `.TagFilter` แบบดรอปดาวน์ที่ฝั่งเซิร์ฟเวอร์เรนเดอร์โดยตรง (โครงสร้าง DOM ของ `ui/Select`) ให้เป็น `Select` ที่โต้ตอบได้ หลังจากเลือกแท็กแล้ว ให้ซ่อน `.TlCard` ที่ไม่ตรงกันภายใน scope รวมถึง `.TlYear` ที่ไม่มีการ์ดที่มองเห็นได้
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+7swj5GJsxbOfm-ewAEzhfQ ส่งโหนดรากที่มีทั้งแถบตัวกรองและการ์ดไทม์ไลน์เข้าไปใน `tagFilter(scope)` การกรองจะส่งผลกระทบเฉพาะกับคอนเทนเนอร์นี้เท่านั้น ให้ผูกการเชื่อมต่อหนึ่งครั้งสำหรับแถบหลักและหนึ่งครั้งสำหรับลิ้นชัก และเมื่อทำลายอ็อบเจกต์ ให้เรียกใช้ฟังก์ชันทำความสะอาดของแต่ละส่วนตามลำดับ สามารถระบุพารามิเตอร์ตัวที่สองเพื่อกำหนดค่าแท็กที่เลือกไว้ล่วงหน้าได้ หากไม่ระบุจะเลือกทั้งหมด
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // scope ที่ได้จากการเรนเดอร์หน้าเว็บโดยตรงหรือจากการโคลน จะมี .TagFilter และ .TlCard[data-tag] อยู่
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # ข้อกำหนด
+Epce3wy9Mv8vjoYh1eIq0g โหนดตัวเลือก `.Opt[data-val]` โดย `data-val` ที่ว่างเปล่าหมายถึงแสดงทั้งหมด; `.OptTxt` คือชื่อแท็ก และ `.OptMeta` (ถ้ามี) คือจำนวนโพสต์
+-tgQOQb2GDV_RETGQmWIfg การ์ด `.TlCard[data-tag]` ประกอบด้วย slug ของแท็กที่คั่นด้วยช่องว่าง
+PGROujZaTjbJDZ4h6fYZmw คืนค่าฟังก์ชันยกเลิกการติดตั้ง; สำหรับเนื้อหาในลิ้นชักที่โคลนขึ้นมา สามารถเรียกใช้ได้อีกครั้ง โดยแต่ละอันจะกรองข้อมูลอย่างเป็นอิสระจากกัน
+@README.md/tl/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Dropdown para pumili at mag-filter ng mga card ayon sa tag
+04I-F4q41Md9H1CyWDfbxA I-hydrate ang direktang inilabas ng server na `.TagFilter` dropdown (DOM structure ng `ui/Select`) para maging interactive na `Select`. Pagkatapos pumili ng tag, itago ang mga `.TlCard` na hindi tumutugma sa loob ng scope, pati na rin ang mga `.TlYear` na walang nakikitang card.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto ng Integrasyon
+7swj5GJsxbOfm-ewAEzhfQ Ipasa sa `tagFilter(scope)` ang root node na naglalaman nang sabay ng filter bar at ng mga timeline card. Ang pag-filter ay nakakaapekto lamang sa container na ito. I-bind nang tig-isang beses ang pangunahing bar at ang drawer, at sa oras ng pagkasira, tawagin nang magkahiwalay ang kani-kanilang cleanup function. Opsyonal ang pangalawang parameter para tukuyin ang paunang napiling halaga ng tag; kung aalisin ito, lahat ang mapipili.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Ang scope na direktang inilabas o kinopya mula sa page ay naglalaman ng .TagFilter at .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Mga pamantayan
+Epce3wy9Mv8vjoYh1eIq0g Ang option node ay `.Opt[data-val]`; kung walang laman ang `data-val`, nangangahulugan itong lahat; ang `.OptTxt` ay pangalan ng tag, at opsyonal ang `.OptMeta` para sa bilang ng post
+-tgQOQb2GDV_RETGQmWIfg Ang card na `.TlCard[data-tag]` ay mga tag slug na pinaghihiwalay ng espasyo
+PGROujZaTjbJDZ4h6fYZmw Ibabalik ang unmount function; maaaring tawagin ulit para sa kinopyang drawer content, at magkakaroon ang bawat isa ng sariling independiyenteng pag-filter
+@README.md/tr/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Etiketlere Göre Kartları Filtrelemek İçin Açılır Liste Seçici
+04I-F4q41Md9H1CyWDfbxA Sunucudan doğrudan döndürülen `.TagFilter` açılır listesini (`ui/Select` DOM yapısı) etkileşimli bir `Select` olarak hydration eder. Bir etiket seçildiğinde scope içindeki eşleşmeyen `.TlCard` öğeleri ve görünür kartı bulunmayan `.TlYear` öğeleri gizlenir.
+GLXeXqmhCV9wpm0sDhpnQA # Erişim noktaları
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` fonksiyonuna hem filtreleme çubuğunu hem de zaman çizelgesi kartlarını içeren kök düğümü geçirin. Filtreleme yalnızca bu kapsayıcıyı etkiler. Ana çubuk ve çekmece her biri bir kez bağlanır; yok edildiğinde kendi temizleme fonksiyonları ayrı ayrı çağrılır. İsteğe bağlı ikinci parametreyle başlangıçta seçili olacak etiket değeri belirtilebilir; belirtilmezse tüm etiketler seçili olur.
+TavC9qa-0VxLnyqVAHBTug # Kullanım Örneği
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Sayfadan doğrudan döndürülen veya kopyalanan scope içinde .TagFilter ve .TlCard[data-tag] bulunur
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Kurallar
+Epce3wy9Mv8vjoYh1eIq0g Seçenek düğümleri `.Opt[data-val]` şeklindedir; boş `data-val` tümünü ifade eder. `.OptTxt` etiket adını, isteğe bağlı `.OptMeta` ise gönderi sayısını belirtir.
+-tgQOQb2GDV_RETGQmWIfg Kartlar `.TlCard[data-tag]` formatındadır ve aralarında boşluk bulunan etiket slug'larını içerir.
+PGROujZaTjbJDZ4h6fYZmw Ayrılma (unmount) fonksiyonu döndürülür; kopyalanan çekmece içeriği için fonksiyon tekrar çağrılabilir ve her biri bağımsız olarak filtreleme yapar.
+@README.md/tt/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Теглар буенча карталарны фильтрлау өчен төшүче сайлаучы
+04I-F4q41Md9H1CyWDfbxA Сервердан турыдан-туры чыгарылган `.TagFilter` төшүче сайлаучысын (`ui/Select`-ның DOM-структурасы) үзара эш итә торган `Select`-ка гидратацияләргә; тег сайланганнан соң scope эчендә туры килмәгән `.TlCard` элементларын һәм күренерлек картасы булмаган `.TlYear` элементларын яшерергә.
+GLXeXqmhCV9wpm0sDhpnQA # Кушылуның төп нокталары
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` функциясенә фильтр панелен һәм вакыт сызыгы карточкаларын бергә үз эченә алган төп элементны тапшырыгыз. Фильтр нәкъ шушы контейнерга гына йогынты ясый. Төп панель белән яшерен панельнең һәрберсенә берәр тапкыр бәйләгез, ә юк иткәндә аларның аерым чистарту функцияләрен чакырыгыз. Икенче параметр буларак башта сайланган тег кыйммәтен билгеләргә мөмкин; ул калдырылмаса, барлык теглар сайлана.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Биттән турыдан-туры чыгарылган яки клонланган scope эчендә .TagFilter һәм .TlCard[data-tag] бар
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Килешүләр
+Epce3wy9Mv8vjoYh1eIq0g Сайлау төеннәре `.Opt[data-val]`; буш `data-val` — барысы; `.OptTxt` — тег исеме, теләсәгез `.OptMeta` — язмалар саны
+-tgQOQb2GDV_RETGQmWIfg Карталар `.TlCard[data-tag]` — бушлык белән аерылган тег slugлары
+PGROujZaTjbJDZ4h6fYZmw Дезинициализация функциясен кайтара; клонланган чекчә эчтәлегенә кабат чакырырга мөмкин, һәрберсе мөстәкыйль фильтрлый
+@README.md/ug/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # بەلگە بويىچە كارتىلارنى سۈزۈش ئۈچۈن تۆۋەنگە قاراپ تاللاش سېلكىتورى
+04I-F4q41Md9H1CyWDfbxA مۇلازىمەتچى تەرەپتىن بىۋاسىتە چىقىرىلغان `.TagFilter` تۆۋەنگە قاراپ تاللاش سېلكىتورىنى (`ui/Select` نىڭ DOM قۇرۇلمىسى) ئۆزئارا تەسىر كۆرسىتىشكە بولىدىغان `Select` قىلىپ جانلاندۇرۇڭ؛ بەلگە تاللانغاندىن كېيىن، scope ئىچىدىكى ماس كەلمەيدىغان `.TlCard` لارنى ھەمدە كۆرۈنەرلىك كارتىسى يوق `.TlYear` لارنى يوشۇرۇڭ.
+GLXeXqmhCV9wpm0sDhpnQA # كىرگۈزۈش نۇقتىلىرى
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` غا سۈزگۈچ بەلبېغى ۋە ۋاقىت لىنىيەسى كارتىسىنى بىرلا ۋاقىتتا ئۆز ئىچىگە ئالغان يىلتىز تۈگۈننى يوللاڭ。سۈزگۈچ پەقەت شۇ ئىگىلىگۈچىگە تەسىر كۆرسىتىدۇ。ئاساسىي بەلبېغ بىلەن تارتمىنى ھەر بىرىگە بىر قېتىمدىن باغلاڭ، يوقىتىلغاندا ئۇلارنىڭ ئايرىم تازىلاش ئىقتىدارلىرىنى چاقىرىڭ。تاللاشلىق ئىككىنچى پارامېتىر ئارقىلىق دەسلەپتە تاللانغان بەلگە قىممىتىنى بەلگىلىگىلى بولىدۇ، قالدۇرۇلسا ھەممىسى ھېسابلىنىدۇ。
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // بەتتىن بىۋاسىتە چىقىرىلغان ياكى كۆچۈرۈپ ياسالغان scope ئىچىدە .TagFilter ۋە .TlCard[data-tag] بار
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # كېلىشىم
+Epce3wy9Mv8vjoYh1eIq0g تاللاش تۈگۈنى `.Opt[data-val]`؛ قۇرۇق `data-val` ھەممىسىنى كۆرسىتىدۇ؛ `.OptTxt` بەلگە نامى، تاللاشقا بولىدىغان `.OptMeta` ماقالە سانى
+-tgQOQb2GDV_RETGQmWIfg كارتا `.TlCard[data-tag]` بوشلۇق بىلەن ئايرىلغان بەلگە slug لىرىدىن تەركىب تاپىدۇ
+PGROujZaTjbJDZ4h6fYZmw ئېلىۋېتىش فۇنكسىيەسىنى قايتۇرىدۇ؛ كۆچۈرۈپ ياسالغان تارتىپ ساندۇقىنىڭ مەزمۇنىغا قايتىدىن چاقىرغىلى بولىدۇ، ھەر بىرى مۇستەقىل ھالدا سۈزۈش ئىجرا قىلىدۇ
+@README.md/uk/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Випадальний селектор для фільтрації карток за тегами
+04I-F4q41Md9H1CyWDfbxA Гідратуйте випадальний список `.TagFilter`, безпосередньо відданий сервером (DOM-структура `ui/Select`), у інтерактивний `Select`. Після вибору тега приховуйте в межах scope картки `.TlCard`, що не відповідають, а також `.TlYear`, у яких немає видимих карток.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+7swj5GJsxbOfm-ewAEzhfQ Передайте в `tagFilter(scope)` кореневий вузол, який одночасно містить панель фільтра та картки часової шкали. Фільтрація впливає лише на цей контейнер. Основну панель і висувну панель прив’яжіть по одному разу, а під час знищення викличте відповідні функції очищення для кожної. Необов’язковий другий параметр задає початкове вибране значення тега; якщо його не вказати, вибираються всі.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope, отриманий безпосередньо зі сторінки або шляхом клонування, містить .TagFilter та .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Умовності
+Epce3wy9Mv8vjoYh1eIq0g Вузли опцій мають клас `.Opt[data-val]`; порожній `data-val` означає «усі». `.OptTxt` — назва тега, необов'язковий `.OptMeta` — кількість публікацій.
+-tgQOQb2GDV_RETGQmWIfg Картки `.TlCard[data-tag]` містять теги у вигляді slug, розділених пробілами.
+PGROujZaTjbJDZ4h6fYZmw Повертається функція розмонтування; для вмісту висувної панелі, створеного клонуванням, її можна викликати повторно — кожна панель фільтруватиметься незалежно.
+@README.md/ur/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # ٹیگ کے لحاظ سے کارڈز فلٹر کرنے والا ڈراپ ڈاؤن سلیکٹر
+04I-F4q41Md9H1CyWDfbxA سرور سے براہِ راست ڈھالے گئے `.TagFilter` ڈراپ ڈاؤن (`ui/Select` کی DOM ساخت) کو تعامل پذیر `Select` میں ہائیڈریٹ کریں؛ ٹیگ منتخب کرنے پر اسکوپ میں ناسازگار `.TlCard` اور بغیر قابلِ مشاہدہ کارڈ والے `.TlYear` کو چھپا دیں۔
+GLXeXqmhCV9wpm0sDhpnQA # انضمام کے اہم نکات
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` کو وہ روٹ نوڈ پاس کریں جس میں فلٹر بار اور ٹائم لائن کارڈز دونوں شامل ہوں۔ فلٹر صرف اسی کنٹینر کو متاثر کرتا ہے۔ مرکزی بار اور ڈراور کو ایک ایک بار بائنڈ کریں، اور تباہی کے وقت ہر ایک کا اپنا صفائی کا فنکشن الگ الگ کال کریں۔ اختیاری دوسرا پیرامیٹر ابتدائی طور پر منتخب شدہ ٹیگ کی قدر مقرر کرتا ہے، اور اسے چھوڑ دینے پر تمام منتخب ہوتے ہیں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // صفحے سے براہِ راست ڈھالا گیا یا کلون کیا گیا اسکوپ میں .TagFilter اور .TlCard[data-tag] شامل ہیں
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # طے شدہ ضوابط
+Epce3wy9Mv8vjoYh1eIq0g آپشن نوڈز `.Opt[data-val]` ہیں؛ خالی `data-val` کا مطلب سب ہے؛ `.OptTxt` ٹیگ کا نام ہے، اور اختیاری `.OptMeta` مضامین کی تعداد ہے
+-tgQOQb2GDV_RETGQmWIfg کارڈز `.TlCard[data-tag]` میں خلا سے جدا ٹیگ سلاگس ہوتے ہیں
+PGROujZaTjbJDZ4h6fYZmw ایک اَن ماؤنٹ فنکشن واپس کرتا ہے؛ کلون کیے گئے ڈراور کے مواد پر دوبارہ کال کیا جا سکتا ہے، اور ہر ایک الگ الگ فلٹرنگ کرتا ہے
+@README.md/uz/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Belgilar bo'yicha kartalarni saralash uchun pastga ochiladigan tanlovchi
+04I-F4q41Md9H1CyWDfbxA Xizmat tomonidan bevosita chiqarilgan `.TagFilter` pastga ochiladigan ro'yxatini (`ui/Select`ning DOM tuzilmasi) interaktiv `Select`ga gidratlashtiring; belgi tanlangach, scope ichidagi mos kelmaydigan `.TlCard`lar hamda ko'rinadigan kartasi bo'lmagan `.TlYear`lar yashirilsin.
+GLXeXqmhCV9wpm0sDhpnQA # Ulash bo‘yicha asosiy jihatlar
+7swj5GJsxbOfm-ewAEzhfQ `tagFilter(scope)` ga filtr paneli va vaqt chizig‘i kartochkalarini bir vaqtda o‘z ichiga olgan ildiz tugunini uzating. Filtrlash faqat shu konteynerga ta’sir qiladi. Asosiy panel va tortma panelning har biriga bir marta bog‘lang; yo‘q qilish paytida ularning tegishli tozalash funksiyalarini alohida chaqiring. Ixtiyoriy ikkinchi parametr dastlab tanlangan teg qiymatini belgilash uchun ishlatilishi mumkin; u qoldirilganda barchasi tanlanadi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Sahifadan bevosita chiqarilgan yoki klonlangan scope ichida .TagFilter va .TlCard[data-tag] mavjud bo'ladi
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Kelishuvlar
+Epce3wy9Mv8vjoYh1eIq0g Variant tugunlari `.Opt[data-val]` bo'lib, bo'sh `data-val` barchasini anglatadi; `.OptTxt` belgi nomi, ixtiyoriy `.OptMeta` esa maqolalar sonini bildiradi
+-tgQOQb2GDV_RETGQmWIfg Kartalar `.TlCard[data-tag]` bo'lib, bo'shliq bilan ajratilgan belgi sluglaridan tashkil topadi
+PGROujZaTjbJDZ4h6fYZmw Bekor qilish funksiyasini qaytaring; klonlangan yashirin panel tarkibiga ushbu funksiyani qayta chaqirish mumkin, har biri mustaqil saralashni amalga oshiradi
+@README.md/vi/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # Bộ chọn thả xuống để lọc thẻ theo tag
+04I-F4q41Md9H1CyWDfbxA Hydrate menu thả xuống `.TagFilter` do phía server render trực tiếp (cấu trúc DOM của `ui/Select`) thành một `Select` có thể tương tác; sau khi chọn tag, ẩn các `.TlCard` không khớp trong scope và các `.TlYear` không có thẻ nào hiển thị.
+GLXeXqmhCV9wpm0sDhpnQA # Điểm tích hợp
+7swj5GJsxbOfm-ewAEzhfQ Truyền cho `tagFilter(scope)` nút gốc chứa đồng thời thanh lọc và thẻ dòng thời gian. Việc lọc chỉ ảnh hưởng đến container này. Thanh chính và ngăn kéo mỗi bên liên kết một lần, khi hủy thì gọi lần lượt hàm dọn dẹp của từng bên. Tham số thứ hai là tùy chọn, dùng để chỉ định giá trị thẻ được chọn ban đầu, nếu bỏ qua thì là tất cả.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // Scope được render trực tiếp hoặc clone từ trang chứa .TagFilter và .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # Quy ước
+Epce3wy9Mv8vjoYh1eIq0g Nút tùy chọn `.Opt[data-val]`, nếu `data-val` trống có nghĩa là chọn tất cả; `.OptTxt` là tên tag, có thể có thêm `.OptMeta` để hiển thị số lượng bài viết
+-tgQOQb2GDV_RETGQmWIfg Thẻ `.TlCard[data-tag]` chứa các slug của tag được phân tách bằng dấu cách
+PGROujZaTjbJDZ4h6fYZmw Trả về hàm hủy; có thể gọi lại đối với nội dung drawer được clone, mỗi instance sẽ lọc độc lập
+@README.md/zh-TW/jkLHs_UvGn-EJ-8LVki6cQ
+65DmMATwdGcDydHO-8hNFQ # 依標籤篩選卡片的下拉選取器
+04I-F4q41Md9H1CyWDfbxA 將伺服器端直接輸出的 `.TagFilter` 下拉選取器（`ui/Select` 的 DOM 結構）水合為可互動的 `Select`；選取標籤後，隱藏 scope 內不符的 `.TlCard`，以及沒有可見卡片的 `.TlYear`。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+7swj5GJsxbOfm-ewAEzhfQ 將 `tagFilter(scope)` 傳入同時包含篩選欄與時間軸卡片的根節點。篩選只影響該容器。主欄與抽屜各綁定一次，銷毀時分別呼叫各自的清理函式。可選第二個參數指定初始選中的標籤值，省略時為全部。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+HFE0ZRlWC5vUfNa0SHzWcQ // 頁面直接輸出或複製取得之 scope 內含 .TagFilter 與 .TlCard[data-tag]
+IZ3qnGloIyrFvjykZXrayA const un = tagFilter(scope)
+j9puHgaNvpb1sY_XsgqlVw ```
+E6dgj0H8utpwyBGg_BqM-w # 規範
+Epce3wy9Mv8vjoYh1eIq0g 選項節點 `.Opt[data-val]`，空 `data-val` 代表全部；`.OptTxt` 為標籤名稱，可選之 `.OptMeta` 為文章數量
+-tgQOQb2GDV_RETGQmWIfg 卡片 `.TlCard[data-tag]` 以空白分隔多個標籤 slug
+PGROujZaTjbJDZ4h6fYZmw 回傳解除安裝函式；對複製出的抽屜內容可再次呼叫，各自獨立篩選

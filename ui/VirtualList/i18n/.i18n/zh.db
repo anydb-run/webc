@@ -1,0 +1,830 @@
+$Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList 虚拟列表
+R_vN0sasauJOBYDP2VBBRQ 搭配 `Scroll` 按可见范围渲染长列表，支持换行和等高网格行。演示包含一万条记录。
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` 返回 `{ init, reveal, unmount }`。
+alMXMSOYY4FngnAw02GBhw `view` 传入 `scrollView(inner)`，`list` 是容纳选项的元素，通常就是 `inner`。
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` 是每行预估高度，单位为像素，不含网格间距。多列网格传入 `grid = true`。
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` 同步更新直接子元素，范围包含起点，不含终点。点击时需将局部序号加上 `start`。
+2dMG16sg98fDm4mUz449Wg `init(count)` 在数据变化后重置位置。最多 32 项时直接渲染全部。
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` 定位到指定项，默认仅滚动必要距离，也可传入 `'center'` 居中。
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` 解除监听并还原占位样式，列表子元素由调用方管理。
+@README.md/af/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Virtuele lys
+R_vN0sasauJOBYDP2VBBRQ Werk saam met `Scroll` om lang lyste volgens die sigbare area te lewer; ondersteun reëlomskakeling en roosterrye met gelyke hoogte. Die demonstrasie bevat tienduisend rekords.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` gee `{ init, reveal, unmount }` terug.
+alMXMSOYY4FngnAw02GBhw `view` ontvang `scrollView(inner)`; `list` is die element wat die opsies huisves, gewoonlik presies `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` is die geraamde hoogte per ry in piksels, sonder roosterruimte. Vir meerkolomroosters, gee `grid = true` aan.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` werk die regstreekse subelemente sinchronies by; die reikwydte sluit die beginpunt in, maar nie die eindpunt nie. By 'n klik moet die plaaslike indeks met `start` opgetel word.
+2dMG16sg98fDm4mUz449Wg `init(count)` herstel die posisie nadat die data verander het. Wanneer daar hoogstens 32 items is, word almal direk gelewer.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` beweeg na die aangeduide item. Standaard rol dit net die nodige afstand; jy kan ook `'center'` oordra om dit te sentreer.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` verbreek die luisteraars en herstel die knipstukstyl; die lys se subelemente word deur die aanroeper bestuur.
+@README.md/am/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ምናባዊ ዝርዝር
+R_vN0sasauJOBYDP2VBBRQ ከ `Scroll` ጋር በመጠቀም ረጅም ዝርዝሮችን በሚታየው ክልል መሠረት ያቀርባል፤ የመስመር መቀየርና እኩል-ከፍታ ያላቸው የግሪድ ረድፎችን ይደግፋል። ምሳሌው አሥር ሺህ መዝገቦችን ያካትታል።
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` ይመልሳል።
+alMXMSOYY4FngnAw02GBhw `view` ወደ `scrollView(inner)` ይላካል፤ `list` አማራጮቹን የሚይዘው አካል ሲሆን ብዙውን ጊዜ `inner` ነው።
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ለእያንዳንዱ ረድፍ የሚገመተው ከፍታ በፒክሰል ሲሆን፣ የግሪድን መካከለኛ ርቀት አያካትትም። ለብዙ-አምድ ግሪድ `grid = true` ይላካል።
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` በቀጥታ ልጆችን በቀጥታ ያዘምናል፤ ክልሉ መነሻውን ይካትታል፣ መጨረሻውን ግን አያካትትም። ሲጫን የአካባቢ ቅደም-ተከተል ንግግማ ከ `start` ጋር መደመር ያስፈልጋል።
+2dMG16sg98fDm4mUz449Wg `init(count)` መረጃው ከተለወጠ በኋላ አቀማመጡን ዳግም ያስጀምራል። 32 ከሆኑ ወይም ከዚያ በታች ሲሆኑ ሁሉንም በቀጥታ ያቀርባል።
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ወደ የተወሰነውን አባል ይወስዳል፤ በነባሪ የሚያስፈልገው ርቀት ብቻ ይንቀሳቀሳል፣ በማዕከል ለማድረግም `'center'` ሊላክ ይችላል።
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` የመከታተያ አገናኞችን ያስወግዳልና የቦታ ማስያዣ ቅርጾችን ወደ ነባሪነት ይመልሳል፤ የዝርዝሩ ልጆችን የሚያስተዳድረው ጠራሪው ነው።
+@README.md/ar/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList القائمة الافتراضية
+R_vN0sasauJOBYDP2VBBRQ تُستخدم مع `Scroll` لعرض قوائم طويلة ضمن النطاق المرئي، وتدعم الالتفاف والصفوف الشبكية متساوية الارتفاع. يتضمن العرض التوضيحي عشرة آلاف سجل.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` تُرجع `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` تُمرَّر `scrollView(inner)`، و`list` هو العنصر الحاوي للخيارات، وهو عادةً `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` هو الارتفاع التقديري لكل صف بالوحدات البكسلية، دون احتساب المسافات بين صفوف الشبكة. للشبكات متعددة الأعمدة، مُرِّر `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` تُحدِّث العناصر الفرعية المباشرة بشكل متزامن، ويشمل النطاق نقطة البداية ولا يشمل نقطة النهاية. عند النقر، أضف `start` إلى الرقم التسلسلي المحلي.
+2dMG16sg98fDm4mUz449Wg `init(count)` تُعيد تعيين الموضع بعد تغيير البيانات. عند وجود 32 عنصرًا أو أقل، تُعرض جميع العناصر مباشرةً.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` تنتقل إلى العنصر المحدد، وبشكل افتراضي تُمرِّر المسافة الضرورية فقط، ويمكن تمرير `'center'` لتوسيط العنصر.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` تُلغي الاستماع وتُعيد نمط العنصر النائب، وتكون العناصر الفرعية للقائمة تحت إدارة الجهة المستدعية.
+@README.md/as/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ভাৰ্চুৱেল তালিকা
+R_vN0sasauJOBYDP2VBBRQ `Scroll`-ৰ সৈতে ব্যৱহাৰ কৰি দৃশ্যমান পৰিসৰ অনুসৰি দীঘল তালিকা ৰেণ্ডাৰ কৰে; লাইন ব্ৰেক আৰু সমান উচ্চতাৰ গ্ৰিড-শাৰীক সমৰ্থন কৰে। প্ৰদৰ্শনীত দহ হাজাৰটা ৰেকৰ্ড অন্তৰ্ভুক্ত।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)`-এ `{ init, reveal, unmount }` ঘূৰাই দিয়ে।
+alMXMSOYY4FngnAw02GBhw `view`-লৈ `scrollView(inner)` পাঠি দিয়া হয়; `list` হৈছে অপচনসমূহ ধাৰণ কৰা এলিমেণ্ট, সাধাৰণতে ই `inner`-এই হয়।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` হৈছে প্ৰতিটো শাৰীৰ আনুমানিক উচ্চতা, পিক্সেল এককত, ইয়াত গ্ৰিডৰ ব্যৱধান অন্তৰ্ভুক্ত নহয়। একাধিক কলামৰ গ্ৰিডৰ বাবে `grid = true` পাঠি দিয়ক।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)`-এ প্ৰত্যক্ষ উপ-এলিমেণ্টসমূহ সমকালীনভাৱে আপডেট কৰে; পৰিসৰটোত আৰম্ভণিৰ স্থান অন্তৰ্ভুক্ত, কিন্তু শেষৰ স্থান অন্তৰ্ভুক্ত নহয়। ক্লিক কৰাৰ সময়ত স্থানীয় ক্ৰমিক সংখ্যাটোৰ লগত `start` যোগ কৰিব লাগে।
+2dMG16sg98fDm4mUz449Wg `init(count)`-এ ডেটা সলনি হোৱাৰ পিছত অৱস্থান পুনৰ সেট কৰে। সৰ্বাধিক 32টা আইটেম থাকিলে সকলো প্ৰত্যক্ষভাৱে ৰেণ্ডাৰ কৰা হয়।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)`-এ নিৰ্দিষ্ট আইটেমটোৰ স্থানলৈ স্ক্ৰল কৰে; ডিফল্টত কেৱল প্ৰয়োজনীয় দূৰত্বমানেই স্ক্ৰল কৰে, মাজত ৰাখিবলৈ `'center'`-ও পাঠি দিব পাৰি।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()`-এ লিষেনিং বাতিল কৰি প্লেচহোল্ডাৰৰ ষ্টাইল পুনৰুদ্ধাৰ কৰে; তালিকাৰ উপ-এলিমেণ্টসমূহ কল কৰা পক্ষই পৰিচালনা কৰে।
+@README.md/az/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtual siyahı
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ilə birlikdə görünən sahəyə uyğun olaraq uzun siyahıları render edir, sətrə keçməni və bərabər hündürlüklü qəfəs sətirlərini dəstəkləyir. Nümunədə on min qeyd var.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` qaytarır.
+alMXMSOYY4FngnAw02GBhw `view` üçün `scrollView(inner)` ötürülür, `list` isə seçimləri ehtiva edən elementdir və adətən elə `inner`-in özü olur.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` hər sətr üçün təxmini hündürlükdür; piksel vahidində hesablanır və qəfəs aralıqlarını əhatə etmir. Çoxsütunlu qəfəs üçün `grid = true` ötürülür.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` birbaşa alt elementləri sinxron şəkildə yeniləyir; diapazon başlanğıc nöqtəsini daxil, son nöqtəni isə xaric edir. Tıklama zamanı lokal nömrəyə `start` əlavə edilməlidir.
+2dMG16sg98fDm4mUz449Wg `init(count)` məlumat dəyişdikdə mövqeləri sıfırlayır. Ən çox 32 element olduqda hamısı birbaşa render edilir.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` göstərilən elementə keçir; standart rejimdə yalnız zəruri məsafə qədər sürüşdürür, elementin ortalanması üçün `'center'` ötürmək olar.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` dinləmələri dayandırır və yer tutucu üslubu bərpa edir; siyahının alt elementləri çağırıcı tərəfindən idarə olunur.
+@README.md/be/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Віртуальны спіс
+R_vN0sasauJOBYDP2VBBRQ У спалучэнні з `Scroll` адлюстроўвае доўгі спіс у межах бачнай вобласці, падтрымлівае перанос радкоў і раўнавысокія сеткавыя радкі. Дэманстрацыя змяшчае дзесяць тысяч запісаў.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` вяртае `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` атрымлівае `scrollView(inner)`, а `list` — элемент, які змяшчае пазіцыі спіса, звычайна гэта `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — прыблізная вышыня кожнага радка ў пікселях, без уліку адлегласцей паміж элементамі сеткі. Для шматкалоннай сеткі перадайце `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` сінхронна абнаўляе непасродныя даччыныя элементы; дыяпазон уключае пачатак, але не ўключае канец. Пры націску лакальны нумар трэба павялічыць на `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` скідае становішча пасля змянення даных. Калі элементаў не больш за 32, усе яны адлюстроўваюцца непасрэдна.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` прагортвае да пазначанага элемента. Па змаўчанні прагортваецца толькі неабходная адлегласць; таксама можна перадаць `'center'`, каб цэнтраваць.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` прыбірае слухачы і аднаўляе замяшчальныя стылі; за даччынымі элементамі спіса сачыць выклікальнік.
+@README.md/bg/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Виртуален списък
+R_vN0sasauJOBYDP2VBBRQ Работи в комбинация с `Scroll` и рендерира дълги списъци само в видимия диапазон, като поддържа прехвърляне на нов ред и редове в мрежа с еднаква височина. Демонстрацията включва десет хиляди записа.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` връща `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` получава `scrollView(inner)`, а `list` е елементът, който съдържа опциите — обикновено това е `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` е приблизителната височина на всеки ред в пиксели, без отстояние между редовете в мрежата. За многоколоночна мрежа задайте `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` актуализира синхронно директните поделементи; диапазонът включва началната стойност, но не и крайната. При кликване локалният порядък трябва да бъде увеличен със `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` нулира позицията след промяна на данните. Ако има най-много 32 елемента, всички се рендерират директно.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` позиционира до зададения елемент. По подразбиране се превърта само необходимото разстояние; може да се зададе и `'center'` за центриране.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` премахва слушателите и възстановява стила на заемателите; поделементите на списъка се управляват от повикващия код.
+@README.md/bn/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ভার্চুয়াল তালিকা
+R_vN0sasauJOBYDP2VBBRQ `Scroll`-এর সঙ্গে ব্যবহার করে দৃশ্যমান পরিসর অনুযায়ী দীর্ঘ তালিকা রেন্ডার করে; লাইন ব্রেক ও সমান-উচ্চতার গ্রিড-শৈলির সারি সমর্থন করে। ডেমোতে দশ হাজার রেকর্ড রয়েছে।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` একটি `{ init, reveal, unmount }` ফেরত দেয়।
+alMXMSOYY4FngnAw02GBhw `view`-এর মধ্যে `scrollView(inner)` পাঠানো হয়; `list` হলো অপশনগুলো ধারণকারী এলিমেন্ট, সাধারণত এটিই `inner`।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` হলো প্রতি সারির আনুমানিক উচ্চতা, পিক্সেলে; এতে গ্রিডের ব্যবধান অন্তর্ভুক্ত নেই। একাধিক কলামের গ্রিডের জন্য `grid = true` পাঠান।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` সরাসরি চাইল্ড এলিমেন্টগুলো সমন্বিতভাবে আপডেট করে; পরিসরে শুরুর পয়েন্টটি অন্তর্ভুক্ত থাকে, শেষের পয়েন্টটি অন্তর্ভুক্ত থাকে না। ক্লিক করার সময় স্থানীয় ক্রমসংখ্যার সঙ্গে `start` যোগ করতে হবে।
+2dMG16sg98fDm4mUz449Wg `init(count)` ডেটা পরিবর্তনের পর অবস্থান রিসেট করে। সর্বাধিক 32টি আইটেম থাকলে সবগুলো সরাসরি রেন্ডার করে।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` নির্দিষ্ট আইটেমে পৌঁছে যায়; ডিফল্টভাবে শুধু প্রয়োজনীয় দূরত্ব স্ক্রোল করে, অথবা মাঝখানে কেন্দ্রীভূত করতে `'center'` পাঠানো যায়।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` লিসেনারগুলো অপসারণ করে এবং প্লেসহোল্ডার স্টাইল পুনরুদ্ধার করে; তালিকার চাইল্ড এলিমেন্টগুলো কল করা পক্ষই পরিচালনা করে।
+@README.md/ca/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Llista virtual
+R_vN0sasauJOBYDP2VBBRQ Combinat amb `Scroll`, renderitza llistes llargues segons l'àrea visible i admet línies amb retorn de carro i files en graella d'alçada uniforme. La demostració inclou deu mil registres.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` retorna `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` rep `scrollView(inner)`; `list` és l'element que conté les opcions i, normalment, coincideix amb `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` és l'alçada estimada de cada fila, en píxels i sense incloure l'espaiament entre files de la graella. Per a graelles amb diverses columnes, passeu `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` actualitza de manera síncrona els fills directes; l'interval inclou l'inici però no pas el final. En fer-hi clic, cal afegir `start` al número d'ordre local.
+2dMG16sg98fDm4mUz449Wg `init(count)` reinicia la posició quan canvien les dades. Si hi ha com a màxim 32 elements, els renderitza tots directament.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` desplaça fins a l'element especificat. Per defecte, només fa el desplaçament necessari; també es pot passar `'center'` per centrar-lo.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` cancel·la els escoltadors i restaura l'estil dels marcadors d'espai; els fills de la llista els gestiona qui la crida.
+@README.md/ckb/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList لیستی مەجازی
+R_vN0sasauJOBYDP2VBBRQ لەگەڵ `Scroll` بەکاربهێنرێت بۆ ڕەندەرکردنی لیستێکی درێژ تەنها لە سنووری بینراودا؛ پشتگیری لە هێڵشکاندن و ڕیزەتۆڕییە هاوبەرزییەکان دەکات. نموونەکە دە هەزار تۆمار لەخۆدەگرێت.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ئەمە دەگەڕێنێتەوە: `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` بە `scrollView(inner)` دەدرێت؛ `list` ئەو توخمەیە کە هەڵگری هەڵبژاردەکانە و زۆرجار هەر `inner` ـە.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` بەرزیی خەمڵێنراوی هەر ڕیزێکە بە پیکسڵ، بەبێ دووریی نێوان تۆڕ. بۆ تۆڕی چەندستوونە `grid = true` بنێرە.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` توخمە ڕاستەوخۆ منداڵەکان بە شێوەی هاوکات نوێ دەکاتەوە؛ مەوداکە خاڵی دەستپێک لەخۆدەگرێت بەڵام خاڵی کۆتایی نا. لەکاتی کلیککردندا، پێویستە ژمارەی ناوخۆیی بە `start` زیاد بکرێت.
+2dMG16sg98fDm4mUz449Wg `init(count)` دوای گۆڕانی داتا شوێنەکان دەنوێنێتەوە. ئەگەر ژمارەکە زیاتر لە 32 نەبێت، هەموویان ڕاستەوخۆ ڕەندەر دەکات.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` خۆی دەگەیەنێتە توخمی دیاریکراو؛ بە شێوەی بنەڕەتی تەنها ئەو دوورییە دەجووڵێنێت کە پێویستە، هەروەها دەتوانیت `'center'` بنێریت بۆ ناوەندکردن.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` گوێگرتن هەڵدەوەشێنێتەوە و شێواوی شوێنگرتن دەگەڕێنێتەوە؛ بەڕێوەبردنی توخمە منداڵەکانی لیست بە ئەنجامدەرەوەیە.
+@README.md/cs/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Virtuální seznam
+R_vN0sasauJOBYDP2VBBRQ V kombinaci s `Scroll` vykresluje dlouhý seznam podle aktuálně viditelné oblasti a podporuje řádkování i mřížkové řádky o stejné výšce. Ukázka obsahuje deset tisíc záznamů.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` vrací `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` přijímá `scrollView(inner)`, `list` je prvek obsahující možnosti, obvykle tedy `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` udává odhadovanou výšku každého řádku v pixelech, bez odstupů mřížky. Pro vícesloupcovou mřížku předejte `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` synchronně aktualizuje přímé podprvky; rozsah zahrnuje počáteční hodnotu, ale nikoli koncovou. Při kliknutí přičtěte k místnímu pořadovému číslu `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` po změně dat resetuje polohu. Při maximálně 32 položkách se rovnou vykreslí všechny.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` posune na zadanou položku. Ve výchozím nastavení se posune pouze o nutnou vzdálenost; lze také předat `'center'` pro zarovnání na střed.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` odhlásí posluchače a obnoví zástupné styly. Podprvky seznamu spravuje volající kód.
+@README.md/cy/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Rhestr Firtuol
+R_vN0sasauJOBYDP2VBBRQ Gyda `Scroll`, mae'n rhoi cynnwys rhestr hir yn ôl yr ardal weladwy, gan gefnogi newid llinell a rhesi grid â'r un uchder. Mae'r demo yn cynnwys deg mil o gofnodion.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` yn dychwelyd `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` yn derbyn `scrollView(inner)`, ac mae `list` yn elfen sy'n cynnwys yr opsiynau, fel arfer `inner` ei hun.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` yw uchder amcangyfrifol pob rhes, mewn pixelau, heb y bwlch rhwng gridiau. Ar gyfer gridiau amlgolofn, pasiwch `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` yn diweddaru elfennau isod uniongyrchol mewn modd cydsynol, gan gynnwys y pwynt cychwyn ond heb y pwynt terfyn. Wrth glicio, rhaid ychwanegu `start` at y rhif lleol.
+2dMG16sg98fDm4mUz449Wg `init(count)` yn ailosod y safle ar ôl i'r data newid. Pan fo hyd at 32 eitem, mae'n rhoi cynnwys pob un yn uniongyrchol.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` yn pwyntio at yr eitem benodol; yn ddiofyn, mae'n sgrolio'r pellter angenrheidiol yn unig, ond gellir hefyd basio `'center'` i'w ganoli.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` yn canslo'r gwrando ac yn adfer y steilau lleoli; mae'r elfennau isod yn y rhestr yn cael eu rheoli gan y galw.
+@README.md/da/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuel liste
+R_vN0sasauJOBYDP2VBBRQ Kombineres med `Scroll` til at gengive lange lister inden for det synlige område, med understøttelse af linjeskift og rækker i et gitter med ens højde. Demonstrationen indeholder ti tusind poster.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnerer `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` modtager `scrollView(inner)`, og `list` er det element, der rummer valgmulighederne, som regel netop `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` er den estimerede højde for hver række i pixel, eksklusiv afstand mellem gitterelementer. Angiv `grid = true` for et gitter med flere kolonner.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` opdaterer synkront de direkte underordnede elementer; omfanget inkluderer startpositionen, men ikke slutpositionen. Ved klik skal det lokale indeks lægges sammen med `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` nulstiller positionen efter ændret data. Ved højst 32 elementer gengives de alle direkte.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` flytter til den angivne post. Standardadferden er kun at rulle den nødvendige afstand, men man kan også angive `'center'` for at centrere.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` fjerner lytterne og gendanner pladsholderstilene. De underordnede listeelementer administreres af den kaldende part.
+@README.md/de/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Virtuelle Liste
+R_vN0sasauJOBYDP2VBBRQ In Kombination mit `Scroll` werden lange Listen nur im sichtbaren Bereich gerendert. Zeilenumbrüche und gleich hohe Gitterzeilen werden unterstützt. Die Demo umfasst zehntausend Datensätze.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` gibt `{ init, reveal, unmount }` zurück.
+alMXMSOYY4FngnAw02GBhw `view` übernimmt `scrollView(inner)`; `list` ist das Element für die Einträge, in der Regel `inner` selbst.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ist die geschätzte Zeilenhöhe in Pixeln, ohne Gitterabstand. Für ein mehrspaltiges Gitter `grid = true` übergeben.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` aktualisiert die direkten Kindknoten synchron; der Bereich enthält den Start, nicht den Endpunkt. Beim Klick den lokalen Index um `start` verschieben.
+2dMG16sg98fDm4mUz449Wg `init(count)` setzt die Scrollposition nach Datenänderung zurück. Bei höchstens 32 Einträgen werden alle direkt gerendert.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` scrollt zum angegebenen Eintrag; standardmäßig nur die nötige Distanz, alternativ `'center'` übergeben zum Zentrieren.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` entfernt die Listener und stellt die Platzhalterformate wieder her; die Kindknoten der Liste werden vom Aufrufer verwaltet.
+@README.md/el/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Εικονική λίστα
+R_vN0sasauJOBYDP2VBBRQ Χρησιμοποιείται μαζί με το `Scroll` για την απόδοση μακριών λιστών εντός του ορατού εύρους, υποστηρίζοντας γραμμές με αρίθμηση και γραμμές πλέγματος ίσου ύψους. Η επίδειξη περιλαμβάνει δέκα χιλιάδες καταχωρίσεις.
+UyF_YWwUL0repiGLfaGVaA Το `VirtualList(view, list, estimate, render, grid = false)` επιστρέφει `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw Το `view` λαμβάνει το `scrollView(inner)`, ενώ το `list` είναι το στοιχείο που περιέχει τις επιλογές και συνήθως είναι το ίδιο το `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw Το `estimate` είναι το εκτιμώμενο ύψος κάθε γραμμής σε εικονοστοιχεία, χωρίς το διάστημα μεταξύ των στοιχείων του πλέγματος. Για πλέγματα πολλαπλών στηλών, ορίστε `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw Το `render(start, end)` ενημερώνει συγχρονισμένα τα άμεσα υποστοιχεία. Το εύρος περιλαμβάνει το σημείο εκκίνησης αλλά όχι το σημείο λήξης. Κατά το κλικ, ο τοπικός αριθμός σειράς πρέπει να προσαυξηθεί κατά `start`.
+2dMG16sg98fDm4mUz449Wg Το `init(count)` επαναφέρει τη θέση μετά την αλλαγή των δεδομένων. Όταν υπάρχουν το πολύ 32 στοιχεία, αποδίδονται απευθείας όλα.
+wNKFHpxhrONA0PYnabO2RA Το `reveal(index, block)` μετατοπίζει την προβολή στο καθορισμένο στοιχείο. Προεπιλεγμένα, πραγματοποιεί μόνο την απαραίτητη κύλιση· μπορεί επίσης να χρησιμοποιηθεί η τιμή `'center'` για κέντρο.
+SvDAdYbjK-bcI-dMlfuwQg Το `unmount()` καταργεί την παρακολούθηση και επαναφέρει το στυλ των στοιχείων κράτησης θέσης. Τα υποστοιχεία της λίστας διαχειρίζονται από την κλήτρια πλευρά.
+@README.md/en/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList
+R_vN0sasauJOBYDP2VBBRQ Works with `Scroll` to render long lists by visible range, supporting wrapping and fixed-height grid rows. The demo contains ten thousand records.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returns `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` is passed `scrollView(inner)`, and `list` is the element that holds the items, usually `inner` itself.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` is the estimated height per row in pixels, excluding grid gaps. For multi-column grids, pass `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` synchronously updates the direct child elements; the range includes the start and excludes the end. On click, add `start` to the local index.
+2dMG16sg98fDm4mUz449Wg `init(count)` resets the position after data changes. With up to 32 items, all are rendered directly.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` scrolls to the specified item; by default it scrolls only the necessary distance, or you can pass `'center'` to center it.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` removes listeners and restores placeholder styles; the list's child elements are managed by the caller.
+@README.md/eo/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Virtuala listo
+R_vN0sasauJOBYDP2VBBRQ Kun `Scroll`, ĝi rendigas longajn listojn laŭ la videbla areo, subtenante linioŝanĝojn kaj egale altajn kradajn liniojn. La demonstraĵo enhavas dek mil registrojn.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnas `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` ricevas `scrollView(inner)`; `list` estas la elemento enhavanta la opciojn, kutime simple `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` estas la taksita alteco de ĉiu linio en pikseloj, ne inkluzive de kradaj spacoj. Por plurkoluma krado, transdonu `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` sinkrone ĝisdatigas la rektajn subelementojn; la intervalo inkluzivas la komencon sed ne la finon. Por klako, aldonu `start` al la loka sekvonumero.
+2dMG16sg98fDm4mUz449Wg `init(count)` restarigas la pozicion post datumŝanĝo. Se estas plej multe 32 elementoj, ĉiuj estas rekte rendiritaj.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` poziciigas al la indikita elemento; defaŭlte ĝi ruligas nur la necesan distancon, sed oni povas ankaŭ transdoni `'center'` por centrigi.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` nuligas la aŭskultadon kaj restarigas la rezervan stilon; la subelementojn de la listo administras la vokanto.
+@README.md/es/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Lista virtual
+R_vN0sasauJOBYDP2VBBRQ Combinada con `Scroll`, renderiza listas largas según el rango visible, con soporte para flujo de líneas y filas de cuadrícula de igual altura. La demostración incluye diez mil registros.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` devuelve `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` recibe `scrollView(inner)`; `list` es el elemento que contiene los elementos de la lista, normalmente `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` es la altura estimada por fila, en píxeles, sin incluir el espaciado de la cuadrícula. Para una cuadrícula de varias columnas, pasar `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` actualiza de forma síncrona los hijos directos; el rango incluye el inicio y excluye el fin. Al hacer clic, hay que sumar `start` al índice local.
+2dMG16sg98fDm4mUz449Wg `init(count)` reinicia la posición tras un cambio en los datos. Con hasta 32 elementos, se renderizan todos directamente.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` posiciona el elemento indicado; por defecto solo desplaza la distancia necesaria, aunque también se puede pasar `'center'` para centrarlo.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` desregistra los oyentes y restaura los estilos de marcador de posición; la gestión de los hijos de la lista corresponde al llamador.
+@README.md/et/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuaalne loend
+R_vN0sasauJOBYDP2VBBRQ Kasutatakse koos `Scroll`-iga, et renderdata pikki loendeid nähtava vaatevälja põhjal; toetab ridade murdmist ja võrdse kõrgusega ruudustikuridu. Näites on kümme tuhat kirjet.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` tagastab `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view`-ile edastatakse `scrollView(inner)`; `list` on element, mis mahutab valikud, tavaliselt just `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` on iga rea hinnanguline kõrgus pikslites, ruudustiku vahekauguseid arvestamata. Mitme veeruga ruudustiku korral edastage `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` uuendab sünkroonselt otsealamelemente; vahemik sisaldab alguspunkti, kuid mitte lõpppunkti. Klõpsamisel tuleb kohalikule indekstile lisada `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` nobutab asukoha andmete muutumisel. Kuni 32 elemendi korral renderdatakse need kõik otse.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` suunab vaate määratud elemendile; vaikimisi keritakse ainult vajalikku vahemaa, kuid võib edastada ka `'center'`, et element vaatekeskele tuua.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` eemaldab kuulajad ja taastab hoidikustilist; loendi alamelementide haldab kutsuja.
+@README.md/eu/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Zerrenda birtuala
+R_vN0sasauJOBYDP2VBBRQ `Scroll` osagaiarekin batera, zerrenda luzeak ikusgai dagoen tartean errendatzen ditu; lerro-aldaketak eta altuera bereko sareta-lerroak onartzen ditu. Demok hamar mila erregistro ditu.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` funtzioak `{ init, reveal, unmount }` itzultzen du.
+alMXMSOYY4FngnAw02GBhw `view` parametroak `scrollView(inner)` jasotzen du; `list` parametroa aukerak barne hartzen dituen elementua da, eta normalean `inner` bera da.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` parametroak lerro bakoitzaren altuera estimatua adierazten du, pixeletan, sareta-tartekaturik barne hartu gabe. Zutabe anitzeko sareta bat erabiltzeko, pasa `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` funtzioak zuzeneko azpielementuak sinkronikoki eguneratzen ditu; tartea hasierako indizea barne hartzen du, amaierakoa izan ezik. Klik egitean, tokiko indizeari `start` gehitu behar zaio.
+2dMG16sg98fDm4mUz449Wg `init(count)` funtzioak posizioa berrabiarazten du datuak aldatu ondoren. Gehienez 32 elementu badira, guztiak zuzenean errendatzen ditu.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` funtzioa adierazitako elementura kokatzen du; lehenetsita, behar den distantzia bakarrik eskulatzen du, baina `'center'` balioa pasatuz gero, elementua erdian jartzen du.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` funtzioak entzuleak kentzen ditu eta leku-izendapenaren estiloa lehengoratzen du; zerrendaren azpielementuak deitzaileak kudeatzen ditu.
+@README.md/fa/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList فهرست مجازی
+R_vN0sasauJOBYDP2VBBRQ در ترکیب با `Scroll`، فهرست‌های بلند را بر اساس محدودهٔ قابل‌مشاهده رندر می‌کند و از سطرهای چندخطی و ردیف‌های شبکه‌ای با ارتفاع یکسان پشتیبانی می‌کند. نمایش شامل ده‌هزار رکورد است.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` مقادیر `{ init, reveal, unmount }` را برمی‌گرداند.
+alMXMSOYY4FngnAw02GBhw `view` باید `scrollView(inner)` را دریافت کند؛ `list` نیز عنصری است که گزینه‌ها را در خود جای می‌دهد و معمولاً همان `inner` است.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ارتفاع تخمینی هر ردیف را برحسب پیکسل تعیین می‌کند و فاصلهٔ بین ردیف‌های شبکه‌ای را شامل نمی‌شود. برای شبکهٔ چندستونی، `grid = true` را ارسال کنید.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` زیرعناصر مستقیم را به‌صورت هم‌زمان به‌روزرسانی می‌کند؛ محدوده شامل نقطهٔ شروع است اما نقطهٔ پایان را دربرنمی‌گیرد. هنگام کلیک، شمارهٔ محلی باید با `start` جمع شود.
+2dMG16sg98fDm4mUz449Wg `init(count)` پس از تغییر داده‌ها، موقعیت را بازنشانی می‌کند. اگر تعداد موارد حداکثر 32 باشد، همهٔ آن‌ها مستقیماً رندر می‌شوند.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` فهرست را به مورد مشخص‌شده می‌برد. به‌طور پیش‌فرض فقط به‌اندازهٔ لازم اسکرول می‌کند؛ همچنین می‌توان `'center'` را ارسال کرد تا مورد در مرکز قرار گیرد.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` گوشه‌دادن‌ها را لغو کرده و حالت جای‌نگار را بازنشانی می‌کند؛ زیرعناصر فهرست را فراخواننده مدیریت می‌کند.
+@README.md/fi/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuaaliluettelo
+R_vN0sasauJOBYDP2VBBRQ Käytettynä yhdessä `Scroll`-komponentin kanssa renderöi pitkiä luetteloita näkyvän alueen perusteella. Tukee rivinvaihtoa ja yhtä korkeita ruudukkorivejä. Esimerkissä on kymmenentuhatta merkintää.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` palauttaa `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view`-parametrina annetaan `scrollView(inner)`, ja `list` on elementti, joka sisältää vaihtoehdot, yleensä `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` määrittää rivin arvioitu korkeus pikseleinä, ilman ruudukon välejä. Monisarakkeiselle ruudukolle anna `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` päivittää suorat lapsialkiot synkronisesti. Alue sisältää alkupisteen mutta ei loppupistettä. Napsautuksessa paikallinen järjestysnumero lisätään `start`-arvoon.
+2dMG16sg98fDm4mUz449Wg `init(count)` nollaa sijainnin, kun data muuttuu. Enintään 32 kohdan tapauksessa renderöidään kaikki suoraan.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` siirtää näkymän haluttuun kohtaan. Oletusarvolla vieritetään vain tarvittava matka; voidaan myös antaa `'center'` kesittämistä varten.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` poistaa kuuntelijat ja palauttaa placeholder-tyylit. Luettelon lapsialkioiden hoidosta vastaa kutsuja.
+@README.md/fr/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Liste virtuelle
+R_vN0sasauJOBYDP2VBBRQ À utiliser avec `Scroll` pour rendre une longue liste selon la zone visible, avec prise en charge des retours à la ligne et des lignes en grille de hauteur égale. La démo inclut dix mille enregistrements.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` renvoie `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` reçoit `scrollView(inner)` ; `list` est l'élément contenant les options, généralement `inner` lui-même.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` correspond à la hauteur estimée de chaque ligne, en pixels, sans compter l'espacement de la grille. Pour une grille à plusieurs colonnes, passez `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` met à jour de manière synchrone les éléments enfants directs ; la plage inclut `start` mais exclut `end`. Lors d'un clic, il faut ajouter `start` au numéro d'index local.
+2dMG16sg98fDm4mUz449Wg `init(count)` réinitialise la position après une modification des données. Lorsque le nombre d'éléments est inférieur ou égal à 32, tous sont rendus directement.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` positionne la vue sur l'élément spécifié ; par défaut, seule la distance nécessaire est parcourue. On peut également passer `'center'` pour centrer l'élément.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` supprime les écouteurs et restaure le style des espaces réservés ; les éléments enfants de la liste sont gérés par l'appelant.
+@README.md/ga/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Liosta Fíorúil
+R_vN0sasauJOBYDP2VBBRQ Úsáidtear in éineacht le `Scroll` chun liosta fada a rindreáil de réir an raoin infheicthe; tacaíonn sé le rúilí agus le hailt gríde ar aon airde. Cuimsíonn an táscaire deich míle taifead.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ar ais `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` a sheolann `scrollView(inner)` isteach; is é `list` an t-eilimint ina bhfuil na roghanna, agus de ghnáth is é `inner` é.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ná meastachán ar airde gach línte, i bpicsil, gan spásáil an ghríde san áireamh. I gcás gríde ilcholúin, seol `grid = true` isteach.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` nuashonraíonn sé go comhuaineach na fo-eilimintí díreacha; cuimsíonn an raon an pointe tosaigh ach ní chuimsíonn sé an pointe deiridh. Nuair a chliceáiltear, caithfear `start` a chur leis an innéacs áitiúil.
+2dMG16sg98fDm4mUz449Wg `init(count)` athshocraíonn sé an suíomh tar éis don sonraí athrú. Má tá níos lú ná 32 eilimint ann, rindreálfar iad go léir go díreach.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` suímhíonn sé go dtí an t-eilimint shonraithe; den ghnáth scrollaíonn sé an t-éagán riachtanach amháin, ach féadfar `'center'` a sheoladh isteach chun é a lárnú.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` bhrisfidh sé na héisteoirí agus cuireann sé stíl an áitfhásta ar ais; is é an t-úsáideoir a bhíonn i gceannas ar fho-eilimintí an liosta.
+@README.md/gd/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Liosta Fhìor-riochdachaidh
+R_vN0sasauJOBYDP2VBBRQ Cleachd còmhla ri `Scroll` gus liosta fhada a thaisbeanadh a rèir na h-earrainn a tha ri fhaicinn; tha e a’ toirt taic do chuiridhean loidhne agus do shreathan grìd aig an aon àirde. Tha an taisbeanadh a’ gabhail a-steach deich mìle clàr.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` a’ tilleadh `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` a’ gabhail `scrollView(inner)`; `list` ’s e an eileamaid a ghlèidheidh na roghainnean, agus mar as trice ’s e `inner` fhèin a th’ ann.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ’s e àirde ro-innseach gach loidhne, ann am piogsail, gun an spàs eadar-loidhne grìd a ghabhail a-steach. Airson grìd ioma-cholbh, cuir a-steach `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` a’ ùrachadh nan eileamaidean-fo-sgìre dìreach gu co-leanailteach; tha an raon a’ gabhail a-steach an t-suidheachaidh-tòiseachaidh ach chan e an t-suidheachaidh-crìochnachaidh. Nuair a bhios briogadh a’ tachairt, feumar `start` a chur ris an t-àireamh shuidheachaidh ionadail.
+2dMG16sg98fDm4mUz449Wg `init(count)` a’ ath-shuidheachadh an t-suidheachaidh às dèidh don dàta atharrachadh. Ma tha 32 nì no nas lugha ann, thèid uile a thaisbeanadh sa bhad.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` a’ gluasad chun an nì shònraichte; mar bhun-roghainn cha tèil ach an astar a dh’fheumar a sgroladh, ach faodar `'center'` a chur a-steach gus a chur sa mheadhan.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` a’ toirt air falbh nan sealladair agus a’ tilleadh stoidhlichean nan àite-glèidhidh; ’s e an neach-cuir a bhios a’ dèiligeadh ri eileamaidean-fo-sgìre an liosta.
+@README.md/gl/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Lista virtual
+R_vN0sasauJOBYDP2VBBRQ Combínase con `Scroll` para renderizar listas longas dentro do rango visible, admitindo quebra de liña e filas de cuadrícula de altura uniforme. A demostración inclúe dez mil rexistros.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` devolve `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` recibe `scrollView(inner)`; `list` é o elemento que acolle as opcións, normalmente o propio `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` é a altura estimada de cada fila, en píxeles, sen incluír o espazado da cuadrícula. Para cuadrículas de varias columnas, pásase `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` actualiza de forma síncrona os fillos directos; o intervalo inclúe o punto de partida e exclúe o de chegada. Ao facer clic, cómpre engadir `start` ao índice local.
+2dMG16sg98fDm4mUz449Wg `init(count)` restablece a posición despois dun cambio nos datos. Cando hai no máximo 32 elementos, renderízanse todos directamente.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` despraza ata o elemento indicado. Por defecto, só se despraza a distancia necesaria; tamén se pode pasar `'center'` para centralo.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` retira os escoitas e restaura o estilo do espazo reservado. Os fillos da lista xestiónanos a parte que realiza a chamada.
+@README.md/gu/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList વર્ચ્યુઅલ યાદી
+R_vN0sasauJOBYDP2VBBRQ `Scroll` સાથે મેળવે, દૃશ્યમાન વિસ્તાર પ્રમાણે લાંબી યાદી રેન્ડર કરે છે; લાઇન-બ્રેક અને સમાન ઊંચાઈવાળી ગ્રિડ હરોળોને સપોર્ટ કરે છે. ડેમોમાં દસ હજાર રેકોર્ડ છે.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` પાછું આપે છે.
+alMXMSOYY4FngnAw02GBhw `view` માં `scrollView(inner)` પાસ કરો; `list` વિકલ્પો ધારણ કરતો એલિમેન્ટ છે અને સામાન્ય રીતે `inner` જ હોય છે.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` દરેક હરોળની અંદાજિત ઊંચાઈ છે, એકમ પિક્સેલ છે અને ગ્રિડનું અંતર સામેલ નથી. બહુ-કૉલમ ગ્રિડ માટે `grid = true` પાસ કરો.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` સીધા સબએલિમેન્ટ્સને સમકાલીન રીતે અપડેટ કરે છે; આ વિસ્તારમાં શરૂઆતનો સૂચકાંક સામેલ છે, પરંતુ અંતનો સૂચકાંક નથી. ક્લિક વખતે સ્થાનિક ક્રમ પર `start` ઉમેરવો પડે.
+2dMG16sg98fDm4mUz449Wg `init(count)` ડેટા બદલાયા બાદ સ્થાન રીસેટ કરે છે. વધુમાં વધુ 32 આઇટમ હોય ત્યારે બધાં સીધાં રેન્ડર કરે છે.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` સૂચિત આઇટમ પર પહોંચાડે છે. ડિફૉલ્ટમાં ફક્ત જરૂરી અંતર સુધી સ્ક્રોલ કરે છે; કેન્દ્રિત કરવા માટે `'center'` પણ પાસ કરી શકાય.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` લિસનર દૂર કરે છે અને પ્લેસહોલ્ડર સ્ટાઇલ પુનઃસ્થાપિત કરે છે; યાદીના સબએલિમેન્ટ્સનું વહન કૉલ કરનાર પક્ષ કરે છે.
+@README.md/he/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList רשימה וירטואלית
+R_vN0sasauJOBYDP2VBBRQ בשילוב עם `Scroll`, מציגה רשימה ארוכה בהתאם לתחום הנראה, ותומכת בשורות שמתחלפות שורה וברשתות שורות באותו גובה. בהדגמה יש עשרת אלפים רשומות.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` מחזיר `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` מקבל `scrollView(inner)`, ו-`list` הוא האלמנט שמכיל את האפשרויות, ובדרך כלל זה `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` הוא הגובה המשוער של כל שורה, בפיקסלים, ללא מרווחי הרשת. עבור רשתות בעמודים מרובים, מעבירים `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` מעדכן באופן סינכרוני את האלמנטים הישירים, הטווח כולל את נקודת ההתחלה אך אינו כולל את נקודת הסיום. בעת לחיצה, מוסיפים את `start` למספר הסידורי המקומי.
+2dMG16sg98fDm4mUz449Wg `init(count)` מאפס את המיקום לאחר שינוי הנתונים. כאשר יש עד 32 פריטים, מציגים את כולם ישירות.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` מכוון לפריט המצוין; ברירת המחדל היא לגלול רק את המרחק הנחוץ, ואפשר גם להעביר `'center'` כדי למרכז אותו.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` משחרר את האזנות ומחזיר את סגנון המקום למצב המקורי; את האלמנטים המשניים של הרשימה מנהל הצד הקורא.
+@README.md/hi/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList वर्चुअल सूची
+R_vN0sasauJOBYDP2VBBRQ `Scroll` के साथ दृश्य सीमा के अनुसार लंबी सूची रेंडर करता है, लाइन-ब्रेक और समान ऊँचाई वाली ग्रिड पंक्तियों का समर्थन करता है। डेमो में दस हज़ार रिकॉर्ड शामिल हैं।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` लौटाता है।
+alMXMSOYY4FngnAw02GBhw `view` में `scrollView(inner)` पास किया जाता है, और `list` वह एलिमेंट है जिसमें ऑप्शन रखे जाते हैं, जो आमतौर पर `inner` ही होता है।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` प्रति पंक्ति का अनुमानित ऊँचाई है, इकाई पिक्सेल, ग्रिड अंतराल शामिल नहीं है। मल्टी-कॉलम ग्रिड के लिए `grid = true` पास करें।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` सीधे चाइल्ड एलिमेंट्स को सिंक्रोनस रूप से अपडेट करता है; रेंज में शुरुआती बिंदु शामिल है, अंतिम बिंदु नहीं। क्लिक पर स्थानीय क्रम संख्या में `start` जोड़ना आवश्यक है।
+2dMG16sg98fDm4mUz449Wg `init(count)` डेटा परिवर्तन के बाद स्थिति को रीसेट करता है। अधिकतम 32 आइटम पर सभी को सीधे रेंडर किया जाता है।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` निर्दिष्ट आइटम पर जाता है; डिफ़ॉल्ट रूप से केवल आवश्यक दूरी तक स्क्रॉल होता है, या केंद्र में लाने के लिए `'center'` पास किया जा सकता है।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` लिसनर्स हटाता है और प्लेसहोल्डर स्टाइल को पुनर्स्थापित करता है; सूची के चाइल्ड एलिमेंट्स का प्रबंधन कॉलर द्वारा किया जाता है।
+@README.md/hr/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Virtualni popis
+R_vN0sasauJOBYDP2VBBRQ U kombinaciji s `Scroll`-om prikazuje duge popise isključivo unutar vidljivog područja, uz podršku za prijelom retka i mrežne retke jednake visine. Demonstracija obuhvaća deset tisuća zapisa.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` vraća `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` prima `scrollView(inner)`, a `list` je element koji sadrži opcije, obično upravo `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` je procijenjena visina svakog retka u pikselima, bez razmaka mreže. Za višestupčanu mrežu proslijedite `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` sinkronizirano ažurira izravne potomke; raspon uključuje početnu, ali ne i krajnju vrijednost. Pri kliku lokalni indeks treba povećati za `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` resetira položaj nakon promjene podataka. Ako je broj stavki najviše 32, sve se izravno prikazuju.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` pomiče prikaz do zadane stavke; zadano pomicanje obuhvaća samo nužnu udaljenost, a može se proslijediti i `'center'` za centriranje.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` uklanja slušatelje i vraća stil placeholdera; potomke popisa upravlja pozivatelj.
+@README.md/hu/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuális lista
+R_vN0sasauJOBYDP2VBBRQ `Scroll` komponenssel együtt hosszú listákat renderel a látható tartomány alapján, támogatja a sortörést és az egyenlő magasságú rácssorokat. A bemutató tízezer rekordot tartalmaz.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` a következőket adja vissza: `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` esetén adja át a `scrollView(inner)` értéket, `list` pedig az opciókat tartalmazó elem, amely általában maga `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` az egyes sorok becsült magassága pixelben, a rácsszintközök nélkül. Több oszlopos rács esetén adja át a `grid = true` értéket.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` szinkronban frissíti a közvetlen gyermekelemeket; a tartomány a kezdőértéket magában foglalja, a végértéket viszont nem. Kattintáskor a helyi sorszámhoz hozzá kell adni a `start` értékét.
+2dMG16sg98fDm4mUz449Wg `init(count)` az adatok módosulása után visszaállítja a pozíciókat. Legfeljebb 32 elem esetén mindet közvetlenül rendereli.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` az adott elemhez pozicionál; alapértelmezés szerint csak a szükséges távolságot görgeti el, de a `'center'` értékkel középre is állítható.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` lemondja az eseményfigyelést, és visszaállítja a helyettesítő stílusokat; a lista gyermekelemeinek kezelését a hívó fél végzi.
+@README.md/hy/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList վիրտուալ ցանկ
+R_vN0sasauJOBYDP2VBBRQ Միասին `Scroll`-ի հետ՝ երկար ցանկը վերարտադրվում է տեսանելի տիրույթի համաձայն, աջակցում է տողափոխությանը և հավասար բարձրությամբ ցանցային տողերին։ Ցուցադրությունը ներառում է տասը հազար գրառում։
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)`-ը վերադարձնում է `{ init, reveal, unmount }`։
+alMXMSOYY4FngnAw02GBhw `view`-ին փոխանցվում է `scrollView(inner)`-ը, իսկ `list`-ը տարբերակները տեղավորող տարրն է, որը սովորաբար հենց `inner`-ն է։
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate`-ը յուրաքանչյուր տողի գնահատված բարձրությունն է՝ պիքսելներով, առանց ցանցի միջև հեռավորության։ Բազմասյուն ցանցի դեպքում փոխանցեք `grid = true`։
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)`-ը համաժամանակյա թարմացնում է ուղղակի ենթատարրերը. միջակայքը ներառում է սկզբնական կետը, բայց չի ներառում վերջնականը։ Սեղմելիս տեղային համարը պետք է գումարել `start`-ին։
+2dMG16sg98fDm4mUz449Wg `init(count)`-ը տվյալների փոփոխությունից հետո վերականգնում է դիրքերը։ Երբ տարրերի թիվը առավելագույնը 32 է, բոլորը վերարտադրվում են անմիջապես։
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)`-ը տեղադրում է մատնանշված տարրը։ Ըստ ակնհայտի՝ սահում է միայն անհրաժեշտ հեռավորությամբ, սակայն կարելի է փոխանցել `'center'`՝ կենտրոնացնելու համար։
+SvDAdYbjK-bcI-dMlfuwQg `unmount()`-ը դադարեցնում է դիտարկումները և վերականգնում տեղապահող ոճավորումը։ Ցանկի ենթատարրերը կառավարվում են կանչող կողմի կողմից։
+@README.md/id/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Daftar virtual
+R_vN0sasauJOBYDP2VBBRQ Digunakan bersama `Scroll` untuk merender daftar panjang sesuai area yang terlihat, mendukung baris baru dan baris kisi dengan tinggi sama. Demo ini mencakup sepuluh ribu catatan.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` mengembalikan `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` menerima `scrollView(inner)`, sedangkan `list` adalah elemen yang menampung opsi, biasanya sama dengan `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` adalah perkiraan tinggi setiap baris dalam piksel, tidak termasuk spasi antar kisi. Untuk kisi multi-kolom, teruskan `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` memperbarui elemen anak langsung secara sinkron; rentang ini mencakup titik awal tetapi tidak mencakup titik akhir. Saat mengklik, nomor urut lokal perlu ditambah dengan `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` mengatur ulang posisi setelah data berubah. Jika jumlah item paling banyak 32, semua item akan langsung dirender.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` memposisikan ke item yang ditentukan. Secara default, hanya menggulir sejauh yang diperlukan; Anda juga dapat meneruskan `'center'` untuk menengahkan item.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` menghentikan pendengaran dan mengembalikan gaya placeholder. Elemen anak daftar dikelola oleh pemanggil.
+@README.md/is/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Sýndarlisti
+R_vN0sasauJOBYDP2VBBRQ Notað ásamt `Scroll` til að birta langa lista innan sjónmörkum; styður línubrot og jafnhæðar reitaraðir. Sýningin inniheldur tíu þúsund færslur.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` skilar `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` fær `scrollView(inner)` sem inntak, og `list` er elementið sem inniheldur valkostina, yfirleitt einmitt `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` er áætlað hæð hverrar línu í pixlum, án bilanna milli reita. Fyrir reitaraðir með fleiri dálka skal setja `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` uppfærir bein undirelement samstundis; bilið er lokað í byrjun en opið í enda. Við smellu skal leggja `start` við staðbundna raðnúmerið.
+2dMG16sg98fDm4mUz449Wg `init(count)` endurstillir staðsetninguna þegar gögnin breytast. Ef færslurnar eru 32 eða færri eru allar birtar beint.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` færir sýnina á tiltekna færslu. Sjálfgefið er að fletta aðeins það sem nauðsynlegt er, en einnig má setja `'center'` til að miðja hana.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` aflýsir hlustunum og endurstillir staðgengilsstíla; undirelement listans eru stjórnað af þeim sem kallar á aðferðina.
+@README.md/it/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Elenco virtuale
+R_vN0sasauJOBYDP2VBBRQ Abbinato a `Scroll`, renderizza elenchi lunghi in base all'area visibile, supportando righe a più linee e righe a griglia di altezza uniforme. La demo include diecimila record.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` restituisce `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` riceve `scrollView(inner)`; `list` è l'elemento che contiene le opzioni, solitamente proprio `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` indica l'altezza stimata per ogni riga, in pixel, escluso lo spazio tra le celle della griglia. Per le griglie a più colonne, passare `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` aggiorna in modo sincrono i figli diretti; l'intervallo include il punto iniziale ed esclude quello finale. Per i clic, è necessario aggiungere `start` all'indice locale.
+2dMG16sg98fDm4mUz449Wg `init(count)` azzera la posizione quando i dati cambiano. Con al massimo 32 elementi, li renderizza tutti direttamente.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` posiziona lo scorrimento all'elemento specificato; per impostazione predefinita, scorre solo la distanza necessaria, ma si può passare `'center'` per centrarlo.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` rimuove i listener e ripristina lo stile segnaposto; i figli dell'elenco sono gestiti dal chiamante.
+@README.md/ja/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList 仮想リスト
+R_vN0sasauJOBYDP2VBBRQ `Scroll` と組み合わせて表示範囲に応じて長いリストをレンダリングします。改行と等高グリッド行に対応します。デモには1万件のレコードが含まれています。
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` は `{ init, reveal, unmount }` を返します。
+alMXMSOYY4FngnAw02GBhw `view` には `scrollView(inner)` を渡し、`list` はオプションを格納する要素で、通常は `inner` 自体です。
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` は各行の推定高さをピクセル単位で指定します（グリッドの行間距離は含まれません）。複数列グリッドの場合は `grid = true` を渡します。
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` は直接の子要素を同期的に更新します。範囲は開始位置を含み終了位置は含みません。クリック時はローカルインデックスに `start` を加算する必要があります。
+2dMG16sg98fDm4mUz449Wg `init(count)` はデータ変更後に位置をリセットします。32項目以内の場合はすべて直接レンダリングします。
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` は指定項目にスクロールします。デフォルトでは必要な分だけスクロールしますが、`'center'` を渡すと中央に配置できます。
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` はリスナーを解除しプレースホルダーのスタイルを元に戻します。リストの子要素は呼び出し元が管理します。
+@README.md/ka/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ვირტუალური სია
+R_vN0sasauJOBYDP2VBBRQ `Scroll`-თან ერთად გრძელ სიას ჩანსი დიაპაზონის მიხედვით ატვირთავს; მხარს უჭერს სტრიქონების გატეხვასა და თანაბარი სიმაღლის ბადის სტრიქონებს. დემოში ათი ათასი ჩანაწერია.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` აბრუნებს `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view`-ში გადაეცემა `scrollView(inner)`, ხოლო `list` არის ელემენტი, რომელშიც ვარიანტებია მოთავსებული და, როგორც წესი, სწორედ `inner`-ია.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` არის თითოეული სტრიქონის დაახლოებითი სიმაღლე პიქსელებში, ბადის სტრიქონებს შორის მანძილის გარეშე. მრავალსვეტიანი ბადისთვის გადაეცით `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` სინქრონულად განაახლებს პირდაპირ შვილელემენტებს; დიაპაზონი მოიცავს საწყის ინდექსს, მაგრამ არა ბოლოს. დაწკაპუნებისას ლოკალურ ინდექსს უნდა დაუმატოთ `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` მონაცემების ცვლილების შემდეგ აწყობს პოზიციას. 32-მდე ელემენტის შემთხვევაში ყველა პირდაპირ იტვირთება.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` მითითებულ ელემენტზე აადგილებს; ნაგულისხმევად მხოლოდ აუცილებელ მანძილზე ატრიალებს, თუმცა შეგიძლიათ გადასცეთ `'center'` ცენტრში მოსაქცევად.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` აუქმებს მონიტორინგს და აღადგენს პლაცჰოლდერის სტილს; სიის შვილელემენტების მართვა მომხმარებელს ეკისრება.
+@README.md/kk/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList виртуалды тізімі
+R_vN0sasauJOBYDP2VBBRQ `Scroll` компонентімен бірге ұзын тізімді көрінетін аймаққа қарай рендерлейді, жол ауыстыру мен тең биіктіктегі тор жолдарын қолдайды. Демонстрацияда он мың жазба бар.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` нысанын қайтарады.
+alMXMSOYY4FngnAw02GBhw `view` параметріне `scrollView(inner)` беріледі, ал `list` — опцияларды сақтайтын элемент, әдетте ол `inner` болады.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — әр жолдың шамадан биіктігі, пиксельмен; тор жолдары арасындағы арақашықтықты қамтымайды. Көп бағанды тор үшін `grid = true` беріңіз.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` тікелей бала элементтерді синхронды түрде жаңартады; аралық бастапқы индексті қамтиды, аяққы индексті қамтымайды. Басқан кезде жергілікті нөмірге `start` қосу керек.
+2dMG16sg98fDm4mUz449Wg `init(count)` деректер өзгергеннен кейін позицияны қалпына келтіреді. Ең көбі 32 элемент болғанда, бәрі бірден рендерленеді.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` белгіленген элементке ауысады; әдетте тек қажетті қашықтыққа жылжиды, ортаға орналастыру үшін `'center'` беруге болады.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` тыңдаушыларды алып тастап, орынбасар стилдерді қалпына келтіреді; тізімнің бала элементтерін шақырушы жақ басқарады.
+@README.md/km/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList បញ្ជីនិម្មិត
+R_vN0sasauJOBYDP2VBBRQ ភ្ជាប់ `Scroll` ដើម្បីរ៉េនឌ័របញ្ជីវែងតាមតំបន់មើលឃើញ គាំទ្រការប្ដូរបន្ទាត់ និងជួរឈរបណ្ដាញកម្ពស់ស្មើគ្នា។ ការបង្ហាញរួមមានកំណត់ទិន្នន័យ ១០,០០០ កំណត់។
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ត្រឡប់ `{ init, reveal, unmount }`។
+alMXMSOYY4FngnAw02GBhw `view` បញ្ចូល `scrollView(inner)` ចូល ចំណែក `list` ជាធាតុដែលផ្ទុកជម្រើស ជាទូទៅគឺ `inner`។
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ជាកម្ពស់ប៉ាន់ស្មានសម្រាប់បន្ទាត់នីមួយៗ ជាភីកសែល មិនរាប់ចន្លោះបណ្ដាញ។ សម្រាប់បណ្ដាញច្រើនជួរ បញ្ចូល `grid = true`។
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ធ្វើបច្ចុប្បន្នភាពធាតុកូនផ្ទាល់ដោយស៊ីនគ្នា ចន្លោះរួមចំណុចដើម មិនរួមចំណុចចប់។ នៅពេលចុច ត្រូវបូក `start` ទៅលេខក្នុងតំបន់។
+2dMG16sg98fDm4mUz449Wg `init(count)` កំណត់ទីតាំងឡើងវិញបន្ទាប់ពីទិន្នន័យផ្លាស់ប្ដូរ។ នៅពេលមាន 32 ឬតិចជាងនេះ រ៉េនឌ័រទាំងអស់តែម្ដង។
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` កំណត់ទីតាំងទៅធាតុដែលបានកំណត់ ស្តង់ដាររុលតែចម្ងាយចាំបាច់ អាចបញ្ចូល `'center'` ដើម្បីដាក់កណ្ដាល។
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ដកការស្ដាប់ និងស្ដាររចនាប័ទ្មតំណាង ធាតុកូនរបស់បញ្ជីគឺភាគីហៅប្រើគ្រប់គ្រង។
+@README.md/kn/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ವರ್ಚುವಲ್ ಪಟ್ಟಿ
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ಜೊತೆ ಬಳಸಿದಾಗ ಕಾಣಿಸುವ ವ್ಯಾಪ್ತಿಗೆ ಅನುಗುಣವಾಗಿ ಉದ್ದನೆಯ ಪಟ್ಟಿಯನ್ನು ರೆಂಡರ್ ಮಾಡುತ್ತದೆ; ಸಾಲುಬದಲಾವಣೆ ಮತ್ತು ಸಮಉದ್ದದ ಗ್ರಿಡ್ ಸಾಲುಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ. ಪ್ರದರ್ಶನದಲ್ಲಿ ಹತ್ತು ಸಾವಿರ ರೆಕಾರ್ಡ್‌ಗಳಿವೆ.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ಮೌಲ್ಯವು `{ init, reveal, unmount }` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+alMXMSOYY4FngnAw02GBhw `view` ಗೆ `scrollView(inner)` ಅನ್ನು ನೀಡಿ; `list` ಆಯ್ಕೆಗಳನ್ನು ಒಳಗೊಂಡಿರುವ ಎಲಿಮೆಂಟ್ ಆಗಿದ್ದು, ಸಾಮಾನ್ಯವಾಗಿ ಅದೇ `inner` ಆಗಿರುತ್ತದೆ.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ಪ್ರತಿ ಸಾಲಿನ ಅಂದಾಜು ಎತ್ತರವಾಗಿದ್ದು, ಪಿಕ್ಸೆಲ್ ಘಟಕದಲ್ಲಿರುತ್ತದೆ ಮತ್ತು ಗ್ರಿಡ್ ಅಂತರವನ್ನು ಒಳಗೊಂಡಿರುವುದಿಲ್ಲ. ಬಹು-ಕಾಲಮ್ ಗ್ರಿಡ್‌ಗೆ `grid = true` ನೀಡಿ.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ನೇರ ಉಪಎಲಿಮೆಂಟ್‌ಗಳನ್ನು ಸಮಕಾಲದಲ್ಲಿ ನವೀಕರಿಸುತ್ತದೆ; ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಆರಂಭಿಕ ಮೌಲ್ಯ ಒಳಗೊಂಡಿದೆ, ಅಂತಿಮ ಮೌಲ್ಯ ಒಳಗೊಂಡಿಲ್ಲ. ಕ್ಲಿಕ್ ಮಾಡುವಾಗ ಸ್ಥಳೀಯ ಕ್ರಮಸಂಖ್ಯೆಗೆ `start` ಅನ್ನು ಸೇರಿಸಬೇಕು.
+2dMG16sg98fDm4mUz449Wg `init(count)` ಡೇಟಾ ಬದಲಾದ ನಂತರ ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸುತ್ತದೆ. ಗರಿಷ್ಠ 32 ಐಟಂ‌ಗಳಿದ್ದರೆ ಎಲ್ಲವನ್ನೂ ನೇರವಾಗಿ ರೆಂಡರ್ ಮಾಡುತ್ತದೆ.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ನಿರ್ದಿಷ್ಟ ಐಟಂ‌ಗೆ ಸ್ಥಾನಾಂತರಿಸುತ್ತದೆ; ಡೀಫಾಲ್ಟ್‌ನಲ್ಲಿ ಅಗತ್ಯವಾದಷ್ಟು ದೂರವಷ್ಟೇ ಸ್ಕ್ರೋಲ್ ಮಾಡುತ್ತದೆ, ಅಥವಾ ಮಧ್ಯಕ್ಕೆ ತರಲು `'center'` ನೀಡಬಹುದು.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ಲಿಸನರ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಸ್ಥಾನಧಾರಕ ಶೈಲಿಯನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸುತ್ತದೆ; ಪಟ್ಟಿಯ ಉಪಎಲಿಮೆಂಟ್‌ಗಳನ್ನು ಕರೆಯುವ ಪಕ್ಷವೇ ನಿರ್ವಹಿಸುತ್ತದೆ.
+@README.md/ko/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList 가상 목록
+R_vN0sasauJOBYDP2VBBRQ `Scroll`과 함께 사용하여 보이는 범위 내의 긴 목록을 렌더링하며, 줄 바꿈과 동일한 높이의 그리드 행을 지원합니다. 데모에는 1만 개의 레코드가 포함되어 있습니다.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)`는 `{ init, reveal, unmount }`를 반환합니다.
+alMXMSOYY4FngnAw02GBhw `view`에는 `scrollView(inner)`를 전달하고, `list`는 옵션을 담는 요소로 보통 `inner`를 사용합니다.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate`는 각 행의 예상 높이(픽셀 단위)로 그리드 간격은 포함하지 않습니다. 다중 열 그리드인 경우 `grid = true`를 전달합니다.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)`는 직접 자식 요소를 동기적으로 업데이트하며, 범위는 시작 지점을 포함하고 끝 지점은 포함하지 않습니다. 클릭 시에는 로컬 순번에 `start`를 더해야 합니다.
+2dMG16sg98fDm4mUz449Wg `init(count)`는 데이터가 변경된 후 위치를 재설정합니다. 최대 32개 항목일 경우 모든 항목을 직접 렌더링합니다.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)`은 지정된 항목으로 이동하며, 기본적으로 필요한 만큼만 스크롤합니다. `'center'`를 전달하여 중앙에 정렬할 수도 있습니다.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()`는 리스너를 해제하고 자리 표시자 스타일을 복원합니다. 목록의 자식 요소는 호출 측에서 관리합니다.
+@README.md/ku/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Lîsteya virtual
+R_vN0sasauJOBYDP2VBBRQ Bi temamkirina `Scroll`, lîsteyên dirêj li gorî qada dîtinê tên renderkirin; rêzbûn û rêzên torî yên bi heman bilindahî tên piştgirîkirin. Nîşandana deh hezar tomar dihewîne.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` vedigerîne.
+alMXMSOYY4FngnAw02GBhw `view` ji hêla `scrollView(inner)` ve tê dayîn; `list` hêmana ku vebijêran dihewîne ye, bi gelemperî jixwe `inner` e.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` bilindahiya texmînî ya her rêzê ye, bi yekeya pîkselê, bêyî valahiya torê. Ji bo tora pirstûnî `grid = true` bide.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` hêmanên zarok ên rasterast bi awayekî hevdem nû dike; navber destpêkê dihewîne, dawî na. Dema klîkê, rêzeza herêmî bi `start` re zêde bike.
+2dMG16sg98fDm4mUz449Wg `init(count)` piştî guherîna daneyan cihê nûve dike. Heta 32 hêmanan hemû rasterast tên renderkirin.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` xwe digihîne hêmana diyarkirî; bi xweber tenê ew qas dizivire ku pêwîst e, an jî `'center'` bide da ku di navînê de bide danîn.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` guhdarîyan jê dike û şêweyên cihgir vedigere; zarokên lîsteyê ji aliyê bangker ve tên rêvekirin.
+@README.md/ky/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList виртуалдык тизмеси
+R_vN0sasauJOBYDP2VBBRQ `Scroll` менен айкалышып, көрүнүү чегине жараша узун тизмени рендерлейт; сап алмашууну жана бирдей бийиктиктеги тор саптарын колдойт. Демонстрацияда он миң жазуу бар.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` кайтарат.
+alMXMSOYY4FngnAw02GBhw `view` ичине `scrollView(inner)` өткөрүлөт, `list` — тандоолорду камтыган элемент, адатта `inner` эле болот.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — ар бир саптын болжолдуу бийиктиги, пикселде, тор аралыгын камтыбайт. Көп тилктүү тор үчүн `grid = true` өткөрүлөт.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` түздөн-түз ички элементтерди синхрондуу жаңыртат; диапазон баштапкы чекитти камтыйт, аяккысын эмес. Басканда жергиликтүү номерге `start` кошулат.
+2dMG16sg98fDm4mUz449Wg `init(count)` маалымат өзгөргөндөн кийин ордун кайра баштап келет. Эң көп 32 элемент болсо, баары түз рендерленет.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` көрсөтүлгөн элементке алып келет; демейкиде зарыл аралыкка гана скроллдойт, `'center'` берсе борборго орнотот.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` угуп турууну токтотуп, орун ээлеп турган стилди калыбына келтирет; тизменин ички элементтерин чакыруучу башкарат.
+@README.md/lo/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ລາຍການສຳຜາດ
+R_vN0sasauJOBYDP2VBBRQ ໃຊ້ຮ່ວມກັບ `Scroll` ເພື່ອແຕ້ມລາຍການຍາວຕາມຂອບເຂດທີ່ເບິ່ງເຫັນ, ຮອງຮັບການຂຶ້ນຊ້າງ ແລະ ແຖວກຣິດຄວາມສູງເທົ່າກັນ. ຕົວຢ່າງມີໜຶ່ງໝື່ນບັນທຶກ.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ສົ່ງຄືນ `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw ສົ່ງ `view` ເຂົ້າ `scrollView(inner)`, `list` ແມ່ນອົງປະກອບທີ່ເກັບຕົວເລືອກ, ໂດຍທົ່ວໄປແມ່ນ `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ແມ່ນຄວາມສູງປະມານຂອງແຕ່ລະແຖວ, ໜ່ວຍເປັນພິກເຊວ, ບໍ່ລວມໄລຍະຫ່າງກຣິດ. ສຳລັບກຣິດຫຼາຍຄໍລຳ ໃຫ້ສົ່ງ `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ປັບປຸງອົງປະກອບລູກໂດຍກົງແບບສິ້ນເຊີງ, ຊ່ວງລວມຈຸດເລີ່ມ ແຕ່ບໍ່ລວມຈຸດຈົບ. ເມື່ອກົດ ຕ້ອງເພີ່ມ `start` ເຂົ້າກັບລຳດັບພາຍໃນ.
+2dMG16sg98fDm4mUz449Wg `init(count)` ລີເຊັດຕຳແໜ່ງຫຼັງຈາກຂໍ້ມູນປ່ຽນແປງ. ເມື່ອມີບໍ່ເກີນ 32 ຕົວ ຈະແຕ້ມທັງໝົດໂດຍກົງ.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ລາກໄປຫາຕົວທີ່ກຳນົດ, ໂດຍຄ່າເລີ່ມຕົ້ນຈະເລື່ອນພຽງໄລຍະທີ່ຈຳເປັນ, ຫຼື ສາມາດສົ່ງ `'center'` ເພື່ອຈັດກາງ.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ຍົກເລີກການຮັບຟັງ ແລະ ກັບຄືນຮູບແບບຕົວຢູ່, ອົງປະກອບລູກຂອງລາຍການຖືກຈັດການໂດຍຜູ້ເອີ້ນໃຊ້.
+@README.md/lt/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualVirtualus sąrašas
+R_vN0sasauJOBYDP2VBBRQ Derinant su `Scroll`, ilgą sąrašą atvaizduojama pagal matomą sritį; palaikomas eilučių keitimas ir vienodo aukščio tinklelio eilutės. Demonstracijoje – dešimt tūkstančių įrašų.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` grąžina `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` perduodama į `scrollView(inner)`, `list` – elementas, kuriame talpinamos parinktys, paprastai tai yra `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` – prognozuojamas eilutės aukštis pikseliais, be tinklelio tarpų. Kelių stulpelių tinkleliui nurodykite `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` sinchroniškai atnaujina tiesioginius dukterinius elementus; diapazonas apima pradžią, bet ne pabaigą. Spustelėjus vietinį indeksą reikia pridėti prie `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` po duomenų pasikeitimo iš naujo nustato padėtį. Kai elementų 32 ar mažiau, visi atvaizdomi tiesiogiai.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` nustato nurodytą elementą; pagal nutylėjimą suverčiama tik reikalingu atstumu, galima perduoti `'center'`, kad elementas būtų centruojamas.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` atšaukia stebėjimą ir atgauna rezervuotos vietos stilius; sąrašo dukterinius elementus valdo šaukiantysis.
+@README.md/lv/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuālais saraksts
+R_vN0sasauJOBYDP2VBBRQ Kopā ar `Scroll` renderē garu sarakstu redzamajā diapazonā; atbalsta rindu pārnesi un vienāda augstuma režģa rindas. Demonstrācijā ir desmit tūkstoši ierakstu.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` atgriež `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` saņem `scrollView(inner)`; `list` ir elements, kurā atrodas opcijas — parasti tas ir `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ir aplēstais rindas augstums pikseļos, neiekļaujot režģa starpattālumus. Vairāku kolonnu režģim norādiet `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` sinhroni atjaunina tiešos bērnelementus; diapazons ietver sākumpunktu, bet neietver beidzumpunktu. Noklikšķinot, lokālais numurs jāpieskaita ar `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` pēc datu izmaiņām atiestata pozīciju. Ja ir ne vairāk kā 32 elementi, tie tiek renderēti pilnībā.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` pārvieto skatu uz norādīto elementu; pēc noklusējuma tiek pārvietots tikai nepieciešamais attālums, bet var norādīt arī `'center'`, lai elementu izvietotu centrā.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` atceļ klausīšanos un atjauno aizstājējzīmju stilus; saraksta bērnelementus pārvalda izsaukējs.
+@README.md/mk/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList виртуална листа
+R_vN0sasauJOBYDP2VBBRQ Се комбинира со `Scroll` за рендерирање на долгите листи според видливата област, со поддршка за прелом на редови и редови во мрежа со еднакви висини. Демонстрацијата содржи десет илјади записи.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` враќа `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` прима `scrollView(inner)`, а `list` е елементот што ги содржи опциите, обично токму `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` е проценетата висина на секој ред во пиксели, без растојанијата меѓу колодите во мрежата. За повеќеколона мрежа, проткарајте `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` синхронизирано ги ажурира директните под-елементи; опсегот го вклучува почетниот, но не и крајниот индекс. При кликање, локалниот реден број треба да се зголеми за `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` ја ресетира позицијата по промена на податоците. Кога има најмногу 32 елемента, директно ги рендерира сите.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` го поставува фокусот на зададениот елемент; стандардно се поместува само потребното растојание, но може да се проткара и `'center'` за центрирање.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ги прекинува набљудувањата и ги враќа заступничките стилови; под-елементите на листата ги управува повикувачот.
+@README.md/ml/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList വെർച്വൽ ലിസ്റ്റ്
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ഉപയോഗിച്ച് കാണാനാകുന്ന പരിധിയിൽ മാത്രം ദീർഘ ലിസ്റ്റുകൾ റെൻഡർ ചെയ്യുന്നു; വരിമാറ്റവും തുല്യ ഉയരമുള്ള ഗ്രിഡ് വരികളും പിന്തുണയ്ക്കുന്നു. ഡെമോയിൽ പത്തായിരം റെക്കോർഡുകൾ ഉൾപ്പെടുന്നു.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` തിരികെ നൽകുന്നു.
+alMXMSOYY4FngnAw02GBhw `view`-ൽ `scrollView(inner)` കൈമാറുന്നു; `list` ഓപ്ഷനുകളെ ഉൾക്കൊള്ളുന്ന എലിമെന്റാണ്, സാധാരണയായി അത് `inner` തന്നെയാണ്.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ഓരോ വരിയുടെയും ഏകദേശ ഉയരമാണ്; യൂണിറ്റ് പിക്സലാണ്, ഗ്രിഡ് ഇടവേളകൾ ഇതിൽ ഉൾപ്പെടില്ല. മൾട്ടി-കോളം ഗ്രിഡ് ആണെങ്കിൽ `grid = true` കൈമാറുക.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` നേരിട്ടുള്ള സബ്-എലിമെന്റുകൾ സിങ്ക്രണൈസ് ചെയ്ത് അപ്ഡേറ്റ് ചെയ്യുന്നു; പരിധിയിൽ തുടക്കം ഉൾപ്പെടും, അവസാനം ഉൾപ്പെടില്ല. ക്ലിക്ക് ചെയ്യുമ്പോൾ ലോക്കൽ ഇൻഡെക്സിൽ `start` കൂട്ടിച്ചേർക്കണം.
+2dMG16sg98fDm4mUz449Wg `init(count)` ഡാറ്റ മാറിയ ശേഷം പൊസിഷൻ റീസെറ്റ് ചെയ്യുന്നു. പരമാവധി 32 ഇനങ്ങൾ വരെ ആണെങ്കിൽ എല്ലാം നേരിട്ട് റെൻഡർ ചെയ്യും.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` നിർദിഷ്ട ഇനത്തിലേക്ക് ലൊക്കേറ്റ് ചെയ്യുന്നു; ഡിഫോൾട്ടായി ആവശ്യമായ അളവിൽ മാത്രമേ സ്ക്രോൾ ചെയ്യൂ, കേന്ദ്രീകരിക്കാൻ `'center'` കൈമാറാം.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ലിസ്റ്റനിംഗ് നീക്കം ചെയ്യുകയും പ്ലേസ്‌ഹോൾഡർ സ്റ്റൈൽ പുനഃസ്ഥാപിക്കുകയും ചെയ്യുന്നു; ലിസ്റ്റിലെ സബ്-എലിമെന്റുകൾ കോളർ പക്കലുള്ളവയാണ് കൈകാര്യം ചെയ്യുന്നത്.
+@README.md/mn/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Виртуал жагсаалт
+R_vN0sasauJOBYDP2VBBRQ `Scroll`-той хослуулан харагдах хүрээнд урт жагсаалтыг рендерлэнэ. Мөр солих болон ижил өндөртэй торон мөрүүдийг дэмждэг. Үзүүлбэрт арван мянган бүртгэл багтсан байна.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` нь `{ init, reveal, unmount }` буцаана.
+alMXMSOYY4FngnAw02GBhw `view`-д `scrollView(inner)`-ийг дамжуулна. `list` нь сонголтуудыг агуулдаг элемент бөгөөд ихэвчлэн `inner` байдаг.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` нь мөр бүрийн тооцоолсон өндөр, нэгж нь пиксел, торны зайг багтаагүй. Олон баганы торны хувьд `grid = true` дамжуулна.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` нь шууд дэд элементүүдийг синхрон шинэчилнэ. Хүрээнд эхлэх цэг багтах боловч төгсгөх цэг багтахгүй. Даргах үед локал дарааллын дугаарт `start`-ыг нэмнэ.
+2dMG16sg98fDm4mUz449Wg `init(count)` нь өгөгдөл өөрчлөгдсөний дараа байрлалыг дахин тохируулна. Хамгийн ихдээ 32 элемент байвал бүгдийг шууд рендерлэнэ.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` нь заасан элемент рүү байршуулна. Анхдагчаар зөвхөн шаардлагатай хэмжээгээр скроллно. Мөн `'center'` дамжуулж төвт нь оруулж болно.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` нь сонсогчдыг хасан, орон зай эзлэгчийн хэвшлийг сэргээнэ. Жагсаалтын дэд элементүүдийг дуудлагч тал хянана.
+@README.md/mr/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList व्हर्च्युअल लिस्ट
+R_vN0sasauJOBYDP2VBBRQ `Scroll` सोबत वापरून दृश्यमान मर्यादेनुसार दीर्घ सूची रेंडर होते; रांगा बदलणे आणि समांतर जाळीदार रांगांना समर्थन आहे. प्रात्यक्षिक उदाहरणात दहा हजार नोंदी समाविष्ट आहेत.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` हे `{ init, reveal, unmount }` परत करते.
+alMXMSOYY4FngnAw02GBhw `view` मध्ये `scrollView(inner)` पाठवा; `list` हा पर्यायांना समाविष्ट करणारा घटक असून तो सामान्यतः `inner`च असतो.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ही प्रत्येक रांगेची अंदाजित उंची असून तिचे एकक पिक्सेल आहे; जाळीतील अंतराचा त्यात समावेश नाही. बहु-स्तंभीय जाळीसाठी `grid = true` पाठवा.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` थेट उपघटक तत्काळ अद्ययावत करते; या परासात सुरुवातीचा निर्देशांक समाविष्ट असून अंतिम निर्देशांक समाविष्ट नाही. क्लिक करताना स्थानिक क्रमांकात `start` जोडावे लागते.
+2dMG16sg98fDm4mUz449Wg `init(count)` हे डेटा बदलल्यानंतर स्थान पुन्हा सेट करते. कमाल 32 मूल्ये असल्यास सर्व थेट रेंडर केली जातात.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` हे निर्दिष्ट मूल्यावर स्थानांतरित करते; डीफॉल्टनुसार केवळ आवश्यक अंतर इतके स्क्रोल होते, तसेच मध्यवर्ती करण्यासाठी `'center'` पाठवता येते.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` हे श्रोते हटवते आणि स्थानधारक शैली पुन्हा लागू करते; सूचीतील उपघटकांचे व्यवस्थापन कॉलरकडून केले जाते.
+@README.md/ms/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Senarai maya
+R_vN0sasauJOBYDP2VBBRQ Digabungkan dengan `Scroll` untuk memaparkan senarai panjang mengikut julat yang kelihatan, menyokong baris baharu dan baris grid sama tinggi. Demonstrasi ini mengandungi sepuluh ribu rekod.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` mengembalikan `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` menerima `scrollView(inner)`, manakala `list` ialah elemen yang memuatkan pilihan, biasanya `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ialah anggaran ketinggian setiap baris dalam piksel, tidak termasuk jarak grid. Untuk grid berbilang lajur, hantar `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` mengemas kini secara segerak anak langsung; julat ini merangkumi titik permulaan tetapi tidak termasuk titik akhir. Apabila mengklik, tambahkan indeks tempatan dengan `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` menetapkan semula kedudukan selepas data berubah. Jika terdapat 32 item atau kurang, kesemuanya dipaparkan secara terus.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` menavigasi ke item yang ditentukan. Secara lalai, ia hanya menatal sejauh yang diperlukan; anda juga boleh menghantar `'center'` untuk memusatkannya.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` membatalkan pendengaran dan memulihkan gaya pemegang tempat; anak-anak senarai diuruskan oleh pihak yang memanggil.
+@README.md/my/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ဝိစ်ချူတယ်လစ် စာရင်းအင်း
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ကို အတူသုံး၍ ကြည့်ရှုနိုင်သော အနطاقအတွင်း ရှည်လျားသော စာရင်းအင်းကို ပြသပေးသည်။ ကျိုးသစ်သို့ ပြောင်းခြင်းနှင့် အမြင့်တူ ဂရစ်ဘတ် ကျိုးများကို ထောက်ပံ့သည်။ သရ္ဓပြချက်တွင် မှတ်တမ်း ၁၀,၀၀၀ ပါဝင်သည်။
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` သည် `{ init, reveal, unmount }` ကို ပြန်လည်ပေးသည်။
+alMXMSOYY4FngnAw02GBhw `view` သည် `scrollView(inner)` ကို ပေးသွင်းရသည်၊ `list` သည် ရွေးချယ်စရာများ ပါဝင်သော အစီမံခန့်ခွဲမှုဖြစ်ပြီး၊ ယေဘုယျအားဖြင့် `inner` ကိုယ်တိုင်ဖြစ်သည်။
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` သည် ကျိုးတစ်စီ၏ ခန့်မှန်းအမြင့်ဖြစ်ပြီး၊ ပီခ္ဆယ် ယူနစ်ဖြင့် ဖော်ပြကာ ဂရစ်ဘတ် ကွာဟချက် မပါဝင်။ မှိုးများသော ဂရစ်ဘတ်အတွက် `grid = true` ကို ပေးသွင်းရမည်။
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` သည် တိုက်ရိုက် သားအစီမံခန့်ခွဲမှုများကို အချိန်တူ အပ်ဒိတ်ပြုသည်၊ အပိုင်းအခြားသည် အစတစ်နေရာ ပါဝင်ပြီး အဆုံးတစ်နေရာ မပါဝင်။ ခဲင်းချိန်တွင် ပိုင်းဆိုင်ရာ နံပါတ်ကို `start` နှင့် ပေါင်းရမည်။
+2dMG16sg98fDm4mUz449Wg `init(count)` သည် ဒေတာပြောင်းလဲမှုကြာပြီးနောက် နေရာတည်တုံးကို ပြန်လည်ထိန်းသိမ်းသည်။ အများဆုံး ၃၂ မျိုးအထိဖြစ်လျှင် စာရင်းအားလုံးကို တိုက်ရိုက် ပြသပေးသည်။
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` သည် ညွှန်ပြထားသော အရာဝတ္ထုသို့ ရွှေ့သွားစေသည်၊ ပုံမှန်အားဖြင့် လိုအပ်သော အကွာအဝေးသာ လှိမ့်သည်၊ `'center'` ကို ပေးသွင်းနိုင်၍ အလယ်ပြေအောင်လည်း လုပ်နိုင်သည်။
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` သည် လွှင့်ကြည့်မှုများကို ဖျက်သိမ်းပြီး နေရာချထား ပုံစံကို ပြန်လည်ထိန်းသိမ်းသည်၊ စာရင်းအင်း သားအစီမံခန့်ခွဲမှုများကို ခေါ်ဆိုသူက ထိန်းသိမ်းရမည်။
+@README.md/ne/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList आभासी सूची
+R_vN0sasauJOBYDP2VBBRQ `Scroll` सँग मिलेर दृश्यमान दायराअनुसार लामो सूची रेन्डर गर्छ, जसमा लाइन ब्रेक र समान-उचाइका ग्रिड पङ्क्तिहरू समर्थन छन्। प्रदर्शनमा दस हजार रेकर्ड समावेश छन्।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` ले `{ init, reveal, unmount }` फिर्ता गर्छ।
+alMXMSOYY4FngnAw02GBhw `view` मा `scrollView(inner)` पास गरिन्छ, `list` भनेको विकल्पहरू समेट्ने तत्त्व हो, जुन सामान्यतया `inner` नै हुन्छ।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` प्रत्येक पङ्क्तिको अनुमानित उचाइ हो, एकाइ पिक्सेल हो र यसमा ग्रिडको अन्तराल समावेश हुँदैन। बहु-स्तम्भ ग्रिडका लागि `grid = true` पास गर्नुहोस्।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ले प्रत्यक्ष उप-तत्त्वहरूलाई तुरुन्तै अपडेट गर्छ; दायरामा सुरुवाती बिन्दु समावेश हुन्छ तर अन्तिम बिन्दु समावेश हुँदैन। क्लिक गर्दा स्थानीय क्रमसङ्ख्यामा `start` थप्नुपर्छ।
+2dMG16sg98fDm4mUz449Wg `init(count)` ले डेटा परिवर्तन भएपछि स्थान पुनःस्थापना गर्छ। अधिकतम 32 वटा आइटम हुँदा सबैलाई सिधै रेन्डर गरिन्छ।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ले निर्दिष्ट आइटममा पुगाउँछ। डिफल्ट रूपमा आवश्यक दूरीसम्म मात्र स्क्रोल गरिन्छ, वा केन्द्रमा राख्न `'center'` पनि पास गर्न सकिन्छ।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ले लिसनिङ हटाउँछ र प्लेसहोल्डर शैली पुनःस्थापना गर्छ; सूचीका उप-तत्त्वहरू कल गर्ने पक्षले व्यवस्थापन गर्छ।
+@README.md/nl/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList (virtuele lijst)
+R_vN0sasauJOBYDP2VBBRQ Combineer met `Scroll` om lange lijsten te renderen binnen het zichtbare bereik, met ondersteuning voor regeleinden en gelijkhoge rasterrijen. De demo bevat tienduizend records.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` retourneert `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` ontvangt `scrollView(inner)`; `list` is het element dat de opties bevat, meestal gewoon `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` is de geschatte hoogte per rij in pixels, exclusief rasterafstand. Geef `grid = true` door voor meerkolomsrasters.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` werkt de directe subelementen synchroon bij; het bereik is inclusief het startpunt en exclusief het eindpunt. Voeg bij klikken de lokale index op bij `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` reset de positie na dataveranderingen. Bij maximaal 32 items worden ze allemaal direct gerenderd.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` navigeert naar het opgegeven item. Standaard wordt alleen de nodige afstand gescrold; je kunt ook `'center'` doorgeven om het te centreren.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` verwijdert de listeners en herstelt de placeholder-stijl. De subelementen van de lijst worden door de aanroeper beheerd.
+@README.md/nn/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuell liste
+R_vN0sasauJOBYDP2VBBRQ Brukast saman med `Scroll` for å rendera lange lister innanfor det synlege området. Støttar linjeskift og rekkjer med jamn høgd. Demonstrasjonen omfattar ti tusen postar.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnerer `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` får tilført `scrollView(inner)`, og `list` er elementet som rommar vala, vanlegvis nettopp `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` er den estimerte høgdene til kvar rad i pikslar, utan avstand mellom rutene. For fleire kolonnar i rutenett sender du med `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` oppdaterer dei direkte underorda synkront. Området omfattar startpunktet, men ikkje sluttpunktet. Ved klikk må den lokale rekkjefølgja leggjast saman med `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` nullstiller posisjonen etter at dataa har endra seg. Ved høgst 32 element blir alle rendera direkte.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` flyttar til den oppgitte posten. Som standard blir det berre rulla så mykje som nødvendig, men du kan òg sende med `'center'` for å sentrera han.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` fjernar lyttarane og gjenopprettar plasshaldarstilen. Underorda i lista blir handterte av den som kallar funksjonen.
+@README.md/no/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuell liste
+R_vN0sasauJOBYDP2VBBRQ Brukes sammen med `Scroll` for å renderere lange lister innenfor det synlige området, støtter linjeskift og rader med ens høyde i gridet. Demonstrasjonen inneholder ti tusen poster.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnerer `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` mottar `scrollView(inner)`, og `list` er elementet som rommer alternativene, vanligvis `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` er den estimerte høyden per rad i piksler, uten avstand mellom rader i gridet. For flere kolonner i gridet settes `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` oppdaterer direkte underelementer synkront. Området inkluderer startpunktet, men ikke sluttpunktet. Ved klikk må den lokale indeksen økes med `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` nullstiller posisjonen etter endringer i dataene. Ved maksimalt 32 elementer renderes alle direkte.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` flytter visningen til den angitte posten. Som standard rulles det bare så mye som nødvendig, men `'center'` kan også sendes inn for å sentrere posten.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` fjerner lyttingen og gjenoppretter plassholderstilen. Underelementene i listen håndteres av anropssiden.
+@README.md/or/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ଭର୍ଚୁଆଲ୍ ତାଲିକା
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ସହିତ ଦୃଶ୍ୟମାନ ପରିସର ଅନୁସାରେ ଦୀର୍ଘ ତାଲିକା ରେଣ୍ଡର କରାଯାଏ, ଲାଇନ୍ ବ୍ରେକ୍ ଏବଂ ସମାନ ଉଚ୍ଚତାର ଗ୍ରିଡ୍ ଧାର ସମର୍ଥିତ। ଡେମୋରେ ଦଶ ହଜାର ରେକର୍ଡ ଅନ୍ତର୍ଭୁକ୍ତ।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` ଫେରାଏ।
+alMXMSOYY4FngnAw02GBhw `view` ରେ `scrollView(inner)` ଦିଆଯାଏ; `list` ହେଉଛି ବିକଳ୍ପଗୁଡ଼ିକ ଧାରଣ କରୁଥିବା ଉପାଦାନ, ସାଧାରଣତଃ ଏହା `inner` ହିଁ ହୁଏ।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ହେଉଛି ପ୍ରତି ଧାଡ଼ିର ଆକଳିତ ଉଚ୍ଚତା, ଏକକ ପିକ୍ସେଲ୍, ଗ୍ରିଡ୍ ବ୍ୟବଧାର ବିହୀନ। ବହୁ-କଲମ୍ ଗ୍ରିଡ୍ ପାଇଁ `grid = true` ଦିଆଯାଏ।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ସିଧାସଳଖ ସନ୍ତାନ ଉପାଦାନଗୁଡ଼ିକୁ ସମକାଳୀନ ଭାବେ ଅପଡେଟ୍ କରେ; ପରିସରରେ ଆରମ୍ଭସ୍ଥାନ ଅନ୍ତର୍ଭୁକ୍ତ, କିନ୍ତୁ ଶେଷସ୍ଥାନ ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ। କ୍ଲିକ୍ ସମୟରେ ସ୍ଥାନୀୟ କ୍ରମସଂଖ୍ୟାକୁ `start` ସହ ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।
+2dMG16sg98fDm4mUz449Wg `init(count)` ଡାଟା ପରିବର୍ତ୍ତନ ପରେ ସ୍ଥାନକୁ ପୁନଃସେଟ୍ କରେ। ସର୍ବାଧିକ 32ଟି ଆଇଟମ୍ ଥିଲେ ସମସ୍ତକୁ ସିଧାସଳଖ ରେଣ୍ଡର କରାଯାଏ।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ନିର୍ଦ୍ଦିଷ୍ଟ ଆଇଟମ୍‌କୁ ସ୍ଥାନାନ୍ତର କରେ; ଡିଫଲ୍ଟରେ କେବଳ ଆବଶ୍ୟକୀୟ ଦୂରତା ପର୍ଯ୍ୟନ୍ତ ସ୍କ୍ରୋଲ୍ ହୁଏ, କିନ୍ତୁ ମଧ୍ୟମାଣରେ ରଖିବା ପାଇଁ `'center'` ମଧ୍ୟ ଦିଆଯାଇପାରେ।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ଲିସେନ୍‌ଗୁଡ଼ିକୁ ଅମୁକ୍ତ କରି ପ୍ଲେସହୋଲ୍ଡର ଷ୍ଟାଇଲ୍‌କୁ ପୁନଃସ୍ଥାପନ କରେ; ତାଲିକାର ସନ୍ତାନ ଉପାଦାନଗୁଡ଼ିକ କଲ୍-ମେକର ପକ୍ଷ ପରିଚାଳନା କରେ।
+@README.md/pa/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ਵਰਚੁਅਲ ਸੂਚੀ
+R_vN0sasauJOBYDP2VBBRQ `Scroll` ਨਾਲ ਮਿਲ ਕੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲੇ ਦਾਇਰੇ ਅਨੁਸਾਰ ਲੰਮੀ ਸੂਚੀ ਨੂੰ ਰੈਂਡਰ ਕਰਦੀ ਹੈ, ਲਾਈਨ-ਬ੍ਰੇਕ ਅਤੇ ਬਰਾਬਰ ਉਚਾਈ ਵਾਲੀਆਂ ਗਰਿੱਡ ਲਾਈਨਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ। ਡੈਮੋ ਵਿੱਚ ਦਸ ਹਜ਼ਾਰ ਰਿਕਾਰਡ ਸ਼ਾਮਲ ਹਨ।
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` ਵਾਪਸ ਕਰਦਾ ਹੈ।
+alMXMSOYY4FngnAw02GBhw `view` ਵਿੱਚ `scrollView(inner)` ਪਾਸ ਕਰੋ, `list` ਉਹ ਐਲੀਮੈਂਟ ਹੈ ਜਿਸ ਵਿੱਚ ਚੋਣਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਆਮ ਤੌਰ 'ਤੇ ਇਹ `inner` ਹੀ ਹੁੰਦਾ ਹੈ।
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ਹਰ ਲਾਈਨ ਦਾ ਅਨੁਮਾਨਿਤ ਉਚਾਈ ਮਾਪ ਹੈ, ਇਕਾਈ ਪਿਕਸਲ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ ਗਰਿੱਡ ਦਾ ਅੰਤਰ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ। ਕਈ ਕਾਲਮਾਂ ਵਾਲੀ ਗਰਿੱਡ ਲਈ `grid = true` ਪਾਸ ਕਰੋ।
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` ਸਿੱਧੇ ਬੱਚਾ ਐਲੀਮੈਂਟਾਂ ਨੂੰ ਤੁਰੰਤ ਅੱਪਡੇਟ ਕਰਦਾ ਹੈ; ਦਾਇਰੇ ਵਿੱਚ ਸ਼ੁਰੂਆਤੀ ਮੁੱਲ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ ਪਰ ਅੰਤਿਕ ਮੁੱਲ ਨਹੀਂ। ਕਲਿੱਕ ਕਰਦੇ ਸਮੇਂ ਸਥਾਨਕ ਕ੍ਰਮ-ਸੰਖਿਆ ਵਿੱਚ `start` ਜੋੜਨਾ ਪੈਂਦਾ ਹੈ।
+2dMG16sg98fDm4mUz449Wg `init(count)` ਡਾਟਾ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਸਥਿਤੀ ਰੀਸੈੱਟ ਕਰਦਾ ਹੈ। ਵੱਧ ਤੋਂ ਵੱਧ 32 ਆਈਟਮ ਹੋਣ 'ਤੇ ਸਾਰੀਆਂ ਨੂੰ ਸਿੱਧਾ ਰੈਂਡਰ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ਨਿਰਧਾਰਤ ਆਈਟਮ 'ਤੇ ਪਹੁੰਚ ਕਰਦਾ ਹੈ; ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਸਿਰਫ਼ ਲੋੜੀਂਦੀ ਦੂਰੀ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰਦਾ ਹੈ, ਕੇਂਦਰ 'ਤੇ ਲਿਆਉਣ ਲਈ `'center'` ਵੀ ਪਾਸ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ਲਿਸਨਰ ਹਟਾਉਂਦਾ ਹੈ ਅਤੇ ਪਲੇਸਹੋਲਡਰ ਸਟਾਈਲ ਨੂੰ ਮੁੜ ਬਹਾਲ ਕਰਦਾ ਹੈ; ਸੂਚੀ ਦੇ ਬੱਚਾ ਐਲੀਮੈਂਟ ਕਾਲ ਕਰਨ ਵਾਲੇ ਪਾਸੇ ਦੁਆਰਾ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ।
+@README.md/pl/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Wirtualna lista
+R_vN0sasauJOBYDP2VBBRQ W połączeniu z `Scroll` renderuje długie listy w zakresie widocznych elementów, obsługując przełamywanie wierszy oraz siatki o równej wysokości. Przykład demonstracyjny zawiera dziesięć tysięcy rekordów.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` zwraca `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` przyjmuje `scrollView(inner)`, a `list` to element zawierający opcje — zazwyczaj jest to `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` to szacowana wysokość wiersza w pikselach, bez uwzględnienia odstępów siatki. W przypadku wielokolumnowej siatki należy przekazać `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` synchronicznie aktualizuje bezpośrednie elementy podrzędne; zakres obejmuje początek, ale nie koniec. Przy kliknięciu należy dodać `start` do lokalnego indeksu.
+2dMG16sg98fDm4mUz449Wg `init(count)` resetuje pozycję po zmianie danych. Przy maksymalnie 32 elementach renderowane są wszystkie naraz.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` przewija do podanego elementu; domyślnie przesuwa tylko niezbędną odległość, można też przekazać `'center'`, aby wyśrodkować element.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` usuwa nasłuchiwanie i przywraca style zastępcze; elementy podrzędne listy są zarządzane przez stronę wywołującą.
+@README.md/pt/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Lista virtual
+R_vN0sasauJOBYDP2VBBRQ Combine com `Scroll` para renderizar listas longas de acordo com a área visível, com suporte a quebras de linha e linhas em grade de altura igual. A demonstração inclui dez mil registros.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` retorna `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` recebe `scrollView(inner)`; `list` é o elemento que contém as opções, geralmente o próprio `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` é a altura estimada por linha, em pixels, sem incluir o espaçamento entre as linhas da grade. Para grades com várias colunas, passe `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` atualiza síncronamente os filhos diretos; o intervalo inclui o início, mas exclui o fim. Ao clicar, some `start` ao índice local.
+2dMG16sg98fDm4mUz449Wg `init(count)` redefine a posição após alterações nos dados. Com até 32 itens, todos são renderizados diretamente.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` posiciona no item especificado. Por padrão, rola apenas a distância necessária; também é possível passar `'center'` para centralizar.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` remove os listeners e restaura o estilo do marcador de posição. Os filhos da lista são gerenciados pelo chamador.
+@README.md/ro/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Listă virtuală
+R_vN0sasauJOBYDP2VBBRQ Se combină cu `Scroll` pentru a reda o listă lungă doar în aria vizibilă, cu suport pentru rânduri cu revenire la rând nou și rânduri de grilă de înălțime egală. Demonstrația conține zece mii de înregistrări.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnează `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw Se transmite `view` cu `scrollView(inner)`; `list` este elementul care conține opțiunile, de obicei chiar `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` este înălțimea estimată a fiecărui rând, în pixeli, fără a include spațierea dintre grile. Pentru grile cu mai multe coloane, se transmite `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` actualizează sincron elementele copil directe; intervalul include punctul de început, dar nu și pe cel de sfârșit. La clic, numărul de ordine local se adaugă la `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` resetează poziția după modificarea datelor. Pentru cel mult 32 de elemente, toate sunt redate direct.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` navighează la elementul specificat; implicit se derulează doar distanța necesară, dar se poate transmite și `'center'` pentru centrare.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` anulează ascultarea evenimentelor și restaurează stilul de rezervare a spațiului; elementele copil ale listei sunt gestionate de apelant.
+@README.md/ru/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Виртуальный список
+R_vN0sasauJOBYDP2VBBRQ В сочетании с `Scroll` отрисовывает длинные списки в пределах видимой области, поддерживает перенос строк и сеточные строки одинаковой высоты. Демонстрация включает десять тысяч записей.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` возвращает `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw В `view` передаётся `scrollView(inner)`, а `list` — элемент, содержащий опции, обычно это и есть `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — предполагаемая высота каждой строки в пикселях, без учёта межсеточных отступов. Для многостолбечной сетки передайте `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` синхронно обновляет прямых дочерних элементов; диапазон включает начальную точку, но не конечную. При клике локальный порядковый номер нужно прибавить к `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` сбрасывает позицию после изменения данных. При количестве не более 32 элементов отрисовываются все сразу.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` прокручивает к указанному элементу; по умолчанию прокручивается только необходимое расстояние, также можно передать `'center'` для центрирования.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` отписывается от слушателей и восстанавливает стили заполнителей; дочерние элементы списка управляются вызывающей стороной.
+@README.md/si/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList වර්ථුල් ලැයිස්තුව
+R_vN0sasauJOBYDP2VBBRQ `Scroll` සමඟ දෘශ්‍ය පරාසයට අනුව දිගු ලැයිස්තු රෙන්ඩර් කරයි; පේළි වළල්ල වැනීම සහ සමාන උස ග්‍රිඩ් පේළි සඳහා සහාය දක්වයි. ප්‍රදර්ශනයට වාර්තා දහස් දහයක් ඇතුළත් වේ.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` විසින් `{ init, reveal, unmount }` ආපසු ලබා දේ.
+alMXMSOYY4FngnAw02GBhw `view` වෙත `scrollView(inner)` යවනු ලබන අතර, `list` යනු විකල්ප ඇතුළත් කරන අංගයයි; සාමාන්‍යයෙන් එය `inner`ම වේ.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` යනු පික්සල් ඒකකවලින් දක්වන එක් පේළියක ඇස්තමේන්තු උසයි; ග්‍රිඩ් අතර පරතරය ඊට ඇතුළත් නොවේ. කොලම් ග්‍රිඩ් සඳහා `grid = true` යවන්න.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` විසින් සෘජු උපාංග සමකාලීනව යාවත්කාලීන කරයි; පරාසයට ආරම්භක අගය ඇතුළත් වන නමුත් අවසාන අගය ඇතුළත් නොවේ. ක්ලික් කිරීමේදී ස්ථානීය අනුක්‍රම අංකයට `start` එකතු කළ යුතුය.
+2dMG16sg98fDm4mUz449Wg `init(count)` විසින් දත්ත වෙනස් වීමෙන් පසු ස්ථානය ප්‍රතිස්ථාපනය කරයි. වැඩිම වශයෙන් අයිතම 32ක් තිබේ නම් සියල්ලම සෘජුව රෙන්ඩර් කරයි.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` විසින් නියමිත අයිතමයට ස්ථානගත කරයි. ඩිෆෝල්ට්වශයෙන් අවශ්‍ය තරම් පමණක් ස්ක්‍රෝල් කරන අතර, මධ්‍යයට ගෙන ඒමට `'center'` ද යවිය හැක.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` විසින් සවන්දීම අවලංගු කර ස්ථානග්‍රාහී ශෛලීන් ප්‍රතිස්ථාපනය කරයි; ලැයිස්තුවේ උපාංග කැඳවුම්කරු විසින් කළමනාකරණය කෙරේ.
+@README.md/sk/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuálny zoznam
+R_vN0sasauJOBYDP2VBBRQ V kombinácii s `Scroll` vykresľuje dlhé zoznamy iba v rámci viditeľnej oblasti; podporuje zalomenie riadkov aj riadky v mriežke s rovnakou výškou. Ukážka obsahuje desaťtisíc záznamov.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` vracia `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` prijíma `scrollView(inner)`, pričom `list` je prvok obsahujúci možnosti, zvyčajne práve `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` predstavuje odhadovanú výšku každého riadka v pixeloch, bez medzier medzi stĺpmi mriežky. Pre mriežku s viacerými stĺpmi odovzdajte `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` synchronicky aktualizuje priame podprvky; rozsah zahŕňa počiatočnú hodnotu, nie koncovú. Pri kliknutí sa lokálne poradové číslo sčíta s `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` po zmene údajov obnoví polohu. Ak je najviac 32 položiek, všetky sa vykreslia priamo.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` posunie zobrazenie na zadanú položku. Predvolene sa posunie iba o nevyhnutnú vzdialenosť; možno tiež odovzdať `'center'` na zarovnanie do stredu.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` odpojí sledovanie a obnoví štýly záložných prvkov; podprvky zoznamu spravuje volajúca strana.
+@README.md/sl/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtualni seznam
+R_vN0sasauJOBYDP2VBBRQ V kombinaciji s `Scroll` izriše dolge sezname glede na vidno območje, podpira prelom vrstic in vrstice v mreži z enako višino. Primer vsebuje deset tisoč zapisov.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` vrne `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` prejme `scrollView(inner)`, `list` pa je element, ki vsebuje možnosti; običajno je to `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` je ocenjena višina vsake vrstice v slikovnih pikah, brez razmikov med mrežnimi celicami. Za večstolpčno mrežo podajte `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` sinhrono posodobi neposredne podelemente; območje vključuje začetno točko, ne pa končne. Ob kliku je treba lokalnemu indeksu dodati `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` ponastavi položaj po spremembi podatkov. Do 32 elementov se izrišejo neposredno vsi.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` premakne pogled do določenega elementa; privzeto se pomakne le za nujno razdaljo, lahko pa podate tudi `'center'`, da se element osredišči.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` prekine poslušanje in obnovi nadomestne sloge; podelemente seznama upravlja klicatelj.
+@README.md/sq/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Lista virtuale
+R_vN0sasauJOBYDP2VBBRQ Përdoret së bashku me `Scroll` për të renderuar lista të gjata brenda fushës së dukshme, duke mbështetur rreshtat e ndërprera dhe rreshtat në rrjet me lartësi të barabartë. Demonstrimi përfshin dhjetë mijë regjistra.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` kthen `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` merr `scrollView(inner)`, ndërsa `list` është elementi që përmban opsionet, zakonisht vetë `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` është lartësia e vlerësuar e çdo rreshti, në pikselë, pa përfshirë hapësirën ndërmjet rrjetit. Për rrjete me shumë kolona, përcaktoni `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` përditëson në mënyrë sinkrone elementet e drejtpërdrejta nënë; intervali e përfshin pikën fillestare, por jo atë përfundimtare. Gjatë klikimit, numri lokal i rendit duhet të shtohet me `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` rivendos pozicionin pasi të ndryshojë të dhëna. Kur ka deri në 32 elemente, i renderon të gjitha drejtpërdrejt.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` kalon te elementi i caktuar; në mënyrë parazgjedhore, lëviz vetëm aq sa është e nevojshme, por mund të përcaktohet edhe `'center'` për ta qendërzuar.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` heq dëgjuesit dhe rivendos stilin e zëvendësues; elementet nënë të listës administrohen nga thirrësi.
+@README.md/sr/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList виртуална листа
+R_vN0sasauJOBYDP2VBBRQ Уз `Scroll` за рендеровање дугачке листе у оквиру видљивог подручја, уз подршку за прелазак у нови ред и редове у мрежи једнаких висина. Демонстрација обухвата десет хиљада записа.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` враћа `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` прима `scrollView(inner)`, а `list` је елемент који садржи опције, обично управо `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` представља Процењену висину сваког реда у пикселима, без размака између редова у мрежи. За вишеколомну мрежу пренети `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` синхрно ажурира директне поделементе; опсег обухвата почетну тачку, али не и крајњу. При клику локални редни број треба повећати за `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` ресетује положај након промене података. Када има највише 32 ставке, све се директно рендеришу.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` креће до задате ставке; подразумевано се помера само неопходан део, а може се пренети и `'center'` за центрирање.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` укида праћење и враћа изглед места за заузимање; поделементе листе управља позивалац.
+@README.md/sv/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtuell lista
+R_vN0sasauJOBYDP2VBBRQ Används tillsammans med `Scroll` för att rendera långa listor inom det synliga området, med stöd för radbrytning och rader i ett rutnät med lika höjd. Demonstrationen innehåller tiotusen poster.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` returnerar `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` tar emot `scrollView(inner)`, och `list` är elementet som innehåller alternativen, vanligtvis just `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` är den uppskattade höjden per rad i pixlar, exklusive avstånd mellan rutnätsrader. För flerkolumnsrutnät, skicka med `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` uppdaterar synkront de direkta underorden; intervallet inkluderar startpunkten men exkluderar slutpunkten. Vid klick måste det lokala ordningstalet adderas med `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` återställer positionen när datan ändras. Vid högst 32 poster renderas alla direkt.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` flyttar till den angivna posten. Som standard rullas endast den nödvändiga sträckan, men du kan också skicka med `'center'` för att centrera den.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` avbryter lyssnandet och återställer platshållarstilen; listans underord hanteras av anroparen.
+@README.md/sw/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Orodha ya Kibinafsi
+R_vN0sasauJOBYDP2VBBRQ Inafungamana na `Scroll` ili kuonyesha orodha ndefu kulingana na eneo linaloonekana, ikiruhusu kupinda mistari na safu za gridi zenye urefu sawa. Onyesho lina rekodi elfu kumi.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` inarudisha `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` inapokea `scrollView(inner)`, na `list` ni elementi inayohifadhi chaguo, kwa kawaida ni `inner` yenyewe.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ni urefu wa makadirio wa kila safu, katika pikseli, bila kujumuisha nafasi kati ya gridi. Kwa gridi zenye safa nyingi, pitisha `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` husasisha watoto wa moja kwa moja kwa wakati mmoja; kiwango kinajumuisha kiuanzi na kisijumuishi mwisho. Wakati wa kubofya, ongeza `start` kwenye namba ya ndani.
+2dMG16sg98fDm4mUz449Wg `init(count)` hurejesha nafasi baada ya data kubadilika. Ikiwa kuna vipengele 32 au chini, vyote huonyeshwa moja kwa moja.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` huleta kwenye kipengele kilichotajwa; kwa chaguo-msingi hupindua umbali unaohitajika tu, lakini unaweza pia kupitisha `'center'` ili kikiweka katikati.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` hutoa usikilizaji na kurejesha mtindo wa nafasi-hifadhi; watoto wa orodha hutendewa na mtanda.
+@README.md/ta/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList மெய்நிகர் பட்டியல்
+R_vN0sasauJOBYDP2VBBRQ `Scroll` உடன் இணைந்து, காணப்படும் வரம்பிற்கேற்ப நீளமான பட்டியலை ரெண்டர் செய்கிறது. வரிமாற்றத்தையும் சம உயரமுள்ள கிரிட் வரிகளையும் ஆதரிக்கிறது. காட்சிப்படுத்தலில் பத்தாயிரம் பதிவுகள் உள்ளன.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` என்பது `{ init, reveal, unmount }` ஐத் திருப்பித் தரும்.
+alMXMSOYY4FngnAw02GBhw `view`-க்கு `scrollView(inner)` ஐ வழங்கவும்; `list` என்பது விருப்பங்களைத் தாங்கும் கூறு, பொதுவாக அது `inner`-ஐயே அமையும்.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` என்பது ஒவ்வொரு வரியின் மதிப்பிடப்பட்ட உயரம், பிக்சல்களில் குறிக்கப்படுகிறது, கிரிட் இடைவெளிகளை உள்ளடக்காது. பல நிரல் கிரிட்டுக்கு `grid = true` ஐ வழங்கவும்.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` நேரடி உள்ளகக் கூறுகளை ஒருங்கிணைப்பில் புதுப்பிக்கும்; வரம்பில் தொடக்கப் புள்ளி அடங்கும், முடிவப் புள்ளி அடங்காது. கிளிக் செய்யும்போது உள்ளூர் குறியீட்டு எண்ணுடன் `start` ஐக் கூட்ட வேண்டும்.
+2dMG16sg98fDm4mUz449Wg `init(count)` தரவு மாறிய பிறகு நிலையை மீட்டமைக்கும். அதிகபட்சம் 32 உறுப்புகள் இருந்தால் அனைத்தையும் நேரடியாக ரெண்டர் செய்யப்படும்.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` குறிப்பிட்ட உருப்படியை வரையறுக்கும்; இயல்புநிலையில் தேவைப்படும் தூரத்திற்கு மட்டுமே ஸ்க்ரோல் செய்யும், `'center'` ஐ வழங்கினால் நடுவில் அமையும்.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` கேட்புணர்வுகளை நீக்கி, இடம்பிடிப்பு வடிவமைப்பை மீட்டமைக்கும்; பட்டியலின் உள்ளகக் கூறுகளை அழைப்பவரே நிர்வகிக்க வேண்டும்.
+@README.md/te/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList వర్చువల్ జాబితా
+R_vN0sasauJOBYDP2VBBRQ `Scroll`‌తో కలిపి, కనిపించే పరిధిలో పొడవాటి జాబితాను రెండర్ చేస్తుంది; వరుస మార్పులు మరియు సమాన ఎత్తు గ్రిడ్ వరుసలకు మద్దతు ఇస్తుంది. ప్రదర్శనలో పది వేల రికార్డులు ఉన్నాయి.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }`‌ను తిరిగి ఇస్తుంది.
+alMXMSOYY4FngnAw02GBhw `view`‌కు `scrollView(inner)`‌ను ఇవ్వాలి; `list` ఎంపికలను కలిగి ఉండే ఎలిమెంట్, సాధారణంగా అది `inner`ే.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ప్రతి వరుస అంచనా ఎత్తు, పిక్సెల్‌లలో; గ్రిడ్ అంతరాలు దీనిలో భాగం కావు. బహుళ కాలమ్ గ్రిడ్‌కు `grid = true`‌ను ఇవ్వాలి.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` నేరుగా ఉన్న సంతతి ఎలిమెంట్‌లను సమకాలికంగా నవీకరిస్తుంది; పరిధిలో ప్రారంభ బిందువు ఉంటుంది, అంత్య బిందువు ఉండదు. క్లిక్ చేసేటప్పుడు స్థానిక క్రమసంఖ్యకు `start`‌ను జోడించాలి.
+2dMG16sg98fDm4mUz449Wg `init(count)` డేటా మారిన తర్వాత స్థానాన్ని రీసెట్ చేస్తుంది. గరిష్ఠంగా 32 ఎంపికలు ఉన్నప్పుడు అన్నింటినీ నేరుగా రెండర్ చేస్తుంది.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` నిర్దేశించిన ఎంపికకు స్థానాంతరం చేస్తుంది; డిఫాల్ట్‌గా అవసరమైన దూరం మాత్రమే స్క్రోల్ చేస్తుంది, మధ్యలో ఉంచడానికి `'center'`‌ను కూడా ఇవ్వవచ్చు.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` నిఘాను తొలగించి స్థానధారక శైలిని పునఃస్థాపిస్తుంది; జాబితా సంతతి ఎలిమెంట్‌లను కాల్ చేసే వైపు నిర్వహిస్తుంది.
+@README.md/tg/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList – рӯйхати виртуалӣ
+R_vN0sasauJOBYDP2VBBRQ Бо `Scroll` ҳамкорӣ карда, рӯйхати дарозро дар доираи намоён рендер мекунад; хаттағйиркунӣ ва сафҳои шабакавии баландии баробарро дастгирӣ мекунад. Дар намоиш даҳ ҳазор сабт мавҷуд аст.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` қимати `{ init, reveal, unmount }`-ро бармегардонад.
+alMXMSOYY4FngnAw02GBhw `view`-ро бо `scrollView(inner)` гузаронед; `list` унсури нигоҳдорандаи вариантҳо буда, одатан ҳамон `inner` аст.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` баландии тахминии ҳар сафро бо пиксел ифода мекунад, фосилаи байни сафҳои шабакавиро дар бар намегирад. Барои шабакаи бисёрсутунагӣ `grid = true`-ро гузаронед.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` фарзандҳои мустақимро ҳамзамон навсозӣ мекунад; доира аз нуқтаи ибтидоӣ дохил ва аз нуқтаи поёнӣ берун аст. Ҳангоми клик, индекси маҳаллиро ба `start` илова кунед.
+2dMG16sg98fDm4mUz449Wg `init(count)` пас аз тағйир ёфтани додаҳо мавқеъро аз нав танзим мекунад. Агар шумораи элементҳо аз 32 зиёд набошад, ҳамаашон мустақиман рендер мешаванд.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` ба унсури муайяншуда мерасонад; пешфарз танҳо масофаи заруриро мекобад, инчунин метавон `'center'`-ро гузаронид, то он дар марказ ҷойгир шавад.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` шунидани ҳодисаҳоро қатъ карда, услуби ҷойнишинро бармегардонад; фарзандони рӯйхатро тарафи даъваткунанда идора мекунад.
+@README.md/th/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList รายการเสมือน
+R_vN0sasauJOBYDP2VBBRQ ใช้คู่กับ `Scroll` เพื่อเรนเดอร์รายการยาวตามขอบเขตที่มองเห็น รองรับขึ้นบรรทัดใหม่และแถวกริดความสูงเท่ากัน ตัวอย่างมีข้อมูลหนึ่งหมื่นรายการ
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` คืนค่า `{ init, reveal, unmount }`
+alMXMSOYY4FngnAw02GBhw `view` รับ `scrollView(inner)` ส่วน `list` คือองค์ประกอบที่บรรจุตัวเลือก โดยปกติก็คือ `inner`
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` คือความสูงโดยประมาณต่อแถว หน่วยเป็นพิกเซล ไม่รวมระยะห่างระหว่างกริด สำหรับกริดหลายคอลัมน์ให้ส่ง `grid = true`
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` อัปเดตองค์ประกอบลูกโดยตรงแบบซิงโครนัส ช่วงรวมจุดเริ่มแต่ไม่รวมจุดสิ้นสุด เมื่อคลิกต้องนำลำดับเฉพาะหน้าบวกด้วย `start`
+2dMG16sg98fDm4mUz449Wg `init(count)` รีเซ็ตตำแหน่งหลังข้อมูลเปลี่ยนแปลง ถ้ามีไม่เกิน 32 รายการจะเรนเดอร์ทั้งหมดโดยตรง
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` เลื่อนไปยังรายการที่ระบุ ค่าเริ่มต้นเลื่อนเฉพาะระยะที่จำเป็น หรือส่ง `'center'` เพื่อจัดกลาง
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ยกเลิกการรับฟังและคืนสไตล์ตัวสำรอง เนื้อหาลูกของรายการอยู่ภายใต้การจัดการของผู้เรียกใช้
+@README.md/tl/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList – Virtual na Listahan
+R_vN0sasauJOBYDP2VBBRQ Kasama ang `Scroll`, i-render lang ang nakikitang bahagi ng mahabang listahan; sinusuportahan ang line wrap at mga grid row na may pantay-pantay na taas. Ang demo ay may sampung libong record.
+UyF_YWwUL0repiGLfaGVaA Ang `VirtualList(view, list, estimate, render, grid = false)` ay nagbabalik ng `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw Ang `view` ay tinatanggap na `scrollView(inner)`; ang `list` ay ang elementong naglalaman ng mga opsyon, na kadalasan ay ang `inner` mismo.
+EbjpH0RnZ1ajA1_6ZEGxxw Ang `estimate` ay tinatayang taas ng bawat row sa pixel, na hindi kasama ang gap sa pagitan ng grid. Para sa multi-column grid, ipasa ang `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw Ang `render(start, end)` ay sabay-sabay na ina-update ang mga direct child element; kasama sa saklaw ang `start` pero hindi ang `end`. Kapag nag-click, idagdag ang `start` sa local index.
+2dMG16sg98fDm4mUz449Wg Ang `init(count)` ay nagre-reset ng posisyon pagkatapos magbago ang data. Kapag 32 o mas kaunti ang items, direktang i-render ang lahat.
+wNKFHpxhrONA0PYnabO2RA Ang `reveal(index, block)` ay nagpo-position sa tinukoy na item; sa default, i-scroll lang ang kinakailangang distansya, pero maaari ring ipasa ang `'center'` para i-center.
+SvDAdYbjK-bcI-dMlfuwQg Ang `unmount()` ay nag-aalis ng mga listener at ibinabalik ang placeholder style; ang mga child element ng listahan ay pinamamahalaan ng caller.
+@README.md/tr/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Sanal Liste
+R_vN0sasauJOBYDP2VBBRQ Sayfa kaydırma elemanı olan `Scroll` ile birlikte kullanılarak uzun listeleri yalnızca görünür aralığa göre render eder; satır sonuna geçme ve eşit yükseklikte ızgara satırlarını destekler. Demo on bin kaydı içermektedir.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)`, `{ init, reveal, unmount }` döndürür.
+alMXMSOYY4FngnAw02GBhw `view` parametresi olarak `scrollView(inner)` iletilir; `list`, seçenekleri barındıran elemandır ve genellikle `inner`'ın kendisidir.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate`, her satırın tahmini yüksekliğini piksel cinsinden belirtir ve ızgara boşluklarını içermez. Çok sütunlu ızgaralar için `grid = true` iletilir.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` doğrudan alt öğeleri senkronize olarak günceller; aralık başlangıç noktasını içerir, bitiş noktasını içermez. Tıklama işlemlerinde yerel sıra numarasına `start` değeri eklenmelidir.
+2dMG16sg98fDm4mUz449Wg `init(count)`, veri değiştiğinde konumu sıfırlar. 32 öğe ve altı olduğunda tümü doğrudan render edilir.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` belirtilen öğeye konumlandırır; varsayılan olarak yalnızca gerekli mesafe kadar kaydırma yapar, ortalamak için `'center'` değeri de iletilebilir.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` dinleyicileri kaldırır ve yer tutucu stilleri eski haline getirilir; liste alt öğeleri çağırıcı tarafından yönetilir.
+@README.md/tt/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList виртуаль исемлек
+R_vN0sasauJOBYDP2VBBRQ `Scroll` белән бергә кулланып, күренеп торган өлкәгә карап озын исемлекләрне рендерлый; юл алыштыруны һәм тигез биеклектәге челтәр рәтләрен хуплый. Демонстрациядә ун мең язма бар.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` — `{ init, reveal, unmount }` кайтара.
+alMXMSOYY4FngnAw02GBhw `view` эченә `scrollView(inner)` тапшырыла, ә `list` — вариантларны урнаштыручы элемент, гадәттә ул нәкъ `inner` була.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — һәр рәтнең якынча биеклеге, пиксельләрдә исәпләнә, челтәр араликләрен кертми. Берничә баганалы челтәр өчен `grid = true` тапшырыгыз.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` турыдан-туры балалар элементларын синхрон яңарта; диапазон башлангыч индексны үз эченә ала, әмма ахыргысын — юк. Басканда җирле номерга `start` суммасын өстәргә кирәк.
+2dMG16sg98fDm4mUz449Wg `init(count)` мәгълүмат үзгәргәннән соң урыннарга яңадан башлый. 32 элементка кадәр барысын да турыдан-туры рендерлый.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` күрсәтелгән элементка күчерә; стандарт режимда кирәкле арага гына скролл ясый, шулай ук элементны уртага китерү өчен `'center'` тапшырырга мөмкин.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` тыңлауларны бетерә һәм урын тоту стилен торгыза; исемлекнең балалар элементларын чакыручы як идарә итә.
+@README.md/ug/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ۋىرتۇئال تىزىملىك
+R_vN0sasauJOBYDP2VBBRQ `Scroll` بىلەن بىرلەشتۈرۈپ، كۆرۈنۈش دائىرىسى بويىچە ئۇزۇن تىزىملىكنى رېندېرلايدۇ؛ قۇر ئالماشتۇرۇش ۋە تەڭ ئېگىزلىكتىكى تور قاتارلىرىنى قوللايدۇ. كۆرسىتىش مەزمۇنىدا ئون مىڭ خاتىرە بار.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` قايتۇرىدۇ.
+alMXMSOYY4FngnAw02GBhw `view` غا `scrollView(inner)` يوللىنىدۇ، `list` بولسا تاللاشلارنى ساقلايدىغان ئېلېمېنت بولۇپ، ئادەتتە `inner` نىڭ ئۆزىدۇر.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ھەر بىر قۇرنىڭ مۆلچەرلەنگەن ئېگىزلىكى بولۇپ، بىرلىكى پىكسېل؛ تور ئارىلىقى كىرمەيدۇ. كۆپ ئىستونلۇق تور ئۈچۈن `grid = true` يوللاڭ.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` بىۋاسىتە يەنكە ئېلېمېنتلارنى سىنخرون يېڭىلايدۇ؛ دائىرە باشلىنىش نۇقتىسىنى ئۆز ئىچىگە ئالىدۇ، ئاخىرقى نۇقتىنى كىرمەيدۇ. چېكىش ۋاقتىدا يەرلىك تەرتىپ نومۇرىغا `start` نى قوشۇش كېرەك.
+2dMG16sg98fDm4mUz449Wg `init(count)` سانلىق مەلۇمات ئۆزگەرگەندىن كېيىن ئورۇننى قايتا تەڭشەيدۇ. ئەڭ كۆپ بولغاندا 32 تاللا بولسا، ھەممىسى بىۋاسىتە رېندېرلىنىدۇ.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` بەلگىلەنگەن تاللامىغا ئورۇنلاشتۇرىدۇ؛ سۈكۈتتە پەقەت زۆرۈر ئارىلىقنى سىيرىدۇ، مەركەزلەشتۈرۈش ئۈچۈن `'center'` يوللىغىلىمۇ بولىدۇ.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` ئاڭلاشنى توختىتىپ، ئورۇن تۇتۇش ئۇسلۇبىنى ئەسلىگە كەلتۈرىدۇ؛ تىزىملىكنىڭ يەنكە ئېلېمېنتلىرىنى چاقىرغۇچى تەرەپ باشقۇرىدۇ.
+@README.md/uk/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList віртуальний список
+R_vN0sasauJOBYDP2VBBRQ У поєднанні з `Scroll` відображає довгий список лише у видимій області, підтримує перенесення рядків і рівновисокі рядки сітки. Демонстрація містить десять тисяч записів.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` повертає `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` передає `scrollView(inner)`, а `list` — це елемент, що містить опції; зазвичай це `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — орієнтовна висота кожного рядка в пікселях, без відступів між елементами сітки. Для багатостовпцевих сіток передайте `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` синхронно оновлює безпосередні дочірні елементи; діапазон включає початок, але не кінець. Під час кліку потрібно додати до локального порядкового номера `start`.
+2dMG16sg98fDm4mUz449Wg `init(count)` скидає позицію після зміни даних. Якщо елементів не більше 32, усі відображаються безпосередньо.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` переходить до вказаного елемента; за замовчуванням прокручується лише необхідна відстань, також можна передати `'center'` для вирівнювання по центру.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` відписується від подій і відновлює стилі замісників; дочірні елементи списку керуються викликачем.
+@README.md/ur/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList ورچوئل لسٹ
+R_vN0sasauJOBYDP2VBBRQ اس `Scroll` کے ساتھ نظر آنے والے دائرے کے مطابق طویل لسٹ رینڈر کرتا ہے، لائن بریک اور یکساں بلندی والی گرڈ قطاروں کی معاونت کرتا ہے۔ ڈیمو میں دس ہزار ریکارڈ شامل ہیں۔
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` واپس کرتا ہے۔
+alMXMSOYY4FngnAw02GBhw `view` میں `scrollView(inner)` پاس کیا جاتا ہے، `list` وہ عنصر ہے جو آپشنز کو سمیتتا ہے، عموماً یہی `inner` ہوتا ہے۔
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` ہر قطار کی تخمینہ بلندی ہے، اکائی پکسل میں، گرڈ کے درمیان فاصلے شامل نہیں۔ کثیر کالم گرڈ کے لیے `grid = true` پاس کریں۔
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` براہِ راست زیرمقدم عناصر کو ہم وقت اپڈیٹ کرتا ہے، حد میں شروع شامل ہے، اختتام شامل نہیں۔ کلک کے مقام پر مقامی ترتیبی نمبر میں `start` جمع کرنا ضروری ہے۔
+2dMG16sg98fDm4mUz449Wg `init(count)` ڈیٹا میں تبدیلی کے بعد مقام دوبارہ ترتیب دیتا ہے۔ زیادہ سے زیادہ 32 آئٹمز ہونے پر سبھی کو براہِ راست رینڈر کیا جاتا ہے۔
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` مقررہ آئٹم تک پہنچاتا ہے؛ ڈیفالٹ طور پر صرف ضروری فاصلہ اسکرول کرتا ہے، یا مرکز میں لانے کے لیے `'center'` بھی پاس کیا جا سکتا ہے۔
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` مانیٹرنگ ختم کرتا اور پلیس ہولڈر انداز بحال کرتا ہے؛ لسٹ کے زیرمقدم عناصر کی ذمہ داری کال کرنے والے فریق پر ہوتی ہے۔
+@README.md/uz/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList virtual roʻyxat
+R_vN0sasauJOBYDP2VBBRQ `Scroll` bilan birga koʻrinadigan doiraga koʻra uzun roʻyxatni renderlaydi, satirni almashtirish va bir xil balandlikdagi toʻr satrlarini qoʻllab-quvvatlaydi. Demoda oʻn mingta yozuv bor.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` `{ init, reveal, unmount }` ni qaytaradi.
+alMXMSOYY4FngnAw02GBhw `view` ga `scrollView(inner)` oʻtkaziladi, `list` esa variantlarni saqlovchi element boʻlib, odatda aynan `inner` boʻladi.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` — har bir satrning taxminiy balandligi, piksellarda oʻlchanadi, toʻr oraliqlarini oʻz ichiga olmaydi. Koʻp ustunli toʻr uchun `grid = true` oʻtkaziladi.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` bevosita farzand elementlarni sinxron yangilaydi; oraliq boshlangʻich nuqtani oʻz ichiga oladi, yakuniy nuqtani esa oʻz ichiga olmaydi. Bosilganda mahalliy indeksga `start` ni qoʻshish lozim.
+2dMG16sg98fDm4mUz449Wg `init(count)` maʼlumotlar oʻzgargandan soʻng oʻrinni qayta oʻrnatadi. 32 ta elementdan koʻp boʻlmaganda barchasi bevosita renderlanadi.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` belgilangan elementga oʻtadi; standart holatda faqat zarur masofaga aylanadi, shuningdek, markazga joylashtirish uchun `'center'` oʻtkazish mumkin.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` kuzatuvlarni bekor qiladi va zaxira uslubini tiklaydi; roʻyxat farzand elementlarini chaqiruvchi tomon boshqaradi.
+@README.md/vi/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList Danh sách ảo
+R_vN0sasauJOBYDP2VBBRQ Kết hợp với `Scroll` để render danh sách dài theo phạm vi hiển thị, hỗ trợ xuống dòng và các hàng lưới có chiều cao bằng nhau. Bản demo bao gồm mười nghìn bản ghi.
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` trả về `{ init, reveal, unmount }`.
+alMXMSOYY4FngnAw02GBhw `view` truyền vào `scrollView(inner)`, `list` là phần tử chứa các tùy chọn, thường chính là `inner`.
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` là chiều cao ước tính mỗi hàng, tính bằng pixel, không bao gồm khoảng cách lưới. Với lưới nhiều cột, truyền `grid = true`.
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` cập nhật đồng bộ các phần tử con trực tiếp, phạm vi bao gồm điểm đầu, không bao gồm điểm cuối. Khi nhấp, cần cộng `start` vào chỉ số cục bộ.
+2dMG16sg98fDm4mUz449Wg `init(count)` đặt lại vị trí sau khi dữ liệu thay đổi. Khi tối đa 32 mục, render trực tiếp toàn bộ.
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` định vị đến mục được chỉ định, mặc định chỉ cuộn khoảng cách cần thiết, cũng có thể truyền `'center'` để căn giữa.
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` hủy lắng nghe và khôi phục kiểu giữ chỗ, các phần tử con của danh sách do bên gọi quản lý.
+@README.md/zh-TW/Rrw3AMNvRydJUfD6CXu__g
+rZe9Hw_Je3Y2MoxA9RUUDA # VirtualList 虛擬清單
+R_vN0sasauJOBYDP2VBBRQ 搭配 `Scroll` 按可見範圍渲染長清單，支援換行和等高網格行。範例包含一萬筆記錄。
+UyF_YWwUL0repiGLfaGVaA `VirtualList(view, list, estimate, render, grid = false)` 回傳 `{ init, reveal, unmount }`。
+alMXMSOYY4FngnAw02GBhw `view` 傳入 `scrollView(inner)`，`list` 是容納選項的元素，通常就是 `inner`。
+EbjpH0RnZ1ajA1_6ZEGxxw `estimate` 是每行預估高度，單位為像素，不含網格間距。多列網格傳入 `grid = true`。
+-0f-zsSToIhb3KG6_oU-rw `render(start, end)` 同步更新直接子元素，範圍包含起點，不含終點。點擊時需將局部序號加上 `start`。
+2dMG16sg98fDm4mUz449Wg `init(count)` 在資料變化後重置位置。最多 32 項時直接渲染全部。
+wNKFHpxhrONA0PYnabO2RA `reveal(index, block)` 定位到指定項，預設僅滾動必要距離，也可傳入 `'center'` 置中。
+SvDAdYbjK-bcI-dMlfuwQg `unmount()` 解除監聽並還原佔位樣式，清單子元素由呼叫方管理。

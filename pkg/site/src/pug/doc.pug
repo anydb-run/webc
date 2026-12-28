@@ -1,0 +1,28 @@
+- const [, title, , flags, , , md_title, toc_li, body] = p
+- const [lang, out, , , t] = c
+- const [hrefOf] = h
+- const is_draft = Boolean(flags & 4)
+- const draft_txt = t.draft || (lang.startsWith('zh') ? '未发布' : 'Draft')
+- const doc_nav_li = s || []
+- const has_side = Boolean(doc_nav_li.length)
+- const has_toc = Boolean(toc_li.length)
+- const grid_cls = (has_side ? 'DocGrid' : 'DocGrid NoSide') + (has_toc ? '' : ' NoToc')
+section.DocPage
+  div(class=grid_cls)
+    if has_side
+      aside.Menu.DocRail.DocSide
+        .MenuHead= t.nav_doc || 'Docs'
+        nav.MenuList
+          each d in doc_nav_li
+            a(key=d[0] class=(d[0] === out ? 'MenuItem A' : 'MenuItem') href=hrefOf(lang, d[0]))
+              span= d[1]
+              if d[2]
+                span.DraftTag= draft_txt
+    .DocMain
+      .H1.Start
+        if is_draft
+          .H1Tag
+            span.DraftTag= draft_txt
+        h1= md_title || title
+      article.Md!= body
+    include _toc.pug

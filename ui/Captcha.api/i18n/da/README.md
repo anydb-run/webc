@@ -1,0 +1,21 @@
+---
+publish: false
+---
+
+# Det binære API til fly-captcha
+
+Kør `bun run captcha` i WebC's rodmappe for at starte en lokal Bun-service. Demoen og serveren deler én fælles Wasm-binær.
+
+```js
+const [mount, open] = captcha('/captcha')
+const drop = mount(dom, onDone)
+```
+
+- Hent opgave ved at sende POST til `/captcha`. Responsen er fast på 14616 bytes og indeholder i rækkefølge 16 bytes opgave-ID, 8 bytes bevægelsessæde og seks runders materiale. Hver runde består af 2304 bytes tredimensionelle punktskyer og 128 bytes todimensionelle diagrammer. Punktskyerne lagres vekselvist som 6 grupper à 192 tredimensionelle stikprøvepunkter. Opgavegeneratoren har påført let forstyrrelse og tilfældig lille vinkeltiltning, og punkterne i hver gruppe er uafhængigt blandet. Hvert punkt optager 2 bytes: tre koordinater med 5 bits hver og lysstyrke med 1 bit. Diagrammet består af 64 todimensionelle punkter arrangeret efter kontur, hvor hvert punkts X og Y hver optager 8 bits.
+- Verifikation sker ved at sende ukomprimeret binær body til `/captcha/verify` med `Content-Length`. v4-headeren er i alt 20 bytes. Det første byte efter opgave-ID'et: de nederste 6 bits angiver stikprøveantal, de øverste 2 bits angiver indtastningstype. Det andet byte fra nederste til øverste bit: koordinatskaleringseksponent 3 bits, instruktionsbitmønster-flag 1 bit og version 4 bits. Sidst følger E som u16-tal, der angiver millisekunder fra kampstart til nedslag i sjette runde. Intastningstyper: 0 ukendt, 1 mus, 2 touch, 3 pen.
+- Hver runde varer 60 sekunder med 20 skridt pr. sekund, maksimalt 1200 skridt. Det første skridt er altid centralt placeret uden affyring. Det øverste bit i operationsbytet angiver affyranmodning; de resterende 7 bits angiver glidebanens position. Affyring sker, når køletid er afsluttet og anmodningen er sat; både stødskud og hold nede har mindst 2 skridts mellemrum. Skud i overgangsfasen forbruger kun køletid. Kun ændrede bitmønstre og ændrede værdier sendes ved kortere intervaller. Hvert trajektoriepunkt er 4 bytes; når intervallet når 1813 millisekunder tilføjes 1 byte, maksimalt 63 punkter (højst 32 udvidelsesbytes). Hele pakken har en øvre grænse på 1504 bytes. Billetten er gyldig i 70 sekunder fra udstedelse. Frontend og server skal opgraderes synkront.
+- Flere-byte heltal er i little-endian-orden, og meddelelsestypen er `application/octet-stream`. Svaret ved hentning af opgaven er ikke komprimeret. En godkendt kontrol returnerer 204, mens en mislykket kontrol returnerer 422. Ingen af delene indeholder en svarbrød. Klienten henter først opgaven på ny, efter at der er klikket på “Prøv igen”. Hvert billetnummer verificeres kun én gang.
+- Bun-tjenesten sætter `maxRequestBodySize` til 1504. Verifikationsruten afviser anmodninger uden længde (411), for store anmodninger (413) og anmodninger med indholdskodning (415).
+- Værten kalder `create()` og modtager `[packet, verify]`. Den sender direkte den faststørrelse spørgsmålpakke `packet` og gemmer `verify` pr. spørgsmalsnummer sammen med `performance.now()`-værdien fra efter genererede materialer er pakket. Når hele svarpakken er læst, registreres læsningen fra samme ur, billetten hentes og slettes, og `verify(answer, received - started)` kaldes. Tidsforskellen angives af værten; binære svarpakker behøver ikke tidsstempel. Wasm-grænsefladen er `verify(ticket, byte_len, elapsed_ms)`, hvor `byte_len` er antallet af byte i svarpakken.
+- Tidligst mulig ramming er ved skridt 1. Hver runde tillader 3 skud med mindst 2 skridts mellemrum, og rundernes overgangsfaser har 16 skridts mellemrum. Den teoretisk korteste varighed er `(1 + 6 × 2 × 2 + 5 × 16) × 50 = 5250` millisekunder. Kampen skal opfylde `5250 ≤ E < 60000`, og skridtantal er `1 + floor(E / 50)`. Værtsmaskinens millisekundforskel afrundet nedad skal være under 70000, og efter fratrækning af E skal den ligge mellem 0 og 10000. Overførsel, initialisering og indsendelse deler disse 10 sekunder; serveren kan ikke uafhængigt observere kampstarten. Ved én indsendelse sendes seks sammenhængende rundes instruktioner; serveren kontrollerer hver rundes første ramte bold og sidste skridt, dernæst trajektorien.
+- Serveren læser `{ id, commands, trace, passed }` via den valgfri `onTrace`-callback. Demoen opbevarer billetter i processen uden tilknytning til forretningsflow.

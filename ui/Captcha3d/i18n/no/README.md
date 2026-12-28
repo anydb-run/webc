@@ -1,0 +1,30 @@
+# Krystallkuler og buebanetårn
+
+Dra i tårnet for å sikte. Trykk avtrykkknappen eller F-tasten for å avfire et krystallprosjektil. Touch, mus og tastatur støtter langtrykk for serieild; slipp alle avtrykkknapper eller mist fokus for å stoppe. Enkeltild og serieild deler 100 millisekunders kjøletid. Siktelinjen (stiplet) stopper ved ytterkanten av den første krystallkula. Vertikal dra endrer kun utseendet på munningsvinkelen. Ved treff bøyer skjold og punktsky seg lett tilbake. De tre buede helsefagene øverst på kulen minker med ett per skudd; skjoldet skifter i rekkefølge fra isblått, til turkis, til rødt.
+
+Den kula som først treffes tre ganger i hver runde eksploderer; fragment spredes ut fra den opprinnelige punktskyen. Nebulaen zoomes inn og endrer farge. Den gamle legenden ruller opp og ut, den nye ruller inn fra bunnen. Når en diagonal lysrefleks sveiper over, veksler legenden mellom oransje prikker på lys bunn og hvite prikker på oransje bunn; første runde har lys bunn. Oransje bunn følger pilgradiente; rundt kantens indre skygge er mørkere øverst og lysere nederst. Midt i overgangen byttes alle punktskyer og legendes ut; skadesammenligning gjenopptas etter 800 ms. Sikt og kontinuerlig ild er mulig også under overgang; spor og rekyl vises som vanlig, ingen etterregistrert skade. Når den sjette runden knuses, låses kommandoen; den siste eksplosjonen vises før kallesiden varsles. Ordinær patrullering varer fra 0,8 til 1,3 sekunder; vingene er forskjøvnet med 0 til 250 ms.
+
+```js
+const game = Captcha3d(stage)
+await game.prepare()
+const start = game.play(field, onBreak, onExpire)
+game.setActive(false)
+game.drop()
+```
+
+- Simulering kjører 20 trinn per sekund; hver omgang har maks 1200 trinn (60 sekunder). Ved tapt bilde gjøres det til sist ganglige glidebaneposisjonen; serieild kompenseres kun ved kontinuerlig hold. Hvis den sjette runden fullføres ved et kompensasjonstrinn, avsluttes operasjon og tidstakning ved dette trinnet. Dra sikter etter relativ forskyvning; enkeltklikk på glidebanen endrer ikke retning.
+- `field` er 14 600 bytes data generert av utfordringssiden, inneholdende 8 bytes littel-endian bevegelsesfrø og seks runders ressurser. Hver runde inneholder 6 grupper med 192 flettede lagrede 3D-prøver og 64 ordnede 2D-konturpunkter. Når `Captcha3d(stage, track, hintCanvas)` tilkalles, deler legende og spill enhet, punktbuff og rammesirkel. Ved å utelate legendekanvassen kan spillet feilsøkes separat. Komponent har ingen tilgang til riktig kulenummer eller nettverk.
+- `onBreak(commands, input, elapsed)` mottar seks runders kontinuerlige operasjonslogg, inndatastype og antall millisekunder siden start. `play` returnerer startlesning fra sidens monotone klokk, for prøvebruk. Kanvasets koordinatsystem er 1000 × 1260 (60 enheter forbeholdt nedtelling øverst; Wasm-gjenoppføring forblir 1000 × 1200). Tidslut eller tap av enhet under kjøring utløser `onExpire()`. Kun én av de to resultatene utløses.
+- Ved bytte av oppgave må man først vente på `game.prepare()`, og deretter kalle `game.play(field, onBreak, onExpire)` for å gjenbruke lærredet, mønsterbufferen og WebGPU-pipelinen. `game.stop()` avslutter bare den aktuelle runden.
+- `setActive(false)` frigjør taster og stopper tegning. Tiden fortsetter å gå. Fjerning gjøres med `drop()`.
+- WebGPU renderer jevnt nebulabevegelse og parallax, krystallkulenes skall og partikelsky, treffglød og sjokkbølge, stiplet siktelinje, konseentriske svevende 3-fags buede helsebar, nedtellingsglassstripe, avtrykkknapp, vævesjikt i tårn og forgrenet slangegale. DOM-laget inneholder kun tilgjengelighetsområder, tekst, tastekapper og veiledningsballonger, ingen 2D/SVG-bilde som reserve. Modeller genereres fra kant- og overflateprøver, med let romlig forvrinking og tilfeldige spredte punkter. Ved oppsett skrives en liten tilfeldig helning inn i koordinatene. Under spillet: kontinuerlig horisontal rotasjon 360°, vertikal pendling frem og tilbake; hver modell følger forutsatt referansekurs som spesifisert i legenden; sylinder, kube og prisme har synlig toppflate i første bilde. Etter pålagt tilfeldig helning og sving holdes total helning relativt referanse innenfor 15°. Hver kule velger uavhengig hastighet og retning. Punktskyer bruker upakkelige runde prikker; avstand gjøres tydelig gjennom dypekledning, fargetone og lysstyrke. Den første kula siktelinjen rører skaleres jevnt til 1,25-ganger; skjoldet gjøres gjennomsiktig med bevart tynn lys kant. Treffer bruker fortsatt opprinnelig radius. Punktdata lastes opp én gang per oppgave; runde endrer kun GPU-lesesforskyvning.
+- Gjenntsiktig hvit krystallglidebane er delt i seks segment. Isblått gjennomsiktig væske øker i tråd med den høyeste treffantall for én kule i runden; hvert steg avanserer med ett tredjedelssegment. Treffantall fra ulike kuler adderes ikke. Tårnets midtparti beholder en lysgjennomgang; vævesjikt og bobler er synlige gjennom tårnet. WebGPU beregner vævesjikthelning og ettersvinging basert på det siste halve sekundets dra. Ved ild svinger bunnen rødt; vævesjikt stiger og danner bobler, og gjenvinner gradvis etter stopp. Animasjon gjenbruker eksisterende operasjonslogg.
+- Teksten leveres av komponentens ordbok. Skyveløperen og instruksjonen deler det horisontale midtpunktet. Ved språkbytte oppdateres tekst, tilgjengelighetsnavn og nedtellingssiffer på plass.
+
+## Uavhengig feilsøking
+
+I WebC-repoet: kjør `bun pkg/3d/src/_.js preview ui/Captcha3d` for separat forhåndsvisning; klikk for å spille på nytt. Bruk `bun pkg/3d/src/_.js shot ui/Captcha3d` for å sjekke sikt, spor, treff, eksplosjon, legendescroll, bakgrunnslys, tårn som skjuler vævesjikt og siste runde.
+
+- `js/aim.js` standardiserer skinnens posisjon, stråledeteksjon og synlige skjæringspunkter etter at kulene er forstørret.
+- `js/input.js` slår sammen tastatur- og pekeroperasjon, prøver per simuleringstrinn. `js/motion.js` regner av treff, kjøletid og rundeskifte.
+- `js/pose.js` skriver simuleringsresultatene inn i tegnedataene for hvert bilde. `js/render.js` administrerer WebGPU-ressurser og innsendinger. `js/crystal.js` fargelegger kuleskallet ut fra gjenværende helse.

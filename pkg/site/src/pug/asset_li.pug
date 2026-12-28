@@ -1,0 +1,19 @@
+- const [js_li, css_li, importmap, app, wait_svg] = p
+if importmap
+  script(type="importmap")!= importmap
+each css in css_li
+  link(rel="stylesheet" href=css)
+if wait_svg
+  style(media="(scripting:enabled)")
+    != `.W{overflow:hidden;background:#f5f5f7;--w:url("${wait_svg}")}`
+    != `.W>*{visibility:hidden;opacity:0}`
+    != `.W:after,.W:before{content:"";position:fixed;inset:0;margin:auto;width:clamp(64px,9vmin,80px);aspect-ratio:1;background:var(--w)}`
+    != `.W:before{opacity:.38;transform:rotate(150deg) scale(.94)}`
+    != `@media(prefers-reduced-motion:no-preference){.W:after,.W:before{animation:W 1.6s linear infinite}.W:before{animation-duration:3.2s}@keyframes W{to{rotate:1turn}}}`
+each js in js_li
+  if wait_svg
+    script(defer src=js onerror="document.addEventListener('DOMContentLoaded',()=>document.body.classList.remove('W'))")
+  else if app
+    script(defer src=js)
+  else
+    script(type="module" src=js)

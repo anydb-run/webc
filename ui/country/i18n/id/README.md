@@ -1,0 +1,9 @@
+# Nama negara dan wilayah, alias pencarian, dan kode area telepon
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) dan [InputPhone](https://webc.site/zh/ui/InputPhone) berbagi kode wilayah dan nama terlokalisasi. Saat memanggil, teruskan `LANG` bahasa saat ini dari [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` memprioritaskan wilayah dari label bahasa; jika tidak ada, menggunakan `Intl.Locale` untuk menyimpulkan wilayah yang umum.
+- `regionNames(lang)` mengembalikan fungsi kueri `(iso) => [name, alias_li]`. Masukkan kode wilayah dua huruf untuk memperoleh nama terlokalisasi dan alias pencarian. Alias mencakup kode wilayah, singkatan dalam bahasa setempat, dan nama dalam bahasa Inggris.
+- `countryOptions(lang)` menghasilkan opsi [SelectSearch](https://webc.site/zh/ui/SelectSearch), setiap item berupa `[kode wilayah, nama terlokalisasi, '', daftar alias pencarian]`, dideduplikasi per wilayah dan diurutkan sesuai bahasa saat ini; beberapa kode area untuk wilayah yang sama dapat digunakan untuk pencarian.
+- `localizedOptions(build)` mengembalikan pabrik opsi bahasa dengan cache `(lang) => options`. Array yang dibekukan dan daftar alias untuk bahasa yang sama dapat digunakan kembali, cocok untuk `SelectCountry` atau pemilih kustom yang ingin memakai hasil pembuatan.
+- `dial.js` secara default mengekspor daftar kode area SMS, setiap baris berisi kode wilayah dan kode area berawalan plus. Daftar ini disusun berdasarkan [Kode Telepon Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) dan [Daftar Tujuan SMS](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Daftar pemilihan negara juga mencakup wilayah yang tidak memiliki entri SMS tersendiri dalam [Tabel Wilayah Statistik PBB](https://unstats.un.org/unsd/methodology/m49/overview/).

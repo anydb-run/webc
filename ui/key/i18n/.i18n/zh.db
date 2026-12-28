@@ -1,0 +1,1577 @@
+$gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # 键盘输入态判断与无障碍触发
+uPIXLobkaeKnHIKSJGnoig 提供可编辑输入元素判定与 Enter / Space 键盘激活绑定，供自定义按钮与全局快捷键使用。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+OeoDIuX1ixLUe8oQJE77VA 为自定义控件接入键盘激活时，用 `onKeyTap(el, fn)` 绑定 Enter 和空格键，卸载时执行返回的解绑函数。原生按钮已有键盘激活行为。页面快捷键可以先用 `isEditable(event.target)` 排除文本输入。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：判断节点是否为 `INPUT`、`TEXTAREA`、`SELECT` 或可编辑区域
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：为非原生按钮节点绑定 `Enter` 与 `Space` 键触发并返回解绑函数
+qgNVWpJK6rpPezhHcM4mew # 列表、网格与标签页
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` 按上键返回 `-1`，按下键返回 `1`。
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` 根据阅读方向处理左右键。默认使用文档方向，传入容器时按容器的实际排版方向判断。
+U-mftywfzCm44QKjAWckWA 两个函数只阻止对应方向键的默认行为。其他按键、输入法组字期间的按键和已经处理的事件都返回 `0`。
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` 按步长 `1` 或 `-1` 在列表两端循环。未选择时从首项或末项开始，空列表返回 `-1`。
+@README.md/af/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Toetsbordinvoerstatusbeoordeling en toegankelikheidsaktivering
+uPIXLobkaeKnHIKSJGnoig Bied beoordeling van bewerkbare invoerelemente en Enter / Space-toetsaktiveringsbinding, vir gebruik met pasgemaakte knoppies en globale kortpaaie.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+OeoDIuX1ixLUe8oQJE77VA Wanneer jy sleutelbordaktivering by 'n pasgemaakte beheer inskakel, gebruik `onKeyTap(el, fn)` om die Enter- en spasiertoets te koppel; voer die teruggegee ontbindingsfunksie uit wanneer jy dit ontkoppel. Inheemse knappe het reeds sleutelbordaktiveringsgedrag. Vir bladsykortpaaie kan jy eers `isEditable(event.target)` gebruik om teksinvoer uit te sluit.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëksporteerde koppelvlakke
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Bepaal of die nodus `INPUT`, `TEXTAREA`, `SELECT` of 'n bewerkbare gebied is
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Bind `Enter`- en `Space`-toetsaktivering aan nie-inheemse knoppie-nodusse en gee die ontbindingsfunksie terug
+qgNVWpJK6rpPezhHcM4mew # Lyste, roosters en oortjies
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` gee `-1` terug wanneer die opwaartse pyletoets gedruk word, en `1` wanneer die afwaartse pyletoets gedruk word.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` hanteer die links- en regspyletoetse volgens die leesrigting. Standaard gebruik dit die dokumentrigting; wanneer 'n houer oorgedra word, word dit volgens die houer se werklike uitlegrigting bepaal.
+U-mftywfzCm44QKjAWckWA Die twee funksies keer slegs die standaardgedrag van die ooreenstemmende pyletoetse. Ander toetse, toetse tydens invoermetode se karaktervorming en reeds verwerkte gebeurtenisse gee almal `0` terug.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` beweeg met 'n stapgrootte van `1` of `-1` in 'n lus tussen die twee eindes van die lys. Wanneer niks gekies is nie, begin dit by die eerste of laaste item; 'n leë lys gee `-1` terug.
+@README.md/am/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # የኪቦርድ ግብዓት ሁኔታ ምርመራ እና የአክሲሰቢሊቲ ማነሳሻ
+uPIXLobkaeKnHIKSJGnoig ለማረም የሚችሉ የግብዓት ኤለመንቶችን የመለየት አገልግሎት እና Enter / Space ኪቦርድ አክቲቬሽን ትስስር ይሰጣል፤ ለተሰጣኩቱ ቁልፎች እና ለመላው ስርዓት የሚሰሩ ኪቦርድ ማጣቀሻዎች ለመጠቀም ይሆናል።
+GLXeXqmhCV9wpm0sDhpnQA # የማገናኘት ዋና ነጥቦች
+OeoDIuX1ixLUe8oQJE77VA ለተለዩ መቆጣጠሪያዎች ኪቦርድን ማንቃት ሲፈልጉ፣ `onKeyTap(el, fn)` በመጠቀም የEnter እና የስፔስ ቁልፎችን ያያዙ፤ ሲፈደዱ የተመለሰውን የማገናኘት መቋረጫ ፋንክሽን ያስፈጽሙ። የመነሻው ቁልፍ ሰሌዳዎች ከወዲሁ የኪቦርድ ግባብ አላቸው። በገጽ ላይ ያሉ ማጣፈጫ ቁልፎችን `isEditable(event.target)` በመጠቀም ለመጀመሪያ ሲገልጹ የጽሑፍ ግባቶችን ማስወገድ ይቻላል።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የሚያውጁት ኢንተርፌሶች
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：የተሰጠው ኖድ `INPUT`፣ `TEXTAREA`፣ `SELECT` ወይም ለማረም የሚችል ክልል መሆኑን ይመርምራል
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ለጠፈር ያልሆኑ የቁልፍ ኖዶች `Enter` እና `Space` ቁልፎችን ማነሳሻ ይስራል፤ የትስስሩን የሚያቋርጥ ፋንክሽን ይመልሳል
+qgNVWpJK6rpPezhHcM4mew # ዝርዝሮች፣ ግሪዶች እና ምልክት ገጾች
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` የላይ ቁልፉን ሲጫን `-1`ን፣ የታች ቁልፉን ሲጫን ደግሞ `1`ን ይመልሳል።
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` በንባብ አቅጣጫ መሰረት የግራ እና የቀኝ ቁልፎችን ይያዛል። በነባሪ የሰነዱን አቅጣጫ ይጠቀማል፤ መዋቅር ሲገባ ግን በመዋቅሩ የተጨባጭ የስብስብ አቅጣጫ ይወስናል።
+U-mftywfzCm44QKjAWckWA ሁለቱም ፋንክሽኖች የተዛማጅ የአቅጣጫ ቁልፎችን ነባሪ ተግባር ብቻ ይከለላሉ። ሌሎች ቁልፎች፣ የጽሑፍ ማስገቢያ ሲሠራ የሚጫኑ ቁልፎች እና ከወዲሁ የተቀናበሩ ክስተቶች ሁሉ `0`ን ይመልሳሉ።
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` በእርምጃ `1` ወይም `-1` በዝርዝሩ ሁለቱ ጫፎች መካከል ይዞራል። ምርጫ ሲሆን አይደለም ከመጀመሪያው ወይም ከመጨረሻው አባል ይጀምራል፤ ባዶ ዝርዝር ደግሞ `-1`ን ይመልሳል።
+@README.md/ar/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # تحديد حالة إدخال لوحة المفاتيح والتفعيل التفاعلي
+uPIXLobkaeKnHIKSJGnoig يوفر تحديدًا للعناصر القابلة للتحرير وربطًا بتنشيط مفاتيح Enter / Space، لاستخدامه مع الأزرار المخصصة واختصارات لوحة المفاتيح العامة.
+GLXeXqmhCV9wpm0sDhpnQA # نقاط أساسية للربط
+OeoDIuX1ixLUe8oQJE77VA عند ربط التنشيط من لوحة المفاتيح بعناصر تحكم مخصصة، استخدم `onKeyTap(el, fn)` لربط مفتاحي Enter والمسافة، وعند إلغاء التثبيت نفّذ دالة إلغاء الربط المُرجَعة. الأزرار الأصلية تدعم بالفعل سلوك التنشيط من لوحة المفاتيح. بالنسبة لاختصارات الصفحة، يمكنك أولًا استبعاد حقول إدخال النصوص باستخدام `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # أمثلة الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # الواجهات المصدَّرة
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: يتحقق مما إذا كانت العنصر من نوع `INPUT` أو `TEXTAREA` أو `SELECT` أو منطقة قابلة للتحرير
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: يربط أحداث مفاتيح `Enter` و`Space` لعقد الأزرار غير الأصلية، ويعيد دالة لإلغاء الربط
+qgNVWpJK6rpPezhHcM4mew # القوائم والشبكات وعلامات التبويب
+wTL7s0J9Gf4-4RwskogVrg تُرجع `verticalStep(event)` القيمة `-1` عند الضغط على مفتاح السهم لأعلى، والقيمة `1` عند الضغط على مفتاح السهم لأسفل.
+Oni2lX12Q88XaSUpGjR85g تتعامل `horizontalStep(event, root?)` مع مفتاحي السهم الأيمن والأيسر وفقًا لاتجاه القراءة. تستخدم افتراضيًا اتجاه المستند، وعند تمرير حاوية تُحدَّد الاتجاه بناءً على اتجاه التخطيط الفعلي لتلك الحاوية.
+U-mftywfzCm44QKjAWckWA تمنع الدالتان السلوك الافتراضي للمفتاح الاتجاهي المقابل فقط. أما المفاتيح الأخرى، والضغطات أثناء تكوين النصوص بواسطة طريقة الإدخال، والأحداث التي تمت معالجتها مسبقًا، فتُرجع جميعها `0`.
+ctHaBaARgJl9heczE_m0nw تنتقل `cycleIndex(index, delta, size)` بشكل دائري بين طرفي القائمة خطوة `1` أو `-1`. عند عدم وجود تحديد، تبدأ من العنصر الأول أو الأخير، وتُرجع `-1` في حالة القائمة الفارغة.
+@README.md/as/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # কিবৰ্ড ইনপুট অৱস্থা নিৰ্ণয় আৰু অক্ষেমৰ্ষা ট্ৰিগাৰ
+uPIXLobkaeKnHIKSJGnoig সম্পাদনযোগ্য ইনপুট উপাদান চিনাক্তকৰণ আৰু Enter / Space কিবৰ্ড সক্ৰিয়কৰণ বাইণ্ডিং প্ৰদান কৰে, যি কাষ্টম বুটাম আৰু গ্লোবেল কিবৰ্ড শ্বৰ্টকাটত ব্যৱহাৰ কৰিব পাৰি।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল বিষয়সমূহ
+OeoDIuX1ixLUe8oQJE77VA কাষ্টম কণ্ট্ৰ’লত কীব’ৰ্ড সক্ৰিয়কৰণ সংযোগ কৰাৰ সময়ত, `onKeyTap(el, fn)` ব্যৱহাৰ কৰি Enter আৰু স্পেচ কী বাইণ্ড কৰক; আনআবন্ড কৰাৰ সময়ত প্ৰত্যাপ্ত আনআবন্ড ফাংচনটো চলাওক। নেটিভ বুটামত ইতিমধ্যেই কীব’ৰ্ড সক্ৰিয়কৰণৰ আচৰণ আছে। পৃষ্ঠাৰ শ্বৰ্টকাটৰ ক্ষেত্ৰত প্ৰথমে `isEditable(event.target)` ব্যৱহাৰ কৰি টেক্সট ইনপুট বাদ দিব পাৰি।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপ'ৰ্ট কৰা ইণ্টাৰফেচ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ন'ডটো `INPUT`, `TEXTAREA`, `SELECT` অথবা সম্পাদনযোগ্য অঞ্চল নে নহয় সেয়া নিৰ্ণয় কৰে
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：অ-নেটিভ বুটাম ন'ডত `Enter` আৰু `Space` কীৰ ট্ৰিগাৰ বাইণ্ড কৰে আৰু আনবাইণ্ড ফাংচন ঘূৰাই দিয়ে
+qgNVWpJK6rpPezhHcM4mew # তালিকা, গ্ৰিড আৰু টেব
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)`-এ ওপৰৰ কী চাপিলে `-1` আৰু তলৰ কী চাপিলে `1` ঘূৰাই দিয়ে।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)`-এ পঢ়াৰ দিশ অনুসৰি সোঁ-বাঁ কী প্ৰক্ৰিয়াকৰণ কৰে। ডিফ’ল্টভাৱে ডকুমেণ্টৰ দিশ ব্যৱহাৰ কৰা হয়; কন্টেইনাৰ পাৰিলে কন্টেইনাৰটোৰ প্ৰকৃত বিন্যাসৰ দিশ অনুসৰি নিৰ্ণয় কৰা হয়।
+U-mftywfzCm44QKjAWckWA দুয়োটা ফাংচনে কেৱল সংশ্লিষ্ট দিশৰ কীৰ ডিফ’ল্ট আচৰণ ৰোধ কৰে। আন কী, ইনপুট মেথডে অক্ষৰ গঠন কৰাৰ সময়ত চাপা কী আৰু ইতিমধ্যে প্ৰক্ৰিয়াকৃত ইভেণ্টৰ বাবে `0` ঘূৰাই দিয়ে।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)`-এ পদক্ষেপৰ মান `1` বা `-1` অনুসৰি তালিকাৰ দুয়ো প্ৰান্তত চক্ৰাকাৰে ঘূৰে। কোনো আইটেম নিবাছনি কৰা নাথাকিলে প্ৰথম বা শেষ আইটেমৰ পৰা আৰম্ভ কৰে; খালী তালিকাৰ ক্ষেত্ৰত `-1` ঘূৰাই দিয়ে।
+@README.md/az/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Klaviatura giriş vəziyyətinin müəyyənləşdirilməsi və əlçatanlıq tetikləməsi
+uPIXLobkaeKnHIKSJGnoig Redaktə oluna bilən giriş elementlərinin müəyyənləşdirilməsini və Enter / Space klaviatura aktivləşdirməsinin bağlanmasını təmin edir; xüsusi düymələr və ümumi qısa yollar üçün istifadə oluna bilər.
+GLXeXqmhCV9wpm0sDhpnQA # Birləşdirmənin əsas məqamları
+OeoDIuX1ixLUe8oQJE77VA Xüsusi idarəetmə elementini klaviatura ilə aktivləşdirmək üçün `onKeyTap(el, fn)` vasitəsilə Enter və boşluq düymələrini bağlayın, ayırma zamanı isə qaytarılan ayırma funksiyasını icra edin. Nativ düymələr artıq klaviatura ilə aktivləşdirmə davranışına malikdir. Səhifədəki qısa yollar üçün əvvəlcə `isEditable(event.target)` vasitəsilə mətn girişlərini istisna edə bilərsiniz.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac olunan interfeyslər
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Elementin `INPUT`, `TEXTAREA`, `SELECT` və ya redaktə oluna bilən sahə olub-olmadığını müəyyənləşdirir
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Nativ olmayan düymə elementlərinə `Enter` və `Space` düymələri ilə tetikləməni bağlayır və bağlanma funksiyasını qaytarır
+qgNVWpJK6rpPezhHcM4mew # Siyahılar, qəfəslər və vərəqələr
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` yuxarı ox düyməsinə basıldıqda `-1`, aşağı ox düyməsinə basıldıqda isə `1` qaytarır.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` oxu istiqamətinə uyğun olaraq sol və sağ ox düymələrini emal edir. Varsayılan olaraq sənədin istiqamətinə əsaslanır; konteyner ötürüldükdə isə konteynerin faktiki düzülüş istiqamətinə görə müəyyənləşdirilir.
+U-mftywfzCm44QKjAWckWA Hər iki funksiya yalnız müvafiq istiqamət oxu düymələrinin varsayılan davranışını dayandırır. Digər düymələr, giriş üsulu ilə simvollar yazılan zaman basılan düymələr və artıq emal olunmuş hadisələr üçün `0` qaytarılır.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` və ya `-1` addımla siyahının bir ucundan digərinə dövr edir. Seçim edilməyibsə ilk və ya son elementdən başlayır; boş siyahı üçün `-1` qaytarır.
+@README.md/be/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Вызначэнне стану ўводу з клавіятуры і запуск функцый даступнасці
+uPIXLobkaeKnHIKSJGnoig Прадастаўляе вызначэнне рэдагавальных элементаў уводу і прывязку актывацыі праз клавішы Enter / Space, для карыстальніцкіх кнопак і глабальных клавішных спалучэнняў.
+GLXeXqmhCV9wpm0sDhpnQA # Ключавыя моманты падключэння
+OeoDIuX1ixLUe8oQJE77VA Пры падключэнні актывацыі з клавіятуры для ўласнага элемента кіравання выкарыстоўвайце `onKeyTap(el, fn)`, каб звязаць клавішы Enter і прабел, а пры адключэнні выконвайце вярнутую функцыю адвязвання. Нарадныя кнопкі ўжо маюць паводзіны актывацыі з клавіятуры. Для скаротак на ўзроўні старонкі можна спачатку выкарыстаць `isEditable(event.target)`, каб выключыць тэкставыя поля ўводу.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспартаваныя інтэрфейсы
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: вызначае, ці з'яўляецца вузел элементам `INPUT`, `TEXTAREA`, `SELECT` або рэдагавальнай вобласцю
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: прывязвае актывацыю праз клавішы `Enter` і `Space` да нератывных вузлаў кнопак і вяртае функцыю адвязвання
+qgNVWpJK6rpPezhHcM4mew # Спісы, сеткі і ўкладкі
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` вяртае `-1` для клавішы ўверх і `1` — для клавішы ўніз.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` апрацоўвае клавішы злева і справа ў залежнасці ад напрамку чытання. Паводле змаўчання выкарыстоўваецца напрамак дакумента; калі перададзены кантэйнер, напрамак вызначаецца паводле фактычнага макета кантэйнера.
+U-mftywfzCm44QKjAWckWA Абедзве функцыі блакуюць толькі стандартныя паводзіны адпаведных клавіш кіравання. Для іншых клавіш, націскаў падчас фарміравання сімвалаў рэжымам уводу і ўжо апрацаваных падзей вяртаецца `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` цыркуе паміж канцамі спісу з крокам `1` або `-1`. Калі нічога не выбрана, пачынае з першага або апошняга элемента; для пустога спісу вяртае `-1`.
+@README.md/bg/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Определяне на състоянието на въвеждане от клавиатура и задействане за достъпност
+uPIXLobkaeKnHIKSJGnoig Предоставя проверка за редактируеми елементи за въвеждане и обвързване на задействане с клавишите Enter / Space, за употреба в персонализирани бутони и глобални клавишни комбинации.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти за интеграция
+OeoDIuX1ixLUe8oQJE77VA За интегриране на активиране с клавиатура към потребителски контрол използвайте `onKeyTap(el, fn)`, за да обвържете клавишите Enter и интервала, а при отписване изпълнете върнатата функция за развързване. Нативните бутони вече имат активиране с клавиатура. При клавишни комбинации на страницата първо използвайте `isEditable(event.target)`, за да изключите текстовите полета.
+TavC9qa-0VxLnyqVAHBTug # Пример за използване
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Проверява дали даден възел е `INPUT`, `TEXTAREA`, `SELECT` или редактируем регион
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Обвързва задействане с клавишите `Enter` и `Space` за не-нативни бутонни възли и връща функция за развързване
+qgNVWpJK6rpPezhHcM4mew # Списъци, мрежи и раздели
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` връща `-1` при натискане на клавиша нагоре и `1` при натискане на клавиша надолу.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` обработва клавишите заляво и надясно според посоката на четене. По подразбиране се използва посоката на документа, а когато се предаде контейнер, посоката се определя според действителното оформление на контейнера.
+U-mftywfzCm44QKjAWckWA Двете функции блокират само стандартното поведение на съответните клавиши за посока. За други клавиши, клавиши по време на групиране на знаци чрез метод за въвеждане и вече обработени събития се връща `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` циклира между двата края на списъка със стъпка `1` или `-1`. При липса на избран елемент започва от първия или последния елемент, а за празен списък връща `-1`.
+@README.md/bn/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # কিবোর্ড ইনপুট-স্টেট শনাক্তকরণ ও অ্যাক্সেসিবিলিটি ট্রিগারিং
+uPIXLobkaeKnHIKSJGnoig সম্পাদনযোগ্য ইনপুট উপাদান শনাক্তকরণ এবং Enter / Space কিবোর্ড অ্যাক্টিভেশন বাইন্ডিং প্রদান করে, যা কাস্টম বোতাম ও গ্লোবাল শর্টকাটে ব্যবহার করা যায়।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়বিন্দু
+OeoDIuX1ixLUe8oQJE77VA কাস্টম কন্ট্রোলে কিবোর্ড অ্যাক্টিভেশন যুক্ত করার সময় `onKeyTap(el, fn)` ব্যবহার করে Enter এবং স্পেসবার কী বাইন্ড করুন; আনমান্টের সময় এর ফেরত দেওয়া আনবাইন্ড ফাংশনটি চালান। নেটিভ বাটনে ইতিমধ্যেই কিবোর্ড অ্যাক্টিভেশনের আচরণ রয়েছে। পৃষ্ঠার শর্টকাট কী-র ক্ষেত্রে প্রথমে `isEditable(event.target)` ব্যবহার করে টেক্সট ইনপুট বাদ দেওয়া যায়।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # এক্সপোর্ট ইন্টারফেস
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：নির্ধারণ করে যে নোডটি `INPUT`, `TEXTAREA`, `SELECT` অথবা সম্পাদনযোগ্য অঞ্চল কি না
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：নন-নেটিভ বোতাম নোডের জন্য `Enter` ও `Space` কী ট্রিগার বাইন্ড করে এবং আনবাইন্ড ফাংশন ফেরত দেয়
+qgNVWpJK6rpPezhHcM4mew # তালিকা, গ্রিড এবং ট্যাব
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` উপরের কী চাপলে `-1` এবং নিচের কী চাপলে `1` ফেরত দেয়।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` পঠনের দিক অনুযায়ী বাম ও ডান কী পরিচালনা করে। ডিফল্টভাবে ডকুমেন্টের দিক ব্যবহার করা হয়; কনটেইনার পাঠালে কনটেইনারের প্রকৃত লেআউটের দিক অনুযায়ী নির্ধারণ করা হয়।
+U-mftywfzCm44QKjAWckWA দুটি ফাংশন শুধুমাত্র সংশ্লিষ্ট দিকগত কী-র ডিফল্ট আচরণই প্রতিরোধ করে। অন্যান্য কী, ইনপুট মেথডে অক্ষর গঠনের সময় চাপা কী এবং ইতিমধ্যে প্রক্রিয়াকৃত ইভেন্টের ক্ষেত্রে `0` ফেরত দেয়।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` পদাঙ্ক `1` বা `-1` অনুযায়ী তালিকার দুই প্রান্তে চক্রাকারে চলে। কোনো আইটেম নির্বাচিত না থাকলে প্রথম বা শেষ আইটেম থেকে শুরু করে; খালি তালিকার ক্ষেত্রে `-1` ফেরত দেয়।
+@README.md/ca/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Determinació de l'estat d'entrada del teclat i activació per a accessibilitat
+uPIXLobkaeKnHIKSJGnoig Ofereix la determinació d'elements d'entrada editables i l'enllaç d'activació mitjançant Enter / Space, per a botons personalitzats i dreceres globals.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+OeoDIuX1ixLUe8oQJE77VA Quan integreu l'activació per teclat en controls personalitzats, utilitzeu `onKeyTap(el, fn)` per associar les tecles Enter i Espai; en desvincular-los, executeu la funció de desvinculació que retorna. Els botons nadius ja tenen comportament d'activació per teclat. Per a les dreceres de teclat a nivell de pàgina, primer podeu excloure els camps d'entrada de text mitjançant `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies d'exportació
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Determina si un node és `INPUT`, `TEXTAREA`, `SELECT` o una àrea editable
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Enllaça l'activació per les tecles `Enter` i `Space` a nodes que no siguin botons nadius i retorna la funció de desvinculació
+qgNVWpJK6rpPezhHcM4mew # Llistes, graella i pestanyes
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` retorna `-1` quan es prem la tecla de dalt i `1` quan es prem la de baix.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` gestiona les tecles dreta i esquerra segons la direcció de lectura. Per defecte, utilitza la direcció del document; quan s'hi passa un contenidor, es determina la direcció segons l'orientació real de disseny del contenidor.
+U-mftywfzCm44QKjAWckWA Ambdues funcions només impedeixen el comportament predeterminat de les tecles de direcció corresponents. Per a altres tecles, les tecles premudes durant la composició de text amb el mètode d'entrada (IME) i els esdeveniments ja processats, retornen `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` recorre cíclicament pels extrems de la llista segons el pas `1` o `-1`. Quan no hi ha cap element seleccionat, comença pel primer o l'últim element; si la llista és buida, retorna `-1`.
+@README.md/ckb/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # هەڵسەنگاندنی دۆخی هاتوچۆی کیبۆرد و چالاککردنی گەیشتوویی
+uPIXLobkaeKnHIKSJGnoig هەڵسەنگاندنی توخمە هاتوچۆییە دەستکاری‌کراوەکان و بەستنی چالاککردن بە کیبۆردی Enter / Space دابین دەکات، بۆ بەکارهێنان لە دوگمە دەستکاری‌کراوەکان و کورتەڕێگاکانی گشتیدا.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+OeoDIuX1ixLUe8oQJE77VA کاتێک چالاککردنی کیبۆرد بۆ کۆنترۆڵی خۆساخت پەیوەست دەکەیت، `onKeyTap(el, fn)` بەکاربهێنە بۆ بەستنی کلیلی Enter و Space؛ کاتی لابردن (unmount)ش فانکشنی ناپەیوەستکردنی گەڕێنراو جێبەجێ بکە. دوگمە ڕەسەنەکان هەر ئێستا هەڵسوکەوتی چالاککردنی کیبۆردیان هەیە. بۆ کلیلی کورتەی پەڕە، دەتوانیت سەرەتا بە `isEditable(event.target)` ئەنقۆمەکانی نووسین بڵاوبکەیتەوە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # هەناردەکردنی ڕووکارەکان
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: هەڵسەنگاندن بۆ ئەوەی دیاری بکات ئایا گرێکە `INPUT`، `TEXTAREA`، `SELECT` یان ناوچەیەکی دەستکاری‌کراوەیە
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: بەستنی چالاککردن بە کیبۆردی `Enter` و `Space` بۆ گرێی دوگمەی نەسەرەو، و گەڕاندنی فانکشنی لابردنی بەستن
+qgNVWpJK6rpPezhHcM4mew # لیست، تۆڕ و تاق
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` کاتێک کلیلی سەرەوە دەفشاردرێت `-1` و کاتێک کلیلی خوارەوە دەفشاردرێت `1` دەگەڕێنێتەوە.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` بەپێی ئاراستەی خوێندنەوە کلیلی چەپ و ڕاست دەخاتە بەر بەڕێوەبردن. بە شێوەی بنەڕەتی ئاراستەی سندووق بەکاربهێنێت؛ کاتێک کۆنتەینەرێک دەنێردرێت، بەپێی ئاراستەی ڕاستەقینەی ڕێکخستنی ئەو کۆنتەینەرە بڕیار دەدات.
+U-mftywfzCm44QKjAWckWA هەردوو فانکشنەکە تەنها هەڵسوکەوتی بنەڕەتیی کلیلی ئاراستەی پەیوەندیدار ڕادەگرن. کلیلی دیکە، کلیلەکانی ماوەی ڕێکخستنی شێوازی نووسین (IME) و ڕووداوە جێبەجێکراوەکان هەموو `0` دەگەڕێنەوە.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` بەپێی هەنگاوی `1` یان `-1` لە نێوان دوو کۆتایی لیستەکەدا دەسوڕێتەوە. کاتێک هیچ هەڵبژاردەیەک نەبێت، لە یەکەم یان دوا ئەندامەوە دەست پێ دەکات؛ بۆ لیستی بەتاڵیش `-1` دەگەڕێنێتەوە.
+@README.md/cs/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Určování stavu klávesnicového vstupu a spouštění pro bezbariérové ovládání
+uPIXLobkaeKnHIKSJGnoig Poskytuje určení editovatelných vstupních prvků a vazbu aktivace klávesnicemi Enter / Space, určenou pro vlastní tlačítka a globální klávesové zkratky.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body integrace
+OeoDIuX1ixLUe8oQJE77VA Při integraci klávesnicové aktivace do vlastních ovládacích prvků navážete pomocí `onKeyTap(el, fn)` vazbu na klávesy Enter a Mezerník; při odinstalaci spusťte vrácenou funkci pro odvolání. Nativní tlačítka již klávesnicovou aktivaci podporují. U klávesových zkratek na úrovni stránky lze nejprve pomocí `isEditable(event.target)` vyloučit textová pole.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhraní
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Určuje, zda je uzel typu `INPUT`, `TEXTAREA`, `SELECT` nebo editovatelná oblast
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Váže na ne-nativní tlačítkový uzel spuštění klávesami `Enter` a `Space` a vrací funkci pro odvolání vazby
+qgNVWpJK6rpPezhHcM4mew # Seznamy, mřížky a karty
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` vrátí `-1` pro klávesu šipky nahoru a `1` pro klávesu šipky dolů.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` zpracovává klávesy šipek doleva a doprava podle směru čtení. Ve výchozím případě používá směr dokumentu; při předání kontejneru vychází ze skutečného směru jeho rozvržení.
+U-mftywfzCm44QKjAWckWA Obě funkce blokují pouze výchozí chování příslušných kláves se šipkami. Pro ostatní klávesy, stisky během tvorby znaků ve vstupním režimu a již zpracované události vrátí `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cyklicky přechází mezi oběma konci seznamu o krok o velikosti `1` či `-1`. Bez aktuálního výběru začíná u první nebo poslední položky; pro prázdný seznam vrátí `-1`.
+@README.md/cy/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Canfod cyflwr mewnbwn bysellfwrdd a thrigio hygyrchedd
+uPIXLobkaeKnHIKSJGnoig Darperir canfod elfennau mewnbwn golygadwy a phlygu gweithredu bysellfwrdd â Enter / Space, ar gyfer botymau addasiedig a bysellau byr cyffredinol.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau Allweddol Cysylltu
+OeoDIuX1ixLUe8oQJE77VA Pan fyddwch yn cysylltu actiwn bysellfwrdd i elwenni addasol, defnyddiwch `onKeyTap(el, fn)` i gysylltu bysellau Enter a'r bysell gwan, a phan ddadgysylltir, gweithredwch y ffwythiant dad-gysylltu a ddychwelir. Mae botymau gwreiddiol eisoes yn cynnwys ymddygiad actiwn bysellfwrdd. Gellir defnyddio `isEditable(event.target)` yn gyntaf i eithrio mewnbwn testun ar gyfer byssellau byr y dudalen.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft defnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwyneb allforio
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Canfod a yw nod yn `INPUT`, `TEXTAREA`, `SELECT` neu ardal golygadwy
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Plygu gweithredu bysellau `Enter` a `Space` i nodau botymau anbrodorol, a dychwelyd ffwythiant dadblegu
+qgNVWpJK6rpPezhHcM4mew # Rhestrau, gridiau a thabiau
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` yn dychwelyd `-1` ar gyfer y bysell i fyny ac `1` ar gyfer y bysell i lawr.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` yn trin bysellau chwith a dde yn ôl cyfeiriad darllen. Yn ddiofyn, mae'n defnyddio cyfeiriad y dogfen; pan dderbynnir cynhwysydd, mae'n penderfynu yn ôl cyfeiriad lluniadu gwirioneddol y cynhwysydd.
+U-mftywfzCm44QKjAWckWA Mae'r ddau ffwythiant yn atal ymddygiad diofyn y bysellau cyfeiriadol cyfatebol yn unig. Ar gyfer bysellau eraill, bysellau yn ystod cyfansoddi IME, a digwyddiadau sydd eisoes wedi eu trin, maent yn dychwelyd `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` yn cylchdroi ar draws penau'r rhestr yn ôl y cam `1` neu `-1`. Pan nad oes unrhyw ddewis wedi'i wneud, mae'n dechrau o'r elfen gyntaf neu'r elfen olaf; ar gyfer rhestr wag, mae'n dychwelyd `-1`.
+@README.md/da/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Bestemmelse af tastaturinputstatus og tilgængelighedsaktivering
+uPIXLobkaeKnHIKSJGnoig Tilbyder bestemmelse af redigerbare inputelementer samt binding til Enter / Space-tastaturaktivering, til brug i brugerdefinerede knapper og globale genvejstaster.
+GLXeXqmhCV9wpm0sDhpnQA # Adgangspunkter
+OeoDIuX1ixLUe8oQJE77VA Når du kobler et brugerdefineret kontrol ind med tastaturaktivering, binder du Enter- og mellemrumstasterne med `onKeyTap(el, fn)` og udfører den returnerede afbindingsfunktion ved frakobling. Indbyggede knapper har allerede tastaturaktiveringsadfærd. For genvejstaster på siden kan du først bruge `isEditable(event.target)` til at udelade tekstfelter.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporteret grænseflade
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: afgør, om noden er et `INPUT`, `TEXTAREA` eller `SELECT`-element eller et redigerbart område
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: binder `Enter`- og `Space`-tastens udløsning til en ikke-native knapnode og returnerer en funktion til at fjerne bindingen
+qgNVWpJK6rpPezhHcM4mew # Liste, gitter og faner
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returnerer `-1`, når den øverste piltast trykkes, og `1`, når den nederste piltast trykkes.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` behandler venstre- og højretasterne efter læseretningen. Som standard bruges dokumentets retning, men hvis en beholder overføres, afgøres det efter beholderens faktiske layoutretning.
+U-mftywfzCm44QKjAWckWA De to funktioner blokerer kun standardadfærden for de tilsvarende piletaster. Andre taster, taster under inputmetodens tegnsammensætning og allerede behandlede hændelser returnerer `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cykler med trinlængden `1` eller `-1` mellem listens to ender. Hvis intet er valgt, startes der ved henholdsvis første eller sidste element; for en tom liste returneres `-1`.
+@README.md/de/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Bestimmung des Tastatureingabestatus und barrierefreie Auslösung
+uPIXLobkaeKnHIKSJGnoig Bietet eine Bestimmung für editierbare Eingabeelemente sowie eine Bindung für die Tastenaktivierung über Enter / Space, die für benutzerdefinierte Schaltflächen und globale Hotkeys verwendet werden kann.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Anbindung
+OeoDIuX1ixLUe8oQJE77VA Beim Anbinden der Tastaturaktivierung an benutzerdefinierte Steuerelemente binden Sie mit `onKeyTap(el, fn)` die Enter- und Leertaste. Rufen Sie beim Entfernen die zurückgegebene Entbindungsfunktion auf. Native Schaltflächen verfügen bereits über ein Tastaturaktivierungsverhalten. Für Seitentastenkombinationen können Sie zunächst `isEditable(event.target)` verwenden, um Texteingabefelder auszuschließen.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Bestimmt, ob ein Knoten ein `INPUT`, `TEXTAREA`, `SELECT` oder ein editierbarer Bereich ist
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Bindet die Auslösung über die Tasten `Enter` und `Space` an Knoten, die keine nativen Schaltflächen sind, und gibt die Funktion zum Trennen der Bindung zurück
+qgNVWpJK6rpPezhHcM4mew # Listen, Raster und Registerkarten
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` gibt bei der Pfeiltaste nach oben `-1` und bei der Pfeiltaste nach unten `1` zurück.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` verarbeitet die Pfeiltasten nach links und rechts entsprechend der Lesrichtung. Standardmäßig wird die Dokumentenrichtung verwendet; wird ein Container übergeben, erfolgt die Bestimmung anhand der tatsächlichen Anordnungsrichtung des Containers.
+U-mftywfzCm44QKjAWckWA Beide Funktionen unterbinden nur das Standardverhalten der entsprechenden Pfeiltasten. Für andere Tasten, Tasteneingaben während der Zeichenerstellung durch die Eingabemethode sowie bereits verarbeitete Ereignisse wird `0` zurückgegeben.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` springt mit der Schrittweite `1` oder `-1` am Listenanfang bzw. -ende in einen Schleifenmodus. Bei keiner Auswahl wird beim ersten bzw. letzten Element begonnen; bei einer leeren Liste wird `-1` zurückgegeben.
+@README.md/el/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Έλεγχος κατάστασης εισόδου πληκτρολογίου και ενεργοποίηση για προσβασιμότητα
+uPIXLobkaeKnHIKSJGnoig Παρέχει έλεγχο επεξεργάσιμων στοιχείων εισαγωγής και δέσμευση ενεργοποίησης μέσω πλήκτρων Enter / Space, για χρήση με προσαρμοσμένα κουμπιά και καθολικές συντομεύσεις πληκτρολογίου.
+GLXeXqmhCV9wpm0sDhpnQA # Βασικά σημεία σύνδεσης
+OeoDIuX1ixLUe8oQJE77VA Όταν συνδέετε ενεργοποίηση από πληκτρολόγιο σε προσαρμοσμένα στοιχεία ελέγχου, χρησιμοποιήστε το `onKeyTap(el, fn)` για να συνδέσετε τα πλήκτρα Enter και διαστήματος και, κατά την απεγκατάσταση, εκτελέστε τη συνάρτηση απεγείρωσης που επιστρέφει. Τα εγγενή κουμπιά διαθέτουν ήδη συμπεριφορά ενεργοποίησης από πληκτρολόγιο. Για τις συντομεύσεις της σελίδας, μπορείτε πρώτα να εξαιρέσετε πεδία εισαγωγής κειμένου χρησιμοποιώντας το `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Εξαγόμενες διεπαφές
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Ελέγχει αν ο κόμβος είναι `INPUT`, `TEXTAREA`, `SELECT` ή επεξεργάσιμη περιοχή
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Δεσμεύει την ενεργοποίηση μέσω των πλήκτρων `Enter` και `Space` για μη εγγενείς κόμβους κουμπιών και επιστρέφει τη συνάρτηση αποδέσμευσης
+qgNVWpJK6rpPezhHcM4mew # Κατάλογοι, πλέγματα και καρτέλες
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` επιστρέφει `-1` για το επάνω βέλος και `1` για το κάτω βέλος.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` χειρίζεται τα αριστερά και δεξιά βέλη σύμφωνα με την κατεύθυνση ανάγνωσης. Κατά προεπιλογή χρησιμοποιείται η κατεύθυνση του εγγράφου· όταν δοθεί ένα περιέχον, κρίνεται βάσει της πραγματικής κατεύθυνσης διάταξης του περιεχόμενου.
+U-mftywfzCm44QKjAWckWA Καμία από τις δύο συναρτήσεις δεν παρεμποδίζει τη συμπεριφορά προεπιλογής παρά μόνο για τα αντίστοιχα πλήκτρα βέλους. Για άλλα πλήκτρα, πλήκτρα κατά τη σύνταξη χαρακτήρων από τη μέθοδο εισαγωγής ή ήδη επεξεργασμένα συμβάντα, επιστρέφεται `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` μετακινεί κυκλικά στις δύο άκρες του καταλόγου με βήμα `1` ή `-1`. Όταν δεν υπάρχει επιλογή, ξεκινά από το πρώτο ή το τελευταίο στοιχείο· για κενό κατάλογο επιστρέφεται `-1`.
+@README.md/en/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Keyboard Input State Detection & Accessibility Activation
+uPIXLobkaeKnHIKSJGnoig Provides editable input element detection and Enter / Space keyboard activation binding for use with custom buttons and global shortcuts.
+GLXeXqmhCV9wpm0sDhpnQA # Key Integration Points
+OeoDIuX1ixLUe8oQJE77VA When integrating keyboard activation for custom controls, use `onKeyTap(el, fn)` to bind the Enter and Space keys, and call the returned unbind function when removing the binding. Native buttons already have keyboard activation behavior. For page-level shortcuts, you can first use `isEditable(event.target)` to exclude text inputs.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported API
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Checks whether a node is an `INPUT`, `TEXTAREA`, `SELECT`, or editable region
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Binds `Enter` and `Space` key triggers to a non-native button node and returns an unbind function
+qgNVWpJK6rpPezhHcM4mew # Lists, grids, and tabs
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returns `-1` for the Up key and `1` for the Down key.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` handles the Left and Right keys according to the reading direction. It defaults to the document direction; when a container is passed, it determines direction from the container's actual writing direction.
+U-mftywfzCm44QKjAWckWA The two functions only prevent the default behavior of the corresponding arrow keys. For other keys, keys during IME composition, and events that have already been handled, they return `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cycles between the ends of a list with a step of `1` or `-1`. When nothing is selected, it starts from the first or last item; an empty list returns `-1`.
+@README.md/eo/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Determino de la stato de klavara enigo kaj lanĉo por alirebleco
+uPIXLobkaeKnHIKSJGnoig Provizas determinon de redakteblaj enigaj elementoj kaj ligadon de klavara aktivigo per Enter / Space, por uzo de propraj butonoj kaj ĝeneralaj klavombinaĵoj.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj pri integriĝo
+OeoDIuX1ixLUe8oQJE77VA Kiam oni integras klavaran aktivigon por propraj regiloj, uzu `onKeyTap(el, fn)` por ligi la klavojn Enter kaj spaco; dum elmuntado plenumu la redonitan funkcion por malkonekti ilin. Origaj butonoj jam havas klavaran aktivigon. Por paĝaj rapidklavoj, oni povas unue uzi `isEditable(event.target)` por ekskludi tekstajn enigaĵojn.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportitaj interfacoj
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: determinas, ĉu nodo estas `INPUT`, `TEXTAREA`, `SELECT` aŭ redaktebla regiono
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: ligas lanĉon per la klavoj `Enter` kaj `Space` al neteraj butonaj nodoj kaj returnas malligilan funkcion
+qgNVWpJK6rpPezhHcM4mew # Listoj, kradoj kaj paĝsignoj
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` redonas `-1` kiam oni premas la supran klavon, kaj `1` kiam oni premas la malsupran.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` traktas la maldekstrajn kaj dekstrajn klavojn laŭ la legadodirekto. Defaŭlte ĝi uzas la dokumentan direkton; kiam oni transdonas ujon, ĝi decidas laŭ la efektiva aranĝdirekto de la ujo.
+U-mftywfzCm44QKjAWckWA La du funkcioj nur malhelpas la defaŭltan agadon de la koncernaj direktaĵaj klavoj. Por aliaj klavpremoj, klavpremoj dum enigo per eniga metodo, kaj jam traktitaj eventoj, ili redonas `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cirkulas inter la du finoj de listo per paŝo de `1` aŭ `-1`. Se nenio estas elektita, ĝi komencas ĉe la unua aŭ lasta elemento; por malplena listo ĝi redonas `-1`.
+@README.md/es/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Detección del estado de entrada por teclado y activación para accesibilidad
+uPIXLobkaeKnHIKSJGnoig Proporciona la detección de elementos de entrada editables y la vinculación de activación por teclado con Enter / Space, para su uso en botones personalizados y atajos de teclado globales.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+OeoDIuX1ixLUe8oQJE77VA Al integrar la activación por teclado en controles personalizados, use `onKeyTap(el, fn)` para asociar las teclas Enter y Espacio; al desinstalar, ejecute la función de desvinculación que se devuelve. Los botones nativos ya cuentan con este comportamiento. Para los atajos de teclado de la página, puede usar primero `isEditable(event.target)` para excluir los campos de texto.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: determina si un nodo es `INPUT`, `TEXTAREA`, `SELECT` o un área editable
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: vincula la activación por teclas `Enter` y `Space` a nodos que no son botones nativos y devuelve la función para desvincularlos
+qgNVWpJK6rpPezhHcM4mew # Listas, cuadrículas y pestañas
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` devuelve `-1` al presionar la tecla de flecha hacia arriba y `1` al presionar la de flecha hacia abajo.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` gestiona las teclas de flecha izquierda y derecha según la dirección de lectura. Por defecto utiliza la dirección del documento; si se pasa un contenedor, se basa en la dirección de diseño real de ese contenedor.
+U-mftywfzCm44QKjAWckWA Ambas funciones solo impiden el comportamiento predeterminado de las teclas de dirección correspondientes. Para otras teclas, las pulsaciones durante la composición con el método de entrada o los eventos ya procesados, devuelven `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` recorre los extremos de la lista en pasos de `1` o `-1`. Si no hay una selección, comienza por el primer o último elemento; si la lista está vacía, devuelve `-1`.
+@README.md/et/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Klaviatuuri sisestusoleku tuvastamine ja ligipääsetavuse käivitamine
+uPIXLobkaeKnHIKSJGnoig Tagab redigeeritavate sisestuselementide tuvastamise ning Enter / Space klaviatuuriklahvide aktiveerimise sidumise kohandatud nuppude ja globaalsete otseteede jaoks.
+GLXeXqmhCV9wpm0sDhpnQA # Liidestamise põhipunktid
+OeoDIuX1ixLUe8oQJE77VA Kohandatud juhtelemendi klaviatuuril aktiveerimise liidestamisel siduge `onKeyTap(el, fn)` abil Enteri ja tühikuklahviga ning vabastamisel käitake tagastatud sidumist tühistav funktsioon. Põhilistel nuppudel on klaviatuuril aktiveerimise käitumine juba olemas. Lehe otsetee puhul saab esmalt kasutada `isEditable(event.target)` tekstisisestuse välistamiseks.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporditavad liidesed
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：tuvastab, kas sõlm on `INPUT`, `TEXTAREA`, `SELECT` või redigeeritav ala
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：sidub mittesünnipärase nupusõlmega `Enter` ja `Space` klahvide käivitamise ning tagastab sidumise tühistamise funktsiooni
+qgNVWpJK6rpPezhHcM4mew # Nimekirjad, ruudustikud ja vahekaardid
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` tagastab ülesklahvi korral `-1` ja allaklahvi korral `1`.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` töötleb vasakut ja paremat klahvi lugemissuuna järgi. Vaikimisi kasutatakse dokumendi suunda; konteineri üleandmisel hinnatakse tegelikku paigutussuunda.
+U-mftywfzCm44QKjAWckWA Mõlemad funktsioonid takistavad ainult vastava suunaklahvi vaikimiskäitumist. Muude klahvide, sisestusmeetodi teksti koostamise ajal esinevate klahvide ja juba töödeldud sündmuste korral tagastatakse `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` liigub nimekirja otste vahel sammuga `1` või `-1`. Valiku puudumisel alustatakse esimesest või viimasest elemendist; tühja nimekirja korral tagastatakse `-1`.
+@README.md/eu/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Teklatu-sarreraren egoeraren hautematea eta irisgarritasun-aktibazioa
+uPIXLobkaeKnHIKSJGnoig Sarrera-elementu editagarrien hautematea eta Enter / Space teklatu-aktibazioaren lotura eskaintzen ditu, norberaren botoietan eta makro-tekla globalean erabiltzeko.
+GLXeXqmhCV9wpm0sDhpnQA # Konexio-puntuak
+OeoDIuX1ixLUe8oQJE77VA Kontrol pertsonalizatuetan teklatu-aktibazioa konexionatzean, `onKeyTap(el, fn)` erabiliz Enter eta zuriuneko tekla lotu, eta deskargatzean itzultzen duen deslotze-funtzioa exekutatu. Jatorrizko botoiek dute jada teklatu-aktibazioaren portaera. Orriko laster-teklak konfiguratzeko, `isEditable(event.target)` erabil daiteke lehen testu-sarrerak baztertzeko.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibideak
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportatutako interfazeak
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：nodoa `INPUT`, `TEXTAREA`, `SELECT` edo eremu editagarri bat den egiaztatzen du
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：jatorrizkoak ez diren botoi-nodoei `Enter` eta `Space` teklen bidezko aktibazioa lotzen die, eta deslotze-funtzioa itzultzen du
+qgNVWpJK6rpPezhHcM4mew # Zerrendak, sareak eta fitxak
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` `-1` itzultzen du gora tekla sakatzean, eta `1` behera tekla sakatzean.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` irakurketa-norabidearen arabera ezkerreko eta eskuineko tekla prozesatzen ditu. Lehenetsita dokumentuaren norabidea erabiltzen du; kontainer bat pasatzean, kontainer horren benetako antolamendu-norabidearen arabera erabakitzen du.
+U-mftywfzCm44QKjAWckWA Bi funtzioek dagokion norabide-tekla bakoitzaren portaera lehenetsia soilik blokeatzen dute. Beste tekla batzuen, idazketa-metodoaren bidez karaktereak konposatzen ari den bitarteko tekla batzuen eta dagoeneko prozesatutako gertaeren kasuan, `0` itzultzen dute.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` zerrendaren bi muturretan ziklatzen da `1` edo `-1` urratsarekin. Elementurik hautatu ez dagoenean, lehen edo azken elementutik hasten da; zerrenda hutsa bada, `-1` itzultzen du.
+@README.md/fa/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # تشخیص وضعیت ورودی از صفحه‌کلید و فعال‌سازی دسترسی‌پذیری
+uPIXLobkaeKnHIKSJGnoig تعیین عناصر ورودی قابل‌ویرایش و اتصال فعال‌سازی با کلیدهای Enter / Space را فراهم می‌کند تا برای دکمه‌های سفارشی و میانبرهای سراسری به کار رود.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+OeoDIuX1ixLUe8oQJE77VA هنگام اتصال فعال‌سازی صفحه‌کلید به کنترل‌های سفارشی، با `onKeyTap(el, fn)` کلیدهای Enter و Space را متصل کنید و هنگام لغو اتصال، تابع بازگیرانده‌شده را اجرا کنید. دکمه‌های بومی از پیش رفتار فعال‌سازی صفحه‌کلید را دارند. برای میان‌برهای صفحه، می‌توانید ابتدا با `isEditable(event.target)` ورودی‌های متنی را مستثنی کنید.
+TavC9qa-0VxLnyqVAHBTug # نمونه استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های قابل‌صادرکردن
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：تعیین می‌کند آیا یک گره از نوع `INPUT`، `TEXTAREA`، `SELECT` یا یک ناحیهٔ قابل‌ویرایش است
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：برای گره‌های دکمهٔ غیربومی، رویداد کلیدهای `Enter` و `Space` را متصل می‌کند و تابع لغو اتصال را برمی‌گرداند
+qgNVWpJK6rpPezhHcM4mew # فهرست‌ها، شبکه‌ها و برگه‌ها
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` با کلید بالا مقدار `-1` و با کلید پایین مقدار `1` را برمی‌گرداند.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` کلیدهای چپ و راست را بر اساس جهت خواندن پردازش می‌کند. به‌طور پیش‌فرض از جهت سند استفاده می‌شود؛ اگر کانتینری پاس داده شود، بر اساس جهت واقعی چیدمان آن کانتینر تعیین می‌شود.
+U-mftywfzCm44QKjAWckWA این دو تابع فقط رفتار پیش‌فرض کلیدهای جهت‌دهی مربوطه را مسدود می‌کنند. سایر کلیدها، کلیدهای فشردشده در حین ترکیب کاراکتر توسط ورودی متنی و رویدادهای از پیش پردازش‌شده همگی مقدار `0` را برمی‌گردانند.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` با گام `1` یا `-1` بین دو سر فهرست چرخش می‌کند. در صورت عدم انتخاب، از نخستین یا آخرین آیتم آغاز می‌شود و برای فهرست خالی مقدار `-1` را برمی‌گرداند.
+@README.md/fi/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Näppäimistön syöttötilan tunnistus ja saavutettavuuskäynnistys
+uPIXLobkaeKnHIKSJGnoig Tarjoaa muokattavien syöteelementtien tunnistuksen sekä Enter- ja Space-näppäimien aktivoimisen sitomisen mukautettuihin painikkeisiin ja globaaleihin pikanäppäimiin.
+GLXeXqmhCV9wpm0sDhpnQA # Yhdistämisen avainkohdat
+OeoDIuX1ixLUe8oQJE77VA Kun mukautettuihin ohjauselementteihin yhdistetään näppäimistöaktivointi, sito Enter- ja välilyöntinäppäimet funktiolla `onKeyTap(el, fn)`. Poistettaessa suorita palautettu irrotusfunktio. Alkuperäisillä painikkeilla on jo valmiina näppäimistöaktivointi. Sivun pikavalintoihin tekstinsyöttö voidaan aluksi poissulkea tarkistuksella `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Viedyt rajapinnat
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Tarkistaa, onko solmu tyyppiä `INPUT`, `TEXTAREA`, `SELECT` tai muokattava alue
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Sitoo ei-natiiville painikesolmulle `Enter`- ja `Space`-näppäimillä käynnistyvän toiminnon ja palauttaa irtisidontafunktion
+qgNVWpJK6rpPezhHcM4mew # Luettelot, ruudukot ja välilehdet
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` palauttaa `-1` ylänuolelle ja `1` alaspainikkeelle.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` käsittelee vasemman ja oikean nuolen painallukset lukusuunnan mukaan. Oletuksena käytetään dokumentin lukusuuntaa. Kun säiliö annetaan parametrina, suunta määritetään säiliön todellisen asettelun perusteella.
+U-mftywfzCm44QKjAWckWA Molemmat funktiot estävät vain vastaavan suunnan nuolen oletuskäyttäytymisen. Muilta näppäimiltä, syöttömenetelmässä merkkijonoa muotettaessa painetuilta näppäimiltä sekä jo käsitellyiltä tapahtumilta ne palauttavat `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` siirtyy luettelon päästä toiseen vaiheella `1` tai `-1`. Jos mitään ei ole valittuna, aloitetaan ensimmäisestä tai viimeisestä kohteesta. Tyhjä luettelo palauttaa `-1`.
+@README.md/fr/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Détermination de l'état de saisie clavier et déclenchement d'accessibilité
+uPIXLobkaeKnHIKSJGnoig Fournit la détection des éléments de saisie modifiables et l'association du déclenchement clavier par Enter / Space, pour les boutons personnalisés et les raccourcis globaux.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+OeoDIuX1ixLUe8oQJE77VA Pour intégrer l'activation clavier à un contrôle personnalisé, utilisez `onKeyTap(el, fn)` pour lier les touches Entrée et Espace, puis exécutez la fonction de désabonnement renvoyée lors du démontage. Les boutons natifs disposent déjà d'un comportement d'activation clavier. Pour les raccourcis clavier de page, vous pouvez d'abord utiliser `isEditable(event.target)` pour exclure les saisies de texte.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interface exportée
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)` : détermine si le nœud est un `INPUT`, un `TEXTAREA`, un `SELECT` ou une zone modifiable
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)` : lie le déclenchement par les touches `Enter` et `Space` sur un nœud bouton non natif et renvoie la fonction de dissociation
+qgNVWpJK6rpPezhHcM4mew # Listes, grilles et onglets
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` renvoie `-1` pour la flèche vers le haut et `1` pour la flèche vers le bas.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` gère les flèches gauche et droite selon la direction de lecture. Par défaut, il utilise la direction du document ; lorsqu'un conteneur est transmis, il se base sur la direction de mise en page effective de ce conteneur.
+U-mftywfzCm44QKjAWckWA Ces deux fonctions n'empêchent que le comportement par défaut des flèches correspondantes. Les autres touches, les touches pressées pendant la composition d'une saisie (IME) et les événements déjà traités renvoient tous `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` parcourt la liste de bout en bout par pas de `1` ou `-1`. En l'absence de sélection, il démarre au premier ou au dernier élément ; pour une liste vide, il renvoie `-1`.
+@README.md/ga/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Breithniú ar Staid Ionchuir Méarchláir agus Spreagadh Rochtana
+uPIXLobkaeKnHIKSJGnoig Soláthraítear breithniú ar eilimintí ionchuir in-aeagaithe agus nascadh gníomhachta méarchláir Enter / Space, le húsáid le cnaipe saincheapthe agus le haiseanna aicearra uilechoiteanna.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascachta
+OeoDIuX1ixLUe8oQJE77VA Nuair a nglacann comhpháirt saincheaptha gníomhachtú méarchláir, úsáid `onKeyTap(el, fn)` chun na heochracha Enter agus spáis a nascadh; ag dé-nascadh, cuir an fheidhm dí-nascachta a fhilltear i bhfeidhm. Tá gníomhachtú méarchláir ag cnaipeanna dúchasacha cheana féin. I gcás gearrghnéasanna leathanach, is féidir `isEditable(event.target)` a úsáid ar dtús chun ionchuir theacsta a eisiúint.
+TavC9qa-0VxLnyqVAHBTug # Sampla Úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadan Aschuir
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Breithníonn an bhfuil an nóid ina `INPUT`, `TEXTAREA`, `SELECT`, nó limistéar in-aeagaithe
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Nascann sé spreagadh eochracha `Enter` agus `Space` do nóidí cnaipe nach ábhartha dúchasacha, agus filleann sé ar fheidhm dhísheachaint
+qgNVWpJK6rpPezhHcM4mew # Liostaí, gréasáin agus cluaisíní
+wTL7s0J9Gf4-4RwskogVrg Filleann `verticalStep(event)` `-1` nuair a bhrúítear an eochair suas, agus `1` nuair a bhrúítear an eochair síos.
+Oni2lX12Q88XaSUpGjR85g Próiseálann `horizontalStep(event, root?)` na heochracha clé agus deas de réir treo léitheoireachta. De ghnáth, úsáidtear treo an doiciméid; nuair a thugtar coimeádán isteach, déantar an cinneadh de réir treo leagan an choimeádáin féin.
+U-mftywfzCm44QKjAWckWA Coscann an dá fheidhm gníomh réamhshocraithe na n-eochracha treo chomhfhreastaigh amháin. Filleann siad `0` do eochracha eile, do eochracha a bhrúítear le linn comhcheangla IME, agus do eachtraí atá próiseáilte cheana féin.
+ctHaBaARgJl9heczE_m0nw Ciorclaíonn `cycleIndex(index, delta, size)` idir na fíní an liosta le céim `1` nó `-1`. Mura bhfuil aon eilimint roghnaithe, tosaíonn ón gcéad eilimint nó ón eilimint dheireanach; filleann liosta folamh `-1`.
+@README.md/gd/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Sgrùdadh staid ionntraidh clàr-bhriogha agus trigeadh ruigsinneachd
+uPIXLobkaeKnHIKSJGnoig Tha e a' toirt seachad co-dhùnadh air eileamaidean ionntroide in-atharrachaidh agus ceangal gnìomhachaidh Enter / Space air an clàr-bhriogha, airson putanan gnàthaichte agus iuchraichean goirid coitcheann.
+GLXeXqmhCV9wpm0sDhpnQA # Prìomh phuingean ceangail
+OeoDIuX1ixLUe8oQJE77VA Nuair a bhios tu a' ceangal gnìomhachdachadh clàr-imeachdainn do chontrolaichean gnàthaichte, cleachd `onKeyTap(el, fn)` gus iuchraichean Enter agus Spàs a cheangal, agus nuair a bhios tu a' toirt air falbh, ruith an gnìomh dì-cheangail a thilleas e. Tha gnìomhachdachadh clàr-imeachdainn aig putanan tùsail mar-thà. Airson iuchraichean goirid duilleig, faodaidh tu `isEditable(event.target)` a chleachdadh an toiseach gus ionadan teacsa a chur às.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean às-mhalairt
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Co-dhùnaidh a bheil an nód na `INPUT`, `TEXTAREA`, `SELECT` no raon in-atharrachaidh
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Ceanglaicheas e trigeadh iuchraichean `Enter` agus `Space` ri nód nach e putan tùsail a th' ann, agus tilleas e gnìomh airson an ceangal a bhriseadh
+qgNVWpJK6rpPezhHcM4mew # Liostaichean, grìdichean agus tabaichean
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` tilleas `-1` nuair a bhros iuchair suas, agus `1` nuair a bhros iuchair sìos.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` làimhsicheas iuchraichean clì is deise a rèir stiùir an leughaidh. Mar bhun-roghainn, cleachdaidh e stiùir an sgrìobhainn; nuair a thèid coimeas a chur, dearbhaich e a rèir fìor stiùir rèiteachaidh a' choimeis.
+U-mftywfzCm44QKjAWckWA Tha an dà ghnìomh dìreach a' cur bacadh air giùlan bunaiteach nan iuchraichean san stiùir chomhfhreagarrach. Airson iuchraichean eile, iuchraichean rè sgrìobhadh le modh-inntrigidh, agus tachartasan a chaidh a làimhseachadh mar-thà, tilleas iad `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cruinnicheas timcheall air ceannan an liosta a rèir ceum `1` no `-1`. Nuair nach eil roghainn ann, tòisichidh e bhon chiad eileamaid no bhon fhear mu dheireadh; airson liosta fhalamh, tilleas e `-1`.
+@README.md/gl/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Determinación do estado de entrada do teclado e activación para accesibilidade
+uPIXLobkaeKnHIKSJGnoig Proporciona a determinación de elementos de entrada editables e a vinculación á activación do teclado mediante Enter / Space, para o uso con botóns personalizados e atallos globais.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de integración
+OeoDIuX1ixLUe8oQJE77VA Cando integres a activación mediante teclado nun control personalizado, usa `onKeyTap(el, fn)` para asociar as teclas Enter e Espazo; ao desanexalo, executa a función de desvinculación que devolve. Os botóns nativos xa teñen activación por teclado. Para os atallos da páxina, podes usar primeiro `isEditable(event.target)` para excluír os campos de entrada de texto.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：determina se un nodo é `INPUT`, `TEXTAREA`, `SELECT` ou unha área editable
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：vincula a activación das teclas `Enter` e `Space` para nodos de botón non nativos e devolve a función de desvinculación
+qgNVWpJK6rpPezhHcM4mew # Listas, cuadrículas e pestanas
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` devolve `-1` ao premer a tecla superior e `1` ao premer a inferior.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` xestiona as teclas esquerda e dereita segundo a dirección de lectura. Por defecto, usa a dirección do documento; cando se pasa un contedor, determínaa segundo a dirección real da súa disposición.
+U-mftywfzCm44QKjAWckWA As dúas funcións só impiden o comportamento predeterminado das teclas da dirección correspondente. Para outras teclas, as teclas premidas durante a composición de texto co método de entrada e os eventos xa procesados, devolven `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` alterna entre os extremos da lista segundo o paso `1` ou `-1`. Cando non hai ningún elemento seleccionado, comeza polo primeiro ou polo último; cando a lista está baleira, devolve `-1`.
+@README.md/gu/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # કીબોર્ડ ઇનપુટ સ્થિતિનું નિર્ધારણ અને એક્સેસિબિલિટી ટ્રિગર
+uPIXLobkaeKnHIKSJGnoig કસ્ટમ બટનો અને ગ્લોબલ શોર્ટકટ કીઓ માટે સંપાદનીય ઇનપુટ એલિમેન્ટ્સનું નિર્ધારણ તથા Enter / Space કીબોર્ડ એક્ટિવેશન બાઇન્ડિંગ પૂરું પાડે છે.
+GLXeXqmhCV9wpm0sDhpnQA # એક્સેસ કરવાના મુખ્ય બિંદુઓ
+OeoDIuX1ixLUe8oQJE77VA કસ્ટમ કંટ્રોલમાં કીબોર્ડ એક્ટિવેશન જોડતી વખતે, `onKeyTap(el, fn)` વાપરીને Enter અને સ્પેસબાર કીઓને બાઇન્ડ કરો; અનબાઇન્ડ કરતી વખતે પરત થાયેલું અનબાઇન્ડ ફંક્શન ચલાવો. નેટિવ બટનોમાં પહેલેથી જ કીબોર્ડ એક્ટિવેશન વર્તન છે. પેજ શોર્ટકટ માટે પહેલાં `isEditable(event.target)` વાપરીને ટેક્સ્ટ ઇનપુટને બાકાત રાખી શકાય છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # એક્સપોર્ટ ઇન્ટરફેસ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：નોડ `INPUT`, `TEXTAREA`, `SELECT` અથવા સંપાદનીય વિસ્તાર છે કે નહીં તે નિર્ધારિત કરે છે
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：નોન-નેટિવ બટન નોડ્સ માટે `Enter` અને `Space` કી ટ્રિગર બાઇન્ડ કરે છે અને અનબાઇન્ડ ફંક્શન પાછું આપે છે
+qgNVWpJK6rpPezhHcM4mew # યાદી, ગ્રિડ અને ટેબ્સ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ઉપરની કી દબાવવા પર `-1` અને નીચેની કી દબાવવા પર `1` પાછી આપે છે.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` વાંચન દિશા મુજબ ડાબી અને જમણી કીઓનો ઉપચાર કરે છે. ડિફૉલ્ટમાં દસ્તાવેજની દિશા વાપરવામાં આવે છે; કન્ટેનર પાસ કરવાથી તેની વાસ્તવિક લેઆઉટ દિશા મુજબ નક્કી થાય છે.
+U-mftywfzCm44QKjAWckWA બંને ફંક્શન માત્ર સંબંધિત દિશા-કીઓના ડિફૉલ્ટ વર્તનને અટકાવે છે. અન્ય કીઓ, ઇનપુટ મેથોડ દ્વારા અક્ષર રચતી વખતની કીઓ અને પહેલેથી પ્રોસેસ કરેલી ઇવેન્ટ્સ બધી જ `0` પાછી આપે છે.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` સ્ટેપ `1` અથવા `-1` મુજબ યાદીના બંને છેડા વચ્ચે ચક્રવર્તન કરે છે. કંઈ પસંદ ન હોય તો પહેલાં અથવા અંતિમ આઇટમથી શરૂ થાય છે; ખાલી યાદી માટે `-1` પાછી આપે છે.
+@README.md/he/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # זיהוי מצב הקלדה והפעלה נגישה
+uPIXLobkaeKnHIKSJGnoig מספק זיהוי רכיבי קלט בעלי עריכה וקישור הפעלה במקשי Enter / Space, לשימוש בכפתורים מותאמים אישית ובקיצורי מקשים גלובליים.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות מפתח לחיבור
+OeoDIuX1ixLUe8oQJE77VA כאשר מחברים הפעלה מקלדת לפריט מותאם אישית, יש לקשור את מקשי Enter ורווח באמצעות `onKeyTap(el, fn)`, ולבצע בעת ההסרה את פונקציית ההפרדה המוחזרת. כפתורים מקוריים כבר כוללים התנהגות הפעלה מקלדת. לקיצורי דרך ברמת הדף, ניתן להחריג תחילה הזנות טקסט באמצעות `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ממשקי יצוא
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：בודק אם הצומת הוא `INPUT`, `TEXTAREA`, `SELECT` או אזור בעל עריכה
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：קושר צומת שאינו כפתור מקורי להפעלה במקשי `Enter` ו-`Space` ומחזיר פונקציית ניתוק קישור
+qgNVWpJK6rpPezhHcM4mew # רשימות, רשתות וכרטיסיות
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` מחזיר `-1` עבור החץ למעלה ו־`1` עבור החץ למטה.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` מטפל במקשי החצים שמאלה וימינה לפי כיוון הקריאה. ברירת המחדל היא כיוון המסמך; כאשר מועבר מכולה, ההחלטה מבוססת על כיוון הפריסה בפועל של המכולה.
+U-mftywfzCm44QKjAWckWA שתי הפונקציות חוסמות רק את ההתנהגות המוגדרת כברירת מחדל של מקש הכיוון המתאים. מקשים אחרים, מקשים המופעלים במהלך הקלדה באמצעות תוכנת קלט ואירועים שכבר טופלו — כולם מחזירים `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` מעביר בין קצות הרשימה לפי צעד של `1` או `-1`. ללא בחירה, התהליך מתחיל מהפריט הראשון או האחרון; עבור רשימה ריקה נחזיר `-1`.
+@README.md/hi/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # कीबोर्ड इनपुट स्थिति का पता लगाना और एक्सेसिबिलिटी ट्रिगर
+uPIXLobkaeKnHIKSJGnoig संपादन योग्य इनपुट तत्वों का पता लगाना और Enter / Space कीबोर्ड सक्रियण बाइंडिंग प्रदान करता है, जिसे कस्टम बटन और ग्लोबल शॉर्टकट में उपयोग किया जा सकता है।
+GLXeXqmhCV9wpm0sDhpnQA # एक्सेसिबिलिटी के मुख्य बिंदु
+OeoDIuX1ixLUe8oQJE77VA कस्टम कंट्रोल में कीबोर्ड एक्टिवेशन जोड़ते समय, Enter और स्पेसबार को बाइंड करने के लिए `onKeyTap(el, fn)` का उपयोग करें, और unmount पर लौटाए गए unbind फ़ंक्शन को निष्पादित करें। नेटिव बटन में पहले से ही कीबोर्ड एक्टिवेशन व्यवहार मौजूद है। पेज शॉर्टकट के लिए, पहले `isEditable(event.target)` से टेक्स्ट इनपुट को बाहर किया जा सकता है।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यात इंटरफ़ेस
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：यह निर्धारित करता है कि नोड `INPUT`, `TEXTAREA`, `SELECT` या कोई संपादन योग्य क्षेत्र है या नहीं
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：गैर-नेटिव बटन नोड के लिए `Enter` और `Space` कुंजी ट्रिगर बाइंड करता है और अनबाइंड फ़ंक्शन लौटाता है
+qgNVWpJK6rpPezhHcM4mew # सूची, ग्रिड और टैब
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ऊपरी कुंजी दबाने पर `-1` लौटाता है, निचली कुंजी दबाने पर `1` लौटाता है।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` पढ़ने की दिशा के अनुसार बाएँ-दाएँ कुंजियों को संभालता है। डिफ़ॉल्ट रूप से दस्तावेज़ की दिशा का उपयोग होता है; कंटेनर पास करने पर, कंटेनर की वास्तविक लेआउट दिशा के अनुसार निर्णय लिया जाता है।
+U-mftywfzCm44QKjAWckWA दोनों फ़ंक्शन केवल संबंधित दिशा-संकेतक कुंजी के डिफ़ॉल्ट व्यवहार को रोकते हैं। अन्य कुंजियों, IME composition के दौरान दबाई गई कुंजियों और पहले से संसाधित events—all `0` लौटाते हैं।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` step `1` या `-1` के अनुसार सूची के दोनों सिरों पर चक्र करता है। कोई चयन न होने पर पहले या अंतिम आइटम से शुरू होता है; खाली सूची पर `-1` लौटाता है।
+@README.md/hr/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Provjera stanja tipkovničkog unosa i pokretanje pristupačnosti
+uPIXLobkaeKnHIKSJGnoig Omogućuje određivanje uredivih elemenata za unos te povezivanje aktivacije tipkama Enter / Space, namijenjeno prilagođenim gumbima i globalnim tipkovničkim prečacima.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke integracije
+OeoDIuX1ixLUe8oQJE77VA Za tipkovničku aktivaciju prilagođenih kontrolnika upotrijebite `onKeyTap(el, fn)` za povezivanje tipki Enter i razmaka, a pri uklanjanju izvršite vraćenu funkciju za raskidanje veze. Izvorne tipke već imaju ponašanje tipkovničke aktivacije. Za prečice na stranici najprije možete upotrijebiti `isEditable(event.target)` da biste isključili polja za unos teksta.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvozena sučelja
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: provjerava je li čvor `INPUT`, `TEXTAREA`, `SELECT` ili uredivo područje
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: povezuje čvor koji nije izvorni gumb s pokretanjem tipkama `Enter` i `Space` te vraća funkciju za raskid veze
+qgNVWpJK6rpPezhHcM4mew # Popisi, mreže i kartice
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` vraća `-1` pri pritisku na tipku prema gore, a `1` pri pritisku na tipku prema dolje.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` obrađuje tipke lijevo i desno u skladu s smjerom čitanja. Zadašno se koristi smjer dokumenta, a kada se prenese kontejner, smjer se određuje prema stvarnom rasporedu tog kontejnera.
+U-mftywfzCm44QKjAWckWA Obe funkcije blokiraju samo zadano ponašanje odgovarajućih tipki smjera. Sve ostale tipke, tipke pritisnute tijekom sastavljanja znakova u metodi unosa te već obrađeni događaji vraćaju `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ciklički prelazi s kraja na početak popisa ili obratno korakom `1` ili `-1`. Kada ništa nije odabrano, počinje od prvog ili posljednjeg stavka, a za prazan popis vraća `-1`.
+@README.md/hu/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Billentyűzetes beviteli állapotok vizsgálata és akadálymentes aktiválás
+uPIXLobkaeKnHIKSJGnoig Bekészít egy szerkeszthető beviteli elemek azonosítását, valamint az Enter / Space billentyűzettel történő aktiválás bekötését, hogy testreszabható gombok és globális gyorsbillentyűk használhatók legyenek.
+GLXeXqmhCV9wpm0sDhpnQA # Beépítési tudnivalók
+OeoDIuX1ixLUe8oQJE77VA Amikor billentyűzetes aktiválást épít be egy egyéni vezérlőhöz, az `onKeyTap(el, fn)` függvénnyel kösse le az Enter- és a szóközbillentyűt; a leválasztáskor hívja meg az általuk visszaadott leválasztó függvényt. A natív gomboknak már megvan a billentyűzetes aktiválási viselkedésük. Az oldalszintű gyorsbillentyűknél az `isEditable(event.target)` függvénnyel először zárhatja ki a szövegbeviteli mezőket.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfészek
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Meghatározza, hogy a megadott elem `INPUT`, `TEXTAREA`, `SELECT` vagy szerkeszthető terület-e
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Enter- és Space-billentyű aktiválást köt egy nem natív gomb elemhez, és visszaadja a bekötés feloldására szolgáló függvényt
+qgNVWpJK6rpPezhHcM4mew # Listák, rácsok és lapfülek
+wTL7s0J9Gf4-4RwskogVrg A `verticalStep(event)` felfelé nyomva `-1`-et, lefelé nyomva `1`-et ad vissza.
+Oni2lX12Q88XaSUpGjR85g A `horizontalStep(event, root?)` az olvasási irány alapján kezeli a bal- és jobb iránybillentyűket. Alapértelmezés szerint a dokumentum irányát használja; ha tartályt ad meg, a tartály tényleges elrendezési irányát követi.
+U-mftywfzCm44QKjAWckWA Mindkét függvény kizárólag az adott iránybillentyű alapértelmezett viselkedését akadályozza meg. Egyéb billentyűk, IME-bemutatóban lévő billentyűnyomások, valamint már kezelt események esetén `0`-t adnak vissza.
+ctHaBaARgJl9heczE_m0nw A `cycleIndex(index, delta, size)` `1` vagy `-1` lépésközzel ciklikusan halad a lista végpontjai között. Ha nincs kiválasztott elem, az első vagy az utolsó elemtől indul; üres lista esetén `-1`-et ad vissza.
+@README.md/hy/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Ստեղնաշարային մուտքի վիճակի որոշում և հասանելիության խթանում
+uPIXLobkaeKnHIKSJGnoig Ապահովում է խմբագրվող մուտքի տարրերի որոշում և Enter / Space ստեղներով ակտիվացման կապում՝ հարմարեցված կոճակների և համակարգային կարճ հրահանգների օգտագործման համար։
+GLXeXqmhCV9wpm0sDhpnQA # Միացման հիմնական կետեր
+OeoDIuX1ixLUe8oQJE77VA Պատրաստի կառավարիչներին ստեղնաշարով ակտիվացնելու հնարավորություն ավելացնելիս՝ `onKeyTap(el, fn)`-ով կապեք Enter-ը և դատարկության ստեղը, իսկ հեռացնելիս կատարեք վերադարձվող անկապման ֆունկցիան։ Բնիկ կոճակներն արդեն ունեն ստեղնաշարով ակտիվացման վարքագիծ։ Էջի կարճ հրահանգների դեպքում կարելի է նախ `isEditable(event.target)`-ով բացառել տեքստային մուտքի դաշտերը։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտահանվող ինտերֆեյսներ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`՝ որոշում է, թե հանգույցը `INPUT`, `TEXTAREA`, `SELECT` տարր է, թե՞ խմբագրվող տիրույթ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`՝ ոչ բնօրինակ կոճակի հանգույցին կապում է `Enter` և `Space` ստեղների խթանումը և վերադարձնում է կապը չեղարկող ֆունկցիա
+qgNVWpJK6rpPezhHcM4mew # Ցանկեր, ցանցեր և նշագրերի էջեր
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)`-ը վերևի ստեղնի դեպքում վերադարձնում է `-1`, իսկ ներքևի ստեղնի դեպքում՝ `1`։
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)`-ը ձախ-աջ ստեղները մշակում է ընթերցման ուղղության համաձայն։ Ընդունված ուղղությունը վերցվում է փաստաթղթի ուղղությունից, իսկ կոնտեյներ փոխանցելիս որոշումը կատարվում է կոնտեյների իրական դասավորության ուղղությամբ։
+U-mftywfzCm44QKjAWckWA Այս երկու ֆունկցիաները կանխում են միայն համապատասխան ուղղության ստեղների լռելյայն վարքը։ Մյուս ստեղները, մուտքագրման մեթոդով տառեր կազմելու ընթացքում սեղմված ստեղները և արդեն մշակված իրադարձությունները վերադարձնում են `0`։
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)`-ը `1` կամ `-1` քայլով ցիկլային կերպով տեղաշարժվում է ցանկի սկզբից մինչև վերջ։ Եթե որևէ տարր չի ընտրված, սկսում է առաջին կամ վերջին տարրից, իսկ դատարկ ցանկի դեպքում վերադարձնում է `-1`։
+@README.md/id/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Deteksi Status Input Keyboard dan Pemicu Aksesibilitas
+uPIXLobkaeKnHIKSJGnoig Menyediakan deteksi elemen input yang dapat diedit serta pengikatan aktivasi keyboard Enter / Space, untuk digunakan pada tombol kustom dan pintasan global.
+GLXeXqmhCV9wpm0sDhpnQA # Poin integrasi
+OeoDIuX1ixLUe8oQJE77VA Saat mengintegrasikan aktivasi keyboard ke kontrol kustom, gunakan `onKeyTap(el, fn)` untuk mengikat tombol Enter dan spasi, lalu jalankan fungsi unbinding yang dikembalikan saat unmount. Tombol bawaan sudah memiliki perilaku aktivasi keyboard. Untuk pintasan halaman, gunakan `isEditable(event.target)` terlebih dahulu untuk mengecualikan input teks.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antarmuka Ekspor
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Menentukan apakah node merupakan `INPUT`, `TEXTAREA`, `SELECT`, atau area yang dapat diedit
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Mengikat pemicu tombol `Enter` dan `Space` pada node tombol non-natif serta mengembalikan fungsi pelepasan ikatan
+qgNVWpJK6rpPezhHcM4mew # Daftar, kisi, dan tab
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` mengembalikan `-1` untuk panah atas dan `1` untuk panah bawah.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` menangani panah kiri dan kanan berdasarkan arah baca. Secara default menggunakan arah dokumen; jika kontainer diteruskan, arah layout aktual kontainer yang digunakan.
+U-mftywfzCm44QKjAWckWA Kedua fungsi ini hanya mencegah perilaku default dari panah yang sesuai. Tombol lain, tombol selama proses komposisi IME, dan event yang sudah ditangani semuanya mengembalikan `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` melakukan siklus di antara kedua ujung daftar dengan langkah `1` atau `-1`. Jika tidak ada yang dipilih, dimulai dari item pertama atau terakhir; daftar kosong mengembalikan `-1`.
+@README.md/is/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Greining á stöðu lyklaborðsinntöku og virkjun aðgengisleiða
+uPIXLobkaeKnHIKSJGnoig Býður upp á greiningu á ritanlegum inntakselementum og bindingu við Enter / Space til að virkja þau, sem hægt er að nota fyrir sérsniðna hnappa og almennt flýtilykla.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við innlimun
+OeoDIuX1ixLUe8oQJE77VA Þegar lyklaborðsvirkjun er innlimuð í sérsniðin stýrielement, notaðu `onKeyTap(el, fn)` til að binda Enter- og billyklana og keyrðu afbindingarfallið sem skilað verður við afbindingu. Innbyggðir hnappar hafa þegar lyklaborðsvirkjun. Fyrir flýtilykla á síðunni má fyrst útiloka textainnslátt með `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Útflutningsviðmót
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Greinir hvort hnúturinn sé `INPUT`, `TEXTAREA`, `SELECT` eða ritanlegt svæði
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Bindur `Enter`- og `Space`-takkavirkjun við hnúta sem eru ekki frumgerðar hnappar og skilar falli sem losar bindinguna
+qgNVWpJK6rpPezhHcM4mew # Listar, net og flipar
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` skilar `-1` fyrir efri lykilann og `1` fyrir neðri lykilann.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` meðhöndlar vinstri og hægri lykla eftir lestrarstefnu. Sjálfgefið er að nota stefnu skjalsins, en ef vettvangur er sendur inn er stefnu ákveðið út frá raunverulegri útfarsstefnu vettvangsins.
+U-mftywfzCm44QKjAWckWA Fallin tvö stöðva aðeins sjálfgefna hegðun samsvarandi stefnulykla. Aðrir lyklar, lyklar sem ýst er á meðan innslagsaðferð er að setja saman staf og atburðir sem þegar hafa verið meðhöndlaðir skila öll `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` fer í hringrás milli beggja enda listans með skrefinu `1` eða `-1`. Þegar ekkert er valið er byrjað í fyrsta eða síðasta lið, og fyrir tóman lista er skilað `-1`.
+@README.md/it/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Determinazione dello stato di input da tastiera e attivazione per accessibilità
+uPIXLobkaeKnHIKSJGnoig Fornisce la determinazione degli elementi di input modificabili e il binding per l'attivazione tramite Enter / Space, utilizzabile per pulsanti personalizzati e scorciatoie globali.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+OeoDIuX1ixLUe8oQJE77VA Per integrare l'attivazione da tastiera in un controllo personalizzato, utilizzare `onKeyTap(el, fn)` per associare i tasti Invio e Spazio; al momento della rimozione, eseguire la funzione di disassociazione restituita. I pulsanti nativi dispongono già di un comportamento di attivazione tramite tastiera. Per le scorciatoie di pagina, si può prima escludere l'input di testo tramite `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfacce esportate
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: determina se un nodo è un `INPUT`, `TEXTAREA`, `SELECT` o un'area modificabile
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: associa a un nodo di pulsante non nativo l'attivazione tramite i tasti `Enter` e `Space` e restituisce la funzione di disassociazione
+qgNVWpJK6rpPezhHcM4mew # Liste, griglie e schede
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` restituisce `-1` per il tasto freccia su e `1` per il tasto freccia giù.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` gestisce i tasti freccia sinistra e destra in base alla direzione di lettura. Per impostazione predefinita utilizza la direzione del documento; se viene passato un contenitore, la direzione viene determinata in base all'effettivo layout del contenitore.
+U-mftywfzCm44QKjAWckWA Le due funzioni bloccano solo il comportamento predefinito dei tasti freccia corrispondenti. Per tutti gli altri tasti, i tasti premuti durante la composizione con l'IMM e gli eventi già gestiti, restituiscono `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cicla tra gli estremi della lista con un passo di `1` o `-1`. Se non è selezionato alcun elemento, parte dal primo o dall'ultimo; per una lista vuota restituisce `-1`.
+@README.md/ja/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # キーボード入力状態の判定とアクセシビリティのトリガー
+uPIXLobkaeKnHIKSJGnoig 編集可能な入力要素の判定と、Enter / Space キーによるアクティベーションのバインドを提供し、カスタムボタンやグローバルショートカットキーで使用できるようにする。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+OeoDIuX1ixLUe8oQJE77VA カスタムコントロールにキーボードでのアクティベーション機能を追加する際は、`onKeyTap(el, fn)` で Enter キーとスペースキーをバインドし、アンマウント時に返されたアンバインド関数を実行します。ネイティブボタンにはすでにキーボードでのアクティベーション機能が備わっています。ページ全体のショートカットキーでは、まず `isEditable(event.target)` でテキスト入力を除外するとよいでしょう。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポートインターフェース
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ノードが `INPUT`、`TEXTAREA`、`SELECT` または編集可能な領域であるかを判定
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ネイティブでないボタンノードに `Enter` と `Space` キーのトリガーをバインドし、アンバインド関数を返す
+qgNVWpJK6rpPezhHcM4mew # リスト、グリッド、タブ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` は上矢印キーで `-1`、下矢印キーで `1` を返します。
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` は読み方向に基づいて左右の矢印キーを処理します。デフォルトではドキュメントの読み方向を使用し、コンテナを指定した場合はその実際の配置方向に基づいて判断します。
+U-mftywfzCm44QKjAWckWA 両関数は対応する方向キーのデフォルト動作のみを阻止します。その他のキー、入力メソッドによる文字変換中のキー、およびすでに処理済みのイベントに対しては `0` を返します。
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` はステップ `1` または `-1` でリストの両端を循環します。未選択時は先頭項目または末尾項目から開始し、空のリストの場合は `-1` を返します。
+@README.md/ka/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # კლავიატურული შეყვანის მდგომარეობის განსაზღვრა და ხელმისაწვდომობის გააქტიურება
+uPIXLobkaeKnHIKSJGnoig უზრუნველყოფს რედაქტირებადი შეყვანის ელემენტების განსაზღვრასა და Enter / Space კლავიშების გააქტიურების შეკავშირებას, მორგებული ღილაკებისა და გლობალური სწრაფი კლავიშებისთვის.
+GLXeXqmhCV9wpm0sDhpnQA # ინტეგრაციის მთავარი წერტილები
+OeoDIuX1ixLUe8oQJE77VA მორგებული კონტროლებისთვის კლავიატურით გააქტიურების მხარდაჭერის დამატებისას, გამოიყენეთ `onKeyTap(el, fn)` Enter-ისა და სტრიქონის გასაღების დასაბმელად; გაუქმებისას შეასრულეთ დაბრუნებული დასაშლელი ფუნქცია. ნატურალურ ღილაკებს კლავიატურით გააქტიურების ფუნქციურობა უკვე აქვთ. გვერდის სწრაფი მართვის საშუალებებისთვის შეგიძლიათ ჯერ გამოიყენოთ `isEditable(event.target)` ტექსტის შეყვანის ველების გამოსარიცხად.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტის ინტერფეისი
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：განსაზღვრავს, არის თუ არა კვანძი `INPUT`, `TEXTAREA`, `SELECT` ან რედაქტირებადი არე
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：არაორიგინალური ღილაკის კვანძზე აბამს `Enter` და `Space` კლავიშების გააქტიურებას და აბრუნებს დაშლის ფუნქციას
+qgNVWpJK6rpPezhHcM4mew # სია, ბადე და ჩანართები
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ზედა стрелკის დაჭერისას აბრუნებს `-1`-ს, ქვედა стрелკის დაჭერისას კი — `1`-ს.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` მარცხენა და მარჯვენა стрелკებს კითხვის მიმართულების მიხედვით ამუშავებს. ნაგულისხმევად იყენებს დოკუმენტის მიმართულებას; კონტეინერის მითითებისას კი განსაზღვრავს მის რეალურ განლაგების მიმართულებას.
+U-mftywfzCm44QKjAWckWA ორივე ფუნქცია მხოლოდ შესაბამისი მიმართულების стрелკების ნაგულისხმევ ქცევას აფერხებს. სხვა ღილაკების, შემავალი პროგრამის მიერ სიმბოლოების ჩამოსაყალიბებლად გამოყენებული ღილაკებისა და უკვე დამუშავებული მოვლენებისთვის აბრუნებს `0`-ს.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ნაბიჯის ღირებულებით `1` ან `-1` სიის დასაწყისსა და ბოლოს შორის ციკლურად გადადის. არჩევანის არარსებობისას იწყებს პირველი ან ბოლო ელემენტიდან; ცარიელი სიისთვის აბრუნებს `-1`-ს.
+@README.md/kk/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Пернетақта енгізу күйін анықтау және қолжетімділік арқылы іске қосу
+uPIXLobkaeKnHIKSJGnoig Өңделетін енгізу элементтерін анықтауды және Enter / Space пернелері арқылы белсендіруді байланыстыруды ұсынады, бұл арнайы батырмалар мен глобалды пернелер тіркесімдерінде пайдаланылады.
+GLXeXqmhCV9wpm0sDhpnQA # Қосылу негізгі нүктелері
+OeoDIuX1ixLUe8oQJE77VA Жеке бақылау элементтерін пернетақта арқылы белсендіру үшін `onKeyTap(el, fn)` арқылы Enter және бос орын пернелерін байланыстырыңыз, ал ажыратқанда қайтарылған ажырату функциясын орындаңыз. Негізгі батырмаларда пернетақта арқылы белсендіру әрекеті қазірден бар. Парақтағы пернелік қысқаша жолдар үшін алдымен `isEditable(event.target)` арқылы мәтін енгізу өрістерін есептен шығаруға болады.
+TavC9qa-0VxLnyqVAHBTug # Пайдалану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортталатын интерфейстер
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：түйіннің `INPUT`, `TEXTAREA`, `SELECT` немесе өңделетін аймақ екенін анықтайды
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：нативті емес батырма түйіндеріне `Enter` және `Space` пернелерімен іске қосуды байланыстырады және байланыстыруды алу функциясын қайтарады
+qgNVWpJK6rpPezhHcM4mew # Тізімдер, торлар және қойындылар
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` жоғары пернені басқанда `-1`, төмен пернені басқанда `1` қайтарады.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` оқу бағытына қарай сол және оң пернелерді өңдейді. Әдепкі бойынша құжат бағыты қолданылады, ал контейнер берілген жағдайда шешім контейнердің нақты орын орналасу бағытына қарай қабылданады.
+U-mftywfzCm44QKjAWckWA Екі функция да тек тиісті бағыттағы пернелердің әдепкі әрекетін тоқтатады. Басқа пернелер, жазу әдісі арқылы таңбалар құрылып жатқан кездегі пернелер және қазірден өңделген оқиғалар үшін `0` қайтарады.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` немесе `-1` қадаммен тізімнің екі шеті арасында айналмалы түрде өтеді. Таңдалмаған кезде бірінші немесе соңғы элементтен басталады, ал бос тізім үшін `-1` қайтарады.
+@README.md/km/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # ការវាយតម្លៃស្ថានភាពបញ្ចូលពីក្តារចុច និងការកម្មវិធីសម្រាប់អ្នកមានជំងឺពិការភាព
+uPIXLobkaeKnHIKSJGnoig ផ្តល់នូវការកំណត់ធាតុបញ្ចូលដែលអាចកែសម្រួលបាន និងការភ្ជាប់ការកម្មវិធីពីក្តារចុច Enter / Space សម្រាប់ប្រើជាមួយប៊ូតុងកំណត់ផ្ទាល់ខ្លួន និងប៊ូតុងសម្គាល់រហ័សទូទាំងប្រព័ន្ធ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗក្នុងការតភ្ជាប់
+OeoDIuX1ixLUe8oQJE77VA នៅពេលតភ្ជាប់ការប្រើប្រាស់គ្រាប់ចុចទៅគ្រឿងបញ្ចូលដែលកំណត់ខ្លួន ត្រូវប្រើ `onKeyTap(el, fn)` ដើម្បីភ្ជាប់គ្រាប់ចុច Enter និងគ្រាប់ចុច Spacebar ហើយនៅពេលដោះចេញ ត្រូវអនុវត្តអនុគមន៍ដោះចេញដែលត្រឡប់មកវិញ។ ប៊ូតុងដើមមានសកម្មភាពប្រើប្រាស់គ្រាប់ចុចរួចហើយ។ សម្រាប់ផ្លូវកាត់នៅលើទំព័រ អាចប្រើ `isEditable(event.target)` ជាមុនដើម្បីលើកលែងការបញ្ចូលអត្ថបទ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ចំណុចប្រាប់សម្រាប់នាំចេញ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`៖ កំណត់ថាតើណូតជា `INPUT`、`TEXTAREA`、`SELECT` ឬតំបន់ដែលអាចកែសម្រួលបានឬអត់
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`៖ ភ្ជាប់ការកម្មវិធីប៊ូតុង `Enter` និង `Space` ទៅនឹងណូតដែលមិនមែនជាប៊ូតុងធម្មជាតិ និងបង្វិលត្រឡប់អនុគមន៍ដោះចង្វាក់
+qgNVWpJK6rpPezhHcM4mew # បញ្ជី បណ្ដាញ និងសន្លឹកត្រា
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ត្រឡប់ `-1` ពេលចុចគ្រាប់ចុចឡើង ហើយត្រឡប់ `1` ពេលចុចគ្រាប់ចុចចុះ។
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ដំណើរការគ្រាប់ចុចឆ្វេងនិងស្តាំទៅតាមទិសដានអាន។ តាមលក្ខខណ្ឌដើម ប្រើទិសដានឯកសារ ប៉ុន្តែពេលបញ្ជូនកុងតឺន័រ វាវិនិច្ឆ័យតាមទិសដានរៀបចំបទពិតរបស់កុងតឺន័រនោះ។
+U-mftywfzCm44QKjAWckWA អនុគមន៍ទាំងពីររារាំងតែសកម្មភាពដើមរបស់គ្រាប់ចុចទិសដេដែលពាក់ព័ន្ធខ្លះប៉ុណ្ណោះ។ គ្រាប់ចុចផ្សេងទៀត គ្រាប់ចុចពេលកំពុងប្រើវិធីសាស្ត្របញ្ចូលអក្សរ និងព្រឹត្តិការណ៍ដែលបានដំណើរការរួចហើយ ទាំងអស់ត្រឡប់ `0`។
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` វិលជុំនៅចុងទាំងពីររបស់បញ្ជីដោយជំហាន `1` ឬ `-1`។ ពេលមិនទាន់ជ្រើសរើស ចាប់ផ្ដើមពីធាតុដំបូងឬធាតុចុងក្រោយ ហើយបញ្ជីទទេត្រឡប់ `-1`។
+@README.md/kn/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # ಕೀಬೋರ್ಡ್ ಇನ್‌ಪುಟ್ ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ ಮತ್ತು ಅನುಕೂಲಕರತೆ ಪ್ರೇರಣೆ
+uPIXLobkaeKnHIKSJGnoig ಸಂಪಾದನೀಯ ಇನ್‌ಪುಟ್ ಅಂಶಗಳ ನಿರ್ಧಾರ ಮತ್ತು Enter / Space ಕೀಬೋರ್ಡ್ ಸಕ್ರಿಯಗೊಳಿಸುವ ಬಂಧನವನ್ನು ಒದಗಿಸುತ್ತದೆ; ಕಸ್ಟಮ್ ಬಟನ್‌ಗಳು ಮತ್ತು ಜಾಗತಿಕ ಕೀಲಿ ಸಂಯೋಜನೆಗಳಿಗೆ ಬಳಸಬಹುದು.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಯೋಜನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+OeoDIuX1ixLUe8oQJE77VA ಕಸ್ಟಮ್ ಕಂಟ್ರೋಲ್‌ಗೆ ಕೀಬೋರ್ಡ್ ಸಕ್ರಿಯೀಕರಣವನ್ನು ಸಂಯೋಜಿಸುವಾಗ, Enter ಮತ್ತು ಸ್ಪೇಸ್ ಕೀಲಿಗಳನ್ನು ಬಂಧಿಸಲು `onKeyTap(el, fn)` ಅನ್ನು ಬಳಸಿ; ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವಾಗ ಅದು ಹಿಂತಿರುಗಿಸುವ ಅನ್‌ಬೈಂಡ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ. ನೇಟಿವ್ ಬಟನ್‌ಗಳಲ್ಲಿ ಈಗಾಗಲೇ ಕೀಬೋರ್ಡ್ ಸಕ್ರಿಯೀಕರಣ ವರ್ತನೆ ಇದೆ. ಪುಟದ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳಿಗಾಗಿ, ಮೊದಲು `isEditable(event.target)` ಬಳಸಿ ಪಠ್ಯ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಹೊರತುಪಡಿಸಬಹುದು.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ರಫ್ತು ಇಂಟರ್‌ಫೇಸ್‌ಗಳು
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: ನೋಡ್ `INPUT`, `TEXTAREA`, `SELECT` ಅಥವಾ ಸಂಪಾದನೀಯ ಪ್ರದೇಶವೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: ನೇಟಿವ್ ಅಲ್ಲದ ಬಟನ್ ನೋಡ್‌ಗೆ `Enter` ಮತ್ತು `Space` ಕೀಲಿ ಪ್ರೇರಣೆಯನ್ನು ಬಂಧಿಸಿ, ಬಂಧನ ತೆಗೆಯುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+qgNVWpJK6rpPezhHcM4mew # ಪಟ್ಟಿ, ಗ್ರಿಡ್ ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳು
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ಮೇಲಿನ ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ `-1` ಅನ್ನು ಮತ್ತು ಕೆಳಗಿನ ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ `1` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ಓದುವ ದಿಕ್ಕನ್ನು ಆಧರಿಸಿ ಎಡ ಮತ್ತು ಬಲ ಕೀಲಿಗಳನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ದಸ್ತಾವೇಜಿನ ದಿಕ್ಕನ್ನು ಬಳಸುತ್ತದೆ; ಕಂಟೇನರ್ ಅನ್ನು ನೀಡಿದಾಗ, ಅದರ ವಾಸ್ತವಿಕ ವಿನ್ಯಾಸದ ದಿಕ್ಕನ್ನು ಆಧರಿಸಿ ನಿರ್ಧರಿಸುತ್ತದೆ.
+U-mftywfzCm44QKjAWckWA ಈ ಎರಡು ಫಂಕ್ಷನ್‌ಗಳು ಸಂಬಂಧಿತ ದಿಕ್ಕಿನ ಕೀಲಿಗಳ ಡೀಫಾಲ್ಟ್ ವರ್ತನೆಯನ್ನು ಮಾತ್ರ ತಡೆಯುತ್ತವೆ. ಇತರ ಕೀಲಿಗಳು, ಇನ್‌ಪುಟ್ ಮೆಥಾಡ್‌ನಲ್ಲಿ ಅಕ್ಷರಗಳನ್ನು ರಚಿಸುವ ಸಮಯದ ಕೀಲಿಗಳು ಮತ್ತು ಈಗಾಗಲೇ ಸಂಸ್ಕರಿಸಲಾದ ಇವೆಂಟ್‌ಗಳಿಗೆ `0` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತವೆ.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ಹೆಜ್ಜೆಯ ಗಾತ್ರ `1` ಅಥವಾ `-1` ಅನ್ನು ಬಳಸಿ ಪಟ್ಟಿಯ ಎರಡೂ ತುದಿಗಳಲ್ಲಿ ಚಕ್ರೀಯವಾಗಿ ಸಾಗುತ್ತದೆ. ಯಾವುದೂ ಆಯ್ಕೆಯಾಗಿಲ್ಲದಿದ್ದಾಗ ಮೊದಲ ಅಥವಾ ಕೊನೆಯ ಐಟಂನಿಂದ ಪ್ರಾರಂಭಿಸುತ್ತದೆ; ಖಾಲಿ ಪಟ್ಟಿಗೆ `-1` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+@README.md/ko/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # 키보드 입력 상태 판단 및 접근성 트리거
+uPIXLobkaeKnHIKSJGnoig 편집 가능한 입력 요소 판단 및 Enter / Space 키보드 활성화 바인딩을 제공하여, 사용자 정의 버튼과 전역 단축키에서 사용할 수 있습니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연결 포인트
+OeoDIuX1ixLUe8oQJE77VA 사용자 정의 컨트롤에 키보드 활성화를 연결할 때는 `onKeyTap(el, fn)`으로 Enter 키와 스페이스바를 바인딩하고, 언마운트 시 반환된 바인딩 해제 함수를 실행합니다. 네이티브 버튼에는 이미 키보드 활성화 동작이 있습니다. 페이지 단축키를 사용할 때는 먼저 `isEditable(event.target)`로 텍스트 입력을 제외할 수 있습니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내기 인터페이스
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：노드가 `INPUT`, `TEXTAREA`, `SELECT` 또는 편집 가능한 영역인지 판단합니다
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：네이티브가 아닌 버튼 노드에 `Enter` 및 `Space` 키 트리거를 바인딩하고 언바인딩 함수를 반환합니다
+qgNVWpJK6rpPezhHcM4mew # 목록, 그리드 및 탭
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)`는 위쪽 키를 누르면 `-1`을, 아래쪽 키를 누르면 `1`을 반환합니다.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)`는 읽기 방향에 따라 좌우 키를 처리합니다. 기본적으로 문서 방향을 사용하며, 컨테이너를 전달하면 컨테이너의 실제 레이아웃 방향에 따라 판단합니다.
+U-mftywfzCm44QKjAWckWA 두 함수는 해당 방향 키의 기본 동작만 막습니다. 다른 키, 입력기 조합 중의 키, 이미 처리된 이벤트 모두 `0`을 반환합니다.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)`는 단계 `1` 또는 `-1`에 따라 목록의 양 끝에서 순환합니다. 선택된 항목이 없으면 첫 항목 또는 마지막 항목에서 시작하며, 빈 목록은 `-1`을 반환합니다.
+@README.md/ku/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Tesbîtkirina rewşa têketina klavyeyê û çalakkirina aksesîblî
+uPIXLobkaeKnHIKSJGnoig Tesbîtkirina hêmanên têketinê yên sererastbar û girêdana çalakkirina bi klavyeya Enter / Space peyda dike, ji bo bikaranîna bişkojkên xwerûkirî û kurtkirinên klavyeyê yên giştî.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+OeoDIuX1ixLUe8oQJE77VA Dema ku hûn kontrola xweser bi çalakkirina klavyeyê ve girêdidin, bi `onKeyTap(el, fn)` klavyeyên Enter û valahiyê ve girêdin; dema rakirinê, fonksiyona veqetandinê ya ku vedigere bimeşînin. Bişkokên resen jixwe xwedî tevgera çalakkirina klavyeyê ne. Ji bo kurtkeyên rûpelê, hûn dikarin pêşî bi `isEditable(event.target)` têketinên nivîsê derxin.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Navberên derxistinê
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Tesbîtk dike ka nodek `INPUT`, `TEXTAREA`, `SELECT` an herêmeke sererastbar e
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Ji bo nodeyên bişkojkên ne-destpêkî çalakkirina bi klavyeyên `Enter` û `Space` girêdide û fonksiyona rakirina girêdanê vedigere
+qgNVWpJK6rpPezhHcM4mew # Lîste, tor û pelên etîketan
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` bi zextandina bişka jorê `-1` vedigere, bi zextandina bişka jêrê jî `1` vedigere.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` bişkokên çep û rastê li gorî arasteya xwendinê rê dide. Bi awayê bingehîn arasteya belgeyê tê bikaranîn; dema konteynerek tê derbaskirin, biryar li gorî arasteya rastîn a rêzkirina wê tê dayîn.
+U-mftywfzCm44QKjAWckWA Her du fonksiyon tenê tevgera bingehîn a bişkokên arasteya têkildar asteng dikin. Ji bo bişkokên din, bişkokên di dema nivîsandina bi rêbaza têketinê de û bûyerên ku jixwe hatine rêvebirin, `0` vedigerin.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` bi mezinahiya gavê `1` an `-1` li ser her du seriyên lîsteyê digere. Dema ti nehatiye hilbijartin, ji hêlana yekem an ya dawî dest pê dike; ji bo lîsteyeke vala `-1` vedigere.
+@README.md/ky/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Пер клавиатурасынын киргизүү абалын аныктоо жана жеткиликтүүлүктү иштетүү
+uPIXLobkaeKnHIKSJGnoig Түзөтүлүүчү киргизүү элементтерин аныктоо менен Enter / Space клавишалары аркылуу активдештирүү байланыштарын камсыздайт; ылайыкташтырылган баскычтар жана жалпы кыскача жолдор үчүн колдонулат.
+GLXeXqmhCV9wpm0sDhpnQA # Жеткирүүдөгү негизги жүйөлөр
+OeoDIuX1ixLUe8oQJE77VA Жекече контролду клавиатура аркылуу активдештирүү үчүн `onKeyTap(el, fn)` аркылуу Enter жана боштук баскычтарын байланыштырыңыз, ал эми ажыратууда кайтарылган байланышты жоюу функциясын аткарыңыз. Негизги баскычтар клавиатура аркылуу активдештирүүнү башынан эле колдойт. Баракчадагы кыскача баскычтар үчүн адегенде `isEditable(event.target)` аркылуу текст киргизүү талааларын четке кагууга болот.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттолгон интерфейстер
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：элементтин `INPUT`, `TEXTAREA`, `SELECT` же түзөтүлүүчү аймак экенин аныктайт
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：туура эмес баскыч элементтерине `Enter` жана `Space` клавишалары аркылуу иштетүүнү байланыштырып, байланыштырууну токтотуучу функцияны кайтарат
+qgNVWpJK6rpPezhHcM4mew # Тизмелер, торлор жана вкладкалар
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` жогорку баскыч басылганда `-1`, төмөнкү баскыч басылганда `1` маанисин кайтарат.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` окуу багытына жараша оң жана сол баскычтарды иштетет. Демейкиде документтин багыты колдонулат, ал эми контейнер берилсе анын иш жүзүндөгү жайгаштырылуу багыты боюнча аныкталат.
+U-mftywfzCm44QKjAWckWA Бул эки функция тиешелүү багыттагы баскычтардын демейки жүрүм-турумун гана бөгөйт. Башка баскычтар, киргизүү ыкмасында белги түзүү учурундагы баскычтар жана буга чейин иштетилген окуялар үчүн `0` маанисин кайтарат.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` же `-1` кадамы менен тизменин эки учу аркылуу айлампа түрдө өтөт. Эч нерсе тандалбаганда биринчи же акыркы элементтен башталат, ал эми бош тизме үчүн `-1` кайтарат.
+@README.md/lo/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # ການກວດສອບສະຖານະການປ້ອນຈາກຄีย์ບອດ ແລະ ການເຕີບຕື່ນສຳລັບການເຂົ້າເຖິງ
+uPIXLobkaeKnHIKSJGnoig ສະໜອງການກວດສອບອົງປະກອບການປ້ອນທີ່ສາມາດແກ້ໄຂໄດ້ ແລະ ການຜູກການເຮັດວຽກດ້ວຍຄีย์ Enter / Space ເພື່ອໃຫ້ໃຊ້ກັບປຸ່ມທີ່ກຳນົດເອງ ແລະ ຄีย์ລັດທົ່ວລະບົບ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+OeoDIuX1ixLUe8oQJE77VA ເມື່ອເຊື່ອມຕໍ່ການກະທູ້ຈາກຄີບອດໃຫ້ກັບຄອນໂຕລທີ່ກຳນົດເອງ, ໃຊ້ `onKeyTap(el, fn)` ເພື່ອພັນທະປຸ່ມ Enter ແລະ ປຸ່ມວ່າງ, ແລະ ເມື່ອຍົກເລີກ ໃຫ້ເຮັດການເອີ້ນຟັງຊັນຕັດພັນທະທີ່ຄືນມາ. ປຸ່ມແບບເດີມມີພື້ນຖານການກະທູ້ຈາກຄີບອດຢູ່ແລ້ວ. ສຳລັບຄีย์ລັກໃນໜ້າເວັບ ສາມາດໃຊ້ `isEditable(event.target)` ເພື່ອກັດເລີກການປ້ອນຂໍ້ຄວາມກ່ອນໄດ້.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ອິນເຕີເຟດທີ່ສົ່ງອອກ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ກວດສອບວ່າໂນດເປັນ `INPUT`, `TEXTAREA`, `SELECT` ຫຼື ເຂດທີ່ສາມາດແກ້ໄຂໄດ້ຫຼືບໍ່
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ຜູກການກະທົບດ້ວຍຄีย์ `Enter` ແລະ `Space` ໃຫ້ກັບໂນດປຸ່ມທີ່ບໍ່ແມ່ນແບບດั้งເດີມ ແລະ ສົ່ງຄືນຟັງຊັນຍົກເລີກການຜູກ
+qgNVWpJK6rpPezhHcM4mew # ລາຍການ, ແກນ ແລະ ໃບແຜ່ນ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ຈະຄືນ `-1` ເມື່ອກົດປຸ່ມຂຶ້ນ ແລະ ຄືນ `1` ເມື່ອກົດປຸ່ມລົງ.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ຈະຈັດການກັບປຸ່ມຊ້າຍ ແລະ ປຸ່ມຂວາຕາມທິດທາງການອ່ານ. ໂດຍເລີ່ມຕົ້ນຈະໃຊ້ທິດທາງຂອງເອກະສານ, ແຕ່ຖ້າສົ່ງຄອນເທນເນີເຂົ້າມາ ຈະຕັດສິນຕາມທິດທາງການຈັດວາງທີ່ແທ້ຈິງຂອງຄອນເທນເນີນັ້ນ.
+U-mftywfzCm44QKjAWckWA ທັງສອງຟັງຊັນຈະສະກັດກັ້ນພຽງແຕ່ການກະທູ້ໂດຍທຳມະຊາດຂອງປຸ່ມທິດທາງທີ່ກ່ຽວຂ້ອງເທົ່ານັ້ນ. ການກົດປຸ່ມອື່ນໆ, ການກົດປຸ່ມໃນລະຫວ່າງການປ້ອນຂໍ້ຄວາມຜ່ານ IME ແລະ ເຫດການທີ່ຖືກຈັດການໄປແລ້ວ ຈະຄືນ `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ຈະໄປ-ກັບຢູ່ທັງສອງສຸດຂອງລາຍການ ໂດຍມີຂັ້ນຕອນ `1` ຫຼື `-1`. ຖ້າຍັງບໍ່ໄດ້ເລືອກ ຈະເລີ່ມຈາກລາຍການທຳອິດ ຫຼື ລາຍການສຸດທ້າຍ, ແລະ ຖ້າລາຍການວ່າງເປົ່າ ຈະຄືນ `-1`.
+@README.md/lt/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Klaviatūros įvesties būsenos nustatymas ir prieinamumo veiksmų sužadinimas
+uPIXLobkaeKnHIKSJGnoig Suteikia redaguojamų įvesties elementų nustatymą ir Enter / Space klavišų aktyvavimo sujungimą, skirtą pasirinktiniams mygtukams ir visuotiniams klavišų deriniams.
+GLXeXqmhCV9wpm0sDhpnQA # Prieigos pagrindai
+OeoDIuX1ixLUe8oQJE77VA Kartu pasirinktiniam valdikliui pritaikant klaviatūros aktyvavimą, naudokite `onKeyTap(el, fn)`, kad susietumėte Enter ir tarpo klavišus, o atjungiant – iškvieskite grąžinamą atjungimo funkciją. Originalūs mygtukai jau turi klaviatūros aktyvavimo elgseną. Prieš nustatant puslapio spartuosius klavišus, teksto įvedimui išskirti galima pasinaudoti `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojami metodai
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：nustato, ar mazgas yra `INPUT`, `TEXTAREA`, `SELECT` arba redaguojama sritis
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：priskiria `Enter` ir `Space` klavišų sužadinimą nenuorodiniams mygtukams ir grąžina funkciją, atšaukiančią šį susiejimą
+qgNVWpJK6rpPezhHcM4mew # Sąrašai, tinkleliai ir skirtukai
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` paspaudus viršutinę rodyklę grąžina `-1`, o paspaudus apatinę – `1`.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` apdoroja kairės ir dešinės rodykles pagal skaitymo kryptį. Numatyta dokumento kryptis; nurodžius konteinerį, kryptis nustatoma pagal jo faktinę išdėstymo kryptį.
+U-mftywfzCm44QKjAWckWA Abi funkcijos blokuoja tik atitinkamų krypčių klavišų numatytąją elgseną. Kitiems klavišams, klaviatūros įvesties sistemos simbolių sudarymo metu paspaustiems klavišams ir jau apdorotiems įvykiams grąžinama `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` su žingsniu `1` arba `-1` cikliškai pereina tarp sąrašo galų. Kai elementas nepasirinktas, pradedama nuo pirmojo arba paskutinio elemento, o tuščiam sąrašui grąžinama `-1`.
+@README.md/lv/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Tastatūras ievades stāvokļa noteikšana un pieejamības aktivizēšana
+uPIXLobkaeKnHIKSJGnoig Nodrošina rediģējamo ievades elementu noteikšanu un Enter / Space taustiņu aktivizēšanas piesaisti, ko izmanto pielāgotām pogām un globālajām īsinājumtaustiņu kombinācijām.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanas pamatprincipi
+OeoDIuX1ixLUe8oQJE77VA Pievienojot tastatūras aktivizēšanu pielāgotai vadīklai, izmantojiet `onKeyTap(el, fn)`, lai piesaistītu Enter un atstarpes taustiņus; atinstalēšanas laikā izpildiet atgriezto atsaistīšanas funkciju. Dzimtajām pogām tastatūras aktivizēšana jau ir iestrādāta. Lapas īsātaustiņus var vispirms izmantot ar `isEditable(event.target)`, lai izslēgtu teksta ievadi.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportējamā saskarne
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：nosaka, vai mezgls ir `INPUT`, `TEXTAREA`, `SELECT` vai rediģējams lauks
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：piesaista `Enter` un `Space` taustiņu aktivizēšanu nenativiem pogu mezgliem un atgriež atsaistīšanas funkciju
+qgNVWpJK6rpPezhHcM4mew # Saraksti, režģi un cilnes
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` nospiežot augšupvērsto taustiņu atgriež `-1`, nospiežot lejupvērsto taustiņu — `1`.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` apstrādā kreisās un labās puses taustiņus atbilstoši lasīšanas virzienam. Pēc noklusējuma tiek izmantots dokumenta virziens; norādot konteineru, virziens tiek noteikts pēc konteinera faktiskā izkārtojuma.
+U-mftywfzCm44QKjAWckWA Abas funkcijas bloķē tikai attiecīgo virziena taustiņu noklusējuma darbību. Pārējie taustiņi, taustiņi, kas tiek nospiesti ievadmetodes simbolu ievadīšanas laikā, un jau apstrādātie notikumi visos gadījumos atgriež `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cikliski pārvietojas starp saraksta galu ar soli `1` vai `-1`. Ja nav atlasīts nekas, sāk no pirmā vai pēdējā elementa; tukšam sarakstam atgriež `-1`.
+@README.md/mk/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Проверка за состојба на внесување преку тастатура и активирање за пристапност
+uPIXLobkaeKnHIKSJGnoig Обезбедува одредување на уредливи елементи за внесување и врзување на тастурно активирање со Enter / Space, за користење со сопствени копчиња и глобални тастатурни пречици.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за интеграција
+OeoDIuX1ixLUe8oQJE77VA Кога ќе поврзете активирање со тастатура за сопствени контроли, користете `onKeyTap(el, fn)` за да ги врзете копчињата Enter и празнина, а при отстранување извршете ја враќајќата функција за прекинување на врската. Нативните копчиња веќе го имаат активирањето со тастатура. За кратенки на страницата прво исклучете ги текстовните полиња со `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Извезени интерфејси
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Проверува дали јазолот е `INPUT`, `TEXTAREA`, `SELECT` или уредлива област
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Врзува активирање со тастите `Enter` и `Space` за јазли што не се оригинални копчиња и враќа функција за откачување
+qgNVWpJK6rpPezhHcM4mew # Список, мрежа и картички
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` враќа `-1` при горното стрелче и `1` при долното стрелче.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ги обработува левото и десното стрелче според насоката на читање. По подразбирање ја користи насоката на документот, а кога се пренесе контејнер се одредува според фактичката насока на распоредот на тој контејнер.
+U-mftywfzCm44QKjAWckWA Двете функции го спречуваат стандардното однесување само за соодветните стрелки. Другите копчиња, притискањата за време на внесување преку метод за внесување и веќе обработените настани враќаат `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` кружи по краевите на списокот со чекор `1` или `-1`. Кога нема избор, почнува од првиот или последниот елемент, а за празен список враќа `-1`.
+@README.md/ml/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # കീബോർഡ് ഇൻപുട്ട് സ്ഥിതി നിർണയവും ആക്സസിബിലിറ്റി ട്രിഗറും
+uPIXLobkaeKnHIKSJGnoig എഡിറ്റ് ചെയ്യാവുന്ന ഇൻപുട്ട് എലമെന്റുകൾ നിർണയിക്കാനും Enter / Space കീബോർഡ് ആക്ടിവേഷൻ ബൈൻഡ് ചെയ്യാനും സഹായിക്കുന്നു; കസ്റ്റം ബട്ടണുകൾക്കും ഗ്ലോബൽ ഷോർട്ട്കട്ടുകൾക്കും ഉപയോഗിക്കാം.
+GLXeXqmhCV9wpm0sDhpnQA # കണക്റ്റ് ചെയ്യുന്നതിനുള്ള പ്രധാന കാര്യങ്ങൾ
+OeoDIuX1ixLUe8oQJE77VA കസ്റ്റം കൺട്രോളുകൾക്ക് കീബോർഡ് ആക്ടിവേഷൻ ചേർക്കുമ്പോൾ, `onKeyTap(el, fn)` ഉപയോഗിച്ച് Enter, സ്പേസ് കീകൾ ബൈൻഡ് ചെയ്യുക; അൺമൗണ്ടാക്കുമ്പോൾ തിരികെ നൽകുന്ന അൺബൈൻഡ് ഫങ്ഷൻ നിർവഹിക്കുക. നേറ്റീവ് ബട്ടണുകൾക്ക് ഇതിനകം കീബോർഡ് ആക്ടിവേഷൻ ഉണ്ട്. പേജിലെ ഷോർട്ട്കട്ടുകൾക്കായി, ടെക്സ്റ്റ് ഇൻപുട്ടുകൾ ഒഴിവാക്കാൻ ആദ്യം `isEditable(event.target)` ഉപയോഗിക്കാം.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # എക്സ്പോർട്ട് ഇന്റർഫേസുകൾ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：നോഡ് `INPUT`, `TEXTAREA`, `SELECT` എന്നിവയിൽ ഒന്നാണോ അതോ എഡിറ്റ് ചെയ്യാവുന്ന ഏരിയയാണോ എന്ന് നിർണയിക്കുന്നു
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：നേറ്റീവ് അല്ലാത്ത ബട്ടൺ നോഡുകളിൽ `Enter`-ഉം `Space`-ഉം ട്രിഗർ ആക്കി ബൈൻഡ് ചെയ്യുകയും അൺബൈൻഡ് ഫങ്ഷൻ തിരികെ നൽകുകയും ചെയ്യുന്നു
+qgNVWpJK6rpPezhHcM4mew # ലിസ്റ്റുകൾ, ഗ്രിഡുകൾ, ടാബുകൾ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` മുകളിലേക്കുള്ള കീ അമർത്തുമ്പോൾ `-1` തിരികെ നൽകുകയും താഴേക്കുള്ള കീ അമർത്തുമ്പോൾ `1` തിരികെ നൽകുകയും ചെയ്യുന്നു.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` വായനാ ദിശ അനുസരിച്ച് ഇടത്-വലത് കീകൾ കൈകാര്യം ചെയ്യുന്നു. ഡിഫോൾട്ടായി ഡോക്യുമെന്റിന്റെ ദിശയാണ് ഉപയോഗിക്കുന്നത്; ഒരു കണ്ടെയ്നർ നൽകിയാൽ, അതിന്റെ യഥാർഥ ലേഔട്ട് ദിശ അനുസരിച്ച് തീരുമാനിക്കും.
+U-mftywfzCm44QKjAWckWA ഈ രണ്ട് ഫങ്ഷനുകളും സംബന്ധിച്ച ദിശയിലുള്ള കീകളുടെ ഡിഫോൾട്ട് പെരുമാറ്റം മാത്രമാണ് തടയുന്നത്. മറ്റ് കീകൾ, ഇൻപുട്ട് മെഥഡ് വഴി അക്ഷരങ്ങൾ രൂപപ്പെടുന്ന സമയത്തെ കീകൾ, ഇതിനകം കൈകാര്യം ചെയ്ത ഇവന്റുകൾ എന്നിവയ്ക്ക് `0` തിരികെ നൽകും.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` സ്റ്റെപ്പ് വലുപ്പമായ `1` അല്ലെങ്കിൽ `-1` ഉപയോഗിച്ച് ലിസ്റ്റിന്റെ രണ്ട് അറ്റങ്ങളും കറങ്ങുന്നു. ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ലെങ്കിൽ ആദ്യ ഐറ്റത്തിൽ നിന്നോ അവസാന ഐറ്റത്തിൽ നിന്നോ തുടങ്ങും; ശൂന്യമായ ലിസ്റ്റിന് `-1` തിരികെ നൽകും.
+@README.md/mn/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Клубийн оролтын төлөвийг тодорхойлох болон хөгжлийн бэрхшээлтэй хэрэглэгчдэд зориулсан идэвхжүүлэлт
+uPIXLobkaeKnHIKSJGnoig Засварлаж болох оролтын элементийг тодорхойлох болон Enter / Space товчлуураар идэвхжүүлэх холболтыг санал болгож, захиалгат товчлуур болон системийн түвшний товчлуурын хослолд ашиглах боломжтой.
+GLXeXqmhCV9wpm0sDhpnQA # Холбох үндсэн зүйлс
+OeoDIuX1ixLUe8oQJE77VA Хэрэглэгчид тохиргоосон элементэд клавиатурын идэвхжүүлэлт нэмэхдээ `onKeyTap(el, fn)`-г ашиглан Enter болон зайн товчийг холбоно. Таслах үед буцаасан таслах функцийг гүйцэтгэнэ. Угаасан товчлуур аль хэдийн клавиатурын идэвхжүүлэлттэй. Хуудасны товчлолыг текст оролтын элементүүдээс хасаж болохын тулд эхлээд `isEditable(event.target)`-г ашиглаж болно.
+TavC9qa-0VxLnyqVAHBTug # Ашиглах жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортлогдох интерфейс
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Элемент нь `INPUT`, `TEXTAREA`, `SELECT` эсвэл засварлаж болох бүс эсэхийг тодорхойлно
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Натив бус товчлуурын элементэд `Enter` болон `Space` товчлуураар идэвхжих холболтыг тогтоож, холболтыг цуцлах функцийг буцаан өгнө
+qgNVWpJK6rpPezhHcM4mew # Жагсаалт, тор ба хуудаснууд
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` дээш товчийг дарвал `-1`, доош товчийг дарвал `1` буцаана.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` уншлалтын чиглэлийн дагуу зүүн, баруун товчийг боловсруулна. Анхдагчаар баримтын чиглэлийг ашиглана; тухайн савыг дамжуулсан үед тухайн савын бодит хэвлэлийн чиглэлээр тодорхойлно.
+U-mftywfzCm44QKjAWckWA Эдгээр хоёр функц зөвхөн харгалзах чиглэлийн товчийн анхдагч үйлдлийг зогсооно. Бусад товч, оролтын аргаар үсэг нийлүүлж буй үеийн товч болон аль хэдийн боловсруулсан үйл явдлуудын хувьд `0` буцаана.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` алхам `1` эсвэл `-1`-ээр жагсаалтын хоёр төгсгөлд эргэлдэнэ. Сонголт хийгээгүй бол эхний эсвэл сүүлийн элементээс эхэлнэ. Хоосон жагсаалтын хувьд `-1` буцаана.
+@README.md/mr/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # कीबोर्ड इनपुट स्थितीचे निर्धारण आणि अॅक्सेसिबिलिटी ट्रिगरिंग
+uPIXLobkaeKnHIKSJGnoig संपादनयोग्य इनपुट घटकांचे निर्धारण आणि Enter / Space कीबोर्ड सक्रियीकरण बाइंडिंग उपलब्ध करून देते; हे स्वतंत्र बटणे व जागतिक शॉर्टकट कीजसाठी वापरता येते.
+GLXeXqmhCV9wpm0sDhpnQA # जोडणीचे मुख्य मुद्दे
+OeoDIuX1ixLUe8oQJE77VA कस्टम कंट्रोलमध्ये कीबोर्ड सक्रियता जोडताना, `onKeyTap(el, fn)` वापरून Enter आणि स्पेस की बाइंड करा; अनमाउंट झाल्यावर परत मिळणारे अनबाइंड फंक्शन चालवा. नेटिव्ह बटणांमध्ये आधीपासूनच कीबोर्ड सक्रियतेचे वर्तन आहे. पृष्ठावरील शॉर्टकट की वापरताना आधी `isEditable(event.target)` वापरून टेक्स्ट इनपुट वगळता येते.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # एक्सपोर्ट इंटरफेस
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: नोड `INPUT`, `TEXTAREA`, `SELECT` किंवा संपादनयोग्य क्षेत्र आहे की नाही ते निर्धारित करते
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: नॉन-नेटिव्ह बटण नोडसाठी `Enter` आणि `Space` की ट्रिगर बाइंड करते आणि अनबाइंड करणारे फंक्शन परत देते
+qgNVWpJK6rpPezhHcM4mew # याद्या, ग्रिड आणि टॅब
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` वरच्या कीसाठी `-1` आणि खालच्या कीसाठी `1` परत करते.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` वाचनदिशेनुसार डाव्या आणि उजव्या की हँडल करते. डीफॉल्टने दस्तऐवजाची दिशा वापरते; कंटेनर पास केल्यास त्याच्या प्रत्यक्ष लेआउटदिशेनुसार निर्णय घेते.
+U-mftywfzCm44QKjAWckWA हे दोन्ही फंक्शन केवळ संबंधित दिशेच्या कींचे डीफॉल्ट वर्तन रोखतात. इतर की, इनपुट मेथॉडद्वारे अक्षरे टाइप करताना दाबल्या जाणाऱ्या की आणि आधीच हँडल केलेल्या इव्हेंट्ससाठी `0` परत करते.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` किंवा `-1` या स्टेपने यादीच्या दोन्ही टोकांमध्ये लूप करते. काहीही निवडलेले नसल्यास पहिल्या किंवा शेवटच्या आयटमपासून सुरुवात करते; रिकाम्या यादीसाठी `-1` परत करते.
+@README.md/ms/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Pengesanan status input papan kekunci dan pencetusan aksesibiliti
+uPIXLobkaeKnHIKSJGnoig Menyediakan penentuan elemen input yang boleh disunting serta pengikatan pengaktifan papan kekunci Enter / Space, untuk kegunaan butang tersuai dan kekunci pintasan global.
+GLXeXqmhCV9wpm0sDhpnQA # Perkara Penting dalam Pengintegrasian
+OeoDIuX1ixLUe8oQJE77VA Apabila mengintegrasikan pengaktifan papan kekunci untuk kongroller tersuai, gunakan `onKeyTap(el, fn)` untuk mengikat kekunci Enter dan ruang, serta laksanakan fungsi pembebasan yang dikembalikan semasa nyahpasang. Butang asli sudah mempunyai kelakuan pengaktifan papan kekunci. Untuk pintasan papan kekunci halaman, gunakan `isEditable(event.target)` terlebih dahulu untuk mengecualikan medan input teks.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antara muka eksport
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Menentukan sama ada nod ialah `INPUT`, `TEXTAREA`, `SELECT` atau kawasan yang boleh disunting
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Mengikat pencetusan kekunci `Enter` dan `Space` pada nod butang bukan asli dan mengembalikan fungsi pelepasan ikatan
+qgNVWpJK6rpPezhHcM4mew # Senarai, Grid dan Tab
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` mengembalikan `-1` untuk kekunci atas, dan `1` untuk kekunci bawah.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` memproses kekunci kiri dan kanan mengikut arah bacaan. Secara lalai, ia menggunakan arah dokumen; apabila bekas dihantar, penentuannya berdasarkan arah susun atur sebenar bekas tersebut.
+U-mftywfzCm44QKjAWckWA Kedua-dua fungsi ini hanya menghalang tingkah laku lalai bagi kekunci arah yang sepadan. Kekunci lain, kekunci semasa proses susunan aksara input, dan peristiwa yang telah diproses semuanya mengembalikan `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` membuat gelung di antara hujung senarai dengan langkah `1` atau `-1`. Apabila tiada pilihan, bermula dari item pertama atau terakhir; senarai kosong mengembalikan `-1`.
+@README.md/my/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # ကီးဘုတ်ထည့်သွင်းမှု အခြေအနေ စစ်ဆေးခြင်းနှင့် အသုံးပြုရလွယ်ကူမှုဆိုင်ရာ လုပ်ဆောင်ချက် မီးခွေးမှု
+uPIXLobkaeKnHIKSJGnoig တည်းဖြတ်နိုင်သော ထည့်သွင်းမှုအစိတ်အပိုင်းများကို စစ်ဆေးပေးခြင်းနှင့် Enter / Space ကီးဖြင့် လုပ်ဆောင်စေရန် ချိတ်ဆက်ပေးခြင်းတို့ကို ပံ့ပိုးပေးပြီး ကိုယ်ပိုင်ဖန်တီးထားသော ခလုတ်များနှင့် ကမ္ဘာလုံးဆိုင်ရာ ကီးလမ်းကြောင်းများအတွက် အသုံးပြုနိုင်သည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်ရာတွင် အဓိကအချက်များ
+OeoDIuX1ixLUe8oQJE77VA ကိုယ်ပိုင်ထုတ်လုပ်သော ကွန်ထရိုးတစ်ခုအတွက် ကီးဘုတ်ဖြင့် အက်တီဗိတ်ပြုလုပ်နိုင်စေရန် `onKeyTap(el, fn)` ဖြင့် Enter နှင့် spacebar ကီးများကို ချိတ်ဆက်ပြီး၊ unmount ဖြစ်ချိန်တွင် ပြန်ပေးထားသော unbind ဖန်ရှင်ကို လည်ပတ်ပါ။ မူလ button များတွင် ကီးဘုတ်ဖြင့် အက်တီဗိတ်ပြုလုပ်နိုင်သည့် လုပ်ဆောင်ချက် မူလမှ ရှိပြီးဖြစ်သည်။ စာမျက်နှာ၏ shortcut key များအတွက် `isEditable(event.target)` ဖြင့် စာသားထည့်သွင်းနေသော element များကို ဦးစွာ ဖြစ်ထုတ်နိုင်သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ပြင်ပထုတ်လွှတ်မည့် အင်တာဖေ့စ်များ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：နိုဒ်သည် `INPUT`၊ `TEXTAREA`၊ `SELECT` သို့မဟုတ် တည်းဖြတ်နိုင်သော ဧရိယာတစ်ခု ဟုတ်မဟုတ် စစ်ဆေးပေးသည်
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：မူလမဟုတ်သော ခလုတ်နိုဒ်များတွင် `Enter` နှင့် `Space` ကီးဖိသွင်းမှုများဖြင့် လုပ်ဆောင်စေရန် ချိတ်ဆက်ပေးပြီး ချိတ်ဆက်မှုဖျက်သိမ်းရန် ဖန်ရှင်ကို ပြန်လည်ပေးပါသည်
+qgNVWpJK6rpPezhHcM4mew # စာရင်း၊ grid နှင့် tab များ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` သည် up arrow key ကို ဖိလျှင် `-1`၊ down arrow key ကို ဖိလျှင် `1` ကို ပြန်ပေးသည်။
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` သည် ဖတ်ရှုမှုဦးတည်ချက်အလိုက် left/right arrow key များကို ကိုင်တွယ်သည်။ မူလအားဖြင့် document ၏ ဦးတည်ချက်ကို အသုံးပြုပြီး၊ container တစ်ခုကို ဖြတ်သန်းပေးထားပါက ထို container ၏ လက်တွေ့ layout ဦးတည်ချက်အရ ဆုံးဖြတ်သည်။
+U-mftywfzCm44QKjAWckWA ဖန်ရှင်နှစ်ခုသည် သက်ဆိုင်ရာ direction key များ၏ default behavior ကိုသာ တားဆီးသည်။ အခြား key များ၊ IME composition ကာလအတွင်း ဖိသည့် key များနှင့် ကိုင်တွယ်ပြီးသည့် event များအားလုံး `0` ကို ပြန်ပေးသည်။
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` သည် step `1` သို့မဟုတ် `-1` အတိုင်း စာရင်း၏ နှစ်ဖက်ဆုံးတို့တွင် cycle လုပ်သည်။ ရွေးချယ်ထားခြင်း မရှိလျှင် ပထမ item သို့မဟုတ် နောက်ဆုံး item မှ စတင်ပြီး၊ လွတ်နေသော စာရင်းအတွက် `-1` ကို ပြန်ပေးသည်။
+@README.md/ne/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # किबोर्ड इनपुट अवस्था पहिचान र एक्सेसिबिलिटी ट्रिगर
+uPIXLobkaeKnHIKSJGnoig सम्पादनयोग्य इनपुट तत्त्व पहिचान र Enter / Space किबोर्ड सक्रियण बाइन्डिङ उपलब्ध गराउँछ, जसलाई कस्टम बटन र ग्लोबल शर्टकटमा प्रयोग गर्न सकिन्छ।
+GLXeXqmhCV9wpm0sDhpnQA # जोड्ने मुख्य बुँदाहरू
+OeoDIuX1ixLUe8oQJE77VA कस्टम कन्ट्रोलमा किबोर्ड एक्टिभेसन जोड्दा, `onKeyTap(el, fn)` प्रयोग गरेर Enter र स्पेस कुञ्जी बाइन्ड गर्नुहोस्, अनमौन्ट गर्दा फर्किएको अनबाइन्ड फलन चलाउनुहोस्। नेटिभ बटनमा पहिले नै किबोर्ड एक्टिभेसन व्यवहार छ। पेज शर्टकटका लागि पहिले `isEditable(event.target)` प्रयोग गरेर टेक्स्ट इनपुट बाहिर राख्न सकिन्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यात इन्टरफेस
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: नोड `INPUT`, `TEXTAREA`, `SELECT` वा सम्पादनयोग्य क्षेत्र हो कि होइन भनी जाँच गर्छ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: गैर-नेटिभ बटन नोडमा `Enter` र `Space` कुञ्जी ट्रिगर बाइन्ड गर्छ र अनबाइन्ड फलन फर्काउँछ
+qgNVWpJK6rpPezhHcM4mew # सूची, ग्रिड र ट्याबहरू
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ले माथिल्लो कुञ्जी दबाउँदा `-1` र तल्लो कुञ्जी दबाउँदा `1` फर्काउँछ।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ले पढ्ने दिशाअनुसार दायाँ र बायाँ कुञ्जी सम्हाल्छ। डिफल्ट रूपमा दस्तावेजको दिशा प्रयोग गरिन्छ; कन्टेनर पास गर्दा कन्टेनरको वास्तविक लेआउट दिशाअनुसार निर्णय गरिन्छ।
+U-mftywfzCm44QKjAWckWA यी दुवै फलनले सम्बन्धित दिशा-कुञ्जीको डिफल्ट व्यवहार मात्र रोक्छन्। अन्य कुञ्जी, इनपुट मेथडमा अक्षर बनाउँदै दबाइएका कुञ्जी र पहिले नै प्रशोधित इभेन्टका लागि `0` फर्काइन्छ।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ले स्टेप `1` वा `-1` अनुसार सूचीका दुवै छेउमा चक्र गर्छ। कुनै छानिएको नभए पहिलो वा अन्तिम आइटमबाट सुरु गरिन्छ, खाली सूचीले `-1` फर्काउँछ।
+@README.md/nl/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Bepaling van toetsenbordinvoerstatus en toegankelijkheidstriggering
+uPIXLobkaeKnHIKSJGnoig Biedt een methode om bewerkbare invoerelementen te detecteren en koppelt Enter / Space-toetsen voor activering, ter beschikking voor aangepaste knoppen en globale sneltoetsen.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke integratiepunten
+OeoDIuX1ixLUe8oQJE77VA Wanneer u toetsenbordactivering integreert voor aangepaste besturingselementen, gebruikt u `onKeyTap(el, fn)` om de Enter- en de spatiebalktoets te binden; bij het loskoppelen voert u de geretourneerde ontkoppelingsfunctie uit. Native knoppen hebben al toetsenbordactiveringsgedrag. Voor sneltoetsen op de pagina kunt u eerst `isEditable(event.target)` gebruiken om tekstinvoer uit te sluiten.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëxporteerde interfaces
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: bepaalt of een node een `INPUT`, `TEXTAREA`, `SELECT` of een bewerkbaar gebied is
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: koppelt de `Enter`- en `Space`-toetsactivering aan een niet-native knopnode en geeft de ontbindingsfunctie terug
+qgNVWpJK6rpPezhHcM4mew # Lijsten, rasters en tabbladen
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` geeft bij de pijl omhoog `-1` terug en bij de pijl omlaag `1`.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` verwerkt de pijltjestoetsen links en rechts op basis van de leesrichting. Standaard wordt de documentrichting gebruikt; wanneer een container wordt meegegeven, wordt de werkelijke lay-outrichting van de container gebruikt voor de beoordeling.
+U-mftywfzCm44QKjAWckWA Deze twee functies blokkeren alleen het standaardgedrag van de corresponderende pijltjestoetsen. Voor andere toetsen, toetsaanslagen tijdens de samenstelling via een invoermethode en reeds verwerkte gebeurtenissen wordt `0` geretourneerd.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cyclust met een stap van `1` of `-1` tussen de uiteinden van de lijst. Wanneer er geen item is geselecteerd, wordt bij het eerste of het laatste item gestart; voor een lege lijst wordt `-1` geretourneerd.
+@README.md/nn/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Vurdering av tastaturinndatastatus og utløysing for tilgjengelegheit
+uPIXLobkaeKnHIKSJGnoig Tilhandlar avgjerding av redigerbare inndataelement og binding for Enter / Space-tasturaktivering, til bruk med eigne knappar og globale snarvegar.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved integrering
+OeoDIuX1ixLUe8oQJE77VA Når du integrerer tastaturaktivering for eit eige kontroll, bruker du `onKeyTap(el, fn)` til å binde Enter- og mellomromstasten. Ved avinstallering køyrer du den returnerte avbindingsfunksjonen. Innbygde knappar har allereie tastaturaktivering. For snarvegar på sida kan du først bruke `isEditable(event.target)` for å utelate tekstinnmating.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Avgjer om noden er `INPUT`, `TEXTAREA`, `SELECT` eller eit redigerbart område
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Binder `Enter`- og `Space`-tastane til utløysing for ikkje-native knappnodar og returnerer ein funksjon for å fjerne bindinga
+qgNVWpJK6rpPezhHcM4mew # Listar, ruter og faner
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returnerer `-1` ved opp-tast og `1` ved ned-tast.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` handterer venstre- og høgre-tastane ut frå lesaretninga. Som standard blir dokumentretninga brukt. Dersom ein container er gitt, blir den faktiske oppstillingsretninga til containera brukt.
+U-mftywfzCm44QKjAWckWA Desse to funksjonane hindrer berre standardatferda for den aktuelle retningstasten. Andre tastar, tastetrykk under komposisjon i inndata-metoden og hendingar som allereie er handsama, gir alle returneringsverdien `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` syklar mellom endane av lista med steg `1` eller `-1`. Dersom ingenting er valt, startar han frå det første eller siste elementet. Ei tom liste gir `-1`.
+@README.md/no/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Vurdering av tastaturinndata og utløsing for tilgjengelighet
+uPIXLobkaeKnHIKSJGnoig Tilbyr vurdering av redigerbare inndataelementer og binding for aktivering med Enter / Space, for bruk i tilpassede knapper og globale hurtigtaster.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter for integrering
+OeoDIuX1ixLUe8oQJE77VA Når du integrerer tastaturaktivisering for tilpassede kontroller, binder du Enter- og mellomromstasten med `onKeyTap(el, fn)`. Ved bortmontering utfører du den returnerte avbindingsfunksjonen. Innbygde knapper har allerede tastaturaktivisering. For snarveitaster på siden kan du først bruke `isEditable(event.target)` for å ekskludere tekstfelt.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Vurderer om noden er `INPUT`, `TEXTAREA`, `SELECT` eller et redigerbart område
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Binder utløsing med `Enter` og `Space` til noder som ikke er native knapper, og returnerer en funksjon for å fjerne bindingen
+qgNVWpJK6rpPezhHcM4mew # Lister, ruter og faner
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returnerer `-1` ved opp-piltast og `1` ved ned-piltast.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` håndterer venstre- og høyre-piltastene ut fra lesretningen. Standard er dokumentets lesretning; sendes det inn en beholder, avgjøres retningen ut fra beholderens faktiske oppsett.
+U-mftywfzCm44QKjAWckWA Begge funksjonene blokkerer bare standardatferden for de tilsvarende piltastene. Andre taster, taster trykket under IME-sammensetning og hendelser som allerede er behandlet, returnerer alle `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` roterer gjennom begge ender av listen med steg `1` eller `-1`. Når ingenting er valgt, starter den fra første eller siste element. En tom liste returnerer `-1`.
+@README.md/or/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # କୀବୋର୍ଡ ଇନ୍‌ପୁଟ୍ ଅବସ୍ଥା ଯାଞ୍ଚ ଏବଂ ଅଭିଗମ୍ୟତା ଟ୍ରିଗର୍
+uPIXLobkaeKnHIKSJGnoig ସମ୍ପାଦନୀୟ ଇନ୍‌ପୁଟ୍ ଉପାଦାନ ଚିହ୍ନଟ ଏବଂ Enter / Space କୀବୋର୍ଡ ସକ୍ରିୟକରଣ ବାଇଣ୍ଡିଂ ଯୋଗାଏ, ଯାହା କଷ୍ଟମ୍ ବଟନ୍ ଏବଂ ବୈଶ୍ୱିକ କୀବୋର୍ଡ ଶର୍ଟକଟ୍ ପାଇଁ ବ୍ୟବହୃତ ହୁଏ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+OeoDIuX1ixLUe8oQJE77VA କଷ୍ଟମ୍ କଣ୍ଟ୍ରୋଲ୍‌କୁ କୀବୋର୍ଡ ସକ୍ରିୟକରଣ ସହ ସଂଯୋଗ କରିବାବେଳେ, `onKeyTap(el, fn)` ବ୍ୟବହାର କରି Enter ଓ ସ୍ପେସ୍ କୀକୁ ବାଇଣ୍ଡ କରନ୍ତୁ; ଅନବାଇଣ୍ଡ କରିବାବେଳେ ଏହା ଫେରାଇଥିବା ଅନବାଇଣ୍ଡ ଫଙ୍କସନ୍‌ଟି ଚାଲୁ କରନ୍ତୁ। ନେଟିଭ୍ ବଟନ୍‌ଗୁଡ଼ିକରେ ପୂର୍ବରୁ କୀବୋର୍ଡ ସକ୍ରିୟକରଣ ବ୍ୟବହାର ରହିଛି। ପୃଷ୍ଠାର ସର୍ଟକଟ୍ କୀ ପାଇଁ ପ୍ରଥମେ `isEditable(event.target)` ବ୍ୟବହାର କରି ଟେକ୍ସଟ୍ ଇନ୍‌ପୁଟ୍‌ଗୁଡ଼ିକୁ ବାଦ୍ ଦେଇପାରିବେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ଏକ୍ସପୋର୍ଟ ଇଣ୍ଟରଫେସ୍
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: ନୋଡ୍‌ଟି `INPUT`, `TEXTAREA`, `SELECT` କିମ୍ବା ସମ୍ପାଦନୀୟ ଅଞ୍ଚଳ କି ନୁହେଁ ତାହା ଯାଞ୍ଚ କରେ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: ଅ-ନେଟିଭ୍ ବଟନ୍ ନୋଡ୍‌ଗୁଡ଼ିକ ସହ `Enter` ଏବଂ `Space` କୀ ଟ୍ରିଗର୍ ବାଇଣ୍ଡ କରେ ଏବଂ ଅନ୍‌ବାଇଣ୍ଡ ଫଙ୍କସନ୍ ଫେରାଏ
+qgNVWpJK6rpPezhHcM4mew # ତାଲିକା, ଗ୍ରିଡ୍ ଓ ଟ୍ୟାବ୍
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ଉପର କୀ ଚାପିଲେ `-1` ଓ ତଳ କୀ ଚାପିଲେ `1` ଫେରାଏ।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ପଠନ ଦିଗ ଅନୁସାରେ ଡାହାଣ-ବାମ କୀକୁ ସମ୍ଭାଳେ। ଡିଫଲ୍ଟରେ ଡକ୍ୟୁମେଣ୍ଟ୍‌ର ଦିଗ ବ୍ୟବହାର କରାଯାଏ; କଣ୍ଟେନର୍ ପାସ୍ କରାଗଲେ କଣ୍ଟେନର୍‌ର ପ୍ରକୃତ ଲେଆଉଟ୍ ଦିଗ ଅନୁସାରେ ନିର୍ଣ୍ଣୟ କରାଯାଏ।
+U-mftywfzCm44QKjAWckWA ଉଭୟ ଫଙ୍କସନ୍ କେବଳ ସମ୍ପୃକ୍ତ ଦିଗର କୀଗୁଡ଼ିକର ଡିଫଲ୍ଟ ଆଚରଣକୁ ଅଟକାଏ। ଅନ୍ୟ କୀ, ଇନ୍‌ପୁଟ୍ ମେଥଡ୍‌ରେ ଅକ୍ଷର ଗଢ଼ାଯାଉଥିବା ସମୟରେ ଚାପାଯାଉଥିବା କୀ ଏବଂ ପୂର୍ବରୁ ସମ୍ଭାଳାଯାଇଥିବା ଇଭେଣ୍ଟ୍ ପାଇଁ `0` ଫେରାଏ।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ଷ୍ଟେପ୍ `1` କିମ୍ବା `-1` ଅନୁସାରେ ତାଲିକାର ଦୁଇ ପ୍ରାନ୍ତ ମଧ୍ୟରେ ଚକ୍ରାକାରରେ ଯାଏ। କୌଣସି ଆଇଟମ୍ ଚୟନ ହୋଇନଥିଲେ ପ୍ରଥମ କିମ୍ବା ଶେଷ ଆଇଟମ୍‌ରୁ ଆରମ୍ଭ କରେ; ଖାଲି ତାଲିକା ପାଇଁ `-1` ଫେରାଏ।
+@README.md/pa/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # ਕੀਬੋਰਡ ਇਨਪੁੱਟ ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਅਤੇ ਪਹੁੰਚਯੋਗਤਾ ਟ੍ਰਿਗਰ
+uPIXLobkaeKnHIKSJGnoig ਸੰਪਾਦਨਯੋਗ ਇਨਪੁੱਟ ਐਲੀਮੈਂਟਾਂ ਦੀ ਪਛਾਣ ਅਤੇ Enter / Space ਕੀਬੋਰਡ ਐਕਟੀਵੇਸ਼ਨ ਬਾਈਂਡਿੰਗ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜਿਸਦੀ ਵਰਤੋਂ ਕਸਟਮ ਬਟਨਾਂ ਅਤੇ ਗਲੋਬਲ ਸ਼ੌਰਟਕੱਟਾਂ ਲਈ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਕਨੈਕਸ਼ਨ ਦੇ ਮੁੱਖ ਬਿੰਦੂ
+OeoDIuX1ixLUe8oQJE77VA ਕਸਟਮ ਕੰਟਰੋਲ ਨੂੰ ਕੀਬੋਰਡ ਐਕਟੀਵੇਸ਼ਨ ਨਾਲ ਜੋੜਦੇ ਸਮੇਂ, `onKeyTap(el, fn)` ਨਾਲ Enter ਅਤੇ ਸਪੇਸ ਕੀ ਬਾਈਂਡ ਕਰੋ, ਅਨਮਾੰਟ ਕਰਦੇ ਸਮੇਂ ਵਾਪਸ ਕੀਤੇ ਅਨਬਾਈਂਡ ਫੰਕਸ਼ਨ ਨੂੰ ਚਲਾਓ। ਨੇਟਿਵ ਬਟਨਾਂ ਵਿੱਚ ਪਹਿਲਾਂ ਤੋਂ ਹੀ ਕੀਬੋਰਡ ਐਕਟੀਵੇਸ਼ਨ ਦਾ ਵਿਹਾਰ ਹੁੰਦਾ ਹੈ। ਪੇਜ ਸ਼ਾਰਟਕਟਾਂ ਲਈ ਪਹਿਲਾਂ `isEditable(event.target)` ਨਾਲ ਟੈਕਸਟ ਇਨਪੁੱਟ ਨੂੰ ਬਾਹਰ ਰੱਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਐਕਸਪੋਰਟ ਕੀਤੇ ਇੰਟਰਫੇਸ
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ਜਾਂਚਦਾ ਹੈ ਕਿ ਨੋਡ `INPUT`, `TEXTAREA`, `SELECT` ਜਾਂ ਸੰਪਾਦਨਯੋਗ ਖੇਤਰ ਹੈ ਜਾਂ ਨਹੀਂ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ਗੈਰ-ਨੇਟਿਵ ਬਟਨ ਨੋਡਾਂ ਲਈ `Enter` ਅਤੇ `Space` ਕੁੰਜੀ ਟ੍ਰਿਗਰ ਬਾਈਂਡ ਕਰਦਾ ਹੈ ਅਤੇ ਅਨਬਾਈਂਡ ਫੰਕਸ਼ਨ ਵਾਪਸ ਕਰਦਾ ਹੈ
+qgNVWpJK6rpPezhHcM4mew # ਸੂਚੀਆਂ, ਗਰਿੱਡ ਅਤੇ ਟੈਬ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ਉੱਪਰ ਵਾਲੀ ਕੁੰਜੀ ਲਈ `-1` ਅਤੇ ਹੇਠਾਂ ਵਾਲੀ ਕੁੰਜੀ ਲਈ `1` ਵਾਪਸ ਕਰਦਾ ਹੈ।
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ਪੜ੍ਹਨ ਦੀ ਦਿਸ਼ਾ ਅਨੁਸਾਰ ਖੱਬੀ ਅਤੇ ਸੱਜੀ ਕੁੰਜੀਆਂ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ। ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਦਸਤਾਵੇਜ਼ ਦੀ ਦਿਸ਼ਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ; ਜੇ ਕੰਟੇਨਰ ਪਾਸ ਕੀਤਾ ਜਾਵੇ, ਤਾਂ ਕੰਟੇਨਰ ਦੀ ਅਸਲ ਲੇਆਉਟ ਦਿਸ਼ਾ ਮੰਨੀ ਜਾਂਦੀ ਹੈ।
+U-mftywfzCm44QKjAWckWA ਦੋਵੇਂ ਫੰਕਸ਼ਨ ਕੇਵਲ ਸੰਬੰਧਿਤ ਦਿਸ਼ਾ-ਕੁੰਜੀਆਂ ਦੇ ਡਿਫਾਲਟ ਵਿਹਾਰ ਨੂੰ ਰੋਕਦੇ ਹਨ। ਹੋਰ ਕੁੰਜੀਆਂ, ਇਨਪੁੱਟ ਵਿਧੀ ਵਿੱਚ ਅੱਖਰ ਬਣਾਉਣ ਦੌਰਾਨ ਦਬਾਈਆਂ ਕੁੰਜੀਆਂ ਅਤੇ ਪਹਿਲਾਂ ਹੀ ਸੰਭਾਲੇ ਇਵੈਂਟ ਲਈ `0` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ਕਦਮ `1` ਜਾਂ `-1` ਨਾਲ ਸੂਚੀ ਦੇ ਦੋਵੇਂ ਸਿਰਿਆਂ 'ਤੇ ਚੱਕਰ ਲਗਾਉਂਦਾ ਹੈ। ਕੋਈ ਚੋਣ ਨਾ ਹੋਵੇ ਤਾਂ ਪਹਿਲੇ ਜਾਂ ਆਖ਼ਰੀ ਆਈਟਮ ਤੋਂ ਸ਼ੁਰੂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ; ਖਾਲੀ ਸੂਚੀ ਲਈ `-1` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+@README.md/pl/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Ocena stanu wprowadzania danych z klawiatury i wyzwalanie funkcji dostępności
+uPIXLobkaeKnHIKSJGnoig Udostępnia mechanizm sprawdzania, czy element jest edytowalny, oraz powiązanie z aktywacją za pomocą klawiszy Enter / Space, przeznaczony do użytku z niestandardowymi przyciskami i globalnymi skrótami klawiszowymi.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+OeoDIuX1ixLUe8oQJE77VA Podczas integrowania niestandardowych elementów sterujących z aktywacją klawiaturą użyj `onKeyTap(el, fn)`, aby powiązać klawisze Enter i spację; po odinstalowaniu wywołaj zwróconą funkcję rozłączającą. Natywne przyciski już obsługują aktywację klawiaturą. W przypadku skrótów klawiszowych na stronie można najpierw użyć `isEditable(event.target)`, aby wykluczyć pola tekstowe.
+TavC9qa-0VxLnyqVAHBTug # Przykłady użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：określa, czy dany węzeł to `INPUT`, `TEXTAREA`, `SELECT` czy obszar edytowalny
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：powiązuje z węzłem niebędącym natywnym przyciskiem wyzwalanie akcji za pomocą klawiszy `Enter` i `Space`, zwracając funkcję do rozłączenia powiązania
+qgNVWpJK6rpPezhHcM4mew # Listy, siatki i karty
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` zwraca `-1` dla klawisza w górę i `1` dla klawisza w dół.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` obsługuje klawisze w lewo i w prawo w zależności od kierunku czytania. Domyślnie wykorzystuje kierunek dokumentu; po przekazaniu kontenera kierunek jest określany na podstawie rzeczywistego układu tego kontenera.
+U-mftywfzCm44QKjAWckWA Obie funkcje blokują wyłącznie domyślne zachowanie odpowiednich klawiszy kierunkowych. Dla innych klawiszy, klawiszy naciskanych podczas składania znaków w IME oraz już przetworzonych zdarzeń zwracają `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` przesuwa o krok `1` lub `-1` w pętli między końcami listy. W przypadku braku zaznaczenia rozpoczyna od pierwszego lub ostatniego elementu; dla pustej listy zwraca `-1`.
+@README.md/pt/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Detecção do estado de entrada do teclado e acionamento de acessibilidade
+uPIXLobkaeKnHIKSJGnoig Fornece detecção de elementos de entrada editáveis e vinculação de ativação por Enter / Space, para uso em botões personalizados e atalhos globais.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+OeoDIuX1ixLUe8oQJE77VA Ao integrar a ativação por teclado em controles personalizados, use `onKeyTap(el, fn)` para vincular as teclas Enter e Espaço e, ao desmontar, execute a função de desvinculação retornada. Botões nativos já possuem comportamento de ativação por teclado. Para atalhos de página, você pode primeiro usar `isEditable(event.target)` para excluir campos de entrada de texto.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: verifica se o nó é um `INPUT`, `TEXTAREA`, `SELECT` ou uma área editável
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: vincula a ativação pelas teclas `Enter` e `Space` a nós que não são botões nativos e retorna a função de desvinculação
+qgNVWpJK6rpPezhHcM4mew # Listas, grades e abas
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` retorna `-1` ao pressionar a tecla para cima e `1` ao pressionar a tecla para baixo.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` lida com as teclas esquerda e direita com base na direção de leitura. Por padrão, utiliza a direção do documento; ao passar um contêiner, avalia a direção de layout real do contêiner.
+U-mftywfzCm44QKjAWckWA As duas funções bloqueiam apenas o comportamento padrão das teclas de direção correspondentes. Para outras teclas, teclas pressionadas durante a composição de texto pelo método de entrada e eventos já processados, retornam `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` percorre os extremos da lista em passos de `1` ou `-1`. Quando nenhum item está selecionado, começa pelo primeiro ou último item; para listas vazias, retorna `-1`.
+@README.md/ro/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Determinarea stării de introducere prin tastatură și declanșarea accesibilității
+uPIXLobkaeKnHIKSJGnoig Furnizează determinarea elementelor de introducere editabile și legarea activării prin tastele Enter / Space, pentru utilizare cu butoane personalizate și comenzi rapide globale.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de integrare
+OeoDIuX1ixLUe8oQJE77VA Pentru a integra activarea de la tastatură pentru un control personalizat, utilizați `onKeyTap(el, fn)` pentru a lega tastele Enter și Spațiu, iar la dezinstalare, apelați funcția de dezlegare returnată. Butonurile native au deja comportament de activare de la tastatură. Pentru scurtăturile de pagină, puteți exclude mai întâi intrarea în câmpuri de text cu `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Exemple de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfețe de export
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Determină dacă un nod este `INPUT`, `TEXTAREA`, `SELECT` sau o zonă editabilă
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Leagă declanșarea prin tastele `Enter` și `Space` pentru nodurile care nu sunt butoane native și returnează funcția de deslegare
+qgNVWpJK6rpPezhHcM4mew # Liste, grile și file
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returnează `-1` pentru tasta săgeată în sus și `1` pentru tasta săgeată în jos.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` gestionează tastele săgeată stânga/dreapta în funcție de direcția de citire. În mod implicit, folosește direcția documentului; când se transmite un container, se evaluează după direcția reală de așezare a acestuia.
+U-mftywfzCm44QKjAWckWA Ace două funcții blochează doar comportamentul implicit al tastelor săgeată corespunzătoare. Celelalte taste, tastele apăsate în timpul introducerii prin IME și evenimentele deja procesate returnează `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` face ciclu la capetele listei cu un pas de `1` sau `-1`. Când nu este selectat nimic, începe de la primul sau ultimul element; pentru o listă goală, returnează `-1`.
+@README.md/ru/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Определение состояния ввода с клавиатуры и триггеры доступности
+uPIXLobkaeKnHIKSJGnoig Обеспечивает определение редактируемых элементов ввода и привязку активации клавишами Enter / Space для использования в пользовательских кнопках и глобальных сочетаниях клавиш.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+OeoDIuX1ixLUe8oQJE77VA При подключении активации с клавиатуры для пользовательских элементов управления используйте `onKeyTap(el, fn)` для привязки клавиш Enter и пробела, а при отключении вызывайте возвращаемую функцию отписки. Родные кнопки уже имеют встроенную активацию с клавиатуры. Для горячих клавиш на странице можно предварительно использовать `isEditable(event.target)`, чтобы исключить текстовые поля.
+TavC9qa-0VxLnyqVAHBTug # Примеры использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемые интерфейсы
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Определяет, является ли узел `INPUT`, `TEXTAREA`, `SELECT` или редактируемой областью
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Привязывает срабатывание по клавишам `Enter` и `Space` к узлам, не являющимся нативными кнопками, и возвращает функцию отмены привязки
+qgNVWpJK6rpPezhHcM4mew # Списки, сетки и вкладки
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` возвращает `-1` при нажатии «вверх» и `1` при нажатии «вниз».
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` обрабатывает клавиши влево и вправо в зависимости от направления чтения. По умолчанию используется направление документа; при передаче контейнера направление определяется по его фактической разметке.
+U-mftywfzCm44QKjAWckWA Обе функции блокируют стандартное поведение только для соответствующих клавиш направления. Для других клавиш, нажатий во время ввода текста через IME и уже обработанных событий они возвращают `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` циклически переключает элементы на шаге `1` или `-1` между крайними позициями списка. Если элемент не выбран, переключение начинается с первого или последнего; для пустого списка возвращается `-1`.
+@README.md/si/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # කීබෝඩ් ඉන්පුට් තත්ත්වය හඳුනාගැනීම සහ ප්‍රවේශීයතා ක්‍රියා කිරීම
+uPIXLobkaeKnHIKSJGnoig සංස්කරණය කළ හැකි ඉන්පුට් මූලද්‍රව්‍ය හඳුනාගැනීම සහ Enter / Space කීබෝඩ් සක්‍රීය බැඳීම සපයයි, පරිශීලක-නිර්වචිත බොත්තම් සහ සමස්ත කෙටිමඟ සඳහා භාවිතයට.
+GLXeXqmhCV9wpm0sDhpnQA # ප්‍රවේශ සඳහා ප්‍රධාන කරුණු
+OeoDIuX1ixLUe8oQJE77VA අභිරුචි පාලකයකට keyboard activation එක් කිරීමේදී, Enter සහ space යතුරු බන්ධන කිරීමට `onKeyTap(el, fn)` භාවිත කරන්න; අයත් කිරීම අවසන් කිරීමේදී එයින් ලැබෙන unbind ශ්‍රිතය ක්‍රියාත්මක කරන්න. මුල් පෙළේ බොත්තම්වලට දැනටමත් keyboard activation හැසිරීමක් ඇත. පිටුවේ shortcut keys සඳහා, පළමුව `isEditable(event.target)` භාවිතයෙන් text input අයින් කරගත හැකිය.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අපනයන අතුරුමුහුණත්
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：මූලද්‍රව්‍යය `INPUT`、`TEXTAREA`、`SELECT` හෝ සංස්කරණය කළ හැකි කලාපයක් දැයි හඳුනාගනී
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：මූලික නොවන බොත්තම් මූලද්‍රව්‍ය සඳහා `Enter` සහ `Space` යතුරු ක්‍රියාකරණ බැඳවීම සිදු කර බැඳීම අවලංගු කිරීමේ ශ්‍රිතය ආපසු ලබා දෙයි
+qgNVWpJK6rpPezhHcM4mew # ලැයිස්තු, grid සහ tab pages
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ඉහළ යතුර පීඩනය කළ විට `-1` ආපසු ලබා දෙයි; පහළ යතුර පීඩනය කළ විට `1` ආපසු ලබා දෙයි.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` කියවීමේ දිශාව අනුව වම් සහ දකුණු යතුරු සකස් කරයි. ඩොකියුමෙන්ට් දිශාව ඩිෆෝල්ට් වශයෙන් භාවිත වන අතර, container එකක් සපයන විට එහි සැබෑ layout දිශාව අනුව තීරණය කරයි.
+U-mftywfzCm44QKjAWckWA මෙම ශ්‍රිත දෙකම අදාළ දිශාවේ යතුරුවල ඩිෆෝල්ට් හැසිරීම පමණක් නවත්වයි. වෙනත් යතුරු, input method මඟින් අකුරු සකස් කරන අතරතුර පීඩනය කරන යතුරු සහ දැනටමත් සැකසූ event සඳහා `0` ආපසු ලබා දෙයි.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` පියවර ප්‍රමාණය `1` හෝ `-1` අනුව ලැයිස්තුවේ දෙපස අග අතර චක්‍රීයව යයි. තෝරා නොගෙන සිටින විට පළමු හෝ අවසන් අයිතමයෙන් ආරම්භ වන අතර, හිස් ලැයිස්තුවක් සඳහා `-1` ආපසු ලබා දෙයි.
+@README.md/sk/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Detekcia stavu vstupu z klávesnice a spúšťanie bezbariérovosti
+uPIXLobkaeKnHIKSJGnoig Poskytuje detekciu editovateľných vstupných prvkov a väzbu aktivácie pomocou klávesov Enter / Space, určenú pre vlastné tlačidlá a globálne klávesové skratky.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body integrácie
+OeoDIuX1ixLUe8oQJE77VA Pri pripájaní klávesnicovej aktivácie do vlastných ovládacích prvkov použite `onKeyTap(el, fn)` na viazanie klávesov Enter a medzerník; pri odinštalovaní vykonajte vrátenú funkciu na uvoľnenie viazania. Natívne tlačidlá už obsahujú správanie klávesnicovej aktivácie. Pri klávesových skratkách na stránke môžete najprv pomocou `isEditable(event.target)` vylúčiť textové vstupy.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportované rozhrania
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：zistí, či je daný uzel typu `INPUT`, `TEXTAREA`, `SELECT` alebo editovateľná oblasť
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：naviaže na neprvotné tlačidlové uzly spúšťanie pomocou klávesov `Enter` a `Space` a vráti funkciu na odvolanie väzby
+qgNVWpJK6rpPezhHcM4mew # Zoznamy, mriežky a záložky
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` pri stlačení klávesa so šípkou nahor vráti `-1`, pri stlačení klávesa so šípkou nadol vráti `1`.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` spracúva klávesy so šípkami doľava a doprava podľa smeru čítania. Predvolene používa smer dokumentu; ak sa preda kontajner, smer sa určí podľa skutočného rozloženia tohto kontajnera.
+U-mftywfzCm44QKjAWckWA Obe funkcie blokujú predvolené správanie iba príslušných smerných klávesov. Iné klávesy, klávesy stláčané počas skladania znakov vstupnou metódou a už spracované udalosti vracajú `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cyklicky prechádza medzi koncami zoznamu o krok veľkosti `1` alebo `-1`. Ak nie je vybraná žiadna položka, začína od prvej alebo poslednej položky; prázdny zoznam vráti `-1`.
+@README.md/sl/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Preverjanje stanja tipkovničnih vnosov in sprožanje dostopnosti
+uPIXLobkaeKnHIKSJGnoig Omogoča ugotavljanje ureljivih vnosnih elementov in povezovanje tipkovnične aktivacije s tipkama Enter / Space za uporabo z lastnimi gumbi in globalnimi bližnjicami.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke vgradnje
+OeoDIuX1ixLUe8oQJE77VA Ob vgradnji tipkovnične aktivacije za lasten nadzornik uporabite `onKeyTap(el, fn)` za vezavo tipk Enter in preslednice; ob odstranitvi izvedite vrnjeno funkcijo za odvezavo. Izvorni gumbi že imajo tipkovnično aktivacijo. Pri bližnjicah na strani najprej z `isEditable(event.target)` izključite polja za vnos besedila.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoženi vmesniki
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ugotovi, ali je vozlišče tipa `INPUT`, `TEXTAREA`, `SELECT` ali ureljivo območje
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: za vozlišča, ki niso nativni gumbi, poveže sprožitev s tipkama `Enter` in `Space` ter vrne funkcijo za preklic povezave
+qgNVWpJK6rpPezhHcM4mew # Seznami, mreže in zavihki
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` vrne `-1` ob pritisku na tipko gor in `1` ob pritisku na tipko dol.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` obravnava tipki levo in desno glede na smer branja. Privzeto uporablja smer dokumenta; ko je podan vsebnik, se usmeritev določi glede na dejansko smer razporeditve vsebnika.
+U-mftywfzCm44QKjAWckWA Obe funkciji preprečita le privzeto delovanje ustreznih tipk smeri. Za ostale tipke, tipke med sestavljanjem znakov prek vnosne metode in že obdelane dogodke vrneta `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` s korakom `1` ali `-1` kroži med obema konca seznama. Če ni izbranega elementa, se začne pri prvem oziroma zadnjem elementu; prazen seznam vrne `-1`.
+@README.md/sq/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Vlerësimi i gjendjes së derimit nga tastiera dhe aktivizimi i aksesibilitetit
+uPIXLobkaeKnHIKSJGnoig Ofren vlerësimin e elementeve me derim të redaktueshëm dhe lidhjen e aktivizimit nga tastiera me Enter / Space, për përdorim me butona të personalizuar dhe shkurtime globale.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore për integrimin
+OeoDIuX1ixLUe8oQJE77VA Kur integron aktivizimin nga tastiera për një kontroll të personalizuar, përdor `onKeyTap(el, fn)` për të lidhur tastet Enter dhe Hapësirë; gjatë çinstalimit, ekzekuto funksionin e shkëputjes që kthen. Butonat vendorë e kanë tashmë sjelljen e aktivizimit nga tastiera. Për shkurtesat e faqes, mund të përdorësh fillimisht `isEditable(event.target)` për të përjashtuar fushat e hyrjes së tekstit.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaqe eksportimi
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Përcakton nëse një nyje është `INPUT`, `TEXTAREA`, `SELECT` ose një zonë e redaktueshme
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Lidh aktivizimin me tastet `Enter` dhe `Space` për nyjet që nuk janë butona vendorë dhe kthen funksionin e shkëputjes
+qgNVWpJK6rpPezhHcM4mew # Lista, rrjetat dhe tab-et
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` kthen `-1` kur shtypet kyçi lart dhe `1` kur shtypet kyçi poshtë.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` trajton tastet majtas-djathtas sipas drejtimit të leximit. Si parazgjedhje përdor drejtimin e dokumentit; kur kalohet një enë, përcakton drejtimin sipas orientimit real të enës.
+U-mftywfzCm44QKjAWckWA Të dyja funksionet ndalojnë vetëm sjelljen parazgjedhëse të tasteve përkatëse. Për tastet e tjera, tastet gjatë formimit të karaktereve nga metoda e hyrjes dhe ngjarjet që janë trajtuar tashmë, kthejnë `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` bën cikël nëpër skajet e listës sipas hapit `1` ose `-1`. Kur nuk ka asnjë element të përzgjedhur, fillon nga elementi i parë ose i fundit; për një listë bosh kthen `-1`.
+@README.md/sr/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Провера стања уноса на тастатури и покретање приступачности
+uPIXLobkaeKnHIKSJGnoig Обезбеђује одређивање уносивих елемената и везивање активације тастера Enter / Space за сопствена дугмад и глобалне пречице на тастатури.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке прикључивања
+OeoDIuX1ixLUe8oQJE77VA При прикључивању активације тастатуре за прилагођене контроле, користите `onKeyTap(el, fn)` за везивање тастера Enter и размакнице, а при отпремању извршите враћену функцију за прекид везивања. Изворна дугмад већ имају понашање активације тастатуром. За пречице на страници можете прво користити `isEditable(event.target)` да искључите елемента за унос текста.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Извезени интерфејси
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Проверава да ли је чвор `INPUT`, `TEXTAREA`, `SELECT` или уредива област
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Везује покретање тастера `Enter` и `Space` за чворове који нису нативна дугмад и враћа функцију за прекид везе
+qgNVWpJK6rpPezhHcM4mew # Листе, мреже и картице
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` враћа `-1` за горњу стрелицу и `1` за доњу стрелицу.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` обрађује леву и десну стрелицу у складу са смером читања. Подразумевано користи смер документа; када се проследи контејнер, смер се одређује на основу стварног правца распореда тог контејнера.
+U-mftywfzCm44QKjAWckWA Обе функције блокирају само подразумевано понашање одговарајућих стрелица. Све остале тастере, тастере притиснуте током састављања знакова улазном методом и већ обрађене догађаје враћају `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` кружно креће по крајевима листе у корацима од `1` или `-1`. Када ништа није изабрано, почиње од првог или последњег елемента; за празну листу враћа `-1`.
+@README.md/sv/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Bedömning av tangentbordsindatillstånd och tillgänglighetsutlösning
+uPIXLobkaeKnHIKSJGnoig Tillhandahåller bedömning av redigerbara indataelement samt bindning för tangentbordsaktivering med Enter / Space, avsedd för anpassade knappar och globala genvägar.
+GLXeXqmhCV9wpm0sDhpnQA # Viktiga punkter för anslutning
+OeoDIuX1ixLUe8oQJE77VA När du ansluter tangentbordsaktivering till anpassade kontroller, använd `onKeyTap(el, fn)` för att binda Enter- och mellanslagstangenterna. Kör den returnerade avbindningsfunktionen vid avmontering. Inbyggda knappar har redan tangentbordsaktivering. För genvägar på sidan kan du först använda `isEditable(event.target)` för att exkludera textinmatning.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterade gränssnitt
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: avgör om noden är `INPUT`, `TEXTAREA`, `SELECT` eller ett redigerbart område
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: binder utlösning av `Enter`- och `Space`-tangenterna till icke-nativa knappnoder och returnerar en avbindningsfunktion
+qgNVWpJK6rpPezhHcM4mew # Listor, rutnät och flikar
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` returnerar `-1` för uppåtpilen och `1` för nedåtpilen.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` hanterar vänster- och högerpilarna utifrån läslägesriktning. Som standard används dokumentets riktning; när en behållare skickas in bedöms riktningen utifrån behållarens faktiska layoutriktning.
+U-mftywfzCm44QKjAWckWA Båda funktionerna stoppar endast standardbeteendet för de motsvarande piltangenterna. För andra tangenter, tangenter under teckensammanställning med inmatningsmetoder samt redan hanterade händelser returneras `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` cyklar mellan listans ändar med steget `1` eller `-1`. Om inget val har gjorts börjar den från första eller sista elementet. För en tom lista returneras `-1`.
+@README.md/sw/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Kutambua hali ya uingizaji wa kibodi na kukokota upatikanaji
+uPIXLobkaeKnHIKSJGnoig Hutoa utambuzi wa vipengele vya uingizaji vinavyohaririwa na uunganishaji wa vikokoto vya kibodi Enter / Space, kwa vitufe vya kipekee na mifumo ya upesi ya jumla.
+GLXeXqmhCV9wpm0sDhpnQA # Mambo Muhimu ya Uunganishaji
+OeoDIuX1ixLUe8oQJE77VA Unapounganisha ufunguzi wa kibodi kwa vidokezo maalum, tumia `onKeyTap(el, fn)` ili kuunganisha vitufe vya Enter na kitufe cha nafasi; unapotoa vidokezo hivi, tekeleza utendaji wa kuondoa uunganishaji unaorudishwa. Vitufe vya asili tayari vina tabia ya ufunguzi wa kibodi. Unaweza kwanza kutumia `isEditable(event.target)` ili kuondoa sehemu za kuingiza maandishi kwa mifungiko ya upandaji wa ukurasa.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mifumo ya kutoa nje
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: Hutambua kama nodi ni `INPUT`, `TEXTAREA`, `SELECT` au eneo linalohaririwa
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: Huunganisha vikokoto vya `Enter` na `Space` kwenye nodi zisizo vitufe vya asili na hurudisha msingizio wa kutenga uunganishaji
+qgNVWpJK6rpPezhHcM4mew # Orodha, Gridi na Tabu
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` hurudisha `-1` unapobonyeza kitufe cha juu na `1` unapobonyeza kitufe cha chini.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` hudhibiti vitufe vya kushoto na kulia kulingana na mwelekeo wa kusoma. Kwa kawaida hutumia mwelekeo wa hati; unapopitisha chombo, hutathmini mwelekeo halisi wa mpangilio wa chombo hicho.
+U-mftywfzCm44QKjAWckWA Utendaji wawili huo huzuia tu tabia ya kawaida ya vitufe vya mwelekeo unaohusika. Vitufe vingine, vitufe vinavyobonyezwa wakati wa uandishi wa maandishi kwa mbinuu ya kuingiza maandishi, na matukio ambayo tayari yameendelezwa hurudisha `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` huzunguka kati ya ncha mbili za orodha kwa hatua ya `1` au `-1`. Ikiwa hakuna kilichochaguliwa, huanza na kipengele cha kwanza au cha mwisho; kwa orodha tupu, hurudisha `-1`.
+@README.md/ta/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # கீ보드 உள்ளீட்டு நிலைத் தீர்மானித்தல் மற்றும் அணுகல்திறன் உசுப்பிடுதல்
+uPIXLobkaeKnHIKSJGnoig தனிப்பயன் பொத்தான்கள் மற்றும் உலகளாவிய குறுக்குமார் கீப்புகளுக்கு, திருத்தக்கூடிய உள்ளீட்டு உறுப்புகள் கண்டறிதல் மற்றும் Enter / Space கீப்பில் செயல்படுத்தல் இணைப்புகளை வழங்குகிறது.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பு முக்கிய அம்சங்கள்
+OeoDIuX1ixLUe8oQJE77VA தனிப்பயனாக்கப்பட்ட கட்டுப்பாடுகளுக்கு கீபோர்டு செயலூக்கத்தை இணைக்கும்போது, Enter மற்றும் இடைவெளி விசைகளை இணைக்க `onKeyTap(el, fn)`-ஐப் பயன்படுத்தவும்; நீக்கும்போது அது திருப்பி வழங்கும் இணைப்பு நீக்கும் செயல்பாட்டைச் செயல்படுத்தவும். அசல் பட்டன்களில் ஏற்கனவே கீபோர்டு செயலூக்க நடத்தை உள்ளது. பக்கச் சுருக்க விசைகளுக்கு, முதலில் `isEditable(event.target)`-ஐப் பயன்படுத்தி உரை உள்ளீடுகளை விலக்கலாம்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # வெளியீட்டு இடைமுகங்கள்
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：மூலக்கூறு `INPUT`, `TEXTAREA`, `SELECT` அல்லது திருத்தக்கூடிய பகுதியாக உள்ளதா என்பதைத் தீர்மானிக்கிறது
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：உள்ளூர் பொத்தான் அல்லாத மூலக்கூறுகளுக்கு `Enter` மற்றும் `Space` கீ-உசுப்புகளை இணைத்து, இணைப்பை நீக்கும் சார்பைத் திருப்பி வழங்குகிறது
+qgNVWpJK6rpPezhHcM4mew # பட்டியல்கள், வலைப்பின்னல்கள் மற்றும் டேப் பக்கங்கள்
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` மேல் விசையை அழுத்தும்போது `-1`-ஐயும், கீழ் விசையை அழுத்தும்போது `1`-ஐயும் திருப்பி வழங்குகிறது.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` படிப்புத் திசையைப் பொறுத்து இடப்புறம் மற்றும் வலப்புற விசைகளைக் கையாளுகிறது. இயல்பாக ஆவணத்தின் திசையைப் பயன்படுத்துகிறது; கொள்கலன் வழங்கப்பட்டால், அதன் உண்மையான அடுக்குத் திசையின் அடிப்படையில் தீர்மானிக்கிறது.
+U-mftywfzCm44QKjAWckWA இந்த இரண்டு செயல்பாடுகளும் தொடர்புடைய திசை விசைகளின் இயல்பான நடத்தையை மட்டுமே தடுக்கின்றன. மற்ற விசைகள், உள்ளீட்டு முறை உரை உருவாக்கும் காலத்தின் விசைகள் மற்றும் ஏற்கனவே கையாளப்பட்ட நிகழ்வுகள் அனைத்தும் `0`-ஐத் திருப்பி வழங்குகின்றன.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` அல்லது `-1` என்ற படியளவைப் பயன்படுத்தி பட்டியலின் இரு முனைகளிலும் சுழல்கிறது. எதுவும் தேர்ந்தெடுக்கப்படாதபோது, முதல் அல்லது கடைசி பொருளிலிருந்து தொடங்குகிறது; காலிப் பட்டியல் `-1`-ஐத் திருப்பி வழங்குகிறது.
+@README.md/te/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # కీబోర్డ్ ఇన్‌పుట్ స్థితి గుర్తింపు మరియు అక్షమయత ట్రిగ్గర్
+uPIXLobkaeKnHIKSJGnoig ఎడిటబుల్ ఇన్‌పుట్ ఎలిమెంట్లను గుర్తించడం మరియు Enter / Space కీబోర్డ్ యాక్టివేషన్ బైండింగ్‌ను అందిస్తుంది; ఇది కస్టమ్ బటన్లు మరియు గ్లోబల్ కీ-షార్ట్‌కట్లకు ఉపయోగించడానికి ఉంది.
+GLXeXqmhCV9wpm0sDhpnQA # అనుసంధాన ముఖ్యాంశాలు
+OeoDIuX1ixLUe8oQJE77VA కస్టమ్ కంట్రోల్‌కు కీబోర్డ్ యాక్టివేషన్‌ను అనుసంధానించేటప్పుడు, Enter మరియు స్పేస్ కీలను బైండ్ చేయడానికి `onKeyTap(el, fn)`ను ఉపయోగించండి; అన్‌మౌంట్ చేసేటప్పుడు తిరిగిచ్చిన అన్‌బైండ్ ఫంక్షన్‌ను అమలు చేయండి. నేటివ్ బటన్‌లకు ఇప్పటికే కీబోర్డ్ యాక్టివేషన్ ప్రవర్తన ఉంది. పేజీ షార్ట్‌కట్‌ల కోసం ముందుగా `isEditable(event.target)`ను ఉపయోగించి టెక్స్ట్ ఇన్‌పుట్‌లను తొలగించవచ్చు.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఎగుమతి ఇంటర్‌ఫేస్‌లు
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：నోడ్ `INPUT`, `TEXTAREA`, `SELECT` లేదా ఎడిటబుల్ ప్రాంతమా అని గుర్తిస్తుంది
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：నాటివ్ కాని బటన్ నోడ్‌కు `Enter` మరియు `Space` కీల ట్రిగ్గర్‌ను బైండ్ చేసి, అన్‌బైండ్ ఫంక్షన్‌ను తిరిగి ఇస్తుంది
+qgNVWpJK6rpPezhHcM4mew # జాబితాలు, గ్రిడ్‌లు మరియు ట్యాబ్‌లు
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ఎగువ దిశా కీ నొక్కినప్పుడు `-1`ను, దిగువ దిశా కీ నొక్కినప్పుడు `1`ను తిరిగిస్తుంది.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` చదవరికే దిశ ఆధారంగా ఎడమ-కుడి కీలను నిర్వహిస్తుంది. డిఫాల్ట్‌గా డాక్యుమెంట్ దిశను ఉపయోగిస్తుంది; కంటైనర్‌ను పాస్ చేసినప్పుడు ఆ కంటైనర్‌లోని వాస్తవ టైపోగ్రఫిక్ దిశ ప్రకారం నిర్ణయిస్తుంది.
+U-mftywfzCm44QKjAWckWA ఈ రెండు ఫంక్షన్‌లు సంబంధిత దిశా కీల డిఫాల్ట్ ప్రవర్తనను మాత్రమే నిరోధిస్తాయి. ఇతర కీలు, ఇన్‌పుట్ మెథడ్‌లో అక్షరం రూపదాన్ని నిర్మిస్తున్న సమయంలో నొక్కిన కీలు, అలాగే ఇప్పటికే ప్రాసెస్ చేసిన ఈవెంట్‌లు అన్నీ `0`ను తిరిగిస్తాయి.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` లేదా `-1` స్టెప్‌తో జాబితా రెండు చివరల మధ్య వృత్తాకారంగా తిరుగుతుంది. ఎంపిక లేనప్పుడు మొదటి లేదా చివరి ఐటెమ్ నుంచి ప్రారంభిస్తుంది; ఖాళీ జాబితాకు `-1` తిరిగిస్తుంది.
+@README.md/tg/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Муайянкунии ҳолати вуруди клавиатура ва фаъолсозии дастрасӣ
+uPIXLobkaeKnHIKSJGnoig Муайянкунии унсурҳои вуруди таҳриршаванда ва пайвасткунии фаъолсозии клавиатура бо тугмаҳои Enter / Space-ро пешниҳод мекунад, ки барои тугмаҳои фармоишӣ ва кӯтоҳкӯни глобалии клавиатура истифода мешаванд.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвасткунӣ
+OeoDIuX1ixLUe8oQJE77VA Ҳангоми пайваст кардани фаъолсозии клавиатура ба унсури муайяншуда, аз `onKeyTap(el, fn)` барои пайваст кардани тугмаҳои Enter ва фосила истифода баред ва ҳангоми ғайрифаъол кардан функсияи бекоркунӣ-баргардондаро иҷро намоед. Тугмаҳои аслӣ аллаки рафтори фаъолсозии клавиатура доранд. Барои кӯтоҳравҳои саҳифа метавон аввал бо `isEditable(event.target)` майдонҳои воридкунии матнро истисно кард.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейси содирот
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Муайян мекунад, ки оё гиреҳ `INPUT`, `TEXTAREA`, `SELECT` ё минтақаи таҳриршаванда аст
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Барои гиреҳҳои тугмаҳои ғайриаслӣ фаъолсозии тугмаҳои `Enter` ва `Space`-ро пайваст карда, функсияи қатъи пайвастшавиро бармегардонад
+qgNVWpJK6rpPezhHcM4mew # Рӯйхатҳо, шабакаҳо ва варақаҳо
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ҳангоми пахши тугмаи боло `-1` ва ҳангоми пахши тугмаи поён `1`-ро бармегардонад.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` тугмаҳои чап ва ростро мутобиқи самти хондан коркард мекунад. Дар ҳолати пешфарз самти ҳуҷҷат истифода мешавад; агар контейнер гузаронида шавад, самт мутобиқи тарҳи воқеии контейнер муайян карда мешавад.
+U-mftywfzCm44QKjAWckWA Ҳар ду функсия танҳо амали пешфарзии тугмаҳои самти дахлдорро пешгирӣ мекунанд. Барои тугмаҳои дигар, тугмаҳои ҳангоми таркиби матн бо усули воридкуни (IME) ва ҳодисаҳои аллакай коркардшуда `0`-ро бармегардонанд.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` бо қадами `1` ё `-1` дар байни ду сари рӯйхат давр мезанад. Агар ҳеҷ унсуре интихоб нашуда бошад, аз унсури аввал ё охирин оғоз мекунад; барои рӯйхати холӣ `-1`-ро бармегардонад.
+@README.md/th/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # การตรวจสอบสถานะการป้อนข้อมูลผ่านคีย์บอร์ดและการเปิดใช้งานสำหรับผู้พิการ
+uPIXLobkaeKnHIKSJGnoig จัดเตรียมการตรวจสอบองค์ประกอบช่องป้อนข้อมูลที่แก้ไขได้และการผูกการเปิดใช้งานด้วยคีย์ Enter / Space เพื่อให้สามารถนำไปใช้กับปุ่มที่กำหนดเองและคีย์ลัดทั่วระบบได้
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+OeoDIuX1ixLUe8oQJE77VA เมื่อเชื่อมต่อการทำงานของคีย์บอร์ดสำหรับคอนโทรลที่กำหนดเอง ให้ใช้ `onKeyTap(el, fn)` เพื่อผูกปุ่ม Enter และปุ่มเว้นวรรค และเมื่อยกเลิกการติดตั้งให้เรียกใช้ฟังก์ชันยกเลิกการผูกที่ส่งคืนมา ปุ่มมาตรฐานมีพฤติกรรมการเปิดใช้งานผ่านคีย์บอร์ดอยู่แล้ว สำหรับคีย์ลัดของหน้า สามารถใช้ `isEditable(event.target)` เพื่อยกเว้นช่องป้อนข้อความได้ก่อน
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซที่ส่งออก
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：ตรวจสอบว่าโหนดเป็น `INPUT`, `TEXTAREA`, `SELECT` หรือพื้นที่ที่แก้ไขได้หรือไม่
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ผูกการตอบสนองต่อคีย์ `Enter` และ `Space` ให้โหนดปุ่มที่ไม่ใช่ปุ่ม HTML ดั้งเดิม และคืนค่าฟังก์ชันสำหรับยกเลิกการผูก
+qgNVWpJK6rpPezhHcM4mew # รายการ ตาราง และแท็บ
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ส่งคืน `-1` เมื่อกดปุ่มลูกศรขึ้น และส่งคืน `1` เมื่อกดปุ่มลูกศรลง
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` จัดการปุ่มลูกศรซ้ายและขวาตามทิศทางการอ่าน ค่าเริ่มต้นใช้ทิศทางการจัดวางของเอกสาร เมื่อส่งคอนเทนเนอร์เข้ามาจะตัดสินตามทิศทางการจัดวางจริงของคอนเทนเนอร์
+U-mftywfzCm44QKjAWckWA ทั้งสองฟังก์ชันบล็อกเฉพาะพฤติกรรมเริ่มต้นของปุ่มลูกศรในทิศทางที่เกี่ยวข้องเท่านั้น ปุ่มอื่นๆ ปุ่มที่กดระหว่างการใช้ระบบป้อนข้อมูล และเหตุการณ์ที่ถูกจัดการไปแล้ว จะส่งคืน `0`
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` วนรอบรายการตามขนาดขั้น `1` หรือ `-1` หากยังไม่มีการเลือกจะเริ่มจากรายการแรกหรือรายการสุดท้าย และรายการว่างจะส่งคืน `-1`
+@README.md/tl/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Pagtukoy sa estado ng keyboard input at pag-trigger para sa accessibility
+uPIXLobkaeKnHIKSJGnoig Nagbibigay ng pagtukoy sa mga editable na input element at pag-bind ng Enter / Space para sa keyboard activation, upang magamit sa mga custom na button at global na shortcut key.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+OeoDIuX1ixLUe8oQJE77VA Kapag ini-integrate ang keyboard activation para sa custom control, gamitin ang `onKeyTap(el, fn)` para i-bind ang Enter at spacebar, at kapag ina-unmount, i-execute ang ibinalik na unbind function. Ang native button ay mayroon nang keyboard activation behavior. Para sa mga page shortcut, maaari munang gamitin ang `isEditable(event.target)` para i-exclude ang text input.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Mga inilabas na interface
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Tinitingnan kung ang node ay `INPUT`, `TEXTAREA`, `SELECT`, o editable na rehiyon
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Nagba-bind ng `Enter` at `Space` key trigger sa mga non-native na button node, at nagbabalik ng unbind function
+qgNVWpJK6rpPezhHcM4mew # Mga Listahan, Grid, at Tab
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` ay nagbabalik ng `-1` kapag pindot ang pataas na arrow key, at `1` kapag pindot ang pababang arrow key.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ay humahawak sa kaliwa at kanang arrow key batay sa direksyon ng pagbabasa. Sa default, ginagamit nito ang direksyon ng dokumento; kapag ipinasa ang isang container, tinutukoy nito ang direksyon batay sa aktwal na layout direction ng container.
+U-mftywfzCm44QKjAWckWA Pinipigilan lamang ng dalawang function ang default behavior ng kaukulang arrow key. Ang iba pang mga key, mga key habang nasa input method composition, at mga event na naproseso na ay nagbabalik ng `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` ay nagli-loop sa magkabilang dulo ng listahan gamit ang step na `1` o `-1`. Kapag walang napiling item, nagsisimula ito sa unang item o huling item; para sa walang laman na listahan, nagbabalik ito ng `-1`.
+@README.md/tr/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Klavye giriş durumu tespiti ve erişilebilirlik tetikleyicisi
+uPIXLobkaeKnHIKSJGnoig Düzenlenebilir giriş öğelerinin tespiti ile Enter / Space klavye etkinleştirme bağlamaları sağlar; özel düğmeler ve genel kısayollar için kullanılır.
+GLXeXqmhCV9wpm0sDhpnQA # Erişim noktaları
+OeoDIuX1ixLUe8oQJE77VA Özel bir denetimi klavye etkinleştirmesine bağlarken, Enter ve Boşluk tuşlarını bağlamak için `onKeyTap(el, fn)` kullanın; kaldırmak için ise döndürülen bağlama kaldırma işlevini yürütün. Yerel düğmeler zaten klavye etkinleştirme davranışına sahiptir. Sayfa kısayolları için metin girişlerini öncelikle `isEditable(event.target)` ile hariç tutabilirsiniz.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Dışa aktarılan arayüzler
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Bir düğümün `INPUT`, `TEXTAREA`, `SELECT` veya düzenlenebilir bir alan olup olmadığını belirler
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Yerel olmayan düğme düğümlerine `Enter` ve `Space` tuşu tetikleyicilerini bağlar ve ayrılma işlevini döndürür
+qgNVWpJK6rpPezhHcM4mew # Liste, ızgara ve sekme sayfaları
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` yukarı ok tuşuna basıldığında `-1`, aşağı ok tuşuna basıldığında ise `1` döndürür.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ok tuşlarını okuma yönüne göre işler. Varsayılan olarak belge yönünü kullanır; bir kapsayıcı aktarıldığında ise kapsayıcının gerçek düzen yönüne göre karar verir.
+U-mftywfzCm44QKjAWckWA Bu iki işlev yalnızca ilgili yön tuşlarının varsayılan davranışını engeller. Diğer tuşlar, IME kompozisyonu sırasında basılan tuşlar ve zaten işlenmiş olaylar için `0` döndürür.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` listeyi `1` veya `-1` adımla başlangıç ile son arasında döngüsel olarak değiştirir. Seçim yapılmamışsa ilk veya son öğeden başlar; boş liste için `-1` döndürür.
+@README.md/tt/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Клавиатура кертелеш хәлен билгеләү һәм доступлык белән эшкәртү
+uPIXLobkaeKnHIKSJGnoig Мөхәррирләнә торган кертелеш элементларын билгеләү һәм Enter / Space клавишалары белән активлаштыру бәйләнешләрен тәкъдим итә; үзгәртеп ясалган төймәләр һәм глобаль тиз клавишалар өчен кулланырга мөмкин.
+GLXeXqmhCV9wpm0sDhpnQA # Тоташтыру нокталары
+OeoDIuX1ixLUe8oQJE77VA Үзгәртеп корылган контрольнең клавиатура активациясен тоташтырганда, `onKeyTap(el, fn)` аша Enter һәм бушлык төймәләрен бәйләгез; алып ташлауда кайтарылган бәйләнүне бетерү функциясен үткәрегез. Тугры төймәләрдә клавиатура активациясе инде бар. Бит өчен тиз клавишаларда башта `isEditable(event.target)` аша текст кертеү өлкәләрен искәртмәскә мөмкин.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорт интерфейслары
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：элемтәнең `INPUT`, `TEXTAREA`, `SELECT` яки мөхәррирләнә торган өлкә булу-булмавын билгели
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：туганнан-туган булмаган төймә элементларына `Enter` һәм `Space` клавишалары белән эшкәртү бәйләп, аны өзү функциясен кайтара
+qgNVWpJK6rpPezhHcM4mew # Исемлекләр, челтәрләр һәм вкладкалар
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` өске төймәгә басканда `-1`, аскы төймәгә басканда `1` кайтара.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` укыу юнәлеше буенча сул һәм уң төймәләрне эшкәртә. Дәүләт буенча документ юнәлеше кулланыла; контейнер күчерелгәндә, аның чын урнашу юнәлеше буенча хәл ителә.
+U-mftywfzCm44QKjAWckWA Ике функция дә тиешле юнәлеш төймәләренең дәүләт гамәлен генә туктата. Башка төймә басылулар, керү ысулында хәрефләр формалаштыру вакытындагы төймә басылулар һәм инде эшкәртелгән вакыйгалар өчен `0` кайтара.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` яки `-1` адымы белән исемлек очлары арасында әйләнә. Сайланма булмаганда, беренче яки соңгы элементтан башлана; буш исемлек өчен `-1` кайтара.
+@README.md/ug/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # كۇنۇپكا تاختىسىدىن كىرگۈزۈش ھالىتىنى باھالاش ۋە ئېرىشچانلىقنى قوزغىتىش
+uPIXLobkaeKnHIKSJGnoig تەھرىرلىگىلى بولىدىغان كىرگۈزۈش ئېلېمېنتلىرىنى پەرقلەندۈرۈش ۋە Enter / Space كۇنۇپكىلىرى ئارقىلىق قوزغىتىش باغلىنىشىنى تەمىنلەيدۇ؛ بۇ خاسلاشتۇرۇلغان كۇنۇپكىلار ۋە ئومۇمىي قىسقا كۇنۇپكا يوللىرىدا ئىشلىتىلىدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # قوشۇلۇش نۇقتىلىرى
+OeoDIuX1ixLUe8oQJE77VA ئۆزگەرتىلگەن كونتروللارغا كۇنۇپكا تاختىسى ئاكتىپلاشنى قوشقاندا، `onKeyTap(el, fn)` ئارقىلىق Enter ۋە بوشلۇق كۇنۇپكىلىرىنى باغلاپ، ئايرىغاندا قايتۇرۇلغان بوشىتىش فۇنكسىيەسىنى ئىجرا قىلىڭ. ئەسلى كۇنۇپكىلاردا كۇنۇپكا تاختىسى ئاكتىپلاش ھەرىكىتى بار. بەتتىكى تېز كۇنۇپكىلارنى ئالدى بىلەن `isEditable(event.target)` ئارقىلىق تېكىست كىرگۈزۈشتىن چىقىرىۋېتىش مۇمكىن.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # سىرتقا چىقىرىلغان ئارائىزە
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：تۈگۈننىڭ `INPUT`، `TEXTAREA`، `SELECT` ياكى تەھرىرلىگىلى بولىدىغان رايون ئىكەنلىكىنى باھالايدۇ
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：ناتۇرېل بولمىغان كۇنۇپكا تۈگۈنلىرىگە `Enter` ۋە `Space` كۇنۇپكىلىرى ئارقىلىق قوزغىتىش باغلىنىشىنى قوشىدۇ ھەمدە باغلىنىشنى بىكار قىلىش فۇنكسىيەسىنى قايتۇرىدۇ
+qgNVWpJK6rpPezhHcM4mew # تىزىملىك، تور ۋە بەلگە بەتلەر
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` يۇقىرى كۇنۇپكىسىنى باسقاندا `-1`، تۆۋەن كۇنۇپكىسىنى باسقاندا `1` قايتۇرىدۇ.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` ئوقۇش يۆنىلىشىگە ئاساسەن سول-ئوڭ كۇنۇپكىلىرىنى بىر تەرەپ قىلىدۇ. سۈكۈتتە ھۆججەتنىڭ يۆنىلىشى ئىشلىتىلىدۇ، كونتېينېر يەتكۈزۈلگەندە بولسا كونتېينېرنىڭ ئەمەلىي تىزىلىش يۆنىلىشىگە قاراپ ھۆكۈم قىلىنىدۇ.
+U-mftywfzCm44QKjAWckWA بۇ ئىككى فۇنكسىيە پەقەت مۇناسىۋەتلىك يۆنىلىش كۇنۇپكىسىنىڭ سۈكۈتتە ھەرىكىتىنى توسىدۇ. باشقا كۇنۇپكىلار، كىرگۈزۈش ئۇسۇلىدا ھەرپ توپلاش مەزگىلىدىكى كۇنۇپكىلار ۋە ئاللىقاچان بىر تەرەپ قىلىنغان ۋەقەلەرگە `0` قايتۇرىدۇ.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` قەدەم ئۇزۇنلۇقى `1` ياكى `-1` بويىچە تىزىملىكنىڭ ئىككى ئۇچىدا ئايلىنىپ ئۆتىدۇ. تاللانمىغاندا تۇنجى ياكى ئاخىرقى ئېلېمېنتتىن باشلايدۇ، بوش تىزىملىك بولسا `-1` قايتۇرىدۇ.
+@README.md/uk/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Визначення стану введення з клавіатури та активація доступності
+uPIXLobkaeKnHIKSJGnoig Надає визначення редагованих елементів введення та прив'язку активації клавішами Enter / Space для користувацьких кнопок і глобальних клавішних скорочень.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+OeoDIuX1ixLUe8oQJE77VA Під час підключення активізації з клавіатури для кастомних елементів керування використовуйте `onKeyTap(el, fn)` для прив'язки клавіш Enter і Пробіл, а під час відключення виконуйте повернуту функцію роз'єднання. Рідні кнопки вже мають поведінку активізації з клавіатури. Для виключення текстових полів із обробки клавіатурних скорочень на сторінці спочатку можна використати `isEditable(event.target)`.
+TavC9qa-0VxLnyqVAHBTug # Приклади використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: визначає, чи є вузол `INPUT`, `TEXTAREA`, `SELECT` або редагована область
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: прив'язує запуск за клавішами `Enter` і `Space` до вузлів, що не є нативними кнопками, і повертає функцію від'язування
+qgNVWpJK6rpPezhHcM4mew # Списки, сітки та вкладки
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` повертає `-1` для клавіші вгору та `1` для клавіші вниз.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` обробляє клавіші ліворуч і праворуч залежно від напрямку читання. За замовчуванням використовується напрямок документа; якщо передано контейнер, напрямок визначається за фактичним макетом контейнера.
+U-mftywfzCm44QKjAWckWA Обидві функції блокують лише стандартну поведінку відповідних клавіш напрямку. Для інших клавіш, клавіш під час введення символів засобами вводу та вже оброблених подій вони повертають `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` циклічно переміщується між початком і кінцем списку з кроком `1` або `-1`. Якщо елемент не вибрано, переміщення починається з першого або останнього елемента; для порожнього списку повертається `-1`.
+@README.md/ur/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # کی بورڈ ان پٹ حالت کی جانچ اور رسائی کی فعال سازی
+uPIXLobkaeKnHIKSJGnoig قابلِ ترمیم ان پٹ عناصر کی شناخت اور Enter / Space کی بورڈ ایکٹیویشن بائنڈنگ فراہم کرتا ہے، جسے حسبِ ضرورت بٹنوں اور عالمی شارٹ کٹس کے لیے استعمال کیا جا سکتا ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # رسائی کے اہم نکات
+OeoDIuX1ixLUe8oQJE77VA کسٹم کنٹرول کو کی بورڈ ایکٹیویشن کے ساتھ مربوط کرتے وقت، `onKeyTap(el, fn)` استعمال کرکے Enter اور اسپیس کییز کو بائنڈ کریں، اور انسٹال کرتے وقت واپس کی گئی ان بائنڈنگ فنکشن کو اجرا کریں۔ نیٹو بٹنوں میں پہلے سے ہی کی بورڈ ایکٹیویشن کا طرزِ عمل موجود ہے۔ صفحے کے شارٹ کٹس کے لیے پہلے `isEditable(event.target)` استعمال کرکے ٹیکسٹ ان پٹس کو خارج کیا جا سکتا ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ایکسپورٹ انٹرفیس
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`: یہ جانچتا ہے کہ آیا نوڈ `INPUT`، `TEXTAREA`، `SELECT` یا قابلِ ترمیم علاقہ ہے
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`: غیر ناتیو بٹن نوڈز کے لیے `Enter` اور `Space` کلید ٹرگر بائنڈ کرتا ہے اور ان بائنڈ فنکشن واپس کرتا ہے
+qgNVWpJK6rpPezhHcM4mew # فہرستیں، گرڈز اور ٹیبز
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` اوپر کی کی دبائے جانے پر `-1` اور نیچے کی کی دبائے جانے پر `1` واپس کرتا ہے۔
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` پڑھنے کی سمت کے مطابق دائیں اور بائیں کییز کو سنبھالتا ہے۔ بطور ڈیفالٹ یہ دستاویز کی سمت استعمال کرتا ہے، جبکہ کنٹینر فراہم کیے جانے پر اس کی حقیقی ترتیب کی سمت کے مطابق فیصلہ کرتا ہے۔
+U-mftywfzCm44QKjAWckWA دونوں فنکشنز صرف متعلقہ سمت کی کییز کے ڈیفالٹ طرزِ عمل کو روکتے ہیں۔ دیگر کییز، ان پٹ میتھڈ کے دوران درج کی جانے والی کییز، اور پہلے ہی سنبھالے گئے ایونٹس کے لیے `0` واپس کرتے ہیں۔
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` قدم کی قدر `1` یا `-1` کے مطابق فہرست کے دونوں سروں پر لूप کرتا ہے۔ کوئی آئٹم منتخب نہ ہونے کی صورت میں یہ پہلے یا آخری آئٹم سے شروع ہوتا ہے، اور خالی فہرست کے لیے `-1` واپس کرتا ہے۔
+@README.md/uz/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Klaviatura orqali kiritish holatini aniqlash va kamsitilmaslik rejimida ishga tushirish
+uPIXLobkaeKnHIKSJGnoig Tahrirlanadigan kiritish elementlarini aniqlash va Enter / Space klaviatura tugmalari orqali faollashtirishni bog‘lash imkonini beradi; maxsus tugmalar va global tezkor tugmalar uchun mo‘ljallangan.
+GLXeXqmhCV9wpm0sDhpnQA # Ulashish jihatlar
+OeoDIuX1ixLUe8oQJE77VA Maxsus nazorat elementiga klaviatura orqali faollashtirishni ulash uchun `onKeyTap(el, fn)` yordamida Enter va bo‘shliq tugmalarini bog‘lang, uzilganda qaytarilgan uzish funksiyasini bajaring. Tabiiy tugmalar klaviatura orqali faollashtirish xatti-harakatiga allaqachon ega. Sahifa tezkor tugmalari uchun avval `isEditable(event.target)` yordamida matn kiritishni istisno qilish mumkin.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport qilinadigan interfeyslar
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：element `INPUT`, `TEXTAREA`, `SELECT` yoki tahrirlanadigan hudud ekanligini aniqlaydi
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：nativ bo‘lmagan tugma elementlariga `Enter` va `Space` tugmalari orqali ishga tushirishni bog‘laydi hamda bog‘lanishni bekor qilish funksiyasini qaytaradi
+qgNVWpJK6rpPezhHcM4mew # Ro‘yxatlar, tarmoqlar va yorliqlar
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` yuqori tugma bosilganda `-1`, quyiri tugma bosilganda `1` qaytaradi.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` o‘qish yo‘nalishiga qarab chap va o‘ng tugmalarni qayta ishlaydi. Standart holatda hujjat yo‘nalishi qo‘llaniladi, konteyner o‘tkazilganda esa konteynerning amaldagi joylashuv yo‘nalishiga qarab belgilanadi.
+U-mftywfzCm44QKjAWckWA Ikkala funksiya faqat mos yo‘nalish tugmalarining standart xatti-harakatini to‘xtatadi. Boshqa tugmalar, kirish usuli orqali belgi tuzish paytidagi tugmalar va allaqachon qayta ishlangan voqealar uchun `0` qaytariladi.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` `1` yoki `-1` qadam bilan ro‘yxat boshi va oxirini aylantiradi. Tanlov bo‘lmaganda birinchi yoki oxirgi elementdan boshlanadi, bo‘sh ro‘yxat uchun `-1` qaytariladi.
+@README.md/vi/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # Kiểm tra trạng thái nhập liệu bàn phím và kích hoạt hỗ trợ tiếp cận
+uPIXLobkaeKnHIKSJGnoig Cung cấp phương thức xác định phần tử nhập liệu có thể chỉnh sửa và liên kết kích hoạt bằng phím Enter / Space, dùng cho các nút tùy chỉnh và phím tắt toàn cục.
+GLXeXqmhCV9wpm0sDhpnQA # Các điểm chính khi tích hợp
+OeoDIuX1ixLUe8oQJE77VA Khi tích hợp kích hoạt bằng bàn phím cho các điều khiển tùy chỉnh, dùng `onKeyTap(el, fn)` để liên kết phím Enter và phím cách, và khi tháo gỡ thì thực thi hàm hủy liên kết được trả về. Nút gốc đã có sẵn hành vi kích hoạt bằng bàn phím. Đối với phím tắt của trang, có thể dùng `isEditable(event.target)` để loại trừ trường nhập văn bản trước.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：Xác định xem nút có phải là `INPUT`, `TEXTAREA`, `SELECT` hoặc vùng có thể chỉnh sửa hay không
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：Liên kết sự kiện kích hoạt bằng phím `Enter` và `Space` cho nút không phải nút gốc, đồng thời trả về hàm hủy liên kết
+qgNVWpJK6rpPezhHcM4mew # Danh sách, lưới và tab
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` trả về `-1` khi nhấn phím lên và `1` khi nhấn phím xuống.
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` xử lý phím trái và phải dựa theo hướng đọc. Mặc định dùng hướng của tài liệu; khi truyền vào vùng chứa thì xác định theo hướng bố cục thực tế của vùng chứa đó.
+U-mftywfzCm44QKjAWckWA Hai hàm này chỉ ngăn chặn hành vi mặc định của phím mũi tên tương ứng. Các phím khác, phím trong quá trình nhóm chữ của phương thức nhập và sự kiện đã được xử lý đều trả về `0`.
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` chuyển vòng ở hai đầu danh sách theo bước `1` hoặc `-1`. Khi chưa chọn thì bắt đầu từ mục đầu hoặc mục cuối; danh sách trống trả về `-1`.
+@README.md/zh-TW/gNuVbWHL7CIaaZjJREoeuA
+zSlsUGJpiadcaYLPvmviKA # 鍵盤輸入態判斷與無障礙觸發
+uPIXLobkaeKnHIKSJGnoig 提供可編輯輸入元素判定與 Enter / Space 鍵盤激活綁定，供自訂按鈕與全域快速鍵使用。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+OeoDIuX1ixLUe8oQJE77VA 為自訂控件接入鍵盤啟動時，用 `onKeyTap(el, fn)` 綁定 Enter 和空白鍵，卸載時執行傳回的解綁函數。原生按鈕已有鍵盤啟動行為。頁面快速鍵可以先用 `isEditable(event.target)` 排除文字輸入。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+kr75Ekw4svQ7Smnq40aT6g import { isEditable, onKeyTap } from './ui/key/_.js'
+jJcVcqxQ0QoKmN6MiCreHQ if (!isEditable(e.target)) openSearch()
+II1u7P80tkJ00rG0_tCWSQ const un = onKeyTap(btn_el, () => handleClick())
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+CiPJTMCNxkJ-3zD8lnYP0w `isEditable(el)`：判斷節點是否為 `INPUT`、`TEXTAREA`、`SELECT` 或可編輯區域
+_z8mnddns0WKy5phFXz6Ng `onKeyTap(el, fn)`：為非原生按鈕節點綁定 `Enter` 與 `Space` 鍵觸發並傳回解除綁定函式
+qgNVWpJK6rpPezhHcM4mew # 清單、網格與標籤頁
+wTL7s0J9Gf4-4RwskogVrg `verticalStep(event)` 按上鍵傳回 `-1`，按下鍵傳回 `1`。
+Oni2lX12Q88XaSUpGjR85g `horizontalStep(event, root?)` 根據閱讀方向處理左右鍵。預設使用文件方向，傳入容器時按容器的實際排版方向判斷。
+U-mftywfzCm44QKjAWckWA 兩個函數只會阻止對應方向鍵的預設行為。其他按鍵、輸入法組字期間的按鍵以及已處理的事件都會傳回 `0`。
+ctHaBaARgJl9heczE_m0nw `cycleIndex(index, delta, size)` 以步長 `1` 或 `-1` 在清單兩端循環。未選取時從首項或末項開始，空清單傳回 `-1`。

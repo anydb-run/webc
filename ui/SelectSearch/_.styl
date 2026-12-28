@@ -1,0 +1,38 @@
+.SelectSearch
+  width 100%
+  min-width 0
+
+  &>.Input
+    --in-end 18px
+    --chevron-size 14px
+
+    &::after
+      position absolute
+      inset-inline-end 10px
+      top 50%
+      translate 0 -50%
+
+  .SelectSearchList
+    overflow hidden
+
+    &>.Scroll
+      max-height min(36dvh, 286px, var(--panel-space, 100dvh) - 12px)
+
+  .SelectSearchOption, .SelectSearchEmpty
+    gap 8px
+    min-height 40px
+    padding-block 8px
+    border-radius 9px
+
+  .SelectSearchEmpty
+    padding-inline 10px
+
+  .SelectSearchOption
+    &>span
+      font-variant-numeric tabular-nums
+      pointer-events none
+
+    &[aria-selected="true"]:not(.Chosen)
+      background color-mix(in srgb, var(--c-main) 7%, transparent)
+      outline 1px solid color-mix(in srgb, var(--c-main) 32%, transparent)
+      outline-offset -1px

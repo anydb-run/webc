@@ -1,0 +1,239 @@
+.Hero
+  --hero-gap 20px
+  width 100%
+  min-width 0
+  container hero / inline-size
+
+  &>.HeroRow
+    display flex
+    flex-direction row-reverse
+    align-items center
+    justify-content space-between
+    gap 40px
+    padding 32px 25px 10px
+
+  .HeroMark
+    flex none
+    width 207px
+    aspect-ratio 1
+    margin-block-start 13px
+    object-fit contain
+
+  .H1
+    &>h1
+      --bg-head linear-gradient(180deg, #050505, #242426)
+      --sh-head 0 3px 3px #ffffff2e
+      font-size var(--hero-title, 100px)
+      font-weight 800
+      letter-spacing var(--hero-spacing, -5px)
+      margin-bottom 8px
+
+    &>.Brief
+      font-size 21px
+      font-weight 500
+      letter-spacing 0
+      line-height 1.5
+      margin-inline 0
+
+  .BtnActions
+    margin-top 28px
+    max-width 384px
+
+    &>.Main
+      flex-grow 1
+
+  // Keep the same mark and heading mounted when the available space changes.
+  @container hero (width <= 652px)
+    // Equal outer tracks center the mark and wordmark independently of the brief.
+    &>.HeroRow
+      display grid
+      grid-template-columns minmax(0, 1fr) auto auto minmax(0, 1fr)
+      width fit-content
+      margin-inline auto
+      gap var(--hero-gap)
+      padding 26px 0 12px
+
+    .HeroMark
+      grid-area 1 / 2
+      justify-self end
+      width clamp(56px, 22cqi, 96px)
+      margin 0
+
+    .H1
+      display contents
+      text-align center
+
+      &>h1
+        --sh-head 0 2px 2px #ffffff2b
+        grid-area 1 / 3
+        justify-self start
+        font-size var(--hero-title-sm, clamp(44px, 17.5cqi, 76px))
+        letter-spacing -2.5px
+        margin 0
+
+      &>.Brief
+        grid-column 1 / -1
+        justify-self center
+        max-width 360px
+        font-size clamp(16px, 4.75cqi, 18px)
+        color #343439
+
+    .BtnActions
+      grid-column 1 / -1
+      justify-self center
+      display grid
+      grid-auto-flow column
+      grid-auto-columns minmax(0, 1fr)
+      width 100%
+      max-width 360px
+      margin-top 0
+
+  // The heading keeps its accessible name even when the wordmark is visible.
+  &.Branded
+    --hero-size 21px
+    --hero-wide 396px
+    --hero-narrow 342px
+    --hero-max 26px
+    --hero-fill calc(1 - 2 * var(--hero-inset, 0))
+
+    &>.HeroRow
+      display grid
+      grid-template-columns minmax(0, min(58%, var(--hero-wide))) minmax(0, 1fr)
+      gap var(--hero-gap)
+
+    // Match the visible mark to the copy stack, bounded by the free column.
+    .HeroMark
+      grid-area 1 / 2
+      justify-self end
+      width auto
+      height calc(100% * var(--hero-mark-scale, 1) / var(--hero-fill))
+      max-height calc(min(var(--hero-mark-max, 280px), 42cqi - 41px) * var(--hero-mark-scale, 1) / var(--hero-fill))
+      margin 0
+      // A transform here would rebase the fixed flight canvas onto the mark.
+      position relative
+      inset-inline-start var(--hero-mark-shift, 0px)
+
+    // Short CJK copy uses a narrower measure and a little extra tracking.
+    &:lang(zh)
+      --hero-wide clamp(300px, calc(24px * var(--hero-chars)), 396px)
+      --hero-narrow clamp(268px, calc(20px * var(--hero-chars) + var(--hero-mob-gap, 20px)), 342px)
+
+    .H1
+      grid-area 1 / 1
+      width 100%
+      container-type inline-size
+
+      &>h1
+        background none
+        aspect-ratio var(--hero-aspect)
+        width 100%
+        text-shadow none
+        margin 0 0 16px
+
+        &>span
+          position absolute
+          width 1px
+          height 1px
+          clip-path inset(50%)
+
+      &>.Brief
+        --hero-size clamp(16px, calc(100cqi / max(15, var(--hero-chars, 15) * 0.29)), 22px)
+        width 100%
+        font-size var(--hero-size)
+        font-weight 600
+        text-wrap balance
+        overflow-wrap anywhere
+
+        // Full-width ideographs fit the same measure without DOM reads.
+        &:lang(zh)
+          --hero-size clamp(16px, calc((100cqi - 0.25px) / var(--hero-chars)), var(--hero-max))
+          text-align-last justify
+
+        &:not(.Text3d)
+          color var(--hero-ink)
+
+          @supports (background-clip: text) or (-webkit-background-clip: text)
+            background-image linear-gradient(var(--hero-ink) 66%, var(--hero-edge) 83%)
+            background-size 100% calc(var(--hero-size) * 1.5)
+            -webkit-background-clip text
+            background-clip text
+            color transparent
+
+          @media (prefers-reduced-motion no-preference)
+            animation BriefIn 900ms ease-out 420ms backwards
+
+            &:lang(zh)
+              animation-timing-function steps(var(--hero-chars, 13))
+
+            &:dir(rtl)
+              animation-name BriefRtl
+
+    .BtnActions
+      display grid
+      grid-auto-flow column
+      grid-auto-columns minmax(0, 1fr)
+      max-width none
+
+      &>.Btn
+        min-width 0
+
+    @media (forced-colors active), print
+      .H1>h1, .H1>.Brief, .H1>.Brief:not(.Text3d)
+        animation none
+        color CanvasText
+        background none
+
+      .H1>h1
+        aspect-ratio auto
+        font-size clamp(32px, 12cqi, 72px)
+        letter-spacing 0
+
+        &>canvas, &>svg
+          display none
+
+        &>span
+          position static
+          clip-path none
+
+    @container hero (width <= 652px)
+      &>.HeroRow
+        container-type inline-size
+        --hero-size clamp(16px, 4.6cqi, 18px)
+        --hero-max 22px
+        width min(100%, var(--hero-narrow))
+        column-gap var(--hero-mob-gap, var(--hero-gap))
+        row-gap var(--hero-gap)
+        // Balance the mark and wordmark heights while keeping per-asset tuning flexible.
+        grid-template-columns calc((100% - var(--hero-mob-gap, var(--hero-gap))) * var(--hero-mob-ratio, 1) / (var(--hero-mob-ratio, 1) + (var(--hero-aspect)))) minmax(0, 1fr)
+        padding-block 36px 16px
+
+      .HeroMark
+        grid-area 1 / 1
+        justify-self center
+        width calc(100% / var(--hero-fill))
+        height auto
+        max-height none
+        margin-block calc((100% - 100% / var(--hero-fill)) / 2)
+        inset-inline-start auto
+        inset-block-start var(--hero-mob-mark-y, 0px)
+
+      .H1>h1
+        grid-area 1 / 2
+        margin 0
+
+      .H1
+        container-type normal
+
+@keyframes BriefIn
+  from
+    clip-path inset(0 var(--curtain, 100%) 0 0)
+
+  to
+    clip-path inset(0)
+
+@keyframes BriefRtl
+  from
+    clip-path inset(0 0 0 var(--curtain, 100%))
+
+  to
+    clip-path inset(0)

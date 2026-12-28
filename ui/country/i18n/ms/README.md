@@ -1,0 +1,9 @@
+# Nama Negara dan Wilayah, Alias Carian, dan Kod Kawasan Telefon
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) dan [InputPhone](https://webc.site/zh/ui/InputPhone) berkongsi kod wilayah dan nama setempat. Semasa dipanggil, hantar bahasa semasa `LANG` daripada [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` mengutamakan wilayah dalam label bahasa; jika tiada, ia menggunakan `Intl.Locale` untuk meneka wilayah lazim.
+- `regionNames(lang)` mengembalikan fungsi carian `(iso) => [name, alias_li]`. Hantar kod wilayah dua aksara untuk memperoleh nama setempat dan alias carian. Alias merangkumi kod wilayah, singkatan bahasa tempatan, dan nama Inggeris.
+- `countryOptions(lang)` menjana pilihan [SelectSearch](https://webc.site/zh/ui/SelectSearch), setiap item berbentuk `[kod wilayah, nama setempat, '', senarai alias carian]`, dideduplikasi mengikut wilayah dan disusun mengikut bahasa semasa; beberapa kod kawasan untuk wilayah yang sama boleh digunakan untuk carian.
+- `localizedOptions(build)` mengembalikan kilang pilihan bahasa dengan cache `(lang) => options`. Bagi bahasa yang sama, tatasusunan yang telah dibekukan dan senarai alias akan digunakan semula; sesuai untuk `SelectCountry` atau pemilih tersuai yang ingin menggunakan semula hasil binaan.
+- `dial.js` mengeksportkan senarai kod kawasan SMS secara lalai, setiap baris mengandungi kod wilayah dan kod kawasan yang didahului tanda tambah. Senarai ini disusun berdasarkan [Kod Telefon Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) dan [Senarai Destinasi SMS](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Senarai pilihan negara juga merangkumi wilayah yang tidak mempunyai entri SMS tersendiri dalam [Jadual Wilayah Bahagian Statistik Pertubuhan Bangsa-Bangsa Bersatu](https://unstats.un.org/unsd/methodology/m49/overview/).
