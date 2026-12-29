@@ -27,7 +27,7 @@ import picker from './picker.js'
 const SIDE = 512,
   percent = (value, total) => (100 * value) / total + '%'
 
-export default (dom, url, onReady, min_size = MIN_SIZE) => {
+export default (dom, url, onReady, min_size = MIN_SIZE, initial_frame) => {
   if (!Number.isInteger(min_size) || min_size < 1)
     throw new RangeError('min_size')
   const root = $div('ImgCrop'),
@@ -52,6 +52,14 @@ export default (dom, url, onReady, min_size = MIN_SIZE) => {
         feedback()
         return
       }
+      if (Array.isArray(initial_frame) && initial_frame.length === 3) {
+        const [ix, iy, isize] = initial_frame,
+          [, , cur_size] = crop.frame()
+        if (isize > 0) crop.scale(isize / cur_size)
+        crop.place(ix, iy)
+      }
+      active_crop = crop
+      active_dim = [width, height]
       const ctx = canvas.getContext('2d'),
         draw = () => {
           const [x, y, size] = crop.frame(),
@@ -94,10 +102,24 @@ export default (dom, url, onReady, min_size = MIN_SIZE) => {
     [inner, sync, un_scroll] = Scroll(root, 'v', 'CropScroll'),
     reveal = (block) => $reveal(scrollView(inner), frame, block),
     [choose, un_picker] = picker(root, (file) => {
+      source_file = file
       const src = URL.createObjectURL(file)
       load(src)
       source_un_li.push(() => URL.revokeObjectURL(src))
     }),
+    cropMeta = () => {
+      if (!active_crop) return null
+      const [x, y, size] = active_crop.frame(),
+        [width, height] = active_dim
+      return [
+        source_file,
+        Math.round(x),
+        Math.round(y),
+        Math.round(size),
+        width,
+        height
+      ]
+    },
     file = async () => {
       if (!frame.parentNode) return null
       const blob = await new Promise((resolve) =>
@@ -105,7 +127,12 @@ export default (dom, url, onReady, min_size = MIN_SIZE) => {
       )
       return blob && new File([blob], 'avatar.png', { type: blob.type })
     }
-  let failure, load_error, size_error
+  let failure,
+    load_error,
+    size_error,
+    active_crop,
+    active_dim,
+    source_file = null
   canvas.height = SIDE
   stage.tabIndex = 0
   for (const sx of [-1, 1]) {
@@ -137,5 +164,5 @@ export default (dom, url, onReady, min_size = MIN_SIZE) => {
       })
     ])
   load(url)
-  return { stage, canvas, file, unmount }
+  return { stage, canvas, file, crop: cropMeta, unmount }
 }
