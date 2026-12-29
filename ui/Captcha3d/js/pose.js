@@ -10,10 +10,10 @@ import {
   AIM_MASK,
   HP,
   SHOT_GAP as PULSE,
-  TICKS,
+  TICK_COUNT,
   TICK_MS,
   ROUND_GAP
-} from './rules.js'
+} from './rule.js'
 
 const SKY = [
   [0.46, 0.13, 0.92],
@@ -165,7 +165,7 @@ export const poseMake = () => {
       frame = tick - 1 + fraction,
       t = (frame * TICK_MS) / 1000,
       dt = state.time < 0 ? 0 : t - state.time,
-      remaining = Math.max(0, TICKS - frame),
+      remaining = Math.max(0, TICK_COUNT - frame),
       angle = t * 0.59 + seed,
       current = ray_li[commands[tick - 1] & AIM_MASK],
       age = frame - projectile.tick,
@@ -179,7 +179,7 @@ export const poseMake = () => {
     sky[3] = phase
     state.time = t
     timer[2] = (remaining * TICK_MS) / 1000
-    timer[3] = remaining / TICKS
+    timer[3] = remaining / TICK_COUNT
     pose[0] = flying ? 1 - age / PULSE : 0
     pose[1] = seed
     pose[2] = t

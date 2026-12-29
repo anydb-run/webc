@@ -4,7 +4,7 @@ import { compScan } from '../../pkg/compile/src/scan.js'
 import { componentBuild } from '../../pkg/cli/src/cmd/pub.js'
 import { depClosure } from '../../pkg/cli/src/lib/depScan.js'
 import routes from './_.js'
-import { MAX_ANSWER_SIZE } from '../../ui/Captcha3d/js/rules.js'
+import { MAX_ANSWER_SIZE } from '../../ui/Captcha3d/js/rule.js'
 
 // The local demo needs the unpublished API adapter. Keep it out of release artifacts.
 const cwd = resolve(import.meta.dirname, '../..'),

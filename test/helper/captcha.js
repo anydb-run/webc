@@ -7,7 +7,7 @@ import {
   TICK_MS,
   TRIGGER,
   ROUND_GAP
-} from '../../ui/Captcha3d/js/rules.js'
+} from '../../ui/Captcha3d/js/rule.js'
 import { challengeRead } from '../../ui/Captcha/js/contract.js'
 import { create, initSync } from '../../backend/Captcha/runtime/verify.js'
 

@@ -11,7 +11,7 @@ import {
   TRIGGER,
   AIM_CENTER,
   AIM_MASK
-} from './rules.js'
+} from './rule.js'
 
 // Project each integer ray back to the circular rail once. Along that ray,
 // the distance from the mouth is affine in the contact numerator.

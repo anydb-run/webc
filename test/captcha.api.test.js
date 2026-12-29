@@ -11,18 +11,18 @@ import {
   MAX_ANSWER_SIZE,
   FIELD_SIZE,
   SEED_SIZE,
-  POINTS,
-  HINT_POINTS,
+  POINT_COUNT,
+  HINT_POINT_COUNT,
   COUNT,
   HP,
-  ROUNDS,
+  ROUND_COUNT,
   SHOT_GAP,
   TRIGGER,
   ROUND_GAP,
   MIN_ELAPSED_MS,
   BOARD_MS,
   TTL_MS,
-  TICKS,
+  TICK_COUNT,
   TRACE_LIMIT,
   LONG,
   MIN_DT,
@@ -31,7 +31,7 @@ import {
   TAG_AT,
   COUNT_AT,
   ELAPSED_AT
-} from '../ui/Captcha3d/js/rules.js'
+} from '../ui/Captcha3d/js/rule.js'
 import { place, random } from '../ui/Captcha3d/js/formation.js'
 import { seedRead, verticesRead } from '../ui/Captcha3d/js/field.js'
 import motion from '../ui/Captcha3d/js/motion.js'
@@ -93,7 +93,7 @@ describe('Captcha.api binary interface', () => {
       new Uint8Array([...packet, 1])
     ])
       expect(answerRead(bytes.buffer)).toBeUndefined()
-    for (const n of [0, TICKS + 1])
+    for (const n of [0, TICK_COUNT + 1])
       expect(() => answerWrite(id, new Uint8Array(n), empty)).toThrow()
     const last = BOARD_MS - 1,
       pauses = Math.floor(
@@ -109,7 +109,7 @@ describe('Captcha.api binary interface', () => {
           true
         ])
       ],
-      dense = Uint8Array.from({ length: TICKS }, (_, i) => i),
+      dense = Uint8Array.from({ length: TICK_COUNT }, (_, i) => i),
       largest = answerWrite(id, dense, full)
     expect(largest.length).toBe(MAX_ANSWER_SIZE)
     expect(answerRead(largest.buffer)).toEqual([id, dense, full])
@@ -141,7 +141,7 @@ describe('Captcha.api binary interface', () => {
   })
 
   test('numeric devices, time extensions and command encodings round-trip exactly', () => {
-    const ticks = TICKS - 1,
+    const ticks = TICK_COUNT - 1,
       ms = ticks * TICK_MS - 1,
       bitmap = Math.ceil(ticks / 8),
       dense = Uint8Array.from({ length: ticks }, (_, i) => i),
@@ -184,7 +184,7 @@ describe('Captcha.api binary interface', () => {
     expect(vertices.buffer).toBe(field.buffer)
     expect(vertices.byteOffset).toBe(field.byteOffset + SEED_SIZE)
     expect(vertices.byteLength).toBe(
-      (COUNT * POINTS + HINT_POINTS) * 2 * ROUNDS
+      (COUNT * POINT_COUNT + HINT_POINT_COUNT) * 2 * ROUND_COUNT
     )
     expect(vertices.byteLength % 4).toBe(0)
     for (const length of [packet.length - 1, packet.length + 1])
@@ -309,10 +309,10 @@ describe('Captcha.api binary interface', () => {
     )
     using clock = spyOn(performance, 'now').mockReturnValue(1000)
     using service = await start()
-    for (let round = 0; round <= ROUNDS; ++round) {
+    for (let round = 0; round <= ROUND_COUNT; ++round) {
       clock.mockReturnValue(1000)
       const [key] = await service.load(),
-        extra = Number(round === ROUNDS),
+        extra = Number(round === ROUND_COUNT),
         commands = new Uint8Array(flight.length + extra),
         first = 1 + round * ((HP - 1) * SHOT_GAP + ROUND_GAP)
       commands.set(flight)
@@ -383,7 +383,7 @@ describe('Captcha.api binary interface', () => {
     )
     using clock = spyOn(performance, 'now').mockReturnValue(0)
     using service = await start()
-    const commands = new Uint8Array(TICKS).fill(64)
+    const commands = new Uint8Array(TICK_COUNT).fill(64)
     commands.set(flight, commands.length - flight.length)
     const record = [PEN, BOARD_MS - 1, drag_trace[2]]
     expect(() => answerWrite(id, commands, [PEN, BOARD_MS, []])).toThrow()

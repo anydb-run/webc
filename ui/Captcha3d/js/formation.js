@@ -1,11 +1,11 @@
 import {
   COUNT,
-  LANES,
+  LANE_LI,
   LOW_Y,
   LOW_DY,
   HIGH_Y,
   HIGH_DY,
-  LOCK_STEPS,
+  LOCK_STEP,
   LOCK_WAIT,
   WING_DELAY,
   MOVE_MIN,
@@ -13,7 +13,7 @@ import {
   CRUISE_MIN,
   CRUISE_RANGE,
   GOAL_RANGE
-} from './rules.js'
+} from './rule.js'
 
 // SplitMix64, identical to std:rand/rng_i32. Only advance at state transitions.
 export const random = (seed, stream) => {
@@ -47,7 +47,7 @@ const mix = (from, to, age, d) => {
 export const place = (fleet, a, b) => {
   for (let i = 0; i < COUNT; ++i) {
     const p = i < COUNT / 2 ? a : b
-    fleet[i].x = LANES[2 * i] + ((LANES[2 * i + 1] * p + 32) >> 6)
+    fleet[i].x = LANE_LI[2 * i] + ((LANE_LI[2 * i + 1] * p + 32) >> 6)
     fleet[i].y =
       i & 1
         ? HIGH_Y + ((HIGH_DY * p + 32) >> 6)
@@ -68,7 +68,7 @@ export default (seed, slots) => {
     from_r,
     start = 0,
     duration = 0,
-    next = LOCK_STEPS - 1,
+    next = LOCK_STEP - 1,
     delay_l = 0,
     delay_r = 0,
     focus,
@@ -87,7 +87,7 @@ export default (seed, slots) => {
     lock = (tick, hit) => {
       held = hit && hit === focus ? held + 1 : 1
       focus = hit
-      if (tick < next || (tick < next + LOCK_WAIT && held < LOCK_STEPS)) return
+      if (tick < next || (tick < next + LOCK_WAIT && held < LOCK_STEP)) return
       const lane = hit?.lane,
         first = lane === undefined ? cruise(2) === 0 : lane < COUNT / 2,
         delay = cruise(WING_DELAY + 1)

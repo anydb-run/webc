@@ -1,4 +1,4 @@
-import { BOARD_MS } from './rules.js'
+import { BOARD_MS } from './rule.js'
 
 const MINT_SECONDS = 35,
   FLASH_SECONDS = 5,

@@ -1,4 +1,4 @@
-import { ROUNDS } from './rules.js'
+import { ROUND_COUNT } from './rule.js'
 import { CENTER_X, CENTER_Y, HALF, RADIUS } from './rail.js'
 
 // Analytic front surface of a tube or rounded lens. Each fragment samples
@@ -45,7 +45,7 @@ const railWidth = 18.;
 const railPad = railWidth+2.;
 const railTop = railCenter.y-railRadius-railPad;
 const railBottom = railCenter.y-railRise+railPad;
-const cellWidth = 2.*(railHalf+railWidth)/${ROUNDS}.;
+const cellWidth = 2.*(railHalf+railWidth)/${ROUND_COUNT}.;
 fn rail(pos:vec2f,t:f32) -> vec3f {
   let x = pos.x-railCenter.x;
   let end = railCenter+vec2f(sign(x)*railHalf,-railRise);
@@ -57,7 +57,7 @@ fn rail(pos:vec2f,t:f32) -> vec3f {
   let u = (x+railHalf+railWidth)/cellWidth;
   let y = g.n.y;
   let z = g.n.z;
-  let edge = abs(u-clamp(round(u),1.,${ROUNDS - 1}.));
+  let edge = abs(u-clamp(round(u),1.,${ROUND_COUNT - 1}.));
   let joint = smoothstep(.008,.063,edge);
   let bevel = peak(edge-.06,980.);
   let clear = .80*g.sky+glassWhite*(.08+.16*y*y+.07*y);

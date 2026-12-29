@@ -24,7 +24,7 @@ import {
 } from './uiConst.js'
 import { HINT_INK, HINT_GLOW } from '../../Captcha3d/js/hint.js'
 import { sceneFrame } from '../../Captcha3d/js/geometry.js'
-import { ROUNDS } from '../../Captcha3d/js/rules.js'
+import { ROUND_COUNT } from '../../Captcha3d/js/rule.js'
 
 const names = ['loading', 'ready', 'wait', 'suc', 'fail', 'net', 'idle']
 
@@ -57,7 +57,7 @@ export default (dom) => {
   $attr(hint, 'aria-hidden', 'true')
   $add(ico, hint)
   $txt(slash, '/')
-  $txt(total, ROUNDS)
+  $txt(total, ROUND_COUNT)
   $add(round, current, slash, total)
   $add(heading, title, round)
   $add(mid, heading, sub)

@@ -1,5 +1,5 @@
 import { $div } from '../../dom/_.js'
-import { HEIGHT, WIDTH } from './rules.js'
+import { HEIGHT, WIDTH } from './rule.js'
 
 // Both the loading placeholder and the live scene reserve the same rectangle.
 export const sceneFrame = (cls) => {

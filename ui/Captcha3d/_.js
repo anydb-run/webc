@@ -3,7 +3,7 @@ import { $add, $attr, $toggle, $div, $new, $unRoot } from '../dom/_.js'
 import { mount } from '../wgpu/_.js'
 import { verticesRead, seedRead } from './js/field.js'
 import motion, { CHANGE } from './js/motion.js'
-import { FIELD_SIZE, BOARD_MS, TICKS, TICK_MS, WIDTH } from './js/rules.js'
+import { FIELD_SIZE, BOARD_MS, TICK_COUNT, TICK_MS, WIDTH } from './js/rule.js'
 import render from './js/render.js'
 import { poseMake, poseWrite } from './js/pose.js'
 import { sceneFrame } from './js/geometry.js'
@@ -113,7 +113,7 @@ export default (stage, track, hint, onRound) => {
         elapsed = ms / TICK_MS,
         tick = Math.floor(elapsed)
       if (!finished && game.tick <= tick) {
-        if (tick >= TICKS) return expire()
+        if (tick >= TICK_COUNT) return expire()
         const round = game.round
         if (input.advance(game, start, tick)) {
           // Freeze the answer at impact. The last burst is presentation only.
@@ -123,7 +123,7 @@ export default (stage, track, hint, onRound) => {
           input.release()
         }
         if (game.round !== round) onRound?.(game.round + 1)
-        paint(TICKS - game.tick + 1)
+        paint(TICK_COUNT - game.tick + 1)
       }
       const fraction = elapsed - (game.tick - 1)
       if (finished && fraction >= CHANGE) {
@@ -168,7 +168,7 @@ export default (stage, track, hint, onRound) => {
       panel.inert = false
       dirty = true
       input.reset()
-      paint(TICKS)
+      paint(TICK_COUNT)
       pose.vertices = verticesRead(field)
       start = performance.now()
       alarm = setTimeout(expire, BOARD_MS)

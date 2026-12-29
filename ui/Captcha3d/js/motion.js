@@ -5,12 +5,12 @@ import {
   AIM_MASK,
   COUNT,
   HP,
-  ROUNDS,
+  ROUND_COUNT,
   ROUND_GAP,
   SHOT_GAP,
-  TICKS,
+  TICK_COUNT,
   TRIGGER
-} from './rules.js'
+} from './rule.js'
 
 // Replace the board halfway through the transition, while it is invisible.
 export const CHANGE = ROUND_GAP >> 1
@@ -18,7 +18,7 @@ const rate = (spin) => (1.14 + spin(541) / 1000) * (spin(2) ? 1 : -1)
 
 export default (seed) => {
   const fleet = Array.from({ length: COUNT }, (_, lane) => ({ lane })),
-    commands = new Uint8Array(TICKS),
+    commands = new Uint8Array(TICK_COUNT),
     projectile = { tick: -Infinity, ray: null, hit: undefined, reach: 0 },
     board = (round) => {
       const route = seed ^ (BigInt(round) << 32n),
@@ -74,7 +74,7 @@ export default (seed) => {
           hit.struck = t
           if (++hit.hits === HP) {
             game.ready = t + ROUND_GAP
-            return game.round + 1 === ROUNDS
+            return game.round + 1 === ROUND_COUNT
           }
         }
       }

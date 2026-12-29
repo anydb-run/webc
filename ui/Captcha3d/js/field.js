@@ -1,4 +1,4 @@
-import { SEED_SIZE } from './rules.js'
+import { SEED_SIZE } from './rule.js'
 
 export const seedRead = (field) =>
     new DataView(field.buffer, field.byteOffset, field.byteLength).getBigUint64(

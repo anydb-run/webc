@@ -9,7 +9,7 @@ import {
 import { quadPipeline } from '../../wgpu/pipeline.js'
 import scopeMake from '../../wgpu/scope.js'
 import targetMake, { flatTarget } from '../../wgpu/target.js'
-import { COUNT, FIELD_SIZE, SEED_SIZE, POINTS } from './rules.js'
+import { COUNT, FIELD_SIZE, SEED_SIZE, POINT_COUNT } from './rule.js'
 import { HINT_INSTANCES } from './hint.js'
 import code from './shader.wgsl.js'
 
@@ -70,7 +70,7 @@ export default async (device, canvas, pose, hint) => {
         bind(pass)
         pass.draw(4)
         cloud(pass)
-        pass.draw(4, COUNT * POINTS)
+        pass.draw(4, COUNT * POINT_COUNT)
         pass.end()
         if (legend) {
           const tip = begin_hint(encoder)

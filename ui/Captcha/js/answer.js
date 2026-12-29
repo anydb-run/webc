@@ -15,7 +15,7 @@ import {
   ID_SIZE,
   MIN_ANSWER_SIZE,
   MAX_ANSWER_SIZE
-} from '../../Captcha3d/js/rules.js'
+} from '../../Captcha3d/js/rule.js'
 import { commandSize, commandRead, commandWrite } from './packet/command.js'
 import { samplePlan, sampleRead, sampleWrite } from './packet/sample.js'
 

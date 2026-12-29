@@ -1,0 +1,1 @@
+../../../ui/Captcha3d/js/rule.js

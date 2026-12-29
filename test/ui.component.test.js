@@ -22,7 +22,7 @@ import {
   FIELD_SIZE,
   HEIGHT as FLIGHT_HEIGHT,
   WIDTH as FLIGHT_WIDTH
-} from '../ui/Captcha3d/js/rules.js'
+} from '../ui/Captcha3d/js/rule.js'
 import waitFor from './helper/waitFor.js'
 import fakeClock from './helper/clock.js'
 import {

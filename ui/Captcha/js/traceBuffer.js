@@ -6,7 +6,7 @@ import {
   BOARD_MS,
   SAMPLE_MS,
   TRACE_LIMIT
-} from '../../Captcha3d/js/rules.js'
+} from '../../Captcha3d/js/rule.js'
 
 const ANCHOR = Math.min(24, TRACE_LIMIT),
   MIN_ANCHOR = 9,

@@ -5,7 +5,7 @@ import {
   ID_SIZE,
   MIN_ANSWER_SIZE,
   MAX_ANSWER_SIZE
-} from './rules.js'
+} from './rule.js'
 
 const bind = (instance) => {
     instance.exports.__start()

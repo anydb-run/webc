@@ -2,14 +2,7 @@ import { $attr, $hub, $on, $point, $toggle, $un } from '../../dom/_.js'
 import deviceOf from './device.js'
 import pointer from '../../dom/pointer.js'
 import { ray_li, aimNearest } from './aim.js'
-import {
-  AIM_CENTER,
-  AIM_MASK,
-  TRIGGER,
-  TICK_MS,
-  WIDTH,
-  OTHER
-} from './rules.js'
+import { AIM_CENTER, AIM_MASK, TRIGGER, TICK_MS, WIDTH, OTHER } from './rule.js'
 
 const captureRelease = (el, id) => {
   if (id !== undefined && el.hasPointerCapture(id)) el.releasePointerCapture(id)

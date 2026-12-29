@@ -4,7 +4,7 @@ import {
   MIN_ANSWER_SIZE,
   MAX_ANSWER_SIZE,
   TTL_MS
-} from '../../ui/Captcha3d/js/rules.js'
+} from '../../ui/Captcha3d/js/rule.js'
 import { answerRead } from '../../ui/Captcha/js/answer.js'
 import { TYPE } from '../../ui/Captcha/js/contract.js'
 

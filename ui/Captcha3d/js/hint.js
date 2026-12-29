@@ -1,4 +1,4 @@
-import { COUNT, POINTS, HINT_POINTS, ROUNDS } from './rules.js'
+import { COUNT, POINT_COUNT, HINT_POINT_COUNT, ROUND_COUNT } from './rule.js'
 
 const MAIN = 14,
   PAIRS = 3,
@@ -14,7 +14,7 @@ export const HINT_INK = '234,88,12',
 export default /* wgsl */ `
 const hintInk = vec3f(${HINT_INK})/255.;
 const hintGlow = vec3f(${HINT_GLOW})/255.;
-const hintBase = ${COUNT * POINTS}u;
+const hintBase = ${COUNT * POINT_COUNT}u;
 const echoLife = .125;
 const strokeSpan = .5-echoLife;
 fn hintPoint(i:u32) -> vec2f {
@@ -55,7 +55,7 @@ fn roll(phase:f32) -> vec3f {
 @vertex fn hintVertex(@builtin(vertex_index) i:u32,@builtin(instance_index) instance:u32) -> Spark {
   let t = scene.clock.z;
   let uv = quadCorner(i);
-  let last = scene.board==${ROUNDS - 1}. && scene.sky.w<0.;
+  let last = scene.board==${ROUND_COUNT - 1}. && scene.sky.w<0.;
   let phase = select(scene.sky.w,0.,last);
   if(instance==0u) {
     let size = select(0.,1.,phase>0. || darkRound());
@@ -65,9 +65,9 @@ fn roll(phase:f32) -> vec3f {
   // Interleave the two particle streams without adding a second draw call.
   let dual = point16(hintBase)==65535u;
   let track = select(0u,j&1u,dual);
-  let halfPath = ${HINT_POINTS / 2}u;
+  let halfPath = ${HINT_POINT_COUNT / 2}u;
   let base = select(0u,select(1u,halfPath,track==1u),dual);
-  let count = select(${HINT_POINTS}u,halfPath-1u+track,dual);
+  let count = select(${HINT_POINT_COUNT}u,halfPath-1u+track,dual);
   let key = vec2f(scene.clock.y,f32(j));
   let seed = hash(key);
   var p:vec2f;

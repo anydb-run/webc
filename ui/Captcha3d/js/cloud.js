@@ -1,4 +1,4 @@
-import { COUNT, WIDTH, ROUND_SIZE } from './rules.js'
+import { COUNT, WIDTH, ROUND_SIZE } from './rule.js'
 
 export const MAGNIFY = 0.25
 

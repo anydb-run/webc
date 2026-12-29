@@ -1,4 +1,4 @@
-import { HP, RADIUS } from './rules.js'
+import { HP, RADIUS } from './rule.js'
 
 // Faceted crystal sphere shaded with shared GGX point lights.
 export default /* wgsl */ `

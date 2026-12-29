@@ -2,14 +2,14 @@ import motion, { CHANGE } from './js/motion.js'
 import {
   TRIGGER,
   HP,
-  ROUNDS,
+  ROUND_COUNT,
   ROUND_GAP,
   BOARD_MS,
   FIELD_SIZE,
   TICK_MS,
   WIDTH,
   HEIGHT
-} from './js/rules.js'
+} from './js/rule.js'
 import { verticesRead } from './js/field.js'
 import render from './js/render.js'
 import { poseMake, poseWrite } from './js/pose.js'
@@ -31,7 +31,7 @@ const CSS_SIZE = 320,
         u = Math.min(1, Math.max(0, age / FIRE)),
         aim = 75 + Math.round(32 * Math.sin(2 * Math.PI * u) ** 3),
         fire =
-          game.round < ROUNDS - 1 &&
+          game.round < ROUND_COUNT - 1 &&
           age >= FIRE &&
           age <= BREAK &&
           (age - FIRE) % GAP === 0
@@ -99,7 +99,7 @@ export default {
     { name: 'next', t: seconds(CYCLE + 3) },
     { name: 'reverse', t: wipe(2) },
     { name: 'covered', t: seconds(3 * CYCLE + FIRE + 1) },
-    { name: 'last', t: seconds((ROUNDS - 1) * CYCLE + FIRE) }
+    { name: 'last', t: seconds((ROUND_COUNT - 1) * CYCLE + FIRE) }
   ],
   apply: (pose, { t }) => advance(pose, motion(SEED), (t * 1000) / TICK_MS),
   play: (wrap, pose) => {

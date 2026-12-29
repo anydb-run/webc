@@ -10,7 +10,7 @@ import {
 } from '../../dom/_.js'
 import { $i18n } from '../../$i18n/_.js'
 import { FIRE_X, FIRE_Y } from './rail.js'
-import { AIM_MASK, TOP, TICKS } from './rules.js'
+import { AIM_MASK, TOP, TICK_COUNT } from './rule.js'
 import { locate } from './geometry.js'
 
 // Accessible DOM shell, labels and hit targets over the pure WebGPU scene.
@@ -53,7 +53,7 @@ export default (root) => {
       $attr(button, 'aria-label', fire_text)
     }),
     paint = (left) => {
-      const next = Math.round((100 * left) / TICKS)
+      const next = Math.round((100 * left) / TICK_COUNT)
       if (percent === next) return
       percent = next
       $attr(gauge, 'aria-valuenow', next)

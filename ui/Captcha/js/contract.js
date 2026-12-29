@@ -1,4 +1,4 @@
-import { ID_SIZE, FIELD_SIZE } from '../../Captcha3d/js/rules.js'
+import { ID_SIZE, FIELD_SIZE } from '../../Captcha3d/js/rule.js'
 
 export const PASS = 0,
   RETRY = 1,

@@ -1,5 +1,5 @@
 import { FIRE_X, FIRE_Y } from './rail.js'
-import { COUNT, RADIUS, WIDTH, TOP, HEIGHT } from './rules.js'
+import { COUNT, RADIUS, WIDTH, TOP, HEIGHT } from './rule.js'
 import nebula from './nebula.js'
 import light from './light.js'
 import crystal from './crystal.js'

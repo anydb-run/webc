@@ -1,4 +1,4 @@
-import { LONG, MIN_DT } from '../../../Captcha3d/js/rules.js'
+import { LONG, MIN_DT } from '../../../Captcha3d/js/rule.js'
 
 const BASE = 256,
   MASK = 1023

@@ -1,4 +1,4 @@
-import { HP, RADIUS } from './rules.js'
+import { HP, RADIUS } from './rule.js'
 import { NECK } from './rail.js'
 
 const HALF_SWEEP = (54 * Math.PI) / 180,
