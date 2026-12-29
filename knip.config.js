@@ -10,6 +10,7 @@ export default {
   // Public default/named pairs and offsets shared by CPU and shader layouts.
   ignoreIssues: {
     'ui/{Auth,Bar,Toast,dom,markdown,outTap}/_.js': ['duplicates'],
+    'ui/user/_.js': ['duplicates'],
     'ui/Logo3d/js/pose.js': ['duplicates'],
     'ui/Word3d/js/{projection,timing}.js': ['duplicates']
   },

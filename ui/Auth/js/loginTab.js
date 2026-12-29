@@ -1,50 +1,92 @@
-import { EMAIL, PHONE, SMS } from './const.js'
-import TabLine from '../../TabLine/_.js'
-import DropChoice from '../../DropChoice/_.js'
-import { $on, $one } from '../../dom/_.js'
+import { lazySlot } from '../../lazyMount/_.js'
+import preload from '../../preload/_.js'
+import {
+  CH_LOGIN_LI,
+  CH_SUB,
+  CH_TEXT,
+  CL_MODE,
+  P_ID,
+  TXT_TAB
+} from '../../user/_.js'
+import { T_TITLE } from '../text.js'
+
+const [loadTab, cachedTab] = preload(
+    async () => (await import('../../TabLine/_.js')).default
+  ),
+  tabRender = (
+    TabLine,
+    bar,
+    login_ch_li,
+    active_ch,
+    active_mode,
+    change,
+    bind,
+    un_li
+  ) => {
+    const id_li = login_ch_li.map((ch) => ch[P_ID]),
+      label_li = login_ch_li.map(() => ''),
+      [init, , drop] = TabLine(bar, id_li, active_ch[P_ID], (ch_id, kb) => {
+        const target_ch = login_ch_li.find((ch) => ch[P_ID] === ch_id)
+        if (!target_ch) return
+        change(target_ch, null, kb, false)
+      })
+    let title = ''
+    const sync = () => init(title, label_li.slice())
+    bind((t) => {
+      title = t[T_TITLE]
+      sync()
+    })
+    for (let i = 0; i < login_ch_li.length; ++i) {
+      const idx = i
+      un_li.push(
+        login_ch_li[idx][CH_TEXT]((ch_t) => {
+          label_li[idx] = ch_t[TXT_TAB]
+          sync()
+        })
+      )
+    }
+    un_li.push(drop)
+    const sub_loader = active_ch[CH_SUB]
+    if (!sub_loader) return
+    const sub_res = sub_loader(),
+      mountSub = (fn) =>
+        fn(
+          bar,
+          active_ch[P_ID],
+          active_mode,
+          (next_mode, kb, explicit) => {
+            const target_ch = login_ch_li.find((ch) =>
+              ch[CH_LOGIN_LI].some((entry) => entry[CL_MODE] === next_mode)
+            )
+            change(target_ch || active_ch, next_mode, kb, explicit)
+          },
+          un_li
+        )
+    if (typeof sub_res === 'function') return mountSub(sub_res)
+    lazySlot(bar, un_li, () => sub_res, mountSub)
+  }
 
 export default (
   bar,
-  method,
+  login_ch_li,
+  active_ch,
+  active_mode,
   change,
   bind,
-  un_li,
-  [email, phone, sms],
-  mobile_mode
+  un_li
 ) => {
-  const mode = method === EMAIL ? EMAIL : PHONE,
-    [init, , drop] = TabLine(
-      bar,
-      email ? [EMAIL, PHONE] : [PHONE],
-      mode,
-      change
-    )
-  bind((t) => {
-    const label = phone ? t.phone_login : t.sms
-    init(t.title_text, email ? [t.mail_login, label] : [label])
-  })
-  un_li.push(drop)
-  if (!phone || !sms) return
-
-  const row = $one(bar, 'TabLine'),
-    [menu, un_menu] = DropChoice(row, [
-      () => change(PHONE, false, true),
-      () => change(SMS, false, true)
-    ])
-  bind((t) =>
-    menu(t.phone_login, [t.password_login, t.sms], mobile_mode === SMS ? 1 : 0)
-  )
-  un_li.push(un_menu)
-  if (mode === PHONE) {
-    const active = $one(row, 'A'),
-      open = () => $one(row, 'DropTrigger').click()
-    un_li.push(
-      $on(active, 'tap', open),
-      $on(active, 'keydown', (event) => {
-        if (event.key !== 'ArrowDown') return
-        event.preventDefault()
-        open()
-      })
-    )
-  }
+  const apply = (TabLine) =>
+      tabRender(
+        TabLine,
+        bar,
+        login_ch_li,
+        active_ch,
+        active_mode,
+        change,
+        bind,
+        un_li
+      ),
+    cached = cachedTab()
+  if (cached) return apply(cached)
+  lazySlot(bar, un_li, loadTab, apply)
 }

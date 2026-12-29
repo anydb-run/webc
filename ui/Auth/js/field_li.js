@@ -1,32 +1,51 @@
-import { $add, $div, $rm } from '../../dom/_.js'
-import { lazyView } from '../../lazyMount/_.js'
+import { lazySlot } from '../../lazyMount/_.js'
 import preload from '../../preload/_.js'
 
-const [loadPhone, phone] = preload(
-    async () => (await import('../../InputPhone/_.js')).default
+const [loadInput, cachedInput] = preload(
+    async () => (await import('../../Input/_.js')).default
   ),
-  [loadCode, code] = preload(
+  [loadPwd, cachedPwd] = preload(
+    async () => (await import('../../InputPassword/_.js')).default
+  ),
+  [loadCode, cachedCode] = preload(
     async () => (await import('../../InputCode/_.js')).init
   )
 
 export { loadCode }
 
-// Keep navigation live while the selected channel loads. StepNav cancels stale mounts.
-export default (body, un_li, mobile, verify, mount) => {
-  const InputPhone = phone(),
-    initCode = code()
-  if ((!mobile || InputPhone) && (!verify || initCode))
-    return mount(InputPhone, initCode)
-  const slot = $div()
-  $add(body, slot)
-  un_li.push(
-    lazyView(
-      slot,
-      () => Promise.all([mobile && loadPhone(), verify && loadCode()]),
-      ([phoneMount, codeInit]) => {
-        mount(phoneMount, codeInit)
-        $rm(slot)
-      }
-    )
+// Load only the field components required by the active auth step.
+export default (
+  body,
+  un_li,
+  ch_load,
+  need_name,
+  need_pwd,
+  need_code,
+  mount
+) => {
+  const ch_fn = ch_load(),
+    is_ch_sync = typeof ch_fn === 'function',
+    input_fn = cachedInput(),
+    pwd_fn = cachedPwd(),
+    code_fn = cachedCode()
+  if (
+    is_ch_sync &&
+    (!need_name || input_fn) &&
+    (!need_pwd || pwd_fn) &&
+    (!need_code || code_fn)
+  )
+    return mount(ch_fn, input_fn, pwd_fn, code_fn)
+  lazySlot(
+    body,
+    un_li,
+    () =>
+      Promise.all([
+        ch_fn,
+        need_name && (input_fn || loadInput()),
+        need_pwd && (pwd_fn || loadPwd()),
+        need_code && (code_fn || loadCode())
+      ]),
+    ([chMount, Input, InputPassword, initCode]) =>
+      mount(chMount, Input, InputPassword, initCode)
   )
 }

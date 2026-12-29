@@ -1,22 +1,47 @@
 import '../Btn/_.js'
-import Avatar from '../Avatar/_.js'
-import onText from './text.js'
+import onText, {
+  T_ACCOUNT_TITLE,
+  T_ADD,
+  T_BACK,
+  T_EMPTY,
+  T_FAILED,
+  T_INVALID,
+  T_INVALID_CODE,
+  T_NOT_REGISTERED,
+  T_RETRY,
+  T_WAITING
+} from './text.js'
 import { hook } from '../rx/_.js'
 import StepNav from '../StepNav/_.js'
 import request, { FAILED } from '../dom/request.js'
 import {
-  PROVIDER,
+  AC_MOUNT,
+  CH_LOGIN_LI,
+  CL_MODE,
+  EMAIL,
+  EXITED,
   MANAGE,
   NOT_REGISTERED,
-  REJECTED,
-  EMAIL,
+  OA_LIST,
   PHONE,
-  SIGNUP,
+  PLUG_CHANNEL,
+  PLUG_OAUTH,
+  PROVIDER,
+  P_ID,
+  P_KIND,
+  REJECTED,
   RESET,
+  SIGNUP,
   SMS,
-  EXITED
-} from './js/const.js'
-
+  S_AGREEMENT,
+  S_ON_PLUGIN,
+  S_PLUGIN_LI,
+  S_READ,
+  S_REFRESH,
+  S_WITH_ACTIONS,
+  U_ID,
+  U_STATE
+} from '../user/_.js'
 import {
   $add,
   $attr,
@@ -30,30 +55,45 @@ import {
   $un,
   $unPush
 } from '../dom/_.js'
-import { actionBtn, mainBtn } from '../dom/action.js'
-import accountView, { accountBar } from './js/account.js'
-import { channels, logins } from './js/channel.js'
+import { actionBar, actionBtn, addBtn, mainBtn } from '../dom/action.js'
 import formBind from './js/form.js'
 import loginTab from './js/loginTab.js'
-import { canLogin } from './js/provider.js'
+import {
+  accountPlug,
+  actionChannelLi,
+  canLogin,
+  loginChannelLi,
+  needsTabs
+} from './js/plug.js'
+
+const plugSig = (plugin_li) =>
+  plugin_li
+    .map((plug) => {
+      const kind = plug[P_KIND]
+      if (kind === PLUG_CHANNEL)
+        return (
+          plug[P_ID] +
+          ':' +
+          plug[CH_LOGIN_LI].map((item) => item[CL_MODE]).join(',')
+        )
+      if (kind === PLUG_OAUTH) return plug[P_ID] + ':' + plug[OA_LIST].length
+      return plug[P_ID] + ':' + kind
+    })
+    .join('|')
 
 // Keep labels reactive without replacing inputs, focus or countdown timers.
-export default (
-  [, , refresh, , read, , withActions, agreementUrl],
-  onAccounts,
-  methods,
-  providerLi,
-  renderAvatar = Avatar,
-  phone_name,
-  modal,
-  dom,
-  onDone
-) => {
-  const root = modal ? $div('AuthBody') : dom,
+export default (session, onAccounts, modal, dom, onDone) => {
+  const refresh = () => session[S_REFRESH](),
+    read = () => session[S_READ](),
+    withActions = (view, ...args) => session[S_WITH_ACTIONS](view, ...args),
+    agreementUrl = () => session[S_AGREEMENT](),
+    getPlugins = () => session[S_PLUGIN_LI](),
+    onPlugin = (fn) => session[S_ON_PLUGIN](fn),
+    root = modal ? $div('AuthBody') : dom,
     feedback = $div('AuthMessage'),
     nav = StepNav(root),
     [subscribe, emit] = hook(true)
-  let text = {},
+  let text = [],
     body,
     un_li,
     settings_uid,
@@ -70,15 +110,15 @@ export default (
 
   const notice = (key) => {
       message = key
-      const waiting = key === 'waiting'
+      const waiting = key === T_WAITING
       $toggle(feedback, 'Load', waiting)
-      $attr(feedback, 'aria-label', waiting ? text.waiting : null)
-      $txt(feedback, waiting ? '' : text[key])
-      $attr(feedback, 'data-status', key)
+      $attr(feedback, 'aria-label', waiting ? text[T_WAITING] : null)
+      $txt(feedback, waiting ? '' : key != null ? text[key] : '')
+      $attr(feedback, 'data-status', key != null ? String(key) : null)
     },
     bind = (fn) => un_li.push(subscribe(fn)),
     action = (parent, key, click, btn = $btn('AuthLink')) => {
-      bind((t) => $txt(btn, t[key]))
+      if (key != null) bind((t) => $txt(btn, t[key]))
       un_li.push(
         $on(btn, 'tap', () => {
           if (!busy) click()
@@ -87,42 +127,55 @@ export default (
       $add(parent, btn)
       return btn
     },
-    page = (key, mode, onBack, back_key = 'back', mobile_mode) => {
+    page = (key, active_ch, mode, onBack, back_key = T_BACK, onChange) => {
       const settings = key === 'settings',
+        is_account = key == null || key === T_ACCOUNT_TITLE,
         next = $new(settings ? 'section' : 'form', 'Auth InputStack'),
         [header, cleanup] = nav.open(next, onBack)
       un_li = cleanup
       body = next
       notice()
-      bind((t) => $attr(modal ? dom : body, 'aria-label', t[key]))
+      if (!settings)
+        bind((t) =>
+          $attr(
+            modal ? dom : body,
+            'aria-label',
+            t[is_account ? T_ACCOUNT_TITLE : key]
+          )
+        )
       un_li.push($on(body, 'input', () => notice()))
       const step = [body, action, bind, un_li],
-        login_li = logins(methods),
-        [login, phone, sms] = login_li
-      if (modal && (settings || ((!mode || !login) && !onBack))) {
+        login_ch_li = loginChannelLi(getPlugins())
+      if (modal && (settings || ((!mode || !login_ch_li.length) && !onBack))) {
         $attr(body, 'tabindex', -1)
         body.focus({ preventScroll: true })
       }
-      accounts = key === 'account_title'
+      accounts = is_account
       syncBack = settings_uid = undefined
-      if (accounts || settings) return step
+      if (is_account || settings) return step
 
       const { head, init, setBack } = header(),
-        tabs = mode && ((login && (phone || sms)) || (phone && sms))
+        tabs = Boolean(active_ch && mode && needsTabs(login_ch_li))
       bind((t) =>
-        init(tabs ? '' : t[key], onBack ? t[back_key] : t.account_title)
+        init(tabs ? '' : t[key], onBack ? t[back_key] : t[T_ACCOUNT_TITLE])
       )
       if (mode) {
-        syncBack = () => setBack(list.length ? show : undefined)
+        syncBack = () =>
+          setBack(accountPlug(getPlugins()) && list.length ? show : undefined)
         syncBack()
       }
-      if (tabs) loginTab(head, mode, change, bind, un_li, login_li, mobile_mode)
+      if (tabs)
+        loginTab(head, login_ch_li, active_ch, mode, onChange, bind, un_li)
       return step
     },
-    settingsOpen = (mountSettings, uid) => {
+    settingsOpen = (mountSettings, uid, bindTitle) => {
       if (busy) return
-      page('settings', null, show, 'account_title')
+      page('settings', null, null, show, T_ACCOUNT_TITLE)
       settings_uid = uid
+      if (bindTitle)
+        un_li.push(
+          bindTitle((title) => $attr(modal ? dom : body, 'aria-label', title))
+        )
       $unPush(un_li, mountSettings(body, uid, refresh, show))
     },
     run = async (call, arg_li, mode, target) => {
@@ -153,33 +206,31 @@ export default (
         return
       }
       if (render) render()
-      if (result === FAILED || result == null) return notice('failed')
+      if (result === FAILED || result == null) return notice(T_FAILED)
       if (result === NOT_REGISTERED) {
         if (
           (mode === EMAIL || mode === PHONE || mode === SMS || provider) &&
-          channels(methods, SIGNUP).length
+          actionChannelLi(getPlugins(), SIGNUP).length
         ) {
           edit(SIGNUP, provider ? '' : arg_li[0])
-        } else notice('not_registered')
+        } else notice(T_NOT_REGISTERED)
         return
       }
       if (!(result > REJECTED)) {
         notice(
           mode === EMAIL || mode === PHONE
-            ? 'invalid'
+            ? T_INVALID
             : mode === SIGNUP || mode === RESET || mode === SMS
-              ? 'invalid_code'
-              : 'failed'
+              ? T_INVALID_CODE
+              : T_FAILED
         )
         return
       }
       if (mode !== MANAGE) notice()
       return result
     },
-    [edit, change, clearDraft] = formBind(
-      phone_name,
-      methods,
-      providerLi,
+    [edit, clearDraft] = formBind(
+      getPlugins,
       page,
       run,
       notice,
@@ -187,36 +238,39 @@ export default (
       agreementUrl
     ),
     show = () => {
-      const providers = providerLi(),
-        login_li = logins(methods)
-      if (list.length)
+      const plugin_li = getPlugins(),
+        acc = accountPlug(plugin_li)
+      if (acc && list.length) {
         return withActions(
-          accountView,
+          acc[AC_MOUNT],
           list,
-          login_li,
-          providers,
-          renderAvatar,
+          plugin_li,
           page,
           run,
           edit,
-          settingsOpen
+          settingsOpen,
+          body,
+          un_li
         )
-      if (canLogin(login_li, providers)) return edit(EMAIL)
-      page('account_title')
-      notice('empty')
+      }
+      if (canLogin(plugin_li)) return edit(0)
+      page(T_ACCOUNT_TITLE)
+      notice(T_EMPTY)
     },
     load = () => {
       list = []
-      page('account_title')
+      page(T_ACCOUNT_TITLE)
       clearDraft()
-      notice('waiting')
+      notice(T_WAITING)
     },
     // Keep live forms intact and apply a peer update if a local action fails.
     update = (rows, render = show) => {
       list = rows
       if (
         settings_uid &&
-        !rows.some(([id, , state]) => id === settings_uid && state !== EXITED)
+        !rows.some(
+          (row) => row[U_ID] === settings_uid && row[U_STATE] !== EXITED
+        )
       )
         return render()
       if (!accounts) {
@@ -227,14 +281,16 @@ export default (
       else render()
     },
     failed = () => {
-      page('account_title')
-      notice('failed')
-      const add = canLogin(logins(methods), providerLi()),
-        bar = accountBar(body, action, edit, add),
-        retry = add ? actionBtn() : mainBtn()
+      page(T_ACCOUNT_TITLE)
+      notice(T_FAILED)
+      const add = canLogin(getPlugins()),
+        bar = actionBar('AuthActions')
+      if (add) action(bar, T_ADD, () => edit(0), addBtn())
+      $add(body, bar)
+      const retry = add ? actionBtn() : mainBtn()
       action(
         bar,
-        'retry',
+        T_RETRY,
         () => {
           load()
           void read()
@@ -250,7 +306,20 @@ export default (
     })
   load()
   const cleanup = [un_text, nav.unmount]
-  cleanup.push(onAccounts((rows) => (rows ? update(rows) : update([], failed))))
+  let last_sig
+  cleanup.push(
+    onPlugin((plugin_li) => {
+      const next_sig = plugSig(plugin_li)
+      if (last_sig === undefined) {
+        last_sig = next_sig
+        return
+      }
+      if (next_sig === last_sig) return
+      last_sig = next_sig
+      if (!busy && !closed && list !== undefined) show()
+    }),
+    onAccounts((rows) => (rows ? update(rows) : update([], failed)))
+  )
   return $un(cleanup, () => {
     closed = true
     if (modal) $rm(root)

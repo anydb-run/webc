@@ -1,225 +1,386 @@
-import { EMAIL, PHONE, RESET, SIGNUP, SMS } from './const.js'
+import {
+  CH_DRAFT,
+  CH_LOAD,
+  CH_LOGIN_LI,
+  CH_RESET,
+  CH_SEND,
+  CH_SIGNUP,
+  CL_CODE_ONLY,
+  CL_MODE,
+  CL_SUBMIT,
+  DR_CLEAR,
+  DR_GET,
+  DR_SET,
+  OA_MOUNT,
+  P_ID,
+  RESET,
+  SIGNUP
+} from '../../user/_.js'
 import { $add, $attr, $div, $on, $one, $span, $txt } from '../../dom/_.js'
 import { actionLabel, mainBtn } from '../../dom/action.js'
 import { boxScope } from '../../Box/_.js'
-import { mdDialog } from '../../BoxMd/_.js'
-import Input, { inputRequired } from '../../Input/_.js'
-import withFields, { loadCode } from './field_li.js'
 import { onIntent } from '../../preload/_.js'
-import InputPassword from '../../InputPassword/_.js'
-import provider from './provider.js'
-import channelChoice, { channels, logins } from './channel.js'
+import withFields, { loadCode } from './field_li.js'
+import channelChoice from './channel.js'
+import {
+  actionChannelLi,
+  defaultLoginFind,
+  loginChannelLi,
+  modeFind,
+  oauthLi
+} from './plug.js'
+import {
+  T_AGREEMENT,
+  T_AGREEMENT_HINT,
+  T_BACK,
+  T_BACK_RESET,
+  T_BACK_SIGNUP,
+  T_CODE,
+  T_NEW_PASSWORD,
+  T_NICKNAME,
+  T_PASSWORD,
+  T_RESET,
+  T_RESET_DONE,
+  T_SIGNIN,
+  T_SIGNUP,
+  T_TITLE,
+  T_VERIFY
+} from '../text.js'
 
-const agreement = (body, url, action, bind, un_li) => {
-  const row = $div('AuthAgreement'),
-    hint = $span(),
-    [open, close] = boxScope(mdDialog)
-  bind((t) => $txt(hint, t.agreement_hint))
-  $add(row, hint)
-  const link = action(row, 'agreement', async () => {
-    body.inert = true
-    await open(url)
-    if (!body.parentNode) return
-    body.inert = false
-    link.focus({ preventScroll: true })
-  })
-  $add(body, row)
-  un_li.push(close)
-}
+const fieldBind = (bind, un_li, [el, init, drop], name, label_idx, ac) => {
+    el.required = true
+    el.name ||= name
+    if (ac) $attr(el, 'autocomplete', ac)
+    bind((t) => init(t[label_idx]))
+    un_li.push(drop)
+    return el
+  },
+  submitAdd = (body, bind, un_li, label_idx, onSubmit) => {
+    const btn = mainBtn(),
+      label = actionLabel(btn)
+    btn.type = 'submit'
+    bind((t) => $txt(label, t[label_idx]))
+    un_li.push($on(body, 'submit', onSubmit))
+    $add(body, btn)
+    return btn
+  },
+  agreement = (body, url, action, bind, un_li) => {
+    const row = $div('AuthAgreement'),
+      hint = $span()
+    let close_box
+    bind((t) => $txt(hint, t[T_AGREEMENT_HINT]))
+    $add(row, hint)
+    const link = action(row, T_AGREEMENT, async () => {
+      body.inert = true
+      if (!close_box) {
+        const { mdDialog } = await import('../../BoxMd/_.js'),
+          [open, close] = boxScope(mdDialog)
+        close_box = [open, close]
+        un_li.push(close)
+      }
+      await close_box[0](url)
+      if (!body.parentNode) return
+      body.inert = false
+      link.focus({ preventScroll: true })
+    })
+    $add(body, row)
+  }
 
-// Remember identifiers by channel, never passwords or verification codes.
-export default (
-  phone_name,
-  methods,
-  providerLi,
-  page,
-  run,
-  notice,
-  modal,
-  agreementUrl
-) => {
-  let login_mode = EMAIL,
-    mobile_mode,
-    selection,
-    login_target,
-    email_draft = '',
-    phone_draft = ''
-  const code_fields = new Map(),
-    draftGet = (channel) => (channel === EMAIL ? email_draft : phone_draft),
-    draftSet = (channel, value) => {
-      if (channel === EMAIL) email_draft = value
-      else phone_draft = value
-    },
+// Generic plugin-driven auth form orchestrator.
+export default (getPlugins, page, run, notice, modal, agreementUrl) => {
+  let active_ch_id, active_mode, login_target
+  const sub_mode_map = new Map(),
+    code_fields = new Map(),
     clearDraft = () => {
-      email_draft = phone_draft = ''
-      selection = mobile_mode = login_target = undefined
+      const plugin_li = getPlugins()
+      for (let i = 0; i < plugin_li.length; ++i)
+        plugin_li[i][CH_DRAFT]?.[DR_CLEAR]()
+      sub_mode_map.clear()
+      active_ch_id = active_mode = login_target = undefined
     },
-    change = (next, keyboard, explicit) => {
-      const mode = next === PHONE && !explicit ? mobile_mode || PHONE : next
-      if (mode === login_mode) return
-      const channel = mode === EMAIL ? EMAIL : PHONE,
-        body = edit(
-          mode,
-          channel === loginChannel() && login_target
+    currentLogin = (plugin_li) => {
+      const login_ch_li = loginChannelLi(plugin_li)
+      if (!login_ch_li.length) return null
+      const found =
+          login_ch_li.find((ch) => ch[P_ID] === active_ch_id) ?? login_ch_li[0],
+        saved_mode = sub_mode_map.get(found[P_ID]),
+        entry =
+          found[CH_LOGIN_LI].find((item) => item[CL_MODE] === active_mode) ??
+          found[CH_LOGIN_LI].find((item) => item[CL_MODE] === saved_mode) ??
+          found[CH_LOGIN_LI][0]
+      return [found, entry]
+    },
+    backToLogin = () => {
+      const cur = currentLogin(getPlugins())
+      if (!cur) return edit(0)
+      const [ch, entry] = cur
+      return edit(entry[CL_MODE], ch[CH_DRAFT][DR_GET](), ch)
+    },
+    change = (target_ch, next_mode, keyboard, explicit) => {
+      const ch_entry_li = target_ch[CH_LOGIN_LI],
+        chosen =
+          explicit && next_mode
+            ? ch_entry_li.find((item) => item[CL_MODE] === next_mode)
+            : (ch_entry_li.find(
+                (item) => item[CL_MODE] === sub_mode_map.get(target_ch[P_ID])
+              ) ?? ch_entry_li[0])
+      if (!chosen) return
+      if (target_ch[P_ID] === active_ch_id && chosen[CL_MODE] === active_mode)
+        return
+      const account =
+          target_ch[P_ID] === active_ch_id && login_target
             ? login_target.value.trim()
-            : draftGet(channel)
-        )
-      if (keyboard) $one(body, 'A').focus()
+            : target_ch[CH_DRAFT][DR_GET](),
+        body = edit(chosen[CL_MODE], account, target_ch)
+      if (keyboard) $one(body, 'A')?.focus()
     },
-    codeField = (initCode, body, target, mode, channel, read) => {
-      const key = mode + ':' + channel
+    latestCh = (ch_id) =>
+      getPlugins().find((plug) => plug[P_ID] === ch_id) ?? null,
+    latestSubmit = (ch_id, entry_mode) =>
+      latestCh(ch_id)?.[CH_LOGIN_LI].find(
+        (item) => item[CL_MODE] === entry_mode
+      )?.[CL_SUBMIT],
+    codeField = (initCode, body, target, mode, ch, read) => {
+      const key = mode + ':' + ch[P_ID]
       let mount = code_fields.get(key)
       if (!mount) {
         mount = initCode((account, signal) => {
-          const [, send] = methods(channel)
-          return run(send, [mode, account, signal])
+          const cur_ch = latestCh(ch[P_ID])
+          return run(cur_ch ? cur_ch[CH_SEND] : ch[CH_SEND], [
+            mode,
+            account,
+            signal
+          ])
         })
         code_fields.set(key, mount)
       }
       return mount(body, target, read)
     },
-    loginChannel = () => (login_mode === EMAIL ? EMAIL : PHONE),
-    backToLogin = () => edit(login_mode, draftGet(loginChannel())),
-    edit = (mode, account = '', via) => {
-      const [email, phone, sms] = logins(methods)
-      if (mode === EMAIL && !email && (phone || sms)) mode = phone ? PHONE : SMS
-      if (mode === PHONE && !phone && sms) mode = SMS
-      const pwd = mode === EMAIL || mode === PHONE,
-        verify = mode === SMS,
-        primary = pwd || verify,
-        signup = mode === SIGNUP
-      if (primary) login_mode = mode
-      if (mode === PHONE || verify) mobile_mode = mode
-      const purpose = signup ? 'signup' : 'reset',
-        channel_li = primary ? [] : channels(methods, mode),
-        both = channel_li.length === 2,
-        choose = (selected) =>
+    edit = (mode, account = '', explicit_ch) => {
+      const plugin_li = getPlugins(),
+        login_ch_li = loginChannelLi(plugin_li),
+        oauth_li = oauthLi(plugin_li),
+        is_signup = mode === SIGNUP,
+        is_action = is_signup || mode === RESET
+      if (!is_action) {
+        let matched = null
+        if (explicit_ch) {
+          const hit = explicit_ch[CH_LOGIN_LI].find(
+            (item) => item[CL_MODE] === mode
+          )
+          if (hit) matched = [explicit_ch, hit]
+        }
+        if (!matched && mode) matched = modeFind(plugin_li, mode)
+        if (!matched) matched = defaultLoginFind(login_ch_li)
+        if (!matched) {
+          const [body, , , un_li] = page(T_TITLE, null, true, null)
+          oauth_li.forEach((plug) => plug[OA_MOUNT](body, run, un_li))
+          return body
+        }
+        const [ch, entry] = matched,
+          entry_mode = entry[CL_MODE],
+          code_only = Boolean(entry[CL_CODE_ONLY]),
+          pwd = !code_only
+        active_ch_id = ch[P_ID]
+        active_mode = entry_mode
+        sub_mode_map.set(ch[P_ID], entry_mode)
+        const [body, action, bind, un_li] = page(
+          T_TITLE,
+          ch,
+          entry_mode,
+          null,
+          T_BACK,
+          change
+        )
+        let target
+        withFields(
+          body,
+          un_li,
+          ch[CH_LOAD],
+          false,
+          pwd,
+          code_only,
+          (chMount, _input, InputPassword, initCode) => {
+            const [input, read] = chMount(body, account, un_li)
+            target = input
+            const secret =
+                pwd &&
+                fieldBind(
+                  bind,
+                  un_li,
+                  InputPassword(body),
+                  'password',
+                  T_PASSWORD,
+                  'current-password'
+                ),
+              code =
+                code_only &&
+                fieldBind(
+                  bind,
+                  un_li,
+                  codeField(initCode, body, target, entry_mode, ch, read),
+                  'code',
+                  T_CODE
+                ),
+              submit = submitAdd(
+                body,
+                bind,
+                un_li,
+                pwd ? T_SIGNIN : T_VERIFY,
+                async (event) => {
+                  event.preventDefault()
+                  const id = read(),
+                    token = code && code.value.trim()
+                  if (!id) return target.focus()
+                  if (secret && !secret.value) return secret.focus()
+                  if (code && !token) return code.focus()
+                  return run(
+                    latestSubmit(ch[P_ID], entry_mode) ?? entry[CL_SUBMIT],
+                    [id, code_only ? token : secret.value],
+                    entry_mode,
+                    submit
+                  )
+                }
+              )
+            login_target = target
+            un_li.push(() => {
+              login_target = undefined
+              ch[CH_DRAFT][DR_SET](target.value.trim())
+            })
+            const nav = $div('AuthNav'),
+              go = (key, next_mode) => {
+                if (!actionChannelLi(plugin_li, next_mode).length) return
+                const btn = action(nav, key, () =>
+                  edit(next_mode, target.value.trim())
+                )
+                un_li.push(onIntent(btn, loadCode))
+              }
+            go(T_SIGNUP, SIGNUP)
+            go(T_RESET, RESET)
+            $add(body, nav)
+            oauth_li.forEach((plug) => plug[OA_MOUNT](body, run, un_li))
+            if (
+              modal &&
+              !$one(body, 'StepNav').contains(document.activeElement)
+            )
+              (target.value ? secret || code : target).focus()
+          }
+        )
+        return body
+      }
+      // Signup or reset action flow
+      const ch_li = actionChannelLi(plugin_li, mode)
+      if (!ch_li.length) return edit(0)
+      const multiple = ch_li.length > 1,
+        choose = (selected_id) =>
           channelChoice(
             page,
             backToLogin,
-            selected,
-            (channel) => edit(mode, draftGet(channel), channel),
-            purpose
+            ch_li,
+            selected_id,
+            (ch) => edit(mode, ch[CH_DRAFT][DR_GET](), ch),
+            mode
           )
-      if (!via && both) return choose(loginChannel())
+      if (!explicit_ch && multiple)
+        return choose(active_ch_id ?? ch_li[0][P_ID])
+      const ch = explicit_ch || ch_li[0],
+        from_diff = !explicit_ch && ch[P_ID] !== active_ch_id,
+        initial_acc = from_diff ? ch[CH_DRAFT][DR_GET]() : account
       let target
-      const channel = primary ? loginChannel() : via || channel_li[0],
-        back = () => {
-          draftSet(channel, target ? target.value.trim() : account)
-          if (both) return choose(channel)
+      const back = () => {
+          ch[CH_DRAFT][DR_SET](target ? target.value.trim() : initial_acc)
+          if (multiple) return choose(ch[P_ID])
           backToLogin()
         },
-        mobile = channel === PHONE,
-        title = primary ? 'title_text' : purpose,
+        title_idx = is_signup ? T_SIGNUP : T_RESET,
+        back_idx = multiple
+          ? is_signup
+            ? T_BACK_SIGNUP
+            : T_BACK_RESET
+          : T_BACK,
         [body, action, bind, un_li] = page(
-          title,
-          primary && mode,
-          primary ? null : back,
-          both ? 'back_' + purpose : 'back',
-          mobile_mode
+          title_idx,
+          null,
+          null,
+          back,
+          back_idx
         )
-      if (mode === EMAIL && !email) {
-        provider(body, providerLi(), run, bind, un_li)
-        return body
-      }
-      if (!primary && !via && channel !== loginChannel())
-        account = draftGet(channel)
-      withFields(body, un_li, mobile, !pwd, (InputPhone, initCode) => {
-        const phone_field = mobile && InputPhone(body, account, selection)
-        if (mobile) {
-          phone_field.setName(phone_name)
-          un_li.push(() => {
-            selection = phone_field.preference()
-          })
-        }
-        const field = (name, [input, init, drop], autocomplete) => {
-          inputRequired(input)
-          input.name ||= name
-          if (autocomplete) $attr(input, 'autocomplete', autocomplete)
-          bind((t) => init(t[name]))
-          un_li.push(drop)
-          return input
-        }
-        target = mobile
-          ? field('phone', [
-              phone_field.input,
-              phone_field.init,
-              phone_field.unmount
-            ])
-          : field('email', Input(body, account, 'email'), 'username')
-        const read = mobile ? phone_field.number : () => target.value.trim(),
-          name = signup && field('nickname', Input(body), 'nickname'),
-          secret =
-            !verify &&
-            field(
-              pwd ? 'password' : 'new_password',
+      withFields(
+        body,
+        un_li,
+        ch[CH_LOAD],
+        is_signup,
+        true,
+        true,
+        (chMount, Input, InputPassword, initCode) => {
+          const [input, read] = chMount(body, initial_acc, un_li)
+          target = input
+          const name =
+              is_signup &&
+              fieldBind(
+                bind,
+                un_li,
+                Input(body),
+                'nickname',
+                T_NICKNAME,
+                'nickname'
+              ),
+            secret = fieldBind(
+              bind,
+              un_li,
               InputPassword(body),
-              pwd ? 'current-password' : 'new-password'
+              'new_password',
+              T_NEW_PASSWORD,
+              'new-password'
             ),
-          code =
-            !pwd &&
-            field(
+            code = fieldBind(
+              bind,
+              un_li,
+              codeField(initCode, body, target, mode, ch, read),
               'code',
-              codeField(initCode, body, target, mode, channel, read)
+              T_CODE
             ),
-          submit = mainBtn(),
-          label = actionLabel(submit),
-          commit = (call, ...args) => run(call, args, mode, submit),
-          send = async (event) => {
-            event.preventDefault()
-            const id = read(),
-              nickname = name && name.value.trim(),
-              token = code && code.value.trim(),
-              [login, , reset, register, loginSms] = methods(channel)
-            if (!id) return target.focus()
-            if (name && !nickname) return name.focus()
-            if (secret && !secret.value) return secret.focus()
-            if (code && !token) return code.focus()
-            if (verify) return commit(loginSms, id, token)
-            if (pwd) return commit(login, id, secret.value)
-            if (signup)
-              return commit(register, id, nickname, secret.value, token)
-            if (await commit(reset, id, secret.value, token)) {
-              edit(channel, id)
-              notice('reset_done')
-            }
+            submit = submitAdd(body, bind, un_li, title_idx, async (event) => {
+              event.preventDefault()
+              const id = read(),
+                nickname = name && name.value.trim(),
+                token = code.value.trim()
+              if (!id) return target.focus()
+              if (name && !nickname) return name.focus()
+              if (!secret.value) return secret.focus()
+              if (!token) return code.focus()
+              const cur_ch = latestCh(ch[P_ID]) ?? ch
+              if (is_signup)
+                return run(
+                  cur_ch[CH_SIGNUP],
+                  [id, nickname, secret.value, token],
+                  mode,
+                  submit
+                )
+              if (
+                await run(
+                  cur_ch[CH_RESET],
+                  [id, secret.value, token],
+                  mode,
+                  submit
+                )
+              ) {
+                const pwd_entry = ch[CH_LOGIN_LI].find(
+                  (item) => !item[CL_CODE_ONLY]
+                )
+                edit(pwd_entry ? pwd_entry[CL_MODE] : ch[P_ID], id, ch)
+                notice(T_RESET_DONE)
+              }
+            })
+          if (is_signup) {
+            const url = agreementUrl()
+            if (url) agreement(body, url, action, bind, un_li)
           }
-        submit.type = 'submit'
-        bind((t) =>
-          $txt(
-            label,
-            pwd ? t.signin : verify ? t.verify : signup ? t.signup : t.reset
-          )
-        )
-        un_li.push($on(body, 'submit', send))
-        $add(body, submit)
-        if (signup) {
-          const url = agreementUrl()
-          if (url) agreement(body, url, action, bind, un_li)
+          if (modal && !$one(body, 'StepNav').contains(document.activeElement))
+            (target.value ? name || secret : target).focus()
         }
-        if (primary) {
-          login_target = target
-          un_li.push(() => {
-            login_target = undefined
-            draftSet(channel, target.value.trim())
-          })
-          const nav = $div('AuthNav'),
-            go = (key, next) => {
-              if (!channels(methods, next).length) return
-              const btn = action(nav, key, () =>
-                edit(next, target.value.trim())
-              )
-              un_li.push(onIntent(btn, loadCode))
-            }
-          go('signup', SIGNUP)
-          go('reset', RESET)
-          $add(body, nav)
-          provider(body, providerLi(), run, bind, un_li)
-        }
-        if (modal && !$one(body, 'StepNav').contains(document.activeElement))
-          (target.value ? name || secret || code : target).focus()
-      })
+      )
       return body
     }
-  return [edit, change, clearDraft]
+  return [edit, clearDraft]
 }

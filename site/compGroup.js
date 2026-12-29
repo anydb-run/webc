@@ -51,7 +51,20 @@ const GROUP_LI = [
       ]
     ],
     ['cat_doc', ['H1', 'O', 'Card', 'Timeline', 'Toc', 'Md', 'Code', 'Copy']],
-    ['cat_auth', ['Auth', 'UserConf', 'Avatar', 'ImgCrop', 'Captcha']],
+    [
+      'cat_auth',
+      [
+        'Auth',
+        'AuthAccount',
+        'AuthMail',
+        'AuthSms',
+        'AuthOauth',
+        'UserConf',
+        'Avatar',
+        'ImgCrop',
+        'Captcha'
+      ]
+    ],
     ['cat_net', ['net', 'router', 'link']],
     ['cat_3d', ['Stage3d', 'Logo3d', 'Word3d', 'Text3d', 'Dim3d', 'Captcha3d']],
     ['cat_ui', []],
@@ -72,6 +85,7 @@ const GROUP_LI = [
         'store',
         'storeBind',
         '$i18n',
+        'user',
         'country',
         'scan',
         'markdown',

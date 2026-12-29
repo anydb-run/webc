@@ -8,7 +8,7 @@ import {
   SIGNIN,
   EXITED,
   SMS
-} from '../js/const.js'
+} from '../../user/_.js'
 import profileNew, { codeValid } from '../../_demo/profile.js'
 import { sendCode } from '../../_demo/request.js'
 import { storeRead, storeWrite } from '../../store/_.js'

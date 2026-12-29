@@ -11,10 +11,46 @@ import {
   EMAIL,
   SMS,
   REJECTED
-} from '../ui/Auth/js/const.js'
+} from '../ui/user/_.js'
 import geometry from '../ui/ImgCrop/geometry.js'
-import sessionNew from '../ui/Auth/js/session.js'
+import { sessionNew } from '../ui/user/_.js'
 import { bc } from '../ui/rx/_.js'
+
+test('auth singleton exposes reactive USER_ID, USER, USER_LI and plugin use/cleanup', async () => {
+  const auth = await import('../ui/user/_.js?' + crypto.randomUUID()),
+    rows = [
+      [1, 'Mira', CURRENT, EMAIL],
+      [2, 'Kai', SIGNIN, EMAIL]
+    ],
+    seen_plug = [],
+    off_plug = auth.onPlugin((li) => seen_plug.push(li.length)),
+    off_init = auth.init(() => rows),
+    off_watch = auth.onAuth(() => {})
+  await tick()
+  expect(auth.USER_ID).toBe(1)
+  expect(auth.USER).toEqual(rows[0])
+  expect(auth.USER_LI).toEqual(rows)
+  const p1 = [EMAIL, auth.PLUG_CHANNEL, 'AuthEmail'],
+    p1_next = [EMAIL, auth.PLUG_CHANNEL, 'AuthEmailNext'],
+    p2 = [PHONE, auth.PLUG_CHANNEL, 'AuthPhone'],
+    off1 = auth.use(p1),
+    off2 = auth.use(p2)
+  expect(auth.pluginLi()).toEqual([p1, p2])
+  const off1_next = auth.use(p1_next)
+  expect(auth.pluginLi()).toEqual([p2, p1_next])
+  off1()
+  expect(auth.pluginLi()).toEqual([p2, p1_next])
+  off1_next()
+  off2()
+  expect(auth.pluginLi()).toEqual([])
+  expect(seen_plug).toEqual([0, 1, 2, 2, 1, 0])
+  off_plug()
+  off_watch()
+  off_init()
+  expect(auth.USER_ID).toBe(0)
+  expect(auth.USER).toBeNull()
+  expect(auth.USER_LI).toEqual([])
+})
 
 test('reinitializing invalidates pending reads, including a repeated loader', async () => {
   const [init, watch] = sessionNew(),

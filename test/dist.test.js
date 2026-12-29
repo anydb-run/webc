@@ -56,9 +56,34 @@ const waitLabel = (button, prev) =>
       'ImgCrop',
       'InlineEdit',
       'StepNav',
-      'EditRow'
+      'EditRow',
+      'user',
+      'AuthMail',
+      'AuthSms',
+      'AuthOauth',
+      'AuthAccount'
     ])
       expect(comp[name].deps, name).not.toContain('Auth')
+    for (const name of [
+      'InputPhone',
+      'SelectSearch',
+      'country',
+      'DropBar',
+      'DropGrid',
+      'DropChoice',
+      'ManageList',
+      'Scroll',
+      'Pop',
+      'Avatar'
+    ])
+      expect(comp.Auth.deps, 'Auth -> ' + name).not.toContain(name)
+    for (const name of ['dom', 'rx']) expect(comp.user.deps).toContain(name)
+    for (const name of ['AuthMail', 'AuthSms', 'AuthOauth', 'AuthAccount']) {
+      expect(comp[name].deps, name).toContain('user')
+      for (const other of ['AuthMail', 'AuthSms', 'AuthOauth', 'AuthAccount'])
+        if (other !== name)
+          expect(comp[name].deps, name + ' -> ' + other).not.toContain(other)
+    }
     expect(comp.Captcha.deps).not.toContain('net')
     expect(comp.Captcha.deps).not.toContain('Captcha.api')
     expect(comp['Captcha.api']).toBeUndefined()
@@ -132,9 +157,14 @@ const waitLabel = (button, prev) =>
       [
         auth_view.path.slice(0, -3),
         36000,
-        ['InputPhone', 'InputCode', 'SelectSearch']
+        ['InputPhone', 'InputCode', 'SelectSearch', 'DropBar', 'ManageList']
       ],
-      ['Auth', 19000, ['InputPhone', 'InputCode', 'ManageList', 'BoxMd']],
+      ['user', 5000, ['Box', 'Btn', 'Load', 'Input', 'InputPhone']],
+      [
+        'Auth',
+        19000,
+        ['InputPhone', 'InputCode', 'ManageList', 'BoxMd', 'DropBar', 'TabLine']
+      ],
       [
         'UserConf',
         24000,
@@ -322,7 +352,8 @@ describe('component distribution', () => {
       ['Select', 'default', null, 4500],
       ['SelectSearch', 'default', null, 11300],
       ['Md', 'mdSplit', 20000, 6800],
-      ['Auth', 'onAuth', null, 8000],
+      ['user', 'onAuth', null, 3000],
+      ['user', 'USER_LI, USER_ID', null, 3000],
       ['UserConf', 'init, nameField', null, 12000]
     ]) {
       const js = await bundle(pub_res.out_dir, name, symbols),

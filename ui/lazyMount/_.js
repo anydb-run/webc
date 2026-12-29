@@ -7,6 +7,7 @@ import {
   $btn,
   $busy,
   $clear,
+  $div,
   $loadBox,
   $on,
   $rm,
@@ -58,6 +59,17 @@ export const lazyView = (host, load, render, failed, onReady, target) => {
     $attr(card, 'tabindex', -1)
     card.focus({ preventScroll: true })
     return lazyView(card, load, render, failed, null, card)
+  },
+  // Mount a lazily loaded module into a temporary slot without leaving a wrapper node.
+  lazySlot = (host, un_li, load, render) => {
+    const slot = $div()
+    $add(host, slot)
+    un_li.push(
+      lazyView(slot, load, (mod) => {
+        $rm(slot)
+        render(mod)
+      })
+    )
   }
 
 export default (host, loader, onReady, errTextGet) =>
