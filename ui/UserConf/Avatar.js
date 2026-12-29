@@ -5,16 +5,32 @@ import { lazyView } from '../lazyMount/_.js'
 import picker from '../ImgCrop/picker.js'
 import { editForm, editLine } from '../EditRow/_.js'
 
-const editor = (ImgCrop, upload, uid, min_size, form, url, save) => {
-  const { stage, file, unmount } = ImgCrop(
+const editor = (
+  ImgCrop,
+  upload,
+  uid,
+  min_size,
+  crop_mode,
+  initial_frame,
+  prev_url,
+  form,
+  url,
+  save
+) => {
+  const { stage, file, crop, unmount } = ImgCrop(
       form,
       url,
       (ready) => {
         save.disabled = !ready
       },
-      min_size
+      min_size,
+      initial_frame
     ),
     submit = async () => {
+      if (crop_mode) {
+        const meta = crop()
+        return meta ? (await upload(uid, meta, prev_url)) || null : null
+      }
       const image = await file()
       return image ? (await upload(uid, image)) || null : null
     }
@@ -26,13 +42,14 @@ export default (
   render = Avatar,
   source = (url) => url,
   min_size,
+  crop_mode = false,
   dom,
   url,
   uid,
   changed,
   open
 ) => {
-  const crop = (src, release) =>
+  const crop = (src, release, initial_frame) =>
       open((body, setTitle, back) => {
         const saved = (next) => {
             changed(next)
@@ -44,7 +61,16 @@ export default (
             ({ default: ImgCrop }) =>
               editForm(
                 body,
-                editor.bind(null, ImgCrop, upload, uid, min_size),
+                editor.bind(
+                  null,
+                  ImgCrop,
+                  upload,
+                  uid,
+                  min_size,
+                  crop_mode,
+                  initial_frame,
+                  url
+                ),
                 src,
                 saved,
                 back
@@ -56,7 +82,13 @@ export default (
           $i18n((crop_avatar) => setTitle(crop_avatar))
         ])
       }),
-    edit = () => (url ? crop(source(url, row.leading)) : choose()),
+    edit = () => {
+      if (!url) return choose()
+      const resolved = source(url, row.leading)
+      if (Array.isArray(resolved))
+        return crop(resolved[0], undefined, resolved[1])
+      return crop(resolved)
+    },
     row = editLine(dom, edit, url ? 'end' : 'start'),
     un_li = [
       row.unmount,

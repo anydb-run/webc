@@ -67,15 +67,24 @@ const logJson = (res) => console.log(JSON.stringify(res)),
         'Start showcase site (or isolated component) dev server',
         (y) =>
           optNet(
-            optSite(y.positional('comp', { type: 'string', default: '' }))
+            optSite(
+              y
+                .positional('comp', { type: 'string', default: '' })
+                .option('proxy', {
+                  type: 'string',
+                  default: '',
+                  describe: 'Reverse proxy API requests to backend origin'
+                })
+            )
           ),
-        async ({ comp, uiDir, siteDir, conf, from, port, host }) =>
+        async ({ comp, uiDir, siteDir, conf, from, proxy, port, host }) =>
           (await import('./cmd/dev.js')).default({
             comp,
             ui_dir: uiDir,
             site_dir: siteDir,
             conf,
             from_lang: from,
+            proxy,
             port,
             host
           })

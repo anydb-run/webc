@@ -19,6 +19,7 @@ import { devEntryPrep } from './entry.js'
 import { siteGen } from './gen.js'
 import publicSync, { faviconWatch } from './public.js'
 import { historyLoad } from './history.js'
+import devProxyCreate from './proxy.js'
 
 // Start live SSG dev server serving both isomorphic HTML and /_d/ JSON endpoints
 export default async ({
@@ -28,11 +29,15 @@ export default async ({
   ui_dir = '',
   from_lang = '',
   cache_dir: cache_opt = '',
+  proxy: proxy_opt = '',
   port = 3000,
   host = '127.0.0.1'
 } = {}) => {
-  const loadConf = () =>
-    confLoad({ cwd, conf: conf_opt, site_dir, ui_dir, from_lang })
+  const proxy_fn = devProxyCreate(
+      proxy_opt || process.env.WEBC_API_PROXY || ''
+    ),
+    loadConf = () =>
+      confLoad({ cwd, conf: conf_opt, site_dir, ui_dir, from_lang })
   let conf = await loadConf(),
     assets
   const abs_cache = resolve(conf.cwd, cache_opt || DEFAULT_CACHE_REL),
@@ -145,6 +150,15 @@ export default async ({
             if (pathname === SITE_RELOAD_PATH) return hub.serve(req, res)
 
             if (
+              proxy_fn &&
+              ((req.method !== 'GET' && req.method !== 'HEAD') ||
+                pathname === '/health' ||
+                pathname.startsWith('/img/') ||
+                pathname.startsWith('/api/'))
+            )
+              return proxy_fn(req, res)
+
+            if (
               pathname.startsWith('/static/') ||
               pathname.startsWith(DEV_I18N_PREFIX) ||
               pathname === I18N_WATCH_PATH ||
@@ -153,7 +167,11 @@ export default async ({
               return next()
             }
 
-            return serve(pathname, res, next)
+            return serve(
+              pathname,
+              res,
+              proxy_fn ? () => proxy_fn(req, res) : next
+            )
           })
         })
 

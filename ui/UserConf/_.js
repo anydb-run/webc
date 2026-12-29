@@ -69,7 +69,9 @@ const NAME = 0,
 
 export const nameField = (save) => field(NAME, Name.bind(null, save)),
   avatarField = (upload, render, source, min_size) =>
-    field(AVATAR, Avatar.bind(null, upload, render, source, min_size)),
+    field(AVATAR, Avatar.bind(null, upload, render, source, min_size, false)),
+  avatarCropField = (upload, render, source, min_size) =>
+    field(AVATAR, Avatar.bind(null, upload, render, source, min_size, true)),
   emailField = /*#__PURE__*/ contactField.bind(null, EMAIL, Email),
   phoneField = /*#__PURE__*/ contactField.bind(null, PHONE, Phone),
   passwordField = (save) => field(PASSWORD, Password.bind(null, save)),
