@@ -22,7 +22,7 @@ import {
   SIDE_R,
   SIDE_T
 } from './const.js'
-import { edgeGeom, rankScope } from './graph.js'
+import { edgeGeom, evalBezier, rankScope, sampleCurve } from './graph.js'
 import { measureText } from './text.js'
 
 const nodeSize = (shape, tw, th) => {
@@ -105,29 +105,64 @@ const nodeSize = (shape, tw, th) => {
     if (!hit) return null
     return arch_idx % 2 === 0 ? top - 34 : bot + 34
   },
-  // Deterministic label nudge preventing pill-vs-node and pill-vs-pill overlaps.
-  resolveLabels = (edge_li, node_li) => {
-    const placed_li = []
-    for (const e of edge_li) {
+  // Score candidate points along each edge's own curve to avoid nodes, labels, and other edge crossings.
+  LABEL_T_LI = [0.5, 0.36, 0.64, 0.28, 0.72, 0.22, 0.78],
+  resolveLabels = (edge_li, node_li, bez_li) => {
+    const sample_li = bez_li.map((b) => sampleCurve(b, 16)),
+      placed_li = [],
+      boxHitsEdge = (cx, cy, pw, ph, self_idx) => {
+        const hw = pw / 2 + 5,
+          hh = ph / 2 + 5
+        let hits = 0
+        for (let j = 0; j < sample_li.length; ++j) {
+          if (j === self_idx) continue
+          for (const [px, py] of sample_li[j]) {
+            if (Math.abs(px - cx) <= hw && Math.abs(py - cy) <= hh) {
+              ++hits
+              break
+            }
+          }
+        }
+        return hits
+      },
+      scoreAt = (cx, cy, pw, ph, t, self_idx) => {
+        let cost = Math.abs(t - 0.5) * 40
+        for (const n of node_li)
+          if (hitRect(cx, cy, pw, ph, n.x, n.y, n.w, n.h, 4)) cost += 1000
+        for (const p of placed_li)
+          if (hitRect(cx, cy, pw, ph, p[0], p[1], p[2], p[3], 5)) cost += 1000
+        return cost + boxHitsEdge(cx, cy, pw, ph, self_idx) * 250
+      }
+    for (let i = 0; i < edge_li.length; ++i) {
+      const e = edge_li[i]
       if (!e.label_m) continue
       const pw = e.label_m[0] + 12,
         ph = e.label_m[1] + 4,
-        base_y = e.my,
-        clashes = (y) => {
-          for (const n of node_li)
-            if (hitRect(e.mx, y, pw, ph, n.x, n.y, n.w, n.h, 3)) return true
-          for (const p of placed_li)
-            if (hitRect(e.mx, y, pw, ph, p[0], p[1], p[2], p[3], 4)) return true
-          return false
+        bez = bez_li[i]
+      let best_x = e.mx,
+        best_y = e.my,
+        best_cost = Infinity
+      for (const t of LABEL_T_LI) {
+        const [cx, cy] = evalBezier(bez, t),
+          cost = scoreAt(cx, cy, pw, ph, t, i)
+        if (cost < best_cost) {
+          best_cost = cost
+          best_x = cx
+          best_y = cy
+          if (cost === 0) break
         }
-      if (clashes(e.my)) {
-        const step = ph + 5
+      }
+      e.mx = best_x
+      e.my = best_y
+      if (best_cost >= 1000) {
+        const step = ph + 5,
+          base_y = best_y
         for (let k = 1; k <= 6; ++k) {
-          if (!clashes(base_y - k * step)) {
+          if (scoreAt(best_x, base_y - k * step, pw, ph, 0.5, i) < 1000) {
             e.my = base_y - k * step
             break
           }
-          if (!clashes(base_y + k * step)) {
+          if (scoreAt(best_x, base_y + k * step, pw, ph, 0.5, i) < 1000) {
             e.my = base_y + k * step
             break
           }
@@ -369,39 +404,41 @@ export const layoutGraph = (parsed) => {
     }
   }
 
-  const edge_out_li = edge_meta_li.map((m) => {
-    const [sx, sy] = sidePt(m.src, m.s_side, m.s_frac),
-      [ex, ey] = sidePt(m.dst, m.e_side, m.e_frac),
-      [d, mx, my, edx, edy, sdx, sdy] = edgeGeom(
+  const bez_li = [],
+    edge_out_li = edge_meta_li.map((m) => {
+      const [sx, sy] = sidePt(m.src, m.s_side, m.s_frac),
+        [ex, ey] = sidePt(m.dst, m.e_side, m.e_frac),
+        [d, mx, my, edx, edy, sdx, sdy, bez] = edgeGeom(
+          sx,
+          sy,
+          m.s_side,
+          ex,
+          ey,
+          m.e_side,
+          m.arch_y
+        ),
+        label_m = m.label ? measureText(m.label, FONT_EDGE, false) : null
+      bez_li.push(bez)
+      return {
+        style: m.style,
+        arrow_start: m.arrow_start,
+        arrow_end: m.arrow_end,
+        d,
         sx,
         sy,
-        m.s_side,
         ex,
         ey,
-        m.e_side,
-        m.arch_y
-      ),
-      label_m = m.label ? measureText(m.label, FONT_EDGE, false) : null
-    return {
-      style: m.style,
-      arrow_start: m.arrow_start,
-      arrow_end: m.arrow_end,
-      d,
-      sx,
-      sy,
-      ex,
-      ey,
-      sdx,
-      sdy,
-      edx,
-      edy,
-      mx,
-      my,
-      label_m
-    }
-  })
+        sdx,
+        sdy,
+        edx,
+        edy,
+        mx,
+        my,
+        label_m
+      }
+    })
 
-  resolveLabels(edge_out_li, node_out_li)
+  resolveLabels(edge_out_li, node_out_li, bez_li)
 
   return {
     w: root.w + MARGIN * 2,

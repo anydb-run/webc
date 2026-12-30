@@ -6,13 +6,27 @@ const HANDLE = 0.55,
     if (side === SIDE_B) return [0, 1]
     if (side === SIDE_L) return [-1, 0]
     return [1, 0]
-  },
-  bezierMid = (x0, y0, c1x, c1y, c2x, c2y, x3, y3) => [
-    0.125 * x0 + 0.375 * c1x + 0.375 * c2x + 0.125 * x3,
-    0.125 * y0 + 0.375 * c1y + 0.375 * c2y + 0.125 * y3
-  ]
+  }
 
-export const fmt = (v) => (Math.round(v * 10) / 10).toString(),
+export const evalBezier = (b, t) => {
+    const u = 1 - t,
+      u2 = u * u,
+      t2 = t * t,
+      w0 = u2 * u,
+      w1 = 3 * u2 * t,
+      w2 = 3 * u * t2,
+      w3 = t2 * t
+    return [
+      w0 * b[0] + w1 * b[2] + w2 * b[4] + w3 * b[6],
+      w0 * b[1] + w1 * b[3] + w2 * b[5] + w3 * b[7]
+    ]
+  },
+  sampleCurve = (b, steps = 14) => {
+    const out_li = []
+    for (let i = 1; i < steps; ++i) out_li.push(evalBezier(b, i / steps))
+    return out_li
+  },
+  fmt = (v) => (Math.round(v * 10) / 10).toString(),
   // Compact Sugiyama DAG ranker & barycenter crossing minimizer (reusable across diagram types).
   rankScope = (item_id_li, pair_li) => {
     const idx_map = new Map()
@@ -92,7 +106,8 @@ export const fmt = (v) => (Math.round(v * 10) / 10).toString(),
   // Smooth cubic Bézier connector with straight lead-in/out segments before arrowheads.
   edgeGeom = (sx, sy, s_side, ex, ey, e_side, arch_y = null) => {
     if (arch_y !== null) {
-      const d =
+      const bez = [sx, sy, sx, arch_y, ex, arch_y, ex, ey],
+        d =
           'M' +
           fmt(sx) +
           ',' +
@@ -109,9 +124,9 @@ export const fmt = (v) => (Math.round(v * 10) / 10).toString(),
           fmt(ex) +
           ',' +
           fmt(ey),
-        [mx, my] = bezierMid(sx, sy, sx, arch_y, ex, arch_y, ex, ey),
+        [mx, my] = evalBezier(bez, 0.5),
         dir_y = arch_y < sy ? -1 : 1
-      return [d, mx, my, 0, -dir_y, 0, dir_y]
+      return [d, mx, my, 0, -dir_y, 0, dir_y, bez]
     }
     const [sdx, sdy] = sideVec(s_side),
       [edx, edy] = sideVec(e_side),
@@ -130,6 +145,7 @@ export const fmt = (v) => (Math.round(v * 10) / 10).toString(),
       c1y = ly0 + sdy * h,
       c2x = lx1 + edx * h,
       c2y = ly1 + edy * h,
+      bez = [lx0, ly0, c1x, c1y, c2x, c2y, lx1, ly1],
       d =
         'M' +
         fmt(sx) +
@@ -155,6 +171,6 @@ export const fmt = (v) => (Math.round(v * 10) / 10).toString(),
         fmt(ex) +
         ',' +
         fmt(ey),
-      [mx, my] = bezierMid(lx0, ly0, c1x, c1y, c2x, c2y, lx1, ly1)
-    return [d, mx, my, -edx, -edy, -sdx, -sdy]
+      [mx, my] = evalBezier(bez, 0.5)
+    return [d, mx, my, -edx, -edy, -sdx, -sdy, bez]
   }
