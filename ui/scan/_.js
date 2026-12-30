@@ -37,6 +37,33 @@ export const LF = 10,
     return i
   },
   skipWs = (src, i) => scanWhile(src, i, isHorizWs),
+  asciiLower = (cc) => (cc >= 65 && cc <= 90 ? cc + 32 : cc),
+  asciiEq = (src, pos, lower) => {
+    const len = lower.length
+    if (pos + len > src.length) return false
+    for (let i = 0; i < len; ++i) {
+      if (asciiLower(src.charCodeAt(pos + i)) !== lower.charCodeAt(i))
+        return false
+    }
+    return true
+  },
+  asciiWord = (src, pos, lower) => {
+    if (!asciiEq(src, pos, lower)) return -1
+    const end = pos + lower.length
+    return end >= src.length || isWs(src.charCodeAt(end)) ? end : -1
+  },
+  nextLine = (src, pos) => {
+    const len = src.length
+    let end = pos
+    while (end < len) {
+      const cc = src.charCodeAt(end)
+      if (cc === LF) return [end, end + 1]
+      if (cc === CR)
+        return [end, src.charCodeAt(end + 1) === LF ? end + 2 : end + 1]
+      ++end
+    }
+    return [len, len]
+  },
   // Start after the opener. Escaped characters never change the nesting depth.
   pairEnd = (src, start, left, right, skip, stop) => {
     let depth = 0

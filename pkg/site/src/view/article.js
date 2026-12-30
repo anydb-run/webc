@@ -3,7 +3,10 @@ import { mdHydrate } from '@webc.site/ui/Md/hydrate.js'
 
 // Only enhance the article owned by this page, never a nested component demo.
 export default (body_idx, main, page_li) => {
-  const bind = () => (body ? mdHydrate(main.querySelector('article.Md')) : null)
+  const bind = () => {
+    const art = body !== '' && main.querySelector('article.Md')
+    return art ? mdHydrate(art) : null
+  }
   let body = page_li[body_idx],
     un_md = bind()
   const sync = (next_li) => {

@@ -23,6 +23,7 @@ import {
   C_ROOT,
   anchorAdd,
   enableCopy,
+  enableMermaid,
   mdHydrate as hydrate
 } from './hydrate.js'
 import { mdBrief } from '../markdown/_.js'
@@ -210,6 +211,11 @@ const math = /*#__PURE__*/ preload(() => import('../math/_.js')),
         if (codeMount) {
           const [, un_code] = codeMount(code_host, b[2], b[1])
           $unPush(un_li, un_code)
+        } else if ((b[1] || '').toLowerCase() === 'mermaid') {
+          const wrap = $div('MdMermaid'),
+            code_el = block(wrap, b[2], b[1], false, 'MdCode')
+          $add(code_host, wrap)
+          un_li.push(enableMermaid(wrap, code_el.parentNode, b[2]))
         } else {
           const wrap = $div('MdCodeWrap')
           $add(code_host, wrap)

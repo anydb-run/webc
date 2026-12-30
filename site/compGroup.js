@@ -90,6 +90,7 @@ const GROUP_LI = [
         'scan',
         'markdown',
         'math',
+        'mermaid',
         'textSegment',
         'textFit'
       ]

@@ -92,6 +92,7 @@ const waitLabel = (button, prev) =>
     expect(comp.VirtualList.deps).not.toContain('key')
     expect(comp.SelectCountry.deps).not.toContain('InputPhone')
     expect(comp.TabBase.deps).not.toContain('store')
+    expect(comp.mermaid.deps).toEqual(['scan'])
     for (const name of ['ease', 'textSegment'])
       expect(comp[name].deps).toEqual([])
   },
@@ -341,6 +342,8 @@ describe('component distribution', () => {
       ['markdown', 'mdBrief', null, 850],
       ['markdown', 'parse', null, 7200],
       ['math', 'default', null, 5800],
+      ['mermaid', 'isFlowchart', 850, 450],
+      ['mermaid', 'default', null, 9200],
       ['scan', 'isDigit', 100],
       ['ease', 'clamp', 100, 120],
       ['ease', 'press, settle', 260, 220],
