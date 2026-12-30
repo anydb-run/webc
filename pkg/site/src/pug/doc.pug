@@ -14,10 +14,13 @@ section.DocPage
         .MenuHead= t.nav_doc || 'Docs'
         nav.MenuList
           each d in doc_nav_li
-            a(key=d[0] class=(d[0] === out ? 'MenuItem A' : 'MenuItem') href=hrefOf(lang, d[0]))
-              span= d[1]
-              if d[2]
-                span.DraftTag= draft_txt
+            if d[0]
+              a(key=d[0] class=((d[0] === out ? 'MenuItem A' : 'MenuItem') + (d[3] ? ' L' + (d[3] + 2) : '')) href=hrefOf(lang, d[0]))
+                span= d[1]
+                if d[2]
+                  span.DraftTag= draft_txt
+            else
+              div(key=('g:' + d[1]) class=('MenuGroup' + (d[3] ? ' L' + (d[3] + 2) : '')))= d[1]
     .DocMain
       .H1.Start
         if is_draft

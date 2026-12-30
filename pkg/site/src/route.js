@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { basename, relative, resolve } from 'node:path'
+import { basename, dirname, relative, resolve } from 'node:path'
 import { siteComponents, sourceRead } from './component.js'
+import { docOrderLoad, isNameDoc } from './docNav.js'
 import { isDir, posNorm } from '@webc.site/compile/fs.js'
 import { dirSubList, langScan, walkFiles } from '@webc.site/compile/scan.js'
 import {
@@ -96,6 +97,21 @@ const substVars = (tpl, vars) => {
       source.text.set(lang, raw)
     }
   },
+  // Load available translations for group label files without failing on missing locales
+  groupLoad = (item, lang_li) => {
+    const { source, langFile } = item
+    for (const lang of lang_li) {
+      const file = langFile(lang)
+      if (file === source.abs_file) {
+        source.text.set(lang, source.content)
+        continue
+      }
+      if (!existsSync(file)) continue
+      const raw = readFileSync(file, 'utf8'),
+        { body } = frontParse(raw)
+      if (body.trim()) source.text.set(lang, raw)
+    }
+  },
   scanRuleFiles = (conf, rule, dev, docs) => {
     const src_tpl = rule.src.replaceAll('{lang}', conf.from),
       seg_li = posNorm(src_tpl).split('/').filter(Boolean),
@@ -183,6 +199,7 @@ export const routeScan = (conf) => {
     )
   const lang_li = [...lang_set].sort(),
     missing_li = [],
+    doc_groups = new Map(),
     page_map = new Map()
   for (let i = 0; i < conf.route_li.length; ++i) {
     const rule = conf.route_li[i],
@@ -198,6 +215,17 @@ export const routeScan = (conf) => {
     }
 
     for (const item of item_li) {
+      if (
+        item.out.startsWith('doc/') &&
+        isNameDoc(item.source.abs_file, item.source.content)
+      ) {
+        const group_dir = posNorm(dirname(item.out))
+        if (!doc_groups.has(group_dir)) {
+          groupLoad(item, lang_li)
+          doc_groups.set(group_dir, item)
+        }
+        continue
+      }
       if (page_map.has(item.out)) continue
       if (item.view === 'ui' && item.comp_name) {
         const comp = comp_map.get(item.comp_name)
@@ -220,11 +248,14 @@ export const routeScan = (conf) => {
     page_li = [...page_map.values()].sort((a, b) => a.out.localeCompare(b.out))
   lang_li.sort((a, b) => rank(a) - rank(b))
   for (const page of page_li) page.boot = routeBoot(page)
+  const doc_order = docOrderLoad(conf)
   return {
     use_ui,
     dict_dir_li,
     lang_li,
     comp_li,
-    page_li
+    page_li,
+    doc_groups,
+    doc_order
   }
 }

@@ -14,6 +14,7 @@ import {
 } from './proto.js'
 import { blogSide } from './blog.js'
 import { lsBuild } from './catalog.js'
+import { docSideBuild } from './docNav.js'
 import { sourceIndex, hrefResolver } from './markdown.js'
 import { markdownPublish } from './seo/content.js'
 import markdown from './seo/markdown.js'
@@ -86,7 +87,7 @@ const EMPTY_MD = {
 // A dev renderer keeps each language live. A build releases it after packing.
 export default async (
   conf,
-  { page_li, comp_li, use_ui },
+  { page_li, comp_li, use_ui, doc_groups = new Map(), doc_order = null },
   history_map,
   langInfo,
   emit
@@ -135,15 +136,13 @@ export default async (
         sideRead = async (id) => {
           if (id === SIDE_UI_LS) return lsBuild(conf.ui_root, lang, comp_li)
           if (id === SIDE_DOC)
-            return Promise.all(
-              doc_li
-                .filter((page) => page.source.text.has(lang))
-                .map(async (page) => {
-                  const { title } = await mdParsed(page)
-                  return page.draft
-                    ? [page.out, title || page.out.slice(4), 1]
-                    : [page.out, title || page.out.slice(4)]
-                })
+            return docSideBuild(
+              doc_li,
+              doc_groups,
+              doc_order,
+              lang,
+              conf.from,
+              mdParsed
             )
           const [dict, rss_li] = await langInfo(lang)
           return blogSide(
