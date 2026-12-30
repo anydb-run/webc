@@ -16,6 +16,7 @@ import {
   PAD_Y,
   RANK_GAP,
   TRACK_GAP,
+  SH_RECT,
   SH_CIRCLE,
   SH_CYL,
   SH_DIAM,
@@ -75,12 +76,12 @@ const scopePair = (src, dst) => {
     explicit,
     item_li: [],
     edge_li: [],
+    top_li: [],
     depth: 0
   }),
   // Clear the fixed title before measuring the parent row. Only the
   // content moves when the node has no room for an incoming top port.
   topReserve = (group, leaf) => {
-    if (group === leaf) return
     let x = leaf.w / 2
     for (let box = leaf; box !== group; box = box.parent)
       x += box.x + (box.parent.inset || 0)
@@ -89,7 +90,7 @@ const scopePair = (src, dst) => {
       group.inset = (group.inset || 0) + extra
       group.w += extra
     }
-    leaf.title = group.title
+    ;(leaf.title_li ??= []).push(group.title)
   },
   arrange = (scope) => {
     const { item_li, edge_li, dir, explicit } = scope,
@@ -104,12 +105,16 @@ const scopePair = (src, dst) => {
     layer_li.forEach((row, i) => {
       for (const idx of row) item_li[idx].row = i
     })
-    if (!horiz) {
-      for (const { a, b, src, dst } of edge_li) {
-        if (a.row < b.row) topReserve(b, dst)
-        else topReserve(a, src)
+    scope.last = layer_li.length - 1
+    for (const e of edge_li) {
+      e.horiz = horiz
+      e.forward = e.a.row < e.b.row
+      if (!horiz) {
+        const leaf = e.forward ? e.dst : e.src
+        for (let g = leaf.parent; g !== scope; g = g.parent) g.top_li.push(leaf)
       }
     }
+    for (const box of item_li) if (!box.node) arrange(box)
     let breadth = 0
     const row_li = layer_li.map((row) => {
       let span = 0,
@@ -131,19 +136,26 @@ const scopePair = (src, dst) => {
       }
     })
     // Reserve a separate outside track for edges spanning intermediate ranks.
+    // Turn inside the group when another local rank blocks the exit.
+    const blocked = (leaf, outer, forward) =>
+      leaf.parent === outer &&
+      isHoriz(outer.dir) === horiz &&
+      leaf.row !== (forward ? outer.last : 0)
     let gutter = 0
     for (const e of edge_li) {
       const { a, b, label_m } = e,
         first = Math.min(a.row, b.row),
         last = Math.max(a.row, b.row)
-      e.horiz = horiz
-      e.forward = a.row < b.row
-      if (last - first > 1) {
+      e.early = blocked(e.src, a, e.forward)
+      e.late = blocked(e.dst, b, !e.forward)
+      if (last - first > 1 || e.early || e.late) {
         const half = label_m ? label_m[horiz ? 1 : 0] / 2 : 0
         e.track = gutter + half + TRACK_GAP
         gutter = e.track + half
-        e.from_lane = row_li[first].after += TRACK_GAP
-        e.to_lane = row_li[last].before += TRACK_GAP
+        e.from_lane = row_li[first].after
+        e.to_lane = row_li[last].before
+        row_li[first].after += TRACK_GAP
+        row_li[last].before += TRACK_GAP
       } else if (label_m) {
         const row = row_li[first]
         row.gap = Math.max(row.gap, label_m[horiz ? 0 : 1] + 32)
@@ -167,10 +179,13 @@ const scopePair = (src, dst) => {
     for (const { row, span, width, start } of row_li) {
       let pos = (breadth - width) / 2
       for (const idx of row) {
-        const box = item_li[idx],
-          offset = start + (span - box[main]) / 2
+        const box = item_li[idx]
+        if (horiz && box.node?.shape === SH_RECT) box.node.w = box.w = span
+        const offset = start + (span - box[main]) / 2
         box.x = x0 + (horiz ? offset : pos)
         box.y = top + (horiz ? pos : offset)
+        if (!box.node && (!horiz || row.length === 1))
+          box.y = top + (horiz ? 0 : start)
         // Align single groups in a vertical stack without stretching nodes.
         if (!horiz && row.length === 1 && box.item_li) {
           box.inset = (box.inset || 0) + pos
@@ -180,6 +195,7 @@ const scopePair = (src, dst) => {
         pos += box[cross] + NODE_GAP
       }
     }
+    for (const leaf of scope.top_li) topReserve(scope, leaf)
     const origin = horiz ? x0 : top
     for (const e of edge_li) {
       const first = row_li[Math.min(e.a.row, e.b.row)],
@@ -187,8 +203,8 @@ const scopePair = (src, dst) => {
         lo = origin + first.start + first.span,
         hi = origin + last.start
       if (e.track) e.track += breadth + (horiz ? top : x0)
-      const a = lo + (e.from_lane || first.after),
-        b = hi - (e.to_lane || last.before)
+      const a = lo + first.after - (e.from_lane || 0),
+        b = hi - last.before + (e.to_lane || 0)
       e.enter = e.forward ? a : b
       e.exit = e.forward ? b : a
     }
@@ -242,9 +258,6 @@ export const layoutGraph = ({
     a.parent.edge_li.push({ a, b, src, dst, edge, label_m })
     edge_out_li.push(edge)
   }
-  // Parents are parsed before children, so size descendants first.
-  for (let i = group_li.length - 1; i >= 0; --i)
-    arrange(scope_map.get(group_li[i].id))
   arrange(root)
   const route_li = [],
     flatten = (scope, x, y) => {
@@ -262,9 +275,11 @@ export const layoutGraph = ({
         if (box.node) {
           box.node.x = gx
           box.node.y = gy
-          if (box.title)
-            box.node.top_min =
-              (2 * (box.title.x + box.title.w + TITLE_CLEAR - gx)) / box.w - 1
+          for (const title of box.title_li || [])
+            box.node.top_min = Math.max(
+              box.node.top_min ?? -1,
+              (2 * (title.x + title.w + TITLE_CLEAR - gx)) / box.w - 1
+            )
         } else {
           const { w, h, title, header } = box
           title.x = gx

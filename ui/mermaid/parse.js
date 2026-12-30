@@ -28,10 +28,7 @@ import { isFlowchart } from './detect.js'
 import { parseEdgeOp } from './edge.js'
 import { parseDecls } from './style.js'
 
-const QS_NORM = 0,
-  QS_QUOTE = 1,
-  QS_ESC = 2,
-  CC_QUOTE = 34,
+const CC_QUOTE = 34,
   CC_PCT = 37,
   CC_SEMI = 59,
   CC_AMP = 38,
@@ -41,16 +38,12 @@ const QS_NORM = 0,
   CC_DOT = 46,
   isIdChar = (cc) =>
     isAlnum(cc) || cc === UNDER || cc === CC_DASH || cc === CC_DOT,
-  // Shared quote/escape transition for line splitting and delimited shape labels.
-  quoteStep = (cc, st, quote) => {
-    if (st === QS_ESC) return [QS_QUOTE, quote]
-    if (st === QS_QUOTE) {
-      if (cc === BACKSLASH) return [QS_ESC, quote]
-      if (cc === quote) return [QS_NORM, 0]
-      return [QS_QUOTE, quote]
-    }
-    if (cc === CC_QUOTE || cc === TICK) return [QS_QUOTE, cc]
-    return [QS_NORM, 0]
+  // Zero is unquoted. A negative delimiter escapes the next character.
+  quoteStep = (cc, q) => {
+    if (q < 0) return -q
+    if (!q) return cc === CC_QUOTE || cc === TICK ? cc : 0
+    if (cc === BACKSLASH) return -q
+    return cc === q ? 0 : q
   },
   parseIdRest = (stmt, after) => {
     const id_start = skipWs(stmt, after),
@@ -77,17 +70,15 @@ const QS_NORM = 0,
   splitStmts = (src, start, end) => {
     const out_li = []
     let seg = start,
-      st = QS_NORM,
       quote = 0
     for (let i = start; i < end; ++i) {
       const cc = src.charCodeAt(i),
-        was = st
-      ;[st, quote] = quoteStep(cc, st, quote)
-      if (was !== QS_NORM || st !== QS_NORM) continue
+        was = quote
+      quote = quoteStep(cc, quote)
+      if (was || quote) continue
       if (cc === CC_PCT && i + 1 < end && src.charCodeAt(i + 1) === CC_PCT) {
-        const part = src.slice(seg, i).trim()
-        if (part) out_li.push(part)
-        return out_li
+        end = i
+        break
       }
       if (cc === CC_SEMI) {
         const part = src.slice(seg, i).trim()
@@ -105,12 +96,11 @@ const QS_NORM = 0,
       clen = close.length,
       len = s.length
     let j = i + olen,
-      st = QS_NORM,
       quote = 0
     while (j < len) {
-      const was = st
-      ;[st, quote] = quoteStep(s.charCodeAt(j), st, quote)
-      if (was === QS_NORM && st === QS_NORM && s.startsWith(close, j))
+      const was = quote
+      quote = quoteStep(s.charCodeAt(j), quote)
+      if (!was && !quote && s.startsWith(close, j))
         return [s.slice(i + olen, j), j + clen]
       ++j
     }

@@ -23,7 +23,10 @@ const connect = (meta, slot_map) => {
       sign = forward ? 1 : -1,
       [sx, sy] = port(src, horiz, sign, start),
       [ex, ey] = port(dst, horiz, -sign, end),
-      [d, sample_li] = track
+      lead = sign * 14
+    if (meta.early) meta.enter = (horiz ? sx : sy) + lead
+    if (meta.late) meta.exit = (horiz ? ex : ey) - lead
+    const [d, sample_li] = track
         ? bypass(sx, sy, ex, ey, meta)
         : curve(sx, sy, ex, ey, meta),
       edx = horiz ? sign : 0,

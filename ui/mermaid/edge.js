@@ -1,10 +1,7 @@
 import { GT, LT, PIPE, runEnd, skipWs } from '../scan/_.js'
 import { ED_DASH, ED_SOLID, ED_THICK } from './const.js'
 
-const ES_DASH = 1,
-  ES_DOT = 2,
-  ES_TAIL = 4,
-  CC_DASH = 45,
+const CC_DASH = 45,
   CC_DOT = 46,
   CC_EQ = 61,
   CC_O = 111,
@@ -41,7 +38,6 @@ const ES_DASH = 1,
     return null
   }
 
-// Numeric-state Mermaid edge operator scanner (zero regex).
 // Returns `[style, arrow_start, arrow_end, label, next_pos]` or `null`.
 export const parseEdgeOp = (s, raw_i) => {
   const len = s.length,
@@ -58,61 +54,33 @@ export const parseEdgeOp = (s, raw_i) => {
     cap_cc = first
     ++pos
   }
-  const c = s.charCodeAt(pos)
-  if (c === CC_EQ) {
-    const end = runEnd(s, pos, CC_EQ),
-      eqs = end - pos
-    if (eqs >= 2 && s.charCodeAt(end) === GT)
-      return finishEdge(s, end + 1, ED_THICK, arrow_start, 1)
-    if (eqs >= 3 && !cap_cc) return finishEdge(s, end, ED_THICK, arrow_start, 0)
-    if (!arrow_start && !cap_cc && eqs === 2 && s.charCodeAt(end) === 32)
-      return scanInline(s, end + 1, ED_THICK)
-    return null
-  }
-  if (c !== CC_DASH) return null
-
-  let st = ES_DASH,
-    has_dot = false,
-    dashes = 0
-  while (pos < len) {
-    const ch = s.charCodeAt(pos)
-    if (st === ES_DASH) {
-      if (ch === CC_DASH) ++dashes
-      else if (ch === CC_DOT && dashes >= 1) {
-        has_dot = true
-        st = ES_DOT
-      } else break
-    } else if (st === ES_DOT) {
-      if (ch === CC_DASH) st = ES_TAIL
-      else if (ch !== CC_DOT) break
-    } else if (ch === CC_DOT) {
-      st = ES_DOT
-    } else if (ch !== CC_DASH) {
-      break
+  const marker = s.charCodeAt(pos)
+  if (marker !== CC_EQ && marker !== CC_DASH) return null
+  const end = runEnd(s, pos, marker),
+    count = end - pos,
+    tail = s.charCodeAt(end),
+    thick = marker === CC_EQ,
+    style = thick ? ED_THICK : ED_SOLID
+  if (!thick) {
+    if (cap_cc && tail === cap_cc) return finishEdge(s, end + 1, style, 0, 0)
+    if (tail === CC_DOT) {
+      pos = runEnd(s, end, CC_DOT)
+      if (s.charCodeAt(pos) !== CC_DASH)
+        return count === 1 && !arrow_start && !cap_cc
+          ? scanInline(s, pos, ED_DASH)
+          : null
+      while (s.charCodeAt(pos) === CC_DASH || s.charCodeAt(pos) === CC_DOT)
+        ++pos
+      if (s.charCodeAt(pos - 1) !== CC_DASH) return null
+      const arrow = +(s.charCodeAt(pos) === GT)
+      return finishEdge(s, pos + arrow, ED_DASH, arrow_start && arrow, arrow)
     }
-    ++pos
   }
-
-  const tail = s.charCodeAt(pos)
-  if (cap_cc && !has_dot && dashes >= 1 && tail === cap_cc)
-    return finishEdge(s, pos + 1, ED_SOLID, 0, 0)
-  if (arrow_start && !has_dot && dashes >= 1 && tail === GT)
-    return finishEdge(s, pos + 1, ED_SOLID, 1, 1)
-  if (arrow_start && has_dot && st === ES_TAIL && tail === GT)
-    return finishEdge(s, pos + 1, ED_DASH, 1, 1)
-  if (has_dot) {
-    if (st === ES_TAIL && tail === GT)
-      return finishEdge(s, pos + 1, ED_DASH, 0, 1)
-    if (st === ES_TAIL) return finishEdge(s, pos, ED_DASH, 0, 0)
-    if (!arrow_start && !cap_cc && dashes === 1 && st === ES_DOT) {
-      const spaced = tail === 32
-      return scanInline(s, spaced ? pos + 1 : pos, ED_DASH)
-    }
-    return null
-  }
-  if (dashes >= 2 && tail === GT) return finishEdge(s, pos + 1, ED_SOLID, 0, 1)
-  if (dashes >= 3) return finishEdge(s, pos, ED_SOLID, 0, 0)
-  if (!arrow_start && !cap_cc && dashes === 2 && tail === 32)
-    return scanInline(s, pos + 1, ED_SOLID)
+  if ((count >= 2 || (!thick && arrow_start)) && tail === GT)
+    return finishEdge(s, end + 1, style, arrow_start, 1)
+  if (count >= 3 && (!thick || !cap_cc))
+    return finishEdge(s, end, style, thick ? arrow_start : 0, 0)
+  if (!arrow_start && !cap_cc && count === 2 && tail === 32)
+    return scanInline(s, end + 1, style)
   return null
 }

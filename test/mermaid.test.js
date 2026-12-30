@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import mermaid, { isFlowchart } from '../ui/mermaid/_.js'
+import mermaid, {
+  isFlowchart,
+  layoutGraph,
+  parseFlow
+} from '../ui/mermaid/_.js'
 import { mdHydrate } from '../ui/Md/hydrate.js'
 import { makeDomShim } from './helper/dom.js'
 import waitFor from './helper/waitFor.js'
@@ -87,6 +91,101 @@ describe('ui/mermaid flowchart SVG renderer', () => {
     expect(svg).toContain('5432')
     expect(svg).not.toContain('NaN')
     expect(svg).not.toContain('id=')
+  })
+
+  test('aligns external titles and keeps top ports clear of multiline headings', () => {
+    const parsed = parseFlow(`flowchart TD
+      subgraph first["入口"]
+        direction LR
+        A & B
+      end
+      subgraph second["数据库与接口层<br>读写"]
+        D[("数据")]
+      end
+      A & B ==> D`),
+      layout = layoutGraph(parsed),
+      [first, second] = layout.group_li
+    expect(first.x).toBeCloseTo(second.x)
+    expect(first.w).toBeCloseTo(second.w)
+    for (const { x, y, title } of layout.group_li) {
+      expect(title.x).toBeCloseTo(x)
+      expect(title.y + title.h).toBeLessThan(y)
+    }
+    for (const { ex } of layout.edge_li)
+      expect(ex).toBeGreaterThan(second.title.x + second.title.w)
+    expect(layout.edge_li[0].ex).toBeLessThan(layout.edge_li[1].ex)
+    expect(layoutGraph(parsed)).toEqual(layout)
+  })
+
+  test('routes labelled skips beyond intermediate ranks in both axes and reverse flows', () => {
+    for (const dir of ['TD', 'LR', 'RL', 'BT']) {
+      const { node_li, edge_li, w, h } = layoutGraph(
+          parseFlow(`flowchart ${dir}
+        A --> B[中间层] --> C
+        A ==>|跨层读写| C`)
+        ),
+        middle = node_li[1],
+        {
+          mx,
+          my,
+          label_m: [width, height]
+        } = edge_li[2]
+      if (dir === 'LR' || dir === 'RL')
+        expect(my - height / 2).toBeGreaterThan(middle.y + middle.h)
+      else expect(mx - width / 2).toBeGreaterThan(middle.x + middle.w)
+      expect(mx + width / 2).toBeLessThan(w)
+      expect(my + height / 2).toBeLessThan(h)
+    }
+  })
+
+  test('allocates room for inline labels in the local flow direction', () => {
+    const { edge_li, node_li } = layoutGraph(
+      parseFlow(`flowchart TD
+      subgraph service
+        direction RL
+        A -- 同步用户元数据 --> B
+        B -. 唤醒 .-> C
+        C == 写入日志 ==> D
+      end`)
+    )
+    expect(edge_li).toHaveLength(3)
+    for (const [i, edge] of edge_li.entries()) {
+      const [w] = edge.label_m,
+        target = node_li[i + 1]
+      expect(edge.mx - w / 2).toBeGreaterThan(target.x + target.w)
+      expect(edge.mx + w / 2).toBeLessThan(node_li[i].x)
+    }
+  })
+
+  test('clears nested headings and aligns uneven sibling groups', () => {
+    const { edge_li, group_li } = layoutGraph(
+      parseFlow(
+        'flowchart TD;subgraph outer[外];subgraph inner[特别长的内部标题];A;end;end;Z --> A'
+      )
+    )
+    for (const { title } of group_li)
+      expect(edge_li[0].ex).toBeGreaterThan(title.x + title.w)
+    for (const src of [
+      'flowchart TD;subgraph a;A;end;subgraph b;B --> C;end',
+      'flowchart LR;subgraph a;A;end;subgraph b;B --> C;D --> C;end;A --> B'
+    ]) {
+      const [a, b] = layoutGraph(parseFlow(src)).group_li
+      expect(a.title.y).toBeCloseTo(b.title.y)
+    }
+  })
+
+  test('turns before a blocking rank inside the source group', () => {
+    const { edge_li, node_li } = layoutGraph(
+      parseFlow(
+        'flowchart TD;subgraph a;A --> B;end;subgraph b;C;end;A -->|直达| C'
+      )
+    )
+    const {
+        mx,
+        label_m: [width]
+      } = edge_li[1],
+      blocker = node_li[1]
+    expect(mx - width / 2).toBeGreaterThan(blocker.x + blocker.w)
   })
 
   test('supports BT and RL directions cleanly', () => {

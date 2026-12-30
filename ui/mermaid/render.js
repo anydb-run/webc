@@ -37,7 +37,7 @@ const styleCss = () =>
     'px;font-weight:600;fill:var(--_fg)}' +
     '.Mmd .MmdL text{font-size:' +
     FONT_EDGE +
-    'px;font-weight:500;fill:var(--_sub)}',
+    'px;font-weight:500;fill:currentColor}',
   frame = ' stroke="var(--_bd)"',
   rectEl = (x, y, w, h, rx, attrs) =>
     '<rect x="' +
@@ -214,22 +214,18 @@ export const renderSvg = ({
     if (!e.label_m) continue
     const [pw, ph, line_li, line_h] = e.label_m
     body +=
-      '<g class="MmdL">' +
+      '<g class="MmdL" color="' +
+      (e.style === ED_THICK ? 'var(--_accent)' : 'var(--_sub)') +
+      '">' +
       rectEl(
         e.mx - pw / 2,
         e.my - ph / 2,
         pw,
         ph,
         5,
-        ' fill="var(--_card)"' + frame
+        ' fill="var(--_card)" stroke="currentColor" stroke-width=".8"'
       ) +
-      textLines(
-        line_li,
-        line_h,
-        e.mx,
-        e.my,
-        e.style === ED_THICK ? ' style="fill:var(--_accent)"' : ''
-      ) +
+      textLines(line_li, line_h, e.mx, e.my) +
       '</g>'
   }
   return (

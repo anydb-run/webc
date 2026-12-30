@@ -8,7 +8,6 @@ import {
   STAR,
   asciiEq,
   escHtml,
-  isWs,
   skipWs
 } from '../scan/_.js'
 
@@ -33,22 +32,11 @@ const ST_PROP = 0,
     'fill-opacity',
     'stroke-opacity'
   ]),
-  trimRange = (src, start, end) => {
-    let a = start,
-      b = end
-    while (a < b && isWs(src.charCodeAt(a))) ++a
-    while (b > a && isWs(src.charCodeAt(b - 1))) --b
-    return src.slice(a, b)
-  },
-  // Strip trailing `!important` (case-insensitive) without regex.
   stripImportant = (val) => {
-    const trimmed = trimRange(val, 0, val.length)
-    let len = trimmed.length
-    while (len >= 10 && asciiEq(trimmed, len - 10, '!important')) {
-      len -= 10
-      while (len > 0 && isWs(trimmed.charCodeAt(len - 1))) --len
-    }
-    return len === trimmed.length ? trimmed : trimmed.slice(0, len)
+    let text = val.trim()
+    while (text.length >= 10 && asciiEq(text, text.length - 10, '!important'))
+      text = text.slice(0, -10).trimEnd()
+    return text
   },
   hasUnsafeFn = (val, pos, word) =>
     asciiEq(val, pos, word) &&
@@ -91,7 +79,7 @@ export const parseDecls = (raw) => {
       val_start = 0
     const flush = (end) => {
       if (st !== ST_VAL) return
-      const prop = trimRange(raw, prop_start, prop_end).toLowerCase(),
+      const prop = raw.slice(prop_start, prop_end).trim().toLowerCase(),
         val = stripImportant(raw.slice(val_start, end))
       if (val && SAFE_PROP.has(prop) && isSafeCssVal(val))
         out_li.push([prop, val])
