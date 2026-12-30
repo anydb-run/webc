@@ -181,7 +181,14 @@ export const renderSvg = ({
     const t = g.title
     body +=
       '<g class="MmdG">' +
-      rectEl(g.x, g.y, g.w, g.h, 12, ' fill="var(--_grp)"' + frame) +
+      rectEl(
+        g.x,
+        g.y,
+        g.w,
+        g.h,
+        12,
+        (g.nested ? ' fill="var(--_grp)"' : ' fill="none"') + frame
+      ) +
       rectEl(
         t.x,
         t.y + (t.h - FONT_GROUP) / 2,

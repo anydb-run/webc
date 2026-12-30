@@ -5,6 +5,7 @@ import {
   FONT_EDGE,
   FONT_GROUP,
   FONT_NODE,
+  FONT_DETAIL,
   TITLE_GAP,
   TITLE_INSET,
   TITLE_CLEAR,
@@ -159,7 +160,7 @@ const scopePair = (src, dst) => {
     }
     scope.w = Math.max(
       (horiz ? length : breadth + gutter) + pad * 2,
-      scope.min_w || 0
+      scope.title?.w || 0
     )
     scope.h = (horiz ? breadth + gutter : length) + top + pad
     const x0 = (scope.w - (horiz ? length : breadth + gutter)) / 2
@@ -186,12 +187,10 @@ const scopePair = (src, dst) => {
         lo = origin + first.start + first.span,
         hi = origin + last.start
       if (e.track) e.track += breadth + (horiz ? top : x0)
-      {
-        const a = lo + (e.from_lane || first.after),
-          b = hi - (e.to_lane || last.before)
-        e.enter = e.forward ? a : b
-        e.exit = e.forward ? b : a
-      }
+      const a = lo + (e.from_lane || first.after),
+        b = hi - (e.to_lane || last.before)
+      e.enter = e.forward ? a : b
+      e.exit = e.forward ? b : a
     }
   }
 
@@ -213,13 +212,17 @@ export const layoutGraph = ({
     const outer = scope_map.get(parent),
       box = childAdd(outer, scopeNew(dir < 0 ? outer.dir : dir, dir >= 0)),
       [w, h, line_li, line_h] = measureText(label, FONT_GROUP, true)
-    box.min_w = w + TITLE_INSET
     box.header = h + TITLE_GAP
     box.title = { line_li, line_h, w: w + TITLE_INSET, h }
     scope_map.set(id, box)
   }
   for (const { id, label, parent, shape, cls_li } of node_li) {
-    const [tw, th, line_li, line_h] = measureText(label, FONT_NODE, true),
+    const [tw, th, line_li, line_h] = measureText(
+        label,
+        FONT_NODE,
+        true,
+        FONT_DETAIL
+      ),
       [w, h, ry] = nodeSize(shape, tw, th),
       node = { id, shape, cls_li, w, h, ry, line_li, line_h }
     box_map.set(id, childAdd(scope_map.get(parent), { w, h, node }))
@@ -246,11 +249,9 @@ export const layoutGraph = ({
   const route_li = [],
     flatten = (scope, x, y) => {
       for (const e of scope.edge_li) {
-        {
-          if (e.track) e.track += e.horiz ? y : x
-          e.enter += e.horiz ? x : y
-          e.exit += e.horiz ? x : y
-        }
+        if (e.track) e.track += e.horiz ? y : x
+        e.enter += e.horiz ? x : y
+        e.exit += e.horiz ? x : y
         e.src = e.src.node
         e.dst = e.dst.node
         route_li.push(e)
@@ -268,7 +269,14 @@ export const layoutGraph = ({
           const { w, h, title, header } = box
           title.x = gx
           title.y = gy
-          group_out_li.push({ x: gx, y: gy + header, w, h: h - header, title })
+          group_out_li.push({
+            x: gx,
+            y: gy + header,
+            w,
+            h: h - header,
+            title,
+            nested: scope !== root
+          })
           flatten(box, gx + (box.inset || 0), gy)
         }
       }

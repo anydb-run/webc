@@ -3,7 +3,6 @@ import { ED_DASH, ED_SOLID, ED_THICK } from './const.js'
 
 const ES_DASH = 1,
   ES_DOT = 2,
-  ES_EQ = 3,
   ES_TAIL = 4,
   CC_DASH = 45,
   CC_DOT = 46,
@@ -16,43 +15,28 @@ const ES_DASH = 1,
     const end = s.indexOf('|', i + 1)
     return end < 0 ? ['', i] : [s.slice(i + 1, end).trim(), end + 1]
   },
-  finishEdge = (s, end, style, arrow_start, arrow_end, label = '') => {
-    if (label) return [style, arrow_start, arrow_end, label, end]
+  finishEdge = (s, end, style, arrow_start, arrow_end) => {
     const [pipe_label, next] = parsePipeLabel(s, end)
     return [style, arrow_start, arrow_end, pipe_label, next]
   },
   // Scan inline edge label starting after opener (`-- `, `-. `, `== `, or `-.`).
-  scanInline = (s, start, style, spaced) => {
-    const len = s.length
-    for (let i = start; i < len; ++i) {
-      const cc = s.charCodeAt(i)
-      if (style === ED_DASH && cc === CC_DOT) {
-        const j = runEnd(s, i, CC_DOT)
-        if (s.charCodeAt(j) === CC_DASH && s.charCodeAt(j + 1) === GT) {
-          const label = s.slice(start, i).trim()
-          if (label) return finishEdge(s, j + 2, ED_DASH, 0, 1, label)
-        }
-        i = j - 1
-      } else if (style === ED_THICK && cc === CC_EQ) {
-        const j = runEnd(s, i, CC_EQ)
-        if (j - i >= 2 && s.charCodeAt(j) === GT) {
-          const label = s.slice(start, i).trim()
-          if (label) return finishEdge(s, j + 1, ED_THICK, 0, 1, label)
-        }
-        i = j - 1
-      } else if (style === ED_SOLID && cc === CC_DASH) {
-        const j = runEnd(s, i, CC_DASH),
-          count = j - i
-        if (count >= 1 && s.charCodeAt(j) === GT) {
-          const label = s.slice(start, i).trim()
-          if (label) return finishEdge(s, j + 1, ED_SOLID, 0, 1, label)
-        }
-        if (count >= 3 && spaced) {
-          const label = s.slice(start, i).trim()
-          if (label) return finishEdge(s, j, ED_SOLID, 0, 0, label)
-        }
-        i = j - 1
+  scanInline = (s, start, style) => {
+    const marker =
+      style === ED_DASH ? CC_DOT : style === ED_THICK ? CC_EQ : CC_DASH
+    for (let i = start; i < s.length; ++i) {
+      if (s.charCodeAt(i) !== marker) continue
+      const j = runEnd(s, i, marker),
+        count = j - i,
+        tail = style === ED_DASH && s.charCodeAt(j) === CC_DASH ? j + 1 : j,
+        arrow =
+          s.charCodeAt(tail) === GT &&
+          (style !== ED_DASH || tail !== j) &&
+          (style !== ED_THICK || count >= 2)
+      if (arrow || (style === ED_SOLID && count >= 3)) {
+        const label = s.slice(start, i).trim()
+        if (label) return [style, 0, +arrow, label, arrow ? tail + 1 : j]
       }
+      i = j - 1
     }
     return null
   }
@@ -82,7 +66,7 @@ export const parseEdgeOp = (s, raw_i) => {
       return finishEdge(s, end + 1, ED_THICK, arrow_start, 1)
     if (eqs >= 3 && !cap_cc) return finishEdge(s, end, ED_THICK, arrow_start, 0)
     if (!arrow_start && !cap_cc && eqs === 2 && s.charCodeAt(end) === 32)
-      return scanInline(s, end + 1, ED_THICK, true)
+      return scanInline(s, end + 1, ED_THICK)
     return null
   }
   if (c !== CC_DASH) return null
@@ -122,13 +106,13 @@ export const parseEdgeOp = (s, raw_i) => {
     if (st === ES_TAIL) return finishEdge(s, pos, ED_DASH, 0, 0)
     if (!arrow_start && !cap_cc && dashes === 1 && st === ES_DOT) {
       const spaced = tail === 32
-      return scanInline(s, spaced ? pos + 1 : pos, ED_DASH, spaced)
+      return scanInline(s, spaced ? pos + 1 : pos, ED_DASH)
     }
     return null
   }
   if (dashes >= 2 && tail === GT) return finishEdge(s, pos + 1, ED_SOLID, 0, 1)
   if (dashes >= 3) return finishEdge(s, pos, ED_SOLID, 0, 0)
   if (!arrow_start && !cap_cc && dashes === 2 && tail === 32)
-    return scanInline(s, pos + 1, ED_SOLID, true)
+    return scanInline(s, pos + 1, ED_SOLID)
   return null
 }

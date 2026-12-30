@@ -59,19 +59,20 @@ const QS_NORM = 0,
       ? [stmt.slice(id_start, id_end), stmt.slice(id_end)]
       : null
   },
+  DIR_LI = [
+    ['td', DIR_TD],
+    ['tb', DIR_TD],
+    ['bt', DIR_BT],
+    ['lr', DIR_LR],
+    ['rl', DIR_RL]
+  ],
   parseDirWord = (s, pos) => {
     const i = skipWs(s, pos)
-    let end = asciiWord(s, i, 'td')
-    if (end >= 0) return [DIR_TD, end]
-    end = asciiWord(s, i, 'tb')
-    if (end >= 0) return [DIR_TD, end]
-    end = asciiWord(s, i, 'bt')
-    if (end >= 0) return [DIR_BT, end]
-    end = asciiWord(s, i, 'lr')
-    if (end >= 0) return [DIR_LR, end]
-    end = asciiWord(s, i, 'rl')
-    if (end >= 0) return [DIR_RL, end]
-    return [-1, -1]
+    for (const [word, dir] of DIR_LI) {
+      const end = asciiWord(s, i, word)
+      if (end >= 0 && skipWs(s, end) === s.length) return dir
+    }
+    return -1
   },
   splitStmts = (src, start, end) => {
     const out_li = []
@@ -115,18 +116,20 @@ const QS_NORM = 0,
     }
     return null
   },
+  SHAPE_LI = [
+    ['([', '])', SH_STADIUM],
+    ['[(', ')]', SH_CYL],
+    ['((', '))', SH_CIRCLE],
+    ['[[', ']]', SH_SUB],
+    ['[', ']', SH_RECT],
+    ['(', ')', SH_ROUND],
+    ['{', '}', SH_DIAM]
+  ],
   parseShape = (s, i) => {
-    let hit
-    if ((hit = readDelimited(s, i, '([', '])')))
-      return [SH_STADIUM, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '[(', ')]'))) return [SH_CYL, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '((', '))')))
-      return [SH_CIRCLE, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '[[', ']]'))) return [SH_SUB, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '[', ']'))) return [SH_RECT, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '(', ')'))) return [SH_ROUND, hit[0], hit[1]]
-    if ((hit = readDelimited(s, i, '{', '}'))) return [SH_DIAM, hit[0], hit[1]]
-    return null
+    for (const [open, close, shape] of SHAPE_LI) {
+      const hit = readDelimited(s, i, open, close)
+      if (hit) return [shape, hit[0], hit[1]]
+    }
   },
   parseNodeTok = (s, raw_i) => {
     const i = skipWs(s, raw_i),
@@ -163,14 +166,12 @@ const QS_NORM = 0,
     if (after < 0) return -1
     const i = skipWs(stmt, after)
     if (i >= stmt.length) return DIR_TD
-    const [d, end] = parseDirWord(stmt, i)
-    return d >= 0 && skipWs(stmt, end) >= stmt.length ? d : -1
+    return parseDirWord(stmt, i)
   },
   parseDirection = (stmt) => {
     const after = asciiWord(stmt, 0, 'direction')
     if (after < 0) return -1
-    const [d, end] = parseDirWord(stmt, after)
-    return d >= 0 && skipWs(stmt, end) >= stmt.length ? d : -1
+    return parseDirWord(stmt, after)
   },
   parseSubgraph = (stmt, after, auto_idx) => {
     const rest = stmt.slice(skipWs(stmt, after)).trim()

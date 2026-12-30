@@ -1,11 +1,8 @@
 import { BACKSLASH, GT, LT, TICK, asciiEq, skipWs } from '../scan/_.js'
-import { FONT_DETAIL, FONT_NODE, LINE_H } from './const.js'
+import { LINE_H } from './const.js'
 
 const NARROW = "iltfjI1!|.,:;'`",
   WIDE = 'WMwm@%',
-  ST_TXT = 0,
-  ST_LT = 1,
-  ST_ESC = 2,
   CC_SLASH = 47,
   CC_N_LOW = 110,
   CC_QUOTE = 34,
@@ -58,46 +55,43 @@ const NARROW = "iltfjI1!|.,:;'`",
       )
         text = text.slice(1, -1)
     }
-    const len = text.length
     let out = '',
-      last_pos = 0,
-      st = ST_TXT
-    for (let i = 0; i < len; ++i) {
+      start = 0
+    for (let i = 0; i < text.length; ++i) {
       const cc = text.charCodeAt(i)
-      if (st === ST_TXT) {
-        if (cc === LT) st = ST_LT
-        else if (cc === BACKSLASH) st = ST_ESC
-      } else if (st === ST_LT) {
-        const br_end = matchBrEnd(text, i)
-        if (br_end >= 0) {
-          out += text.slice(last_pos, i - 1) + '\n'
-          last_pos = br_end
-          i = br_end - 1
-          st = ST_TXT
-        } else {
-          st = cc === LT ? ST_LT : cc === BACKSLASH ? ST_ESC : ST_TXT
+      let end
+      if (cc === BACKSLASH) {
+        if (text.charCodeAt(i + 1) !== CC_N_LOW) {
+          ++i
+          continue
         }
-      } else {
-        if (cc === CC_N_LOW) {
-          out += text.slice(last_pos, i - 1) + '\n'
-          last_pos = i + 1
-        }
-        st = ST_TXT
-      }
+        end = i + 2
+      } else if (cc === LT) {
+        end = matchBrEnd(text, i + 1)
+        if (end < 0) continue
+      } else continue
+      out += text.slice(start, i) + '\n'
+      start = end
+      i = end - 1
     }
-    return last_pos === 0 ? text : out + text.slice(last_pos)
+    return out + text.slice(start)
   }
 
-export const measureText = (raw, font_size, bold = false) => {
+export const measureText = (
+  raw,
+  font_size,
+  bold = false,
+  detail = font_size
+) => {
   const norm = splitLabel(raw),
-    line_li = norm.includes('\n') ? norm.split('\n') : [norm],
+    line_li = norm.split('\n'),
     line_h = font_size * LINE_H,
     scale = bold ? 1.05 : 1
   let max_w = 0
   for (const [i, line] of line_li.entries()) {
     let sum = 0
     for (const ch of line) sum += charWidth(ch)
-    const size = i && font_size === FONT_NODE ? FONT_DETAIL : font_size,
+    const size = i ? detail : font_size,
       w = (sum * scale + 0.28) * size
     if (w > max_w) max_w = w
   }
