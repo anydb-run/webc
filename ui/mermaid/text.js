@@ -77,22 +77,16 @@ const NARROW = "iltfjI1!|.,:;'`",
     return out + text.slice(start)
   }
 
-export const measureText = (
-  raw,
-  font_size,
-  bold = false,
-  detail = font_size
-) => {
+export const measureText = (raw, font_size, detail = font_size) => {
   const norm = splitLabel(raw),
     line_li = norm.split('\n'),
-    line_h = font_size * LINE_H,
-    scale = bold ? 1.05 : 1
+    line_h = font_size * LINE_H
   let max_w = 0
   for (const [i, line] of line_li.entries()) {
     let sum = 0
     for (const ch of line) sum += charWidth(ch)
     const size = i ? detail : font_size,
-      w = (sum * scale + 0.28) * size
+      w = (sum * 1.05 + 0.28) * size
     if (w > max_w) max_w = w
   }
   return [max_w, line_li.length * line_h, line_li, line_h]

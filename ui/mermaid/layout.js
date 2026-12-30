@@ -227,7 +227,7 @@ export const layoutGraph = ({
   for (const { id, label, parent, dir } of group_li) {
     const outer = scope_map.get(parent),
       box = childAdd(outer, scopeNew(dir < 0 ? outer.dir : dir, dir >= 0)),
-      [w, h, line_li, line_h] = measureText(label, FONT_GROUP, true)
+      [w, h, line_li, line_h] = measureText(label, FONT_GROUP)
     box.header = h + TITLE_GAP
     box.title = { line_li, line_h, w: w + TITLE_INSET, h }
     scope_map.set(id, box)
@@ -236,7 +236,6 @@ export const layoutGraph = ({
     const [tw, th, line_li, line_h] = measureText(
         label,
         FONT_NODE,
-        true,
         FONT_DETAIL
       ),
       [w, h, ry] = nodeSize(shape, tw, th),
@@ -249,11 +248,11 @@ export const layoutGraph = ({
     const src = box_map.get(from),
       dst = box_map.get(to),
       [a, b] = scopePair(src, dst),
-      label_m = label ? measureText(label, FONT_EDGE, true) : null,
+      label_m = label ? measureText(label, FONT_EDGE) : null,
       edge = { style, arrow_start, arrow_end, label_m }
     if (label_m) {
-      label_m[0] += 14
-      label_m[1] += 6
+      label_m[0] += 16
+      label_m[1] += 8
     }
     a.parent.edge_li.push({ a, b, src, dst, edge, label_m })
     edge_out_li.push(edge)

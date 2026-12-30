@@ -18,26 +18,30 @@ import {
 import { fmt as f, point } from './graph.js'
 import { nodeStyleAttrs } from './style.js'
 
+let shade_id = 0
+
 const styleCss = () =>
-    '.Mmd{--_card:var(--mmd-card,#fff);--_accent:var(--mmd-accent,var(--c-main,#285cde));' +
+    '.Mmd{--_accent:var(--mmd-accent,var(--c-main,#285cde));' +
     '--_fg:var(--mmd-fg,#191c24);--_sub:var(--mmd-sub,#585e6a);' +
     '--_bd:var(--mmd-border,#d6d6d6);--_ln:var(--mmd-line,#818a99);' +
-    '--_node:var(--mmd-node,var(--_card));--_grp:var(--mmd-group,#f7f7f7);' +
+    '--_node:var(--mmd-node,var(--mmd-card,#fff));--_grp:var(--mmd-group,#f7f7f7);' +
     'font-family:var(--font-sans,system-ui,sans-serif);' +
     'max-width:100%;height:auto;display:block}' +
-    '.Mmd text{unicode-bidi:plaintext;letter-spacing:normal}' +
-    '.Mmd .MmdN text{font-size:' +
+    '.Mmd text{unicode-bidi:plaintext;letter-spacing:normal;font-size:' +
     FONT_NODE +
     'px;font-weight:600;fill:var(--_fg)}' +
-    '.Mmd .MmdN text~text{font-size:' +
+    '.Mmd .MmdN text+text{font-size:' +
     FONT_DETAIL +
     'px;font-weight:400;fill:var(--_sub)}' +
-    '.Mmd .MmdG text{direction:ltr;unicode-bidi:isolate;text-anchor:start;font-size:' +
-    FONT_GROUP +
-    'px;font-weight:600;fill:var(--_fg)}' +
+    '.Mmd .MmdG text{direction:ltr;unicode-bidi:isolate;text-anchor:start}' +
     '.Mmd .MmdL text{font-size:' +
     FONT_EDGE +
-    'px;font-weight:600;fill:currentColor}',
+    'px;fill:white}',
+  // The short top ramp shades the inner edge without a blur filter.
+  shade = (id) =>
+    '<linearGradient id="' +
+    id +
+    '" x2="0" y2="1"><stop stop-opacity=".55"/><stop offset=".13" stop-opacity=".24"/><stop offset="1" stop-opacity=".42"/></linearGradient>',
   frame = ' stroke="var(--_bd)"',
   rectEl = (x, y, w, h, rx, attrs) =>
     '<rect x="' +
@@ -210,22 +214,22 @@ export const renderSvg = ({
       textLines(n.line_li, n.line_h, n.x + n.w / 2, cy, ta) +
       '</g>'
   }
-  for (const e of edge_li) {
-    if (!e.label_m) continue
-    const [pw, ph, line_li, line_h] = e.label_m
+  let id
+  for (const { label_m, mx, my, style } of edge_li) {
+    if (!label_m) continue
+    if (!id) {
+      id = 'mmdShade' + ++shade_id
+      body += shade(id)
+    }
+    const [pw, ph, line_li, line_h] = label_m,
+      plate = rectEl.bind(null, mx - pw / 2, my - ph / 2, pw, ph, 6)
     body +=
-      '<g class="MmdL" color="' +
-      (e.style === ED_THICK ? 'var(--_accent)' : 'var(--_sub)') +
+      '<g class="MmdL" fill="' +
+      (style === ED_THICK ? 'var(--_accent)' : 'var(--_sub)') +
       '">' +
-      rectEl(
-        e.mx - pw / 2,
-        e.my - ph / 2,
-        pw,
-        ph,
-        5,
-        ' fill="var(--_card)" stroke="currentColor" stroke-width="1.2"'
-      ) +
-      textLines(line_li, line_h, e.mx, e.my) +
+      plate('') +
+      plate(' fill="url(#' + id + ')" stroke="#0004" stroke-width="1.2"') +
+      textLines(line_li, line_h, mx, my) +
       '</g>'
   }
   return (
