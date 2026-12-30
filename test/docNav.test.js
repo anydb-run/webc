@@ -8,8 +8,11 @@ import { ssrCompileFile } from '../pkg/pugc/src/ssr.js'
 import { confLoad } from '../pkg/site/src/conf.js'
 import { docSideBuild, h1TitleOf, isNameDoc } from '../pkg/site/src/docNav.js'
 import helper_li from '../pkg/site/src/helper.js'
-import { VIEW_DOC } from '../pkg/site/src/proto.js'
+import { SIDE_DOC, VIEW_DOC } from '../pkg/site/src/proto.js'
 import { routeScan } from '../pkg/site/src/route.js'
+import { pageKey } from '../pkg/site/src/s3.js'
+import { fileOf } from '../pkg/site/src/url.js'
+import { viewSideId } from '../pkg/site/src/viewSpec.js'
 
 const PUG_DIR = join(import.meta.dirname, '../pkg/site/src/pug'),
   DOC_PUG = join(PUG_DIR, 'doc.pug'),
@@ -101,7 +104,7 @@ describe('docNav', () => {
       mdTitleFor('zh')
     )
     expect(zh_side).toEqual([
-      ['doc/README', '概览'],
+      ['doc', '概览'],
       ['doc/arch', '架构'],
       ['', '部署', 0, 0],
       ['doc/deploy/dev', '开发', 0, 1],
@@ -121,7 +124,7 @@ describe('docNav', () => {
       mdTitleFor('en')
     )
     expect(en_side).toEqual([
-      ['doc/README', 'Overview'],
+      ['doc', 'Overview'],
       ['doc/arch', 'Arch'],
       ['', '部署', 0, 0],
       ['doc/deploy/dev', 'Dev', 0, 1],
@@ -130,6 +133,12 @@ describe('docNav', () => {
       ['doc/alpha', 'A'],
       ['doc/zeta', 'Z']
     ])
+    expect(route.page_li.map((p) => p.out)).toContain('doc')
+    expect(route.page_li.map((p) => p.out)).not.toContain('doc/README')
+    expect(viewSideId(VIEW_DOC, 'doc')).toBe(SIDE_DOC)
+    expect(helper_li[1](['nav_doc', 'doc', 'doc/'], 'doc')).toBe(true)
+    expect(pageKey('zh', 'doc')).toBe('zh/doc')
+    expect(fileOf('zh', 'doc')).toBe('zh/doc.html')
   })
 
   test('index.nt nested map ordering and translated name.md', async () => {
@@ -157,7 +166,7 @@ describe('docNav', () => {
     const conf = await confLoad({ cwd: root, mode: 'page' }),
       route = routeScan(conf)
     expect(route.doc_order).toEqual([
-      'doc/README',
+      'doc',
       'doc/deploy/dev',
       'doc/deploy/cluster'
     ])
@@ -170,7 +179,7 @@ describe('docNav', () => {
       mdTitleFor('en')
     )
     expect(en_side).toEqual([
-      ['doc/README', 'Overview'],
+      ['doc', 'Overview'],
       ['', 'Deploy', 0, 0],
       ['doc/deploy/dev', 'Dev', 0, 1],
       ['doc/deploy/cluster', 'Cluster', 0, 1]

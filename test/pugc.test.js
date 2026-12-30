@@ -374,4 +374,75 @@ describe('@webc.site/pugc isomorphic compiler (SSR + compiled DOM patch)', () =>
     )()
     expect(ext_html).toBe('<div><span>Ext</span></div>')
   })
+
+  test('each with root if/else preserves exact forward order across mount, update, and unmount', async () => {
+    using dir = mkdtempDisposableSync(join(tmpdir(), 'pugc-each-if-'))
+    const dom = templateDomMake()
+    globalThis.document = dom
+    try {
+      const code = domCompile(
+          [
+            '- const items = p || []',
+            'nav.MenuList',
+            '  each d in items',
+            '    if d[0]',
+            '      a.MenuItem(key=d[0])= d[1]',
+            '    else',
+            '      div.MenuGroup(key=d[1])= d[1]',
+            ''
+          ].join('\n'),
+          join(dir.path, 'side.pug')
+        ),
+        render = await compiled(dir.path, code),
+        [frag, , patch, un] = render(
+          [
+            ['doc', 'AnyDB'],
+            ['doc/arch', 'Arch'],
+            ['', 'Deploy'],
+            ['doc/deploy/dev', 'Dev'],
+            ['doc/config', 'Config']
+          ],
+          null,
+          null,
+          null
+        ),
+        nav = frag.children[0],
+        labels = () =>
+          nav.children
+            .filter((n) => n.nodeType === 1)
+            .map((n) => [n.tagName, n.textContent])
+
+      expect(labels()).toEqual([
+        ['A', 'AnyDB'],
+        ['A', 'Arch'],
+        ['DIV', 'Deploy'],
+        ['A', 'Dev'],
+        ['A', 'Config']
+      ])
+
+      // Reorder and toggle branch types
+      patch(
+        [
+          ['doc', 'AnyDB'],
+          ['', 'Guide'],
+          ['doc/config', 'Config'],
+          ['doc/arch', 'Arch']
+        ],
+        null,
+        null,
+        null
+      )
+      expect(labels()).toEqual([
+        ['A', 'AnyDB'],
+        ['DIV', 'Guide'],
+        ['A', 'Config'],
+        ['A', 'Arch']
+      ])
+
+      un()
+      expect(nav.parentNode).toBeNull()
+    } finally {
+      delete globalThis.document
+    }
+  })
 })

@@ -381,4 +381,43 @@ $$`
     )
     expect(resolveHref('#sec', 'https://example.com/')).toBe('#sec')
   })
+
+  test('renders multi-line safe picture HTML block and sanitizes srcset candidates', () => {
+    const md = [
+        '<p align="center">',
+        '  <a href="https://anydb.run">',
+        '    <picture>',
+        '      <source media="(min-width: 900px)" srcset="https://example.com/w.svg" />',
+        '      <img src="https://example.com/m.svg" width="100%" alt="AnyDB" />',
+        '    </picture>',
+        '  </a>',
+        '</p>',
+        '',
+        '# AnyDB',
+        '',
+        'Intro text.'
+      ].join('\n'),
+      res = toHtml(md)
+
+    expect(res.title).toBe('AnyDB')
+    expect(res.html).toContain('<picture>')
+    expect(res.html).toContain(
+      '<source media="(min-width: 900px)" srcset="https://example.com/w.svg">'
+    )
+    expect(res.html).toContain(
+      '<img src="https://example.com/m.svg" width="100%" alt="AnyDB">'
+    )
+    expect(res.html).not.toContain('MdCode')
+
+    const bad = toHtml(
+      [
+        '<picture>',
+        '  <source srcset="javascript:alert(1), https://ok.example/a.png 2x" />',
+        '  <img src="https://ok.example/a.png" alt="ok" />',
+        '</picture>'
+      ].join('\n')
+    )
+    expect(bad.html).not.toContain('javascript:')
+    expect(bad.html).toContain('srcset="https://ok.example/a.png 2x"')
+  })
 })

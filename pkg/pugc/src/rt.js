@@ -4,6 +4,14 @@ const nodeLiRm = (node_li) => {
   },
   nodeLiIns = (anchor, node_li) => {
     for (let i = 0; i < node_li.length; ++i) anchor.before(node_li[i])
+  },
+  nodeSpanIns = (anchor, first, last) => {
+    let cur = first
+    while (cur) {
+      const next = cur === last ? null : cur.nextSibling
+      anchor.before(cur)
+      cur = next
+    }
   }
 
 // Lazily parse static HTML skeleton into a native <template> and return fragment cloner
@@ -92,7 +100,11 @@ export const $tpl = (html) => {
     let cur_li = [],
       cur_map = new Map()
 
-    const update = (raw_li) => {
+    const recRm = (rec) => {
+        rec[3]()
+        if (rec[5]) rec[5].remove()
+      },
+      update = (raw_li) => {
         const list = raw_li?.constructor === Array ? raw_li : [],
           next_li = [],
           next_map = new Map()
@@ -109,34 +121,43 @@ export const $tpl = (html) => {
             next_map.set(key, old)
           } else {
             const [frag, node_li, patch, un] = itemMake()
+            let start = null
+            // Comment-anchored items (root $if / nested $each) insert dynamic nodes before
+            // node_li[0], so keep a leading marker to track the item's true start boundary.
+            if (node_li.length > 0 && node_li[0].nodeType === 8) {
+              start = node_li[0].cloneNode(false)
+              node_li[0].before(start)
+            }
             patch(item, i)
-            const rec = [key, node_li, patch, un, frag]
+            const rec = [key, node_li, patch, un, frag, start]
             next_li.push(rec)
             next_map.set(key, rec)
           }
         }
 
-        cur_map.forEach((old) => old[3]())
+        cur_map.forEach(recRm)
 
         let ref = anchor
         for (let i = next_li.length - 1; i >= 0; --i) {
           const rec = next_li[i],
             node_li = rec[1],
+            first_node = rec[5] || node_li[0],
             last_node = node_li[node_li.length - 1]
           if (rec[4]) {
             ref.before(rec[4])
             rec[4] = null
           } else if (last_node && last_node.nextSibling !== ref) {
-            nodeLiIns(ref, node_li)
+            if (rec[5]) nodeSpanIns(ref, first_node, last_node)
+            else nodeLiIns(ref, node_li)
           }
-          if (node_li.length > 0) ref = node_li[0]
+          if (first_node) ref = first_node
         }
 
         cur_li = next_li
         cur_map = next_map
       },
       unmount = () => {
-        for (let i = 0; i < cur_li.length; ++i) cur_li[i][3]()
+        for (let i = 0; i < cur_li.length; ++i) recRm(cur_li[i])
         cur_li = []
         cur_map.clear()
       }

@@ -1,4 +1,4 @@
-import { existsSync, watch } from 'node:fs'
+import { existsSync, realpathSync, watch } from 'node:fs'
 import { resolve } from 'node:path'
 import GREEN from '@3-/log/GREEN.js'
 import { createRsbuild } from '@rsbuild/core'
@@ -73,9 +73,13 @@ export default async ({
             if (!existsSync(dir)) return
             let timer = null,
               pending_reload = false,
-              pending_conf = false
+              pending_conf = false,
+              watch_dir = dir
+            try {
+              watch_dir = realpathSync(dir)
+            } catch {}
             watcher_li.push(
-              watch(dir, { recursive: true }, (_evt, fn) => {
+              watch(watch_dir, { recursive: true }, (_evt, fn) => {
                 const name = String(fn || '')
                 if (
                   name.includes('.cache') ||

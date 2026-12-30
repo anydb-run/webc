@@ -116,6 +116,14 @@ const BAD_TAG_SET = /*#__PURE__*/ new Set([
       }
 
       if (low.startsWith('on')) continue
+      if (low === 'srcset') {
+        const cleaned = safeSrcset(val)
+        if (!cleaned && val.trim() !== '') continue
+        out_li.push(
+          has_val ? name + '="' + cleaned.replaceAll('"', '&quot;') + '"' : name
+        )
+        continue
+      }
       if (URI_ATTR_SET.has(low)) {
         const cleaned = safeUrl(val)
         if (!cleaned && val.trim() !== '') continue
@@ -130,6 +138,23 @@ const BAD_TAG_SET = /*#__PURE__*/ new Set([
     }
     return out_li
   }
+
+// Validate each candidate URL inside an HTML srcset attribute
+const safeSrcset = (raw) => {
+  const out_li = []
+  for (const part of raw.split(',')) {
+    const trimmed = part.trim()
+    if (!trimmed) continue
+    let ws = 0
+    while (ws < trimmed.length && !isWs(trimmed.charCodeAt(ws))) ++ws
+    const url = trimmed.slice(0, ws),
+      rest = trimmed.slice(ws).trim(),
+      cleaned = safeUrl(url)
+    if (!cleaned && url) continue
+    out_li.push(rest ? cleaned + ' ' + rest : cleaned)
+  }
+  return out_li.join(', ')
+}
 
 // Validate a URL string against XSS protocols using pure char codes (no regex)
 export const safeUrl = (raw) => {

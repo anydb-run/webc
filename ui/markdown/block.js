@@ -29,6 +29,74 @@ import { safeHtml } from './safe.js'
 import { tableAlignParse, tableRowCells } from './table.js'
 import { countIndent, listMarker, listParse } from './list.js'
 
+const HTML_BLOCK_TAG_SET = /*#__PURE__*/ new Set([
+    'p',
+    'div',
+    'picture',
+    'figure',
+    'table',
+    'pre',
+    'blockquote',
+    'details',
+    'section',
+    'article',
+    'aside',
+    'header',
+    'footer',
+    'main',
+    'nav',
+    'ul',
+    'ol',
+    'li',
+    'dl',
+    'dt',
+    'dd',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'hr',
+    'form',
+    'fieldset',
+    'address',
+    'caption',
+    'center',
+    'video',
+    'audio',
+    'iframe',
+    'script',
+    'style',
+    'template'
+  ]),
+  HTML_RAW_BLOCK_SET = /*#__PURE__*/ new Set([
+    'div',
+    'table',
+    'pre',
+    'blockquote',
+    'details',
+    'section',
+    'picture',
+    'figure'
+  ]),
+  openHtmlTag = (trimmed) => {
+    if (!trimmed.startsWith('<') || trimmed.startsWith('<http')) return ''
+    if (!isAlpha(trimmed.charCodeAt(1))) return ''
+    let end = 2
+    while (end < trimmed.length) {
+      const cc = trimmed.charCodeAt(end)
+      if (cc === 62 || cc === 47 || isHorizWs(cc)) break
+      if (
+        cc !== 45 &&
+        (cc < 48 || (cc > 57 && cc < 65) || (cc > 90 && cc < 97) || cc > 122)
+      )
+        return ''
+      ++end
+    }
+    return end < trimmed.length ? trimmed.slice(1, end).toLowerCase() : ''
+  }
+
 // A tab or a fourth leading space crosses the block prefix limit.
 const prefix = (line) => {
     let pos = 0
@@ -298,17 +366,25 @@ const prefix = (line) => {
         const ch2 = trimmed.charCodeAt(1)
         if (isAlpha(ch2) || ch2 === BANG || ch2 === 47) {
           if (trimmed.endsWith('>') && !trimmed.includes('](')) {
+            const open_tag = openHtmlTag(trimmed),
+              is_block_tag = open_tag && HTML_BLOCK_TAG_SET.has(open_tag),
+              low_line = is_block_tag ? trimmed.toLowerCase() : '',
+              self_closed =
+                is_block_tag &&
+                (trimmed.endsWith('/>') ||
+                  low_line.includes('</' + open_tag + '>')),
+              has_next = i + 1 < len && !isBlank(line_li[i + 1])
+            if (is_block_tag && !self_closed && has_next) {
+              let j = i + 1
+              while (j < len && !isBlank(line_li[j])) ++j
+              const cleaned = safeHtml(line_li.slice(i, j).join('\n'))
+              if (cleaned.trim()) block_li.push([N_HTML, cleaned])
+              i = j
+              continue
+            }
             const cleaned = safeHtml(trimmed)
             if (cleaned) {
-              if (
-                !trimmed.startsWith('<div') &&
-                !trimmed.startsWith('<table') &&
-                !trimmed.startsWith('<pre') &&
-                !trimmed.startsWith('<blockquote') &&
-                !trimmed.startsWith('<details') &&
-                !trimmed.startsWith('<section') &&
-                !trimmed.startsWith('</')
-              ) {
+              if (!HTML_RAW_BLOCK_SET.has(open_tag) && ch2 !== 47) {
                 block_li.push([N_P, parseInlines(trimmed, ctx)])
               } else {
                 block_li.push([N_HTML, cleaned])

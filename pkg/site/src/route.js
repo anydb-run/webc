@@ -143,7 +143,11 @@ const substVars = (tpl, vars) => {
         draft = !source.meta.publish
       if (draft && !dev) continue
 
-      const out = outNorm(substVars(rule.out, vars)),
+      const raw_out = outNorm(substVars(rule.out, vars)),
+        out =
+          dyn_idx !== -1 && raw_out.endsWith('/README')
+            ? outNorm(raw_out.slice(0, -7))
+            : raw_out,
         tpl = resolve(conf.site_dir, substVars(rule.src, vars))
       out_li.push({
         ...rule,

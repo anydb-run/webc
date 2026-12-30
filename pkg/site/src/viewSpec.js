@@ -20,7 +20,8 @@ const tocTuples = (toc_li) =>
     {
       pug: 'doc.pug',
       strip_h1: true,
-      side: (out) => (out.startsWith('doc/') ? SIDE_DOC : SIDE_NONE),
+      side: (out) =>
+        out === 'doc' || out.startsWith('doc/') ? SIDE_DOC : SIDE_NONE,
       title: (site_title, _dict, title) => title + ' · ' + site_title,
       payload: (md) => docPayload(md),
       llm_group: (dict) => dict.nav_doc

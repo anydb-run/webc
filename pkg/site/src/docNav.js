@@ -18,7 +18,12 @@ const normSeg = (raw) =>
     if (isStr(node)) {
       const rel = joinRel(prefix, node)
       if (!rel) return
-      const out = 'doc/' + rel
+      const out =
+        rel === 'README'
+          ? 'doc'
+          : rel.endsWith('/README')
+            ? 'doc/' + rel.slice(0, -7)
+            : 'doc/' + rel
       if (!seen.has(out)) {
         seen.add(out)
         out_li.push(out)
@@ -106,12 +111,18 @@ export const h1TitleOf = (raw) => {
     const row_li = await Promise.all(
         avail_li.map(async (page) => {
           const { title } = await mdParsed(page)
-          return [page, title || page.out.slice(4)]
+          return [
+            page,
+            title || (page.out === 'doc' ? 'doc' : page.out.slice(4))
+          ]
         })
       ),
       has_group =
         doc_groups.size > 0 ||
-        avail_li.some((page) => page.out.slice(4).includes('/'))
+        avail_li.some(
+          (page) =>
+            page.out.startsWith('doc/') && page.out.slice(4).includes('/')
+        )
 
     if (!has_group)
       return row_li.map(([page, title]) =>
@@ -121,6 +132,10 @@ export const h1TitleOf = (raw) => {
     const emitted = new Set(),
       side = []
     for (const [page, title] of row_li) {
+      if (page.out === 'doc') {
+        side.push(page.draft ? [page.out, title, 1] : [page.out, title])
+        continue
+      }
       const part_li = page.out.slice(4).split('/'),
         depth = part_li.length - 1
       for (let d = 0; d < depth; ++d) {
