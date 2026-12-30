@@ -1,5 +1,5 @@
 import { BACKSLASH, GT, LT, TICK, asciiEq, skipWs } from '../scan/_.js'
-import { LINE_H } from './const.js'
+import { FONT_DETAIL, FONT_NODE, LINE_H } from './const.js'
 
 const NARROW = "iltfjI1!|.,:;'`",
   WIDE = 'WMwm@%',
@@ -94,10 +94,11 @@ export const measureText = (raw, font_size, bold = false) => {
     line_h = font_size * LINE_H,
     scale = bold ? 1.05 : 1
   let max_w = 0
-  for (const line of line_li) {
+  for (const [i, line] of line_li.entries()) {
     let sum = 0
     for (const ch of line) sum += charWidth(ch)
-    const w = sum * font_size * scale + font_size * 0.28
+    const size = i && font_size === FONT_NODE ? FONT_DETAIL : font_size,
+      w = (sum * scale + 0.28) * size
     if (w > max_w) max_w = w
   }
   return [max_w, line_li.length * line_h, line_li, line_h]
