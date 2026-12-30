@@ -37,7 +37,7 @@ const styleCss = () =>
     'px;font-weight:600;fill:var(--_fg)}' +
     '.Mmd .MmdL text{font-size:' +
     FONT_EDGE +
-    'px;font-weight:500;fill:currentColor}',
+    'px;font-weight:600;fill:currentColor}',
   frame = ' stroke="var(--_bd)"',
   rectEl = (x, y, w, h, rx, attrs) =>
     '<rect x="' +
@@ -223,7 +223,7 @@ export const renderSvg = ({
         pw,
         ph,
         5,
-        ' fill="var(--_card)" stroke="currentColor" stroke-width=".8"'
+        ' fill="var(--_card)" stroke="currentColor" stroke-width="1.2"'
       ) +
       textLines(line_li, line_h, e.mx, e.my) +
       '</g>'

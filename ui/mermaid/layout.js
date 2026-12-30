@@ -249,7 +249,7 @@ export const layoutGraph = ({
     const src = box_map.get(from),
       dst = box_map.get(to),
       [a, b] = scopePair(src, dst),
-      label_m = label ? measureText(label, FONT_EDGE) : null,
+      label_m = label ? measureText(label, FONT_EDGE, true) : null,
       edge = { style, arrow_start, arrow_end, label_m }
     if (label_m) {
       label_m[0] += 14
