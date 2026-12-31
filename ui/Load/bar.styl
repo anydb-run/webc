@@ -1,0 +1,50 @@
+// Animate the host so the native progress fill can inherit the same phase.
+@property --load-phase
+  syntax "<number>"
+  inherits true
+  initial-value 0
+
+@keyframes loadFlow
+  to
+    --load-phase 1
+
+.LoadBar
+  --bar-track color-mix(in srgb, var(--c-ink, #111) 7%, transparent)
+  --bar-fill color-mix(in srgb, var(--c-main, #0071e3) 78%, transparent)
+  --bar-glow linear-gradient(110deg, transparent 38%, #fff2 46%, #fff6 50%, #fff2 54%, transparent 62%)
+  --bar-paint var(--bar-fill) var(--bar-glow) var(--load-x, 100%) 0 / 240% 100% no-repeat
+  appearance none
+  display block
+  width 100%
+  height 6px
+  border 0
+  border-radius 999px
+  overflow hidden
+  background var(--bar-track) url('./svg/stripe.svg') repeat-x
+
+  &.Done
+    opacity 0
+
+  &::-webkit-progress-bar
+    background transparent
+
+  &::-webkit-progress-value
+    border-radius inherit
+    background var(--bar-paint)
+
+  &::-moz-progress-bar
+    border-radius inherit
+    background var(--bar-paint)
+
+  @media (prefers-reduced-motion no-preference)
+    &.Done
+      transition opacity 0.25s ease 0.28s
+
+    &:not(.Done)
+      --load-x calc(100% - 100% * var(--load-phase, 0))
+      animation loadFlow 2s linear infinite var(--load-direction, normal)
+      // Two full tiles preserve the stripe speed across the sweep's loop.
+      background-position calc(48px * var(--load-phase, 0)) 0
+
+      &::-webkit-progress-value
+        transition width var(--bar-duration, 0.28s) ease

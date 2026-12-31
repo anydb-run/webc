@@ -1,0 +1,21 @@
+---
+publish: false
+---
+
+# Binærgrensesnittet for fly-CAPTCHA
+
+I WebC-rota køyrer du `bun run captcha` for å starte ei lokal Bun-teneste. Demoen og tenesta deler éin Wasm.
+
+```js
+const [mount, open] = captcha('/captcha')
+const drop = mount(dom, onDone)
+```
+
+- For å hente oppgåva, send ein POST-forespurnad til `/captcha`. Svaret er fast på 14616 byte, i rekkjefølgje 16 byte oppgåvenummer, 8 byte rørsel-frø og seks rundar materiale. Kvar runde består av 2304 byte tredimensjonal punktsky og 128 byte todimensjonal illustrasjon. Punktskyen er lagd som 6 grupper à 192 tredimensjonale samplepunkt, samanfletta. Utgåvesida har påverka dataa med svake forstyrringar og tilfeldige småvinklar, og kvar gruppe er uavhengig blanda. Kvart punkt tek 2 byte; dei tre koordinatane har kvar 5 bitar, lysstyrka har 1 bit. Illustrasjonen er 64 todimensjonale punkt ordna langs konturen, kvar med 8 bitar for X og 8 bitar for Y.
+- For verifisering, send ein ukomprimert binær forespørselskropp til `/captcha/verify`; `Content-Length` må vere med. V4-hovudet er totalt 20 byte. Den første byte etter oppgåvenummeret: dei lågaste 6 bitane er talet på sample, dei øvste 2 bitane er inntastingstypen. Den andre byte, frå låg til høg: koordinatskaleringseksponent 3 bitar, instruksjonsbitmønster-flagg 1 bit og versjon 4 bitar. Til slutt E, ei u16-verdi for millisekund frå spets start til sjette runde er sloge. Inntastingstypar: 0 ukjend, 1 mus, 2 berøringsskjerm, 3 stift.
+- Kvar omgang varer 60 sekund, 20 steg per sekund, høgst 1200 steg. Det første steget er alltid sentrert og avfyrer ikkje. Den øvste biten i operasjonsbyteet viser om det er bede om avfyring; dei resterande 7 bitane er glidebaneposisjon. Når nedkjølinga er over og biten er sett, blir det avfyrt; både korte trykk og haldne trykk må vere minst 2 steg frå kvarandre. Avfyring under overgangar brukar berre nedkjølingstid. Berre når tidsrommet er kortare, send endringsbitmønster og endringsverdiar. Kvart trajektoriepunkt tek 4 byte; når mellomrommet når 1813 millisekund, blir det lagt til eitt ekstra byte. Høgst 63 punkt (høgst 32 utvidingsbyte). Heile pakken er høgst 1504 byte. Belegget er gyldig i 70 sekund frå signeringa. Frontenden og tenaren må oppdaterast samstundes.
+- Heiltal med fleire byte er i little-endian-orden, og meldingstypen er `application/octet-stream`. Svaret på oppgåvehentinga er ikkje komprimert. Blir valideringa godkjend, blir det returnert 204; blir ho ikkje godkjend, blir det returnert 422. Ingen av dei har nokon responsbody. Klienten hentar først oppgåva på nytt etter at brukaren har klikka på Nytt forsøk. Kvar billett blir berre validert éin gong.
+- Bun-tenaren set `maxRequestBodySize` til 1504. Verifiseringsruten avvísar forespurnader utan lengdeangivelse (411), for lange forespurnader (413) og forespurnader med innehaldskoding (415).
+- Verten kallar `create()` og får `[packet, verify]`. Han sender den faste oppgåvespakken `packet` direkte og lagrar `verify` med oppgåvenummer som nøkkel, saman med `performance.now()` etter at materialet er generert og pakket. Når heile svarpakken er lese inn, registrerer han verdien frå same klokka, hentar og slettar billetten, og kallar `verify(answer, received - started)`. Tidsdifferansen blir oppgjeven av verten; binære svarpakkar treng ikkje ha eit tidsstempel. Grensesnittet til Wasm er `verify(ticket, byte_len, elapsed_ms)`, der `byte_len` er talet på byte i svarpakken.
+- Tidlegaste treff kan skje ved steg 1. Kvar runde har 3 skot; avfyring minst 2 steg frå kvarandre, overgang mellom rundar er 16 steg. Teoretisk kortaste tid er `(1 + 6 × 2 × 2 + 5 × 16) × 50 = 5250` millisekund. Kampen må oppfylle `5250 ≤ E < 60000`; talet på steg er `1 + floor(E / 50)`. Vertens millisekundskilnad, nedavrunda, må vere mindre enn 70000, og etter at E er trekt frå, må vere mellom 0 og 10000. Overføring, initiering og innsending delar desse 10 sekundene; tenaren kan ikkje sjølvstendig observere spets start. Eitt innsendingsskjema inneheld seks rundar med samanhengande instruksjonar; tenaren kontrollerer den første sloge kula og det siste steget i kvar runde, og deretter trajektorien.
+- Tenarsida les `{ id, commands, trace, passed }` gjennom den valfrie callbacken `onTrace`. Demoen lagrar billettar i prosessen og er ikkje integrert med forretningsøkta.

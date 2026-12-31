@@ -1,0 +1,9 @@
+# Ország- és régiónevek, keresési aliasok és telefonszám-kódok
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) és [InputPhone](https://webc.site/zh/ui/InputPhone) közös országkódothoz és lokalizált nevekhez fér hozzá. Híváskor a [$i18n](https://webc.site/zh/ui/$i18n) aktuális nyelvi `LANG` értékét kell átadni.
+
+- `likelyRegion(lang)` először a nyelvi címkében szereplő régiót veszi figyelembe, egyébként az `Intl.Locale` alapján becsüli meg a gyakori régiót.
+- `regionNames(lang)` egy lekérdezési függvényt ad vissza: `(iso) => [name, alias_li]`. Kétjegyű országkód esetén a lokalizált nevet és a keresési aliasokat kapjuk. Az aliasok közé tartozik az országkód, a helyi nyelv rövidítése és az angol név.
+- `countryOptions(lang)` [SelectSearch](https://webc.site/zh/ui/SelectSearch) opciókat generál, amelyek mindegyike `[országkód, lokalizált név, '', keresési aliasok listája]` formátumú. Az opciókat országonként deduplikálja és az aktuális nyelv szerint rendezi; ugyanazon országon belül több telefonszám-kód is használható a kereséshez.
+- `localizedOptions(build)` egy gyorsítótárazott nyelvi opciógyárat ad vissza: `(lang) => options`. Ugyanazon nyelvnél újrahasznosítja a befagyott tömböt és az aliaslistát, így alkalmas a `SelectCountry`-ra vagy egyéni választókra a build eredmény újrafelhasználásához.
+- `dial.js` alapértelmezés szerint az SMS-országkódok listáját adja vissza; minden sor egy országkódot és egy pluszjellel ellátott telefonszám-kódot tartalmaz. A lista az [Alibaba Cloud országkódjai](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) és az [SMS-célországok listája](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland) alapján készült. Az országválasztó lista olyan régiókat is tartalmaz, amelyek nem rendelkeznek önálló SMS-bejegyzéssel az [ENSZ Statisztikai Osztály M49 régiólistájában](https://unstats.un.org/unsd/methodology/m49/overview/).

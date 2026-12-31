@@ -1,0 +1,1 @@
+../pkg/cli/tpl/public/S.js

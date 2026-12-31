@@ -1,0 +1,35 @@
+.Box.FullBox
+  --box-scroll none
+
+  &>.Wrap>.BoxCard
+    height clamp(400px, 68dvh, 590px)
+    border-radius 12px
+
+  .BoxBody
+    flex 1
+
+  @media (max-width 760px)
+    padding 0
+    align-items stretch
+
+    &>.Wrap
+      max-width none
+
+      &>.BoxCard
+        height min(100dvh, var(--box-viewport-height, 100dvh))
+        max-height 100dvh
+        border-radius 0
+        border 0
+        padding calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))
+
+        // The close control stays on the physical right in both directions.
+        .BoxHead
+          margin-right 42px
+          align-self stretch
+          width auto
+
+      &>.X
+        top calc(18px + env(safe-area-inset-top))
+        right calc(14px + env(safe-area-inset-right))
+        bottom auto
+        box-shadow none

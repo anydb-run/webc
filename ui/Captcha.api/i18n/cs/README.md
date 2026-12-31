@@ -1,0 +1,21 @@
+---
+publish: false
+---
+
+# Binární rozhraní letového ověřovacího kódu
+
+V kořenovém adresáři WebC spusťte `bun run captcha` a aktivujte místní službu Bun. Ukázka a server sdílejí jeden Wasm.
+
+```js
+const [mount, open] = captcha('/captcha')
+const drop = mount(dom, onDone)
+```
+
+- Pro získání úlohy odešlete požadavek POST na `/captcha`. Odpověď má pevnou délku 14616 bajtů a obsahuje postupně 16bajtový identifikátor úlohy, 8bajtovou sadu pro pohyb a šest kol materiálu. Každé kolo se skládá ze 2304 bajtů trojrozměrného mraku bodů a 128 bajtů dvourozměrné legendy. Mrak bodů je uložen prokládáním 6 skupin po 192 trojrozměrných vzorkovaných bodech. Strana generující úlohu již použila mírné perturbace a náhodné naklonění o malý úhel; jednotlivé skupiny jsou navzájem nezávisle zamíchané. Každý bod zabírá 2 bajty, přičemž každá ze tří souřadnic má 5 bitů a jas 1 bit. Legenda obsahuje 64 dvourozměrných bodů uspořádaných podle obrysu; každý bod má 8 bitů pro X i Y.
+- Pro ověření odešlete na `/captcha/verify` nekomprimované binární tělo požadavku, které musí mít hlavičku `Content-Length`. Hlavička v4 má celkem 20 bajtů. V prvním bajtu za identifikátorem úlohy představují dolních 6 bitů počet vzorků a horní 2 bity typ vstupu. Druhý bajt obsahuje od nejnižšího po nejvyšší bit 3 bity pro exponent škálování souřadnic, 1 bit pro příznak bitmapy příkazů a 4 bity pro verzi. Nakonec následuje u16 E udávající milisekundy od zahájení do zničení ve šestém kole. Typ vstupu: 0 neznámý, 1 myš, 2 dotykový displej, 3 pero.
+- Každá partie trvá 60 sekund, probíhá 20 kroků za sekundu a může mít maximálně 1200 kroků. První krok je pevně umístěn ve středu a nezahajuje střelbu. Nejvyšší bit bajtu ovládání označuje požadavek na vystřelení, zbývajících 7 bitů určuje polohu posuvníku. Výstřel proběhne, jakmile skončí doba ochlazení a požadavek je nastaven; mezi jednotlivými výstřely i dlouhým stisknutím musí být alespoň 2 kroky. Střelba během přechodových scén spotřebuje pouze čas ochlazení. Změnová bitmapa a změnová hodnota se odesílají pouze tehdy, pokud je doba kratší. Každý bod trajektorie zabírá 4 bajty; při intervalu 1813 milisekund se přidává další bajt, maximálně však 63 bodů (až 32 rozšiřujících bajtů). Celý balíček smí mít nanejvýš 1504 bajty. Poukázka je platná 70 sekund od vystavení. Frontend i server musí být synchronizovaně aktualizovány.
+- Vícebytečná celá čísla jsou uložena v little-endian pořadí a typ zprávy je `application/octet-stream`. Odpověď při získání úlohy není komprimována. Při úspěšném ověření se vrátí 204, při neúspěchu 422. V obou případech nemá odpověď žádné tělo. Klient znovu získá úlohu až po kliknutí na tlačítko „Zkusit znovu". Každý doklad lze ověřit pouze jednou.
+- Služba Bun nastaví `maxRequestBodySize` na 1504. Směrování ověření odmítá požadavky bez délky (411), příliš dlouhé požadavky (413) a požadavky s kódováním obsahu (415).
+- Host voláním `create()` získá `[packet, verify]`, přímo odešle pevně dlouhý balíček úlohy `packet` a podle čísla úlohy uloží `verify` spolu s hodnotou `performance.now()` v okamžiku vygenerování materiálu a zabalení. Po úplném přečtení balíčku odpovědi zaznamená hodnotu stejného časovače, vytáhne a odstraní poukaz a zavolá `verify(answer, received - started)`. Časový rozdíl dodává host; binární balíček odpovědi nemusí obsahovat časovou razítko. Rozhraní Wasm má tvar `verify(ticket, byte_len, elapsed_ms)`, kde `byte_len` je počet bajtů balíčku odpovědi.
+- Do prvního kroku lze zasáhnout nejdříve. Každé kolo umožňuje 3 výstřely, mezi nimiž musí být alespoň 2 kroky, a mezi koly je 16 kroků přechodu. Teoreticky nejkratší doba činí `(1 + 6 × 2 × 2 + 5 × 16) × 50 = 5250` milisekund. Partie musí splňovat `5250 ≤ E < 60000` a počet kroků je `1 + floor(E / 50)`. Rozdíl milisekund mezi hostitelem zaokrouhlený dolů musí být menší než 70000 a po odečtení E se musí pohybovat v rozmezí 0 až 10000. Přenos, inicializace i odeslání sdílejí těchto 10 sekund, server proto nemůže zahájení pozorovat nezávisle. Při jednom odeslání se předají příkazy pro šest po sobě jdoucích kol; server v každém kole ověří první zničenou kouli a poslední krok a poté zkontroluje trajektorii.
+- Server může prostřednictvím volitelného zpětného volání `onTrace` načíst `{ id, commands, trace, passed }`. Ukázka ukládá tiket do procesu, není však propojena s obchodní relací.

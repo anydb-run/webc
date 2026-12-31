@@ -1,0 +1,1079 @@
+$c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan 字符扫描与转义
+vsU_ee5OYyP3uVoDsd7Uqg Markdown 和数学公式解析器共用的纯 JS 工具。按需导入，不加载解析器、样式或字体。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg 下标按 JavaScript 字符串的 UTF-16 码元计算，可直接传给 `slice`。
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` 从 `i` 开始，返回首个不满足 `match(字符码)` 的位置，扫到末尾时返回字符串长度。
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` 跳过空格和制表符。`runEnd(src, i, cc)` 从已匹配的字符开始，返回连续相同字符的结束位置。
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` 从左括号后一位开始，返回配对右括号的位置。支持嵌套和反斜杠转义，缺少右括号时返回 `-1`。可选的 `skip(src, i, cc)` 返回要跳过的最后一个下标，`stop(cc)` 在最外层允许提前结束，在嵌套中触发则返回 `-1`。
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` 转义 HTML 文本中的特殊字符。
+@README.md/af/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Karakter-ontleding en -ontduiking
+vsU_ee5OYyP3uVoDsd7Uqg Suiere JS-hulpmiddel wat deur Markdown- en wiskundige formule-ontleders gedeel word. Voer dit na behoefte in; ontleders, style of lettertipes word nie gelaai nie.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeks word bereken volgens die UTF-16-kode-eenhede van 'n JavaScript-string en kan direk aan `slice` oorgedra word.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` begin by `i` en gee die posisie van die eerste karakter wat nie aan `match(karakterkode)` voldoen nie; wanneer die einde bereik word, gee dit die stringlengte terug.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` slaan spasies en tab-karakters oor. `runEnd(src, i, cc)` begin by die reeds ooreenstemmende karakter en gee die eindposisie van opeenvolgende identieke karakters terug.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` begin een posisie ná die linkerhaakjie en gee die posisie van die ooreenstemmende regterhaakjie terug. Dit ondersteun geneste haakjies en ontduiking met 'n terugslag; as 'n regterhaakjie ontbreek, gee dit `-1` terug. Die opsionele `skip(src, i, cc)` gee die laaste indeks terug wat oorgeslaan moet word; `stop(cc)` laat vroeë beëindiging op die buitenste vlak toe, maar gee `-1` terug wanneer dit binne geneste strukture geaktiveer word.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ontduik spesiale karakters in HTML-tekst.
+@README.md/am/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan የቅጅ ማሰን እና ፈረቻ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown እና የሒሳብ ቀመሮች ፓርሰረሮች ላይ የጋራ የሚጠቀሙ ንጹህ JS መሳሪያዎች። በፍላጎት ይገቡ፤ ፓርሰረሮችን፣ ንድፎችን ወይም ፎንቶችን አይጫነቱም።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg መርቀሻው በJavaScript ግሮፕ UTF-16 የኮድ አካላት ይሰላል፣ በቀጥታ ለ`slice` ማስገባት ይቻላል።
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ከ`i` ጀምሮ፣ `match(ቅጅ ኮድ)` የሚያጣ የመጀመሪያ ቦታ ይመልሳል፤ ስኳሩ እስከ መጨረሻው ቢደርስ፣ የግሮፕን ርዝመት ይመልሳል።
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ክፍት ቦታዎችንና ታቦችን ያልፋል። `runEnd(src, i, cc)` ከተገኛው ቅጅ ጀምሮ፣ ተያዘ ተመሳሳይ ቅጆች የመጨረሻ ቦታ ይመልሳል።
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ከግራ መረጃው በኋላ አንድ ቦታ ጀምሮ፣ ተመሳጫ የቀኝ መረጃ ቦታ ይመልሳል። መጭመቅን እና የላብ ቅርንጫፍ ፈረቻን ይደግፋል፤ የቀኝ መረጃ ሲጠፋ `-1` ይመልሳል። ነፃው `skip(src, i, cc)` የመጨረሻውን የሚገደፍ መርቀሻ ይመልሳል፣ `stop(cc)` በውጭኛ ደረጃ ቅድመ መጨረስ ያስቻላል፣ በመጭመቅ ውስጥ ሲነጩ `-1` ይመልሳል።
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` በHTML ጽሕፈት ውስጥ ያሉ ልዩ ቅጆችን ይፈርቃል።
+@README.md/ar/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan مسح الأحرف والهروب
+vsU_ee5OYyP3uVoDsd7Uqg أداة JS خالصة مشتركة بين مُحلِّل Markdown ومُحلِّل الصيغ الرياضية. تُستَورَد عند الحاجة فقط، دون تحميل المُحلِّلات أو الأنماط أو الخطوط.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg تُحسَب الفهارس السفلية وفق عناصر UTF-16 في سلاسل JavaScript، ويمكن تمريرها مباشرةً إلى `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` تبدأ من `i` وتُرجِع أول موضع لا يستوفي `match(رمز الحرف)`، وعند بلوغ نهاية السلسلة تُرجِع طولها.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` تتخطّى المسافات وعلامات الجدول. `runEnd(src, i, cc)` تبدأ من الحرف المطابق وتُرجِع موضع نهاية المتتالية من الحرف نفسه.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` تبدأ من الموضع التالي للقوس الأيسر وتُرجِع موضع القوس الأيمن المُطابِق. تدعم التداخل والهروب باستخدام الشرطة المائلة العكسية، وعند غياب القوس الأيمن تُرجِع `-1`. تُرجِع الدالة الاختيارية `skip(src, i, cc)` آخر فهرس يجب تخطّيه، بينما تَسمَح `stop(cc)` بالإنهاء المبكّر في المستوى الخارجي، وعند تفعيلها داخل تداخل تُرجِع `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` تُهرِب الأحرف الخاصة في نصوص HTML.
+@README.md/as/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan অক্ষৰ স্কেনিং আৰু এস্কেপিং
+vsU_ee5OYyP3uVoDsd7Uqg Markdown আৰু গাণিতিক সূত্ৰ পাৰ্চাৰৰ উমৈহতীয়া বিশুদ্ধ JS উপকৰণ। প্ৰয়োজন অনুসৰি ইমপ'ৰ্ট কৰা হয়; পাৰ্চাৰ, ষ্টাইল বা ফণ্ট লোড নকৰা হয়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg অধঃসূচক JavaScript ষ্ট্ৰিংৰ UTF-16 কোড ইউনিট অনুসৰি গণনা কৰা হয়, পোনপটীয়াকৈ `slice`-লৈ পাঠোৱা যাব।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)`-এ `i`-ৰ পৰা আৰম্ভ কৰি প্ৰথম যেটো স্থানত `match(অক্ষৰ কোড)` পূৰণ নহয়, সেটো ঘূৰাই দিয়ে; শেষত স্কেন কৰিলে ষ্ট্ৰিংৰ দৈৰ্ঘ্য ঘূৰাই দিয়ে।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)`-এ স্পেচ আৰু টেব চৰণ স্কিপ কৰে। `runEnd(src, i, cc)`-এ ইতিমধ্যে মিলোৱা অক্ষৰৰ পৰা আৰম্ভ কৰি একে অক্ষৰৰ ধাৰাবাহিক শ্ৰেণীৰ শেষ স্থান ঘূৰাই দিয়ে।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)`-এ বাওঁ ব্ৰেকেটৰ পিছৰ স্থানৰ পৰা আৰম্ভ কৰি যুগ্ম সোঁ ব্ৰেকেটৰ স্থান ঘূৰাই দিয়ে। নেষ্টিং আৰু বেকছ্লেচ এস্কেপিং সমৰ্থিত। সোঁ ব্ৰেকেট নাথকিলে `-1` ঘূৰাই দিয়ে। বৈকল্পিক `skip(src, i, cc)`-এ স্কিপ কৰিবলগীয়া শেষ অধঃসূচক ঘূৰাই দিয়ে; `stop(cc)`-এ বাহ্যিক স্তৰত আগতেই শেষ কৰিবলৈ অনুমতি দিয়ে, নেষ্টিংৰ মাজত সক্ৰিয় হ'লে `-1` ঘূৰাই দিয়ে।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)`-এ HTML টেক্সটৰ বিশেষ অক্ষৰসমূহ এস্কেপ কৰে।
+@README.md/az/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan simvol skanlaması və qaçış işarələri
+vsU_ee5OYyP3uVoDsd7Uqg Markdown və riyazi düsturların təhlilçiləri üçün ortaq istifadə olunan sırf JS aləti. Təhlilçiləri, üslubları və ya şriftləri yükləmədən, ehtiyaca görə idxal olunur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Alt indekslər JavaScript stringlərinin UTF-16 kod elementlərinə görə hesablanır və birbaşa `slice` metoduna ötürülə bilər.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` funksiyası `i` mövqeyindən başlayaraq `match(simbol_kodu)` şərtini artıq ödəməyən ilk mövqeni qaytarır; sona çatdıqda isə stringin uzunluğunu qaytarır.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` boşluqları və tab simvollarını keçir. `runEnd(src, i, cc)` artıq uyğunlaşdırılmış simvoldan başlayaraq ardıcıl eyni simvolların bitiş mövqeyini qaytarır.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` sol mötərizədən bir mövqe sonrakı mövqedən başlayaraq uyğunlaşan sağ mötərizənin mövqeyini qaytarır. İç-içə qoşulmuş mötərizələri və tək xət ilə qaçışları dəstəkləyir; sağ mötərizə çatışmadıqda `-1` qaytarır. İxtiyari `skip(src, i, cc)` keçirilməli son indeksi qaytarır; `stop(cc)` ən xarici səviyyədə vaxtından əvvəl bitirməyə imkan verir, lakin iç-içəlikdə işə düşdükdə `-1` qaytarır.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML mətnindəki xüsusi simvolları qaçış işarələri ilə təhlükəsizləşdirir.
+@README.md/be/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Сканаванне сімвалаў і экранираванне
+vsU_ee5OYyP3uVoDsd7Uqg Чысты JS-інструмент, агульны для парсераў Markdown і матэматычных формул. Імпартаваць паводле патрэбы; не загружае парсер, стылі ці шрыфты.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Індексы лічацца паводле UTF-16-код-элементаў радка JavaScript і могуць непасрэдна перадавацца ў `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` пачынае з `i` і вяртае пазіцыю першага сімвала, які не задавальняе `match(код сімвала)`; калі сканаванне даходзіць да канца, вяртае даўжыню радка.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` прапускае прабелы і тэбы. `runEnd(src, i, cc)` пачынае з ужо супраджанага сімвала і вяртае пазіцыю канца паслядоўнасці аднолькавых сімвалаў.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` пачынае з пазіцыі пасля левай дужкі і вяртае пазіцыю адпаведнай правай дужкі. Падтрымлівае ўкладанне і экранираванне зваротным слэшам; пры адсутнасці правай дужкі вяртае `-1`. Неабавязковая функцыя `skip(src, i, cc)` вяртае апошні індэкс, які трэба прапусціць, а `stop(cc)` дазваляе датэрмінова завяршыць на самым вонкавым узроўні; пры ўкладанні выклікае вяртанне `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` экранируе спецыяльныя сімвалы ў HTML-тэксце.
+@README.md/bg/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan сканиране на символи и екраниране
+vsU_ee5OYyP3uVoDsd7Uqg Чист JS инструмент, споделен между Markdown и анализатора на математически формули. Импортвайте по желание — не се зареждат анализатори, стилове или шрифтове.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индексите се изчисляват според UTF-16 код-единиците на JavaScript низ и могат директно да се предадат на `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` започва от `i` и връща първата позиция, при която `match(код на символа)` не е изпълнен; ако достигне края, връща дължината на низа.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` пропуска интервали и табулации. `runEnd(src, i, cc)` започва от вече съответстващия символ и връща позицията на края на поредицата от еднакви символи.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` започва от позицията след лявата скоба и връща позицията на съответстващата дясна скоба. Поддържа вложеност и екраниране със засечена черта; при липса на дясна скоба връща `-1`. Опционалният `skip(src, i, cc)` връща последния индекс, който трябва да се прескочи, а `stop(cc)` позволява преждевременно прекратяване на най-горното ниво; при активиране във вложена структура връща `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` екранира специалните символи в HTML текст.
+@README.md/bn/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan অক্ষর স্ক্যানিং এবং এস্কেপিং
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ও গাণিতিক সূত্র বিশ্লেষকের জন্য উভয়েই ব্যবহৃত একটি নিছক JS টুল। প্রয়োজন অনুযায়ী আমদানি করুন; বিশ্লেষক, স্টাইল বা ফন্ট লোড করা হয় না।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg সাবস্ক্রিপ্টগুলো JavaScript স্ট্রিংয়ের UTF-16 কোড ইউনিট অনুযায়ী গণনা করা হয় এবং সরাসরি `slice`-এ পাঠানো যায়।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` থেকে শুরু করে প্রথম এমন অবস্থান ফেরত দেয় যেখানে `match(অক্ষর-কোড)` পূরণ হয় না; শেষ পর্যন্ত পৌঁছালে স্ট্রিংয়ের দৈর্ঘ্য ফেরত দেয়।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` স্পেস ও ট্যাব অক্ষর এড়িয়ে যায়। `runEnd(src, i, cc)` ইতিমধ্যে মিলে যাওয়া অক্ষর থেকে শুরু করে একই অক্ষরের টানা ধারাবাহিকতার শেষ অবস্থান ফেরত দেয়।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` বাম বন্ধনীর পরের অবস্থান থেকে শুরু করে জোড়া ডান বন্ধনীর অবস্থান ফেরত দেয়। নেস্টিং এবং ব্যাকস্ল্যাশ এস্কেপিং সমর্থন করে; ডান বন্ধনী না থাকলে `-1` ফেরত দেয়। অপশনাল `skip(src, i, cc)` এড়িয়ে যাওয়ার শেষ সাবস্ক্রিপ্ট ফেরত দেয়; `stop(cc)` বাইরের স্তরে আগে থেকেই শেষ করার অনুমতি দেয়, কিন্তু নেস্টিংয়ের মধ্যে ট্রিগার হলে `-1` ফেরত দেয়।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML টেক্সটের বিশেষ অক্ষরগুলো এস্কেপ করে।
+@README.md/ca/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Escaneig de caràcters i escapament
+vsU_ee5OYyP3uVoDsd7Uqg Eina en JS pur compartida pels analitzadors de Markdown i de fórmules matemàtiques. Importeu-la només si cal; no carrega analitzadors, estils ni tipografies.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Els índexs es calculen segons els codis UTF-16 de les cadenes de JavaScript i es poden passar directament a `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` comença des de `i` i retorna la posició del primer caràcter que no compleix `match(codi del caràcter)`; quan arriba al final, retorna la longitud de la cadena.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` omet espais i tabulacions. `runEnd(src, i, cc)` comença des del caràcter ja coincidit i retorna la posició final dels caràcters idèntics consecutius.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` comença a la posició següent al parèntesi esquerre i retorna la posició del parèntesi dret corresponent. Admet anidament i escapament amb barra invertida; si falta el parèntesi dret, retorna `-1`. L'opció `skip(src, i, cc)` retorna l'últim índex que cal ometre, i `stop(cc)` permet finalitzar abans a l'àmbit més extern; si s'activa dins d'un anidament, retorna `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapa els caràcters especials d'un text HTML.
+@README.md/ckb/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan پشکنینی کاراکتەر و ڕووناکردنەوە
+vsU_ee5OYyP3uVoDsd7Uqg ئامرازێکی تەواو JS کە هاوبەشی شیکەرەوەی Markdown و فۆرموولە بیرکارییەکانە. بەپێی پێویستی دەهێنرێتە ناو؛ شیکەرەوە، ستایل یان فۆنت بار ناکات.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ژێرنووسەکان بەپێی یەکەی کۆدی UTF-16 ـی زنجیرەی JavaScript هەژمار دەکرێن و دەتوانرێن ڕاستەوخۆ بۆ `slice` بنێردرێن.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` لە `i` دەست پێ دەکات و یەکەم شوێنی کە `match(کۆدی کاراکتەر)` پێی پەیوەندی ناکات دەگەڕێنێتەوە؛ کاتێک تا کۆتایی زنجیرەکە دەگات، درێژی زنجیرەکە دەگەڕێنێتەوە.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` بۆشایی و تەب دەپەڕێنێتەوە. `runEnd(src, i, cc)` لەو کاراکتەرەی پێشتر هاوترا کراوە دەست پێ دەکات و شوێنی کۆتاییی کاراکتەرە یەکسانە بەردەوامەکان دەگەڕێنێتەوە.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` لە شوێنی دوای قەڵەمی چەپەوە دەست پێ دەکات و شوێنی قەڵەمی ڕاستی هاوترا دەگەڕێنێتەوە. هاوتراکردنی ناو ناو و ڕووناکردنەوە بە پشتبەند پشتگیری دەکات؛ کاتێک قەڵەمی ڕاست نەبێت، `-1` دەگەڕێنێتەوە. `skip(src, i, cc)` ـی هەڵبژاردەیی کۆتا ژێرنووسی پێویست بۆ پەڕاندن دەگەڕێنێتەوە، `stop(cc)` لە ئاستی دەرەوە ڕێگە بە کۆتاییهێنانی پێشوەخت دەدات، بەڵام ئەگەر لە هاوتراکردنی ناودا هەڵبگیرسێت، `-1` دەگەڕێنێتەوە.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` کاراکتەرە تایبەتەکانی ناو دەقی HTML ڕوونادەوە.
+@README.md/cs/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan – skenování znaků a escapování
+vsU_ee5OYyP3uVoDsd7Uqg Čistě JS nástroj sdílený analyzátorem Markdownu i matematických vzorců. Importujte ho jen podle potřeby – nenačítá analyzátory, styly ani písma.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indexy se počítají podle UTF-16 kódových jednotek řetězce v JavaScriptu; lze je předat přímo do `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` začne od `i` a vrátí první pozici, kde znak nesplňuje `match(kód_znaku)`; při dojetí na konec vrátí délku řetězce.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` přeskočí mezery a tabulátory. `runEnd(src, i, cc)` začne od prvního shodného znaku a vrátí pozici konce souvislého úseku stejných znaků.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` začne za levou závorkou a vrátí pozici párové pravé závorky. Podporuje vnořování i escapování zpětným lomítkem; při chybějící pravé závorce vrátí `-1`. Volitelné `skip(src, i, cc)` vrací poslední index, který je třeba přeskočit; `stop(cc)` dovolí předčasné ukončení v nejvyšší úrovni, zatímco ve vnořeném kontextu vyvolá návrat hodnoty `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapuje speciální znaky v textu HTML.
+@README.md/cy/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Sganio nodau ac ymgymeriad
+vsU_ee5OYyP3uVoDsd7Uqg Offer JS pur a rennir rhwng dadansoddwr Markdown a fformiwlâu mathemategol. Mewnforiwch yn ôl angen, heb lwytho dadansoddwr, arddulliau nac ffontiau.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Cyfrifir isodion yn ôl unedau cod UTF-16 llinynnau JavaScript, a gellir eu trosglwyddo'n uniongyrchol i `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` yn dechrau o `i`, gan ddychwelyd y safle cyntaf nad yw yn bodloni `match(cod nod)`; pan gyrraedd y diwedd, dychwelir hyd y llinyn.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` yn neidio gofodau a thabiau. `runEnd(src, i, cc)` yn dechrau o'r safle ar ôl y nod a gyfatebwyd, gan ddychwelyd y safle terfynol o'r rhenni cyfartal.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` yn dechrau o'r safle ar ôl y croesau chwith, gan ddychwelyd safle'r croesau dde gyfatebol. Cefnogir nythio ac ymgymeriad â thrawsbar; os yw'r croesau dde ar goll, dychwelir `-1`. Gall `skip(src, i, cc)` ddewisol ddychwelyd yr isod olaf i'w neidio, tra bo `stop(cc)` yn caniatáu gorffen yn gynnar yn yr haen allanol, ond yn achosi dychwelyd `-1` os caiff ei ysgogi mewn nythoedd.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` yn ymgymerad nodau arbennig mewn testun HTML.
+@README.md/da/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Tegenskanning og escaping
+vsU_ee5OYyP3uVoDsd7Uqg Et rent JS-værktøj, der deles mellem Markdown-parsers og parsers til matematikformler. Importeres efter behov uden at indlæse parsers, stiler eller skrifttyper.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeks beregnes ud fra UTF-16-kodeenheder i JavaScript-strengen og kan overføres direkte til `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` starter ved `i` og returnerer positionen for det første tegn, der ikke opfylder `match(tegnkode)`. Når scanningen når slutningen, returneres strengens længde.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` springer over mellemrum og tabulatorer. `runEnd(src, i, cc)` starter ved det matchede tegn og returnerer slutpositionen for de sammenhængende identiske tegn.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` starter ét tegn efter venstre parentes og returnerer positionen for den tilhørende højre parentes. Understøtter indlejring og escaping med backslash; hvis der mangler en højre parentes, returneres `-1`. Den valgfrie `skip(src, i, cc)` returnerer det sidste indeks, der skal springes over, mens `stop(cc)` tillader en tidlig afslutning på det yderste niveau og returnerer `-1`, hvis den udløses i en indlejring.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` undslår specialtegn i HTML-tekst.
+@README.md/de/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Zeichen-Scan und Escape
+vsU_ee5OYyP3uVoDsd7Uqg Ein reines JS-Tool, das von den Parseern für Markdown und mathematische Formeln gemeinsam genutzt wird. Nach Bedarf importieren – Parser, Styles oder Schriftarten werden nicht geladen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indizes werden anhand der UTF-16-Codes von JavaScript-Strings berechnet und können direkt an `slice` übergeben werden.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` beginnt bei `i` und gibt die Position des ersten Zeichens zurück, für das `match(Zeichencode)` nicht erfüllt ist; am Ende des Strings wird dessen Länge zurückgegeben.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` überspringt Leerzeichen und Tabulatoren. `runEnd(src, i, cc)` beginnt beim bereits passenden Zeichen und gibt die Endposition der Folge identischer Zeichen zurück.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` beginnt an der Position nach der linken Klammer und gibt die Position der passenden rechten Klammer zurück. Verschachtelungen und Backslash-Escapes werden unterstützt; bei fehlender rechter Klammer wird `-1` zurückgegeben. Der optionale `skip(src, i, cc)` liefert den letzten zu überspringenden Index; `stop(cc)` erlaubt im äußersten Bereich ein vorzeitiges Beenden und löst in verschachtelten Bereichen `-1` aus.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escaptet Sonderzeichen im HTML-Text.
+@README.md/el/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Σαρώση χαρακτήρων και καταφυγή
+vsU_ee5OYyP3uVoDsd7Uqg Ένα καθαρό εργαλείο JS που χρησιμοποιείται από κοινού από τον αναλυτή Markdown και των μαθηματικών τύπων. Εισαγάγετε μόνο όσα χρειάζεστε· δεν φορτώνει αναλυτές, ύφος ή γραμματοσειρές.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Οι δείκτες υπολογίζονται βάσει των στοιχείων UTF-16 της συμβολοσειράς JavaScript και μπορούν να περαστούν απευθείας στο `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ξεκινά από το `i` και επιστρέφει τη θέση όπου ο πρώτος χαρακτήρας δεν πληροί το `match(κωδικός χαρακτήρα)`· όταν φτάσει στο τέλος, επιστρέφει το μήκος της συμβολοσειράς.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` παραλείπει κενά και υποστροφές. Το `runEnd(src, i, cc)` ξεκινά από τον χαρακτήρα που έχει ήδη ταιριάξει και επιστρέφει τη θέση λήξης των συνεχόμενων ίδιων χαρακτήρων.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ξεκινά από τη θέση αμέσως μετά το αριστερό παρενθέτι και επιστρέφει τη θέση της αντίστοιχης δεξιάς παρενθέσεως. Υποστηρίζει εμβάθυνση και καταφυγή με υποστροφή· αν λείπει η δεξιά παρένθεση, επιστρέφει `-1`. Προαιρετικά, το `skip(src, i, cc)` επιστρέφει τον τελευταίο δείκτη που πρέπει να παραλειφθεί, ενώ το `stop(cc)` επιτρέπει πρόωρη ολοκλήρωση στο εξωτερικό επίπεδο· αν ενεργοποιηθεί σε εμβάθυνση, επιστρέφει `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` πραγματοποιεί καταφυγή των ειδικών χαρακτήρων σε ένα κείμενο HTML.
+@README.md/en/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Character scanning and escaping
+vsU_ee5OYyP3uVoDsd7Uqg Pure JS utilities shared by the Markdown and math formula parsers. Import on demand without loading parsers, styles, or fonts.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indices are based on UTF-16 code units in JavaScript strings and can be passed directly to `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` starts at `i` and returns the position of the first character that does not satisfy `match(characterCode)`, or the string length if the end is reached.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` skips spaces and tabs. `runEnd(src, i, cc)` starts at an already matched character and returns the end position of the run of identical characters.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` starts one position after the opening bracket and returns the position of the matching closing bracket. It supports nesting and backslash escapes, and returns `-1` if the closing bracket is missing. The optional `skip(src, i, cc)` returns the last index to skip; `stop(cc)` allows early termination at the outermost level, but if triggered at a nested level, `pairEnd` returns `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapes special characters in HTML text.
+@README.md/eo/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Ĉaraktara skanado kaj eskapado
+vsU_ee5OYyP3uVoDsd7Uqg Pura JS-ilo komuna por la analiziloj de Markdown kaj matematikaj formuloj. Importu laŭbezone; ĝi ne ŝarĝas analizilojn, stilojn aŭ tiparojn.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Subindicoj estas kalkulitaj laŭ la UTF-16-koderoj de JavaScript-ĉenoj kaj povas esti rekte pasigitaj al `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` komencas ĉe `i` kaj returnas la unuan pozicion, kie `match(ĉaraktara kodo)` ne plu kongruas; se la skanado atingas la finon, ĝi returnas la longon de la ĉeno.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` preterlasas spacojn kaj tabulojn. `runEnd(src, i, cc)` komencas ĉe jam kongrua signo kaj returnas la finan pozicion de sinsekvaj samaj signoj.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` komencas ĉe la signo post la maldekstra krampo kaj returnas la pozicion de la kongrua dekstra krampo. Ĝi subtenas nestadon kaj eskapadon per backslash; se mankas dekstra krampo, ĝi returnas `-1`. La opcia `skip(src, i, cc)` returnas la lastan subindicon por preterlasi; `stop(cc)` permesas antaŭan ĉesigon en la plej ekstera nivelo, sed en nestita kunteksto ĝi returnas `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskapas specialajn signojn en HTML-teksto.
+@README.md/es/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Escaneo y escapado de caracteres
+vsU_ee5OYyP3uVoDsd7Uqg Herramienta en JS puro compartida por los analizadores de Markdown y de fórmulas matemáticas. Importe solo lo que necesite; no carga analizadores, estilos ni fuentes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Los índices se calculan en unidades de código UTF-16 de las cadenas de JavaScript y pueden pasarse directamente a `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` comienza en `i` y devuelve la posición del primer carácter que no satisface `match(código de carácter)`; al llegar al final, devuelve la longitud de la cadena.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` omite espacios y tabuladores. `runEnd(src, i, cc)` comienza desde el carácter ya coincidido y devuelve la posición final de la racha de caracteres idénticos.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` comienza un carácter después del paréntesis de apertura y devuelve la posición del paréntesis de cierre emparejado. Admite anidamiento y escapado con barra invertida; si falta el paréntesis de cierre, devuelve `-1`. La función opcional `skip(src, i, cc)` devuelve el último índice que debe omitirse; `stop(cc)` permite terminar antes en el nivel más externo, pero si se activa en un contexto anidado, devuelve `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapa los caracteres especiales en un texto HTML.
+@README.md/et/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan – märgiskaneerimine ja escape’amine
+vsU_ee5OYyP3uVoDsd7Uqg Markdowni ja matemaatiliste valemite analüsaatoritele ühine puhta JS-i tööriist. Impordi vajadusel; analüsaatorit, stiile ega fonte ei laadita.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksid arvutatakse JavaScripti stringi UTF-16 koodielementide järgi ja neid saab otse funktsioonile `slice` edastada.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` alustab positsioonist `i` ja tagastab esimese positsiooni, kus `match(märgikood)` ei kehti; lõpu saavutamisel tagastab stringi pikkuse.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` hüppab tühikud ja tabulaatorid üle. `runEnd(src, i, cc)` alustab juba sobitatud märgist ja tagastab järjestikuste samade märkide lõpppositsiooni.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` alustab vasaku sulgu järgmisest positsioonist ja tagastab vastava parema sulgu asukoha. Toetab pesastamist ja tagasilõikuga escape’imist; parema sulgu puudumisel tagastab `-1`. Valikuline `skip(src, i, cc)` tagastab viimase, vahele jätmist vajava indeksite positsiooni; `stop(cc)` lubab väliskihis ennetähtaegset lõpetamist, kuid pesastumise korral tagastab `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escape’ab HTML-teksti erimärke.
+@README.md/eu/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Karaktere-eskanatzea eta ihesketa
+vsU_ee5OYyP3uVoDsd7Uqg Markdown eta formula matematikoen analisagailuek partekatzen duten JS tresna hutsa. Behar bezala inportatzen da; ez du analisagailuak, estiloak edo letra-tipoak kargatzen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indizeak JavaScripteko kateen UTF-16 kodo-elementuen arabera kalkulatzen dira, eta zuzenean `slice`-era pasa daitezke.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` funtzioak `i`-tik abiatuta, `match(karaktere-kodea)` bete ez duen lehen posizioa itzultzen du, eta amaierara iristen denean katearen luzera itzultzen du.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` funtzioak zuriuneak eta tabuladoreak gainditzen ditu. `runEnd(src, i, cc)` funtzioak, parekatutako karakteretik abiatuta, karaktere berberen segidaren amaiera-posizioa itzultzen du.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` funtzioak ezkerreko parentesiaren ondoko posiziotik abiatuta, parekatutako eskuineko parentesiaren posizioa itzultzen du. Sarekatzea eta atzaparraren bidezko ihesketa onartzen ditu. Eskuineko parentesirik ez dagoenean, `-1` itzultzen du. Aukeran, `skip(src, i, cc)` funtzioak gainditu beharreko azken indizea itzultzen du. `stop(cc)` funtzioak kanpo-geruzan goiztik amaitzea ahalbidetzen du. Sarekatzean aktibatzen bada, `-1` itzultzen du.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` funtzioak HTML testuko karaktere bereziak HTML-ihes-ikurrak gisa bihurtzen ditu.
+@README.md/fa/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan اسکن و اسکیپ کاراکترها
+vsU_ee5OYyP3uVoDsd7Uqg ابزار خالص JS مشترک بین تجزیه‌گر Markdown و تجزیه‌گر فرمول‌های ریاضی. به‌موقع وارد می‌شود؛ تجزیه‌گر، سبک یا فونت بارگذاری نمی‌کند.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg شاخص‌ها بر اساس کدهای UTF-16 رشته‌های JavaScript محاسبه می‌شوند و مستقیماً قابل انتقال به `slice` هستند.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` از موقعیت `i` شروع می‌کند و اولین موقعیتی را که `match(کد کاراکتر)` را برآورده نمی‌کند برمی‌گرداند؛ اگر تا انتها پیش برود، طول رشته را برمی‌گرداند.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` فاصله‌ها و کاراکترهای Tab را رد می‌کند. `runEnd(src, i, cc)` از کاراکترهای مطابقت‌یافته شروع کرده و موقعیت پایان کاراکترهای یکسان متوالی را برمی‌گرداند.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` از یک موقعیت پس از پرانتز چپ شروع کرده و موقعیت پرانتز راست متناظر را برمی‌گرداند. از تودرتو بودن و اسکیپ با بک‌اسلش پشتیبانی می‌کند؛ در نبود پرانتز راست، `-1` برمی‌گرداند. تابع اختیاری `skip(src, i, cc)` آخرین شاخصی را که باید رد شود برمی‌گرداند؛ `stop(cc)` در لایهٔ بیرونی پایان زودهنگام را ممکن می‌سازد، اما در حالت تودرتو باعث بازگشت `-1` می‌شود.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` کاراکترهای ویژه در متن HTML را اسکیپ می‌کند.
+@README.md/fi/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan merkkien skannaus ja escape
+vsU_ee5OYyP3uVoDsd7Uqg Markdown- ja matemaattisten kaavojen analysoijien yhteinen puhdas JS-työkalu. Tuodaan tarpeen mukaan; analysoijaa, tyylejä tai fontteja ei ladata.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Alaindeksi lasketaan JavaScript-merkkijonon UTF-16-koodielementtien perusteella ja voidaan siirtää suoraan `slice`-funktiolle.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` alkaa kohdasta `i` ja palauttaa ensimmäisen sijainnin, jossa `match(merkkikoodi)` ei täydy; jos skannaus yltää loppuun, se palauttaa merkkijonon pituuden.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ohittaa välilyönnit ja sarkainmerkit. `runEnd(src, i, cc)` alkaa jo sovitusta merkistä ja palauttaa peräkkäisten samojen merkkien loppusijainnin.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` alkaa vasemman sulkumerkin jälkeisestä kohdasta ja palauttaa vastaavan oikean sulkumerkin sijainnin. Tukee lomakkeita ja takapilkun escapea; jos oikea sulkumerkki puuttuu, palauttaa `-1`. Valinnainen `skip(src, i, cc)` palauttaa ohitettavan viimeisen indeksin, ja `stop(cc)` sallii varhaisen päättymisen ylimmällä tasolla, mutta palauttaa `-1`, jos se laukeaa lomakkeessa.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` esikäsittelee HTML-tekstin erikoismerkit.
+@README.md/fr/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan  Scan de caractères et échappement
+vsU_ee5OYyP3uVoDsd7Uqg Outil JS pur partagé entre l'analyseur Markdown et l'analyseur de formules mathématiques. Importez-le uniquement si nécessaire ; aucun analyseur, style ni police n'est chargé.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg L'indice est calculé en unités UTF-16 de la chaîne JavaScript et peut être directement passé à `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` commence à partir de `i` et renvoie la position du premier caractère ne satisfaisant pas `match(code du caractère)` ; en atteignant la fin, il renvoie la longueur de la chaîne.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ignore les espaces et les tabulations. `runEnd(src, i, cc)` commence à partir du caractère déjà apparié et renvoie la position de fin des caractères identiques consécutifs.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` démarre à la position immédiatement après la parenthèse ouvrante et renvoie la position de la parenthèse fermante appariée. Prend en charge l'imbrication et l'échappement par antislash ; en l'absence de parenthèse fermante, renvoie `-1`. La fonction optionnelle `skip(src, i, cc)` renvoie le dernier indice à ignorer ; `stop(cc)` autorise une fin anticipée au niveau le plus externe et, si déclenchée en imbrication, renvoie `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` échappe les caractères spéciaux dans le texte HTML.
+@README.md/ga/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan: scan carachtar agus sceitheadh
+vsU_ee5OYyP3uVoDsd7Uqg Uirlisí JS íon a roinntear idir an t-analaitheoir Markdown agus an t-analaitheoir foirmle matamaitice. Iompórtáil de réir mar is gá; ní luchtófar anailítí, stíleanna ná clónna.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Ríomhtar na híosscríbhinní de réir aonaid chód UTF-16 shreang JavaScript, agus féadfar iad a sheoladh go díreach chuig `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` tosóidh ag `i` agus tabharfaidh sé an chéad suíomh nach gcomhlíonann `match(cód carachtair)`; nuair a shroichtear deireadh na sreinge, tabharfar fad na sreinge ar ais.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` léimeann thar spásanna agus comharthaí tablaí. `runEnd(src, i, cc)` tosóidh ag an gcarachtar a mhothaítear cheana agus tabharfaidh sé suíomh deireadh na gcarachtar comhionanna as a chéile.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` tosóidh ag an suíomh atá an cheann tar éis na cluaisce ar chlé agus tabharfaidh sé suíomh na cluaisce ar dheis chomhfhreagrach. Tacaíonn sé le neadú agus le sceitheadh le heascain; má mhaileann an cluaisce ar dheis, tabharfar `-1`. I gcás an roghanna `skip(src, i, cc)`, tabharfar an t-íosscríbhinn dheireanach le léim thar; ceadaíonn `stop(cc)` deireadh luaithe ag an leibhéal is airde, ach má tharlaíonn sé i neadú, tabharfar `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` athraíonn carachtair speisialta i dteacs HTML go haighnéisí.
+@README.md/gd/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan sganaich caractaran agus iad a chur an cèill
+vsU_ee5OYyP3uVoDsd7Uqg Uirlis JS fìor-ghlan a tha air a roinn eadar an dàiliche Markdown agus an dàiliche foirmlean matamataigeach. Thoir a-steach a rèir feuma; cha tèid an dàiliche, na stoidhlichean no na cruthan-clò a luchdadh.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Thèid fo-thomhaisean obrachadh a rèir bhuidhnean UTF-16 sreang JavaScript, agus faodar an cur gu dìreach gu `slice`.
+UHfDTznOI-dj0xZpA_yRlw Tha `scanWhile(src, i, match)` a’ tòiseachadh bho `i` agus a’ tilleadh a’ chiad shuidheachaidh far nach eil `match(còd-charactair)` air a choileanadh; ma ruigeas e deireadh na sreanga, tilleidh e fad na sreanga.
+gh-xRVRtSa4rubejcTNeMw Tha `skipWs(src, i)` a’ leigeil seachad spàsan agus tabaichean. Tha `runEnd(src, i, cc)` a’ tòiseachadh bho charactar a chaidh a choileanadh mar-thà agus a’ tilleadh suidheachadh deireadh nan caractaran co-ionann a tha ri taobh a chèile.
+OEvyCKQrUvOMBSoUXchQbw Tha `pairEnd(src, start, left, right, skip, stop)` a’ tòiseachadh aon shuidheachadh às dèidh na h-àirneis chlì agus a’ tilleadh suidheachadh na h-àirneis dheise co-fhreagarrach. Tha e a’ toirt taic do shreathachadh agus caractaran air an cur an cèill le slàn-chas; ma tha àirneas dheise a dhìth, tilleidh e `-1`. Leigidh an roghainn `skip(src, i, cc)` leis an t-ìre mu dheireadh a thèid a leigeil seachad a thilleadh; leigidh `stop(cc)` le crìoch tràth aig an ìre as àirde, ach ma thèid a ghairm taobh a-staigh sreathachaidh, tilleidh e `-1`.
+QThQLLeDDkZmb36PvQhsIw Tha `escHtml(text)` a’ cur caractaran sònraichte ann an teacsa HTML an cèill.
+@README.md/gl/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan – Escaneo e fuxeamento de caracteres
+vsU_ee5OYyP3uVoDsd7Uqg Ferramentas puras de JS compartidas polo parser de Markdown e polo parser de fórmulas matemáticas. Impórtanse segundo a necesidade, sen cargar parsers, estilos nin fontes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Os subíndices calcúlanse en unidades de código UTF-16 de cadeas de JavaScript e poden pasar directamente a `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` comeza en `i`, devolve a posición do primeiro carácter que non cumpre `match(código do carácter)` e, ao escanear ata o final, devolve a lonxitude da cadea.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` salta espazos e tabuladores. `runEnd(src, i, cc)` comeza no carácter xa emparellado e devolve a posición final da serie de caracteres idénticos.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` comeza na posición seguinte ao paréntese esquerdo e devolve a posición do paréntese dereito emparellado. Admite anidamento e fuxeamento con barra invertida; se falta o paréntese dereito, devolve `-1`. A función opcional `skip(src, i, cc)` devolve o último subíndice a saltar; `stop(cc)` permite rematar por adiante no nivel máis exterior e, se se activa nun contexto anidado, devolve `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` fuxa os caracteres especiais do texto HTML.
+@README.md/gu/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan અક્ષર સ્કેનિંગ અને એસ્કેપિંગ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown અને ગણિતીય સૂત્ર વિશ્લેષકો દ્વારા સામાન્ય રીતે વપરાતું શુદ્ધ JS ટૂલ. જરૂર પ્રમાણે import કરવામાં આવે છે; વિશ્લેષક, શૈલી કે ફોન્ટ લોડ થતા નથી.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ઇન્ડેક્સ JavaScript સ્ટ્રિંગના UTF-16 કોડ યુનિટ્સ પ્રમાણે ગણવામાં આવે છે અને સીધા જ `slice` માં પાસ કરી શકાય છે.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` પરથી શરૂ થઈને પહેલા એવા સ્થાનને પાછું આપે છે જ્યાં `match(અક્ષર-કોડ)` સંતોષાતું નથી; અંત સુધી સ્કેન થાય ત્યારે સ્ટ્રિંગની લંબાઈ પાછી આપે છે.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ખાલી જગ્યાઓ અને ટેબ્સ છોડી દે છે. `runEnd(src, i, cc)` પહેલાંથી મેળ ખાધેલા અક્ષરથી શરૂ થઈને સતત સમાન અક્ષરોના અંતનું સ્થાન પાછું આપે છે.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ડાબા કૌંસ પછીના અક્ષરથી શરૂ થઈને મેળ ખાતા જમણા કૌંસનું સ્થાન પાછું આપે છે. નેસ્ટિંગ અને બેકસ્લેશ એસ્કેપિંગને સમર્થન આપે છે; જમણું કૌંસ ગુમ હોય તો `-1` પાછું આપે છે. વૈકલ્પિક `skip(src, i, cc)` છોડવાના છેલ્લા ઇન્ડેક્સને પાછું આપે છે; `stop(cc)` બાહ્ય સ્તરે વહેલું સમાપ્ત થવાની મંજૂરી આપે છે, જ્યારે નેસ્ટિંગમાં ટ્રિગર થાય તો `-1` પાછું આપે છે.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML ટેક્સ્ટમાંના વિશેષ અક્ષરોને એસ્કેપ કરે છે.
+@README.md/he/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan סריקת תווים והימלטות
+vsU_ee5OYyP3uVoDsd7Uqg כלי JS טהור המשותף למנתח Markdown ולמנתח נוסחאות מתמטיות. יש לייבא לפי הצורך, ללא טעינת המנתח, העיצובים או הגופנים.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg האינדקסים מחושבים לפי קודי UTF-16 של מחרוזת JavaScript, וניתן להעבירם ישירות ל-`slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` מתחיל מ-`i` ומחזיר את המיקום הראשון שבו התו אינו עומד ב-`match(קוד התו)`; אם הסריקה מגיעה לסוף, הוא מחזיר את אורך המחרוזת.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` מדלג על רווחים ומקשים טאב. `runEnd(src, i, cc)` מתחיל מהתו שכבר התאים ומחזיר את מיקום הסוף של רצף התווים הזהים.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` מתחיל מהתו שמיד אחרי הסוגר הפותח ומחזיר את מיקום הסוגר הנגזר המתאים. תומך בשיבוץ והימלטות באמצעות מקש חטיף; אם חסר הסוגר הנגזר, מחזיר `-1`. `skip(src, i, cc)` אופציונלי, המחזיר את האינדקס האחרון שיש לדלג עליו; `stop(cc)` מאפשר סיום מוקדם ברמה החיצונית ביותר, ואילו אם הופעל במבנה משובץ מחזיר `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ממלט תווים מיוחדים בטקסט HTML.
+@README.md/hi/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan कैरेक्टर स्कैनिंग और एस्केपिंग
+vsU_ee5OYyP3uVoDsd7Uqg Markdown और गणितीय सूत्र पार्सर द्वारा साझा किया गया शुद्ध JS टूल। आवश्यकता अनुसार इम्पोर्ट करें, पार्सर, स्टाइल या फ़ॉन्ट लोड नहीं होते।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg सबस्क्रिप्ट की गणना JavaScript स्ट्रिंग के UTF-16 कोड यूनिट्स के आधार पर होती है, इसे सीधे `slice` में पास किया जा सकता है।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` से शुरू होकर पहले ऐसे स्थान को लौटाती है जहाँ `match(कैरेक्टर कोड)` संतुष्ट नहीं होता; अंत तक पहुँचने पर स्ट्रिंग की लंबाई लौटाती है।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` स्पेस और टैब स्किप करता है। `runEnd(src, i, cc)` पहले से मैच किए गए कैरेक्टर से शुरू होकर लगातार समान कैरेक्टर की समाप्ति स्थिति लौटाता है।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` बाएँ ब्रैकेट के अगली स्थिति से शुरू होकर मैचिंग दाएँ ब्रैकेट की स्थिति लौटाती है। नेस्टिंग और बैकस्लैश एस्केपिंग का समर्थन होती है; दाएँ ब्रैकेट न मिलने पर `-1` लौटाती है। वैकल्पिक `skip(src, i, cc)` स्किप किए जाने वाले अंतिम इंडेक्स को लौटाता है, `stop(cc)` बाहरी स्तर पर समय से पहले समाप्ति की अनुमति देता है, नेस्टिंग में ट्रिगर होने पर `-1` लौटाता है।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML टेक्स्ट में विशेष कैरेक्टर्स को एस्केप करता है।
+@README.md/hr/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan skeniranje znakova i eskapiranje
+vsU_ee5OYyP3uVoDsd7Uqg Čisti JS-alat koji koriste Markdown i parser matematičkih formula. Uvozite ga po potrebi; ne učitava parse, stilove ni fontove.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksi se izračunavaju prema UTF-16 kodnim elementima JavaScriptovih nizova i mogu se izravno proslijediti funkciji `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` kreće od `i` i vraća prvu poziciju na kojoj znak ne zadovoljava uvjet `match(kod_znaka)`; ako dođe do kraja, vraća duljinu niza.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` preskaže razmake i tabove. `runEnd(src, i, cc)` kreće od već podudarenog znaka i vraća krajnju poziciju uzastopnih jednakih znakova.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` kreće od pozicije odmah nakon lijevog zagrade i vraća poziciju odgovarajuće desne zagrade. Podržava ugniježđivanje i eskapiranje nazadnom kosi; ako desna zagrada nedostaje, vraća `-1`. Opcionalna funkcija `skip(src, i, cc)` vraća posljednji indeks koji treba preskočiti, dok `stop(cc)` dopušta prijevremeni završetak na najvišoj razini, a ako se potakne u ugniježđenom kontekstu, vraća `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskapira posebne znakove u HTML tekstu.
+@README.md/hu/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan karakter-olvasás és escape
+vsU_ee5OYyP3uVoDsd7Uqg Közös, tiszta JS-eszköz a Markdown- és a matematikai formulaelemzők számára. Igény szerint importálható; nem tölt be elemzőt, stílust vagy betűtípust.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Az indexek a JavaScript-karakterlánc UTF-16-kódjegyegységei alapján számítva, közvetlenül átadhatók a `slice` függvénynek.
+UHfDTznOI-dj0xZpA_yRlw A `scanWhile(src, i, match)` az `i` pozíciótól indulva visszaadja az első olyan pozíciót, ahol a `match(karakterkód)` már nem teljesül; végigolvasás esetén a karakterlánc hosszát adja vissza.
+gh-xRVRtSa4rubejcTNeMw A `skipWs(src, i)` átugorja a szóközöket és a tabulátorokat. A `runEnd(src, i, cc)` a már illeszkedett karaktertől indulva visszaadja az azonos karakterek sorozatának végpozícióját.
+OEvyCKQrUvOMBSoUXchQbw A `pairEnd(src, start, left, right, skip, stop)` a bal zárójelet követő pozíciótól indulva visszaadja a párosító jobb zárójelet. Támogatja a beágyazást és a backslash-escape-t; hiányzó jobb zárójeleset `-1`-et ad vissza. Az opcionális `skip(src, i, cc)` az utolsó átugrandó indexet adja vissza, a `stop(cc)` a legkülső szinten lehetővé teszi a korai lezárást, beágyazott szinten pedig `-1`-et ad vissza.
+QThQLLeDDkZmb36PvQhsIw Az `escHtml(text)` escapeeli az HTML-szöveg speciális karaktereit.
+@README.md/hy/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Գրանիշների սկանավորում և էսկեյպինգ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown-ի և մաթեմատիկական բանաձևերի վերլուծիչների համար նախատեսված զուտ JS գործիք։ Ըստ կարիքի ներմուծվում է՝ չբեռնելով վերլուծիչները, ոճաբանությունը կամ տառատեսակները։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Ներդիրները հաշվարկվում են JavaScript-ի շարքերի UTF-16 կոդային տարրերով և կարող են անմիջապես փոխանցվել `slice`-ին։
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)`-ը `i` դիրքից սկսած վերադարձնում է առաջին այն դիրքը, որտեղ `match(գրանիշի կոդը)` պայմանը չի բավարարվում, իսկ եթե հասնում է շարքի վերջին՝ վերադարձնում է շարքի երկարությունը։
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)`-ը բաց թողնում է բացատներն ու տաբուլյացիաները։ `runEnd(src, i, cc)`-ը արդեն համապատասխանեցված գրանիշից սկսած վերադարձնում է նույն գրանիշի անընդմեջ հատվածի ավարտի դիրքը։
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)`-ը ձախ կոճղակից հաջորդող դիրքից սկսած վերադարձնում է համապատասխան աջ կոճղակի դիրքը։ Աջակցում է ներդրումներին և հակառակ շեղագծով էսկեյպինգին, իսկ աջ կոճղակի բացակայության դեպքում վերադարձնում է `-1`։ Ընտրովի `skip(src, i, cc)`-ը վերադարձնում է բաց թողնվող վերջին ներդիրը, իսկ `stop(cc)`-ը գլխավոր մակարդակի վրա թույլ է տալիս վաղաժամ ավարտել, սակայն ներդրման դեպքում վերադարձնում է `-1`։
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)`-ը էսկեյպ է անում HTML տեքստի հատուկ գրանիշները։
+@README.md/id/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan pemindaian karakter dan pengescapean
+vsU_ee5OYyP3uVoDsd7Uqg Alat JS murni yang digunakan bersama oleh parser Markdown dan rumus matematika. Impor sesuai kebutuhan; tidak memuat parser, gaya, atau font.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeks dihitung berdasarkan kode UTF-16 string JavaScript, dan dapat langsung diteruskan ke `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` mulai dari `i`, mengembalikan posisi pertama di mana `match(kode-karakter)` tidak terpenuhi; jika mencapai akhir, mengembalikan panjang string.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` melewati spasi dan tab. `runEnd(src, i, cc)` mulai dari karakter yang sudah cocok, mengembalikan posisi akhir dari deretan karakter identik yang berurutan.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` mulai dari posisi setelah tanda kurung kiri, mengembalikan posisi tanda kurung kanan yang berpasangan. Mendukung penelusuran bersarang dan pengescapean backslash; jika tanda kurung kanan tidak ditemukan, mengembalikan `-1`. `skip(src, i, cc)` opsional mengembalikan indeks terakhir yang harus dilewati, sedangkan `stop(cc)` memungkinkan penyelesaian lebih awal di tingkat terluar, tetapi jika dipicu dalam konteks bersarang, mengembalikan `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` mengescape karakter khusus dalam teks HTML.
+@README.md/is/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan stafsíun og flýting
+vsU_ee5OYyP3uVoDsd7Uqg Hreint JS-verkfæri sem deilt er á milli Markdown- og stærðfræðiformúlum útskýrara. Innleiðað aðeins þegar þörf krefur; engin útskýrari, stílar né leturgerðir hlaðnar.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Undirvísir er reiknaður út frá UTF-16-kóðaeiningum JavaScript-strengs og má senda beint til `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` byrjar við `i` og skilar fyrsta staðnum þar sem `match(stafkóði)` er ekki uppfyllt; þegar komist er að enda strengsins skilar hún lengd hans.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` sleppur yfir blanki og töflustöfum. `runEnd(src, i, cc)` byrjar við stafinn sem þegar er samsvöruð og skilar lokastað samfelldra eins stafa.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` byrjar við stafinn strax eftir vinstri klombruna og skilar stað samsvarandi hægri klombru. Styður flækjustig og flýtingu með bakstafi; ef hægri klombruna vantar skilar `-1`. Valfrjáls `skip(src, i, cc)` skilar síðasta undirvísi sem á að sleppa yfir; `stop(cc)` leyfir tímaáð lokun á ysta stigi, en ef hún er vakin inni í flækjustigi skilar `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` flýr sérstaka stafi í HTML-texta.
+@README.md/it/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Scansione dei caratteri ed escape
+vsU_ee5OYyP3uVoDsd7Uqg Strumento JS puro condiviso tra il parser Markdown e il parser di formule matematiche. Importa in base alle esigenze: non carica parser, stili o font.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg L'indice è calcolato in base alle code unit UTF-16 della stringa JavaScript e può essere passato direttamente a `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` parte da `i` e restituisce la posizione del primo carattere per cui `match(codice del carattere)` non è soddisfatta; se raggiunge la fine, restituisce la lunghezza della stringa.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` salta spazi e tabulazioni. `runEnd(src, i, cc)` parte dal carattere già abbinato e restituisce la posizione finale della sequenza di caratteri identici consecutivi.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` parte dalla posizione successiva alla parentesi aperta e restituisce la posizione della parentesi chiusa corrispondente. Supporta annidamenti ed escape con backslash; in assenza di parentesi chiusa, restituisce `-1`. Il facoltativo `skip(src, i, cc)` restituisce l'ultimo indice da saltare; `stop(cc)` consente un'interruzione anticipata solo al livello più esterno, mentre se attivata durante un annidamento restituisce `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` applica l'escape ai caratteri speciali in un testo HTML.
+@README.md/ja/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan 文字スキャンとエスケープ
+vsU_ee5OYyP3uVoDsd7Uqg Markdownと数式パーサーで共通使用する純JSツール。必要に応じてインポートするだけで、パーサー・スタイル・フォントは読み込まれません。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg インデックスはJavaScript文字列のUTF-16コードユニットに基づいて計算され、`slice`に直接渡せます。
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` は `i` からスキャンを開始し、`match(文字コード)` を満たさない最初の位置を返します。末尾までスキャンした場合は文字列の長さを返します。
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` はスペースとタブをスキップします。`runEnd(src, i, cc)` はマッチした文字の位置から開始し、連続する同じ文字の終了位置を返します。
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` は左括弧の1つ後の位置から開始し、対応する右括弧の位置を返します。ネストおよびバックスラッシュエスケープに対応し、右括弧が欠けている場合は `-1` を返します。オプションの `skip(src, i, cc)` はスキップ対象の最後のインデックスを返し、`stop(cc)` は最外層では早期終了を許可しますが、ネスト内でトリガーされた場合は `-1` を返します。
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` はHTMLテキスト内の特殊文字をエスケープします。
+@README.md/ka/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan სიმბოლოების სკანირება და ესკეიპი
+vsU_ee5OYyP3uVoDsd7Uqg Markdown-ისა და მათემატიკური ფორმულების პარსერებისთვის საერთო, სუფთა JS ინსტრუმენტი. იმპორტირდეს საჭიროებისამებრ; პარსერებს, სტილებს ან შრიფტებს არ ტვირთავს.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ინდექსი გამოითვლება JavaScript-ის სტრიქონის UTF-16 კოდურ ელემენტებზე და შეიძლება პირდაპირ გადაეცეს `slice`-ს.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` იწყებს `i`-დან და აბრუნებს პირველ პოზიციას, რომელზეც `match(სიმბოლოს კოდი)` აღარ სრულდება; ბოლომდე მისვლისას აბრუნებს სტრიქონის სიგრძეს.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` უტოვებს სიცარიელეებსა და ტაბებს. `runEnd(src, i, cc)` უკვე შესაბამისი სიმბოლოებიდან იწყებს და აბრუნებს ერთნაირი სიმბოლოების უწყვეტი მონაკვეთის დასასრულის პოზიციას.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` მარცხენა ფრჩხილის შემდეგი პოზიციიდან იწყებს და აბრუნებს შეწყვილებული მარჯვენა ფრჩხილის პოზიციას. მხარს უჭერს ჩაშენებულობასა და უკუდასმით ესკეიპს; მარჯვენა ფრჩხილის არარსებობისას აბრუნებს `-1`-ს. არჩევითი `skip(src, i, cc)` აბრუნებს უგულებელყოფისთვის საჭირო ბოლო ინდექსს, ხოლო `stop(cc)` გარე დონეზე ნებადართავს ნაადრევ დასრულებას, ჩაშენებულ მდგომარეობაში კი ამას `-1`-ით აბრუნებს.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ესკეიპავს HTML ტექსტში არსებულ სპეციალურ სიმბოლოებს.
+@README.md/kk/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan таңбаны сканерлеу және эске алу
+vsU_ee5OYyP3uVoDsd7Uqg Markdown пен математикалық формула талдаушыларына ортақ таза JS құралы. Қажет болғанда ғана импортталады; талдаушыны, стильдерді немесе қаріптерді жүктемейді.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индекстер JavaScript жолының UTF-16 код бірліктері бойынша есептеледі және `slice`-ке тікелей беруге болады.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` функциясы `i` позициясынан бастап, `match(таңба коды)` шартын қанағаттандырмайтын алғашқы позицияны қайтарады; жол соңына жеткенде жол ұзындығын қайтарады.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` бос орын мен табуляцияны өткізіп жібереді. `runEnd(src, i, cc)` сәйкестенген таңбадан бастап, қатарлы бірдей таңбалардың аяқталу позициясын қайтарады.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` сол жақ жақшадан кейінгі бір позициядан бастап, жұптасқан оң жақ жақшаның позициясын қайтарады. Кірістірілген жақшалар мен кері қайырма арқылы эске алуды қолдайды; оң жақ жақша болмаса, `-1` қайтарады. Таңдаулы `skip(src, i, cc)` өткізіп жіберілетін соңғы индексті қайтарады; `stop(cc)` ең сыртқы деңгейде алдын ала аяқтауға мүмкіндік береді, кірістірілген деңгейде іске қосылса, `-1` қайтарады.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML мәтініндегі арнайы таңбаларды эске алады.
+@README.md/km/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan ការស្កេន និងការធ្វើ escape តួអក្សរ
+vsU_ee5OYyP3uVoDsd7Uqg ឧបករណ៍ JS បរិសុទ្ធ ដែលកម្មវិធីវិភាគ Markdown និងរូបមន្តគណិតវិទ្យាប្រើរួមគ្នា។ នាំចូលតាមតម្រូវការ មិនផ្ទុកកម្មវិធីវិភាគ ស្ទីល ឬអក្សរសរសេរទេ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg សន្ទស្សន៍គណនាតាមឯកតាកូដ UTF-16 របស់ខ្សែអក្សរ JavaScript អាចបញ្ជូនទៅ `slice` ដោយផ្ទាល់។
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ចាប់ពី `i` បង្ហាញទីតាំងដំបូងដែល `match(កូដតួអក្សរ)` មិនពិត បើស្កេនដល់ចុងខ្សែអក្សរ នឹងបង្ហាញប្រវែងខ្សែអក្សរ។
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` លំនាស់ចន្លោះ និងតាប។ `runEnd(src, i, cc)` ចាប់ពីតួអក្សរដែលបានត្រូវគ្នា បង្ហាញទីតាំងចប់នៃតួអក្សរដូចគ្នាដែលនៅជាប់គ្នា។
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ចាប់ពីទីតាំងបន្ទាប់ពីក្នុងបញ្ជីឆ្វេង បង្ហាញទីតាំងក្នុងបញ្ជីស្តាំដែលត្រូវគ្នា។ គាំទ្រការបញ្ចូលគ្នា និង escape ដោយបន្ទាត់ទ្រេង បើខ្វះក្នុងបញ្ជីស្តាំ នឹងបង្ហាញ `-1`។ `skip(src, i, cc)` ជម្រើស នឹងបង្ហាញសន្ទស្សន៍ចុងក្រោយដែលត្រូវលំនាស់ រីឯ `stop(cc)` អនុញ្ញាតឱ្យបញ្ចប់មុនពេលកំណត់នៅកម្រិតកំពូល បើកើតឡើងនៅក្នុងការបញ្ចូលគ្នា នឹងបង្ហាញ `-1`។
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ធ្វើ escape តួអក្សរពិសេសនៅក្នុងអត្ថបទ HTML។
+@README.md/kn/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan ಅಕ್ಷರ ಸ್ಕ್ಯಾನಿಂಗ್ ಮತ್ತು ಎಸ್ಕೇಪಿಂಗ್
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ಮತ್ತು ಗಣಿತೀಯ ಸೂತ್ರಗಳ ವಿಶ್ಲೇಷಕಗಳು ಹಂಚಿಕೊಳ್ಳುವ ಶುದ್ಧ JS ಸಾಧನ. ಅಗತ್ಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಆಮದು ಮಾಡಿಕೊಳ್ಳಿ; ವಿಶ್ಲೇಷಕ, ಶೈಲಿ ಅಥವಾ ಅಕ್ಷರರೂಪಗಳನ್ನು ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ಅಧಃಸೂಚಕವನ್ನು JavaScript ಸ್ಟ್ರಿಂಗ್‌ನ UTF-16 ಕೋಡ್ ಎಲಿಮೆಂಟ್‌ಗಳ ಆಧಾರದಲ್ಲಿ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ; ಅದನ್ನು ನೇರವಾಗಿ `slice`ಗೆ ಕಳುಹಿಸಬಹುದು.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ಎಂಬುದು `i`ಯಿಂದ ಪ್ರಾರಂಭಿಸಿ, ಮೊದಲ ಬಾರಿಗೆ `match(ಅಕ್ಷರ-ಕೋಡ್)` ಅನ್ನು ಪೂರೈಸದ ಸ್ಥಾನವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಅಂತ್ಯವನ್ನು ತಲುಪಿದಾಗ ಸ್ಟ್ರಿಂಗ್‌ನ ಉದ್ದವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ಎಂಬುದು ಸ್ಪೇಸ್‌ಗಳು ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳನ್ನು ಹಾರಿಸುತ್ತದೆ. `runEnd(src, i, cc)` ಎಂಬುದು ಈಗಾಗಲೇ ಹೊಂದಿಸಲಾದ ಅಕ್ಷರದಿಂದ ಪ್ರಾರಂಭಿಸಿ, ಸತತವಾಗಿ ಒಂದೇ ಅಕ್ಷರಗಳು ಮುಗಿಯುವ ಸ್ಥಾನವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ಎಂಬುದು ಎಡ ಕೊಲಂಬಿನ ನಂತರದ ಸ್ಥಾನದಿಂದ ಪ್ರಾರಂಭಿಸಿ, ಜೋಡಿಯ ಬಲ ಕೊಲಂಬಿನ ಸ್ಥಾನವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ನೆಸ್ಟಿಂಗ್ ಮತ್ತು ಬ್ಯಾಕ್‌ಸ್ಲ್ಯಾಶ್ ಎಸ್ಕೇಪಿಂಗ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ; ಬಲ ಕೊಲಂಬಿನ ಕಾಣೆಯಾದರೆ `-1` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಐಚ್ಛಿಕವಾದ `skip(src, i, cc)` ಎಂಬುದು ಹಾರಿಸಬೇಕಾದ ಕೊನೆಯ ಅಧಃಸೂಚಕವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; `stop(cc)` ಎಂಬುದು ಅತ್ಯಂತ ಹೊರಪದರದಲ್ಲಿ ಮುಂಗಡವಾಗಿ ಮುಗಿಸಲು ಅನುಮತಿಸುತ್ತದೆ, ಆದರೆ ನೆಸ್ಟಿಂಗ್‌ನಲ್ಲಿ ಪ್ರೇರಿತವಾದರೆ `-1` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ಎಂಬುದು HTML ಪಠ್ಯದಲ್ಲಿನ ವಿಶೇಷ ಅಕ್ಷರಗಳನ್ನು ಎಸ್ಕೇಪ್ ಮಾಡುತ್ತದೆ.
+@README.md/ko/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan 문자 스캔 및 이스케이프
+vsU_ee5OYyP3uVoDsd7Uqg Markdown 및 수식 파서에서 함께 사용하는 순수 JS 도구입니다. 필요에 따라 가져오며 파서, 스타일 또는 글꼴은 로드하지 않습니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg 인덱스는 JavaScript 문자열의 UTF-16 코드 단위로 계산되며, `slice`에 직접 전달할 수 있습니다.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)`는 `i`부터 시작하여 `match(문자 코드)`를 만족하지 않는 첫 번째 위치를 반환하며, 끝까지 스캔한 경우 문자열 길이를 반환합니다.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)`는 공백과 탭을 건너뜁니다. `runEnd(src, i, cc)`는 이미 일치한 문자부터 시작하여 연속된 동일 문자의 종료 위치를 반환합니다.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)`은 왼쪽 괄호 다음 위치부터 시작하여 짝을 이루는 오른쪽 괄호의 위치를 반환합니다. 중첩 및 백슬래시 이스케이프를 지원하며, 오른쪽 괄호가 없으면 `-1`을 반환합니다. 선택 사항인 `skip(src, i, cc)`는 건너뛸 마지막 인덱스를 반환하고, `stop(cc)`는 최상위 수준에서 조기 종료를 허용하며 중첩 상태에서 트리거되면 `-1`을 반환합니다.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)`는 HTML 텍스트의 특수 문자를 이스케이프합니다.
+@README.md/ku/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Skanekirina karakteran û xilasandin
+vsU_ee5OYyP3uVoDsd7Uqg Amelekî tenê JS e ku ji aliyê şîrovekarên Markdown û formûlên matematîkî ve tê bikaranîn. Li gorî pêdiviyê were importkirin; şîrovekar, şêwe an jî tîp bar nake.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeks li gorî kodên UTF-16 ên rêzika JavaScriptê tên hesabkirin û dikarin rasterast bên şandin bo `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ji `i` dest pê dike û cihê yekem ê ku `match(koda karakterê)` pê nîne vedigere; heke heta dawiya rêzikê bigere, dirêjahiya rêzikê vedigere.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` valahî û taban derbas dike. `runEnd(src, i, cc)` ji karakterê ku berê hatiye hevahengkirin dest pê dike û cihê dawiyê yê karakterên yekreng ên li pey hev vedigere.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ji karakterê piştî paranteza çepê dest pê dike û cihê paranteza rastê ya hevaheng vedigere. Hengahengkirina navnavî û xilasandina bi xetê jêrîn piştgirî dike; heke paranteza rastê tune be, `-1` vedigere. `skip(src, i, cc)` ya vebijarkî dawîndeksa ku divê were derbaskirin vedigere; `stop(cc)` di asta herî derve de destûr dide ku pêşwext were rawestandin, lê heke di navnavî de were çalak kirin, `-1` vedigere.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` karakterên taybet ên di naveroka HTMLê de xilas dike.
+@README.md/ky/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan символдорду сканерлөө жана эске алуу
+vsU_ee5OYyP3uVoDsd7Uqg Markdown жана математикалык формулаларды талдоочулар үчүн орток колдонулган таза JS куралы. Керек болгондо гана импорттоңуз; талдоочуларды, стилдерди же шрифттерди жүктөбөйт.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индекстер JavaScript сабынын UTF-16 код бирдиктери боюнча эсептелет жана түздөн-түз `slice` функциясына берилиши мүмкүн.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` функциясы `i` позициясынан баштап, `match(символдун коду)` шартын аткарбаган биринчи позицияны кайтарат; аягына жеткенде саптын узундугун кайтарат.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` боштуктарды жана табуляция белгилерин өткөрүп жиберет. `runEnd(src, i, cc)` дал келген символдон баштап, бирдей символдордун үзгүлтүксүз катарынын аягындагы позицияны кайтарат.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` сол жак кашаадан кийинки позициядан баштап, ага дал келген оң кашаанын позициясын кайтарат. Ич ичине кирген кашааларды жана артка кайтарма белгиси менен эске алууну колдойт; оң кашаа жетишсиз болсо, `-1` кайтарат. Ыктыярлуу `skip(src, i, cc)` функциясы өткөрүп жиберилүүгө тийиш болгон акыркы индексин кайтарат; `stop(cc)` эң сырткы деңгээлде иштеп жатканда ишти эрте токтотууга уруксат берет, ал эми ич ичине киргенде ишке кирсе, `-1` кайтарат.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML текстиндеги атайын символдорду эске алат.
+@README.md/lo/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan ການສະແກນອັກຂະສາດ ແລະ ການ escape
+vsU_ee5OYyP3uVoDsd7Uqg ເຄື່ອງມື JS ບໍລິສຸດທີ່ໃຊ້ຮ່ວມກັນໂດຍຕົວແຍກ Markdown ແລະ ຕົວແຍກສູດຄະນິດສາດ. ນຳເຂົ້າຕາມຄວາມຈຳເປັນ, ບໍ່ໂຫຼດຕົວແຍກສ້າງ, ສະໄຕລ໌ ຫຼື ຟອນ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ດັດຊະນີລຸ່ມຖືກຄຳນວນຕາມໜ່ວຍລະຫັດ UTF-16 ຂອງສະຕຣິງ JavaScript, ເຊິ່ງສາມາດສົ່ງໂດຍກົງໄປໃຫ້ `slice` ໄດ້.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` ເລີ່ມຈາກ `i`, ສົ່ງຄືນຕຳແໜ່ງທຳອິດທີ່ບໍ່ຄົບເງື່ອນໄຂ `match(ລະຫັດອັກຂະສາດ)`, ເມື່ອສະແກນຈົນຮອດຕົ້ນສຸດຈະສົ່ງຄືນຄວາມຍາວຂອງສະຕຣິງ.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ຂ້າມຊ່ອງວ່າງ ແລະ ຕາບ. `runEnd(src, i, cc)` ເລີ່ມຈາກອັກຂະສາດທີ່ຈັບຄູ່ແລ້ວ, ສົ່ງຄືນຕຳແໜ່ງຈົບຂອງອັກຂະສາດຄືກັນທີ່ຢູ່ຕິດກັນ.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ເລີ່ມຈາກຕຳແໜ່ງຫຼັງເຄື່ອງໝາຍວົງເກົ້າປີ້, ສົ່ງຄືນຕຳແໜ່ງຂອງເຄື່ອງໝາຍວົງເກົ້າປິດທີ່ຈັບຄູ່ກັນ. ຮອງຮັບການເຊື່ອມຊ້ອນ ແລະ ການ escape ດ້ວຍແອັກສະແລັດ, ຖ້າຂາດເຄື່ອງໝາຍວົງເກົ້າປິດຈະສົ່ງຄືນ `-1`. `skip(src, i, cc)` ທີ່ເລືອກໄດ້ຈະສົ່ງຄືນດັດຊະນີສຸດທ້າຍທີ່ຕ້ອງຂ້າມ, `stop(cc)` ອະນຸຍາດໃຫ້ຈົບກ່ອນໄວໄດ້ໃນຊັ້ນນອກສຸດ, ແຕ່ຖ້າຖືກກະຕຸ້ນໃນຊັ້ນເຊື່ອມຊ້ອນຈະສົ່ງຄືນ `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ເຮັດການ escape ອັກຂະສາດພິເສດໃນຂໍ້ຄວາມ HTML.
+@README.md/lt/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan – simbolių skenavimas ir ekscape'as
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ir matematinių formulių analizatorių bendra gryna JS priemonė. Importuojama pagal poreikį – analizatoriai, stiliai ar šriftai neįkeliami.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksai skaičiuojami pagal JavaScript eilutės UTF-16 kodavimo vienetus ir gali būti tiesiogiai perduodami į `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` pradeda nuo `i` ir grąžina pirmąją poziciją, kurioje simbolis nebetenkina `match(simbolio_kodas)`; pasiekus eilutės pabaigą, grąžinamas eilutės ilgis.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` praleidžia tarpus ir tabuliacijos simbolius. `runEnd(src, i, cc)` pradeda nuo jau pritaikyto simbolio ir grąžina to paties simbolio eilutės pabaigos poziciją.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` pradeda nuo pozicijos po kairiąja skliaustele ir grąžina atitinkamos dešinės skliaustelės poziciją. Palaiko įtertas struktūras ir ekscape'ą atvirkštiniu kabliuku; trūkstamai dešinei skliaustelei grąžinamas `-1`. Pasirenkamas `skip(src, i, cc)` grąžina paskutinį praleistinį indeksą, o `stop(cc)` leidžia anksti baigti pačiame aukščiausiąje lygyje, tačiau įtertoje struktūroje grąžina `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ekscape'uoja specialiuosius HTML teksto simbolius.
+@README.md/lv/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan — simbolu skenēšana un ekšapešana
+vsU_ee5OYyP3uVoDsd7Uqg Tīrs JS rīks, ko kopīgi izmanto Markdown un matemātisko formulu analizatori. Importējiet pēc vajadzības — tas neielādē analizatorus, stilus vai fontus.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksi tiek aprēķināti pēc JavaScript virknes UTF-16 kodu vienībām, un tos var tieši nodot funkcijai `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` sāk no `i` un atgriež pirmo pozīciju, kurā simbols vairs neatbilst `match(simbola kods)`; ja tiek sasniegta virknes beigas, atgriež tās garumu.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` izlaiž atstarpes un tabulācijas. `runEnd(src, i, cc)` sāk no jau saskaņotā simbola un atgriež nepārtrauktu vienādu simbolu sejas beigu pozīciju.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` sāk no vienas pozīcijas pēc kreisās iekavas un atgriež atbilstošās labās iekavas pozīciju. Atbalsta iekavējumus un ekšapešanu ar atpakaļslīpsvītru; ja labās iekavas trūkst, atgriež `-1`. Pēc izvēles funkcija `skip(src, i, cc)` atgriež pēdējo indeksu, kuru nepieciešams izlaist, savukārt `stop(cc)` ļauj priekšlaicīgi pabeigt darbību augstākajā līmenī, bet iekavējumā izraisīta izsaukuma gadījumā atgriež `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ekšape HTML teksta īpašos simbolus.
+@README.md/mk/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan скенирање знаци и екранирање
+vsU_ee5OYyP3uVoDsd7Uqg Чист JS-алат заеднички за парсерите на Markdown и математички формули. Се увезува по потреба; не се вчитуваат парсерот, стилот ниту фонтовите.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индексите се пресметуваат според UTF-16 кодовите на кодовите точки во JavaScript-низи и можат директно да се проследат на `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` почнува од `i` и ја враќа позицијата на првиот знак што не го задоволува `match(знаков код)`; кога ќе стигне до крајот, ја враќа должината на низата.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ги прескокнува празнините и табовите. `runEnd(src, i, cc)` почнува од веќе погодениот знак и ја враќа позицијата на крајот на секвенцата од исти знаци.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` почнува од позицијата веднаш по левата заграда и ја враќа позицијата на соодветната десна заграда. Поддржува вгнездување и екранирање со преклопник; кога недостесува десна заграда, враќа `-1`. Опционалната `skip(src, i, cc)` го враќа последниот индекс што треба да се прескокне, а `stop(cc)` дозволува предвремено завршување на највисокото ниво; ако се активира при вгнездување, враќа `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ги екранира специјалните знаци во HTML-текстот.
+@README.md/ml/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan അക്ഷര സ്കാനിങ്ങും എസ്കേപ്പിങ്ങും
+vsU_ee5OYyP3uVoDsd7Uqg Markdown-ഉം ഗണിത സൂത്രവാക്യങ്ങളും വിശകലനം ചെയ്യാൻ പൊതുവായി ഉപയോഗിക്കുന്ന ശുദ്ധ JS ഉപകരണം. ആവശ്യാനുസരണം ഇമ്പോർട്ട് ചെയ്യാം; വിശകലകരെയും സ്റ്റൈലുകളെയും ഫോണ്ടുകളെയും ലോഡ് ചെയ്യില്ല.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ഇൻഡെക്സുകൾ JavaScript സ്ട്രിങ്ങിലെ UTF-16 കോഡ് യൂണിറ്റുകൾ അനുസരിച്ചാണ് കണക്കാക്കുന്നത്; അവ നേരിട്ട് `slice`-ലേക്ക് കൈമാറാം.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i`-ൽ നിന്ന് തുടങ്ങി, `match(അക്ഷരകോഡ്)` പാലിക്കാത്ത ആദ്യ സ്ഥാനം തിരികെ നൽകുന്നു; അവസാനം വരെ സ്കാൻ ചെയ്താൽ സ്ട്രിങ്ങിന്റെ നീളം തിരികെ നൽകും.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` സ്പേസുകളും ടാബുകളും സ്കിപ്പ് ചെയ്യുന്നു. `runEnd(src, i, cc)` മുൻപ് മാച്ച് ചെയ്ത അക്ഷരം മുതൽ തുടർച്ചയായി വരുന്ന ഒരേ അക്ഷരങ്ങളുടെ അവസാന സ്ഥാനം തിരികെ നൽകുന്നു.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ഇടത് ബ്രാക്കറ്റിന് ശേഷമുള്ള സ്ഥാനം മുതൽ തുടങ്ങി, അതിനോട് പൊരുത്തപ്പെടുന്ന വലത് ബ്രാക്കറ്റിന്റെ സ്ഥാനം തിരികെ നൽകുന്നു. നെസ്റ്റിങ്ങും ബാക്‌സ്ലാഷ് എസ്കേപ്പിങ്ങും പിന്തുണയ്ക്കുന്നു; വലത് ബ്രാക്കറ്റ് ഇല്ലെങ്കിൽ `-1` തിരികെ നൽകും. ഐച്ഛികമായ `skip(src, i, cc)` സ്കിപ്പ് ചെയ്യേണ്ട അവസാന ഇൻഡെക്സ് തിരികെ നൽകുന്നു; `stop(cc)` ഏറ്റവും പുറംനിലയിൽ നേരത്തെ അവസാനിപ്പിക്കാൻ അനുവദിക്കുന്നു, നെസ്റ്റിങ്ങിനുള്ളിൽ ഉപയോഗിച്ചാൽ `-1` തിരികെ നൽകും.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML ടെക്സ്റ്റിലെ പ്രത്യേക അക്ഷരങ്ങളെ എസ്കേപ്പ് ചെയ്യുന്നു.
+@README.md/mn/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan тэмдэгт скан болон эскейп
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ба математик томьёоны шинжилгээч хамтардаг цэвэр JS хэрэгсэл. Хэрэгтэй үед л импортлоно, шинжилгээч, хэв маяг эсвэл шрифтийг ачаалахгүй.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Доод индексийг JavaScript-ийн тэмдэгт мөрний UTF-16 кодын элементээр тооцоолно, шууд `slice`-д дамжуулж болно.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` нь `i`-ээс эхлэн `match(тэмдэгтийн код)`-ыг хангаагүй анхны байрлалыг буцаана, эцэст хүрвэл тэмдэгт мөрний уртыг буцаана.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` нь зай болон табулагчийг алгасана. `runEnd(src, i, cc)` нь тохирсон тэмдэгтээс эхлэн тасралтгүй ижил тэмдэгтүүдийн төгсгөлийн байрлалыг буцаана.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` нь зүүн хаалтын дараах байрлалаас эхлэн хос баруун хаалтын байрлалыг буцаана. Доторлолт болон эсрэг туузны эскейпийг дэмждэг, баруун хаалт дутвал `-1` буцаана. Сонголтын `skip(src, i, cc)` нь алгасана хамгийн сүүлийн индексыг буцаана, `stop(cc)` нь хамгийн гадаад түвшинд эрт дуусгахыг зөвшөөрдөг, доторлолтод өдөөгдвөл `-1` буцаана.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` нь HTML текст дэх тусгай тэмдэгтүүдийг эскейп хийнэ.
+@README.md/mr/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan अक्षर-स्कॅनिंग आणि एस्केपिंग
+vsU_ee5OYyP3uVoDsd7Uqg Markdown आणि गणितीय सूत्रांचे पार्सर दोन्हीमध्ये सामायिक असणारे शुद्ध JS साधन. गरजेनुसार आयात करा; पार्सर, शैली किंवा फॉन्ट लोड केले जात नाहीत.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg निर्देशांक JavaScript स्ट्रिंगमधील UTF-16 कोड-युनिट्सनुसार मोजले जातात आणि थेट `slice` ला पाठवता येतात.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` हे `i` पासून सुरू होऊन `match(अक्षर-कोड)` पूर्ण न होणाऱ्या पहिल्या स्थानाचे निर्देशांक परत करते; शेवटपर्यंत स्कॅन केल्यावर स्ट्रिंगची लांबी परत करते.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` हे अवकाश आणि टॅब दुर्लक्षित करते. `runEnd(src, i, cc)` हे आधीच जुळलेल्या अक्षरापासून सुरू होऊन सलग समान अक्षरांच्या संपण्याचे स्थान परत करते.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` हे डाव्या कंसनंतरच्या स्थानापासून सुरू होऊन जोडीदार उजव्या कंसचे स्थान परत करते. नेस्टिंग आणि बॅकस्लॅश एस्केपिंगला समर्थन देते; उजवे कंस नसल्यास `-1` परत करते. ऐच्छिक `skip(src, i, cc)` हे दुर्लक्षित करायच्या शेवटच्या निर्देशांकाचे मूल्य परत करते; `stop(cc)` हे सर्वांत बाह्य स्तरावर पूर्ववत समाप्तीची अनुमती देते, पण नेस्टिंगमध्ये सक्रिय झाल्यास `-1` परत करते.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` हे HTML मजकुरातील विशेष अक्षरे एस्केप करते.
+@README.md/ms/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan imbasan aksara dan pengelakan
+vsU_ee5OYyP3uVoDsd7Uqg Alat JS tulen yang dikongsi oleh penghurai Markdown dan formula matematik. Import mengikut keperluan, tanpa memuatkan penghurai, gaya atau fon.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeks dikira berdasarkan kodem UTF-16 rentetan JavaScript dan boleh dihantar terus kepada `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` bermula dari `i` dan mengembalikan kedudukan pertama yang tidak memenuhi `match(kod aksara)`; apabila sampai ke hujung, ia mengembalikan panjang rentetan.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` melangkau ruang dan tab. `runEnd(src, i, cc)` bermula dari aksara yang telah dipadankan dan mengembalikan kedudukan akhir bagi aksara sama yang berterusan.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` bermula dari kedudukan selepas kurungan kiri dan mengembalikan kedudukan kurungan kanan yang sepadan. Menyokong susunan sarang dan pengelakan dengan garis miring terbalik; jika kurungan kanan tiada, ia mengembalikan `-1`. Parameter sukarela `skip(src, i, cc)` mengembalikan indeks terakhir yang perlu dilangkau, manakala `stop(cc)` membenarkan penamatan awal pada peringkat terluar, tetapi jika dicetuskan dalam susunan sarang, ia mengembalikan `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` mengelakkan aksara khas dalam teks HTML.
+@README.md/my/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan အက္ခရာ scan နှင့် escape
+vsU_ee5OYyP3uVoDsd7Uqg Markdown နှင့် သင်္ချာ formula parser များအတွက် အတူအသုံးပြုသော pure JS utility ဖြစ်သည်။ လိုအပ်သည့်အခါသာ import လုပ်ပြီး parser、style、font များကို မ load ဖော်ပြပါ။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Index များကို JavaScript string ၏ UTF-16 code unit အရ တွက်ချက်ပြီး `slice` သို့ တိုက်ရိုက် pass လုပ်နိုင်သည်။
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` သည် `i` မှ စတင်၍ `match(အက္ခရာ code)` ကို မဖြည့်မီသော ပထမဆုံး position ကို ပြန်ပေးသည်။ အဆုံးအထိ scan ပြီးလျှင် string အလျားကို ပြန်ပေးသည်။
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` သည် space နှင့် tab ကို skip လုပ်သည်။ `runEnd(src, i, cc)` သည် ချိတ်ဆက်ပြီးသော character မှ စတင်၍ ဆက်တိုက်တူညီသော character များ၏ အဆုံး position ကို ပြန်ပေးသည်။
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` သည် ဘယ် bracket အဖွင့်၏ နောက်တစ်နေရာမှ စတင်၍ တွဲဖက်သော ညာ bracket အပိတ်၏ position ကို ပြန်ပေးသည်။ Nesting နှင့် backslash escape ကို ထောက်ပံ့ပြီး ညာ bracket အပိတ် မရှိလျှင် `-1` ကို ပြန်ပေးသည်။ ရွေးချယ်နိုင်သော `skip(src, i, cc)` သည် skip လုပ်ရမည့် နောက်ဆုံး index ကို ပြန်ပေးပြီး `stop(cc)` သည် အပြင်ဆုံး layer တွင် စောစောပိတ်ခွင့်ပြုကာ nesting အတွင်းတွင် ဖြစ်ပေါ်လျှင် `-1` ကို ပြန်ပေးသည်။
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` သည် HTML text အတွင်းရှိ special character များကို escape လုပ်သည်။
+@README.md/ne/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan वर्ण स्क्यानिङ र एस्केपिङ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown र गणितीय सूत्र विश्लेषकहरूका लागि साझा शुद्ध JS उपकरण। आवश्यकताअनुसार आयात गर्नुहोस्; विश्लेषक, शैली वा फन्ट लोड गर्दैन।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg सुब्स्क्रिप्टहरू JavaScript स्ट्रिङका UTF-16 कोड युनिटअनुसार गणना गरिन्छन्, सिधै `slice` मा पास गर्न सकिन्छ।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` बाट सुरु गरी `match(वर्णकोड)` पूरा नहुने पहिलो स्थान फर्काउँछ; अन्त्यसम्म पुग्दा स्ट्रिङको लम्बाइ फर्काउँछ।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ले स्पेस र ट्याब छोड्छ। `runEnd(src, i, cc)` ले मिलेको वर्णबाट सुरु गरी लगातार एउटै वर्णहरूको अन्तिम स्थान फर्काउँछ।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` खुला कोष्ठकको पछिल्लो वर्णबाट सुरु गरी मिल्दो बन्द कोष्ठकको स्थान फर्काउँछ। नेस्टिङ र ब्याकस्ल्याच एस्केपिङ समर्थन गर्छ; बन्द कोष्ठक नभएमा `-1` फर्काउँछ। वैकल्पिक `skip(src, i, cc)` ले छोड्नुपर्ने अन्तिम सुब्स्क्रिप्ट फर्काउँछ, `stop(cc)` ले सबैभन्दा बाहिरी तहमा समयअघि समाप्ता अनुमति दिन्छ; नेस्टिङभित्र ट्रिगर भएमा `-1` फर्काउँछ।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ले HTML टेक्स्टका विशेष वर्णहरूलाई एस्केप गर्छ।
+@README.md/nl/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Tekenscannen en -escapen
+vsU_ee5OYyP3uVoDsd7Uqg Een pure JS-tool die wordt gedeeld door de Markdown- en wiskundeformuleparser. Importeer naar behoefte; de parser, stijlen of lettertypen worden niet geladen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg De indexen worden berekend op basis van de UTF-16-code-eenheden van JavaScript-strings en kunnen rechtstreeks aan `slice` worden doorgegeven.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` start vanaf `i` en geeft de eerste positie terug die niet voldoet aan `match(tekencode)`. Bereikt het einde, dan wordt de lengte van de string geretourneerd.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` slaat spaties en tabtekens over. `runEnd(src, i, cc)` start vanaf het reeds gematchte teken en geeft de eindpositie van de reeks identieke tekens terug.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` start op de positie na het openende haakje en geeft de positie van het bijpassende sluitende haakje terug. Geneste haakjes en backslash-escapen worden ondersteund; bij een ontbrekend sluitend haakje wordt `-1` geretourneerd. De optionele `skip(src, i, cc)` geeft de laatste te overslaan index terug; `stop(cc)` staat een vroegtijdige beëindiging toe op het hoogste niveau, maar levert `-1` op wanneer binnen een genest blok wordt geactiveerd.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapeert speciale tekens in HTML-tekst.
+@README.md/nn/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan teikenskanning og escaping
+vsU_ee5OYyP3uVoDsd7Uqg Eit reint JS-verktøy felles for Markdown- og matematikkformelanalysatorane. Importerast berre ved behov; analysatorar, stil eller skrifttypar lastast ikkje inn.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksar blir rekna i UTF-16-kodeelement for JavaScript-strengar og kan sendast direkte til `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` byrjar ved `i` og returnerer posisjonen til det første teiknet som ikkje oppfyller `match(teiknkode)`. Når slutten er nådd, returnerer han lengda på strengen.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` hoppar over blanksteg og tabellar. `runEnd(src, i, cc)` byrjar ved det matcha teiknet og returnerer sluttposisjonen for rekka av like teikn.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` byrjar eitt teikn etter venstreklemma og returnerer posisjonen til den matchande høgreklemma. Støttar nøsting og backslash-escaping; returnerer `-1` dersom høgreklemma manglar. Den valfrie `skip(src, i, cc)` returnerer den siste indeksen som skal hoppast over, medan `stop(cc)` tillèt tidleg avslutting på øvste nivå, men gir `-1` dersom han blir utløyst i ein nøsta kontekst.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escaper spesialteikn i HTML-tekst.
+@README.md/no/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan – tegnscanning og escaping
+vsU_ee5OYyP3uVoDsd7Uqg Et rent JS-verktøy delt av Markdown- og matematikkformel-parseren. Importeres ved behov; parser, stil og skrifttyper lastes ikke.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indekser beregnes som UTF-16-kodene i JavaScript-strengen og kan sendes direkte til `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` starter ved `i` og returnerer posisjonen til det første tegnet som ikke oppfyller `match(tegnkode)`. Når slutten er nådd, returneres strengens lengde.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` hopper over mellomrom og tab. `runEnd(src, i, cc)` starter ved det allerede matchede tegnet og returnerer sluttposisjonen for sammenhengende like tegn.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` starter én posisjon etter venstreklyven og returnerer posisjonen til den matchende høyreklyven. Støtter nøsting og backslash-escaping; hvis høyreklyven mangler, returneres `-1`. Den valgfrie `skip(src, i, cc)` returnerer den siste indeksen som skal hoppes over, mens `stop(cc)` tillater tidlig avslutning på øverste nivå, men gir `-1` hvis den utløses i en nøstet kontekst.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escaper spesialtegn i HTML-tekst.
+@README.md/or/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan ଅକ୍ଷର ସ୍କାନ୍ ଏବଂ ଏସ୍କେପ୍
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ଓ ଗଣିତୀୟ ସୂତ୍ର ପାର୍ସର ଉଭୟରେ ପ୍ରଯୁଜ୍ୟ ଶୁଦ୍ଧ JS ଉପକରଣ। ଆବଶ୍ୟକତା ଅନୁସାରେ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ, ପାର୍ସର, ଶୈଳୀ କିମ୍ବା ଫଣ୍ଟ ଲୋଡ୍ ହୁଏ ନାହିଁ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ସବ୍‌ସ୍କ୍ରିପ୍ଟ JavaScript ଷ୍ଟ୍ରିଙ୍ଗର UTF-16 କୋଡ୍‌ଯୁଗ୍ମ ଅନୁସାରେ ଗଣନା କରାଯାଏ, ସିଧାସଳଖ `slice`କୁ ଦିଆଯାଇପାରିବ।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i`ରୁ ଆରମ୍ଭ କରି, ପ୍ରଥମେ `match(ଅକ୍ଷର-କୋଡ୍)`କୁ ସନ୍ତୁଷ୍ଟ ନକରୁଥିବା ସ୍ଥାନ ଫେରାଏ; ଅବସାନ ପର୍ଯ୍ୟନ୍ତ ସ୍କାନ୍ କଲେ ଷ୍ଟ୍ରିଙ୍ଗର ଦୈର୍ଘ୍ୟ ଫେରାଏ।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ସ୍ପେସ୍ ଓ ଟ୍ୟାବ୍‌କୁ ଖସାଇଦିଏ। `runEnd(src, i, cc)` ପୂର୍ବରୁ ମେଳ ଖାଇଥିବା ଅକ୍ଷରରୁ ଆରମ୍ଭ କରି, ସମାନ ଅକ୍ଷରର ଲଗାତାର ଶେଷ ସ୍ଥାନ ଫେରାଏ।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ବାମ ବ୍ରାକେଟ୍‌ର ପରବର୍ତ୍ତୀ ସ୍ଥାନରୁ ଆରମ୍ଭ କରି, ଯୁଗ୍ମିତ ଡାହାଣ ବ୍ରାକେଟ୍‌ର ସ୍ଥାନ ଫେରାଏ। ନେଷ୍ଟିଂ ଓ ବ୍ୟାକ୍‌ସ୍ଲାସ୍ ଏସ୍କେପ୍‌କୁ ସମର୍ଥନ କରେ; ଡାହାଣ ବ୍ରାକେଟ୍ ଅଭାବରେ `-1` ଫେରାଏ। ବୈକଳ୍ପିକ `skip(src, i, cc)` ଖସାଇବାକୁ ଥିବା ଶେଷ ସବ୍‌ସ୍କ୍ରିପ୍ଟ ଫେରାଏ; `stop(cc)` ବାହ୍ୟତମ ସ୍ତରରେ ଅଗ୍ରାପନ୍ତ କରିବାକୁ ଅନୁମତି ଦିଏ, ନେଷ୍ଟିଂରେ ଟ୍ରିଗର୍ ହେଲେ `-1` ଫେରାଏ।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML ଟେକ୍ସ୍ଟରେ ଥିବା ବିଶେଷ ଅକ୍ଷରଗୁଡ଼ିକୁ ଏସ୍କେପ୍ କରେ।
+@README.md/pa/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan ਅੱਖਰ ਸਕੈਨਿੰਗ ਅਤੇ ਐਸਕੇਪਿੰਗ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ਅਤੇ ਗਣਿਤਿਕ ਸੂਤਰਾਂ ਦੇ ਵਿਸ਼ਲੇਸ਼ਕਾਂ ਲਈ ਸਾਂਝਾ ਸ਼ੁੱਧ JS ਟੂਲ। ਲੋੜ ਅਨੁਸਾਰ ਇੰਪੋਰਟ ਕਰੋ; ਵਿਸ਼ਲੇਸ਼ਕ, ਸਟਾਈਲ ਜਾਂ ਫੌਂਟ ਲੋਡ ਨਹੀਂ ਕਰਦਾ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ਇੰਡੈਕਸ JavaScript ਸਟਰਿੰਗ ਦੇ UTF-16 ਕੋਡ ਯੂਨਿਟਾਂ ਅਨੁਸਾਰ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਜੋ ਸਿੱਧੇ `slice` ਨੂੰ ਪਾਸ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` ਤੋਂ ਸ਼ੁਰੂ ਕਰਕੇ ਪਹਿਲੀ ਸਥਿਤੀ ਵਾਪਸ ਕਰਦਾ ਹੈ ਜਿੱਥੇ `match(ਅੱਖਰ-ਕੋਡ)` ਸ਼ਰਤ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ; ਅੰਤ ਤੱਕ ਪਹੁੰਚਣ ’ਤੇ ਸਟਰਿੰਗ ਦੀ ਲੰਬਾਈ ਵਾਪਸ ਕਰਦਾ ਹੈ।
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ਖਾਲੀ ਥਾਵਾਂ ਅਤੇ ਟੈਬਾਂ ਨੂੰ ਲੰਘ ਜਾਂਦਾ ਹੈ। `runEnd(src, i, cc)` ਪਹਿਲਾਂ ਮੈਚ ਹੋਏ ਅੱਖਰ ਤੋਂ ਸ਼ੁਰੂ ਕਰਕੇ ਲਗਾਤਾਰ ਇੱਕੋ ਜਿਹੇ ਅੱਖਰਾਂ ਦੀ ਅੰਤਿਕ ਸਥਿਤੀ ਵਾਪਸ ਕਰਦਾ ਹੈ।
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ਖੱਬੇ ਬ੍ਰੈਕਟ ਤੋਂ ਇੱਕ ਸਥਿਤੀ ਬਾਅਦ ਸ਼ੁਰੂ ਕਰਕੇ ਮੇਲ ਖਾਂਦੇ ਸੱਜੇ ਬ੍ਰੈਕਟ ਦੀ ਸਥਿਤੀ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਨੈਸਟਿੰਗ ਅਤੇ ਬੈਕਸਲੈਸ਼ ਐਸਕੇਪਿੰਗ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ; ਸੱਜਾ ਬ੍ਰੈਕਟ ਗੁੰਮ ਹੋਣ ’ਤੇ `-1` ਵਾਪਸ ਕਰਦਾ ਹੈ। ਵਿਕਲਪਿਕ `skip(src, i, cc)` ਉਹ ਅੰਤਿਕ ਇੰਡੈਕਟ ਵਾਪਸ ਕਰਦਾ ਹੈ ਜੋ ਲੰਘਾਉਣਾ ਹੈ; `stop(cc)` ਬਾਹਰੀ ਪੱਧਰ ’ਤੇ ਪਹਿਲਾਂ ਹੀ ਸਮਾਪਤੀ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ, ਪਰ ਨੈਸਟਿੰਗ ਵਿੱਚ ਟ੍ਰਿਗਰ ਹੋਣ ’ਤੇ `-1` ਵਾਪਸ ਕਰਦਾ ਹੈ।
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML ਟੈਕਸਟ ਵਿੱਚ ਵਿਸ਼ੇਸ਼ ਅੱਖਰਾਂ ਨੂੰ ਐਸਕੇਪ ਕਰਦਾ ਹੈ।
+@README.md/pl/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Skanowanie znaków i escapowanie
+vsU_ee5OYyP3uVoDsd7Uqg Czyste narzędzie JS współdzielone przez parser Markdown i parser formuł matematycznych. Importowane na żądanie — nie ładuje parsera, stylów ani czcionek.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksy są obliczane jako kody UTF-16 ciągu JavaScript i mogą być bezpośrednio przekazywane do `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` zaczyna od `i` i zwraca pozycję pierwszego znaku, dla którego `match(kod_znaku)` zwraca fałsz; przy dotarciu do końca zwraca długość ciągu.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` pomija spacje i tabulatory. `runEnd(src, i, cc)` zaczyna od już dopasowanego znaku i zwraca pozycję końca sekwencji identycznych znaków.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` zaczyna od pozycji następnej po lewym nawiasie i zwraca pozycję dopasowanego prawego nawiasu. Obsługuje zagnieżdżanie i escapowanie ukośnikiem wstecznym; w przypadku braku prawego nawiasu zwraca `-1`. Opcjonalna funkcja `skip(src, i, cc)` zwraca ostatni indeks do pominięcia; `stop(cc)` pozwala na wcześniejsze zakończenie na najwyższym poziomie, a przy wywołaniu na głębszym poziomie zwraca `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapuje specjalne znaki w tekście HTML.
+@README.md/pt/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan: varredura de caracteres e escape
+vsU_ee5OYyP3uVoDsd7Uqg Uma ferramenta em JS puro, compartilhada entre o analisador de Markdown e o de fórmulas matemáticas. Importe conforme necessário, sem carregar o analisador, estilos ou fontes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Os índices são calculados com base nos code units UTF-16 da string JavaScript e podem ser passados diretamente para `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` começa em `i` e retorna a posição do primeiro caractere que não satisfaz `match(código do caractere)`; ao atingir o final, retorna o comprimento da string.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` pula espaços e tabulações. `runEnd(src, i, cc)` parte do caractere já correspondido e retorna a posição final da sequência de caracteres idênticos.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` começa um caractere após o parêntese de abertura e retorna a posição do parêntese de fechamento correspondente. Suporta aninhamento e escape com barra invertida; se faltar o parêntese de fechamento, retorna `-1`. Opcionalmente, `skip(src, i, cc)` retorna o último índice a ser pulado, e `stop(cc)` permite encerrar antecipadamente no nível mais externo; se acionado em um contexto aninhado, retorna `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapa caracteres especiais em texto HTML.
+@README.md/ro/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Scanarea de caractere și escaparea
+vsU_ee5OYyP3uVoDsd7Uqg Instrument pur JS, partajat între parserul Markdown și cel pentru formule matematice. Se importă la cerere; nu încarcă parserul, stilurile sau fonturile.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indicii se calculează pe baza unităților UTF-16 ale șirurilor JavaScript și pot fi transmiși direct către `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` pornește de la `i` și returnează prima poziție la care `match(codul_caracterului)` nu este satisfăcut; la atins sfârșitul șirului, returnează lungimea acestuia.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` sare peste spații și tab-uri. `runEnd(src, i, cc)` pornește de la caracterul deja corespunzător și returnează poziția finală a secvenței consecutive de caractere identice.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` pornește de la poziția imediat următoare parantezei stângi și returnează poziția parantezei drepte corespunzătoare. Suportă imbricarea și escaparea cu backslash; dacă lipsește paranteza dreaptă, returnează `-1`. Funcția opțională `skip(src, i, cc)` returnează ultimul indice care trebuie sărit, iar `stop(cc)` permite încheierea anticipată la nivelul cel mai extern; dacă este declanșată în interiorul unei imbricări, returnează `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` escapează caracterele speciale dintr-un text HTML.
+@README.md/ru/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan — сканирование символов и экранирование
+vsU_ee5OYyP3uVoDsd7Uqg Чистый JS-инструмент, используемый совместно парсерами Markdown и математических формул. Подключайте по мере необходимости — парсер, стили или шрифты не загружаются.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индексы (подстрочные) вычисляются по 16-битным кодовым единицам UTF-16 строки JavaScript и могут напрямую передаваться в `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` начиная с позиции `i` возвращает первую позицию, где символ не удовлетворяет условию `match(код_символа)`; при достижении конца строки возвращается её длина.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` пропускает пробелы и табуляции. `runEnd(src, i, cc)` начиная с уже совпавшего символа возвращает позицию окончания последовательности одинаковых символов.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` начиная с позиции сразу после открывающей скобки возвращает позицию закрывающей скобки. Поддерживает вложенность и экранирование обратным слешем; при отсутствии закрывающей скобки возвращается `-1`. Опциональный `skip(src, i, cc)` возвращает последний индекс, который следует пропустить; `stop(cc)` позволяет досрочно завершить на внешнем уровне, а при срабатывании во вложенности возвращается `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` экранирует специальные символы в HTML-тексте.
+@README.md/si/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan අකුරු ස්කෑන් කිරීම සහ එස්කේප් කිරීම
+vsU_ee5OYyP3uVoDsd7Uqg Markdown සහ ගණිත සූත්‍ර විශ්ලේෂක සඳහා පොදුවේ භාවිතා වන පිරිසිදු JS මෙවලමක්. අවශ්‍යතාව අනුව ආයාත් කරන්න; විශ්ලේෂක, ශෛලීන් හෝ අකුරුපොත් ආයාත් නොකරයි.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg න්‍යාසාංක JavaScript පෙළේ UTF-16 කෝඩ් ඒකක අනුව ගණනය කෙරෙන අතර, ඒවා කෙළින්ම `slice` වෙත යවන්නට හැකිය.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` වෙතින් ආරම්භ කර, `match(අකුරු කෝඩය)` සපුරා නොපවතින පළමු ස්ථානය ආපසු ලබා දෙයි; අවසානය දක්වා ස්කෑන් කළ විට පෙළේ දිග ආපසු ලබා දෙයි.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` පරිහරණ සහ ටැබ් අකුරු නොසලකා හරියි. `runEnd(src, i, cc)` පෙර ගැළපුණු අකුරෙන් ආරම්භ කර, එකම අකුරු දිගට පවතින අවසාන ස්ථානය ආපසු ලබා දෙයි.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` වම් කුලුමෙන් එක අකුරක් පසු ආරම්භ කර, ගැළපෙන දකුණු කුලුමේ ස්ථානය ආපසු ලබා දෙයි. නෙස්ටිං සහ පිටුපස තිරිංග එස්කේප් සඳහා සහාය දක්වයි; දකුණු කුලුමක් නොමැති විට `-1` ආපසු ලබා දෙයි. විකල්ප `skip(src, i, cc)` නොසලකා හැරිය යුතු අවසාන න්‍යාසාංකය ආපසු ලබා දෙයි; `stop(cc)` ප්‍රධාන මට්ටමේදී කලින් අවසන් කිරීමට ඉඩ දෙන අතර, නෙස්ටිං තුළදී එය ක්‍රියාත්මක වුවහොත් `-1` ආපසු ලබා දෙයි.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML පෙළේ විශේෂ අකුරු එස්කේප් කරයි.
+@README.md/sk/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan skenovanie znakov a eskapovanie
+vsU_ee5OYyP3uVoDsd7Uqg Čisto JS nástroj spoločný pre Markdown a analyzátor matematických vzorcov. Importujte podľa potreby; nezaťažuje analyzátor, štýly ani písma.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indexy sa počítajú podľa UTF-16 kódových jednotiek reťazca v JavaScripte a možno ich priamo odovzdať do `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` začína od `i` a vracia pozíciu prvého znaku, ktorý nespĺňa `match(kód znaku)`; ak dôjde až na koniec, vráti dĺžku reťazca.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` preskočí medzery a tabulátory. `runEnd(src, i, cc)` začína od už zhodného znaku a vracia pozíciu konca súvislej sekvencie rovnakých znakov.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` začína hneď za ľavou zátvorkou a vracia pozíciu zodpovedajúcej pravej zátvorky. Podporuje vnorenie aj eskapovanie spätným lomkom; ak pravá zátvorka chýba, vráti `-1`. Voliteľný `skip(src, i, cc)` vracia posledný index na preskočenie; `stop(cc)` na najvyššej úrovni umožňuje predčasné ukončenie, no pri použití vo vnorení vráti `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskapuje špeciálne znaky v HTML texte.
+@README.md/sl/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan: skeniranje in eskapanje znakov
+vsU_ee5OYyP3uVoDsd7Uqg Čisto JS orodje, skupno za razčlenjevalnika Markdowna in matematičnih formul. Uvoz po potrebi; ne naloži razčlenjevalnika, slogov ali pisav.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indeksi se izračunajo kot UTF-16 kode elemente nizov v JavaScriptu in jih je mogoče neposredno predati funkciji `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` začne od `i` in vrne položaj prvega znaka, ki ne izpolnjuje pogoja `match(koda znaka)`; ob koncu niza vrne njegovo dolžino.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` preskoči presledke in tabulatore. `runEnd(src, i, cc)` začne pri že ustreznem znaku in vrne končno mesto zaporedja enakih znakov.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` začne pri znaku za levo oklepajem in vrne položaj ustreznega desnega oklepaja. Podpira gnezdenje in eskapanje z napačno poševnico; če desni oklepaj manjka, vrne `-1`. Izbirni argument `skip(src, i, cc)` vrne zadnji indeks, ki ga je treba preskočiti, `stop(cc)` pa omogoči predčasen konec na najzunanji ravni; v gnezdenju povzroči vrnitev `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskapira posebne znake v HTML besedilu.
+@README.md/sq/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Skanimi i karaktereve dhe eskapimi
+vsU_ee5OYyP3uVoDsd7Uqg Mjet i thjeshtë JS i përbashkët për analizuesit e Markdown-it dhe formulave matematike. Importohet sipas nevojës, pa ngarkuar analizuesin, stilet apo shkronjat.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indekset llogariten sipas kodimeve UTF-16 të vargut JavaScript dhe mund t'i përcillen drejtpërdrejt `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` nis nga `i` dhe kthen pozicionin e parë ku `match(kodi i karakterit)` nuk plotësohet; kur skanimi arrin fundin, kthen gjatësinë e vargut.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` anashkalon hapësirat dhe tabulat. `runEnd(src, i, cc)` nis nga karakteri i përputhur dhe kthen pozicionin e fundit të karaktereve të njëjta radhazi.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` nis nga pozicioni një vend pas kllapës së majtë dhe kthen pozicionin e kllapës përkatëse të djathtë. Mbështet ngjizjen dhe eskapimin me pjerrëse; nëse mungon kllapa e djathtë, kthen `-1`. `skip(src, i, cc)` opsional kthen indeksin e fundit që duhet anashkaluar; `stop(cc)` lejon përfundim të hershëm në nivelin më të jashtëm, ndërsa nëse aktivizohet brenda ngjizjes, kthen `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskapon karakteret e veçanta në tekstin HTML.
+@README.md/sr/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Скенерирање знакова и екранирање
+vsU_ee5OYyP3uVoDsd7Uqg Чисти JS алат заједнички за Markdown и парсере математичких формула. Увоз по потреби; не учитава парсер, стилове ни фонтове.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индекси се израчунавају на основу UTF-16 кодових парова JavaScript низа и могу се директно проследити у `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` креће од `i` и враћа прву позицију на којој `match(код знака)` не важи; при доскаку до краја враћа дужину низа.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` прескаже размаке и табове. `runEnd(src, i, cc)` креће од већ уклопљеног знака и враћа крајњи индекс узастопних истих знакова.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` креће од позиције одмах после леве заграде и враћа позицију одговарајуће десне заграде. Подржава уложеност и екранирање косом цртицом; ако недостаје десна заграда, враћа `-1`. Опционални `skip(src, i, cc)` враћа последњи индекс који треба прескочити, док `stop(cc)` дозвољава превремено завршавање на најспољашњем нивоу, а у уложености враћа `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` екранира посебне знакове у HTML тексту.
+@README.md/sv/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Teckenskanning och eskapning
+vsU_ee5OYyP3uVoDsd7Uqg Ett renodlat JS-verktyg som används gemensamt av Markdown- och matematiska formelparsare. Importera vid behov; inga parsare, stilar eller typsnitt laddas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Index beräknas utifrån UTF-16-kodenheter i JavaScript-strängar och kan skickas direkt till `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` börjar vid `i` och returnerar positionen för det första tecken som inte uppfyller `match(teckenkod)`. Om slutet av strängen nås returneras strängens längd.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` hoppar över mellanslag och tabbar. `runEnd(src, i, cc)` börjar vid det redan matchade tecknet och returnerar positionen för slutet på en serie identiska tecken.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` börjar en position efter vänster parentes och returnerar positionen för den matchande högra parentesen. Stöder nästling och eskapning med backslash; om en höger parentes saknas returneras `-1`. Den valfria funktionen `skip(src, i, cc)` returnerar det sista index som ska hoppas över, medan `stop(cc)` tillåter ett förtida avslutande på högsta nivån men returnerar `-1` om den utlöses i en nästlad kontext.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` eskaperar specialtecken i HTML-text.
+@README.md/sw/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Usakinishaji wa Herufi na Escape
+vsU_ee5OYyP3uVoDsd7Uqg Zana safi ya JS inayotumika kwa pamoja na uchanganuzi wa Markdown na fomula za kihisabati. Inaingizwa kwa mahitaji pekee; haipakii uchanganuzi, mitindo au fonti.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indisi huhesabiwa kulingana na vifurushi vya UTF-16 vya mfululizo wa JavaScript, na zinaweza kupaswa moja kwa moja kwa `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` huanzia `i`, hurejesha nafasi ya kwanza ambapo `match(ukodi wa herufi)` haikidhi; iwapo inafikia mwisho hurejesha urefu wa mfululizo.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` hupita nafasi na tabu. `runEnd(src, i, cc)` huanzia kwenye herufi iliyo katika mfululizo ulioundwa, hurejesha nafasi ya mwisho wa herufi zinazofanana mfululizo huo.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` huanzia nafasi moja baada ya parentheesi ya kushoto, hurejesha nafasi ya parentheesi ya kulia inayolingana. Inaunga mkono vifunguo vilivyofungwa ndani na escape kwa backslash; iwapo parentheesi ya kulia haipo hurejesha `-1`. `skip(src, i, cc)` ya hiari hurejesha indisi ya mwisho ya herufi inayopaswa kupitwa; `stop(cc)` inaruhusu kumaliza mapema katika ngazi ya nje kabisa, lakini iwapo inatokea ndani ya vifunguo vilivyofungwa ndani hurejesha `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` inasimamia escape ya herufi maalumu katika maandishi ya HTML.
+@README.md/ta/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan எழுத்து ஸ்கேன் மற்றும் எஸ்கேப் செய்தல்
+vsU_ee5OYyP3uVoDsd7Uqg Markdown மற்றும் கணிதச் சூத்திரப் பகுப்பாய்விகள் இரண்டாலும் பகிர்ந்து பயன்படுத்தப்படும் தூய JS கருவி. தேவைக்கேற்ப இறக்குமதி செய்யவும்; பகுப்பாய்வி, பாணி அல்லது எழுத்துருக்களை ஏற்றாது.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg கீழ்க்குறி JavaScript தொடரின் UTF-16 குறியீட்டுத் துறைகள் அடிப்படையில் கணக்கிடப்படுகிறது; இதை நேரடியாக `slice`-க்கு வழங்கலாம்.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` என்பது `i`-இலிருந்து தொடங்கி, `match(எழுத்துக் குறியீடு)`-ஐ நிறைவு செய்யாத முதல் இடத்தைத் திருப்பித் தருகிறது; இறுதிவரை ஸ்கேன் செய்தால் தொடரின் நீளத்தைத் திருப்பித் தருகிறது.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` என்பது இடைவெளிகளையும் டேப் குறிகளையும் தவிர்க்கிறது. `runEnd(src, i, cc)` என்பது ஏற்கனவே பொருந்திய எழுத்திலிருந்து தொடங்கி, தொடர்ச்சியாக ஒரே எழுத்து இருக்கும் இடத்தின் இறுதி நிலையைத் திருப்பித் தருகிறது.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` என்பது இடது வளையலுக்குப் பிந்தைய இடத்திலிருந்து தொடங்கி, பொருந்தும் வலது வளையலின் இடத்தைத் திருப்பித் தருகிறது. உட்பொதிவு மற்றும் பின்னக்கோடு எஸ்கேப்பை ஆதரிக்கிறது; வலது வளையல் இல்லையெனில் `-1`-ஐத் திருப்பித் தருகிறது. தேர்வுதாரண `skip(src, i, cc)` தவிர்க்கப்பட வேண்டிய கடைசி கீழ்க்குறியைத் திருப்பித் தருகிறது; `stop(cc)` வெளிப்புற அடுக்கில் முன்கூட்டிய முடிவுக்கு அனுமதி அளிக்கிறது, ஆனால் உட்பொதிவில் தூண்டப்பட்டால் `-1`-ஐத் திருப்பித் தருகிறது.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` என்பது HTML உரையிலுள்ள சிறப்பு எழுத்துகளை எஸ்கேப் செய்கிறது.
+@README.md/te/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan అక్షర స్కానింగ్ మరియు ఎస్కేపింగ్
+vsU_ee5OYyP3uVoDsd7Uqg Markdown మరియు గణిత సూత్రాల విశ్లేషకాలు ఉమ్మడిగా ఉపయోగించే ప్యూర్ JS సాధనం. అవసరానుసారం దిగుమతి చేసుకోండి; విశ్లేషకాలు, శైలులు లేదా ఫాంట్‌లు లోడ్ అవ్వవు.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg అధోలేఖనం JavaScript స్ట్రింగ్‌లోని UTF-16 కోడ్ యూనిట్‌ల ఆధారంగా లెక్కించబడుతుంది; దీనిని నేరుగా `slice`కు పంపవచ్చు.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` నుంచి ప్రారంభించి, `match(అక్షర కోడ్)`ను సంతృప్తిపరచని మొదటి స్థానాన్ని తిరిగి ఇస్తుంది; చివరి వరకు స్కాన్ చేసినప్పుడు స్ట్రింగ్ పొడవును తిరిగి ఇస్తుంది.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ఖాళీలు మరియు ట్యాబ్‌లను దాటిపోతుంది. `runEnd(src, i, cc)` ఇప్పటికే సరిపోల్చిన అక్షరం నుంచి ప్రారంభించి, వరుసగా ఉన్న ఒకే అక్షరాల ముగింపు స్థానాన్ని తిరిగి ఇస్తుంది.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` ఎడమ బ్రాకెట్ తర్వాతి స్థానం నుంచి ప్రారంభించి, జతగా ఉన్న కుడి బ్రాకెట్ స్థానాన్ని తిరిగి ఇస్తుంది. నెస్టింగ్ మరియు బ్యాక్‌స్లాష్ ఎస్కేపింగ్‌కు మద్దతు ఇస్తుంది; కుడి బ్రాకెట్ లేకపోతే `-1`ను తిరిగి ఇస్తుంది. ఐచ్ఛికమైన `skip(src, i, cc)` దాటిపోవాల్సిన చివరి అధోలేఖనాన్ని తిరిగి ఇస్తుంది; `stop(cc)` బాహ్య స్థాయిలో ముందుగానే ముగించడానికి అనుమతిస్తుంది, నెస్టింగ్‌లో ప్రేరేపించబడితే `-1`ను తిరిగి ఇస్తుంది.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML టెక్స్ట్‌లోని ప్రత్యేక అక్షరాలను ఎస్కేప్ చేస్తుంది.
+@README.md/tg/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Сканирӯнии ҳарфҳо ва эскейп
+vsU_ee5OYyP3uVoDsd7Uqg Асбоби холиси JS, ки барои таҳлили Markdown ва формулаҳои математикӣ якҷоя истифода мешавад. Тибқи зарурат ворид кунед; таҳлилгар, услуб ё шрифтро бор намекунад.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Индекс тибқи коди UTF-16-и сатри JavaScript ҳисоб карда мешавад ва метавонад мустақиман ба `slice` дода шавад.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` аз `i` оғоз карда, мавқеи аввалини ҷойеро бармегардонад, ки `match(коди ҳарф)`-ро қонеъ намекунад; агар то охир расад, дарозии сатрро бармегардонад.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` фосилаҳо ва табҳоро ҷойгузин мекунад. `runEnd(src, i, cc)` аз ҳарфи мувофиқшуда оғоз карда, мавқеи поёни пайдарпаии ҳамон ҳарфҳоро бармегардонад.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` аз ҷойи пас аз қавси чап оғоз карда, мавқеи қавси ростро бармегардонад. Ҷойгиршавии дохилӣ ва эскейп бо бексласро дастгирӣ мекунад; агар қавси рост набошад, `-1`-ро бармегардонад. Интихобии `skip(src, i, cc)` индекси охири ҳарфҳои ҷойгузиншударо бармегардонад; `stop(cc)` дар сатҳи берунӣ имкони қатъи пешакӣ медиҳад, дар ҳолати дохилшавӣ аммо `-1`-ро бармегардонад.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` ҳарфҳои махсуси матни HTML-ро эскейп мекунад.
+@README.md/th/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan การสแกนอักขระและการ escape
+vsU_ee5OYyP3uVoDsd7Uqg เครื่องมือ JS ล้วนที่ใช้ร่วมกันระหว่างตัวแยกส่วน Markdown และสูตรคณิตศาสตร์ นำเข้าตามต้องการ ไม่โหลดตัวแยกส่วน สไตล์ หรือฟอนต์。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ดัชนีนับตามหน่วยโค้ด UTF-16 ของสตริง JavaScript และสามารถส่งต่อให้ `slice` ได้โดยตรง。
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` เริ่มสแกนจากตำแหน่ง `i` แล้วคืนค่าตำแหน่งแรกที่ไม่ตรงกับเงื่อนไข `match(รหัสอักขระ)` หากสแกนจนสุดสตริงจะคืนค่าความยาวของสตริง。
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` ข้ามอักขระช่องว่างและแท็บ。`runEnd(src, i, cc)` เริ่มจากอักขระที่จับคู่แล้ว คืนค่าตำแหน่งสิ้นสุดของช่วงอักขระเดียวกันที่เรียงติดกัน。
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` เริ่มจากตำแหน่งถัดจากวงเล็บซ้ายหนึ่งตำแหน่ง แล้วคืนค่าตำแหน่งของวงเล็บขวาที่จับคู่กัน รองรับการจัดซ้อนและการใช้แบ็กสแลชเพื่อหลบการจับคู่ หากไม่มีวงเล็บขวาจะคืนค่า `-1` ฟังก์ชันเสริม `skip(src, i, cc)` คืนค่าดัชนีสุดท้ายที่ต้องข้าม ส่วน `stop(cc)` อนุญาตให้ยุติการจับคู่ก่อนได้ในระดับนอกสุด แต่หากถูกเรียกในระดับซ้อนจะคืนค่า `-1`。
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` แปลงอักขระพิเศษในข้อความ HTML ให้เป็นรูปแบบที่ปลอดภัย。
+@README.md/tl/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Pag-scan ng mga character at pag-escape
+vsU_ee5OYyP3uVoDsd7Uqg Purong JS na tool na ginagamit ng pareho ng Markdown at math formula parser. I-import ayon sa pangangailangan; hindi nito ko-load ang parser, mga style, o mga font.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Ang mga index ay kinakalkula batay sa UTF-16 code unit ng string sa JavaScript at maaaring direktang ipasa sa `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` Mula sa `i`, ibinabalik nito ang unang posisyon kung saan hindi natutugunan ang `match(character code)`. Kapag umabot na sa dulo, ibinabalik nito ang haba ng string.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` Nilalaktawan ang mga space at tab. `runEnd(src, i, cc)` Mula sa na-match na character, ibinabalik nito ang posisyon ng dulo ng sunud-sunod na magkakaparehong character.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` Mula sa posisyon pagkatapos ng kaliwang panaklong, ibinabalik nito ang posisyon ng katugmang kanang panaklong. Sinusuportahan ang nesting at pag-escape gamit ang backslash; kapag kulang ang kanang panaklong, ibinabalik ang `-1`. Ang opsyonal na `skip(src, i, cc)` ay ibinabalik ang huling index na dapat laktawan, habang ang `stop(cc)` ay nagpapahintulot ng maagang pagtatapos sa pinakalabas na antas; kapag na-trigger sa loob ng nesting, ibinabalik ang `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` Ine-escape ang mga espesyal na character sa HTML text.
+@README.md/tr/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Karakter taraması ve kaçış karakteri
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ve matematiksel formül ayrıştırıcıları tarafından ortak kullanılan saf JS aracı. İsteğe bağlı içe aktarma; ayrıştırıcı, stil veya yazı tipi yüklenmez.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg İndisler, JavaScript dizelerinin UTF-16 kod birimlerine göre hesaplanır ve doğrudan `slice` metoduna aktarılabilir.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` konumundan başlayarak `match(karakter kodu)` koşulunu ilk karşılamayan konumu döndürür; dizenin sonuna ulaşıldığında dizenin uzunluğunu döndürür.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` boşluk ve sekme karakterlerini atlar. `runEnd(src, i, cc)` eşleşmiş karakterden başlayarak ardışık aynı karakterlerin bitiş konumunu döndürür.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` sol parantezden bir sonraki konumdan başlayarak eşleşen sağ parantezin konumunu döndürür. İç içe geçmeleri ve ters eğik çizgi kaçış karakterlerini destekler; sağ parantez eksikse `-1` döndürür. İsteğe bağlı `skip(src, i, cc)` atlanacak son indeksi döndürür; `stop(cc)` en üst düzeyde erken bitişe izin verirken, iç içe geçme içinde tetiklenirse `-1` döndürür.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML metnindeki özel karakterleri kaçış karakteriyle işler.
+@README.md/tt/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan символларны сканерлау һәм эскеп ясау
+vsU_ee5OYyP3uVoDsd7Uqg Markdown һәм математик формулалар аңлаткычлары өчен уртак саф JS коралы. Ихтыяҗ буенча кертегез; аңлаткычларны, стильләрне яки шрифтларны йөкләмәгез.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Аскы индекслар JavaScript юлының UTF-16 коды буенча исәпләнә һәм `slice` функциясенә турыдан-туры тапшырыла ала.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` позициясеннән башлап, `match(символ коды)` шарты үтәлми башлаган беренче позицияне кайтара; ахырга җиткәч, юл озынлыгын кайтара.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` бушлыкларны һәм табуляцияләрне үткәрә. `runEnd(src, i, cc)` инде табылган символдан башлап, бер үк символлар эзлеклелегенең тәмам позициясен кайтара.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` сул җәя артыннан килгән символдан башлап, парлы уң җәянең позициясен кайтара. Эчке катламнарны һәм backslash белән эскепне хуплый; уң җәя булмаса, `-1` кайтара. Сайланма `skip(src, i, cc)` үткәрелергә тиешле соңгы индексны кайтара; `stop(cc)` иң тышкы катламда эшне иртә тәмамларга мөмкинлек бирә, ә эчке катламда эшләсә, `-1` кайтара.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML текстындагы махсус символларны эскеп яса.
+@README.md/ug/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan بەلگە سىكانېرلاش ۋە ئېسكاپلاش
+vsU_ee5OYyP3uVoDsd7Uqg Markdown ۋە ماتېماتىكىلىق فورمۇلا تەھلىل قىلغۇچىغا ئورتاق ئىشلىتىلىدىغان ساپ JS قورالى. ئېھتىياج بويىچە كىرگۈزۈڭ، تەھلىل قىلغۇچ، ئۇسلۇب ياكى خەت نۇسخىسىنى يۈكلەمەيدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg ئىندېكس JavaScript سىزىقنىڭ UTF-16 كود بىرلىكى بويىچە ھېسابلىنىدۇ، بىۋاسىتە `slice` غا ئۆتكۈزۈشكە بولىدۇ.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` دىن باشلاپ، `match(بەلگە كودى)` شەرتىگە ماس كەلمەيدىغان تۇنجى ئورۇننى قايتۇرىدۇ؛ ئاخىرغىچە سىكانېرلىغاندا سىزىقنىڭ ئۇزۇنلۇقىنى قايتۇرىدۇ.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` بوشلۇق ۋە تەب بەلگىسىنى ئاتلاپ ئۆتىدۇ. `runEnd(src, i, cc)` ماسلاشقان بەلگىدىن باشلاپ، ئۇدا تەكرارلىنىدىغان ئوخشاش بەلگىلەرنىڭ ئاخىرقى ئورنىنى قايتۇرىدۇ.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` سول قوشۇقنىڭ كېيىنكى بىر ئورنىدىن باشلاپ، ماس ھەمراھ ئوڭ قوشۇقنىڭ ئورنىنى قايتۇرىدۇ. قاتلاملىق يازىلىش ۋە ئارقا سىزىق ئېسكاپلاشنى قوللايدۇ؛ ئوڭ قوشۇق يوق بولسا `-1` قايتۇرىدۇ. تاللاشلىق `skip(src, i, cc)` ئاتلاپ ئۆتۈلىدىغان ئەڭ ئاخىرقى ئىندېكسنى قايتۇرىدۇ؛ `stop(cc)` ئەڭ سىرتقى قاتلامدا ئالدىن توشۇشقا يول قويىدۇ، قاتلاملىق يازىلىشتا قوزغىتىلسا `-1` قايتۇرىدۇ.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML تېكىستىدىكى ئالاھىدە بەلگىلەرنى ئېسكاپلايدۇ.
+@README.md/uk/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan — сканування символів та екранування
+vsU_ee5OYyP3uVoDsd7Uqg Чистий JS-інструмент, спільний для парсерів Markdown і математичних формул. Імпортуйте за потреби — він не завантажує парсери, стилі чи шрифти.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Індекси обчислюються за кодовими елементами UTF-16 рядка JavaScript і можуть безпосередньо передаватися до `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` починає зі значення `i` й повертає позицію першого символу, який не задовольняє умову `match(код_символу)`; якщо сканування доходить кінця рядка, повертається його довжина.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` пропускає пробіли та символи табуляції. `runEnd(src, i, cc)` починає зі збіжного символу й повертає позицію кінця послідовності однакових символів.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` починає зі символу після лівої дужки й повертає позицію відповідної правої дужки. Підтримує вкладеність і екранування зворотним слешем; якщо правої дужки немає, повертає `-1`. Опціональні функції: `skip(src, i, cc)` повертає останній індекс, який потрібно пропустити, а `stop(cc)` дозволяє достроково завершити виконання на найвищому рівні; якщо спрацює під час вкладеності, повертає `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` екранує спеціальні символи в HTML-тексті.
+@README.md/ur/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan حروف کی اسکیننگ اور ایسکیپنگ
+vsU_ee5OYyP3uVoDsd7Uqg Markdown اور ریاضیاتی فارمولا پارسرز کے درمیان مشترکہ خالص JS ٹول۔ حسبِ ضرورت درآمد کریں؛ پارسر، اسٹائل یا فونٹ لوڈ نہیں ہوتا۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg انڈیکس JavaScript اسٹرنگ کے UTF-16 کوڈ یونٹس کے حساب سے بنتے ہیں اور براہِ راست `slice` میں پاس کیے جا سکتے ہیں۔
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)`، `i` سے شروع ہو کر پہلی ایسی جگہ واپس کرتا ہے جہاں `match(حرف_کوڈ)` پورا نہیں ہوتا؛ آخر تک پہنچنے پر اسٹرنگ کی لمبائی واپس ہوتی ہے۔
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` خلاؤں اور ٹیبز کو چھوڑ دیتا ہے۔ `runEnd(src, i, cc)` پہلے سے مطابقت یافتہ حرف سے شروع ہو کر مسلسل ایک جیسے حروف کی اختتامی جگہ واپس کرتا ہے۔
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` بائیں قوس کے بعد والے مقام سے شروع ہو کر مطابق دائیں قوس کی جگہ واپس کرتا ہے۔ نیسٹنگ اور بیک اسلیش ایسکیپنگ سپورٹ ہوتی ہے؛ دائیں قوس نہ ملنے پر `-1` واپس ہوتا ہے۔ اختیاری `skip(src, i, cc)` چھوڑے جانے والے آخری انڈیکس کی واپسی کرتا ہے، جبکہ `stop(cc)` بیرونی ترین سطح پر وقت سے پہلے اختتام کی اجازت دیتا ہے؛ نیسٹنگ میں ٹرگر ہونے پر `-1` واپس ہوتا ہے۔
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML متن میں خصوصی حروف کو ایسکیپ کرتا ہے۔
+@README.md/uz/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan — belgilar skanerlash va ularni qochirish
+vsU_ee5OYyP3uVoDsd7Uqg Markdown va matematik formulalarni tahlil qiluvchilari uchun umumiy sof JS vositasi. Zarur bo‘lganda import qiling; tahlil qiluvchi, uslub yoki shriftlarni yuklamaydi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Indekslar JavaScript satridagi UTF-16 kod birliklari bo‘yicha hisoblanadi va ularni bevosita `slice` ga uzatish mumkin.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` `i` dan boshlab `match(belgi_kodi)` shartini qanoatlantirmaydigan birinchi pozitsiyani qaytaradi; skanerlash oxirigacha davom etganda satr uzunligini qaytaradi.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` bo‘shliq va tab belgilarini o‘tkazib yuboradi. `runEnd(src, i, cc)` mos kelgan belgidan boshlab ketma-ket bir xil belgilar tugaydigan pozitsiyani qaytaradi.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` chap qavsning keyingi pozitsiyasidan boshlab unga mos keluvchi o‘ng qavs pozitsiyasini qaytaradi. Ichma-ich joylashuv va teskari chiziq bilan qochirishni qo‘llab-quvvatlaydi; o‘ng qavs yetishmasa, `-1` ni qaytaradi. Ixtiyoriy `skip(src, i, cc)` o‘tkazib yuboriladigan so‘nggi indeksni qaytaradi; `stop(cc)` eng tashqi darajada ishlarni erta tugatishga imkon beradi, ichma-ich joylashuvda ishga tushsa esa `-1` ni qaytaradi.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` HTML matnidagi maxsus belgilarni qochiradi.
+@README.md/vi/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan Quét và chuyển nghĩa ký tự
+vsU_ee5OYyP3uVoDsd7Uqg Công cụ JS thuần dùng chung cho trình phân tích Markdown và công thức toán học. Nhập theo nhu cầu, không tải trình phân tích, kiểu dáng hay phông chữ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg Chỉ số được tính theo mã nguyên UTF-16 của chuỗi JavaScript, có thể truyền trực tiếp cho `slice`.
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` bắt đầu từ `i`, trả về vị trí đầu tiên không thỏa mãn `match(mã ký tự)`, khi quét đến cuối thì trả về độ dài chuỗi.
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` bỏ qua khoảng trắng và tab. `runEnd(src, i, cc)` bắt đầu từ ký tự đã khớp, trả về vị trí kết thúc của các ký tự giống nhau liên tiếp.
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` bắt đầu từ vị trí ngay sau dấu ngoặc trái, trả về vị trí dấu ngoặc phải tương ứng. Hỗ trợ lồng nhau và chuyển nghĩa bằng dấu gạch chéo ngược, nếu thiếu dấu ngoặc phải thì trả về `-1`. Hàm tùy chọn `skip(src, i, cc)` trả về chỉ số cuối cùng cần bỏ qua, `stop(cc)` cho phép kết thúc sớm ở lớp ngoài cùng, nếu kích hoạt trong phần lồng nhau thì trả về `-1`.
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` chuyển nghĩa các ký tự đặc biệt trong văn bản HTML.
+@README.md/zh-TW/c66foGc63B6CIqavrb-lhA
+OkukgawgZ_DqvtN5OAn_mg # scan 字元掃描與轉義
+vsU_ee5OYyP3uVoDsd7Uqg Markdown 與數學公式解析器共用的純 JS 工具。可按需導入，不載入解析器、樣式或字體。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+-od4uGAfAwlBJYY4xoIocg import { isDigit, scanWhile, pairEnd, LPAREN, RPAREN } from '@webc.site/ui/scan.js'
+OylMXCA8uqMAXIsMo-NIUA scanWhile('123px', 0, isDigit) // 3
+dZLPpMShpFB5kEtBQ150Xw pairEnd('(a(b)c)', 1, LPAREN, RPAREN) // 6
+j9puHgaNvpb1sY_XsgqlVw ```
+BfluphRgBAWOQE3g2w6jeg 下標以 JavaScript 字串的 UTF-16 碼元計算，可直接傳給 `slice`。
+UHfDTznOI-dj0xZpA_yRlw `scanWhile(src, i, match)` 從 `i` 開始，回傳第一個不滿足 `match(字元碼)` 的位置；掃描到結尾時回傳字串長度。
+gh-xRVRtSa4rubejcTNeMw `skipWs(src, i)` 跳過空格與跳鍵。`runEnd(src, i, cc)` 從已匹配的字元開始，回傳連續相同字元的結束位置。
+OEvyCKQrUvOMBSoUXchQbw `pairEnd(src, start, left, right, skip, stop)` 從左括號後一位開始，回傳配對右括號的位置。支援巢狀與反斜槓轉義；缺少右括號時回傳 `-1`。可選的 `skip(src, i, cc)` 回傳要跳過的最後一個下標；`stop(cc)` 在最外層允許提前結束，在巢狀中觸發則回傳 `-1`。
+QThQLLeDDkZmb36PvQhsIw `escHtml(text)` 轉義 HTML 文本中的特殊字元。

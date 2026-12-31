@@ -1,0 +1,89 @@
+.SearchBtn > .Ico
+  mask-image url('./svg/search.svg')
+
+.Search
+  gap 14px
+
+  &>.SearchHead
+    display flex
+    align-items center
+    gap 10px
+    width 100%
+    box-sizing border-box
+    padding 0 12px
+    height 44px
+    flex none
+    border-radius 12px
+    background var(--bg-glass)
+    border 1px solid var(--c-line)
+
+    &:focus-within
+      border-color color-mix(in srgb, var(--c-ink) 36%, transparent)
+
+  .SearchIco
+    width 18px
+    height 18px
+    flex none
+    background var(--c-sub)
+    mask url('./svg/search.svg') center / 18px no-repeat
+
+  .SearchIpt
+    flex 1
+    min-width 0
+    height 100%
+    border none
+    outline none
+    background transparent
+    font-size 16px
+    color var(--c-ink)
+
+    &::placeholder
+      color color-mix(in srgb, var(--c-meta) 64%, transparent)
+      opacity 1
+
+  .ClearBtn>.Ico
+    mask-image var(--ico-clear)
+
+  .SearchIpt:placeholder-shown + .ClearBtn,
+  .SearchWait:empty,
+  .SearchWait:not(:empty) + .SearchList,
+  .CardLi:not(:empty) + .SearchEmpty
+    display none
+
+  &>.SearchList .CardLi
+    padding 2px 0 4px
+    box-sizing border-box
+
+  .SearchEmpty
+    display grid
+    place-content center
+    justify-items center
+    gap 12px
+    padding 16px
+    text-align center
+    font-size 14px
+    line-height 1.5
+    color color-mix(in srgb, var(--c-ink, #111) 70%, transparent)
+    font-weight 400
+    overflow-wrap anywhere
+
+    &::before
+      content ''
+      width clamp(108px, 20dvh, 144px)
+      aspect-ratio 36 / 13
+      background currentColor
+      mask url('./svg/empty.svg') center / contain no-repeat
+
+@media (max-width 640px)
+  .Box.SearchBox
+    --box-scroll 48dvh
+    --box-height 68dvh
+    align-items flex-start
+    padding 14px 12px
+
+    &>.Wrap>.BoxCard
+      padding 16px
+      border-radius 20px
+
+    .CardLi
+      grid-template-columns minmax(0, 1fr)

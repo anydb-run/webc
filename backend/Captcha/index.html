@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>星云飞行验证码 · WebC</title>
+  <style>
+    main {
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      padding-inline: 12px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  </style>
+  <main></main>
+  <script type="module">
+    import '/ui/Bg.js'
+    import { init } from '/ui/$i18n.js'
+    import captcha from '/ui/Captcha.api.js'
+
+    init(['zh'], 'zh', 'zh')
+    const [mount] = captcha()
+    mount(document.querySelector('main'))
+  </script>
+</html>

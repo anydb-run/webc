@@ -1,0 +1,66 @@
+.IndexPage
+  .MenuHead, .MenuList>.MenuItem
+    display flex
+    align-items center
+    justify-content space-between
+    gap 12px
+
+  .IndexCount
+    font-size 13px
+    font-variant-numeric tabular-nums
+    color var(--c-meta)
+
+  .A>.IndexCount
+    font-weight 600
+
+  .Section
+    scroll-margin-top 92px
+
+  // Leave enough room for the last anchor to reach the scroll spy.
+  .Section:last-child
+    min-height calc(100dvh - 200px)
+
+  @media (min-width 1100px)
+    .CardLi
+      grid-template-columns repeat(3, minmax(0, 1fr))
+
+    .CardLi:has(> :nth-child(4):last-child)
+      grid-template-columns repeat(4, minmax(0, 1fr))
+
+  @media (max-width 760px)
+    .CardLi
+      grid-template-columns minmax(0, 1fr)
+      gap 0
+
+    .Card
+      padding 12px 0
+      padding-inline-end 26px
+      border 0
+      border-radius 0
+      background none
+
+      & + .Card
+        border-top 1px solid var(--c-line)
+
+      &::after
+        inset-inline-end 0
+        opacity 0.45
+
+      @media (hover hover)
+        &:hover::after
+          color var(--c-main)
+          opacity 1
+
+      &:focus-visible>.Name
+        text-decoration underline
+        text-underline-offset 4px
+
+    .Section
+      scroll-margin-top 82px
+
+      &.Down
+        scroll-margin-top 22px
+
+.UseSec, .DemoSec, .DocSec, .Sandbox
+  width 100%
+  min-width 0

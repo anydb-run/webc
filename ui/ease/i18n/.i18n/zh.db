@@ -1,0 +1,1577 @@
+$1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # 动画进度与缓动
+uSYxYy4T7jGtZniMMizo_Q 在同一条时间轴上计算字形、位置和透明度。按需导入函数即可，无需画布或图形设备。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` 把数值限制在 0 到 1。对这个范围内的值调用 `smooth(x)`，可让变化在两端放慢。
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 返回限制在 0 到 1 的线性进度。`ramp` 参数相同，返回平滑进度。交换起止值即可倒放。两者相等时，进度在该时刻从 0 直接变为 1。
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` 返回幂次加速压合进度，初段缓启、末段加速落位。`power` 越大，撞击贴合前越干脆。
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` 返回接触时刻后的阻尼正弦冲击脉冲。`t <= 0` 时返回 0，适合叠加落位微沉或回弹。
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` 按比例插值。比例超出 0 到 1 时沿原方向延伸。
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` 按经过的秒数 `dt` 指数靠近目标。正数 `rate` 越大，跟随越快。传入正数 `eps` 后，剩余距离小于该值时直接返回目标，便于停止刷新。
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` 表示一整圈的弧度。
+2LH3Uj8g7JiXEevf0BBCPw 函数不保存播放状态，不创建计时器，无需卸载。
+@README.md/af/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animasie-voortgang en demping
+uSYxYy4T7jGtZniMMizo_Q Bereken glyfe, posisies en deurskynbaarheid op dieselfde tydsliggaam. Voer die funksies in soos benodig; geen canvas of grafiese toestel word vereis nie.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` beperk 'n waarde tot tussen 0 en 1. As `smooth(x)` vir waardes binne daardie reeks aangeroep word, vertraag dit die verandering aan beide uiteindes.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` gee lineêre voortgang terug, beperk tot 0 tot 1. `ramp` het dieselfde parameters en gee gladde voortgang terug. Wissel die begin- en eindwaardes om om omgekeerd te speel. Wanneer hulle gelyk is, spring die voortgang op daardie oomblik van 0 na 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` gee 'n magteversnellende persvoortgang terug; die eerste segment begin stadig en die laaste versnel om in posisie te land. Hoe groter `power` is, hoe droër is die impak voor aansluiting.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` gee 'n gedempde sinusoog-impakpuls terug ná die kontakmoment. As `t <= 0`, word 0 teruggegee; geskik om 'n klein nedersink of terugstuitering by te voeg.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoleer verhoudingsgewys. As die verhouding buite 0 tot 1 val, word dit in dieselfde rigting uitgestrek.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nader die teikenaar eksponensieel volgens die verloopseondes `dt`. Hoe groter 'n positiewe `rate` is, hoe vinniger is die opvolging. As 'n positiewe `eps` oorgedra word, word die teikenaar direk teruggegee wanneer die oorblywende afstand kleiner as daardie waarde is, wat handig is om opdaterings te stop.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` stel 'n volle omwenteling in radiale voor.
+2LH3Uj8g7JiXEevf0BBCPw Funksies stoor nie afspeelstatus, skep nie timers en hoef nie ontlaai te word nie.
+@README.md/am/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ማንኩናት ሂደት እና ወረጅን
+uSYxYy4T7jGtZniMMizo_Q በአንድ ቀንዛ ላይ ግሎፎችን፣ ሞቶችን እና ግልጽነትን ያሰሉ። ተግባሮቹን እንደ አስፈላጊነት ይግቡ፤ ካናቫ ወይም ግራፊክ መሳሪያ አያስፈልጋል።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ቁጥሩን ከ 0 እስከ 1 ያቅርፋል። በዚህ ክልል ውስጥ ያሉ ዋጋዎች ላይ `smooth(x)` ሲጠራ፣ ለውጡ በሁለቱን ጫፎች ላይ ይዘገያል።
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` ከ 0 እስከ 1 ያገደቡ መስመራዊ ሂደት ይመልሳል። `ramp` ተመሳሳይ መለዌዎች አሉት፣ ወረጅን ሂደት ይመልሳል። መነሻውን እና መጨረሻውን ማቀያየር በተገላቢጦር ማጫወት ያስችለዋል። ሁለቱም እኩል በሆኑ፣ ሂደቱ በዚያ ጊዜ ከ 0 ቀጥተው ወደ 1 ይቀየራል።
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` የፓወር ፈጠን ወደ ጭማሪ ሂደት የፈጠን መለኪያ ይመልሳል፣ መጀመሪያው ትራት ግፊት ፣ መጨረሻው ፈጣን ማስቀመጥ። `power` ሲጨምር፣ ከግፊት ተገናኝ ጊዜ በፊት ውጤቱ የበለጠ ግልጽ ይሆናል።
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ከግፊት ተገናኝ ጊዜ በኋላ የተቀነሰ ሳይን መግፋት ፓልስ ይመልሳል። `t <= 0` ሲሆን 0 ይመልሳል፣ ለትንሽ መደድ ወይም ማፋን ሲጨመር ይጠቅማል።
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` በመጠን ማስገባት ያደርጋል። መጠኑ ከ 0 እስከ 1 ውጪ ሲሄድ በመጀመሪያው አቅጣጠር ይዘራራል።
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` በያጠሉት ሰከንዶች `dt` ይዘን በኤክስፖነንሻዊ መገኘት ወደ ግላጭ ይጠገሳል። አዎንታዊ `rate` ምን ጉልብ ቢሆን፣ መከተሉ ያነሳ። አዎንታዊ `eps` ተላክቶ ሲሆን፣ የቀረው ርቀት ከዚህ ዋጋ ሲያንስ በቀጥታ ግላጭውን ይመልሳል፣ ማሻሻያ ለማቆም ይረዳል።
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ሙሉ ክብ ራዲያንን ይገልጻል።
+2LH3Uj8g7JiXEevf0BBCPw ተግባሮቹ የጫውታ ሁኔታን አያቆጥሩም፣ ቆጣሪ አይፈጥሩም፣ መተንጠቀምም አያስፈልጋቸውም።
+@README.md/ar/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # تقدّم الحركة والتنعيم
+uSYxYy4T7jGtZniMMizo_Q احسب الغلايف والمواضع والشفافية على خطّ زمنٍ واحد. يكفي استيراد الدوالّ حسب الحاجة، دون حاجة إلى لوحة رسم أو جهاز رسوميات.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` تحدّ القيمة العددية بين 0 و1. استدعاء `smooth(x)` لقيم ضمن هذا النطاق يُبطئ التغيّر عند طرفَي المنحنى.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` تُرجع تقدّمًا خطّيًّا محصورًا بين 0 و1. `ramp` ذات المعاملات نفسها تُرجع تقدّمًا سلسًا. تبادل قيمتي البداية والنهاية يعكس الحركة. عند تساويهما، يقفز التقدّم من 0 إلى 1 مباشرةً في تلك اللحظة.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` يُرجع تقدُّم الضغط المتسارع أسّيًّا، تبدأ المرحلة الأولى ببطء وتتسارع المرحلة الأخيرة للهبوط في الموضع النهائي. كلّما زادت قيمة `power`، كان التّماس قبل الاصطدام أكثرَ حسمًا.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` يُرجع نبضةً صدميّةً جيبيّةً مُخمَّدة بعد لحظة التّلامس. عند `t <= 0` يُرجع 0، ومناسبة لدمج انغمار بسيط عند الهبوط أو ارتداد.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` تُجري استيفاءً نسبةً بين a وb. إذا تجاوزت النسبة مدى 0 إلى 1، يتمدّد الاستيفاء في الاتجاه الأصلي.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` تقترب من الهدف أُسّيًّا حسب عدد الثواني المنقضية `dt`. كلما كبرت قيمة `rate` الموجبة، تسارعت المتابعة. عند تمرير قيمة موجبة لـ `eps`، تُرجع الهدف مباشرةً عندما تصبح المسافة المتبقية أقلّ منها، ما يُيسّر إيقاف التحديث.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` يُمثّل مقدار راديان للدورة الكاملة.
+2LH3Uj8g7JiXEevf0BBCPw الدوالّ لا تُخزّن حالةَ العرض، ولا تنشئ مؤقّتات، ولا تحتاج إلى إلغاء تحميل.
+@README.md/as/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # এনিমেশন প্ৰগতি আৰু ইজিং
+uSYxYy4T7jGtZniMMizo_Q একেটা সময়-সূত্ৰত গ্লিফ, স্থান আৰু স্বচ্ছতা গণনা কৰা হয়। প্ৰয়োজন অনুসৰি ফাংকছন ইমপৰ্ট কৰিলেই হ'ব, কোনো ক্যানভাছ বা গ্ৰাফিক্স ডিভাইছৰ প্ৰয়োজন নাই।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` মানটোক 0 ৰ পৰা 1 লৈ সীমাবদ্ধ কৰে। এই পৰিসৰৰ ভিতৰৰ মানত `smooth(x)` কল কৰিলে, পৰিৱৰ্তন দুয়োটা সাঁচত মন্দ হৈ যায়।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 ৰ পৰা 1 লৈ সীমাবদ্ধ ৰৈখিক প্ৰগতি ঘূৰাই দিয়ে। `ramp` ৰ প্যৰামিটাৰ একে, ই স্মুদ প্ৰগতি ঘূৰাই দিয়ে। আৰম্ভ আৰু শেষ মান সলনি কৰিলেই পিছলৈ চলাব পাৰি। দুটা মান সমান হ'লে, প্ৰগতি সেই মুহূৰ্তত 0 ৰ পৰা পোনকৈ 1 লৈ সলনি হয়।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` শক্তি-আধাৰিত ত্বৰিত চাপৰ অগ্ৰগতি উলিওৱা। প্ৰথম অংশত ধীৰে ধীৰে আৰম্ভ হয়, শেষ অংশত ত্বৰণকৈ স্থানত স্থাপিত হয়। `power` যিমানে ডাঙৰ, সংঘাত আৰু সংলগ্নতাৰ পূৰ্বে স্পষ্টতা ইমানৰৈ বঢ়ে।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` স্পৰ্শৰ মুহূৰ্তৰ পিছত ক্ষয়িত সাইন-তৰং আঘাত-সংকেত উলিওৱা। `t <= 0` হ’লে 0 উলিওৱা; নিহেৰাৰ অতিসূক্ষ্ম মূৰ্খন বা প্ৰত্যাগতি জোৰাই উপযুক্ত।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` অনুপাত অনুসৰি ইন্টাৰপোলেচন কৰে। অনুপাত 0 ৰ পৰা 1 ৰ পৰিসৰৰ বাহিৰলৈ গ'লে পূৰ্বৰ দিশতে সম্প্ৰসাৰিত হয়।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` পাৰ হোৱা ছেকেণ্ড `dt` অনুসৰি লক্ষ্যৰ ওচৰলৈ সূচকীয়ভাৱে চলে। ধনাত্মক `rate` যিমানেই ডাঙৰ, পিচ চাপি যোৱা তিমানেই দ্ৰুত। ধনাত্মক `eps` প্ৰদান কৰিলে, বাকী দূৰত্ব সেই মানতকৈ কম হ'লে পোনকৈ লক্ষ্য ঘূৰাই দিয়া হয়, যাৰ ফলত ৰিফ্ৰেষ বন্ধ কৰা সহজ হয়।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` এটা সম্পূৰ্ণ ঘূৰণৰ ৰেডিয়ান বুজায়।
+2LH3Uj8g7JiXEevf0BBCPw ফাংকছনে প্লেৰ স্টেট সংৰক্ষণ নকৰে, কোনো টাইমাৰ সৃষ্টি নকৰে, আৰু আনইনষ্টল কৰাৰ প্ৰয়োজন নাই।
+@README.md/az/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animasiya proqresi və yumşaldma
+uSYxYy4T7jGtZniMMizo_Q Hərf formaları, mövqelər və şəffaflıq eyni zaman oxunda hesablanır. Funksiyaları yalnız tələb olunduqda idxal etmək kifayətdir; kəns və ya qrafik cihaz tələb olunmur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ədədi 0 və 1 arasında saxlayır. Bu aralıqdakı qiymətlər üçün `smooth(x)` çağırılması, dəyişikliyin hər iki ucunda yavaşlamasını təmin edir.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 ilə 1 arasında məhdudlaşdırılmış xətti proqresi qaytarır. `ramp` eyni parametrləri qəbul edir və hamar proqres qaytarır. Başlama və bitmə qiymətlərini yerində dəyişmək proqresi tərsə çevrir. İkisi bir-birinə bərabər olduqda, proqres həmin anda 0-dan birbaşa 1-ə keçir.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` qüvvət funksiyası ilə sürətləndirilmiş sıxma irəliləməsi qaytarır, başlanğıcda nəzakla açılış, sonda sürətlənmə ilə yerinə oturma. `power` nə qədər böyük olarsa, toqquşma ilə yapışmadan əvvəl hərəkət o qədər kəskin olur.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` təmas anından sonra sönümləndirilmiş sinus darbe impulsu qaytarır. `t <= 0` olduqda 0 qaytarır, yerləşmə zamanı kiçik çöküş və ya sıçramanın üstəsinə əlavə edilməsi üçün uyğundur.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` nisbətə görə interpolasiya edir. Nisbət 0–1 aralıqdan çıxdıqda, hərəkət ilkin istiqamət boyunca davam edir.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` keçən saniyələr sayına `dt` əsasən hədəfə eksponensial yaxınlaşır. Müsbət `rate` nə qədər böyük olarsa, izləmə bir o qədər sürətli olur. Müsbət `eps` verildikdə, qalan məsafə bu qiymətdən kiçik olduqda birbaşa hədəf qaytarılır, bu da yeniləməni dayatmağa imkan verir.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` bir tam dövrün radianlarını ifadə edir.
+2LH3Uj8g7JiXEevf0BBCPw Funksiyalar oxutma vəziyyətini saxlamır, sayğac yaratmır və yüklənmənin ləğvi tələb etmir.
+@README.md/be/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анімацыйны прагрэс і згладжванне
+uSYxYy4T7jGtZniMMizo_Q Вылічэнне гліфаў, пазіцый і празрыстасці на адной часовай шкале. Функцыі імпартуюцца па патрэбе, канва і графічнае прыстасаванне не патрэбныя.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` абмяжоўвае значэнне ў межах ад 0 да 1. Выкліканне `smooth(x)` для значэнняў у гэтым дыяпазоне запавольвае змяненне на абодвух канцах.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` вяртае лінейны прагрэс, абмежаваны ад 0 да 1. `ramp` мае тыя ж параметры і вяртае згладжаны прагрэс. Каб адкачаць назад, дастаткова памяняць месцамі значэнні пачатку і канца. Калі яны роўныя, прагрэс у гэты момант імгненна мяняецца з 0 на 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` вяртае прагрэс ступеннага паскарэння сціскання: пачатковы этап — павольны разгон, канцэўкавы — паскоранае ўсталяванне. Чым большае `power`, тым выразанейшы ход перад ударным прыхіленнем.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` вяртае згашчальны сінусоідны ўдарны імпульс пасля моманту кантакту. Пры `t <= 0` вяртае 0, падыходзіць для накладвання лёгкага апускання пры ўсталяванні або адскоку.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` інтэрпалуе па прапорцыі. Калі прапорцыя выйсце за межы ад 0 да 1, яна працягваецца ў тым жа напрамку.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` экспанентна набліжаецца да мэты па колькасці прахалоджаных секунд `dt`. Чым большы дадатны `rate`, тым хутчэйшае наданненне. Пры перадачы дадатнага `eps`, калі застаўшаяся адлегласць меншая за гэтае значэнне, вяртаецца мэта непасрэдна, што спрасціняе спыненне абнаўлення.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` абазначае радзіаны цэлага кола.
+2LH3Uj8g7JiXEevf0BBCPw Функцыі не захоўваюць стан прайгравання, не ствараюць таймеры, разгрузка не патрэбная.
+@README.md/bg/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимационен прогрес и заглаждане
+uSYxYy4T7jGtZniMMizo_Q Изчисляване на глифи, позиции и непрозрачност върху една и съща времева ос. Достатъчно е да се импортират функциите при необходимост – не са нужни нито платно, нито графично устройство.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ограничава стойността в диапазона от 0 до 1. Прилагане на `smooth(x)` върху стойности в този диапазон забавя промяната на двата края.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` връща линеен прогрес, ограничен от 0 до 1. `ramp` приема същите параметри и връща загладен прогрес. Разменяйки началната и крайната стойност, се постига обратен ход. Ако са равни, прогресът скача от 0 на 1 в същия момент.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` връща прогреса на степенно ускоряващо притъпване — плавно старта в началната фаза, ускоряване и финализиране в крайната. Колкото по-голяма е `power`, толкова по-рязко е прилягането преди удара.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` връща затихващ синусоидален ударен импулс след момента на допир. При `t <= 0` връща 0; подходящо за наслагване на леко спускане при допиране или отскок.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` интерполира пропорционално. При коефициент извън диапазона 0–1 интерполацията се продължава в същата посока.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` се приближава експоненциално до целта в зависимост от изминатите секунди `dt`. По-голямата положителна стойност на `rate` ускорява следването. При положително `eps`, ако оставащото разстояние е по-малко от него, функцията връща целта директно – удобно за спиране на опресняването.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` представлява радианите на пълния оборот.
+2LH3Uj8g7JiXEevf0BBCPw Функциите не съхраняват състояние на възпроизвеждане, не създават таймери и не изискват освобождаване.
+@README.md/bn/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # অ্যানিমেশন প্রগ্রেস ও ইজিং
+uSYxYy4T7jGtZniMMizo_Q একই টাইমলাইনে গ্লিফ, অবস্থান ও স্বচ্ছতা গণনা করা হয়। প্রয়োজনমতো ফাংশন ইমপোর্ট করলেই চলবে; ক্যানভাস বা গ্রাফিক্স ডিভাইস লাগবে না।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` মানকে ০ থেকে ১ এর মধ্যে সীমাবদ্ধ করে। এই রেঞ্জের মানের জন্য `smooth(x)` ব্যবহার করলে পরিবর্তন দুই প্রান্তে ধীরে হয়ে যায়।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` ০ থেকে ১ এর মধ্যে সীমাবদ্ধ রৈখিক প্রগ্রেস ফেরত দেয়। `ramp`-এর প্যারামিটার একই, ফেরত দেয় মসৃণ প্রগ্রেস। শুরুর ও শেষের মান বদলে দিলেই রিভার্স প্লে হবে। দুইটি সমান হলে, সেই মুহূর্তে প্রগ্রেস ০ থেকে সরাসরি ১ হয়ে যায়।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` গুণন-ত্বরণমূলক সংকোচন-অগ্রগতি ফিরিয়ে দেয়; প্রাথমিক অংশে ধীর উদ্বোধন এবং শেষ অংশে ত্বরণকৃত অবস্থান-নির্ধারণ। `power`-এর মান যত বেশি, সংঘর্ষ-মিলনের পূর্ববর্তী গতি তত তীক্ষ্ণ।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` সংস্পর্ষকাল পরবর্তী দমিত সাইন-আঘাত-স্বকৃতী ফিরিয়ে দেয়। `t <= 0` হলে ০ ফেরায়; অবস্থান-নির্ধারণের ক্ষুদ্র নিম্নসংকোচন বা পুনরুত্থানের স্তরোপিরণের উপযোগী।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` অনুপাতে ইন্টারপোলেশন করে। অনুপাত ০ থেকে ১ এর বাইরে গেলে মূল দিকে বৃদ্ধি পায়।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` অতিক্রান্ত সেকেন্ড `dt` অনুযায়ী লক্ষ্যের দিকে সূচকীয়ভাবে কাটায়। ধনাত্মক `rate` যত বেশি, ফলো তত দ্রুত। ধনাত্মক `eps` পাস করলে, অবশিষ্ট দূরত্ব সেই মানের নিচে নামলে সরাসরি লক্ষ্য ফেরত দেয় — রিফ্রেশ থামাতে সুবিধাজনক।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` পুরো এক ঘূর্ণনের রেডিয়ান প্রকাশ করে।
+2LH3Uj8g7JiXEevf0BBCPw ফাংশন প্লেব্যাক স্টেট সংরক্ষণ করে না, টাইমার তৈরি করে না, আনইনস্টল করার প্রয়োজন নেই।
+@README.md/ca/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progrés i suavitat de les animacions
+uSYxYy4T7jGtZniMMizo_Q Calcuu les glifs, posicions i opacitats en la mateixa línia de temps. Només cal importar les funcions que necessiteu; no cal cap llenç ni dispositiu gràfic.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limita un valor entre 0 i 1. Si s'aplica `smooth(x)` a valors d'aquest interval, el canvi es frena a cada extrem.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` retorna el progrés lineal acotat entre 0 i 1. `ramp` té els mateixos paràmetres i retorna el progrés suau. Per reproduir enrere, només cal intercanviar els valors inicial i final. Quan són iguals, el progrés passa directament de 0 a 1 en aquell instant.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` retorna el progrés de compressió amb acceleració per potència; l'inici és suau i el final, accelerat, per arribar a la posició. Quant més gran sigui `power`, més net serà l'impacte abans d'assegurar el contacte.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` retorna un impuls sinusoidal amortigit d'impacte després del moment de contacte. Quan `t <= 0`, retorna 0; és idoni per superposar un lleuger assentament o rebot en la fixació.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpola segons la proporció. Quan la proporció supera l'interval de 0 a 1, s'extrapola en la mateixa direcció.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` s'acosta de manera exponencial a la meta en funció dels segons transcorreguts `dt`. Com més gran sigui el valor positiu de `rate`, més ràpid és el seguiment. En passar un valor positiu d'`eps`, quan la distància restant és inferior a aquest valor, es retorna directament la meta, el que facilita aturar la actualització.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` representa els radians d'una volta completa.
+2LH3Uj8g7JiXEevf0BBCPw Les funcions no conserven cap estat de reproducció, no creen temporitzadors i no cal fer-ne neteja.
+@README.md/ckb/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # پێشکەوتنی ەنیمەیشن و هێواشکردنەوە
+uSYxYy4T7jGtZniMMizo_Q لەسەر ڕوودانی کاتێکی یەک، ڕوونامە، شوێن و شەفافی دەژمێرێن. بەپێی پێداویستی فەنکشنەکان بەکاربێنن؛ کەنۍاس یان ئامێری نەخشە پێویست نییە.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ئاماری بەنددەکات لە 0 بۆ 1. ئەگەر `smooth(x)` بەسەر ئەو مەودایەدا بەکاربهێنیت، گۆڕانکاری لەسەر دوو لێوەر هێواشتر دەبێت.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` پێشکەوتنی ڕاستەوخۆ دەگەڕێنێتەوە کە بەندکراوە لە 0 بۆ 1. پارامەترەکانی `ramp` وەک یەکن، بەڵام پێشکەوتنی هێواشکراو دەگەڕێنێتەوە. گۆڕینی شوێنی سەرەتای و کۆتایی لە یەکتر دا دەبێتە وەستانی ناوەڕاست. لەگەڵ یەکبوونی هەردووکیان، پێشکەوتن لەو ساتە ڕاستەوخۆ 0 بۆ 1 دەگۆڕێتەوە.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` پێشکەوتنی پڕێسی بە خێرکاری ڕاستی هێزی دەگەڕێنێتەوە؛ قۆناغی سەرەتایی بە هێواشی دەست پێدەکات و قۆناغی کۆتایی بە خێرایی ڕاستی کەرتەوە. `power` گەورەتر بێت، پێش ڕاگەیشتن بە لێدان ڕەقتر و ڕاستترو دەبێت.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` پەلەی لێدانی سینوسی داپۆشراو دوای ساتی تێکڕە دەگەڕێنێتەوە. کاتێک `t <= 0`، 0 دەگەڕێنێتەوە؛ بەرگەیە بۆ زیادکردنی دابەزینی ئامۆژگایانەی کەرتەوە یان بازدنەوە.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` بە ڕێژە ناڤین دەکات. کاتێک ڕێژە لە 0 بۆ 1 دەرچێت، بە ڕەوتی ڕابردوو درێژ دەکرێتەوە.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` بەپێی چرکە بەڕابردووەکانی `dt` بە شێوەی ئەکسپۆنێنسیاڵ بۆ ئامانج نزیک دەبێتەوە. ئەگەر `rate` گەورەتر بێت، شوێنکەوتن خێراترە. کاتێک `eps` لە ژمارەیەکی پۆزیتیڤ دەدەیت، ئەگەر دووریی بەمێنە لەو ژمارەیە کەمتر بێت، ڕاستەوخۆ ئامانج دەگەڕێنێتەوە، کە ڕێگە بە وەستاندنی نوێکردنەوە دەدات.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ڕادیانی گەڕانێکی تەواوە.
+2LH3Uj8g7JiXEevf0BBCPw فەنکشنەکان دۆخی لێدان نەهەڵدەگرن، تایمەرنیان دروست ناکەن، و لابردن پێویست نییە.
+@README.md/cs/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animace průběhu a easing
+uSYxYy4T7jGtZniMMizo_Q Vypočítá glyfy, polohu a průhlednost na jedné časové ose. Stačí importovat funkce podle potřeby, není potřeba plátno ani grafické zařízení.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` omezí hodnotu na rozsah 0 až 1. Pro hodnoty v tomto rozsahu zavolejte `smooth(x)`, což zpomalí změnu na obou koncích.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` vrací lineární průběh omezený na 0 až 1. `ramp` má stejné parametry a vrací plynulý průběh. Pro přehrání pozpátku prohoďte počáteční a koncovou hodnotu. Když jsou obě stejné, průběh v daném okamžiku skočí z 0 přímo na 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` vrací mocninně zrychlený postup lisování – úvod pomalý rozjezd, závěr urychlené dosednutí. Čím větší je `power`, tím razantnější úder před finálním přiložením.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` vrací tlumený sinusový rázový impuls po okamžiku kontaktu. Pro `t <= 0` vrací 0; vhodné k navození jemného dosednutí či odrazu.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoluje podle poměru. Když poměr překročí rozsah 0 až 1, prodlouží se původním směrem.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` se exponenciálně blíží cíli podle uplynulých sekund `dt`. Čím větší je kladné `rate`, tím rychleji následuje. Po zadání kladného `eps` vrátí přímo cíl, jakmile je zbývající vzdálenost menší než tato hodnota, což usnadní zastavení aktualizací.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` představuje radiány jedné celé otáčky.
+2LH3Uj8g7JiXEevf0BBCPw Funkce neuchovávají stav přehrávání, nevytvářejí časovače a není třeba je odstraňovat.
+@README.md/cy/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Cynnydd animeiddio a llyfnu
+uSYxYy4T7jGtZniMMizo_Q Cyfrifwch glyffiau, safleoedd a thryloywder ar yr un llinell amser. Dim ond mewnforio'r ffwythiannau yn ôl yr angen sydd raid; nid oes angen cynfas na dyfais graffeg.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg Mae `clamp(x)` yn cyfyngu gwerth i 0 hyd 1. Galw `smooth(x)` ar werth yn yr amrediad hwn i arafu'r newid ar y ddau ben.
+YLNsh2-VlzX9It2KQCuPCA Mae `progress(x, start, end)` yn dychwelyd cynnydd llinellol wedi'i gyfyngu i 0 hyd 1. Mae'r un paramedrau gan `ramp`, ond mae'n dychwelyd cynnydd llyfn. Trwy gyfnewid y gwerthoedd dechrau a diwedd, gellir chwarae yn ôl. Pan fydd y ddau'n gyfartal, mae'r cynnydd yn newid yn syth o 0 i 1 ar yr amser hwnnw.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` Dychwylir cynnydd gwasgu hygyraddiedig pwer, gyda dechrau meddal a gosod cyflym ar y diwedd. Po fwyaf yw `power`, y pryd yw'r tarriant cyn y cyffwrdd.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` Dychwylir pwl effaith sinoidal gwrthioredig ar ôl moment cyffwrdd. Pan fo `t <= 0`, dychwylir 0, addas ar gyfer gosod gollyngiad bach wrth osod neu adluniad.
+zJCs9T43eNLfxxMZacPY5w Mae `mix(a, b, u)` yn interpolu yn ôl cymhareb. Pan fydd y gymhareb y tu allan i 0 hyd 1, mae'n ymestyn i'r un cyfeiriad.
+j0QjlQ4UmetWz6zQ_3gbJA Mae `follow(from, to, rate, dt, eps = 0)` yn agosáu'n esbonyddol at y targed yn ôl yr eiliadau a aeth heibio `dt`. Po fwyaf yw'r `rate` positif, cyflymaf y mae'n dilyn. Ar ôl trosglwyddo `eps` positif, os yw'r pellter sy'n weddill yn llai na'r gwerth hwnnw, dychwelir y targed yn syth, sy'n hwyluso stopio diweddaru.
+vYlzD3JkE2mqpq6cuSqKPQ Mae `TURN` yn cynrychioli un cylch llawn mewn radianau.
+2LH3Uj8g7JiXEevf0BBCPw Nid yw'r ffwythiannau'n cadw cyflwr chwarae, nid ydynt yn creu amseryddion, ac nid oes angen eu dadlwytho.
+@README.md/da/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animation progress og easing
+uSYxYy4T7jGtZniMMizo_Q Beregn glyfer, positioner og gennemsigtighed på samme tidsakse. Importér kun de funktioner, du har brug for – ingen canvas eller grafisk enhed kræves.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` begrænser en værdi til intervallet 0 til 1. Kalder du `smooth(x)` på en værdi i dette interval, bremses ændringen i begge ender.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returnerer en lineær progress begrænset til 0–1. `ramp` har samme parametre og returnerer en glattet progress. Byt start- og slutværdi for at afspille baglæns. Er de to ens, skifter progressen direkte fra 0 til 1 ved det pågældende tidspunkt.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returner et potensacceleret kompressionsforløb – blød start i den indledende fase, accelereret indstilling i den afsluttende. Jo større `power` er, desto mere knivskarpt er slaget før fuld kontakt.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returner en dæmpet sinusformet stødimpuls efter kontaktpunktet. Ved `t <= 0` returneres 0, velegnet til pålægning af en subtil indstillingsdyp eller rebound.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolerer mellem to værdier efter proportionaliteten. Ligger proportionaliteten uden for 0–1, udstrækkes interpoleringen i samme retning.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nærmer sig målet eksponentielt baseret på de forløbne sekunder `dt`. Jo større positiv `rate`, jo hurtigere følger den. Overgives en positiv `eps`, returneres målet direkte, når den tilbageværende afstand er mindre end værdien, hvilket gør det nemmere at stoppe opdateringer.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` repræsenterer en hel omgang i radianer.
+2LH3Uj8g7JiXEevf0BBCPw Funktionerne bevarer ingen afspilningstilstand, opretter ingen timers og skal ikke afmonteres.
+@README.md/de/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animationsfortschritt und Easing
+uSYxYy4T7jGtZniMMizo_Q Berechnet Glyphe, Positionen und Opazitäten auf derselben Zeitleiste. Funktionen werden bei Bedarf importiert; kein Canvas oder Grafikgerät erforderlich.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` begrenzt den Wert auf 0 bis 1. `smooth(x)` für Werte in diesem Bereich verlangsamt die Änderung an beiden Enden.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` gibt den auf 0 bis 1 begrenzten linearen Fortschritt zurück. `ramp` nimmt dieselben Parameter und liefert den geglätteten Fortschritt. Vertausche Start- und Endwert, um in umgekehrter Richtung abzuspielen. Bei gleichen Werten springt der Fortschritt zu diesem Zeitpunkt von 0 direkt auf 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` liefert den mit Potenzenkurve beschleunigten Press-Verlauf – sanfter Anlauf im Anfangsabschnitt, beschleunigte Positionierung im Endabschnitt. Je größer `power`, desto entschiedener der Anschlag vor dem Kontakt.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` liefert den gedämpften Sinusstoßimpuls nach dem Kontaktzeitpunkt. Bei `t <= 0` wird 0 zurückgegeben – gut geeignet zum Überlagern eines leichten Absinkens oder einer Rückstellung in der Zielposition.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoliert proportional. Weicht der Faktor außerhalb von 0 bis 1 aus, wird die Interpolation in gleicher Richtung fortgeführt.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nähert sich dem Ziel exponentiell anhand der vergangen Sekunden `dt`. Ein größerer positiver `rate`-Wert beschleunigt das Folgen. Mit positivem `eps` wird das Ziel direkt zurückgegeben, sobald der Restabstand darunter liegt – praktisch, um Aktualisierungen zu beenden.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` entspricht der Bogenlänge einer vollen Umdrehung.
+2LH3Uj8g7JiXEevf0BBCPw Die Funktionen speichern keinen Wiedergabezustand, erzeugen keine Timer und erfordern keine Aufräumung.
+@README.md/el/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Πρόοδος και επιβράδυνση ανίμεισης
+uSYxYy4T7jGtZniMMizo_Q Υπολογισμός γλυφών, θέσεων και διαφάνειας στον ίδιο χρονικό άξονα. Αρκεί η εισαγωγή συναρτήσεων ανάλογα με τις ανάγκες, χωρίς κανβας ή συσκευή γραφικών.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg Το `clamp(x)` περιορίζει την τιμή στο 0 έως 1. Αν καλέσετε το `smooth(x)` για τιμές σε αυτό το εύρος, η αλλαγή επιβραδύνεται και στα δύο άκρα.
+YLNsh2-VlzX9It2KQCuPCA Το `progress(x, start, end)` επιστρέφει γραμμική πρόοδο περιορισμένη στο 0 έως 1. Το `ramp` δέχεται ίδιες παραμέτρους και επιστρέφει ομαλή πρόοδο. Ανταλλάξτε αρχή και τέλος για αναστροφή. Όταν είναι ίσες, η πρόοδος μεταβάλλεται απότομα από 0 σε 1 σε αυτό το σημείο.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` επιστρέφει την προόδo συμπίεσης με καμπύλη δύναμης· η αρχική φάση ξεκινά ομαλά, ενώ η τελική επιταχύνει προς το καθοριστικό κάθισμα. Όσο μεγαλύτερη η τιμή του `power`, τόσο πιο καθαρή η πρόσκρουση πριν το πλήρες κάθισμα.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` επιστρέφει έναν εδαψιμένο ημιτονοειδή xungό after the moment of contact. For `t <= 0` επιστρέφει 0, κατάλληλο για υπέρθεση ελαφρού καθίσματος ή αναπήδησης.
+zJCs9T43eNLfxxMZacPY5w Το `mix(a, b, u)` διακλαδώνει αναλογικά. Όταν ο λόγος υπερβαίνει το 0 έως 1, η επέκταση γίνεται κατά την αρχική κατεύθυνση.
+j0QjlQ4UmetWz6zQ_3gbJA Το `follow(from, to, rate, dt, eps = 0)` πλησιάζει εκθετικά τον στόχο βάσει των παρελθόντων δευτερολέπτων `dt`. Όσο μεγαλύτερο το θετικό `rate`, τόσο πιο γρήγορη η παρακολούθηση. Με θετικό `eps`, όταν η απομένουσα απόσταση είναι μικρότερη από αυτήν, επιστρέφει άμεσα τον στόχο, διευκολύνοντας τη διακοπή ανανέωσης.
+vYlzD3JkE2mqpq6cuSqKPQ Το `TURN` αντιστοιχεί στις ακτίνες μιας πλήρους στροφής.
+2LH3Uj8g7JiXEevf0BBCPw Οι συναρτήσεις δεν αποθηκεύουν κατάσταση αναπαραγωγής, δεν δημιουργούν χρονόμετρα και δεν απαιτούν αποφόρτωση.
+@README.md/en/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animation Progress and Easing
+uSYxYy4T7jGtZniMMizo_Q Compute glyph, position, and opacity on a single timeline. Import functions as needed; no canvas or graphics device required.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` clamps a value to the range 0 to 1. Calling `smooth(x)` on a value in that range eases the change at both endpoints.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returns linear progress clamped to 0 through 1. `ramp` takes the same arguments and returns smoothed progress. Swapping the start and end values reverses playback. When they are equal, progress jumps from 0 to 1 at that moment.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returns a power-curved press progress: ease-in early, accelerating into final seating. A larger `power` makes the approach to contact crisper.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returns a damped sinusoidal impact pulse after the moment of contact. Returns 0 when `t <= 0`; suitable for layering a subtle settling dip or rebound.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolates by ratio. When the ratio exceeds 0 to 1, it extrapolates in the original direction.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` exponentially approaches the target over elapsed seconds `dt`. The larger the positive `rate`, the faster the tracking. When a positive `eps` is supplied, the function returns the target directly once the remaining distance drops below that value, making it easy to stop refreshing.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` is the radians in one full revolution.
+2LH3Uj8g7JiXEevf0BBCPw Functions hold no playback state, create no timers, and require no teardown.
+@README.md/eo/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animacia progreso kaj glatigo
+uSYxYy4T7jGtZniMMizo_Q Kalkulu glifojn, poziciojn kaj opacojn sur sama tempoakso. Importu funkciojn laŭ bezono; kanvao aŭ grafika ilo ne necisas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limigas valoron inter 0 kaj 1. Vokante `smooth(x)` por valoro en tiu intervalo, la ŝanĝo malrapidiĝas ĉe ambaŭ finoj.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` donas linian progreson limigitan inter 0 kaj 1. `ramp` havas samajn argumentojn kaj donas glatan progreson. Interŝanĝu la komenc- kaj finvalorojn por inversigi. Se ambaŭ egalas, la progreso tuj saltas de 0 al 1 tiu momenton.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` revenas potencan akcelitan preman progreson: la komenca fazo komenciĝas mallaŭte, la fina fazo akcelas al la pozicio. Je pli granda `power`, la procezo antaŭ la kolizio kaj algluo fariĝas pli decida.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` revenas malplifortigitan sinusan ŝokpulson post la tuŝa momento. Se `t <= 0`, revenas 0; taŭgas por supermeti leĝeran finiĝan subeniron aŭ resprongon.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolas inter a kaj b laŭ proporcio u. Se u estas ekster la intervalo 0–1, la rezulto etendiĝas en la sama direkto.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` proksimiĝas eksponente al la celo laŭ trapasaj sekundoj `dt`. Pli granda pozitiva `rate` kondukas al pli rapidan sekvadon. Se oni transdonas pozitivon `eps`, kiam la restanta distanco estas malpli ol tiu valoro, la celo rekte reveniĝas, kio faciligas haltigi la ĝisdatigadon.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` reprezentas la radianon de tuta turo.
+2LH3Uj8g7JiXEevf0BBCPw Funkcioj ne konservas ludilan staton, ne kreas tempigilon, kaj ne devas esti malŝargataj.
+@README.md/es/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progreso y suavizado de la animación
+uSYxYy4T7jGtZniMMizo_Q Calcula la forma de los glifos, la posición y la opacidad en la misma línea de tiempo. Importa solo las funciones que necesites; no se requiere lienzo ni dispositivo gráfico.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limita el valor entre 0 y 1. Al llamar a `smooth(x)` con un valor dentro de este rango, el cambio se ralentiza en ambos extremos.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` devuelve un progreso lineal limitado entre 0 y 1. El parámetro `ramp` funciona de la misma manera, pero devuelve un progreso suavizado. Intercambia los valores de inicio y fin para reproducirlo en sentido inverso. Cuando ambos son iguales, el progreso pasa directamente de 0 a 1 en ese instante.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` devuelve el progreso de prensado con aceleración potencida: arranque suave en la fase inicial y aceleración en la fase final hasta el asentamiento. Cuanto mayor sea `power`, más nítido será el impacto previo al asentamiento.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` devuelve un pulso de impacto sinusoidal amortiguado tras el instante de contacto. Si `t <= 0`, devuelve 0; es idóneo para superponer un hundimiento sutil al asentarse o un rebote.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` realiza una interpolación proporcional. Si la proporción excede el rango de 0 a 1, se extiende en la misma dirección.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` se aproxima exponencialmente al objetivo según los segundos transcurridos `dt`. Cuanto mayor sea el valor positivo de `rate`, más rápido será el seguimiento. Si se pasa un valor positivo `eps`, cuando la distancia restante sea menor que este, se devuelve directamente el objetivo, lo que permite detener las actualizaciones.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` representa una vuelta completa en radianes.
+2LH3Uj8g7JiXEevf0BBCPw Las funciones no guardan el estado de reproducción ni crean temporizadores, por lo que no es necesario desinstalarlas.
+@README.md/et/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animatsiooni progress ja aeglustamine
+uSYxYy4T7jGtZniMMizo_Q Arvuta glüüfe, asukohta ja läbipaistvust ühel ja samal ajateljel. Importeeri funktsioone vajadusel – kanvas ega graafikaseadet pole vaja.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` piirab väärtuse vahemikku 0–1. `smooth(x)` rakendatuna selle vahemiku väärtustele aeglustab muutust mõlemas otstes.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` tagastab lineaarse progressi vahemikus 0–1. `ramp` võtab samad parameetrid ja tagastab sileda progressi. Alus- ja lõppväärtuste vahetamine pöörab esitluse tagasi. Kui nad on võrdsed, hüppab progress sel hetkel 0-st otse 1-ks.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` tagastab astendusega kiireneva kokkusurumise edenemise, alguses pehme käivitumine, lõpus kiirenev asetamine. Mida suurem on `power`, seda otsesem on lähenemine enne kokkupuudet.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` tagastab kokkupuutemomendi järgse dampeeritud siinuskujulise põrkepulsi. Kui `t <= 0`, tagastatakse 0. Sobib kihtida kerge asetamise alandumise või tagasilaske.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolerib vastavalt suhtele. Kui suhe on vahemikust 0–1 väljas, ulatub väärtus algse suunaga edasi.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` läheneb sihtmärgile eksponentsiaalselt, sõltuvalt möödunud sekunditest `dt`. Mida suurem on positiivne `rate`, seda kiiremini toimub järgimine. Positiivse `eps` lisamisel tagastatakse otse sihtmärk, kui jäänud vahemaa on väiksem kui see väärtus – hõlbustab uuendamise peatamist.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` tähistab täiskeringe radiaane.
+2LH3Uj8g7JiXEevf0BBCPw Funktsioonid ei salvesta esitlus olekut, ei loe taimereid ega vaja puhastust.
+@README.md/eu/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animazioaren aurrerapena eta leuntzea
+uSYxYy4T7jGtZniMMizo_Q Letra-forma, posizioa eta gardentasuna denbora-lerro berean kalkulatzen dira. Behar diren funtzioak inportatu besterik ez da; ez da kanvasik edo grafikoetako gailurik behar.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` balioa 0 eta 1 artean mugatzen du. Tarte horretako balioei `smooth(x)` aplikatuz gero, aldaketak bi muturretan moteltzen dira.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 eta 1 artean mugatutako aurrerapen lineala itzultzen du. `ramp`-ek parametro berdinak jasotzen ditu eta aurrerapen leuna itzultzen du. Hasierako eta amaierako balioak trukatuz gero, norabidea alderantzikatzen da. Biak berdinak direnean, aurrerapena une horretan 0tik zuzenean 1era igotzen da.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` konpresio-aurreraldi berretzaile azeleratua itzultzen du; hasierako atala pixkanaka hasten da, eta amaierakoa azeleratuz kokalekuan sartzen da. `power` handiagoa bada, talka-kontakturako momentua garbiagoa izango da.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` kontaktu-momentutik gero sarkatutako sinusoidal talka-pultsua itzultzen du. `t <= 0` bada, 0 itzultzen du; kokapen-jaitsiera txikiari edo itzulera-errailari gainjartzeko egokia da.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` proportzioan interpolatzen du. Proportzioa 0 eta 1etik kanpo badago, norabide berean luzatzen da.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` helburura esponentzialki hurbiltzen da, igarotako segundoen (`dt`) arabera. `rate` positiboa zenbat eta handiagoa, orduan eta azkarrago hurbiltzen da. `eps` positibo bat emanez gero, geratzen den distantzia balio horretatik txikiagoa denean helburua zuzenean itzultzen du, eguneratzea geldiarazteko errazagoa delako.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` eraztun oso baten arkuaduraren balioa adierazten du.
+2LH3Uj8g7JiXEevf0BBCPw Funtzioek ez dute erreprodukzio-egoera gordetzen, ez dute kontatzaileak sortzen, eta ez dute desinstalaziorik behar.
+@README.md/fa/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # پیشرفت انیمیشن و ملایمت
+uSYxYy4T7jGtZniMMizo_Q گیپ‌ها، مکان و شفافیت را در یک خط زمانی مشترک محاسبه کنید. در صورت نیاز، توابع را وارد کنید؛ بوم یا دستگاه گرافیکی لازم نیست.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` مقدار را در محدودهٔ 0 تا 1 نگه می‌دارد. فراخوانی `smooth(x)` برای مقادیر در این بازه، تغییر را در دو سر کند می‌سازد.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` پیشرفت خطی در محدودهٔ 0 تا 1 را برمی‌گرداند. `ramp` با همان پارامترها، پیشرفت نرم‌شده را برمی‌گرداند. برای پخش معکوس، مقادیر شروع و پایان را جابه‌جا کنید. وقتی هر دو برابر باشند، پیشرفت در آن لحظه مستقیماً از 0 به 1 تغییر می‌کند.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` پیشرفت فشردهسازی با شتاب توانی را بازمی‌گرداند؛ آغاز در فاز نخست نرم و استقرار با شتاب در فاز پایانی. هرچه `power` بزرگ‌تر باشد، ضربه پیش از چسبیدنِ برخورد قاطع‌تر خواهد بود.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` پالس ضربه سینوسی میرا پس از لحظهٔ تماس را بازمی‌گرداند. در حالت `t <= 0` مقدار 0 را بازمی‌گرداند؛ مناسب برای برهم‌نهتنِ فرو‌رفتگی یا برگشتِ جزئی در محل استقرار.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` بر اساس نسبت درون‌یابی می‌کند. اگر نسبت از 0 تا 1 خارج شود، در همان جهت ادامه می‌یابد.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` بر اساس ثانیه‌های گذشته `dt` به‌صورت نمایی به هدف نزدیک می‌شود. هرچه `rate` مثبت بزرگ‌تر باشد، پیگیری سریع‌تر است. با دادن `eps` مثبت، وقتی فاصلهٔ باقی‌مانده کمتر از آن مقدار باشد، مستقیماً هدف برمی‌گردد تا توقف به‌روزرسانی آسان باشد.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` راادیان یک دور کامل است.
+2LH3Uj8g7JiXEevf0BBCPw توابع وضعیتی پخش را ذخیره نمی‌کنند، تایمری نسازند و نیاز به غیرفعال‌سازی ندارند.
+@README.md/fi/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animoinnin edistyminen ja pehmittely
+uSYxYy4T7jGtZniMMizo_Q Lasketaan gliffejä, sijainteja ja läpinäkyvyyttä yhdellä ajakavalla. Importoi funktiot tarpeen mukaan — ei canvasia tai grafiikkalaitetta.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` rajaa arvon välille 0–1. Kun arvo on tällä välillä, `smooth(x)` hidastaa muutosta molemmissa ääripäässä.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` palauttaa lineaarisen edistymisen, rajattu välille 0–1. `ramp` käyttää samoja parametreja ja palauttaa sujuvan edistymisen. Alku- ja loppuarvojen vaihto kääntää suuntaa. Kun alku- ja loppuarvot ovat samat, edistyminen siirtyy 0:sta 1:een heti kyseisellä hetkellä
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` palauttaa potenssin mukaisesti kiihtyvän puristusprosessin edistymisen; alkuosa on pehmeä käynnistys ja loppuosa kiihtyy lopulliseen asettumiseen. Mitä suurempi `power`, sen terävämpi liike on ennen osuman asettumista.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` palauttaa vaimennetun sinimaisen iskuauksen kosketushetken jälkeen. Kun `t <= 0`, palauttaa arvon 0. Sopii päällekkäin asetettavaksi asettumisen pieniin laskeumiin tai kimmoisuuksiin.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoloi suhteessa. Kun suhde on 0–1:n ulkopuolella, se jatkuu alkuperäiseen suuntaan.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` lähestyy kohdetta eksponentiaalisesti kuluneiden sekuntien `dt` perusteella. Mitä suurempi positiivinen `rate` on, sitä nopeampaa seuraaminen on. Kun positiivinen `eps` annetaan, kohde palautetaan suoraan, kun jäljellä oleva etäisyys on sitä pienempi, mikä helpottaa päivityksen lopettamista.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` on täyden kierroksen kulma radiaaneina.
+2LH3Uj8g7JiXEevf0BBCPw Funktio ei tallenna toistotilaa, ei luo ajastimia, eikä sitä tarvitse purkaa.
+@README.md/fr/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progression des animations et interpolation
+uSYxYy4T7jGtZniMMizo_Q Calculez les glyphes, les positions et l'opacité sur une même chronologie. Il suffit d'importer les fonctions à la demande, sans canevas ni dispositif graphique.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` borne une valeur entre 0 et 1. Appeler `smooth(x)` sur une valeur de cette plage ralentit la variation aux deux extrémités.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` renvoie une progression linéaire bornée entre 0 et 1. `ramp` prend les mêmes paramètres et renvoie une progression lissée. Inversez les valeurs de début et de fin pour lire à l'envers. Si les deux sont égales, la progression passe directement de 0 à 1 à cet instant.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` renvoie la progression de compression à accélération par puissance, avec un démarrage progressif en début de course et une accélération de la mise en position en fin de course. Plus `power` est élevé, plus la prise en contact avant l'impact est franche.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` renvoie une impulsion sinusoïdale amortie de choc après l'instant de contact. Renvoie 0 lorsque `t <= 0`, convient pour superposer un léger enfoncement final ou un rebond.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` effectue une interpolation proportionnelle. Si la proportion sort de l'intervalle 0 à 1, l'extrapolation suit la direction initiale.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` s'approche exponentiellement de la cible en fonction des secondes écoulées `dt`. Plus le `rate` positif est élevé, plus le suivi est rapide. Avec un `eps` positif, lorsque la distance restante est inférieure à cette valeur, la cible est renvoyée directement, ce qui permet de cesser le rafraîchissement.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` représente un tour complet en radians.
+2LH3Uj8g7JiXEevf0BBCPw Les fonctions ne conservent aucun état de lecture, ne créent aucune minuterie et n'ont pas besoin d'être déchargées.
+@README.md/ga/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Treocht Ghluaiseachta agus Éaseáil
+uSYxYy4T7jGtZniMMizo_Q Ríomhtar glófaigh, suíomh agus trédhearcacht ar an amlíne chéanna. Iompórtáil na feidhmeanna de réir a gcaighde, gan gá le cainbhás nó uirligh grafacha.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg Teipíonn `clamp(x)` luach idir 0 agus 1. Má ghlaochtar `smooth(x)` ar luach sa raon sin, mallóidh an t-athrú ag an dá chroch.
+YLNsh2-VlzX9It2KQCuPCA Tugann `progress(x, start, end)` treocht líneach idir 0 agus 1. Gabhann `ramp` na paraiméidí chéanna agus tugann sé treocht éascaithe. Malraigh na luachonscaite chun an gluaisce a athrá. Nuair a bhíonn siad cothrom, athraíonn an t-treocht ó 0 go 1 ag an nóiméad sin.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` Filleann sé prógras leathnaithe éabhlóideach de réir chumhachta; toscaíonn sé go mall sa chéad ghabhail agus luasóidh sé chun suíomh a bhaint amach sa chuid dheireanach. De réir mar a mhéadaíonn `power`, is fearr an buille ghearr sular leagtar go dlúth.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` Filleann sé pléasc shionásúide damaithe tar éis an mheainín teagmhála. Nuair atá `t <= 0`, filleann sé 0; oiriúnach le díomáil bheag a leathnú nó bualadh ar fheabhsú a shuí le chéile ag an suíomh.
+zJCs9T43eNLfxxMZacPY5w Idirlúchann `mix(a, b, u)` de réir comhréimhreacha. Nuair a sháraíonn an comhréimheach an raon 0 go 1, leanfaidh sé i dtreo bunaidh.
+j0QjlQ4UmetWz6zQ_3gbJA Éiríonn `follow(from, to, rate, dt, eps = 0)` níos gaire go h-easponantúil don sprioc de réir na soicind `dt` atá caithte. Má tá an `rate` dearfach mór, is tapaile a leanfaidh. Nuair a chuirtear `eps` dearfach isteach, má bhíonn an fad atá fágtha níos lú ná an luach sin, tugtar an sprioc go díreach, chun an nuashonrú a stopadh go héasca.
+vYlzD3JkE2mqpq6cuSqKPQ Léiríonn `TURN` ráidiaí an chigire iomláin.
+2LH3Uj8g7JiXEevf0BBCPw Ní choinníonn na feidhmeacha stáda taise, ní chruthaíonn siad uanóirí, agus níl gá le dífhreagairt.
+@README.md/gd/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Leas a' Ghlusaid is Cuibheasachd
+uSYxYy4T7jGtZniMMizo_Q Tha e a' cunntas glùfai, suidheachadh is tras-phearsachd air an aon linn-tìme. Import na function air feum, chan eil cainbheal no uidheam grafaig aig feum.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg Crìochnaich `clamp(x)` luach eadar 0 is 1. Nuair a ghairmeas tu `smooth(x)` air luach sa raon sin, slaodaichidh e an t-atharrachadh aig gach ceàrn.
+YLNsh2-VlzX9It2KQCuPCA Thilleas `progress(x, start, end)` leas loidhneach eadar 0 is 1. Aig a bheil na h-argamaidean aig `ramp` a' faighinn an aon luach, thilleas leas rèidh. Ionadaich an t-òrdaigh toisich is crìochnaich gus cluich air ais. Ma tha iad co-ionann, atharraichidh an leas bho 0 gu 1 aig a' mhionaid sin.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` a' tilleadh prògrais phròis-lùbadh le luasachadh cumhachd; a' tòiseachadh gu mall, a' luathachadh gu suidheadh aig an deireadh. 'S nas motha an `power`, 's nas geur an t-urr mus tèid còmhdach.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` a' tilleadh pùls bhuing shìn-eòsach le dùmhapadh an dèidh an còmhdaich. Nuair a tha `t <= 0`, a' tilleadh 0 — freagarrach airson a chur ri suidheadh no frèamhaidh bheag.
+zJCs9T43eNLfxxMZacPY5w Interpolaich `mix(a, b, u)` a-rèir a' phroportain. Ma dh'fhalbh an t-eadar-dhealaich bhon raon 0 gu 1, leudaichidh e sa cheum tùsail.
+j0QjlQ4UmetWz6zQ_3gbJA Gluis `follow(from, to, rate, dt, eps = 0)` gu spùrs ann an dòigh easponantail a-rèir nan dìogan `dt` a chaidh seachad. Ma tha `rate` dearbhach nas motha, bheir e leantainn nas luaithe. Aig `eps` dearbhach, ma tha an t-astar a dh'fhalbh nas lugha na an luach sin, thilleas an spùrs gu dìreach – gus ùrachadh a stadhadh.
+vYlzD3JkE2mqpq6cuSqKPQ Seo `TURN` a' ciallachd raidian troimhaidh slàn.
+2LH3Uj8g7JiXEevf0BBCPw Chan sàbhail na function staid chluiche, chan dèan iad cunntaire, chan eil feum air dhì-cheangal.
+@README.md/gl/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progreso de animación e easing
+uSYxYy4T7jGtZniMMizo_Q Calcula o glifo, a posición e a opacidade nun mesmo eixe temporal. Basta con importar as funcións que se precisen; non se require ningún canvas nin dispositivo gráfico.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limita un valor entre 0 e 1. Chamando a `smooth(x)` con valores dese intervalo, a variación raléntase nos extremos.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` devolve un progreso lineal limitado entre 0 e 1. `ramp` ten os mesmos parámetros e devolve un progreso suave. Invertendo os valores inicial e final obtense a reprodución inversa. Cando son iguais, o progreso pasa directamente de 0 a 1 nese instante.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` devolve o progreso de compresión cunha aceleración potenciar, cun arranque suave no tramo inicial e unha aceleración cara ao posicionamento no tramo final. Canto maior sexa `power`, máis nítido será o momento previo ao contacto por impacto.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` devolve un pulso de impacto sinusoidal amortecido despois do instante de contacto. Devolve 0 cando `t <= 0`; é adecuado para superpoñer un lixeiro asentamento ou un rebote na posición.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpola proporcionalmente. Cando a proporción sae de 0 a 1, extrapólase na dirección orixinal.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` achégase exponencialmente ao obxectivo en función dos segundos transcorridos `dt`. Canto maior sexa un `rate` positivo, máis rápido segue. Se se especifica un `eps` positivo, cando a distancia restante sexa inferior a ese valor devólvese directamente o obxectivo, o que permite dete-lo refresco.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` representa os radianos dunha volta completa.
+2LH3Uj8g7JiXEevf0BBCPw As funcións non conservan estado de reprodución, non crean temporizadores e non requiren desinstalación.
+@README.md/gu/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # એનિમેશન પ્રગતિ અને ઈઝિંગ
+uSYxYy4T7jGtZniMMizo_Q એક જ ટાઇમલાઇન પર ગ્લીફ, સ્થાન અને ઓપેસિટીની ગણતરી કરવાની. ફંક્શન જરૂર પ્રમાણે ઇમ્પોર્ટ કરવાં, કેન્વાસ કે ગ્રાફિક્સ ડિવાઇસની જરૂર નથી.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` સંખ્યાને 0 થી 1 વચ્ચે મર્યાદિત કરે. આ રેન્જમાંના મૂલ્યો પર `smooth(x)` કૉલ કરવાથી બંને છેડે પરિવર્તન ધીમું પડે.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 થી 1 વચ્ચે મર્યાદિત લીનિયર પ્રગતિ ફેન્સ કરે. `ramp` પરિમાણો સમાન છે, સ્મૂધ પ્રગતિ ફેન્સ કરે. પ્રારંભ અને અંતના મૂલ્યો બદલીને રિવર્સ ચલાવવું. બંને સમાન હોય તો પ્રગતિ તે ઊભરા 0 થી 1 પર સીધી બદલાય.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ઘાત-આધારિત પ્રવેગવાળી દબાણ પ્રગતિ પરિણામિત કરે, પ્રારંભમાં ધીમી ઊર્ધ્વગતિ અને અંતમાં પ્રવેગથી સ્થિતિમાં પડે છે। `power` જેટલો મોટો, અથડાવ-સંપર્ક પહેલાંની ગતિસંજ્ઞા તેટલી તીવ્ર।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` સંપર્ક ક્ષણ પછીનો ડેમ્પિંગ સાઇનસોઇડલ ઝટકો-પલ્સ પરિણામિત કરે। `t <= 0` હોય ત્યારે 0 પરિણામિત કરે, જે સ્થિતિ-સેટલિંગનું હલકું ડૂબવું અથવા રિબાઉન્ડ સુપરિમ્પોઝિંગ માટે યોગ્ય છે।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` પ્રમાણ મુજબ ઇન્ટરપોલેશન કરે. પ્રમાણ 0 થી 1 બહર હોય તો મૂળ દિશામાં વિસ્તરે.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` વીતેલા સેકન્ડ `dt` મુજબ ઘાતાંકીય રીતે ટાર્ગેટ તરફ જાય. ધન `rate` જેટલો વધારે, તેટલો ફોલો-અલગ ઝડપી. ધન `eps` પસાર કરો તો, બાકીનું અંતર તે મૂલ્યથી ઓછું હોય તો સીધું ટાર્ગેટ ફેન્સ કરે, જેથી રિફ્રેશ બંધ કરવું સહેલું થાય.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` એક પૂરેક વર્તુળના રેડિયનનું પ્રતીક છે.
+2LH3Uj8g7JiXEevf0BBCPw ફંક્શન પ્લેબેક સ્ટેટ સાચવતા નથી, ટાઇમર બનાવતા નથી, અનમાઉન્ટની જરૂર નથી.
+@README.md/he/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # התקדמות האנימציה והחלקה
+uSYxYy4T7jGtZniMMizo_Q מחשבים צורה, מיקום ושקיפות לאורך אותו ציר זמן. ניתן לייבא רק את הפונקציות הנדרשות, ללא צורך בדף ציור או במכשיר גרפי.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` מגביל את הערך בין 0 ל־1. קריאה ב־`smooth(x)` על ערך בטווח זה מאטת את השינוי בשני הקצוות.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` מחזיר התקדמות ליניארית המוגבלת לטווח 0–1. הפרמטר `ramp` פועל באותו אופן ומחזיר התקדמות חלקה. החלפת ערכי ההתחלה והסיום תהפוך את ההתקדמות. כאשר שני הערכים שווים, ההתקדמות קופצת מיד מ־0 ל־1 באותו רגע.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` מחזיר התקדמות לחיצה מואצת בחוק חזקה – השלב הראשון מתחיל בהדרגה והשלב האחרון מאיץ לקביעת המיקום. ככל ש־`power` גדול, כך הפגוש לפני ההיצמדות חד יותר.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` מחזיר פולס הפעודה סינוסואידלי מדומה לאחר רגע המגע. כאשר `t <= 0` מחזיר 0, מתאים להוספת שקיעה עדינה או קפיצת חזרה בעת קיבוע.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` מבצע אינטרפולציה לפי יחס. כאשר היחס יוצא מן הטווח 0–1, הוא ממשיך באותו כיוון.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` מתקרב אקספוננציאלית אל היעד בהתאם למספר השניות שחלפו, `dt`. ככל ש־`rate` חיובי גדול יותר, המעקב מהיר יותר. כאשר מעבירים `eps` חיובי, אם המרחק הנותר קטן מן הערך הזה, הפונקציה מחזירה ישירות את היעד, וכך ניתן להפסיק את הרענון.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` מייצג זווית של סיבוב מלא.
+2LH3Uj8g7JiXEevf0BBCPw הפונקציות אינן שומרות את מצב ההפעלה, אינן יוצרות שעון ואינן דורשות פירוק.
+@README.md/hi/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # एनिमेशन प्रगति और इजींग
+uSYxYy4T7jGtZniMMizo_Q एक ही टाइमलाइन पर ग्लिफ़, स्थिति और पारदर्शिता की गणना करें। फ़ंक्शन आवश्यकतानुसार आयात करना ही पर्याप्त है, कैनवास या ग्राफ़िक्स डिवाइस की ज़रूरत नहीं।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` मान को 0 से 1 के बीच सीमित करता है। इस दायरे के मानों पर `smooth(x)` लागू करने से परिवर्तन दोनों सिरों पर धीमा पड़ता है।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 से 1 तक सीमित रैखिक प्रगति लौटाता है। `ramp` के पैरामीटर समान हैं, यह स्मूद प्रगति लौटाता है। शुरुआत और अंत के मान आपस में बदलने से रिवर्स प्लेबैक हो जाता है। दोनों बराबर होने पर, प्रगति उसी क्षण 0 से सीधे 1 हो जाती है।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` घातीय त्वरण वाला दबाव-प्रगति लौटाता है; प्रारंभिक भाग में धीमा आरंभ, अंतिम भाग में त्वरित बसाव। `power` जितना अधिक, टक्कर-संपर्क से पूर्व उतना निष्कर्षी।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` संपर्क क्षण के पश्चात् क्षीणनशील साइनोसॉइडल टक्कर प्रस्फुट लौटाता है। `t <= 0` पर 0 लौटाता है, बसाव पर सूक्ष्म निचलाव या प्रत्यावर्तन के अतिव्याय हेतु उपयुक्त।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` अनुपात के आधार पर इंटरपोलेशन करता है। अनुपात 0 से 1 से बाहर जाने पर मूल दिशा में आगे बढ़ता है।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` बीते सेकंड `dt` के अनुसार लक्ष्य की ओर घातांकीय रूप से निकट होता है। धनात्मक `rate` जितना बड़ा, अनुवर्तन उतना तेज़। धनात्मक `eps` देने पर, शेष दूरी उस मान से कम होने पर सीधे लक्ष्य लौटाना, ताकि रीफ़्रेश रोकना आसान हो।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` एक पूरा चक्र के रेडियन का प्रतीक है।
+2LH3Uj8g7JiXEevf0BBCPw फ़ंक्शन प्लेबैक स्थिति संग्रहीत नहीं करते, टाइमर नहीं बनाते, अनलोड की ज़रूरत नहीं।
+@README.md/hr/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progresija i zaglađivanje animacije
+uSYxYy4T7jGtZniMMizo_Q Racunajte glifove, položaje i prozirnost na istoj vremenskoj crti. Funkcije uvozite po potrebi – platno ni grafički uređaj nisu potrebni.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ograničava vrijednost na raspon od 0 do 1. Pozivom `smooth(x)` za vrijednosti u tom opsegu, promjene usporavaju na obje krajnje točke.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` vraća linearnu progresiju ograničenu na raspon od 0 do 1. `ramp` ima iste parametre, a vraća zaglađenu progresiju. Zamjenom vrijednosti za početak i kraj postiže se obrnuti smjer. Kada su jednake, progresija u tom trenutku preskakuje s 0 na 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` vraća napredak pritiska s potencijalnim ubrzanjem; početni dio se polagano pokreće, a završni dio se ubrzano smješta na konačno mjesto. Što je `power` veći, to je udarac prije konačnog prianjanja oštriji.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` vraća prigušeni sinusni udarni impuls nakon trenutka dodira. Za `t <= 0` vraća 0; pogodan je za zbrajanje blagog tonjanja ili odskoka pri konačnom smještaju.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolira po omjeru. Kada omjer izlazi izvan raspona od 0 do 1, ekstrapolira se u istom smjeru.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` eksponencijalno se približava cilju prema broju sekundi `dt`. Što je pozitivan `rate` veći, praćenje je brže. Uvođenjem pozitivnog `eps`-a, kada preostala udaljenost bude manja od te vrijednosti, cilj se vraća izravno, što omogućuje zaustavljanje osvježavanja.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` predstavlja radijanski kut jednog punog okretanja.
+2LH3Uj8g7JiXEevf0BBCPw Funkcije ne pohranjuju stanje reprodukcije, ne stvaraju tajmere i ne zahtijevaju odmontiranje.
+@README.md/hu/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animációs progresszió és easing
+uSYxYy4T7jGtZniMMizo_Q Ugyanazon idővonalon számítja a glifveket, pozíciókat és opacitást. A függvényeket igény szerint importálhatja; canvas vagy grafikus eszköz nem szükséges.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` korlátozza az értéket 0 és 1 között. Ebben a tartományban az `smooth(x)` hívásával a változás mindkét végpontnál lassul.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 és 1 közé korlátozott lineáris progressziót ad vissza. A `ramp` azonos paraméterekkel simított progressziót ad vissza. A kezdő- és végérték felcserélésével visszafelé játszhat. Ha megegyeznek, a progresszió az adott pillanatban 0-ról közvetlenül 1-re ugran.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` visszaad egy hatványfüggvényes gyorsítású préselési haladást; a kezdeti szakaszban lassan indul, a záró szakaszban gyorsítva éri el a végpontot. Minél nagyobb a `power`, annál döntőbb a talajozás az illeszkedés előtt.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` visszaad egy csillapított szinuszos ütéspulzust az érintkezés pillanata után. `t <= 0` esetén 0-t ad, alkalmas a leszállási ponton finom süllyedés vagy rugódás rétegzéséhez.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` arányos interpolációt végez. Ha az arány 0 és 1 közét lép, az eredeti irányban extrapolál.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` az elmúlt `dt` másodperc alapján exponenciálisan közeledik a célhoz. Minél nagyobb a pozitív `rate`, annál gyorsabb a követés. Ha pozitív `eps`-t adunk meg, és a maradék távolság ennél kisebb, közvetlenül a célérték jön vissza, ami megkönnyíti a frissítés leállítását.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` egy teljes körnek felel meg radianben.
+2LH3Uj8g7JiXEevf0BBCPw A függvények nem őriznek meg lejátszási állapotot, nem hoznak létre időzítőt, és nem szükséges felszabadítani őket.
+@README.md/hy/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Անիմացիայի առաջընթաց և մեղմացում
+uSYxYy4T7jGtZniMMizo_Q Գլիֆների, դիրքի և անթափանցիկության հաշվարկը կատարվում է նույն ժամանակային առանցքի վրա։ Ֆունկցիաները կարելի է ներմուծել ըստ անհրաժեշտության՝ առանց կտավի կամ գրաֆիկական սարքի։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)`-ը սահմանափակում է արժեքը 0-ից 1-ի միջակայքում։ Այս միջակայքի արժեքների վրա `smooth(x)` կանչելով՝ կարելի է դանդաղեցնել փոփոխությունը երկու ծայրերում։
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)`-ը վերադարձնում է 0-ից 1-ով սահմանափակված գծային առաջընթաց։ `ramp`-ը նույն պարամետրերով վերադարձնում է հարթ առաջընթաց։ Փոխանակելով սկզբի և վերջի արժեքները՝ կարելի է հետ շրջել։ Երբ դրանք հավասար են, առաջընթացն այդ պահին 0-ից անմիջապես դառնում է 1։
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)`-ը վերադարձնում է աստիճանային արագացմամբ սեղմման առաջընթացը՝ սկզբնական հատվածում դանդաղ մեկնարկով, վերջնական հատվածում՝ արագացված տեղակայումով։ Որքան մեծ է `power`-ը, այնքան ավելի վճռական է հարվածային հպումից առաջ։
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)`-ը վերադարձնում է հպման պահից հետո խոնավված սինուսային հարվածային իմպուլս։ Երբ `t <= 0`, վերադարձնում է 0՝ հարմար է տեղակայման թեթև իջեցում կամ հետադարձ ավելացնելու համար։
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)`-ը կատարում է ինտերպոլացիա ըստ համամասնության։ Երբ համամասնությունը դուրս է գալիս 0-ից 1-ի սահմաններից, երկարացումը շարունակվում է նույն ուղղությամբ։
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)`-ը անցած `dt` վայրկյանների ընթացքում էքսպոնենցիալ կերպով մոտենում է նպատակին։ Որքան մեծ է դրական `rate`-ը, այնքան արագ է հետևումը։ Դրական `eps` փոխանցելիս, երբ մնացած հեռավորությունը փոքր է այդ արժեքից, անմիջապես վերադարձվում է նպատակը՝ թարմացումը դադարեցնելու հարմարության համար։
+vYlzD3JkE2mqpq6cuSqKPQ `TURN`-ը ներկայացնում է ամբողջական պտույտի ռադիանային չափը։
+2LH3Uj8g7JiXEevf0BBCPw Ֆունկցիաները չեն պահպանում նվագարկման վիճակը, չեն ստեղծում ժամաչափեր և չեն պահանջում բեռնաթափում։
+@README.md/id/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progres Animasi dan Easing
+uSYxYy4T7jGtZniMMizo_Q Menghitung glyph, posisi, dan opasitas pada satu timeline yang sama. Cukup impor fungsi sesuai kebutuhan, tanpa kanvas atau perangkat grafis.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` membatasi nilai pada rentang 0–1. Memanggil `smooth(x)` untuk nilai dalam rentang ini akan memperlambat perubahan di kedua ujung.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` mengembalikan progres linear yang dibatasi ke rentang 0–1. `ramp` menerima parameter yang sama dan mengembalikan progres halus. Tukar nilai awal dan akhir untuk memutar mundur. Jika keduanya sama, progres langsung berubah dari 0 menjadi 1 pada momen tersebut.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` mengembalikan progres penekanan berakselerasi pangkat, dengan peluncuran halus di bagian awal dan percepatan penempatan di bagian akhir. Semakin besar `power`, semakin tegas tumbukan sebelum kontak.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` mengembalikan pulsa tumbukan sinusoida teredam setelah momen kontak. Ketika `t <= 0`, mengembalikan 0, cocok untuk ditumpangkan sebagai penurunan kecil saat penempatan atau pantulan balik.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` melakukan interpolasi proporsional. Jika rasio melebihi 0–1, interpolasi diperpanjang searah semula.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` mendekati target secara eksponensial berdasarkan detik yang telah berlalu `dt`. Semakin besar `rate` positif, semakin cepat mengikuti. Jika `eps` positif diberikan, saat sisa jarak di bawah nilai tersebut, target dikembalikan langsung untuk memudahkan penghentian pembaruan.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` menyatakan satu putaran penuh dalam radian.
+2LH3Uj8g7JiXEevf0BBCPw Fungsi tidak menyimpan status playback, tidak membuat timer, dan tidak perlu di-unload.
+@README.md/is/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Hreyfiframgangur og hægð
+uSYxYy4T7jGtZniMMizo_Q Reikna stafmynstur, staðsetningu og gegnsæi á sama tímalínunni. Þarf aðeins að flytja inn fallin þegar þörf er á, enginn málborður eða myndabúnaður nauðsynlegur.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` takmarkar gildi á bilinu 0 til 1. Ef kallað er á `smooth(x)` fyrir gildi innan þessa bils, hægvirku breytingin við báðum endum.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` skilar línulegum framgangi takmörkuðum á bilinu 0 til 1. `ramp` tekur sömu stika og skilar sléttum framgangi. Skiptið um upphafs- og lokagildi til að spila aftur. Þegar báðum er jafnt, breytist framgangurinn beint úr 0 í 1 við þann tíma.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` skilar þjöppunarframvindu með veldisvæddri hröðun; mjúk ræsing í upphafi og hröðun í lokahlutanum þegar hluturinn setst niður. Því stærra sem `power` er, því skarpara verður snertingin áður en hluturinn liggur að fullu að.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` skilar dempuðum sínuslægum höggpúlsi eftir snertimómentið. Þegar `t <= 0` skilar fallið 0; hentar vel til að leggja ofan á lítinn niðursig eða frákast.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` innihaldast eftir hlutfalli. Ef hlutfall fjarlægist bilið 0 til 1, framlengist í sömu átt.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nálgast markmið veldisvæðilega miðað við liðin sekúndur `dt`. Þessi sem jákvætt `rate` er stærra, því hraðar fylgir. Ef jákvætt `eps` er sent inn, skilur beint markmiðið þegar eftirstandi fjarlægð er minni en þetta gildi, til að auðvelda að stöðva uppfærslur.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` táknar radía eitt heilt snúi.
+2LH3Uj8g7JiXEevf0BBCPw Fallin vista ekki spilaráferð, búa ekki til tíma og þurfa ekki að fjarlægja.
+@README.md/it/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Avanzamento dell'animazione ed easing
+uSYxYy4T7jGtZniMMizo_Q Calcola glifi, posizione e opacità sulla stessa linea temporale. Basta importare le funzioni necessarie, senza canvas né dispositivi grafici.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limita il valore tra 0 e 1. Chiamando `smooth(x)` su un valore in questo intervallo, la variazione rallenta alle due estremità.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` restituisce un avanzamento lineare limitato tra 0 e 1. `ramp` accetta gli stessi parametri e restituisce un avanzamento smussato. Scambiando i valori di inizio e fine si ottiene la riproduzione al contrario. Quando i due sono uguali, l'avanzamento passa direttamente da 0 a 1 in quell'istante.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` restituisce la progressione di compressione con accelerazione a potenza: avvio graduale nella fase iniziale, piazzamento accelerato nella fase finale. Maggiore è `power`, più netto è l'impatto prima del contatto.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` restituisce un impulso di impatto sinusoidale smorzato dopo il momento del contatto. Per `t <= 0` restituisce 0, adatto per sovrapporre un leggero affondamento o un rimbalzo al momento della posa.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpola in proporzione. Se la proporzione esce da 0 a 1, si estende nella stessa direzione.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` si avvicina al target in modo esponenziale in base ai secondi trascorsi `dt`. Più grande è il valore positivo di `rate`, più rapido è l'inseguimento. Passando un `eps` positivo, quando la distanza residua è inferiore a quel valore restituisce direttamente il target, comodo per smettere di aggiornare.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` rappresenta i radianti di un giro completo.
+2LH3Uj8g7JiXEevf0BBCPw Le funzioni non conservano lo stato di riproduzione, non creano timer e non richiedono alcuna operazione di smontaggio.
+@README.md/ja/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # アニメーションの進捗とイージング
+uSYxYy4T7jGtZniMMizo_Q 同一タイムライン上でグリフ、位置、不透明度を計算します。関数は必要に応じてインポートすればよく、キャンバスやグラフィックデバイスは不要です。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` は値を 0 から 1 に制限します。この範囲の値に `smooth(x)` を適用すると、変化が両端で減速します。
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` は 0 から 1 に制限された線形進捗を返します。`ramp` は引数が同じで、スムーズな進捗を返します。開始と終了の値を交換すると逆再生します。両者が等しい場合、進捗はその時点で 0 から直接 1 に変化します。
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` は、冪乗で加速する圧着の進捗を返す。初めは緩やかに立ち上がり、終盤は加速して所定位置へ収まる。`power` が大きいほど、衝突して密着する直前の動きがより鋭くなる。
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` は、接触時刻以降の減衰正弦衝撃パルスを返す。`t <= 0` の場合は 0 を返し、落位時のわずかな沈み込みや反発を重ねるのに適している。
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` は比率で補間します。比率が 0 から 1 の範囲を超えると、元の方向に外挿します。
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` は経過秒数 `dt` に応じて指数関数的に目標に近接します。正の `rate` が大きいほど追従が速くなります。正の `eps` を渡すと、残りの距離がその値未満の場合、直接目標を返して更新停止に便利です。
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` は 1 回転分の弧度を示します。
+2LH3Uj8g7JiXEevf0BBCPw 関数は再生状態を保存せず、タイマーを作成せず、アンロードも不要です。
+@README.md/ka/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ანიმაციის პროგრესი და ეაზინგი
+uSYxYy4T7jGtZniMMizo_Q ერთი და იგივე მონათლზე მბეღალურის, მდებარეობისა და გამჭვირვალობის გამოთვლა. ფუნქციების იმპორტი საჭიროების მიხედვით საკმარისია — კანვა და გრაფიკული მოწყობილობა არ არის საჭირო.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` რიცხვს 0-დან 1-მდე ზღვრავს. ამ დიაპაზონის მნიშვნელობაზე `smooth(x)`-ის გამოწვევა ცვლილებას ორ ბოლოში ანაღვალს.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0-დან 1-მდე შეზღუდულ წრფივ პროგრესს აბრუნებს. `ramp`-ის პარამეტრები იგივეა და გლუვ პროგრესს აბრუნებს. საწყისი და საბოლოო მნიშვნელობების გაცვლით უკუსვლა შესაძლებელია. თუ ისინი თანაბრია, პროგრესი ამ მომენტში 0-დან პირდაპირ 1-ზე გადადის.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` დააბრუნებს სიმძლავრის გაჩქარებული დაწნვის პროგრესს: დასაწყისში ნელა იწყება, ბოლოს კი სწრაფად მიადის საბოლოო პოზიცია. რაც უფრო მაღალია `power`, მით უფრო მკვეთრად მიდის მოძრაობა შეხებამდე.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` დააბრუნებს შეხების მომენტის შემდეგ ამორტიზირებულ სინუსოიდიურ იმპულსს. `t <= 0`-ის შემთხვევაში დააბრუნებს 0-ს; შესაფერისია სუბტილური დაწევის ან დაკვების ეფექტის დასატანად.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` პროპორციის მიხედვით ინტერპოლაციას აკეთებს. პროპორცია 0–1 დიაპაზონს გვაბაძს, შედეგი საწყის მიმართულებით გაგრძელდება.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` გამოტვირთული წამების `dt`-ის მიხედვით მიზანს ექსპონენციალურად მიახლოვებს. პოზიტიური `rate` რაც უფრო დიდია, მიყოლა რაც უფრო სწრაფია. პოზიტიური `eps`-ის გადმოცემის შემდეგ, თუ დარჩენილი მანძილი ამ მნიშვნელობასზე ნაკლებია, პირდაპირ მიზანს აბრუნებს, რაც განახლების შეჩერებისთვის მოსახერხებელია.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ერთ სრული ბრის რადიანს გამოხატავს.
+2LH3Uj8g7JiXEevf0BBCPw ფუნქციები გაქცევის მდგომარეობას არ ინახავს, გადაზღვარს არ ქმნის და განტვირთვა არ არის საჭირო.
+@README.md/kk/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимация прогрессі мен егеру
+uSYxYy4T7jGtZniMMizo_Q Қарп, орналасу және тымшықтық бір уақыт осінде есептеледі. Функцияларды қажет болғанда ғана кірістіру жеткілікті, тоста немесе графикалық жабдық қажет емес.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` мәнін 0 мен 1 аралығында ұстайды. Осы аралықтағы мәндерге `smooth(x)` қолдансаңыз, өзгеріс екі ұшында баяулайды.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 мен 1 аралығындағы сызықтық прогресті қайтарады. `ramp` сол параметрлермен бірақ тегіс прогресті қайтарады. Бастау мен соңғы мәндерді ауыстырсаңыз, кері ойнату жүзеге асады. Екеу тең болғанда, прогресс сол сәтте 0-ден бірден 1-ге ауысады.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` дәрежелік үдеулі қысу қарышын қайтарады; бастапқы кезеңі жайлап басталып, соңғы кезеңі орнына түсу үшін үдейді. `power` неғұрлым үлкен болса, соққымен бекіту сәтіне дейінгі қозғалыс соғұрлым нақты болады.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` қарымтық сәтінен кейінгі демпфаланған синусоидалық соққы импульсын қайтарады. `t <= 0` болғанда 0-ді қайтарады, орнына түскендегі сәл сіңу немесе кері секіруді қосуға қолайлы.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` қатынас бойынша интерполяция жасайды. Қатынас 0 мен 1 аралығынан шыққанда, сол бағыт бойымен созылады.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` өткен `dt` секунд бойынша мақсатқа көрсеткіштік жақындайды. Оң `rate` неғұрлым үлкен болса, жақындау соғұрлым жылдам жүреді. Оң `eps` берілгенде, қалған қашықтық сол мәннен аз болған сәтте мақсатты бірден қайтарады — жаңартуды тоқтатуды жеңілдетеді.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` толық айналымның радианын білдіреді.
+2LH3Uj8g7JiXEevf0BBCPw Функциялар ойнату күйін сақтамайды, таймер құрмайды, жойылуды талап етпейді.
+@README.md/km/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # កម្រិតចលនានិងសម្រាល
+uSYxYy4T7jGtZniMMizo_Q គណនាសញ្ញាអក្សរ ទីតាំង និងភាពច្រសះ លើអ័ក្សពេលវេលាតែមួយ។ គ្រាន់តែដឹកនាំមុខងារតាមតម្រូវការ មិនត្រូវការកណ្ដឹងឬឧបករណ៍ក្រាហ្វិកទេ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` កំណត់តម្លៃឱ្យនៅក្នុងចន្លោះ 0 ដល់ 1។ ការហៅ `smooth(x)` សម្រាប់តម្លៃក្នុងចន្លោះនេះ ធ្វើឱ្យការផ្លាស់ប្តូរកាន់តែយឺតនៅចុងទាំងពីរ។
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` បង្ហាញកម្រិតលីនេអ៊ែរកំណត់នៅ 0 ដល់ 1។ `ramp` មានប៉ារ៉ាម៉ែត្រដូចគ្នា បង្ហាញកម្រិតសម្រាល។ ប្តូរតម្លៃចាប់ផ្តើមនិងបញ្ចប់ អាចរៀបចំចម្រាស។ ពេលទាំងពីរស្មើគ្នា កម្រិតនៅពេលនោះប្តូរពី 0 ទៅ 1 ភ្លាមៗ។
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ត្រឡប់ជំហានសង្កត់ប្រមូរបង្កើនល្បឿនជាស្វ័យគុណ ដំណាក់កាលដើមចាប់ផ្តើមយឺតៗ ដំណាក់កាលបញ្ចប់បង្កើនល្បឿនទៅដល់កន្លែង។ `power` កាន់តែធំ មុននឹងប៉ះទង្គិចជិតគ្នាកាន់តែតឹងតែង។
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ត្រឡប់រលកម្ទុប្តង់ស៊ីនុសមានការរលំបំបាត់ បន្ទាប់ពីពេលវេលាប៉ះទង្គិច។ នៅពេល `t <= 0` ត្រឡប់ 0 សមស្របសម្រាប់ជាន់លើការធ្លាក់ចុះតិចបន្តិចនៅកន្លែងទីតាំងបញ្ចប់ ឬការលោតត្រឡប់។
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ប្រើវិធីសាស្ត្របំប្រែតាមសមាមាត្រ។ ពេលសមាមាត្រលើសពី 0 ដល់ 1 នឹងពង្រីកតាមទិសដៅដើម។
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ខិតជិតគោលដៅតាមច្បាប់អិណិភីងសម្រាប់វិនាទី `dt` ដែលបានកាត់។ `rate` វិជ្ជមានកាន់តែធំ ការតាមដានកាន់តែលឿន។ បើបញ្ជូន `eps` វិជ្ជមាន នៅពេលចម្ងាយនៅសល់តិចជាងតម្លៃនោះ នឹងបង្ហាញគោលដៅភ្លាមៗ ងាយស្រួលឈប់ធ្វើបច្ចុប្បន្នភាព។
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` តំណាងឱ្យរ៉ាដ្យានមួយជុំពេញ។
+2LH3Uj8g7JiXEevf0BBCPw មុខងារមិនរក្សាស្ថានភាពលេងទេ មិនបង្កើតថតិម្រទេ មិនត្រូវការដោះតម្រូវទេ។
+@README.md/kn/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ಅನಿಮೇಷನ್ ಪ್ರಗತಿ ಮತ್ತು ಇಜಿಂಗ್
+uSYxYy4T7jGtZniMMizo_Q ಒಂದೇ ಸಮಯರೇಖೆಯಲ್ಲಿ ಅಕ್ಷರಾಕಾರ, ಸ್ಥಾನ ಮತ್ತು ಪಾರದರ್ಶಕತೆಯನ್ನು ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗುತ್ತದೆ. ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ಆಮದುಮಾಡಿ; ಕ್ಯಾನ್ವಸ್ ಅಥವಾ ಗ್ರಾಫಿಕ್ಸ್ ಡಿವೈಸ್ ಅಗತ್ಯವಿಲ್ಲ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ಮೌಲ್ಯವನ್ನು 0ರಿಂದ 1ರವರೆಗೆ ಮಿತಿಗಿಡುತ್ತದೆ. ಈ ವ್ಯಾಪ್ತಿಗೆ ಒಳಪಟ್ಟ ಮೌಲ್ಯಗಳಿಗೆ `smooth(x)` ಕರೆ ಮಾಡಿದರೆ, ಬದಲಾವಣೆ ಎರಡೂ ತುದಿಗಳಲ್ಲಿ ನಿಧಾನವಾಗುತ್ತದೆ.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0ರಿಂದ 1ವರೆಗೆ ಮಿತಿಗಟ್ಟಲಾದ ರೇಖೀಯ ಪ್ರಗತಿಯನ್ನು ವಾಪಸಿಸುತ್ತದೆ. `ramp` ಗೆ ಅದೇ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳಿದ್ದು, ಸಮತೋಲಿತ ಪ್ರಗತಿಯನ್ನು ವಾಪಸಿಸುತ್ತದೆ. ಆರಂಭ ಮತ್ತು ಅಂತ್ಯ ಮೌಲ್ಯಗಳನ್ನು ಬದಲಿಸಿದರೆ ವಿಲೋಮವಾಗಿ ಆಡಿಸಬಹುದು. ಒಂದೇ ಮೌಲ್ಯವಾಗಿದ್ದಾಗ, ಆ ಕ್ಷಣದಲ್ಲಿ ಪ್ರಗತಿ 0ದಿಂದ ನೇರವಾಗಿ 1 ಆಗುತ್ತದೆ.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ಪವರ್ ಆಧಾರಿತ ವೇಗವರ್ಧಿತ ಒತ್ತರ ಪ್ರಗತಿಯನ್ನು ಮರುಹಿಂತರಿಸುತ್ತದೆ; ಆರಂಭಿಕ ಹಂತದಲ್ಲಿ ನಿಧಾನ ಪ್ರಾರಂಭ, ಕೊನೆಯ ಹಂತದಲ್ಲಿ ವೇಗವಾಗಿ ಸ್ಥಿರ ಸ್ಥಾನಕ್ಕೆ ತಲುಪುತ್ತದೆ. `power` ಬೆಲೆ ಎಷ್ಟು ಹೆಚ್ಚಾದರೂ, ಸಂಪರ್ಕಕ್ಕೆ ಮೊದಲಿನ ಡಿಕ್ಕಿ ಅಷ್ಟು ನಿಖರವಾಗಿರುತ್ತದೆ.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ಸಂಪರ್ಕ ಕ್ಷಣದ ನಂತರದ ಡ್ಯಾಂಪ್ಡ್ ಸೈನಸ್ ಐಂಪ್ಯುಲ್ಸ್‌ನನ್ನು ಮರುಹಿಂತರಿಸುತ್ತದೆ. `t <= 0` ಆದಾಗ 0 ಮರುಹಿಂತರಿಸುತ್ತದೆ; ಸ್ಥಿರ ಸ್ಥಾನಕ್ಕೆ ಸ್ವಲ್ಪ ಇಳಿಕೆ ಅಥವಾ ಮರುಬಿರುಗೆ ಸೂಕ್ತ.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ಅನುಪಾತದ ಪ್ರಕಾರ ಇಂಟರ್‌ಪೊಲೇಟ್ ಮಾಡುತ್ತದೆ. ಅನುಪಾತ 0–1 ವ್ಯಾಪ್ತಿಯನ್ನು ದಾಟಿದರೆ, ಮೂಲ ದಿಕ್ಕಿನಲ್ಲಿ ವಿಸ್ತರಿಸುತ್ತದೆ.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ಕಳೆದ ಸೆಕೆಂಡುಗಳು `dt` ಆಧಾರంగా ಘಾತೀಯವಾಗಿ ಲಕ್ಷ್ಯದ ಕಡೆಗೆ ಚಲಿಸುತ್ತದೆ. ಧನ `rate` ಹೆಚ್ಚಾದಂತೆ ಅನುಸರಣೆ ವೇಗವಾಗುತ್ತದೆ. ಧನ `eps` ನೀಡಿದರೆ, ಉಳಿದ ದೂರ ಆ ಮೌಲ್ಯಕ್ಕಿಂತ ಕಡಿಮೆಯಾದಾಗ ನೇರವಾಗಿ ಲಕ್ಷ್ಯವನ್ನು ವಾಪಸಿಸುತ್ತದೆ; ನವೀಕರಣ ನಿಲ್ಲಿಸಲು ಸುಲಭ.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ಪೂರ್ಣ ಆಯಾಮವೊಂದರ ರೇಡಿಯನ್ ಮೌಲ್ಯವನ್ನು ಸೂಚಿಸುತ್ತದೆ.
+2LH3Uj8g7JiXEevf0BBCPw ಫಂಕ್ಷನ್‌ಗಳು ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ಥಿತಿಯನ್ನು ಉಳಿಸುವುದಿಲ್ಲ, ಟೈಮರ್‌ಗಳನ್ನು ರಚಿಸುವುದಿಲ್ಲ, ಅತಿಮುಚ್ಚಲು ಅಗತ್ಯವಿಲ್ಲ.
+@README.md/ko/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # 애니메이션 진행과 이징
+uSYxYy4T7jGtZniMMizo_Q 동일한 타임라인에서 글리프, 위치, 투명도를 계산합니다. 함수를 필요에 따라 임포트하기만 하면 되며, 캔버스나 그래픽 디바이스가 필요하지 않습니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)`는 수치를 0에서 1 사이로 제한합니다. 이 범위의 값에 `smooth(x)`를 호출하면 변화가 양 끝에서 느려집니다.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)`는 0에서 1로 제한된 선형 진행도를 반환합니다. `ramp`는 매개변수가 동일하며, 부드러운 진행도를 반환합니다. 시작 값과 끝 값을 서로 교체하면 역방향 재생이 가능합니다. 두 값이 동일하면, 그 시점에서 진행도가 0에서 1로 바로 바뀝니다.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` 멱수 가속 압착 진행을 반환하며, 초반은 완만하게 시작하고 후반은 가속하여 착지합니다. `power` 값이 클수록 충돌 접합 직전이 더 단호해집니다.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` 접촉 시점 이후의 감쇠 사인 충격 펄스를 반환합니다. `t <= 0`이면 0을 반환하며, 착지 시 미세 침하나 반동을 중첩할 때 적합합니다.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)`는 비율에 따라 보간합니다. 비율이 0에서 1을 벗어나면 원래 방향으로 확장됩니다.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)`는 경과 초 `dt`에 따라 지수적으로 목표에 접근합니다. 양수 `rate`가 클수록 추종 속도가 빨라집니다. 양수 `eps`를 전달하면, 남은 거리가 해당 값보다 작을 때 목표를 바로 반환하여 갱신을 중단하기 쉽게 합니다.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN`은 한 바퀴의 라디안을 나타냅니다.
+2LH3Uj8g7JiXEevf0BBCPw 함수는 재생 상태를 저장하지 않고, 타이머를 생성하지 않으며, 언로드가 필요하지 않습니다.
+@README.md/ku/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Pîşeyî û Reqaşîya Animasyonê
+uSYxYy4T7jGtZniMMizo_Q Li ser hêma yeke demê glifa, cih û şefaftî hesab dike. Tenê li gorî hewceyê fonksiyonan bîstîne; tu canvas an amûrê grafîkî hewce nîne.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` nirxê di navbera 0 heta 1 de sînor dike. Ji bo nirxên di vê navberê de `smooth(x)` bixwîne, guhertina li ser her du dikanan hêdî dike.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` pîşeya xêzikî ya sînorkirî di navbera 0 heta 1 de vedigere. Parametreyên `ramp` heman in, pîşeya reqaşkirî vedigere. Bi nîvbarandina nirxên destpêk û dawî, paşde çalaktarî dikî. Gê herdu wekhev bin, pîşeyî di wê carê de rasterast ji 0 bo 1 diguhere.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` pêşveçûna pêşxistinê ya bi lezgîniya hêzê vedigerîne, beşa destpêkê hêdî hêdî dest pê dike, beşa dawî bi lez digihîje cihê xwe. Her ku `power` mezintir be, beriya lêxistin û girêdanê ew zêdetir zelal û sererast e.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` piştî kêlika têkiliyê pulsa lêçûnê ya sînûsî ya pêçayî vedigerîne. Heke `t <= 0` be, 0 vedigerîne, guncaw e ji bo zêdekirina rûniştineke sivik an vêgera baskê.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` li gorî rêjeyê interpolation dike. Gê rêje ji 0 heta 1 derkeve, li ser hêma asayî berfireh dike.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` bi awayê eksponensiyê li gorî saniyên derbasbûyî `dt` nêzîkî armancê dike. `rate` erênî çend mezin be, şopandin jî wisa zûtir dibe. Piştî `eps` erênî tê dayîn, dema dûrahîya mayî ji wê nirxê biçûktir be, rasterast armanc vedigere, ji bo rawestandina nûvekirinê hêsan e.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` radîyana dorahengeke temam nîşan dide.
+2LH3Uj8g7JiXEevf0BBCPw Fonksiyonan rewşa lîstînê nahelînin, demjimêr naçênin, xarbkirin hewce nîne.
+@README.md/ky/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимация прогресс жана жумшартуу
+uSYxYy4T7jGtZniMMizo_Q Бир убакыт оорунда глиф, позиция жана опактыкты эсептөө. Функцияларды муктаждык боюнча гана импорттоңуз, канвас же графикалык түзүлүш талап кылынбайт.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` санды 0 менен 1 аралыгында чектейт. Ушул аралыктагы маанилерге `smooth(x)` чакырганда, өзгөрүүлөр эки учунда жайлайт.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 менен 1 аралыгында чектелген сызыктуу жүрүштү кайтарат. `ramp` ошол эле параметрлер менен жумшартылган жүрүштү кайтарат. Баштагы жана аяктоочу маанилерди алмаштырып, кайтарууну иштетүүгө болот. Экөө тең барабар болгондо, жүрүш ошол учурда 0дөн түз 1ге өтөт.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` даражаалык ылдамдашуу менен басуу прогрессин кайтарат; башында жайлап баштап, аягында ылдамдап жерине жайгашат. `power` мааниси улуураак болгон сайын, согуу жатышына чейинки кыймыл таза-ачык болот.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` тийүү учурунан кийинки демпфердик синусоидалык согуу импульсун кайтарат. `t <= 0` болгондо 0 кайтарат; жеринегөнүүдөгү майда чөгүү же кайтып секирүүнү кошuu үчүн ыңгайлуу.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` пропорция боюнча интерполяция жүргүзөт. Пропорция 0 менен 1 аралыгынан чыкканда, баштапкы багыт боюнча улантылат.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` өткөн секунд `dt` боюнча экспоненциалдык жакындоо менен максатка умтулат. Оң `rate` канчалык чоң болсо, жакындоо ошончолук тез болот. Оң `eps` бергенде, калган аралык ошол мааниден кичине болсо, максат түз кайтарылат, жаңылоону токтотуу оңой.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` бүт бир айламанын радианын билдирет.
+2LH3Uj8g7JiXEevf0BBCPw Функциялар калыбыраоо абалын сактабайт, таймер түзбөйт, жуктуруу талап кылынбайт.
+@README.md/lo/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ຜົນສຳເລັດ ແລະ ການປັບຄວາມເວັ້ນ ຂອງການເຄື່ອນໄຫວ
+uSYxYy4T7jGtZniMMizo_Q ຄິດໄລ່ glyph, ທີ່ຕັ້ງ, ແລະ ຄວາມຄົມຊື່ນ ເທິເສັ້ນເວລາດຽວກັນ. ນຳເຂົ້າຟັງຊັນຕາມຄວາມຕ້ອງການເທົ່ານັ້ນ, ບໍ່ຕ້ອງການ canvas ຫຼື ເຄື່ອງກຣາຟິກ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ຄ້າງຄ່າໃຫ້ຢູ່ລະຫວ່າງ 0 ແລະ 1. ຕົກລົງໃຊ້ `smooth(x)` ດ້ວຍຄ່າໃນຊ່ວງນີ້, ຈະເຮັດໃຫ້ການປ່ຽນແປງຊ້າລົງຢູ່ສອງປາຍ.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` ຜ່ອນຜ່ານຜົນສຳເລັດແບບຊີ້ ທີ່ຖືກຄ້າງໃຫ້ຢູ່ລະຫວ່າງ 0 ແລະ 1. `ramp` ມີພາຣາມິເຕີດຽວກັນ, ຜ່ອນຜ່ານຜົນສຳເລັດແບບລຽບ. ປ່ຽນສັ່ງຄ່າເລີ່ມ-ຮ້າຍ ເພື່ອຫຼັບກັບ. ເມື່ອທັງສອງຄ່າເທົ່າກັນ, ຜົນສຳເລັດຈະກຸ່ມຈາກ 0 ເປັນ 1 ໃນຂັ້ນນັ້ນ.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ກັບຄືນຂັ້ນຕອນການກົດບັດທີ່ເພີ່ມຄວາມໄວແບບກຳລັງ, ສ່ວນຕົ້ນເລີ່ມຊ້າ, ສ່ວນສຸດທ້າຍເພີ່ມຄວາມໄວຈົນຕິດຈຸດ. `power` ຫຼາຍຂຶ້ນ, ການກະທົບກ່ອນຕິດຈຸດຈະຊັດເຈນກວ່າ.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ກັບຄືນສັນຍານຄະໂດດແບບຄື້ນໄຊໂນທີ່ຊົ່ວຫຼົ່ນ ຫຼັງຈາກເວລາຕິດຕໍ່. ເມື່ອ `t <= 0` ກັບຄືນ 0, ເໝາະສຳລັບປະກອບການຕິດຈຸດຮົ່ວນ້ອຍໆ ຫຼື ຄະດື່ມກັບ.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ຫາຄ່າກາງຕາມອັດຕາສ່ວນ. ເມື່ອອັດຕາສ່ວນອອກນອກລະຫວ່າງ 0 ແລະ 1, ຈະປະຕິບັດຕໍ່ໃນທິດທາງເດີມ.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ເຂົ້າໃກ້ຈຸດເປົ້າແບບຄູນ ຕາມຈຳນວນວິນາທີ `dt` ທີ່ຜ່ານ. `rate` ທີ່ເປັນບວກຍິ່ງໃຫຍ່, ຄວາມໄວການຄຽວຄາຍຍິ່ງສູງ. ເມື່ອຖາມ `eps` ທີ່ເປັນບວກ, ເມື່ອໄລຍະຫ່າງທີ່ເຫຼືອນ້ອຍກວ່າຄ່ານັ້ນ, ຈະຜ່ອນຜ່ານຈຸດເປົ້າໂດຍກົງ, ເຮັດໃຫ້ຢາກມືການປັບໃໝ່ງ່າຍ.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ໝາຍເຖິງຄ່າມຸມ (radian) ຂອງການໝຸນແລ້ວຕໍ່.
+2LH3Uj8g7JiXEevf0BBCPw ຟັງຊັນບໍ່ຮັກສາສະຖານະການຫຼິ້ນ, ບໍ່ສ້າງໂຕລະໄວ້, ແລະ ບໍ່ຕ້ອງ unmount.
+@README.md/lt/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animacijos progresas ir lankstumas
+uSYxYy4T7jGtZniMMizo_Q Tame pačiame laiko ašyje skaičiuojami ženkliukai, pozicijos ir skaidrumas. Importuokite tik reikalingas funkcijas – kadrų langelio ar grafikos įrenginio nereikia.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` riboja reikšmę 0–1 diapazone. Šiame diapazone `smooth(x)` sulėtina pokyčius prie abiejų galų.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` grąžina tiesinį progresą, ribotą 0–1. `ramp` priima tuos pačius parametrus, bet grąžina sklandų progresą. Sukeitus starto ir pabaigos reikšmes gaunamas atvirkštinis atkūrimas. Jie lygūs, progresas toje vietoje pereina iš 0 tiesiai į 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` grąžina laipsniu pagreitintą spaudimo eigą: pradinis etapas – lėtas startas, galutinis – pagreitintas užėmimas vietos. Kuo didesnis `power`, tuo staigesnis prisiliejimas prieš smūgį.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` grąžina dempiguotą sinusinį suvirpėjimo impulsą po kontakto momento. Kai `t <= 0`, grąžoma 0; tinka sluoksniuoti nedidelį nusileidimą į vietą ar atšokimą.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoliuoja pagal proporciją. Kai proporcija viršija 0–1, interpoliacija tęsiama tuo pačiu kryptimi.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` eksponentiškai artėja prie tikslo pagal praėjusias sekundes `dt`. Kuo didesnė teigiama `rate`, tuo greitesnis sekimas. Nurodžius teigiamą `eps`, kai likęs atstumas tampa mažesnis už šią reikšmę, grąžomas pats tikslas – taip galima sustabdyti atnaujinimą.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` reiškia pilno apsisukimo kampą radianais.
+2LH3Uj8g7JiXEevf0BBCPw Funkcijos nekauna atkūrimo būsenos, nekuria laiko matiklių – išjungti nereikia.
+@README.md/lv/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animācijas progress un vienmērīgošana
+uSYxYy4T7jGtZniMMizo_Q Vienā laika asī tiek aprēķināti glifi, pozīcija un caurspīdīgums. Importējiet funkcijas pēc vajadzības. Nav nepieciešams audekls vai grafiskā ierīce.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ierobežo vērtību no 0 līdz 1. Izsaucot `smooth(x)` šī diapazona vērtībām, izmaiņas var palēnināt abos galos.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` atgriež lineāru progresu, kas ierobežots no 0 līdz 1. `ramp` ar tādiem pašiem parametriem atgriež vienmērīgu progresu. Samainiet sākuma un beigu vērtības, lai atskaņotu atpakaļgaitā. Kad abas ir vienādas, progress tajā brīdī tieši pāriet no 0 uz 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` Atgriež pakāpju paātrinātas presēšanas progresu — sākumā lēna uzsākšana, beigās paātrināta novietošana. Jo lielāks ir `power`, jo asāks ir trieciens pirms saskares.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` Atgriež slāpētu sinusoidālu trieciena impulsu pēc saskares brīža. Ja `t <= 0`, atgriež 0 — piemērots, lai superponētu nelielu novietošanās iegrimi vai atleceni.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolē proporcionāli. Ja proporcija pārsniedz 0 līdz 1, tā turpinās tajā pašā virzienā.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` eksponenciāli tuvojas mērķim atbilstoši pagājušajām sekundēm `dt`. Jo lielāks pozitīvs `rate`, jo ātrāk tā seko. Kad tiek nodots pozitīvs `eps`, ja atlikušais attālums ir mazāks par šo vērtību, funkcija tieši atgriež mērķi, tādējādi atvieglojot atsvaidzināšanas pārtraukšanu.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` apzīmē vienu pilnu apgriezienu radiānos.
+2LH3Uj8g7JiXEevf0BBCPw Funkcijas nesaglabā atskaņošanas stāvokli, neveido taimeri, un nav jāveic notīrīšana.
+@README.md/mk/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимација: прогрес и ублажување
+uSYxYy4T7jGtZniMMizo_Q Пресметајте глиф, позиција и транспарентност на истата временска оска. Доволно е да се увезат функциите по потреба — не е потребно платно ниту графички уред.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` го ограничува вредноста во опсегот од 0 до 1. Повикувањето на `smooth(x)` за вредности во овој опсег ја забавува промената на двете крајни точки.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` враќа линеен прогрес ограничен од 0 до 1. `ramp` има исти параметри и враќа плавен прогрес. Заменете ја почетната и крајната вредност за реверзно палење. Кога се еднакви, прогресот директно минува од 0 на 1 во тој момент.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` враќа прогрес на притиснување со степенско забрзување – постепено стартување во првиот дел, забрзување за вложување во последниот. Колку е поголемо `power`, толку е поостар ударот пред вложување.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` враќа демпширан синусоиден ударен импулс по моментот на контакт. Кога `t <= 0`, враќа 0; погоден за наслојување на микроседнување или одскок при вложување.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` интерполира според дадената вредност. Кога у надминува опсегот од 0 до 1, екстерира во иста насока.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` експоненцијално се приближува кон целата во текот на изминатите секунди `dt`. Што е поголемо позитивното `rate`, толку е побрзо следињето. Кога ќе се пренесе позитивен `eps`, ако преостанатото растојание е помало од таа вредност, директно се враќа целта, што овозможува застанување на ажурирањето.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` претставува радијани за цел круг.
+2LH3Uj8g7JiXEevf0BBCPw Функцијата не ги чува состојбите на пуштање, не создава тајмери и не бара откачување.
+@README.md/ml/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # അനിമേഷൻ പ്രോഗ്രസ്സും ഇസിംഗും
+uSYxYy4T7jGtZniMMizo_Q ഒരേ സമയരേഖയിൽ ഗ്ലിഫ്, സ്ഥാനം, ഓപാസിറ്റി എന്നിവ കണക്കാക്കുന്നു. ഫംഗ്ഷനുകൾ ആവശ്യാനുസരണം ഇംപോർട്ട് ചെയ്യുക മതി; കാൻവാസോ ഗ്രാഫിക്സ് ഡിവൈസോ ആവശ്യമില്ല.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` വിലയെ 0 മുതൽ 1 വരെ പരിമിതമാക്കുന്നു. ഈ പരിധിയിലുള്ള വിലകൾക്ക് `smooth(x)` വിളിച്ചാൽ, ഇരു തലങ്ങളിലും മാറ്റം മന്ദഗതിയിലാകുന്നു.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 മുതൽ 1 വരെ പരിമിതമായ ലീനിയർ പ്രോഗ്രസ്സ് നൽകുന്നു. `ramp` ന് തുല്യമായ പാരാമെറ്ററുകൾ ഉണ്ട്, ഇത് സ്മൂത്ത് പ്രോഗ്രസ്സ് നൽകുന്നു. തുടക്കവും അവസാനവും പലസ്വപ്പ് ചെയ്താൽ വിപരീത ദിശയിൽ പ്ലേ ചെയ്യാം. രണ്ടും തുല്യമാണെങ്കിൽ, പ്രോഗ്രസ്സ് ആ നിമിഷം 0 ൽ നിന്ന് നേരിട്ട് 1 ആകുന്നു.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` പവർ-ആധിക്ഷേപ പ്രവേഗ വക്രത്തിലുള്ള press progress മടക്കി നൽകുന്നു — പ്രാരംഭ ഘട്ടം മന്ദമായി തുടങ്ങി, അന്തിമ ഘട്ടത്തിൽ വേഗതയോടെ സ്ഥാനത്തേക്ക് എത്തുന്നു. `power` കൂടുമ്പോൾ, സമ്പർശത്തിന് മുമ്പുള്ള ഇടിവ് കൂടുതൽ നിർണായകമായിരിക്കും.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` സമ്പർശ സമയത്തിന് ശേഷമുള്ള damping sinusoidal impact pulse മടക്കി നൽകുന്നു. `t <= 0` ആകുമ്പോൾ 0 മടക്കി നൽകുന്നു — settling-ൽ നേരിയ താഴ്ച അല്ലെങ്കിൽ തള്ളൽ ചേർക്കാൻ അനുയോജ്യം.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` അനുപാതം അനുസരിച്ച് ഇന്റർപോലേറ്റ് ചെയ്യുന്നു. അനുപാതം 0 മുതൽ 1 വരെയുള്ള പരിധി മറികടന്നാൽ, യഥാർത്ഥ ദിശയിൽ നീളുന്നു.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` കഴിഞ്ഞ സെക്കൻഡുകൾ `dt` അടിസ്ഥാനമാക്കി ലക്ഷ്യത്തിലേക്ക് ഘാതാങ്കീയമായി അടുക്കുന്നു. പോസിറ്റീവ് `rate` കൂടുന്തോറും പിന്തുടരൽ വേഗം കൂടും. പോസിറ്റീവ് `eps` നൽകിയാൽ, ബാക്കി അകലം ആ വിലയേക്കാൾ കുറവായാൽ നേരിട്ട് ലക്ഷ്യം മടക്കിത്തരും, അപ്ഡേറ്റ് നിർത്താൻ സഹായിക്കുന്നു.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ഒരു പൂർണ്ണ വൃത്തത്തിന്റെ റേഡിയൻ്സുകൾ സൂചിപ്പിക്കുന്നു.
+2LH3Uj8g7JiXEevf0BBCPw ഫംഗ്ഷനുകൾ പ്ലേബാക്ക് അവസ്ഥ സംരക്ഷിക്കുന്നില്ല, ടൈമർ സൃഷ്ടിക്കുന്നില്ല, അൺലോഡ് ആവശ്യമില്ല.
+@README.md/mn/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимацийн явц ба зөөлрүүлэлт
+uSYxYy4T7jGtZniMMizo_Q Нэг хугацааны тэнхлэг дээр глиф, байрлал, харагдах зэрэгийг тооцох. Хэрэгтэй үед функцээ импортолбал хангалттай, canvas эсвэл график төхөөрөмж шаардахгүй.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` нь тоог 0-1 хооронд хязгаарлах. Энэ муж доторх утгад `smooth(x)`-ийг дуудахад өөрчлөлт хоёр төгсгөлд удаашрах болно.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` нь 0-1 хооронд хязгаарлагдсан шугаман явцыг буцаах. `ramp` нь ижил параметртэй, зөөлөн явцыг буцаах. Эхлэл, төгсгөлийн утгуудыг солиод буцаагаад тоглуулж болно. Хоёр утга ижил үед явц тухайн мөчид 0-өөс шууд 1 болно.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` зэргэлдэх хурдасгаар дарж барих явцыг буцааж өгнө. Эхний хэсэг зөөлөн эхэлж, сүүлийн хэсэг хурдасгаж суух ба `power` их байх тусам урхахаас өмнө илүү шулуун, цэвэрхэн баригдана.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` хүрэх мөчөөс хойших зүсэлттэй синус хэлбэлзлийн цохилтын импулсыг буцааж өгнө. `t <= 0` үед 0 буцааж өгнө. Суух үед товчхон гүн суух эсвэл буцаах хөдөлгөөнийг нэмж ашиглахад тохиромжтой.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` нь харьцаагаар интерполяц хийх. Харьцаа 0-1-ийг давбал анхны чиглэлээр уртасна.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` нь өнгөрсөн секунд `dt`-ийг үндэслэн зорилт руу экспоненциал толилуулах. Эерэг `rate` их үед илүү хурдан дараах. Эерэг `eps` өгвөл үлдсэн зай тухайн утгаас бага үед шууд зорилтыг буцааж, шинэчлэлийг зогсооход хялбар болгоно.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` нь бүтэн нэг эргэлтийн радианыг илэрхийлнэ.
+2LH3Uj8g7JiXEevf0BBCPw Функцүүд тоглууллын төлөв хадгалдаггүй, таймер бүтээхгүй, салгах шаардлагагүй.
+@README.md/mr/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # एनिमेशन प्रगती व मऊ चाल
+uSYxYy4T7jGtZniMMizo_Q त्याच काळरेषेवर ग्लिफ, स्थान आणि पारदर्शकता मोजा. फक्त गरजेनुसार फलन आयात करा — कॅनव्हास किंवा आकृतीयंत्राची गरज नाही.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` संख्या 0 ते 1 दरम्या मर्यादित करते. या व्यापारातील मूल्यांवर `smooth(x)` वापरल्यास, बदल दोन्ही टोकंशी हळू होतो.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 ते 1 मर्यादित रेषीय प्रगती परतते. `ramp` मध्येही पॅरामीटर तेच, परंतु मऊ प्रगती परतते. उलट चालवण्यासाठी सुरुवातीचे व शेवटचे मूल्ये देवाळावा. दोन्ही समान असल्यास, प्रगती त्या क्षणी 0 मधून थेट 1 होते.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` हा घातांक-त्वरित दबाव-प्रगती परत करतो; सुरुवातीला हळूवळू सुरू होतो, शेवटी वेगाने बसतो. `power` जितका मोठा, तितका संपर्कापूर्वी इम्पॅक्ट अधिक निर्णायक.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` हा संपर्काच्या क्षणी होणारा डॅम्प्ड साइन-आयम्पल परत करतो. `t <= 0` असताना 0 परत करतो – बसण्याचे सूक्ष्म घसरणे किंवा उडी ओव्हरलेअर करण्यासाठी उपयुक्त.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` गुणोत्तरानुसार मध्यमांकन करते. गुणोत्तर 0 ते 1 च्या पलीकडे गेल्यास, मूळ दिशेने विस्तारते.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` लोटलेल्या सेकंदांच्या (`dt`) आधारे लक्ष्याकडे घातांकीय गतीने जवळ जाते. धन `rate` जितका मोठा, तितका वेगाने अनुसरण होते. धन `eps` दिल्यास, उरलेले अंतर त्यापेक्षा कमी असल्यास लक्ष्य थेट परतते, ज्यामुळे रीफ्रेश थांबवणे सोयीस्कर होते.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` हा एक पूर्ण वर्तुळाचा रेडियन दर्शवतो.
+2LH3Uj8g7JiXEevf0BBCPw फलन प्लेबॅक स्थिती साठवत नाहीत, टायमर तयार करत नाहीत, अनलोड करण्याची गरज नाही.
+@README.md/ms/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Kemajuan animasi dan pelembutan
+uSYxYy4T7jGtZniMMizo_Q Kira bentuk glif, kedudukan dan kelegapan pada garis masa yang sama. Import fungsi mengikut keperluan sahaja, tanpa kanvas atau peranti grafik.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` mengehadkan nilai kepada 0 hingga 1. Panggil `smooth(x)` untuk nilai dalam julat ini bagi melambatkan perubahan di kedua-dua hujung.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` mengembalikan kemajuan linear yang dihadkan kepada 0 hingga 1. Parameter `ramp` sama, tetapi mengembalikan kemajuan yang dilembutkan. Tukar nilai mula dan tamat untuk main balik. Apabila kedua-duanya sama, kemajuan berubah terus daripada 0 kepada 1 pada saat itu.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` mengembalikan kemajuan penindihan berakselerasi kuasa; fasa awal bermula perlahan, fasa akhir pecut ke kedudukan. Nilai `power` yang lebih besar menjadikan pergerakan sebelum impak dan memadu rapat semakin ringkas dan tajam.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` mengembalikan impuls tumbukan sinus beredam selepas saat sentuhan. Apabila `t <= 0`, ia mengembalikan 0; sesuai untuk digabungkan sebagai tenggelaman halus semasa menetapkan kedudukan atau pantulan.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` melakukan interpolasi mengikut nisbah. Apabila nisbah melebihi 0 hingga 1, ia melanjutkan ke arah asal.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` menghampiri sasaran secara eksponen mengikut bilangan saat `dt` yang berlalu. Semakin besar `rate` positif, semakin cepat ia mengikut. Apabila `eps` positif diberikan, sasaran dikembalikan terus jika jarak baki kurang daripada nilai itu, memudahkan pemberhentian muat semula.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` mewakili radian bagi satu pusingan penuh.
+2LH3Uj8g7JiXEevf0BBCPw Fungsi tidak menyimpan keadaan main balik, tidak mencipta pemasa dan tidak perlu dinyahpasang.
+@README.md/my/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ပုံလှုပ်ရှားမှု တိုးတက်မှုနှင့် အနှောင့်အယှက်
+uSYxYy4T7jGtZniMMizo_Q တစ်ခုတည်းသော ချိန်ခွင်မျဉ်းပေါ်တွင် စာလုံးပုံသဏ္ဍာန်၊ နေရာနှင့် ပွေ့မှုကို တွက်ချက်သည်။ လိုအပ်သည့်အခါမှ ဖန်ရှင်များကို ပေါင်းထည့်ရုံသာဖြစ်ပြီး ကင်ဗပ် သို့မဟုတ် ဂရပ်စက်ပစ္စည်း မလိုအပ်ပါ။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` သည် ကိန်းတန်ဖိုးကို 0 မှ 1 အထိ ကန့်သတ်သည်။ ဤအကွာအဝေးရှိ တန်ဖိုးများအတွက် `smooth(x)` ကို အသုံးပြုလျှင် ပြောင်းလဲမှုသည် နှစ်စွန်းတွင် တိတ်ဆိမ့်အောင် ဖြစ်စေသည်။
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` သည် 0 မှ 1 အထိ ကန့်သတ်ထားသော မျဉ်းဖြောင့်တိုးတက်မှုကို ပြန်အပ်သည်။ `ramp` သည် ကိုယ်စားဝင်များ ညီမျှပြီး အနှောင့်အယှက်တိုးတက်မှုကို ပြန်အပ်သည်။ စတင်တန်ဖိုးနှင့် ပြီးဆုံးတန်ဖိုးကို ပြောင်းလဲခြင်းဖြင့် ပြောင်းပြန်လှော့နိုင်သည်။ ၎င်းနှစ်ခု ညီမျှပါက တိုးတက်မှုသည် ထိုအချိန်တွင် 0 မှ တိုက်ရိုက် 1 သို့ ပြောင်းသွားသည်။
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` သည် ပိုဒါ-နှုန်းဖြင့် တိုးပွားနှုန်းရှိ ဖိသိပ်တိုးတက်မှုကို ပြန်ပေးသည်။ အစပိုင်း ဖြည်းဖြည်း စတင်၊ နောက်ပိုင်း အရှိန်ဖြင့် တည်ငြိမ်ရောက်ရှိသည်။ `power` က မကြီးလေလေ၊ တိုက်မိမီ ချိတ်ဆက်မှု ပိုရှင်းလင်းပြတ်သားမယ်။
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` သည် တိုက်မိချိန် ကင်းပြီးနောက် ချိုင့်ငိမ်သုံးစောင်း တိုက်မိသံလှိုင်းကို ပြန်ပေးသည်။ `t <= 0` ဖြစ်လျှင် 0 ပြန်ပေးပြီး၊ တည်ငြိမ်ရောက်ရှိမှု သေးငယ် မိုးရေ သို့မဟုတ် ပြန်လှန်မှု အပေါ်တပ်ရန် သင့်လွယ်သည်။
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` သည် အချိုးအရ တန်ဖိုးကြားဖြင့် တွက်ချက်သည်။ အချိုး 0 မှ 1 ကို ကျော်လွန်ပါက မူလဘက်သို့ ဆက်လက်စွာ ဆန့်ထုတ်သည်။
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` သည် ကုန်လွန်သော စက္ကန့် `dt` အပေါ်အခြေခံ၍ ဦးတည်ရာသို့ ထပ်ကိန်းပုံစံဖြင့် ချဉ်းကပ်သည်။ အပေါင်းကိန်း `rate` ကြီးလေ ချဉ်းကပ်မှုမြန်လေ။ အပေါင်းကိန်း `eps` ကို ထည့်သွင်းလိုက်ပါက ကျန်ရှိသော အကွာအဝေး ထိုတန်ဖိုးထက် နည်းသည့်အခါ တိုက်ရိုက် ဦးတည်ရာကို ပြန်အပ်ပြီး နောက်ထပ် မရန်ဆန်းတော့ရဘဲ ရပ်တန့်ရန် လွယ်ကူစေသည်။
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` သည် အပြည့်တစ်ပတ်၏ ရှိဒီယန်းတန်ဖိုးကို ကိုယ်စားပြုသည်။
+2LH3Uj8g7JiXEevf0BBCPw ဖန်ရှင်များသည် ရိုက်ကူးမှုအခြေအနေကို မသိမ်းဆည်းပါ၊ အချိန်တွက်မိနစ်ကို မဖန်တီးပါ၊ ဖျက်သိမ်းရန် မလိုအပ်ပါ။
+@README.md/ne/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # एनिमेसन प्रगति र इजिङ
+uSYxYy4T7jGtZniMMizo_Q एउटै समयरेखामा ग्लिफ, स्थिति र पारदर्शिता गणना गर्नुहोस्। आवश्यकता अनुसार फलनहरू आयात गर्न पुग्छ, क्यानभास वा ग्राफिक डिभाइस आवश्यक छैन।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ले संख्यात्मक मानलाई 0 देखि 1 सम्म सीमित राख्छ। यो दायराभित्रका मानहरूको लागि `smooth(x)` प्रयोग गर्दा परिवर्तन दुवै छेउमा मन्द हुन्छ।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` ले 0 देखि 1 सम्म सीमित रैखिक प्रगति फिर्ता गर्छ। `ramp` का प्रामाणिकहरू समान हुन्छन् र स्मूद प्रगति फिर्ता गर्छ। सुरु र अन्त्य मानहरू अदलाबदल गर्दा उल्टो चलाउन सकिन्छ। दुवै बराबर हुँदा, प्रगति त्यो क्षणमा 0 बाट सिधै 1 मा परिवर्तन हुन्छ।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ले पावर-आधारित त्वरित दबाइ प्रगति फिर्ता गर्छ; सुरुको भागमा मन्द सुरुवात, अन्तिम भागमा त्वरित रूपमा ठीक ठाउँमा उत्रिन्छ। `power` को मान जति ठूलो हुन्छ, टक्कर र जोडिने क्रमभन्दा अघि नै बढी स्पष्ट र निर्मल हुन्छ।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ले सम्पर्क क्षणपछिको डम्प गरिएको साइन-तरंग आघात स्पन्दन फिर्ता गर्छ। `t <= 0` भएमा 0 फिर्ता गर्छ; तल्लो हुँदाको सानो ओरालो वा रिबाउन्ड जोड्न उपयुक्त।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ले अनुपात अनुसार इन्टरपोलेसन गर्छ। अनुपात 0 देखि 1 भन्दा बाहिर हुँदा मूल दिशा नै विस्तार हुन्छ।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ले पार भएका सेकेन्ड `dt` मा आधारित रूपमा लक्ष्यतर्फ घाताङ्कीय रूपमा नजिकिन्छ। धनात्मक `rate` जति ठूलो हुन्छ, अनुगमन त्यति छिटो हुन्छ। धनात्मक `eps` पठाएपछि, शेष दूरी त्यो मानभन्दा सानो हुँदा सिधै लक्ष्य फिर्ता हुन्छ, जसले रिफ्रस रोक्न सहज बनाउँछ।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ले पूर्ण एउटा वृत्तको रेडियन जनाउँछ।
+2LH3Uj8g7JiXEevf0BBCPw फलनहरूले प्लेभक अवस्था सुरक्षित राख्दैनन्, टाइमर सिर्जना गर्दैनन्, अनइन्स्टल गर्नु पर्दैन।
+@README.md/nl/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animatieprogressie en easing
+uSYxYy4T7jGtZniMMizo_Q Bereken glyphs, positie en opaciteit op dezelfde tijdlijn. Importeer functies alleen wanneer ze nodig zijn; geen canvas of grafische device vereist.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` beperkt een waarde tot het interval 0 tot 1. Roep `smooth(x)` aan voor waarden binnen dit interval om de verandering aan beide uiteinden af te remmen.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` geeft lineaire progressie terug, begrensd tot 0 tot 1. `ramp` heeft dezelfde parameters en geeft een gegladde progressie terug. Ruil start- en eindwaarden om in omgekeerde volgorde te spelen. Als beide gelijk zijn, gaat de progressie op dat moment direct van 0 naar 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` levert een machtsversnelde compressievoortgang op: geleidelijke start in de beginfase, versnelde neiging naar de definitieve positie in de eindfase. Hoe hoger `power`, des te scherpere aanslag vóór het volop contact.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` levert na het contactmoment een gedempte sinusvormige impactimpuls op. Bij `t <= 0` wordt 0 geretourneerd; geschikt om een lichte verzakking of terugveer na het neerdalen te superponeren.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoleert naar rato. Wanneer de verhouding buiten 0 tot 1 valt, loopt het in dezelfde richting door.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nadert het doel exponentieel op basis van de verstreken seconden `dt`. Hoe groter de positieve `rate`, hoe sneller de opvolging. Met een positieve `eps` wordt het doel direct teruggegeven zodra de resterende afstand kleiner is dan die waarde, handig om het bijwerken te stoppen.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` staat voor de radiaanswaarde van een volledige omwenteling.
+2LH3Uj8g7JiXEevf0BBCPw Functies bewaren geen afspelpositie, maken geen timers en hoeven niet ontladen te worden.
+@README.md/nn/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animasjonsframdrift og demping
+uSYxYy4T7jGtZniMMizo_Q Rekn ut glyf, posisjon og opasitet på same tidsakse. Importer berre funksjonane etter behov – det trengst ingen canvas eller grafisk utstyr.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` avgrensar talet til området frå 0 til 1. Ved å kalle `smooth(x)` på verdiar i dette området, dempar endringane ved begge endar.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returnerar lineær framdrift avgrensa til 0–1. `ramp` tek dei same parameter, men returnerar dempa framdrift. Bytt om start- og sluttverdi for å spole baklengs. Dersom dei er like, hopar framdrifta direkte frå 0 til 1 ved det tidspunktet.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returnerer trykkprogresjon med potensakselerasjon, med myk start i første del og akselerert sluttstilling i siste del. Jo høgare `power`, jo meir avgjerdande før støyten set seg.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returnerer ein dempa sinusstøtpuls etter kontaktøyeblikket. Når `t <= 0`, returnerer 0, og det er eigna å leggast på for ei lett nedsettjing eller gjenstøyt ved plassering.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolerer etter u-verdien. Når u går utanfor 0–1, fortset interpoleringa i same retning.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nærmar seg målet eksponensielt basert på antall sekund som har gått (`dt`). Jo høgare positiv `rate`, jo raskare følgjinga. Når ein positiv `eps` er gitt, returnerer funksjonen målet direkte når avstanden som er att er mindre enn denne – praktisk for å stoppe oppdateringa.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` svarer til radiane i heil sirkel.
+2LH3Uj8g7JiXEevf0BBCPw Funksjonane lagar ikkje avspillingsstatus, opprettar ikkje timarar og treng ikkje lastast av.
+@README.md/no/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animasjonsprogress og easing
+uSYxYy4T7jGtZniMMizo_Q Beregn glyfer, posisjoner og opasitet på en felles tidslinje. Importer funksjonene etter behov – ingen canvas eller grafikkenhet kreves.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` begrenser verdien til mellom 0 og 1. Kal `smooth(x)` på verdier innenfor dette intervallet for å dempe endringen i begge ender.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returnerer lineær progress begrenset til 0–1. `ramp` tar samme parametre og returnerer glatt progress. Bytt start- og sluttverdi for å spille bakover. Når de er like, hopper progress direkte fra 0 til 1 ved det tidspunktet.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returner makkerakselerert pressprogresjon: myk start i den første fasen, akselerert tilpasning i den siste. Jo høyere `power`, desto knusere er impaksjonen før kontakt.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returner dempede sinusformede stumpepulser etter kontakttidspunktet. Returnerer 0 når `t <= 0`, egnet for å legge på diskret synkning eller fjæring.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolerer proporsjonalt. Overskrider u intervallet 0–1, fortsettes interpoleringen i samme retning.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` nærmer seg eksponentielt målverdien, målt i gjennomgått tid `dt` i sekunder. Jo høyere positiv `rate`, jo raskere følger den. Med positiv `eps` returneres målverdien direkte når gjenstående avstand er mindre enn denne verdien – praktisk for å stoppe oppdatering.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` er radianverdien for en full sirkel.
+2LH3Uj8g7JiXEevf0BBCPw Funksjonene lagrer ikke avspillingsstatus, oppretter ikke tidsryttere og krever ikke avregistrering.
+@README.md/or/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ଆନିମେସନ ପ୍ରଗତି ଓ ଇଜିଂ
+uSYxYy4T7jGtZniMMizo_Q ଏକା ସମୟ ଅକ୍ଷରେ ଗ୍ଲିଫ୍, ସ୍ଥାନ ଓ ସ୍ୱଚ୍ଛତା ଗଣନା କରନ୍ତୁ। ଆବଶ୍ୟକ ଅନୁସାରେ ଫଙ୍କସନ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ, କାନଭାସ୍ କିମ୍ବା ଗ୍ରାଫିକ୍ ଡିଭାଇସ୍ ଆବଶ୍ୟକ ନାହିଁ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ସଂଖ୍ୟାକୁ 0 ରୁ 1 ମଧ୍ୟରେ ସୀମିତ ରଖେ। ଏହି ପରିସରର ମୂଲ୍ୟ ଉପରେ `smooth(x)` କଲ୍ କଲେ, ପରିବର୍ତ୍ତନ ଦୁଇ ପ୍ରାନ୍ତରେ ମନ୍ଦ ହୋଇଯାଏ।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 ରୁ 1 ମଧ୍ୟରେ ସୀମିତ ରେଖୀୟ ପ୍ରଗତି ଫେରାଏ। `ramp` ର ପାରାମିଟର ସମାନ, ଏହା ସହଜ ପ୍ରଗତି ଫେରାଏ। ଆରମ୍ଭ ଓ ଶେଷ ମୂଲ୍ୟ ବଦଳାଇଲେ ପଛକୁ ଚଲାଇ ହୁଏ। ଉଭୟ ସମାନ ହେଲେ, ସେହି ସମୟରେ ପ୍ରଗତି 0 ରୁ ସିଧା 1 ହୋଇଯାଏ।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ଘାତ ଆଧାରିତ ଚାପ ପ୍ରଗତି ପ୍ରତ୍ୟାହନ କରେ, ପ୍ରାରମ୍ଭିକ ଅଂଶରେ ଧୀରା ଆରମ୍ଭ, ଶେଷ ଅଂଶରେ ତ୍ୱରମାନେ ସ୍ଥାନାନ୍ତରଣ। `power` ଯେତେ ଅଧିକ, ସଫଳ ସଂଘର୍ଷ ପୂର୍ବରୁ ସେତେ ନିଷ୍ପତ୍ତ।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ସ୍ପର୍ଶ ସମୟ ପରବର୍ତ୍ତୀ ଦମନ ସାଇନୋଇଡାଲ୍ ଆଘାତ ପଲ୍ସ ପ୍ରତ୍ୟାହନ କରେ। `t <= 0` ହେଲେ 0 ପ୍ରତ୍ୟାହନ କରେ, ସ୍ଥାନାନ୍ତରଣ ସମୟରେ ସାମାନ୍ୟ ଅବତଳନ କିମ୍ବା ପ୍ରତିସ୍ପର୍ଶ ଅବସ୍ଥାପନ ପାଇଁ ଉପଯୁକ୍ତ।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ଅନୁପାତ ଅନୁସାରେ ଇଣ୍ଟରପୋଲେଟ୍ କରେ। ଅନୁପାତ 0 ରୁ 1 ବାହାରେ ଥିଲେ ମୂଳ ଦିଗରେ ବିସ୍ତୃତ ହୁଏ।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ବିତିଯାଇଥିବା ସେକେଣ୍ଡ `dt` ଅନୁସାରେ ଘାତାଙ୍କୀୟ ଭାବରେ ଲକ୍ଷ୍ୟ ନିକଟକୁ ଆସେ। ଧନାତ୍ମକ `rate` ଯେତେ ବଡ଼, ଅନୁସରଣ ସେତେ ଶୀଘ୍ର ହୁଏ। ଧନାତ୍ମକ `eps` ଦିଆଗଲେ, ବଳକା ଦୂରତା ସେହି ମୂଲ୍ୟରୁ କମ୍ ହେଲେ ସିଧାସଳଖ ଲକ୍ଷ୍ୟ ଫେରାଇଦିଏ, ଯାହା ରିଫ୍ରେସ୍ ବନ୍ଦ କରିବାରେ ସହାୟକ ହୁଏ।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ଏକ ସମ୍ପୂର୍ଣ୍ଣ ବୃତ୍ତର ରେଡିଆନ୍ ମାପକୁ ବୁଝାଏ।
+2LH3Uj8g7JiXEevf0BBCPw ଫଙ୍କସନ୍ ପ୍ଲେବ୍ୟାକ୍ ଅବସ୍ଥା ସଞ୍ଚୟ କରେ ନାହିଁ, ଟାଇମର୍ ସୃଷ୍ଟି କରେ ନାହିଁ, ଅନଲୋଡ୍ କରିବାର ଆବଶ୍ୟକତା ନାହିଁ।
+@README.md/pa/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ਐਨੀਮੇਸ਼ਨ ਪ੍ਰਗਤੀ ਅਤੇ ਈਜ਼ਿੰਗ
+uSYxYy4T7jGtZniMMizo_Q ਇੱਕੋ ਟਾਈਮਲਾਈਨ 'ਤੇ ਗਲਾਈਫ਼, ਪੋਜ਼ੀਸ਼ਨ ਅਤੇ ਓਪੈਸਿਟੀ ਦੀ ਗਣਨਾ ਕਰੋ। ਫੰਕਸ਼ਨ ਆਪਣੀ ਜ਼ਰੂਰਤ ਅਨੁਸਾਰ ਆਏਸ਼ਨ ਕਰੋ; ਕੈਨਵਸ ਜਾਂ ਗਰਾਫਿਕਸ ਡਿਵਾਈਸ ਦੀ ਲੋੜ ਨਹੀਂ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ਮੁੱਲ ਨੂੰ 0 ਤੋਂ 1 ਵਿਚਕਾਰ ਸੀਮਿਤ ਕਰਦਾ ਹੈ। ਇਸ ਰੇਂਜ਼ 'ਤੇ `smooth(x)` ਆਮਦ ਕਰਨ ਨਾਲ ਬਦਲਾਅ ਦੋਵਾਂ ਸਿਰਿਆਂ 'ਤੇ ਹੌਲੀ ਹੋ ਜਾਂਦਾ ਹੈ।
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 ਤੋਂ 1 ਵਿਚਕਾਰ ਰਿਹਾਇਆ ਰੇਖਿਯ ਪ੍ਰਗਤੀ ਵਾਪਸ ਕਰਦਾ ਹੈ। `ramp` ਦੇ ਪੈਰਾਮੀਟਰ ਇਸੇ ਤਰ੍ਹਾਂ ਹਨ, ਇਹ ਸੁੱਕਰੂ ਪ੍ਰਗਤੀ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਸ਼ੁਰੂ ਅਤੇ ਅੰਤ ਮੁੱਲ ਬਦਲ ਕੇ ਉਲਟਾ ਪ੍ਰਬਾਧਨ ਕਰੋ। ਦੋਵੇਂ ਬਰਾਬਰ ਹੋਣ 'ਤੇ, ਪ੍ਰਗਤੀ ਉਸ ਸਮੇਂ 'ਤੇ ਸਿੱਧਾ 0 ਤੋਂ 1 ਹੋ ਜਾਂਦੀ ਹੈ।
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ਘਾਤ-ਵਾਰਧਕ ਪ੍ਰਵੇਗ ਵਾਲੀ ਦਬਾਅ-ਪ੍ਰਗਤੀ ਮੁੜਾਉਂਦਾ ਹੈ, ਸ਼ੁਰੂਆਤੀ ਹਿੱਸਾ ਧੀਰੀ ਨਾਲ ਸ਼ੁਰੂ, ਅੰਤਿਮ ਹਿੱਸੇ ਵਿੱਚ ਪ੍ਰਵੇਗ ਨਾਲ ਸਥਿਰ। `power` ਜਿੱਤਾ ਵੱਡਾ, ਟੱਕਰ-ਜੋੜ ਤੋਂ ਪਹਿਲਾਂ ਉਤਨਾ ਹੀ ਝਟਪਟ।
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ਸੰਪਰਕ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਦਾ ਡੈਂਪਡ ਸਾਈਨੋਸੀਡਲ ਆਵੇਸ਼-ਸੰਕੁਚਨ ਮੁੜਾਉਂਦਾ ਹੈ। `t <= 0` ਹੋਣ 'ਤੇ 0 ਮੁੜਾਉਂਦਾ ਹੈ, ਸਥਿਰ-ਧੱਕੇ 'ਤੇ ਥੋੜ੍ਹਾ ਡਿੱਗਣ ਜਾਂ ਵਾਪਸੀ ਧੱਕੇ ਨੂੰ ਜੋੜਨ ਲਈ ਉਪਯੋਗ।
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` ਅਨੁਪਾਤ ਅਨੁਸਾਰ ਡਿੱਗਾਇਟੇਸ਼ਨ ਕਰਦਾ ਹੈ। ਜਦੋਂ ਅਨੁਪਾਤ 0 ਤੋਂ 1 ਦੇ ਰੇਂਜ ਬਾਹਰ ਹੋਵੇ, ਤਾਂ ਮੂਲ ਦਿਸ਼ਾ ਵਿੱਚ ਫੈਲਾਈ ਜਾਂਦੀ ਹੈ।
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ਗੁਜ਼ਰੇ ਸਕੰਦਾਂ `dt` ਦੇ ਅਧਾਰ 'ਤੇ ਟੀਚੇ ਵੱਲ ਘਾਤੀ ਢੰਗ ਨਾਲ ਨੇੜੇ ਆਉਂਦਾ ਹੈ। ਧਨਾਤਮਕ `rate` ਜਿੰਨਾ ਵੱਡਾ, ਫਾਲੋ ਇੰਨਾ ਤੇਜ਼। ਧਨਾਤਮਕ `eps` ਦਿੱਤੇ ਬਾਅਦ, ਜਦੋਂ ਬਾਕੀ ਦੂਰੀ ਉਸ ਮੁੱਲ ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਸਿੱਧਾ ਟੀਚਾ ਮੌਜੂਦਾ, ਜਿਸ ਨਾਲ ਰਿਫਰੈਸ਼ ਬੰਦ ਕਰਨਾ ਆਸਾਨ ਹੁੰਦਾ ਹੈ।
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ਇੱਕ ਪੂਰੇ ਫਿਰੇ ਦੇ ਰੇਡੀਅਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।
+2LH3Uj8g7JiXEevf0BBCPw ਫੰਕਸ਼ਨ ਪਲੇਬੈਕ ਸਟੇਟ ਸਟੋਰ ਨਹੀਂ ਕਰਦਾ, ਕੋਈ ਟਾਈਮਰ ਨਹੀਂ ਬਣਾਉਂਦਾ, ਅਨਲੋਡ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।
+@README.md/pl/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Postęp animacji i easing
+uSYxYy4T7jGtZniMMizo_Q Na wspólnej osi czasu obliczane są glikfy, pozycje i przezroczystość. Wystarczy zaimportować potrzebne funkcje — nie wymagają one płótna ani urządzenia graficznego.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ogranicza wartość do przedziału 0–1. Wywołanie `smooth(x)` dla wartości z tego przedziału spowalnia zmianę na obu krańcach.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` zwraca liniowy postęp ograniczony do 0–1. `ramp` przyjmuje te same parametry i zwraca wygładzony postęp. Zamiana wartości początkowej na końcową powoduje odtwarzanie wstecz. Gdy są równe, postęp zmienia się bezpośrednio z 0 na 1 w tej chwili.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` zwraca postęp kompresji z przyspieszeniem potęgowym – początek włącza się łagodnie, koniec przyspiesza do osadzenia. Im większe `power`, tym ostrzej dochodzi do dopasowania przed zderzeniem.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` zwraca tłumiony sinusoidalny impuls wstrząsu po momencie kontaktu. Dla `t <= 0` zwraca 0 – nadaje się do nakładania subtelnego osiadania lub odbicia w punkcie docelowym.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoluje proporcjonalnie. Gdy proporcja wykracza poza przedział 0–1, interpolacja jest przedłużana w tym samym kierunku.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` wykładniczo podąża za wartością docelową względem upływu sekund `dt`. Im większy dodatni `rate`, tym szybsze podążanie. Po podaniu dodatniego `eps`, gdy pozostała odległość jest mniejsza niż ta wartość, zwracana jest od razu wartość docelowa, co ułatwia zaprzestanie odświeżania.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` oznacza pełny obrót wyrażony w radianach.
+2LH3Uj8g7JiXEevf0BBCPw Funkcje nie przechowują stanu odtwarzania, nie tworzą timerów i nie wymagają sprzątania.
+@README.md/pt/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progresso de animação e easing
+uSYxYy4T7jGtZniMMizo_Q Calcule glifos, posição e opacidade no mesmo eixo temporal. Basta importar as funções sob demanda, sem necessidade de canvas nem dispositivo gráfico.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` restringe um valor ao intervalo de 0 a 1. Chamar `smooth(x)` com valores nesse intervalo faz a transição desacelerar nas duas extremidades.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` retorna um progresso linear limitado a 0 e 1. `ramp` aceita os mesmos parâmetros e retorna progresso suavizado. Basta inverter os valores inicial e final para reproduzir em reverso. Quando são iguais, o progresso salta de 0 para 1 nesse instante.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` retorna o progresso de compressão com aceleração em potência: a fase inicial tem arranque suave e a fase final acelera até assentar. Quanto maior o `power`, mais seco é o impacto antes do encaixe.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` retorna um pulso de choque senoidal amortecido após o instante de contato. Para `t <= 0`, retorna 0; é adequado para sobrepor um leve afundamento no assento ou um rebote.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpola por proporção. Se a proporção ultrapassar 0 a 1, o resultado extrapola na mesma direção.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` se aproxima do alvo exponencialmente em função dos segundos transcorridos `dt`. Quanto maior o `rate` positivo, mais rápida a convergência. Com `eps` positivo, quando a distância restante for menor que esse valor, o alvo é retornado diretamente, facilitando interromper a atualização.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` representa os radianos de uma rotação completa.
+2LH3Uj8g7JiXEevf0BBCPw As funções não mantêm estado de reprodução, não criam temporizadores e não exigem limpeza.
+@README.md/ro/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progres și interpolare a animațiilor
+uSYxYy4T7jGtZniMMizo_Q Se calculează glifele, poziția și transparența pe aceeași linie temporală. Se importă funcțiile pe măsură ce sunt necesare, fără a fi nevoie de canvas sau dispozitiv grafic.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` limitează valoarea la 0–1. Apelând `smooth(x)` pentru valori din acest interval, schimbarea se încetinește la ambele capete.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returnează progresul liniar limitat la 0–1. `ramp` are aceiași parametri și returnează progresul netezit. Schimbând între ele valorile de început și final, se obține redarea inversă. Când cele două sunt egale, progresul trece direct de la 0 la 1 în acel moment.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returnează progresul de presare cu accelerare pe curbă de putere: prima parte pornește blând, ultima accelerează spre fixare. Cu cât `power` este mai mare, cu atât impactul este mai net înainte de contactul total.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returnează impulsul de șoc sinusoidal amortizat de după momentul contactului. La `t <= 0` se returnează 0; este potrivit pentru suprapunerea unei așezări discrete sau a unui efect de revenire.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolează proporțional. Când proporția depășește intervalul 0–1, interpolarea se extinde în aceeași direcție.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` se apropie exponențial de țintă pe baza secundelor scurse `dt`. Cu cât valoarea pozitivă a lui `rate` este mai mare, cu atât urmărirea este mai rapidă. Transmițând un `eps` pozitiv, când distanța rămasă este mai mică decât valoarea respectivă, se returnează direct ținta, ceea ce facilitează oprirea actualizărilor.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` reprezintă radianii unui tur complet.
+2LH3Uj8g7JiXEevf0BBCPw Funcțiile nu stochează starea de redare, nu creează temporizatoare și nu necesită eliberare.
+@README.md/ru/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Прогресс анимации и сглаживание
+uSYxYy4T7jGtZniMMizo_Q Вычисляет глифы, позиции и непрозрачность на одной временной шкале. Импортируйте функции по мере необходимости — холст или графическое устройство не требуются.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ограничивает значение диапазоном от 0 до 1. Вызов `smooth(x)` для значений в этом диапазоне замедляет изменение на обоих концах.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` возвращает линейный прогресс, ограниченный диапазоном от 0 до 1. `ramp` принимает те же параметры и возвращает сглаженный прогресс. Для обратного воспроизведения достаточно поменять местами начальные и конечные значения. При равных значениях прогресс в этот момент скачком переходит с 0 на 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` возвращает прогресс степенного ускоренного прессования: начальная фаза плавного запуска, конечная фаза ускоренного доведения до рабочей позиции. Чем выше `power`, тем резче момент перед ударным прилеганием.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` возвращает демпфированный синусоидальный ударный импульс после момента контакта. При `t <= 0` возвращает 0; подходит для наложения лёгкого оседания в рабочей позиции или упругого отскока.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` выполняет интерполяцию по коэффициенту. При выходе коэффициента за диапазон 0–1 интерполяция продолжается вдоль исходного направления.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` приближается к целевому значению экспоненциально за прошедшие секунды `dt`. Чем больше положительное `rate`, тем быстрее следует. При передаче положительного `eps` оставшееся расстояние меньше этого значения приводит к немедленному возвращению целевого значения — удобно для остановки обновлений.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` обозначает радианы полного оборота.
+2LH3Uj8g7JiXEevf0BBCPw Функции не хранят состояние воспроизведения, не создают таймеров и не требуют освобождения ресурсов.
+@README.md/si/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # අච්ඡන ප්‍රගතිය සහ මෘදුකරණය
+uSYxYy4T7jGtZniMMizo_Q එකම කාල රේඛාවක ග්ලිෆ්, ස්ථාන සහ පැහැදිලිකම ගණනය කෙරේ. ශ්‍රිත අවශ්‍ය පමණක් අභියෝජනය කිරීම ප්‍රමාණවත්ය; කැන්වස් හෝ ග්‍රැෆික් උපාංග අවශ්‍ය නොවේ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` අගයක් 0 සිට 1 දක්වා සීමා කරයි. එම පරාසයේ අගයක් `smooth(x)` වලට ගමන් කිරීමෙන් වෙනස්වීම දෙපිට කෙළවරේදී මන්දගාමී වේ.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 සිට 1 දක්වා සීමා කරන රේඛීය ප්‍රගතිය ආපසු ලබා දෙයි. `ramp` හරහා අවශ්‍යතා සමාන අතර, මෘදු ප්‍රගතිය ආපසු ලබා දෙයි. ආරම්භක සහ අවසාන අගයන් හුවමාරු කිරීමෙන් ඉරට්ටේ චලනය ලබාගත හැක. දෙකම සමාන වන විට, එම අවස්ථාවේදී ප්‍රගතිය 0 සිනි 1 ලෙස ක්ෂණිකව වෙනස් වේ.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ශක්ති ඝාත වර්ධක සම්පීඩන ප්‍රගතිය ආපසු ලබා දෙයි, මුල් කොටස මෘදු ආරම්භය, අවසාන කොටස වේගවත් පහත වැටීම. `power` වැඩි වන තරමට, ඝට්ටන සංයෝජනයට පෙර චලනය වඩාත් පීඩිතයි.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` ස්පර්ශ මොහොතෙන් පසු ශෝෂණ සයින්සෝයිඩ් ඝට්ටන තරංගය ආපසු ලබා දෙයි. `t <= 0` නම් 0 ආපසු ලබා දෙයි, පහත වැටීමේ අල්ප ශ්‍රාවය හෝ ප්‍රතිප්‍රත්‍යානය ස්ථාපනය කිරීමට සුදුසුයි.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` අනුපාතය අනුව චාලනය කෙරේ. අනුපාතය 0 සිට 1 දක්වා සීමාව ඉක්මවා ගිය විට, මුල් දිශාව අනුව විස්ත්‍රායනය වේ.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ගත වූ සෆ්තුන් `dt` අනුව ඉලක්කයට ඛණ්ඩිකව ළං වේ. ධන `rate` අගය වැඩි වන තරමට අනුගමනය වේගවත් වේ. ධන `eps` අගයක් ගමන් කිරීමෙන්, ඉතිරි දුර එම අගයට අඩු වූ විට ඉලක්කය සෘජුවම ආපසු ලබා දී, සංදර්ශක යාවත්කාලීන කිරීම නතර කිරීම පහසු වේ.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` සම්පූර්ණ රාදි දෙකකේ ඛණ්ඩය නිරූපණය කරයි.
+2LH3Uj8g7JiXEevf0BBCPw ශ්‍රිතයන් ක්‍රියාකාරී තත්ත්වය සහිතයක් රඳවා තබන්නේ නැත, කාල මිනුම් නිර්මාණය නොවන අතර, ඉවත් කිරීමක් අවශ්‍ය නොවේ.
+@README.md/sk/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Postup animácie a easing
+uSYxYy4T7jGtZniMMizo_Q Glyfy, pozície a transparentnosť sa vypočítavajú na rovnakej časovej osi. Stačí importovať funkcie podľa potreby; žiadne plátno ani grafické zariadenie nie je potrebné.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` obmedzí hodnotu do rozsahu 0 až 1. Volaním `smooth(x)` pre hodnoty v tomto rozsahu sa zmeny na oboch koncoch spomalia.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` vráti lineárny postup obmedzený do rozsahu 0 až 1. `ramp` má rovnaké parametre a vráti hladký postup. Zamením hodnôt začiatku a konca sa postup prehrá v opačnom smere. Ak sú si obe rovnaké, postup sa v danom bode okamžite zmení zo 0 na 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` vráti progresus tlmenia s mocenským zrýchlením; úvodná fáza má plynulý rozbeh, záverečná fáza zrýchľuje do finčného usadenia. Čím väčšia je hodnota `power`, tým rozhodnejší je dopad pred dotkom.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` vráti tlmený sínusový impulz po momente kontaktu. Pre `t <= 0` vráti 0; je vhodný na prekrytie jemného poklesu alebo odrazu pri usadení.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpoluje podľa pomeru. Ak pomer prekročí rozsah 0 až 1, výsledok sa predĺži v pôvodnom smere.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` exponenciálne približuje cieľ podľa uplynutého času v sekúndach `dt`. Čím je kladné `rate` väčšie, tým rýchlejšie prebieha sledovanie. Ak sa ako `eps` prenesie kladná hodnota, funkcia pri zostávajúcej vzdialenosti menšej ako táto hodnota vráti cieľ priamo – uľahčuje to zastavenie osviežovania.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` vyjadruje radiány pre jeden celý obrat.
+2LH3Uj8g7JiXEevf0BBCPw Funkcie neukladajú stav prehrávania, nevytvárajú časovače a nie je potrebné ich odpojiť.
+@README.md/sl/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animacijski napredek in glajenje
+uSYxYy4T7jGtZniMMizo_Q Na isti časovni osi izračunajte glose, položaje in prosojnosti. Funkcije uvažate po potrebi, brez platna ali grafične naprave.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` omeji vrednost na območje od 0 do 1. Klic `smooth(x)` za vrednosti v tem območju upočasni spremembo na obeh koncih.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` vrne linearni napredek, omejen na območje od 0 do 1. `ramp` ima iste parametre in vrne gladki napredek. Zamenjava začetne in končne vrednosti omogoči obrnjeno predvajanje. Ko sta enaki, napredek skoči neposredno z 0 na 1 v tem trenutku.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` vrne napredek pritiska s pospeševanjem po potenci; začetni del se počasi začne, končni del pa pospešeno pristane. Večji kot je `power`, bolj odločno je stik pred zadetkom.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` vrne dušen sinusni udarni impulz po trenutku stika. Ko je `t <= 0`, vrne 0; primerno za superpozicijo rahlega spuščanja ali odboja ob pristanku.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolira sorazmerno. Ko delež preseže območje od 0 do 1, se interpolacija podaljša v izvirni smeri.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` glede na potekle sekunde `dt` eksponentno približa cilju. Večji pozitivni `rate` pomeni hitrejše sledenje. Če se vnese pozitiven `eps`, se ko je preostala razdaljša manjša od te vrednosti neposredno vrne cilj, kar olajša ustavitev osveževanja.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` predstavlja radijane celotnega zavoja.
+2LH3Uj8g7JiXEevf0BBCPw Funkcije ne shranjujejo predvajalnega stanja, ne ustvarjajo časovalcev in ne zahtevajo sproščanja.
+@README.md/sq/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progresi i animacionit dhe amortizimi
+uSYxYy4T7jGtZniMMizo_Q Llogarit glijfët, pozicionin dhe transparencën në të njëjtin bosht kohor. Mjafton t'i importoni funksionet sipas nevojes, pa kanvas ose pajisje grafike.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` kufizon vlerën numerike nga 0 në 1. Thirrja e `smooth(x)` për vlerat në këtë interval, lejon që ndryshimet të ngadalësohen në të dyja skajet.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` kthen progres linear të kufizuar nga 0 në 1. `ramp` ka parametra të njëjtë, por kthen progres të butë. I ndërroni vlerat e fillimit dhe fundit për ta riprodhuar në anashtas. Kur të dyja të jenë të barabarta, progresi kalon direkt nga 0 në 1 në atë çast.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` kthen përparimin e shtypjes me nxitim fuqie, faza fillestare fillon butë, faza përfundimtare nxiton deri në vendosje. Sa më e madhe `power`, aq më i prerë lëvizja para vendosjes së goditjes.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` kthen impuls sinusoid të amortizuar pas momentit të kontaktit. Kur `t <= 0`, kthen 0; i përshtatshëm për mbivendosje të zbrisjeje të lehtë ose rikthimi.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` bën interpolim proporcional. Kur raporti të dalë jashtë intervalit 0 deri në 1, ai vazhdon të zgjatet në të njëjtin drejtim.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` afrohet eksponencialisht te hobi sipas numrit të sekondave të kaluara `dt`. Sa më e madhe të jetë `rate` pozitive, aq më shpejt ndjek hobi. Kur të kalohet një `eps` pozitive, nëse distanca e mbetur është më e vogël se kjo vlerë, kthen hobi direkt, duke lehtësuar ndaljen e rifreskimit.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` përfaqëson radianet e një rrotullimi të plotë.
+2LH3Uj8g7JiXEevf0BBCPw Funksionet nuk ruajnë gjendjen e riprodhimit, nuk krijojnë kronometra dhe nuk duhen të zbarkohen.
+@README.md/sr/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Напредак анимације и ублажавање
+uSYxYy4T7jGtZniMMizo_Q У истом временском оквиру израчунавају се глифови, положаји и непрозирност. Функције се увозе по потреби, без плоче или графичког уређаја.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ограничава вредност на опсег од 0 до 1. Позивом `smooth(x)` на вредност из тог опсема, промена се успорава на обема крајевима.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` враћа линеарни напредак ограничен на опсег од 0 до 1. `ramp` има исте параметре и враћа глатки напредак. Разменом почетне и крајње вредности постиже се реверза. Када су једнаке, напредак у том тренутку прелази директно из 0 у 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` vraća napredak pritiska ubrzan stepenim zakonim, s blagim pokretanjem u početnom delu i ubrzanim slegavanjem na kraju. Što je `power` veći, to je udarac pre slegavanja odlučniji.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` vraća prigušen sinusoidalni udarni impuls nakon trenutka dodira. Za `t <= 0` vraća 0, pogodno za preklapanje mikro-potapanja ili odskoka pri slegavanju.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` интерполира пропорционално. Када пропорција излази ван опсега од 0 до 1, екстраполира у истом смеру.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` експоненцијално приближава циљ у односу на протекле секунде `dt`. Што је позитиван `rate` већи, праћење је брже. Уносом позитивног `eps`, када преостало растојање падне испод те вредности, враћа се циљ директно, што олакшава заустављање освежавања.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` представља радијане пуне кружнице.
+2LH3Uj8g7JiXEevf0BBCPw Функције не чувају стање репродукције, не креирају тајмере и не захтевају уклањање.
+@README.md/sv/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animationsprogress och easing
+uSYxYy4T7jGtZniMMizo_Q Beräkna glyfer, positioner och opacitet på samma tidsaxel. Importera funktioner efter behov – ingen canvas eller grafikapparatur krävs.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` begränsar ett värde till intervallet 0–1. Anropa `smooth(x)` på värden inom intervallet för att dämpa förändringen i ändarna.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` returnerar linjär progress begränsad till 0–1. `ramp` har samma parametrar men returnerar smoothad progress. Växla start- och slutvärden för att spela baklänges. Är de lika hoppar progressen direkt från 0 till 1 vid den punkten.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` returnerar ett exponentiellt accelererat tryckförlopp, med mjuk start i början och accelererad infästning i slutet. Ju högre `power`, desto skarpare är slaget före slutlig kontakt.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` returnerar en dämpad sinusformad stötpuls efter kontakttillfället. Vid `t <= 0` returneras 0, lämpligt för att lägga över en lätt nedträngning eller studs vid infästning.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolerar proportionellt. När proportionen ligger utanför 0–1 extrapoleras i samma riktning.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` närmar sig målet exponentiellt baserat på förflutna sekunder `dt`. Ju större positiv `rate`, desto snabbare. Med en positiv `eps` returneras målet direkt när återstående avstånd understiger värdet – så att uppdateringar kan stanna.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` motsvarar en hel varv i radiåner.
+2LH3Uj8g7JiXEevf0BBCPw Funktionerna lagrar ingen uppspelningsstatus, skapar inga timrar och behöver inte teargas.
+@README.md/sw/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Maendeleo na Kasi Laini ya Mchoro
+uSYxYy4T7jGtZniMMizo_Q Hesabu glichi, nafasi, na uwepu kwenye mstari mmoja wa wakati. Ingiza kazi unavyohitaji peke yake; hakuna haja ya kanvas au kifaa cha michoro.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` inakiya thamani kati ya 0 na 1. Ukikita `smooth(x)` kwa thamani ndani ya kipindi hicho, mabadiliko yatapungua kasi pande zote mbili.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` inarudisha maendeleo ya mstari yaliyofafanuliwa kati ya 0 na 1. `ramp` ina vigezo hivyo, inarudisha maendeleo yaliyoeleweka. Badilisha thamani ya mwanzo na ya mwisho ili kucheza kinyume. Zikisingana, maendeleo hutoka 0 hadi 1 kwa pacha kwa wakati huo.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` inarudisha maendeleo ya kukandamiza yanayoharakishwa kwa nguvu ya kipeo; awamu ya mwanzo huanza taratibu, na awamu ya mwisho huharakisha hadi kukaa kwenye nafasi. `power` ikizidi kuwa kubwa, mgongano kabla ya kugusa na kushikamana unakuwa wa kasi na wa uhakika zaidi.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` inarudisha pigo la athari la sinusoidal lililozimishwa baada ya muda wa mguso. Wakati `t <= 0` inarudisha 0, inafaa kuongezwa kwa kuzama kidogo au kurudi nyuma wakati wa kukaa kwenye nafasi.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` inachanganya kwa uwiano. Uwiano ukizidi 0 hadi 1, inakabili mwelekeo asilia.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` inakaribia lengo kwa kiutofu kulingana na sekunde `dt` zilizopita. Kwa `rate` chanya kubwa, kufuata kunakuwa haraka. Ukileta `eps` chanya, wakati umbali ushaji ukiwa chini ya thamani hiyo, lengo linarudishwa moja kwa moja, rahisi kusasisha.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` inawakilisha duara kamili kwa radeiani.
+2LH3Uj8g7JiXEevf0BBCPw Kazi hazihifadhi hali ya kucheza, hazitengenezi sahati, na hazihitaji kutengwa.
+@README.md/ta/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # அனிமேஷன் முன்னேற்றமும் ஈசிங்
+uSYxYy4T7jGtZniMMizo_Q ஒரே நேர அச்சில் எழுத்துரு, நிலை மற்றும் சிதறல் அளவைக் கணக்கிடுக. தேவையின்போது மட்டுமே செயல்பாடுகளை இறக்குமதி செய்யவும்; கேன்வஸ் அல்லது அளவியல் கருவி தேவையில்லை.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` எண்மதிப்பை 0 முதல் 1 வரைப் பரந்து வைக்கும். இந்த வரம்பிற்குள் உள்ள மதிப்புகளுக்கு `smooth(x)` ஐ அழைத்தால், இரு முனைகளிலும் மாற்றம் மெதுவாகும்.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 முதல் 1 வரை வரையறுக்கப்பட்ட நேரியல் முன்னேற்றத்தைத் தரும். `ramp` அதே ஆர்கியூமெண்டுகளைக் கொண்டு, மென்மையான முன்னேற்றத்தைத் தரும். தொடக்கமும் முடிவும் பரிமாற்றினால் தலைகீழ் நகர்வு கிடைக்கும். இரண்டும் சமமாக இருந்தால், அந்த நேரத்தில் முன்னேற்றம் 0 இலிருந்து நேரடியாக 1 ஆகும்.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` பவர் முன்னேற்ற அழுத்த நிலைப்பாட்டு முன்னேற்றத்தைத் திருப்பியனுப்பும்; தொடக்கப் பகுதியில் மெதுவாகத் தொடங்கி, இறுதிப் பகுதியில் வேகமாக நிலைபெறும். `power` மதிப்பு அதிகமானால், ஒட்டி நிறுவதற்கு முன் தட்டுச்சொல்லும் தீவிரம் அந்த அளவு தெளிவானதாக இருக்கும்.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` தொடக்க நேரத்தைக் கடந்த பின் தங்குபட்ட உயை அலை தட்டுச்சொல்லுக் குமிழைத் திருப்பியனுப்பும். `t <= 0` எனில் 0 ஐத் திருப்பியனுப்பும்; நிலைப்பாட்டு மலிந்த அழுதல் அல்லது மீள்திரிவை மேலும் சேர்ப்பதற்குப் பொருத்தமானது.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` விகிதப்படி இடைமூலம்காணும். விகிதம் 0 முதல் 1 வரம்பை மீறினால், அசல் திசையில் நீட்டிக்கப்படும்.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` கடந்த விநாடிக் `dt` அடிப்படையில் நோக்கத்தை நோக்கிச் சூகும வளர்ச்சியில் நெருங்கும். நேர்மறை `rate` மதிப்பு எவ்வளவு அதிகம் என்றாலும், தொடர்நடப்பு வேகமானதாக இருக்கும். நேர்மறை `eps` மதிப்பை வழங்கினால், மீதமுள்ள தூரம் அந்த மதிப்பை விடக் குறைவாக இருந்தால் நோக்கத்தை நேரடியாகத் தரும்; இது புதுப்பிப்பை நிறுத்த எளிதாக்கும்.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ஒரு முழு சுற்றின் ரேடியன் மதிப்பைக் குறிக்கும்.
+2LH3Uj8g7JiXEevf0BBCPw செயல்பாடுகள் அளப்பருப்பு நிலையைச் சேமிக்காது, நேரக் கருவிகளை உருவாக்காது, அகற்ற வேண்டியதும் இல்லை.
+@README.md/te/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # అనుకరాణ ప్రగతి మరియు ఈసింగ్
+uSYxYy4T7jGtZniMMizo_Q అదే సమయరేఖపై గ్లిప్, స్థానం, పారదర్శకతను లెక్కించండి. అవసరమైన ప్రమేయాలను మాత్రమే ఐంపోర్ట్ చేసుకోండి; క్యాన్వాస్ లేదా గ్రాఫిక్స్ పరికరం అవసరం లేదు.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` విలువను 0 నుండి 1 వరకు పరిమితి చేస్తుంది. ఆ పరిధిలోని విలువలకు `smooth(x)` పిలవడం వల్ల మార్పు రెండు చివరల వద్ద మెల్లగా జరుగుతుంది.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 నుండి 1 వరకు పరిమితమైన రేఖీయ ప్రగతిని తిరిగి ఇస్తుంది. `ramp` అదే పరామితీలు తీసుకుని సన్నత ప్రగతిని తిరిగి ఇస్తుంది. ప్రారంభం మరియు ముగింపు విలువలను మార్చడం ద్వారా వెనుకకు ఆడించవచ్చు. రెండు విలువలు సమానంగా ఉంటే, ఆ క్షణంలో ప్రగతి 0 నుండి నేరుగా 1 కి మారుతుంది.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` పవర్-ఆధారిత వేగవంతమైన పీఠికీకరణ ప్రగతిని అందిస్తుంది; ప్రారంభ భాగంలో నెమ్మవడి ప్రారంభించి, తుది భాగంలో వేగంగా స్థానంలో అమరుతుంది. `power` విలువ ఎంత ఎక్కువగా ఉంటే, ఘాత సంధి ముందు అంత నిర్ణయాత్మకంగా ఉంటుంది.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` స్పర్శ క్షణం తర్వాత డ్యాంపెడ్ సైన్ ఘాత పల్స్‌ను అందిస్తుంది. `t <= 0` అయితే 0 అందిస్తుంది; ఇది స్థానంలో స్వల్ప నిమజ్జనం లేదా రీబౌండ్‌ను సూపర్‌పొజ్ చేయడానికి అనుకూలం.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` నిష్పత్తి ప్రకారం అంతరాలంబన చేస్తుంది. నిష్పత్తి 0 నుండి 1 బయటకు వెళ్ళితే, మూల దిశలోనే విస్తరిస్తుంది.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` గడుచిన సెకన్లు `dt` ఆధారంగా లక్ష్యం వైపు సూచికాత్మకంగా చేరుకుంటుంది. ధన `rate` విలువ ఎంత ఎక్కువయితే అవలోకనం అంత వేగంగా జరుగుతుంది. ధన `eps` ఇస్తే, మిగిలిన దూరం ఆ విలువ కంటే తక్కువైతే నేరుగా లక్ష్యాన్ని తిరిగి ఇస్తుంది, తాజాచేయడం ఆపడానికి సులభం.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` పూర్తి వృత్తం యొక్క రేడియన్లను సూచిస్తుంది.
+2LH3Uj8g7JiXEevf0BBCPw ప్రమేయాలు ప్లేబ్యాక్ స్థితిని భదరించవు, టైమర్లను సృష్టించవు, అన్‌లోడ్ అవసరం లేదు.
+@README.md/tg/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Пешравии аниматсия ва нармкунӣ
+uSYxYy4T7jGtZniMMizo_Q Гликф, мавқеъ ва шаффофиро дар ҳамон як меъёри вақт ҳисоб мекунад. Функсияҳоро тибқи ниёз ворид кунед, canvas ё дастгоҳи графикӣ лозим нест.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` арзишро байни 0 ва 1 маҳдуд мекунад. Барои арзишҳо дар ин соҳа `smooth(x)`-ро даъват кунед, то тағйирот дар ҳарду сар суст шавад.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` пешравии хаттӣро дар ҳудуди 0 то 1 бармегардонад. `ramp` бо параметрҳои якхела пешравии нармро бармегардонад. Барои пайрави баръакс қиматҳои оғоз ва охирро иваз кунед. Агар ҳарду баробар бошанд, пешравӣ дар он лаҳза аз 0 мустақиман ба 1 мегардад.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` бармегардонад пешрафти фишор бо шитоби дараҷавӣ; қисми ибтидоӣ оҳиста оғоз мешавад, қисми охир бо шитоб ҷойгир мешавад. `power` чӣ қадар калонтар бошад, зарба пеш аз ҷойгиршавӣ равшантар мешавад.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` бармегардонад импулси зарбаи синусиии бо камшавӣ пас аз лаҳзаи тамос. Ҳангоми `t <= 0` арзиши 0-ро бармегардонад; барои афзоиши чуқуршавии хурд ё бозгашти ҷойгиршавӣ мувофиқ аст.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` тибқи нисбат интерполатсия мекунад. Агар нисбат аз 0 то 1 берун бошад, дар самти аслӣ дароз мекунад.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` тибқи сонияҳои гузаштаи `dt` бо андозаи экспоненсиалӣ ба мурод наздик мешавад. Ҳар қадар `rate`-и мусбат калонтар бошад, пайравӣ тезтар аст. Агар `eps`-и мусбат гузаронида шавад, вақте ки масофаи боқимонда аз ин қимат хурдтар бошад, мустақиман мурод бармегардонида мешавад, ки тоқифи навкуниро осонтар мекунад.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` радианҳои як даври пурраро ифода мекунад.
+2LH3Uj8g7JiXEevf0BBCPw Функсияҳо ҳолати пӯшишро нигоҳ надоранд, таймер тавре намекунанд ва тоза кардан лозим нест.
+@README.md/th/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # คืบหน้าแอนิเมชันและอีซิง
+uSYxYy4T7jGtZniMMizo_Q คำนวณ glyph, position และ opacity บน timeline เดียวกัน เพียง import function ตามต้องการ ไม่ต้องใช้ canvas หรือ graphics device.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` จำกัดค่าให้อยู่ระหว่าง 0 ถึง 1 เมื่อเรียก `smooth(x)` กับค่าในช่วงนี้ การเปลี่ยนแปลงจะค่อยลงที่ทั้งสองปลาย.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` คืนค่า linear progress ที่จำกัดไว้ระหว่าง 0 ถึง 1 `ramp` รับ param เดียวกัน คืนค่า smooth progress สลับค่า start กับ end เพื่อเล่นกลับ เมื่อค่าทั้งสองเท่ากัน progress จะกระโดดจาก 0 เป็น 1 ทันที.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` คืนค่าความคืบหน้าการบีบอัดแบบเร่งยกกำลัง ช่วงต้นค่อยเริ่มต้น ช่วงท้ายเร่งเข้าสู่ตำแหน่ง `power` ยิ่งสูง การชนก่อนเข้าที่จะยิ่งกระชับ。
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` คืนค่าพัลส์สัญญาณไซน์แบบหน่วงหลังจุดสัมผัส `t <= 0` คืน 0 เหมาะสำหรับซ้อนทับการจมเล็กน้อยเมื่อเข้าที่หรือการเด้งกลับ。
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` interpolate ตามสัดส่วน เมื่อสัดส่วนเกินช่วง 0 ถึง 1 จะ extrapolate ต่อไปในทิศทางเดิม.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` เข้าใกล้ target แบบ exponential ตามจำนวนวินาทีที่ผ่านไป (`dt`) `rate` ที่เป็นบวกยิ่งมาก ยิ่ง follow ได้เร็ว เมื่อส่ง `eps` ที่เป็นบวก จะคืนค่า target ทันทีเมื่อระยะที่เหลือต่ำกว่าค่านี้ ทำให้หยุด refresh ได้สะดวก.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` แทนจำนวนเรเดียนของหนึ่งรอบเต็ม.
+2LH3Uj8g7JiXEevf0BBCPw Function ไม่ save playback state, ไม่สร้าง timer, ไม่ต้อง unload.
+@README.md/tl/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Progreso at Easing ng Animasyon
+uSYxYy4T7jGtZniMMizo_Q Ikomputa ang mga glyph, posisyon, at opasidad sa iisang timeline. I-import lamang ang mga function ayon sa pangangailangan; hindi kailangan ng canvas o graphic device.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` pinipigilan ang halaga sa pagitan ng 0 at 1. Kapag tinawag ang `smooth(x)` sa mga halaga sa loob ng sakirap na saklaw, mas mabagal ang pagbabago sa magkabilang dulo.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` bumabalik ng linear progress na naka-limit sa 0 hanggang 1. Ang `ramp` ay may kaparehong mga parameter, bumabalik ng smooth progress. Palitain ang start at end upang ibalik ang playback. Kapag pantay ang magkabilang halaga, ang progress ay agad na nagiging 1 mula 0 sa sandaling iyon.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` nagbabalik ng exponent na pang-acceleration na progreso ng pagpiga. Mabagal ang pagsisimula sa unang yugto, bilis ng pag-arrive sa huling yugto. Mas malaki ang `power`, mas matulis ang impact bago ang pagkakalapit.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` nagbabalik ng damped na sinusoidal impact pulse pagkatapos ng contact. Kung `t <= 0`, 0 ang baba, angkop upang i-superimpose ang micro-sink o rebound ng pag-arrive.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` nagagawa ng interpolation ayon sa ratio. Kapag lumampas ang ratio sa saklaw na 0 hanggang 1, pinapalawak ito sa orihinal na direksyon.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` exponential na lumalapit sa target ayon sa nakalipas na segundo `dt`. Mas malaki ang positibong `rate`, mas mabilis ang pag-follow. Kapag may positibong `eps` na ipinasok, kapag mas maliit ang natitirang distansya kaysa sa halagang iyon, direkta nang ibabalik ang target para madali ang pagstop ng refresh.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ay tumutukoy sa radian ng isang buong siklo.
+2LH3Uj8g7JiXEevf0BBCPw Hindi niniingatan ng mga function ang playback state, hindi nila nagco-create ng timer, at hindi kailangan ng unload.
+@README.md/tr/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animasyon İlerlemesi ve Easing
+uSYxYy4T7jGtZniMMizo_Q Aynı zaman çizelgesinde glif, konum ve opaklık hesaplanır. Fonksiyonlar yalnızca ihtiyaç durumunda içe aktarılır; tuval veya grafik cihazı gerekmez.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)`, bir değeri 0 ile 1 arasına sınırlar. Bu aralıktaki değerler üzerinde `smooth(x)` çağrıldığında, değişim her iki uçta yavaşlatılır.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)`, 0 ile 1 arasında sınırlı doğrusal ilerleme döndürür. `ramp` aynı parametrelere sahip olup pürüzsüz ilerleme döndürür. Başlangıç ve bitiş değerlerini yer değiştirmekle geri oynatma sağlanır. İkisi eşitse, ilerleme o anda 0'dan doğrudan 1'e atlar.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)`, güç ivmeli sıkıştırma ilerlemesi döndürür; ilk bölüm yavaş devreye girer, son bölüm ivmeli olarak yerini bulur. `power` ne kadar büyükse, temas anına kadar olan darbe o kadar kesindir.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)`, temas anından sonraki sönümlü sinüzoidal darbe atılımını döndürür. `t <= 0` olduğunda 0 döner; oturma sırasında hafif çökmeyi ya da sekme efektini katmanlamak için uygundur.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)`, orana göre interpolasyon yapar. Oran 0 ile 1 aralığını aşarsa orijinal yönde ekstrapolasyon yapılır.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)`, geçen saniye `dt`'ye göre hedefe üstel olarak yaklaşır. Pozitif `rate` ne kadar büyükse takip o kadar hızlıdır. Pozitif bir `eps` değeri verildiğinde, kalan mesafe bu değerin altına düştüğünde doğrudan hedef döndürülür; bu, yenilemeyi durdurmayı kolaylaştırır.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN`, tam bir turun radyan cinsinden değerini ifade eder.
+2LH3Uj8g7JiXEevf0BBCPw Fonksiyonlar oynatma durumu saklamaz, zamanlayıcı oluşturmaz, kaldırma gerektirmez.
+@README.md/tt/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Анимациянең барышы һәм йомгарылуы
+uSYxYy4T7jGtZniMMizo_Q Бер үк вакыт сызыгында глиф, урыны һәм ачыклык исәпләнә. Функцияләрне кирәк булганда кертү генә җитә, холст яки график җайланма кирәк түгел.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` санны 0 дән 1 гә чикли. Бу аралыктагы кыйммәтләр өчен `smooth(x)` чакырганда, үзгәрү ике очта акрынлаша.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 дән 1 гә чикләнгән сызыклы барыш кайтарачак. `ramp` параметрлары бер үк, тигезләнгән барыш кайтарыла. Башлау һәм туктату кыйммәтләрен алмаштырсаң, кирегә уйнатыла. Икесе дә тигез булса, барыш шул мизгәлдә 0 дән 1 гә турыдан-туры үзгәрә.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` дәрәҗә буйынча тизләнгән кысу прогрессын кайтара, баш өлештә әкренерәк башлана, соң өлештә тизләнеш белән урынга утыра. `power` никадәр зуррак булса, бәрелешкә кадәр шулкадәр карарлырак.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` тирәнәлеш мизгеленнән соң сүндерелгән синус импульсын кайтара. `t <= 0` булганда 0 кайтара, урынга утырганда җиңелчә үрелү яки артка сикерү өстәргә яраклы.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` пропорция буенча интерполяция итә. Пропорция 0 дән 1 артып чыкса, башлангыч юнәлеш буенча озая.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` узган секундлар саны `dt` буенча экспоненциаль якынлаша максатка. Уңай сан `rate` никадәр зур булса, ияртелү шулкадәр тизрәк бара. Уңай сан `eps` тапшырсаң, калган ара шул кыйммәттән кечерәк булса, турыдан-туры максат кайтарыла, яңартуны туктату уңайлырак.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` тулы әйләнеш радианын аңлата.
+2LH3Uj8g7JiXEevf0BBCPw Функцияләр уйнатылу хәлен сакламай, таймер тудырмый, аеру кирәк түгел
+@README.md/ug/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # ھەرىكەت تەرەققىياتى ۋە يۇمشىتۇش
+uSYxYy4T7jGtZniMMizo_Q بىر ۋاقىت ئوقىدا ھەرپ شەكلى، ئورۇن ۋە شەففاپلىقنى ھېسابلايدۇ. پەقەت كېرەكلىك فۇنكسىيىلەرنىلا ئېلىپ كېلىش يېتەرلىك، canvas ياكى گرافىك قورالى كەرمىدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` ساننى 0 بىلەن 1 ئارىسىغا چەكلەيدۇ. بۇ دائىرىدىكى قىممەت ئۈچۈن `smooth(x)` نى ئىشلەتسەك، ئۆزگىرىشنىڭ ئىككى ئۇچىدا ئاستا يۈز بېرىشىنى كەلتۈرۈپ چىقىرىدۇ.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 دىن 1 گە چەكلەنگەن سىزىقلىق تەرەققىياتقا قايتۇرىدۇ. `ramp` نىڭ پارامېتەرلىرى ئوخشاش بولۇپ، يۇمشىتۇلغان تەرەققىياتقا قايتۇرىدۇ. باشلىنىش ۋە ئاخىرلىشىش قىممەتلىرىنى ئالماشتۇرسىڭ، تەتۈر ئوينىتىش مۇمكىن. ئىككىسى تەڭ بولغاندا، تەرەققىيات شۇ ۋاقىتتا 0 دىن بىۋاسىتە 1 گە ئۆزگىرىدۇ.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` ۋەسائىت بويىچە تېزلىنىشلىك بېسىپ يېپىش ئىلگىرىلىشىنى قايتۇرىدۇ؛ باشلاشتا ئاستا باشلىنىپ، ئاخىرىدا تېزلىشىپ ئورنىغا چۈشىدۇ. `power` قىممىتى قانچە چوڭ بولسا، سوقۇلۇپ تېگىشتىن بۇرۇنكى ھەرىكەت شۇنچە ھەقسىز ۋە قاتتىق بولىدۇ.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` تېگىش ۋاقتىدىن كېيىنكى سۇنۇشلۇق سىنۇس سوقۇلۇش ئىمپۇلسىنى قايتۇرىدۇ. `t <= 0` بولغاندا 0 قايتۇرىدۇ، ئورنىغا چۈشۈشتىكى ئازراق كۆچمە ياكى قايتىم ئارقىلىق قوشۇشقا توغرا كېلىدۇ.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` نىسبەت بويىچە ئارىلاشتۇرىدۇ. نىسبەت 0 دىن 1 گە ئېتىپ چىققاندا، ئەسلى يۆنىلىش بويىچە داۋاملاشتۇرىدۇ.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` ئۆتكەن سېكۇنت `dt` گە ئاساسەن كۆرسەتمە ئۇسۇلدا نىشانغا يېقىنلىشىدۇ. مۇسبەت `rate` قانچە چوڭ بولسا، يىغىلىش شۇنچا تېز بولىدۇ. مۇسبەت `eps` قىممىتى بېرىلگەندىن كېيىن، قالدۇق مەسافە بۇ قىممەتتىن كىچىك بولسا، بىۋاسىتە نىشان قايتۇرۇلىدۇ، بۇنى
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` بىر تولۇق ئايلانىشنىڭ رادىيان مۇقەددرىنى كۆرسىتىدۇ。
+2LH3Uj8g7JiXEevf0BBCPw فۇنكسىيە سىلدىرۇش ھالىتىنى ساقلاپ قويمەيدۇ، ۋاقىت ئۆلچىگۈچ ھاسىل قىلمايدۇ، چۈشۈرۈش كېرەك ئەمەس。
+@README.md/uk/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Прогрес анімації та плавність
+uSYxYy4T7jGtZniMMizo_Q Обчислюйте глифи, положення та прозорість на одному таймлайні. Досить імпортувати функції за потреби — ніякої канви чи графічного пристрою не потрібно.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` обмежує число діапазоном від 0 до 1. Виклик `smooth(x)` для значень у цьому діапазоні сповільнює зміну на обох кінцях.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` повертає лінійний прогрес, обмежений діапазоном від 0 до 1. У `ramp` ті самі параметри, але повертається плавний прогрес. Обмін значеннями початку та кінця дає зворотне відтворення. Якщо обидва однакові, прогрес у цей момент миттєво змінюється з 0 на 1.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` повертає прогрес прискореного притискання зі степеневою кривою: на початковому проміжку — м'який розгін, на кінцевому — різке доведення до кінцевої точки. Чим більший `power`, тим різкіше притискання безпосередньо перед контактом.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` повертає демпований синусоїдальний ударний імпульс після моменту контакту. При `t <= 0` повертає 0; підходить для накладення мікропросадки або відскіку під час фінального позиціонування.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` інтерполює за пропорцією. Якщо пропорція виходить за межі від 0 до 1, значення продовжується в тому ж напрямку.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` наближається до цілі за експоненційним законом залежно від пройдених секунд `dt`. Чим більше додатний `rate`, тим швидше наближення. Якщо передати додатний `eps`, то коли залишкова відстань стає меншою за це значення, функція повертає ціль одразу, що полегшує зупинку оновлення.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` — це кут повного оборота в радіанах.
+2LH3Uj8g7JiXEevf0BBCPw Функції не зберігають стан відтворення, не створюють таймерів і не потребують звільнення.
+@README.md/ur/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # انیمیشن پروگریس اور ایزنگ
+uSYxYy4T7jGtZniMMizo_Q ایک ہی ٹائم لائن پر گلیف، پوزیشن اور شفافیات کا حساب لگایا جاتا ہے۔ فنکشنز کو ضرورت کے مطابق ایمپورٹ کریں، کوئی کینوس یا گرافکس ڈیوائس درکار نہیں۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` عدد کو 0 سے 1 تک محدود کرتا ہے۔ اسی رینج میں کیے گئے اقدار پر `smooth(x)` کال کرنے سے تبدیلی دونوں سرے پر آہستہ ہوتی ہے۔
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 سے 1 تک محدود لکیری پروگریس واپس دیتا ہے۔ `ramp` کے پیرامیٹر بھی وہی ہیں، یہ ہموار پروگریس واپس دیتا ہے۔ شروع اور آخر کی اقدار کو بدل کر ریورس چلایا جا سکتا ہے۔ دونوں برابر ہوں تو پروگریس اسی لمحے 0 سے براہ راست 1 بن جاتی ہے۔
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` سے طاقتی تیزابندی والا دباؤ کی پیش رفت واپس آتی ہے؛ ابتدائی حصے میں آہستہ آغاز اور اختتامی حصے میں تیز اترال۔ `power` جتنی زیادہ ہوگی، ٹکر کے ملاپ سے پہلے اتنی ہی صاف ستھری ہوگی۔
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` سے رابطے کے لمحے کے بعد ڈمپڈ سائنوسڈل لگائے پلس واپس آتی ہے۔ `t <= 0` پر 0 واپس آتی ہے، اترال کی مائیکرو ڈوب یا ریباؤنڈ کی تہہ کرنے کے لیے موزوں۔
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` تناسب کے مطابق انٹرپولیشن کرتا ہے۔ تناسب 0 سے 1 سے تجاوز کرے تو وہی سمت میں مزید پھیل جاتا ہے۔
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` گزرتے سیکنڈز `dt` کے مطابق مقصد کی طرف ایکسپوننشیل قریب ہوتا ہے۔ مثبت `rate` جتنا بڑا ہوگا، فالو اتنا تیز ہوگا۔ مثبت `eps` دینے پر، جب باقی فاصلہ اس قدر سے کم ہو جائے تو براہ راست مقصد واپس دیا جاتا ہے، جس سے ریفریش روکنے میں آسانی ہوتی ہے۔
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` ایک مکمل چکر کے ریڈیئنس کو ظاہر کرتا ہے۔
+2LH3Uj8g7JiXEevf0BBCPw فنکشنز پلے بیکنگ کی حالت محفوظ نہیں کرتے، ٹائمرز نہیں بناتے، اور آن مائنٹ کرنے کی ضرورت نہیں۔
+@README.md/uz/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Animatsiya jarayoni va sekinlash
+uSYxYy4T7jGtZniMMizo_Q Bir xil vaqt o'qi bo'ylab glif, pozitsiya va shaffoflikni hisoblanadi. Funksiyalarni kerak bo'lganda import qilish kifoya, kanvas yoki grafik qurilma talab qilinmaydi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` qiymatni 0 dan 1 gacha cheklaydi. Shu oralikdagi qiymatlar uchun `smooth(x)` chaqirilsa, o'zgarish ikki uchida sekinlaydi.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 0 dan 1 gacha cheklangan chiziqli jarayonni qaytaradi. `ramp` shu xil parametrlarga ega, silliq jarayonni qaytaradi. Boshlanish va tugash qiymatlarini almashtirish orqali teskari oynash mumkin. Ikkisi teng bo'lsa, jarayon shu lahzada 0 dan to'g'ridan-to'g'ri 1 ga o'tadi.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` daraja bo'yicha tezlashtirilgan bosish progressini qaytaradi; dastlabki qismida sekin boshlanadi, so'nggi qismida tezlanib o'rniga tushadi. `power` qancha katta bo'lsa, urilishdan oldin o'rniga tushish shuncha aniq bo'ladi.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` aloqa paytidan keyingi amortizatsiyalangan sinusoidal so'rish impulsini qaytaradi. `t <= 0` bo'lsa 0 qaytariladi; o'rniga tushishdagi kichik tushish yoki qayta tepishni ustiga qo'shish uchun mos.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` nisbat bo'yicha interpolyatsiya qiladi. Nisbat 0 dan 1 gacha bo'lgan oralikdan chiqqanda, asl yo'nalish bo'ylab uzaytiriladi.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` o'tgan soniyalar soni `dt` ga qarab eksponensial ravishda maqsadga yaqinlashadi. Musbat `rate` qancha katta bo'lsa, kuzatish shuncha tez bo'ladi. Musbat `eps` berilganda, qolgan masofa shu qiymatdan kichik bo'lsa, maqsad to'g'ridan-to'g'ri qaytariladi, bu yangilanishni to'xtatish uchun qulay.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` to'liq aylanish radianga teng.
+2LH3Uj8g7JiXEevf0BBCPw Funksiyalar pleyback holatini saqlamaydi, taymer yaratmaydi, unmount qilish shart emas.
+@README.md/vi/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # Tiến độ hoạt hình và easing
+uSYxYy4T7jGtZniMMizo_Q Trên cùng một trục thời gian, tính toán glyph, vị trí và độ mờ đục. Chỉ cần import hàm theo nhu cầu, không cần canvas hay thiết bị đồ họa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` giới hạn giá trị trong khoảng từ 0 đến 1. Gọi `smooth(x)` với các giá trị trong khoảng đó sẽ làm thay đổi chậm lại ở hai đầu.
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` trả về tiến độ tuyến tính giới hạn trong khoảng từ 0 đến 1. `ramp` có cùng tham số, trả về tiến độ mượt mà. Đảo giá trị đầu và cuối để phát ngược. Khi hai giá trị bằng nhau, tiến độ chuyển từ 0 thẳng thành 1 tại thời điểm đó.
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` trả về tiến độ ép nén gia tốc lũy thừa, giai đoạn đầu khởi động từ từ, giai đoạn cuối tăng tốc định vị. `power` càng lớn, càng dứt khoát trước khi va chạm khớp khít.
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` trả về xung va đập hình sin suy giảm sau thời điểm tiếp xúc. Khi `t <= 0` trả về 0, phù hợp để cộng chồng hiệu ứng lún nhẹ khi định vị hoặc nảy ngược.
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` nội suy theo tỉ lệ. Khi tỉ lệ vượt ra ngoài khoảng 0 đến 1, giá trị sẽ ngoại suy theo hướng ban đầu.
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` tiến gần mục đích theo hàm mũ dựa trên số giây đã trôi qua `dt`. Giá trị `rate` dương càng lớn thì bám theo càng nhanh. Khi truyền `eps` dương, nếu khoảng cách còn lại nhỏ hơn giá trị đó thì trả về trực tiếp mục đích, thuận tiện để dừng cập nhật.
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` là số radian của một vòng đầy.
+2LH3Uj8g7JiXEevf0BBCPw Hàm không lưu trữ trạng thái phát, không tạo bộ đếm thời gian, không cần gỡ bỏ.
+@README.md/zh-TW/1WEEPX20FXCkhTiJyblSMg
+7kFeJi8dVdY7I3RtmCCh1w # 動畫進度與緩動
+uSYxYy4T7jGtZniMMizo_Q 在同一條時間軸上計算字形、位置和透明度。按需匯入函式即可，無需畫布或圖形裝置。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+bSwzIvlJPGFfK6-PkWXu2A import { follow, mix, press, ramp, settle } from '../ease/_.js'
+DzhWlH8SYhoW4J2kspDq3w const opacity = ramp(seconds, 0.2, 0.8)
+gHMiAjTseJt5kpNK7srZGA const offset = mix(16, 0, opacity)
+Tsh6795j6_BeIwmmQEJ7Hw const close = press(seconds, 0.2, 0.8)
+k3WncLDdRbEfyPjyMBUz1A const kick = settle(seconds - 0.8)
+_MDJjHQ0Dj0t7PLljJXTQg const next = follow(current, target, 12, dt, 0.001)
+j9puHgaNvpb1sY_XsgqlVw ```
+oUY3CTWIAUwF_ryLT0Jpsg `clamp(x)` 把數值限制在 0 到 1。對這個範圍內的值呼叫 `smooth(x)`，可讓變化在兩端減慢。
+YLNsh2-VlzX9It2KQCuPCA `progress(x, start, end)` 回傳限制在 0 到 1 的線性進度。`ramp` 參數相同，回傳平滑進度。交換起訖值即可倒放。兩者相等時，進度在該時刻從 0 直接變為 1。
+_VnpblHgNUq9UKy-4O3BRw `press(x, start, end, power = 2.2)` 返回幂次加速壓合進度，初段緩啟、末段加速落位。`power` 越大，撞擊貼合前越乾脆。
+i0-et01vysaxM8ND4Mianw `settle(t, damping = 18, freq = 34)` 返回接觸時刻後的阻尼正弦衝擊脈衝。`t <= 0` 時返回 0，適合疊加落位微沉或回彈。
+zJCs9T43eNLfxxMZacPY5w `mix(a, b, u)` 按比例插值。比例超出 0 到 1 時沿原方向延伸。
+j0QjlQ4UmetWz6zQ_3gbJA `follow(from, to, rate, dt, eps = 0)` 按經過的秒數 `dt` 指數靠近目標。正數 `rate` 越大，跟隨越快。傳入正數 `eps` 後，剩餘距離小於該值時直接回傳目標，便於停止更新。
+vYlzD3JkE2mqpq6cuSqKPQ `TURN` 表示一整圈的弧度。
+2LH3Uj8g7JiXEevf0BBCPw 函式不保存播放狀態，不建立計時器，無需卸載。

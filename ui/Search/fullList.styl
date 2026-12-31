@@ -1,0 +1,147 @@
+.FullSearchHits
+  --hit-accent color-mix(in srgb, var(--c-ink) 76%, transparent)
+  display flex
+  flex-direction column
+  min-width 0
+
+  .FullSearchHit
+    position relative
+    display flex
+    align-items center
+    min-width 0
+    width 100%
+    box-sizing border-box
+    border 0
+    border-radius 8px
+    background transparent
+    padding 6px 14px
+    text-align start
+    line-height 1.5
+    color var(--c-txt)
+    font-size 13px
+    font-weight 400
+    cursor pointer
+
+    &:hover
+      background color-mix(in srgb, var(--c-ink) 3%, transparent)
+
+    &:is(:focus-visible, .A)
+      outline none
+      background color-mix(in srgb, var(--hit-accent) 7%, transparent)
+
+      &:not(.HitLine)::after
+        content ''
+        position absolute
+        inset-inline-start 3px
+        top 50%
+        transform translateY(-50%)
+        width 3px
+        height min(20px, 62%)
+        border-radius 4px
+        background var(--hit-accent)
+
+      @media (forced-colors active)
+        outline 2px solid Highlight
+        outline-offset -2px
+
+  .HitTop
+    gap 8px
+    flex-wrap wrap
+    padding-block 11px
+    font-size 15px
+    line-height 22px
+    color var(--c-ink)
+
+  .HitTitle
+    flex 1
+    min-width 0
+    text-decoration-line underline
+    text-decoration-thickness 0.5px
+    text-decoration-color currentColor
+    text-underline-offset 6px
+    text-wrap balance
+    overflow-wrap anywhere
+
+  .HitCount, .HitPath, .HitSection
+    color var(--hit-muted)
+    font-size 12px
+    line-height 1.5
+
+  .HitTag
+    max-width 32%
+    color var(--hit-muted)
+    text-overflow ellipsis
+    overflow hidden
+    white-space nowrap
+
+    & + .HitTitle
+      position relative
+      margin-inline-start 12px
+
+      &::before
+        content ''
+        position absolute
+        inset-inline-start -10.5px
+        top 50%
+        width 1px
+        height 10px
+        transform translateY(-50%) rotate(18deg)
+        background color-mix(in srgb, var(--c-ink) 24%, transparent)
+
+  .HitCount
+    min-width 18px
+    padding-inline 4px
+    border-radius 5px
+    font-variant-numeric tabular-nums
+    text-align center
+    background color-mix(in srgb, currentColor 8%, transparent)
+
+  .HitPath
+    width 100%
+    overflow-wrap anywhere
+
+  .HitLine
+    flex-direction column
+    align-items stretch
+    gap 2px
+    overflow-wrap anywhere
+    padding-inline-start 28px
+
+    &::after
+      content ''
+      position absolute
+      inset-inline-start 14px
+      inset-block 6px
+      width 2px
+      border-radius 2px
+      background var(--c-line)
+
+    &.Heading>.HitSnippet
+      font-size 14px
+      color var(--c-ink)
+
+    &:is(:focus-visible, .A)::after
+      background var(--hit-accent)
+
+  .HitAction
+    color var(--hit-accent)
+    gap 8px
+    min-height 36px
+
+    &::before
+      content ''
+      width 6px
+      height 6px
+      border-right 1.5px solid currentColor
+      border-bottom 1.5px solid currentColor
+      transform rotate(45deg)
+      margin-top -3px
+      margin-inline-start 3px
+
+    &.Fold::before
+      transform rotate(225deg)
+      margin-top 3px
+
+  @media (max-width 640px)
+    .FullSearchHit
+      min-height 40px

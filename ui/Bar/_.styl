@@ -1,0 +1,40 @@
+.Bar
+  position fixed
+  top 0
+  left 0
+  width 100%
+  height 3px
+  z-index 9999
+  pointer-events none
+  opacity 0
+  transition opacity 180ms ease
+
+  &.Show
+    opacity 1
+
+  &.Out
+    opacity 0
+    transition opacity 240ms ease
+
+  .BarFill
+    width 100%
+    height 100%
+    transform-origin 0 50%
+    transform scaleX(0)
+    border-radius 0 2px 2px 0
+    background linear-gradient(90deg, #0a84ff 0%, #5ac8fa 55%, var(--c-main, #0071e3) 100%)
+    background-size 200% 100%
+    box-shadow 0 0 10px #0a84ff80, 0 0 4px #5ac8fa99
+    transition transform 180ms cubic-bezier(0.22, 1, 0.36, 1)
+    animation BarGlow 1.4s linear infinite
+
+@keyframes BarGlow
+  0%
+    background-position 200% 0
+  100%
+    background-position 0 0
+
+@media (prefers-reduced-motion reduce)
+  .Bar .BarFill
+    animation none
+    transition none

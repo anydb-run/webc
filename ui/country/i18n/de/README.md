@@ -1,0 +1,9 @@
+# Länder- und Regionalnamen, Suchaliasse und Telefonvorwahlen
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) und [InputPhone](https://webc.site/zh/ui/InputPhone) teilen sich Regionscodes und lokalisierte Namen. Beim Aufruf wird die aktuelle Sprache `LANG` aus [$i18n](https://webc.site/zh/ui/$i18n) übergeben.
+
+- `likelyRegion(lang)` bevorzugt den Regionenanteil des Sprachtags; andernfalls wird die gängige Region über `Intl.Locale` ermittelt.
+- `regionNames(lang)` liefert eine Abfragefunktion `(iso) => [name, alias_li]`. Übergeben Sie einen zweistelligen Regionscode, um den lokalisierten Namen und die Suchaliasse zu erhalten. Aliasse umfassen den Regionscode, die Abkürzung in der Landessprache und den englischen Namen.
+- `countryOptions(lang)` erzeugt Optionen für [SelectSearch](https://webc.site/zh/ui/SelectSearch), bei denen jeder Eintrag `[Regionscode, lokalisierter Name, '', Liste der Suchaliasse]` lautet. Duplikate werden nach Region entfernt und die Sortierung erfolgt gemäß der aktuellen Sprache. Mehrere Vorwahlen derselben Region können für die Suche verwendet werden.
+- `localizedOptions(build)` liefert eine cache-fähige Optionsfabrik `(lang) => options`. Für dieselbe Sprache werden das gefrorene Array und die Aliasliste wiederverwendet – geeignet, um Build-Ergebnisse in `SelectCountry` oder in benutzerdefinierten Selektoren zu rezyklieren.
+- `dial.js` exportiert standardmäßig eine Liste von SMS-Vorwahlen, wobei jede Zeile aus einem Regionscode und der Vorwahl mit Pluszeichen besteht. Die Liste basiert auf [Aliyun Telefonvorwahlen](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) und [Liste der SMS-Zielregionen](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Die Länderauswahl enthält außerdem Regionen, die in der [UNSD-Regionstabelle](https://unstats.un.org/unsd/methodology/m49/overview/) keinen eigenen SMS-Eintrag haben.

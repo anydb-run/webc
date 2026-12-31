@@ -1,0 +1,1 @@
+# Komponentu izstrāde

@@ -1,0 +1,43 @@
+.FullSearch
+  --hit-muted color-mix(in srgb, var(--c-ink) 62%, transparent)
+  gap 0
+
+  &>.FullSearchBar
+    width 100%
+    flex none
+    height 2px
+    margin-block-start 3px
+    opacity 0
+    pointer-events none
+    transition opacity 0.25s ease
+
+    &>.LoadBar
+      height 100%
+
+    &.Show
+      opacity 1
+
+    @media (prefers-reduced-motion reduce)
+      transition none
+
+  &>.HitSummary
+    color var(--hit-muted)
+    font-size 12px
+    line-height 1.5
+    padding 10px 14px 6px
+    font-variant-numeric tabular-nums
+
+  &>.SearchEmpty
+    flex 1
+    min-height 0
+
+  &.BoxBody>[hidden]
+    display none
+
+  &.BoxBody>.SearchList
+    display none
+    flex 1
+    margin-top 6px
+
+    &:has(.FullSearchHits:not(:empty))
+      display flex

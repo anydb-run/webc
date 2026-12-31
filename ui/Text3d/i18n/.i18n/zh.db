@@ -1,0 +1,996 @@
+$w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # 多语言立体文字
+Xj0VMiY98y6NPaHrcqZ3qw 译文与字标同步描线，先给底稿铺斜线，抬起较矮垫片与更高的上层空心骨架，再由下而上注入实体颜色。合拢时底稿淡出，斜线只出现在底稿笔画内部，字腔保持透明。浏览器负责字体、连写和换行，多行文字按实际字形上沿限制抬升高度。
+gIREQg3ihyZqDuyP2889og 在 [立体字标](../../../Word3d/i18n/zh/README.md) 旁放一个只含文本的 `.Brief` 即可。单独使用时由宿主提供设备、[字标参数](../../../wgpu/draft/letter.js) 与帧循环。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ 初始化前在 `pose` 写入字面渐变三色和侧壁色。每帧更新参数并调用 `draw(progress, force)`，书写进度取 0 到 1。尺寸、字体和译文变化会唤醒宿主重新排版。
+DDNpymJzRNRFZ0EIfnrHdw 画布提交后接管原文本节点，无需叠放第二层文字。宿主不可见或减少动态效果时调用 `hide()`，卸载时调用 `dispose()`。空文案、多节点内容和无法创建画布的环境沿用原排版。
+SUySL9TXtp1zl5fJKvEs5w [中文笔画](../../js/han.js) 只控制显现次序。每对十六进制数字依次表示横纵坐标，空格表示提笔。未配置的字符按阅读顺序沿字形展开，连写和组合符号保持整行排版。
+@README.md/af/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Multitallige driedimensionele teks
+Xj0VMiY98y6NPaHrcqZ3qw Die vertaling en glifemerkers word gelyktydig omtrek. Eers word die onderliggende konsep met skuinslyne bedek, dan word die korter steekblokkies en die hoër, hol boonste raamwerk opgelig, en soliede kleur word van onder na bo ingespit. By saamsluiting faan die konsep weg, en skuinslyne verskyn slegs binne die streke van die konsep; die letterhoeëls bly deursigtig. Die blaaier is verantwoordelik vir lettertipes, ligatuur en lynbreuke, en meerregelige teks beperk die opshuifhoogte volgens die werklike bokant van die glifie.
+gIREQg3ihyZqDuyP2889og Plas eenvoudig 'n `.Brief` met slegs teks naas [3D-lettersymbool](../../../Word3d/i18n/zh/README.md). Wanneer dit afsonderlik gebruik word, verskaf die gasheer die toestel, [lettersymboolparameters](../../../wgpu/draft/letter.js) en die raamloop.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Voor inicialisering word in `pose` die drie gradiëntkleure van die voorkant en die sykleur ingeskryf. Per raam word die pae opgedateer en `draw(progress, force)` aangeroop; skryfvoortgang lê tussen 0 en 1. Veranderings in grootte, lettertipe en oersetting wek die gasheer wakker vir opnuwe rangskikking.
+DDNpymJzRNRFZ0EIfnrHdw Nadat die vaswasvlak ingedien is, word die oorspronklike teksnode oorgeneem; 'n tweede tekslaag is nie nodig nie. Roep `hide()` aan as die gasheer nie sigbaar is of as dinamiese effekte verminder word, en `dispose()` by ontlaaiing. Leë opskrifte, multinode-inhoud en omgewings waar geen vaswasvlak geskep kan word, behou die oorspronklike opmaak.
+SUySL9TXtp1zl5fJKvEs5w [Chinese stroke](../../js/han.js) beheer slegs die volgorde van verskyning. Elke paar heksadesimale syfers dui opvolgende x- en y-koördinate aan; 'n spasie beteken die pen word opgelig. Karakters sonder konfigurasie word in leesvolgorde langs die glyf geontvou; ligatures en kombinasietekens behou die volle reël-opmaak.
+@README.md/am/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ብዙ ቋንቋ የጭጋግ ቁራብ
+Xj0VMiY98y6NPaHrcqZ3qw የትርጉም ጽሑፍ ከፊደል ምልክቶች ጋር በአንድነት ግላፊያ ይሳላል። በመጀመሪያ በመሠረት ስነት ላይ ቁርጥሥ መስመሮች ይጥመዳሉ፣ በዝግ ቁና ወጥ ክፍል እና በላይኛው ባብ ጠባብ ሞጣት ይቀደሳሉ፣ ከታች ወደ ላይ ገጽታ ጠባብ ገጽታ ይገባል። ሲገፋ መሠረት ስነት ይሌል፣ ቁርጥሥ መስመሮች በስነት ግዕዝ ጋንፊት ውስጥ ብቻ ይታያሉ፣ የግዕዝ ቁና ወጥ ክፍል ግልጽነት ይጠብቃል። ብራውዘር የፊደል ቅጥር፣ ግሊተም እና መስመር ቀራሪ ጠባብ ይካሄዳል፣ ብዙ መስመር ጽሑፍ በትክክለኛው የግዕዝ ላይኛዋ ወረጋ ገደብ ወራሪ ጥንቃፋ ይደገፋል።
+gIREQg3ihyZqDuyP2889og በ [ባለ-3D ቁልጭ ምልክት](../../../Word3d/i18n/zh/README.md) ድን ጎን ጽሑፍ ብቻ ያለው `.Brief` ማስቀመጥ በቂ ነው። በጥላ ሲጠቀሙበት ምት መሣሪያውን፣ [ቁልጭ ምልክት ፓራሜትሮችን](../../../wgpu/draft/letter.js) እና ክፍያ ዙርን ይሰጣል።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ከማጠቃለል ሁሉ በፊት በ `pose` ውስጥ የፊደል ገጽ ሰባራዊ ሶስት ቀለማትና የጎን ግንብ ቀለም ያካትት። በእያንዳንዱ ጂት ማስገደጃዎችን ጎብኝቦ `draw(progress, force)` ይጠራል፤ የጻፊ ዕድገት ከ0 እስከ1 ይገኛል። መጠን፣ ፊደል አይነትና ትርጉም ለውጥ አትያኑን አቁጣኝ በደገፍ ማስገጣጠም ያደርጋል።
+DDNpymJzRNRFZ0EIfnrHdw ካንቫስ ሲገባ የመጀመሪያውን የቁራብ ኖድ ይቀበላል፣ ሁለተኛ የቁራብ ሥርጭት ማቀወብ አያስፈልጋም። አትያኑ አይታይም ወይም ምንቅስቃጭ ተፈጻሚ ጊዜ `hide()` ይጠራል፤ ሲለቀቅ ደግሞ `dispose()` ይጠራል። ባዶ ቁራብ፣ ብዙ ኖድ ይዘትና ካንቫስ ማፍጠር የማይቻልበት አካባቢ ደረጃ ቅድመ አወቃቃ ይከተላል።
+SUySL9TXtp1zl5fJKvEs5w [የቺናዊ ፊደል ክፍል](../../js/han.js) የታየ ወቅታ ብቻ ይቆጣጠራል። እያንዳንዱ የሄክሳዲሴኔካል ቁጥር ጥንዳት በቅደም ተከተል የአግናዝና የጎን ነጥቦች ይወክላሉ፤ ቅጥያት ምልክት የመጻፊያ መተንሳት ይገልፃል። ያልተዋቀሩ ፊደላት በቁራብ ትክክለኛ ቅደም ተከተል በፊደል መልክ ይሰጥፃሉ፣ አገናኝ ፊደላትና ማህፀን ምልክቶች ሙሉ ረድድ ስርጭት ይቆጣጠራሉ።
+@README.md/ar/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # نص ثلاثي الأبعاد متعدد اللغات
+Xj0VMiY98y6NPaHrcqZ3qw تُرسم الترجمة والعلامة الكتابية معًا بالتزامن، فتُملأ المسودة أولًا بخطوط مائلة، ثم تُرفع الحشوة الأقصر والهيكل المجوف العلوي الأطول، وبعد ذلك يُحقن اللون المصمت من الأسفل إلى الأعلى. وعند الإغلاق تتلاشى المسودة، ولا تظهر الخطوط المائلة إلا داخل حدود ضربات المسودة، وتبقى الفراغات الداخلية للحروف شفافة. يتولى المتصفح الخطوط والوصل والتفاف الأسطر، ويُقيَّد ارتفاع الرفع للنص متعدد الأسطر وفق الحد العلوي للمحارف الفعلية.
+gIREQg3ihyZqDuyP2889og يكفي وضع ملف `.Brief` نصّي فقط بجانب [شعار نصي ثلاثي الأبعاد](../../../Word3d/i18n/zh/README.md). عند الاستخدام المنفرد، يوفّر المستضيف الجهاز و[معلمات الشعار النصي](../../../wgpu/draft/letter.js) وحلقة الإطارات.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ قبل التهيئة، اكتب ألوان التدرّج السطحي الثلاثة ولون الجدار الجانبي في `pose`. حدّث المعاملات كل إطار واستدعِ `draw(progress, force)`، حيث تتراوح نسبة تقدم الكتابة بين 0 و1. أي تغيّر في الحجم أو الخط أو الترجمة يوقظ المضيف لإعادة التخطيط.
+DDNpymJzRNRFZ0EIfnrHdw بعد تقديم اللوحة، تستولي على العقدة النصية الأصلية دون الحاجة لطبقة نصية ثانية. استدعِ `hide()` عندما يكون المضيف غير ظاهر أو عند تقليل التأثيرات الديناميكية، واستدعِ `dispose()` عند التفكيك. المحتوى الفارغ والمحتوى متعدد العقد والبيئات التي لا يمكن فيها إنشاء لوحة تعتمد التخطيط الأصلي.
+SUySL9TXtp1zl5fJKvEs5w [سمات الحروف الصينية](../../js/han.js) تتحكَّم فقط بترتيب الظهور. كل زوج من الأرقام السداسية العشرية يُعبِّر تباعًا عن الإحداثي الأفقي والعمودي، والمسافة تعني رفع القلم. الحروف غير المهيّأة تتوسَّع على طول شكل الحرف حسب ترتيب القراءة، وتبقى الحروف المتصلة والرموز المركَّبة في تخطيط كامل السطر.
+@README.md/as/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # বহুভাষিক ত্ৰিমাত্ৰিক লেখা
+Xj0VMiY98y6NPaHrcqZ3qw আনুবাদ আৰু চৰ্নিৰ চিহ্নৰ সমন্বয়ে আউটলাইন আঁকা হয়, প্ৰথমে আধাৰ-প্ৰকৃতিত ঢালীয়া ৰেখা সোমোৱা হয়, কম উচ্চতাৰ স্পেকাৰ আৰু তাতকৈ উচ্চ স্তৰৰ খালী কাঠামো ওপৰলৈ ওলোৱা হয়, তাৰ পিছত তলৰ পৰা ওপৰলৈ সলকা ৰং প্ৰেৰণ কৰা হয়। সমাপ্ত হোৱাৰ সময়ত আধাৰ-প্ৰকৃতি ম্লান হয়, ঢালীয়া ৰেখা কেৱল আধাৰ-প্ৰকৃতিৰ আঁকাৰ ভিতৰতহে দেখা দিয়ে, চৰ্নিৰ খালী অংশ স্বচ্ছ হৈ থাকে। ব্ৰাউজাৰে ফ'ণ্ট, লিগাচ্টাৰ আৰু শাৰী সলনি কৰাৰ চাৰজিত লয়, বহু-শাৰীৰ লেখাত প্ৰকৃত গ্লিফৰ ওপৰৰ কিনাৰ দ্বাৰা উচ্চতা সীমাবদ্ধ কৰা হয়।
+gIREQg3ihyZqDuyP2889og [ত্ৰিমাত্ৰিক অক্ষৰ-চিহ্ন](../../../Word3d/i18n/zh/README.md) ৰ কাষত মাত্ৰ টেক্সটহে থকা এখন `.Brief` ৰাখেই যথেষ্ট। একলাল ব্যৱহাৰ কৰিলে হ'ষ্টে উপকৰণ, [অক্ষৰ-চিহ্নৰ পৰামিতি](../../../wgpu/draft/letter.js) আৰু ফ্ৰেম চক্ৰ প্ৰদান কৰে।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ প্ৰাৰম্ভকৰণৰ আগতে `pose` ত মুখৰ ৰং-প্ৰতিৰূপৰ তিনিটা ৰং আৰু পাৰ্শ্ব-দীৱালৰ ৰং লিখি ৰাখিব লাগিব। প্ৰতি-ফ্ৰেমত পৰামিতি আপডেট কৰি `draw(progress, force)` কল কৰা হয়, লিখন অৱসৰ 0 ৰ পৰা 1 লৈ। আকাৰ, ফ'ণ্ট আৰু অনুবাদৰ পৰিৱৰ্তনে হ'ষ্টক জাগুৱাই পুনঃৰূপায়ণ কৰিবলগা কৰে।
+DDNpymJzRNRFZ0EIfnrHdw ক্যান্ভাছ জমা হোৱাৰ পিছত মূল টেক্সট ন'ড লৈ ধৰা হয়, দ্বিতীয় স্তাৰৰ লেখা ওপৰত ৰাখিব নালাগে। হ'ষ্ট দৃশ্যমান নহয় বা গতিশীল প্ৰভাৱ হ্ৰাস কৰিলে `hide()` কল কৰা হয়, আঁতৰোৱাৰ সময়ত `dispose()` কল কৰা হয়। খালী টেক্সট, বহু-ন'ড ধন আৰু ক্যান্ভাছ সৃষ্টি কৰিব নোৱাৰা পৰিৱেশত মূল ব্যৱস্থাপনাকে অনুসৰণ কৰা হয়।
+SUySL9TXtp1zl5fJKvEs5w [চীনা আঁচল](../../js/han.js) কেৱল প্ৰকাশৰ ক্ৰম নিয়ন্ত্ৰণ কৰে। প্ৰতিটো ছড়িমিক সংখ্যাৰ যোৰে ক্ৰমিকভাৱে অনুভূমিক আৰু উলম্ব স্থানাংক বুজায়, বৰ্ণাকাৰে পেন তুলি ধৰা বুজায়। পৰিৱৰ্তন নকৰা অক্ষৰসমূহ পঢ়াৰ ক্ৰমত অক্ষৰৰ আকৃতিৰে বিস্তাৰ কৰা হয়, সংযোগ আৰু সমন্বয় চিহ্নে গোটেই শাৰীৰ ব্যৱস্থাপনাকে ধৰি ৰাখে।
+@README.md/az/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Köpüllü dilli üçölçülü yazı
+Xj0VMiY98y6NPaHrcqZ3qw Tərcümə, hərflə işarəsi ilə sinxron xətlənir. Əvvəlcə alt eskizə diaqonal xətlər qoyulur, daha qısa şimlər və daha yüksək yuxarı qatda boş iskelet qaldırılır; sonra alt qatdan yuxarıya doğru doldurulmuş rəng tətbiq olunur. Birləşmə zamanı eskiz solğunlaşır, diaqonal xətlər yalnız eskizin xətlərinin daxilinə yerləşdirilir, glifin içi isə şaffaf qalır. Brauzer şriftlərdən, hərflərin birləşməsindən və sətir qırılmasından məsuliyyət daşıyır; çoxsətirli mətnlərdə qaldırma hündürlüyü faktiki glif formasının yuxarı kənarına görə məhdudlaşdırılır.
+gIREQg3ihyZqDuyP2889og [Həcmli yazı nişanının](../../../Word3d/i18n/zh/README.md) yanına yalnız mətn olan bir `.Brief` qoymaq kifayətdir. Ayrı istifadə ediləndə host cihazı, [yazı nişanı parametrlərini](../../../wgpu/draft/letter.js) və çərçivə dövrünü təmin edir.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ İntinalizasiyadan əvvəl `pose`-də üz qradientinin üç rəngini və yan səth rəngini qeyd edin. Hər çərçivədə parametrləri yeniləyin və `draw(progress, force)` çağırın; yazı proqresi 0-dan 1-ə qədər dəyər alır. Ölçü, şrift və tərcümə dəyişiklikləri hostu yenidən formatlaşdırmağa oyandırır.
+DDNpymJzRNRFZ0EIfnrHdw Kanvas təsdiqləndikdə orijinal mətn düyünü əvəz olunur, ikinci mətn qatı yerləşdirmək tələb olunmur. Host görünmədiyi və ya dinamik effektlər azaldıqda `hide()` çağırın, çıxarılarkən `dispose()` çağırın. Boş mətn, çoxdüyünlü kontent və kanvas yaratmaq mümkün olmayan mühitlərdə orijinal formatlaşdırma qorunur.
+SUySL9TXtp1zl5fJKvEs5w [Çinə xas cizgilər](../../js/han.js) yalnız görünmə ardıcıllığını idarə edir. Hər cüt onaltılıq rəqəm ardıcıllıqla üfüqi və şaquli koordinatları ifadə edir; boşluq qələmin qalxmasıdır. Konfiqurasiya edilməmiş simollar oxu ardıcıllığına görə hərf forması boyunca açılır; əlaqəli yazı və birləşmə simolları bütün sətir formatlaşdırmasını saxlayır.
+@README.md/be/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Мнагамоўны аб'ёмны тэкст
+Xj0VMiY98y6NPaHrcqZ3qw Пераклад і знак сінхарна абрысоўваюцца, спачатку падмазак пакрываецца шрафаўкай, потым узнімаюцца меншыя па вышыні прокладкі і вышэйшы верхні парожны каркас, а знізу ўгару ўводзіцца цвёрды колер. Пры змыканні падмазак выценьваецца, шрафаўка з'яўляецца толькі ўнутры рыс падмазакa, контры застаюцца празрыстымі. Браўзер забяспечвае шрыфт, лігатуры і перанос радкоў; для шматорадковага тэксту вышыня падымання абмяжоўваецца фактычным верхнім краем гліфаў.
+gIREQg3ihyZqDuyP2889og Побач з [аб'ёмным літарным знакам](../../../Word3d/i18n/zh/README.md) дастаткова памясціць файл ``.Brief``, які змяшчае толькі тэкст. Пры самастойным ужыванні гасцядольны прыклад пастаўляе прыладу, [параметры літарнага знака](../../../wgpu/draft/letter.js) і цыкл кадраў.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Перад ініцыялізацыяй запішыце ў `pose` тры колеры градыенту паверхні літары і колер бакавых сцен. У кожным кадры абнаўляйце параметры і выклікайце `draw(progress, force)`; прагрэс напісання ўзнаўляецца ад 0 да 1. Змены памера, шрыфту ці перакладу будзяць хост для паўторнай кампазоўкі.
+DDNpymJzRNRFZ0EIfnrHdw Пасля рэгістрацыі палотна яно перамахае зыходны тэкставы вузел; другога слоя тэксту не патрабуецца. Калі хост нябачны або скарачае дынамічныя эфекты, выклікайце `hide()`; пры зняцці — `dispose()`. Пустыя тэксты, змест з некалькіх вузлоў і асяроддзі, дзе немагчыма стварыць палотна, захоўваюць зыходную кампазоўку.
+SUySL9TXtp1zl5fJKvEs5w [Кітайскія рысы](../../js/han.js) рэгулююць толькі парадкавасць з'яўлення. Кожная пара шаснарыковых лічбаў паслядоўна абазначае гарызантальную і вертыкальную каардынату; прабел азначае пад'ём пера. Незарэгістраваныя знакі разгортваюцца ў парадку чытання ўздоўж абрысаў літар; злучкі і камбінаваныя сімвалы захоўваюць кампазоўку цэлага радка.
+@README.md/bg/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Многоезичен обемен текст
+Xj0VMiY98y6NPaHrcqZ3qw Преводът и надписът се очертават синхронно, първо върху черновата основа се полагат диагонални линии, после се повдигат по-ниската подложка и по-високата горна празна рамка, а след това отдолу нагоре се внася плътен цвят. При затваряне черновата основа избледнява, диагоналните линии се появяват само вътре в щриховете на основата, а вътрешните отвори на знаците остават прозрачни. Браузърът отговаря за шрифта, лигатурите и разбиването на редове, а при многоредов текст височината на повдигане се ограничава според действителната горна граница на глифите.
+gIREQg3ihyZqDuyP2889og Поставете файл `.Brief`, съдържащ само текст, до [обемната надпис](../../../Word3d/i18n/zh/README.md). При самостоятелна употреба хостът осигурява устройството, [параметрите на надписа](../../../wgpu/draft/letter.js) и цикъла на кадрите.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Преди инициализацията запишете в `pose` трите цвята на градиента на лицето и цвета на страничните стени. Върху всеки кадр актуализирайте параметрите и повиквайте `draw(progress, force)`; прогресът на писането е в диапазона от 0 до 1. Промяната на размера, шрифта или превода буди гостоприемника за преформатиране.
+DDNpymJzRNRFZ0EIfnrHdw След изпращането на платното се поема оригиналният текстов елемент, без необходимост от натрупване на втори слой текст. При невидим гостоприемник или намаляване на динамичните ефекти се повиква `hide()`, а при демонтаж — `dispose()`. Празни текстове, съдържание с множество елементи и среди, в които не може да се създаде платно, запазват оригиналното форматиране.
+SUySL9TXtp1zl5fJKvEs5w [Китайски стругове](../../js/han.js) контролират само реда на появяване. Всяка двойка шестнадесетични цифри последователно задава абсциса и ордината, а интервалът означава вдигане на перото. Знаци без конфигурация се разгъват по реда на четене, следвайки формата на глифа; лигатурите и комбинираните символи запазват редовото форматиране.
+@README.md/bn/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # বহুভাষিক ত্রিমাত্রিক অক্ষর
+Xj0VMiY98y6NPaHrcqZ3qw লেখা ও লোগোটিপের আউটলাইন একযোগে করা হয়; প্রথমে বেস ড্রাফটে করণ রেখা বসানো হয়, কম উচ্চতার প্যাড এবং উচ্চতর উপরের খালি কাঠামো ওঠানো হয়, অতঃপর নিচ থেকে উপরে সলিড রঙ প্রয়োগ করা হয়। মিলনের সময় বেস ড্রাফট ফেড আউট হয়, করণ রেখা শুধু বেস ড্রাফটের স্ট্রোকের অভ্যন্তরে দেখা যায়, অক্ষর-গহ্বর স্বচ্ছ থাকে। ব্রাউজার ফন্ট, লিগেচার এবং লাইন ব্রেকিং-এর দায়িত্ব পালন করে; বহু-লাইনের লেখার ক্ষেত্রে প্রকৃত গ্লিফের উপরের ধার অনুসারে উন্নয়নের উচ্চতা সীমাবদ্ধ রাখা হয়।
+gIREQg3ihyZqDuyP2889og [তিন-মাত্রিক অক্ষর চিহ্ন](../../../Word3d/i18n/zh/README.md) ের পাশে শুধু টেক্সট-মূলক একটি `.Brief` রাখলেই যথেষ্ট। স্বাধীনভাবে ব্যবহারের সময় হোস্ট ডিভাইস, [অক্ষর চিহ্নের প্যারামিটার](../../../wgpu/draft/letter.js) এবং ফ্রেম লুপ সরবরাহ করে।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ইনিশিয়ালাইজেশনের আগে `pose`-এ গ্রেডিয়েন্টের তিনটি রং এবং পার্শ্ব-দেয়ালের রং লেখা হয়। প্রতি ফ্রেমে প্যারামিটার হালনাগাদ করে `draw(progress, force)` আহ্বান করা হয়; লেখার অগ্রগতি ০ থেকে ১ পর্যন্ত। আকার, ফন্ট বা আনুবাদের পরিবর্তনে হোস্টকে পুনর্বিন্যাসের জন্য জাগানো হয়।
+DDNpymJzRNRFZ0EIfnrHdw ক্যানভাস জমা হওয়ার পর মূল টেক্সট নোডের দায়িত্ব নেওয়া হয়, দ্বিতীয় স্তরের টেক্সট স্ট্যাক করার প্রয়োজন নেই। হোস্ট অদৃশ্য থাকলে বা গতিশীল প্রভাব কমানোর সময় `hide()` আহ্বান করা হয়, আনলোডের সময় `dispose()`। খালি কপি, বহু-নোড কন্টেন্ট এবং ক্যানভাস তৈরি করা যাওয়ার পরিবেশে মূল বিন্যাসই বজায় থাকে।
+SUySL9TXtp1zl5fJKvEs5w [চাইনিজ স্ট্রোক](../../js/han.js) শুধুমাত্র প্রদর্শনের ক্রম নিয়ন্ত্রণ করে। প্রতিটি হেক্সাডেসিমাল সংখ্যা-জোড়া ক্রমাগতভাবে অনুভূমিক ও উল্লম্ব স্থানাঙ্ক নির্দেশ করে; স্পেস মানে কলম তোলার ইঙ্গিত। কনফিগার করা হয়নি এমন অক্ষর পাঠ-ক্রমে গ্লাইফ বরাবর বিস্তৃত হয়; লিগেচার ও কম্বাইনিং চিহ্ন পুরো লাইনের বিন্যাস বজায় রাখে।
+@README.md/ca/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Text tridimensional multilingüe
+Xj0VMiY98y6NPaHrcqZ3qw El text traduït i el logotip sincronitzen el traçat del contorn: primer s'aplica un ratllat diagonal sobre l'esbós, s'eleven els separadors més baixos i l'esquelet buit més alt de la capa superior, i després s'injecta color sòlid de la part inferior cap a la superior. En tancar, l'esbós s'esvaeix; el ratllat només apareix dins dels traços de l'esbós, i els intersticis de les lletres es mantenen transparents. El navegador gestiona la tipografia, les lligadures i el salt de línia; el text de diverses línies limita l'alçada d'elevació segons la vora superior real dels glifs.
+gIREQg3ihyZqDuyP2889og Basta amb col·locar un `.Brief` només de text al costat del [logotip 3D](../../../Word3d/i18n/zh/README.md). En ús independent, l'amfitrió proporciona el dispositiu, els [paràmetres del logotip](../../../wgpu/draft/letter.js) i el bucle de fotogrames.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Abans de la inicialització, escriu a `pose` els tres colors del degradat de la lletxa i el color de la paret lateral. Cada fotogram, actualitza els paràmetres i crida `draw(progress, force)`; el progrés d'escriptura va de 0 a 1. Canvis en la mida, la tipografia o la traducció desperten l'amfitrió perquè refaci la disposició.
+DDNpymJzRNRFZ0EIfnrHdw Un cop enviat el llenç, assumeix el node de text original; no cal superposar-hi una segona capa de text. Quan l'amfitrió no és visible o redueix els efectes dinàmics, crida `hide()`; en descàrrega, crida `dispose()`. El text buit, el contingut de múltiples nodes i els entorns on no es pot crear un llenç mantenen la disposició original.
+SUySL9TXtp1zl5fJKvEs5w L'[ordre de traç en xinès](../../js/han.js) només controla la seqüència d'aparició. Cada parell de dígits hexadecimals representa les coordenades horitzontal i vertical; l'espai indica el aixecament del pinzell. Els caràcters no configurats es despleguen segons l'ordre de lectura al llarg de la glifa; les lligadures i els símbols combinats mantenen la disposició de tota la línia.
+@README.md/ckb/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # نووسینی سێ ڕەهەندی کۆزمان
+Xj0VMiY98y6NPaHrcqZ3qw تەرجمە و نیشانەی پەڕگە هاوکات خەت دەکرێن؛ سەرەتا هێڵی ژووری لەسەر خەڵڵەی بنەڕەت دادەنرێت، پاشان توێجکەی نزمتری و چوارچێوەی بەفرەی سەرەوە بەرز دەکرێنەوە، دوایین ڕەنگی گەردە لە خوارەوە بۆ سەروو دادەنرێت. کاتی یەکگرتن، خەڵڵەی بنەڕەت ڕەق دەبێت و هێڵی ژووری تەنها لەناو ڕەشانی خەڵڵە دەردەکەوێت، قەفەزی پەڕگە شەفاف دەمێنێتەوە. براوزەر ئەرکی فۆنت، نووسینی پەیوەست و قەندکشی هێڵ دەگرێتە ئەستۆ؛ نووسینی چەند هێڵێک بەپێی کەناڕی سەرووی ڕاستەقینەی پەڕگە بەرزی ڕەندە دەکات.
+gIREQg3ihyZqDuyP2889og تەنیا یەک `.Brief` ەی تەنیا دەق ڵای [وۆردمارکی سێ ڕەهەندی](../../../Word3d/i18n/zh/README.md) دابنێ. کاتێک بە جیاگا بەکاردێت، میزبان ئامێر، [پارامەترەکانی وۆردمارک](../../../wgpu/draft/letter.js) و لۆپی فرەیم دابین دەکات.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ پێش دەستپێککردن، ڕەنگە سێ ڕەهەندی گرادیانی ڕووی پیت و ڕەنگی دیواری لاکە لە `pose` نووسین. هەموو فرەیمێک پارامەترەکان نوێ دەکرێنەوە و `draw(progress, force)` بانگ دەدرێت، پرۆسەی نووسین لە 0 بۆ 1 دەگرێت. گۆڕانکاری لە قەبارە، فۆنت و وەرگێڕاندا میزبان دەخاتە کار بۆ ڕێکخستنی نوێ.
+DDNpymJzRNRFZ0EIfnrHdw دوای ناردنی کانفاس، گەڕی دەقی ڕەسەن وەردەگرێت، پێویست بە قەڤڵکردنی توێژێکی دووەمی دەق نییە. کاتێک میزبان نادیار بێت یان کاریگەری ڕیکخوونی کەم بکاتەوە، `hide()` بانگ دەدرێت، لە کاتی لابردندا `dispose()` بانگ دەدرێت. دەقی بەتاڵ، ناوەڕۆکی زۆر گەڕە و ژینگەی نەتوانرێت کانفاسی پێکیوە بکات، ڕێکخستنی ڕەسەن بەردەوام دەکات.
+SUySL9TXtp1zl5fJKvEs5w [هێڵی نووسینی چینی](../../js/han.js) تەنیا ڕیزی دەرکەوتن کۆنترۆڵ دەکات. هەر جووتە ژمارەیەکی هێڵەشەستەیی بەردۆڕی خاو و ستوونی نیشان دەدات، بۆشایی مانای هەڵگرتنی قەڵەمە. پیتەکانی ڕێکخراونە بە ڕیزی خوێندنەوە بەدەوامی شێوە پیتەکە ڕەوان دەبن، پەیوەستیکردنی پیت و هێماکانی ڕێکخراو ڕێکخستنی هێڵی تەواو ڕاگەڵی دەکەنەوە.
+@README.md/cs/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Vícejazyčný trojrozměrný text
+Xj0VMiY98y6NPaHrcqZ3qw Text a obrysy znaků se vykreslují synchronně. Nejprve se na podkladový náčrt nanese diagonální šrafování, poté se zvednou kratší výplňová tělíska a vyšší horní dutý skelet a následně se zdola nahoru vstříkne plná barva. Při uzavření se podkladový náčrt vybledne, diagonální šrafování se objeví pouze uvnitř tahů podkladového náčrtu a mezery uvnitř znaků zůstávají průhledné. Zajištění fontů, souvisle psaného textu a zalámaní řádků je v kompetenci prohlížeče; u víceřádkového textu je výška zdvihu omezena skutečnou horní hranou znaků.
+gIREQg3ihyZqDuyP2889og Vedle [prostorového znaku](../../../Word3d/i18n/zh/README.md) stačí položit soubor `.Brief` obsahující pouze text. Při samostatném použití host dodá zařízení, [parametry znaku](../../../wgpu/draft/letter.js) a smyčku snímků.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Před inicializací zapište do `pose` tři barvy gradientu znaku a barvu bočních stěn. Každý snímek aktualizujte parametry a vyvolejte `draw(progress, force)`; progres kreslení nabývá hodnot od 0 do 1. Změny velikosti, fontu nebo překladu probudí hosta k novému formátování.
+DDNpymJzRNRFZ0EIfnrHdw Po odeslání plátna toto převzme původní uzly textu, druhou vrstvu textu není třeba naskládat. Je-li host neviditelný nebo pokud se omezují dynamické efekty, vyvolejte `hide()`; při odinstalaci vyvolejte `dispose()`. Prázdný text, obsah s více uzly i prostředí, kde nelze vytvořit plátno, ponechávají původní formátování.
+SUySL9TXtp1zl5fJKvEs5w [Tahi čínských znaků](../../js/han.js) určuje pouze pořadí objevování. Každý pár šestnáckových číslic postupně udává horizontální a vertikální souřadnici; mezerník označuje zdvihnutí pera. Znaky bez nastavených tahů se rozvíjejí podél glyfu v pořadí čtení; ligatury a kombinované znaky zachovávají formátování celého řádku.
+@README.md/cy/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Test seleriog aml-iegithol
+Xj0VMiY98y6NPaHrcqZ3qw Llunio llinellu cydweddu rhwng y testun a'r hwyliol. Yn gyntaf, gosod llinellau traws dros y llais isaf, codi'r gofodwyr byrrach a'r sgetl wag sy'n uchelach yn yr haen uwch, ac yna gwechsu lliw gyfan o dan i uchaf. Ar ôl cydlymu, mae'r llais isaf yn diflannu; dim ond o fewn strôc y llais isaf y mae'r llinellau traws yn ymddangos, ac mae ceffyll y llythrennau yn aros yn drwsadred. Mae'r porwr yn gyfrifol am ffontiau, ligatures a thori llinellau; mewn testun aml-linell, caewir uchder codi yn ôl mympwy uchaf yr hwyliol gwirioneddol.
+gIREQg3ihyZqDuyP2889og Mae un `.Brief` sy'n cynnwys testun yn unig ger [marc-geir tri-dimensiwn](../../../Word3d/i18n/zh/README.md) yn ddigonol. Wrth ei ddefnyddio yn annibynnol, darparir y dyfais, [paramedrau'r marc-geir](../../../wgpu/draft/letter.js) a chylch y ffram gan y gartref.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Cyn deillioli, ysgrifennwch dair lliw graddiant yr wyneb a lliw'r wal ochr yn `pose`. Diweddarwch y paramedrau pob ffrâm ac galwch `draw(progress, force)`, mae cynnydd sgrifennu rhwng 0 a 1. Mae newidiadau mewn maint, font a chyfieithiad yn rhyfio'r gwestai i ail-fformata.
+DDNpymJzRNRFZ0EIfnrHdw Ar ôl cyflwyno'r canvas, cymryd lle'r nŵd testun gwreiddiol, heb orweddol haen darllen ail. Galwch `hide()` pan fo'r gwestai'n anhynkarol neu'n lleihau effeithiau dynamig, a galwch `dispose()` wrth ddisgwrdd. Mae testun gwag, cynnwys aml nŵd ac amgylcheddau lle nad yw'n bosibl creu canvas yn dilyn y fformatiad gwreiddiol.
+SUySL9TXtp1zl5fJKvEs5w Mae [strôc Tsieineaidd](../../js/han.js) ond yn rheoli trefn ymddangos. Mae pob pâr o ddigidau hecsadegol yn cynrychioli cyfesuriant X a Y mewn dilyniant, mae gofod yn dangos codi'r pen. Mae nodau heb eu gosod yn estyn ar hyd y glif mewn drefn darllen, mae cysylltiadau llythrennol a symbolau cyfunol yn cadw fformatiad linell gyfan.
+@README.md/da/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Flersproget 3D-tekst
+Xj0VMiY98y6NPaHrcqZ3qw Oversættelsen og glifkonturerne strokeres synkront. Først lægges diagonale linjer på grundlaget, derefter løftes den lavere underplade og den højere overliggende hule ramme, hvorefter massiv farve injiceres fra nederst til øverst. Ved sammenlægning trækkes grundlaget fra, diagonale linjer forekommer kun i grundlagets streger, og kontraerne forbliver transparente. Browseren håndterer skrifttype, ligaturer og linjeskift, og flersidet tekst begrænses i løftehøjde ud fra glifternes faktiske øverste kant.
+gIREQg3ihyZqDuyP2889og Det er nok at placere en `.Brief` med kun tekst ved siden af [3D-wordmark](../../../Word3d/i18n/zh/README.md). Når den anvendes alene, leveres enheden, [wordmark-parametrene](../../../wgpu/draft/letter.js) og rammesløjfen af værten.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Før initialisering indtastes de tre gradientfarver for fronten og sidevæggen i `pose`. Parametrene opdateres hver ramme, og `draw(progress, force)` kaldes; skriveprogressen spænder fra 0 til 1. Ændringer i størrelse, skrifttype og oversættelse får værten til at genoprette typografien.
+DDNpymJzRNRFZ0EIfnrHdw Efter canvas-aflevering overtages den oprindelige tekstknude; der behøves ikke at lægge et ekstra tekstlag hen. Kal `hide()`, når værten er usynlig eller reducerer dynamiske effekter, og kal `dispose()` ved afmontering. Tom tekst, indhold med flere knuder og miljøer, hvor et canvas ikke kan oprettes, bruger den originale typografi.
+SUySL9TXtp1zl5fJKvEs5w [Kinesiske streger](../../js/han.js) kontrollerer kun afsløringens rækkefølge. Hvert par hexadecimale tal angiver henholdsvis vandret og lodret koordinat; mellemrum angiver løftet af pennen. Ukonfigurerede tegn udfoldes langs glyphen i læserækkefølge, og ligaturer samt sammensatte tegn bevares i hel-linje-typografi.
+@README.md/de/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Mehrsprachige 3D-Schrift
+Xj0VMiY98y6NPaHrcqZ3qw Der gerenderte Text und die Glyphenkontur werden synchron umrissen. Zuerst wird die Unterlage mit einer Schraffur versehen, dann werden die kürzeren Distanzstücke und der höhere obere Hohlrahmen angehoben, anschließend wird von unten nach oben eine füllende Farbe injiziert. Bei der Zusammenführung blendet die Unterlage aus; die Schraffur erscheint ausschließlich innerhalb der Striche der Unterlage, der Buchstabeninnenraum bleibt durchsichtig. Der Browser übernimmt Schriftart, Ligaturen und Zeilenumbruch; mehrzeiliger Text begrenzt die Anhebungshöhe anhand der tatsächlichen Oberkante der Glyphen.
+gIREQg3ihyZqDuyP2889og Es genügt, neben dem [3D-Wortzeichen](../../../Word3d/i18n/zh/README.md) eine nur textbasierte `.Brief` abzulegen. Bei Einzelverwendung stellt der Host das Gerät, die [Wortzeichenparameter](../../../wgpu/draft/letter.js) und die Frame-Loop bereit.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Tragen Sie vor der Initialisierung die drei Farbverlaufsfarben der Schriftfläche und die Seitenwandfarbe in `pose` ein. In jeder Frame-Runde werden die Parameter aktualisiert und `draw(progress, force)` aufgerufen; der Schreibfortschritt nimmt Werte von 0 bis 1 an. Änderungen an Größe, Schriftart und Übersetzung lösen eine erneute Typografie im Host aus.
+DDNpymJzRNRFZ0EIfnrHdw Nach der Canvas-Übermittlung übernimmt das Element den ursprünglichen Textknoten; eine zusätzliche Textebene ist nicht nötig. Rufen Sie `hide()` auf, wenn der Host unsichtbar ist oder dynamische Effekte reduziert werden sollen, und bei der Entladung `dispose()`. Leere Texte, Inhalte mit mehreren Knoten sowie Umgebungen, in denen kein Canvas erstellt werden kann, behalten das ursprüngliche Layout bei.
+SUySL9TXtp1zl5fJKvEs5w [Chinesische Striche](../../js/han.js) steuern lediglich die Darstellungsreihenfolge. Jedes Hexadezimalpaar gibt nacheinander die X- und Y-Koordinate an; ein Leerzeichen kennzeichnet das Strichende. Nicht konfigurierte Zeichen werden in Lese-Reihenfolge entlang der Glyphen dargestellt; Ligaturen und Kombinationszeichen bleiben in der Zeilenausrichtung erhalten.
+@README.md/el/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Πολυγλωσσος τρισδιάστατος κείμενος
+Xj0VMiY98y6NPaHrcqZ3qw Οι μεταφράσεις και οι χαρακτήρες περιγράφονται συντονισμένα: αρχικά το σκίτσο βάσης πλήρουμε με διαγώνιες γραμμές, ανυψώνονται τα χαμηλότερα ποδία και το ψηλότερο ανώτερο κενό σκελετό, και κατόπιν εφαρμόζεται συμπαγές χρώμα από κάτω προς τα πάνω. Κατά την ενοποίηση το σκίτσο βάσης ξεθωριάζει· οι διαγώνιες γραμμές εμφανίζονται μόνο στο εσωτερικό των διαδρομών του σκίτσο βάσης και τα κενά των χαρακτήρων παραμένουν διαφανή. Οι περιηγητές είναι υπεύθυνοι για τις γραμματοσειρές, τις συνενώσεις και τη διάσπαση γραμμών· για πολυγραμμικά κείμενα, το ύψος ανύψωσης περιορίζεται από το πραγματικό άνω άκρο των γλυφών.
+gIREQg3ihyZqDuyP2889og Δίπλα από το [τριδιάστατο έμβλημα](../../../Word3d/i18n/zh/README.md) αρκεί να τοποθετήσετε ένα `.Brief` που περιέχει μόνο κείμενο. Όταν χρησιμοποιείται αυτόνομα, ο host παρέχει τη συσκευή, τις [παραμέτρους εμβλήματος](../../../wgpu/draft/letter.js) και τον βρόχο καρέων.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Πριν από την αρχικοποίηση, εισαγάγετε στο `pose` τα τρία χρώματα της διαβάθμησης της επιφάνειας και το χρώμα των πλευρικών τοιχωμάτων. Κάθε πλαίσιο, ενημερώστε τις παραμέτρους και καλέστε το `draw(progress, force)`, με την πρόοδο γραφής από 0 έως 1. Αλλαγές στο μέγεθος, στη γραμματοσειρά και στη μετάφραση ξυπνούν τον φορέα για επαναδιάταξη.
+DDNpymJzRNRFZ0EIfnrHdw Μετά την υποβολή του καμβά, αναλαμβάνει τον αρχικό κόμβο κειμένου, χωρίς ανάγκη επικάλυψης δεύτερου επιπέδου κειμένου. Όταν ο φορέας δεν είναι ορατός ή μειώνονται οι δυναμικές ενέργειες, καλέστε το `hide()`, και κατά την αποσύνδεση καλέστε το `dispose()`. Κενά κείμενα, περιεχόμενο πολλαπλών κόμβων και περιβάλλοντα στα οποία δεν δημιουργείται καμβάς ακολουθούν την αρχική διάταξη.
+SUySL9TXtp1zl5fJKvEs5w Τα [πρόσοφα των καντονέζικων](../../js/han.js) ελέγχουν μόνο τη σειρά εμφάνισης. Κάθε ζεύγος εξάδεκαδικών ψηφίων αντιστοιχεί διαδοχικά στις οριζόντιες και κατακόρυφες συντεταγμένες, με το κενό να δηλώνει ανύψωση πινέλου. Οι μη ρυθμισμένοι χαρακτήρες αναπτύσσονται κατά τη σειρά ανάγνωσης κατά μήκος του γλυφού, ενώ οι συνδέσεις και οι συνδυαστικοί χαρακτήρες διατηρούν τη διάταξη ολόκληρης γραμμής.
+@README.md/en/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Multilingual 3D Lettering
+Xj0VMiY98y6NPaHrcqZ3qw The text and character labels are outlined in sync. Diagonal hatching is first laid over the underlay; the shorter spacers and the taller upper hollow frame are then lifted, after which solid color is filled in from bottom to top. On closure, the underlay fades out; hatching appears only within the underlay's strokes, and character counters remain transparent. The browser handles font, ligatures, and line breaking; for multi-line text, lift height is capped by the actual top edge of the glyphs.
+gIREQg3ihyZqDuyP2889og Place a text-only `.Brief` alongside the [3D wordmark](../../../Word3d/i18n/zh/README.md). When used on its own, the host supplies the device, [wordmark parameters](../../../wgpu/draft/letter.js), and the frame loop.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Before initialization, write the three gradient colors and the side-wall color into `pose`. Update parameters each frame and call `draw(progress, force)`; writing progress ranges from 0 to 1. Changes in size, font, or translation wake the host to re-layout.
+DDNpymJzRNRFZ0EIfnrHdw Once the canvas is committed, it takes over the original text node; no second text layer is needed. Call `hide()` when the host is hidden or when reducing dynamic effects, and `dispose()` on unmount. Empty copy, multi-node content, and environments where a canvas cannot be created fall back to the original layout.
+SUySL9TXtp1zl5fJKvEs5w [Chinese strokes](../../js/han.js) control only the reveal order. Each pair of hexadecimal digits gives the x and y coordinates in sequence; a space indicates a pen lift. Unconfigured characters expand along the glyph in reading order; ligatures and combining symbols preserve whole-line layout.
+@README.md/eo/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Plurlingvaj tridimensiaj literoj
+Xj0VMiY98y6NPaHrcqZ3qw La traduko kaj la glifoj estas samtempe konturataj: unue oni desegnas oblikvajn liniojn sur la skizo, levas la pli malaltan distancilon kaj la pli altan supran kavan skeleton, poste injektas solidan koloron de malsupre supren. Dum kunmetado la skizo malaperas, kaj la oblikvaj linioj aperas nur interne de la strekoj de la skizo, dum la internaj spacoj de la glifoj restas travideblaj. La retumilo prizorgas la tiparon, ligaturojn kaj liniofendojn; plurlinia teksto estas levata laŭ la supra limo de la efektiva formo de la glifoj.
+gIREQg3ihyZqDuyP2889og Apud la [tridimensia vortsigno](../../../Word3d/i18n/zh/README.md) sufiĉas meti `.Brief`, kiu enhavas nur tekston. Kiam uzata sole, la gastiganto provizos la anaron, la [vortsignajn parametrojn](../../../wgpu/draft/letter.js) kaj la kadrociklon.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Antaŭ inicialigo, skribu laŭliterajn tri gradigajn kolorojn kaj flankmuran koloron en `pose`. Ĉiun kadron ĝisdatigu la parametrojn kaj voku `draw(progress, force)`; la skribprogreso prenu valoron de 0 ĝis 1. Ŝanĝoj de grando, tiparo kaj tradukita teksto vekos la gastiganton por rearanĝi.
+DDNpymJzRNRFZ0EIfnrHdw Post kiam la kanvaso estas komitita, ĝi transprenas la originalan tekstan nodon; ne necesas surmeti duan tekstan tavolon. Kiam la gastiganto estas nevidebla aŭ reduktas moviĝajn efektojn, voku `hide()`; ĉe malŝarĝo voku `dispose()`. Malplena teksto, enhavo kun pluraj nodoj kaj medioj, kie ne eblas krei kanvason, daŭre uzas la originalan aranĝon.
+SUySL9TXtp1zl5fJKvEs5w [ĉinaj strekoj](../../js/han.js) nur regas la ordon de aperado. Ĉiu paro de deksesumaj ciferoj laŭvice indikas horizontalan kaj vertikalan koordinatojn; spaceto indikas levon de la plumo. Neagorditaj signoj disvolviĝas laŭ legordo laŭ la glifformo; ligitaj kaj kunmetitaj signoj konservas la tutlinian aranĝon.
+@README.md/es/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Texto tridimensional multilingüe
+Xj0VMiY98y6NPaHrcqZ3qw El texto renderizado y el glifo se trazan simultáneamente: primero se aplica un tramado diagonal sobre el calco base, se elevan los espaciadores más bajos y el armazón superior hueco de mayor altura, y a continuación se inyecta el color sólido de abajo hacia arriba. Al cerrarse, el calco se desvanece; el tramado diagonal solo aparece en el interior de los trazos del calco y los contrapuntos se mantienen transparentes. El navegador se encarga de la tipografía, las ligaduras y el ajuste de líneas; en textos de varias líneas, la altura máxima de elevación se limita en función del ascenso real del glifo.
+gIREQg3ihyZqDuyP2889og Coloque junto al [logotipo 3D](../../../Word3d/i18n/zh/README.md) un `.Brief` que solo contenga texto y ya está. En uso autónomo, el host proporciona el dispositivo, los [parámetros del logotipo](../../../wgpu/draft/letter.js) y el bucle de fotogramas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Antes de la inicialización, escribir en `pose` los tres colores del degradado de la superficie y el color de la pared lateral. En cada fotograma, actualizar los parámetros y llamar a `draw(progress, force)`; el progreso de escritura va de 0 a 1. Los cambios en tamaño, tipografía y traducción despiertan al anfitrión para que reorganice la composición.
+DDNpymJzRNRFZ0EIfnrHdw Tras la presentación del lienzo, asume el control del nodo de texto original; no es necesario superponer una segunda capa de texto. Llamar a `hide()` cuando el anfitrión no sea visible o se desee reducir los efectos dinámicos; llamar a `dispose()` al desmontar. Copia vacía, contenido multinodo y entornos donde no se pueda crear un lienzo conservan la composición original.
+SUySL9TXtp1zl5fJKvEs5w [Trazos de los caracteres chinos](../../js/han.js) solo controla el orden de aparición. Cada par de dígitos hexadecimales representa sucesivamente las coordenadas horizontal y vertical; el espacio indica que se levanta el pincel. Los caracteres no configurados se despliegan a lo largo del glifo en orden de lectura; las ligaduras y los símbolos de combinación mantienen la composición de la línea completa.
+@README.md/et/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Multikeelne relieftekst
+Xj0VMiY98y6NPaHrcqZ3qw Tõlgetekst ja glüüfid kontuureeritakse sünkroonis: aluspildile kantakse esmalt kaldejooned, seejärel tõstetakse madalamad tühjendused ja kõrgemad ülemised tühjad skeletid ning pannakse tahke värv alt ülespoole sisse. Koos tõmbudes aluspilt kumab välja, kaldejooned ilmuvad ainult aluspildi kontuuri sees ning tähekambred jäävad läbipaistvaks. Brauser vastutab fontide, ligatuuride ja ridade jagamise eest; mitmerealise teksti tõstetud kõrgust piiratakse tegeliku glüüfi ülaservaga.
+gIREQg3ihyZqDuyP2889og Paiguta [ruumilise sõnumärgi](../../../Word3d/i18n/zh/README.md) kõrrale ainult teksti sisaldav `.Brief` – see piisab. Iseseisva kasutamise korral pakub host seadet, [sõnumärgi parameetreid](../../../wgpu/draft/letter.js) ja kaadritsükli.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Algatamisest enne kirjuta `pose` tähemärgi esipinna kolm gradientset värvi ja küljeseina värv. Iga kaadri jaoks uuenda parameetreid ja kutsu `draw(progress, force)`; kirjutusprogresse on vahemikus 0 kuni 1. Suuruse, kirjasüsteemi ja tõlge muutused ärkavad hosti uuesti paigutuse tegemiseks.
+DDNpymJzRNRFZ0EIfnrHdw Pärast kaanvasüsteemi esitamist võetakse üle algne tekstisõlm; teist tekstikihti ei pea katma. Kui host on nähtamatu või vähendab dünaamilist toimet, kutsu `hide()`; väljalaskevusel kutsu `dispose()`. Tühi tekst, mitme sõlme sisu ja keskkonnad, kus kaanvasüsteemi ei saa luua, jäävad algpaigutusele.
+SUySL9TXtp1zl5fJKvEs5w [Hiina triibud](../../js/han.js) kontrollivad ainult ilmnemise järjekorda. Iga kaheksakümneitsandlik numberpaar esindab vastavalt x- ja y-koordinaati, tühik esindab pliiatsi tõstmist. Konfigureerimata tähed avanevad lugemisjärjekorras glüfide piki; ligatuurid ja liitmismärgid jäävad tervikriva kujundusele.
+@README.md/eu/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Testuinguru anitzeko testu hiru-dimensiokoa
+Xj0VMiY98y6NPaHrcqZ3qw Tradukzioak eta letra-markak kronika sinkronizatzen dute: lehen irudimenari lerro diagonalak eman, gero euskarri baxuagoak eta goiko eskatu huts handiagoak igo, eta, behealdetik goialdera, kolore solidoak injezkatu. Itzita, irudimena arintzen da; diagonalak irudimenaren marren barruan bakarrik agertzen dira, eta letra-kanoiak gardenak mantentzen dira. Arakatzaileak letra-mota, ligaturak eta lerro-apurketa kudeatzen ditu; lerro anitzeko testuak glifoaren goiko ertz errealean oinarrituta mugatzen du igoera-altuera.
+gIREQg3ihyZqDuyP2889og 3D letra-markaren ondoan testu soilikoa duen `.Brief` bat jarri; hori nahikoa da. Bakarkak erabiltzean, oherak emango ditu gailua, [letra-markaren parametroak](../../../wgpu/draft/letter.js) eta marka-zikloa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Hasieratzearen aurretik `pose`-an letra-markaren hiru gradiente-kolorea eta alboko hormaren kolorea idatzi. Marko bakoitzean parametroak eguneratu eta `draw(progress, force)` deitu; idazketa-aurrerabidea 0 eta 1 artekoa da. Tamainaren, letra-tipuaren edo tradukzioaren aldaketek ostalaria abisatuko dute maiztaginte berria egiteko.
+DDNpymJzRNRFZ0EIfnrHdw Kanboa bidali ondoren jatorrizko testu-nodoa hartzen du; ez da bigarren testu-gerura beharrezkoa. Ostalaria ikusezina bada edo efektu dinamikoen kopurua murrizten bada `hide()` deitu; desmontatzean `dispose()` deitu. Testu hutsak, nodo anitzeko edukiak eta kanboa ezin sortzen den inguruneei jatorrizko maiztagintza mantentzen zaie.
+SUySL9TXtp1zl5fJKvEs5w [Txinatar markeak](../../js/han.js) agertze-ordua baino ez du kontrolatzen. Hexadecimaal biakako zenbaki bakoitzak, ordena batzera, horizontal eta bertikal koordenatuak adierazten ditu; zuriunak izpilla altxatzea adierazten du. Konfiguratu gabeko karaktereak irakurketa-orduan glifoen zehar zabaltzen dira; ligaturak eta sinbolu konposituak lerro osoaren maiztagintza mantentzen dute.
+@README.md/fa/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # متن سه‌بعدی چندزبانه
+Xj0VMiY98y6NPaHrcqZ3qw ترسیم متن و خط‌کشی نمادها هم‌زمان انجام می‌شود؛ ابتدا روی پیش‌نویسِ پایه خطوط مورب پخش می‌شود، سپس واشرهای کوتاه‌تر و اسکلت توخالیِ لایهٔ بالاترِ بلندتر بالا کشیده می‌شوند و بعد رنگِ جامد از پایین به بالا تزریق می‌شود. هنگام هم‌پوشانی، پیش‌نویسِ پایه محو می‌شود، خطوط مورب صرفاً درونِ ضربه‌های پیش‌نویس دیده می‌شوند و فضای داخلیِ نماد شفاف می‌ماند. مرورگر مسئولِ فونت، اتصالِ حروف و خط‌جداسازی است؛ در متنِ چندخطی، ارتفاعِ بالا‌کشیدن بر اساسِ لبهٔ بالاییِ واقعیِ گلیف‌ها محدود می‌شود.
+gIREQg3ihyZqDuyP2889og کافی است یک فایل `.Brief` صرفاً متنی را کنار [نشانگر متنی سه‌بعدی](../../../Word3d/i18n/zh/README.md) قرار دهید. هنگام استفاده به‌صورت مستقل، میزبان دستگاه، [پارامترهای نشانگر متنی](../../../wgpu/draft/letter.js) و حلقه‌ی فریم را تأمین می‌کند.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ پیش از راه‌اندازی، سه‌رنگ گرادیان حروف و رنگ دیوارهٔ جانبی را در `pose` ثبت کنید. در هر فریم، پارامترها را به‌روزرسانی کرده و `draw(progress, force)` را فراخوانی کنید؛ پیشرفت نوشتن مقادیری بین 0 و 1 را می‌گیرد. تغییر ابعاد، قلم یا متن ترجمه‌شده میزبان را برای چیدمان مجدد بیدار می‌کند.
+DDNpymJzRNRFZ0EIfnrHdw پس از تحویل بوم، گرهٔ متن اصلی را به عهده می‌گیرد و نیازی به لایهٔ دوم متن نیست. هنگام نامرئی بودن میزبان یا کاهش اثرات پویا، `hide()` را فراخوانی کنید و هنگام بازپاک‌سازی، `dispose()` را. متن خالی، محتوای چندگره‌ای و محیط‌هایی که امکان ساخت بوم در آن‌ها نیست، از چیدمان اصلی پیروی می‌کنند.
+SUySL9TXtp1zl5fJKvEs5w [برش‌های حروف چینی](../../js/han.js) تنها نوبت ظاهر شدن را کنترل می‌کنند. هر جفت ارقام هگزادسیمی به‌نوبت مختصات افقی و عمودی را نشان می‌دهد و فاصله، برداشتن قلم را نشان می‌دهد. کاراکترهای بدون پیکربندی به ترتیب خواندن در امتداد گلیف گسترش می‌یابند و اتصال حروف و علائم ترکیبی، چیدمان یک خط کامل را حفظ می‌کنند.
+@README.md/fi/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Monikielinen reliefitexti
+Xj0VMiY98y6NPaHrcqZ3qw Suodannos ja glyyfien kontuurit piirretään synkronisesti: ensin pohjaluonnokseen asetetaan viistoviivoja, lyhyemmät tiivisteet ja korkeampi yläkerroksen ontto runko nostetaan, ja täytetään kiinteällä värillä alhaalta ylöspäin. Yhdistettäessä pohjaluonnos haipuu, viistoviivat näkyvät ainoastaan pohjaluonnoksen viivojen sisällä, ja glyyfin sisätilat pysyvät läpinäkyvinä. Selain hoitaa fontin, ligatuurien ja rivinvaihdon, ja monirivisen tekstin nostamiskorkeus rajataan todellisen glyyfin yläreunan mukaan.
+gIREQg3ihyZqDuyP2889og Riittää, että vain tekstiä sisältävä `.Brief` asetetaan [3D-tekstimerkin](../../../Word3d/i18n/zh/README.md) viereen. Itsenäisessä käytössä isäntäsovellus tarjoaa laitteen, [tekstimerkin parametrit](../../../wgpu/draft/letter.js) ja kehyslukusyklin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Ennen alustusta `pose`en kirjoitetaan kirjainpinnan gradientin kolme väriä ja sivuseiniin väri. Jokaisella kehyksellä päivitetään parametrit ja kutsutaan `draw(progress, force)`; kirjoitusmenetys on välillä 0–1. Koon, fontin ja käännöksen muutokset herättävät isännän uudelleenjärjestämään.
+DDNpymJzRNRFZ0EIfnrHdw Kun canvas-luovutus on tehty, otetaan haltuun alkuperäinen tekstisolmu; toista tekstikerrosta ei tarvitse päällekkäin. Kun isäntä on näkymätön tai dynaamisia tehosteja halutaan vähentää, kutsutaan `hide()`. Poistettaessa kutsutaan `dispose()`. Tyhjät tekstit, monisolmunen sisältö ja ympäristöt, joissa canvasia ei voida luoda, noudattavat alkuperäistä asettelua.
+SUySL9TXtp1zl5fJKvEs5w [Kiinalaiset viivat](../../js/han.js) hallitsevat ainoastaan ilmestymisjärjestyksen. Jokainen heksadesimaalinen lukupari ilmaisee vuorollaan x- ja y-koordinaatin, ja välilyönti tarkoittaa kynän nostamista. Konfiguroimattomat merkit levittyvät lukujärjestyksen mukaisesti kirjaimen muodon mukaan, ja liitto- sekä yhdistelmäsymbolit säilyttävät kokonaisrivin asettelun.
+@README.md/fr/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Texte 3D multilingue
+Xj0VMiY98y6NPaHrcqZ3qw Le tracé du texte et des symboles est synchronisé : on commence par tracer des lignes diagonales sur l'ébauche, puis on soulève les cales plus basses ainsi que la structure creuse supérieure, plus haute, avant d'injecter la couleur pleine de bas en haut. Lors du refermeture, l'ébauche s'estompe et les lignes diagonales n'apparaissent qu'à l'intérieur des traits de l'ébauche, les espaces intérieurs des caractères restant transparents. Le navigateur gère la police, les ligatures et les retours à la ligne ; pour les textes sur plusieurs lignes, la hauteur de soulèvement est limitée par le bord supérieur effectif des formes des caractères.
+gIREQg3ihyZqDuyP2889og Placez simplement un `.Brief` ne contenant que du texte à côté du [logotype 3D](../../../Word3d/i18n/zh/README.md). En utilisation autonome, l'hôte fournit le device, les [paramètres du logotype](../../../wgpu/draft/letter.js) et la boucle de frames.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Avant l'initialisation, inscrire dans `pose` les trois couleurs du dégradé de face et la couleur des parois latérales. À chaque frame, mettre à jour les paramètres puis appeler `draw(progress, force)` ; la progression d'écriture va de 0 à 1. Tout changement de taille, de police ou de texte traduit réveille l'hôte pour une nouvelle mise en page.
+DDNpymJzRNRFZ0EIfnrHdw Après soumission du canevas, le nœud de texte original est repris, sans superposer une seconde couche de texte. Appeler `hide()` lorsque l'hôte est invisible ou que les effets dynamiques sont réduits ; appeler `dispose()` lors du démontage. Un texte vide, un contenu multi-nœuds ou un environnement où le canevas ne peut pas être créé conservent la mise en page d'origine.
+SUySL9TXtp1zl5fJKvEs5w [Traits des caractères chinois](../../js/han.js) ne contrôlent que l'ordre d'apparition. Chaque paire de chiffres hexadécimaux représente successivement les coordonnées horizontale et verticale ; un espace indique de lever la plume. Les caractères non configurés se déploient le long du glyphe dans l'ordre de lecture ; les ligatures et les symboles combinatoires conservent la mise en page de la ligne entière.
+@README.md/ga/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Téacs Ilteangach Tríthoiseach
+Xj0VMiY98y6NPaHrcqZ3qw Stróicaítear an t-aistriúchán agus na glífí go comhfhreagrach; tosaítear le línte trasnacha a fhorbairt ar an dreach bunaidh, ardófar na spácaí níos giorra agus an cnámh-dhrom ollmhór uachtarach níos airde, ansin isteachtáiltear dath cruinn ón mbun go dtí an barr. Nuair a dhúnfar, scáthlaíonn an dreach bunaidh, níl na línte trasnacha ann ach laistigh de shtróic an dreacha bunaidh, agus fanann na gloghnáin teibheacha. Tá an brabúsair freagrach as an gcló, na ceangaltarscríobha agus an t-athrú líne; sínítear airde ardaithe an téacs ilín de réir oiread uachtarach fíor na nglífí.
+gIREQg3ihyZqDuyP2889og Is leor .Brief ar théacs amháin a chur in aice le [marc fhocail 3D](../../../Word3d/i18n/zh/README.md). Nuair a úsáidtear é ina aonar, soláthróidh an tóstach an gléas, [paraiméadair an mharc fhocail](../../../wgpu/draft/letter.js) agus cuar na n-amhrad.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Sula n-úsáidear, scríobh dathanna grádáin triúr an ábhair agus dath an bhalla taobhaigh in `pose`. Nuashocraíonn gach frámh a pharaiméid agus glaoch `draw(progress, force)`, togtar an chéim chriofar 0 go 1. Cuirfidh athrú ar meáchan, ar chló nó ar aistis an tóstóir ar réamh-chur ar aonairí.
+DDNpymJzRNRFZ0EIfnrHdw Nuair a chuirtear gáinéad a chinn, glacaimid ar an nod téacs bunaidh, gan tábhacht ar an dara scraith téacs. Nuair nach bhfuil an tóstóir le feiceáil nó nuair a laghdaítear na hiarmhairtanna dinmiciúil, glaoch `hide()`; nuair a dhíchuirtear, glaoch `dispose()`. Téacs folamh, ábhar il-nodh agus comhsháil nach féidir gáinéad a chruthú ann, leanann ar aghaidh leis an réamh-chur bunaidh.
+SUySL9TXtp1zl5fJKvEs5w [Stríoc Sínise](../../js/han.js) rialaíonn an t-ord le feiceáil amháin. Gach péir dhán hex in ordún cothrománach; comharthaíonn an spás an t-imp a ardú. Leanann glifaí nach bhfuil beartaithe ord léamh ar a nglifaí; níoláin agus comharthaí comhlachtaí leanann an chomhéifeacht gach líne.
+@README.md/gd/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Teacsa 3D iomadh-chànanach
+Xj0VMiY98y6NPaHrcqZ3qw Bidh teacsa eadar-theangailte is comharran a' stròcadh aig an àm as a h-àiche, chuirear loidhnichean trasnach air an sràc-bunaidh an toiseach, thogaidh sgeamaichean nas ìsle is cnàimh-dhubhasg nas àirde an sràc-uachdair, an uair sin chuirear cromaidh sholadaich bho bhonn gu mullach. Nuair a thathar gan cur an cothrom, leughaidh an sràc-bunaidh a-mach, chan nochdar loidhnichean trasnach ach a-staigh stròcan an sràic-bunaidh, is fuirich spàs fa leth trasmeudach. Bidh am brabhsair a' làimhseachadh nan fontan, nan ligaturean, is briseadh loidhne, agus cuingichear àirde an togail air teacsa iomadh-loidhne stèidhichte air rinn a mhullach nan glif fìor.
+gIREQg3ihyZqDuyP2889og Ri taobh an [chlàir-fhaclain 3D](../../../Word3d/i18n/zh/README.md), cuir `.Brief` teacsa-a-mhàin is tha sin gu leòr. Nuair a thathar ga chleachdadh gu neo-eisimeileach, bidh an t-ostair a' toirt seachad an t-uidheam, [paraidimhean an chàir-fhacail](../../../wgpu/draft/letter.js) is cearcall frèam.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Sgrìobh na trì dathan-gràdaidh an uachdair is dath nan balla-taobh air `pose` mus tòich an t-òrdugh. Ùraich na paramadairean gach framh agus gairm `draw(progress, force)`; bheir prògram a' sgrìobhaidh luach eadar 0 is 1. Bidh atharrachaidhean ann an meud, uachdar is eagar a' fàsgadh an t-ost air a dhealbhadh-a-rìghe.
+DDNpymJzRNRFZ0EIfnrHdw An dèidh don chuibhe a chur bheir i sealbh air an nòd-teacsa tùsail, gun a bhith a' cur sreath-dheug de theacsa ris. Gairm `hide()` nuair nach eil an t-ost a' seall no nuair a tha bheagan-dhàimh a' lùghdachadh, agus gairm `dispose()` nuair a thèid a thogail far àite. Leanaidh teacsa-falamh, susbaint nan ioma-nòd is àiteachan far nach urrainn chuibe a chruthachadh an dealbhachadh tùsail.
+SUySL9TXtp1zl5fJKvEs5w [Stròcan Sìneach](../../js/han.js) a' smachd a chur air òrdugh nochdaidh a-mhàin. Bheir gach paidhir àireamhan-sia-deach an earrann is an inghear gu òrduigh, agus bheir earrantas an stròc-fasg. Leanaidh caractaran gun chumadh an t-òrdugh-lèinte air feadh nan cruth-litir, agus fanaidh sgrìobhadh-cuingichte is comharran-cuingealaichte a' cumail dealbhachadh slàn-lìn.
+@README.md/gl/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Texto tridimensional multilingüe
+Xj0VMiY98y6NPaHrcqZ3qw O contorno do texto e o do glifo sincronízanse: primeiro cúmprese o esbozo de liñas diagonais, levántanse os tacos máis baixos e a estrutura oca da capa superior, e despois inxéctase cor sólida de abaixo cara arriba. Ao pechar, o esbozo desvanécese; as liñas diagonais só aparecen no interior dos trazos do esbozo, e a cavidade do glifo mantense transparente. O navegador encárgase da tipografía, das ligaduras e do salto de liña; no texto de varias liñas, a altura de elevación limítase pola beira superior real dos glifos.
+gIREQg3ihyZqDuyP2889og Basta colocarlle un `.Brief` que só contén texto ao carón do [emblema tridimensional](../../../Word3d/i18n/zh/README.md). Cando se emprega de forma independente, o anfitrión proporciona o dispositivo, [os parámetros do emblema](../../../wgpu/draft/letter.js) e o bucle de cadros.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Antes da inicialización, inscríbense na `pose` as tres cores do degradado da cara e a cor das paredes laterais. En cada fotograma actualízanse os parámetros e invócase `draw(progress, force)`; o progreso de escritura vaie de 0 a 1. Os cambios de tamaño, tipo de letra e tradución desperta ao anfitrión para reaxustar a maquetación.
+DDNpymJzRNRFZ0EIfnrHdw Un vez enviado o canvas, asúmese o nodo de texto orixinal; non se necesita superpoñer unha segunda capa de texto. Cando o anfitrión non estea visible ou se queira reducir os efectos dinámicos, invócase `hide()`; ao descargarse, invócase `dispose()`. Copias baleiras, contido de múltiples nodos e entornos nos que non se poida crear un canvas manteñen a maquetación orixinal.
+SUySL9TXtp1zl5fJKvEs5w Os [trazos do chinés](../../js/han.js) só controlan a orde de aparición. Cada par de cifras hexadecimais indica secuencialmente as coordenadas horizontais e verticais; un espazo indica o levantamento do pincel. Os caracteres sen configuración désganse ao longo do glifo na orde de lectura; a escritura ligada e os símbolos combinativos manteñen a maquetación de liña completa.
+@README.md/gu/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # બહુભાષી ત્રિ-પરિમાણીય લેખ
+Xj0VMiY98y6NPaHrcqZ3qw રૂપાંતરિત ટેક્સ્ટ અને ગ્લિફ-લેબલનું સ્ટ્રોકિંગ સમક્રમણે થાય છે; પહેલાં અધ-સ્તર પર તિરછી હેચિંગ ફેલવવી, ત્યારબાદ નીચા ડોર અને ઊંચા ઉપરના ખાલી સ્કેલેટન ઊકેલવાના, અને નીચેથી ઉપર સુધી સોલિડ રંગ નિવેશિત કરવો. જોડાણ વખતે અધ-સ્તર ફેડ-આઉટ થાય, તિરછી રેખાઓ ફક્ત અધ-સ્તરના સ્ટ્રોકની અંદર જ દેખાય, અને ગ્લિફ કાઉન્ટર પારદર્શક રહે. બ્રાઉઝર ફોન્ટ, લિગેચર અને લાઈન-બ્રેકિંગ માટે જવાબદાર છે; મલ્ટી-લાઈન ટેક્સ્ટનો ઊંચાઈ-વધારો વાસ્તવિક ગ્લિફની ટોચ પ્રમાણે મર્યાદિત રહે.
+gIREQg3ihyZqDuyP2889og [ત્રિ-પરિમાણીય શબ્દ-ચિહ્ન](../../../Word3d/i18n/zh/README.md) ની પાસે ફક્ત ટેક્સ્ટ ધરાવતું `.Brief` મૂકવું પૂરતું છે. સવલંબી રૂપે વાપરતી વખતે હોસ્ટ ડિવાઇસ, [શબ્દ-ચિહ્ન પેરામીટર](../../../wgpu/draft/letter.js) અને ફ્રેમ લૂપ પૂરા પાડે છે.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ શરૂઆત પહેલાં `pose` માં લેખ-ફેસ ગ્રેડિએન્ટના ત્રણ રંગો અને સાઇડ-વોલ રંગ લખો. દરેક ફ્રેમમાં પ્રમાણો અપડેટ કરો અને `draw(progress, force)` કૉલ કરો, લેખન પ્રગતિ 0 થી 1 વચ્ચે રહે છે. આકાર, ફોન્ટ અને અનુવાદમાં ફેરફાર થવાથી હોસ્ટ ફરીથી લેઆઉટ સેટ કરે છે.
+DDNpymJzRNRFZ0EIfnrHdw કાનવસ સબમિટ થયા પછી મૂળ ટેક્સ્ટ નોડનું સંચાલન લે છે, બીજા સ્તરનો ટેક્સ્ટ મૂકવાની જરૂર નથી. હોસ્ટ દેખાય નહીં કે ડાયનેમિક અસર ઘટાડવાની જરૂર હોય ત્યારે `hide()` કૉલ કરો, અનલોડ થતી વખતે `dispose()` કૉલ કરો. ખાલી ટેક્સ્ટ, મલ્ટિ-નોડ કોન્ટેન્ટ અને કાનવસ બનાવી શકાય નહીં પરિસ્થિતિમાં મૂળ લેઆઉટ જાળવવામાં આવે છે.
+SUySL9TXtp1zl5fJKvEs5w [ચાઇનીઝ સ્ટ્રોક](../../js/han.js) માત્ર દેખાવાનો ક્રમ નિયંત્રિત કરે છે. દરેક હેક્સડેસિમલ યુગ્લ ક્રમે આડા અને ઊભા કોઓર્ડિનેટ દર્શાવે છે, સ્પેસ પેન ઊંચા કરવું દર્શાવે છે. નિયોજિત અક્ષરો વાંચવાના ક્રમમાં ગ્લિફની દિશામાં પ્રસરે છે, લિગેચર અને કમ્બાઇન્ડ સિમ્બોલ આખી લાઇનનો લેઆઉટ જાળવે છે.
+@README.md/he/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # טקסט תרמי רב־לשוני
+Xj0VMiY98y6NPaHrcqZ3qw התרגום והלוגוטיפ עוברים לקו־היקף באופן תואם, תחילה מציירים קווי אלכסון על התוכנית, מרים את המפרידים הנמוכים יותר ואת השלד החלול הגבוה יותר של השכבה העליונה, ואז מזרימים צבע מלא מלמטה כלמעלה. בסגירה התוכנית דוהה, הקווים האלכסוניים מופיעים רק בתוך קווי התוכנית, וחללי התו נשארים שקופים. הדפדפן אחראי על הגופן, על הצירופים ועל שפיטת השורות, והטקסט הרב־שורי מגביל את גובה ההרמה לפי קו העליון של צורות התו בפועל.
+gIREQg3ihyZqDuyP2889og ספיקוֹ לְסוֹדֵר לִצַד [הסימן המילולי התלת־ממדי](../../../Word3d/i18n/zh/README.md) קֶרֶבֶן `.Brief` המכיל טקסט בלבד. בשימוש עצמאי, המארח מספק את ההתקן, את [פרמטרי הסימן המילולי](../../../wgpu/draft/letter.js) ולולאת הפריים.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ לפני ההתאמה הראשונית, רשמו ב־`pose` את שלושת צבעי המעבר בפנים ואת צבע הקירות הצדדיים. בכל מסגרת עדכנו את הפרמטרים והזמינו את `draw(progress, force)`; התקדמות הכתיבה נעה בין 0 ל־1. שינוי בגודל, בפונט או בתרגום יעיר את המארח לסידור מחדש.
+DDNpymJzRNRFZ0EIfnrHdw לאחר הגשת הלוח, התוכן לוקח את מקומו של עיניין הטקסט המקורי – אין צורך שכבת טקסט נוספת. כשהמארח אינו גלוי או שהאנימציות מופחתות, הזמינו `hide()`; בעת פריקה, הזמינו `dispose()`. טקסט ריק, תוכן רב־עיניין וסביבות שבהן לא ניתן ליצור לוח – ממשיכים במבנה המקורי.
+SUySL9TXtp1zl5fJKvEs5w [שלדי הסינית](../../js/han.js) קובעים רק את סדר ההופעה. כל זוג ספרות משושה־עשרוני מצוין לפי סדר את ערכי X ו־Y, ומרווח מצוין הרמת העפרון. תווים לא־מוגדרים מתפרסים לאורך הגליף בסדר הקריאה, וליגאטורות וסימנים משתלבים שומרים על סיגנון שורה שלמה.
+@README.md/hi/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # बहुभाषी त्रिमितीय पाठ
+Xj0VMiY98y6NPaHrcqZ3qw अनुवादित पाठ तथा ग्लिफ-प्रोफ़ाइल की रेखाएँ समक्रमित होती हैं — पहले आधार-ख़ाके पर तिरछी हैचिंग बिछाई जाती है, फिर कम-ऊँचाई वाले स्पेसर तथा ऊँचे ऊपरी खोखले ढाँचे को ऊपर खींचा जाता है, फिर नीचे से ऊपर की ओर ठोस रंग भरने की क्रिया होती है। जुड़ाव पर ख़ाका धीरे-धीरे फीका पड़ता है; तिरछी रेखाएँ केवल ख़ाके के स्ट्रोक के भीतर ही दिखाई देती हैं, और अक्षर-कक्ष पारदर्शी रहते हैं। ब्राउज़र फ़ॉन्ट, लिगचर एवं पंक्ति-बदलाव संभालता है; बहुपंक्ति पाठ की ऊर्ध्व-सीमा वास्तविक ग्लिफ के ऊपरी किनारे से नियंत्रित होती है।
+gIREQg3ihyZqDuyP2889og [तीन-आयामी वर्डमार्क](../../../Word3d/i18n/zh/README.md) के बगल में केवल टेक्स्ट युक्त एक `.Brief` रखना पर्याप्त है। स्वतंत्र उपयोग में होस्ट डिवाइस, [वर्डमार्क पैरामीटर](../../../wgpu/draft/letter.js) तथा फ्रेम लूप प्रदान करता है।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ आरंभ से पूर्व `pose` में तीन-रंगीन सतत-क्रम और पार्श्व-भाप का रंग दर्ज करें। प्रत्येक फ़्रेम मापदंडों का अद्यतन कर `draw(progress, force)` का आह्वान करता है; लेखन-प्रगति 0 से 1 के मध्य होती है। आकार, फ़ॉन्ट या अनुवाद में परिवर्तन होस्ट को पुनर्व्यवस्थापन के लिए जागाता है।
+DDNpymJzRNRFZ0EIfnrHdw कैनवास-व्यवहारन के पश्चात् मूल पाठ-नोड का संभाल लेना होता है, द्वितीय पाठ-परत की आवश्यकता नहीं। होस्ट अदृश्य हो या गतिशील प्रभाव कम हों तो `hide()` का आह्वान करें; अनलोड पर `dispose()` करें। रिक्त अनुवाद, बहु-नोड सामग्री और कैनवास-निर्माण-अक्षम पर्यावरण मूल व्यवस्था का अनुसरण करते हैं।
+SUySL9TXtp1zl5fJKvEs5w [चीनी रेखाएँ](../../js/han.js) केवल प्रकटीकरण-क्रम नियंत्रित करती हैं। प्रत्येक सवद्विधरांशिक युगल क्रमशः क्षैतिज-ऊर्ध्वाधर निर्देशांक दर्शाता है; स्तरोङ्क कलम-निरोध दर्शाता है। अनायोजित अक्षर पठन-क्रम में अक्षर-रूप के अनुकूल प्रसारित होते हैं; लिग्यचर और संयोजक चिह्न पूर्ण-पंक्ति व्यवस्था बनाए रखते हैं।
+@README.md/hr/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Višejezični 3D tekst
+Xj0VMiY98y6NPaHrcqZ3qw Prijevod i znak teksta istovremeno se crtaju konturom; prvo se na nacrt nanose dijagonalne linije, podižu se niže razmaknice i viša gornja prazna struktura, a zatim se od dolje prema gore unosi puna boja. Kad se spaja, nacrt bledi, dijagonale se pojavljuju samo unutar poteza nacrta, a šupljine slova ostaju prozirne. Preglednik je zadužen za fontove, ligature i prelamanje redaka; kod višerednog teksta visina podizanja ograničava se gornjim rubom stvarnih glifova.
+gIREQg3ihyZqDuyP2889og Pored [3D znaka](../../../Word3d/i18n/zh/README.md) dovoljno je postaviti `.Brief` koji sadrži samo tekst. Pri samostalnoj upotrebi domaćin osigurava uređaj, [parametre znaka](../../../wgpu/draft/letter.js) i petlju okvira.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Prije inicijalizacije u `pose` upišite tri boje gradijenta i boju bočnih zidova. Svaki okvir ažurirajte parametre i pozovite `draw(progress, force)`; napredak pisanja kreće od 0 do 1. Promjene veličine, fonta i prijevoda probuđuju domaćina na ponovno raspoređivanje.
+DDNpymJzRNRFZ0EIfnrHdw Nakon predaje platna preuzmite izvorni čvor teksta, bez potrebe za prekrivanjem drugim slojem. Pozovite `hide()` kada domaćin nije vidljiv ili za smanjenje dinamičkih efekata, a pri ukidanju pozovite `dispose()`. Prazna poruka, sadržaj s više čvorova te okruženja u kojima se ne može stvoriti platno koriste izvorno raspoređivanje.
+SUySL9TXtp1zl5fJKvEs5w [Kineski crtac](../../js/han.js) kontrolira samo redoslijed pojave. Svaki par heksadecimalnih znamenki redom označava x i y koordinatu, a razmak označava podizanje pera. Nepodešeni znakovi razvijaju se duž glifa u čitačkom redoslijedu; ligature i kombinirajući znakovi zadržavaju raspored cijelog retka.
+@README.md/hu/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Többnyelvű térbeli szöveg
+Xj0VMiY98y6NPaHrcqZ3qw A fordítás és a karakterjelölés szinkronban vázlatot készít, először az alapvázlatra ferde vonalakat húzva, a rövidebb alátéteket és a magasabb felső rétegű üres keretet felemelve, majd alulról felfelé a szilárd színt betöltve. Bezárás közben az alapvázlat elhalványul, a ferde vonalak kizárólag az alapvázlat vonalainak belső terén jelennek meg, a glifusok belső területei átlátszók maradnak. A böngésző kezeli a betűtípust, a ligatúrákat és a sorkördöt, többsoros szöveg esetén a tényleges glifusfelső élénél korlátozzák a felemelés magasságát.
+gIREQg3ihyZqDuyP2889og A [3D szójel](../../../Word3d/i18n/zh/README.md) mellé helyezzen egy kizárólag szöveget tartalmazó `.Brief` fájlt. Önmagában történő használat esetén a rendszergazda biztosítja az eszközt, a [szójel-paramétereket](../../../wgpu/draft/letter.js) és a képkocka-ciklust.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Kezdőrzés előtt a `pose` mezőbe írd be a betűfelületi színátmenet három színét és az oldalfal színét. Minden képkockán frissítsd a paramétereket, és hívd meg a `draw(progress, force)` függvényt; a haladásérték 0 és 1 között mozog. A méret, a betűtípus és a fordítás változása újracsoportosítást indít a hostban.
+DDNpymJzRNRFZ0EIfnrHdw A vászon leadása után átveszi az eredeti szövegelemet, második szövegréteg felrakása nem szükséges. Ha a host elrejt, vagy csökkenteni kell a dinamikus effektusokat, hívja meg a `hide()` funkciót; eltávolításkor a `dispose()`-t. Üres szöveg, több elemet tartalmazó tartalom vagy a vászon nem létrehozható környezet esetén az eredeti elrendezés marad.
+SUySL9TXtp1zl5fJKvEs5w A [kínai írásvonások](../../js/han.js) kizárólag a megjelenítési sorrendet szabályozzák. Minden hexadecimális számjártár a vízszintes és a függőleges koordinátát jelöli, a szóköz a toll emelését jelzi. A konfigurálatlan karakterek olvasási sorrendben, a glifa mentén bontakoznak ki; a ligatúrák és az összetett jelek az egész sortípusozást megőrzik.
+@README.md/hy/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Բազմալեզու երեքչափական տեքստ
+Xj0VMiY98y6NPaHrcqZ3qw Թարգմանված տեքստը և գլիֆները համաժամանակ են գծագծվում. նախ սկզբնական նմուշին տեղադրվում են հակաչափ գծեր, հետո բարձրացվում են ավելի ցածր սպեններներն ու ավելի բարձր վերին խոռոչ շրջանակը, ապա լոցից արտակոչ գույնը սեղմվում է ներքևից վերև։ Փակվելիս սկզբնական նմուշը մարում է. հակաչափ գծերը երևում են միայն նմուշի գծերի ներսում, իսկ գլիֆի խոռոչը թափանցիկ է մնում։ Պարապետը պատասխանատու է տառատեսակի, լիգատուրների և տողանցման համար, իսկ բազմատող տեքստի բարձրացումը սահմանափակվում է փաստացի գլիֆերի վերին եզրերով։
+gIREQg3ihyZqDuyP2889og Միայն տեքստ պարունակող `.Brief` ֆայլ [ռելիեֆային ֆիրմայի](../../../Word3d/i18n/zh/README.md) մոտ դրեք, և դա բավարար է։ Առանձին օգտագործելիս հոսպիտը տրամադրում է մարտոցը, [ֆիրմայի պարամետրերը](../../../wgpu/draft/letter.js) և կադրերի ցիկլը։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Սկզբնականացնելուց առաջ `pose`-ը գրեք նոճազգյուղի գրադիենտի երեք գույները և կողմնային պատի գույնը։ Ամեն կադրում թարմացրեք պարամետրերը և կանչեք `draw(progress, force)`-ը, գրող ընթացքը 0-ից մինչև 1 է։ Չափի, ֆոնտի և թարգմանության փոփոխությունները արթնացնում են տիրացու ապարատին՝ վերադասավորվելու համար։
+DDNpymJzRNRFZ0EIfnrHdw Կանվի ներկայացումից հետո վերցրեք իրական տեքստային հանգույցը, երկրորդ տեքստային շերտ չի պահանջվում։ Երբ տիրացու ապարատը տեսանելի չէ կամ դինամիկ էֆեկտները նվազեցվում են, կանչեք `hide()`-ը, մերկացման դեպքում՝ `dispose()`-ը։ Շուրջ բովանդակություն, բազմահանգույց բովանդակություն և կանվի ստեղծման անհնարին միջավայրը վերադառնում են սկզբնական դասավորությանը։
+SUySL9TXtp1zl5fJKvEs5w [Չինական գծերը](../../js/han.js) վերահսկում են միայն երևանալու հաջորդականությունը։ Ամեն զույգ տասնվեցական թվերը հաջորդաբար ցույց են տալիս X և Y կոորդինատները, շուրջը՝ գրիչի բարձրացումը։ Անպատրաստ տառերը գրության հաջորդականությամբ հետևում են նոճազգյուղի ըստ, կապակցված տառերն ու խառը նշանները պահպանում են ամբողջական տողի դասավորությունը։
+@README.md/id/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Teks Tiga Dimensi Multibahasa
+Xj0VMiY98y6NPaHrcqZ3qw Garis luar teks terjemahan dan label huruf digambar secara sinkron. Mula-mula terapkan arsiran diagonal pada lapisan dasar, angkat pelapis yang lebih pendek dan kerangka berongga lapisan atas yang lebih tinggi, kemudian injeksikan warna pekat dari bawah ke atas. Saat penyatuan, lapisan dasar memudar; arsiran hanya muncul di dalam goresan lapisan dasar, rongga huruf tetap transparan. Penjelajah menangani huruf, ligatur, dan pergantian baris; tinggi pengangkatan teks multi-baris dibatasi oleh batas atas glif aktual.
+gIREQg3ihyZqDuyP2889og Cukup letakkan `.Brief` yang hanya berisi teks di sebelah [logo 3D](../../../Word3d/i18n/zh/README.md). Saat digunakan secara mandiri, host menyediakan perangkat, [parameter logo](../../../wgpu/draft/letter.js), dan loop frame.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Sebelum inisialisasi, tulis tiga warna gradien teks dan warna dinding samping ke `pose`. Perbarui parameter dan panggil `draw(progress, force)` di setiap frame; progres penulisan berkisar antara 0 hingga 1. Perubahan ukuran, jenis huruf, dan terjemahan akan membangunkan host untuk menata ulang.
+DDNpymJzRNRFZ0EIfnrHdw Setelah canvas dikirim, mengambil alih node teks asli tanpa perlu menumpuk lapisan teks kedua. Panggil `hide()` saat host tidak terlihat atau untuk mengurangi efek dinamis, dan panggil `dispose()` saat di-unload. Konten teks kosong, konten multi-node, dan lingkungan yang tidak dapat membuat canvas akan tetap menggunakan tata letak asli.
+SUySL9TXtp1zl5fJKvEs5w [Goresan Tionghoa](../../js/han.js) hanya mengatur urutan penampilan. Setiap pasangan angka heksadesimal secara berurutan mewakili koordinat horizontal dan vertikal, sedangkan spasi menandakan pengangkatan pena. Karakter yang tidak dikonfigurasi akan berkembang mengikuti bentuk glif dalam urutan bacaan, sementara ligatur dan simbol penggabungan mempertahankan tata letak baris penuh.
+@README.md/is/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Fjölmála þreedis-letur
+Xj0VMiY98y6NPaHrcqZ3qw Textinn og táknin fá samstillt útlínurit; fyrst er undirteiknið skáa, þá er lægri gómar og hærri holti efri rammi lyftir, og loks er fastri litur skrefinn upp frá neðra. Við samruna svifnar undirteiknið, skákarnar birtast eingöngu innan undirteiknisstrengja, og táknholurnar haldast gegnsæjar. Vafrið ábyrgðir stafsetningu, tengstafi og línuskipti; fjölra línutexti takmarkar lyftihæð eftir raunhætti efri táknumörkum.
+gIREQg3ihyZqDuyP2889og Settu `.Brief`-skrá (texti aðeins) við [3D-stafmerkið](../../../Word3d/i18n/zh/README.md). Þegar notað eitt sér veitir gesthúsið tæki, [stillingar stafmerkis](../../../wgpu/draft/letter.js) og rammasvöruna.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Fyrir upphafstillingu skrifar þú þrjá litgráðulita á aumörk og hliðarmuðslit í `pose`. Í hverjum ramma eru stillingar uppfærðar og `draw(progress, force)` kallað; skrifframvindur liggur á bilinu 0–1. Breytingar á stærð, leturgerð og þýðingu vakka vertinn til enduruppsetningar.
+DDNpymJzRNRFZ0EIfnrHdw Eftir að málflaki var samþykkt tekur hann við frumtekstuhnúti, ekki þarf að setja annan textalag yfir. `hide()` er kallað þegar vertinn er ósýnilegur eða hreyfileg áhrif eru minkuð, `dispose()` við aflögun. Tómur texti, innihald í mörgum hnútum og umhverfi þar sem ekki er hægt að búa til málflak fylgja upprunalegri uppsetningu.
+SUySL9TXtp1zl5fJKvEs5w [Kínversk strik](../../js/han.js) stjórna eingöngu sýningarröð. Hver hextölupar táknar x- og y-hnit í röð, bil táknar pensillift. Óstíldir stafir fæðast eftir lestunaröðum eftir leturgerð, samskrif og samsettir stafir haldast í heilli línuuppsetningu.
+@README.md/it/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Testo 3D multilingue
+Xj0VMiY98y6NPaHrcqZ3qw La resa allinea la tracciatura del contorno al logotipo: si tracciano prima linee diagonali sulla bozza sottostante, si sollevano i distanziali più bassi e la struttura cava del livello superiore, quindi si inietta il colore pieno dal basso verso l'alto. Alla chiusura, la bozza si dissolve; le diagonali compaiono esclusivamente all'interno dei tratti della bozza e le cavità dei glifi restano trasparenti. Il browser gestisce font, ligature e interlinea; nei testi multiriga, l'altezza di sollevamento è limitata dal bordo superiore dei glifi effettivi.
+gIREQg3ihyZqDuyP2889og Accanto al [logotipo 3D](../../../Word3d/i18n/zh/README.md) basta posizionare un `.Brief` che contenga solo testo. In uso autonomo, il dispositivo, i [parametri del logotipo](../../../wgpu/draft/letter.js) e il ciclo dei fotogrammi sono forniti dall'host.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Prima dell'inizializzazione, scrivere in `pose` i tre colori del gradiente sul piano frontale e il colore delle pareti laterali. Ogni frame aggiornare i parametri e richiamare `draw(progress, force)`; il progresso di scrittura varia da 0 a 1. Variazioni di dimensione, font e traduzione risvegliano l'host per una nuova impaginazione.
+DDNpymJzRNRFZ0EIfnrHdw Dopo la resa della canvas, quest'ultima sostituisce il nodo di testo originale; non occorre sovrapporre un secondo strato di testo. Se l'host non è visibile o gli effetti dinamici sono ridotti, richiamare `hide()`; allo smontaggio richiamare `dispose()`. Contenuto vuoto, contenuto a più nodi e ambienti in cui la canvas non può essere creata mantengono l'impaginazione originale.
+SUySL9TXtp1zl5fJKvEs5w I [tratti cinesi](../../js/han.js) controllano soltanto l'ordine di comparsa. Ogni coppia di cifre esadecimali indica in sequenza le coordinate ascissa e ordinata; uno spazio segnala il sollevamento della penna. I caratteri non configurati si dispiegano lungo il glifo in ordine di lettura; legature e simboli di combinazione preservano l'impaginazione dell'intera riga.
+@README.md/ja/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # 多言語立体文字
+Xj0VMiY98y6NPaHrcqZ3qw 訳文と文字マーカーを同期してアウトライン処理を行い、まず下書きに斜線を配置し、低いパッドとより高い上層の中空フレームを持ち上げた後、下から上へ不透明カラーを注入する。結合時には下書きがフェードアウトし、斜線は下書きのストローク内部のみに表示され、字腔は透明のまま維持される。ブラウザがフォント、連字、改行を担当し、複数行のテキストは実際のグリフの上端で持ち上げ高さを制限する。
+gIREQg3ihyZqDuyP2889og [立体字標](../../../Word3d/i18n/zh/README.md) の隣にテキストのみの `.Brief` を置けばよい。単独で使用する場合、ホストがデバイス・[字標パラメータ](../../../wgpu/draft/letter.js)・フレームループを提供する。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ 初期化前に `pose` へ文字面のグラデーション3色と側壁の色を記述する。各フレームでパラメータを更新し `draw(progress, force)` を呼び出す。書進捗は 0 から 1 を取る。サイズ・フォント・訳文の変化はホストに再レイアウトさせる。
+DDNpymJzRNRFZ0EIfnrHdw キャンバス提交後、元のテキストノードを引き継ぎ、第2階層の文字を載せる必要はない。ホストが非表示または動的効果を軽減する場合は `hide()` を呼び出し、アンロード時は `dispose()` を呼び出す。空のキャプション、複数ノードのコンテンツ、キャンバス作成できない環境では元のレイアウトをそのまま維持する。
+SUySL9TXtp1zl5fJKvEs5w [中国語筆画](../../js/han.js) は表示順序のみを制御する。各16進数対が横・縦の座標を順に表し、スペースは筆上げを表す。設定されていない文字は読順に沿って字形で展開し、連字と結合記号は行全体で組版を維持する。
+@README.md/ka/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # მრავალენიანი სამგანზომილებიანი ტექსტი
+Xj0VMiY98y6NPaHrcqZ3qw ტექსტი და ასო-ნიშანი ერთდროულად კონტურდებიან: ჯერ ქვედა მომზადებას დიაგონალური ხაზებით ავსებენ, შემდეგ უფრო დაბალ მესვილებსა და უფრო მაღალ ზედა ცარიელ ჩარჩოებს აწევენ, ხოლო შემდეგ ქვედან ზემოთ სრულ ფერს ამტყობენ. დაცლისას ქვედა მომზადება იქრება, დიაგონალური ხაზები მხოლოდ მისი სტროკების შიგნით ჩნდება, ასოს ღრავი კი გამჭვირვალე რჩება. ბრაუზერი პასუხისმგებელია მდგადარზე, ლიგატურაზე და ხაზის გახვევაზე; მრავალხაზიანი ტექსტის აწევის სიმაღლე ნამდვილი ასოების ზედა ზღვრით იზღება.
+gIREQg3ihyZqDuyP2889og [სივრულსი მარკა](../../../Word3d/i18n/zh/README.md)-ს გვერდით მხოლოდ ტექსტის შემცველი `.Brief`-ის განთავზება საკმარისია. ცალკე გამოყენებისას მასპინძელი უზრუნველყოფს მოწყობილობას, [მარკის პარამეტრებს](../../../wgpu/draft/letter.js) და კადრების ციკლს.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ინიციალიზაციის წინ `pose`-ში ჩაწერეთ სიბრტყის გრადიენტის სამი ფერი და გვერდითი კედლის ფერი. ყოველ კადრში განაახლეთ პარამეტრები და მოიწოდეთ `draw(progress, force)`; ჩაწერის პროგრესი 0-დან 1-მდე იცვლება. ზომის, შრიფტისა და თარგმანის ცვლილებები მასპინძელს ხელახლა ჩანობისთვის აყაფებს.
+DDNpymJzRNRFZ0EIfnrHdw კანვასის წარდგენის შემდეგ იჭერს ორიგინალურ ტექსტურ კვანს, მეორე ტექსტური ფენის დადგმა არ არის საჭირო. მასპინძლის უხილვადობისას ან დინამიური ეფექტების შემცირებისას გამოიძახეთ `hide()`, გატეხისას კი `dispose()`. ცარიელი ტექსტი, მრავალკვანსიანი შინაარსი და სივრცე, სადაც კანვასის შექმნა ვერ ხერხდება, ორიგინალურ ჩანობაზე უბრუნდება.
+SUySL9TXtp1zl5fJKvEs5w [ჩინური სტრიქონები](../../js/han.js) მხოლოდ ჩანდომის თანმიმდევრობას აკონტროლებს. ყოველი ჰექსადეციმური ციფრის წყვილი თანმიმდევრულად X და Y კოორდინატს შეესაბამება; სივრცე კალამის მოსმენას ნიშნავს. არაკონფიგურირებული ასოები კითხვის თანმიმდევრობით გლიფის გასწვრივ იშლება; ლიგატურა და კომბინირებადი სიმბოლოები მთლიანი სტრიქონის ჩანობას შეინარჩუნებს.
+@README.md/kk/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Көп тілді 3D мәтін
+Xj0VMiY98y6NPaHrcqZ3qw Аударма мен таңба бір мезгілде контурланады: алдымен негізгі сызбаға қиға сызықтар салынады, қысқа прокладка мен одан биік үстіңгі қуыс қаңқа көтеріледі, одан соң төменнен жоғары қатты түс құяды. Біріктіргенде негізгі сызба сөнеді, қиға сызықтар тек негізгі сызбаның тарақтары ішінде ғана пайда болады, әріп қуысы мөлдір қалады. Браузер қаріп, жалғас жазу мен жол бөлуді қамтамасыз етеді; көп жолды мәтіннің көтеру биіктігі нақты глифтің үстіңгі шегімен шектеледі.
+gIREQg3ihyZqDuyP2889og [Үш өлшемді жазу белгісі](../../../Word3d/i18n/zh/README.md) жанына мәтін ғана қамтитын `.Brief` қойу жеткілікті. Жеке ретінде қолданғанда құрылғыны, [жазу белгісі параметрлерін](../../../wgpu/draft/letter.js) және кадр циклін хост ұсынады.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Бастапта `pose` объектісінде жазу бетіндегі градиенттің үш түсін және бүйір қабырға түсін жазу. Әр кадрда параметрлерді жаңартып, `draw(progress, force)` әдісін шақыру, жазу прогресі 0-ден 1-ге дейін алынады. Өлшем, қаріп және аударма өзгергенде хостты қайта орналастыруға оятады.
+DDNpymJzRNRFZ0EIfnrHdw Канва жіберілгеннен кейін бастапқы мәтін торабын өзіне қабылдайды, екінші мәтін қабаты қажет емес. Хост көрінбей тұрса немесе динамикалық эффектілерді азайтқанда `hide()` әдісін, кеткенде `dispose()` әдісін шақыру. Бос мәтін, көп торапты мазмұн және канва құру мүмкін болмаған орналарда бастапқы орналастыруды сақтау.
+SUySL9TXtp1zl5fJKvEs5w [Қытай сәйгүрлері](../../js/han.js) тек көріну ретін ғана басқарады. Әр on altılık санды жұп ретімен көлденең және бойлық координаттарды білдіреді, бос орын қаламды көтеруді білдіреді. Бапталмаған таңбалар оқу реті бойынша глиф бойымен жайылады, одақ жазу (лигатура) және біріктірілген символдар тұтас жол орналастыруды сақтайды.
+@README.md/km/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # អក្សរពាបពហុភាសា
+Xj0VMiY98y6NPaHrcqZ3qw អត្ថបទបកប្រែ និងម៉ែតអក្សរធ្វើការបន្ទាត់រួមគ្នា ជាមុនសិន ដាក់ខ្សែទ្រេតលើគំរូបាទ បន្តបន្ទាប់លើកកម្រិតក្រាស់តូច និងខ្សោយទំហំក្នុងកម្រិតខាងលើដែលខ្ពស់ជាង រួចចាក់ពណ៌តឹងចូលពីខាងក្រោមទៅខាងលើ ពេលបិទ គំរូបាទរលត់ ខ្សែទ្រេតលេចឃើញតែនៅក្នុងផ្នែកបន្ទាត់របស់គំរូបាទ ខ្នើងអក្សររក្សាភាពមើលឃើញ ប្រអប់រក្សាទាំងអក្សរ អក្សរតភ្ជាប់ និងការបំបែកខ្ញែង សេចក្តីពាក្យច្រើនខ្ញែងកំណត់កម្ពស់លើកដោយផ្អែកលើបន្ទាត់ខាងលើជាក់ស្តែងនៃរូបរាងអក្សរ
+gIREQg3ihyZqDuyP2889og ដាក់ `.Brief` ដែលមានតែអត្ថបទ នៅជិត [សញ្ញាអក្សរត្រីមាត្រិម](../../../Word3d/i18n/zh/README.md) គឺគ្រប់គ្រាន់។ នៅពេលប្រើដាច់ដោយឡែក host នឹងផ្តល់ឧបករណ៍ [ប៉ារ៉ាម៉ែត្រសញ្ញាអក្សរ](../../../wgpu/draft/letter.js) និងវដ្តក្តារ។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ មុនពេលដំឡើងចាប់ផ្តើម រៀបចំពណ៌ប្លែង បីពណ៌លើផ្ទាំង និងពណ៌ផ្ទាំង lateral ទៅក្នុង `pose`។ រាល់រូបរាង ធ្វើបច្ចុប្បន្នភាពប៉ារ៉ាម៉ែត្រហើយហៅ `draw(progress, force)` ដើមនឹង ចំណុះ 0 ដល់ 1។ ការផ្លាស់ប្តូរទំហំ អក្ខរធម៌ និងអត្ថបទក្នុងការបកប្រែ ធ្វើឱ្យកម្មវិធីម្ចាស់ព្រលប់មកវិញ រៀបចំឡើងវិញ។
+DDNpymJzRNRFZ0EIfnrHdw បន្ទាប់ពីគូបដឹកជញ្ជូន វានាំយកអត្ថបទឯកសារដើម មិនចាំបាច់ដាក់អក្សរស្រទាប់ទី 2 ផ្តាច់មែន។ នៅពេលកម្មវិធីម្ចាស់មើលមិនឃើញ ឬកាត់បន្ថយកម្មវិធីផ្លាស់ប្តូរ ហៅ `hide()` ពេលដកចេញ ហៅ `dispose()`។ អត្ថបទទទេ អត្ថបទពាសពើម និងបរិស័ទដែលមិនអាចបង្កើតគូប បន្តប្រើការរៀបចំដើម។
+SUySL9TXtp1zl5fJKvEs5w [បន្ទាត់អក្សរចិន](../../js/han.js) គ្រប់គ្រងត្រឹមត្រូវលំដាប់លេចមុខ។ គូលេខ hex គ្រប់ បង្ហាញសន្ទីរ x ហើយ y ជាលំដាប់ ចន្លោះលើនេះបង្ហាញថាជាកំណត់ លើកពណ៌។ អក្សរដែលមិនទាន់រៀបចំ រីករាលដាលតាមលំដាប់អាន តាមរូបរាងអក្សរ អក្សរតភ្ជាប់ និងសញ្ញាតំណក់កាន់ការរៀបចំពាសពើម។
+@README.md/kn/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ಬಹುಭಾಷಾ ಮೂರಾಳ ಪಠ್ಯ
+Xj0VMiY98y6NPaHrcqZ3qw ಅನುವಾದ ಮತ್ತು ಅಕ್ಷಗಣ ಚಿಹ್ನೆಗಳು ಸಮಕಾಲೀನವಾಗಿ ಗುರುಚಿಹ್ನೆಯಾಗಿವೆ, ಮೊದಲು ಆಧಾರ ಕಿಚ್ಚಿಗೆ ಒಮ್ಮುರು ಗೆರೆಗಳನ್ನು ಹಾಸಿ, ಕಡಿಮೆ ಎತ್ತರದ ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು ಹೆಚ್ಚು ಎತ್ತರದ ಮೇಲಿನ ಹೊರಳು ಚೌಕಟ್ಟನ್ನು ಎತ್ತಿ, ನಂತರ ಕೆಳಗಿನಿಂದ ಮೇಲೆ ಘನ ಬಣ್ಣವನ್ನು ಚುಚ್ಚಲಾಗುತ್ತದೆ. ಮುಚ್ಚುವಾಗ ಆಧಾರ ಕಿಚ್ಚು ಮುಳಿದುಹೋಗುತ್ತದೆ, ಒಮ್ಮುರು ಗೆರೆಗಳು ಕೇವಲ ಆಧಾರ ಕಿಚ್ಚಿನ ಕುರುಹುಗಳ ಒಳಗಷ್ಟೆ ಕಾಣಿಸುತ್ತವೆ, ಅಕ್ಷದ ಒಳಗಿನ ಸ್ಥಳ ಪಾರದರ್ಶಕವಾಗಿರುತ್ತದೆ. ಬ್ರೌಸರ್ ಫಾಂಟ್, ಸಂಯುಕ್ತ ಲೇಖನ ಮತ್ತು ಸಾಲು ಮಾರ್ಪಾಟದ ಜವಾಬ್ದಾರಿ ಹೊಂದಿದೆ; ಹಲವು-ಸಾಲು ಪಘ್ಯವನ್ನು ನಿಜವಾದ ಅಕ್ಷಗಣದ ಮೇಲಿನ ಅಂಚಿನಿಂದ ಎತ್ತರದ ಮಿತಿ ನಿರ್ಧರಿಸಲಾಗುತ್ತದೆ.
+gIREQg3ihyZqDuyP2889og [ಮೂಲಕಲೆ ಅಕ್ಷರ ಚಿಹ್ನೆ](../../../Word3d/i18n/zh/README.md) ಪಕ್ಕಕ್ಕೆ ಪಠ್ಯ ಮಾತ್ರ ಹೊಂದಿರುವ `.Brief` ಒಂದನ್ನು ಇರಿಸಿದರೆ ಮಾಟ. ಸ್ವತಂತ್ರವಾಗಿ ಬಳಸಿದಾಗ ಹೋಸ್ಟ್ ಸಾಧನ, [ಅಕ್ಷರ ಚಿಹ್ನೆ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು](../../../wgpu/draft/letter.js) ಮತ್ತು ಫ್ರೇಮ್ ಲೂಪ್ ಒದಗಿಸುತ್ತದೆ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ಆರಂಭಿಕರಣದ ಮೊದಲು `pose` ನಲ್ಲಿ ಅಕ್ಷರದ ಗ್ರೇಡಿಯಂಟ್ ಮೂರು ಬಣ್ಣಗಳು ಮತ್ತು ಬದಿಕೋನದ ಬಣ್ಣ ಬರೆಯಿರಿ. ಪ್ರತಿ ಫ್ರೇಮ್‌ಗೆ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳನ್ನು ನವೀಕರಿಸಿ `draw(progress, force)` ಒತ್ತಿ; ಸ್ಕ್ರೀಬಿಂಗ್ ಪ್ರಗತಿ 0 ರಿಂದ 1. ಗಾತ್ರ, ಅಕ್ಷರಪ್ರಕಾರ ಮತ್ತು ಪರಿವಾದದ ಬದಲಾವಣೆಗಳು ಹೋಸ್ಟ್‌ನ ಮರು-ಸಂಯೋಜನೆಗೆ ತಿಂಜಿಸುತ್ತವೆ.
+DDNpymJzRNRFZ0EIfnrHdw ಕ್ಯಾನ್ವಾಸ್ ಸಲ್ಲಿಕೆಯ ನಂತರ ಮೂಲ ಪಠ್ಯ ನೋಡ್‌ನ ಹೊಣೆಗೊಳ್ಳುತ್ತದೆ; ಎರಡನೇ ಪದರದ ಪಠ್ಯ ಅತಿಹರಿಸುವ ಅಗತ್ಯವಿಲ್ಲ. ಹೋಸ್ಟ್ ಕಾಣಿಸಲಿಲ್ಲವಾದರೆ ಅಥವಾ ಡೈನಾಮಿಕ್ ಪರಿಣಾಮಗಳನ್ನು ಕಡಿಮೆ ಮಾಡಿದಾಗ `hide()` ಒತ್ತಿ; ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವಾಗ `dispose()` ಒತ್ತಿ. ಖಾಲಿ ಪಠ್ಯ, ಬಹು-ನೋಡ್ ವಿಷಯ ಮತ್ತು ಕ್ಯಾನ್ವಾಸ್ ಸೃಷ್ಟಿಸಲು ಸಾಧ್ಯವಿಲ್ಲದ ಪರಿಸರಗಳಲ್ಲಿ ಮೂಲ ಸಂಯೋಜನೆ ಅನ್ವಯಿಸುತ್ತದೆ.
+SUySL9TXtp1zl5fJKvEs5w [ಚೀನಿ ಕೆಲವಿನ್ಯಾಸಗಳು](../../js/han.js) ಕಾಣಿಸುವ ಸಾಲುಮಾತ್ರ ನಿಯಂತ್ರಿಸುತ್ತವೆ. ಪ್ರತಿ ಜೋಡಿ ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಸಂಖ್ಯೆಗಳು ಅಡ್ಡ ಮತ್ತು ಲಂಬ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಕ್ರಮವಾಗಿ ಸೂಚಿಸುತ್ತವೆ; ಅಂತರವು ಕೆಲವೇರಿಸಲು ಸೂಚಿಸುತ್ತದೆ. ವಿನ್ಯಾಸಗೊಳಿಸದ ಅಕ್ಷರಗಳು ಓದುವ ಕ್ರಮದಲ್ಲಿ ಅಕ್ಷರಾಕಾರದ ದಿಕ್ಕಿನಲ್ಲಿ ವಿಸ್ತರಿಸುತ್ತವೆ; ಸಂಯೋಜಿತ ಅಕ್ಷರಗಳು ಮತ್ತು ಸಂಯೋಜಕ ಲಾಕ್ಷಣ್ಯಗಳು ಪೂರ್ಣ ಗೆರೆಯ ಸಂಯೋಜನೆ ಅಥರಿಸುತ್ತವೆ.
+@README.md/ko/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # 다국어 입체 문자
+Xj0VMiY98y6NPaHrcqZ3qw 번역 텍스트와 기호가 동기화되어 윤곽선 처리되고, 먼저 밑안에 사선을 깔아 낮은 패드와 높은 상부 중공 골격을 들어올린 뒤, 아래에서 위로 실체 색을 주입한다. 합쳐질 때 밑안이 페이드아웃되고, 사선은 밑안 획 내부에만 나타나며 글자 내강은 투명하게 유지된다. 브라우저가 글꼴·합체자·줄바꿈을 담당하며, 다중 줄 텍스트의 들어올림 높이는 실제 글리프 상단 경계로 제한된다
+gIREQg3ihyZqDuyP2889og [입체 워드마크](../../../Word3d/i18n/zh/README.md) 옆에 텍스트만 포함된 `.Brief` 하나를 두면 됩니다. 단독 사용 시 호스트가 디바이스, [워드마크 매개변수](../../../wgpu/draft/letter.js) 및 프레임 루프를 제공합니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ 초기화 전에 `pose`에 글자 표면 그라데이션 3색과 측면 벽 색상을 기록한다. 매 프레임마다 매개변수를 업데이트하고 `draw(progress, force)`를 호출하며, 작성 진행도는 0에서 1을 취한다. 크기, 글꼴, 번역문의 변화는 호스트를 깨워 다시 레이아웃하도록 한다.
+DDNpymJzRNRFZ0EIfnrHdw 캔버스가 제출되면 기존 텍스트 노드를 인계하며, 두 번째 텍스트 레이어를 겹칠 필요가 없다. 호스트가 보이지 않거나 동적 효과를 줄일 때 `hide()`를 호출하고, 언마운트 시 `dispose()`를 호출한다. 빈 텍스트, 여러 노드 콘텐츠, 캔버스를 생성할 수 없는 환경에서는 기존 레이아웃을 그대로 사용한다.
+SUySL9TXtp1zl5fJKvEs5w [한중 문자 획](../../js/han.js)은 표시 순서만 제어한다. 16진수 숫자 한 쌍씩 순차적으로 가로·세로 좌표를 나타내고, 공백은 펜을 떼는 것(필기 정지)을 나타낸다. 설정되지 않은 문자는 읽기 순서대로 글리프를 따라 전개되며, 연결 문자와 조합 문자는 행 전체 레이아웃을 유지한다.
+@README.md/ku/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Nivîsên Sê-alî yên Pirzimanî
+Xj0VMiY98y6NPaHrcqZ3qw Xêzkirina dorê ya wergerîn û nîşana alîfba bi hevbûnê dimeşe: pêşî li kîrîya binê xêzên lêgirtî tên xistin, pelka kêmtir bilind û skeleta vala ya qata jorîn tên bilindkirin, paşê ji jêr ve ber bi jor ve rengê tije tê lêxistin. Dema girtinê kîrîya binê diçe nermî, xêzên lêgirtî tenê di nav xêzên kîrîyê de derdikevin, çavên tîpê serşar tên hiştin. Gerok berpirsiyarê nûsq, girêdan û şikandina rêzê ye; nivîsê pirrêz li gorî kînka jorîn a tîpên rastîn sînora bilindahiya bilindkirinê diparêze.
+gIREQg3ihyZqDuyP2889og Li kêrê [nîşana sê-alî](../../../Word3d/i18n/zh/README.md) yek `.Brief` ku tenê metnê dihewîne bide, bes e. Dema tenê tê bikaranîn, xwebûn cîhaz, [parametrên nîşanê](../../../wgpu/draft/letter.js) û sîkla çarçoveyê peyda dike.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Berî destpêkirinê, sê rengên gradienta tîpî û rengê dîwara alîyî di `pose` de binivîse. Di her çarçoveyê de parametroyan nû bike û `draw(progress, force)` bixe kar; pêşveçûna nivîsînê ji 0 heta 1 digire. Guherîn di mezinahî, font û wergerê de xwedîyê didive ku nû ve rave bike.
+DDNpymJzRNRFZ0EIfnrHdw Piştî ku canvas were şandin, guherîna meşa nivîsê ya orîjînal digire; ne hewce ye ku qatê duyemîn ê nivîsê were zêdekirin. Dema xwedî nêzanebar be an bandorên dînamîk kêm bike `hide()` bixe kar; dema berdanê `dispose()` bixe kar. Metn vala, naverên pir-nodan û hawîrdorên ku canvas nayên çêkirin li gorî ravekirina orîjînal dimînin.
+SUySL9TXtp1zl5fJKvEs5w [Xetên Çînan](../../js/han.js) tenê rêza xuyakirinê kontrol dike. Her cot hejmarên hezexî bi rêzî kordînatên x û y nîşan dikin, valahî nîşana hilandina qelemê ye. Tîpên ku ne hatine veastan bi rêza xwendinê li ser şêweya tîpan belav dibin; ligatûr û nîşaneyên hevkirinê rêzkirinê her lûkekê diparêzin.
+@README.md/ky/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Көп тилдүү көлөмдүү жазуу
+Xj0VMiY98y6NPaHrcqZ3qw Аударма жана глиф белгиси синхрондуу контур менен сызулат: алгачка сызгычты диагоналдык сызыктар менен толтуруу, төмөн жайыкты жана жогорураак капытаң шассити көтөрүү, анан төмөндөн жогору карай толук түстү себүү. Бириктиргенде сызгыч жайылма өчүп кетет, диагоналдык сызыктар сызгычтын штрихтеринин ичинде гана пайда болот, глиф камерасы шафек бойунча калат. Браузер шрифти, лигатураны жана сап которууну камтыйт; көп саптуу текст реалдуу глифтин жогорку чеги боюнча көтөрүү бийиктигин чектейт.
+gIREQg3ihyZqDuyP2889og [үч өлчөмдүү логотип](../../../Word3d/i18n/zh/README.md) жанына текст гана камтыган `.Brief` коюу жетиштүү. Өзүнчө колдонгондо түзмөк, [логотип параметрлери](../../../wgpu/draft/letter.js) жана кадр циклин коочу берет.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Баштоодон мурун `pose` ичи жазуунун бетиндеги үч градиенттүү түс менен каптал дубалдын түсүн жазуу керек. Ар бир кадрда параметрлер жаңыланат жана `draw(progress, force)` чакырылат; жазуу жүрүшү 0дөн 1ге чейин алынат. Өлчөм, шрифт же которуунун өзгөрүшү хостту кайра жайгаштырууга ойготот.
+DDNpymJzRNRFZ0EIfnrHdw Канвас тапшырылгандан кийин баштапкы текст ноду алынат, экинчи текст катмарын үстөбүү зарыл эмес. Хост көрүнбөгөндө же динамикалык эффекттерди азайтканда `hide()` чакырылат, алышканда `dispose()` чакырылат. Бош мазмун, көп тилмекүү контент жана канвас түзө албаган чөйрөнү баштапкы жайгаштырууга калтырат.
+SUySL9TXtp1zl5fJKvEs5w [Кытай сагыштарын](../../js/han.js) гана көрүнүү ирети башкарат. Ар бир жуп он алтылик сандар горизонталдуу жана вертикалдык координаталарды ирет менен билдирет, боштук калемди көтөрүүнү билдирет. Конфигурацияланбаган тамгалар окуу иретинде глифтин бойунча жайылат, лигатура жана бириктиргич символдор бүт саптык жайгаштырууну сактайт.
+@README.md/lo/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ຂໍ້ຄຶ່ນສາມມິຕິຫຼາຍພາສາ
+Xj0VMiY98y6NPaHrcqZ3qw ເສັ້ນແຖບຂອງຂໍ້ຄວາມແລະໂທ້ກອັກສອນແຖບພ້ອມກັນ ຕັ້ງເສັ້ນບໍ່ຊ້ອນໃສ່ສ່ວນຂອງສາກກ່ອນ ຍົກຊັ້ນຕ່ຳກວ່າ ແລະ ເພື່ອນໂຄງຮາກຊ້ອນຂອງສ່ວນຂ້າງເທິ ຈາກນັ້ນບັນທຶກສີແທດຈາກລຸ່ມຂຶ້ນເທິ ໃນເວລາລ້ອມ ສ່ວນຂອງສາກຈະຫຼຸດລົງ ເສັ້ນບໍ່ຊ້ອນຈະປາກົດພຽງໃນສ່ວນຂອງເສັ້ນສາກ ບ່ອນຫວ່າງພາຍໃນອັກສອນຈະຍືດຫຼື້ນ ໂປຣແກຣມເບົາໄວ້ຜູ້ບໍລິການຫຼັກ ແລະ ສັນຖານ ແລະ ແປນເຫຼັກ ໂດຍຕ້ອງປັບແບບຂອງຫຼາຍແຖບຕາມແຕ່ງຂອງອັກສອນຈິງເພື່ອປະກັນສູນຕ້ອງ
+gIREQg3ihyZqDuyP2889og ໄວ້ `.Brief` ທີ່ມີແຕ່ເນື້ອໄຟເກີດ ຢູ່ໃກ້ [ໂທ້ກອັກສອນແບບ 3 ຕົວ](../../../Word3d/i18n/zh/README.md) ກໍ່ພຽງພໍ. ເມື່ອໃຊ້ແບບດຽວ host ຈະໃຫ້ device, [ຄ່າປັບໂທ້ກອັກສອນ](../../../wgpu/draft/letter.js) ແລະ ວົງຈອນເຟຣມ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ກ່ອນເລີ່ມຕົ້ນ ໃຫ້ສີແກ້ວດີ 3 ສີຂອງຕັກໂນໂລຊີ ແລະ ສີຂ້າງ ຢູ່ `pose`. ທຸກແຟມ ລົງມືປັບແກ້ມຕາມ ແລະ ອາໂຈການ `draw(progress, force)`, ຄວາມກ້າວໜ້າການຂຽນ ໃຊ້ 0 ຮອດ 1. ການປ່ຽນຂະໜາດ, ຕັກໂນໂລຊີ ແລະ ຄຳແປ ຈະເຕືອນເຈົ້າພາບໃຫ້ຈັດຊ່ອງໃໝ່.
+DDNpymJzRNRFZ0EIfnrHdw ຫຼັງຈາກ canvas ຖືກ submit ແລ້ວ ຈະເອົາລັບໂນດຂໍ້ຄວາມເດີມ ບໍ່ຕ້ອງຕັ້ງຂໍ້ຄວາມຊັ້ນສອງເພີ່ມເຕີມ. ເວລາເຈົ້າພາບບໍ່ປາກົດ ຫຼື ຫຼຸດຜ່ອນການເຄື່ອນໄຫວ ໃຫ້ຊາກ `hide()`, ເວລາ unmount ໃຫ້ຊາກ `dispose()`. ຂໍ້ຄວາມຫວ່າງ, ລາຍລັກອະໄວຍະວະຫຼາຍໂນດ ແລະ ພື້ນທີ່ທີ່ສ້າງ canvas ບໍ່ໄດ້ ຈະໃຊ້ການຈັດຊ່ອງເດີມ.
+SUySL9TXtp1zl5fJKvEs5w [ເຈັກຊິນ](../../js/han.js) ຕັ້ງໄວ້ໃຫ້ການປາກົດແບບຫວ່າງຕໍ່. ຕາຕະລາງ hex ທຸກຄູ່ ສະແດງ x ແລະ y ຕາມລຳດັບ, ຊ່ອງຫວ່າງໜຶ່ງ ສະແດງການຍົກເທິ. ຕັກໂນໂລຊີທີ່ບໍ່ມີການຕັ້ງໄວ້ ຈະປະກາດຕາມລຳດັບການອ່ານ ຕາມຮູບຕັກໂນໂລຊີ, ຕັກໂນໂລຊີຕໍ່ກັນ ແລະ ສັນຍາລັກປະກົບ ຈະຮັກສາການຈັດຊ່ອງຂອງທັງແຖວ.
+@README.md/lt/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Daugialingis erdvinis tekstas
+Xj0VMiY98y6NPaHrcqZ3qw Vertimo tekstas ir raidžių logotipas kontūruojami sinchroniškai, pagrindui pirmiausia taikomos įbrėžtinės, žemesnė atskirtuvė ir aukštesnis viršutinis tuščias rėmas pakeliami, o po to nuo apačios į viršų užpilama kietoji spalva. Sujungus, pagrindas išbluksta, įbrėžtinės atsiranda tik pagrindinio brėžinio brūkšnių viduje, o raidžių ertmės lieka skaidrios. Naršyklė atsakinga už šriftus, ligatūras ir eilutės keitimą, o kelių eilučių teksto pakėlimo aukštį riboja faktiniai glifų viršutiniai kontūrai.
+gIREQg3ihyZqDuyP2889og Šalia [erdvinio ženklo](../../../Word3d/i18n/zh/README.md) tereikia išdėti tik tekstinį `.Brief` failą. Naudojant atskirai, vedamoji programa pateikia įrenginį, [ženklo parametrus](../../../wgpu/draft/letter.js) ir kadrų ciklą.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Prieš inicializaciją į `pose` įrašykite paviršiaus trijų atspalvių gradientą ir šoninės sienelės spalvą. Kiekviename kadre atnaujinkite parametrus ir iškviekite `draw(progress, force)`; rašymo progresas svyruoja nuo 0 iki 1. Dydžio, šrifto ar vertimo pokyčiai skatina priimančiąją aplinką iš naujo išdėstyti tekstą.
+DDNpymJzRNRFZ0EIfnrHdw Kadru pateikus perimamas pradinis teksto mazgas – antro teksto sluoksnio nebereikia. Kai priimančioji aplinka nematoma arba reikia mažinti dinamikos efektus, iškviekite `hide()`; iškeliant – `dispose()`. Tuščiam tekstui, daugmazgio turiniui ir aplinkoms, kuriose negalima sukurti kadro, taikomas pradinis išdėstymas.
+SUySL9TXtp1zl5fJKvEs5w [Kinių brūkšnių](../../js/han.js) nustatymai valdo tik atsiradimo tvarką. Kiekviroje šešioliktainių skaičių poroje iš eilės nurodytos abscisė ir ordinatė; tarpas reiškia teptuko pakėlimą. Nekonfigūruoti simboliai išskleidžiami skaitymo tvarka pagal glifo formą, ligatūros ir kombinaciniai ženklai išlaiko visos eilutės išdėstymą.
+@README.md/lv/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Multivalodu trīsdimensiju teksts
+Xj0VMiY98y6NPaHrcqZ3qw Teksts un tipogrāfiskās zīmes tiek sinhroni konturēti, vispirms pamatmelnam tiek pārklātas diagonālās līnijas, tad paceltas zemākas starplikas un augstāks augšējais došais karkass, pēc tam no lejas uz augšu tiek ietekināta cietā krāsa. Sapulcējot kopā, pamatmelns izgaismojas, diagonālās līnijas parādās tikai pamatmelna vilkņu iekšpusē, bet burta dobumi paliek caurredzami. Pārlūks atbild par fontu, ligatūrām un rindu pārslēgšanu, daudzrindu teksts pacelšanas augstumu ierobežo pēc faktiskā glifa augšējās malas.
+gIREQg3ihyZqDuyP2889og Blakus [telpiskajam logotipam](../../../Word3d/i18n/zh/README.md) pietiek ar `.Brief` failu, kurā ir tikai teksts. Atsevišķi izmantojot, hosta nodrošina ierīci, [logotipa parametrus](../../../wgpu/draft/letter.js) un kadra ciklu.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Pirms inicializācijas laukā `pose` norāda trīs virsmas gradienta krāsas un sānu sienu krāsu. Katrā kadrā parametri tiek atjaunināti un izsaukta `draw(progress, force)`; rakstīšanas progress ir no 0 līdz 1. Izmēra, fonta vai tulkojuma izmaiņas aktivizē ietverēja pārrakstīšanu.
+DDNpymJzRNRFZ0EIfnrHdw Pēc kanvasa apstiprināšanas tā pārņem sākotnējo teksta mezglu, nav nepieciešams otrs teksta slānis. Ja ietverējs nav redzams vai dinamiskie efekti tiek samazināti, izsauk `hide()`; izlādot, izsauk `dispose()`. Tukšs teksts, multimezglu saturs un vides, kurās nevar izveidot kanvasu, saglabā sākotnējo izkārtojumu.
+SUySL9TXtp1zl5fJKvEs5w [Ķīniešu stieņu](../../js/han.js) kontrole ietekmē tikai parādīšanās secību. Katra sešpadsmitiņu ciparu pāris secīgi apzīmē horizontālo un vertikālo koordinātu; atstarpes nozīmē stieņa pacelšanu. Nekonfigurēti rakstzīmes tiek izvietotas lasīšanas secībā pa glifu; sasaistes un kombinētie simboli saglabā rindu izkārtojumu.
+@README.md/mk/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Многоезични просторни текстови
+Xj0VMiY98y6NPaHrcqZ3qw Преводот и натписите се контурираат синхронизирано. Прво на скицата се нанесуваат дијагонални линии, подигнуваат се пониските подлоги и повисоката горна шупла рамка, а потоа од долу кон горе се внесува тврда боја. При спојување скицата бледне, дијагоналните линии се појавуваат само внатре во потезите на скицата, а утробите на буквите остануваат транспарентни. Прелистувачот ги обработува фонтот, лигатурите и прескокнувањето на ред, а текстот на повеќе линии ја ограничува висината на подигањето според реалниот горен раб на глифот.
+gIREQg3ihyZqDuyP2889og Доволно е да поставите `.Brief` со само текст покрај [3D лого](../../../Word3d/i18n/zh/README.md). При самостојна употреба, хостот обезбедува уред, [параметри на логото](../../../wgpu/draft/letter.js) и циклус на рамки.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Пред иницијализација, во `pose` внесете ги тријата бои од градиентот на лицето и бојата на страничните ѕидови. Секој кадар ажурирајте ги параметрите и повикајте `draw(progress, force)`; напредокот на пишувањето се движи од 0 до 1. Промена на димензија, фонт или превод ќе го разбуди домаќинот за повторно форматирање.
+DDNpymJzRNRFZ0EIfnrHdw По испорката на платното, тоа го презема оригиналниот текстов чвор, без да се налага друг текстов слой. Кога домаќинот е невидлив или треба да се намали анимацијата, повикајте `hide()`; при отстрнување, повикајте `dispose()`. Празни текстови, содржина со повеќе чворови и средини каде не може да се создаде платно продолжуваат со оригиналното форматирање.
+SUySL9TXtp1zl5fJKvEs5w [Кинески потези](../../js/han.js) само го контролираат редоследот на појавување. Секој пар хексадецимални цифри по редослед ги претставува х- и y-координатите, додека празниот простор означува дигање на перото. Карактерите без конфигурација се развиваат по редот на читање врз глифот, а лигатурите и комбинаторните симболи го задржуваат форматирањето на целиот ред.
+@README.md/ml/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ബഹുഭാഷാ മൂലകാലിക അക്ഷരലേഖനം
+Xj0VMiY98y6NPaHrcqZ3qw റൻഡർ ചെയ്ത റേഖയ്ക്കും ഗ്ലൈഫ് ഔട്ട്‌ലൈനിനും ഒരേ സമയത്ത് വരച്ചു ചേർക്കുന്നു; ആദ്യം താഴെയുള്ള മൗലിക രേഖയിൽ ചരിവ് വരകൾ വച്ച് കെട്ടുന്നു, പിന്നെ ഉയരം കുറഞ്ഞ ഷിമ്മുകളും ഉയരം കൂടിയ മുകളിലെ ശൂന്യമായ ഘടനയും മുകളിലേക്ക് ഉയർത്തുന്നു, അതിനു ശേഷം താഴെ മുതൽ മുകളിലേക്ക് നിറക്കളം പൂരിപ്പിക്കുന്നു. ഒത്തു ചേരുമ്പോൾ മൗലിക രേഖ മങ്ങിപ്പോകുന്നു; ചരിവ് വരകൾ മൗലിക രേഖയുടെ വരകളുടെ ഉൾക്കുള്ളിലെ മാത്രം കാണപ്പെടുന്നു; അക്ഷശൂന്യത സുതാര്യമായി തുടരുന്നു. ബ്രൗസർ അക്ഷരശൈലി, ലിഗറ്റേറുകൾ, വരി ഓട്ടം എന്നിവയ്ക്ക് ഉത്തരവാദി; പല വരിയുള്ള റേഖയുടെ ഉയരം പരിമിതി, യഥാർത്ഥ ഗ്ലൈഫിന്റെ മുകളിലെ വര പ്രകാരം നിശ്ചയിക്കുന്നു.
+gIREQg3ihyZqDuyP2889og [ത്രിമാന അക്ഷലേഖനത്തിന്](../../../Word3d/i18n/zh/README.md) അടുത്ത് അക്ഷരം മാത്രമുള്ള ഒരു `.Brief` വെച്ചാൽ മതി. ഒറ്റയ്ക്ക് ഉപയോഗിക്കുമ്പോൾ ഹോസ്റ്റ് ഉപകരണവും [അക്ഷലേഖന പരാമീറ്ററുകളും](../../../wgpu/draft/letter.js) ഫ്രെയിം ലൂപ്പും നൽകുന്നു.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Initialization മുൻപ് `pose`-ൽ letter gradient-ന്റെ മൂന്ന് നിറങ്ങളും side wall നിറവും നൽകണം. ഓരോ frame-ലും parameters update ചെയ്ത് `draw(progress, force)` call ചെയ്യുന്നു; stroke progress 0 മുതൽ 1 വരെ. Size, font, translation മാറ്റങ്ങൾ host-നെ re-layout ചെയ്യാൻ ഉണർത്തുന്നു.
+DDNpymJzRNRFZ0EIfnrHdw Canvas commit ചെയ്ത ശേഷം original text node-നെ take over ചെയ്യുന്നു; രണ്ടാം text layer വേണ്ടതില്ല. Host display ചെയ്യപ്പെടാത്തപ്പോൾ അല്ലെങ്കിൽ dynamic effects കുറയ്ക്കേണ്ടപ്പോൾ `hide()` call ചെയ്യുന്നു; unmount ചെയ്യുമ്പോൾ `dispose()` call ചെയ്യുന്നു. खाली text, multi-node content, canvas create ചെയ്യാനാവാത്ത environments എന്നിവയിൽ original layout തുടരുന്നു.
+SUySL9TXtp1zl5fJKvEs5w [Chinese strokes](../../js/han.js) reveal order മാത്രം control ചെയ്യുന്നു. ഓരോ hex digit pair-ഉം x, y coordinate ആയി കാണിക്കുന്നു; space = pen lift. Configure ചെയ്യാത്ത characters reading order പ്രകാരം glyph-ൽ spread ചെയ്യുന്നു; cursive joins, combining marks എന്നിവ full-line layout നിലനിർത്തുന്നു.
+@README.md/mn/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Олон хэлний гурван хэмжээст текст
+Xj0VMiY98y6NPaHrcqZ3qw Орчуулсан текст глфүүдтэй нийтлэн контур хийнэ. Эхлээд суурь зураг дээр диагональ шугамуудыг тавина, дараа нь богины зай баригч болон илүү өндөр дээд давхарын хоосон бүтцийг өргөн, дооноос дээш хуулга өнгөөр дүүргэнэ. Хаагдлах үед суурь зураг намбаж харагдах ба диагональ шугамууд зөвхөн суурь зураасны дотор хэсэгт харагдах, тэмдэгийн дотор хэсэг нэвчилттэй хэвээр үлдэнэ. Өнгөгч гэрэг, холбоос бичлэг, мөр солихыг хариуцах ба олон мөр текстийн дээш өргөх өндрийг бодит глфын дээд хилээр хязгаарлана.
+gIREQg3ihyZqDuyP2889og [Гэдрэг логотип](../../../Word3d/i18n/zh/README.md)-ийн зэрэгцээ текст зэгүүдтэй `.Brief`-ийг байрлуулахад хангалттай. Өөрөө нь ашиглах үед хост нь төхцөрмөл, [логотипын параметрүүд](../../../wgpu/draft/letter.js) болон фреймийн мөчлөгийг нийлүүлнэ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Эхлүүлэхээс өмнө `pose`-д үсгийн гадаргуугийн өнгө шилжилтийн гурван өнгө ба хажуугийн өнгө бичнэ. Фрейм бүрд параметрийг шинэчилж `draw(progress, force)` дуудана; бичлэгийн явц 0-оос 1 хүртэл авагдана. Хэмжээ, үсгийн тэмдэг болон орчуулга өөрчлөгдвөл хостыг шинэчилж мөрлүүлэхэд сэрүүлэнэ.
+DDNpymJzRNRFZ0EIfnrHdw Канвас илгээгдсний дараа эх текстийн нүдтийг авч, оролтын давхargasг дурьдах шаардлагагүй. Хост харагдахгүй эсвэл динамик эффект багасахад `hide()` дуудана, устгахад `dispose()` дуудана. Хоосон текст, олон нүдтийн агуулга, канвас бүрдүүлж чадахгүй орчинд эх мөрлөлийг хэрэглэснээр үлдэнэ.
+SUySL9TXtp1zl5fJKvEs5w [Хятад үсгийн зураг](../../js/han.js) зөвхөн ил рүүн дарааг удирдана. 16-ын тооллын системийн тоо хосууд эгш-босоо координатыг эгш дарааллаар илгүүлнэ, заавсар тэмдэг бичлэг дээш босохыг илгүүлнэ. Тохируулаагүй тэмдэг нь уншлага дарааллаар үсгийн хэлбэр хэсэгтэй тавигдана; холбогдсон бичлэг болон нэгдсэн тэмдэг нь бүхэл мөрлөлийг хадгална.
+@README.md/mr/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # बहुभाषिक त्रिमितीय अक्षरे
+Xj0VMiY98y6NPaHrcqZ3qw अनुवादित मजकूर आणि ग्लायफ समकालीन आउटलाइन करतात; आधी पायवाकडीवर डायगोनल रेषा पसरवतात, नंतर कमी-जास्त वाशर आणि उंच वरची खोकली कंकाल उचलतात, आणि खालून वर ठोस रंग ओतला जातो. एकत्रीकरण होताना पायवाकड हळूहळू नाहीशी होते; डायगोनल रेषा फक्त पायवाकडीच्या स्ट्रोकच्या आत दिसतात, ग्लायफ कॅव्हिटी पारदर्शक राहतात. ब्राउझर फॉन्ट, लिगचर आणि ओळबदल हा जबाबतोडी घेतो; बहुओळी मजकूरात उचलण्याची उंची खऱ्या ग्लायफच्या वरच्या कडेनुसार मर्यादित असते.
+gIREQg3ihyZqDuyP2889og त्रिमितीय शीर्षक [त्रिमितीय शीर्षक](../../../Word3d/i18n/zh/README.md) च्याजवळ फक्त टेक्स्ट असलेला एक `.Brief` ठेवणे पुरेसे आहे. स्वतंत्र वापरात होस्ट डिव्हाइस, [शीर्षक पॅरामीटर्स](../../../wgpu/draft/letter.js) आणि फ्रेम लूप आपणतो.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ इनिशायझेशनपूर्वी `pose` मध्ये अक्षर-पृष्ठ ग्रेडियंटचे तीन रंग आणि बाजूच्या भितींचा रंग लिहा. प्रत्येक फ्रेममध्ये पॅरामीटर अपडेट करून `draw(progress, force)` कॉल करा; लेखन प्रगती 0 ते 1 मधे घ्या. आकार, लिपी किंवा अनुवादित मजकुरातील बदल होस्टला पुनर्व्यवस्थापनासाठी जागृत करतात.
+DDNpymJzRNRFZ0EIfnrHdw कॅनव्हास सबमिट झाल्यानंतर मूळ टेक्स्ट नोडचे नियंत्रण घेतले जाते; दुसरा मजकूर-थर वर ठेवण्याची गरज नाही. होस्ट दिसत नसल्यास किंवा गतिशील प्रभागांची संख्या कमी असल्यास `hide()` कॉल करा, अनइन्स्टॉल करताना `dispose()` कॉल करा. रिकाम्या मजकुरासाठी, बहु-नोड सामग्रीसाठी आणि कॅनव्हास तयार करू न शकणाऱ्या वातावरणांसाठी मूळ लेआउट वापरले जाते.
+SUySL9TXtp1zl5fJKvEs5w [मनींद्रीय आखरे](../../js/han.js) फक्त प्रकट होण्याची क्रमिक ترتीब नियंत्रित करतात. प्रत्येक हिरोदशमलब जोडी अनुक्रमे क्षैतिज आणि उभे निर्देशांक दर्शवितो; रिकामी जागा म्हणजे ब्रश उचलणे. कॉन्फिगर न केलेली अक्षरे वाचन-क्रमाने अक्षररूपाच्या दिशेने उलगडले जातात; जोडलेली लिपी आणि संयुक्त चिन्हे पूर्ण ओळीचे लेआउट राखतात.
+@README.md/ms/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Teks 3D Pelbagai Bahasa
+Xj0VMiY98y6NPaHrcqZ3qw Terjemahan dan tanda glif diserakan secara serentak; susun dahulu garis pepenjuru pada lapisan draf, angkat pelapik yang lebih rendah dan rangka berlubang lapisan atas yang lebih tinggi, kemudian suntih warna pepejal dari bawah ke atas. Semasa digabungkan, lapisan draf pudar; garis pepenjuru hanya muncul di dalam strok lapisan draf, manakala ruang glif kekal telus. Pelayar menguruskan fon, ligatur dan turun baris; teks berbilang baris membatasi tinggi angkat mengikut tepi atas glif sebenar.
+gIREQg3ihyZqDuyP2889og Cukup letakkan satu `.Brief` yang hanya mengandungi teks di sebelah [logotip kata 3D](../../../Word3d/i18n/zh/README.md). Apabila digunakan secara berasingan, hos menyediakan peranti, [parameter logotip kata](../../../wgpu/draft/letter.js) dan gelung bingkai.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Sebelum penginisialisasian, tulis tiga warna gradien permukaan dan warna dinding sisi ke dalam `pose`. Setiap bingkai, kemas kini parameter dan panggil `draw(progress, force)`; kemajuan penulisan merentasi 0 hingga 1. Perubahan saiz, fon, dan terjemahan akan membangkitkan hos untuk menyusun semula.
+DDNpymJzRNRFZ0EIfnrHdw Selepas kanvas dihantar, ia mengambil alih nod teks asal tanpa memerlukan lapisan teks kedua. Panggil `hide()` apabila hos tidak kelihatan atau untuk mengurangkan kesan dinamik, dan panggil `dispose()` semasa pelepasan. Teks kosong, kandungan berbilang nod, dan persekitaran yang tidak dapat mewujudkan kanvas terus menggunakan susun atur asal.
+SUySL9TXtp1zl5fJKvEs5w [Strok Mandarin](../../js/han.js) hanya mengawal urutan penampilannya. Setiap pasangan digit heksadesimal mengikutnya menunjukkan koordinat melintang dan menegak; spasi menandakan mengangkat pen. Aksara yang tidak dikonfigurasikan dikembangkan mengikut urutan bacaan di sepanjang gergam, dan strok bersambung serta simbol gabungan mengekalkan susunan baris penuh.
+@README.md/my/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # မိုက်တော့ဘာသာ သုံးဘက်မျက်နှာ စာ
+Xj0VMiY98y6NPaHrcqZ3qw ပြန်လည်ရှင်းလင်းထားသော စာနှင့် logotype တို့ကို တစ်ပြိုင်နက်တည်း outline လုပ်ပြီး၊ draft layer ပေါ်တွင် ချောင်းလိုင်းများ တင်ကာ၊ ပိုတိုသော pad နှင့် ပိုမြင့်သော အထက်ပိုင်း hollow skeleton ကို မြှောက်တင်ပြီး၊ အောက်မှ မြင့်သို့သို့ solid color ထည့်သွင်းသည်။ ပေါင်းစည်းသောအခါ draft layer ထိန်လွန်သွားပြီး၊ ချောင်းလိုင်းများ draft layer ၏ stroke အတွင်းပိုင်းတွင်သာ ပေါ်လွင်ကာ၊ counter များ မမြင်ရသော သဘောမျိုး ဖစ်သည်။ browser သည် font, cursive နှင့် line wrapping ကို ဆောင်ရွက်ပြီး၊ များသော line များပါသော စာတမ်းတွင် glyph များ၏ အမှန်တကယ် အပေါ်အနားဖြင့် မြင့်တင်အမြင့်ကို ကန့်သတ်သည်။
+gIREQg3ihyZqDuyP2889og [3D လိုဂိုတိပ်](../../../Word3d/i18n/zh/README.md) ဘေးမှာ စာသားပဲပါဝင်တဲ့ `.Brief` တစ်ခုထားရုံပါပဲ။ တစ်ခုတည်းသုံးတဲ့အခါ host က device၊ [လိုဂိုတိပ်လက်စွက်](../../../wgpu/draft/letter.js) နဲ့ frame loop တို့ကို ပေးမယ်။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ initialization မတိုင်မီအထိ `pose` တွင် မျက်နှာပြင် gradient အရောင်သုံးမျိုးနှင့် အနားဘက်အရောင်များကို ရိုက်ထည့်ပါ။ ဖရိမ်တိုင်းတွင် parameters များကို update လုပ်ပြီး `draw(progress, force)` ကို ခေါ်ဆိုသည်။ ရေးသားမှု progress သည် 0 မှ 1 အထိ ယူသည်။ size၊ font နှင့် ဘာသာပြန် ပြောင်းလဲမှုများသည် host ကို re-layout ပြန်လည်လုပ်ရန် ပိုင်းဖြစ်စေသည်။
+DDNpymJzRNRFZ0EIfnrHdw canvas submit ဖြစ်ပြီးနောက် မူရင်း text node ကို လက်ခံယူပြီး စာသားအလွှာနုတ် တစ်လွှာ ထပ်တူလိုအပ်မှုမရှိပါ။ host မမြင်နိုင်သောအခါ သို့မဟုတ် dynamic effects ကို လျှော့ချလိုသောအခါ `hide()` ကို ခေါ်ဆိုပြီး၊ unmount ၎င်းအခါ `dispose()` ကို ခေါ်ဆိုသည်။ သားသွက်သားဝါ၊ multi-node content နှင့် canvas မဖန်တီးနိုင်သော ပတ်ဝန်းကျင်များတွင် မူရင်း layout ကို အသုံးပြုမည်။
+SUySL9TXtp1zl5fJKvEs5w [ကီချိန်း ပုံတိုက်](../../js/han.js) သည် ပေါ်လွင်မှုအလိုက်အတိုင်းအတာကိုသာ ထိန်းချုပ်သည်။ hex digit တစ်စုံတစ်တွဲ တစ်ခုချင်းစီသည် horizontal နှင့် vertical coordinate များကို တိုက်ဆိုင်ပြီး၊ space သည် pen lift ကို ဖော်ပြသည်။ မဖွဲ့စည်းထားသော characters များသည် reading order နှင့် glyph အလိုက် ဖြန့်ဝေပြီး၊ ligatures နှင့် combining characters များသည် full-line layout ကို ထိန်းသိမ်းသည်။
+@README.md/ne/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # बहुभाषी त्रि-आयामिक पाठ
+Xj0VMiY98y6NPaHrcqZ3qw पुनरांश र वर्ण-चिन्हहरूले एकै बेला स्ट्रोक हुन्छन्; पहिले तलको खस्रोमा तिर्यक रेखाहरू चढाइन्छन्, त्यसपछि छोटो पैड र माथिल्लो उच्चो खोखलो ढाँचा माथि उठाइन्छ, र तलबाट माथि ठोस रंग भरिन्छ। बन्द हुँदा तलको खस्रो म्लान हुन्छ, तिर्यक रेखाहरू खस्रोका स्ट्रोकभित्र मात्र देखिन्छन्, र वर्ण-हावास पारदर्शी रहन्छ। ब्राउजरले फन्ट, लिगचर र पंक्ति-विभाजन संभाल्छ; बहुपंक्ति अक्षरमा वास्तविक ग्लाइफको माथिल्लो किनारा अनुसार उचाइ सीमित गरिन्छ।
+gIREQg3ihyZqDuyP2889og [त्रि-आयामिक वर्डमार्क](../../../Word3d/i18n/zh/README.md) को छानेमा पाठ मात्र भएको एउटा `.Brief` राख्ने पुग्छ। एक्लौ सिन्हा प्रयोग गर्दा होस्टले उपकरण, [वर्डमार्क प्यारामिटर](../../../wgpu/draft/letter.js) र फ्रेम लुप प्रदान गर्दछ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ इनिशलाइजाइज गर्नुअघि `pose` मा ग्लिफ ग्रेडिएन्टका तीन रङ र पक्ष-पिरहाम रङ लेख्नुहोस्। प्रत्येक फ्रेममा पैरामिटर अद्यावधिक गरी `draw(progress, force)` call गर्नुहोस्, लेखन प्रगति 0 देखि 1 सम्म हुन्छ। आकार, फन्ट वा अनुवादमा परिवर्तन भएमा होस्टलाई थर्चाएर पुनः लेआउट गराइन्छ।
+DDNpymJzRNRFZ0EIfnrHdw क्यानभ्यास submit भएपछि मूल पाठ नोड कब्जा गरिन्छ, दोस्रो तह पाठ राख्नु पर्दैन। होस्ट देखिने नभएको वा डाइनामिक प्रभाव घटाउने बेला `hide()` call गर्नुहोस्, अनइन्सटाल गर्दा `dispose()` call गर्नुहोस्। खाली कोपिय, बहु-नोड कन्टेंट, वा क्यानभ्यास सिर्जना गर्न नसकिने वातावरणमा मूल लेआउट नै प्रयोग गरिन्छ।
+SUySL9TXtp1zl5fJKvEs5w [चीनी स्ट्रोक](../../js/han.js) ले केवल प्रकट हुने क्रम मात्र नियन्त्रण गर्छ। प्रत्येक जोडी हेक्साडेसिमल अङ्कले क्रमशः X र Y निर्देशक जनाउँछ, खाली ठाउँले पेन उठाइ जनाउँछ। सेट नभएका अक्षरहरू पढ्ने क्रममा ग्लिफ अनुसार प्रसार हुन्छन्, लिगचर र संयोजन चिन्हहरूले सम्पूर्ण पङ्क्ति लेआउट जोगाउँछन्।
+@README.md/nl/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Meertalige 3D-tekst
+Xj0VMiY98y6NPaHrcqZ3qw De vertaalde tekst en de typografische markeringen worden gelijktijdig omlijnd. Eerst wordt de onderlaag met schuine hatching gevuld, daarna worden de lagere shims en de hogere bovenliggende holle structuur omhoog getrokken, waarna van onder naar boven een solide vulkleur wordt ingespoten. Bij het samenvoegen vervaagt de onderlaag; de hatching verschijnt uitsluitend binnen de streken van de onderlaag, en de letterhollen blijven transparant. De browser is verantwoordelijk voor lettertypes, ligaturen en regelafbreking. Bij meervoudige tekstregels wordt de verheffingshoogte beperkt door de feitelijke bovenrand van de lettervormen.
+gIREQg3ihyZqDuyP2889og Plaats naast het [3D-woordmerk](../../../Word3d/i18n/zh/README.md) gewoon een `.Brief` met alleen tekst. Bij losstandig gebruik zorgt de host voor het apparaat, de [woordmerkparameters](../../../wgpu/draft/letter.js) en de framecyclus.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Schrijf vóór initialisatie de drie gradatiekleuren van het lettervlak en de zijwandkleur in `pose`. Bij elke frame worden de parameters bijgewerkt en `draw(progress, force)` aangeroepen; de schrijfvoortgang loopt van 0 tot 1. Wijzigingen in formaat, lettertype en vertaling activeren de host om opnieuw te formatteren.
+DDNpymJzRNRFZ0EIfnrHdw Nadat het canvas is verzonden, neemt het de oorspronkelijke tekstknop over; een tweede tekstlaag is niet nodig. Roep `hide()` aan wanneer de host onzichtbaar is of dynamische effecten verminderd moeten worden, en `dispose()` bij het demonteren. Lege teksten, inhoud met meerdere knopen en omgevingen waarin geen canvas kan worden aangemaakt, behouden de oorspronkelijke opmaak.
+SUySL9TXtp1zl5fJKvEs5w [Chinese haaks](../../js/han.js) sturen alleen de volgorde van verschijnen. Elk paar hexadecimale cijfers geeft achtereenvolgens de horizontale en verticale coördinaat aan; een spatie betekent opheffen van de pen. Ongeconfigureerde tekens worden in leesvolgorde langs de glif ontwikkeld; verbindingen en combinatekens behouden de regelopmaak.
+@README.md/nn/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Fleirspråkleg 3D-tekst
+Xj0VMiY98y6NPaHrcqZ3qw Oversettjinga og glyfen blir samstundes konturert. Først leggast skågande linjer på grunnutkastet, deretter vert dei lågare underleggjene og den høgare aukne øvra rammen hevde, og sidan vert fast farge innsprøyt frå botn og opp. Ved lukkinga svakar grunnutkastet av, dei skågande linjene visast berre innafor strøka i grunnutkastet, og kontrastromet held seg gjennomsiktig. Nettlesaren handterer skrifttype, sammenbinding og linjeskift, og heivinga av fleirradtekst er avgrensa av den faktiske øvrekanten av glyfen.
+gIREQg3ihyZqDuyP2889og Det er nok å leggje ein tekstber `.Brief` ved sida av [tredimensjonalt skriftmerket](../../../Word3d/i18n/zh/README.md). Når han brukast aleine, gjev verten utstyret, [skriftmerkeparametrane](../../../wgpu/draft/letter.js) og rammekretsløypa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Før initialisering skriv dei tre gradientfargane for bokstavflata og farga på sideveggene inn i `pose`. Kvar ramm opdaterar du parametane og kallar `draw(progress, force)`, der skriveprogressen går frå 0 til 1. Endringar i storleik, skrifttype og oversetjing vekkar verten til å gjere om setjinga.
+DDNpymJzRNRFZ0EIfnrHdw Etter at canvasen er sendt inn, tek han over den opphavlege tekstnoden utan at ein må leggje eit anna tekstlag ovanpå. Kall `hide()` når verten er usynleg eller når ein vil redusere dynamiske effektar, og kall `dispose()` ved unmount. Tomt innhald, fleirnodar og miljø der ein ikkje kan opprette ein canvas følgjer den opphavlege setjinga.
+SUySL9TXtp1zl5fJKvEs5w [Kinesiske strek](../../js/han.js) handterer berre rekkjefølgja for korleis dei dukkar opp. Kvart par med heksadesimaltal syner på kvarandre x- og y-koordinatar, og mellomrom betyr at pennen løftast. Teikn som ikkje er konfigurerte, utviklast i leserekkefølge langs glyfane, medan ligaturar og kombinasjonsteikn held heile linja i setjing.
+@README.md/no/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Multispråklig 3D-tekst
+Xj0VMiY98y6NPaHrcqZ3qw Oversettelsen og ordmerket kontureres synkront. Først legges diagonale streker på grunnutkastet, deretter løftes de lavere underleggene og det høyere hule rammeverket over, og til slutt injiseres fast farge fra nedenfra. Ved sammenslåing falmer grunnutkastet, diagonale streker vises kun i grunnutkastets stregers indre, og konterene forblir gjennomsiktige. Nettleseren håndterer skrifttyper, ligaturer og linjeombryting; flerrekkst tekst begrenser løftehøyden etter glifvenes faktiske øvre kant.
+gIREQg3ihyZqDuyP2889og Plasser bare en `.Brief` som kun inneholder tekst ved siden av [3D-logoen](../../../Word3d/i18n/zh/README.md). Når den brukes alene, leverer verten enheten, [logoparametrene](../../../wgpu/draft/letter.js) og rammesløypen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Skriv de tre overflategradientfargene og veggfargen i `pose` før initialisering. Oppdater parametrene hver ramm og kaller `draw(progress, force)`; skrivefremskrittet ligger mellom 0 og 1. Endringer i størrelse, skrifttype og oversettelse vekker verten til å legge ut på nytt.
+DDNpymJzRNRFZ0EIfnrHdw Etter innsending overtar lerretet den opprinnelige tekstenoden, så det kreves ikke et sekundært tekstlag. Kall `hide()` når verten er usynlig eller dynamiske effekter skal reduseres, og `dispose()` ved avlasting. Tom tekst, innhold med flere noder og miljøer der et lerret ikke kan opprettes, beholder den opprinnelige typografien.
+SUySL9TXtp1zl5fJKvEs5w [Kinesiske strek](../../js/han.js) styrer kun fremvisningsrekkefølgen. Hvert par av hexadecimaltall angir henholdsvis x- og y-koordinat, og mellomrom betyr at pennen løftes. Ukonfigurerte tegn utfoldes i lese-rekkefølge langs glifform, mens ligaturer og sammensatte symboler beholder linjeverv.
+@README.md/or/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ବହୁଭାଷୀ ତୃ-ମାତ୍ରିକ ଅକ୍ଷର
+Xj0VMiY98y6NPaHrcqZ3qw ଅନୁବାଦିତ ଟେକ୍ସଟ୍ ଓ ଗ୍ଲାଇଫ୍ ସମକାଳୀନ ଭାବରେ ଅଙ୍କିତ ହୁଏ; ପ୍ରଥମେ ଭୂମି-ଡ୍ରାଫ୍ଟ ଉପରେ ହ୍ୟାଚିଂ ରେଖା ଲଗାଯାଏ, ତା'ପରେ ତଳର କମ୍ ଉଚ୍ଚତାର ଶିମ୍ ଓ ଉପରିସ୍ତରର ଅଧିକ ଉଚ୍ଚ ଖାଲି ଫ୍ରେମ୍ ଉଠାଯାଏ, ତା'ପରେ ତଳରୁ ଉପରକୁ ସଲିଡ୍ ରଙ୍ଗ ଭର୍ତ୍ତି କରାଯାଏ। ମିଳନ ସମୟରେ ଭୂମି-ଡ୍ରାଫ୍ଟ ଫେଡ୍-ଆଉଟ୍ ହୁଏ, ହ୍ୟାଚିଂ ରେଖା କେବଳ ଭୂମି-ଡ୍ରାଫ୍ଟର ସ୍ଟ୍ରୋକ୍ ଭିତରେ ଦେଖାଯାଏ, ଗ୍ଲାଇଫ୍ କାଉଣ୍ଟର୍ ସ୍ପଷ୍ଟ ରହେ। ବ୍ରାଉଜର ଫଣ୍ଟ, ଲିଗେଚର୍ ଏବଂ ଲାଇନ୍-ବ୍ରେକିଂ ଦାୟିତ୍ୱରେ ଅଛି; ବହୁ-ଲାଇନ୍ ଟେକ୍ସଟ୍ ପାଇଁ ପ୍ରକୃତ ଗ୍ଲାଇଫ୍‌ର ଉପର କାନ୍ଥା ଅନୁଯାୟୀ ଉଚ୍ଚତା ସୀମାବଦ୍ଧ କରାଯାଏ।
+gIREQg3ihyZqDuyP2889og [ତି ଦିଗୀୟ ଅକ୍ଷର ଲେବଲ୍](../../../Word3d/i18n/zh/README.md) ସାମିପରେ କେବଳ ପାଠ୍ୟ ସମ୍ବଳନ ଗୋଟିଏ `.Brief` ରଖିଲେ ପର୍ଯ୍ୟାପ୍ତ। ସ୍ୱତନ୍ତ୍ର ଭାବରେ ବ୍ୟବହାର କଲେ ହଷ୍ଟ୍ ଡିଭାଇସ୍, [ଅକ୍ଷର ପାରାମିଟର](../../../wgpu/draft/letter.js) ଏବଂ ଫ୍ରେମ୍ ଲୁପ୍ ଉପସ୍ଥାପନ କରେ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ଆରମ୍ଭିକ ସମୟରେ `pose` ଠାରେ ଅକ୍ଷର-ସ୍ଥିତିକ ଗ୍ରେଡିଏଣ୍ଟର ତିନି ରଙ୍ଗ ଏବଂ ପାର୍ଶ୍ୱ-ଦିୱାଲ୍ ରଙ୍ଗ ଲେଖନ୍ତୁ। ପ୍ରତି ଫ୍ରେମ୍‌ରେ ପାରାମିଟର ଅପଡେଟ୍ କରି `draw(progress, force)` କଲ। ଲେଖା-ପ୍ରଗତି 0 ରୁ 1 ପର୍ଯ୍ୟନ୍ତ। ଆକାର, ଫଣ୍ଟ୍ ଏବଂ ଅନୁବାଦରେ ପରିବର୍ତ୍ତନ ହେଲେ ହଷ୍ଟ୍‌କୁ ପୁନର୍ବିନ୍ୟାସ ପାଇଁ ଡକାଯାଏ।
+DDNpymJzRNRFZ0EIfnrHdw କାନ୍ଭାସ୍ ଦାଖଲ ପରେ ମୂଳ ପାଠ୍ୟ-ନୋଡ୍ ଗ୍ରହଣ କରେ, ଦ୍ୱିତୀୟ ପାତ୍ର ପାଠ୍ୟ ଡାକନ୍ତ ଆବଶ୍ୟକ ନାହିଁ। ହଷ୍ଟ୍ ଦୃଶ୍ୟମାନ ନହେଲେ କିମ୍ବା ଗତିଶୀଳ ପ୍ରଭାବ କମିଗଲେ `hide()` କଲ, ଅନଳୋଡ୍ ସମୟରେ `dispose()` କଲ। ଖାଲି ପାଠ୍ୟ, ବହୁ-ନୋଡ୍ ବିଷୟବସ୍ତୁ ଏବଂ କାନ୍ଭାସ୍ ନିର୍ମାଣ ସମ୍ଭବ ନହେବା ପରିବେଶରେ ମୂଳ ବିନ୍ୟାସ ବ୍ୟବହାର କରାଯାଏ।
+SUySL9TXtp1zl5fJKvEs5w [ଚୀନୀ ଅକ୍ଷର-ମାଠପା](../../js/han.js) କେବଳ ପ୍ରକାଶ କ୍ରମ ନିୟନ୍ତ୍ରଣ କରେ। ପ୍ରତି ଯୁଗଳ ହେକ୍ସାଡେସିମାଲ୍ ସଂଖ୍ୟା ଯଥାକ୍ରମେ ଅବୃତ୍ତ ଏବଂ ଅଧୃତ୍ତ ସମ୍ପ୍ରକାର ଦର୍ଶାଏ, ବାକସ୍ କଲମ ଉଠାଇବା ଦର୍ଶାଏ। ଗୃହୀତ ନହେଉଥିବା ଅକ୍ଷର ପାଠ୍ୟ-କ୍ରମ ଅନୁସାରେ ଗ୍ଳାଇଫ୍ ଅନୁସରଣରେ ବିସ୍ତାର କରେ; ଲିଗେଚର ଏବଂ ସଂଯୋଜ୍ୟ ଚିହ୍ନ ସମ୍ପୂର୍ଣ୍ଣ ଧଡ଼ି ବିନ୍ୟାସ ବଜାୟ ରଖେ।
+@README.md/pa/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ਬਹੁ-ਭਾਸ਼ਾਈ ਤਿ-ਅਨੁਕੋਲ ਅੱਖਰ
+Xj0VMiY98y6NPaHrcqZ3qw ਅਨੁਵਾਦ ਅਤੇ ਲੇਬਲ ਨਾਲ ਸਮਕਾਲੀ ਔਕਲਾਈਨ ਡਰਾਇੰਗ, ਪਹਿਲਾਂ ਅਧਾਰ ਡ੍ਰਾਫਟ 'ਤੇ ਤਿਰछੀਆਂ ਰੇਖਾਵਾਂ ਫੈਲਾਈਏ, ਛੋਟੇ ਸਪੇਸਰ ਅਤੇ ਵੱਧ ਉੱਚੇ ਉੱਪਰਲੇ ਖਾਲੀ ਫ੍ਰੇਮਵਰਕ ਨੂੰ ਉੱਠਾਏ, ਫਿਰ ਹੇਠ ਤੋਂ ਉੱਪ ਵੱਲ ਠੋਸ ਰੰਗ ਭਰਿਆ ਜਾਵੇ। ਜੋੜਦੇ ਸਮੇਂ ਅਧਾਰ ਡ੍ਰਾਫਟ ਹੜਾਹਰ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਿਰछੀਆਂ ਰੇਖਾਵਾਂ ਸਿਰਫ਼ ਅਧਾਰ ਡ੍ਰਾਫਟ ਦੀਆਂ ਤੁੰਗੀਆਂ ਦੇ ਅੰਦਰ ਹੀ ਦਿਖਦੀਆਂ ਹਨ, ਅੱਖਰ ਦੇ ਆਇਨੇ ਸੁਪਤਰਤ ਰਹਿੰਦੇ ਹਨ। ਬ੍ਰਾਊਜ਼ਰ ਫੌਂਟ, ਜੁੜੀ ਲਿਖਾਈ ਅਤੇ ਲਾਈਨ ਵ੍ਰੈਪਿੰਗ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਹੈ, ਬਹੁ-ਲਾਈਨ ਟੈਕਸਟ ਲਈ ਵਾਸਤਵਿਕ ਗਲਿਫ਼ ਦੇ ਉੱਪਰਲੇ ਕਿਨਾਰੇ ਨਾਲ ਉੱਚਾਈ ਸੀਮਿਤ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+gIREQg3ihyZqDuyP2889og [ਤਿਮਾਨੀ ਲਿਖਾਈ-ਚਿੰਨ੍ਹ](../../../Word3d/i18n/zh/README.md) ਦੇ ਨੇੜੇ ਸਿਰਫ਼ ਟੈਕਸਟ ਵਾਲਾ ਇੱਕ `.Brief` ਰੱਖਣਾ ਕਾਫ਼ੀ ਹੈ। ਇਕੱਲ੍ਹ ਵਰਤਦੇ ਸਮੇਂ ਹੋਸਟ ਡਿਵਾਈਸ, [ਲਿਖਾਈ-ਚਿੰਨ੍ਹ ਪੈਰਾਮੀਟਰ](../../../wgpu/draft/letter.js) ਅਤੇ ਫਰੇਮ ਲੂਪ ਸਪੁਰਦ ਕਰਦਾ ਹੈ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ਸ਼ੁਰੂਆਤ ਤੋਂ ਪਹਿਲਾਂ `pose` 'ਤੇ ਛਾਪੇ ਗ੍ਰੇਡੀਐਂਟ ਦੇ ਤਿੰਨ ਰੰਗ ਅਤੇ ਸਾਈਡ ਵਾਲ ਦਾ ਰੰਗ ਲਿਖੋ। ਹਰ ਫਰੇਮ 'ਤੇ ਪੈਰਾਮੀਟਰ ਅੱਪਡੇਟ ਕਰੋ ਅਤੇ `draw(progress, force)` ਕਾਲ ਕਰੋ; ਲਿਖਣ ਦੀ ਪ੍ਰਗਤੀ 0 ਤੋਂ 1 ਲਈ ਜਾਂਦੀ ਹੈ। ਆਕਾਰ, ਫੰਟ ਅਤੇ ਅਨੁਵਾਦ ਵਿੱਚ ਬਦਲਾਅ ਹੋਸਟ ਨੂੰ ਦੁਬਾਰਾ ਲੇਆਉਟ ਕਰਨ ਲਈ ਜਗਾਉਂਦਾ ਹੈ।
+DDNpymJzRNRFZ0EIfnrHdw ਕੈਨਵਾਸ ਜਮ੍ਹਾਂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੂਲ ਟੈਕਸਟ ਨੋਡ ਨੂੰ ਹੱਥ ਵਿੱਚ ਲੋ; ਦੂਜੇ ਪਰਤ ਦਾ ਟੈਕਸਟ ਰੱਖਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਹੋਸਟ ਦਿਸਾਣ ਯੋਗ ਨਾ ਹੋਣ ਜਾਂ ਡਾਇਨਾਮਿਕ ਪ੍ਰਭਾਵ ਘਟਾਉਣ ਲਈ `hide()` ਕਾਲ ਕਰੋ, ਅਣਲੋਡ ਹੋਣ 'ਤੇ `dispose()` ਕਾਲ ਕਰੋ। ਖਾਲੀ ਟੈਕਸਟ, ਬਹੁ-ਨੋਡ ਮਹੱਲ ਅਤੇ ਕੈਨਵਾਸ ਬਣਾਣ ਦੇ ਯੋਗ ਨਾ ਹੋਣ ਵਾਲੇ ਵਾਤਾਵਰਣ ਮੂਲ ਲੇਆਉਟ 'ਤੇ ਰਹਿੰਦੇ ਹਨ।
+SUySL9TXtp1zl5fJKvEs5w `[ਚੀਨੀ ਸਟ੍ਰੋਕ](../../js/han.js)` ਸਿਰਫ਼ ਦਿਸਾਈ ਦੇ ਕ੍ਰਮ ਨੂੰ ਨਿਯੰਤ੍ਰਿਤ ਕਰਦੇ ਹਨ। ਹਰ ਜੋੜੀ ਐਕਸਾਡੈਸੀਮਲ ਅੰਕ ਕ੍ਰਮਵਾਰ ਡਿਜ਼ਾਈਨ ਅਤੇ ਲੰਬਾਈ ਨਿਰਦੇਸ਼ ਦਰਸਾਉਂਦੀ ਹੈ; ਖਾਲੀ ਥਾਂ ਪੈਨ ਊਠਾਉਣ ਦਾ ਅਰਥ ਹੈ। ਸੈੱਟਅੱਪ ਨਾ ਕੀਤੇ ਅੱਖਰ ਪੜ੍ਹਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਗਲਾਈਫ ਦੇ ਰਾਹੇ ਫੈਲਦੇ ਹਨ, ਲੀਗੇਚਰ ਅਤੇ ਜੋੜਦੇ ਚਿੰਨ੍ਹ ਪੂਰੀ ਰਾਅ ਲੇਆਉਟ ਬਣਾਈ ਰੱਖਦੇ ਹਨ।
+@README.md/pl/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Tekst 3D w wielu językach
+Xj0VMiY98y6NPaHrcqZ3qw Renderowany tekst i etykiety znaków są synchronicznie konturowane; najpierw na szkicu nakłada się ukośne szrafowanie, po czym unosi się niższe podkładki oraz wyższe, górne otwarte szkielety, a następnie od dołu ku górze wypełnia się je pełnym kolorem. Przy domykaniu szkic blednie, a ukośne kreski pojawiają się wyłącznie wewnątrz pociągnięć szkicu – przestrzenie wewnętrzne znaków pozostają przezroczyste. Przeglądarka obsługuje fonty, pismo łączące i łamanie wierszy; w przypadku tekstu wieloliniowego dopuszczalną wysokość unoszenia ogranicza rzeczywista górna krawędź znaków.
+gIREQg3ihyZqDuyP2889og Wystarczy umieścić obok [trójwymiarowego znaku](../../../Word3d/i18n/zh/README.md) plik `.Brief` zawierający wyłącznie tekst. W użyciu pojedynczym host dostarcza urządzenie, [parametry znaku](../../../wgpu/draft/letter.js) oraz pętlę klatek.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Przed inicjalizacją zapisz w `pose` trzy kolory gradientu twarzą oraz kolor bocznych ścian. Każdą klatką aktualizuj parametry i wywołaj `draw(progress, force)`; postęp pisania przyjmuje wartości od 0 do 1. Zmiana rozmiaru, czcionki lub tłumaczenia wybudza hosta do ponownego układania.
+DDNpymJzRNRFZ0EIfnrHdw Po zatwierdzeniu płótna przejmuje ono oryginalny węzeł tekstowy — nie trzeba nakładać drugiej warstwy tekstu. Wywołaj `hide()`, gdy host jest niewidoczny lub gdy należy ograniczyć efekty dynamiczne; przy odinstalowaniu wywołaj `dispose()`. Pusty tekst, treści wielowęzłowe oraz środowiska, w których nie można utworzyć płótna, pozostają w pierwotnym układzie.
+SUySL9TXtp1zl5fJKvEs5w [Kreski pisma chińskiego](../../js/han.js) kontrolują jedynie kolejność pojawiania się. Każda para cyfr szesnastkowych oznacza kolejno współrzędne poziome i pionowe; spacja oznacza uniesienie pióra. Niekonfigurowane znaki rozwijają się wzdłuż glifu według kolejności czytania; ligatury i znaki kombinowane zachowują układ całego wiersza.
+@README.md/pt/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Texto 3D multilíngue
+Xj0VMiY98y6NPaHrcqZ3qw O contorno da tradução e da etiqueta do glifo é traçado em sincronia: primeiro aplica-se hachura diagonal ao rascunho-base, em seguida eleva-se o espaçador de menor altura e a estrutura oca mais elevada da camada superior, e injeta-se cor sólida de baixo para cima. No fecho, o rascunho-base desvanece; a hachura surge apenas no interior dos traços do rascunho-base, e a cavidade do glifo permanece transparente. O navegador é responsável pela tipografia, pelas ligaturas e pela quebra de linha; em texto de várias linhas, a altura da elevação é limitada pela borda superior efetiva do glifo.
+gIREQg3ihyZqDuyP2889og Basta colocar um `.Brief` contendo apenas texto ao lado do [wordmark 3D](../../../Word3d/i18n/zh/README.md). Quando usado isoladamente, o host fornece o dispositivo, os [parâmetros do wordmark](../../../wgpu/draft/letter.js) e o loop de frames.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Antes da inicialização, escreva em `pose` as três cores do degradê da face e a cor da parede lateral. A cada quadro, atualize os parâmetros e chame `draw(progress, force)`; o progresso de escrita varia de 0 a 1. Alterações em tamanho, fonte ou tradução acionam o host para reorganizar a composição.
+DDNpymJzRNRFZ0EIfnrHdw Após o envio do canvas, ele assume o nó de texto original, sem necessidade de sobrepor uma segunda camada de texto. Quando o host fica invisível ou os efeitos dinâmicos são reduzidos, chame `hide()`; ao descarregar, chame `dispose()`. Textos vazios, conteúdo de múltiplos nós e ambientes em que não é possível criar um canvas mantêm a composição original.
+SUySL9TXtp1zl5fJKvEs5w Os [traços do chinês](../../js/han.js) controlam apenas a ordem de aparecimento. Cada par de dígitos hexadecimais representa as coordenadas x e y em sequência; o espaço indica a elevação da pena. Caracteres não configurados se expandem ao longo do glifo na ordem de leitura; ligaturas e marcas de composição mantêm a composição da linha inteira.
+@README.md/ro/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Text 3D multilingv
+Xj0VMiY98y6NPaHrcqZ3qw Conturul este sincronizat între text și glife. Pe stratul de bază se aplică mai întâi hașurarea oblică; apoi se ridică distanțierele mai joase și scheletul holot al strătului superior, după care se injectează culoarea solidă de jos în sus. La închidere, stratul de bază se estompează, hașurarea oblică apare doar în interiorul trăsăturilor stratului de bază, iar contrapunctul glifelor rămâne transparent. Fonturile, legăturile și încadrarea pe rând sunt gestionate de navigator; textul pe mai multe rânduri limitează înălțimea de ridicare la marginea superioară a formelor glifice reale.
+gIREQg3ihyZqDuyP2889og Este suficient să plasați un fișier `.Brief` care conține exclusiv text, lângă [logotipul 3D](../../../Word3d/i18n/zh/README.md). La utilizarea izolată, gazda furnizează dispozitivul, [parametrile logotipului](../../../wgpu/draft/letter.js) și bucla de cadre.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Înainte de inițializare, scrieți în `pose` cele trei culori ale gradientului de suprafață și culoarea peretelui lateral. În fiecare cadru, actualizați parametrii și apelați `draw(progress, force)`; progresul de scriere ia valori de la 0 la 1. Modificările de dimensiune, font sau traducere activează refacerea tiparului de către gazdă.
+DDNpymJzRNRFZ0EIfnrHdw După trimiterea pe canvas, preia nodul de text original, fără a suprapune un al doilea strat de text. Apelați `hide()` când gazda este invizibilă sau când efectele dinamice sunt reduse, iar `dispose()` la dezinstalare. Textul gol, conținutul multi-nod și mediile în care nu se poate crea un canvas păstrează tiparul original.
+SUySL9TXtp1zl5fJKvEs5w [Trăsăturile chinezesti](../../js/han.js) controlează doar ordinea apariției. Fiecare pereche de cifre hexazecimale reprezintă pe rând coordonatele orizontală și verticală; spația indică ridicarea pensulei. Caracterele neconfigurate se desfășoară pe glif în ordinea de citire, iar ligaturile și simbolurile combinate păstrează tiparul pe tot rândul.
+@README.md/ru/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Многоязычный объёмный текст
+Xj0VMiY98y6NPaHrcqZ3qw Синхронная обводка текста и словесного знака: сначала на базовом слое наносится штриховка, затем приподнимаются более низкие проставки и более высокий верхний полый каркас, после чего снизу вверх выполняется заливка сплошным цветом. При слиянии базовый слой гаснет; штриховка появляется лишь внутри штрихов базового слоя, контуры глифов остаются прозрачными. Браузер отвечает за шрифт, лигатуры и перенос строк; высота подъёма многострочного текста ограничивается верхней кромкой реальных глифов.
+gIREQg3ihyZqDuyP2889og Поместите рядом с [объёмной надписью](../../../Word3d/i18n/zh/README.md) файл `.Brief`, содержащий только текст. При самостоятельном использовании хост предоставляет устройство, [параметры надписи](../../../wgpu/draft/letter.js) и цикл кадров.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ До инициализации в `pose` записываются три цвета градиента поверхности и цвет боковых стенок. Каждый кадр обновляются параметры и вызывается `draw(progress, force)`; прогресс рисования принимает значения от 0 до 1. Изменение размера, шрифта или перевода пробуждает хост для повторной вёрстки.
+DDNpymJzRNRFZ0EIfnrHdw После отправки canvas управление исходным узлом текста перехватывается; накладывать второй слой текста не нужно. Если хост невидим или требуется снизить динамику эффектов, вызывается `hide()`; при размонтировании вызывается `dispose()`. Пустой текст, содержимое нескольких узлов и среды, где невозможно создать canvas, используют исходную вёрстку.
+SUySL9TXtp1zl5fJKvEs5w [Штрихи китайских иероглифов](../../js/han.js) управляют только порядком проявления. Каждая пара шестнадцатеричных чисел последовательно задаёт координаты по горизонтали и вертикали; пробел обозначает подъём кисти. Неконфигурируемые символы раскрываются вдоль глифа по порядку чтения; лигатуры и составные знаки сохраняют вёрстку всей строки.
+@README.md/si/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # බහු භාෂා ත්‍රිමාණ අකුරු
+Xj0VMiY98y6NPaHrcqZ3qw නිර්දේශය සහ වචන ලාංඡනය සමපාතිකව රේඛා අඳින. පළමුව නියොජිත එළෙඹ තර්ක රේඛා පිළිස; පහත් ෂිම් සහ ඉහළ හිස් ඛණ්ඩය උස්සි; ඉන්පසු පහළ සිට ඉහළට ඝන වර්ණය පුරවන්න. එකතු වන විට නියොජිත එළෙඹ මඳෙහි, තර්ක රේඛා නියොජිත එළෙඹේ අක්කර සිරිත තුළ පමණක් පෙනෙන අතර අකුරු ගැඹුරු පාහේ පරිදර්ශනය කළ හැකි තත්ත්වයේ තබා දැමේ. බ්‍රවුසරය විසින් අකුරු, සම්බන්ධ ලිපි සහ පේළි වෙනස් කරුණු දුමනන අතර, බහු පේළි අකුරු ග්ලයිෆ් ඉහළ දාරය අනුව උස්සීමේ උස සීමා කරන.
+gIREQg3ihyZqDuyP2889og [ත්‍රිමාණ වචන ලාංඡනය](../../../Word3d/i18n/zh/README.md) අසල ටෙක්ස්ට් පමණක් අඩංගු `.Brief` එකක් තබන්න ප්‍රමාණයි. තනිව භාවිතා කරන විට උපකරණය, [ලාංඡන පරාමිතීන්](../../../wgpu/draft/letter.js) සහ ෆ්‍රේම් චක්‍රය මුද්‍රකයෙන් සපයනු ලැබේ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ පෙර ආරම්භයට `pose` තුළ අකුරු මුහුණ ඝණ ප්‍රස්තාරයේ වර්ණ තුන සහ පැති කුඩුවේ වර්ණය ලියන්න. සෑම ෆ්‍රේමයකම පරාමිතී අලුත් කිරීමෙන් `draw(progress, force)` උදවන්න; ලිවීමේ ප්‍රගතිය 0 සිට 1 දක්වා අගය ගනී. ප්‍රමාණය, ඛණ්ඩ සහ පරිවර්තනයේ වෙනස්කම් විතාන නැවත සකසන ලෙස උදවයි.
+DDNpymJzRNRFZ0EIfnrHdw කැන්වාස ඉදිමක්මට පසුව මුල් ටෙක්ස්ට් නෝඩ් එක ආන්දේයි; ටෙක්ස්ට් දෙවන ස්ථරයක් උඩින් දමා යැවීම අවශ්‍ය නොවේ. විතාන අදෘශ්‍ය හෝ චාලිත ආචාර අඩු කිරීමේදී `hide()` උදවන්න; unmount වන විට `dispose()` උදවන්න. හිස් ටෙක්ස්ට්, බහු-නෝඩ් අන්තර්ගතය සහ කැන්වාස නිර්මාණය නොහැකි පරිසර මුල් සකසමාව පවතී.
+SUySL9TXtp1zl5fJKvEs5w [චීන ඛණ්ඩ](../../js/han.js) පෙනී සිටීමේ පිළිවෙල පමණක් පාලනය කරයි. හෙක්සාඩෙසිමල් සංඛ්‍යා යුගල සෑම එකක් ද්‍රූභූමී හා ස්තම්භී ඛණ්ඩපතා පිළිවෙලින් දර්ශනය කරයි; තිත පෙන් එක ඉහළට ඉවත් කිරීම සංකේත කරයි. සකසමා නොමැති අකුරු කියවීමේ පිළිවෙලට අනුව ඡායාලේඛන හැඩය දිගේ විවෘත වේ; සම්බන්ධතා ලිපි සහ සංයෝජක සංකේත පූර්ණ පේළි සකසමාව පවතී.
+@README.md/sk/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Viacz jazykové trojrozmerné písmo
+Xj0VMiY98y6NPaHrcqZ3qw Vykresľovanie obrysu textu a symbolu prebieha synchronne: najprv sa na podklad nanesú šikmé čiary, zdvihnú sa nižšie podložky a vyššia horná dutá konštrukcia, potom sa zdola nahor vstrekne plná farba. Pri zatváraní podklad vybledne, šikmé čiary sa objavia iba vnútri ťahov podkladu a písmové dutiny zostanú priehľadné. Prehliadač sa postará o písmo, ligatúry a zalamovanie riadkov; viacriadkový text obmedzí výšku zdvihnutia podľa skutočného horného okraja glýfov.
+gIREQg3ihyZqDuyP2889og Vedľa [priestorového logotypu](../../../Word3d/i18n/zh/README.md) stačí umiestniť `.Brief` obsahujúci len text. Pri samostatnom použití hostiteľ poskytne zariadenie, [parametre logotypu](../../../wgpu/draft/letter.js) a cyklus snímok.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Pred inicializáciou zapíšte do `pose` tri farby gradientu čela znaku a farbu bočnej steny. S každou snímka aktualizujte parametre a zavolajte `draw(progress, force)`; progres písania sa pohybuje od 0 do 1. Zmeny veľkosti, písma a prekladu zobudia hostiteľa na preformátovanie.
+DDNpymJzRNRFZ0EIfnrHdw Po odovzdaní plátna prevezme pôvodný textový uzol, druhá textová vrstva nie je potrebná. Keď je hostiteľ neviditeľný alebo keď sa znížia dynamické efekty, zavolajte `hide()`; pri odpojení zavolajte `dispose()`. Prázdny text, obsah s viacerými uzlami a prostredia, kde sa plátno nedá vytvoriť, zostanú pri pôvodnom formátovaní.
+SUySL9TXtp1zl5fJKvEs5w [Tahy čínskeho písma](../../js/han.js) riadia len poradie zobrazenia. Každý pár šestnástkových číslic postupne udáva súradnice x a y, medzera znamená zdvihnutie peria. Nekalibrované znaky sa rozvíjajú podľa tvaru písma v poradí čítania; ligatury a kombinačné symboly zostanú v jednom riadku.
+@README.md/sl/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Večjezično trodimenzijsko besedilo
+Xj0VMiY98y6NPaHrcqZ3qw Preveden besedilni in znakovni element sta sinhrono obrobana: najprej se na podlogo nanaša šrafiranje, dvigne se nižja podložka ter višji zgornji votli okvir, nato pa se od spodaj navzgor vstavi trdna barva. Ob zapiranju podloga zbledi, šrafiranje pa se pojavi izključno znotraj kres podloge; notranjost znaka ostane prosojna. Brskalnik je odgovoren za pisavo, ligature in prelom vrstic; višino dviga večvrstičnega besedila določa dejanski zgornji rob glifov.
+gIREQg3ihyZqDuyP2889og Poleg [3D napisa](../../../Word3d/i18n/zh/README.md) postavite `.Brief`, ki vsebuje samo besedilo. To je vse. Pri samostojni uporabi gostitelj zagotovi napravo, [parametre napisa](../../../wgpu/draft/letter.js) in zanko okvirov.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Pred inicializacijo v `pose` vnesite tri barve gradienta prednje ploskve in barvo stranske stene. Vsak okvir posodobite parametre in pokličite `draw(progress, force)`; napredek pisanja se giblje od 0 do 1. Spremembe velikosti, pisave in prevoda aktivirajo gostitelja za ponovno postavitev.
+DDNpymJzRNRFZ0EIfnrHdw Po predaji platna prevzame izvirno tekstovno vozlišče, ni pa treba prekrivati z drugim slojem besedila. Ko gostitelj ni viden ali je treba zmanjšati dinamične učinke, pokličite `hide()`; ob razpolnitvi pokličite `dispose()`. Prazno besedilo, vsebina z več vozlišči in okolja, v katerih ni mogoče ustvariti platna, uporabijo prvotno postavitev.
+SUySL9TXtp1zl5fJKvEs5w [Kitajske poteze](../../js/han.js) določajo le vrstni red razkritja. Vsak par heksadecimalnih števk zaporedno določa vodoravno in navpično koordinato, presledek pa pomeni dvig pera. Znaki brez nastavitve se razvijajo po gliku v bralni vrstnem redu; ligature in kombinirajoča znaka ohranijo postavitev celotne vrstice.
+@README.md/sq/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Shkrim tre-përshtyrës në shumë gjuhë
+Xj0VMiY98y6NPaHrcqZ3qw Teksti i përkthyer dhe shenjat e karaktereve konturohen në sinkron; fillaplikohet vjedhja diagonale te shtresa e bazës, pastaj ngrihen elementet mbajtëse më të ulëta dhe korniza e holle e shtresës së sipërme, dhe nga poshtë lart injectohet ngjyra e plotë. Në mbyllje, shtresa e bazës zbehet; vijat diagonale shfaqen vetëm brezu trupave të shtresës së bazës, ndërsa gjëza e karaktereve mbetet transparente. Shfletuesi përgjegjet për fontet, lidhjet dhe thyerjen e rreshtit; teksti me shumë rreshe kufizon lartësinë e ngritjes sipas kufirit të sipërm të glikut real.
+gIREQg3ihyZqDuyP2889og Vendosni një `.Brief` që përmban vetëm tekst pranë [shenizimit 3D](../../../Word3d/i18n/zh/README.md). Kur përdoret veçmas, hosti furnizon pajisjen, [parametrat e shenizimit](../../../wgpu/draft/letter.js) dhe ciklin e kornizave.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Para initializimit, shkruani tri ngjyrat e gradierit dhe ngjyrën e mureve anësore në `pose`. Çdo kornizë përditëson parametrat dhe thërrret `draw(progress, force)`, progresi i shkrimit merret nga 0 deri në 1. Ndryshimet e dimensioneve, tipareve dhe përkthimit zgjojnë përvojuesin për ripazim.
+DDNpymJzRNRFZ0EIfnrHdw Pas dorëzimit të liqanës, ajo merr vendin e nyjes origjinale të tekstit, pa nevojë për shtresë të dytë të tekstit. Thirrni `hide()` kur përvojuesi nuk është i dukshëm ose kur ulen efektet dinamike, thirrni `dispose()` në çarkarkim. Teksti bosh, përmbajtja me shumë nyje dhe mjediset ku s'ndihet liqanë rrjedhin sipas përcjelljes origjinale.
+SUySL9TXtp1zl5fJKvEs5w [Vëllimet kineze](../../js/han.js) kontrollojnë vetëm rendin e shfaqjes. Çdo çift shifrash hexadecimale paraqet radhazi koordinatat horizontale dhe vertikale, hapësira tregon ngritjen e shkrimit. Karakteret e papërcaktuara zhvillohen sipas rendit të leximit përgjatë formës së tipografikëve, lidhjet dhe shenjat e përbashkëta ruajnë përcjelljen e gjithë rreshtit.
+@README.md/sr/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Višejezični trodimenzioni tekst
+Xj0VMiY98y6NPaHrcqZ3qw Контуре текста и глифа цртају се синхрони: прво се на основном слоју наноси дијагонално шрафурење, затим се подиже нижи одмак и виши горњи пужив скелет, па се одоздо нагоре уводи чврста боја. При спојању основ
+gIREQg3ihyZqDuyP2889og Pored [3D natpisa](../../../Word3d/i18n/zh/README.md) dovoljno je staviti `.Brief` koji sadrži samo tekst. Kada se koristi samostalno, host obezbeđuje uređaj, [parametre natpisa](../../../wgpu/draft/letter.js) i petlju kadrova.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Pre inicijalizacije, u `pose` upišite tri boje gradijenta licea i boju bočne strane. Svakog kadra ažurirajte parametre i pozovite `draw(progress, force)`; progres pisanja se kreće od 0 do 1. Promene dimenzija, fonta ili prevoda podstiču host da ponovo rasporedi tekst.
+DDNpymJzRNRFZ0EIfnrHdw Posle slanja platna, preuzima originalni tekstualni čvor; nije potrebno preklapati drugi sloj teksta. Kada host nije vidljiv ili smanjuje dinamičke efekte, pozovite `hide()`; pri ukidanju pozovite `dispose()`. Prazna poruka, sadržaj sa više čvorova i okruženja u kojima se ne može stvoriti platno zadržavaju originalno postavljanje.
+SUySL9TXtp1zl5fJKvEs5w [Kineski potezi](../../js/han.js) kontrolišu isključivo redosled pojavljivanja. Svaki par heksadecimalnih cifreda označava redom horizontalnu i vertikalnu koordinatu, a razmak označava podizanje pera. Karakteri bez konfiguracije razvijaju se duž glifa u redosledu čitanja; ligature i kombinovački znakovi zadržavaju postavljanje celog reda.
+@README.md/sv/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Flerstavig 3D-text
+Xj0VMiY98y6NPaHrcqZ3qw Text och glyph kontureras synkroniserat. Först hachureras grundskissen med diagonala linjer. De lägre distanselementen och den högre, höljd stommen i övre delen lyfts, varefter massiv färg injekterasifrån undan ovan. Vid stängning bleks grundskissen ut; diagonala linjer förekommer endast inifrån grundskissens drag, och kontrasterna (bokstävernas stängda utrymmen) förblir genomskinliga. Webbläsaren sköter typsnitt, ligaturer och radbrytning. För flerradstexts begränsas lyftens höjd av glyphens faktiska överkant.
+gIREQg3ihyZqDuyP2889og Placera en `.Brief` med endast text bredvid [3D-logotypen](../../../Word3d/i18n/zh/README.md). Vid fristående användning tillhandahåller värdapplikationen enhet, [logotypens parametrar](../../../wgpu/draft/letter.js) och ramloop.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Innan initiering: skriv in de tre färgerna i ytgradienten och sidväggens färg i `pose`. Uppdatera parametrar och anropa `draw(progress, force)` för varje bild. Skrivprogressen ligger mellan 0 och 1. Ändringar av storlek, typsnitt eller översättning väcker värdprogrammet för omformatering.
+DDNpymJzRNRFZ0EIfnrHdw Efter att canvasset har godkänts övertas den ursprungliga textnoden; ett andra textlager krävs inte. Anropa `hide()` när värdprogrammet är osynligt eller dynamiska effekter minskas, samt `dispose()` vid borttagning. Tomma textsträngar, innehåll med flera noder och miljöer där canvasset inte kan skapas faller tillbaka på den ursprungliga formateringen.
+SUySL9TXtp1zl5fJKvEs5w [Kinesiska streck](../../js/han.js) styr endast synordningen. Varje par hexadecimala siffror anger i sin tur x- och y-koordinater; ett mellanrum anger pennaupphov. Okonfigurerade tecken rullas ut längs glyphen i läslägesordning, medan ligaturer och kombinationstecken behåller sin helradssättning.
+@README.md/sw/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Neno la Lugha Nyingi la 3D
+Xj0VMiY98y6NPaHrcqZ3qw Tafsiri na alama ya herufu zinachipata mstari kwa pamoja: kwanza, weka mistari ya mteremko kwenye nakala ya msingi; kisha, pandisha mbofya fupi na khung la juu lenye upu; kisha, kasha rangi imara kutoka chini hadi juu. Wakati wa kuzindia, nakala ya msingi hutoweka, mistari ya mteremko huonekana tu ndani ya mstari wa nakala, na shimo la herufu linabaki wazi. Kivinjari linaushika fonti, kuunganisha herufu, na kubadilisha mstari; maandishi ya mistari mingi huzungumza kimo cha kupandishwa kulingana na ukingo wa juu halisi wa umbo la herufu.
+gIREQg3ihyZqDuyP2889og Panda faili la `.Brief` lenye maandishi pekee karibu na [alama ya maandishi ya 3D](../../../Word3d/i18n/zh/README.md); hiyo ndipo inatosha. Ikijitumika peke yake, mpanda hutaa kifaa, [vigezo vya alama](../../../wgpu/draft/letter.js) na mzunguko wa fremi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Kabla ya kuanzisha, andika rangi tatu za gradient ya uso na rangi ya ukuta wa pembe kwenye `pose`. Kila fremu sasisha vigezo na itaite `draw(progress, force)`, maendeleo ya kuandika yako kati ya 0 na 1. Mabadiliko ya ukubwa, herufi na tafsiri yataitisha nyumbani kufanya mpangilio upya.
+DDNpymJzRNRFZ0EIfnrHdw Wakati kisanduku kimekamilika, kinachukua nodi ya maandishi ya awali, hakuna haja ya kuweka tabaka la pili la maandishi. Nyumbani inaporototoka au inapopunguza athari za kimwendo itaite `hide()`, wakati wa kusha itaite `dispose()`. Maandishi ya tupu, maudhui ya nodi nyingi na mazingira ambayo kisanduku haiwezi kuundwa yanakaa na mpangilio wa awali.
+SUySL9TXtp1zl5fJKvEs5w [Mstari wa Kiashema](../../js/han.js) unahudumia mara tu utaratibu wa kuonekana. Kila jozi ya namba za mifumo ya kanda inawakilisha nyuzi za asili na urefu kwa mpangilio, nafasi inawakilisha kupanda kalamu. Herufi zisizopanga zinawazi kwa mpangilio wa kusoma kurudi na umbo la herufi, uunganisho na alama za kuunganisha zinabaki na mpangilio wa mstari mzima.
+@README.md/ta/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # பலமொழி முப்பரிமாண எழுத்து
+Xj0VMiY98y6NPaHrcqZ3qw மொழிமாற்று உரையும் எழுத்துரு மடக்குகளும் ஒத்திசைவாக வரையப்படும். முதலில் அடிப்படை அடுக்குக்கு சாய்வுக் கோடுகள் வரையப்பட்டு, குறைந்த உயரமுள்ள தாள்பாகங்களும் மேல் அடுக்கின் வெற்றிட ஊர்தியும் உயர்த்தப்பட்டு, பின் கீழிருந்து மேல்நோக்கி நிரல் நிறம் செலுத்தப்படும். அடுக்குகள் இணைந்தபோது அடிப்படை அடுக்கு மங்கி மறையும்; சாய்வுக் கோடுகள் அடிப்படை அடுக்கின் ஓளிவழி உட்புறம் மட்டுமே தோன்றும்; எழுத்து உள்ளக இடைவெளி வெளிப்போக்கு நிலையிலேயே இருக்கும். வலைதோட்டம் எழுத்துரு, தொடர் எழுத்துருப்பொருள் மற்றும் வரிமுறிவுகளைக் கவனிக்கும்; பல வரி உரையின் உயர்த்தும் உயரம் உண்மையான எழுத்துரு மேல் விளிம்புப்படி வரையறுக்கப்படும்.
+gIREQg3ihyZqDuyP2889og மூப்பரிமாண [எழுத்துக்கோலத்தின்](../../../Word3d/i18n/zh/README.md) அருகில் உரை மட்டுமே உள்ள ஒரு `.Brief` கோப்பை வைத்தால் போதும். தனித்தனியாக பயன்படுத்தும்போது, ஹோஸ்ட் சாதனம், [எழுத்துக்கோல பராமீட்டர்களையும்](../../../wgpu/draft/letter.js) காட்சி முழுவலையும் வழங்கும்.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ தொடக்கத்திற்கு முன் `pose`-இல் முகப்புப் பகுதியின் மூன்று சாய்வு நிறங்களையும் பக்கச்சுவர் நிறத்தையும் எழுதவும். ஒவ்வொரு பிரேமிலும் அளவுருக்களைப் புதுப்பித்து `draw(progress, force)`-ஐ அழைக்கவும்; எழுத்து முன்னேற்றம் 0 முதல் 1 வரை இருக்கும். அளவு, எழுத்துரு மற்றும் மொழிபெயர்ப்பு உரை மாறினால் ஹோஸ்ட் மீண்டும் வரிசைப்படுத்தும்.
+DDNpymJzRNRFZ0EIfnrHdw கேன்வாஸ் சமர்ப்பிக்கப்பட்ட பிறகு அசல் உரை முனையத்தை ஏற்றுக்கொள்ளும்; இரண்டாவது அடுக்கு உரையை மேலே வைக்கத் தேவையில்லை. ஹோஸ்ட் தெரியவில்லை அல்லது இயக்க விளைவுகளைக் குறைக்கும் போது `hide()`-ஐ அழைக்கவும்; நீக்கும்போது `dispose()`-ஐ அழைக்கவும். காலி உரை, பல முனைய உள்ளடக்கம் மற்றும் கேன்வாஸை உருவாக்க முடியாத சூழல் ஆகியவை அசல் வரிசைப்படுத்தலைத் தொடரும்.
+SUySL9TXtp1zl5fJKvEs5w [சீனப் பக்கவாட்டு வரிகள்](../../js/han.js) தோற்ற வரிசையை மட்டுமே கட்டுப்படுத்தும். ஒவ்வொரு ஜோடி ஹெக்ஸாடெசிமல் இலக்கங்களும் முறையே கிடைமட்ட மற்றும் செங்குத்து ஆயங்களைக் குறிக்கும்; இடைவெளி பேனாவைத் தூக்குவதைக் குறிக்கும். அமைக்கப்படாத எழுத்துகள் வாசிப்பு வரிசையின்படி எழுத்து வடிவத்தின் வழியாக விரிவடையும்; இணை எழுத்துகளும் கூட்டுக் குறிகளும் முழு வரி வரிசைப்படுத்தலைத் தக்கவைக்கும்.
+@README.md/te/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # బహుభాషా స్థూపక పాఠ్యం
+Xj0VMiY98y6NPaHrcqZ3qw అనువాదం గ్లిఫ్‌తో సమకాలిక్‌గా అంచులు గీయడం: ముందుగా డ్రాఫ్ట్‌పై విలోబ రేఖలు పోసి, తక్కువ ఎత్తు ప్యాడ్‌లను ఎత్తైన పై స్థాయి ఖాళీ స్కెలెటన్‌తో కలిసి ఎత్తించి, ఆపై క్రింది నుండి పైకి నిర్ధారిత రంగులు నింపడం. కలిపేటప్పుడు డ్రాఫ్ట్ fade అవుతుంది; విలోబ రేఖలు డ్రాఫ్ట్ అక్షర రేఖల లోపల మాత్రమే కనిపిస్తాయి; అక్షర గహ్రాలు పారదర్శకంగా ఉంటాయి. బ్రౌజర్ ఫంట్, లిగాచర్లు, లైన్ బ్రేక్‌లను నిర్వహిస్తుంది; బహు-పంక్తి పాఠ్యం వాస్తవ గ్లిఫ్ పై అంచు ఆధారంగా ఎత్తి ఎత్తును పరిమితి చేస్తుంది.
+gIREQg3ihyZqDuyP2889og [స్థూపక అక్షర గుర్తింపు](../../../Word3d/i18n/zh/README.md) పక్కన వాచిక మాత్రమే ఉన్న `.Brief` ని ఉంచితే సరిపోతుంది. ప్రత్యేకంగా ఉపయోగించినప్పుడు, హోస్ట్ యంత్రం, [అక్షర గుర్తింపు పరామితులు](../../../wgpu/draft/letter.js) మరియు ఫ్రేమ్ లూప్‌ను అందిస్తుంది.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ఆరంభంకు ముందు `pose` లో అక్షర ఉపరితలం గ్రేడియంట్ మూడు రంగులు మరియు పార్శ్వ గోడ రంగును రాయాలి. ప్రతి ఫ్రేమ్‌లో పరామితులను నవీకరించి `draw(progress, force)` పిలవాలి; రాయడం ప్రగతి 0 నుండి 1 వరకు ఉంటుంది. పరిమాణం, అక్షర రూపం మరియు అనువాదంలో మార్పులు హోస్ట్‌ను తిరిగి అమరికకు ఉత్తేజితుని చేస్తాయి.
+DDNpymJzRNRFZ0EIfnrHdw కాన్వాస్ సమర్పించిన తర్వాత అసలు వాక్య డామెంట్‌ను తీసుకుంటుంది, రెండవ పాఠ్య పొర అవసరం లేదు. హోస్ట్ కనిపించని లేదా గతిక ప్రభావాలను తగ్గించినప్పుడు `hide()` పిలవాలి, అన్‌లోడ్‌ చేసినప్పుడు `dispose()` పిలవాలి. ఖాళీ టెక్స్ట్, బహు-నోడ్ కంటెంట్ మరియు కాన్వాస్ సృష్టించలేని వాతావరణాలలో అసలు అమరికను కొనసాగిస్తాయి.
+SUySL9TXtp1zl5fJKvEs5w [చైనీస్ స్ట్రోక్](../../js/han.js) కనిపించే క్రమాన్ని మాత్రమే నియంత్రిస్తుంది. ప్రతి హెక్సాడెసిమల్ జంట వరుసగా X మరియు Y నిరూపకాలను సూచిస్తుంది; స్పేస్ పెన్ లిఫ్ట్‌ను సూచిస్తుంది. విలుసైన అక్షరాలు చదవరి క్రమంలో అక్షర ఆకారం వెంట విస్తరిస్తాయి; సంయోగ లిపి మరియు సమ్మేళన ప్రమితాలు పూర్తి వరుస అమరికను నిలబెడుతాయి.
+@README.md/tg/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Матни ҷисмонии зиёдамазона
+Xj0VMiY98y6NPaHrcqZ3qw Тарҷума ва хатҳои нишондиҳанда ҳампаҳлӯ хат кашида мешаванд: аввал бар қабати поёнӣ хатҳои қатъӣ кашонида мешавад, бандаки кӯтоҳтар ва рамкаи хушии қабати болои баландтар болобардошта мешавад, баъдан аз поён ба боло ранги масҳуб ҷорӣ карда мешавад. Вақти ҷамъшавӣ қабати поёнӣ нарм мешавад, хатҳои қатъӣ танҳо дар дохили хатҳои қабати поёнӣ пайдо мешаванд, кофии ҳарф шаффоф боқӣ мемонад. Браузер масъулияти шрифт, пайвасти ҳарфҳо ва ивазшавии сатрро ба уҳда дорад; матни бисёрсатра баландии болобардоштанро мувофиқи канори болоии воқеии шаклҳои ҳарфҳо маҳдуд мекунад.
+gIREQg3ihyZqDuyP2889og Дар паҳлӯи [белги матнии себуъадӣ](../../../Word3d/i18n/zh/README.md) як `.Brief`-и танҳо бо матн гузоред. Дар ҳоли истифодаи мустақилона, мебон [асбоб], [параметрҳои белги](../../../wgpu/draft/letter.js) ва ҳалқаи рамзҳоро таъмин мекунад.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Пеш аз ибтидо дар `pose` се ранги градиенти рӯи ҳарф ва ранги деворҳои тарафро нависед. Дар ҳар кадр параметҳоро навсозед ва `draw(progress, force)`-ро даъват кунед; пешрафти навиштан аз 0 то 1 гирифта мешавад. Тағйироти андоза, шрифт ва матни тарҷума ҳостро барои чаппасозии дубора бубодонад.
+DDNpymJzRNRFZ0EIfnrHdw Баъди таҳвири канвас, нодаи матни аслӣ гирифта мешавад; лозим нест, ки қабати дуюми матн боло кашад. Вақте ҳост ношинос бошад ё самарҳои динамикиро кам кунад, `hide()`-ро даъват кунед; ҳангоми борбардодан `dispose()`-ро даъват кунед. Матни холӣ, мундариҷаи чанд нода ва муҳитҳое, ки дар онҳо канвас эҷод кардан мумкин нест, чаппасозии аслиро истифода мебаранд.
+SUySL9TXtp1zl5fJKvEs5w [Хатҳои ҳарфи чинӣ](../../js/han.js) танҳо тартиби пайдошавиро идора мекунад. Ҳар ҷуфти рақами шистадаҳӣ бо тартиб координатаи уфуқӣ ва амудиро ифода мекунад; фазо нишон медиҳад, ки қалам боло рафтааст. Ҳарфҳое, ки танзим нашудаанд, бо тартиби хондан дароз шакли ҳарф паҳн мешаванд; навиштани пайдарпай ва аломатҳои муқарарӣ чаппасозии тамоми сатрро нигоҳ медоранд.
+@README.md/th/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # ข้อความสามมิติแบบมัลติภาษา
+Xj0VMiY98y6NPaHrcqZ3qw ข้อความแปลและเส้นขอบตัวอักษรวาดพร้อมกัน เริ่มจากการเติมเส้นทแยงให้ชั้นร่างก่อน จากนั้นยกแผ่นรองรับที่เตี้ยกว่าและโครงกลวงของชั้นบนที่สูงกว่าขึ้น แล้วค่อยๆ เติมสีทึบจากล่างขึ้นบน เมื่อปิดเข้าหากัน ชั้นร่างจะค่อยๆ จางหาย เส้นทแยงจะปรากฏเฉพาะภายในสโตรกของชั้นร่าง ตัวกลวงยังคงโปร่งใส หน้าที่เกี่ยวกับแบบอักษร ตัวอักษรเชื่อมต่อ และการตัดบรรทัดเป็นของเบราว์เซอร์ ข้อความหลายบรรทัดจะถูกจำกัดระดับการยกขึ้นตามขอบบนจริงของตัวอักษร
+gIREQg3ihyZqDuyP2889og วาง `.Brief` ที่รองรับเฉพาะข้อความไว้ข้าง [โลโก้ตัวอักษร 3 มิติ](../../../Word3d/i18n/zh/README.md) ก็พอ เมื่อใช้งานเดี่ยว ฮอสต์จะเป็นผู้เตรียมอุปกรณ์ [พารามิเตอร์โลโก้ตัวอักษร](../../../wgpu/draft/letter.js) และลูปเฟรมให้
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ก่อนเริ่มทำงาน ให้เขียนสีไล่ระดับสามสีของตัวอักษรและสีผนังด้านลงใน `pose` แต่ละเฟรมให้อัปเดตพารามิเตอร์แล้วเรียก `draw(progress, force)` ความคืบหน้าการเขียนอยู่ในช่วง 0 ถึง 1 การเปลี่ยนแปลงขนาด ฟอนต์ และข้อความแปลจะปลุกโฮสต์ให้จัดหน้าใหม่
+DDNpymJzRNRFZ0EIfnrHdw หลังจากส่งคำสั่งลงแคนวาสแล้ว จะครอบงำโหนดข้อความเดิมโดยไม่ต้องซ้อนชั้นข้อความอีกชั้น หากโฮสต์มองไม่เห็นหรือต้องการลดเอฟเฟกต์เคลื่อนไหว ให้เรียก `hide()` และเมื่อปลดติดตั้งให้เรียก `dispose()` ข้อความว่าง เนื้อหาหลายโหนด และสภาพแวดล้อมที่สร้างแคนวาสไม่ได้จะยึดการจัดหน้าเดิม
+SUySL9TXtp1zl5fJKvEs5w ขีดตัวอักษรจีนใน [han.js](../../js/han.js) ควบคุมเฉพาะลำดับการปรากฏ ตัวเลขฐานสิบหกแต่ละคู่แทนพิกัดแนวนอนและแนวตั้งตามลำดับ ช่องว่างหมายถึงยกปากกา ตัวอักษรที่ไม่ได้กำหนดค่าจะคลี่ออกตามลำดับการอ่านของกลีฟ การเขียนติดกันและสัญลักษณ์ผสมยังคงจัดแบบในระดับบรรทัด
+@README.md/tl/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Mga Multilingguhong Teksto 3D
+Xj0VMiY98y6NPaHrcqZ3qw Ang salin at label ay nangunguna sa pagpapaugnay ng guhit. Unang ipapalagay ang mga diagonal na linya sa base draft, pinataas ang mas maikling pad at ang mas mataas na hollow na skeleton sa itaas, at galing pababa tungo sa itaas ay ipinagpapalit ang solid na kulay. Nang magbuklad, nag-fade out ang base draft; ang mga diagonal na linya ay lumalabas lamang sa loob ng mga guhit ng base draft, habang ang counter ng letra ay nananatayang transparent. Ang browser ang tagapag-alaga ng font, ligature, at line break; ang multi-line na teksto ay nililimitahan ang taas ng pagtaas ayon sa aktwal na itaas na gilid ng glyph.
+gIREQg3ihyZqDuyP2889og Sa tabi ng [3D na wordmark](../../../Word3d/i18n/zh/README.md), ilagay ang isang `.Brief` na may teksto lamang. Iyan na ang sapat. Kapag ginagamit nang mag-isa, ang host ang magbibigay ng device, [mga parameter ng wordmark](../../../wgpu/draft/letter.js), at frame loop.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Bago ang initialization, isulat sa `pose` ang tatlong kulay ng gradient sa face ng letra at ang kulay ng side wall. Sa bawat frame, i-update ang mga parameter at tawagin ang `draw(progress, force)`; ang writing progress ay nasa saklaw ng 0 hanggang 1. Ang mga pagbabago sa laki, font, o salin ay nakakagising ng host para sa re-layout.
+DDNpymJzRNRFZ0EIfnrHdw Pagkatapos ma-commit ang canvas, tinatanggap nito ang orihinal na text node; hindi na kailangan ang ikalawang text layer. Tawagin ang `hide()` kapag hindi makikita ang host o nababawasan ang mga dynamic effect; tawagin ang `dispose()` kapag unmount. Ang walang content na copy, multi-node na content, at mga kapaligiran na hindi maaaring lumikha ng canvas ay mananatili sa orihinal na layout.
+SUySL9TXtp1zl5fJKvEs5w [Mga stroke ng Chinese](../../js/han.js) ay nag-aalaga lamang ng order ng pagpapakita. Ang bawat pares ng hex digits ay nag-uudyong naglalarawan ng horizontal at vertical na coordinate; ang space ay ibig na pagtaas ng pluma. Ang mga character na hindi naka-configure ay ipinapakita ayon sa reading order habang nagsusunod sa shape ng glyph; ang ligature at combining symbols ay mananatiling may buong-line na layout.
+@README.md/tr/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Çok Dilli Üç Boyutlu Yazı
+Xj0VMiY98y6NPaHrcqZ3qw Çeviri ve glif etiketleri eş zamanlı olarak kontür çizimi yapılır. Önce alt taslak katmana çapraz tarama uygulanır; daha kısa dolgu yastıkları ile daha yüksek üst katmandaki boş iskelet yukarı kaldırılır, ardından katı renk alttan üste doğru enjekte edilir. Birleştirme sırasında alt taslak soluklaşır, çapraz tarama yalnızca taslak vuruşlarının iç kısmında görünür, glif boşlukları şeffaf kalır. Tarayıcı yazı tipi, ligatür ve satır sonu kirleme işlemlerini yönetir; çok satırlı metinlerde yükseltme yüksekliği glifin fiili üst kenarıyla sınırlandırılır.
+gIREQg3ihyZqDuyP2889og [3B yazı logosu](../../../Word3d/i18n/zh/README.md) yanına yalnızca metin içeren bir `.Brief` koymanız yeterlidir. Tek başına kullanıldığında cihazı, [yazı logosu parametrelerini](../../../wgpu/draft/letter.js) ve kare döngüsünü ana makine sağlar.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Başlatma öncesi, harf gradyanının üç rengini ve yan duvar rengini `pose` alanına yazın. Her karede parametreleri güncelleyip `draw(progress, force)` çağırın; yazı ilerlemesi 0 ile 1 aralığındadır. Boyut, yazı tipi ve çeviri değişiklikleri konakı yeniden yerleştimelemek için uyandırır.
+DDNpymJzRNRFZ0EIfnrHdw Tuval gönderildikten sonra orijinal metin düğümü devralınır; ikinci bir metin katmanı gerekmez. Konak görünmez olduğunda veya dinamik etkiler azaltıldığında `hide()` çağırın; kaldırma sırasında `dispose()` çağırın. Boş metin, çok düğümlü içerik ve tuval oluşturulamayan ortamlar orijinal yerleştimelemeye düşer.
+SUySL9TXtp1zl5fJKvEs5w [Çince harf darbeleri](../../js/han.js) yalnızca görünürlük sırasını kontrol eder. Her on altılı rakam çifti sırasıyla yatay ve dikey koordinatı belirtir; boşluk kalemin kaldırıldığını ifade eder. Yapılandırılmamış karakterler okuma sırasına göre glif boyunca açılır; ligatürler ve birleşik işaretler tüm satır yerleştimelemesini korur.
+@README.md/tt/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Күп телле өч үлчәмле матбугат
+Xj0VMiY98y6NPaHrcqZ3qw Күчермә һәм хәризнаклар синхрон контурлана, башта эскизга диагональ штрихлар тартыла, аннан түбәнрәк ястыйгычлар һәм өстәрәк сиклелем-кабыргалыклар күтәрелә, янә астан өскә быелган төс кертелә. Йомылганда эскиз сүлпәлә, диагональ штрихлар бары тик эскиз тәртип сызыклары эчендә генә күренә, хәреф эче кавышлары ачык кала. Браузер шрифт, лигатуралар һәм кыйга алыштыруны үзенә ала, күпкыя текст өчен хакыйки графика өске чиге буенча күтәрелеш биеклеге чикләнә.
+gIREQg3ihyZqDuyP2889og [Стерео-тамга](../../../Word3d/i18n/zh/README.md) янына тексттан гына торган `.Brief` урнаштыру җитә. Аерым кулланганда хост җайланма, [тамга параметрлары](../../../wgpu/draft/letter.js) һәм кадрлар циклын тәэмин итә.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Инициализацияга кадәр `pose` кыйммәтенә йөз градиентының өч төсе һәм ян стена төсе языла. Һәр кадрда параметрлар яңартыла һәм `draw(progress, force)` чакырыла; язылу прогрессы 0 дән 1 гә кадәр була. Үлчәнеш, шрифт яки тәрҗемә үзгәрү хостны яңадан җәюгә уяты.
+DDNpymJzRNRFZ0EIfnrHdw Канва тапшырганнан соң ул баштагы матбугат тегын ала, икенче матбугат катламы өстәргә кирәкми. Хост күренми яки динамикалы эффектлар киметелгәндә `hide()` чакырыла, йөкләнмәгәндә `dispose()` чакырыла. Буш текст, күп теглы контент яки канва булдырырга мөмкин булмаган мохит башлангыч форматны саклый.
+SUySL9TXtp1zl5fJKvEs5w [Кытай штрихлары](../../js/han.js) бары тик күренү тәртибен генә көйләй. Һәр пар алты унлы сан аерым-аерым горизонталь һәм вертикаль координаталарны аңлата, бушлык — каламны күтәрүне аңлата. Көйләнмәгән хәребләр укыу тәртибендә гәлиф буйлап тарала, бәйләшүләр һәм композицион символлар бөтен юл форматларын саклый.
+@README.md/ug/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # كۆپ تىللارلىق ئۈچ ئۆلچەملىك يېزىق
+Xj0VMiY98y6NPaHrcqZ3qw ئەسلى مەتن ۋە تىپ بەلگىسى شىرھېزى سىزىشنى بىر ۋاقىتتا ئىجرا قىلىدۇ: ئاۋۋال تۆۋەن قات ئۈستىگە دىئاگونال سىزىقلار سوزۇلىدۇ، قىسقا ئارىلىقچى ۋە يۇقىرىراق يۇقىرى قات بوش بوۋۇن كۆتۈرۈلىدۇ، ئاندىن تۆۋەندىن يۇقىرىغا توغرا رەڭ سىقىلىپ كىرگۈزۈلىدۇ. يېپىلغاندا تۆۋەن قات سىزىقى ئاستا سۈلۈپ كېتىدۇ، دىئاگونال سىزىقلار پەقەت تۆۋەن قات سىزىق ئىچىدە كۆرۈنىدۇ، ھەرپ تۆشۈكى شەپپاس بولىدۇ. كۆرگۈچى ھەرپ-بەلگە، ئۇلىنما يېزىش ۋە قات بۆلۈشنى مەسئۇللىك ئېلىپ تۇرىدۇ، كۆپ قاتلىق تېكىست ئەمەلىي ھەرپ شەكلىنىڭ يۇقىرى چېگرىسى بويىچە كۆتۈرۈلۈش يۇقىرىلىقىنى چەكلەيدۇ.
+gIREQg3ihyZqDuyP2889og [ئۈچ ئۆلچەملىك خەت بەلگىسى](../../../Word3d/i18n/zh/README.md) يېنىدا پەقەت تېكست ئۆز ئىچىگە ئالغان بىر `.Brief` قويۇش يېتەرلىك. ئايرىم ئىشلىتىلگەندە يوپۇرغۇچ ھەسساز، [خەت بەلگە پارامېتىرلىرى](../../../wgpu/draft/letter.js) ۋە كادىر دەۋرىيىسىنى تەمىنلەيدۇ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ باشلانغۇچتىن بۇرۇن `pose` غا ھەرپ يۈزى گرادېنتلىق ئۈچ رەڭ ۋە يان دىۋار رەڭگىنى يېزىڭ. ھەر كادىردا پارامېتىرلارنى يېڭىلاپ `draw(progress, force)` نى چاقىرىڭ، يېزىش ئىلگىرىلىشى 0 دىن 1 غىچە بولىدۇ. ئۆلچەم، ھەرپ شەكلى ۋە تەرجىمە ئۆزگىرىشى مەزبۇننى قايتا رەتلىش ئۈچۈن ئاگاھلاندۇرىدۇ.
+DDNpymJzRNRFZ0EIfnrHdw سىزىق تاختىسى يوللانغاندىن كېيىن ئەسلى تېكست تۈيىنى ئالماشتۇرىدۇ، ئىككىنچى قەۋەت تېكست قاتنىشى تەلەپ قىلىنمايدۇ. مەزبۇن كۆرۈنمەس ياكى ھەرىكەتلىك ئۈنۈملەرنى ئازەيتكەندە `hide()` نى، چىقىرىۋېتىشتە `dispose()` نى چاقىرىڭ. بوش تېكست، كۆپ تۈيى ئىيركۆرۈم ۋە سىزىق تاختىسى قۇرغۇلىغىلى بولمىغان مۇھىت ئەسلى رەتلىشنى داۋاملىق ئىشلىتىدۇ.
+SUySL9TXtp1zl5fJKvEs5w [قەنلىك ھەرپ يولى](../../js/han.js) پەقەت پەيدا بولۇش تەرتىپىنى كونترول قىلىدۇ. ھەر بىر جۈپ ئون ئالتەلۈك سان بىر-بىرىنىڭ كېيىنچە ئاساسىي ۋە تىك كوئوردىناتىنى بىلدۈرىدۇ، بوشلۇق قەلەمنى كۆتۈرۈشنى بىلدۈرىدۇ. تەڭشەلمىگەن ھەرپلەر ئوقۇش تەرتىپى بويىچە ھەرپ شەكلى بويىلا يېيىلىدۇ، ئۇلىشىش يېزىش ۋە بىرلەشمە بەلگىلەر پۈتۈن قۇر رەتلىشىنى ساقلايدۇ.
+@README.md/uk/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Багатомовне об’ємне написання
+Xj0VMiY98y6NPaHrcqZ3qw Синхронне обведення тексту та гліфів: спочатку на чорновий контур наносять діагональну штриховку, піднімають менш високі вставки та вищий порожній верхній каркас, а потім знизу вгору вливають суцільний колір. Під час з'єднання чорновий контур згасає, діагональна штриховка проступає лише всередині штрихів чорнового контуру, контрформи залишаються прозорими. Браузер відповідає за шрифт, лігатури та перенос рядків; багаторядковий текст обмежує висоту підйому відповідно до фактичного верхнього краю гліфів.
+gIREQg3ihyZqDuyP2889og Поруч з [об'ємним логотипом](../../../Word3d/i18n/zh/README.md) достатньо розмістити `.Brief`, що містить лише текст. При окремому використанні хост надає пристрій, [параметри логотипу](../../../wgpu/draft/letter.js) та цикл кадрів.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Перед ініціалізацією запишіть у `pose` три кольори градієнта на поверхні літер та колір бічних стінок. Оновлюйте параметри у кожному кадрі та викликайте `draw(progress, force)`, де прогрес написання приймає значення від 0 до 1. Зміни розміру, шрифту чи перекладу змушують хост повторно виконати верстку.
+DDNpymJzRNRFZ0EIfnrHdw Після відправки холста він бере на себе початковий текстовий вузол, тому другий шар тексту накладати не потрібно. Коли хост не відображається або динамічні ефекти скорочено, викликайте `hide()`; під час вивільнення ресурсів — `dispose()`. У разі порожнього тексту, кількох вузлів умісту або середовищ, у яких неможливо створити холст, використовується початкова верстка.
+SUySL9TXtp1zl5fJKvEs5w [Китайські штрихи](../../js/han.js) відповідають лише за послідовність появи. Кожна пара шістнадцяткових цифр послідовно задає горизонтальну й вертикальну координати, а пробіл означає підняття пера. Ненастроені символи розгортаються вздовж форми літери в порядку читання; з’єднання символів і комбіновані знаки зберігають верстку всього рядка.
+@README.md/ur/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # کثیر زبانوں کی تین جہتی تحریر
+Xj0VMiY98y6NPaHrcqZ3qw ترجمہ اور حروف کے آؤٹ لائن کو ہم وقت بنایا جاتا ہے، پہلے بنیادی مسودے پر ڈائیگنل لائنیں لگائی جاتی ہیں، کم اونچی اسپیسر اور اونچی اوپری خالی اسکیلیٹ کو اٹھایا جاتا ہے، پھر نیچے سے اوپر ٹھوس رنگ ڈالا جاتا ہے۔ بند ہوتے وقت بنیادی مسودہ دھندلا جاتا ہے، ڈائیگنل لائنیں صرف بنیادی مسودے کے اسٹروکس کے اندر نظر آتی ہیں، حروف کی اندرونی خالی جگہ شفاف رہتی ہے۔ براؤزر فونٹ، جڑی ہوئی لکھائی اور لائن بریکس کی ذمہ داری سنبھالتا ہے، کثیر لائن متنی میں حروف کے حقیقی اوپری کنارے کی بنیاد پر اونچائی کی حد طے کی جاتی ہے۔
+gIREQg3ihyZqDuyP2889og ثلاثہ الجہت [نشان](../../../Word3d/i18n/zh/README.md) کے ساتھ صرف متن پر مشتمل ایک `.Brief` رکھ دینا کافی ہے۔ جب الگ سے استعمال کیا جائے تو ہوِسٹ ڈیوائس، [نشان کے پیرامیٹرز](../../../wgpu/draft/letter.js) اور فریم لوپ فراہم کرتا ہے۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ ابتدائی کاری سے پہلے `pose` میں سطحی گریڈینٹ کے تین رنگ اور جانبی دیواروں کا رنگ درج کریں۔ ہر فریم میں پیرامیٹرز تازہ کریں اور `draw(progress, force)` چلائیں، تحریری پیش رفت 0 سے 1 تک ہے۔ سائز، فونٹ اور مترجمے میں تبدیلی ہوسٹ کو دوبارہ ترتیب دینے پر مجبور کرتی ہے۔
+DDNpymJzRNRFZ0EIfnrHdw کینوس جمع ہونے کے بعد اصل متن کے نڈ کو سنبھال لیا جاتا ہے، دوسرے لیول کی تحریر کی ضرورت نہیں۔ جب ہوسٹ نامرئی ہو یا متحرک اثرات کم کرنے ہوں تو `hide()` چلائیں، اور نکلنے پر `dispose()` چلائیں۔ خالی متن، کثیر نڈ مواد، اور جہاں کینوس نہیں بنی سکتی وہاں اصل ترتیب برقرار رہتی ہے۔
+SUySL9TXtp1zl5fJKvEs5w [چینی سترا](../../js/han.js) صرف ظاہر ہونے کی ترتیب کنٹرول کرتے ہیں۔ ہر ہیکسی ڈیسیمل ڈیجٹ کی جوڑی بالترتیب افقی اور عمودی کوآرڈینیٹس ظاہر کرتی ہے، خلا پین اٹھانے کو ظاہر کرتی ہے۔ ترتیب نہ دیے گئے حروف پڑھنے کی ترتیب میں گلیف کے ساتھ کھلتے ہیں، اور حروف کا جڑنا اور مرکب نشان مکمل لائن کی ترتیب برقرار رکھتے ہیں۔
+@README.md/uz/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Ko'p tilda uch o'lchamli yozuv
+Xj0VMiY98y6NPaHrcqZ3qw Tarjima glif belgilari bilan sinxron kontur chiziladi. Avval eskizga diagonal chiziqlar suriladi, pastiroq prokladkalar va balandroq yuqori qavatdagi boʻsh toʻrsimon tuzilmalar koʻtariladi, soʻngra pastdan yuqoriga toʻq rang qoʻshiladi. Birlashishda eskiz sʻoʻnadi, diagonal chiziqlar faqat eskiz chiziqlari ichida qoladi, glif doʻnglari (counter) shaffof qolinadi. Brauzer shrift, ligatura va qator almashtirish uchun masʼuldir; koʻp qatorli matnda koʻtarilish balandligi faktik glif yuqori chekara bilan cheklanadi.
+gIREQg3ihyZqDuyP2889og Uch oʻlchamli [soʻz belgisi](../../../Word3d/i18n/zh/README.md) yoniga faqat matndan iborat bir `.Brief` qoʻyish kifoya. Mustaqil ishlatilganda host qurilma, [soʻz belgisi parametrlari](../../../wgpu/draft/letter.js) va kadr siklini taqdim etadi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Boshlashdan oldin `pose` ga yuz gradatsiyasining uch rangi va yon devor rangini yozing. Har kadrda parametrlarni yangilang va `draw(progress, force)` ni chaqiring; yozuv progressi 0 dan 1 gacha bo'ladi. O'lcham, shrift va tarjima o'zgarishlari host'ni qayta formatlashga uyg'otadi.
+DDNpymJzRNRFZ0EIfnrHdw Canvas topshirilgandan keyin asl matn tugunini o'z ustiga oladi, ikkinchi matn qatlamini qo'shish shart emas. Host ko'rinmas bo'lsa yoki dinamik effektlar kamaytirilsa `hide()` ni, yechishda `dispose()` ni chaqiring. Bo'sh matn, ko'p tugunli kontent va canvas yaratib bo'lmaydigan muhit asl formatlashni qo'llaydi.
+SUySL9TXtp1zl5fJKvEs5w [Xitoy chiziqlari](../../js/han.js) faqat ko'rinish tartibini nazorat qiladi. Har bir o'n o'ngli raqam jufti x va y koordinatalarini ketma-ket ifodalaydi, bo'sh joy qalamni ko'tarishni anglatadi. Sozlanmagan belgilar o'qish tartibida glif bo'ylab ochiladi, bog'lanish va kombinatsion belgilar butun qator formatlashini saqlaydi.
+@README.md/vi/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # Chữ nổi đa ngôn ngữ
+Xj0VMiY98y6NPaHrcqZ3qw Văn bản dịch và nhãn chữ đồng bộ đường viền; trước tiên phủ gạch chéo lên lớp nền, nâng các miếng đệm thấp hơn và khung rỗng tầng trên cao hơn, rồi đổ màu đặc từ dưới lên trên. Khi khép lại, lớp nền mờ dần; gạch chéo chỉ xuất hiện bên trong các nét của lớp nền, khoang chữ giữ nguyên trong suốt. Trình duyệt xử lý phông chữ, ký tự ghép và ngắt dòng; văn bản đa dòng bị giới hạn độ nâng theo mép trên thực tế của dạng chữ.
+gIREQg3ihyZqDuyP2889og Chỉ cần đặt một file `.Brief` chỉ chứa văn bản cạnh [chữ nổi 3D](../../../Word3d/i18n/zh/README.md). Khi dùng riêng lẻ, host sẽ cung cấp thiết bị, [tham số chữ nổi](../../../wgpu/draft/letter.js) và vòng lặp khung hình.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ Trước khi khởi tạo, ghi ba màu gradient mặt chữ và màu thành bên vào `pose`. Mỗi khung hình, cập nhật tham số và gọi `draw(progress, force)`, tiến độ viết nằm trong khoảng 0 đến 1. Thay đổi kích thước, font hoặc chữ dịch sẽ đánh thức host sắp xếp lại bố cục.
+DDNpymJzRNRFZ0EIfnrHdw Sau khi canvas được gửi, nó tiếp quản nút văn bản gốc, không cần đặt chồng lớp chữ thứ hai. Gọi `hide()` khi host không hiển thị hoặc cần giảm hiệu ứng động, gọi `dispose()` khi tháo gỡ. Nội dung rỗng, nội dung đa nút và môi trường không tạo được canvas sẽ dùng lại bố cục gốc.
+SUySL9TXtp1zl5fJKvEs5w [Nét chữ Trung](../../js/han.js) chỉ điều khiển thứ tự hiển thị. Mỗi cặp số hex lần lượt biểu diễn tọa độ hoành và tung, khoảng trắng nghĩa là nhấc bút. Các ký tự chưa cấu hình sẽ được triển khai theo hình chữ theo thứ tự đọc; ligature và ký tự tổ hợp giữ nguyên bố cục toàn dòng.
+@README.md/zh-TW/w4_jWv4WZ-L7SyuxL4gjog
+O6eg7LocvD0GRZh4dnETlA # 多語言立體文字
+Xj0VMiY98y6NPaHrcqZ3qw 譯文與字標同步描線，先給底稿鋪斜線，抬起較矮墊片與更高的上層空心骨架，再由下而上注入實體顏色。合攏時底稿淡出，斜線只出現在底稿筆畫內部，字腔保持透明。瀏覽器負責字型、連寫和換行，多行文字按實際字型上沿限制抬升高度。
+gIREQg3ihyZqDuyP2889og 在 [立體字標](../../../Word3d/i18n/zh/README.md) 旁放一個只含文本的 `.Brief` 即可。單獨使用時由宿主提供裝置、[字標參數](../../../wgpu/draft/letter.js) 與幀循環。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rnyqM1fENqhoUHlp75qDyg const [draw, dispose, hide, connect] = await Text3d(device, brief, pose)
+I9W3GsySjMRWepf5nInwHg connect(wake)
+CE-EqG6xGpQizkEacDxSrw draw(progress, true)
+j9puHgaNvpb1sY_XsgqlVw ```
+OeHZIwBdPN0LBKgIZ7LMbQ 初始化前在 `pose` 寫入字面漸變三色和側壁色。每幀更新參數並呼叫 `draw(progress, force)`，書寫進度取 0 到 1。尺寸、字體和譯文變化會喚醒宿主重新排版。
+DDNpymJzRNRFZ0EIfnrHdw 畫布提交後接管原文本節點，無需疊放第二層文字。宿主不可見或減少動態效果時呼叫 `hide()`，卸載時呼叫 `dispose()`。空文案、多節點內容和無法建立畫布的環境沿用原排版。
+SUySL9TXtp1zl5fJKvEs5w [中文筆畫](../../js/han.js) 只控制顯現次序。每對十六進制數字依次表示橫縱座標，空格表示提筆。未設定的字符按閱讀順序沿字形展開，連寫和組合符號保持整行排版。

@@ -1,0 +1,83 @@
+.FullSearch .SearchRules
+  min-height 0
+  overflow auto
+  padding-block 22px 4px
+  color var(--c-ink)
+  line-height 1.5
+
+  .RuleTitle, .RuleName
+    font-size 15px
+    font-weight 600
+
+  .RuleTitle
+    margin 0 0 14px
+    color color-mix(in srgb, currentColor 78%, var(--c-main))
+
+  .SearchRule
+    display flex
+    align-items center
+    justify-content space-between
+    box-sizing border-box
+    width 100%
+    gap 16px
+    text-align start
+    line-height inherit
+    padding 20px 18px
+    background transparent
+    border 1px solid var(--c-line)
+    border-radius 10px
+    color inherit
+    cursor pointer
+
+    & + .SearchRule
+      margin-top 12px
+
+    &:is(:hover, :focus-visible)
+      background color-mix(in srgb, var(--c-main) 4%, transparent)
+      border-color color-mix(in srgb, var(--c-main) 40%, transparent)
+      outline none
+
+    &:focus-visible .RuleExample
+      outline 2px solid var(--c-main)
+      outline-offset 2px
+
+  .RuleCopy
+    display flex
+    flex-direction column
+    gap 6px
+    min-width 0
+    overflow-wrap anywhere
+
+  .RuleDesc
+    text-wrap balance
+    font-size 14px
+    color color-mix(in srgb, currentColor 68%, transparent)
+
+  .RuleExample
+    box-sizing border-box
+    flex none
+    font-family ui-monospace, monospace
+    font-size 14px
+    font-weight 500
+    color var(--c-main)
+    padding 6px 11px
+    background color-mix(in srgb, var(--c-main) 5%, transparent)
+    border 1px solid color-mix(in srgb, var(--c-main) 20%, transparent)
+    border-radius 6px
+    max-width 42%
+    overflow-wrap anywhere
+
+  @media (max-width 480px)
+    .SearchRule
+      align-items flex-start
+      flex-direction column
+      padding 14px
+      gap 10px
+
+    .RuleExample
+      max-width 100%
+
+  @media (forced-colors active)
+    .SearchRule:focus-visible
+      outline 2px solid Highlight
+      outline-offset -2px

@@ -1,0 +1,9 @@
+# Valstu un reģionu nosaukumi, meklēšanas aliāsi un tālruņa priekšskaitļi
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) un [InputPhone](https://webc.site/zh/ui/InputPhone) koplieto reģionu kodus un lokalizētus nosaukumus. Izsaucot, jānorāda [$i18n](https://webc.site/zh/ui/$i18n) pašreizējā valoda `LANG`.
+
+- `likelyRegion(lang)` vispirms ņem reģionu no valodas taga, citādi izmanto `Intl.Locale`, lai izvirzītu bieži lietoto reģionu.
+- `regionNames(lang)` atgriež meklēšanas funkciju `(iso) => [name, alias_li]`. Norādot divzīmes reģiona kodu, tiek iegūts lokalizēts nosaukums un meklēšanas aliāss. Aliāss ietver reģiona kodu, vietējās valodas saīsinājumu un nosaukumu angļu valodā.
+- `countryOptions(lang)` ģenerē [SelectSearch](https://webc.site/zh/ui/SelectSearch) opcijas, kur katra ir formātā `[reģiona kods, lokalizēts nosaukums, '', meklēšanas aliāsu saraksts]`. Opcijas tiek deduplētas pēc reģiona un sakārtotas atbilstoši pašreizējai valodai; meklēšanai var izmantot vairāku tā paša reģiona priekšskaitļus.
+- `localizedOptions(build)` atgriež ar kešatmiņu apgādātu valodas opciju izveides funkciju `(lang) => options`. Tai pašai valodai tiek atkārtoti izmantots iesaldētais masīvs un aliāsu saraksts, tāpēc tā ir piemērota, lai `SelectCountry` vai pielāgoti atlasītāji atkārtoti izmantotu būvētos rezultātus.
+- `dial.js` noklusējuma eksports ir īsziņu priekšskaitļu saraksts, kurā katrā rindā ir reģiona kods un priekšskaitlis ar pluszīmi. Saraksts ir sastādīts, pamatojoties uz [Alibaba Cloud telefonijas kodiem](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) un [īsziņu galamērķu sarakstu](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Valstu atlases sarakstā iekļauti arī reģioni, kuriem [ANO Statistikas nodaļas reģionu sarakstā](https://unstats.un.org/unsd/methodology/m49/overview/) nav atsevišķu īsziņu ierakstu.

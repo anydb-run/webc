@@ -1,0 +1,9 @@
+# Riikide ja piirkondade nimed, otsingu aliasid ja telefonikoodid
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) ja [InputPhone](https://webc.site/zh/ui/InputPhone) jagavad piirkonnakoode ja lokaliseeritud nimesid. Kutsudes edastage [$i18n](https://webc.site/zh/ui/$i18n) aktuaalset keelt `LANG`.
+
+- `likelyRegion(lang)` võtab esmajärjekorras keeletagist piirkonna, muidu tuletatakse levinud piirkond `Intl.Locale` abil.
+- `regionNames(lang)` tagastab päringufunktsiooni `(iso) => [name, alias_li]`. Kahekohalise piirkonnakoodi sisestamisel saadakse lokaliseeritud nimi ja otsingu alias. Aliasid hõlmavad piirkonnakoodi, kohaliku keele lühendit ja ingliskeelset nime.
+- `countryOptions(lang)` loob [SelectSearch](https://webc.site/zh/ui/SelectSearch) valikud, millest igaüks on vormis `[piirkonnakood, lokaliseeritud nimi, '', otsingu aliaside loend]`. Valikud on piirkonna järgi duplikaatidest puhastatud ja järjestatud aktuaalse keele järgi; samasse piirkonda kuuluva mitu telefonikoodi saab otsimiseks kasutada.
+- `localizedOptions(build)` tagastab vahemälu kasutava keelevaikude tehase `(lang) => options`. Sama keele korral taaskasutatakse külmutatud massiivi ja aliaside loendit, mis sobib `SelectCountry` või kohandatud valiku puhul ehitatud tulemuste taaskasutamiseks.
+- `dial.js` eksportib vaikimisi SMS-telefonikoodide loendi, kus igal real on piirkonnakood ja plussmärgiga telefonikood. Loend on koostatud [Alibaba Cloudi telefonikoodide](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) ja [SMS-ide sihtkohtade loendi](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland) alusel. Riikide valikuloend sisaldab lisaks ka piirkondi, millel [ÜRO statistikaosakonna piirkondade tabelis](https://unstats.un.org/unsd/methodology/m49/overview/) puudub eraldi SMS-kanne.

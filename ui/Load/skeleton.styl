@@ -1,0 +1,53 @@
+.Skeleton
+  display grid
+  width 100%
+  gap var(--input-gap, 14px)
+  color var(--c-ink, #202124)
+
+  &>.SkeletonRow
+    display flex
+    align-items center
+    height var(--skeleton-height, 52px)
+    border-radius 14px
+    background color-mix(in srgb, currentColor 5%, transparent)
+
+    &::before
+      content ''
+      height 10px
+      width 32%
+      margin-inline 16px
+      border-radius 999px
+      background currentColor
+      opacity 0.1
+
+    &:nth-child(even)::before
+      width 21%
+
+  &.SkeletonForm::after
+    content ''
+    height 44px
+    margin-top 6px
+    border-radius 999px
+    background currentColor
+    opacity 0.12
+
+@media (prefers-reduced-motion no-preference)
+  .Skeleton>.SkeletonRow
+    &::before
+      flex 1
+      transform-origin var(--load-origin, left)
+      animation skeletonGrow 3.6s ease-in-out infinite backwards
+
+    &:nth-child(even)::before
+      animation-delay 0.45s
+
+@keyframes skeletonGrow
+  from
+    transform scaleX(0)
+
+  85%
+    transform scaleX(1)
+    opacity 0.1
+
+  to
+    opacity 0

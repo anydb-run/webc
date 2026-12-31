@@ -1,0 +1,9 @@
+# Nöfn ríkja og svæða, leitarheiti og landskóðar
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) og [InputPhone](https://webc.site/zh/ui/InputPhone) deila svæðiskóðum og staðbundnum nöfnum. Við köll skal senda með núverandi tungumál `LANG` úr [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` leitar fyrst að svæði í tungumálsmerkinu og notar í óð líð `Intl.Locale` til að álykta algengt svæði ef það finnst ekki.
+- `regionNames(lang)` skilar leitarfalli `(iso) => [name, alias_li]`. Þegar tveggja bókstafa svæðiskóða er send, fæst staðbundið nafn og leitarheiti. Leitarheitið inniheldur svæðiskóðann, styttingu á staðbundnu tungumáli og enskt nafn.
+- `countryOptions(lang)` býr til valkosti fyrir [SelectSearch](https://webc.site/zh/ui/SelectSearch), þar sem hver kostur er á forminu `[svæðiskóði, staðbundið nafn, '', lista yfir leitarheiti]`. Valkostirnir eru flettaðir eftir svæði og raðaðir eftir núverandi tungumáli, og fleiri en einn landskóði fyrir sama svæði má nota við leit.
+- `localizedOptions(build)` skilar vinnslu fyrir tungumálavalkosti með skyndiminni `(lang) => options`. Sama tungumál endurnýtir frysta fylkið og leitarheitalistann, sem hentar til að endurnýta niðurstöður smíðar í `SelectCountry` eða sérsniðnum vali.
+- `dial.js` útflýtur sjálfgefið lista yfir landskóða fyrir SMS, þar sem hver lína inniheldur svæðiskóða og landskóða með plúsmerki. Listinn er settur saman samkvæmt [telefonukóðum Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) og [lista yfir áfangastaði SMS-skilaboða](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Listinn yfir landaval inniheldur einnig svæði sem ekki hafa sérstakan SMS-skilaboðakóða í [svæðisflokkun Sameinuðu þjóðanna](https://unstats.un.org/unsd/methodology/m49/overview/).

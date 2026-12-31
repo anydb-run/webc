@@ -1,0 +1,1328 @@
+$XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # 滚动锚点高亮追踪
+QN7stBJ8oS0yYAmWhFuoRw 轻量纯 JS 滚动监听器，实时计算视口或滚动容器内当前阅读到的标题索引，驱动侧栏目录自动高亮；同时提供标题自动扫描工具 `spyScan`。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要点
+3EKm2os86dlPQOlZGj3d-w 传入按阅读顺序排列的标题节点和 `onActive(index, el)`。绑定时立即同步当前项，后续只在命中项变化时回调。正文重建后先解除旧监听，再用新标题列表重新绑定。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 参数与导出
+mDFu4YGuEDMVpXNF72obzQ 默认导出 `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` 固定为元素数组，监听 `scroll_view` 滚动事件，当命中元素下标变化时回调 `onActive(idx, el)`，返回清理函数 `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw 命名导出 `spyScan(container, sel = 'h2[id], h3[id]')`：扫描容器内带 `id` 的标题元素，返回 `[[id, text, level, el], ...]`
+@README.md/af/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Rolankerhoogligting en -opsporing
+QN7stBJ8oS0yYAmWhFuoRw Ligte suiwer JS-skrolafluisteraar wat in reële tyd die indeks van die kop bereken wat tans in die sigbare venster of skrolkoker gelees word, en sodoende die outomatiese hoogligting van die sykantsinhoudsopgawe aandryf; dit bied ook die outomatiese kopskandeergereedskap `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Toegangspunte
+3EKm2os86dlPQOlZGj3d-w Oordra die titelknope in leesvolgorde en `onActive(index, el)`. Tydens binding word die huidige item onmiddellik gesinkroniseer; daarna word die terugroepfunksie slegs aangeroep wanneer die getrefte item verander. Nadat die hoofteks herbou is, verwyder eers die ou luisteraar en bind dan weer met die nuwe lys titels.
+TavC9qa-0VxLnyqVAHBTug # Gebruikvoorbeelde
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en uitvoere
+mDFu4YGuEDMVpXNF72obzQ Standaard uitvoer `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` is vasgestel as ’n elementarray, luister na die `scroll_view`-rolgeleentheid, en wanneer die indeks van die getrefte element verander, roep dit `onActive(idx, el)` terug; dit gee die skoonmaakfunksie `unmount()` terug.
+naO6KwZ9KJiZRNQgRfe9xw Benoemde uitvoer `spyScan(container, sel = 'h2[id], h3[id]')`: skandeer kop-elemente met `id` binne die koker en gee `[[id, text, level, el], ...]` terug
+@README.md/am/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # የስክሮል አንክር ማጎልበትን መከታተል
+QN7stBJ8oS0yYAmWhFuoRw ቀላል የተሟላ በJS የተጻፈ የስክሮል ተከታይ፤ በቪዩፖርት ወይም በስክሮል ውሻ ውስጥ በአሁኑ ጊዜ የተነበበውን የርዕስ ተከታታይ ቁጥር በቅጽበት ያሰላል፣ በጎን ማዕረግ ዝርዝሩን በራሱ እንዲያጎልብ ያደርጋል፤ እንዲሁም የርዕስን በራሱ የሚመርምር መሣሪያ `spyScan` ይሰጣል።
+GLXeXqmhCV9wpm0sDhpnQA # የመግቢያ ዋና ነጥቦች
+3EKm2os86dlPQOlZGj3d-w በማንበብ ቅደም ተከተል የተደረደሩ የርዕስ ኖዶችን እና `onActive(index, el)`ን ያስገቡ። በመያያዝ ጊዜ የአሁኑን አባል ወዲያውኑ ይመሳሰሉ፤ በኋላ ግን የተገኘው አባል ሲቀየር ብቻ መልሱ ይጠራል። ዋናው ይዘት ከተሃደረ በኋላ የቀድሞውን መከታተኛ ያስወግዱ፣ ከዚያም በአዲሱ የርዕስ ዝርዝር እንደገና ያያዙ።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # መለኪያዎችና መልስ
+mDFu4YGuEDMVpXNF72obzQ በነባሪ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` ይለቀቃል፦ `target_li` ለመሆን የተወሰነ የኤለመንት አረፋ ነው፣ የ `scroll_view` የመንሸራተት ክስተትን ይከታተላል፣ የሚዋደደው ኤለመንት ኢንዴክስ ሲቀየር `onActive(idx, el)`ን ይመልሳል፣ እንዲሁም የማጽዳት ፋንክሽን `unmount()`ን ይመልሳል።
+naO6KwZ9KJiZRNQgRfe9xw በስም የሚመለሰው `spyScan(container, sel = 'h2[id], h3[id]')` ነው፦ በውሻው ውስጥ `id` ያላቸውን የርዕስ ንጥሎች ይመርምራል፣ `[[id, text, level, el], ...]`ን ይመልሳል
+@README.md/ar/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # تتبع تمييز نقاط الارتساء أثناء التمرير
+QN7stBJ8oS0yYAmWhFuoRw مستمع تمرير خفيف الوزن مكتوب بلغة JS البحتة، يحسب في الوقت الفعلي فهرس العنوان الذي وصلت إليه القراءة حاليًا داخل نافذة العرض أو حاوية التمرير، ليتم تمييز فهرس الشريط الجانبي تلقائيًا؛ كما يوفر أداة المسح التلقائي للعناوين `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # أساسيات التكامل
+3EKm2os86dlPQOlZGj3d-w مرّر عقد العناوين مرتبةً حسب ترتيب القراءة ودالة `onActive(index, el)`. عند الربط، تتم مزامنة العنصر الحالي فورًا، وبعد ذلك لا يُستدعى المستدعى إلا عند تغيُّر العنصر المستهدف. بعد إعادة بناء النص الرئيسي، يُلغى الاستماع القديم أولًا ثم يُعاد الربط باستخدام قائمة العناوين الجديدة.
+TavC9qa-0VxLnyqVAHBTug # مثال على الاستخدام
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # المعاملات وعمليات التصدير
+mDFu4YGuEDMVpXNF72obzQ التصدير الافتراضي `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: تكون `target_li` مصفوفة ثابتة من العناصر، وتراقب أحداث التمرير في `scroll_view`، وعند تغير فهرس العنصر المُطابق تُستدعى `onActive(idx, el)`، وتُرجع دالة التنظيف `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw التصدير المسمى `spyScan(container, sel = 'h2[id], h3[id]')`: يفحص عناصر العناوين التي تحمل `id` داخل الحاوية، ويعيد `[[id, text, level, el], ...]`
+@README.md/as/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # স্ক্ৰ'ল এংকাৰ হাইলাইট ট্ৰেকিং
+QN7stBJ8oS0yYAmWhFuoRw এটা হালকা পোৰা JS স্ক্ৰ'ল লিছেনাৰে ৰিয়েল-টাইমত ভিউপ'ৰ্ট বা স্ক্ৰ'ল কণ্টেইনাৰৰ ভিতৰত বৰ্তমান পঢ়ি থকা শিৰোনামৰ ইনডেক্স গণনা কৰে, সাইডবাৰৰ সূচীটো স্বয়ংক্ৰিয়ভাৱে হাইলাইট কৰে; লগতে শিৰোনাম স্বয়ংক্ৰিয় স্ক্যান কৰাৰ সঁজুলি `spyScan`-ও প্ৰদান কৰে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগৰ মূল কথা
+3EKm2os86dlPQOlZGj3d-w পঢ়াৰ ক্ৰমত সজা শিৰোনাম ন’ড আৰু `onActive(index, el)` পাঠ দিব লাগে। বাইণ্ড কৰাৰ লগে লগে বৰ্তমান আইটেমটো তৎক্ষণাৎ ছিংক কৰা হয়; তাৰ পিছত কেৱল মিলি থকা আইটেম সলনি হ’লেহে কলবেক কৰা হয়। মূল পাঠ পুনৰ গঠন কৰাৰ পিছত প্ৰথমে পুৰণি লিছেনাৰ আঁতৰাব, তাৰ পিছত নতুন শিৰোনাম তালিকাৰে পুনৰ বাইণ্ড কৰিব।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # পেৰামিটাৰ আৰু এক্সপ'ৰ্ট
+mDFu4YGuEDMVpXNF72obzQ ডিফল্টভাৱে `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` এক্সপ’ৰ্ট কৰে: `target_li` স্থিৰভাৱে এলিমেণ্টৰ এৰে, `scroll_view`-ৰ স্ক্ৰ’ল ইভেণ্ট নিৰীক্ষণ কৰে, মিল থকা এলিমেণ্টৰ ইণ্ডেক্স সলনি হ’লে `onActive(idx, el)`-ক কলবেক কৰে, আৰু ক্লিনআপ ফাংচন `unmount()` ঘূৰাই দিয়ে।
+naO6KwZ9KJiZRNQgRfe9xw নামযুক্ত এক্সপ'ৰ্ট `spyScan(container, sel = 'h2[id], h3[id]')`: কণ্টেইনাৰৰ ভিতৰত `id` থকা শিৰোনাম এলিমেণ্টসমূহ স্ক্যান কৰে, `[[id, text, level, el], ...]` ঘূৰাই দিয়ে
+@README.md/az/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sürüşmə ankerlərinin işıqlandırılmasını izləmə
+QN7stBJ8oS0yYAmWhFuoRw Yüngül, sırf JS əsaslı sürüşmə izləyicisi; görünən sahənin və ya sürüşdürülən konteynerin daxilində hazırda oxunan başlığın indeksini real vaxt rejimində hesablayaraq yan paneldəki tərkib cədvəlinin avtomatik işıqlandırılmasını təmin edir; həmçinin başlıqları avtomatik skan edən `spyScan` alətini təqdim edir.
+GLXeXqmhCV9wpm0sDhpnQA # İnteqrasiya məqamları
+3EKm2os86dlPQOlZGj3d-w Oxuma sırasına uyğun düzülmüş başlıq düyünlərini və `onActive(index, el)` funksiyasını ötürün. Bağlama zamanı cari element dərhal sinxronlaşdırılır, sonrakı hallarda isə yalnız uyğun element dəyişdikdə geri çağırma həyata keçirilir. Əsas mətn yenidən yaradıldıqdan sonra əvvəlki dinləmə ləğv edilir və yeni başlıq siyahısı ilə bağlama təkrar həyata keçirilir.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlər və ixraclar
+mDFu4YGuEDMVpXNF72obzQ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` funksiyası default olaraq ixrac olunur: `target_li` elementlərdən ibarət sabit massivdir, `scroll_view` üzərində sürüşdürmə hadisəsini izləyir, uyğun elementin indeksi dəyişdikdə `onActive(idx, el)` geri çağırma funksiyasını işə salır və təmizləmə funksiyası `unmount()`-u qaytarır.
+naO6KwZ9KJiZRNQgRfe9xw Adlandırılmış ixrac `spyScan(container, sel = 'h2[id], h3[id]')`: konteyner daxilində `id` atributu olan başlıq elementlərini skan edir və `[[id, text, level, el], ...]` formatında nəticə qaytarır
+@README.md/be/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Адсочванне вылучэння якарных пунктаў пры пракручванні
+QN7stBJ8oS0yYAmWhFuoRw Лёгкі манітор пракручвання на чыстым JS, які ў рэальным часе разлічвае індэкс цяперашняга загаловака ў полі зроку або кантэйнеры пракручвання і кіруе аўтаматычным вылучэннем элементаў у бакавой панэлі; таксама прапануе інструмент аўтаматычнага сканавання загаловаў `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Асноўныя пункты падключэння
+3EKm2os86dlPQOlZGj3d-w Перадавайце вузлы загалоўкаў, упарадкаваныя паводле парадку чытаньня, і `onActive(index, el)`. Пры звязваньні адразу сінхранізуйце бягучы элемент, пазьней выклікайте зваротную функцыю толькі пры зьмененьні адпаведнага элемента. Пасьля перабудовы асноўнага тэксту спачатку адключыце старыя слухачы падзей, а затым зноў звяжыце іх з новым сьпісам загалоўкаў.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры і экспарты
+mDFu4YGuEDMVpXNF72obzQ Па змаўчанні экспартуецца `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` заўсёды з'яўляецца масівам элементаў, слухае падзею пракручвання `scroll_view` і пры змене індэкса адпаведнага элемента выклікае `onActive(idx, el)`. Вяртае функцыю ачысткі `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Названы экспарт `spyScan(container, sel = 'h2[id], h3[id]')`: скануе ў кантэйнеры элементы-загаловкі з `id` і вяртае `[[id, text, level, el], ...]`
+@README.md/bg/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Проследяване и подчертаване на котви при превъртане
+QN7stBJ8oS0yYAmWhFuoRw Лек слушател за превъртане, изцяло на JS, който в реално време изчислява индекса на текущо четения заглавен елемент в видимата област или в контейнера за превъртане и автоматично подчертава съответния елемент в страничното меню; също така предлага инструмента за автоматично сканиране на заглавия `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ключови моменти при интеграция
+3EKm2os86dlPQOlZGj3d-w Предайте възлите на заглавията, подредени по реда на четене, и `onActive(index, el)`. При свързването незабавно се синхронизира текущият елемент, а по-късно обратното повикване се извършва само когато активният елемент се промени. След пренаписване на основното съдържание първо премахнете старите слушатели, след което свържете отново с новия списък със заглавия.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експорти
+mDFu4YGuEDMVpXNF72obzQ По подразбиране се експортира `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` е фиксирано като масив от елементи, проследява се събитието за превъртане на `scroll_view` и при промяна на индекса на съответстващия елемент се извиква обратната връзка `onActive(idx, el)`. Функцията връща функцията за почистване `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Експортирана с име `spyScan(container, sel = 'h2[id], h3[id]')`: сканира заглавните елементи с атрибут `id` в контейнера, връща `[[id, text, level, el], ...]`
+@README.md/bn/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # স্ক্রল অ্যাঙ্কর হাইলাইট ট্র্যাকিং
+QN7stBJ8oS0yYAmWhFuoRw হালকা, বিশুদ্ধ JS স্ক্রল লিসেনার, যা রিয়েল-টাইমে ভিউপোর্ট বা স্ক্রল কনটেইনারের মধ্যে বর্তমানে পড়া শিরোনামের ইনডেক্স গণনা করে এবং সাইডবার টিওসি স্বয়ংক্রিয়ভাবে হাইলাইট করে; একই সাথে শিরোনাম স্বয়ংক্রিয় স্ক্যান টুল `spyScan` প্রদান করে।
+GLXeXqmhCV9wpm0sDhpnQA # সংযোগের মূল বিষয়
+3EKm2os86dlPQOlZGj3d-w পড়ার ক্রম অনুযায়ী সাজানো শিরোনাম নোড এবং `onActive(index, el)` পাঠান। বাইন্ড করার সময় সঙ্গে সঙ্গে বর্তমান আইটেমটি সিঙ্ক করা হয়; পরবর্তীতে শুধু মিল থাকা আইটেম পরিবর্তিত হলেই কলব্যাক ডাকা হয়। মূল বিষয়বস্তু পুনর্গঠনের পর প্রথমে পুরোনো লিসেনারটি সরান, তারপর নতুন শিরোনাম তালিকা দিয়ে পুনরায় বাইন্ড করুন।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # প্যারামিটার ও এক্সপোর্ট
+mDFu4YGuEDMVpXNF72obzQ ডিফল্ট এক্সপোর্ট `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` সর্বদা এলিমেন্টের অ্যারে হিসেবে নির্ধারণ করা থাকে, এটি `scroll_view`-এর স্ক্রলিং ইভেন্ট শুনানি করে, যখন হিট হওয়া এলিমেন্টের ইন্ডেক্স পরিবর্তিত হয় তখন `onActive(idx, el)` কলব্যাক ডাক হয় এবং ক্লিনআপ ফাংশন `unmount()` রিটার্ন করা হয়।
+naO6KwZ9KJiZRNQgRfe9xw নামযুক্ত এক্সপোর্ট `spyScan(container, sel = 'h2[id], h3[id]')`: কনটেইনারের মধ্যে `id`-যুক্ত শিরোনাম এলিমেন্ট স্ক্যান করে এবং `[[id, text, level, el], ...]` ফেরত দেয়
+@README.md/ca/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Seguiment i ressaltat d'ancoratges en desplaçament
+QN7stBJ8oS0yYAmWhFuoRw Un monitor de desplaçament lleuger i purament en JS que calcula en temps real l'índex del títol actualment llegit dins de la finestra o d'un contenidor desplaçable, activant el ressaltat automàtic del índex lateral; també ofereix l'eina d'escaneig automàtic de títols `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Punts clau d'integració
+3EKm2os86dlPQOlZGj3d-w Transmeteu els nodes de títol ordenats segons l'ordre de lectura i `onActive(index, el)`. En enllaçar, es sincronitza immediatament l'element actual; posteriorment, la funció de retorn només es crida quan canvia l'element actiu. Després de reconstruir el cos del text, primer es cancel·len els escoltadors antics i després es torna a enllaçar amb la nova llista de títols.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'ús
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paràmetres i exportacions
+mDFu4YGuEDMVpXNF72obzQ Per defecte, s'exporta `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` es manté fix com a un array d'elements, escolta l'esdeveniment de desplaçament de `scroll_view` i, quan canvia l'índex de l'element coincident, crida `onActive(idx, el)`; retorna la funció de neteja `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Exportació amb nom `spyScan(container, sel = 'h2[id], h3[id]')`: escaneja els elements de títol amb `id` dins del contenidor i retorna `[[id, text, level, el], ...]`
+@README.md/ckb/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ڕۆڵکردن و ڕووناککردنەوەی خاڵی ڕۆڵکردن
+QN7stBJ8oS0yYAmWhFuoRw چاودێرێکی سووک و تەنها بە JS بۆ ڕۆڵکردن، کە بە شێوەی ڕاستەوخۆ ژمارەی پۆلێنی سەردێڕی خوێندراوی ئێستا لە ناو چوارچێوەی بینین یان کۆنتەینەری ڕۆڵکردندا هەژمار دەکات و پێڕستی لەیری بە شێوەی خۆکار ڕووناک دەکاتەوە؛ هەروەها ئامرازی پشکنینی خۆکاری سەردێڕ بە ناوی `spyScan` پێشکەش دەکات.
+GLXeXqmhCV9wpm0sDhpnQA # خاڵە سەرەکییەکانی پەیوەستکردن
+3EKm2os86dlPQOlZGj3d-w گرێدراوەکانی سەردێڕ بە ڕیزبەندی خوێندنەوە و `onActive(index, el)` بنێرە. لە کاتی بەستندا دەستبەجێ ئایتمی ئێستا هاوکات دەکرێت، دواتر تەنها کاتێک کۆڵبەک دەدرێتەوە کە ئایتمی هەڵبژێردراو بگۆڕێت. دوای دووبارە دروستکردنەوەی ناوەڕۆکی سەرەکی، سەرەتا گوێگرتنە کۆنەکان هەڵبوەشێنەوە، پاشان بە لیستی نوێی سەردێڕەکان دووبارە بەستەوە.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامەتەرەکان و دەرچوونەکان
+mDFu4YGuEDMVpXNF72obzQ بە شێوەی بنەڕەتی `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` دەردەکرێت: `target_li` بە شێوەی جێگیر ئارایەیەکی توخمە، ڕووداوی ڕۆڵانی `scroll_view` چاودێری دەکات، کاتێک نیشاندەری توخمی گونجاو دەگۆڕێت، `onActive(idx, el)` بانگ دەکات، و فەنکشنی پاککردنەوەی `unmount()` دەگەڕێنێتەوە
+naO6KwZ9KJiZRNQgRfe9xw دەرچوونی ناودارکراو `spyScan(container, sel = 'h2[id], h3[id]')`: توخمە سەردێڕەکانی ناو کۆنتەینەر کە `id`یان هەیە دەپشکنێت و `[[id, text, level, el], ...]` دەگەڕێنێتەوە
+@README.md/cs/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sledování zvýraznění kotvících bodů při rolování
+QN7stBJ8oS0yYAmWhFuoRw Lehký čistě JS posluchač rolování, který v reálném čase vypočítává index aktuálně přečteného nadpisu v oblasti zobrazení nebo rolovacím kontejneru a automaticky zvýrazňuje položky v postranním panelu; zároveň nabízí nástroj pro automatické skenování nadpisů `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Klíčové body napojení
+3EKm2os86dlPQOlZGj3d-w Předávejte uzly nadpisů seřazené podle pořadí čtení a funkci `onActive(index, el)`. Při navázání vazby se okamžitě synchronizuje aktuální položka, později se volá pouze při změně vybrané položky. Po přestavbě hlavního obsahu se nejprve odstraní staré posluchače, poté se vazba znovu naváže pomocí nového seznamu nadpisů.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry a exporty
+mDFu4YGuEDMVpXNF72obzQ Výchozí export `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` je pevně nastaven jako pole prvků, sleduje událost posouvání `scroll_view` a při změně indexu vyhovujícího prvku zavolá `onActive(idx, el)`. Vrací funkci pro vyčištění `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Nazvaný export `spyScan(container, sel = 'h2[id], h3[id]')`: skenuje prvky nadpisů s `id` v daném kontejneru a vrací `[[id, text, level, el], ...]`
+@README.md/cy/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Dilyn a phwyntio angorion sgrolio
+QN7stBJ8oS0yYAmWhFuoRw Gwrando sgrolio JS ysgafn a hollol syml, sy'n cyfrifo'n real-amser mynegai'r teitl a ddarllenir ar hyn o bryd o fewn y ffenestr neu'r cynhwysydd sgrolio, gan yrru'r taflen gynnwys ochr i gael ei phwyntio'n awtomatig; darperir hefyd y offeryn sganio teitlau awtomatig `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Pwyntiau allweddol cysylltu
+3EKm2os86dlPQOlZGj3d-w Cyflwynwch nodau teitlau wedi'u trefnu yn ôl trefn darllen ynghyd â `onActive(index, el)`. Wrth gymhwyso'r cysylltiad, cydamserwch yr eitem gyfredol ar unwaith; ar ôl hynny, galwch y gweithredydd dim ond pan fydd yr eitem weithredol yn newid. Ar ôl ail-lunio'r prif destun, datgysylltwch y gwrandawyr cynharol gyntaf, yna defnyddiwch y rhestr deitlau newydd i ail-gysylltu.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramedrau ac allforio
+mDFu4YGuEDMVpXNF72obzQ Allforio rhagosodedig `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` wedi'i osod yn gyson fel trefniant o elfennau, yn gwrando ar ddigwyddiad sgrolio `scroll_view`, ac pan fydd mynegai'r elfen sy'n cyd-fynd yn newid, yn ad-galu `onActive(idx, el)`, gan ddychwelyd y ffwythiant glanhau `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Allforio enwedig `spyScan(container, sel = 'h2[id], h3[id]')`：sganio elfennau teitl ag `id` o fewn y cynhwysydd, a dychwelyd `[[id, text, level, el], ...]`
+@README.md/da/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Rulningsanker med automatisk markering
+QN7stBJ8oS0yYAmWhFuoRw Lysvægt, ren JS-rullelytter, der i realtid beregner indekset for den aktuelle overskrift i viewporten eller rullebeholderen og driver automatisk markering i sidebjælkens indholdsfortegnelse; leverer desuden værktøjet `spyScan` til automatisk scanning af overskrifter.
+GLXeXqmhCV9wpm0sDhpnQA # Adgangspunkter
+3EKm2os86dlPQOlZGj3d-w Overfør titelknuder i læseorden samt `onActive(index, el)`. Ved binding synkroniseres det aktuelle element øjeblikkeligt; efterfølgende kaldes callback-funktionen kun, når det aktive element skifter. Efter genopbygning af brødteksten fjernes den gamle lytter først, hvorefter bindingen gentages med den nye titelliste.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre og eksport
+mDFu4YGuEDMVpXNF72obzQ Standardeksport `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` er fastsat som elementarray, lytter på `scroll_view`-scrollhændelse, og når det ramte elements index ændres, udføres callback `onActive(idx, el)`, returnerer rydderfunktionen `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Navngiven eksport `spyScan(container, sel = 'h2[id], h3[id]')`: Scanner overskriftselementer med `id` i beholderen og returnerer `[[id, text, level, el], ...]`
+@README.md/de/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Verfolgung der Hervorhebung von Scroll-Ankern
+QN7stBJ8oS0yYAmWhFuoRw Leichtgewichtiger, reiner JS-Scroll-Listener, der in Echtzeit den Index des aktuell gelesenen Titels im Viewport oder Scroll-Container berechnet und die automatische Hervorhebung des Inhaltsverzeichnisses in der Seitenleiste steuert; zusätzlich wird das Tool zur automatischen Titelerkennung `spyScan` bereitgestellt.
+GLXeXqmhCV9wpm0sDhpnQA # Wichtige Punkte zur Anbindung
+3EKm2os86dlPQOlZGj3d-w Übergeben Sie die in Lesereihenfolge angeordneten Titelknoten sowie `onActive(index, el)`. Bei der Bindung wird der aktuelle Eintrag sofort synchronisiert; danach wird der Callback nur dann aufgerufen, wenn sich der aktuell aktivierte Eintrag ändert. Nach dem Neuaufbau des Haupttextes werden zunächst die alten Listener entfernt und anschließend mit der neuen Titelliste erneut gebunden.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter und Exporte
+mDFu4YGuEDMVpXNF72obzQ Standardmäßig wird `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` exportiert: `target_li` ist fest als Array von Elementen definiert, es wird das Scroll-Ereignis von `scroll_view` überwacht, und bei einer Änderung des Index des getroffenen Elements wird `onActive(idx, el)` aufgerufen. Es wird eine Bereinigungsfunktion `unmount()` zurückgegeben.
+naO6KwZ9KJiZRNQgRfe9xw Benannter Export `spyScan(container, sel = 'h2[id], h3[id]')`: Erkennt Titel-Elemente mit `id` innerhalb des Containers und gibt `[[id, text, level, el], ...]` zurück
+@README.md/el/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Παρακολούθηση και επισήμανση αγκυρών κύλισης
+QN7stBJ8oS0yYAmWhFuoRw Ένας ελαφρύς, καθαρός JS ανιχνευτής κύλισης που υπολογίζει σε πραγματικό χρόνο τον δείκτη του τίτλου που διαβάζεται αυτή τη στιγμή μέσα στο viewport ή στο κύριο περιεχόμενο κύλισης, ενεργοποιώντας την αυτόματη επισήμανση του πίνακα περιεχομένων στην πλαϊνή μπάρα· παρέχει επίσης το εργαλείο αυτόματης σάρωσης τίτλων `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Σημεία σύνδεσης
+3EKm2os86dlPQOlZGj3d-w Εισάγετε κόμβους τίτλων ταξινομημένους ανά σειρά ανάγνωσης και τη συνάρτηση `onActive(index, el)`. Κατά τη δέσμευση γίνεται αμέσως συγχρονισμός με το τρέχον στοιχείο, ενώ η ανάκληση στη συνέχεια πραγματοποιείται μόνο όταν αλλάζει το επιλεγμένο στοιχείο. Μετά την ανακατασκευή του κύριου κειμένου, καταργείται πρώτα ο παλιός παρατηρητής και στη συνέχεια γίνεται επανασύνδεση με τη νέα λίστα τίτλων.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Παράμετροι και εξαγωγές
+mDFu4YGuEDMVpXNF72obzQ Η προεπιλεγμένη εξαγωγή είναι η `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`· το `target_li` είναι σταθερά μια συλλογή στοιχείων, παρακολουθεί το συμβάν κύλισης του `scroll_view` και, όταν αλλάζει ο δείκτης του στοιχείου που πληροί τα κριτήρια, καλεί την `onActive(idx, el)`· επιστρέφει τη συνάρτηση καθαρισμού `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Η ονομασμένη εξαγωγή είναι η `spyScan(container, sel = 'h2[id], h3[id]')`: σαρώνει τα στοιχεία τίτλου με `id` μέσα στο `container` και επιστρέφει `[[id, text, level, el], ...]`
+@README.md/en/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Scroll Anchor Highlight Tracking
+QN7stBJ8oS0yYAmWhFuoRw A lightweight, pure JS scroll listener that calculates the index of the currently viewed heading within the viewport or scroll container in real time, driving automatic highlighting of the sidebar table of contents. It also provides an automatic heading scanning tool called `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Key Integration Points
+3EKm2os86dlPQOlZGj3d-w Pass in the title nodes arranged in reading order and `onActive(index, el)`. Upon binding, the current item is synchronized immediately; subsequent callbacks fire only when the matched item changes. After the body content is rebuilt, detach the old listeners first, then rebind with the new title list.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters and Exports
+mDFu4YGuEDMVpXNF72obzQ Default export `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` is fixed as an array of elements, listens to the `scroll_view` scroll event, and calls `onActive(idx, el)` when the index of the matched element changes. Returns the cleanup function `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw The named export `spyScan(container, sel = 'h2[id], h3[id]')` scans heading elements with `id` attributes inside the container and returns `[[id, text, level, el], ...]`
+@README.md/eo/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Spurado de elstara marko de rulaj ankroj
+QN7stBJ8oS0yYAmWhFuoRw Malpeza, tute JS-baza rulmonitorilo, kiu en reala tempo kalkulas la indicon de la titolo aktuale legata ene de la vidkampo aŭ la rula kesto kaj tiel aŭtomate elstarigas la koncernan eniron en la flanka enhavlisto; ĝi ankaŭ provizas aŭtomatan titol-skanilon `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ĉefaj punktoj de aliro
+3EKm2os86dlPQOlZGj3d-w Transdonu la titolo-nodojn ordigitajn laŭ la legado-ordo kaj `onActive(index, el)`. Dum la ligado tuj sinkronigu la nunan elementon; poste la voko estu farata nur kiam la trafita elemento ŝanĝiĝas. Post la rekreo de la ĉefa enhavo, unue forigu la malnovajn aŭskultantojn kaj poste re-ligu per la nova listo de titoloj.
+TavC9qa-0VxLnyqVAHBTug # Ekzemploj de uzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroj kaj elportoj
+mDFu4YGuEDMVpXNF72obzQ Defaŭlta eksporto `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` estas fiksita kiel arayo de elementoj; ĝi aŭskultas la ruliĝeventon de `scroll_view` kaj, kiam la indekso de la aktivigita elemento ŝanĝiĝas, revokas `onActive(idx, el)`; ĝi revenas la purigan funkcion `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw La nomita elporto `spyScan(container, sel = 'h2[id], h3[id]')`: skanas la titolelementojn kun `id` ene de la kesto kaj redonas `[[id, text, level, el], ...]`
+@README.md/es/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Seguimiento y resaltado de anclas al desplazarse
+QN7stBJ8oS0yYAmWhFuoRw Un monitor de desplazamiento ligero y puramente en JS que calcula en tiempo real el índice del título actualmente visible dentro de la ventana o de un contenedor desplazable, activando el resaltado automático del índice lateral; también incluye la herramienta de escaneo automático de títulos `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de la integración
+3EKm2os86dlPQOlZGj3d-w Se pasan los nodos de título ordenados según el orden de lectura y `onActive(index, el)`. Al vincular, se sincroniza de inmediato el elemento actual; en adelante, la devolución de llamada solo se dispara cuando el elemento activo cambia. Tras reconstruir el cuerpo del texto, se eliminan primero los escuchadores anteriores y se vuelve a vincular con la nueva lista de títulos.
+TavC9qa-0VxLnyqVAHBTug # Ejemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros y exportaciones
+mDFu4YGuEDMVpXNF72obzQ Por defecto, se exporta `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` es un array fijo de elementos, escucha el evento de desplazamiento de `scroll_view` y, cuando cambia el índice del elemento coincidente, llama a `onActive(idx, el)`. Devuelve la función de limpieza `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Exportación con nombre `spyScan(container, sel = 'h2[id], h3[id]')`: escanea los elementos de título con `id` dentro del contenedor y devuelve `[[id, text, level, el], ...]`
+@README.md/et/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Kerimisel ankurite esiletõstmise jälgimine
+QN7stBJ8oS0yYAmWhFuoRw Kergepuhuline puhtal JS-il põhinev kerimise jälgija, mis arvutab reaalajas vaateaknas või keritavas konteineris parajasti loetava pealkirja indeksi ja juhib külgsamba sisukorra automaatset esiletõstmist; pakub lisaks pealkirjade automaatse skaneerimise tööriista `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ühenduse võtmepunktid
+3EKm2os86dlPQOlZGj3d-w Edastage lugemisjärjekorras paigutatud pealkirjasõlmed ja `onActive(index, el)`. Sidumisel sünkroonitakse kohe praegune element, hiljem kutsutakse tagasi ainult siis, kui aktiivne element muutub. Põhiteksti ümberehitamise järel eemaldatakse kõigepealt vana kuulaja ja seejärel sidutakse uuesti uue pealkirjade loendiga.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameetrid ja eksport
+mDFu4YGuEDMVpXNF72obzQ Vaikeeksport `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` on fikseeritud elementide massiiviks, jälgib `scroll_view` kerimissündmust ja kutsub elementide indeksite muutumisel tagasi `onActive(idx, el)`, tagastades puhastusfunktsiooni `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Nimetatud eksport `spyScan(container, sel = 'h2[id], h3[id]')`: skaneerib konteineris `id`-ga pealkirjaelemente, tagastab `[[id, text, level, el], ...]`
+@README.md/eu/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Desplazamenduko ankoren nabarmendura-seguimendua
+QN7stBJ8oS0yYAmWhFuoRw Desplazamendua monitorizatzeko JS huts eta arina: beiratean edo desplazamendu-kontean unean irakurtzen ari den izenburuaren indizea kalkulatzen du denbora errealean, alboko zerrendaren nabarmendura automatikoa azartzeko; izenburuak automatikoki eskaneatzeko `spyScan` tresna ere eskaintzen du.
+GLXeXqmhCV9wpm0sDhpnQA # Integraziorako oinarrizko puntuak
+3EKm2os86dlPQOlZGj3d-w Ignatu irakurketa-ordenean antolatutako izenburu-nodoak eta `onActive(index, el)`. Lotzean berehala sinkronizatu uneko elementua; gero, soilik hautatutako elementua aldatzean deitu callback-a. Testu nagusia berreraiki ondoren, lehenik kendu entzule zaharra, eta ondoren izenburuen zerrenda berriarekin berriro lotu.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametroak eta esportazioak
+mDFu4YGuEDMVpXNF72obzQ Lehenetsita esportatzen du `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` funtzioa: `target_li` elementuen array finko bat da; `scroll_view`-ren biraketa-gertaerak entzuten ditu, eta hautatutako elementuaren indexa aldatzen denean, `onActive(idx, el)` funtzioa deitzen du. `unmount()` garbitze-funtzioa itzultzen du.
+naO6KwZ9KJiZRNQgRfe9xw Esportazio izendatua `spyScan(container, sel = 'h2[id], h3[id]')`: kontean dauden `id` duten izenburu-elementuak eskaneatzen ditu, eta `[[id, text, level, el], ...]` itzultzen du
+@README.md/fa/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ردیابی برجسته‌سازی نقطه‌نشانه‌های اسکرول
+QN7stBJ8oS0yYAmWhFuoRw یک شنوندهٔ اسکرول سبک و کاملاً JS که به‌صورت لحظه‌ای نمایهٔ عنوان‌های خوانده‌شدهٔ فعلی را درون نما یا کانتینر اسکرول محاسبه می‌کند و برجسته‌سازی خودکار فهرست کناری را فعال می‌سازد؛ همچنین ابزار اسکن خودکار عنوان‌ها به نام `spyScan` را نیز ارائه می‌دهد.
+GLXeXqmhCV9wpm0sDhpnQA # نکات کلیدی اتصال
+3EKm2os86dlPQOlZGj3d-w گره‌های عنوانِ مرتب‌شده بر اساس ترتیب خواندن و `onActive(index, el)` را ارائه دهید. هنگام اتصال، آیتم فعلی را فوراً همگام کنید؛ پس از آن، تنها هنگام تغییر آیتم مورد نظر فراخوانی می‌شود. پس از بازسازی متن اصلی، ابتدا شنونده‌های قدیمی را حذف کنید و سپس با فهرست عنوان‌های جدید دوباره اتصال برقرار کنید.
+TavC9qa-0VxLnyqVAHBTug # نمونه استفاده
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامترها و خروجی‌ها
+mDFu4YGuEDMVpXNF72obzQ به‌صورت پیش‌فرض تابع `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` را صادر می‌کند: `target_li` به‌صورت ثابت یک آرایه از عناصر است، رویداد اسکرول `scroll_view` را پایش می‌کند و هنگام تغییر شاخص عنصرِ هم‌تراز، تابع `onActive(idx, el)` را فراخوانی می‌کند؛ همچنین تابع پاک‌سازی `unmount()` را برمی‌گرداند.
+naO6KwZ9KJiZRNQgRfe9xw خروجی نام‌گذاری‌شده `spyScan(container, sel = 'h2[id], h3[id]')` است: عناصر عنوان دارای `id` را درون کانتینر اسکن می‌کند و آرایه‌ای به شکل `[[id, text, level, el], ...]` برمی‌گرداند.
+@README.md/fi/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Vieritysankkurin korostuksen seuranta
+QN7stBJ8oS0yYAmWhFuoRw Kevyt, puhtaasti JS:ään perustuva vieritystunnistin, joka laskee reaaliajassa näkymän tai vierityskontekstin sisällä parhaillaan luettavan otsikon indeksin ja ohjaa sivupalkin sisällysluettelon automaattista korostusta; sisältää myös otsikoiden automaattisen tarkastelutyökalun `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Yhdistämisen avainkohdat
+3EKm2os86dlPQOlZGj3d-w Syötteenä ovat lukemisjärjestyksessä luetellut otsikkosolmut sekä `onActive(index, el)`. Sidos muodostettaessa nykyinen kohde synkronoidaan välittömästi, ja palautuskutsu kutsutaan myöhemmin vain, kun aktiivinen kohde muuttuu. Kun pääsisältö rakennetaan uudelleen, vanhat kuuntelijat irrotetaan ensin ja uusi otsikkoluettelo sidotaan uudelleen.
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrit ja viennit
+mDFu4YGuEDMVpXNF72obzQ Oletusarvoisesti tuodaan ulos `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` on kiinteä elementtitaulukko, joka seuraa `scroll_view`-vieritystapahtumaa. Kun osuvan elementin indeksi muuttuu, `onActive(idx, el)`-palautetapahtuma kutsutaan, ja funktio palauttaa siivousfunktion `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Nimetty vienti `spyScan(container, sel = 'h2[id], h3[id]')`: tarkastelee kontekstin `id`-ominaisuudella varustettuja otsikkoelementtejä ja palauttaa muotoa `[[id, text, level, el], ...]` olevan taulukon
+@README.md/fr/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Suivi et mise en évidence des ancres de défilement
+QN7stBJ8oS0yYAmWhFuoRw Un écouteur de défilement léger et purement en JS, qui calcule en temps réel l'index du titre actuellement lu dans la fenêtre ou dans un conteneur défilant, et pilote la mise en évidence automatique du sommaire latéral ; fournit également un outil de scan automatique des titres, `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Points clés d'intégration
+3EKm2os86dlPQOlZGj3d-w Fournissez les nœuds de titre dans l'ordre de lecture ainsi que `onActive(index, el)`. Lors de la liaison, synchronisez immédiatement l'élément courant ; par la suite, le rappel n'est appelé que lorsque l'élément actif change. Après la reconstruction du contenu principal, supprimez d'abord l'ancien écouteur, puis reliez à nouveau avec la nouvelle liste de titres.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramètres et exports
+mDFu4YGuEDMVpXNF72obzQ Exporte par défaut `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` : `target_li` est une table d'éléments fixe, écoute l'événement de défilement de `scroll_view` et appelle le rappel `onActive(idx, el)` lorsque l'index de l'élément correspondant change. Retourne la fonction de nettoyage `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Export nommé `spyScan(container, sel = 'h2[id], h3[id]')` : scanne les éléments de titre munis d'un `id` à l'intérieur du conteneur, retourne `[[id, text, level, el], ...]`
+@README.md/ga/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Rianú agus soilsiú ancaire scrollaithe
+QN7stBJ8oS0yYAmWhFuoRw Gléas éisteachta scrollaithe éadrom, glan-JS, a ríomhann i bhfíor-am innéacs an teidil atá á léamh faoi láthair laistigh den fhuinneog radhairc nó den choimeádán scrollaithe, rud a spreagann soilsiú uathoibríoch an chatalóige taobh; soláthraíonn sé freisin an uirlis scanaála uathoibríoch teidil `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Príomhphointí nascáilte
+3EKm2os86dlPQOlZGj3d-w Cuir isteach na nóid teidil atá ordaithe de réir ord léitheoireachta agus `onActive(index, el)`. Nuair a nascáiltear, comhthreoraítear an mhír reatha láithreach; ina dhiaidh sin, ní thugtar an glaoch ar ais ach nuair a athraíonn an mhír a bhfuil bualadh léi. Tar éis an chorp a athdhéanamh, díghabháiltear an t-úsáideochán sean ar dtús, agus ansin nascáiltear arís é leis an liosta nua teidil.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraiméadair agus aschur
+mDFu4YGuEDMVpXNF72obzQ As default, export `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` is fixed as an array of elements, listens to the `scroll_view` scroll event, and calls `onActive(idx, el)` when the index of the matching element changes; returns the cleanup function `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Aschur ainmnithe `spyScan(container, sel = 'h2[id], h3[id]')`: scannaigh eilimintí teidil le `id` laistigh den choimeádán; tugtar `[[id, text, level, el], ...]` ar ais
+@README.md/gd/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Tracadh is Soilleireachadh Ancairean Sgrolaidh
+QN7stBJ8oS0yYAmWhFuoRw Nisteoir-sgrolaidh aotrom, glan JS, a chuidicheas gus innleabhar an tiotal a tha air a leughadh an-dràsta taobh a-staigh an fhoirne no a' chonnairt-sgrolaidh obrachadh a-mach ann an àm fìor, a' stiùradh an clàr-innse taobhach gus soilleireachadh fèin-obrachail a dhèanamh; aig an aon àm, tha inneal-sgrùdaidh tiotalan fèin-obrachail `spyScan` rim faighinn cuideachd.
+GLXeXqmhCV9wpm0sDhpnQA # Puingean ceangal
+3EKm2os86dlPQOlZGj3d-w Thoir a-steach na nódan tiotalaichean ann an òrdugh leughaidh agus `onActive(index, el)`. Nuair a thèid an ceangal, co-òrdaich an nód làithreach sa bhad; às dèidh sin, cha tèid an call-back a chur an gnìomh ach nuair a dh'atharraicheas an nód gnìomhach. Às dèidh an corpa a thogail a-rithist, briseadh an luchd-cluaise seann an toiseach, an uair sin ceangail a-rithist le liosta nan tiotalaichean ùr.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir Cleachdaidh
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paramadairean is Às-tharraingean
+mDFu4YGuEDMVpXNF72obzQ Mar àbhaist, tha `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` air a thoirt a-mach: tha `target_li` stèidhichte mar array de dh’eileamaidean, ag èisteachd ri tachartas sgrolaidh `scroll_view`, agus nuair a dh’atharraicheas an t-àireamh-sreatha den eileamaid a tha air a ghlacadh, thèid `onActive(idx, el)` a ghairm; thèid gnìomh glanaidh `unmount()` a thoirt air ais.
+naO6KwZ9KJiZRNQgRfe9xw An às-tharraing ainmichte `spyScan(container, sel = 'h2[id], h3[id]')`: bidh e a' sgrùdadh eileamaidean tiotal le `id` taobh a-staigh a' chonnairt, thilleas e `[[id, text, level, el], ...]`
+@README.md/gl/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Seguimento e resaltado de anclas ao facer scroll
+QN7stBJ8oS0yYAmWhFuoRw Un monitor de scroll lixeiro e puramente en JS que calcula en tempo real o índice do título actualmente lido dentro da xanela ou dun contedor de scroll, activando o resaltado automático do índice lateral; tamén ofrece a ferramenta de escaneo automático de títulos `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Puntos clave de conexión
+3EKm2os86dlPQOlZGj3d-w Transmitense os nós de título ordenados por orde de lectura xunto con `onActive(index, el)`. Na vinculación, sincronízase de inmediato o elemento actual; despois, só se chama á función de retroalimentación cando cambia o elemento coincidente. Tras a reconstrución do contido, elimínanse primeiro os supervisores antigos e vólvese vincular coa nova lista de títulos.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parámetros e exportacións
+mDFu4YGuEDMVpXNF72obzQ Por defecto, estrae `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` é fixamente un array de elementos, escoita o evento de desprazamento de `scroll_view` e, cando cambia o índice do elemento coincidente, chama a `onActive(idx, el)`; devolve a función de limpeza `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Exportación nomeada `spyScan(container, sel = 'h2[id], h3[id]')`: escanea os elementos de título con `id` dentro do contedor e devolve `[[id, text, level, el], ...]`
+@README.md/gu/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # સ્ક્રોલ એન્કર હાઇલાઇટ ટ્રેકિંગ
+QN7stBJ8oS0yYAmWhFuoRw હળવું, શુદ્ધ JS સ્ક્રોલ લિસનર, જે વ્યૂપોર્ટ અથવા સ્ક્રોલ કન્ટેનરમાં હાલમાં વાંચાતા શીર્ષકનો ઇન્ડેક્સ રિયલ-ટાઇમમાં ગણે છે અને સાઇડબાર ટીઓડીઓને સ્વયંચાલિત રીતે હાઇલાઇટ કરે છે; સાથે જ શીર્ષકોના સ્વયંચાલિત સ્કેનિંગ માટે `spyScan` ટૂલ પણ પૂરું પાડે છે.
+GLXeXqmhCV9wpm0sDhpnQA # જોડાણના મુખ્ય બિંદુઓ
+3EKm2os86dlPQOlZGj3d-w વાંચન ક્રમ મુજબ ગોઠવેલા શીર્ષક નોડ્સ અને `onActive(index, el)` પાસ કરો. બાઇન્ડિંગ વખતે વર્તમાન આઇટમ તરત જ સિંક થાય છે; ત્યારબાદ માત્ર મેળ ખાતી આઇટમ બદલાય ત્યારે જ કૉલબેક થાય છે. મુખ્ય વિષય ફરીથી બન્યા પછી પહેલાં જૂના લિસનરને દૂર કરો, પછી નવી શીર્ષક યાદીથી ફરીથી બાઇન્ડ કરો.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # પેરામીટર અને એક્સપોર્ટ
+mDFu4YGuEDMVpXNF72obzQ ડિફૉલ્ટ રીતે `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` એક્સપોર્ટ કરે છે: `target_li` તત્વોના એરે તરીકે સ્થિર રહે છે, `scroll_view`ની સ્ક્રોલ ઇવેન્ટને લિસન કરે છે, અને મેચ થયેલા તત્વનો ઇન્ડેક્સ બદલાતાં `onActive(idx, el)`ને કૉલબૅક કરે છે; સફાઈ ફંક્શન `unmount()` પાછું આપે છે
+naO6KwZ9KJiZRNQgRfe9xw નામિત એક્સપોર્ટ `spyScan(container, sel = 'h2[id], h3[id]')`：કન્ટેનરમાં `id` ધરાવતા શીર્ષક એલિમેન્ટ્સને સ્કેન કરે છે અને `[[id, text, level, el], ...]` પાછું આપે છે.
+@README.md/he/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # מעקב הדגשת עוגנים בזמן גלילה
+QN7stBJ8oS0yYAmWhFuoRw מאזין גלילה קליל ב-JS טהור, המחשב בזמן אמת את אינדקס הכותרת הנקראת כרגע בחלון התצוגה או במכולת הגלילה, ומניע הדגשה אוטומטית של הסרגל הצדדי; כמו כן מספק כלי סריקה אוטומטית של כותרות בשם `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # נקודות חיבור עיקריות
+3EKm2os86dlPQOlZGj3d-w מעבירים צומות כותרות המסודרות לפי סדר הקריאה ואת `onActive(index, el)`. בזמן הקישור, מסנכרנים מיד עם הפריט הנוכחי, ובהמשך קוראים רק כשהפריט הפעיל משתנה. לאחר שחזור תוכן הגוף, מבטלים תחילה את המאזינים הישנים ואז מקשרים מחדש באמצעות רשימת הכותרות החדשה.
+TavC9qa-0VxLnyqVAHBTug # דוגמאות לשימוש
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # פרמטרים וייצואים
+mDFu4YGuEDMVpXNF72obzQ יצוא ברירת מחדל של `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` הוא מערך קבוע של אלמנטים, מאזין לאירוע הגלילה של `scroll_view`, וכאשר המדד של האלמנט התואם משתנה, קורא את `onActive(idx, el)` ומחזיר את פונקציית הניקוי `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw ייצוא מופע `spyScan(container, sel = 'h2[id], h3[id]')`: סורק אלמני כותרות בעלי `id` בתוך המכולה, ומחזיר `[[id, text, level, el], ...]`
+@README.md/hi/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # स्क्रॉल एंकर हाइलाइट ट्रैकिंग
+QN7stBJ8oS0yYAmWhFuoRw हल्का-फुल्का शुद्ध JS स्क्रॉल लिसनर, जो व्यूपोर्ट या स्क्रॉल कंटेनर के अंदर वर्तमान में पढ़े जा रहे शीर्षक के इंडेक्स की वास्तविक समय में गणना करता है, और साइडबार की सामग्री को स्वचालित रूप से हाइलाइट करता है; साथ ही शीर्षकों के स्वचालित स्कैनिंग टूल `spyScan` भी प्रदान करता है।
+GLXeXqmhCV9wpm0sDhpnQA # एकीकरण के मुख्य बिंदु
+3EKm2os86dlPQOlZGj3d-w रीडिंग ऑर्डर में व्यवस्थित हेडिंग नोड्स और `onActive(index, el)` पास करें। बाइंडिंग पर वर्तमान आइटम तुरंत सिंक करें; बाद में केवल तब कॉलबैक करें जब एक्टिव आइटम बदले। मुख्य सामग्री पुनर्निर्माण के बाद, पहले पुराने लिसनर को हटाएँ, फिर नई हेडिंग सूची से दोबारा बाइंड करें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पैरामीटर और एक्सपोर्ट
+mDFu4YGuEDMVpXNF72obzQ डिफ़ॉल्ट रूप से `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` एक्सपोर्ट करता है: `target_li` एक एलिमेंट ऐरे के रूप में निश्चित है, `scroll_view` के स्क्रॉल इवेंट को लिसन करता है, और जब हिट हुए एलिमेंट का इंडेक्स बदलता है तो `onActive(idx, el)` को कॉलबैक करता है, साथ ही एक क्लीन-अप फ़ंक्शन `unmount()` लौटाता है।
+naO6KwZ9KJiZRNQgRfe9xw नामित एक्सपोर्ट `spyScan(container, sel = 'h2[id], h3[id]')`：कंटेनर के अंदर `id` वाले शीर्षक एलिमेंट्स को स्कैन करता है, और `[[id, text, level, el], ...]` लौटाता है
+@README.md/hr/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Praćenje isticanja sidrišta pri pomicanju
+QN7stBJ8oS0yYAmWhFuoRw Lahek čisti JS osluškivač pomicanja koji u stvarnom vremenu izračunava indeks trenutno pročitane naslovne stavke unutar preglednog područja ili kontejnera za pomicanje te upravlja automatskim isticanjem sadržaja u bočnoj traci; ujedno nudi i alat za automatsko skeniranje naslova `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke povezivanja
+3EKm2os86dlPQOlZGj3d-w Proslijedite čvorove naslova poredane redoslijedom čitanja i `onActive(index, el)`. Pri povezivanju odmah sinkronizirajte trenutni stavak, a povratnu funkciju pozovite tek kad se aktivni stavak promijeni. Nakon ponovnog sastavljanja glavnog teksta najprije odjavite starog poslušatelja, a zatim ponovno povežite koristeći novu listu naslova.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri i izvozi
+mDFu4YGuEDMVpXNF72obzQ Zadan izvoz `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` je fiksni niz elemenata, prati događaj pomicanja `scroll_view` i pri promjeni indeksa pogođenog elementa poziva `onActive(idx, el)`, vraćajući funkciju za čišćenje `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Imenovani izvoz `spyScan(container, sel = 'h2[id], h3[id]')`: skenira elemente naslova s atributom `id` unutar kontejnera i vraća `[[id, text, level, el], ...]`
+@README.md/hu/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Görgetési horgonyok kiemelésének követése
+QN7stBJ8oS0yYAmWhFuoRw Könnyűsúlyú, tisztán JS-alapú görgetésfigyelő, amely valós időben kiszámítja a nézet vagy a görgethető tartályban éppen olvasott cím indexét, és vezérli az oldalsáv könyvtárának automatikus kiemelését; emellett a `spyScan` cím-automatikus beolvasó eszközt is kínál.
+GLXeXqmhCV9wpm0sDhpnQA # Beillesztési kulcspontok
+3EKm2os86dlPQOlZGj3d-w Adja át a beolvasási sorrendben rendezett címcsomópontokat és az `onActive(index, el)` kezelőt. A kötésnél azonnal szinkronizálja az aktuális elemet; később csak akkor hívja meg a visszahívást, ha az egyező elem megváltozik. A tartalom újrakészítése után előbb szüntesse meg a régi figyelőt, majd az új címlista segítségével kösse újra.
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Paraméterek és exportok
+mDFu4YGuEDMVpXNF72obzQ Alapértelmezés szerint exportálja a `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` függvényt: a `target_li` rögzített elemtömb, figyeli a `scroll_view` görgetési eseményeit, és amikor a megfelelő elem indexe megváltozik, meghívja az `onActive(idx, el)` függvényt; visszaadja az `unmount()` tisztítófüggvényt.
+naO6KwZ9KJiZRNQgRfe9xw Név szerinti export: `spyScan(container, sel = 'h2[id], h3[id]')` – beolvassa a konténerben található `id`-vel ellátott címelemeket, és `[[id, text, level, el], ...]` formátumú eredményt ad vissza.
+@README.md/hy/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Գնդակային ամենակարճ ընդգծման հետագծում
+QN7stBJ8oS0yYAmWhFuoRw Թեթև, զուտ JS-ով գնդակային լսիչ, որն իրական ժամանակում հաշվարկում է դիտման պատուհանի կամ գնդակային կոնտեյներում ներկայումս կարդացվող վերնագրի ինդեքսը և աշխատեցնում կողային ցանկի ինքնաշխատ ընդգծումը։ Նաև ապահովում է վերնագրերի ինքնաշխատ սկանավորման գործիք՝ `spyScan`։
+GLXeXqmhCV9wpm0sDhpnQA # Ներկապման հիմնական կետեր
+3EKm2os86dlPQOlZGj3d-w Փոխանցեք կարդալու հերթականությամբ դասավորված վերնագրերի հանգույցներն ու `onActive(index, el)`-ը։ Կապման ժամանակ անմիջապես համաժամանակեցրեք ընթացիկ տարրը, իսկ հետագայում զանգահարում կատարեք միայն այն դեպքում, երբ փոխվում է համընկնող տարրը։ Բուն բովանդակությունը վերակառուցելուց հետո նախ հանեք հին դիտորդը, ապա նոր վերնագրերի ցանկով նորից կապեք։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Պարամետրեր և արտածումներ
+mDFu4YGuEDMVpXNF72obzQ Դիֆոլտային արտածումը՝ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`․ `target_li`-ն ֆիքսված է որպես տարրերի շարք, լսում է `scroll_view`-ի սահքի իրադարձությունները և, երբ համընկնող տարրի ինդեքսը փոխվում է, կանչում `onActive(idx, el)` ռեկուրսիվ ֆունկցիան․ վերադարձնում է մաքրման ֆունկցիա՝ `unmount()`։
+naO6KwZ9KJiZRNQgRfe9xw Անվանակոչված արտածում՝ `spyScan(container, sel = 'h2[id], h3[id]')`․ սկանավորում է կոնտեյներում առկա `id` ունեցող վերնագրային տարրերը, վերադարձնում է `[[id, text, level, el], ...]`
+@README.md/id/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Pelacakan Penyorotan Jangkar Gulir
+QN7stBJ8oS0yYAmWhFuoRw Listener gulir JS murni dan ringan yang secara real-time menghitung indeks judul yang sedang dibaca dalam viewport atau kontainer gulir, menggerakkan penyorotan otomatis pada daftar isi di bilah samping; sekaligus menyediakan alat pemindaian judul otomatis `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Poin-poin integrasi
+3EKm2os86dlPQOlZGj3d-w Teruskan node judul yang diurutkan sesuai urutan baca dan `onActive(index, el)`. Saat pengikatan, item saat ini langsung disinkronkan; setelah itu, callback hanya dipanggil ketika item yang cocok berubah. Setelah konten utama dibangun ulang, lepaskan listener lama terlebih dahulu, lalu ikat ulang dengan daftar judul yang baru.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan Ekspor
+mDFu4YGuEDMVpXNF72obzQ Secara default mengekspor `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` ditetapkan sebagai array elemen, memantau peristiwa gulingan `scroll_view`, dan saat indeks elemen yang cocok berubah, memanggil kembali `onActive(idx, el)`. Fungsi ini mengembalikan fungsi pembersihan `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Ekspor bernama `spyScan(container, sel = 'h2[id], h3[id]')`: memindai elemen judul yang memiliki `id` di dalam kontainer, mengembalikan `[[id, text, level, el], ...]`
+@README.md/is/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Festipunktamerking við rúllun
+QN7stBJ8oS0yYAmWhFuoRw Léttur hreinn JS-rúllunarhlustari, reiknar í rauntíma út vísitöluna á yfirskriftinni sem nú er lesin innan sjónarhornsins eða rúllutækisins og virkar sjálfvirka merkingu á efnisyfirliti í hliðarstikunni; jafnframt boðið upp á sjálfvirkt yfirskriftayfirferðarverkfæri `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Lykilatriði við samtengingu
+3EKm2os86dlPQOlZGj3d-w Sendið inn titilhnúta raðaða í lesaröð og `onActive(index, el)`. Við bindingu er núverandi lið samstilltur samstundis, og síðan er aðeins kallað aftur þegar viðkomandi lið breytist. Eftir endurgerð aðalefnis er fyrst fjarlægt gömul hlustun og síðan er nýja titillistanum aftur bundið.
+TavC9qa-0VxLnyqVAHBTug # Notkunardæmi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Stikar og útflutningur
+mDFu4YGuEDMVpXNF72obzQ Sjálfgefin útflutningur `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` er fastur fylki af stökum, fylgist með rúllunartilburðum `scroll_view`, og þegar vísitala viðeigandi staks breytist er `onActive(idx, el)` kallað aftur; skilar hreinsunarfallinu `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Nafngreindur útflutningur `spyScan(container, sel = 'h2[id], h3[id]')`: yfirfara yfirskriftaseindi með `id` innan `container` og skila `[[id, text, level, el], ...]`
+@README.md/it/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Tracciamento e evidenziazione degli ancoraggi di scorrimento
+QN7stBJ8oS0yYAmWhFuoRw Un listener di scorrimento leggero in puro JS che calcola in tempo reale l'indice del titolo attualmente visibile nel viewport o in un contenitore a scorrimento, attivando l'evidenziazione automatica nell'indice laterale; fornisce inoltre lo strumento di scansione automatica dei titoli `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Punti chiave per l'integrazione
+3EKm2os86dlPQOlZGj3d-w Passare i nodi del titolo disposti in ordine di lettura e `onActive(index, el)`. Al binding, sincronizza immediatamente l'elemento corrente; successivamente, il callback viene eseguito solo quando l'elemento attivo cambia. Dopo la ricostruzione del corpo, rimuovere prima i vecchi listener e poi ricollegare con la nuova lista di titoli.
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri ed esportazioni
+mDFu4YGuEDMVpXNF72obzQ Esportazione predefinita di `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` è fissato come un array di elementi, ascolta l'evento di scorrimento di `scroll_view` e, quando cambia l'indice dell'elemento corrispondente, richiama `onActive(idx, el)`. Restituisce la funzione di pulizia `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Esportazione nominata `spyScan(container, sel = 'h2[id], h3[id]')`: scansiona gli elementi titolo con attributo `id` all'interno del contenitore e restituisce `[[id, text, level, el], ...]`
+@README.md/ja/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # スクロールアンカーのハイライト追跡
+QN7stBJ8oS0yYAmWhFuoRw 軽量な純粋 JS のスクロールリスナー。ビューポートまたはスクロールコンテナ内で現在読まれている見出しのインデックスをリアルタイムで計算し、サイドバーの目次の自動ハイライトを駆動します。また、見出しを自動スキャンするツール `spyScan` を提供します。
+GLXeXqmhCV9wpm0sDhpnQA # 接続の要点
+3EKm2os86dlPQOlZGj3d-w 読み進める順序で並べられた見出しノードと `onActive(index, el)` を渡します。バインド時に即座に現在の項目を同期し、その後は一致する項目が変更された場合にのみコールバックされます。本文を再構築した後は、まず古いリスナーを解除し、新しい見出しリストで再度バインドします。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # パラメータとエクスポート
+mDFu4YGuEDMVpXNF72obzQ デフォルトエクスポート `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` は固定で要素配列、`scroll_view` のスクロールイベントを監視し、ヒット要素のインデックスが変更された際に `onActive(idx, el)` をコールバック、`unmount()` というクリーンアップ関数を返す
+naO6KwZ9KJiZRNQgRfe9xw 名前付きエクスポート `spyScan(container, sel = 'h2[id], h3[id]')`：コンテナ内の `id` 付き見出し要素をスキャンし、`[[id, text, level, el], ...]` を返します。
+@README.md/ka/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # სქროლის ანკორების გამორჩევის თვალთვალი
+QN7stBJ8oS0yYAmWhFuoRw მსუბუქი, სუფთა JS სქროლის მომსმენელი, რომელიც რეალურ დროში გამოთვლის ვიუპორტში ან სქროლის კონტეინერში კითხვის მიმდინარე სათაურის ინდექსს და მართავს გვერდითი პანელის ავტომატურ გამორჩევას; ასევე გთავაზობს სათაურების ავტომატური სკანირების ინსტრუმენტს `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # მიერთების მთავარი ნიშნები
+3EKm2os86dlPQOlZGj3d-w გადასცემთ წაკითხვის თანმიმდევრობით მოწესრიგებული სათაურის კვანძები და `onActive(index, el)`. დაბმისას მყისიერად სინქრონიზირდება მიმდინარე ელემენტი, შემდეგ კი კოლბექი შესრულდება მხოლოდ მაშინ, როცა აქტიური ელემენტი შეიცვლება. ტექსტის ხელახლა აგების შემდეგ ჯერ ძველი მსმენელი გაუქმდება, შემდეგ კი ახალი სათაურების სიით ხელახლა დაიბმება.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # პარამეტრები და ექსპორტები
+mDFu4YGuEDMVpXNF72obzQ შემთხვევითი ექსპორტი `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` ფიქსირებულია როგორც ელემენტების მასივი, აკვირდება `scroll_view`-ის სკროლის მოვლენას, როდესაც მატჩის ელემენტის ინდექსი იცვლება, უბრუნებს კოლბექს `onActive(idx, el)`-ს და აბრუნებს გასაწმენდ ფუნქციას `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw დასახელებული ექსპორტი `spyScan(container, sel = 'h2[id], h3[id]')`: ასკანირებს კონტეინერში `id`-ით აღჭურვილ სათაურის ელემენტებს და აბრუნებს `[[id, text, level, el], ...]`-ს
+@README.md/kk/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Жылжымалы анкерлердің белгіленуін бақылау
+QN7stBJ8oS0yYAmWhFuoRw Жеңіл, таза JS негізіндегі жылжу бақылаушысы: көру аймағында немесе жылжу контейнерінде қазір оқылып жатқан тақырып индексын нақты уақытта есептеп, жанама мәзірдің автоматты түрде белгіленуін қамтамасыз етеді; сонымен қатар тақырыптарды автоматты сканерлеу құралы `spyScan` ұсынылады.
+GLXeXqmhCV9wpm0sDhpnQA # Қосылу нүктелері
+3EKm2os86dlPQOlZGj3d-w Оқу реті бойынша реттелген тақырып түйіндері мен `onActive(index, el)` функциясын жіберіңіз. Байланыстыру кезінде ағымдағы элемент дереу синхрондалады, содан кейін тек тиісті элемент өзгергенде ғана қайта шақыру орындалады. Негізгі мазмұн қайта құрылғаннан кейін алдымен ескі тыңдаушыларды ажыратып, содан кейін тақырыптардың жаңа тізімімен қайта байланыстырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер және экспортталатын функциялар
+mDFu4YGuEDMVpXNF72obzQ Әдепкі бойынша `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` функциясы экспортталады: `target_li` элементтер массиві ретінде бекітілген, `scroll_view` терезесінің айналдыру оқиғасын бақылайды, сәйкес келетін элементтің индексі өзгерген кезде `onActive(idx, el)` функциясын шақырады және тазарту функциясы `unmount()`-ты қайтарады.
+naO6KwZ9KJiZRNQgRfe9xw Атаулы экспортталатын `spyScan(container, sel = 'h2[id], h3[id]')` функциясы контейнер ішіндегі `id` атрибуты бар тақырып элементтерін сканерлейді және `[[id, text, level, el], ...]` нысанын қайтарады
+@README.md/km/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # តាមដាននិងសម្គាល់ចំណុចកំណត់ពេលរំកិល
+QN7stBJ8oS0yYAmWhFuoRw ឧបករណ៍ស្តាប់ការរំកិលដែលប្រើតែ JS សុទ្ធ ហើយមានទំហំតូច គណនាសន្ទស្សន៍ចំណងជើងដែលកំពុងអាននៅក្នុងវីនដូ ឬកុងតេន័ររំកិលជាពេលវេលាជាក់ស្តែង ដើម្បីបើកការសម្គាល់បញ្ជីខាងចំហៀងដោយស្វ័យប្រវត្តិ។ វាក៏ផ្តល់ឧបករណ៍ស្កេនចំណងជើងដោយស្វ័យប្រវត្តិ `spyScan` ផងដែរ។
+GLXeXqmhCV9wpm0sDhpnQA # ចំណុចសំខាន់ៗនៃការតភ្ជាប់
+3EKm2os86dlPQOlZGj3d-w បញ្ជូនថ្នាំងចំណងជើងដែលរៀបតាមលំដាប់អាន និង `onActive(index, el)`។ នៅពេលភ្ជាប់ ត្រូវស៊ីនគ្រូនឹងធាតុបច្ចុប្បន្នភ្លាមៗ ហើយក្រោយមកត្រឹមតែហៅប្រតិកម្មវិញនៅពេលធាតុដែលត្រូវគ្នាផ្លាស់ប្តូរប៉ុណ្ណោះ។ បន្ទាប់ពីសាងសង់អត្ថបទសំខាន់ឡើងវិញ ត្រូវលុបការស្តាប់ចាស់ចេញសិន រួចប្រើបញ្ជីចំណងជើងថ្មីដើម្បីភ្ជាប់ឡើងវិញ។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ប៉ារ៉ាម៉ែត្រនិងការនាំចេញ
+mDFu4YGuEDMVpXNF72obzQ ការនាំចេញស្តង់ដារ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`៖ `target_li` ត្រូវបានកំណត់ជាអារេធាតុ ដោយតាមដានព្រឹត្តិការណ៍រំកិល `scroll_view` និងហៅមុខងារ `onActive(idx, el)` នៅពេលសន្ទស្សន៍នៃធាតុដែលត្រូវគ្នាផ្លាស់ប្តូរ ហើយវិលត្រឡប់មុខងារសម្អាត `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw នាំចេញតាមឈ្មោះ `spyScan(container, sel = 'h2[id], h3[id]')`៖ ស្កេនធាតុចំណងជើងដែលមាន `id` នៅក្នុងកុងតេន័រ ហើយត្រឡប់ `[[id, text, level, el], ...]`
+@README.md/kn/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ಸ್ಕ್ರೋಲ್ ಆಂಕರ್ ಹೈಲೈಟ್ ಟ್ರ್ಯಾಕಿಂಗ್
+QN7stBJ8oS0yYAmWhFuoRw ಹಗುರವಾದ ಶುದ್ಧ JS ಸ್ಕ್ರೋಲ್ ಲಿಸನರ್; ವ್ಯೂಪೋರ್ಟ್ ಅಥವಾ ಸ್ಕ್ರೋಲ್ ಕಂಟೇನರ್‌ನಲ್ಲಿ ಪ್ರಸ್ತುತ ಓದಲಾಗಿರುವ ಶೀರ್ಷಿಕೆಯ ಸೂಚ್ಯಂಕವನ್ನು ರಿಯಲ್-ಟೈಮ್‌ನಲ್ಲಿ ಲೆಕ್ಕಹಾಕಿ ಪಾರ್ಶ್ವಪಟ್ಟಿ ಸೂಚ್ಯಂಕದ ಸ್ವಯಂಚಾಲಿತ ಹೈಲೈಟ್‌ಗೆ ಚಾಲನೆ ನೀಡುತ್ತದೆ; ಜೊತೆಗೆ ಶೀರ್ಷಿಕೆಗಳ ಸ್ವಯಂಚಾಲಿತ ಸ್ಕ್ಯಾನಿಂಗ್ ಸಾಧನವಾದ `spyScan` ಅನ್ನೂ ಒದಗಿಸುತ್ತದೆ.
+GLXeXqmhCV9wpm0sDhpnQA # ಸಂಯೋಜನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು
+3EKm2os86dlPQOlZGj3d-w ಓದು ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಲಾದ ಶೀರ್ಷಿಕೆ ನೋಡ್‌ಗಳನ್ನು ಮತ್ತು `onActive(index, el)` ಅನ್ನು ಪಾಸ್ ಮಾಡಿ. ಬೈಂಡ್ ಮಾಡುವಾಗ ಪ್ರಸ್ತುತ ಐಟಂ ಅನ್ನು ತಕ್ಷಣ ಸಮನುಗೊಳಿಸಿ; ನಂತರ ಹೊಂದುವ ಐಟಂ ಬದಲಾದಾಗ ಮಾತ್ರ ಕಾಲ್‌ಬ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ. ಮುಖ್ಯ ವಿಷಯವನ್ನು ಮರುನಿರ್ಮಿಸಿದ ನಂತರ, ಮೊದಲು ಹಳೆಯ ಲಿಸನರ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿ, ನಂತರ ಹೊಸ ಶೀರ್ಷಿಕೆ ಪಟ್ಟಿಯಿಂದ ಮರುಬೈಂಡ್ ಮಾಡಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್‌ಗಳು
+mDFu4YGuEDMVpXNF72obzQ ಡೀಫಾಲ್ಟ್ ಆಗಿ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` ಅನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡುತ್ತದೆ: `target_li` ಅನ್ನು ಎಲಿಮೆಂಟ್‌ಗಳ ಆರೇ ಆಗಿ ಸ್ಥಿರವಾಗಿ ಇಟ್ಟುಕೊಂಡು, `scroll_view` ನ ಸ್ಕ್ರೋಲ್ ಇವೆಂಟ್ ಅನ್ನು ಲಿಸನ್ ಮಾಡುತ್ತದೆ; ಹೊಂದುವ ಎಲಿಮೆಂಟ್‌ನ ಇಂಡೆಕ್ಸ್ ಬದಲಾದಾಗ `onActive(idx, el)` ಅನ್ನು ಕಾಲ್‌ಬ್ಯಾಕ್ ಮಾಡುತ್ತದೆ ಮತ್ತು ಕ್ಲೀನ್‌ಅಪ್ ಫಂಕ್ಷನ್ `unmount()` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+naO6KwZ9KJiZRNQgRfe9xw ನೇಮ್‌ಡ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ `spyScan(container, sel = 'h2[id], h3[id]')`：ಕಂಟೇನರ್‌ನಲ್ಲಿರುವ `id` ಹೊಂದಿರುವ ಶೀರ್ಷಿಕೆ ಎಲಿಮೆಂಟ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತದೆ; `[[id, text, level, el], ...]` ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+@README.md/ko/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # 스크롤 앵커 하이라이트 추적
+QN7stBJ8oS0yYAmWhFuoRw 가볍고 순수한 JS 스크롤 리스너로, 뷰포트 또는 스크롤 컨테이너 내에서 현재 읽고 있는 제목의 인덱스를 실시간으로 계산하여 사이드바 목차의 자동 하이라이트를 제어합니다. 또한 제목 자동 스캔 도구 `spyScan`도 제공합니다.
+GLXeXqmhCV9wpm0sDhpnQA # 연결 요점
+3EKm2os86dlPQOlZGj3d-w 읽기 순서대로 정렬된 제목 노드와 `onActive(index, el)`을 전달합니다. 바인딩 시 즉시 현재 항목을 동기화하고, 이후에는 해당 항목이 변경된 경우에만 콜백을 호출합니다. 본문이 재생성된 후에는 기존 리스너를 먼저 해제한 뒤, 새로운 제목 목록으로 다시 바인딩합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 매개변수 및 내보내기
+mDFu4YGuEDMVpXNF72obzQ 기본 내보내기 `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li`는 요소 배열로 고정되며, `scroll_view`의 스크롤 이벤트를 리스닝하고, 활성화된 요소 인덱스가 변경되면 `onActive(idx, el)`을 콜백으로 호출하며, 정리 함수 `unmount()`를 반환
+naO6KwZ9KJiZRNQgRfe9xw 명명 내보내기 `spyScan(container, sel = 'h2[id], h3[id]')`: 컨테이너 내에서 `id` 속성을 가진 제목 요소를 스캔하여 `[[id, text, level, el], ...]`를 반환합니다.
+@README.md/ku/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Şopandina ronîkirina ankora skrolê
+QN7stBJ8oS0yYAmWhFuoRw Guhertoyeke sivik a tenê bi JS ya guhdarîkera skrolê; bi rastdemî indeksa sernavê ya niha tê xwendin di çarçova dîtinê an jî di konteynera skrolê de hesab dike û ronîkirina xweber a naveroka kêlekê dikişîne; herwiha amûra skanîna xweber a sernavan `spyScan` jî pêşkêş dike.
+GLXeXqmhCV9wpm0sDhpnQA # Xalên girêdanê
+3EKm2os86dlPQOlZGj3d-w Sernavên li gorî rêza xwendinê rêzkirî û `onActive(index, el)` vediguhezîne. Dema girêdanê, hêmana niha yekser hevaheng bike; paşê tenê dema hêmana têkildar biguhere, bixebata paşvevedanê bimeşîne. Piştî naveroka sereke ji nû ve were avakirin, pêşî guhdarîkerên kevn betal bike, paşê bi lîsteya nû ya sernavên ji nû ve girêdanê bike.
+TavC9qa-0VxLnyqVAHBTug # Mînakên bikaranînê
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre û derxistin
+mDFu4YGuEDMVpXNF72obzQ Derxistina bingehîn `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` wekî rêzeke elementan tête sazkirin, li bûyerên skrolkirina `scroll_view` ser dixe, dema ku nîşana elementa hate gihandin diguhere `onActive(idx, el)` wekî zêdeyî bide, û fonksiyona paqijkirinê `unmount()` vedigere
+naO6KwZ9KJiZRNQgRfe9xw Derxetina bi nav `spyScan(container, sel = 'h2[id], h3[id]')`: di nav konteynerê de hêmanên sernavê yên xwedî `id` skan dike û `[[id, text, level, el], ...]` vedigerîne
+@README.md/ky/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Жылдыруу анкорлорун белгилөө менен көзөмөлдөө
+QN7stBJ8oS0yYAmWhFuoRw Жеңил, таза JS негизиндеги жылдыруу көзөмөлдөгүчү: көрүнүү аймагында же жылдырылуучу контейнерде азыр окулуп жаткан баш сөздүн индексин реалдуу убакытта эсептеп, каптал тилкөдөгү мазмундун автоматтык белгиленүүсүн камсыздайт; ошондой эле баш сөздөрдү автоматтык сканерлөөчү `spyScan` куралын сунуштайт.
+GLXeXqmhCV9wpm0sDhpnQA # Интеграциянын негизги шарттары
+3EKm2os86dlPQOlZGj3d-w Окуу тартиби боюнча иреттелген баш бети түйүндөрүн жана `onActive(index, el)` функциясын өткөрүңүз. Байланыштырганда учурдагы элемент дароо синхрондоштурулат, андан ары колдунулмасы тек активдүү элемент өзгөргөндө гана чакырылат. Негизги текст кайра түзүлгөндөн кийин адегенде эски угуп туруучуларды өчүрүп, анан жаңы баш беттер тизмеси менен кайрадан байланыштырыңыз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлер жана экспорттор
+mDFu4YGuEDMVpXNF72obzQ Демейкинде `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` функциясын экспорттойт: `target_li` элементтердин массиви катары туруктуу болуп, `scroll_view` объектисинин скролл окуясын көзөмөлдөйт; дал келген элементтин индекси өзгөргөндө `onActive(idx, el)` функциясын чакырат жана тазалоо функциясы `unmount()` кайтарылат
+naO6KwZ9KJiZRNQgRfe9xw Аталган экспорт `spyScan(container, sel = 'h2[id], h3[id]')`: контейнердин ичиндеги `id` атрибуту бар баш сөз элементтерин сканерлейт жана `[[id, text, level, el], ...]` массивин кайтарат
+@README.md/lo/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ການຕິດຕາມແລະເນັ້ນຈຸດເຊື່ອມຕໍ່ເມື່ອເລື່ອນໜ້າ
+QN7stBJ8oS0yYAmWhFuoRw ຕົວຕິດຕາມການເລື່ອນໜ້າແບບເລັງທີ່ໃຊ້ແຕ່ JS ລ້ວນ, ຄຳນວນດັດຊະນີຂອງຫົວຂໍ້ທີ່ກຳລັງອ່ານຢູ່ໃນໜ້າຕ່າງວິວ ຫຼື ໃນຖັງເລື່ອນໜ້າແບບທັນທີ, ເພື່ອເຮັດໃຫ້ດັດຊະນີຢູ່ແຖວຂ້າງເນັ້ນໂດຍອັດຕະໂນມັດ; ພ້ອມທັງມີເຄື່ອງມືສະແກນຫົວຂໍ້ອັດຕະໂນມັດ `spyScan` ອີກດ້ວຍ.
+GLXeXqmhCV9wpm0sDhpnQA # ຈຸດສຳຄັນໃນການເຊື່ອມຕໍ່
+3EKm2os86dlPQOlZGj3d-w ສົ່ງເຂົ້າໂນດຫົວຂໍ້ທີ່ຈັດລຽງຕາມລຳດັບການອ່ານ ແລະ `onActive(index, el)` ເຂົ້າມາ. ໃນເວລາຜູກຕິດ ຈະຊອງຂໍ້ຄຳປັດຈຸບັນທັນທີ, ຫຼັງຈາກນັ້ນຈະເອີ້ນຄືນພຽງເມື່ອຂໍ້ຄຳທີ່ກົງກັນປ່ຽນແປງເທົ່ານັ້ນ. ຫຼັງຈາກສ້າງໂຕເນື້ອຫາໃໝ່ແລ້ວ ໃຫ້ຍົກເລີກການຮັບຟັງເກົ່າກ່ອນ, ແລ້ວຈຶ່ງໃຊ້ລາຍການຫົວຂໍ້ໃໝ່ຜູກຕິດໃໝ່.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ພາລາມິເຕີ ແລະ ຄ່າສົ່ງຄືນ
+mDFu4YGuEDMVpXNF72obzQ ສົ່ງອອກໂດຍປົກກະຕິ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` ເປັນອາເຣຂອງເອລີເມັນຄົງທີ່, ຕິດຕາມເຫດການການເລື່ອນຂອງ `scroll_view`, ເມື່ອດັດຊະນີຂອງເອລີເມັນທີ່ກົງກັນປ່ຽນແປງຈະເອີ້ນ `onActive(idx, el)`, ແລະ ສົ່ງຄືນຟັງຊັນກຳຈັດ `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw ຄ່າສົ່ງຄືນແບບມີຊື່ `spyScan(container, sel = 'h2[id], h3[id]')`: ສະແກນອົງປະກອບຫົວຂໍ້ທີ່ມີ `id` ຢູ່ພາຍໃນຖັງ, ແລະ ສົ່ງຄ່າ `[[id, text, level, el], ...]` ກັບຄືນ
+@README.md/lt/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Slinkimo inkarų pažymėjimo stebėjimas
+QN7stBJ8oS0yYAmWhFuoRw Lengvas grynojo JS slinkimo stebėtojas, realiuoju laiku apskaičiuojantis šiuo metu peržiūrimo pavadinimo indeksą naršyklės lange ar slenkamame konteineryje ir automatiškai pažymintis šoninės juostos turinį; taip pat pateikiamas automatinio pavadinimų nuskaitymo įrankis `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Prieigos pagrindai
+3EKm2os86dlPQOlZGj3d-w Perduodami pavadinimų mazgai, išdėstyti skaitymo tvarka, ir `onActive(index, el)`. Susiejimo metu nedelsiant sinchronizuojamas dabartinis elementas, o vėliau funkcija iškviečiama tik pasikeitus sutampančiam elementui. Perkūrus pagrindinį tekstą, pirmiausia atšaukiami seni klausymosi registravimai, o tada nauju pavadinimų sąrašu atliekamas naujas susiejimas.
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrai ir eksportai
+mDFu4YGuEDMVpXNF72obzQ Numatytasis eksportas `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` yra fiksuotas elementų masyvas, stebimas `scroll_view` slinkimo įvykis, o pasikeitus atitinkančio elemento indeksui, iškviečiamas `onActive(idx, el)` funkcijos kviuvinys; grąžinamas valymo funkcija `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Vardinis eksportas `spyScan(container, sel = 'h2[id], h3[id]')`: nuskaito konteineryje esančius pavadinimų elementus su `id` ir grąžina `[[id, text, level, el], ...]`
+@README.md/lv/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Ritināšanas enkuru izcelšanas izsekošana
+QN7stBJ8oS0yYAmWhFuoRw Viegls, tīrs JS ritināšanas klausītājs, kas reāllaikā aprēķina pašlaik izlasītā virsraksta indeksu skatlogā vai ritināmajā konteinerā un automātiski izceļ sānu panelī esošo satura saturu; vienlaikus tiek piedāvāts arī virsrakstu automātiskās skenēšanas rīks `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Pievienošanās galvenie punkti
+3EKm2os86dlPQOlZGj3d-w Nododiet virsrakstu mezglus lasīšanas secībā un `onActive(index, el)`. Piesaistes laikā nekavējoties sinhronizējiet pašreizējo elementu, turpmāk funkciju izsauks tikai tad, ja mainās aktīvais elements. Pēc satura atjaunošanas vispirms atceļiet veco klausīšanos un pēc tam atkārtoti piesaistiet, izmantojot jauno virsrakstu sarakstu.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri un eksportētie elementi
+mDFu4YGuEDMVpXNF72obzQ Pēc noklusējuma tiek eksportēta funkcija `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` ir fiksēts elementu masīvs; tā piesakās uz `scroll_view` ritināšanas notikumiem un, mainoties atbilstošā elementa indeksam, izsauc `onActive(idx, el)`. Funkcija atgriež tīrīšanas funkciju `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Nosauktais eksports `spyScan(container, sel = 'h2[id], h3[id]')`: skenē konteinerī esošos virsrakstu elementus ar `id` un atgriež `[[id, text, level, el], ...]`
+@README.md/mk/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Следење и истакнување на скрол-котви
+QN7stBJ8oS0yYAmWhFuoRw Лесен скрол-слушалник на чист JS кој во реално време го пресметува индексот на насловот што моментално се чита во видливата област или во скролуваниот контејнер и автоматски го истакнува соодветниот дел од страничниот индекс; вклучува и алатка за автоматско скенирање на насловите `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Клучни точки за поврзување
+3EKm2os86dlPQOlZGj3d-w Се внесуваат јазлите на насловите подредени според редоследот на читање и `onActive(index, el)`. При врзувањето веднаш се синхронизира тековниот елемент, а потоа повикот се активира само кога ќе се промени погодениот елемент. По пресоздавањето на главниот текст, прво се отстрануваат старите слушалки, а потоа повторно се врзуваат со новата листа на наслови.
+TavC9qa-0VxLnyqVAHBTug # Примери за употреба
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и експорт
+mDFu4YGuEDMVpXNF72obzQ По подразбирање се извезува `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` е фиксен како низа од елементи, се прислушкува настанот за превртување на `scroll_view`, а кога ќе се промени индексот на погодениот елемент се повикува `onActive(idx, el)`, при што се враќа функцијата за чистење `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Именуван експорт `spyScan(container, sel = 'h2[id], h3[id]')`: ги скенира насловните елементи со атрибут `id` во контејнерот и враќа `[[id, text, level, el], ...]`
+@README.md/ml/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # സ്ക്രോൾ ആങ്കർ ഹൈലൈറ്റ് ട്രാക്കിംഗ്
+QN7stBJ8oS0yYAmWhFuoRw ഹലികായ പൂർണ JS സ്ക്രോൾ ലിസണർ; വ്യൂപോർട്ടിലോ സ്ക്രോൾ കണ്ടെയ്നറിലോ നിലവിൽ വായിക്കപ്പെടുന്ന തലക്കെട്ടിന്റെ ഇൻഡെക്സ് റിയൽ-ടൈമിൽ കണക്കാക്കി സൈഡ്ബാർ TOC സ്വയം ഹൈലൈറ്റ് ചെയ്യുന്നു; കൂടാതെ തലക്കെട്ടുകൾ സ്വയം സ്കാൻ ചെയ്യുന്ന `spyScan` ഉപകരണവും നൽകുന്നു.
+GLXeXqmhCV9wpm0sDhpnQA # ഇൻറ്റഗ്രേഷൻ പോയിൻറ്റുകൾ
+3EKm2os86dlPQOlZGj3d-w വായനാക്രമത്തിൽ ക്രമീകരിച്ച തലക്കെട്ട് നോഡുകളും `onActive(index, el)`-ഉം കൈമാറുക. ബൈൻഡ് ചെയ്യുമ്പോൾ തൽക്കാലം നിലവിലെ ഐറ്റം സിങ്ക് ചെയ്യുക; തുടർന്ന് ടാർഗറ്റ് ഐറ്റം മാറുമ്പോൾ മാത്രമേ കാൾബാക്ക് നടക്കൂ. മുഖ്യവിഷയം പുനർനിർമിച്ച ശേഷം പഴയ ലിസണർ റീസെറ്റ് ചെയ്ത്, പുതിയ തലക്കെട്ട് ലിസ്റ്റ് ഉപയോഗിച്ച് വീണ്ടും ബൈൻഡ് ചെയ്യുക.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # പാരാമീറ്ററുകളും എക്സ്പോർട്ടുകളും
+mDFu4YGuEDMVpXNF72obzQ ഡിഫോൾട്ടായി `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` എക്സ്പോർട്ട് ചെയ്യുന്നു: `target_li` എന്നത് എലിമെന്റുകളുടെ ആറേ ആയി നിശ്ചിതമാണ്; `scroll_view`-ന്റെ സ്ക്രോൾ ഇവന്റ് നിരീക്ഷിക്കുകയും, പൊരുത്തപ്പെടുന്ന എലിമെന്റിന്റെ ഇൻഡെക്സ് മാറുമ്പോൾ `onActive(idx, el)` കോൾബാക്ക് വിളിക്കുകയും ചെയ്യുന്നു; കൂടാതെ ക്ലീൻ-അപ്പ് ഫങ്ഷനായ `unmount()` തിരികെ നൽകുന്നു.
+naO6KwZ9KJiZRNQgRfe9xw നെയിമഡ് എക്സ്പോർട്ട് `spyScan(container, sel = 'h2[id], h3[id]')`: കണ്ടെയ്നറിനുള്ളിലെ `id` ഉള്ള തലക്കെട്ട് എലമെന്റുകൾ സ്കാൻ ചെയ്ത് `[[id, text, level, el], ...]` തിരികെ നൽകുന്നു.
+@README.md/mn/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Гүйлгэлтийн анкорт тодруулж мөшгөлөх
+QN7stBJ8oS0yYAmWhFuoRw Хөнгөн, цэв JS гүйлгэлтийн хянагч нь харах талбай эсвэл гүйлгэгдэх контейнер дотор одол уншиж буй гарчгийн индексийг бодит цагт тооцоолж, хажуугийн дэдэхүүлийн бүтцийг автоматаар тодруулна; мөн гарчгуудыг автоматаар скан хийх `spyScan` хэрэгслийг хамт өгнө.
+GLXeXqmhCV9wpm0sDhpnQA # Холбох гол зүйлс
+3EKm2os86dlPQOlZGj3d-w Унших дарааллаар эрэмбэлсэн гарчгийн зангилаа болон `onActive(index, el)`-ийг дамжуулна. Холбох үед одоогийн зүйлийг шууд синхрончилж, дараа нь зөвхөн идэвхтэй зүйл өөрчлөгдөхөд л callback дуудагдана. Үндсэн бичвэрийг дахин бүтээсний дараа эхлээд хуучин слушерыг цуцалж, дараа нь шинэ гарчгийн жагсаалтаар дахин холбоно.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрүүд болон гаргалт
+mDFu4YGuEDMVpXNF72obzQ Гэрэлтгэх экспорт `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` нь элементүүдийн массиваар тогтмол байх бөгөөд `scroll_view`-ийн гүйлгэх үйл явдлыг ажиглана. Таарсан элементийн индекс өөрчлөгдөхөд `onActive(idx, el)` функцийг дуудаж, цэвэрлэх `unmount()` функцийг буцаана
+naO6KwZ9KJiZRNQgRfe9xw Нэрлэгдсэн гаргалт `spyScan(container, sel = 'h2[id], h3[id]')` нь контейнер доторх `id`-тэй гарчгийн элементүүдийг скан хийж, `[[id, text, level, el], ...]` буцаан өгнө
+@README.md/mr/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # स्क्रोल अँकर हायलाइट ट्रॅकिंग
+QN7stBJ8oS0yYAmWhFuoRw लाइटवेट, शुद्ध JS स्क्रोल लिसनर; व्ह्यूपोर्ट किंवा स्क्रोल कंटेनरमध्ये सध्या वाचलेल्या शीर्षकाचा निर्देशांक वास्तविक वेळेत मोजून साइडबारमधील सामग्रीदर्शक स्वयंचलितपणे हायलाइट करतो; तसेच शीर्षकांचे स्वयंचलित स्कॅनिंग करणारे `spyScan` साधनही उपलब्ध करून देतो.
+GLXeXqmhCV9wpm0sDhpnQA # जोडणीचे मुद्दे
+3EKm2os86dlPQOlZGj3d-w वाचनक्रमानुसार मांडलेले शीर्षक नोड्स आणि `onActive(index, el)` हस्तांतरित करा. बाइंडिंग करताना सध्याचा आयटम लगेच समक्रमित केला जातो; नंतर फक्त जुळणारा आयटम बदलल्यासच कॉलबॅक होतो. मुख्य मजकूर पुन्हा तयार केल्यानंतर आधी जुना लिसनर काढून टाका आणि नवीन शीर्षक सूचीने पुन्हा बाइंड करा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # पॅरामीटर आणि एक्सपोर्ट
+mDFu4YGuEDMVpXNF72obzQ डिफॉल्ट एक्सपोर्ट `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` ही स्थिर element array असते, `scroll_view` वरील स्क्रॉल इव्हेंट्सचे निरीक्षण करते, जेव्हा जुळणाऱ्या element index बदलतो तेव्हा `onActive(idx, el)` callback कॉल होते, आणि cleanup function `unmount()` परतते
+naO6KwZ9KJiZRNQgRfe9xw नेम्ड एक्सपोर्ट `spyScan(container, sel = 'h2[id], h3[id]')`：कंटेनरमधील `id` असलेल्या शीर्षक एलिमेंट्स स्कॅन करतो आणि `[[id, text, level, el], ...]` परत करतो
+@README.md/ms/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Penjejakan Penyorotan Penanda Tatalan
+QN7stBJ8oS0yYAmWhFuoRw Pemantau tatalan JS ringkas dan tulen yang mengira indeks tajuk yang sedang dibaca dalam tetingkap paparan atau bekas tatalan secara masa nyata, untuk mengaktifkan penyorotan automatik pada direktori bar sisi; turut menyediakan alat imbasan tajuk automatik `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Titik utama sambungan
+3EKm2os86dlPQOlZGj3d-w Salurkan nod tajuk yang disusun mengikut urutan bacaan dan `onActive(index, el)`. Semasa pembindaan, item semasa disegerakkan serta-merta; selepas itu, fungsi panggilan balik hanya dicetuskan apabila item yang dipadankan berubah. Selepas kandungan utama dibina semula, tanggalkan pendengar lama dahulu, kemudian lakukan pembindaan semula menggunakan senarai tajuk yang baharu.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameter dan Eksport
+mDFu4YGuEDMVpXNF72obzQ Eksport lalai `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` tetap sebagai array elemen, memantau peristiwa skrol pada `scroll_view`, apabila indeks elemen yang dicapai berubah, panggil balik `onActive(idx, el)`, kembalikan fungsi pembersih `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Eksport bernama `spyScan(container, sel = 'h2[id], h3[id]')`: mengimbas elemen tajuk yang mempunyai `id` dalam bekas, dan mengembalikan `[[id, text, level, el], ...]`
+@README.md/my/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # စက်ဝိုင်းရွေ့လျားမှု အန်ကာမှတ် အလင်းရောင်တန်းမှန်ခြင်း ခြေရာခံခြင်း
+QN7stBJ8oS0yYAmWhFuoRw အလေးချိန်ပေါ့ပြီး JS သက်သက်ဖြင့် ရေးသားထားသော စက်ဝိုင်းရွေ့လျားမှု စောင့်ကြည့်ကိရိယာတစ်ခုဖြစ်ပြီး၊ မျက်နှာပြင်သို့မဟုတ် စက်ဝိုင်းရွေ့လျားနိုင်သော ကွန်တိန်နာအတွင်း လက်ရှိဖတ်ရှုနေသည့် ခေါင်းစဉ်အညွှန်းကို အချိန်နှင့်တစ်ပြေးညီ တွက်ချက်ကာ ဘေးဘက်အကြောင်းအရာစာရင်းကို အလိုအလျောက် အလင်းရောင်တန်းမှန်စေသည်။ ထို့အပြင် ခေါင်းစဉ်များကို အလိုအလျောက် ရှာဖွေပေးသည့် `spyScan` ကိရိယာကိုလည်း ပံ့ပိုးပေးသည်။
+GLXeXqmhCV9wpm0sDhpnQA # ချိတ်ဆက်မှုအဓိကအချက်များ
+3EKm2os86dlPQOlZGj3d-w ဖတ်ရှုမှုအစဉ်အလိုက် စီထားသော ခေါင်းစဉ်နိုဒ်များနှင့် `onActive(index, el)` ကို ပို့ဆောင်ပါ။ ချိတ်ဆက်သည့်အချိန်တွင် လက်ရှိအချက်ကို ချက်ချင်းသင်္ကြံပြီး နောက်ပိုင်းတွင် ကိုက်ညီသောအချက် ပြောင်းလဲသည့်အခါသာ ပြန်လည်ခေါ်ဆိုမည်။ အဓိကစာသားကို ပြန်လည်တည်ဆောက်ပြီးနောက် ယခင်နားထောင်မှုကို ဖျက်သိမ်းပြီး ခေါင်းစဉ်စာရင်းအသစ်ဖြင့် ပြန်လည်ချိတ်ဆက်ပါ။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ပါရာမီတာများနှင့် ပြန်ပို့မှုများ
+mDFu4YGuEDMVpXNF72obzQ အလိုအလျောက် export လုပ်ထားသော `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` မှာ `target_li` ကို အစဉ်အမြဲ element array အဖြစ် သတ်မှတ်ထားပြီး `scroll_view` ၏ scroll event ကို စောင့်ကြည့်သည်။ တိုက်ဆိုင်သော element ၏ index ပြောင်းလဲသည့်အခါ `onActive(idx, el)` ကို callback လုပ်ပြီး cleanup function `unmount()` ကို ပြန်ပေးသည်။
+naO6KwZ9KJiZRNQgRfe9xw အမည်ပေးပြန်ပို့မှု `spyScan(container, sel = 'h2[id], h3[id]')`။ ကွန်တိန်နာအတွင်းရှိ `id` ပါသော ခေါင်းစဉ်အစိတ်အပိုင်းများကို ရှာဖွေပြီး `[[id, text, level, el], ...]` ကို ပြန်ပို့သည်
+@README.md/ne/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # स्क्रोल एङ्कर हाइलाइट ट्र्याकिङ
+QN7stBJ8oS0yYAmWhFuoRw हल्का र शुद्ध JS स्क्रोल लिसनर, जसले रियल-टाइममा भ्युपोर्ट वा स्क्रोल कन्टेनरभित्र हाल पढिएको शीर्षकको इन्डेक्स गणना गरेर साइडबारको विषयवस्तु स्वचालित रूपमा हाइलाइट गर्छ; साथै शीर्षक स्वचालित स्क्यानिङ टुल `spyScan` पनि उपलब्ध गराउँछ।
+GLXeXqmhCV9wpm0sDhpnQA # समाकलनका मुख्य बुँदाहरू
+3EKm2os86dlPQOlZGj3d-w पढ्ने क्रमअनुसार व्यवस्थित शीर्षक नोडहरू र `onActive(index, el)` पास गर्नुहोस्। बाइन्ड गर्दा तुरुन्तै वर्तमान आइटम सिंक गरिन्छ, र त्यसपछि मिल्ने आइटम परिवर्तन भएमा मात्र कलब्याक हुन्छ। मुख्य सामग्री पुनर्निर्माण भएपछि पहिले पुरानो लिसनर हटाएर, नयाँ शीर्षक सूचीसँग पुनः बाइन्ड गरिन्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # प्यारामिटर र एक्सपोर्ट
+mDFu4YGuEDMVpXNF72obzQ डिफल्ट रूपमा `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` एक्सपोर्ट गरिन्छ: `target_li` तत्त्वहरूको सरणीका रूपमा निश्चित हुन्छ, `scroll_view` को स्क्रोल इभेन्टलाई सुन्छ, र मिल्ने तत्त्वको इन्डेक्स परिवर्तन हुँदा `onActive(idx, el)` कलब्याक हुन्छ; यसले क्लिनअप फलन `unmount()` फर्काउँछ।
+naO6KwZ9KJiZRNQgRfe9xw नामित एक्सपोर्ट `spyScan(container, sel = 'h2[id], h3[id]')`：कन्टेनरभित्र `id` भएका शीर्षक एलिमेन्टहरू स्क्यान गर्छ, र `[[id, text, level, el], ...]` फर्काउँछ
+@README.md/nl/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Volgen en markeren van scroll-ankers
+QN7stBJ8oS0yYAmWhFuoRw Een lichtgewicht, pure JS-scrolllistener die in realtime de index berekent van de huidige kop die zichtbaar is in het viewport of de scrollcontainer, en zo de automatische markering van de zijbalk-inhoudsopgave aanstuurt; tevens wordt de automatische koptekstscanner `spyScan` aangeboden.
+GLXeXqmhCV9wpm0sDhpnQA # Belangrijke integratiepunten
+3EKm2os86dlPQOlZGj3d-w Geef de titelknopen in leesvolgorde en `onActive(index, el)` door. Bij het binden wordt het huidige item onmiddellijk gesynchroniseerd; daarna wordt de callback alleen aangeroepen wanneer het actieve item verandert. Nadat de inhoud opnieuw is opgebouwd, wordt eerst de oude listener verwijderd en vervolgens opnieuw gebonden met de nieuwe titellijst.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parameters en exports
+mDFu4YGuEDMVpXNF72obzQ Standaard exporteert `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` is een vaste array van elementen, luistert naar het scroll-evenement van `scroll_view`, en roept `onActive(idx, el)` aan wanneer het indexnummer van het overeenkomende element verandert. Geeft de opruimfunctie `unmount()` terug.
+naO6KwZ9KJiZRNQgRfe9xw Genaamde export `spyScan(container, sel = 'h2[id], h3[id]')`: scant de kop-elementen met een `id`-attribuut binnen de container en geeft `[[id, text, level, el], ...]` terug
+@README.md/nn/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sporing av markering av rulleanker
+QN7stBJ8oS0yYAmWhFuoRw Lettvekts rullelyttar i rein JS som i sanntid reknar ut indeksen til overskrifta ein til kvar tid les i visningsfeltet eller rullebehaldaren, og driv automatisk markering av innhaldslista i sidepanelet; tilbyr samstundes verktøyet `spyScan` for automatisk skanning av overskrifter.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkt ved tilkopling
+3EKm2os86dlPQOlZGj3d-w Overfør tittelnodane ordna i lesefølgje og `onActive(index, el)`. Ved binding blir den gjeldande posten med ein gong synkronisert, og seinare blir callback-funksjonen berre kalla når den treffande posten endrar seg. Etter at hovudteksten er bygd på nytt, skal den gamle lyttaren først fjernast, før den nye tittelista blir bunden på nytt.
+TavC9qa-0VxLnyqVAHBTug # Døme på bruk
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar og eksport
+mDFu4YGuEDMVpXNF72obzQ Standardeksporterer `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` er fast eit elementarray, lyttar til rullehendingar på `scroll_view`, og når indeksen til det treffande elementet endrar seg, blir `onActive(idx, el)` kalla tilbake. Returnerer oppryddingsfunksjonen `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Namngjeven eksport `spyScan(container, sel = 'h2[id], h3[id]')`: skannar element i behaldaren som er overskrifter med `id`, og returnerer `[[id, text, level, el], ...]`
+@README.md/no/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sporring av markering ved rulling til ankerpunkter
+QN7stBJ8oS0yYAmWhFuoRw Lett, ren JS-rullelytter som i sanntid beregner indeksen til overskriften som for øyeblikket leses i visningsvinduet eller rullebeholderen, og driver automatisk markering av sideinnholdsfortegnelsen; tilbyr også verktøyet for automatisk skanning av overskrifter `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Viktige punkter ved tilkobling
+3EKm2os86dlPQOlZGj3d-w Overfør tittelknuter i leserekkefølge og `onActive(index, el)`. Ved binding synkroniseres det aktive elementet umiddelbart, og tilbakeskjelingen utføres kun når det treffte elementet endres. Etter at brødteksten er gjenoppbygd, fjernes den gamle lytteren først, og den nye tittellisten bindes deretter på nytt.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametere og eksporter
+mDFu4YGuEDMVpXNF72obzQ Standardutgang `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` er fast et elementarray, lytter til rullehendelser fra `scroll_view`, og når indeksen til det treffende elementet endres, kalles `onActive(idx, el)` tilbake. Returnerer opprydningsfunksjonen `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Navngitt eksport `spyScan(container, sel = 'h2[id], h3[id]')`: skanner overskriftselementer med `id` i beholderen og returnerer `[[id, text, level, el], ...]`
+@README.md/or/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ସ୍କ୍ରୋଲ୍ ଆଙ୍କର ହାଇଲାଇଟ୍ ଟ୍ରାକିଂ
+QN7stBJ8oS0yYAmWhFuoRw ହାଲୁକା ଶୁଦ୍ଧ JS ସ୍କ୍ରୋଲ୍ ଲିଷ୍ନର, ଭିଉପୋର୍ଟ କିମ୍ବା ସ୍କ୍ରୋଲ୍ କଣ୍ଟେନର୍‌ରେ ବର୍ତ୍ତମାନ ପଢ଼ାଯାଉଥିବା ଶୀର୍ଷକ ସୂଚକାଙ୍କକୁ ରିଅଲ୍-ଟାଇମ୍‌ରେ ଗଣନା କରି ସାଇଡ୍‌ବାର୍ ସୂଚୀକୁ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ହାଇଲାଇଟ୍ କରେ; ଏହା ସହିତ ଶୀର୍ଷକ ସ୍ୱୟଂଚାଳିତ ସ୍କାନ ଟୁଲ୍ `spyScan` ମଧ୍ୟ ପ୍ରଦାନ କରେ।
+GLXeXqmhCV9wpm0sDhpnQA # ସଂଯୋଗର ମୁଖ୍ୟ ବିନ୍ଦୁ
+3EKm2os86dlPQOlZGj3d-w ପଠନ କ୍ରମ ଅନୁସାରେ ବ୍ୟବସ୍ଥିତ ଶୀର୍ଷକ ନୋଡ୍‌ଗୁଡ଼ିକ ଏବଂ `onActive(index, el)` ପ୍ରଦାନ କରନ୍ତୁ। ବାଇଣ୍ଡିଂ ସମୟରେ ତତ୍କ୍ଷଣାତ୍ ବର୍ତ୍ତମାନର ଆଇଟମ୍ ସିଙ୍କ କରାଯାଏ, ପରେ କେବଳ ସକ୍ରିୟ ଆଇଟମ୍ ପରିବର୍ତ୍ତନ ହଲେ କଲ୍‌ବ୍ୟାକ୍ ଟ୍ରିଗର ହୁଏ। ମୁଖ୍ୟ ବିଷୟ ପୁନଃନିର୍ମାଣ ପରେ ପ୍ରଥମେ ପୁରୁଣା ଲିସେନର୍‌କୁ ଅପବଣ୍ଡ କରନ୍ତୁ, ତା'ପରେ ନୂଆ ଶୀର୍ଷକ ତାଲିକା ବ୍ୟବହାର କରି ପୁନର୍ବାର ବାଇଣ୍ଡ କରନ୍ତୁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ପାରାମିଟର ଓ ଏକ୍ସପୋର୍ଟ
+mDFu4YGuEDMVpXNF72obzQ ଡିଫଲ୍ଟରେ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` ଏକ୍ସପୋର୍ଟ କରେ: `target_li` ଏକ ଫିକ୍ସ୍‌ଡ ଏଲିମେଣ୍ଟ ଆରେ, `scroll_view` ର ସ୍କ୍ରୋଲ୍ ଇଭେଣ୍ଟକୁ ଲିସେନ୍ କରେ, ଯେତେବେଳେ ମ୍ୟାଚ୍ ହୋଇଥିବା ଏଲିମେଣ୍ଟର ଇଣ୍ଡେକ୍ସ ବଦଳେ `onActive(idx, el)` କୁ କଲ୍‌ବ୍ୟାକ୍ କରେ, ଏବଂ କ୍ଲିନ୍‌ଅପ୍ ଫଙ୍କସନ୍ `unmount()` ଫେରାଏ।
+naO6KwZ9KJiZRNQgRfe9xw ନାମିତ ଏକ୍ସପୋର୍ଟ `spyScan(container, sel = 'h2[id], h3[id]')`: କଣ୍ଟେନର୍‌ରେ `id` ଥିବା ଶୀର୍ଷକ ଉପାଦାନଗୁଡ଼ିକୁ ସ୍କାନ କରେ, ଏବଂ `[[id, text, level, el], ...]` ପରିସନ୍ୱାନ୍ତ କରେ
+@README.md/pa/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ਸਕ੍ਰੋਲ ਐਂਕਰ ਹਾਈਲਾਈਟ ਟ੍ਰੈਕਿੰਗ
+QN7stBJ8oS0yYAmWhFuoRw ਹਲਕਾ-ਫੁਲਕਾ ਸ਼ੁੱਧ JS ਸਕ੍ਰੋਲ ਲਿਸਨਰ, ਜੋ ਵਿਊਪੋਰਟ ਜਾਂ ਸਕ੍ਰੋਲ ਕੰਟੇਨਰ ਅੰਦਰ ਮੌਜੂਦਾ ਪੜ੍ਹਾਈ 'ਤੇ ਸਿਰਲੇਖ ਦਾ ਇੰਡੈਕਸ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਗਿਣਦਾ ਹੈ, ਸਾਈਡਬਾਰ ਸੂਚੀ ਨੂੰ ਆਪ-ਹਾਈਲਾਈਟ ਕਰਦਾ ਹੈ; ਨਾਲ ਹੀ ਸਿਰਲੇਖ ਆਟੋ-ਸਕੈਨ ਟੂਲ `spyScan` ਵੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+GLXeXqmhCV9wpm0sDhpnQA # ਜੋੜਨ ਦੇ ਮੁੱਖ ਨੁਕਤੇ
+3EKm2os86dlPQOlZGj3d-w ਪੜ੍ਹਨ ਦੇ ਕ੍ਰਮ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ ਸਿਰਲੇਖ ਨੋਡ ਅਤੇ `onActive(index, el)` ਪਾਸ ਕਰੋ। ਬੰਧਨ ਸਮੇਂ ਵਰਤਮਾਨ ਆਈਟਮ ਨੂੰ ਤੁਰੰਤ ਸਮਕਾਲੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ; ਬਾਅਦ ਵਿੱਚ ਕੇਵਲ ਮੇਲ ਖਾਂਦੀ ਆਈਟਮ ਬਦਲਣ ’ਤੇ ਹੀ ਕਾਲਬੈਕ ਹੁੰਦਾ ਹੈ। ਮੁੱਖ ਸਮੱਗਰੀ ਮੁੜ ਬਣਾਉਣ ਤੋਂ ਬਾਅਦ ਪਹਿਲਾਂ ਪੁਰਾਣਾ ਲਿਸਨਰ ਹਟਾਓ, ਫਿਰ ਨਵੀਂ ਸਿਰਲੇਖ ਸੂਚੀ ਨਾਲ ਮੁੜ ਬੰਧਨ ਕਰੋ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # ਪੈਰਾਮੀਟਰ ਅਤੇ ਐਕਸਪੋਰਟ
+mDFu4YGuEDMVpXNF72obzQ ਡਿਫਾਲਟ ਤੌਰ ’ਤੇ `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` ਨੂੰ ਐਕਸਪੋਰਟ ਕਰਦਾ ਹੈ: `target_li` ਤੱਤਾਂ ਦੀ ਇੱਕ ਫਿਕਸਡ ਐਰੇ ਹੈ, `scroll_view` ਦੇ ਸਕ੍ਰੋਲ ਇਵੈਂਟ ਨੂੰ ਸੁਣਦਾ ਹੈ, ਜਦੋਂ ਮੈਚ ਹੋਣ ਵਾਲੇ ਤੱਤ ਦਾ ਇੰਡੈਕਸ ਬਦਲਦਾ ਹੈ ਤਾਂ `onActive(idx, el)` ਨੂੰ ਕਾਲਬੈਕ ਕਰਦਾ ਹੈ, ਅਤੇ ਕਲੀਨਅੱਪ ਫੰਕਸ਼ਨ `unmount()` ਵਾਪਸ ਕਰਦਾ ਹੈ
+naO6KwZ9KJiZRNQgRfe9xw ਨਾਮਿਤ ਐਕਸਪੋਰਟ `spyScan(container, sel = 'h2[id], h3[id]')`: ਕੰਟੇਨਰ ਅੰਦਰ `id` ਵਾਲੇ ਸਿਰਲੇਖ ਤੱਤਾਂ ਨੂੰ ਸਕੈਨ ਕਰਦਾ ਹੈ, `[[id, text, level, el], ...]` ਵਾਪਸ ਕਰਦਾ ਹੈ
+@README.md/pl/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Śledzenie podświetlania kotwic podczas przewijania
+QN7stBJ8oS0yYAmWhFuoRw Lekki, czysto JS-owy nasłuchiwacz przewijania, który w czasie rzeczywistym oblicza indeks aktualnie odczytywanego nagłówka w widoku lub kontenerze przewijanym, sterując automatycznym podświetlaniem spisu treści w pasku bocznym; udostępnia również narzędzie do automatycznego skanowania nagłówków `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Kluczowe punkty integracji
+3EKm2os86dlPQOlZGj3d-w Przekazaj węzły nagłówków uporządkowane w kolejności czytania oraz `onActive(index, el)`. Przy wiązaniu natychmiast zsynchronizuj bieżący element, a funkcję zwrotną wywołuj tylko gdy zmienia się aktywny element. Po przebudowaniu treści głównej najpierw odłącz stare nasłuchiwanie, a następnie ponownie powiąż z nową listą nagłówków.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametry i eksporty
+mDFu4YGuEDMVpXNF72obzQ Domyślnie eksportuje `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` jest stałym tablicą elementów, nasłuchuje zdarzenia przewijania `scroll_view`, a przy zmianie indeksu pasującego elementu wywołuje `onActive(idx, el)`, zwracając funkcję czyszczącą `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Eksport nazwany `spyScan(container, sel = 'h2[id], h3[id]')`: skanuje elementy nagłówków z atrybutem `id` w podanym kontenerze i zwraca `[[id, text, level, el], ...]`
+@README.md/pt/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Rastreamento e destaque de âncoras de rolagem
+QN7stBJ8oS0yYAmWhFuoRw Um listener de rolagem leve e puramente em JS que calcula em tempo real o índice do título atualmente lido dentro da viewport ou de um contêiner de rolagem, acionando o destaque automático do índice na barra lateral; também oferece a ferramenta de escaneamento automático de títulos `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Pontos-chave de integração
+3EKm2os86dlPQOlZGj3d-w Receba os nós de título ordenados pela sequência de leitura e `onActive(index, el)`. No momento do vínculo, sincronize imediatamente o item atual; posteriormente, o callback só será acionado quando o item correspondente mudar. Após a reconstrução do corpo do texto, primeiro remova os ouvintes antigos e, em seguida, vincule novamente com a nova lista de títulos.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parâmetros e exportações
+mDFu4YGuEDMVpXNF72obzQ Exporta por padrão `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` é fixamente um array de elementos, escuta o evento de rolagem de `scroll_view` e, quando o índice do elemento correspondente muda, chama `onActive(idx, el)`. Retorna a função de limpeza `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Exportação nomeada `spyScan(container, sel = 'h2[id], h3[id]')`: escaneia elementos de título com `id` dentro do contêiner, retornando `[[id, text, level, el], ...]`
+@README.md/ro/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Urmărirea evidențierii ancorelor la derulare
+QN7stBJ8oS0yYAmWhFuoRw Ascultător de derulare ușor, pur JS, care calculează în timp real indexul titlului citit în prezent în viewport sau în containerul de derulare, pentru a activa evidențierea automată a cuprinsului din bara laterală; oferă, de asemenea, instrumentul de scanare automată a titlurilor `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Puncte cheie de conectare
+3EKm2os86dlPQOlZGj3d-w Se transmit nodurile de titlu aranjate în ordinea de citire și `onActive(index, el)`. La legare, elementul curent este sincronizat imediat, iar ulterior callback-ul este declanșat doar atunci când elementul activ se schimbă. După reconstruirea corpului textului, se elimină mai întâi ascultătorii vechi, apoi se reface legarea folosind noua listă de titluri.
+TavC9qa-0VxLnyqVAHBTug # Exemple de utilizare
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri și exporturi
+mDFu4YGuEDMVpXNF72obzQ Export implicit `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` este o matrice fixă de elemente, monitorizează evenimentele de derulare ale `scroll_view`, când indicele elementului activat se schimbă se apelează `onActive(idx, el)`, returnează funcția de curățare `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Exportul numit `spyScan(container, sel = 'h2[id], h3[id]')`: scanează elementele de titlu cu `id` din container și returnează `[[id, text, level, el], ...]`
+@README.md/ru/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Отслеживание и подсветка якорей при прокрутке
+QN7stBJ8oS0yYAmWhFuoRw Лёгкий чистый JS-слушатель прокрутки, который в реальном времени вычисляет индекс текущего заголовка в области просмотра или прокручиваемом контейнере и автоматически подсвечивает соответствующий пункт в боковой панели; также предоставляет инструмент автоматического сканирования заголовков `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ключевые моменты подключения
+3EKm2os86dlPQOlZGj3d-w Передайте узлы заголовков, отсортированные по порядку чтения, и `onActive(index, el)`. При привязке сразу синхронизируйте текущий элемент, а в дальнейшем вызывайте обратный вызов только при изменении активного элемента. После пересоздания основного текста сначала отмените старые слушатели, а затем повторно привяжите с новым списком заголовков.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметры и экспорты
+mDFu4YGuEDMVpXNF72obzQ По умолчанию экспортируется `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` — это фиксированный массив элементов, слушается событие прокрутки `scroll_view`, и при изменении индекса совпавшего элемента вызывается обратный вызов `onActive(idx, el)`. Возвращается функция очистки `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Именованный экспорт `spyScan(container, sel = 'h2[id], h3[id]')`: сканирует контейнер на наличие элементов-заголовков с атрибутом `id` и возвращает массив вида `[[id, text, level, el], ...]`
+@README.md/si/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ස්ක්‍රෝල් ඇන්කර් ඉස්මතුකිරීම හිස් කිරීම
+QN7stBJ8oS0yYAmWhFuoRw හෘද්‍ය සහ පිරිසිදු JS පදනම් ස්ක්‍රෝල් නිරීක්ෂකයකි; වින්ඩෝව හෝ ස්ක්‍රෝල් කොන්ටේනරය තුළ වර්තමානයේ කියවමින් පවතින මාතෘකාවේ දර්ශකය සැබේ වේලාවේ ගණනය කර, පැත්තේ සටහන් වගුවේ ස්වයංක්‍රීය ඉස්මතුකිරීම සක්‍රීය කරයි; එමෙන්ම මාතෘකා ස්වයංක්‍රීය ස්කෑන් මෙවලම `spyScan` ද සපයයි.
+GLXeXqmhCV9wpm0sDhpnQA # ප්‍රවේශ කිරීමේ ප්‍රධාන කරුණු
+3EKm2os86dlPQOlZGj3d-w කියවීමේ පිළිවෙළට පෙළගැස්වූ මාතෘකා නෝඩ සහ `onActive(index, el)` යන්න ගෙන යන්න. බන්ධනය කරන විට වහාම වත්තමන් අයිතමය සමකාලීන කෙරෙන අතර, පසුව සුදුසු අයිතමය වෙනස් වූ විට පමණක් callback කෙරේ. ප්‍රධාන අන්තර්ගතය නැවත නිර්මාණය කළ පසු පළමුව පැරණි සවන්දායක් ඉවත් කර, නව මාතෘකා ලැයිස්තුව භාවිතා කර නැවත බන්ධනය කරන්න.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # පරාමිති සහ අපනයන
+mDFu4YGuEDMVpXNF72obzQ මූලිකව `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` අපනයනය කරයි: `target_li` මූලද්‍රව්‍ය ඇරේ එකක් ලෙස ස්ථිර වන අතර, `scroll_view` හි ස්ක්‍රෝල් සිදුවීම් නිරීක්ෂණය කරයි. ගැළපෙන මූලද්‍රව්‍යයේ දර්ශකය වෙනස් වූ විට `onActive(idx, el)` ක්‍රියාපටිපාටිය කැඳවන අතර, පිරිසිදු කිරීමේ ක්‍රියාපටිපාටියක් වන `unmount()` ආපසු ලබා දෙයි.
+naO6KwZ9KJiZRNQgRfe9xw නම්ගත අපනයනය `spyScan(container, sel = 'h2[id], h3[id]')`: කොන්ටේනරය තුළ `id` සහිත මාතෘකා මූලද්‍රව්‍ය ස්කෑන් කර, `[[id, text, level, el], ...]` ආපසු ලබා දෙයි.
+@README.md/sk/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sledovanie zvýraznenia kotviacich bodov pri posúvaní
+QN7stBJ8oS0yYAmWhFuoRw Ľahký čistý JS odposluchávač posúvania, ktorý v reálnom čase vypočítava index aktuálne prečítaného nadpisu v oblasti zobrazenia alebo kontajneri posúvania a automaticky zvýrazňuje položky v bočnom paneli; zároveň poskytuje nástroj na automatické skenovanie nadpisov `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Kľúčové body napojenia
+3EKm2os86dlPQOlZGj3d-w Odovzdajte uzly nadpisov zoradené v poradí čítania a funkciu `onActive(index, el)`. Pri naviazaní sa okamžite synchronizuje aktuálna položka; neskôr sa spätné volanie spustí iba pri zmene aktívnej položky. Po prekonštruovaní hlavného obsahu najprv odpojte staré odpočúvanie a potom znova naviažte pomocou nového zoznamu nadpisov.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametre a exporty
+mDFu4YGuEDMVpXNF72obzQ Predvolený export `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` je pevne definované ako pole prvkov, sleduje udalosť posúvania `scroll_view` a pri zmene indexu nájdeného prvku volá spätné volanie `onActive(idx, el)`, vráti úklidovú funkciu `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Názvový export `spyScan(container, sel = 'h2[id], h3[id]')`: preskenuje prvky nadpisov s atribútom `id` v danom kontajneri a vráti `[[id, text, level, el], ...]`
+@README.md/sl/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Sledenje in poudarjanje sidrišč med pomikanjem
+QN7stBJ8oS0yYAmWhFuoRw Lahek čist JS poslušalec pomikanja, ki v realnem času izračunava indeks trenutno prebranega naslova znotraj vidnega polja ali pomikalne vsebine ter samodejno poudarja kazalo v stranski vrstici; obenem ponuja tudi orodje za samodejno skeniranje naslovov `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ključne točke povezave
+3EKm2os86dlPQOlZGj3d-w Posredujte vozlišča naslovov, razporejena v vrstnem redu branja, in `onActive(index, el)`. Ob vezavi takoj sinhronizirajte trenutni element, pozneje pa se funkcija sproži le, ko se spremenijo zadetki. Po ponovni izgradnji besedila najprej odstranite stare poslušalce, nato pa z novim seznamom naslovov izvedite novo vezavo.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametri in izvozi
+mDFu4YGuEDMVpXNF72obzQ Privzeto izvaža `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` je fiksno polje elementov, posluša dogodek pomika `scroll_view` in ob spremembi indeksa ustreznega elementa kliče `onActive(idx, el)`, vrača pa funkcijo za odstranitev `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Imenovani izvoz `spyScan(container, sel = 'h2[id], h3[id]')`: skenira elemente naslovov z `id` v podanem vsebniku in vrne `[[id, text, level, el], ...]`.
+@README.md/sq/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Ndjekja e theksimit të ankorave gjatë rrëshqitjes
+QN7stBJ8oS0yYAmWhFuoRw Monitorues i lehtë i rrëshqitjes, i bazuar vetëm në JS, që llogarit në kohë reale indeksin e titullit aktual të lexuar brenda dritares ose kontejnerit të rrëshqitjes, duke shtyrë theksimin automatik të përmbajtjes në shirin anësor; ofron gjithashtu mjetin e skanimit automatik të titujve `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Pika kryesore të integrimit
+3EKm2os86dlPQOlZGj3d-w Transmetoni nyjet e titujve të renditura sipas radhës së leximit dhe `onActive(index, el)`. Gjatë lidhjes, elementi aktual sinkronizohet menjëherë; më pas, thirrja e kthimit ndodh vetëm kur ndryshon elementi i përputhur. Pas rindërtimit të përmbajtjes kryesore, hiqet fillimisht dëgjuesi i vjetër dhe më pas lidhja përsëritet me listën e re të titujve.
+TavC9qa-0VxLnyqVAHBTug # Shembuj përdorimi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrat dhe eksportet
+mDFu4YGuEDMVpXNF72obzQ Defaultisht eksporton `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` është fikse si një varg elementesh, dëgjon ngjarjen e rrëshqitjes së `scroll_view` dhe, kur indeksi i elementit përkatës ndryshon, thërret `onActive(idx, el)`; kthen funksionin e pastrimit `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Eksporti me emërtim `spyScan(container, sel = 'h2[id], h3[id]')`: skanon elementet e titujve me `id` brenda kontejnerit dhe kthen `[[id, text, level, el], ...]`
+@README.md/sr/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Праћење и истицање скрол анкере
+QN7stBJ8oS0yYAmWhFuoRw Лаган чисти JS слушалица за скроловање која у реалном времену израчунава индекс наслова на који се тренутно чита у видном пољу или контејнеру за скроловање и аутоматски истиче одговарајући унос у бочној табљи садржаја; такође пружа алат за аутоматско скенирање наслова `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Кључне тачке интеграције
+3EKm2os86dlPQOlZGj3d-w Проследите чворове наслова поређане редоследом читања и `onActive(index, el)`. При везивању одмах се синхронизује тренутни елемент, а касније се повратни позив извршава само када се погођени елемент промени. Након реконструкције садржаја, најпре уклоните старе слушалице, а затим поново везите користећи нову листу наслова.
+TavC9qa-0VxLnyqVAHBTug # Пример употребе
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри и извози
+mDFu4YGuEDMVpXNF72obzQ Podrazumevano izvozi `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` je fiksno niz elemenata, prati događaj pomeranja `scroll_view` i, kada se indeks pogođenog elementa promeni, poziva `onActive(idx, el)`. Vraća funkciju za čišćenje `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Именовано извезена функција `spyScan(container, sel = 'h2[id], h3[id]')`: скенира елементе наслова са атрибутом `id` у задатом контејнеру и враћа `[[id, text, level, el], ...]`
+@README.md/sv/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Spårning av markerade ankare vid skrollning
+QN7stBJ8oS0yYAmWhFuoRw Lättvikts-lyssnare i ren JS som i realtid beräknar indexet för den rubrik som för närvarande läses inom viewporten eller en skrollbar behållare, och driver automatisk markering av innehållsförteckningen i sidofältet; tillhandahåller även verktyget `spyScan` för automatisk skanning av rubriker.
+GLXeXqmhCV9wpm0sDhpnQA # Nyckelpunkter för anslutning
+3EKm2os86dlPQOlZGj3d-w Skicka in titelnoder i läseordning samt `onActive(index, el)`. Vid bindning synkroniseras det aktuella elementet omedelbart, och därefter anropas callbacken endast när det träffade elementet ändras. Efter att huvudtexten har återskapats tas den gamla lyssnaren bort först och sedan binds den nya titellistan.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrar och export
+mDFu4YGuEDMVpXNF72obzQ Standardexporterar `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` där `target_li` är en fast array av element, lyssnar på scrollhändelser i `scroll_view` och anropar `onActive(idx, el)` när indexet för det matchande elementet ändras. Returnerar rensningsfunktionen `unmount()`.
+naO6KwZ9KJiZRNQgRfe9xw Namngiven export `spyScan(container, sel = 'h2[id], h3[id]')`: skannar rubrikelement med `id` i behållaren och returnerar `[[id, text, level, el], ...]`
+@README.md/sw/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Ufuatiliaji wa Kuangazia Vifungo vya Kusonga
+QN7stBJ8oS0yYAmWhFuoRw Kikikilizi cha kusonga cha JS safi na kidogo, kinakokotoa kwa wakati halisi index ya vichwa vinavyofikiwa kwa sasa ndani ya viewport au container inayosonga, na kuendesha kuangazia kiotomatiki kwa orodha ya maudhui ya upande; pia hutoa zana ya kutambua vichwa kiotomatiki `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Mada kuu za muunganiko
+3EKm2os86dlPQOlZGj3d-w Ingiza nodi za kichwa zilizopangwa kwa mpangilio wa kusoma pamoja na `onActive(index, el)`. Wakati wa kuunganisha, kipengele cha sasa huchanganyishwa mara moja; baadaye, ongozishe tena tu kipengele kilichoguswa kinapobadilika. Baada ya maudhui makuu kurekebishwa, kwanza ondoa usikilizaji wa zamani, kisha uunganishe upya kwa orodha mpya ya vichwa.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa Matumizi
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Vigezo na Utoaji
+mDFu4YGuEDMVpXNF72obzQ Kwa kawaida hutolewa `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` huwa marudio ya vipengele, hupokea matukio ya kuteleza ya `scroll_view`, na wakati indeksi ya kipengele kilichokidhi matakwa inapobadilika, hurejesha `onActive(idx, el)`; hurejesha pia utendaji wa uondoaji `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Utoaji lenye jina `spyScan(container, sel = 'h2[id], h3[id]')`: huchunguza elementi za vichwa zenye `id` ndani ya container, na kurejesha `[[id, text, level, el], ...]`
+@README.md/ta/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # ஸ்க்ரோல் ஆங்கர் புள்ளிகளின் ஹைலைட் கண்காணிப்பு
+QN7stBJ8oS0yYAmWhFuoRw இலகுவான தூய JS ஸ்க்ரோல் கண்காணிப்பி; விவியூ அல்லது ஸ்க்ரோல் கண்டெய்னரில் தற்போது படிக்கப்படும் தலைப்பின் குறியீட்டை நேரலைக் கணக்கிட்டு, பக்கவாட்டுப் பட்டியலில் தானாக ஹைலைட் செய்யும்; மேலும் தலைப்பு தானியங்கி ஸ்கேன் கருவி `spyScan`-ஐயும் வழங்குகிறது.
+GLXeXqmhCV9wpm0sDhpnQA # இணைப்பின் முக்கிய அம்சங்கள்
+3EKm2os86dlPQOlZGj3d-w தலைப்பு நோட்களை வாசிப்பு வரிசையில் அமைத்து `onActive(index, el)` உடன் வழங்கவும். இணைக்கும்போது தற்போதைய பொருளை உடனடியாக ஒத்திசைக்கவும்; அதன்பின் பொருந்தும் பொருள் மாறும்போது மட்டுமே பின்னூட்டம் அழைக்கப்படும். முக்கிய உள்ளடக்கம் மறுகட்டமைக்கப்பட்ட பிறகு, முந்தைய கேட்பவரை முதலில் நீக்கிவிட்டு, புதிய தலைப்புப் பட்டியலைப் பயன்படுத்தி மீண்டும் இணைக்கவும்.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # அளவுருக்கள் மற்றும் ஏற்றுதல்கள்
+mDFu4YGuEDMVpXNF72obzQ இயல்புநிலை ஏற்றுமதி `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` நிலையான தனித்தனி கூறுகளின் அணியாகும், `scroll_view` ஸ்க்ரோல் நிகழ்வைக் கண்காணிக்கிறது, பொருந்தும் கூறின் குறியீடு மாறும்போது `onActive(idx, el)`-ஐத் திருப்பி அழைக்கிறது, மேலும் சுத்திகரிப்பு செயல்பாடு `unmount()`-ஐத் திருப்பி அளிக்கிறது
+naO6KwZ9KJiZRNQgRfe9xw பெயரிடப்பட்ட ஏற்றுதல் `spyScan(container, sel = 'h2[id], h3[id]')`: கண்டெய்னரில் உள்ள `id` கொண்ட தலைப்பு உறுப்புகளை ஸ்கேன் செய்து `[[id, text, level, el], ...]`-ஐத் திருப்பித் தரும்
+@README.md/te/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # స్క్రోల్ యాంకర్ హైలైట్ ట్రాకింగ్
+QN7stBJ8oS0yYAmWhFuoRw లైట్‌వెయిట్, ప్యూర్ JS స్క్రోల్ లిసెనర్; వ్యూపోర్ట్ లేదా స్క్రోల్ కంటైనర్‌లో ప్రస్తుతం చదివే శీర్షిక సూచికను రియల్‌టైమ్‌లో గణించి, సైడ్‌బార్ కంటెంట్‌ను స్వయంచాలకంగా హైలైట్ చేస్తుంది; అలాగే శీర్షికలను స్వయంచాలకంగా స్కాన్ చేసే `spyScan` సాధనాన్ని కూడా అందిస్తుంది.
+GLXeXqmhCV9wpm0sDhpnQA # యాక్సెస్‌కు సంబంధించిన ముఖ్యాంశాలు
+3EKm2os86dlPQOlZGj3d-w వాచన క్రమంలో అమర్చిన శీర్షిక నోడ్‌లను మరియు `onActive(index, el)`ను అందించండి. బైండ్ చేసినప్పుడు ప్రస్తుత ఐటెమ్‌ను వెంటనే సమకాలీకరించండి, తరువాత సరిపోలిన ఐటెమ్ మారినప్పుడు మాత్రమే కాల్‌బ్యాక్ జరుగుతుంది. ముఖ్య విషయాలను పునర్నిర్మించిన తరువాత, ముందున్న లిస్నర్‌ను తొలగించి, కొత్త శీర్షిక జాబితాతో మళ్లీ బైండ్ చేయండి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # పారామీటర్లు మరియు ఎగుమతులు
+mDFu4YGuEDMVpXNF72obzQ డిఫాల్ట్‌గా `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`ను ఎగుమతి చేస్తుంది: `target_li` ఎలిమెంట్‌ల అరేగా స్థిరంగా ఉంటుంది, `scroll_view` స్క్రోల్ ఈవెంట్‌ను పర్యవేక్షిస్తుంది, సరిపోలే ఎలిమెంట్ ఇండెక్స్ మారినప్పుడు `onActive(idx, el)`ను కాల్ చేస్తుంది, అలాగే క్లీనప్ ఫంక్షన్ `unmount()`ను తిరిగి ఇస్తుంది
+naO6KwZ9KJiZRNQgRfe9xw నామిత ఎగుమతి `spyScan(container, sel = 'h2[id], h3[id]')`：కంటైనర్‌లోని `id` కలిగిన శీర్షిక ఎలిమెంట్లను స్కాన్ చేసి, `[[id, text, level, el], ...]`ను తిరిగి ఇస్తుంది
+@README.md/tg/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Пайгирии ҳайкелкунии анкерҳои ҳангоми скролл
+QN7stBJ8oS0yYAmWhFuoRw Сканигари скролли сабук ва комилан JS, ки воқеан вақт индексҳои сарлавҳаҳои дар дохили вьюпор ё контейнери скролл хондаро ҳисоб карда, ҳайкелкунии худкори феҳристи паҳлуиро амалӣ мекунад; ҳамчунин абзори сканидани худкори сарлавҳаҳои `spyScan`-ро пешниҳод мекунад.
+GLXeXqmhCV9wpm0sDhpnQA # Нуқтаҳои асосии пайвастшавӣ
+3EKm2os86dlPQOlZGj3d-w Гиреҳҳои сарлавҳаҳое, ки мувофиқи тартиби хондан ҷойгир шудаанд, ва `onActive(index, el)`-ро интиқол диҳед. Ҳангоми пайвасткунӣ моддаи ҷориро фавран ҳамзамон кунед; минбаъда callback танҳо ҳангоми тағйир ёфтани моддаи фаъол иҷро мешавад. Пас аз аз нав сохтани матни асосӣ, аввал гӯшкунандаи кӯҳнаро хориҷ карда, баъд бо рӯйхати нави сарлавҳаҳо аз нав пайваст кунед.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрҳо ва баромадҳо
+mDFu4YGuEDMVpXNF72obzQ Дар ҳолати пешфарз `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`-ро бароварда медиҳад: `target_li` ҳамчун массиви унсурҳо собит аст, ҳодисаи скролли `scroll_view`-ро назорат мекунад ва ҳангоми тағйир ёфтани индекси унсури мувофиқ ба `onActive(idx, el)` бармегардад; функсияи поксозии `unmount()`-ро бармегардонад.
+naO6KwZ9KJiZRNQgRfe9xw Баромади номгузорӣ `spyScan(container, sel = 'h2[id], h3[id]')`: унсурҳои сарлавҳаи дорои `id`-ро дар дохили контейнер месанҷад ва `[[id, text, level, el], ...]`-ро бармегардонад
+@README.md/th/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # การติดตามและไฮไลต์จุดยึดเมื่อเลื่อน
+QN7stBJ8oS0yYAmWhFuoRw ตัวฟังเหตุการณ์การเลื่อนแบบไลต์เวตที่ใช้ JS ล้วนๆ คำนวณดัชนีหัวข้อที่กำลังอ่านอยู่ใน viewport หรือคอนเทนเนอร์ที่เลื่อนได้แบบเรียลไทม์ เพื่อบังคับให้สารบัญด้านข้างไฮไลต์อัตโนมัติ พร้อมเครื่องมือสแกนหัวข้ออัตโนมัติ `spyScan`
+GLXeXqmhCV9wpm0sDhpnQA # ประเด็นสำคัญในการเชื่อมต่อ
+3EKm2os86dlPQOlZGj3d-w ส่งโหนดหัวข้อที่เรียงตามลำดับการอ่านและ `onActive(index, el)` เข้ามา ขณะผูกข้อมูลจะซิงค์รายการปัจจุบันทันที จากนั้นจะเรียก callback เฉพาะเมื่อรายการที่ตรงกันเปลี่ยนแปลงเท่านั้น เมื่อสร้างเนื้อหาหลักใหม่ ให้ยกเลิกการติดตามเหตุการณ์เดิมก่อน แล้วจึงผูกข้อมูลอีกครั้งด้วยรายการหัวข้อชุดใหม่
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # พารามิเตอร์และการส่งออก
+mDFu4YGuEDMVpXNF72obzQ export แบบ default `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` จะเป็น array ของ element เสมอ รับฟังเหตุการณ์ scroll ของ `scroll_view` และเรียก callback `onActive(idx, el)` เมื่อ index ของ element ที่ตรงเปลี่ยน คืนค่าเป็นฟังก์ชันล้าง `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw การส่งออกแบบระบุชื่อ `spyScan(container, sel = 'h2[id], h3[id]')`: สแกนองค์ประกอบหัวข้อที่มี `id` ภายในคอนเทนเนอร์ ส่งคืน `[[id, text, level, el], ...]`
+@README.md/tl/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Pagsubaybay at Pag-highlight sa Scroll Anchor
+QN7stBJ8oS0yYAmWhFuoRw Isang magaan at purong JS na scroll listener na real-time na kinakalkula ang index ng kasalukuyang nababasang heading sa loob ng viewport o scroll container, na nagti-trigger ng awtomatikong pag-highlight sa sidebar na table of contents; nagbibigay din ito ng awtomatikong title scanning tool na `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Mga Pangunahing Punto sa Pag-integrate
+3EKm2os86dlPQOlZGj3d-w Ipasa ang mga title node na nakaayos ayon sa pagkakasunod-sunod ng pagbasa at ang `onActive(index, el)`. Kapag naka-bind, agad na i-sync ang kasalukuyang item; pagkatapos, mag-callback lamang kapag nagbago ang tumutugmang item. Pagkatapos muling buuin ang pangunahing nilalaman, alisin muna ang lumang listener, at i-bind muli gamit ang bagong listahan ng mga title.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng Paggamit
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Mga Parameter at Export
+mDFu4YGuEDMVpXNF72obzQ Default export `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: ang `target_li` ay palaging isang array ng mga elemento, nakikinig sa scroll event ng `scroll_view`, at kapag nagbago ang index ng elementong tumugma, tinatawag ang `onActive(idx, el)`, at bumabalik ng cleanup function na `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Named export na `spyScan(container, sel = 'h2[id], h3[id]')`: ini-scan nito ang mga heading element na may `id` sa loob ng container, at nagbabalik ng `[[id, text, level, el], ...]`.
+@README.md/tr/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Kaydırma çapraz bağlantı vurgulama takibi
+QN7stBJ8oS0yYAmWhFuoRw Hafif, saf JS tabanlı bir kaydırma dinleyicisi; görünüm alanı veya kaydırma konteyneri içinde o an okunan başlığın dizinini gerçek zamanlı olarak hesaplayarak yan menüdeki dizinin otomatik olarak vurgulanmasını sağlar; ayrıca `spyScan` adlı otomatik başlık tarama aracını da sunar.
+GLXeXqmhCV9wpm0sDhpnQA # Entegrasyonun Temel Noktaları
+3EKm2os86dlPQOlZGj3d-w Okuma sırasına göre dizilmiş başlık düğümlerini ve `onActive(index, el)` fonksiyonunu iletin. Bağlama sırasında mevcut öğeyle anında senkronize edilir; sonrasında yalnızca etkin öğe değiştiğinde geri çağırma yapılır. Gövde yeniden oluşturulduktan sonra önce eski dinleyiciler kaldırılır, ardından yeni başlık listesiyle yeniden bağlama yapılır.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örnekleri
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametreler ve dışa aktarımlar
+mDFu4YGuEDMVpXNF72obzQ Varsayılan olarak `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` fonksiyonu dışa aktarılır: `target_li` sabit olarak bir eleman dizisidir, `scroll_view` kaydırma olayını dinler ve hedeflenen elemanın indeksi değiştiğinde `onActive(idx, el)` geri çağırma fonksiyonunu tetikler; ayrıca `unmount()` temizleme fonksiyonunu döndürür.
+naO6KwZ9KJiZRNQgRfe9xw Adlandırılmış dışa aktarım `spyScan(container, sel = 'h2[id], h3[id]')`: Konteyner içinde `id` özniteliğine sahip başlık öğelerini tarar ve `[[id, text, level, el], ...]` formatında bir dizi döndürür
+@README.md/tt/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Скролл-якорьларны аерып күрсәтүне күзәтү
+QN7stBJ8oS0yYAmWhFuoRw Җиңел, саф JS скролл күзәтүчесе: күрү кыры яки скролллана торган контейнер эчендә хәзер укылган башлык индексын реаль вакытта исәпли һәм ян менюның автоматик аерып күрсәтелүен тәэмин итә; шулай ук башлыкларны автоматик сканерлау коралы `spyScan` тәкъдим итә.
+GLXeXqmhCV9wpm0sDhpnQA # Бәйләү төп нокталары
+3EKm2os86dlPQOlZGj3d-w Бәйләүдә уку тәртибендә тезелгән башлык төеннәре һәм `onActive(index, el)` тапшырыла. Бәйләгәндә хәзерге элемент шунда ук синхронлаштырыла, аннары коллбек тик туры килгән элемент үзгәргәндә генә чакырыла. Төп текст яңадан төзелгәннән соң, башта иске тыңлаучылар алына, аннары яңа башлыклар исемлеге белән яңадан бәйләнә.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметрлар һәм экспортлар
+mDFu4YGuEDMVpXNF72obzQ Дәү импорты `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` булып тора: `target_li` элементлар массивы буларак беркетелгән, `scroll_view` скроллау вакыйгасын күзәтә, туры килгән элементның индексы үзгәргәндә `onActive(idx, el)` функциясен чакыра һәм тазарту функциясе `unmount()`-ны кайтара
+naO6KwZ9KJiZRNQgRfe9xw Исеме белән экспорт `spyScan(container, sel = 'h2[id], h3[id]')`: контейнер эчендә `id` атрибуты булган башлык элементларын сканерлый һәм `[[id, text, level, el], ...]` форматындагы исемлек кайтара
+@README.md/ug/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # يۆتكىلىش ئانكىرى يورۇتۇلۇشنى ئىز قوغلاش
+QN7stBJ8oS0yYAmWhFuoRw يېنىك ۋە ساپ JS يۆتكىلىش كۆزىتىشچىسى، كۆرۈش رايونى ياكى يۆتكىلىش قۇتىسى ئىچىدە ھازىر ئوقۇلۇۋاتقان ماۋزۇ ئىندېكسىنى ھەقىقىي ۋاقىتتا ھېسابلاپ، يان تەرەپتىكى مەزمۇن تىزىملىقىنىڭ ئاپتوماتىك يورۇتۇلۇشىنى ھەرىكەتكە كەلتۈرىدۇ؛ شۇنىڭ بىلەن بىللە ماۋزۇلارنى ئاپتوماتىك سۈزۈش قورالى `spyScan` نىمۇ تەمىنلەيدۇ.
+GLXeXqmhCV9wpm0sDhpnQA # ئۇلىشىش نۇقتىلىرى
+3EKm2os86dlPQOlZGj3d-w ئوقۇش تەرتىپى بويىچە تىزىلغان ماۋزۇ تۈگۈنلىرى ۋە `onActive(index, el)` نى كىرگۈزۈڭ. باغلاش پەيتىدە ھازىرقى تۈرنى دەرھال ماسلاشتۇرىدۇ، كېيىن پەقەت ماس كەلگەن تۈر ئۆزگەرگەندىلا قايتا چاقىرىلىدۇ. ئاساسىي مەزمۇن قايتا قۇرۇلغاندىن كېيىن، ئاۋۋال كونا ئاڭلاشچىنى بىكار قىلىپ، ئاندىن يېڭى ماۋزۇ تىزىملىكى بىلەن قايتا باغلاش كېرەك.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پارامېتىرلار ۋە چىقىرىش
+mDFu4YGuEDMVpXNF72obzQ ۋەقار ئېكسپورت `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` ئېلېمېنت ئارلاشتۇرمىسى دەپ بەلگىلەنگەن، `scroll_view` نىڭ يۈگۈرۈش ھادىسىسىنى كۆزىتىدۇ، ئۇچرىغان ئېلېمېنت كۆرسەتكۈچى ئۆزگەرگەندە `onActive(idx, el)` قايتۇرۇلىدۇ، تازىلاش فۇنكسىيەسى `unmount()` قايتۇرىدۇ
+naO6KwZ9KJiZRNQgRfe9xw ئات بېرىلگەن چىقىرىش `spyScan(container, sel = 'h2[id], h3[id]')`：قۇتى ئىچىدىكى `id` سى بار ماۋزۇ ئېلېمېنتلىرىنى سۈزۈپ، `[[id, text, level, el], ...]` نى قايتۇرىدۇ
+@README.md/uk/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Відстеження виділення якорів при прокручуванні
+QN7stBJ8oS0yYAmWhFuoRw Легкий чистий JS-слухач прокручування, що в реальному часі обчислює індекс заголовка, який нині читається у вікні перегляду або контейнері прокручування, і керує автоматичним виділенням у бічній панелі; також надає інструмент автоматичного сканування заголовків `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Ключові моменти підключення
+3EKm2os86dlPQOlZGj3d-w Передайте вузли заголовків, упорядковані за порядком читання, та `onActive(index, el)`. Під час прив'язки поточний елемент одразу синхронізується, а надалі колбек викликається лише за зміни активного елемента. Після перескладання основного тексту спочатку від'єднайте старі слухачі, а потім повторно прив'яжіть новий список заголовків.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Параметри та експортовані функції
+mDFu4YGuEDMVpXNF72obzQ За замовчуванням експортується `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` фіксовано є масивом елементів, слухає подію прокручування `scroll_view`, а при зміні індексу елемента, що потрапив у зону видимості, викликає `onActive(idx, el)`; повертає функцію очищення `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Іменовано експортується `spyScan(container, sel = 'h2[id], h3[id]')`: сканує елементи заголовків із `id` у контейнері та повертає `[[id, text, level, el], ...]`
+@README.md/ur/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # اسکرول اینکرز کی ہائی لائٹنگ اور ٹریکنگ
+QN7stBJ8oS0yYAmWhFuoRw ایک ہلکا پھلکا خالص JS اسکرول لسنر، جو ریئل ٹائم میں ویوپورٹ یا اسکرول کنٹینر کے اندر اس وقت پڑھے جانے والے عنون کی انڈیکس کا حساب لگاتا ہے اور سائیڈ بار کی فہرست کو خودکار طور پر ہائی لائٹ کرتا ہے؛ ساتھ ہی عنونز کو خودکار طور پر اسکین کرنے کے لیے `spyScan` ٹول بھی فراہم کرتا ہے۔
+GLXeXqmhCV9wpm0sDhpnQA # انٹیگریشن کے اہم نکات
+3EKm2os86dlPQOlZGj3d-w پڑھنے کی ترتیب میں مرتب شدہ عنوان نوڈز اور `onActive(index, el)` درج کریں۔ بائنڈنگ کے وقت موجودہ آئٹم کو فوری طور پر سنکرونائز کریں؛ بعد میں صرف فعال آئٹم تبدیل ہونے پر کال بیک ہوگا۔ متن دوبارہ تیار ہونے کے بعد پہلے پرانا لسنر دور کریں، پھر نئے عنوانوں کی فہرست کے ساتھ دوبارہ بائنڈ کریں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # پیرامیٹرز اور ایکسپورٹس
+mDFu4YGuEDMVpXNF72obzQ ڈیفالٹ طور پر `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)` ایکسپورٹ کرتا ہے: `target_li` ایک عنصری ایری کے طور پر مقرر ہے، `scroll_view` کے اسکرول ایونٹ کو سناتا ہے، اور جب متعلقہ عنصر کا انڈیکس تبدیل ہوتا ہے تو `onActive(idx, el)` کو کال بیک کرتا ہے؛ یہ ایک کلین اپ فنکشن `unmount()` واپس کرتا ہے۔
+naO6KwZ9KJiZRNQgRfe9xw نامزد ایکسپورٹ `spyScan(container, sel = 'h2[id], h3[id]')`: کنٹینر کے اندر `id` والے عنون عناصر کو اسکین کرتا ہے، اور `[[id, text, level, el], ...]` واپس کرتا ہے۔
+@README.md/uz/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # O‘tiladigan yanchma nuqtalarni ajratib ko‘rsatishni kuzatish
+QN7stBJ8oS0yYAmWhFuoRw Yengil, sof JS asosidagi o‘tilish kuzatuvchisi — viewport yoki o‘tiladigan konteyner ichida hozir o‘qilayotgan sarlavha indeksini real vaqt rejimida hisoblab, yon panel mazmunining avtomatik ajratib ko‘rsatilishini boshqaradi; shuningdek, sarlavhalarni avtomatik skanerlash `spyScan` vositasini ham taqdim etadi.
+GLXeXqmhCV9wpm0sDhpnQA # Ulash nuqtalari
+3EKm2os86dlPQOlZGj3d-w O‘qish tartibida joylashtirilgan sarlavha tugunlari va `onActive(index, el)` o‘tkaziladi. Bog‘lash paytida joriy element darhol sinxronlanadi, keyinchalik qayta chaqiruv faqat faol element o‘zgarganda bajariladi. Asosiy matn qayta yaratilgach, avvalgi tinglovchilar bekor qilinadi, so‘ng yangi sarlavhalar ro‘yxati asosida bog‘lash qayta o‘rnatiladi.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Parametrlar va eksportlar
+mDFu4YGuEDMVpXNF72obzQ Standart eksport `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`: `target_li` elementlar massiv sifatida o‘zgarmas, `scroll_view` skroll voqeasini kuzatadi, mos element indeksi o‘zgarganda `onActive(idx, el)` funksiyasini chaqiradi, tozalash funksiyasi `unmount()` ni qaytaradi
+naO6KwZ9KJiZRNQgRfe9xw Nomlangan eksport `spyScan(container, sel = 'h2[id], h3[id]')`: konteyner ichidagi `id` atributiga ega sarlavha elementlarini skanerlaydi va `[[id, text, level, el], ...]` formatidagi ro‘yxatni qaytaradi
+@README.md/vi/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # Theo dõi và làm nổi bật neo cuộn
+QN7stBJ8oS0yYAmWhFuoRw Một trình lắng nghe cuộn JS thuần túy, nhẹ nhàng, tính toán theo thời gian thực chỉ mục của tiêu đề đang được đọc trong viewport hoặc container cuộn, từ đó kích hoạt làm nổi bật tự động mục lục bên cạnh; đồng thời cung cấp công cụ quét tiêu đề tự động `spyScan`.
+GLXeXqmhCV9wpm0sDhpnQA # Lưu ý tích hợp
+3EKm2os86dlPQOlZGj3d-w Truyền vào các nút tiêu đề được sắp xếp theo thứ tự đọc và `onActive(index, el)`. Khi liên kết, đồng bộ ngay mục hiện tại; sau đó chỉ gọi lại khi mục khớp thay đổi. Sau khi nội dung chính được tạo lại, trước tiên gỡ bỏ các trình lắng nghe cũ, rồi liên kết lại bằng danh sách tiêu đề mới.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # Tham số và xuất ra
+mDFu4YGuEDMVpXNF72obzQ Mặc định xuất khẩu `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`:`target_li` cố định là một mảng phần tử, lắng nghe sự kiện cuộn của `scroll_view`, khi chỉ mục của phần tử khớp thay đổi thì gọi lại `onActive(idx, el)`, trả về hàm dọn dẹp `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw Xuất ra theo tên `spyScan(container, sel = 'h2[id], h3[id]')`: quét các phần tử tiêu đề có `id` trong container, trả về `[[id, text, level, el], ...]`
+@README.md/zh-TW/XkPuW9jm8kWh2NfLLayTEQ
+27v04WW1_CMRhbCruq_L_g # 滾動錨點高亮追蹤
+QN7stBJ8oS0yYAmWhFuoRw 輕量純 JS 滾動監聽器，即時計算視窗或滾動容器內目前閱讀到的標題索引，驅動側欄目錄自動高亮；同時提供標題自動掃描工具 `spyScan`。
+GLXeXqmhCV9wpm0sDhpnQA # 接入要點
+3EKm2os86dlPQOlZGj3d-w 傳入按照閱讀順序排列的標題節點與 `onActive(index, el)`。綁定時立即同步目前項目，後續僅在命中項目變更時觸發回調。正文重建後，先解除舊的監聽，再使用新的標題清單重新綁定。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+rHzXyH7frfZm669_TJ4cug import scrollSpy, { spyScan } from './ui/scrollSpy/_.js'
+NOEDkvoB9DtsM5yfPuq-mw const heading_li = spyScan(article_el),
+SPio2tujKrpJLFUcIb_mQg un = scrollSpy(
+cOwVx_2zAgWjEq61AXzqQQ heading_li.map(([, , , el]) => el),
+rdNSoOKI5sQLF_R9TP1UYQ (idx) => setActive(idx)
+j9puHgaNvpb1sY_XsgqlVw ```
+uUES30ptMMLDNq-6boxfgA # 參數與匯出
+mDFu4YGuEDMVpXNF72obzQ 預設匯出 `scrollSpy(target_li, onActive, scroll_view = window, offset = 110)`：`target_li` 固定為元素陣列，監聽 `scroll_view` 捲動事件，當命中元素下標變化時回調 `onActive(idx, el)`，回傳清理函數 `unmount()`
+naO6KwZ9KJiZRNQgRfe9xw 命名匯出 `spyScan(container, sel = 'h2[id], h3[id]')`：掃描容器內帶 `id` 的標題元素，回傳 `[[id, text, level, el], ...]`

@@ -1,0 +1,9 @@
+# Navn på land og regioner, søkealiaser og telefonkoder
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) og [InputPhone](https://webc.site/zh/ui/InputPhone) deler regionkoder og lokaliserte navn. Ved kall overføres den gjeldende språkinnstillingen `LANG` fra [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` henter først regionen fra språkmerket, ellers utledes en vanlig region med `Intl.Locale`.
+- `regionNames(lang)` returnerer en spørringsfunksjon `(iso) => [name, alias_li]`. Ved inndata av en regionkode med to tegn, får man det lokaliserte navnet og søkealiasene. Aliasene omfatter regionkoden, en forkortet form på lokalspråket og engelsk navn.
+- `countryOptions(lang)` genererer alternativer for [SelectSearch](https://webc.site/zh/ui/SelectSearch). Hvert alternativ er `[regionkode, lokalisert navn, '', liste over søkealiaser]`, duplisert fjernes per region, sortert etter gjeldende språk. Flere telefonkoder for samme region kan alle brukes til søk.
+- `localizedOptions(build)` returnerer en språkavhengig fabrikk for alternativer med hurtigbufre `(lang) => options`. For samme språk gjenbrukes de frosne listene og aliaslistene. Egnet for gjenbruk av byggresultater i `SelectCountry` eller egendefinerte velgere.
+- `dial.js` eksporterer som standard en liste over SMS-telefonkoder, der hver linje inneholder regionkoden og koden med plustegn. Listen er satt sammen på grunnlag av [Alibaba Cloud-telefonkoder](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) og [SMS-destinasjonslisten](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Listen over landvalg omfatter også regioner som ikke har egne SMS-poster i [FNs statistikkavdelings regionliste](https://unstats.un.org/unsd/methodology/m49/overview/).

@@ -1,0 +1,1079 @@
+$ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # 双向绑定本地存储与页面状态
+ajW5uxkfwtr0fu_sCC2RBg 在浏览器中按键名绑定字符串。复用 [store](https://webc.site/zh/ui/store) 读写 localStorage、[rx](https://webc.site/zh/ui/rx) 同步同页实例，以及 [dom](https://webc.site/zh/ui/dom) 共享跨标签页的 storage 监听。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` 传入非空键名和更新函数。首次绑定时立即调用 `apply(value)`。没有记录或存储不可用时传入空字符串。
+xndAa7STfz2PZtlzKEYmwA `save(value)` 写入字符串并通知其他同名绑定，不回写发起方。重复值不通知。跨标签页修改或清除记录时重新读取该键。
+E7tBNVI9FlToNbiwHUhETg 不同字段使用不同键名。存储不可用时仍可同步当前页面的已挂载实例。
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` 解除绑定并停用本次返回的写入函数。可以重复调用。
+@README.md/af/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Skakel plaaslike berging en bladsytstatus tweerigting
+ajW5uxkfwtr0fu_sCC2RBg Koppel 'n string aan 'n sleutelnam in die blaaier. Hergebruik [store](https://webc.site/zh/ui/store) om localStorage te lees en skryf, [rx](https://webc.site/zh/ui/rx) om dieselfde-bladsy-instansies te sinkroniseer, en [dom](https://webc.site/zh/ui/dom) om storage-ontvangers oor tabs te deel.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` vereis 'n nie-leë sleutelnam en 'n opdateringsfunksie. By die eerste koppeling word `apply(value)` onmiddellik aangeroep. As daar geen rekord is of die stoor nie beskikbaar is nie, word 'n leë string oorgegee.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skryf 'n string en kennisgee ander bindings met dieselfde naam, maar skryf nie terug na die oorsprongsparty nie. Herhalende waardes word nie aangemeld nie. Herlees die sleutel wanneer inskrywings in ander oortjies gewysig of uitgewis word.
+E7tBNVI9FlToNbiwHUhETg Verskillende velds gebruik verskillende sleutels. Selfs as stowing onbeskikbaar is, kan die gemonteerde instansies op die huidige bladsie steeds sinkroniseer word.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ontkoppel die binding en deactiveer die skrif-funksie wat hier teruggegee is. Dit kan herhaaldelik aangeroep word.
+@README.md/am/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # የአካባቢ ማከማቻን ከገጸ ሁኔታ ጋር በሁለት አቅጣጫ ማያያዝ
+ajW5uxkfwtr0fu_sCC2RBg በዳሳሽ ውስጥ ስትሪንጎችን በቁልፍ ስም ያያዙ። localStorageን ለማንበብና ለመጻፍ [store](https://webc.site/zh/ui/store)ን፣ በተመሳሳይ ገጽ ላይ ያሉ ኢንስታንሶችን ለማመሳሰል [rx](https://webc.site/zh/ui/rx)ን፣ እንዲሁም በታብዎች መካከል የstorage ማዳመጫን ለማካፈል [dom](https://webc.site/zh/ui/dom)ን ደግመጠቀሙ።
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ባዶ ያልሆነ የቁልፍ ስምና የማዘመን ፈንክሽን ይቀበላል። በመጀመሪያ ማያያዣ ጊዜ `apply(value)`ን ወዲያውኑ ይጠራል። መዝገብ ከሌለ ወይም ማከማቻው በመጠቀም ሲያልቻል ባዶ ስትሪንግ ይላካል።
+xndAa7STfz2PZtlzKEYmwA `save(value)` ግሎስ ማስገባትን እና ለሌሎች በተመሳሳይ ስም የተገናኙ መገናኛዎችን መሳተፍን ይፈጥራል፤ ግን ለጀምሪያው አያመልስም። ተደጋ ዋጋ ሲኖር አያሳውቅም። በተለያዩ ትኣጣሚዎች ውስጥ መቀየር ወይም መቀነስ ሲጠቀሙ ይህን ክፍት እንደገና ይነበባል።
+E7tBNVI9FlToNbiwHUhETg የተለያዩ ፊልዶች የተለያዩ የቁልፍ ስሞችን ይጠቀማሉ። ማከማቸት በማይገኝበት ጊዜም በአሁኑ ገጽ ላይ የተጣመሩትን ኢንስታንሶች ማመሳሰል ይቻላል።
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ትስስሩን ያስወግዳል እናም በዚህ ጊዜ የተመለሰውን የመጻፍ ፋንክሽን ያጠፋል። ደጋግሞ መጠቀም ይቻላል።
+@README.md/ar/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ربط التخزين المحلي بحالة الصفحة بشكل ثنائي الاتجاه
+ajW5uxkfwtr0fu_sCC2RBg في المتصفح، يُربط اسم المفتاح بسلسلة نصية. يُعاد استخدام [store](https://webc.site/zh/ui/store) لقراءة وكتابة localStorage، و[rx](https://webc.site/zh/ui/rx) لمزامنة المثيلات داخل نفس الصفحة، و[dom](https://webc.site/zh/ui/dom) لمشاركة الاستماع إلى التخزين عبر علامات التبويب.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw تستقبل `storeBind(key, apply)` اسم مفتاح غير فارغ ودالة تحديث. عند أول ربط، تُستدعى `apply(value)` فورًا. إذا لم يوجد سجل أو لم يكن التخزين متاحًا، تُمرَّر سلسلة فارغة.
+xndAa7STfz2PZtlzKEYmwA `save(value)` يكتب السلسلة النصية ويُخطر الارتباطات الأخرى التي تحمل الاسم نفسه، دون إعادة الكتابة إلى الطرف المُبادر. لا يتم الإخطار عند تكرار القيمة نفسها. عند تعديل السجل أو مسحه عبر علامات تبويب مختلفة، تُقرأ هذه المفتاحية من جديد.
+E7tBNVI9FlToNbiwHUhETg تستخدم الحقول المختلفة أسماء مفاتيح مختلفة. يمكن مزامنة النسخ المرفوعة على الصفحة الحالية حتى عند عدم توفر التخزين.
+XaCJD6bDZq6QUSeNQzlIiw يلغي `unbind()` الربط ويُعطّل دالة الكتابة المُعادَة في هذه المرة. يمكن استدعاؤه بشكل متكرر.
+@README.md/as/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # দ্বিমুখী বাইন্ডিংৰ জৰিয়তে লোকাল ষ্টোৰেজ আৰু পেজৰ অৱস্থা
+ajW5uxkfwtr0fu_sCC2RBg ব্ৰাউজাৰত কীৰ নামৰ সৈতে ষ্ট্ৰিং বাইণ্ড কৰক। localStorage পঢ়া-লিখা কৰিবলৈ [store](https://webc.site/zh/ui/store), একে পৃষ্ঠাৰ ইনষ্টেন্সসমূহ সিংক কৰিবলৈ [rx](https://webc.site/zh/ui/rx), আৰু ট্যাব-টো ট্যাবৰ মাজত storage লিচেনিং শেয়াৰ কৰিবলৈ [dom](https://webc.site/zh/ui/dom) ব্যৱহাৰ কৰক।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-ত অশূন্য কীৰ নাম আৰু আপডেট ফাংচন পাছ কৰক। প্ৰথমবাৰ বাইণ্ড কৰাৰ সময়ত তৎক্ষণাৎ `apply(value)` কল কৰা হয়। কোনো ৰেকৰ্ড নথকা বা ষ্টোৰেজ উপলব্ধ নোহোৱা অৱস্থাত খালী ষ্ট্ৰিং পাছ কৰা হয়।
+xndAa7STfz2PZtlzKEYmwA `save(value)`-এ ষ্ট্ৰিং লিখি আন একে নামৰ বাইণ্ডিংসমূহক অৱগত কৰায়, কিন্তু সূচনাত্মক পক্ষলৈ পুনৰ লিখা নহয়। পুনৰাবৃত্তিৰ মানৰ বাবে অৱগতি নহয়। ট্যাব-টো ট্যাবৰ মাজত ৰেকৰ্ড সলনি বা মুছিলে কীটো পুনৰ পঢ়া হয়।
+E7tBNVI9FlToNbiwHUhETg বেলেগ বেলেগ ফিল্ডৰ বাবে বেলেগ বেলেগ কীৰ নাম ব্যৱহাৰ কৰক। ষ্টোৰেজ উপলব্ধ নোহোৱা অৱস্থাতো বৰ্তমান পৃষ্ঠাত মাউণ্ট কৰা ইনষ্টেন্সসমূহ সিংক কৰিব পাৰি।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()`-এ বাইণ্ডিং অসংলগ কৰি এইবাৰ ৰিটাৰ্ন কৰা ৰাইট ফাংচনটো নিষ্ক্ৰিয় কৰে। ইয়াক বাৰে বাৰে কল কৰিব পাৰি।
+@README.md/az/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # İki tərəfli bağlama ilə lokal yaddaş və səhifə vəziyyəti
+ajW5uxkfwtr0fu_sCC2RBg Brauzerdə düymə adını stringə bağlayın. localStorage-u oxumaq və yazmaq üçün [store](https://webc.site/zh/ui/store), eyni səhifədəki instansları sinxronlaşdırmaq üçün [rx](https://webc.site/zh/ui/rx) və sekmələr arası storage dinləməsini paylaşmaq üçün [dom](https://webc.site/zh/ui/dom) funksiyalarından yenidən istifadə edin.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` — boş olmayan bir açar adı və yeniləmə funksiyası ötürülür. İlk bağlanma zamanı `apply(value)` dərhal çağırılır. Qeyd olmadıqda və ya yaddaş əlçatan olmadıqda boş sıxlət ötürülür.
+xndAa7STfz2PZtlzKEYmwA `save(value)` string yazır və eyniadlı digər bağlamalara bildiriş göndərir, lakin başlatdıran tərəfə geri yazmır. Dublikat qiymətlər üçün bildiriş göndərilmir. Başqa vərəklərdə dəyişiklik edildikdə və ya qeydlər təmizləndikdə həzlərən (açar) yenidən oxunur.
+E7tBNVI9FlToNbiwHUhETg Fərqli sahələr fərqli açar adlarından istifadə edir. Yaddaş əlçatmaz olduqda belə, cari səhifədəki quraşdırılmış nüsxələr hələ də sinxronlaşdırıla bilər.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` bağlamayı ləğv edir və bu çağırışda qaytarılmış yazma funksiyasını deaktiv edir. Təkrar çağırıla bilər.
+@README.md/be/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двухбаковае прывязванне лакальнага сховішча і стану старонкі
+ajW5uxkfwtr0fu_sCC2RBg У браўзеры прывязваць радок па назве ключа. Выкарыстоўваць [store](https://webc.site/zh/ui/store) для чытання і запісу ў localStorage, [rx](https://webc.site/zh/ui/rx) для синхронізацыі інстанцый у межах старонкі, а таксама [dom](https://webc.site/zh/ui/dom) для агульнага назірання за storage паміж укладкамі.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` прымае ненулявую назву ключа і функцыю абнаўлення. Пры першым прывязванні неадкладна выклікаецца `apply(value)`. Калі запіс адсутнічае або сховішча недаступнае, перадаецца пусты радок.
+xndAa7STfz2PZtlzKEYmwA `save(value)` запісвае радок і паведамляе іншым звязкам з той жа назвай, але не вяртае змененне ініцыятару. Пры паўторным значэнні паведамленне не адпраўляецца. Пры змяненні або выдаленні запісу ў іншай укладцы гэты ключ перачытваецца нанова.
+E7tBNVI9FlToNbiwHUhETg Для розных палёў выкарыстоўваюцца розныя назвы ключоў. Калі сховішча недаступнае, дададзеныя асобнікі бягучай старонкі ўсё яшчэ могуць сінхранізавацца.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` разрывае сувязь і адключае функцыю запісу, вярнутую пры гэтым выкліку. Яе можна выклікаць неаднаразова.
+@README.md/bg/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двупосочно свързване на локалното хранилище със състоянието на страницата
+ajW5uxkfwtr0fu_sCC2RBg В браузъра се извършва свързване на строка по име на ключ. Повторно се използват [store](https://webc.site/zh/ui/store) за четене и запис в localStorage, [rx](https://webc.site/zh/ui/rx) за синхронизиране на екземпляри в същата страница и [dom](https://webc.site/zh/ui/dom) за споделено слушане на промени в storage между различни раздели.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` приема непразно име на ключ и функция за актуализиране. При първоначалното свързване веднага се извиква `apply(value)`. При липса на запис или недостъпност на хранилището подава се празна строка.
+xndAa7STfz2PZtlzKEYmwA `save(value)` записва строка и уведомява останалите връзки със същото име, без да изпраща обратно до източника. Повторение на стойност не генерира уведомяване. При промяна или изчистване на записа от друг раздел ключът се прочита отново.
+E7tBNVI9FlToNbiwHUhETg Различните ползи се свързват с различни имена на ключове. Дори когато хранилището е недостъпно, вече монтираните екземпляри в текущата страница остават синхронизирани.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` развързва връзката и деактивира функцията за запис, върната при текущото свързване. Може да се извиква многократно.
+@README.md/bn/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # স্থানীয় সংরক্ষণ ও পৃষ্ঠার অবস্থার মধ্যে দ্বিমুখী বাইন্ডিং
+ajW5uxkfwtr0fu_sCC2RBg ব্রাউজারে কী-নাম অনুসারে স্ট্রিং বাইন্ড করা হয়। [store](https://webc.site/zh/ui/store) দিয়ে localStorage পড়া-লেখা, [rx](https://webc.site/zh/ui/rx) দিয়ে একই পৃষ্ঠার ইনস্ট্যান্স সিঙ্ক করা এবং [dom](https://webc.site/zh/ui/dom) দিয়ে একাধিক ট্যাবজুড়ে storage লিসেনার শেয়ার করা যায়।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-এ একটি শূন্য নয় এমন কী-নাম এবং আপডেট ফাংশন পাঠান। প্রথমবার বাইন্ড করার সময় সঙ্গে সঙ্গে `apply(value)` কল করা হয়। কোনো রেকর্ড না থাকলে বা সংরক্ষণ অ্যাক্সেসযোগ্য না হলে খালি স্ট্রিং পাঠানো হয়।
+xndAa7STfz2PZtlzKEYmwA `save(value)` স্ট্রিংটি লিখে অন্যান্য একই নামের বাইন্ডিংকে জানায়; কিন্তু সেই পরিবর্তন আবার উদ্যোগকারীকে পাঠানো হয় না। একই মান হলে কাউকে জানানো হয় না। অন্য ট্যাবে রেকর্ড পরিবর্তন বা মুছে ফেলা হলে ওই কী পুনরায় পড়া হয়।
+E7tBNVI9FlToNbiwHUhETg বিভিন্ন ফিল্ডের জন্য আলাদা কী-নাম ব্যবহার করুন। সংরক্ষণ অ্যাক্সেসযোগ্য না হলেও বর্তমান পৃষ্ঠায় ইতিমধ্যে মাউন্ট হওয়া ইনস্ট্যান্সগুলো সিঙ্ক করা যায়।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` বাইন্ডিং বাতিল করে এবং এই কল থেকে ফেরত পাওয়া লেখার ফাংশনটি নিষ্ক্রিয় করে। এটি একাধিকবার কল করা যায়।
+@README.md/ca/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Vincular bidireccionalment l'emmagatzematge local amb l'estat de la pàgina
+ajW5uxkfwtr0fu_sCC2RBg Al navegador, vincula el nom d'una clau amb una cadena. Reutilitza [store](https://webc.site/zh/ui/store) per llegir i escriure a `localStorage`, [rx](https://webc.site/zh/ui/rx) per sincronitzar instàncies de la mateixa pàgina i [dom](https://webc.site/zh/ui/dom) per compartir l'escolta d'events de `storage` entre pestanyes.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` rep un nom de clau no buit i una funció d'actualització. En la primera vinculació, crida immediatament `apply(value)`. Si no hi ha cap registre o l'emmagatzematge no està disponible, passa una cadena buida.
+xndAa7STfz2PZtlzKEYmwA `save(value)` escriu la cadena i notifica les altres vinculacions amb el mateix nom, sense escriure de tornada a l'origen. Si el valor és idèntic, no envia cap notificació. Quan una altra pestanya modifica o esborra el registre, torna a llegir aquesta clau.
+E7tBNVI9FlToNbiwHUhETg Fes servir noms de clau diferents per a camps diferents. Encara que l'emmagatzematge no estigui disponible, es poden sincronitzar les instàncies ja muntades de la pàgina actual.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` treu la vinculació i desactiva la funció d'escriptura retornada en aquesta crida. Es pot invocar diverses vegades.
+@README.md/ckb/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # پەیوەستکردنی دووئارادەیی هەڵگرتنی ناوخۆیی و دۆخی پەڕە
+ajW5uxkfwtr0fu_sCC2RBg لە گەڕۆکدا زنجیرەکان بە ناوی کلیلەوە پەیوەست دەکرێن. [store](https://webc.site/zh/ui/store) بۆ خوێندنەوە و نووسینی localStorage، [rx](https://webc.site/zh/ui/rx) بۆ هاوکاتکردنی نموونەکانی هەمان پەڕە، و [dom](https://webc.site/zh/ui/dom) بۆ هاوبەشکردنی گوێگرتنەکانی storage لە نێوان تابە جیاوازەکان.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ناوی کلیلی ناسەفر و فانکشنێکی نوێکردنەوە وەرگرێت. لە یەکەم پەیوەستکردندا دەستبەجێ `apply(value)` بانگ دەکرێت. ئەگەر تۆمارێک نەبێت یان storage بەردەست نەبێت، زنجیرەیەکی بەتاڵ دەنێردرێت.
+xndAa7STfz2PZtlzKEYmwA `save(value)` زنجیرەکە دەنووسێت و پەیوەستییەکانی دیکەی هەمان ناو ئاگادار دەکاتەوە، بەڵام بۆ بانگەوازی سەرەکی نەدەنێرێتەوە. ئەگەر بەها دووبارە بێت، ئاگادارکردنەوە نادرێت. کاتێک لە تابێکی دیکەدا تۆمارێک بگۆڕدرێت یان پاک بکرێتەوە، ئەو کلیلە دووبارە دەخوێندرێتەوە.
+E7tBNVI9FlToNbiwHUhETg بۆ مەیدانە جیاوازەکان ناوە کلیلە جیاوازەکان بەکاردهێنرێن. تەنانەت کاتێک storage بەردەست نەبێت، نموونە پەیوەستکراوەکانی پەڕەی ئێستا هێشتا دەتوانرێن هاوکات بکرێن.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` پەیوەندی هەڵدەوەشێنێتەوە و فانکشنی نووسینی گەڕێنراو لەم جارە ناچالاک دەکات. دەتوانرێت چەندین جار بانگ بکرێت.
+@README.md/cs/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dvousměrné propojení lokálního úložiště se stavem stránky
+ajW5uxkfwtr0fu_sCC2RBg V prohlížeči svážete řetězce klíčovými názvy. Využijte [store](https://webc.site/zh/ui/store) pro čtení a zápis do localStorage, [rx](https://webc.site/zh/ui/rx) pro synchronizaci instancí na stejné stránce a [dom](https://webc.site/zh/ui/dom) pro sdílení naslouchání na storage napříč kartami.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` přijme neprázdný klíčový název a funkci pro aktualizaci. Při prvním svázání se okamžitě zavolá `apply(value)`. Pokud záznam neexistuje nebo není úložiště dostupné, předá se prázdný řetězec.
+xndAa7STfz2PZtlzKEYmwA `save(value)` zapíše řetězec a upozorní ostatní svázání se stejným názvem, ale neodešle data zpět původnímu volajícímu. Při shodné hodnotě se žádné upozornění neodešle. Při změně nebo odstranění záznamu z jiné karty se tento klíč přečte znovu.
+E7tBNVI9FlToNbiwHUhETg Pro různá pole používejte různé klíčové názvy. I když není úložiště dostupné, lze stále synchronizovat již namontované instance na aktuální stránce.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` zruší svázání a deaktivuje funkci pro zápis vrácenou tímto voláním. Lze ji zavolat opakovaně.
+@README.md/cy/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Cysylltu storfa leol â chyflwr y dudalen yn ddeugyfeiriadol
+ajW5uxkfwtr0fu_sCC2RBg Yn y porwr, cysylltir gwerthiau testun yn ôl enw allwedd. Defnyddir [store](https://webc.site/zh/ui/store) i ddarllen a ysgrifennu localStorage, [rx](https://webc.site/zh/ui/rx) i gyngyrchu enghreifftiau ar yr un dudalen, a [dom](https://webc.site/zh/ui/dom) i rannu gwrandoethau storage ar draws tabiau.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw Derbynt `storeBind(key, apply)` enw allwedd nad yw'n wag a ffwythiant diweddaru. Ar y cysylltiad cyntaf, galwir `apply(value)` ar unwaith. Os nad oes cofnod neu os nad yw'r storfa ar gael, defnyddir string gwag.
+xndAa7STfz2PZtlzKEYmwA Mae `save(value)` yn ysgrifennu'r string ac yn hysbysu cysylltiadau eraill â'r un enw, heb ysgrifennu yn ôl i'r dechrydd. Ni chaiff gwerthau dup eu hysbysu. Pan newidir neu glirir cofnodion ar draws tabiau, darllenir yr allwedd honno eto.
+E7tBNVI9FlToNbiwHUhETg Defnyddir enwau allwedd gwahanol ar gyfer meysydd gwahanol. Hyd yn oed pan nad yw'r storfa ar gael, gellir dal i gyngyrchu enghreifftiau sydd wedi'u gosod ar y dudalen bresennol.
+XaCJD6bDZq6QUSeNQzlIiw Mae `unbind()` yn datgysylltu ac yn analluogi'r ffwythiant ysgrifennu a ddychwelwyd y tro hwn. Gellir ei alw droeon.
+@README.md/da/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # To-vejsbinding af lokal lagring og sidestatus
+ajW5uxkfwtr0fu_sCC2RBg Bind en streng til et tastenavn i browseren. Genbrug [store](https://webc.site/zh/ui/store) til at læse og skrive til localStorage, [rx](https://webc.site/zh/ui/rx) til at synkronisere instanser på samme side samt [dom](https://webc.site/zh/ui/dom) til at dele storage-lyttere på tværs af faner.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` tager et ikke-tomt nøglenavn og en opdateringsfunktion. Ved den første binding kaldes `apply(value)` straks. Hvis der ikke findes nogen registrering, eller lagringen ikke er tilgængelig, overføres en tom streng.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skriver strengen og informerer andre bindinger med samme navn, men skriver ikke tilbage til afsenderen. Gentagne værdier udløser ingen meddelelse. Når en ændring eller sletning foretages på tværs af faner, læses nøglen igen.
+E7tBNVI9FlToNbiwHUhETg Brug forskellige nøglenavne til forskellige felter. Selv når lagringen ikke er tilgængelig, kan allerede monterede instanser på den aktuelle side stadig synkroniseres.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ophæver bindingen og deaktiverer den skrivefunktion, der blev returneret denne gang. Funktionen kan kaldes gentagne gange.
+@README.md/de/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Bidirektionale Bindung von localStorage und Seitenstatus
+ajW5uxkfwtr0fu_sCC2RBg Im Browser werden Tastennamen an Zeichenketten gebunden. Dabei werden [store](https://webc.site/zh/ui/store) zum Lesen und Schreiben von localStorage, [rx](https://webc.site/zh/ui/rx) zur Synchronisierung von Instanzen auf derselben Seite sowie [dom](https://webc.site/zh/ui/dom) zum gemeinsamen Abhören von storage-Änderungen über mehrere Tabs hinweg wiederverwendet.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` nimmt einen nicht leeren Schlüsselnamen und eine Aktualisierungsfunktion entgegen. Bei der ersten Bindung wird `apply(value)` sofort aufgerufen. Falls kein Eintrag vorhanden ist oder der Speicher nicht verfügbar ist, wird eine leere Zeichenkette übergeben.
+xndAa7STfz2PZtlzKEYmwA `save(value)` schreibt die Zeichenkette und benachrichtigt andere Bindungen mit demselben Namen, ohne die Änderung an den Auslöser zurückzuschreiben. Bei identischen Werten erfolgt keine Benachrichtigung. Bei Änderungen oder Löschungen über mehrere Tabs hinweg wird der betreffende Schlüssel erneut gelesen.
+E7tBNVI9FlToNbiwHUhETg Für verschiedene Felder sollten unterschiedliche Schlüsselnamen verwendet werden. Auch wenn der Speicher nicht verfügbar ist, können bereits auf der aktuellen Seite gemountete Instanzen weiterhin synchronisiert werden.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` löst die Bindung und deaktiviert die zurückgegebene Schreibfunktion. Der Aufruf kann beliebig oft wiederholt werden.
+@README.md/el/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Αμοιβαία σύνδεση τοπικής αποθήκευσης και κατάστασης σελίδας
+ajW5uxkfwtr0fu_sCC2RBg Στον προσαρμοστή, δεσμεύστε συμβολοσειρές βάσει ονόματος κλειδιού. Επαναχρησιμοποιήστε το [store](https://webc.site/zh/ui/store) για ανάγνωση/εγγραφή στο localStorage, το [rx](https://webc.site/zh/ui/rx) για συγχρονισμό περιπτώσεων στην ίδια σελίδα, και το [dom](https://webc.site/zh/ui/dom) για κοινή παρακολούθηση storage μεταξύ καρτελών.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw Το `storeBind(key, apply)` λαμβάνει μη κενό όνομα κλειδιού και συνάρτηση ενημέρωσης. Κατά την πρώτη δέσμευση, καλείται αμέσως η `apply(value)`. Όταν δεν υπάρχει εγγραφή ή η αποθήκευση δεν είναι διαθέσιμη, δίνεται κενή συμβολοσειρά.
+xndAa7STfz2PZtlzKEYmwA Το `save(value)` γράφει τη συμβολοσειρά και ειδοποιεί άλλες δεσμεύσεις με το ίδιο όνομα, χωρίς να στέλνει επιστροφή στον εκκινητή. Δεν ειδοποιεί για επαναλαμβανόμενες τιμές. Όταν τροποποιείται ή διαγράφεται το αρχείο καταγραφής μεταξύ καρτελών, το συγκεκριμένο κλειδί αναγινώσκεται εκ νέου.
+E7tBNVI9FlToNbiwHUhETg Διαφορετικά πεδία χρησιμοποιούν διαφορετικά ονόματα κλειδιών. Ακόμη και όταν η αποθήκευση δεν είναι διαθέσιμη, εξακολουθούν να μπορούν να συγχρονίζονται οι ήδη προσαρτημένες στιγμές της τρέχουσας σελίδας.
+XaCJD6bDZq6QUSeNQzlIiw Η `unbind()` αποσυνδέει τη δέσμευση και απενεργοποιεί τη συνάρτηση εγγραφής που επιστράφηκε αυτή τη φορά. Μπορεί να καλείται επανειλημμένα.
+@README.md/en/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Two-Way Binding Between Local Storage and Page State
+ajW5uxkfwtr0fu_sCC2RBg Binds strings by key name in the browser. Reuses [store](https://webc.site/zh/ui/store) to read and write localStorage, [rx](https://webc.site/zh/ui/rx) to sync instances on the same page, and [dom](https://webc.site/zh/ui/dom) to share cross-tab storage listeners.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` takes a non-empty key name and an update function. On initial binding, `apply(value)` is called immediately. An empty string is passed when no record exists or storage is unavailable.
+xndAa7STfz2PZtlzKEYmwA `save(value)` writes the string and notifies other bindings with the same key name, without writing back to the caller. Duplicate values are not notified. When a record is modified or cleared in another tab, the key is re-read.
+E7tBNVI9FlToNbiwHUhETg Different fields use different key names. Even when storage is unavailable, mounted instances on the current page can still be synced.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` unbinds and deactivates the write function returned by this call. It can be called repeatedly.
+@README.md/eo/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Bidirekta ligado inter loka stoko kaj paĝa stato
+ajW5uxkfwtr0fu_sCC2RBg En la retumilo, ligu ĉenojn laŭ ŝlosilnomo. Re uzu [store](https://webc.site/zh/ui/store) por legi kaj skribi en localStorage, [rx](https://webc.site/zh/ui/rx) por sinkronigi ekzemplerojn sur la sama paĝo, kaj [dom](https://webc.site/zh/ui/dom) por kompartigi la storage-aŭskultadon inter taboj.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` prenas neblankan ŝlosilnomon kaj ĝisdatigan funkcion. Ĉe la unua ligado, ĝi tuj vokas `apply(value)`. Se nenia registro ekzistas aŭ la stoko ne disponeblas, oni transdonas blankan ĉenon.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skribas ĉenon kaj informas la aliajn ligojn kun sama ŝlosilo, sed ne skribas reen al la iniciinto. Ne estigas informon por ripetata valoro. Kiam alia tabo modifas aŭ forigas la registron, oni relegas la ŝlosilon.
+E7tBNVI9FlToNbiwHUhETg Uzu malsamajn ŝlosilnomojn por malsamaj kampoj. Eĉ kiam la stoko ne disponeblas, oni povas sinkronigi la jam montitajn ekzemplerojn sur la nuna paĝo.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` nuligas la ligon kaj malaktivigas la skribfunkcion revenigitan ĉi-foje. Oni povas voki ĝin plurfoje.
+@README.md/es/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Vinculación bidireccional entre el almacenamiento local y el estado de la página
+ajW5uxkfwtr0fu_sCC2RBg En el navegador, vincula cadenas de texto por nombre de clave. Reutiliza [store](https://webc.site/zh/ui/store) para leer y escribir en localStorage, [rx](https://webc.site/zh/ui/rx) para sincronizar instancias dentro de la misma página y [dom](https://webc.site/zh/ui/dom) para compartir la escucha de storage entre pestañas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` recibe un nombre de clave no vacío y una función de actualización. Al realizar la vinculación por primera vez, se llama inmediatamente a `apply(value)`. Si no existe ningún registro o el almacenamiento no está disponible, se pasa una cadena vacía.
+xndAa7STfz2PZtlzKEYmwA `save(value)` escribe la cadena de texto y notifica a las demás vinculaciones con el mismo nombre, sin realizar una escritura de vuelta al emisor. Si el valor es idéntico, no se envía ninguna notificación. Cuando se modifica o se elimina un registro desde otra pestaña, se vuelve a leer esa clave.
+E7tBNVI9FlToNbiwHUhETg Utiliza nombres de clave diferentes para campos distintos. Aunque el almacenamiento no esté disponible, las instancias ya montadas en la página actual pueden seguir sincronizándose.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` desvincula la conexión y desactiva la función de escritura devuelta en esta llamada. Se puede invocar varias veces.
+@README.md/et/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Kahepoolne sidumine kohaliku salvestusruumi ja lehe oleku vahel
+ajW5uxkfwtr0fu_sCC2RBg Sirvumisevahendis seota sõne võtme nime järgi. Kasuta [store](https://webc.site/zh/ui/store) salvestuse lugemiseks ja kirjutamiseks, [rx](https://webc.site/zh/ui/rx) sama lehe instantside sünkroonimiseks ning [dom](https://webc.site/zh/ui/dom) salvestuse jälgijate jagamiseks kahtede vahel.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` võtab parameetriteks mittetühi võtme nime ja uuendusfunktsiooni. Esimesel seotamisel kutsutakse kohe `apply(value)`. Kui kirje puudub või salvestus pole kättesaadav, edastatakse tühi sõne.
+xndAa7STfz2PZtlzKEYmwA `save(value)`  kirjutab stringi ja teavitab teisi samanimelisi sidemeid, ilma algatajale tagasi kirjutamata. Korduvaid väärtusi ei teatata. Vahelehtede vaheliste muudatuste või salvestise kustutamise korral loetakse see võti uuesti.
+E7tBNVI9FlToNbiwHUhETg Erinevate väljade jaoks kasutatakse erinevaid võtmepiirkondi. Kui salvestusruum pole saadaval, saab ikkagi sünkroonida praegusel lehel juba kinnitatud instantsid.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` tühistab sidestuse ja desaktiveerib sellest tagastatud kirjutamisfunktsiooni. Seda saab kutsuda korduvalt.
+@README.md/eu/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Bidirekziozko lotura biltegiratze lokalaren eta orriaren egoerarekin
+ajW5uxkfwtr0fu_sCC2RBg Nabigatzailean, tekla-izenaren bidez kateak lotzen dira. [store](https://webc.site/zh/ui/store) erabili localStorage irakurtzeko eta idazteko, [rx](https://webc.site/zh/ui/rx) orri bereko instantziak sinkronizatzeko, eta [dom](https://webc.site/zh/ui/dom) orrialdeen arteko storage entzuleak partekatzeko.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` funtzioak ez-hutsa den tekla-izen bat eta eguneratze-funtzio bat jasoten ditu. Lehen lotzean berehala deitzen du `apply(value)`. Erregistrarik ez badago edo biltegiratzea ez badago erabilgarri, kate hutsa igortzen du.
+xndAa7STfz2PZtlzKEYmwA `save(value)` funtzioak katea idazten du eta izen bereko beste loturei jakinarazten die, baina ez die igorleari berriro jakinarazten. Balio berriztua bada, ez da jakinarazpenik bidaltzen. Orrialdeen arteko aldaketa edo erregistroa garbitu gertatzen denean, tekla hori berriro irakurtzen da.
+E7tBNVI9FlToNbiwHUhETg Eremu desberdinentzat tekla-izen desberdinak erabili. Biltegiratzea ez badago erabilgarri, orri aktuko muntatutako instantziak hala ere sinkroniza daitezke.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` funtzioak lotura desegiten du eta itzultzen duen idazte-funtzioa desaktibatzen du. Behin eta berriz deitu daiteke.
+@README.md/fa/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # اتصال دوطرفهٔ ذخیره‌سازی محلی با وضعیت صفحه
+ajW5uxkfwtr0fu_sCC2RBg در مرورگر، رشته را بر اساس نام کلید متصل کنید. از [store](https://webc.site/zh/ui/store) برای خواندن و نوشتن در localStorage، از [rx](https://webc.site/zh/ui/rx) برای همگام‌سازی نمونه‌های داخل یک صفحه و از [dom](https://webc.site/zh/ui/dom) برای اشتراک‌گذاری شنودگر storage بین برگه‌های مختلف استفاده کنید.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` یک نام کلید غیرخالی و یک تابع به‌روزرسانی دریافت می‌کند. هنگام اتصال اولیه، `apply(value)` بلافاصله فراخوانی می‌شود. اگر سوابقی وجود نداشته باشد یا ذخیره‌سازی در دسترس نباشد، رشتهٔ خالی ارسال می‌شود.
+xndAa7STfz2PZtlzKEYmwA `save(value)` رشته را می‌نویسد و سایر اتصالات هم‌نام را مطلع می‌کند، بدون بازنویسی به اتصال مبدأ. در صورت تکرار مقدار، اطلاع‌رسانی انجام نمی‌شود. هنگام تغییر یا حذف سوابق از برگهٔ دیگر، این کلید مجدداً خوانده می‌شود.
+E7tBNVI9FlToNbiwHUhETg برای فیلدهای مختلف از نام‌های کلید متفاوت استفاده کنید. حتی در صورت در دسترس نبودن ذخیره‌سازی، نمونه‌های متصل‌شده در صفحهٔ فعلی همچنان همگام می‌مانند.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` اتصال را لغو و تابع نوشتنِ برگشتی این مرحله را غیرفعال می‌سازد. فراخوانی مکرر مجاز است.
+@README.md/fi/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Kahdensuuntainen sitominen paikallisen tallennustilan ja sivun tilan välille
+ajW5uxkfwtr0fu_sCC2RBg Selaimessa merkkijonot sitoutetaan avaimen nimen perusteella. Toteutuksessa hyödynnetään [store](https://webc.site/zh/ui/store) -komponenttia localStoragein lukuun ja kirjoittamiseen, [rx](https://webc.site/zh/ui/rx) -komponenttia saman sivun instanssien synkronointiin sekä [dom](https://webc.site/zh/ui/dom) -komponenttia tallennustilan kuuntelun jakamiseen välilehtien välillä.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ottaa vastaan ei-tyhjän avaimen nimen ja päivitysfunktion. Ensimmäisen sitomisen yhteydessä kutsutaan välittömästi `apply(value)`. Jos tietuetta ei ole tai tallennustila ei ole käytettävissä, välitetään tyhjä merkkijono.
+xndAa7STfz2PZtlzKEYmwA `save(value)` kirjoittaa merkkijonon ja ilmoittaa muille samannimisille sitoumille, mutta ei kirjoita takaisin lähettäjälle. Samaa arvoa ei ilmoiteta uudelleen. Kun tietuetta muutetaan tai poistetaan toisessa välilehdessä, kyseinen avain luetaan uudelleen.
+E7tBNVI9FlToNbiwHUhETg Eri kentille käytetään eri avaimen nimiä. Vaikka tallennustila ei olisi käytettävissä, nykyisellä sivulla jo liitetyt instanssit voidaan silti synkronoida.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` purkaa sitomisen ja poistaa käytöstä sen palauttaman kirjoitustoiminnon. Funktiota voidaan kutsua useita kertoja.
+@README.md/fr/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Synchronisation bidirectionnelle entre le stockage local et l'état de la page
+ajW5uxkfwtr0fu_sCC2RBg Dans le navigateur, liez des chaînes de caractères à des noms de touches. Réutilisez [store](https://webc.site/zh/ui/store) pour lire et écrire dans localStorage, [rx](https://webc.site/zh/ui/rx) pour synchroniser les instances de la même page, ainsi que [dom](https://webc.site/zh/ui/dom) pour partager l'écoute du storage entre les onglets.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` prend un nom de clé non vide et une fonction de mise à jour. Lors de la première liaison, `apply(value)` est immédiatement appelé. Si aucune donnée n'est enregistrée ou si le stockage n'est pas disponible, une chaîne vide est transmise.
+xndAa7STfz2PZtlzKEYmwA `save(value)` écrit la chaîne et notifie les autres liaisons portant le même nom, sans réécrire sur l'origine de l'appel. Aucune notification n'est envoyée en cas de valeur identique. Lors d'une modification ou d'une suppression d'enregistrement entre onglets, la clé est relue.
+E7tBNVI9FlToNbiwHUhETg Utilisez des noms de clés différents pour des champs distincts. Même lorsque le stockage n'est pas disponible, les instances déjà montées sur la page actuelle peuvent rester synchronisées.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` annule la liaison et désactive la fonction d'écriture renvoyée lors de cet appel. Elle peut être invoquée plusieurs fois.
+@README.md/ga/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Ceangal dhá-threallach idir stóráil áitiúil agus staid an leathanaigh
+ajW5uxkfwtr0fu_sCC2RBg Sa bhrabhsálaí, ceanglaítear sreanga de réir ainm an eochair. Athúsáidtear [store](https://webc.site/zh/ui/store) chun localStorage a léamh agus a scríobh, [rx](https://webc.site/zh/ui/rx) chun samhlacha ar an leathanach céanna a shioncronú, agus [dom](https://webc.site/zh/ui/dom) chun éisteacht le storage a roinnt thar leabharlainne.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw Glacann `storeBind(key, apply)` le hainm eochrach neamhfholamh agus feidhm nuashonraithe. Nuair a cheanglaítear den chéad uair, glactar le `apply(value)` láithreach. Mura bhfuil taifead ann nó mura bhfuil stóráil ar fáil, cuirtear sreang fholamh isteach.
+xndAa7STfz2PZtlzKEYmwA Scríobhann `save(value)` an sreang agus cuireann sé na ceangaltachtaí eile den ainm céanna ar eolas, gan a scríobh ar ais chuig an bhfoinse. Ní chuirtear ar eolas i gcás luachanna atá arís. Nuair a athraítear nó a ghlanann taifead thar leabharlainne, léitear an eochair arís.
+E7tBNVI9FlToNbiwHUhETg Úsáidtear ainmneacha eochrach éagsúla do réimsí éagsúla. Fiú nuair nach bhfuil stóráil ar fáil, is féidir na samhlacha atá ceangailte ar an leathanach reatha a shioncronú.
+XaCJD6bDZq6QUSeNQzlIiw Dícheanglaíonn `unbind()` an ceangal agus múchann an feidhm scríbhneoireachta a d'fhilleadh an t-urú seo. Is féidir í a ghairm go minic.
+@README.md/gd/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Ceangal dà-thaobhach eadar stòradh ionadail agus staid na duilleige
+ajW5uxkfwtr0fu_sCC2RBg Anns a' bhrobhsair, ceangail sreath le ainm a' phutain. Cleachd a-rithist [store](https://webc.site/zh/ui/store) airson localStorage a leughadh agus a sgrìobhadh, [rx](https://webc.site/zh/ui/rx) airson eisimpleirean air an aon dhuilleig a cho-òrdanachadh, agus [dom](https://webc.site/zh/ui/dom) airson èisteachd ri storage a cho-roinn thar tabaichean.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` gabhaidh ainm iuchair neo-fhalamh agus gnìomh ùrachaidh. Nuair a thèid a cheangal airson a' chiad uair, thèid `apply(value)` a ghairm sa bhad. Mura h-eil clàr ann no mura h-eil an stòr ri fhaighinn, thèid sreath fhalamh a thoirt a-steach.
+xndAa7STfz2PZtlzKEYmwA `save(value)` sgrìobhaidh sreath agus cuiridh fios chun nan ceanglaichean eile leis an ainm aon, ach cha sgrìobh e air ais chun an neach-tòiseachaidh. Cha tèid fios a chur ma tha an luach mar an ceudna. Nuair a thèid clàr atharrachadh no a ghlanadh thar tabaichean, thèid an iuchair sin a leughadh a-rithist.
+E7tBNVI9FlToNbiwHUhETg Cleachd ainmean iuchair eadar-dhealaichte airson diofar fheartan. Fiù's nuair nach eil an stòr ri fhaighinn, faodar na h-eisimpleirean a chaidh a chur air an duilleig làithreach fhathast a cho-òrdanachadh.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` brisidh am ceangal agus cuiridh e stad air a' ghnìomh sgrìobhaidh a chaidh a thoirt air ais an turas seo. Faodar a ghairm iomadh turas.
+@README.md/gl/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Vinculación bidireccional entre o almacenamento local e o estado da páxina
+ajW5uxkfwtr0fu_sCC2RBg No navegador, vincula o nome dunha tecla a unha cadea. Reutiliza [store](https://webc.site/zh/ui/store) para ler e escribir en localStorage, [rx](https://webc.site/zh/ui/rx) para sincronizar instancias da mesma páxina e [dom](https://webc.site/zh/ui/dom) para compartir a escucha de storage entre pestañas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` recibe un nome de tecla non baleiro e unha función de actualización. Na primeira vinculación, chama inmediatamente a `apply(value)`. Se non hai ningún rexistro ou o almacenamento non está dispoñible, pásase unha cadea baleira.
+xndAa7STfz2PZtlzKEYmwA `save(value)` escribe a cadea e notifica as demais vinculacións co mesmo nome, sen reescribir o valor no emisor. Se o valor é idéntico, non se envía ningunha notificación. Cando se modifica ou elimina un rexistro noutra pestaña, vólvese ler esa tecla.
+E7tBNVI9FlToNbiwHUhETg Emprega nomes de tecla diferentes para campos distintos. Mesmo cando o almacenamento non está dispoñible, continúan sincronizándose as instancias xa montadas na páxina actual.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` cancela a vinculación e desactiva a función de escritura devolta nesta chamada. Pódese chamar varias veces.
+@README.md/gu/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # દ્વિદિશાત્મક બાઇન્ડિંગ સ્થાનિક સ્ટોરેજ અને પેજ સ્ટેટ
+ajW5uxkfwtr0fu_sCC2RBg બ્રાઉઝરમાં કીના નામથી સ્ટ્રિંગને બાઇન્ડ કરો. [store](https://webc.site/zh/ui/store) થી localStorage વાંચો-લખો, [rx](https://webc.site/zh/ui/rx) થી સમાન પેજના ઇન્સ્ટાન્સ સિંક કરો, અને [dom](https://webc.site/zh/ui/dom) થી ટૅબ વચ્ચે storage લિસનર શેર કરો.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` માં ખાલી ન હોય એવું કી નામ અને અપડેટ ફંક્શન પાસ કરો. પ્રથમ બાઇન્ડિંગ વખતે તરત `apply(value)` કૉલ કરવામાં આવે છે. કોઈ રેકોર્ડ ન હોય અથવા સ્ટોરેજ ઉપલબ્ધ ન હોય તો ખાલી સ્ટ્રિંગ પાસ કરવામાં આવે છે.
+xndAa7STfz2PZtlzKEYmwA `save(value)` સ્ટ્રિંગ લખે છે અને અન્ય સમાન નામવાળા બાઇન્ડિંગને સૂચિત કરે છે, પરંતુ કૉલ કરનાર પાસે પાછું લખતું નથી. સમાન મૂલ્ય હોય તો કોઈ સૂચના આપતું નથી. ટૅબ વચ્ચે રેકોર્ડમાં ફેરફાર અથવા ક્લિયર થાય ત્યારે આ કી ફરીથી વાંચવામાં આવે છે.
+E7tBNVI9FlToNbiwHUhETg વિવિધ ફિલ્ડ માટે અલગ-અલગ કીના નામોનો ઉપયોગ કરો. સ્ટોરેજ ઉપલબ્ધ ન હોય ત્યારે પણ હાલના પેજ પર માઉન્ટ થયેલા ઇન્સ્ટાન્સ સિંક કરી શકાય છે.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` બાઇન્ડિંગ રદ કરે છે અને આ વખતે પાછું મળેલું લખવાનું ફંક્શન નિષ્ક્રિય કરે છે. તેને વારંવાર કૉલ કરી શકાય.
+@README.md/he/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # קישור דו-כיווני בין אחסון מקומי למצב הדף
+ajW5uxkfwtr0fu_sCC2RBg קשרו מחרוזות לפי שמות מפתח בדפדפן. השתמשו מחדש ב-[store](https://webc.site/zh/ui/store) לקריאה ולכתיבה ב-localStorage, ב-[rx](https://webc.site/zh/ui/rx) לסנכרון מופעים באותו דף, וב-[dom](https://webc.site/zh/ui/dom) לשיתוף האזנות storage בין לשוניות.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` מקבל שם מפתח שאינו ריק ופונקציית עדכון. בעת הקישור הראשון נקרא `apply(value)` מיד. אם אין רישום או שהאחסון אינו זמין, מועברת מחרוזת ריקה.
+xndAa7STfz2PZtlzKEYmwA `save(value)` כותב מחרוזת ומודיע לקישורים אחרים בעלי אותו שם, אך אינו כותב חזרה ליוזם. בערכים כפולים אין התראה. בעת שינוי או ניקוי רישום בלשונית אחרת, המפתח נקרא מחדש.
+E7tBNVI9FlToNbiwHUhETg שדות שונים משתמשים בשמות מפתח שונים. גם כאשר האחסון אינו זמין, ניתן לסנכרן את המופעים המחוברים בדף הנוכחי.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` מבטל את הקישור ומשבית את פונקציית הכתיבה שהוחזרה בפעם זו. ניתן לקרוא שוב ושוב.
+@README.md/hi/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # लोकल स्टोरेज और पेज स्टेट को द्विदिशीय रूप से बाइंड करना
+ajW5uxkfwtr0fu_sCC2RBg ब्राउज़र में की-नाम से स्ट्रिंग बाइंड करें। [store](https://webc.site/zh/ui/store) से localStorage पढ़ें-लिखें, [rx](https://webc.site/zh/ui/rx) से समान पेज के इंस्टेंस सिंक करें, और [dom](https://webc.site/zh/ui/dom) से क्रॉस-टैब storage लीस्टनिंग शेयर करें।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` में गैर-खाली की-नाम और अपडेट फ़ंक्शन पास करें। पहली बार बाइंड होने पर तुरंत `apply(value)` कॉल होता है। कोई रिकॉर्ड न हो या स्टोरेज उपलब्ध न हो तो खाली स्ट्रिंग पास की जाती है।
+xndAa7STfz2PZtlzKEYmwA `save(value)` स्ट्रिंग को लिखता है और उसी नाम के अन्य बाइंडिंग्स को सूचित करता है, परंतु आरंभकर्ता को वापस नहीं लिखता। दोहरी वैल्यू पर सूचना नहीं जाती। क्रॉस-टैब में रिकॉर्ड बदलने या साफ़ करने पर उस की को फिर से पढ़ा जाता है।
+E7tBNVI9FlToNbiwHUhETg भिन्न फ़ील्ड के लिए भिन्न की-नाम उपयोग करें। स्टोरेज उपलब्ध न होने पर भी मौजूदा पेज के माउंटेड इंस्टेंस सिंक किए जा सकते हैं।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` बाइंडिंग समाप्त करता है और इस बार लौटे राइटिंग फ़ंक्शन को अक्षम कर देता है। इसे बार-बार कॉल किया जा सकता है।
+@README.md/hr/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dvosmjerna veza lokalne pohrane i stanja stranice
+ajW5uxkfwtr0fu_sCC2RBg U pregledniku veže nizove s nazivom ključa. Ponovno se koriste [store](https://webc.site/zh/ui/store) za čitanje i zapisivanje u localStorage, [rx](https://webc.site/zh/ui/rx) za sinkronizaciju instanci na istoj stranici te [dom](https://webc.site/zh/ui/dom) za dijeljenje storage slušatelja između kartica.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` prima neupražnjen naziv ključa i funkciju za ažuriranje. Pri prvoj vezi odmah se poziva `apply(value)`. Ako zapis ne postoji ili pohrana nije dostupna, proslijeđuje se prazan niz.
+xndAa7STfz2PZtlzKEYmwA `save(value)` upisuje niz i obavještava ostala povezivanja s istim imenom, ali ne zapisuje natrag kod pokretača. Za ponovljene vrijednosti obavijest se ne šalje. Ako se zapis izmijeni ili obrise u drugom tabu, taj ključ se ponovno učitava.
+E7tBNVI9FlToNbiwHUhETg Različita polja koriste različita imena ključeva. Ako pohrana nije dostupna, i dalje je moguće sinhronizirati instancije postavljene na trenutačnoj stranici.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` prekida povezivanje i deaktivira funkciju upisa vraćenu ovim pozivom. Može se pozvati ponavljano.
+@README.md/hu/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Kétirányú kötés a helyi tároló és az oldal állapota között
+ajW5uxkfwtr0fu_sCC2RBg A böngészőben kulcsnevekhez köthetjük a karakterláncokat. A [store](https://webc.site/zh/ui/store) szolgáltatás újrahasznosítása a localStorage olvasásához és írásához, az [rx](https://webc.site/zh/ui/rx) az ugyanazon oldalon lévő példányok szinkronizálásához, a [dom](https://webc.site/zh/ui/dom) pedig a lapok közötti storage-hallgatók megosztásához.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw A `storeBind(key, apply)` függvénynek nem üres kulcsnevet és frissítő függvényt kell átadni. Az első kötésekor azonnal meghívódik az `apply(value)`. Ha nincs rekord, vagy a tároló nem érhető el, üres karakterlánc kerül átadásra.
+xndAa7STfz2PZtlzKEYmwA A `save(value)` függvény elmenti a karakterláncot, és értesíti a többi azonos nevű kötést, de nem írja felül a kiindító kötést. Ismétlődő értékek esetén nem küld értesítést. Lapon kívüli módosítás vagy rekordtörlés esetén az adott kulcsot újraolvasja.
+E7tBNVI9FlToNbiwHUhETg A különböző mezők különböző kulcsneveket használnak. A tároló elérhetetlensége esetén is szinkronizálhatók az aktuális oldalon már csatolt példányok.
+XaCJD6bDZq6QUSeNQzlIiw A `unbind()` függvény megszünteti a kötést, és érvényteleníti az adott hívás során visszaadott írási függvényt. Többször is meghívható.
+@README.md/hy/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Երկկողմանի կապ՝ տեղային պահոցի և էջի վիճակի միջև
+ajW5uxkfwtr0fu_sCC2RBg Դիտարկիչում ըստ ստեղնի անվան կապում է տողը։ Օգտագործվում են [store](https://webc.site/zh/ui/store)՝ localStorage-ը կարդալու և գրելու համար, [rx](https://webc.site/zh/ui/rx)՝ նույն էջի օրինակները համաժամանակեցնելու համար, ինչպես նաև [dom](https://webc.site/zh/ui/dom)՝ տարբեր նշագծերի միջև storage-ի լսարանները կիսելու համար։
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-ին փոխանցվում է ոչ դատարկ ստեղնի անուն և թարմացման ֆունկցիա։ Առաջին կապման ժամանակ անմիջապես կանչվում է `apply(value)`-ը։ Եթե արձանագրություն չկա կամ պահոցը հասանելի չէ, փոխանցվում է դատարկ տող։
+xndAa7STfz2PZtlzKEYmwA `save(value)`-ը գրում է տողը և ծանուցնում է նույն անվամբ մյուս կապումներին, սակայն հայեցողին արձագանք չի ուղարկվում։ Կրկնվող արժեքների դեպքում ծանուցում չի տրվում։ Տարբեր նշագծերում փոփոխության կամ արձանագրության ջնջման դեպքում այդ ստեղնը կրկին կարդվում է։
+E7tBNVI9FlToNbiwHUhETg Տարբեր դաշտերի համար օգտագործվում են տարբեր ստեղների անուններ։ Պահոցի անհասանելիության դեպքում դեռ կարելի է համաժամանակեցնել ներկա էջի արդեն միացված օրինակները։
+XaCJD6bDZq6QUSeNQzlIiw `unbind()`-ը լուծարում է կապումը և անջատում է այս անգամ վերադարձված գրման ֆունկցիան։ Կարելի է կրկնակի կանչել։
+@README.md/id/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Mengikat penyimpanan lokal dan status halaman secara dua arah
+ajW5uxkfwtr0fu_sCC2RBg Di peramban, ikat string berdasarkan nama kunci. Gunakan kembali [store](https://webc.site/zh/ui/store) untuk membaca dan menulis localStorage, [rx](https://webc.site/zh/ui/rx) untuk menyinkronkan instans di halaman yang sama, serta [dom](https://webc.site/zh/ui/dom) untuk berbagi pendengaran storage lintas tab.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` menerima nama kunci yang tidak kosong dan fungsi pembaruan. Saat pengikatan pertama kali, `apply(value)` langsung dipanggil. Jika tidak ada catatan atau penyimpanan tidak tersedia, string kosong diteruskan.
+xndAa7STfz2PZtlzKEYmwA `save(value)` menulis string dan memberi tahu pengikatan lain dengan nama kunci yang sama, tanpa menulis kembali ke sumber. Nilai yang sama tidak memicu pemberitahuan. Saat catatan diubah atau dihapus dari tab lain, kunci tersebut dibaca ulang.
+E7tBNVI9FlToNbiwHUhETg Gunakan nama kunci yang berbeda untuk field yang berbeda. Saat penyimpanan tidak tersedia, instans yang sudah terpasang di halaman saat ini tetap dapat disinkronkan.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` melepaskan pengikatan dan menonaktifkan fungsi penulisan yang dikembalikan kali ini. Dapat dipanggil berulang.
+@README.md/is/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Tvíhliða binding milli staðbundinnar geymslu og ástands síðunnar
+ajW5uxkfwtr0fu_sCC2RBg Í vafranum bindurðu strengi við lykilnöfn. Endurnýta má [store](https://webc.site/zh/ui/store) til að lesa og skrifa í localStorage, [rx](https://webc.site/zh/ui/rx) til að samstilla innsýni á sömu síðu og [dom](https://webc.site/zh/ui/dom) til að deila storage-hlustun milli flipa.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` tekur ótóm lykilnafn og uppfærslufall. Við fyrstu bindingu er `apply(value)` kallað tafarlaust. Ef engin uppteka er til eða geymslan er óaðgengileg er tómur strengur sendur.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skrifar strenginn og tilkynnir öðrum bindingum með sama nafni, en skrifar ekki aftur til þess sem kallaði. Endurtekið gildi sendir enga tilkynningu. Þegar breyting eða eyðing fer fram milli flipa er lykillinn lesinn aftur.
+E7tBNVI9FlToNbiwHUhETg Mismunandi svið nota mismunandi lykilnöfn. Þegar geymslan er óaðgengileg er enn hægt að samstilla þau innsýni sem eru fest á núverandi síðu.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` afléttar bindingunni og slökkvar á skrifafallinu sem þetta skilur aftur. Hægt er að kalla það ítrekað.
+@README.md/it/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Binding bidirezionale tra il localStorage e lo stato della pagina
+ajW5uxkfwtr0fu_sCC2RBg Nel browser, associa stringhe per nome di chiave. Riutilizza [store](https://webc.site/zh/ui/store) per leggere e scrivere nel localStorage, [rx](https://webc.site/zh/ui/rx) per sincronizzare le istanze nella stessa pagina e [dom](https://webc.site/zh/ui/dom) per condividere il listener di storage tra le schede.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` accetta un nome di chiave non vuoto e una funzione di aggiornamento. Al primo binding, viene chiamato immediatamente `apply(value)`. In assenza di una registrazione o se lo storage non è disponibile, viene passata una stringa vuota.
+xndAa7STfz2PZtlzKEYmwA `save(value)` scrive la stringa e notifica gli altri binding con lo stesso nome, senza riscrivere all'istanza che ha originato l'operazione. I valori duplicati non generano notifiche. In caso di modifica o cancellazione di una registrazione da un'altra scheda, la chiave viene riletta.
+E7tBNVI9FlToNbiwHUhETg Utilizza nomi di chiave diversi per campi diversi. Anche quando lo storage non è disponibile, è comunque possibile sincronizzare le istanze già montate sulla pagina corrente.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` interrompe il binding e disabilita la funzione di scrittura restituita in questa chiamata. Può essere chiamata più volte.
+@README.md/ja/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ローカルストレージとページ状態の双方向バインディング
+ajW5uxkfwtr0fu_sCC2RBg ブラウザ内でキー名と文字列をバインドします。[store](https://webc.site/zh/ui/store) を再利用して localStorage の読み書きを行い、[rx](https://webc.site/zh/ui/rx) で同一ページ内のインスタンスを同期し、さらに [dom](https://webc.site/zh/ui/dom) を使ってタブをまたいで storage リスナーを共有します。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` に空でないキー名と更新関数を渡します。初回バインド時に `apply(value)` が直ちに呼び出されます。記録がない場合やストレージが利用できない場合は空文字列が渡されます。
+xndAa7STfz2PZtlzKEYmwA `save(value)` で文字列を書き込み、同じ名前の他のバインドに通知します。ただし、通知元自身には書き戻しません。値が重複している場合は通知されません。タブをまたいで変更が行われたり、記録がクリアされたりした場合は、そのキーを再読み込みします。
+E7tBNVI9FlToNbiwHUhETg 異なるフィールドには異なるキー名を使用します。ストレージが利用できない場合でも、現在ページにマウント済みのインスタンスは同期可能です。
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` でバインドを解除し、今回返された書き込み関数を無効にします。複数回呼び出すことができます。
+@README.md/ka/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ორმხრივი დაკავშირება ლოკალურ შენახვასა და გვერდის მდგომარეობას შორის
+ajW5uxkfwtr0fu_sCC2RBg ბრაუზერში საკვანძოს სახელით სტრიქონის დაკავშირება. [store](https://webc.site/zh/ui/store)-ის გამოყენება localStorage-ის წასაკითხად და დასაწერად, [rx](https://webc.site/zh/ui/rx)-ის გამოყენება ერთივე გვერდის ინსტანციების სინქრონიზაციისთვის და [dom](https://webc.site/zh/ui/dom)-ის გამოყენება მრავალშტეხილიან storage-ის მოსმენის გასაზიარებლად.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` მიიღებს არაცარიელ საკვანძოს სახელს და განახლების ფუნქციას. პირველი დაკავშირებისას მაშინვე იწვევს `apply(value)`-ს. ჩანაწერის არარსებობის ან შენახვის მიუწვდომლობის შემთხვევაში გადაეცემა ცარიელი სტრიქონი.
+xndAa7STfz2PZtlzKEYmwA `save(value)` წერს სტრიქონს და აცნობს იმავე სახელის მქონე სხვა დაკავშირებებს, გამშვებ მხარეს არ უბრუნებს. განმეორებული მნიშვნელობის შემთხვევაში შეტყობინება არ გაიგზავნება. მრავალშტეხილიანად ჩანაწერის შეცვლის ან წაშლისას ამ საკვანძოს ხელახლა კითხულობს.
+E7tBNVI9FlToNbiwHUhETg სხვადასხვა ველისთვის გამოიყენება განსხვავებული საკვანძოს სახელები. შენახვის მიუწვდომლობისასაც შესაძლებელია მიმდინარე გვერდზე დაკავშირებული ინსტანციების სინქრონიზაცია.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` აუქმებს დაკავშირებას და წყვეტს ამჯერად დაბრუნებულ დაწერის ფუნქციას. განმეორებითი გამოძახება შესაძლებელია.
+@README.md/kk/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Жергілікті сақтау орны мен парақша күйін екіжақты байланыстыру
+ajW5uxkfwtr0fu_sCC2RBg Браузерде перне атауы бойынша жолдарды байланыстырады. [store](https://webc.site/zh/ui/store) модулін localStorage оқу және жазуға, [rx](https://webc.site/zh/ui/rx) модулін сол парақшадағы инстанстарды синхрондауға, [dom](https://webc.site/zh/ui/dom) модулін таңбалар арасындағы storage тыңдауын бөлісуге қайта пайдаланады.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` функциясына бос емес перне атауы мен жаңарту функциясы беріледі. Алғашқы байланыстыру кезінде `apply(value)` дереу шақырылады. Жазба болмаса немесе сақтау орны қолжетімсіз болса, бос жол беріледі.
+xndAa7STfz2PZtlzKEYmwA `save(value)` жолды жазып, сол атаудағы басқа байланыстарға хабарлайды, бірақ хабарлама жіберушіге қайта жазбайды. Қайталанған мәндер жағдайында хабарлама жіберілмейді. Таңбааралық өзгерістер немесе жазбаны өшіру кезінде осы перне қайта оқылады.
+E7tBNVI9FlToNbiwHUhETg Әртүрлі өрістер үшін әртүрлі перне атауларын пайдаланыңыз. Сақтау орны қолжетімсіз болса да, осы парақшадағы орнатылған инстанстарды синхрондауға болады.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` байланысты босатады және осы жолы қайтарылған жазу функциясын тоқтатады. Оны қайта-қайта шақыруға болады.
+@README.md/km/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ភ្ជាប់ពីរទិស storage ក្នុងម៉ាស៊ីន និង ស្ថានភាពទំព័រ
+ajW5uxkfwtr0fu_sCC2RBg ក្នុងកម្មវិធីរុករក ភ្ជាប់ខ្សែអក្សរតាមឈ្មោះគន្លឹះ។ ប្រើឡើងវិញ [store](https://webc.site/zh/ui/store) ដើម្បីអាន និង សរសេរ localStorage ជាមួយ [rx](https://webc.site/zh/ui/rx) សម្រាប់សមកាលកម្មអ៊ីនស្តង់នៅក្នុងទំព័រដូចគ្នា និង [dom](https://webc.site/zh/ui/dom) ដើម្បីចែករំលែកការស្តាប់ storage ឆ្លងកាត់ស្លាក។
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ទទួលឈ្មោះគន្លឹះមិនទទេ និងអនុគមន៍ធ្វើបច្ចុប្បន្នភាព។ នៅពេលភ្ជាប់លើកដំបូង វាហៅ `apply(value)` ភ្លាមៗ។ ប្រសិនបើគ្មានកំណត់ត្រា ឬ storage មិនអាចប្រើការបាន វាផ្ញើខ្សែអក្សរទទេ។
+xndAa7STfz2PZtlzKEYmwA `save(value)` សរសេរខ្សែអក្សរ និងជូនដំណឹងដល់ការភ្ជាប់ផ្សេងទៀតដែលមានឈ្មោះដូចគ្នា ប៉ុន្តែមិនសរសេរត្រឡប់ទៅភាគីដែលបានបញ្ជូន។ ប្រសិនបើតម្លៃដដែល វាមិនជូនដំណឹង។ នៅពេលកែប្រែ ឬលុបកំណត់ត្រាឆ្លងកាត់ស្លាក វានឹងអានគន្លឹះនោះឡើងវិញ។
+E7tBNVI9FlToNbiwHUhETg ប្រើឈ្មោះគន្លឹះខុសៗគ្នាសម្រាប់វាលផ្សេងៗ។ ទោះបីជា storage មិនអាចប្រើការបានក៏ដោយ វានៅតែអាចសមកាលកម្មអ៊ីនស្តង់ដែលបានភ្ជាប់នៅលើទំព័របច្ចុប្បន្ន។
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ដកការភ្ជាប់ និងបិទប្រើអនុគមន៍សរសេរដែលបានផ្តល់នៅលើកនេះ។ អាចហៅវាឡើងវិញបាន។
+@README.md/kn/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ಸ್ಥಳೀಯ ಸಂಗ್ರಹಣೆ ಮತ್ತು ಪುಟದ ಸ್ಥಿತಿಯ ನಡುವೆ ದ್ವಿಮಾರ್ಗ ಬಂಧನ
+ajW5uxkfwtr0fu_sCC2RBg ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕೀಲಿಹೆಸರುಗಳಿಗೆ ಸ್ಟ್ರಿಂಗ್‌ಗಳನ್ನು ಬಂಧಿಸಿ. localStorage ಅನ್ನು ಓದಲು ಮತ್ತು ಬರೆಯಲು [store](https://webc.site/zh/ui/store), ಒಂದೇ ಪುಟದ ಇನ್‌ಸ್ಟಾನ್ಸ್‌ಗಳನ್ನು ಸಮಕಾಲೀಕರಿಸಲು [rx](https://webc.site/zh/ui/rx), ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳ ನಡುವೆ storage ಲಿಸನರ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು [dom](https://webc.site/zh/ui/dom) ಅನ್ನು ಮರುಬಳಕೆ ಮಾಡಿ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ಕ್ಕೆ ಖಾಲಿಯಲ್ಲದ ಕೀಲಿಹೆಸರು ಮತ್ತು ಅಪ್‌ಡೇಟ್ ಫಂಕ್ಷನ್ ಅನ್ನು ನೀಡಿ. ಮೊದಲ ಬಾರಿಗೆ ಬಂಧಿಸುವಾಗ ತಕ್ಷಣವೇ `apply(value)` ಅನ್ನು ಕರೆಯಿರಿ. ಯಾವುದೇ ದಾಖಲೆ ಇಲ್ಲದಿದ್ದರೆ ಅಥವಾ ಸಂಗ್ರಹಣೆ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ನೀಡಿ.
+xndAa7STfz2PZtlzKEYmwA `save(value)` ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಬರೆದು, ಅದೇ ಹೆಸರಿನ ಇತರ ಬಂಧನಗಳಿಗೆ ತಿಳಿಸುತ್ತದೆ; ಆದರೆ ಅದನ್ನು ಕರೆಯಿದ ಮೂಲಕ್ಕೆ ಮರುಬರೆಯುವುದಿಲ್ಲ. ಪುನರಾವರ್ತಿತ ಮೌಲ್ಯಗಳಿಗೆ ಯಾವುದೇ ಅಧಿಸೂಚನೆ ನೀಡುವುದಿಲ್ಲ. ಟ್ಯಾಬ್‌ಗಳ ನಡುವೆ ಮಾಡಿದ ಬದಲಾವಣೆಗಳು ಅಥವಾ ದಾಖಲೆಗಳನ್ನು ತೆರವುಗೊಳಿಸಿದಾಗ ಆ ಕೀಲಿಯನ್ನು ಮರುಓದಿ.
+E7tBNVI9FlToNbiwHUhETg ವಿಭಿನ್ನ ಫೀಲ್ಡ್‌ಗಳಿಗೆ ವಿಭಿನ್ನ ಕೀಲಿಹೆಸರುಗಳನ್ನು ಬಳಸಿ. ಸಂಗ್ರಹಣೆ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೂ ಪ್ರಸ್ತುತ ಪುಟದಲ್ಲಿ ಅಳವಡಿಸಲಾದ ಇನ್‌ಸ್ಟಾನ್ಸ್‌ಗಳನ್ನು ಸಮಕಾಲೀಕರಿಸಬಹುದು.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ಬಂಧನವನ್ನು ತೆಗೆದುಹಾಕಿ, ಈ ಬಾರಿ ಹಿಂತಿರುಗಿಸಿದ ಬರೆಯುವ ಫಂಕ್ಷನ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ. ಇದನ್ನು ಪುನಃಪುನಃ ಕರೆಯಬಹುದು.
+@README.md/ko/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # 로컬 스토리지와 페이지 상태의 양방향 바인딩
+ajW5uxkfwtr0fu_sCC2RBg 브라우저에서 키 이름으로 문자열을 바인딩합니다. [store](https://webc.site/zh/ui/store)를 활용해 localStorage를 읽고 쓰고, [rx](https://webc.site/zh/ui/rx)로 동일 페이지 인스턴스를 동기화하며, [dom](https://webc.site/zh/ui/dom)으로 탭 간 storage 리스닝을 공유합니다.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`에 비어 있지 않은 키 이름과 업데이트 함수를 전달합니다. 최초 바인딩 시 즉시 `apply(value)`를 호출합니다. 기록이 없거나 스토리지 사용 불가 시 빈 문자열을 전달합니다.
+xndAa7STfz2PZtlzKEYmwA `save(value)`로 문자열을 작성하고 동일 이름의 다른 바인딩에 알림을 보냅니다. 호출 측에는 다시 쓰지 않습니다. 값이 중복되면 알림을 보내지 않습니다. 탭 간 수정 또는 기록 삭제 시 해당 키를 다시 읽어옵니다.
+E7tBNVI9FlToNbiwHUhETg 필드별로 다른 키 이름을 사용합니다. 스토리지 사용 불가 시에도 현재 페이지의 마운트된 인스턴스를 동기화할 수 있습니다.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()`로 바인딩을 해제하고 이번 호출에서 반환된 쓰기 함수를 비활성화합니다. 반복 호출할 수 있습니다.
+@README.md/ku/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Girêdana herdûalî ya depokirina herêmî bi rewşa rûpelê re
+ajW5uxkfwtr0fu_sCC2RBg Di gerokê de rêzeyekê bi navê mifteyê ve girêdin. Ji bo xwendin û nivîsandina localStorageê [store](https://webc.site/zh/ui/store), ji bo hevahengkirina nimûneyên heman rûpelê [rx](https://webc.site/zh/ui/rx), û ji parvekirina guhdarîkirina storageê di navbera taban de [dom](https://webc.site/zh/ui/dom) tê bikaranîn.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` navê mifteyekê ya nevala û fonksiyona nûvekirinê werdigire. Di girêdana yekem de `apply(value)` yekser tê gazîkirin. Heke tomar tune be an depokirin neberdest be, rêzeyekê vala tê derbaskirin.
+xndAa7STfz2PZtlzKEYmwA `save(value)` rêzeyê dinivîse û girêdanên din ên bi heman navî agahdar dike, lê berxudana aliyê destpêker nayê kirin. Heke nirx dubare be, agahdarî nayê kirin. Dema guhertin an jêbirina tomaran di navbera taban de pêk tê, ew mifte ji nû ve tê xwendin.
+E7tBNVI9FlToNbiwHUhETg Ji bo qadên cuda navên mifteyên cuda bi kar bînin. Heke depokirin neberdest be jî, nimûneyên li ser rûpela niha hatine girêdan dikarin hevaheng bimînin.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` girêdanê betal dike û fonksiyona nivîsandina ku vê carê hatiye vegerandin ji kar radike. Dikare gelek caran bê gazîkirin.
+@README.md/ky/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Жергиликтүү сактагыч менен баракча абалын эки тараптуу байланыштыруу
+ajW5uxkfwtr0fu_sCC2RBg Браузерде баскычтын аты боюнча сапты байланыштыруу. localStorage'ду окуп жазуу үчүн [store](https://webc.site/zh/ui/store), бир эле баракчадагы инстанстарды синхрондоштуруу үчүн [rx](https://webc.site/zh/ui/rx), табулар аралык storage угуучусун бөлүшүү үчүн [dom](https://webc.site/zh/ui/dom) кайра колдонулат.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` функциясына бош эмес ачкычтын аты жана жаңылоо функциясы берилет. Биринчи жолу байланыштырганда `apply(value)` дароо чакырылат. Жазуу жок болсо же сактагыч жеткиликсиз болсо, бош сап берилет.
+xndAa7STfz2PZtlzKEYmwA `save(value)` сапты жазып, ошол эле аттагы башка байланыштарды кабарлайт, бирок анын башталгычына кайра жазбайт. Кайталанган маани боюнча кабарлама жөнөтүлбөйт. Табулар аралык өзгөртүү же жазууну тазалоо болгондо, бул ачкыч кайрадан окулат.
+E7tBNVI9FlToNbiwHUhETg Ар башка талааларга ар башка ачкычтар колдонулат. Сактагыч жеткиликсиз болсо да, учурдагы баракчада орнотулган инстанстарды синхрондоштуруу мүмкүн.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` байланыштырууну токтотуп, бул жолу кайтарылган жазуу функциясын иштетпей коёт. Кайра-кайра чакырууга болот.
+@README.md/lo/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ການຜູກຂໍ້ມູນສອງທິດທາງລະຫວ່າງພື້ນທີ່ເກັບຂໍ້ມູນສະຖານທີ່ ແລະ ສະຖານະຂອງໜ້າເວັບ
+ajW5uxkfwtr0fu_sCC2RBg ໃນໂບລາເຊີ, ໃຊ້ການຜູກສາຍສັນຍານກັບສາຍອັກສອນທີ່ເປັນຊື່ປຸ່ມ. ໃຊ້ຊ້ຳ [store](https://webc.site/zh/ui/store) ເພື່ອອ່ານ-ຂຽນ localStorage, [rx](https://webc.site/zh/ui/rx) ເພື່ອປັບຄ່າໃຫ້ສອດຄ່ອງກັນໃນອິນສະແຕນຊ໌ດຽວກັນຂອງໜ້າເວັບ, ແລະ [dom](https://webc.site/zh/ui/dom) ເພື່ອແບ່ງປັນການຟັງການປ່ຽນແປງຂອງ storage ຂ້າມທັບ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ຮັບຄ່າ key ທີ່ບໍ່ເປັນຄ່າຫວ່າງ ແລະ ຟັງຊັນອັບເດດ. ເມື່ອຜູກຄັ້ງທຳອິດ, ຈະເອີ້ນ `apply(value)` ທັນທີ. ຖ້າບໍ່ມີບັນທຶກ ຫຼື ພື້ນທີ່ເກັບຂໍ້ມູນບໍ່ສາມາດໃຊ້ງານໄດ້, ຈະສົ່ງສາຍອັກສອນຫວ່າງໃຫ້.
+xndAa7STfz2PZtlzKEYmwA `save(value)` ຂຽນສາຍອັກສອນລົງໄປ ແລະ ແຈ້ງໃຫ້ການຜູກທີ່ມີຊື່ດຽວກັນອື່ນໆຮູ້, ແຕ່ຈະບໍ່ຂຽນຄືນຫາຜູ້ສົ່ງ. ຖ້າຄ່າບໍ່ປ່ຽນແປງຈະບໍ່ມີການແຈ້ງເຕືອນ. ເມື່ອມີການປ່ຽນແປງ ຫຼື ລຶບບັນທຶກຂ້າມທັບ, ຈະອ່ານ key ນັ້ນຄືນໃໝ່.
+E7tBNVI9FlToNbiwHUhETg ໃຊ້ key ທີ່ແຕກຕ່າງກັນສຳລັບແຕ່ລະຟີລດ. ເຖິງແມ່ນພື້ນທີ່ເກັບຂໍ້ມູນບໍ່ສາມາດໃຊ້ງານໄດ້, ກໍຍັງສາມາດປັບຄ່າໃຫ້ສອດຄ່ອງກັບອິນສະແຕນຊ໌ທີ່ໄດ້ຕິດຕັ້ງໄວ້ໃນໜ້າເວັບປັດຈຸບັນໄດ້.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ຍົກເລີກການຜູກ ແລະ ຢຸດໃຊ້ຟັງຊັນຂຽນທີ່ສົ່ງຄືນໃນຄັ້ງນີ້. ສາມາດເອີ້ນໃຊ້ຊ້ຳໄດ້.
+@README.md/lt/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dviejų krypčių susiejimas su vietine saugykla ir puslapio būsena
+ajW5uxkfwtr0fu_sCC2RBg Naršyklėje susiekite eilutes pagal rakto pavadinimą. Pakartotinai naudokite [store](https://webc.site/zh/ui/store) localStorage duomenims skaityti ir rašyti, [rx](https://webc.site/zh/ui/rx) sinchronizuoti tos pačio puslapio instancijas bei [dom](https://webc.site/zh/ui/dom) bendrinti storage klausymą tarp skirtukų.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` – perduokite netuščią rakto pavadinimą ir atnaujinimo funkciją. Pirmojo susiejimo metu `apply(value)` iškart iškviečiama. Jei įrašo nėra arba saugykla nepasiekiama, perduodama tuščia eilutė.
+xndAa7STfz2PZtlzKEYmwA `save(value)` įrašo eilutę ir informuoja kitus tuo pačiu raktu susietus elementus, bet neatnaujina iniciatoriaus. Pasikartojančių reikšmių atveju pranešimas nesiunčiamas. Pakeitus ar išvalius įrašą kitame skirtuke, šis raktas perskaitomas iš naujo.
+E7tBNVI9FlToNbiwHUhETg Skirtingiems laukams naudokite skirtingus raktų pavadinimus. Net kai saugykla nepasiekiama, vis tiek galima sinchronizuoti šio puslapio jau prijungtas instancijas.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` nutraukia susiejimą ir išjungia šįkart grąžintą rašymo funkciją. Ją galima kviesti pakartotinai.
+@README.md/lv/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Divvirzienu saistīšana starp lokālo glabātuvi un lapas stāvokli
+ajW5uxkfwtr0fu_sCC2RBg Pārlūkprogrammā virknes tiek saistītas pēc atslēgas nosaukuma. Atkārtoti izmantojiet [store](https://webc.site/zh/ui/store), lai lasītu un rakstītu localStorage, [rx](https://webc.site/zh/ui/rx), lai sinhronizētu tās pašas lapas instances, un [dom](https://webc.site/zh/ui/dom), lai kopīgotu storage klausīšanos starp cilnēm.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` pieņem netukšu atslēgas nosaukumu un atjaunināšanas funkciju. Pirmās saistīšanas laikā tas nekavējoties izsauc `apply(value)`. Ja ieraksta nav vai glabātuve nav pieejama, tiek nodota tukša virkne.
+xndAa7STfz2PZtlzKEYmwA `save(value)` ieraksta virkni un paziņo citām saistībām ar tādu pašu nosaukumu, nesūtot atpakaļ sākotnējam izsaukējam. Ja vērtība atkārtota, paziņojums netiek sūtīts. Mainot vai dzēšot ierakstu citā cilnē, atslēga tiek pārlasīta.
+E7tBNVI9FlToNbiwHUhETg Dažādiem laukiem izmantojiet dažādus atslēgas nosaukumus. Pat ja glabātuve nav pieejama, joprojām var sinhronizēt pašreizējā lapā jau piesaistītās instances.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` atceļ saistību un atspējo šajā reizē atgriezto rakstīšanas funkciju. To var atkārtoti izsaukt.
+@README.md/mk/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двонаправно врзање локално складиште со состојбата на страницата
+ajW5uxkfwtr0fu_sCC2RBg Во прелистувачот, врзува стрингови по име на клуч. Повторно користи [store](https://webc.site/zh/ui/store) за читање и пишување во localStorage, [rx](https://webc.site/zh/ui/rx) за синхронизација на примероци во иста страница, и [dom](https://webc.site/zh/ui/dom) за споделување на слушајќите за storage настаните преку повеќе табови.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` прима ненегово име на клуч и функција за ажурирање. При прво врзање веднаш се повикува `apply(value)`. Кога нема запис или кога складиштето е недостапно, се пренесува празен стринг.
+xndAa7STfz2PZtlzKEYmwA `save(value)` запишува низа и ги известува другите врски со истото име, без повторно запишување кај иницијаторот. Дуплирани вредности не се известуваат. При промени или бришење на записите меѓу картички, клучот повторно се чита.
+E7tBNVI9FlToNbiwHUhETg Различните полиња користат различни имиња на клучеви. Кога складиштето не е достапно, сè уште е можно да се синхронизираат веќе монтираните инстанци на тековната страница.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ја прекинува врската и ја оневозможува функцијата за запишување вратена со овој повик. Може да се повика повеќепати.
+@README.md/ml/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ലോക്കൽ സ്റ്റോറേജും പേജ് സ്റ്റേറ്റും തമ്മിലുള്ള ദ്വിദിശാ ബൈൻഡിംഗ്
+ajW5uxkfwtr0fu_sCC2RBg ബ്രൗസറിൽ കീ-നാമം ഉപയോഗിച്ച് സ്ട്രിംഗുകൾ ബൈൻഡ് ചെയ്യുക. [store](https://webc.site/zh/ui/store) മതിച്ച് localStorage വായിക്കാനും എഴുതാനും, [rx](https://webc.site/zh/ui/rx) ഒരേ പേജിലെ ഇൻസ്റ്റൻസുകൾ സിങ്ക് ചെയ്യാനും, [dom](https://webc.site/zh/ui/dom) ടാബുകളിടയിൽ storage ലിസണറുകൾ പങ്കിടാനും വീണ്ടുപയോഗിക്കുക.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-ൽ ശൂന്യമല്ലാത്ത കീ-നാമവും അപ്ഡേറ്റ് ഫങ്ഷനും നൽകുക. ആദ്യത്തെ ബൈൻഡിംഗ് സമയത്ത് ഉടൻ `apply(value)` വിളിക്കുന്നു. റെക്കോർഡ് ഇല്ലാത്തതോ സ്റ്റോറേജ് ലഭ്യമല്ലാത്തതോ ആണെങ്കിൽ ശൂന്യ സ്ട്രിംഗ് നൽകുന്നു.
+xndAa7STfz2PZtlzKEYmwA `save(value)` സ്ട്രിംഗ് എഴുതി അതേ പേരുള്ള മറ്റു ബൈൻഡിംഗുകളെ അറിയിക്കുന്നു; ആരംഭിച്ച സ്രോതസ്സിലേക്ക് തിരിച്ചെഴുതുന്നില്ല. ആവർത്തിത മൂല്യങ്ങൾക്ക് അറിയിപ്പ് ഇല്ല. ടാബുകളിടയിൽ റെക്കോർഡ് മാറ്റിയോ നീക്കം ചെയ്തോ പാടുണ്ട്, ആ കീ വീണ്ടും വായിക്കുന്നു.
+E7tBNVI9FlToNbiwHUhETg വ്യത്യസ്ത ഫീൽഡുകൾക്ക് വ്യത്യസ്ത കീ-നാമങ്ങൾ ഉപയോഗിക്കുക. സ്റ്റോറേജ് ലഭ്യമല്ലെങ്കിലും നിലവിലെ പേജിലെ മൗണ്ടുചെയ്ത ഇൻസ്റ്റൻസുകൾ സിങ്ക് ചെയ്യാൻ സാധിക്കും.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ബൈൻഡിംഗ് റദ്ദാക്കുകയും ഇപ്പോൾ ലഭിച്ച എഴുത്ത് ഫങ്ഷൻ നിഷ്ക്രിയമാക്കുകയും ചെയ്യുന്നു. വീണ്ടും വിളിക്കാം.
+@README.md/mn/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Локал хадгалалт ба хуудасны төлөвийг хос талт уялдах
+ajW5uxkfwtr0fu_sCC2RBg Хөтөч дээр түлхүүрийн нэрээр мөрийг уялдна. [store](https://webc.site/zh/ui/store)-ыг localStorage-д унших, бичихэд; [rx](https://webc.site/zh/ui/rx)-ийг нэг хуудасны инстансуудыг синхрончлоход; [dom](https://webc.site/zh/ui/dom)-ыг хуудасны хооронд storage-ийн сонсогчийг хуваалцахад дахин ашиглана.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-д хоосон бус түлхүүрийн нэр болон шинэчлэх функц оруулна. Анх уялдах үед даруй `apply(value)`-г дуудна. Тэмдэглэл байхгүй эсвэл хадгалалт ашиглах боломжгүй бол хоосон мөр оруулна.
+xndAa7STfz2PZtlzKEYmwA `save(value)` мөрийг бичиж, ижил нэртэй бусад уялтуудад мэдэгдэнэ, эхлүүлэгч рүү буцаан бичихгүй. Давтагдсан утга бол мэдэгдэл явуулахгүй. Хуудасны хооронд өөрчлөлт хийх эсвэл тэмдэглэлийг устгах үед уг түлхүүрийг дахин уншина.
+E7tBNVI9FlToNbiwHUhETg Өөр өөр талбарын хувьд өөр түлхүүрийн нэр ашиглана. Хадгалалт ашиглах боломжгүй үед ч тухайн хуудасны холбогдсон инстансуудыг синхрончлох боломжтой.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` уялтыг цуцалж, энэ удаа буцаасан бичих функцыг идэвхгүй болгоно. Дахин дуудаж болно.
+@README.md/mr/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # स्थानिक संग्रह आणि पृष्ठाची स्थिती यांचे द्विदिशी बाइंडिंग
+ajW5uxkfwtr0fu_sCC2RBg ब्राउझरमध्ये की-नावानुसार स्ट्रिंग बाइंडिंग करा. [store](https://webc.site/zh/ui/store) मधून localStorage वाचन/लेखन, [rx](https://webc.site/zh/ui/rx) द्वारे त्याच पृष्ठावरील इंस्टन्स समक्रमण, तसेच [dom](https://webc.site/zh/ui/dom) द्वारे टॅब-ओलांडून storage लिसनिंग सामायिक करण्यासाठी पुनर्वापर करा.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` मध्ये रिकामे नसलेले की-नाव आणि अद्यतन फंक्शन पास करा. पहिल्यांदा बाइंडिंग करताना लगेच `apply(value)` कॉल केले जाते. नोंद नसल्यास किंवा संग्रह उपलब्ध नसल्यास रिकामे स्ट्रिंग पास केले जाते.
+xndAa7STfz2PZtlzKEYmwA `save(value)` स्ट्रिंग लिहिती आणि त्याच नावाच्या इतर बाइंडिंगना सूचित करते; विधान करणाऱ्या बाजूला पुन्हा लिहिले जात नाही. समान मूल्य असल्यास सूचना दिली जात नाही. टॅब-ओलांडून बदल किंवा नोंद साफ केल्यास तो की पुन्हा वाचला जातो.
+E7tBNVI9FlToNbiwHUhETg वेगवेगळ्या फिल्डसाठी वेगवेगळे की-नाव वापरा. संग्रह उपलब्ध नसतानाही सध्याच्या पृष्ठावरील माउंट केलेले इंस्टन्स समक्रमित करता येतात.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` बाइंडिंग रद्द करते आणि या वेळी परत केलेले लेखन फंक्शन निष्क्रिय करते. हे पुन्हा पुन्हा कॉल करता येते.
+@README.md/ms/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Pautan dua hala antara storan tempatan dan status halaman
+ajW5uxkfwtr0fu_sCC2RBg Dalam pelayar, ikat rentetan mengikut nama kekunci. Gunakan semula [store](https://webc.site/zh/ui/store) untuk membaca dan menulis localStorage, [rx](https://webc.site/zh/ui/rx) untuk menyegerakkan instans pada halaman yang sama, serta [dom](https://webc.site/zh/ui/dom) untuk berkongsi pendengaran storage merentasi tab.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` menerima nama kekunci bukan kosong dan fungsi kemas kini. Semasa pengikatan pertama, `apply(value)` dipanggil serta-merta. Jika tiada rekod atau storan tidak tersedia, rentetan kosong akan dihantar.
+xndAa7STfz2PZtlzKEYmwA `save(value)` menulis rentetan dan memaklumkan ikatan lain dengan nama yang sama, tanpa menulis semula kepada pihak yang memulakannya. Nilai yang berulang tidak akan dimaklumkan. Apabila modifikasi atau penghapusan rekod merentasi tab berlaku, kunci ini akan dibaca semula.
+E7tBNVI9FlToNbiwHUhETg Medan yang berbeza menggunakan nama kunci yang berbeza. Apabila storan tidak tersedia, instans yang telah dipasang pada halaman semasa masih boleh disegerakkan.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` memutuskan ikatan dan menyahaktifkan fungsi penulisan yang dikembalikan kali ini. Ia boleh dipanggil berulang kali.
+@README.md/my/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ဒေတာသိုလှောင်မှုနှင့် စာမျက်နှာအခြေအနေကို နှစ်လမ်းသားချိတ်ဆက်ခြင်း
+ajW5uxkfwtr0fu_sCC2RBg ဘရောက်ဇာတွင် ခလုတ်အမည်အလိုက် စာသားကို ချိတ်ဆက်သည်။ [store](https://webc.site/zh/ui/store) ဖြင့် localStorage ကို ဖတ်ရေးပြီး၊ [rx](https://webc.site/zh/ui/rx) ဖြင့် တစ်စာမျက်နှာအတွင်းရှိ အစီအစဉ်များကို တစ်ပြေးညီဖြစ်စေကာ၊ [dom](https://webc.site/zh/ui/dom) ဖြင့် တက်ဘ်များစွာကြား storage နားထောင်မှုကို မျှဝေသည်။
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` တွင် အလွတ်မဟုတ်သော ခလုတ်အမည်နှင့် ပြင်လဲလုပ်ဆောင်ချက်ကို ဖြည့်သွင်းရမည်။ ပထမဆုံးချိတ်ဆက်သည့်အခါ `apply(value)` ကို ချက်ချင်းခေါ်ဆိုမည်။ မှတ်တမ်းမရှိသည့်အခါ သို့မဟုတ် သိုလှောင်မှုကို အသုံးမပြုနိုင်သည့်အခါ စာသားအလွတ်ကို ဖြည့်သွင်းမည်။
+xndAa7STfz2PZtlzKEYmwA `save(value)` သည် စာတန်းကို ရေးသွင်းပြီး အမည်တူ ချိတ်ဆက်မှုအခြားများကို အသိပေးသည်၊ စတင်သူထံ ပြန်ရေးသွင်းခြင်းမရှိ။ တန်ဖိုးထပ်မံလျှင် အသိပေးခြင်းမရှိ။ တက်ဘ်အချင်းချင်း ကျော်၍ မှတ်တမ်းပြောင်းလဲခြင်း သို့မဟုတ် ဖျက်သိမ်းခြင်းဖြစ်လျှင် ထိုကီးကို ပြန်လည်ဖတ်ရှုမည်။
+E7tBNVI9FlToNbiwHUhETg စက်ဝိုင်းကွက်အမျိုးမျိုးသည် ကီးအမည်မတူများကို အသုံးပြုသည်။ သိုလှောင်မှုအသုံးမပြုနိုင်သည့်အခါတွင်လည်း လက်ရှိစာမျက်နှာပေါ်ရှိ ချိတ်ဆက်ပြီးသား instance များကို ဆက်လက်ညှိနှိုင်းနိုင်သည်။
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` သည် ချိတ်ဆက်မှုကို ဖျက်သိမ်းပြီး ယခုအကြိမ် ပြန်လည်ပေးထားသော ရေးသွင်းဖန်ရှင်ကို ရပ်သွင်းသည်။ အကြိမ်ကြိမ် ခေါ်ဆိုနိုင်သည်။
+@README.md/ne/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # स्थानीय भण्डारण र पृष्ठ अवस्थाबीच दुई-दिशात्मक बाइण्डिङ
+ajW5uxkfwtr0fu_sCC2RBg ब्राउजरमा कुञ्जी-नाम अनुसार स्ट्रिङ बाइण्ड गर्नुहोस्। [store](https://webc.site/zh/ui/store) पुनःप्रयोग गरेर localStorage पढ्ने र लेख्ने, [rx](https://webc.site/zh/ui/rx) ले एउटै पृष्ठका इन्स्ट्यान्स सिङ्क गर्ने, र [dom](https://webc.site/zh/ui/dom) ले ट्याबहरूबीच storage लिसनिङ साझा गर्ने।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` मा रिक्त नभएको कुञ्जी-नाम र अपडेट फलन पास गर्नुहोस्। पहिलोपटक बाइण्ड गर्दा तुरुन्तै `apply(value)` कल हुन्छ। कुनै रेकर्ड नभए वा भण्डारण उपलब्ध नभए रिक्त स्ट्रिङ पास गरिन्छ।
+xndAa7STfz2PZtlzKEYmwA `save(value)` ले स्ट्रिङ लेख्छ र समान नाम भएका अन्य बाइण्डिङहरूलाई सूचित गर्छ, तर सुरु गर्ने पक्षमा फिर्ता लेखिँदैन। दोहोरिएको मानका लागि सूचना दिइँदैन। ट्याबहरूबीच रेकर्ड परिवर्तन वा मेटाइँदा उक्त कुञ्जी पुनः पढिन्छ।
+E7tBNVI9FlToNbiwHUhETg फरक फिल्डहरूका लागि फरक कुञ्जी-नाम प्रयोग गर्नुहोस्। भण्डारण उपलब्ध नभए पनि हालको पृष्ठमा माउन्ट भएका इन्स्ट्यान्सहरू सिङ्क गर्न सकिन्छ।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ले बाइण्डिङ खारेज गर्छ र यसपटक फिर्ता गरिएको लेखन फलन निष्क्रिय बनाउँछ। यसलाई पुनःपुनः कल गर्न सकिन्छ।
+@README.md/nl/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Tweerichtingskoppeling tussen lokale opslag en paginastatus
+ajW5uxkfwtr0fu_sCC2RBg Koppel in de browser een string via sleutelnaam. Hergebruik [store](https://webc.site/zh/ui/store) om localStorage te lezen en te schrijven, [rx](https://webc.site/zh/ui/rx) om instanties op dezelfde pagina te synchroniseren, en [dom](https://webc.site/zh/ui/dom) om storage-luisteraars over tabbladen te delen.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` neemt een niet-lege sleutelnaam en een updatefunctie aan. Bij de eerste koppeling wordt `apply(value)` onmiddellijk aangeroepen. Bij ontbreken van een record of niet-beschikbare opslag wordt een lege string doorgegeven.
+xndAa7STfz2PZtlzKEYmwA `save(value)` schrijft de string en informeert andere koppelingen met dezelfde naam, zonder terug te schrijven naar de initiator. Dubbele waarden worden niet doorgegeven. Bij wijziging of wissen van records in andere tabbladen wordt de sleutel opnieuw gelezen.
+E7tBNVI9FlToNbiwHUhETg Gebruik voor verschillende velden verschillende sleutelnamen. Zelfs bij niet-beschikbare opslag kunnen gemounte instanties op de huidige pagina nog worden gesynchroniseerd.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` verbreekt de koppeling en deactiveert de teruggestuurde schrijffunctie. Kan herhaaldelijk worden aangeroepen.
+@README.md/nn/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # To-vegs binding mellom lokal lagring og sidestatus
+ajW5uxkfwtr0fu_sCC2RBg Bind ein streng til eit nøkkelnamn i nettlesaren. Gjenbruk [store](https://webc.site/zh/ui/store) for å lese og skrive i localStorage, [rx](https://webc.site/zh/ui/rx) for å synkronisere instansar på same side, og [dom](https://webc.site/zh/ui/dom) for å dele storage-overvaking på tvers av faneblad.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` tek imot eit ikkje-tomt nøkkelnamn og ein oppdateringsfunksjon. Ved første binding blir `apply(value)` kalla med ein gong. Dersom det ikkje finst nokon post, eller lagringa ikkje er tilgjengeleg, blir ei tom streng sendt inn.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skriv inn strengen og varslar andre bindingar med same namn, men skriv ikkje verdien tilbake til utløysaren. Dersom verdien er den same som før, blir det ikkje sendt noko varsel. Ved endring eller sletting av postar på tvers av faneblad blir nøkkelen lese på nytt.
+E7tBNVI9FlToNbiwHUhETg Bruk ulike nøkkelnamn for ulike felt. Sjølv når lagringa ikkje er tilgjengeleg, kan dei montera instansane på den gjeldande sida framleis synkroniserast.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` opphevar bindinga og deaktiverer skrivfunksjonen som vart returnert denne gongen. Kan kallast fleire gonger.
+@README.md/no/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # To-veis binding mellom lokalt lagring og sidestatus
+ajW5uxkfwtr0fu_sCC2RBg Bind en streng til et tastenavn i nettleseren. Gjenbruk [store](https://webc.site/zh/ui/store) for å lese og skrive til localStorage, [rx](https://webc.site/zh/ui/rx) for å synkronisere instanser på samme side, samt [dom](https://webc.site/zh/ui/dom) for å dele lagringsovervåking på tvers av faner.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` tar imot et ikke-tomt nøkkelnavn og en oppdateringsfunksjon. Ved første binding kalles `apply(value)` umiddelbart. Hvis det ikke finnes noen registrering, eller lagringen ikke er tilgjengelig, sendes en tom streng.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skriver en streng og varsler andre bindinger med samme navn, uten å skrive tilbake til kalleren. Duplikerte verdier utløser ikke varsel. Når en post endres eller slettes i en annen fane, leses nøkkelen på nytt.
+E7tBNVI9FlToNbiwHUhETg Forskjellige felt bruker forskjellige nøkkelnavn. Når lagringen er utilgjengelig, kan montere eksemplarer i gjeldende side likevel synkroniseres.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` opphever bindingen og deaktiverer skrivefunksjonen som returneres. Kan kalles gjentatte ganger.
+@README.md/or/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ଲୋକାଲ୍ ଷ୍ଟୋର୍ ଓ ପୃଷ୍ଠା ଅବସ୍ଥାକୁ ଦ୍ୱିମାର୍ଗୀୟ ଭାବେ ବାଇଣ୍ଡ କରନ୍ତୁ
+ajW5uxkfwtr0fu_sCC2RBg ବ୍ରାଉଜର୍‌ରେ କୀ-ନାମ ଦ୍ୱାରା ଷ୍ଟ୍ରିଙ୍ଗ୍‌କୁ ବାଇଣ୍ଡ କରନ୍ତୁ। [store](https://webc.site/zh/ui/store) ପୁନଃବ୍ୟବହାର କରି localStorage ପଢ଼ିବା ଓ ଲେଖିବା, [rx](https://webc.site/zh/ui/rx) ଦ୍ୱାରା ସମାନ ପୃଷ୍ଠାର ଇନ୍‌ଷ୍ଟାନ୍ସ ସିଙ୍କ୍ କରିବା, ଏବଂ [dom](https://webc.site/zh/ui/dom) ଦ୍ୱାରା ବିଭିନ୍ନ ଟ୍ୟାବ୍ ମଧ୍ୟରେ storage ଲିସେନର୍ ସେୟାର କରିବା।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ଡାଏ କୀ-ନାମ ଓ ଅପଡେଟ୍ ଫଙ୍କ୍ସନ୍ ଦିଅନ୍ତୁ। ପ୍ରଥମ ବାଇଣ୍ଡିଂ ସମୟରେ ତୁରନ୍ତ `apply(value)` କଲ୍ ହୁଏ। କୌଣସି ରେକର୍ଡ ନାହିଁ କିମ୍ବା ଷ୍ଟୋର୍ ଅନୁପଲବ୍ଧ ହେଲେ ଖାଲି ଷ୍ଟ୍ରିଙ୍ଗ୍ ଦିଆଯାଏ।
+xndAa7STfz2PZtlzKEYmwA `save(value)` ଦ୍ୱାରା ଷ୍ଟ୍ରିଙ୍ଗ୍ ଲେଖାଯାଏ ଏବଂ ସମାନ ନାମର ଅନ୍ୟ ବାଇଣ୍ଡଗୁଡ଼ିକୁ ସୂଚନା ଦିଆଯାଏ; କିନ୍ତୁ ସୂଚନାଟି ସୃଷ୍ଟିକର୍ତ୍ତାକୁ ଫେରାଇ ଦିଆଯାଏ ନାହିଁ। ମୂଲ୍ୟ ପୁନରାବୃତ୍ତି ହେଲେ କୌଣସି ସୂଚନା ଦିଆଯାଏ ନାହିଁ। ବିଭିନ୍ନ ଟ୍ୟାବ୍‌ରେ ପରିବର୍ତ୍ତନ କିମ୍ବା ରେକର୍ଡ ଡିଲିଟ୍ ହେଲେ ଏହି କୀଟି ପୁନର୍ବାର ପଢ଼ାଯାଏ।
+E7tBNVI9FlToNbiwHUhETg ଭିନ୍ନ ଫିଲ୍ଡ ପାଇଁ ଭିନ୍ନ କୀ-ନାମ ବ୍ୟବହାର କରନ୍ତୁ। ଷ୍ଟୋର୍ ଅନୁପଲବ୍ଧ ଥିଲେ ମଧ୍ୟ ବର୍ତ୍ତମାନ ପୃଷ୍ଠାରେ ମାଉଣ୍ଟ୍ ହୋଇଥିବା ଇନ୍‌ଷ୍ଟାନ୍ସଗୁଡ଼ିକୁ ସିଙ୍କ୍ କରିହେବ।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ଦ୍ୱାରା ବାଇଣ୍ଡିଂ ବାତିଲ୍ ହୁଏ ଏବଂ ଏଥର ଫେରାଇ ଦିଆଯାଇଥିବା ଲେଖିବା ଫଙ୍କ୍ସନ୍‌କୁ ନିଷ୍କ୍ରିୟ କରାଯାଏ। ଏହାକୁ ପୁନରାବୃତ୍ତି କରି କଲ୍ କରାଯାଇପାରେ।
+@README.md/pa/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ਲੋਕਲ ਸਟੋਰੇਜ ਅਤੇ ਪੇਜ ਸਟੇਟ ਦਾ ਦੋ-ਤਰਫ਼ਾ ਬਾਈੰਡਿੰਗ
+ajW5uxkfwtr0fu_sCC2RBg ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕੀ-ਨਾਮ ਨਾਲ ਸਟ੍ਰਿੰਗ ਬਾਈੰਡ ਕਰੋ। localStorage ਪੜ੍ਹਨ-ਲਿਖਣ ਲਈ [store](https://webc.site/zh/ui/store), ਇੱਕੋ ਪੇਜ ਦੇ ਇੰਸਟੈਂਸ ਸਿੰਕ ਕਰਨ ਲਈ [rx](https://webc.site/zh/ui/rx), ਅਤੇ ਕ੍ਰਾਸ-ਟੈਬ storage ਲਿਸਟਨਿੰਗ ਸਾਂਝੀ ਕਰਨ ਲਈ [dom](https://webc.site/zh/ui/dom) ਮੁੱਤਰਵਰਤੋਂ ਕਰੋ।
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ਵਿੱਚ ਗ਼ੈਰ-ਖ਼ਾਲੀ ਕੀ-ਨਾਮ ਅਤੇ ਅੱਪਡੇਟ ਫੰਕਸ਼ਨ ਪਾਸ ਕਰੋ। ਪਹਿਲੀ ਬਾਈੰਡ ਸਮੇਂ ਤੁਰੰਤ `apply(value)` ਕਾਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਕੋਈ ਰਿਕਾਰਡ ਨਾ ਹੋਣ ਜਾਂ ਸਟੋਰੇਜ ਉਪਲਬਧ ਨਾ ਹੋਣ ’ਤੇ ਖ਼ਾਲੀ ਸਟ੍ਰਿੰਗ ਪਾਸ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+xndAa7STfz2PZtlzKEYmwA `save(value)` ਸਟ੍ਰਿੰਗ ਲਿਖਦਾ ਹੈ ਅਤੇ ਹੋਰ ਸਮਾਨ-ਨਾਮ ਬਾਈੰਡਿੰਗਾਂ ਨੂੰ ਸੂਚਿਤ ਕਰਦਾ ਹੈ, ਸਰੋਤ ਪੱਖ ’ਤੇ ਮੁੱਤਰ-ਲਿਖਾਈ ਨਹੀਂ ਕਰਦਾ। ਦੁਹਰਾਓ ਮੁੱਲ ’ਤੇ ਸੂਚਨਾ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। ਕ੍ਰਾਸ-ਟੈਬ ਸੋਧ ਜਾਂ ਰਿਕਾਰਡ ਮਿਟਾਉਣ ’ਤੇ ਇਸ ਕੀ ਨੂੰ ਮੁੱਤਰ ਪੜ੍ਹੋ।
+E7tBNVI9FlToNbiwHUhETg ਵੱਖ-ਵੱਖ ਫੀਲਡਾਂ ਲਈ ਵੱਖ-ਵੱਖ ਕੀ-ਨਾਮ ਵਰਤੋ। ਸਟੋਰੇਜ ਉਪਲਬਧ ਨਾ ਹੋਣ ’ਤੇ ਵੀ ਮੌਜੂਦਾ ਪੇਜ ਦੇ ਮਾਊਂਟ ਕੀਤੇ ਇੰਸਟੈਂਸ ਸਿੰਕ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ਬਾਈੰਡਿੰਗ ਰੱਦ ਕਰਦਾ ਹੈ ਅਤੇ ਇਸ ਵਾਰ ਵਾਪਸ ਕੀਤੇ ਵ੍ਰਾਈਟ ਫੰਕਸ਼ਨ ਨੂੰ ਨਿਸ਼ਕ੍ਰਿਆ ਕਰਦਾ ਹੈ। ਇਸਨੂੰ ਮੁੱਤਰ ਕਾਲ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+@README.md/pl/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dwukierunkowe powiązanie lokalnego magazynu ze stanem strony
+ajW5uxkfwtr0fu_sCC2RBg W przeglądarce powiąż nazwę klucza z ciągiem znaków. Wykorzystaj [store](https://webc.site/zh/ui/store) do odczytu i zapisu localStorage, [rx](https://webc.site/zh/ui/rx) do synchronizacji instancji na tej samej stronie oraz [dom](https://webc.site/zh/ui/dom) do współdzielenia nasłuchu na storage między kartami.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` przyjmuje niepusty klucz oraz funkcję aktualizującą. Podczas pierwszego powiązania natychmiast wywołuje `apply(value)`. Jeśli nie ma zapisu lub magazyn jest niedostępny, przekazuje pusty ciąg znaków.
+xndAa7STfz2PZtlzKEYmwA `save(value)` zapisuje ciąg znaków i powiadamia inne powiązania o tej samej nazwie, ale nie zwraca dane do źródła. Powtórzenie wartości nie generuje powiadomienia. Po modyfikacji lub usunięciu zapisu w innej karcie klucz jest ponownie odczytywany.
+E7tBNVI9FlToNbiwHUhETg Do różnych pól należy używać różnych nazw kluczy. Nawet gdy magazyn jest niedostępny, nadal można synchronizować zamontowane instancje na bieżącej stronie.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` rozłącza powiązanie i dezaktywuje zwróconą funkcję zapisu. Można ją wywoływać wielokrotnie.
+@README.md/pt/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Bindagem bidirecional entre o armazenamento local e o estado da página
+ajW5uxkfwtr0fu_sCC2RBg No navegador, vincule strings por nome de chave. Reutilize [store](https://webc.site/zh/ui/store) para ler e gravar no localStorage, [rx](https://webc.site/zh/ui/rx) para sincronizar instâncias da mesma página e [dom](https://webc.site/zh/ui/dom) para compartilhar a escuta de eventos de storage entre abas.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` aceita um nome de chave não vazio e uma função de atualização. Na primeira vinculação, `apply(value)` é chamado imediatamente. Se não houver registro ou o armazenamento estiver indisponível, é passada uma string vazia.
+xndAa7STfz2PZtlzKEYmwA `save(value)` grava a string e notifica as demais vinculações com o mesmo nome, sem retroalimentar a origem. Valores repetidos não geram notificação. Quando um registro é alterado ou apagado em outra aba, a chave é relida.
+E7tBNVI9FlToNbiwHUhETg Campos distintos devem usar nomes de chave distintos. Mesmo com o armazenamento indisponível, as instâncias já montadas na página atual continuam sendo sincronizadas.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` desvincula e desativa a função de escrita retornada por esta chamada. Pode ser chamado repetidamente.
+@README.md/ro/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Legare bidirecțională a stocării locale și stării paginii
+ajW5uxkfwtr0fu_sCC2RBg În browser, asociază șiruri de caractere după numele cheii. Reutilizează [store](https://webc.site/zh/ui/store) pentru citirea și scrierea în localStorage, [rx](https://webc.site/zh/ui/rx) pentru sincronizarea instanțelor din aceeași pagină, precum și [dom](https://webc.site/zh/ui/dom) pentru monitorizarea storage partajată între taburi.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` primește un nume de cheie non-vid și o funcție de actualizare. La prima legare, se invocă imediat `apply(value)`. Dacă nu există înregistrare sau stocarea nu este disponibilă, se transmite un șir vid.
+xndAa7STfz2PZtlzKEYmwA `save(value)` scrie un șir de caractere și notifică alte legături cu același nume, fără a rescrie la inițiator. Valorile duplicate nu declanșează notificări. Dacă o înregistrare este modificată sau ștearsă în altă filă, reîncărcați această cheie.
+E7tBNVI9FlToNbiwHUhETg Câmpurile diferite folosesc chei cu nume diferite. Chiar dacă stocarea nu este disponibilă, instanțele montate din pagina curentă pot fi sincronizate în continuare.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` elimină legătura și dezactivează funcția de scriere returnată la acest apel. Poate fi apelată de mai multe ori.
+@README.md/ru/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двусторонняя привязка локального хранилища к состоянию страницы
+ajW5uxkfwtr0fu_sCC2RBg В браузере привяжите строку к имени ключа. Повторно используйте [store](https://webc.site/zh/ui/store) для чтения и записи в localStorage, [rx](https://webc.site/zh/ui/rx) для синхронизации экземпляров на той же странице, а также [dom](https://webc.site/zh/ui/dom) для общего прослушивания storage между вкладками.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` принимает непустое имя ключа и функцию обновления. При первой привязке немедленно вызывается `apply(value)`. Если запись отсутствует или хранилище недоступно, передаётся пустая строка.
+xndAa7STfz2PZtlzKEYmwA `save(value)` записывает строку и уведомляет другие привязки с тем же именем, но не отправляет данные обратно инициатору. Повторные значения не вызывают уведомлений. При изменении или удалении записи на другой вкладке этот ключ перечитывается.
+E7tBNVI9FlToNbiwHUhETg Для разных полей используйте разные имена ключей. Даже при недоступности хранилища синхронизация уже смонтированных экземпляров на текущей странице остаётся возможной.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` отменяет привязку и деактивирует возвращённую функцию записи. Можно вызывать многократно.
+@README.md/si/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # ද්විමාර්ගික බැඳීම: ප්‍රාදේශීය ගබඩාව සහ පිටුවේ තත්ත්වය
+ajW5uxkfwtr0fu_sCC2RBg බ්‍රවුසරය තුළ යතුරු නාමයෙන් පෙළ බැඳේ. [store](https://webc.site/zh/ui/store) මඟින් localStorage කියවා ලිවීම, [rx](https://webc.site/zh/ui/rx) මඟින් එකම පිටුවේ ඉන්ස්ටන්ස් සමකරණය, සහ [dom](https://webc.site/zh/ui/dom) මඟින් ටැබ් අතර storage සවන්දෙනා බෙදාගැනීම යළි භාවිත කරයි.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` වෙත හිස් නොවන යතුරු නාමයක් සහ යාවත්කාලීන ශ්‍රිතයක් යවන්න. මුල් බැඳීමේදී `apply(value)` වහාම කැඳවේ. වාර්තාවක් නොමැති විට හෝ ගබඩාව භාවිත කළ නොහැකි විට හිස් පෙළක් යවයි.
+xndAa7STfz2PZtlzKEYmwA `save(value)` පෙළ ලියන අතර එකම නාමය සහිත අනෙකුත් බැඳීම්වලට දැනුම් දෙයි; කැඳවූ පාර්ශ්වයට නැවත ලියන්නේ නැත. එකම අගය නැවත යවන විට දැනුම් නොදේ. ටැබ් අතර වෙනස්කම් සිදු වූ විට හෝ වාර්තාව අයින් කළ විට එම යතුර නැවත කියවයි.
+E7tBNVI9FlToNbiwHUhETg විවිධ ක්ෂේත්‍රවලට විවිධ යතුරු නාම භාවිත වේ. ගබඩාව භාවිත කළ නොහැකි විට වුවත්, වර්තමාන පිටුවේ සවිකළ ඉන්ස්ටන්ස් සමකරණය කළ හැක.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` බැඳීම අවලංගු කර, මෙවර ආපසු ලැබුණු ලේඛන ශ්‍රිතය නිෂ්ක්‍රිය කරයි. නැවත නැවත කැඳවිය හැක.
+@README.md/sk/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dvojcestné prepojenie lokálneho úložiska so stavom stránky
+ajW5uxkfwtr0fu_sCC2RBg V prehliadači viažte reťazce podľa názvu kľúča. Opäť použite [store](https://webc.site/zh/ui/store) na čítanie a zápis do localStorage, [rx](https://webc.site/zh/ui/rx) na synchronizáciu inštancií na rovnakej stránke a [dom](https://webc.site/zh/ui/dom) na zdieľanie počúvateľa storage naprieč kartami.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` prijme neprázdny názov kľúča a funkciu na aktualizáciu. Pri prvom viazaní sa okamžite zavolá `apply(value)`. Ak neexistuje záznam alebo úložisko nie je dostupné, odovzdá sa prázdny reťazec.
+xndAa7STfz2PZtlzKEYmwA `save(value)` zapíše reťazec a upozorní ostatné rovnomenové väzby, bez spätného zápisu do iniciovateľa. Duplicitné hodnoty sa neoznámia. Pri zmene alebo odobratí záznamu v inej karte sa kľúč prečíta znova.
+E7tBNVI9FlToNbiwHUhETg Rôzne polia používajú rôzne názvy kľúčov. Aj keď nie je k dispozícii úložisko, stále je možné synchronizovať pripojené instancie na aktuálnej stránke.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` zruší väzbu a deaktivuje zapisovaciu funkciu vrátenú touto operáciou. Je možné ju volať opakovaně.
+@README.md/sl/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dvosmerno povezovanje lokalnega pomnilnika s stanjem strani
+ajW5uxkfwtr0fu_sCC2RBg V brskalniku povežite niz s ključem tipke. Ponovno uporabite [store](https://webc.site/zh/ui/store) za branje in zapisovanje v localStorage, [rx](https://webc.site/zh/ui/rx) za sinhronizacijo primerkov na isti strani ter [dom](https://webc.site/zh/ui/dom) za skupno poslušanje sprememb storage-ja med zavihki.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` sprejme neprazen ključ in funkcijo za posodobitev. Ob prvem povezovanju nemudoma pokliče `apply(value)`. Če zapisa ni ali pomnilnik ni na voljo, se preda prazen niz.
+xndAa7STfz2PZtlzKEYmwA `save(value)` zapiše niz in obvesti druga povezovanja z istim ključem, vendar ne pošlje spremembe nazaj izvornemu primerku. Pri enakih vrednostih obvestila ni. Ob spremembi ali brisanju zapisa v drugem zavihku se ta ključ znova prebere.
+E7tBNVI9FlToNbiwHUhETg Za različna polja uporabite različne ključe. Tudi ko pomnilnik ni na voljo, se lahko še vedno sinhronizirajo že priklopljeni primerki na trenutni strani.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` prekine povezavo in onemogoči funkcijo za zapis, ki jo je ta klic vrnil. Klic je mogoče ponoviti.
+@README.md/sq/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Lidhja dydrejtimëse e storage-s vendore me gjendjen e faqes
+ajW5uxkfwtr0fu_sCC2RBg Në shfletues, lidhen varget sipas emrit të çelësit. Ripërdoret [store](https://webc.site/zh/ui/store) për lexim dhe shkrim në localStorage, [rx](https://webc.site/zh/ui/rx) për sinkronizimin e instancave brenda të njëjtës faqe, dhe [dom](https://webc.site/zh/ui/dom) për dëgjimin e storage-s të ndarur ndërmjet tab-eve.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` merr si argumente një emër çelësi jo të zbrazët dhe një funksion përditësimi. Gjatë lidhjes së parë, thërrillet menjëherë `apply(value)`. Nëse nuk ekziston asnjë rekord ose storage nuk është i disponueshëm, përcillet varg i zbrazët.
+xndAa7STfz2PZtlzKEYmwA `save(value)` shkruan vargun dhe njofton lidhjet e tjera me të njëjtin emër, pa u shkruar mbrapsht te ana nismtare. Vlerat e përsëritura nuk shkaktojnë njoftim. Kur një tab tjetër e modifikon ose e pastron regjistrimin, ky çelës lexohet përsëri.
+E7tBNVI9FlToNbiwHUhETg Fushat e ndryshme përdorin emra të ndryshëm çelësish. Edhe kur storage nuk është i disponueshëm, instancat e montuara në faqen aktuale mund të sinkronizohen ende.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` shpërbën lidhjen dhe çaktivizon funksionin e shkruarjes të kthyer nga kjo thirrje. Mund të thirret disa herë.
+@README.md/sr/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двојно повезивање локалне меморије са стањем странице
+ajW5uxkfwtr0fu_sCC2RBg У прегледачу, по кључу повезује низ карактера. Искоришћава [store](https://webc.site/zh/ui/store) за читање и писање localStorage-а, [rx](https://webc.site/zh/ui/rx) за синхронизацију инстанци на истој страници и [dom](https://webc.site/zh/ui/dom) за заједничко праћење промена у storage-у између картица.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` прима назив кључа који није празан и функцију за ажурирање. При првом повезивању одмах се позива `apply(value)`. Ако запис не постоји или меморија није доступна, преноси се празан низ.
+xndAa7STfz2PZtlzKEYmwA `save(value)` уписује низ карактера и обавештава остала повезивања са истим називом, не враћајући податке извору. За исте вредности не шаље се обавештење. При промени или брисању записа између картица, тај кључ се поново чита.
+E7tBNVI9FlToNbiwHUhETg За различита поља користе се различити називи кључева. Чак и када меморија није доступна, и даље се могу синхронизовати већ монтиране инстанце на текућој страници.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` прекида повезивање и онемогућава функцију за писање враћену при овом позиву. Позивање може бити поновљено.
+@README.md/sv/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Dubbelriktad bindning mellan lokal lagring och sidans tillstånd
+ajW5uxkfwtr0fu_sCC2RBg Bindar strängar efter nyckelnamn i webbläsaren. Återanvänder [store](https://webc.site/zh/ui/store) för läsning och skrivning till localStorage, [rx](https://webc.site/zh/ui/rx) för att synkronisera instanser på samma sida, samt [dom](https://webc.site/zh/ui/dom) för att dela storage-lyssnare mellan flikar.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` tar ett icke-tomt nyckelnamn och en uppdateringsfunktion. Vid första bindningen anropas `apply(value)` omedelbart. När det saknas post eller lagringen inte är tillgänglig skickas en tom sträng.
+xndAa7STfz2PZtlzKEYmwA `save(value)` skriver strängen och meddelar andra bindningar med samma namn, men skriver inte tillbaka till initieraren. Duplicerade värden utlöser inget meddelande. Vid ändringar eller rensning av poster mellan flikar läses nyckeln om.
+E7tBNVI9FlToNbiwHUhETg Använd olika nyckelnamn för olika fält. Även när lagringen inte är tillgänglig kan redan monterade instanser på den aktuella siden synkroniseras.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` avbryter bindningen och inaktiverar den skrivfunktion som returnerades vid detta anrop. Funktionen kan anropas flera gånger.
+@README.md/sw/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Uunganishaji wa pande mbili kati ya hifadhi ya ndani na hali ya ukurasa
+ajW5uxkfwtr0fu_sCC2RBg Kivuchoni, uunganishe mstari kwa jina la kitufe. Tumia tena [store](https://webc.site/zh/ui/store) kwa kuandika na kusoma localStorage, [rx](https://webc.site/zh/ui/rx) kwa ushirikiano wa mifano ya ukurasa huo huo, na [dom](https://webc.site/zh/ui/dom) kwa kushiriki usikilizaji wa storage kati ya tabu.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` hupokea jina la ufunguo lisilo tupu na utendaji wa kuboresha. Wakati wa uunganishaji wa kwanza, `apply(value)` huitwa mara moja. Ikiwa hakuna rekodi au hifadhi haiwezi kutumiwa, mstari tupu hutumwa.
+xndAa7STfz2PZtlzKEYmwA `save(value)` huandika mstari na kuwajulisha uunganishaji mwingine wenye jina linalofanana, bila kuandika tena kwenye chanzo. Thamani inayorudi haielezi. Mabadiliko au kufuta rekodi kati ya tabu hufanya ufunguo huo usomwe upya.
+E7tBNVI9FlToNbiwHUhETg Tumia majina tofauti ya ufunguo kwa viwanja tofauti. Hata ikiwa hifadhi haiwezi kutumiwa, mifano iliyosakinishwa kwenye ukurasa huu bado inaweza kuendelezwa.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` huvunja uunganishaji na kuzima utendaji wa kuandika uliorudishwa katika mfululizo huu. Unaweza kuitwa mara kwa mara.
+@README.md/ta/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # உள்ளூர் சேமிப்பகத்தையும் பக்க நிலையையும் இருதிசை இணைப்பு
+ajW5uxkfwtr0fu_sCC2RBg உலாவியில் விசைப்பெயர் அடிப்படையில் தொடர்களை இணைக்கவும். [store](https://webc.site/zh/ui/store) மூலம் localStorage-ஐ வாசித்து எழுதவும், [rx](https://webc.site/zh/ui/rx) மூலம் ஒரே பக்கத்திலுள்ள நகல்களை ஒருங்கிணைக்கவும், [dom](https://webc.site/zh/ui/dom) மூலம் பல டேப்-களிலுள்ள storage கேட்பவர்களைப் பகிரவும்.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`-க்கு வெற்றற்ற விசைப்பெயரும் புதுப்பிப்புச் செயலியும் வழங்கவும். முதல்முறை இணைக்கும்போது `apply(value)` உடனடியாக அழைக்கப்படும். பதிவு இல்லையெனில் அல்லது சேமிப்பகம் பயன்படுத்த முடியாத நிலையில் இருந்தால், வெற்றுத் தொடர் வழங்கப்படும்.
+xndAa7STfz2PZtlzKEYmwA `save(value)` தொடரை எழுதிக் கொள்ளி, அதே பெயருடைய மற்ற இணைப்புகளுக்கு அறிவிக்கும்; ஆனால் அனுப்பிய நகலுக்குத் திரும்பி எழுதாது. மீண்டும் வரும் மதிப்புகளுக்கு அறிவிக்கப்படாது. பல டேப்-களில் பதிவு மாற்றப்பட்டாலோ அல்லது நீக்கப்பட்டாலோ, அந்த விசை மீண்டும் வாசிக்கப்படும்.
+E7tBNVI9FlToNbiwHUhETg வெவ்வேறு புலங்களுக்கு வெவ்வேறு விசைப்பெயர்களைப் பயன்படுத்தவும். சேமிப்பகம் பயன்படுத்த முடியாத நிலையிலும், தற்போதைய பக்கத்தில் பொருத்தப்பட்டுள்ள நகல்களை ஒருங்கிணைக்க முடியும்.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` இணைப்பை நீக்கி, இந்த அழைப்பிலிருந்து திரும்பப் பெறப்பட்ட எழுதும் செயலியைச் செயலிழக்கச் செய்கிறது. இதை மீண்டும் அழைக்கலாம்.
+@README.md/te/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # స్థానిక నిల్వను పేజీ స్థితికి ద్విదిశ బంధనం
+ajW5uxkfwtr0fu_sCC2RBg బ్రౌజర్‌లో కీ పేరుతో స్ట్రింగ్‌లను బంధించండి. localStorage చదవడం/రాయడం కోసం [store](https://webc.site/zh/ui/store), అదే పేజీలోని ఇన్‌స్టాన్స్‌లను సమకాలీకరించడం కోసం [rx](https://webc.site/zh/ui/rx), మరియు క్రాస్-ట్యాబ్ storage లిస్నర్లను పంచుకోవడం కోసం [dom](https://webc.site/zh/ui/dom)ను మళ్లీ ఉపయోగించండి.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` కు ఖాళీ కాని కీ పేరును మరియు అప్‌డేట్ ఫంక్షన్‌ను అందించండి. మొదటిసారి బంధనం సమయంలో వెంటనే `apply(value)` పిలుస్తారు. రికార్డు లేనప్పుడు లేదా నిల్వ అందుబాటులో లేనప్పుడు ఖాళీ స్ట్రింగ్‌ను అందించండి.
+xndAa7STfz2PZtlzKEYmwA `save(value)` స్ట్రింగ్‌ను రాయగా, అదే పేరు గల ఇతర బంధనాలకు తెలియజేస్తుంది; ప్రారంభించిన వైపుకు తిరిగి రాయదు. పునరావర్తన విలువలకు సమాచారం ఇవ్వదు. క్రాస్-ట్యాబ్‌లో రికార్డు మార్చినప్పుడు లేదా తొలగించినప్పుడు ఆ కీని మళ్లీ చదవండి.
+E7tBNVI9FlToNbiwHUhETg వేర్వేరు ఫీల్డ్‌లకు వేర్వేరు కీ పేర్లను ఉపయోగించండి. నిల్వ అందుబాటులో లేనప్పటికీ, ప్రస్తుత పేజీలో మౌంట్ అయిన ఇన్‌స్టాన్స్‌లను సమకాలీకరించవచ్చు.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` బంధనాన్ని విరమించి, ఈసారి తిరిగి ఇచ్చిన రైట్ ఫంక్షన్‌ను నిష్క్రియం చేస్తుంది. దీనిని పునరావృతంగా పిలవవచ్చు.
+@README.md/tg/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Пайвастагии дуҷонибаи хотираи маҳаллӣ ва ҳолати саҳифа
+ajW5uxkfwtr0fu_sCC2RBg Дар браузер сатри матнӣ бо номи калид пайваст карда мешавад. Барои хондану навиштани localStorage модули [store](https://webc.site/zh/ui/store), барои ҳамсам кардани намунаҳои ҳамсаҳифа [rx](https://webc.site/zh/ui/rx) ва барои тақсимоти гӯшкунӣи storage дар байни варақаҳои гуногун [dom](https://webc.site/zh/ui/dom) истифода мешаванд.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw Ба `storeBind(key, apply)` номи калиди ғайрихолӣ ва функсияи навсозӣ гузаронида мешавад. Дар пайвастагии аввал `apply(value)` фавран даъо мешавад. Агар сабт вуҷуд надошта бошад ё хотира дастрас набошад, сатри холӣ дода мешавад.
+xndAa7STfz2PZtlzKEYmwA `save(value)` сатри матниро менависад ва пайвастагиҳои дигари ҳамномро огоҳ мекунад, вале ба ҷонибгардонанда барнамегардонад. Агар арзиш такрорӣ бошад, огоҳӣ дода намешавад. Ҳангоми тағйир ё пурра нест кардани сабт аз варақаи дигар, ин калид аз нав хонда мешавад.
+E7tBNVI9FlToNbiwHUhETg Барои ҳар майдони гуногун номи калидии гуногун истифода мешавад. Ҳатто агар хотира дастрас набошад, намунаҳои насбшудаи саҳифаи ҷорӣ ҳанӯз ҳам ҳамсам карда мешаванд.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` пайвастагиро ҳал мекунад ва функсияи навиштаро, ки дар ин даъо баргардонида шудааст, ғайрифаъол мекунад. Инро такроран иҷро кардан мумкин аст.
+@README.md/th/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # การผูกข้อมูลสองทิศทางระหว่างที่เก็บข้อมูลในเครื่องกับสถานะของหน้า
+ajW5uxkfwtr0fu_sCC2RBg ผูกสตริงตามชื่อคีย์ในเบราว์เซอร์ โดยนำ [store](https://webc.site/zh/ui/store) มาใช้ใหม่เพื่ออ่านและเขียน localStorage, [rx](https://webc.site/zh/ui/rx) เพื่อซิงค์อินสแตนซ์ในหน้าเดียวกัน และ [dom](https://webc.site/zh/ui/dom) เพื่อแชร์การฟังเหตุการณ์ storage ข้ามแท็บ.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` รับชื่อคีย์ที่ไม่ใช่ค่าว่างและฟังก์ชันอัปเดต เมื่อผูกครั้งแรกจะเรียกใช้ `apply(value)` ทันที หากไม่มีบันทึกหรือที่เก็บข้อมูลใช้ไม่ได้ จะส่งค่าสตริงว่างเข้าไป.
+xndAa7STfz2PZtlzKEYmwA `save(value)` เขียนสตริงและแจ้งการผูกที่มีชื่อเดียวกันอื่น ๆ โดยไม่เขียนกลับไปยังฝ่ายที่เริ่ม หากค่าซ้ำจะไม่แจ้งเตือน เมื่อแก้ไขหรือลบบันทึกข้ามแท็บจะมีการอ่านคีย์นั้นใหม่อีกครั้ง.
+E7tBNVI9FlToNbiwHUhETg ใช้ชื่อคีย์ที่แตกต่างกันสำหรับแต่ละฟิลด์ แม้ที่เก็บข้อมูลใช้ไม่ได้ก็ยังซิงค์อินสแตนซ์ที่ติดตั้งแล้วในหน้าปัจจุบันได้.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` ยกเลิกการผูกและปิดการใช้งานฟังก์ชันเขียนที่ส่งคืนในครั้งนี้ สามารถเรียกใช้ซ้ำได้.
+@README.md/tl/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Two-way binding ng local storage at estado ng page
+ajW5uxkfwtr0fu_sCC2RBg Sa browser, i-bind ang string sa pangalan ng key. Gamitin muli ang [store](https://webc.site/zh/ui/store) para magbasa at mag-isulat sa localStorage, ang [rx](https://webc.site/zh/ui/rx) para i-sync ang mga instance sa iisang page, at ang [dom](https://webc.site/zh/ui/dom) para ibahagi ang storage listener sa iba't ibang tab.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` — magpasa ng key na hindi empty at isang update function. Sa unang pag-bind, agad na tatawagin ang `apply(value)`. Kung walang record o hindi magagamit ang storage, magpapasa ng empty string.
+xndAa7STfz2PZtlzKEYmwA `save(value)` — susulat ng string at aabisuhan ang ibang binding na may parehong pangalan, pero hindi mag-write-back sa nagpadala. Kung pareho ang value, hindi magpapadala ng abiso. Kapag may binago o binura ang record sa ibang tab, babasahin muli ang key na iyon.
+E7tBNVI9FlToNbiwHUhETg Gumamit ng magkakaibang pangalan ng key para sa iba't ibang field. Kahit hindi magagamit ang storage, maaari pa ring i-sync ang mga naka-mount na instance sa kasalukuyang page.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` — tatanggalin ang binding at ide-deactivate ang write function na ibinalik sa pagkakataong ito. Maaari itong tawagin nang paulit-ulit.
+@README.md/tr/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Yerel depolamayı sayfa durumuyla çift yönlü bağlama
+ajW5uxkfwtr0fu_sCC2RBg Tarayıcıda dizeyi anahtar adına göre bağlayın. Modülleri yeniden kullanarak [store](https://webc.site/zh/ui/store) ile localStorage'ı okuyup yazın, [rx](https://webc.site/zh/ui/rx) ile aynı sayfadaki örnekleri senkronize edin ve [dom](https://webc.site/zh/ui/dom) ile sekmeler arası depolama dinlemelerini paylaşın.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)`, boş olmayan bir anahtar adı ve bir güncelleme fonksiyonu alır. İlk bağlamada `apply(value)` hemen çağrılır. Kayıt yoksa veya depolama kullanılamıyorsa boş dize iletilir.
+xndAa7STfz2PZtlzKEYmwA `save(value)`, dizeyi yazar ve aynı ada sahip diğer bağlantıları bilgilendirir; başlatıcıya geri yazmaz. Tekrarlanan değerler için bildirim yapılmaz. Sekmeler arası bir değişiklikte veya kayıt temizlendiyse ilgili anahtar yeniden okunur.
+E7tBNVI9FlToNbiwHUhETg Farklı alanlar için farklı anahtar adları kullanın. Depolama kullanılamasa bile mevcut sayfadaki bağlanmış örnekler yine senkronize edilebilir.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()`, bağlantıyı kaldırır ve bu çağrıda döndürülen yazma fonksiyonunu devre dışı bırakır. Birden fazla kez çağrılabilir.
+@README.md/tt/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Ике яклы бәйләнеш: локаль саклау белән бит торышы
+ajW5uxkfwtr0fu_sCC2RBg Браузерда ачкыч исеме буенча кәрәзләр бәйләнә. [store](https://webc.site/zh/ui/store) ярдәмендә localStorage укырыла һәм языла, [rx](https://webc.site/zh/ui/rx) ярдәмендә бер үк биттәге мисаллар синхронлаштырыла, ә [dom](https://webc.site/zh/ui/dom) ярдәмендә басма аркылы storage тыңлаучылары уртаклаштырыла.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` буш булмаган ачкыч исеме һәм яңарту функциясен кабул итә. Беренче тапкыр бәйләгәндә `apply(value)` азыр чакырыла. Язмалар юк яки саклаучы мөмкин булмаса, буш кәрәз тапшырыла.
+xndAa7STfz2PZtlzKEYmwA `save(value)` стрингны язып, исеми шул ук башка бәйләнешләрне хәбәр итә; башлаучы якка кире язылмый. Кабатланган кыйммәтләр хәбәр ителми. Таблар арасында теркәлмәләр үзгәртелсә яки бетерелсә, бу ачкыч кабат укыла.
+E7tBNVI9FlToNbiwHUhETg Төрле кырлар төрле ачкыч исемнәре куллана. Саклаучы эшләмәсә дә, чыгышлы биттең бәйләнгән инстанслары синхронлашырга мөмкин.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` бәйләнешне аерып, бу чакта кайтарылган язучы функцияне гамәлдән чыгара. Аны кабат чакырырга мөмкин.
+@README.md/ug/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # يەرلىك ساقلاش بىلەن بەت ھالىتىنى ئىككى تەرەپلىمە باغلاش
+ajW5uxkfwtr0fu_sCC2RBg تور كۆرگۈچتە ئاچقۇچ ئىسىمى بويىچە سۆز زەنجىرىنى باغلاش. [store](https://webc.site/zh/ui/store) نى localStorage نى ئوقۇش-يېزىشقا، [rx](https://webc.site/zh/ui/rx) نى ئوخشاش بەتتىكى نۇسخىلارنى سىنخرونلاشتۇرۇشقا، شۇنداقلا [dom](https://webc.site/zh/ui/dom) نى تېب ئارىسىدىكى storage ئاڭلىغۇچىنى ئورتاقلاشقۇزۇشقا قايتا ئىشلىتىش.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` غا بوش ئەمەس ئاچقۇچ ئىسىمى ۋە يېڭىلاش فۇنكسىيەسىنى كىرگۈزۈڭ. تۇنجى قېتىم باغلاش زامانىدا `apply(value)` دەرھال چاقىرىلىدۇ. خاتىرە يوق ياكى ساقلاش سىستېمىسى ئىشلىتىشكە بولمىسا، بوش سۆز زەنجىرى كىرگۈزۈلىدۇ.
+xndAa7STfz2PZtlzKEYmwA `save(value)` سۆز زەنجىرىنى يېزىپ، باشقا ئوخشاش ئىسىملىك باغلىنىشلارنى ئۇقتۇرىدۇ، چاقىرغۇچىغا قايتا يېزىپ باشلامايدۇ. قىممەت تەكرارلانسا ئۇقتۇرۇش ئەۋەلىنمەيدۇ. تېب ئارىسىدا ئۆزگەرتىش ياكى خاتىرە ئۆچۈرۈلگەندە بۇ ئاچقۇچ قايتا ئوقۇلىدۇ.
+E7tBNVI9FlToNbiwHUhETg ئوخشاش بولمىغان مەيدانلار ئوخشاش بولمىغان ئاچقۇچ ئىسىملىرىنى ئىشلىتىدۇ. ساقلاش سىستېمىسى ئىشلىتىشكە بولمىغاندا، ھازىرقى بەتتە ئورۇنلاشتۇرۇلغان نۇسخىلارنى يەنىلا سىنخرونلاشتۇرغىلى بولىدۇ.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` باغلىنىشنى بىكار قىلىپ، بۇ قېتىم قايتۇرۇلغان يېزىش فۇنكسىيەسىنى توختىتىدۇ. قايتا-قايتا چاقىرغىلى بولىدۇ.
+@README.md/uk/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Двостороннє прив'язування локального сховища та стану сторінки
+ajW5uxkfwtr0fu_sCC2RBg Прив'язуйте рядки за іменем ключа в браузері. Перевикористовуйте [store](https://webc.site/zh/ui/store) для читання та запису в localStorage, [rx](https://webc.site/zh/ui/rx) для синхронізації інстансів на одній сторінці, а також [dom](https://webc.site/zh/ui/dom) для спільного слухання подій storage між вкладками.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` приймає непорожню назву ключа та функцію оновлення. Під час першого прив'язування негайно викликається `apply(value)`. Якщо запис відсутній або сховище недоступне, передається порожній рядок.
+xndAa7STfz2PZtlzKEYmwA `save(value)` записує рядок та сповіщає інші прив’язки з тим самим ім’ям, не повертаючи дані ініціатору. Повторні значення не спричиняють сповіщення. Якщо запис змінено або видалено в іншій вкладці, ключ перечитується.
+E7tBNVI9FlToNbiwHUhETg Різні поля використовують різні імена ключів. Навіть якщо сховище недоступне, можна синхронізувати вже підключені екземпляри на поточній сторінці.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` розриває прив’язку та вимикає повернуту на цей раз функцію запису. Її можна викликати повторно.
+@README.md/ur/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # مقامی اسٹوریج اور صفحے کی حالت کے درمیان دو طرفہ بائنڈنگ
+ajW5uxkfwtr0fu_sCC2RBg برائوزر میں کلید کے نام سے اسٹرنگ کو بائنڈ کریں۔ [store](https://webc.site/zh/ui/store) کو localStorage پڑھنے اور لکھنے کے لیے، [rx](https://webc.site/zh/ui/rx) کو اسی صفحے کے انسٹنسز سنکرونائز کرنے کے لیے، اور [dom](https://webc.site/zh/ui/dom) کو کراس ٹیب storage لیزنرز شیئر کرنے کے لیے دوبارہ استعمال کریں۔
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` میں غیر خالی کلید کا نام اور اپڈیٹ فنکشن پاس کریں۔ پہلی بار بائنڈنگ کے وقت فوری طور پر `apply(value)` کو کال کریں۔ جب کوئی ریکارڈ موجود نہ ہو یا اسٹوریج دستیاب نہ ہو تو خالی اسٹرنگ پاس کریں۔
+xndAa7STfz2PZtlzKEYmwA `save(value)` اسٹرنگ لکھتا ہے اور اسی نام والی دیگر بائنڈنگز کو مطلع کرتا ہے، مگر ایجنٹ کو واپس لکھتا نہیں۔ دہری قدر پر کوئی اطلاع نہیں دیا جاتا۔ جب کسی اور ٹیب میں ترمیم یا ریکارڈ کی صفائی ہو تو وہ کلید دوبارہ پڑھی جاتی ہے۔
+E7tBNVI9FlToNbiwHUhETg مختلف فیلڈز کے لیے مختلف کلیدوں کے نام استعمال کریں۔ اسٹوریج دستیاب نہ ہونے کے باوجود موجودہ صفحے کے ماؤنٹ شدہ انسٹنسز کو سنکرونائز کیا جا سکتا ہے۔
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` بائنڈنگ کو ختم کرتا ہے اور اس بار واپس کیے گئے رائٹ فنکشن کو غیر فعال کر دیتا ہے۔ اسے بار بار کال کیا جا سکتا ہے۔
+@README.md/uz/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Lokal saqlashni sahifa holati bilan ikki tomonlama bog‘lash
+ajW5uxkfwtr0fu_sCC2RBg Brauzerda kalit nomi bo‘yicha matnni bog‘lang. localStorage ni o‘qish va yozish uchun [store](https://webc.site/zh/ui/store), bir sahifadagi instanslarni sinxronlashtirish uchun [rx](https://webc.site/zh/ui/rx), hamda tablar o‘rtasida storage kuzatuvini ulashish uchun [dom](https://webc.site/zh/ui/dom) dan qayta foydalaning.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` ga bo‘sh bo‘lmagan kalit nomi va yangilash funksiyasi o‘tkaziladi. Dastlabki bog‘lash paytida `apply(value)` darhol chaqiriladi. Yozuv mavjud bo‘lmasa yoki saqlash imkoni bo‘lmasa, bo‘sh matn o‘tkaziladi.
+xndAa7STfz2PZtlzKEYmwA `save(value)` matnni yozadi va boshqa bir xil nomdagi bog‘lanishlarga xabar beradi, biroq xabarni boshlagan tomonga qaytarmaydi. Takroriy qiymatlar haqida xabar berilmaydi. Tablar o‘rtasida o‘zgartirish yoki yozuvni o‘chirish sodir bo‘lganda, ushbu kalit qayta o‘qiladi.
+E7tBNVI9FlToNbiwHUhETg Turli maydonlar uchun turli kalit nomlaridan foydalaning. Saqlash imkoni bo‘lmasa ham, joriy sahifadagi ulangan instanslarni sinxronlashtirish mumkin.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` bog‘lanishni bekor qiladi va ushbu chaqiruvda qaytarilgan yozish funksiyasini o‘chiradi. Uni takroran chaqirish mumkin.
+@README.md/vi/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # Đồng bộ hai chiều giữa bộ nhớ cục bộ và trạng thái trang
+ajW5uxkfwtr0fu_sCC2RBg Trong trình duyệt, liên kết chuỗi theo tên phím. Tái sử dụng [store](https://webc.site/zh/ui/store) để đọc/ghi localStorage, [rx](https://webc.site/zh/ui/rx) để đồng bộ các thực thể trong cùng trang, và [dom](https://webc.site/zh/ui/dom) để chia sẻ việc lắng nghe storage giữa các tab.
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` nhận một tên phím khác rỗng và một hàm cập nhật. Khi liên kết lần đầu, hàm `apply(value)` sẽ được gọi ngay lập tức. Nếu không có bản ghi hoặc bộ nhớ không khả dụng, chuỗi rỗng sẽ được truyền vào.
+xndAa7STfz2PZtlzKEYmwA `save(value)` ghi chuỗi và thông báo cho các liên kết cùng tên khác, không ghi ngược lại cho bên khởi tạo. Giá trị trùng lặp không phát thông báo. Khi một tab khác sửa hoặc xóa bản ghi, phím này sẽ được đọc lại.
+E7tBNVI9FlToNbiwHUhETg Các trường khác nhau sử dụng tên phím khác nhau. Khi bộ nhớ không khả dụng, các thực thể đã gắn trên trang hiện tại vẫn có thể được đồng bộ.
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` hủy liên kết và vô hiệu hóa hàm ghi được trả về ở lần gọi này. Có thể gọi lặp lại nhiều lần.
+@README.md/zh-TW/ari7bBLJGVCxClRnoXZMfQ
+dz6B4zbSFkXIoIbIeo5nYQ # 雙向綁定本地儲存與頁面狀態
+ajW5uxkfwtr0fu_sCC2RBg 在瀏覽器中按鍵名綁定字串。複用 [store](https://webc.site/zh/ui/store) 讀寫 localStorage、[rx](https://webc.site/zh/ui/rx) 同步同頁實例，以及 [dom](https://webc.site/zh/ui/dom) 共享跨標籤頁的 storage 監聽。
+ZRHfgaJFERb4JTH5vTB1Zg ```js
+9RodzRvc6zF2LjxsDtbZRg const [save, unbind] = storeBind('draft:title', (value) => {
+Q--nTgHAKW_U_OxFlgF6vQ input.value = value
+L0ZajtYyycsFfoK_hGs_kQ const off = $on(input, 'input', () => save(input.value))
+BXYLdcSIZnNAuaP55tBAiQ const unmount = $un([unbind, off])
+j9puHgaNvpb1sY_XsgqlVw ```
+yhRKkpYkhAv50OYyp9Mhrw `storeBind(key, apply)` 傳入非空鍵名與更新函式。首次綁定時立即呼叫 `apply(value)`。無記錄或儲存不可用時傳入空字串。
+xndAa7STfz2PZtlzKEYmwA `save(value)` 寫入字串並通知其他同名綁定，不回寫發起方。重複值不通知。跨標籤頁修改或清除記錄時重新讀取該鍵。
+E7tBNVI9FlToNbiwHUhETg 不同欄位使用不同鍵名。儲存不可用時仍可同步目前頁面的已掛載實例。
+XaCJD6bDZq6QUSeNQzlIiw `unbind()` 解除綁定並停用本次傳回的寫入函式。可重複呼叫。

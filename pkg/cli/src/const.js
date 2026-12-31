@@ -1,0 +1,10 @@
+export const ERR_CLI = 1,
+  ERR_COMP_NOT_FOUND = 2,
+  DEFAULT_SITE_DIR = 'site',
+  DEFAULT_RETRY = 3,
+  DEFAULT_SUFFIX = '.js',
+  DEFAULT_OUT = 'dist',
+  DEFAULT_DL_OUT = 'dist/dl',
+  DEFAULT_PUB_OUT = 'dist/pub',
+  DEFAULT_WEBC_REPO = 'https://atomgit.com/anydb/webc.git',
+  DEFAULT_SKILL_REPO = 'https://atomgit.com/anydb/webc.skill.git'

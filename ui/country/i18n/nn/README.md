@@ -1,0 +1,9 @@
+# Namn på land og område, søkealias og valtalar
+
+[SelectCountry](https://webc.site/zh/ui/SelectCountry) og [InputPhone](https://webc.site/zh/ui/InputPhone) deler områdekodar og lokaliserte namn. Når dei blir kalla, sender du med den gjeldande språkkoden `LANG` frå [$i18n](https://webc.site/zh/ui/$i18n).
+
+- `likelyRegion(lang)` hentar først området frå språktaggen, elles bruker han `Intl.Locale` til å føreseie eit vanleg område.
+- `regionNames(lang)` returnerer ein oppslagsfunksjon `(iso) => [name, alias_li]`. Sender du inn ein tobokstavar lang områdekode, får du det lokaliserte namnet og søkealiaset. Aliaset omfattar områdekoden, kortforma på det lokale språket og det engelske namnet.
+- `countryOptions(lang)` lagar alternativ for [SelectSearch](https://webc.site/zh/ui/SelectSearch). Kvart alternativ er i forma `[områdekode, lokalisert namn, '', liste over søkealias]`. Alternativene blir fjerna frå duplikatar etter område og sorterte etter det gjeldande språket. Fleire valtalar for det same området kan alle brukast til søk.
+- `localizedOptions(build)` returnerer ein fabrikk for språkalternativ med hurtiglaging `(lang) => options`. For det same språket blir den frosne lista og aliaslista brukte på nytt, noko som eignar seg for gjenbruk av byggjeresultata i `SelectCountry` eller tilpassa veljarar.
+- `dial.js` eksporterer som standard ei liste over valtalar for SMS, der kvar linje inneheld ein områdekode og valtalen med pluss. Lista er samanstelt utfrå [valtal til Alibaba Cloud](https://help.aliyun.com/zh/sms/product-overview/dialing-codes) og [liste over SMS-destinasjonar](https://help.aliyun.com/zh/sms/product-overview/pricing-of-messages-sent-to-countries-or-regions-outside-chinese-mainland). Lista over landval inneheld òg område som ikkje har eigne oppføringar for SMS i [regiontabellen hos FN si statistikkavdeling](https://unstats.un.org/unsd/methodology/m49/overview/).
